@@ -1,4 +1,4 @@
-app.webmagicinformatica.com {
+webmagicinformatica.com, www.webmagicinformatica.com {
 	reverse_proxy frontend:3000
 }
 
