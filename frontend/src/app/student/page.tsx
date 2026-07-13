@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { requireRole } from "@/lib/dal";
-import { apiFetch } from "@/lib/api-client";
+import { apiFetch, ApiError } from "@/lib/api-client";
 import {
   AchievementStudent,
   Certificate,
@@ -45,14 +46,32 @@ function StatTile({
 export default async function StudentDashboard() {
   const session = await requireRole("ADMIN", "STUDENT");
 
-  const [me, enrollments, certificates, milestones, achievements, leaderboard] = await Promise.all([
-    apiFetch<User>("/api/auth/me"),
-    apiFetch<StudentEnrollment[]>("/api/student/enrollments"),
-    apiFetch<Certificate[]>("/api/student/certificates"),
-    apiFetch<MilestoneStudent[]>("/api/student/milestones"),
-    apiFetch<AchievementStudent[]>("/api/student/achievements"),
-    apiFetch<Leaderboard>("/api/leaderboard?window=all_time"),
-  ]);
+  // requireRole only verifies the access_token cookie's signature/expiry
+  // locally -- it can't know if the user it names still exists. A 401 here
+  // means the token no longer resolves to a real account (e.g. deleted,
+  // or a database restore reassigned ids), so treat it like an invalid
+  // session rather than crashing the page.
+  let me: User;
+  let enrollments: StudentEnrollment[];
+  let certificates: Certificate[];
+  let milestones: MilestoneStudent[];
+  let achievements: AchievementStudent[];
+  let leaderboard: Leaderboard;
+  try {
+    [me, enrollments, certificates, milestones, achievements, leaderboard] = await Promise.all([
+      apiFetch<User>("/api/auth/me"),
+      apiFetch<StudentEnrollment[]>("/api/student/enrollments"),
+      apiFetch<Certificate[]>("/api/student/certificates"),
+      apiFetch<MilestoneStudent[]>("/api/student/milestones"),
+      apiFetch<AchievementStudent[]>("/api/student/achievements"),
+      apiFetch<Leaderboard>("/api/leaderboard?window=all_time"),
+    ]);
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 401) {
+      redirect("/login");
+    }
+    throw err;
+  }
 
   const active = enrollments.filter((e) => e.status === "ACTIVE");
   const completed = active.filter((e) => e.progress.percent >= 100);

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { requireRole } from "@/lib/dal";
-import { apiFetch } from "@/lib/api-client";
+import { apiFetch, ApiError } from "@/lib/api-client";
 import { User } from "@/lib/types";
 import { PhoneNumberInput } from "@/components/auth/phone-number-input";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -30,7 +30,19 @@ export default async function CompleteProfilePage({
   // Server Components can't rewrite cookies themselves (only Server
   // Actions/Route Handlers can), so this can only redirect, not self-heal;
   // proxy.ts is where that actually happens.
-  const me = await apiFetch<User>("/api/auth/me");
+  // requireRole only verifies the access_token cookie locally, so a 401
+  // here means the token no longer resolves to a real user (deleted
+  // account, or a database restore reassigned ids) rather than the
+  // has_phone claim being stale -- treat it as an invalid session.
+  let me: User;
+  try {
+    me = await apiFetch<User>("/api/auth/me");
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 401) {
+      redirect("/login");
+    }
+    throw err;
+  }
   if (me.phone_number) {
     redirect(target);
   }

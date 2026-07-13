@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { apiFetch } from "@/lib/api-client";
+import { apiFetch, apiFetchOrNullOn401 } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import { Cart, SiteMenu, User } from "@/lib/types";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -17,7 +17,7 @@ const ROLE_HOME: Record<string, string> = {
 
 export async function SiteHeader() {
   const session = await getOptionalSession();
-  const me = session ? await apiFetch<User>("/api/auth/me") : null;
+  const me = session ? await apiFetchOrNullOn401<User>("/api/auth/me") : null;
   const cart =
     me && (me.role === "STUDENT" || me.role === "ADMIN") ? await apiFetch<Cart>("/api/cart") : null;
   const menu = await apiFetch<SiteMenu>("/api/public/site-menu");

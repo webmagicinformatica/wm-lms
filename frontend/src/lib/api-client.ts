@@ -79,3 +79,26 @@ export async function apiFetchOrNull<T>(path: string, init: RequestInit = {}): P
     throw err;
   }
 }
+
+/**
+ * Like apiFetch, but tolerates a 401: the access_token cookie can be
+ * cryptographically valid (right signature, not expired) yet still rejected
+ * by the backend if it no longer resolves to a real user there — e.g. the
+ * account was deleted, or the database was restored from a snapshot taken
+ * under a different user id. Server Components can only verify the token
+ * locally (no DB round trip), so that mismatch surfaces here, not earlier.
+ * Callers that treat "no session" as a valid state (site-wide header) should
+ * use this instead of the plain apiFetch to avoid a hard crash on a stale
+ * cookie; callers that require a session should catch ApiError 401
+ * themselves and redirect to /login.
+ */
+export async function apiFetchOrNullOn401<T>(path: string, init: RequestInit = {}): Promise<T | null> {
+  try {
+    return await apiFetch<T>(path, init);
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 401) {
+      return null;
+    }
+    throw err;
+  }
+}
