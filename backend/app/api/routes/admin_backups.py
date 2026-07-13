@@ -1,0 +1,101 @@
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Response, status
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.deps import require_role
+from app.database import get_db
+from app.models.db_backup import BackupSettings, BackupTrigger, DbBackup
+from app.models.user import Role, User
+from app.schemas.db_backup import BackupSettingsRead, BackupSettingsUpdate, DbBackupRead
+from app.services.db_backup import run_backup
+from app.services.storage import delete_blob, download_bytes
+
+router = APIRouter(prefix="/api/admin/backups", tags=["admin-backups"])
+
+
+async def _get_settings_row(db: AsyncSession) -> BackupSettings:
+    settings = await db.scalar(select(BackupSettings).limit(1))
+    if settings is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Backup settings not found")
+    return settings
+
+
+async def _get_backup_or_404(db: AsyncSession, backup_id: UUID) -> DbBackup:
+    backup = await db.get(DbBackup, backup_id)
+    if backup is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Backup not found")
+    return backup
+
+
+@router.get("/settings", response_model=BackupSettingsRead)
+async def get_backup_settings_route(
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> BackupSettings:
+    return await _get_settings_row(db)
+
+
+@router.put("/settings", response_model=BackupSettingsRead)
+async def update_backup_settings_route(
+    payload: BackupSettingsUpdate,
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> BackupSettings:
+    settings = await _get_settings_row(db)
+    for field, value in payload.model_dump(exclude_unset=True).items():
+        setattr(settings, field, value)
+    await db.commit()
+    await db.refresh(settings)
+    return settings
+
+
+@router.get("", response_model=list[DbBackupRead])
+async def list_backups(
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> list[DbBackup]:
+    return list(await db.scalars(select(DbBackup).order_by(DbBackup.started_at.desc()).limit(50)))
+
+
+@router.post("/run", response_model=DbBackupRead, status_code=status.HTTP_201_CREATED)
+async def run_backup_now(
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> DbBackup:
+    return await run_backup(db, BackupTrigger.MANUAL)
+
+
+@router.get("/{backup_id}/download")
+async def download_backup(
+    backup_id: UUID,
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    backup = await _get_backup_or_404(db, backup_id)
+    if not backup.blob_name:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Backup has no file to download")
+    data = download_bytes(backup.blob_name)
+    filename = f"backup-{backup.started_at:%Y%m%d-%H%M%S}.dump"
+    return Response(
+        content=data,
+        media_type="application/octet-stream",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.delete("/{backup_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_backup(
+    backup_id: UUID,
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    backup = await _get_backup_or_404(db, backup_id)
+    if backup.blob_name:
+        try:
+            delete_blob(backup.blob_name)
+        except Exception:
+            pass
+    await db.delete(backup)
+    await db.commit()

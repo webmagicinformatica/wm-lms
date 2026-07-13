@@ -7,12 +7,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
 from app.config import get_settings
+from app.services.db_backup import maybe_run_scheduled_backup
 from app.services.google_reviews import needs_sync, sync_reviews_to_db
 
 settings = get_settings()
 logger = logging.getLogger(__name__)
 
 REVIEW_SYNC_CHECK_INTERVAL_SECONDS = 60 * 60 * 24  # check daily whether a month has passed
+BACKUP_CHECK_INTERVAL_SECONDS = 60 * 60  # check hourly whether a scheduled backup is due
 
 
 async def _review_sync_loop() -> None:
@@ -30,11 +32,24 @@ async def _review_sync_loop() -> None:
         await asyncio.sleep(REVIEW_SYNC_CHECK_INTERVAL_SECONDS)
 
 
+async def _db_backup_loop() -> None:
+    """Runs for the life of the process. Checks once an hour whether a
+    scheduled DB backup is due per the admin-configured backup_settings row
+    (see app.services.db_backup), and if so, runs it."""
+    while True:
+        try:
+            await maybe_run_scheduled_backup()
+        except Exception:
+            logger.exception("scheduled database backup failed, will retry next hour")
+        await asyncio.sleep(BACKUP_CHECK_INTERVAL_SECONDS)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    task = asyncio.create_task(_review_sync_loop())
+    tasks = [asyncio.create_task(_review_sync_loop()), asyncio.create_task(_db_backup_loop())]
     yield
-    task.cancel()
+    for task in tasks:
+        task.cancel()
 
 
 app = FastAPI(title="LMS API", lifespan=lifespan)

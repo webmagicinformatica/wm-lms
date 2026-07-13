@@ -7,6 +7,7 @@ from app.models.cart_item import CartItem
 from app.models.certificate import Certificate, CertificateStatus
 from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.contact_message import ContactMessage
+from app.models.db_backup import BackupFrequency, BackupSettings, BackupStatus, BackupTrigger, DbBackup
 from app.models.email import (
     EmailLog,
     EmailLogStatus,
@@ -209,4 +210,9 @@ __all__ = [
     "FooterSettings",
     "FooterColumn",
     "FooterLink",
+    "BackupSettings",
+    "BackupFrequency",
+    "BackupTrigger",
+    "BackupStatus",
+    "DbBackup",
 ]

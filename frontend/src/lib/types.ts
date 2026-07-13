@@ -1504,6 +1504,30 @@ export type EmailLog = {
   created_at: string;
 };
 
+// --- DB backups ---
+
+export type BackupFrequency = "DAILY" | "WEEKLY" | "MONTHLY";
+export type DbBackupStatus = "RUNNING" | "SUCCESS" | "FAILED";
+export type DbBackupTrigger = "MANUAL" | "SCHEDULED";
+
+export type BackupSettings = {
+  is_enabled: boolean;
+  frequency: BackupFrequency;
+  hour_utc: number;
+  retention_count: number;
+  updated_at: string;
+};
+
+export type DbBackup = {
+  id: string;
+  status: DbBackupStatus;
+  trigger: DbBackupTrigger;
+  size_bytes: number | null;
+  error_message: string | null;
+  started_at: string;
+  finished_at: string | null;
+};
+
 export type GoogleContactsStatus = {
   connected: boolean;
   connected_email: string;

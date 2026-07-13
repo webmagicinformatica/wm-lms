@@ -71,6 +71,10 @@ const NAV_GROUPS = [
       { label: "Site Footer", href: "/admin/site-footer" },
     ],
   },
+  {
+    label: "System",
+    items: [{ label: "Database Backups", href: "/admin/backups" }],
+  },
 ];
 
 const MAIL_NAV_ITEMS = [

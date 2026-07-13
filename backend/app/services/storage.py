@@ -62,6 +62,18 @@ def upload_bytes(blob_name: str, data: bytes, content_type: str) -> str:
     return f"https://{account_name}.blob.core.windows.net/{container}/{blob_name}"
 
 
+def delete_blob(blob_name: str) -> None:
+    """Removes a blob outright. Used by DB backup retention cleanup so old
+    dumps don't accumulate in the storage account indefinitely."""
+    settings = get_settings()
+    client = BlobClient.from_connection_string(
+        settings.azure_storage_connection_string,
+        container_name=settings.azure_storage_container,
+        blob_name=blob_name,
+    )
+    client.delete_blob()
+
+
 def download_bytes(blob_name: str) -> bytes:
     """Reads a blob back through the account credentials rather than a public
     URL -- this storage account has anonymous blob access disabled, so
