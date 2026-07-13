@@ -20,10 +20,16 @@ def upgrade() -> None:
     # BEFORE 'STANDARD' so ordinal ordering (used as a display-order
     # fallback in a couple of places) puts Trial first, ahead of the paid
     # tiers -- Postgres 12+ allows ADD VALUE inside a transaction, but the
-    # new label can't be *used* until this commits, so seeding the Trial
-    # plan definition row has to be a separate migration.
-    op.execute("ALTER TYPE subscription_plan ADD VALUE IF NOT EXISTS 'TRIAL' BEFORE 'STANDARD'")
-    op.execute("ALTER TYPE subscription_source ADD VALUE IF NOT EXISTS 'TRIAL'")
+    # new label can't be *used* until this commits. On an incremental
+    # upgrade (this migration run alone) that's a non-issue since Alembic
+    # commits between separate `alembic upgrade` invocations anyway -- but
+    # on a fresh database, `alembic upgrade head` runs every migration in
+    # one shared transaction, so the later seed migration would try to use
+    # 'TRIAL' before this one's ADD VALUE is visible. autocommit_block()
+    # forces a real commit here so that's safe either way.
+    with op.get_context().autocommit_block():
+        op.execute("ALTER TYPE subscription_plan ADD VALUE IF NOT EXISTS 'TRIAL' BEFORE 'STANDARD'")
+        op.execute("ALTER TYPE subscription_source ADD VALUE IF NOT EXISTS 'TRIAL'")
 
 
 def downgrade() -> None:
