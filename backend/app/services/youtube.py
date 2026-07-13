@@ -1,0 +1,76 @@
+import re
+from urllib.parse import parse_qs, urlparse
+
+import requests
+
+from app.config import get_settings
+
+_ISO8601_DURATION_RE = re.compile(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?")
+
+
+def extract_youtube_video_id(url: str) -> str | None:
+    """Pulls the 11-char video ID out of the handful of URL shapes YouTube
+    hands out (watch?v=, youtu.be/, /embed/, /shorts/). Returns None for
+    anything else rather than raising -- callers treat "can't identify" the
+    same as "not a YouTube video"."""
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return None
+
+    host = parsed.hostname or ""
+    if "youtu.be" in host:
+        video_id = parsed.path.lstrip("/")
+    elif "youtube.com" in host:
+        if parsed.path == "/watch":
+            video_id = parse_qs(parsed.query).get("v", [""])[0]
+        elif parsed.path.startswith(("/embed/", "/shorts/")):
+            video_id = parsed.path.split("/")[2] if len(parsed.path.split("/")) > 2 else ""
+        else:
+            video_id = ""
+    else:
+        video_id = ""
+
+    return video_id or None
+
+
+def _parse_iso8601_duration(value: str) -> int | None:
+    """YouTube's contentDetails.duration is always a PT#H#M#S-shaped ISO 8601
+    duration (no days/months/years for a video) -- a full ISO 8601 parser
+    would be overkill for that fixed shape."""
+    match = _ISO8601_DURATION_RE.fullmatch(value)
+    if not match:
+        return None
+    hours, minutes, seconds = (int(g) if g else 0 for g in match.groups())
+    return hours * 3600 + minutes * 60 + seconds
+
+
+def _fetch_duration_seconds_sync(video_id: str, api_key: str) -> int | None:
+    resp = requests.get(
+        "https://www.googleapis.com/youtube/v3/videos",
+        params={"id": video_id, "part": "contentDetails", "key": api_key},
+        timeout=10,
+    )
+    resp.raise_for_status()
+    items = resp.json().get("items") or []
+    if not items:
+        return None
+    return _parse_iso8601_duration(items[0]["contentDetails"]["duration"])
+
+
+def fetch_duration_seconds(video_url: str) -> int | None:
+    """Looks up a YouTube video's length in seconds. Returns None (never
+    raises) if YOUTUBE_API_KEY isn't configured, the URL isn't a recognizable
+    YouTube link, the video can't be found, or the API call fails -- duration
+    auto-fill is a nice-to-have, not something that should block saving a
+    lesson."""
+    settings = get_settings()
+    if not settings.youtube_api_key:
+        return None
+    video_id = extract_youtube_video_id(video_url)
+    if not video_id:
+        return None
+    try:
+        return _fetch_duration_seconds_sync(video_id, settings.youtube_api_key)
+    except (requests.RequestException, KeyError, ValueError, IndexError):
+        return None

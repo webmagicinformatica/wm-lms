@@ -1,0 +1,136 @@
+from uuid import UUID
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+from app.models.course import Course
+from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
+from app.models.order import Order
+from app.models.classroom import Classroom, ClassroomCourse
+from app.models.user import User
+from app.services.mailer import trigger_email
+
+CLASSROOM_ITEMS_OPTION = selectinload(Classroom.items).selectinload(ClassroomCourse.course)
+
+
+async def send_purchase_confirmation(db: AsyncSession, order: Order) -> None:
+    """Fires the purchase_confirmation trigger for a PAID order (free or
+    Razorpay), covering the single-course, classroom, and multi-item cart
+    checkout paths -- see fulfill_order below and the free-order branches in
+    api/routes/payments.py, the only three places an Order reaches PAID."""
+    user = await db.get(User, order.user_id)
+    if order.classroom_id is not None:
+        classroom = await db.get(Classroom, order.classroom_id)
+        item_title = classroom.title if classroom else "your purchase"
+    else:
+        course = await db.get(Course, order.course_id)
+        item_title = course.title if course else "your purchase"
+
+    trigger_email(
+        "purchase_confirmation",
+        user.email,
+        {
+            "user_name": user.name,
+            "item_title": item_title,
+            "amount": str(order.amount),
+            "currency": order.currency,
+            "order_id": str(order.id),
+        },
+    )
+
+
+async def enroll_user(
+    db: AsyncSession,
+    user_id: UUID,
+    course_id: UUID,
+    source: EnrollmentSource,
+    order_id: UUID | None = None,
+    classroom_batch_id: UUID | None = None,
+) -> Enrollment:
+    """Idempotent: returns the existing ACTIVE enrollment if one already exists."""
+    existing = await db.scalar(
+        select(Enrollment).where(
+            Enrollment.user_id == user_id,
+            Enrollment.course_id == course_id,
+            Enrollment.status == EnrollmentStatus.ACTIVE,
+        )
+    )
+    if existing is not None:
+        return existing
+
+    enrollment = Enrollment(
+        user_id=user_id,
+        course_id=course_id,
+        source=source,
+        order_id=order_id,
+        classroom_batch_id=classroom_batch_id,
+    )
+    db.add(enrollment)
+    await db.commit()
+    await db.refresh(enrollment)
+
+    if order_id is None:
+        # Not part of a purchase (which sends purchase_confirmation instead)
+        # -- an admin manually granting access, e.g. via /admin/enrollments.
+        user = await db.get(User, user_id)
+        course = await db.get(Course, course_id)
+        trigger_email(
+            "enrollment_confirmation",
+            user.email,
+            {"user_name": user.name, "course_title": course.title if course else ""},
+        )
+
+    return enrollment
+
+
+async def enroll_user_in_classroom(
+    db: AsyncSession,
+    user_id: UUID,
+    classroom: Classroom,
+    source: EnrollmentSource,
+    order_id: UUID | None = None,
+    classroom_batch_id: UUID | None = None,
+) -> list[Enrollment]:
+    """Enrolls the user in every course bundled into the classroom -- one
+    Enrollment row per course, all sharing the same order_id so revenue
+    tracing (and the student's "my courses" list) works exactly like a
+    direct course purchase."""
+    return [
+        await enroll_user(
+            db,
+            user_id,
+            item.course_id,
+            source,
+            order_id=order_id,
+            classroom_batch_id=classroom_batch_id,
+        )
+        for item in classroom.items
+    ]
+
+
+async def fulfill_order(db: AsyncSession, order: Order) -> None:
+    """Activates access for a PAID order -- one course, or every course
+    bundled into a classroom. Shared by the direct "Buy now" flow
+    (payments.py) and multi-item cart checkout (cart.py) so both stay on
+    one enrollment path."""
+    if order.classroom_id is not None:
+        classroom = await db.get(Classroom, order.classroom_id, options=(CLASSROOM_ITEMS_OPTION,))
+        await enroll_user_in_classroom(
+            db,
+            order.user_id,
+            classroom,
+            EnrollmentSource.PAID,
+            order_id=order.id,
+            classroom_batch_id=order.classroom_batch_id,
+        )
+    else:
+        await enroll_user(
+            db,
+            order.user_id,
+            order.course_id,
+            EnrollmentSource.PAID,
+            order_id=order.id,
+        )
+
+    await send_purchase_confirmation(db, order)

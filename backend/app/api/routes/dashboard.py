@@ -1,0 +1,34 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.access import has_premium_access
+from app.core.deps import get_current_user, require_role
+from app.database import get_db
+from app.models.user import Role, User
+
+router = APIRouter(prefix="/api", tags=["dashboard"])
+
+
+@router.get("/me/premium-access")
+async def get_my_premium_access(
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, bool]:
+    return {"has_premium_access": await has_premium_access(db, user)}
+
+
+@router.get("/admin/ping")
+async def admin_ping(user=Depends(require_role(Role.ADMIN))) -> dict[str, str]:
+    return {"message": f"hello admin {user.name}"}
+
+
+@router.get("/instructor/ping")
+async def instructor_ping(
+    user=Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
+) -> dict[str, str]:
+    return {"message": f"hello instructor {user.name}"}
+
+
+@router.get("/student/ping")
+async def student_ping(user=Depends(require_role(Role.ADMIN, Role.STUDENT))) -> dict[str, str]:
+    return {"message": f"hello student {user.name}"}

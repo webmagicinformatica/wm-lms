@@ -1,0 +1,84 @@
+from fastapi import APIRouter
+
+from app.api.routes import (
+    achievements,
+    admin_candidates,
+    admin_email,
+    admin_google_contacts,
+    admin_payments,
+    admin_quiz_attempts,
+    admin_subscription_plans,
+    admin_subscriptions,
+    admin_users,
+    analytics,
+    auth,
+    blog,
+    cart,
+    catalog,
+    certificates,
+    certifications,
+    community,
+    contact,
+    content,
+    courses,
+    dashboard,
+    enrollments,
+    events,
+    instructor_slots,
+    jobs,
+    leaderboard,
+    lead_forms,
+    learning_paths,
+    milestones,
+    newsletter,
+    payments,
+    classrooms,
+    reviews,
+    site_content,
+    student_profile,
+    subscription_plans,
+    subscriptions,
+    taxonomy,
+    uploads,
+)
+
+api_router = APIRouter()
+api_router.include_router(auth.router)
+api_router.include_router(dashboard.router)
+api_router.include_router(content.router)
+api_router.include_router(courses.router)
+api_router.include_router(uploads.router)
+api_router.include_router(catalog.router)
+api_router.include_router(cart.router)
+api_router.include_router(contact.router)
+api_router.include_router(enrollments.router)
+api_router.include_router(payments.router)
+api_router.include_router(admin_payments.router)
+api_router.include_router(analytics.router)
+api_router.include_router(admin_subscriptions.router)
+api_router.include_router(admin_subscription_plans.router)
+api_router.include_router(subscription_plans.router)
+api_router.include_router(events.router)
+api_router.include_router(instructor_slots.router)
+api_router.include_router(learning_paths.router)
+api_router.include_router(certifications.router)
+api_router.include_router(certificates.router)
+api_router.include_router(milestones.router)
+api_router.include_router(achievements.router)
+api_router.include_router(leaderboard.router)
+api_router.include_router(taxonomy.router)
+api_router.include_router(lead_forms.router)
+api_router.include_router(classrooms.router)
+api_router.include_router(reviews.router)
+api_router.include_router(subscriptions.router)
+api_router.include_router(jobs.router)
+api_router.include_router(student_profile.router)
+api_router.include_router(admin_candidates.router)
+api_router.include_router(admin_quiz_attempts.router)
+api_router.include_router(admin_users.router)
+api_router.include_router(admin_email.router)
+api_router.include_router(admin_google_contacts.router)
+api_router.include_router(community.router)
+api_router.include_router(blog.router)
+api_router.include_router(newsletter.router)
+api_router.include_router(site_content.router)

@@ -1,0 +1,137 @@
+import { requireRole } from "@/lib/dal";
+import { apiFetch } from "@/lib/api-client";
+import { SmtpSettings } from "@/lib/types";
+import { SubmitButton } from "@/components/ui/submit-button";
+import { FieldGroup } from "@/components/ui/field-group";
+import { SmtpProviderFields } from "@/components/admin/smtp-provider-fields";
+import { updateSmtpSettingsAction, testSmtpAction } from "./actions";
+
+export default async function AdminSmtpSettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; success?: string }>;
+}) {
+  await requireRole("ADMIN");
+  const { error, success } = await searchParams;
+
+  const settings = await apiFetch<SmtpSettings>("/api/admin/mail/smtp");
+
+  return (
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-8">
+      <div>
+        <h1 className="text-xl font-semibold">SMTP Settings</h1>
+        <p className="text-sm text-muted">
+          Configure the outbound mail server used for every email the app sends. Works with Gmail,
+          SendGrid, and AWS SES via their SMTP relay endpoints, or any custom SMTP server.
+        </p>
+      </div>
+
+      {error && (
+        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+      )}
+      {success && (
+        <div className="rounded border border-green-300 bg-green-50 p-3 text-sm text-green-800">
+          {success}
+        </div>
+      )}
+
+      <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 shadow-sm">
+        <form action={updateSmtpSettingsAction} className="flex flex-col gap-6">
+          <FieldGroup title="Server">
+            <SmtpProviderFields settings={settings} />
+          </FieldGroup>
+
+          <FieldGroup title="Authentication">
+            <label className="flex flex-col gap-1 text-sm">
+              Username
+              <input
+                name="username"
+                defaultValue={settings.username}
+                className="rounded-md border border-border bg-surface px-3 py-2"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Password {settings.has_password && <span className="text-xs text-muted">(currently set — leave blank to keep it)</span>}
+              <input
+                name="password"
+                type="password"
+                placeholder={settings.has_password ? "••••••••" : ""}
+                className="rounded-md border border-border bg-surface px-3 py-2"
+              />
+            </label>
+          </FieldGroup>
+
+          <FieldGroup title="Sender identity">
+            <label className="flex flex-col gap-1 text-sm">
+              From name
+              <input
+                name="from_name"
+                defaultValue={settings.from_name}
+                className="rounded-md border border-border bg-surface px-3 py-2"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              From email
+              <input
+                name="from_email"
+                type="email"
+                defaultValue={settings.from_email}
+                required
+                className="rounded-md border border-border bg-surface px-3 py-2"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Notify email (optional)
+              <input
+                name="notify_email"
+                type="email"
+                defaultValue={settings.notify_email}
+                placeholder={settings.from_email || "defaults to from email"}
+                className="rounded-md border border-border bg-surface px-3 py-2"
+              />
+              <span className="text-xs text-muted">
+                Where internal notifications (e.g. contact form submissions) are sent.
+              </span>
+            </label>
+          </FieldGroup>
+
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="is_active" defaultChecked={settings.is_active} />
+            Active — send trigger emails using these settings
+          </label>
+
+          <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
+            Save
+          </SubmitButton>
+        </form>
+
+        <div className="border-t border-border pt-4 text-xs text-muted">
+          Last updated {new Date(settings.updated_at).toLocaleString()}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm">
+        <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">Send a test email</h2>
+        <p className="text-sm text-muted">
+          Uses whatever is currently saved above, even if &ldquo;Active&rdquo; is off — save your
+          settings first, then test them here before turning triggers on.
+        </p>
+        <form action={testSmtpAction} className="flex items-end gap-3">
+          <label className="flex flex-1 flex-col gap-1 text-sm">
+            Send to
+            <input
+              name="to_email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              className="rounded-md border border-border bg-surface px-3 py-2"
+            />
+          </label>
+          <SubmitButton className="rounded-md border border-border px-3 py-2 text-sm hover:bg-background">
+            Send test email
+          </SubmitButton>
+        </form>
+      </section>
+    </main>
+  );
+}

@@ -1,0 +1,168 @@
+import asyncio
+import logging
+import re
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+
+from sqlalchemy import select
+
+from app.core.crypto import decrypt_secret
+from app.database import AsyncSessionLocal
+from app.models.email import EmailLog, EmailLogStatus, EmailTrigger, SmtpEncryption, SmtpSettings
+
+logger = logging.getLogger("app.mailer")
+
+# Fire-and-forget sends are scheduled via asyncio.create_task -- keep a
+# reference to each task so it isn't garbage-collected mid-flight (asyncio
+# only holds a weak reference to tasks nobody else is awaiting).
+_background_tasks: set[asyncio.Task] = set()
+
+
+def _fire_and_forget(coro) -> None:
+    task = asyncio.create_task(coro)
+    _background_tasks.add(task)
+    task.add_done_callback(_background_tasks.discard)
+
+
+def render_template(text: str, context: dict[str, str]) -> str:
+    def _replace(match: re.Match) -> str:
+        key = match.group(1).strip()
+        return str(context.get(key, match.group(0)))
+
+    return re.sub(r"{{\s*([\w.]+)\s*}}", _replace, text)
+
+
+def _smtp_send(settings: SmtpSettings, to_email: str, subject: str, html_body: str) -> None:
+    message = MIMEMultipart("alternative")
+    message["Subject"] = subject
+    message["From"] = f"{settings.from_name} <{settings.from_email}>" if settings.from_name else settings.from_email
+    message["To"] = to_email
+    message.attach(MIMEText(html_body, "html"))
+
+    password = decrypt_secret(settings.encrypted_password) if settings.encrypted_password else ""
+
+    if settings.encryption == SmtpEncryption.SSL:
+        client = smtplib.SMTP_SSL(settings.host, settings.port, timeout=15)
+    else:
+        client = smtplib.SMTP(settings.host, settings.port, timeout=15)
+
+    try:
+        if settings.encryption == SmtpEncryption.STARTTLS:
+            client.starttls()
+        if settings.username:
+            client.login(settings.username, password)
+        client.sendmail(settings.from_email, [to_email], message.as_string())
+    finally:
+        client.quit()
+
+
+async def _get_smtp_settings(db, *, require_active: bool) -> SmtpSettings | None:
+    settings = await db.scalar(select(SmtpSettings).limit(1))
+    if settings is None or not settings.host or not settings.from_email:
+        return None
+    if require_active and not settings.is_active:
+        return None
+    return settings
+
+
+async def send_email(to_email: str, subject: str, html_body: str, *, trigger_key: str = "manual") -> None:
+    """Sends immediately (awaited) and writes an EmailLog row -- used by the
+    admin "send test email" actions, which want to know the outcome right
+    away rather than fire-and-forget. Ignores is_active so an admin can test
+    a connection before flipping the "Active" switch on."""
+    async with AsyncSessionLocal() as db:
+        settings = await _get_smtp_settings(db, require_active=False)
+        if settings is None:
+            raise RuntimeError("SMTP host/from address is not configured yet")
+
+        try:
+            await asyncio.to_thread(_smtp_send, settings, to_email, subject, html_body)
+            db.add(
+                EmailLog(
+                    trigger_key=trigger_key,
+                    recipient=to_email,
+                    subject=subject,
+                    status=EmailLogStatus.SENT,
+                )
+            )
+            await db.commit()
+        except Exception as exc:
+            db.add(
+                EmailLog(
+                    trigger_key=trigger_key,
+                    recipient=to_email,
+                    subject=subject,
+                    status=EmailLogStatus.FAILED,
+                    error_message=str(exc)[:2000],
+                )
+            )
+            await db.commit()
+            raise
+
+
+async def _send_triggered_email(trigger_key: str, to_email: str, context: dict[str, str]) -> None:
+    async with AsyncSessionLocal() as db:
+        trigger = await db.scalar(select(EmailTrigger).where(EmailTrigger.key == trigger_key))
+        if trigger is None or not trigger.is_enabled:
+            return
+
+        settings = await _get_smtp_settings(db, require_active=True)
+        if settings is None:
+            return
+
+        subject = render_template(trigger.subject, context)
+        body = render_template(trigger.body_html, context)
+
+        try:
+            await asyncio.to_thread(_smtp_send, settings, to_email, subject, body)
+            db.add(
+                EmailLog(
+                    trigger_key=trigger_key,
+                    recipient=to_email,
+                    subject=subject,
+                    status=EmailLogStatus.SENT,
+                )
+            )
+        except Exception as exc:
+            logger.warning("Failed to send trigger email %s to %s: %s", trigger_key, to_email, exc)
+            db.add(
+                EmailLog(
+                    trigger_key=trigger_key,
+                    recipient=to_email,
+                    subject=subject,
+                    status=EmailLogStatus.FAILED,
+                    error_message=str(exc)[:2000],
+                )
+            )
+        await db.commit()
+
+
+async def get_notify_email(db) -> str | None:
+    """Where internally-directed triggers (e.g. contact_form_received) should
+    go -- the admin's configured notify_email, falling back to from_email."""
+    settings = await db.scalar(select(SmtpSettings).limit(1))
+    if settings is None:
+        return None
+    return settings.notify_email or settings.from_email or None
+
+
+def trigger_email(trigger_key: str, to_email: str, context: dict[str, str]) -> None:
+    """Fire-and-forget: schedules the send on a fresh DB session so it never
+    blocks or fails the caller's request. Never raises -- an unconfigured or
+    disabled trigger, or a broken SMTP connection, just results in an
+    EmailLog(FAILED) row or no-op, not a 500 for the underlying action."""
+    _fire_and_forget(_send_triggered_email(trigger_key, to_email, context))
+
+
+async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
+    """Awaited version used by the admin "send test" button, so the request
+    can report success/failure back to the form instead of firing blind."""
+    trigger = await db.scalar(select(EmailTrigger).where(EmailTrigger.key == trigger_key))
+    if trigger is None:
+        raise RuntimeError("Trigger not found")
+
+    sample_context = {"user_name": "Test User", "user_email": to_email}
+    subject = render_template(trigger.subject, sample_context)
+    body = render_template(trigger.body_html, sample_context)
+    await send_email(to_email, subject, body, trigger_key=trigger_key)

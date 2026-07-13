@@ -1,0 +1,414 @@
+from decimal import Decimal
+from uuid import UUID
+
+from pydantic import BaseModel
+
+from app.models.course import (
+    Course,
+    CourseStatus,
+    Lesson,
+    LessonType,
+    Section,
+    SectionLesson,
+    VideoProvider,
+)
+from app.schemas.lab import AttachedLabRead, LabPublicRead
+from app.schemas.lesson_resource import LessonResourcePublicRead
+from app.schemas.quiz import AttachedQuizRead, QuizSummaryPublicRead
+from app.schemas.reference_document import AttachedReferenceDocRead, ReferenceDocumentPublicRead
+from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead, certs_field, tools_field
+
+
+class ReorderItem(BaseModel):
+    id: UUID
+    order: int
+
+
+# --- Lesson ---
+# Lesson is standalone, reusable content (owned by instructor_id, not by a
+# course). Where it appears — which section(s), at what position — lives on
+# SectionLesson attachment rows, not on the Lesson itself.
+
+
+class LessonCreate(BaseModel):
+    title: str
+    type: LessonType
+    video_url: str | None = None
+    video_provider: VideoProvider | None = None
+    body_content: str | None = None
+    duration_seconds: int | None = None
+    is_preview: bool = False
+    order: int = 0  # only used by the section-scoped convenience create route
+
+
+class LessonUpdate(BaseModel):
+    title: str | None = None
+    type: LessonType | None = None
+    video_url: str | None = None
+    video_provider: VideoProvider | None = None
+    body_content: str | None = None
+    duration_seconds: int | None = None
+    is_preview: bool | None = None
+
+
+class LessonRead(BaseModel):
+    id: UUID
+    instructor_id: UUID
+    title: str
+    type: LessonType
+    video_url: str | None
+    video_provider: VideoProvider | None
+    body_content: str | None
+    duration_seconds: int | None
+    is_preview: bool
+
+    model_config = {"from_attributes": True}
+
+
+class LessonAttachCreate(BaseModel):
+    lesson_id: UUID
+    order: int = 0
+
+
+class AttachedLessonRead(LessonRead):
+    """A Lesson as it appears within one specific section."""
+
+    order: int
+
+    @classmethod
+    def from_attachment(cls, link: SectionLesson) -> "AttachedLessonRead":
+        return cls(
+            id=link.lesson.id,
+            instructor_id=link.lesson.instructor_id,
+            title=link.lesson.title,
+            type=link.lesson.type,
+            video_url=link.lesson.video_url,
+            video_provider=link.lesson.video_provider,
+            body_content=link.lesson.body_content,
+            duration_seconds=link.lesson.duration_seconds,
+            is_preview=link.lesson.is_preview,
+            order=link.order,
+        )
+
+
+# --- Section ---
+
+
+class SectionCreate(BaseModel):
+    title: str
+    order: int = 0
+
+
+class SectionUpdate(BaseModel):
+    title: str | None = None
+    order: int | None = None
+
+
+class SectionRead(BaseModel):
+    id: UUID
+    course_id: UUID
+    title: str
+    order: int
+
+    model_config = {"from_attributes": True}
+
+
+class SectionDetailRead(SectionRead):
+    lessons: list[AttachedLessonRead] = []
+    quizzes: list[AttachedQuizRead] = []
+
+    @classmethod
+    def from_section(cls, section: Section) -> "SectionDetailRead":
+        return cls(
+            id=section.id,
+            course_id=section.course_id,
+            title=section.title,
+            order=section.order,
+            lessons=[AttachedLessonRead.from_attachment(link) for link in section.lesson_links],
+            quizzes=[AttachedQuizRead.from_attachment(link) for link in section.quiz_links],
+        )
+
+
+# --- Course ---
+
+
+class CourseCreate(BaseModel):
+    title: str
+    slug: str | None = None
+    description: str | None = None
+    thumbnail_url: str | None = None
+    price: Decimal = Decimal("0")
+    currency: str = "INR"
+    instructor_id: UUID | None = None  # only honored if caller is ADMIN
+    category_id: UUID | None = None
+    tag_names: list[str] = []
+    tool_names: list[str] = []
+    cert_names: list[str] = []
+    included_in_subscription: bool = True
+    certificate_enabled: bool = True
+    highlights: list[str] = []
+    who_this_is_for: list[str] = []
+    prerequisites: list[str] = []
+    learning_outcomes: list[str] = []
+
+
+class CourseUpdate(BaseModel):
+    title: str | None = None
+    slug: str | None = None
+    description: str | None = None
+    thumbnail_url: str | None = None
+    price: Decimal | None = None
+    currency: str | None = None
+    status: CourseStatus | None = None
+    category_id: UUID | None = None
+    tag_names: list[str] | None = None
+    tool_names: list[str] | None = None
+    cert_names: list[str] | None = None
+    included_in_subscription: bool | None = None
+    certificate_enabled: bool | None = None
+    highlights: list[str] | None = None
+    who_this_is_for: list[str] | None = None
+    prerequisites: list[str] | None = None
+    learning_outcomes: list[str] | None = None
+
+
+class CourseRead(BaseModel):
+    id: UUID
+    title: str
+    slug: str
+    description: str | None
+    thumbnail_url: str | None
+    price: Decimal
+    currency: str
+    status: CourseStatus
+    instructor_id: UUID
+    category: CategoryRead | None
+    tags: list[TagRead]
+    tools: list[ToolRead] = tools_field()
+    certs: list[ToolRead] = certs_field()
+    included_in_subscription: bool
+    certificate_enabled: bool
+    highlights: list[str]
+    who_this_is_for: list[str]
+    prerequisites: list[str]
+    learning_outcomes: list[str]
+
+    model_config = {"from_attributes": True, "populate_by_name": True}
+
+
+class CourseDetailRead(CourseRead):
+    sections: list[SectionDetailRead] = []
+    labs: list[AttachedLabRead] = []
+    reference_documents: list[AttachedReferenceDocRead] = []
+
+    @classmethod
+    def from_course(cls, course: Course) -> "CourseDetailRead":
+        return cls(
+            id=course.id,
+            title=course.title,
+            slug=course.slug,
+            description=course.description,
+            thumbnail_url=course.thumbnail_url,
+            price=course.price,
+            currency=course.currency,
+            status=course.status,
+            instructor_id=course.instructor_id,
+            category=CategoryRead.model_validate(course.category) if course.category else None,
+            tags=[TagRead.model_validate(tag) for tag in course.tags],
+            tools=[ToolRead.model_validate(t) for t in course.tool_items],
+            certs=[ToolRead.model_validate(t) for t in course.cert_items],
+            included_in_subscription=course.included_in_subscription,
+            certificate_enabled=course.certificate_enabled,
+            highlights=course.highlights,
+            who_this_is_for=course.who_this_is_for,
+            prerequisites=course.prerequisites,
+            learning_outcomes=course.learning_outcomes,
+            sections=[SectionDetailRead.from_section(section) for section in course.sections],
+            labs=[AttachedLabRead.from_attachment(a) for a in course.lab_attachments],
+            reference_documents=[
+                AttachedReferenceDocRead.from_attachment(a) for a in course.reference_doc_attachments
+            ],
+        )
+
+
+# --- Public catalog (unauthenticated-safe) ---
+
+
+class LessonPublicRead(BaseModel):
+    """Omits video_url/body_content unless the lesson is a free preview."""
+
+    id: UUID
+    title: str
+    order: int
+    type: LessonType
+    is_preview: bool
+    duration_seconds: int | None
+    completed: bool = False
+    bookmarked: bool = False
+    video_url: str | None = None
+    body_content: str | None = None
+    resources: list[LessonResourcePublicRead] = []
+
+    @classmethod
+    def from_attachment(
+        cls, link: SectionLesson, completed_lesson_ids: set[UUID] | None = None
+    ) -> "LessonPublicRead":
+        lesson = link.lesson
+        return cls(
+            id=lesson.id,
+            title=lesson.title,
+            order=link.order,
+            type=lesson.type,
+            is_preview=lesson.is_preview,
+            duration_seconds=lesson.duration_seconds,
+            completed=lesson.id in completed_lesson_ids if completed_lesson_ids else False,
+            video_url=lesson.video_url if lesson.is_preview else None,
+            body_content=lesson.body_content if lesson.is_preview else None,
+        )
+
+    @classmethod
+    def from_lesson(
+        cls, lesson: Lesson, order: int = 0, completed: bool = False, bookmarked: bool = False
+    ) -> "LessonPublicRead":
+        """Used where no attachment row is in hand (e.g. get_lesson_content).
+
+        Unlike from_attachment, callers only reach this after get_lesson_content
+        has already confirmed the lesson is a preview or the user is authorized
+        (enrolled/admin/instructor/subscribed) -- so content (and resources)
+        are never gated here. lesson.resources must be eager-loaded already.
+        """
+        return cls(
+            id=lesson.id,
+            title=lesson.title,
+            order=order,
+            type=lesson.type,
+            is_preview=lesson.is_preview,
+            duration_seconds=lesson.duration_seconds,
+            completed=completed,
+            bookmarked=bookmarked,
+            resources=[
+                LessonResourcePublicRead.from_resource(r) for r in sorted(lesson.resources, key=lambda r: r.order)
+            ],
+            video_url=lesson.video_url,
+            body_content=lesson.body_content,
+        )
+
+
+class SectionPublicRead(BaseModel):
+    id: UUID
+    title: str
+    order: int
+    lessons: list[LessonPublicRead] = []
+    quizzes: list[QuizSummaryPublicRead] = []
+
+    @classmethod
+    def from_section(
+        cls, section: Section, completed_lesson_ids: set[UUID] | None = None
+    ) -> "SectionPublicRead":
+        return cls(
+            id=section.id,
+            title=section.title,
+            order=section.order,
+            lessons=[
+                LessonPublicRead.from_attachment(link, completed_lesson_ids) for link in section.lesson_links
+            ],
+            quizzes=[QuizSummaryPublicRead.from_attachment(link) for link in section.quiz_links],
+        )
+
+
+class CourseCatalogItem(BaseModel):
+    id: UUID
+    title: str
+    slug: str
+    description: str | None
+    thumbnail_url: str | None
+    price: Decimal
+    currency: str
+    instructor_id: UUID
+    instructor_name: str
+    category: CategoryRead | None
+    tags: list[TagRead]
+    tools: list[ToolRead] = tools_field()
+    certs: list[ToolRead] = certs_field()
+    included_in_subscription: bool
+    lesson_count: int
+    total_duration_seconds: int
+    average_rating: float | None
+    rating_count: int
+    # Only populated where the caller knows the current user (e.g. the
+    # learning-path catalog detail); None means "not computed for this
+    # request", not "zero completed".
+    completed_lesson_count: int | None = None
+
+    model_config = {"populate_by_name": True}
+
+    @classmethod
+    def from_course(
+        cls,
+        course: Course,
+        average_rating: float | None = None,
+        rating_count: int = 0,
+        completed_lesson_count: int | None = None,
+    ) -> "CourseCatalogItem":
+        lessons = [link.lesson for section in course.sections for link in section.lesson_links]
+        quizzes = [link.quiz for section in course.sections for link in section.quiz_links]
+        labs = [attachment.lab for attachment in course.lab_attachments]
+        return cls(
+            id=course.id,
+            title=course.title,
+            slug=course.slug,
+            description=course.description,
+            thumbnail_url=course.thumbnail_url,
+            price=course.price,
+            currency=course.currency,
+            instructor_id=course.instructor_id,
+            instructor_name=course.instructor.name,
+            category=CategoryRead.model_validate(course.category) if course.category else None,
+            tags=[TagRead.model_validate(tag) for tag in course.tags],
+            tools=[ToolRead.model_validate(t) for t in course.tool_items],
+            certs=[ToolRead.model_validate(t) for t in course.cert_items],
+            included_in_subscription=course.included_in_subscription,
+            lesson_count=len(lessons),
+            total_duration_seconds=(
+                sum(lesson.duration_seconds or 0 for lesson in lessons)
+                + sum(quiz.duration_seconds or 0 for quiz in quizzes)
+                + sum(lab.duration_seconds or 0 for lab in labs)
+            ),
+            average_rating=average_rating,
+            rating_count=rating_count,
+            completed_lesson_count=completed_lesson_count,
+        )
+
+
+class CourseCatalogDetail(CourseCatalogItem):
+    sections: list[SectionPublicRead] = []
+    labs: list[LabPublicRead] = []
+    reference_documents: list[ReferenceDocumentPublicRead] = []
+    highlights: list[str] = []
+    who_this_is_for: list[str] = []
+    prerequisites: list[str] = []
+    learning_outcomes: list[str] = []
+
+    @classmethod
+    def from_course(
+        cls,
+        course: Course,
+        average_rating: float | None = None,
+        rating_count: int = 0,
+        completed_lesson_ids: set[UUID] | None = None,
+    ) -> "CourseCatalogDetail":
+        base = CourseCatalogItem.from_course(course, average_rating, rating_count)
+        return cls(
+            **base.model_dump(),
+            highlights=course.highlights,
+            who_this_is_for=course.who_this_is_for,
+            prerequisites=course.prerequisites,
+            learning_outcomes=course.learning_outcomes,
+            sections=[
+                SectionPublicRead.from_section(section, completed_lesson_ids) for section in course.sections
+            ],
+            labs=[LabPublicRead.from_attachment(a) for a in course.lab_attachments],
+            reference_documents=[
+                ReferenceDocumentPublicRead.from_attachment(a) for a in course.reference_doc_attachments
+            ],
+        )

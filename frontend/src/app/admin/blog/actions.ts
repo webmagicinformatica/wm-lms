@@ -1,0 +1,87 @@
+"use server";
+
+import { redirect } from "next/navigation";
+
+import { apiFetch, ApiError } from "@/lib/api-client";
+import { BlogPost } from "@/lib/types";
+import { parseTagNames } from "@/lib/tags";
+
+function editPath(id: string) {
+  return `/admin/blog/${id}/edit`;
+}
+
+function handleActionError(id: string | null, err: unknown): never {
+  let message = "Something went wrong. Please try again.";
+  if (err instanceof ApiError) {
+    const body = err.body as { detail?: unknown } | null;
+    if (body && typeof body.detail === "string") message = body.detail;
+  }
+  const target = id ? editPath(id) : "/admin/blog/new";
+  redirect(`${target}?error=${encodeURIComponent(message)}`);
+}
+
+function buildBlogPostPayload(formData: FormData) {
+  const categoryId = String(formData.get("category_id") ?? "");
+
+  return {
+    title: String(formData.get("title") ?? "").trim(),
+    excerpt: String(formData.get("excerpt") ?? "").trim() || null,
+    content: String(formData.get("content") ?? "") || null,
+    thumbnail_url: String(formData.get("thumbnail_url") ?? "").trim() || null,
+    category_id: categoryId || null,
+    tag_names: parseTagNames(String(formData.get("tags") ?? "")),
+  };
+}
+
+export async function createBlogPostAction(formData: FormData) {
+  const payload = buildBlogPostPayload(formData);
+  if (!payload.title) return;
+
+  let post: BlogPost;
+  try {
+    post = await apiFetch<BlogPost>("/api/admin/blog", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    handleActionError(null, err);
+  }
+
+  redirect(editPath(post.id));
+}
+
+export async function updateBlogPostAction(id: string, formData: FormData) {
+  const payload = buildBlogPostPayload(formData);
+
+  try {
+    await apiFetch<BlogPost>(`/api/admin/blog/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+
+  redirect(editPath(id));
+}
+
+export async function publishBlogPostAction(id: string, status: "DRAFT" | "PUBLISHED") {
+  try {
+    await apiFetch<BlogPost>(`/api/admin/blog/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  redirect(editPath(id));
+}
+
+export async function deleteBlogPostAction(id: string) {
+  try {
+    await apiFetch<void>(`/api/admin/blog/${id}`, { method: "DELETE" });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  redirect("/admin/blog");
+}

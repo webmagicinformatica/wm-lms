@@ -1,0 +1,487 @@
+import Link from "next/link";
+
+import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
+import { getOptionalSession } from "@/lib/dal";
+import { CourseCatalogDetail, StudentEnrollment, Subscription } from "@/lib/types";
+import { BuyCourseButton } from "@/components/checkout/buy-course-button";
+import { AddToCartButton } from "@/components/checkout/add-to-cart-button";
+import { CategoryBadge } from "@/components/ui/category-badge";
+import { TagChips } from "@/components/ui/tag-chips";
+import { ToolBadges } from "@/components/ui/tool-badges";
+import { ExpandAllButton } from "@/components/course-detail/expand-all-button";
+import { ReviewStack } from "@/components/reviews/review-stack";
+import { formatDuration } from "@/lib/format";
+import {
+  BeakerIcon,
+  BriefcaseIcon,
+  BroadcastIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  LayersIcon,
+  LockIcon,
+  PlayCircleIcon,
+  QuizIcon,
+  ShieldCheckIcon,
+  SparkleIcon,
+  TagIcon,
+  TrophyIcon,
+  UsersIcon,
+} from "@/components/ui/icons";
+
+const FEATURES = [
+  { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
+  { icon: <BeakerIcon />, label: "Hands-on Labs & Projects" },
+  { icon: <TrophyIcon />, label: "Certificate of Completion" },
+  { icon: <BriefcaseIcon />, label: "Career Support & Guidance" },
+];
+
+export default async function CourseDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const course = await apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
+  const session = await getOptionalSession();
+
+  let isEnrolled = false;
+  let subscription: Subscription | null = null;
+  if (session && (session.role === "STUDENT" || session.role === "ADMIN")) {
+    const [enrollments, mySubscription] = await Promise.all([
+      apiFetch<StudentEnrollment[]>("/api/student/enrollments"),
+      apiFetch<Subscription | null>("/api/subscriptions/me"),
+    ]);
+    isEnrolled = enrollments.some((e) => e.course_id === course.id && e.status === "ACTIVE");
+    subscription = mySubscription;
+  }
+  // Mirrors _has_active_subscription() + Course.included_in_subscription in
+  // backend/app/api/routes/catalog.py: an active subscription only unlocks
+  // this course if the instructor hasn't excluded it from the bundle.
+  const unlockedBySubscription =
+    course.included_in_subscription && subscription?.status === "ACTIVE";
+  const firstLessonId = course.sections[0]?.lessons[0]?.id;
+
+  const isFree = Number(course.price) === 0;
+  const totalLessons = course.sections.reduce((sum, s) => sum + s.lessons.length, 0);
+  // Backend-computed sum of lesson + quiz + lab durations (see
+  // CourseCatalogItem.from_course in backend/app/schemas/course.py).
+  const duration = formatDuration(course.total_duration_seconds);
+  const unassignedLabs = course.labs.filter((lab) => !lab.section_id);
+  const gradient = "from-indigo-500 to-violet-600";
+
+  const infoStrip: { icon: React.ReactNode; label: string; value: string }[] = [];
+  if (duration) infoStrip.push({ icon: <ClockIcon />, label: "Duration", value: duration });
+  infoStrip.push({
+    icon: <LayersIcon />,
+    label: "Curriculum",
+    value: `${course.sections.length} section${course.sections.length === 1 ? "" : "s"} · ${totalLessons} lesson${totalLessons === 1 ? "" : "s"}`,
+  });
+
+  const includesList: { icon: React.ReactNode; label: string }[] = [
+    { icon: <PlayCircleIcon />, label: `${totalLessons} lesson${totalLessons === 1 ? "" : "s"}` },
+  ];
+  if (course.labs.length > 0) {
+    includesList.push({ icon: <BeakerIcon />, label: `${course.labs.length} hands-on lab${course.labs.length === 1 ? "" : "s"}` });
+  }
+  if (course.reference_documents.length > 0) {
+    includesList.push({
+      icon: <LayersIcon />,
+      label: `${course.reference_documents.length} reference document${course.reference_documents.length === 1 ? "" : "s"}`,
+    });
+  }
+  includesList.push({ icon: <TrophyIcon />, label: "Certificate of completion" });
+  includesList.push({ icon: <LockIcon />, label: "Lifetime access" });
+  for (const highlight of course.highlights) {
+    includesList.push({ icon: <TagIcon />, label: highlight });
+  }
+
+  return (
+    <main className="flex-1 bg-background">
+      <div className="mx-auto w-full max-w-7xl px-6 py-10">
+        <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
+          <Link href="/" className="hover:text-foreground">
+            Home
+          </Link>
+          <ChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
+          <Link href="/courses" className="hover:text-foreground">
+            Courses
+          </Link>
+          {course.category && (
+            <>
+              <ChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
+              <Link href={`/courses?category_id=${course.category.id}`} className="hover:text-foreground">
+                {course.category.name}
+              </Link>
+            </>
+          )}
+          <ChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate text-foreground">{course.title}</span>
+        </nav>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
+          <div className="flex flex-col gap-6">
+            <div className={`flex flex-col gap-4 rounded-2xl bg-gradient-to-br ${gradient} p-8 text-white shadow-sm`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <CategoryBadge category={course.category} variant="on-color" />
+                <TagChips tags={course.tags} variant="on-color" />
+              </div>
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{course.title}</h1>
+              {course.description && (
+                <div
+                  className="prose prose-invert max-w-none text-white/85"
+                  dangerouslySetInnerHTML={{ __html: course.description }}
+                />
+              )}
+              <div className="mt-2 flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-semibold">
+                  {course.instructor_name.charAt(0).toUpperCase()}
+                </span>
+                <div>
+                  <p className="text-sm font-medium">{course.instructor_name}</p>
+                  <p className="text-xs text-white/70">Instructor</p>
+                </div>
+              </div>
+              <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/20 pt-4 text-sm">
+                {FEATURES.map((f) => (
+                  <span key={f.label} className="flex items-center gap-2 text-white/90">
+                    <span className="text-white">{f.icon}</span>
+                    {f.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {infoStrip.length > 0 && (
+              <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:grid-cols-3">
+                {infoStrip.map((item) => (
+                  <div key={item.label} className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                      {item.icon}
+                    </span>
+                    <div className="flex flex-col leading-tight">
+                      <span className="text-xs text-muted">{item.label}</span>
+                      <span className="text-sm font-semibold text-foreground">{item.value}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {(course.tools.length > 0 || course.certs.length > 0) && (
+              <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:flex-row sm:gap-8">
+                {course.tools.length > 0 && (
+                  <div className="flex flex-1 flex-col gap-2">
+                    <span className="text-sm font-semibold text-foreground">Tools you&apos;ll learn</span>
+                    <ToolBadges tools={course.tools} />
+                  </div>
+                )}
+                {course.certs.length > 0 && (
+                  <div className="flex flex-1 flex-col gap-2">
+                    <span className="text-sm font-semibold text-foreground">Prepares you for</span>
+                    <ToolBadges tools={course.certs} />
+                  </div>
+                )}
+              </div>
+            )}
+
+            {(course.who_this_is_for.length > 0 || course.prerequisites.length > 0) && (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {course.who_this_is_for.length > 0 && (
+                  <section className="flex flex-col gap-3 overflow-hidden rounded-xl border border-border bg-surface p-4 shadow-sm">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                        <UsersIcon className="h-4 w-4" />
+                      </span>
+                      <h2 className="text-sm font-semibold text-foreground">Who this is for</h2>
+                    </div>
+                    <ul className="flex flex-col gap-2.5">
+                      {course.who_this_is_for.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-sm text-foreground">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {course.prerequisites.length > 0 && (
+                  <section className="flex flex-col gap-3 overflow-hidden rounded-xl border border-border bg-surface p-4 shadow-sm">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                        <ShieldCheckIcon className="h-4 w-4" />
+                      </span>
+                      <h2 className="text-sm font-semibold text-foreground">Prerequisites</h2>
+                    </div>
+                    <ul className="flex flex-col gap-2.5">
+                      {course.prerequisites.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-sm text-foreground">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
+            )}
+
+            {course.learning_outcomes.length > 0 && (
+              <section className="flex flex-col gap-4 overflow-hidden rounded-xl border border-accent/25 bg-gradient-to-br from-accent/[0.07] via-surface to-surface p-5 shadow-sm">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                    <SparkleIcon className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h2 className="text-lg font-semibold text-foreground">Learning outcomes</h2>
+                    <p className="text-xs text-muted">What you&apos;ll be able to do by the end</p>
+                  </div>
+                </div>
+                <ul className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                  {course.learning_outcomes.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-foreground">
+                      <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <section className="flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-lg font-semibold text-foreground">Course Content</h2>
+                {course.sections.length > 1 && <ExpandAllButton />}
+              </div>
+              <div className="flex flex-col gap-2">
+                {course.sections.map((section, index) => {
+                  const sectionLabs = course.labs.filter((lab) => lab.section_id === section.id);
+                  const rowCount = section.lessons.length + section.quizzes.length + sectionLabs.length;
+                  return (
+                    <details
+                      key={section.id}
+                      data-curriculum-section
+                      open={index === 0}
+                      className="group overflow-hidden rounded-lg border border-border bg-surface"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+                        <span className="flex min-w-0 items-center gap-2 font-medium text-foreground">
+                          <ChevronDownIcon className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
+                          <span className="truncate">{section.title}</span>
+                        </span>
+                        <span className="shrink-0 text-xs text-muted">
+                          {rowCount} item{rowCount === 1 ? "" : "s"}
+                        </span>
+                      </summary>
+                      <ul className="flex flex-col divide-y divide-border border-t border-border">
+                        {section.lessons.map((lesson) => (
+                          <li key={lesson.id}>
+                            <Link
+                              href={`/courses/${slug}/lessons/${lesson.id}`}
+                              className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
+                            >
+                              <span className="flex min-w-0 items-center gap-2">
+                                {lesson.type === "VIDEO" ? (
+                                  <PlayCircleIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                ) : (
+                                  <LayersIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                )}
+                                <span className="min-w-0 truncate">{lesson.title}</span>
+                              </span>
+                              {lesson.is_preview ? (
+                                <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
+                                  Free preview
+                                </span>
+                              ) : (
+                                <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                              )}
+                            </Link>
+                          </li>
+                        ))}
+                        {section.quizzes.map((quiz) => (
+                          <li key={quiz.id}>
+                            <Link
+                              href={`/courses/${slug}/quizzes/${quiz.id}`}
+                              className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
+                            >
+                              <span className="flex min-w-0 items-center gap-2">
+                                <QuizIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                <span className="min-w-0 truncate">
+                                  {quiz.title} <span className="text-xs text-muted">({quiz.question_count} Q)</span>
+                                </span>
+                              </span>
+                              {quiz.is_preview ? (
+                                <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
+                                  Free preview
+                                </span>
+                              ) : (
+                                <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                              )}
+                            </Link>
+                          </li>
+                        ))}
+                        {sectionLabs.map((lab) => (
+                          <li key={lab.id} className="flex items-center gap-2 px-4 py-2.5 pl-7 text-sm text-foreground">
+                            <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                            <span className="min-w-0 truncate">{lab.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  );
+                })}
+              </div>
+            </section>
+
+            {unassignedLabs.length > 0 && (
+              <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm">
+                <h2 className="text-lg font-semibold text-foreground">Additional Labs</h2>
+                <ul className="flex flex-col divide-y divide-border">
+                  {unassignedLabs.map((lab) => (
+                    <li key={lab.id} className="flex items-center gap-2 py-2 text-sm text-foreground">
+                      <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                      {lab.title}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {course.reference_documents.length > 0 && (
+              <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm">
+                <h2 className="text-lg font-semibold text-foreground">Reference Documents</h2>
+                <ul className="flex flex-col divide-y divide-border">
+                  {course.reference_documents.map((doc) => (
+                    <li key={doc.id} className="py-2 text-sm text-foreground">
+                      {doc.title}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <section className="flex flex-col gap-3">
+              <h2 className="text-lg font-semibold text-foreground">What Students Say</h2>
+              <ReviewStack limit={3} minRating={4} />
+            </section>
+          </div>
+
+          <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20">
+            {course.thumbnail_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={course.thumbnail_url}
+                alt=""
+                className="aspect-video w-full rounded-lg object-cover"
+              />
+            ) : (
+              <div className={`flex aspect-video w-full items-center justify-center rounded-lg bg-gradient-to-br ${gradient}`}>
+                <PlayCircleIcon className="h-10 w-10 text-white/70" />
+              </div>
+            )}
+
+            <p className="text-2xl font-bold text-foreground">
+              {isFree ? "Free" : `${course.currency} ${course.price}`}
+            </p>
+
+            {!isEnrolled && !unlockedBySubscription && course.included_in_subscription && (
+              <p className="-mt-2 text-sm text-muted">
+                Included with any{" "}
+                <Link href="/pricing" className="font-medium text-accent hover:underline">
+                  monthly subscription
+                </Link>
+              </p>
+            )}
+
+            {isEnrolled ? (
+              <Link
+                href="/student/my-courses"
+                className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+              >
+                Go to course
+              </Link>
+            ) : unlockedBySubscription ? (
+              <>
+                <p className="rounded-md bg-accent/10 px-3 py-2 text-center text-xs font-medium text-accent">
+                  Included in your {subscription?.plan === "PREMIUM" ? "Premium" : "Standard"} plan
+                </p>
+                {firstLessonId && (
+                  <Link
+                    href={`/courses/${slug}/lessons/${firstLessonId}`}
+                    className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+                  >
+                    Start learning
+                  </Link>
+                )}
+              </>
+            ) : !session ? (
+              <Link
+                href="/login"
+                className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+              >
+                Log in to enroll
+              </Link>
+            ) : (
+              <>
+                <BuyCourseButton
+                  courseId={course.id}
+                  courseTitle={course.title}
+                  isFree={isFree}
+                />
+                <AddToCartButton target={{ courseId: course.id }} />
+              </>
+            )}
+
+            {!isEnrolled && !unlockedBySubscription && course.included_in_subscription && (
+              <div className="flex flex-col gap-2 border-t border-border pt-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                  Or subscribe for unlimited access
+                </p>
+                <Link
+                  href="/pricing"
+                  className="block w-full rounded-md border border-accent px-4 py-2 text-center text-sm font-medium text-accent transition-colors hover:bg-accent/10"
+                >
+                  Compare subscription plans
+                </Link>
+              </div>
+            )}
+
+            <div className="flex flex-col gap-2 border-t border-border pt-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">This course includes</p>
+              {includesList.map((item, i) => (
+                <div key={i} className="flex items-center gap-2 text-sm text-foreground">
+                  <span className="shrink-0 text-accent">{item.icon}</span>
+                  <span className="truncate">{item.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-3 border-t border-border pt-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
+                {course.instructor_name.charAt(0).toUpperCase()}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium text-foreground">{course.instructor_name}</p>
+                <p className="text-xs text-muted">Instructor</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-border bg-surface p-8 text-center shadow-sm">
+          <h2 className="text-xl font-bold text-foreground">Not sure if this course is right for you?</h2>
+          <p className="max-w-md text-sm text-muted">
+            Talk to our training experts and get personalized guidance.
+          </p>
+          <Link
+            href="/login"
+            className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+          >
+            Talk to Advisor
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
+}

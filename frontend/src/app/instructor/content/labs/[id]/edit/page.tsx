@@ -1,0 +1,129 @@
+import Link from "next/link";
+
+import { requireRole } from "@/lib/dal";
+import { apiFetch } from "@/lib/api-client";
+import { LibraryLabDetail } from "@/lib/types";
+import {
+  addLabResourceAction,
+  deleteLibraryLabAction,
+  updateLibraryLabAction,
+} from "@/app/instructor/content/actions";
+import { FileUploadField } from "@/components/course-editor/file-upload-field";
+import { LabResourceList } from "@/components/course-editor/lab-resource-list";
+import { SubmitButton } from "@/components/ui/submit-button";
+
+const fieldClass = "rounded-md border border-border bg-surface px-3 py-2";
+
+export default async function EditLibraryLabPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
+}) {
+  await requireRole("ADMIN", "INSTRUCTOR");
+  const { id } = await params;
+  const { error } = await searchParams;
+  const lab = await apiFetch<LibraryLabDetail>(`/api/content/labs/${id}`);
+
+  return (
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-8">
+      <Link href="/instructor/content" className="text-sm text-muted hover:underline">
+        ← Back to Content Library
+      </Link>
+      <div>
+        <h1 className="text-2xl font-semibold">{lab.title}</h1>
+        <p className="text-sm text-muted">
+          Used in {lab.attachment_count} course{lab.attachment_count === 1 ? "" : "s"}
+        </p>
+      </div>
+      {error && (
+        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+      )}
+
+      <form
+        action={updateLibraryLabAction.bind(null, lab.id)}
+        className="flex flex-col gap-3 rounded-md border border-border bg-surface p-4"
+      >
+        <label className="flex flex-col gap-1 text-sm">
+          Title
+          <input name="title" defaultValue={lab.title} required className={fieldClass} />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          Description
+          <textarea name="description" defaultValue={lab.description ?? ""} rows={3} className={fieldClass} />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          Type
+          <select name="type" defaultValue={lab.type} className={fieldClass}>
+            <option value="FILE">Downloadable file</option>
+            <option value="EXTERNAL_LINK">External link</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          File URL (if file)
+          <input id="lab-edit-file-url" name="file_url" defaultValue={lab.file_url ?? ""} className={fieldClass} />
+        </label>
+        <FileUploadField targetInputId="lab-edit-file-url" />
+        <label className="flex flex-col gap-1 text-sm">
+          External URL (if link)
+          <input name="external_url" defaultValue={lab.external_url ?? ""} className={fieldClass} />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          <span className="text-xs text-muted">Duration (minutes) — feeds into the course's total duration</span>
+          <input
+            name="duration_minutes"
+            type="number"
+            min={0}
+            step="1"
+            defaultValue={lab.duration_seconds ? Math.round(lab.duration_seconds / 60) : ""}
+            placeholder="e.g. 30"
+            className={fieldClass}
+          />
+        </label>
+        <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
+          Save
+        </SubmitButton>
+      </form>
+
+      <section className="flex flex-col gap-3 rounded-md border border-border bg-surface p-4">
+        <h2 className="text-lg font-semibold">Resources</h2>
+        <p className="text-sm text-muted">
+          Reference docs or external links students can access alongside this lab.
+        </p>
+        <LabResourceList labId={lab.id} resources={lab.resources} />
+
+        <form
+          action={addLabResourceAction.bind(null, lab.id)}
+          className="flex flex-col gap-3 rounded-md border border-dashed border-border p-3"
+        >
+          <label className="flex flex-col gap-1 text-sm">
+            Title
+            <input name="title" required className={fieldClass} placeholder="e.g. Cheat sheet" />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            Type
+            <select name="type" defaultValue="EXTERNAL_LINK" className={fieldClass}>
+              <option value="EXTERNAL_LINK">External link</option>
+              <option value="FILE">Reference doc</option>
+            </select>
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            URL
+            <input id="lab-resource-url" name="url" required className={fieldClass} placeholder="https://..." />
+          </label>
+          <FileUploadField targetInputId="lab-resource-url" kind="LESSON_RESOURCE" />
+          <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
+            Add resource
+          </SubmitButton>
+        </form>
+      </section>
+
+      <form action={deleteLibraryLabAction.bind(null, lab.id)}>
+        <SubmitButton className="rounded-md border border-red-300 px-3 py-2 text-sm text-red-600">
+          Delete lab
+        </SubmitButton>
+      </form>
+    </main>
+  );
+}

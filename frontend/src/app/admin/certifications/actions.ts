@@ -1,0 +1,159 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+
+import { apiFetch, ApiError } from "@/lib/api-client";
+import { Certification, CertificationItem, CuratedListStatus } from "@/lib/types";
+import { parseTagNames } from "@/lib/tags";
+
+async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
+  const results = await Promise.allSettled(ids.map(fn));
+  const failed = results.filter((r) => r.status === "rejected").length;
+  return { succeeded: ids.length - failed, failed };
+}
+
+export async function bulkSetCertificationStatusAction(ids: string[], status: CuratedListStatus) {
+  const result = await settleEach(ids, (id) =>
+    apiFetch<Certification>(`/api/admin/certifications/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    }),
+  );
+  revalidatePath("/admin/certifications");
+  return result;
+}
+
+export async function bulkDeleteCertificationsAction(ids: string[]) {
+  const result = await settleEach(ids, (id) =>
+    apiFetch<void>(`/api/admin/certifications/${id}`, { method: "DELETE" }),
+  );
+  revalidatePath("/admin/certifications");
+  return result;
+}
+
+function editPath(id: string) {
+  return `/admin/certifications/${id}/edit`;
+}
+
+function handleActionError(id: string | null, err: unknown): never {
+  let message = "Something went wrong. Please try again.";
+  if (err instanceof ApiError) {
+    const body = err.body as { detail?: unknown } | null;
+    if (body && typeof body.detail === "string") message = body.detail;
+  }
+  const target = id ? editPath(id) : "/admin/certifications";
+  redirect(`${target}?error=${encodeURIComponent(message)}`);
+}
+
+export async function createCertificationAction(formData: FormData) {
+  const title = String(formData.get("title") ?? "").trim();
+  if (!title) return;
+
+  let certification: Certification;
+  try {
+    certification = await apiFetch<Certification>("/api/admin/certifications", {
+      method: "POST",
+      body: JSON.stringify({ title }),
+    });
+  } catch (err) {
+    handleActionError(null, err);
+  }
+
+  redirect(editPath(certification.id));
+}
+
+export async function updateCertificationAction(id: string, formData: FormData) {
+  const categoryId = String(formData.get("category_id") ?? "");
+  const payload = {
+    title: String(formData.get("title") ?? ""),
+    description: String(formData.get("description") ?? "") || null,
+    thumbnail_url: String(formData.get("thumbnail_url") ?? "") || null,
+    category_id: categoryId || null,
+    tag_names: parseTagNames(String(formData.get("tags") ?? "")),
+    tool_names: parseTagNames(String(formData.get("tools") ?? "")),
+    cert_names: parseTagNames(String(formData.get("certs") ?? "")),
+  };
+
+  try {
+    await apiFetch<Certification>(`/api/admin/certifications/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+
+  redirect(editPath(id));
+}
+
+export async function publishCertificationAction(id: string, status: "DRAFT" | "PUBLISHED") {
+  try {
+    await apiFetch<Certification>(`/api/admin/certifications/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  redirect(editPath(id));
+}
+
+export async function deleteCertificationAction(id: string) {
+  try {
+    await apiFetch<void>(`/api/admin/certifications/${id}`, { method: "DELETE" });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  redirect("/admin/certifications");
+}
+
+export async function addCertificationItemAction(id: string, formData: FormData) {
+  const courseId = String(formData.get("course_id") ?? "");
+  if (!courseId) return;
+
+  try {
+    await apiFetch<CertificationItem>(`/api/admin/certifications/${id}/items`, {
+      method: "POST",
+      body: JSON.stringify({ course_id: courseId }),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  redirect(editPath(id));
+}
+
+export async function removeCertificationItemAction(id: string, itemId: string) {
+  try {
+    await apiFetch<void>(`/api/admin/certifications/${id}/items/${itemId}`, {
+      method: "DELETE",
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  redirect(editPath(id));
+}
+
+export async function moveCertificationItemAction(
+  id: string,
+  items: CertificationItem[],
+  itemId: string,
+  direction: "up" | "down",
+) {
+  const index = items.findIndex((i) => i.id === itemId);
+  const swapWith = direction === "up" ? index - 1 : index + 1;
+  if (index < 0 || swapWith < 0 || swapWith >= items.length) return;
+
+  const reordered = [...items];
+  [reordered[index], reordered[swapWith]] = [reordered[swapWith], reordered[index]];
+
+  try {
+    await apiFetch<void>(`/api/admin/certifications/${id}/items/reorder`, {
+      method: "PATCH",
+      body: JSON.stringify(reordered.map((item, i) => ({ id: item.id, order: i }))),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  redirect(editPath(id));
+}

@@ -1,0 +1,120 @@
+import { SubmitButton } from "@/components/ui/submit-button";
+import { Course } from "@/lib/types";
+
+type CuratedItem = { id: string; course_id: string; order: number; course: Course };
+
+function MoveButtons({
+  disableUp,
+  disableDown,
+  onUp,
+  onDown,
+}: {
+  disableUp: boolean;
+  disableDown: boolean;
+  onUp: () => Promise<void>;
+  onDown: () => Promise<void>;
+}) {
+  return (
+    <div className="flex gap-1">
+      <form action={onUp}>
+        <SubmitButton
+          disabled={disableUp}
+          pendingLabel="…"
+          className="rounded-md border border-border px-2 py-0.5 text-xs hover:bg-background disabled:opacity-30"
+        >
+          ↑
+        </SubmitButton>
+      </form>
+      <form action={onDown}>
+        <SubmitButton
+          disabled={disableDown}
+          pendingLabel="…"
+          className="rounded-md border border-border px-2 py-0.5 text-xs hover:bg-background disabled:opacity-30"
+        >
+          ↓
+        </SubmitButton>
+      </form>
+    </div>
+  );
+}
+
+export function CuratedListItems({
+  entityId,
+  items,
+  availableCourses,
+  moveItemAction,
+  removeItemAction,
+  addItemAction,
+}: {
+  entityId: string;
+  items: CuratedItem[];
+  availableCourses: Course[];
+  moveItemAction: (
+    entityId: string,
+    items: CuratedItem[],
+    itemId: string,
+    direction: "up" | "down",
+  ) => Promise<void>;
+  removeItemAction: (entityId: string, itemId: string) => Promise<void>;
+  addItemAction: (entityId: string, formData: FormData) => Promise<void>;
+}) {
+  return (
+    <section className="flex flex-col gap-4 rounded-md border border-border bg-surface p-4">
+      <h2 className="text-lg font-semibold">Courses</h2>
+
+      {items.length === 0 ? (
+        <p className="text-sm text-muted">No courses added yet.</p>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {items.map((item, index) => (
+            <li
+              key={item.id}
+              className="flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm"
+            >
+              <span>
+                {item.course.title}{" "}
+                <span className="text-xs text-muted">({item.course.status})</span>
+              </span>
+              <div className="flex items-center gap-2">
+                <MoveButtons
+                  disableUp={index === 0}
+                  disableDown={index === items.length - 1}
+                  onUp={moveItemAction.bind(null, entityId, items, item.id, "up")}
+                  onDown={moveItemAction.bind(null, entityId, items, item.id, "down")}
+                />
+                <form action={removeItemAction.bind(null, entityId, item.id)}>
+                  <SubmitButton className="text-xs text-red-600">Remove</SubmitButton>
+                </form>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {availableCourses.length > 0 && (
+        <details>
+          <summary className="cursor-pointer text-sm text-muted">Add course</summary>
+          <form
+            action={addItemAction.bind(null, entityId)}
+            className="mt-2 flex gap-2 text-sm"
+          >
+            <select
+              name="course_id"
+              required
+              className="flex-1 rounded-md border border-border bg-surface px-3 py-2"
+            >
+              {availableCourses.map((course) => (
+                <option key={course.id} value={course.id}>
+                  {course.title} ({course.status})
+                </option>
+              ))}
+            </select>
+            <SubmitButton className="rounded-md border border-border px-3 py-1 hover:bg-background">
+              Add
+            </SubmitButton>
+          </form>
+        </details>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,12 @@
+# secrets
+.env
+.env.*
+!.env.example
+rzp-test-key.csv
+
+# OS
+.DS_Store
+
+# editors
+.vscode/
+.idea/

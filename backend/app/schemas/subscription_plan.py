@@ -1,0 +1,29 @@
+from datetime import datetime
+from decimal import Decimal
+
+from pydantic import BaseModel
+
+from app.models.subscription import SubscriptionPlan
+
+
+class SubscriptionPlanDefinitionRead(BaseModel):
+    plan: SubscriptionPlan
+    name: str
+    price: Decimal
+    currency: str
+    features: list[str]
+
+    model_config = {"from_attributes": True}
+
+
+class SubscriptionPlanDefinitionAdminRead(SubscriptionPlanDefinitionRead):
+    feature_flags: dict[str, bool]
+    razorpay_plan_id: str | None
+    updated_at: datetime
+
+
+class SubscriptionPlanDefinitionUpdate(BaseModel):
+    name: str | None = None
+    price: Decimal | None = None
+    features: list[str] | None = None
+    feature_flags: dict[str, bool] | None = None

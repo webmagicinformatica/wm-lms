@@ -1,0 +1,97 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+import { createCartCheckoutAction, verifyCartCheckoutAction } from "@/app/cart/actions";
+
+declare global {
+  interface Window {
+    Razorpay: new (options: Record<string, unknown>) => { open: () => void };
+  }
+}
+
+function loadRazorpayScript(): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (window.Razorpay) {
+      resolve();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Failed to load Razorpay checkout script"));
+    document.body.appendChild(script);
+  });
+}
+
+export function CartCheckoutButton({ itemCount }: { itemCount: number }) {
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleClick() {
+    setPending(true);
+    setError(null);
+    try {
+      const checkout = await createCartCheckoutAction();
+
+      if (checkout.status === "free") {
+        router.push("/student/my-courses");
+        router.refresh();
+        return;
+      }
+
+      await loadRazorpayScript();
+
+      const razorpay = new window.Razorpay({
+        key: checkout.razorpay_key_id,
+        amount: Math.round(Number(checkout.amount) * 100),
+        currency: checkout.currency,
+        name: "LMS",
+        description: `${itemCount} item${itemCount === 1 ? "" : "s"}`,
+        order_id: checkout.razorpay_order_id,
+        handler: async (response: {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        }) => {
+          try {
+            await verifyCartCheckoutAction(
+              checkout.checkout_id,
+              response.razorpay_order_id,
+              response.razorpay_payment_id,
+              response.razorpay_signature,
+            );
+            router.push("/student/my-courses");
+            router.refresh();
+          } catch {
+            setError("Payment verification failed. Please contact support.");
+          } finally {
+            setPending(false);
+          }
+        },
+        modal: {
+          ondismiss: () => setPending(false),
+        },
+      });
+      razorpay.open();
+    } catch {
+      setError("Something went wrong starting checkout. Please try again.");
+      setPending(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        onClick={handleClick}
+        disabled={pending || itemCount === 0}
+        className="w-full rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+      >
+        {pending ? "Processing..." : "Checkout"}
+      </button>
+      {error && <p className="text-sm text-red-600">{error}</p>}
+    </div>
+  );
+}

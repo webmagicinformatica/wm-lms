@@ -1,0 +1,77 @@
+import Link from "next/link";
+
+import { apiFetch } from "@/lib/api-client";
+import { getOptionalSession } from "@/lib/dal";
+import { Cart, SiteMenu, User } from "@/lib/types";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteNav } from "@/components/site-nav";
+import { SearchBox } from "@/components/search-box";
+import { ProfileMenu } from "@/components/profile-menu";
+import { CloudIcon, CartIcon } from "@/components/ui/icons";
+
+const ROLE_HOME: Record<string, string> = {
+  ADMIN: "/admin",
+  INSTRUCTOR: "/instructor",
+  STUDENT: "/student",
+};
+
+export async function SiteHeader() {
+  const session = await getOptionalSession();
+  const me = session ? await apiFetch<User>("/api/auth/me") : null;
+  const cart =
+    me && (me.role === "STUDENT" || me.role === "ADMIN") ? await apiFetch<Cart>("/api/cart") : null;
+  const menu = await apiFetch<SiteMenu>("/api/public/site-menu");
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-6">
+        <Link href="/" className="flex items-center gap-2 text-foreground">
+          <CloudIcon className="h-8 w-8 text-accent" />
+          <span className="flex flex-col leading-none">
+            <span className="text-lg font-bold tracking-tight">WebMagic</span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
+              Informatica
+            </span>
+          </span>
+        </Link>
+
+        <SiteNav items={menu.items} />
+
+        <div className="flex items-center gap-1.5">
+          <SearchBox />
+          <Link
+            href="/cart"
+            aria-label="Cart"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-background hover:text-foreground"
+          >
+            <CartIcon className="h-4 w-4" />
+            {cart && cart.item_count > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-foreground">
+                {cart.item_count}
+              </span>
+            )}
+          </Link>
+          <ThemeToggle />
+          {me ? (
+            <ProfileMenu name={me.name} dashboardHref={ROLE_HOME[me.role] ?? "/courses"} />
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/signup"
+                className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+              >
+                Sign up
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

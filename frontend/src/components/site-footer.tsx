@@ -1,0 +1,127 @@
+import Link from "next/link";
+
+import { apiFetch } from "@/lib/api-client";
+import { FooterSettings } from "@/lib/types";
+import { HIGHLIGHT_STAT_ICON_MAP, SOCIAL_ICON_MAP } from "@/lib/footer-icons";
+import { CloudIcon } from "@/components/ui/icons";
+
+function HighlightIcon({ iconKey, className }: { iconKey: string | null; className: string }) {
+  const Icon = iconKey ? HIGHLIGHT_STAT_ICON_MAP[iconKey] : undefined;
+  return Icon ? <Icon className={className} /> : null;
+}
+
+export async function SiteFooter() {
+  const footer = await apiFetch<FooterSettings>("/api/public/site-footer");
+
+  return (
+    <footer className="border-t border-border bg-surface">
+      <div className="mx-auto w-full max-w-7xl px-6 py-12">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="flex flex-col gap-4 lg:col-span-2">
+            <Link href="/" className="flex items-center gap-2 text-foreground">
+              <CloudIcon className="h-8 w-8 text-accent" />
+              <span className="flex flex-col leading-none">
+                <span className="text-lg font-bold tracking-tight">WebMagic</span>
+                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
+                  Informatica
+                </span>
+              </span>
+            </Link>
+            {footer.tagline && <p className="max-w-xs text-sm text-muted">{footer.tagline}</p>}
+
+            {footer.highlights.length > 0 && (
+              <div className="flex flex-col gap-3 pt-2">
+                {footer.highlights.map((highlight, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                      <HighlightIcon iconKey={highlight.icon_key} className="h-4 w-4" />
+                    </span>
+                    <span className="text-sm font-medium text-foreground">{highlight.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {footer.columns.map((column) => (
+            <div key={column.id} className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-foreground">
+                  {column.title}
+                </span>
+                <span className="block h-0.5 w-6 bg-accent" />
+              </div>
+              <div className="flex flex-col gap-2">
+                {column.links.map((link) => (
+                  <Link
+                    key={link.id}
+                    href={link.href}
+                    className="text-sm text-muted transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {footer.stats.length > 0 && (
+          <div className="mt-10 grid grid-cols-2 gap-6 rounded-2xl border border-border bg-background p-6 sm:grid-cols-4">
+            {footer.stats.map((stat, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                  <HighlightIcon iconKey={stat.icon_key} className="h-5 w-5" />
+                </span>
+                <div className="flex flex-col leading-tight">
+                  <span className="text-xs text-muted">{stat.label}</span>
+                  <span className="text-sm font-semibold text-foreground">{stat.value}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="border-t border-border">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            &copy; {new Date().getFullYear()} {footer.copyright_text}
+          </span>
+
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            {footer.legal_links.map((link, i) => (
+              <span key={link.href} className="flex items-center gap-2">
+                {i > 0 && <span className="text-border">|</span>}
+                <Link href={link.href} className="transition-colors hover:text-foreground">
+                  {link.label}
+                </Link>
+              </span>
+            ))}
+          </div>
+
+          {footer.social_links.length > 0 && (
+            <div className="flex items-center gap-3">
+              {footer.social_links.map((social) => {
+                const Icon = SOCIAL_ICON_MAP[social.platform];
+                if (!Icon) return null;
+                return (
+                  <a
+                    key={social.platform}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.platform}
+                    className="text-muted transition-colors hover:text-foreground"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </footer>
+  );
+}

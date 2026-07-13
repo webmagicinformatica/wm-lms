@@ -1,0 +1,77 @@
+import uuid
+from datetime import datetime, timedelta, timezone
+
+from azure.storage.blob import BlobClient, BlobSasPermissions, ContentSettings, generate_blob_sas
+
+from app.config import get_settings
+
+UPLOAD_URL_TTL_MINUTES = 15
+
+
+def _account_name_and_key(connection_string: str) -> tuple[str, str]:
+    parts = dict(
+        item.split("=", 1) for item in connection_string.split(";") if "=" in item
+    )
+    return parts["AccountName"], parts["AccountKey"]
+
+
+def generate_upload_sas(file_name: str) -> tuple[str, str, datetime]:
+    """Returns (upload_url_with_sas, public_blob_url, expires_at).
+
+    The caller PUTs the file directly to `upload_url_with_sas` from the
+    browser; the backend never proxies the file body. The uploader is
+    responsible for setting the `x-ms-blob-content-type` request header on
+    that PUT — a write-only SAS token has no way to enforce or store the
+    blob's content-type itself (Azure only accepts that from the PUT request).
+    """
+    settings = get_settings()
+    account_name, account_key = _account_name_and_key(settings.azure_storage_connection_string)
+    container = settings.azure_storage_container
+
+    extension = file_name.rsplit(".", 1)[-1] if "." in file_name else ""
+    blob_name = f"{uuid.uuid4()}.{extension}" if extension else str(uuid.uuid4())
+
+    expires_at = datetime.now(timezone.utc) + timedelta(minutes=UPLOAD_URL_TTL_MINUTES)
+    sas_token = generate_blob_sas(
+        account_name=account_name,
+        container_name=container,
+        blob_name=blob_name,
+        account_key=account_key,
+        permission=BlobSasPermissions(write=True, create=True),
+        expiry=expires_at,
+    )
+
+    account_url = f"https://{account_name}.blob.core.windows.net"
+    upload_url = f"{account_url}/{container}/{blob_name}?{sas_token}"
+    public_url = f"{account_url}/{container}/{blob_name}"
+    return upload_url, public_url, expires_at
+
+
+def upload_bytes(blob_name: str, data: bytes, content_type: str) -> str:
+    """Uploads server-generated file bytes (e.g. a rendered certificate PDF)
+    straight to Azure Blob Storage using the account credentials, unlike
+    generate_upload_sas above which hands the browser a write-only URL for a
+    user-supplied file. Returns the public blob URL."""
+    settings = get_settings()
+    container = settings.azure_storage_container
+    client = BlobClient.from_connection_string(
+        settings.azure_storage_connection_string, container_name=container, blob_name=blob_name
+    )
+    client.upload_blob(data, overwrite=True, content_settings=ContentSettings(content_type=content_type))
+    account_name, _ = _account_name_and_key(settings.azure_storage_connection_string)
+    return f"https://{account_name}.blob.core.windows.net/{container}/{blob_name}"
+
+
+def download_bytes(blob_name: str) -> bytes:
+    """Reads a blob back through the account credentials rather than a public
+    URL -- this storage account has anonymous blob access disabled, so
+    bare blob URLs (as returned by upload_bytes/generate_upload_sas above)
+    aren't fetchable by a browser. Used to stream certificate PDFs through
+    an authenticated backend route instead."""
+    settings = get_settings()
+    client = BlobClient.from_connection_string(
+        settings.azure_storage_connection_string,
+        container_name=settings.azure_storage_container,
+        blob_name=blob_name,
+    )
+    return client.download_blob().readall()

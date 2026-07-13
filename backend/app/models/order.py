@@ -1,0 +1,60 @@
+import enum
+import uuid
+from datetime import datetime, timezone
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from sqlalchemy import DateTime, Enum, ForeignKey, Numeric, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database import Base
+
+if TYPE_CHECKING:
+    from app.models.course import Course
+    from app.models.classroom import Classroom
+
+
+class OrderStatus(str, enum.Enum):
+    CREATED = "CREATED"
+    PAID = "PAID"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+
+
+class PaymentMethod(str, enum.Enum):
+    RAZORPAY = "RAZORPAY"
+    MANUAL = "MANUAL"
+    FREE = "FREE"
+
+
+class Order(Base):
+    __tablename__ = "orders"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    # Exactly one of course_id / classroom_id is set (enforced at the schema
+    # layer) -- a single Order row covers both a course purchase and a
+    # classroom (bundle) purchase so revenue reporting stays unified.
+    course_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("courses.id"), nullable=True)
+    classroom_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("classrooms.id"), nullable=True)
+    amount: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    currency: Mapped[str] = mapped_column(String(3), default="INR")
+    status: Mapped[OrderStatus] = mapped_column(
+        Enum(OrderStatus, name="order_status"), default=OrderStatus.CREATED
+    )
+    payment_method: Mapped[PaymentMethod] = mapped_column(Enum(PaymentMethod, name="payment_method"))
+    classroom_batch_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("classroom_batches.id"), nullable=True
+    )
+    # Set when this Order was created as part of a multi-item cart checkout
+    # (see CartCheckout) rather than a direct single-item "Buy now" purchase.
+    cart_checkout_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("cart_checkouts.id"), nullable=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+    )
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    course: Mapped["Course | None"] = relationship()
+    classroom: Mapped["Classroom | None"] = relationship()
