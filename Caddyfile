@@ -1,0 +1,7 @@
+app.webmagicinformatica.com {
+	reverse_proxy frontend:3000
+}
+
+api.webmagicinformatica.com {
+	reverse_proxy backend:8000
+}
