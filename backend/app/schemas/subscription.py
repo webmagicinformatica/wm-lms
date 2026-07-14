@@ -7,24 +7,6 @@ from pydantic import BaseModel, EmailStr
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionSource, SubscriptionStatus
 
 
-class SubscriptionCheckoutRequest(BaseModel):
-    plan: SubscriptionPlan
-
-
-class SubscriptionCheckoutResponse(BaseModel):
-    subscription_id: UUID
-    razorpay_subscription_id: str
-    razorpay_key_id: str
-    amount: Decimal
-    currency: str
-
-
-class SubscriptionVerifyRequest(BaseModel):
-    razorpay_subscription_id: str
-    razorpay_payment_id: str
-    razorpay_signature: str
-
-
 class SubscriptionRead(BaseModel):
     id: UUID
     plan: SubscriptionPlan

@@ -3,10 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import {
-  createSubscriptionCheckoutAction,
-  verifySubscriptionAction,
-} from "@/app/pricing/actions";
+import { addToCartAction, createCartCheckoutAction, verifyCartCheckoutAction } from "@/app/cart/actions";
 import { SubscriptionPlan } from "@/lib/types";
 
 declare global {
@@ -61,7 +58,18 @@ export function SubscribeButton({
     setPending(true);
     setError(null);
     try {
-      const checkout = await createSubscriptionCheckoutAction(plan);
+      // Subscribing goes through the same cart machinery as courses/
+      // classrooms (add item, checkout, verify) so a pending/unpaid
+      // checkout shows up in the cart like any other purchase -- this
+      // button just skips the "review your cart" step for a one-click feel.
+      const added = await addToCartAction({ plan });
+      if (added.error) {
+        setError(added.error);
+        setPending(false);
+        return;
+      }
+
+      const checkout = await createCartCheckoutAction();
 
       await loadRazorpayScript();
 
@@ -76,9 +84,9 @@ export function SubscribeButton({
           razorpay_signature: string;
         }) => {
           try {
-            await verifySubscriptionAction(
-              checkout.subscription_id,
-              response.razorpay_subscription_id,
+            await verifyCartCheckoutAction(
+              checkout.checkout_id,
+              { razorpaySubscriptionId: response.razorpay_subscription_id },
               response.razorpay_payment_id,
               response.razorpay_signature,
             );

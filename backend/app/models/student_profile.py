@@ -22,6 +22,7 @@ class StudentProfile(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), unique=True, index=True)
+    avatar_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
     headline: Mapped[str | None] = mapped_column(String(255), nullable=True)
     resume_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
     resume_file_name: Mapped[str | None] = mapped_column(String(255), nullable=True)

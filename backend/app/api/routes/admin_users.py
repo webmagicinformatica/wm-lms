@@ -30,6 +30,7 @@ from app.schemas.admin_user import (
     AdminEnrollmentDetail,
     AdminLearningPathProgress,
     AdminOrderDetail,
+    AdminPasswordReset,
     AdminQuizAttemptDetail,
     AdminStudentProfileSummary,
     AdminSubscriptionDetail,
@@ -40,6 +41,7 @@ from app.schemas.admin_user import (
     AdminUserListSummary,
     AdminUserRead,
 )
+from app.services.mailer import trigger_email
 
 router = APIRouter(prefix="/api/admin", tags=["admin-users"])
 
@@ -591,6 +593,23 @@ async def create_user(
         active_subscription=None,
         student_profile=None,
     )
+
+
+@router.post("/users/{user_id}/reset-password", status_code=status.HTTP_204_NO_CONTENT)
+async def reset_user_password(
+    user_id: UUID,
+    payload: AdminPasswordReset,
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    user = await db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+
+    user.password_hash = hash_password(payload.new_password)
+    await db.commit()
+
+    trigger_email("password_changed", user.email, {"user_name": user.name})
 
 
 @router.delete("/users/{user_id}", status_code=status.HTTP_204_NO_CONTENT)

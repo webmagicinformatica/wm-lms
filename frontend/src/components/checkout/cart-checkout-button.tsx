@@ -42,24 +42,36 @@ export function CartCheckoutButton({ itemCount }: { itemCount: number }) {
         return;
       }
 
+      const isSubscription = !!checkout.razorpay_subscription_id;
+
       await loadRazorpayScript();
 
       const razorpay = new window.Razorpay({
         key: checkout.razorpay_key_id,
-        amount: Math.round(Number(checkout.amount) * 100),
+        // Razorpay Checkout takes either order_id (one-time) or
+        // subscription_id (recurring mandate), never both -- a cart is
+        // always homogeneous (courses/classrooms, or a single plan), so
+        // exactly one of these is ever set on the checkout response.
+        ...(isSubscription
+          ? { subscription_id: checkout.razorpay_subscription_id }
+          : { amount: Math.round(Number(checkout.amount) * 100), order_id: checkout.razorpay_order_id }),
         currency: checkout.currency,
-        name: "LMS",
-        description: `${itemCount} item${itemCount === 1 ? "" : "s"}`,
-        order_id: checkout.razorpay_order_id,
+        name: "WebMagic Informatica",
+        description: isSubscription
+          ? "Monthly subscription"
+          : `${itemCount} item${itemCount === 1 ? "" : "s"}`,
         handler: async (response: {
-          razorpay_order_id: string;
+          razorpay_order_id?: string;
+          razorpay_subscription_id?: string;
           razorpay_payment_id: string;
           razorpay_signature: string;
         }) => {
           try {
             await verifyCartCheckoutAction(
               checkout.checkout_id,
-              response.razorpay_order_id,
+              isSubscription
+                ? { razorpaySubscriptionId: response.razorpay_subscription_id! }
+                : { razorpayOrderId: response.razorpay_order_id! },
               response.razorpay_payment_id,
               response.razorpay_signature,
             );

@@ -64,6 +64,18 @@ class AdminEnrollmentRead(BaseModel):
     enrolled_at: datetime
 
 
+class AdminEnrollmentListResponse(BaseModel):
+    items: list[AdminEnrollmentRead]
+    total: int
+    page: int
+    page_size: int
+
+
+class EnrollmentCountByCourse(BaseModel):
+    course_id: UUID
+    count: int
+
+
 class EnrollmentProgress(BaseModel):
     completed_lessons: int
     percent: float

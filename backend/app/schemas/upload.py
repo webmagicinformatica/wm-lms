@@ -8,6 +8,7 @@ UploadKind = Literal[
     "LAB_FILE",
     "REFERENCE_DOC",
     "CV",
+    "AVATAR",
     "LESSON_RESOURCE",
     "TOOL_ICON",
     "CLASSROOM_BROCHURE",

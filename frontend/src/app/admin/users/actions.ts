@@ -52,6 +52,34 @@ export async function bulkDeleteUsersAction(ids: string[]) {
   return result;
 }
 
+export async function resetUserPasswordAction(id: string, formData: FormData) {
+  const newPassword = String(formData.get("new_password") ?? "");
+  const confirmPassword = String(formData.get("confirm_password") ?? "");
+
+  if (newPassword.length < 8) {
+    redirect(`/admin/users/${id}?error=${encodeURIComponent("Password must be at least 8 characters.")}`);
+  }
+  if (newPassword !== confirmPassword) {
+    redirect(`/admin/users/${id}?error=${encodeURIComponent("Passwords do not match.")}`);
+  }
+
+  try {
+    await apiFetch<void>(`/api/admin/users/${id}/reset-password`, {
+      method: "POST",
+      body: JSON.stringify({ new_password: newPassword }),
+    });
+  } catch (err) {
+    let message = "Something went wrong. Please try again.";
+    if (err instanceof ApiError) {
+      const body = err.body as { detail?: unknown } | null;
+      if (body && typeof body.detail === "string") message = body.detail;
+    }
+    redirect(`/admin/users/${id}?error=${encodeURIComponent(message)}`);
+  }
+
+  redirect(`/admin/users/${id}?success=${encodeURIComponent("Password has been reset.")}`);
+}
+
 export async function deleteUserAndRedirectAction(id: string) {
   try {
     await apiFetch<void>(`/api/admin/users/${id}`, { method: "DELETE" });

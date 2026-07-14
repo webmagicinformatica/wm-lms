@@ -101,6 +101,12 @@ export default function LoginPage() {
               icon={<LockIcon className="h-4 w-4" />}
               required
             />
+            <Link
+              href="/forgot-password"
+              className="-mt-3 self-end text-sm font-medium text-accent hover:underline"
+            >
+              Forgot password?
+            </Link>
 
             {error && <p className="text-sm text-red-600">{error}</p>}
 

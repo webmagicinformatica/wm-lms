@@ -171,8 +171,20 @@ export function AdminUsersTable({
                   <td className="py-2 pr-3 text-xs">
                     {user.active_subscription ? (
                       <>
-                        <div>
-                          {user.active_subscription.plan} · {user.active_subscription.status}
+                        <div className="flex items-center gap-1.5">
+                          <span>{user.active_subscription.plan}</span>
+                          {user.active_subscription.status === "ACTIVE" ? (
+                            <span className="rounded-full bg-green-100 px-1.5 py-0.5 text-green-800">
+                              Active
+                            </span>
+                          ) : (
+                            <span
+                              className="rounded-full bg-amber-100 px-1.5 py-0.5 text-amber-800"
+                              title="Checkout started but never paid -- not a real subscription yet"
+                            >
+                              Unpaid
+                            </span>
+                          )}
                         </div>
                         <div className="text-muted">
                           {user.active_subscription.source}

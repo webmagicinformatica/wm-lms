@@ -36,6 +36,9 @@ class UserRead(BaseModel):
     email: EmailStr
     phone_number: str | None
     role: Role
+    # False for a Google-only account -- lets the frontend's "change
+    # password" form skip asking for a current password that doesn't exist.
+    has_password: bool
 
     model_config = {"from_attributes": True}
 
@@ -61,3 +64,33 @@ class PhoneNumberUpdate(BaseModel):
     @classmethod
     def validate_phone_number(cls, value: str) -> str:
         return _validate_phone_number(value)
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    password: str
+
+    @field_validator("password")
+    @classmethod
+    def validate_password(cls, value: str) -> str:
+        if len(value) < 8:
+            raise ValueError("Password must be at least 8 characters")
+        return value
+
+
+class ChangePasswordRequest(BaseModel):
+    # Optional: a Google-only account (password_hash is None) has no current
+    # password to check, so this is only required when one is already set.
+    current_password: str | None = None
+    new_password: str
+
+    @field_validator("new_password")
+    @classmethod
+    def validate_new_password(cls, value: str) -> str:
+        if len(value) < 8:
+            raise ValueError("Password must be at least 8 characters")
+        return value

@@ -2,23 +2,19 @@ import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { Course, Enrollment, OrderSummary } from "@/lib/types";
+import { Course, EnrollmentCountByCourse, OrderSummary } from "@/lib/types";
 import { AdminCoursesTable, CourseRow } from "@/components/admin/admin-courses-table";
 
 export default async function AdminCoursesPage() {
   await requireRole("ADMIN");
 
-  const [courses, enrollments, orderSummary] = await Promise.all([
+  const [courses, enrollmentCounts, orderSummary] = await Promise.all([
     apiFetch<Course[]>("/api/courses"),
-    apiFetch<Enrollment[]>("/api/admin/enrollments"),
+    apiFetch<EnrollmentCountByCourse[]>("/api/admin/enrollments/counts-by-course"),
     apiFetch<OrderSummary>("/api/admin/orders/summary"),
   ]);
 
-  const enrolledCountByCourse = new Map<string, number>();
-  for (const enrollment of enrollments) {
-    if (enrollment.status !== "ACTIVE") continue;
-    enrolledCountByCourse.set(enrollment.course_id, (enrolledCountByCourse.get(enrollment.course_id) ?? 0) + 1);
-  }
+  const enrolledCountByCourse = new Map(enrollmentCounts.map((row) => [row.course_id, row.count]));
   const revenueByCourse = new Map(orderSummary.by_course.map((row) => [row.course_id, row.total_revenue]));
 
   const rows: CourseRow[] = courses.map((course) => ({

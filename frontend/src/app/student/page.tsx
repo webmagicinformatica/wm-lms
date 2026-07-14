@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetch, ApiError } from "@/lib/api-client";
+import { getMySubscription, isSubscriptionActive, PLAN_LABELS } from "@/lib/subscription";
 import {
   AchievementStudent,
   Certificate,
@@ -57,14 +58,16 @@ export default async function StudentDashboard() {
   let milestones: MilestoneStudent[];
   let achievements: AchievementStudent[];
   let leaderboard: Leaderboard;
+  let subscription: Awaited<ReturnType<typeof getMySubscription>>;
   try {
-    [me, enrollments, certificates, milestones, achievements, leaderboard] = await Promise.all([
+    [me, enrollments, certificates, milestones, achievements, leaderboard, subscription] = await Promise.all([
       apiFetch<User>("/api/auth/me"),
       apiFetch<StudentEnrollment[]>("/api/student/enrollments"),
       apiFetch<Certificate[]>("/api/student/certificates"),
       apiFetch<MilestoneStudent[]>("/api/student/milestones"),
       apiFetch<AchievementStudent[]>("/api/student/achievements"),
       apiFetch<Leaderboard>("/api/leaderboard?window=all_time"),
+      getMySubscription(),
     ]);
   } catch (err) {
     if (err instanceof ApiError && err.status === 401) {
@@ -102,7 +105,14 @@ export default async function StudentDashboard() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-8">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-foreground">Welcome back, {me.name.split(" ")[0]}! 👋</h1>
+        <div className="flex items-center gap-2.5">
+          <h1 className="text-2xl font-bold text-foreground">Welcome back, {me.name.split(" ")[0]}! 👋</h1>
+          {subscription && isSubscriptionActive(subscription) && (
+            <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent">
+              {PLAN_LABELS[subscription.plan] ?? subscription.plan} Plan
+            </span>
+          )}
+        </div>
         <p className="text-sm text-muted">Keep learning, keep growing. You&apos;re doing great!</p>
       </div>
 

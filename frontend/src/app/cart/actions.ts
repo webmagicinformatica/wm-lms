@@ -3,15 +3,20 @@
 import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { Cart, CartCheckoutResponse, CartItem } from "@/lib/types";
+import { Cart, CartCheckoutResponse, CartItem, SubscriptionPlan } from "@/lib/types";
 
 export async function addToCartAction(
-  target: { courseId: string } | { classroomId: string; classroomBatchId?: string },
+  target:
+    | { courseId: string }
+    | { classroomId: string; classroomBatchId?: string }
+    | { plan: SubscriptionPlan },
 ): Promise<{ error?: string }> {
   const body =
     "courseId" in target
       ? { course_id: target.courseId }
-      : { classroom_id: target.classroomId, classroom_batch_id: target.classroomBatchId ?? null };
+      : "classroomId" in target
+        ? { classroom_id: target.classroomId, classroom_batch_id: target.classroomBatchId ?? null }
+        : { plan: target.plan };
 
   try {
     await apiFetch<CartItem>("/api/cart/items", { method: "POST", body: JSON.stringify(body) });
@@ -42,14 +47,15 @@ export async function createCartCheckoutAction(): Promise<CartCheckoutResponse> 
 
 export async function verifyCartCheckoutAction(
   checkoutId: string,
-  razorpayOrderId: string,
+  ids: { razorpayOrderId: string } | { razorpaySubscriptionId: string },
   razorpayPaymentId: string,
   razorpaySignature: string,
 ): Promise<CartCheckoutResponse> {
   return apiFetch<CartCheckoutResponse>(`/api/cart/checkout/${checkoutId}/verify`, {
     method: "POST",
     body: JSON.stringify({
-      razorpay_order_id: razorpayOrderId,
+      razorpay_order_id: "razorpayOrderId" in ids ? ids.razorpayOrderId : null,
+      razorpay_subscription_id: "razorpaySubscriptionId" in ids ? ids.razorpaySubscriptionId : null,
       razorpay_payment_id: razorpayPaymentId,
       razorpay_signature: razorpaySignature,
     }),

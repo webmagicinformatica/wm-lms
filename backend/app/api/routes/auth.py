@@ -1,20 +1,33 @@
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token as google_id_token
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.core.deps import get_current_user
-from app.core.security import create_token, decode_token, hash_password, verify_password
+from app.core.security import (
+    create_token,
+    decode_token,
+    generate_reset_token,
+    hash_password,
+    hash_reset_token,
+    verify_password,
+)
 from app.database import get_db
+from app.models.password_reset_token import PasswordResetToken
+from app.models.student_profile import StudentProfile
 from app.models.user import Role, User
 from app.schemas.user import (
+    ChangePasswordRequest,
+    ForgotPasswordRequest,
     GoogleAuthRequest,
     PhoneNumberUpdate,
     RefreshRequest,
+    ResetPasswordRequest,
     TokenPair,
     UserCreate,
     UserLogin,
@@ -22,6 +35,8 @@ from app.schemas.user import (
 )
 from app.services.google_contacts import sync_google_contact
 from app.services.mailer import trigger_email
+
+RESET_TOKEN_TTL = timedelta(minutes=30)
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 settings = get_settings()
@@ -89,6 +104,7 @@ async def google_auth(payload: GoogleAuthRequest, db: AsyncSession = Depends(get
     if not email or not claims.get("email_verified"):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Google email not verified")
     name = claims.get("name") or email.split("@")[0]
+    picture = claims.get("picture")
 
     user = await db.scalar(select(User).where(User.google_sub == google_sub))
     if user is None:
@@ -114,6 +130,18 @@ async def google_auth(payload: GoogleAuthRequest, db: AsyncSession = Depends(get
             trigger_email("user_welcome", user.email, {"user_name": user.name, "user_email": user.email})
             sync_google_contact("signup", user.name, user.email, user.phone_number)
 
+    if picture and user.role == Role.STUDENT:
+        # Backfill the profile photo from Google on every Google sign-in, but
+        # only while the student hasn't set one themselves (via
+        # /student/profile) -- never clobber a manual upload.
+        profile = await db.scalar(select(StudentProfile).where(StudentProfile.user_id == user.id))
+        if profile is None:
+            db.add(StudentProfile(user_id=user.id, avatar_url=picture))
+            await db.commit()
+        elif profile.avatar_url is None:
+            profile.avatar_url = picture
+            await db.commit()
+
     return _issue_token_pair(user)
 
 
@@ -130,8 +158,15 @@ async def refresh(payload: RefreshRequest, db: AsyncSession = Depends(get_db)) -
 
 
 @router.get("/me", response_model=UserRead)
-async def me(user: User = Depends(get_current_user)) -> User:
-    return user
+async def me(user: User = Depends(get_current_user)) -> UserRead:
+    return UserRead(
+        id=user.id,
+        name=user.name,
+        email=user.email,
+        phone_number=user.phone_number,
+        role=user.role,
+        has_password=user.password_hash is not None,
+    )
 
 
 @router.patch("/me/phone", response_model=TokenPair)
@@ -148,3 +183,82 @@ async def update_phone(
     # — otherwise the proxy phone-gate would keep blocking until the old
     # token expires, since JWTs aren't re-checked against the DB per request.
     return _issue_token_pair(user)
+
+
+@router.post("/forgot-password", status_code=status.HTTP_204_NO_CONTENT)
+async def forgot_password(payload: ForgotPasswordRequest, db: AsyncSession = Depends(get_db)) -> None:
+    user = await db.scalar(select(User).where(User.email == payload.email))
+    if user is not None:
+        # One live token per user -- clears out any earlier unused/expired
+        # request rather than letting multiple valid links pile up.
+        await db.execute(delete(PasswordResetToken).where(PasswordResetToken.user_id == user.id))
+
+        raw_token, token_hash = generate_reset_token()
+        db.add(
+            PasswordResetToken(
+                user_id=user.id,
+                token_hash=token_hash,
+                expires_at=datetime.now(timezone.utc) + RESET_TOKEN_TTL,
+            )
+        )
+        await db.commit()
+
+        reset_url = f"{settings.frontend_base_url}/reset-password?token={raw_token}"
+        trigger_email(
+            "password_reset_requested",
+            user.email,
+            {"user_name": user.name, "reset_url": reset_url},
+        )
+    # Always 204, whether or not the email matched an account -- otherwise
+    # the response itself would let a caller enumerate registered emails.
+
+
+@router.post("/reset-password", response_model=TokenPair)
+async def reset_password(payload: ResetPasswordRequest, db: AsyncSession = Depends(get_db)) -> TokenPair:
+    token_hash = hash_reset_token(payload.token)
+    reset_token = await db.scalar(
+        select(PasswordResetToken).where(PasswordResetToken.token_hash == token_hash)
+    )
+    now = datetime.now(timezone.utc)
+    if (
+        reset_token is None
+        or reset_token.used_at is not None
+        or reset_token.expires_at < now
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="This reset link is invalid or has expired. Please request a new one.",
+        )
+
+    user = await db.get(User, reset_token.user_id)
+    if user is None:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This reset link is invalid")
+
+    user.password_hash = hash_password(payload.password)
+    reset_token.used_at = now
+    await db.commit()
+    await db.refresh(user)
+
+    trigger_email("password_changed", user.email, {"user_name": user.name})
+    return _issue_token_pair(user)
+
+
+@router.patch("/me/password", status_code=status.HTTP_204_NO_CONTENT)
+async def change_password(
+    payload: ChangePasswordRequest,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    if user.password_hash is not None:
+        if not payload.current_password or not verify_password(
+            payload.current_password, user.password_hash
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Current password is incorrect",
+            )
+
+    user.password_hash = hash_password(payload.new_password)
+    await db.commit()
+
+    trigger_email("password_changed", user.email, {"user_name": user.name})

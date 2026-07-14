@@ -13,6 +13,7 @@ import {
   SparkleIcon,
   TrophyIcon,
 } from "@/components/ui/icons";
+import { isSubscriptionActive, isSubscriptionPending } from "@/lib/subscription";
 import { getMySubscriptionAction } from "./actions";
 
 const PLAN_LABELS: Record<string, string> = {
@@ -133,8 +134,10 @@ export default async function PricingPage() {
   const canSubscribe = !session || session.role === "STUDENT" || session.role === "ADMIN";
   const subscription =
     session && canSubscribe ? await getMySubscriptionAction() : null;
-  const hasActiveSubscription =
-    subscription !== null && (subscription.status === "ACTIVE" || subscription.status === "CREATED");
+  // Pending (incl. CREATED, unpaid) blocks starting a second checkout;
+  // active-only is what we tell the user they're "currently on".
+  const hasPendingSubscription = isSubscriptionPending(subscription);
+  const hasActiveSubscription = isSubscriptionActive(subscription);
 
   return (
     <main className="flex-1 bg-background">
@@ -153,6 +156,16 @@ export default async function PricingPage() {
         {hasActiveSubscription && subscription && (
           <p className="-mb-8 rounded-lg border border-accent/40 bg-accent/10 px-4 py-3 text-center text-sm text-foreground">
             You&apos;re currently on the {PLAN_LABELS[subscription.plan] ?? subscription.plan} plan.
+          </p>
+        )}
+        {!hasActiveSubscription && hasPendingSubscription && subscription && (
+          <p className="-mb-8 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-center text-sm text-foreground">
+            You have a {PLAN_LABELS[subscription.plan] ?? subscription.plan} checkout in progress that
+            hasn&apos;t been paid yet. Complete or cancel it from{" "}
+            <a href="/student/profile" className="font-medium text-accent hover:underline">
+              your profile
+            </a>{" "}
+            before starting a new one.
           </p>
         )}
 
@@ -211,7 +224,7 @@ export default async function PricingPage() {
                 {isTrial ? (
                   <StartTrialButton
                     isLoggedIn={!!session}
-                    disabled={hasActiveSubscription || !canSubscribe}
+                    disabled={hasPendingSubscription || !canSubscribe}
                     colorClassName={presentation?.buttonClassName}
                   />
                 ) : (
@@ -219,7 +232,7 @@ export default async function PricingPage() {
                     plan={planCopy.plan}
                     planLabel={planCopy.name}
                     isLoggedIn={!!session}
-                    disabled={hasActiveSubscription || !canSubscribe}
+                    disabled={hasPendingSubscription || !canSubscribe}
                     colorClassName={presentation?.buttonClassName}
                   />
                 )}

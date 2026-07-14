@@ -12,6 +12,7 @@ export type User = {
   email: string;
   phone_number: string | null;
   role: "ADMIN" | "INSTRUCTOR" | "STUDENT";
+  has_password: boolean;
 };
 
 export type TokenPair = {
@@ -219,6 +220,7 @@ export type UploadKind =
   | "LAB_FILE"
   | "REFERENCE_DOC"
   | "CV"
+  | "AVATAR"
   | "LESSON_RESOURCE"
   | "TOOL_ICON"
   | "CLASSROOM_BROCHURE"
@@ -855,6 +857,18 @@ export type AdminEnrollment = {
   enrolled_at: string;
 };
 
+export type AdminEnrollmentListResponse = {
+  items: AdminEnrollment[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type EnrollmentCountByCourse = {
+  course_id: string;
+  count: number;
+};
+
 export type EnrollmentProgress = {
   completed_lessons: number;
   percent: number;
@@ -1181,6 +1195,7 @@ export type CartItem = {
   course: CourseCatalogItem | null;
   classroom: ClassroomCatalogItem | null;
   classroom_batch_id: string | null;
+  plan: SubscriptionPlanDefinition | null;
   added_at: string;
 };
 
@@ -1197,6 +1212,7 @@ export type CartCheckoutResponse = {
   amount: string;
   currency: string;
   razorpay_order_id: string | null;
+  razorpay_subscription_id: string | null;
   razorpay_key_id: string | null;
 };
 
@@ -1214,14 +1230,6 @@ export type Subscription = {
   current_period_end: string | null;
   created_at: string;
   cancelled_at: string | null;
-};
-
-export type SubscriptionCheckoutResponse = {
-  subscription_id: string;
-  razorpay_subscription_id: string;
-  razorpay_key_id: string;
-  amount: string;
-  currency: string;
 };
 
 export type SubscriptionSource = "RAZORPAY" | "MANUAL" | "TRIAL";
@@ -1297,6 +1305,7 @@ export type Job = {
 
 export type StudentProfile = {
   id: string;
+  avatar_url: string | null;
   headline: string | null;
   resume_url: string | null;
   resume_file_name: string | null;

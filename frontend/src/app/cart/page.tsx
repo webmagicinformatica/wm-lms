@@ -42,6 +42,30 @@ export default async function CartPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
             <div className="flex flex-col gap-3 lg:col-span-2">
               {cart.items.map((item) => {
+                if (item.plan) {
+                  return (
+                    <div
+                      key={item.id}
+                      className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4"
+                    >
+                      <Link
+                        href="/pricing"
+                        className="flex-1 font-medium text-foreground hover:text-accent"
+                      >
+                        {item.plan.name} plan
+                        <span className="ml-2 rounded-full bg-background px-2 py-0.5 text-xs text-muted">
+                          Subscription
+                        </span>
+                      </Link>
+                      <span className="text-sm font-semibold text-foreground">
+                        {item.plan.currency} {item.plan.price}
+                        <span className="font-normal text-muted"> / mo</span>
+                      </span>
+                      <RemoveCartItemButton itemId={item.id} />
+                    </div>
+                  );
+                }
+
                 const target = item.course ?? item.classroom!;
                 const href = item.course ? `/courses/${target.slug}` : `/classrooms/${target.slug}`;
                 const isFree = Number(target.price) === 0;

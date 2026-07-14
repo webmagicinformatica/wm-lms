@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.access import require_plan_feature
+from app.core.access import has_premium_access
 from app.core.deps import require_role
 from app.database import get_db
 from app.models.student_profile import StudentProfile
@@ -25,7 +25,6 @@ async def _get_profile(db: AsyncSession, user_id) -> StudentProfile | None:
 @router.get("/profile", response_model=StudentProfileRead)
 async def get_my_profile(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
-    _premium: User = Depends(require_plan_feature("job_board")),
     db: AsyncSession = Depends(get_db),
 ) -> StudentProfile:
     profile = await _get_profile(db, user.id)
@@ -38,13 +37,22 @@ async def get_my_profile(
 async def update_my_profile(
     payload: StudentProfileUpdate,
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
-    _premium: User = Depends(require_plan_feature("job_board")),
     db: AsyncSession = Depends(get_db),
 ) -> StudentProfile:
     profile = await _get_profile(db, user.id)
 
     updates = payload.model_dump(exclude_unset=True)
     skill_names = updates.pop("skill_names", None)
+
+    # Resume upload is a Premium perk (see FileUploadField kind="CV" gate in
+    # uploads.py). The frontend disables the field for non-Premium students,
+    # but this is the authoritative check -- without it, a non-Premium user
+    # could PATCH resume_url directly, and since the frontend always submits
+    # every field, a disabled input would serialize as null and silently wipe
+    # out a resume saved during a since-lapsed Premium period.
+    if not await has_premium_access(db, user):
+        updates.pop("resume_url", None)
+        updates.pop("resume_file_name", None)
     # Resolve tags before touching profile.skills: get_or_create_tags flushes
     # internally, and reassigning a relationship collection on an
     # already-flushed object triggers an implicit lazy load of its prior

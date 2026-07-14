@@ -6,24 +6,17 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.config import get_settings
 from app.core.access import get_live_subscription
 from app.core.deps import require_role
 from app.database import get_db
+from app.models.cart_item import CartItem
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionSource, SubscriptionStatus
 from app.models.subscription_plan import SubscriptionPlanDefinition
 from app.models.user import Role, User
-from app.schemas.subscription import (
-    SubscriptionCheckoutRequest,
-    SubscriptionCheckoutResponse,
-    SubscriptionRead,
-    SubscriptionVerifyRequest,
-)
+from app.schemas.subscription import SubscriptionRead
 from app.services.mailer import trigger_email
 from app.services.razorpay_client import (
     cancel_subscription as cancel_razorpay_subscription,
-    create_subscription as create_razorpay_subscription,
-    verify_subscription_signature,
     verify_webhook_signature,
 )
 
@@ -50,50 +43,6 @@ async def get_my_subscription(
         select(Subscription)
         .where(Subscription.user_id == user.id)
         .order_by(Subscription.created_at.desc())
-    )
-
-
-@router.post("", response_model=SubscriptionCheckoutResponse, status_code=status.HTTP_201_CREATED)
-async def checkout(
-    payload: SubscriptionCheckoutRequest,
-    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
-    db: AsyncSession = Depends(get_db),
-) -> SubscriptionCheckoutResponse:
-    existing = await get_live_subscription(db, user.id)
-    if existing is not None:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Already subscribed")
-
-    plan_def = await get_plan_definition(db, payload.plan)
-    if plan_def is None or not plan_def.razorpay_plan_id:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Subscriptions are not configured yet",
-        )
-
-    razorpay_subscription = create_razorpay_subscription(
-        plan_def.razorpay_plan_id, notes={"user_id": str(user.id)}
-    )
-
-    subscription = Subscription(
-        user_id=user.id,
-        plan=payload.plan,
-        status=SubscriptionStatus.CREATED,
-        source=SubscriptionSource.RAZORPAY,
-        razorpay_subscription_id=razorpay_subscription["id"],
-        amount=plan_def.price,
-        currency=plan_def.currency,
-    )
-    db.add(subscription)
-    await db.commit()
-    await db.refresh(subscription)
-
-    settings = get_settings()
-    return SubscriptionCheckoutResponse(
-        subscription_id=subscription.id,
-        razorpay_subscription_id=subscription.razorpay_subscription_id,
-        razorpay_key_id=settings.razorpay_key_id,
-        amount=subscription.amount,
-        currency=subscription.currency,
     )
 
 
@@ -148,41 +97,6 @@ async def start_trial(
     return subscription
 
 
-@router.post("/{subscription_id}/verify", response_model=SubscriptionRead)
-async def verify(
-    subscription_id: UUID,
-    payload: SubscriptionVerifyRequest,
-    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
-    db: AsyncSession = Depends(get_db),
-) -> Subscription:
-    subscription = await db.get(Subscription, subscription_id)
-    if subscription is None or subscription.user_id != user.id:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Subscription not found")
-
-    is_valid = verify_subscription_signature(
-        payload.razorpay_subscription_id, payload.razorpay_payment_id, payload.razorpay_signature
-    )
-    if not is_valid:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="Signature verification failed"
-        )
-
-    subscription.status = SubscriptionStatus.ACTIVE
-    await db.commit()
-    await db.refresh(subscription)
-    trigger_email(
-        "subscription_started",
-        user.email,
-        {
-            "user_name": user.name,
-            "plan_name": subscription.plan.value.title(),
-            "amount": str(subscription.amount),
-            "currency": subscription.currency,
-        },
-    )
-    return subscription
-
-
 @router.post("/{subscription_id}/cancel", response_model=SubscriptionRead)
 async def cancel(
     subscription_id: UUID,
@@ -195,10 +109,31 @@ async def cancel(
     if subscription.status not in LIVE_STATUSES:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Subscription is not active")
 
+    # A CREATED, still-Razorpay-sourced subscription was never actually
+    # paid for (checkout was started, then abandoned) -- its cart item was
+    # already cleared back when checkout was initiated (see cart.py), so
+    # cancelling it here would otherwise leave no trace for the user to
+    # retry from. Put the plan back in their cart, as long as doing so
+    # wouldn't violate the "cart is homogeneous" rule (skip silently if
+    # they've since added something else -- they can always re-add from
+    # /pricing).
+    was_never_paid = (
+        subscription.status == SubscriptionStatus.CREATED
+        and subscription.source == SubscriptionSource.RAZORPAY
+    )
+
     if subscription.source == SubscriptionSource.RAZORPAY:
         cancel_razorpay_subscription(subscription.razorpay_subscription_id)
     subscription.status = SubscriptionStatus.CANCELLED
     subscription.cancelled_at = datetime.now(timezone.utc)
+
+    if was_never_paid:
+        other_cart_items = await db.scalar(
+            select(CartItem).where(CartItem.user_id == user.id)
+        )
+        if other_cart_items is None:
+            db.add(CartItem(user_id=user.id, plan=subscription.plan))
+
     await db.commit()
     await db.refresh(subscription)
     trigger_email(

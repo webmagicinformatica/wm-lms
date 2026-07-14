@@ -46,6 +46,7 @@ async def list_candidates(
     return [
         StudentProfileAdminRead(
             id=profile.id,
+            avatar_url=profile.avatar_url,
             headline=profile.headline,
             resume_url=profile.resume_url,
             resume_file_name=profile.resume_file_name,

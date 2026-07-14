@@ -16,7 +16,9 @@ from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_progress import LessonProgress
 from app.models.user import Role, User
 from app.schemas.enrollment import (
+    AdminEnrollmentListResponse,
     AdminEnrollmentRead,
+    EnrollmentCountByCourse,
     EnrollmentCreate,
     EnrollmentRead,
     EnrollmentUpdate,
@@ -131,21 +133,7 @@ async def list_my_enrollments(
     ]
 
 
-@router.get("/admin/enrollments", response_model=list[AdminEnrollmentRead])
-async def list_all_enrollments(
-    q: str | None = Query(default=None, description="Search by student name or email"),
-    course_id: UUID | None = Query(default=None),
-    source: EnrollmentSource | None = Query(default=None),
-    status_filter: EnrollmentStatus | None = Query(default=None, alias="status"),
-    _admin: User = Depends(require_role(Role.ADMIN)),
-    db: AsyncSession = Depends(get_db),
-) -> list[AdminEnrollmentRead]:
-    query = (
-        select(Enrollment)
-        .join(User, User.id == Enrollment.user_id)
-        .options(selectinload(Enrollment.course))
-        .order_by(Enrollment.enrolled_at.desc())
-    )
+def _filter_enrollments(query, course_id: UUID | None, source, status_filter, q: str | None):
     if course_id is not None:
         query = query.where(Enrollment.course_id == course_id)
     if source is not None:
@@ -154,15 +142,48 @@ async def list_all_enrollments(
         query = query.where(Enrollment.status == status_filter)
     if q:
         query = query.where(User.name.ilike(f"%{q}%") | User.email.ilike(f"%{q}%"))
+    return query
 
-    enrollments = list(await db.scalars(query))
+
+@router.get("/admin/enrollments", response_model=AdminEnrollmentListResponse)
+async def list_all_enrollments(
+    q: str | None = Query(default=None, description="Search by student name or email"),
+    course_id: UUID | None = Query(default=None),
+    source: EnrollmentSource | None = Query(default=None),
+    status_filter: EnrollmentStatus | None = Query(default=None, alias="status"),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=25, ge=1, le=100),
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> AdminEnrollmentListResponse:
+    count_query = _filter_enrollments(
+        select(func.count(Enrollment.id)).join(User, User.id == Enrollment.user_id),
+        course_id,
+        source,
+        status_filter,
+        q,
+    )
+    total = await db.scalar(count_query) or 0
+
+    page_query = _filter_enrollments(
+        select(Enrollment)
+        .join(User, User.id == Enrollment.user_id)
+        .options(selectinload(Enrollment.course)),
+        course_id,
+        source,
+        status_filter,
+        q,
+    )
+    page_query = page_query.order_by(Enrollment.enrolled_at.desc()).offset((page - 1) * page_size).limit(page_size)
+
+    enrollments = list(await db.scalars(page_query))
     if not enrollments:
-        return []
+        return AdminEnrollmentListResponse(items=[], total=total, page=page, page_size=page_size)
 
     users = await db.scalars(select(User).where(User.id.in_({e.user_id for e in enrollments})))
     user_by_id = {u.id: u for u in users}
 
-    return [
+    items = [
         AdminEnrollmentRead(
             id=e.id,
             user_id=e.user_id,
@@ -178,6 +199,22 @@ async def list_all_enrollments(
         )
         for e in enrollments
     ]
+    return AdminEnrollmentListResponse(items=items, total=total, page=page, page_size=page_size)
+
+
+@router.get("/admin/enrollments/counts-by-course", response_model=list[EnrollmentCountByCourse])
+async def count_active_enrollments_by_course(
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> list[EnrollmentCountByCourse]:
+    """Cheap per-course active-enrollment aggregate for pages (e.g. the admin
+    courses list) that only need a count, not every enrollment row."""
+    rows = await db.execute(
+        select(Enrollment.course_id, func.count(Enrollment.id))
+        .where(Enrollment.status == EnrollmentStatus.ACTIVE)
+        .group_by(Enrollment.course_id)
+    )
+    return [EnrollmentCountByCourse(course_id=course_id, count=count) for course_id, count in rows.all()]
 
 
 @router.post(

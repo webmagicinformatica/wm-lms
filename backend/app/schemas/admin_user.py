@@ -69,6 +69,10 @@ class AdminUserCreate(BaseModel):
         return _validate_phone_number(value)
 
 
+class AdminPasswordReset(BaseModel):
+    new_password: str = Field(min_length=8)
+
+
 class AdminEnrollmentDetail(BaseModel):
     id: UUID
     course_id: UUID

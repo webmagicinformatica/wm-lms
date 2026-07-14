@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 
 import {
   bulkDeleteEnrollmentsAction,
@@ -69,7 +69,7 @@ function EnrollmentEditForm({
         <h2 className="text-lg font-semibold text-foreground">{title}</h2>
 
         <label className="flex flex-col gap-1 text-sm">
-          Course{bulk && <span className="text-xs text-muted"> (leave as-is to keep each row's course)</span>}
+          Course{bulk && <span className="text-xs text-muted"> (leave as-is to keep each row&apos;s course)</span>}
           <select
             value={courseId}
             onChange={(e) => setCourseId(e.target.value)}
@@ -85,7 +85,7 @@ function EnrollmentEditForm({
         </label>
 
         <label className="flex flex-col gap-1 text-sm">
-          Student email{bulk && <span className="text-xs text-muted"> (leave blank to keep each row's student)</span>}
+          Student email{bulk && <span className="text-xs text-muted"> (leave blank to keep each row&apos;s student)</span>}
           <input
             type="email"
             value={email}
@@ -163,31 +163,19 @@ export function AdminEnrollmentsTable({
   const [isPending, startTransition] = useTransition();
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
   const [editing, setEditing] = useState<AdminEnrollment | null>(null);
   const [editError, setEditError] = useState<string | null>(null);
   const [bulkEditing, setBulkEditing] = useState(false);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return enrollments;
-    return enrollments.filter(
-      (e) =>
-        e.user_name.toLowerCase().includes(q) ||
-        e.user_email.toLowerCase().includes(q) ||
-        e.course_title.toLowerCase().includes(q),
-    );
-  }, [enrollments, query]);
-
-  const allSelected = filtered.length > 0 && filtered.every((e) => selected.has(e.id));
+  const allSelected = enrollments.length > 0 && enrollments.every((e) => selected.has(e.id));
 
   function toggleAll() {
     setSelected((prev) => {
       const next = new Set(prev);
       if (allSelected) {
-        filtered.forEach((e) => next.delete(e.id));
+        enrollments.forEach((e) => next.delete(e.id));
       } else {
-        filtered.forEach((e) => next.add(e.id));
+        enrollments.forEach((e) => next.add(e.id));
       }
       return next;
     });
@@ -271,14 +259,6 @@ export function AdminEnrollmentsTable({
 
   return (
     <div className="flex flex-col gap-2">
-      <input
-        type="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search by student name, email, or course..."
-        className="max-w-sm rounded-md border border-border bg-surface px-3 py-2 text-sm"
-      />
-
       {message && (
         <div className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-muted">{message}</div>
       )}
@@ -315,7 +295,7 @@ export function AdminEnrollmentsTable({
         </div>
       )}
 
-      {filtered.length === 0 ? (
+      {enrollments.length === 0 ? (
         <p className="text-sm text-muted">No enrollments found.</p>
       ) : (
         <div className="overflow-x-auto rounded-md border border-border">
@@ -340,7 +320,7 @@ export function AdminEnrollmentsTable({
               </tr>
             </thead>
             <tbody>
-              {filtered.map((e) => (
+              {enrollments.map((e) => (
                 <tr key={e.id} className="border-b border-border last:border-0 hover:bg-surface">
                   <td className="py-2 pl-3">
                     <input

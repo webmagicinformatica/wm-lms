@@ -30,6 +30,7 @@ const IMAGE_KINDS = new Set<UploadKind>([
   "TESTIMONIAL_PHOTO",
   "MILESTONE_ICON",
   "ACHIEVEMENT_ICON",
+  "AVATAR",
 ]);
 const DOCUMENT_KINDS = new Set<UploadKind>(["CV", "REFERENCE_DOC", "CLASSROOM_BROCHURE"]);
 

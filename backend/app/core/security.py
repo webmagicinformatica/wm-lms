@@ -1,3 +1,5 @@
+import hashlib
+import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Literal
 from uuid import UUID
@@ -18,6 +20,18 @@ def hash_password(password: str) -> str:
 
 def verify_password(password: str, password_hash: str) -> bool:
     return bcrypt.checkpw(password.encode("utf-8"), password_hash.encode("utf-8"))
+
+
+def generate_reset_token() -> tuple[str, str]:
+    """Returns (raw_token, token_hash). Only the raw token is emailed to the
+    user; only its SHA-256 hash is stored, so a DB read alone can't be used
+    to reset an account's password."""
+    raw_token = secrets.token_urlsafe(32)
+    return raw_token, hash_reset_token(raw_token)
+
+
+def hash_reset_token(raw_token: str) -> str:
+    return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
 
 def create_token(user_id: UUID, role: str, token_type: TokenType, has_phone: bool = False) -> str:

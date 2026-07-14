@@ -4,8 +4,9 @@ import { requireRole } from "@/lib/dal";
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import { AdminUserDetail } from "@/lib/types";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { deleteUserAndRedirectAction } from "@/app/admin/users/actions";
+import { deleteUserAndRedirectAction, resetUserPasswordAction } from "@/app/admin/users/actions";
 import { UserDetailTabs } from "@/components/admin/user-detail-tabs";
+import { AdminResetPasswordForm } from "@/components/admin/admin-reset-password-form";
 import { CalendarIcon, MailIcon, PhoneIcon, ShieldCheckIcon } from "@/components/ui/icons";
 
 function formatDate(value: string) {
@@ -100,16 +101,19 @@ export default async function AdminUserDetailPage({
             </div>
           </div>
         </div>
-        {!isSelf && (
-          <form action={deleteUserAndRedirectAction.bind(null, user.id)}>
-            <SubmitButton
-              className="rounded-md border border-red-300 px-3 py-2 text-sm text-red-600 hover:bg-red-500/10"
-              pendingLabel="Deleting..."
-            >
-              Delete user
-            </SubmitButton>
-          </form>
-        )}
+        <div className="flex flex-wrap items-start gap-2">
+          <AdminResetPasswordForm action={resetUserPasswordAction.bind(null, user.id)} />
+          {!isSelf && (
+            <form action={deleteUserAndRedirectAction.bind(null, user.id)}>
+              <SubmitButton
+                className="rounded-md border border-red-300 px-3 py-2 text-sm text-red-600 hover:bg-red-500/10"
+                pendingLabel="Deleting..."
+              >
+                Delete user
+              </SubmitButton>
+            </form>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-3">

@@ -7,6 +7,7 @@ from app.schemas.taxonomy import TagRead
 
 
 class StudentProfileUpdate(BaseModel):
+    avatar_url: str | None = None
     headline: str | None = None
     resume_url: str | None = None
     resume_file_name: str | None = None
@@ -17,6 +18,7 @@ class StudentProfileUpdate(BaseModel):
 
 class StudentProfileRead(BaseModel):
     id: UUID
+    avatar_url: str | None
     headline: str | None
     resume_url: str | None
     resume_file_name: str | None

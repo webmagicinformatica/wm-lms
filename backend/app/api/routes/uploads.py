@@ -27,6 +27,12 @@ async def presign_upload(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="CV upload is a Premium subscription feature",
             )
+    elif payload.kind == "AVATAR":
+        if user.role not in (Role.STUDENT, Role.ADMIN):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Only students can upload a profile photo",
+            )
     elif user.role not in (Role.ADMIN, Role.INSTRUCTOR):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

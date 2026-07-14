@@ -3,10 +3,10 @@ import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import {
+  AdminEnrollmentListResponse,
   CandidateProfile,
   Certification,
   Course,
-  Enrollment,
   Event,
   Job,
   LearningPath,
@@ -61,7 +61,7 @@ export default async function AdminDashboard() {
       apiFetch<Event[]>("/api/admin/events"),
       apiFetch<LearningPath[]>("/api/admin/learning-paths"),
       apiFetch<Certification[]>("/api/admin/certifications"),
-      apiFetch<Enrollment[]>("/api/admin/enrollments"),
+      apiFetch<AdminEnrollmentListResponse>("/api/admin/enrollments?page_size=1"),
       apiFetch<Job[]>("/api/admin/jobs"),
       apiFetch<CandidateProfile[]>("/api/admin/candidates"),
       apiFetch<OrderSummary>("/api/admin/orders/summary"),
@@ -88,7 +88,7 @@ export default async function AdminDashboard() {
         <StatTile label="Paid orders" value={String(orderSummary.total_orders)} />
         <StatTile label="Active subscribers" value={String(subscriptionSummary.active_count)} />
         <StatTile label="Catalog items" value={String(catalogItems)} />
-        <StatTile label="Enrollments" value={String(enrollments.length)} />
+        <StatTile label="Enrollments" value={String(enrollments.total)} />
         <StatTile label="Candidates" value={String(candidates.length)} />
       </section>
 
