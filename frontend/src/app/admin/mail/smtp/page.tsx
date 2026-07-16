@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { SmtpSettings } from "@/lib/types";
@@ -5,6 +7,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { FieldGroup } from "@/components/ui/field-group";
 import { SmtpProviderFields } from "@/components/admin/smtp-provider-fields";
 import { updateSmtpSettingsAction, testSmtpAction } from "./actions";
+import { AdminPageTabs, MAIL_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminSmtpSettingsPage({
   searchParams,
@@ -17,12 +20,18 @@ export default async function AdminSmtpSettingsPage({
   const settings = await apiFetch<SmtpSettings>("/api/admin/mail/smtp");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={MAIL_TABS} />
       <div>
         <h1 className="text-xl font-semibold">SMTP Settings</h1>
         <p className="text-sm text-muted">
           Configure the outbound mail server used for every email the app sends. Works with Gmail,
-          SendGrid, and AWS SES via their SMTP relay endpoints, or any custom SMTP server.
+          SendGrid, and AWS SES via their SMTP relay endpoints, or any custom SMTP server. If a Gmail
+          account is connected and active under{" "}
+          <Link href="/admin/gmail" className="underline">
+            Integrations → Gmail
+          </Link>
+          , that OAuth connection takes priority over these settings.
         </p>
       </div>
 

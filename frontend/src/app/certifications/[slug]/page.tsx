@@ -6,6 +6,7 @@ import { CourseBanner } from "@/components/course-banner";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { TagChips } from "@/components/ui/tag-chips";
 import { ToolBadges } from "@/components/ui/tool-badges";
+import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
 
 export default async function CertificationDetailPage({
   params,
@@ -41,62 +42,68 @@ export default async function CertificationDetailPage({
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-10">
-        {(certification.tools.length > 0 || certification.certs.length > 0) && (
-          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:flex-row sm:gap-8">
-            {certification.tools.length > 0 && (
-              <div className="flex flex-1 flex-col gap-2">
-                <span className="text-sm font-semibold text-foreground">Tools you&apos;ll learn</span>
-                <ToolBadges tools={certification.tools} />
-              </div>
-            )}
-            {certification.certs.length > 0 && (
-              <div className="flex flex-1 flex-col gap-2">
-                <span className="text-sm font-semibold text-foreground">Certification</span>
-                <ToolBadges tools={certification.certs} />
-              </div>
-            )}
-          </div>
-        )}
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-6 py-10 lg:grid-cols-[1fr_320px]">
+        <div className="flex min-w-0 flex-col gap-6">
+          {(certification.tools.length > 0 || certification.certs.length > 0) && (
+            <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:flex-row sm:gap-8">
+              {certification.tools.length > 0 && (
+                <div className="flex flex-1 flex-col gap-2">
+                  <span className="text-sm font-semibold text-foreground">Tools you&apos;ll learn</span>
+                  <ToolBadges tools={certification.tools} />
+                </div>
+              )}
+              {certification.certs.length > 0 && (
+                <div className="flex flex-1 flex-col gap-2">
+                  <span className="text-sm font-semibold text-foreground">Certification</span>
+                  <ToolBadges tools={certification.certs} />
+                </div>
+              )}
+            </div>
+          )}
 
-        <h2 className="text-lg font-semibold text-foreground">Courses in this certification</h2>
-        {certification.courses.length === 0 ? (
-          <p className="text-sm text-muted">No published courses in this certification yet.</p>
-        ) : (
-          <ol className="flex flex-col gap-4">
-            {certification.courses.map((course, index) => (
-              <li key={course.id}>
-                <Link
-                  href={`/courses/${course.slug}`}
-                  className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-lg"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background text-sm font-semibold text-muted">
-                    {index + 1}
-                  </span>
-                  <CourseBanner
-                    thumbnailUrl={course.thumbnail_url}
-                    className="h-14 w-20 shrink-0 rounded-md"
-                  />
-                  <div className="flex flex-1 flex-col gap-1">
-                    <span className="font-semibold text-foreground group-hover:text-accent">
-                      {course.title}
+          <h2 className="text-lg font-semibold text-foreground">Courses in this certification</h2>
+          {certification.courses.length === 0 ? (
+            <p className="text-sm text-muted">No published courses in this certification yet.</p>
+          ) : (
+            <ol className="flex flex-col gap-4">
+              {certification.courses.map((course, index) => (
+                <li key={course.id}>
+                  <Link
+                    href={`/courses/${course.slug}`}
+                    className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 transition-all hover:-translate-y-0.5 hover:border-accent hover:shadow-lg"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background text-sm font-semibold text-muted">
+                      {index + 1}
                     </span>
-                    <span className="text-xs text-muted">by {course.instructor_name}</span>
-                    {course.description && (
-                      <div
-                        className="prose prose-sm line-clamp-1 max-w-none text-sm text-muted"
-                        dangerouslySetInnerHTML={{ __html: course.description }}
-                      />
-                    )}
-                  </div>
-                  <span className="shrink-0 text-sm font-semibold text-foreground">
-                    {Number(course.price) === 0 ? "Free" : `${course.currency} ${course.price}`}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        )}
+                    <CourseBanner
+                      thumbnailUrl={course.thumbnail_url}
+                      className="h-14 w-20 shrink-0 rounded-md"
+                    />
+                    <div className="flex flex-1 flex-col gap-1">
+                      <span className="font-semibold text-foreground group-hover:text-accent">
+                        {course.title}
+                      </span>
+                      <span className="text-xs text-muted">by {course.instructor_name}</span>
+                      {course.description && (
+                        <div
+                          className="prose prose-sm line-clamp-1 max-w-none text-sm text-muted"
+                          dangerouslySetInnerHTML={{ __html: course.description }}
+                        />
+                      )}
+                    </div>
+                    <span className="shrink-0 text-sm font-semibold text-foreground">
+                      {Number(course.price) === 0 ? "Free" : `${course.currency} ${course.price}`}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+
+        <aside className="h-fit lg:sticky lg:top-20">
+          <TalkToAdvisorCard />
+        </aside>
       </div>
     </main>
   );

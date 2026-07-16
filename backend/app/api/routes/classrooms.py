@@ -20,7 +20,6 @@ from app.models.classroom import (
     ClassroomBatch,
     ClassroomCourse,
     ClassroomStatus,
-    ClassroomTestimonial,
 )
 from app.models.lead_form import LeadForm
 from app.models.taxonomy import Tool, ToolKind
@@ -37,9 +36,6 @@ from app.schemas.classroom import (
     ClassroomItemAdd,
     ClassroomItemRead,
     ClassroomRead,
-    ClassroomTestimonialCreate,
-    ClassroomTestimonialRead,
-    ClassroomTestimonialUpdate,
     ClassroomUpdate,
 )
 from app.schemas.lead_form import LeadFormFieldRead, LeadFormPublicRead
@@ -71,7 +67,6 @@ DETAIL_OPTIONS = (
     selectinload(Classroom.category),
     selectinload(Classroom.tags),
     selectinload(Classroom.tools),
-    selectinload(Classroom.testimonials),
     selectinload(Classroom.lead_form).selectinload(LeadForm.fields),
 )
 
@@ -281,84 +276,6 @@ async def reorder_classroom_items(
     await db.commit()
 
 
-# --- Admin testimonials ---
-
-
-@router.post(
-    "/admin/classrooms/{classroom_id}/testimonials",
-    response_model=ClassroomTestimonialRead,
-    status_code=status.HTTP_201_CREATED,
-)
-async def add_classroom_testimonial(
-    classroom_id: UUID,
-    payload: ClassroomTestimonialCreate,
-    _: User = Depends(require_role(Role.ADMIN)),
-    db: AsyncSession = Depends(get_db),
-) -> ClassroomTestimonial:
-    classroom = await db.get(Classroom, classroom_id)
-    if classroom is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Classroom not found")
-    testimonial = ClassroomTestimonial(classroom_id=classroom.id, **payload.model_dump())
-    db.add(testimonial)
-    await db.commit()
-    await db.refresh(testimonial)
-    return testimonial
-
-
-@router.patch(
-    "/admin/classrooms/{classroom_id}/testimonials/{testimonial_id}",
-    response_model=ClassroomTestimonialRead,
-)
-async def update_classroom_testimonial(
-    classroom_id: UUID,
-    testimonial_id: UUID,
-    payload: ClassroomTestimonialUpdate,
-    _: User = Depends(require_role(Role.ADMIN)),
-    db: AsyncSession = Depends(get_db),
-) -> ClassroomTestimonial:
-    testimonial = await db.get(ClassroomTestimonial, testimonial_id)
-    if testimonial is None or testimonial.classroom_id != classroom_id:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Testimonial not found")
-    for field, value in payload.model_dump(exclude_unset=True).items():
-        setattr(testimonial, field, value)
-    await db.commit()
-    await db.refresh(testimonial)
-    return testimonial
-
-
-@router.delete(
-    "/admin/classrooms/{classroom_id}/testimonials/{testimonial_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
-)
-async def remove_classroom_testimonial(
-    classroom_id: UUID,
-    testimonial_id: UUID,
-    _: User = Depends(require_role(Role.ADMIN)),
-    db: AsyncSession = Depends(get_db),
-) -> None:
-    testimonial = await db.get(ClassroomTestimonial, testimonial_id)
-    if testimonial is None or testimonial.classroom_id != classroom_id:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Testimonial not found")
-    await db.delete(testimonial)
-    await db.commit()
-
-
-@router.patch(
-    "/admin/classrooms/{classroom_id}/testimonials/reorder", status_code=status.HTTP_204_NO_CONTENT
-)
-async def reorder_classroom_testimonials(
-    classroom_id: UUID,
-    items: list[ReorderItem],
-    _: User = Depends(require_role(Role.ADMIN)),
-    db: AsyncSession = Depends(get_db),
-) -> None:
-    for item in items:
-        row = await db.get(ClassroomTestimonial, item.id)
-        if row is not None and row.classroom_id == classroom_id:
-            row.order = item.order
-    await db.commit()
-
-
 # --- Admin batches ---
 
 
@@ -486,9 +403,6 @@ async def get_classroom_catalog(slug: str, db: AsyncSession = Depends(get_db)) -
         certs=[ToolRead.model_validate(t) for t in classroom.cert_items],
         courses=published_courses,
         batches=[ClassroomBatchRead.model_validate(b) for b in classroom.batches],
-        testimonials=[
-            ClassroomTestimonialRead.model_validate(t) for t in classroom.testimonials
-        ],
         hiring_partners=[ToolRead.model_validate(t) for t in classroom.hiring_partners],
         financing_partners=[ToolRead.model_validate(t) for t in classroom.financing_partners],
         lead_form=LeadFormPublicRead(

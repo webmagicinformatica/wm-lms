@@ -2,34 +2,21 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.router import api_router
 from app.config import get_settings
+from app.services.availability import generate_all_slots
 from app.services.db_backup import maybe_run_scheduled_backup
-from app.services.google_reviews import needs_sync, sync_reviews_to_db
+from app.services.error_log import record_error
 
 settings = get_settings()
 logger = logging.getLogger(__name__)
 
-REVIEW_SYNC_CHECK_INTERVAL_SECONDS = 60 * 60 * 24  # check daily whether a month has passed
 BACKUP_CHECK_INTERVAL_SECONDS = 60 * 60  # check hourly whether a scheduled backup is due
-
-
-async def _review_sync_loop() -> None:
-    """Runs for the life of the process. Checks once a day whether it's been
-    a month since the last successful Google reviews sync, and if so, runs
-    it. No-op if GOOGLE_PLACES_API_KEY isn't configured."""
-    while True:
-        try:
-            if await needs_sync():
-                count = await sync_reviews_to_db()
-                if count:
-                    logger.info("google reviews sync: stored %d reviews", count)
-        except Exception:
-            logger.exception("google reviews sync failed, will retry tomorrow")
-        await asyncio.sleep(REVIEW_SYNC_CHECK_INTERVAL_SECONDS)
+SLOT_GENERATION_CHECK_INTERVAL_SECONDS = 60 * 60 * 6  # top up the rolling availability window
 
 
 async def _db_backup_loop() -> None:
@@ -39,14 +26,33 @@ async def _db_backup_loop() -> None:
     while True:
         try:
             await maybe_run_scheduled_backup()
-        except Exception:
+        except Exception as exc:
             logger.exception("scheduled database backup failed, will retry next hour")
+            await record_error(exc, source="backup_loop")
         await asyncio.sleep(BACKUP_CHECK_INTERVAL_SECONDS)
+
+
+async def _slot_generation_loop() -> None:
+    """Runs for the life of the process. Every 6 hours, materializes real
+    InstructorSlot/AdvisorSlot rows for the next GENERATION_WINDOW_DAYS from
+    every active recurring availability rule (see app.services.availability)
+    -- idempotent, so re-running just tops up the rolling window rather than
+    duplicating anything."""
+    while True:
+        try:
+            await generate_all_slots()
+        except Exception as exc:
+            logger.exception("availability slot generation failed, will retry next cycle")
+            await record_error(exc, source="slot_generation_loop")
+        await asyncio.sleep(SLOT_GENERATION_CHECK_INTERVAL_SECONDS)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    tasks = [asyncio.create_task(_review_sync_loop()), asyncio.create_task(_db_backup_loop())]
+    tasks = [
+        asyncio.create_task(_db_backup_loop()),
+        asyncio.create_task(_slot_generation_loop()),
+    ]
     yield
     for task in tasks:
         task.cancel()
@@ -63,6 +69,17 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Catches anything that escapes route handlers uncaught (a genuine bug,
+    not an intentional HTTPException -- FastAPI's own HTTPException handler
+    takes precedence over this one). Logs it to app_error_logs so it's
+    visible at /admin/errors, then still returns a plain 500."""
+    logger.exception("unhandled exception on %s %s", request.method, request.url.path)
+    await record_error(exc, source="http", method=request.method, path=request.url.path)
+    return JSONResponse(status_code=500, content={"detail": "Internal server error"})
 
 
 @app.get("/health")

@@ -4,6 +4,7 @@ import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { Certification, CertificationDetail } from "@/lib/types";
 import { AdminCertificationsTable, CertificationRow } from "@/components/admin/admin-certifications-table";
+import { AdminPageTabs, LEARNING_PATHS_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminCertificationsPage() {
   await requireRole("ADMIN");
@@ -24,6 +25,7 @@ export default async function AdminCertificationsPage() {
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={LEARNING_PATHS_TABS} />
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">Certifications</h1>

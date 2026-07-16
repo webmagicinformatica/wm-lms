@@ -37,8 +37,20 @@ class CartItemRead(BaseModel):
 class CartRead(BaseModel):
     items: list[CartItemRead]
     item_count: int
-    total_amount: Decimal
+    # Split, not summed -- a subscription and courses/classrooms are always
+    # two independent Razorpay checkouts (a Checkout invocation takes either
+    # order_id or subscription_id, never both), so a single combined total
+    # would misrepresent what a "Checkout" click actually charges.
+    orders_subtotal: Decimal
+    plan_subtotal: Decimal | None
     currency: str
+
+
+class CartCheckoutRequest(BaseModel):
+    # Which half of a mixed cart to check out. Optional only as a
+    # convenience for a homogeneous cart (inferred server-side); a cart
+    # holding both a subscription and courses/classrooms requires it.
+    kind: Literal["plan", "orders"] | None = None
 
 
 class CartCheckoutResponse(BaseModel):

@@ -302,11 +302,87 @@ export type InstructorSlot = {
   booked_at: string | null;
 };
 
+export type InstructorSlotPage = {
+  items: InstructorSlot[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
 /** What a browsing student sees before booking -- no other student's identity. */
 export type InstructorSlotPublic = {
   id: string;
   starts_at: string;
   ends_at: string;
+};
+
+/** day_of_week: 0=Monday..6=Sunday, all times UTC. */
+export type InstructorAvailabilityRule = {
+  id: string;
+  instructor_id: string;
+  day_of_week: number;
+  start_time: string;
+  end_time: string;
+  slot_duration_minutes: number;
+  is_active: boolean;
+  created_at: string;
+};
+
+export type InstructorCalendarCc = {
+  calendar_cc_email: string | null;
+};
+
+export type AdvisorSlotStatus = "OPEN" | "BOOKED";
+export type AdvisorEnquiryStatus = "PENDING" | "CONTACTED" | "CLOSED";
+
+/** Full detail -- returned to admins managing the shared advisor-slot pool. */
+export type AdvisorSlot = {
+  id: string;
+  starts_at: string;
+  ends_at: string;
+  status: AdvisorSlotStatus;
+  advisor_name: string | null;
+  created_at: string;
+};
+
+export type AdvisorSlotPage = {
+  items: AdvisorSlot[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+/** What a browsing visitor sees before booking. */
+export type AdvisorSlotPublic = {
+  id: string;
+  starts_at: string;
+  ends_at: string;
+  advisor_name: string | null;
+};
+
+/** day_of_week: 0=Monday..6=Sunday, all times UTC. */
+export type AdvisorAvailabilityRule = {
+  id: string;
+  day_of_week: number;
+  start_time: string;
+  end_time: string;
+  slot_duration_minutes: number;
+  advisor_name: string | null;
+  is_active: boolean;
+  created_at: string;
+};
+
+export type AdvisorEnquiry = {
+  id: string;
+  slot_id: string | null;
+  slot_starts_at: string | null;
+  name: string;
+  email: string;
+  phone: string;
+  message: string | null;
+  meet_link: string | null;
+  status: AdvisorEnquiryStatus;
+  created_at: string;
 };
 
 export type QuizSummaryPublic = {
@@ -594,17 +670,6 @@ export type CertificationCatalogDetail = {
 
 export type ClassroomStatus = "DRAFT" | "PUBLISHED";
 
-export type ClassroomTestimonial = {
-  id: string;
-  classroom_id: string;
-  author_name: string;
-  author_title: string | null;
-  author_company: string | null;
-  photo_url: string | null;
-  quote: string;
-  order: number;
-};
-
 // --- Site menu (header nav) & footer, admin-managed ---
 
 export type MenuItem = {
@@ -771,6 +836,13 @@ export type ClassroomItem = {
   course: Course;
 };
 
+export type FeaturedCourseItem = {
+  id: string;
+  course_id: string;
+  order: number;
+  course: Course;
+};
+
 export type ClassroomBatch = {
   id: string;
   classroom_id: string;
@@ -787,7 +859,6 @@ export type ClassroomDetail = Classroom &
   ClassroomMarketingFields & {
     items: ClassroomItem[];
     batches: ClassroomBatch[];
-    testimonials: ClassroomTestimonial[];
     hiring_partners: Tool[];
     financing_partners: Tool[];
     lead_form_id: string | null;
@@ -822,7 +893,6 @@ export type ClassroomCatalogDetail = {
   certs: Tool[];
   courses: CourseCatalogItem[];
   batches: ClassroomBatch[];
-  testimonials: ClassroomTestimonial[];
   hiring_partners: Tool[];
   financing_partners: Tool[];
   lead_form: LeadFormPublic | null;
@@ -1202,7 +1272,8 @@ export type CartItem = {
 export type Cart = {
   items: CartItem[];
   item_count: number;
-  total_amount: string;
+  orders_subtotal: string;
+  plan_subtotal: string | null;
   currency: string;
 };
 
@@ -1513,6 +1584,17 @@ export type EmailLog = {
   created_at: string;
 };
 
+export type AppErrorLog = {
+  id: string;
+  source: string;
+  method: string;
+  path: string;
+  error_type: string;
+  message: string;
+  traceback: string;
+  created_at: string;
+};
+
 // --- DB backups ---
 
 export type BackupFrequency = "DAILY" | "WEEKLY" | "MONTHLY";
@@ -1555,8 +1637,78 @@ export type GoogleContactSyncLog = {
   created_at: string;
 };
 
+export type GoogleReviewsStatus = {
+  configured: boolean;
+  place_id: string | null;
+  profile_url: string | null;
+  review_count: number;
+  last_synced_at: string | null;
+};
+
+export type GoogleReview = {
+  author_name: string | null;
+  author_title: string | null;
+  author_company: string | null;
+  profile_photo_url: string | null;
+  rating: number | null;
+  text: string | null;
+  relative_time_description: string | null;
+};
+
+export type GoogleReviewList = {
+  items: GoogleReview[];
+  profile_url: string | null;
+};
+
+export type AdminGoogleReview = {
+  id: string;
+  author_name: string | null;
+  author_title: string | null;
+  author_company: string | null;
+  profile_photo_url: string | null;
+  rating: number | null;
+  text: string | null;
+  relative_time_description: string | null;
+  source: "google" | "manual";
+};
+
 export type GoogleContactSyncLogPage = {
   items: GoogleContactSyncLog[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type GmailOAuthStatus = {
+  connected: boolean;
+  connected_email: string;
+  from_name: string;
+  is_active: boolean;
+  updated_at: string | null;
+};
+
+export type GoogleCalendarStatus = {
+  connected: boolean;
+  connected_email: string;
+  is_active: boolean;
+  cc_email: string | null;
+  instructor_event_title: string;
+  advisor_event_title: string;
+  updated_at: string | null;
+};
+
+export type GoogleCalendarSyncLog = {
+  id: string;
+  source: string;
+  summary: string;
+  attendees: string;
+  status: "SENT" | "FAILED";
+  error_message: string | null;
+  created_at: string;
+};
+
+export type GoogleCalendarSyncLogPage = {
+  items: GoogleCalendarSyncLog[];
   total: number;
   page: number;
   page_size: number;

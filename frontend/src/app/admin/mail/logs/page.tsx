@@ -1,6 +1,7 @@
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { EmailLog } from "@/lib/types";
+import { AdminPageTabs, MAIL_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminEmailLogsPage() {
   await requireRole("ADMIN");
@@ -9,6 +10,7 @@ export default async function AdminEmailLogsPage() {
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={MAIL_TABS} />
       <div>
         <h1 className="text-xl font-semibold">Send Logs</h1>
         <p className="text-sm text-muted">The last 100 email send attempts, across every trigger.</p>

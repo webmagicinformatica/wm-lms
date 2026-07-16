@@ -4,6 +4,7 @@ import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { LearningPath, LearningPathDetail } from "@/lib/types";
 import { AdminLearningPathsTable, LearningPathRow } from "@/components/admin/admin-learning-paths-table";
+import { AdminPageTabs, LEARNING_PATHS_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminLearningPathsPage() {
   await requireRole("ADMIN");
@@ -22,6 +23,7 @@ export default async function AdminLearningPathsPage() {
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={LEARNING_PATHS_TABS} />
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">Learning Paths</h1>

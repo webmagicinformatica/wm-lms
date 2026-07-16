@@ -1,10 +1,18 @@
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { InstructorSlot } from "@/lib/types";
-import { deleteOfficeHourSlotAction } from "@/app/instructor/office-hours/actions";
+import { InstructorAvailabilityRule, InstructorCalendarCc, InstructorSlotPage } from "@/lib/types";
+import { deleteAvailabilityRuleAction, deleteOfficeHourSlotAction } from "@/app/instructor/office-hours/actions";
 import { AddOfficeHourForm } from "@/components/instructor/add-office-hour-form";
+import { AvailabilityRulesManager } from "@/components/instructor/availability-rules-manager";
+import { CalendarCcForm } from "@/components/instructor/calendar-cc-form";
+import { Pagination } from "@/components/admin/pagination";
+import { PageSizeSelect } from "@/components/admin/page-size-select";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { TrashIcon } from "@/components/ui/icons";
+
+const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
+const DEFAULT_PAGE_SIZE = 25;
+const BASE_PATH = "/instructor/office-hours";
 
 function formatSlot(iso: string) {
   return new Date(iso).toLocaleString(undefined, {
@@ -16,7 +24,7 @@ function formatSlot(iso: string) {
   });
 }
 
-function partitionSlots(slots: InstructorSlot[]) {
+function partitionSlots(slots: InstructorSlotPage["items"]) {
   const now = Date.now();
   return {
     upcoming: slots.filter((s) => new Date(s.ends_at).getTime() > now),
@@ -27,11 +35,20 @@ function partitionSlots(slots: InstructorSlot[]) {
 export default async function OfficeHoursPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; page?: string; page_size?: string }>;
 }) {
   await requireRole("ADMIN", "INSTRUCTOR");
-  const { error } = await searchParams;
-  const slots = await apiFetch<InstructorSlot[]>("/api/instructor/slots");
+  const { error, page: pageParam, page_size: pageSizeParam } = await searchParams;
+  const page = Math.max(1, Number(pageParam) || 1);
+  const pageSize = PAGE_SIZE_OPTIONS.includes(Number(pageSizeParam))
+    ? Number(pageSizeParam)
+    : DEFAULT_PAGE_SIZE;
+
+  const [{ items: slots, total }, rules, calendarCc] = await Promise.all([
+    apiFetch<InstructorSlotPage>(`/api/instructor/slots?page=${page}&page_size=${pageSize}`),
+    apiFetch<InstructorAvailabilityRule[]>("/api/instructor/availability-rules"),
+    apiFetch<InstructorCalendarCc>("/api/instructor/calendar-cc"),
+  ]);
 
   const { upcoming, past } = partitionSlots(slots);
 
@@ -52,6 +69,14 @@ export default async function OfficeHoursPage({
 
       <AddOfficeHourForm />
 
+      <AvailabilityRulesManager rules={rules} deleteAction={deleteAvailabilityRuleAction} />
+
+      <CalendarCcForm calendarCcEmail={calendarCc.calendar_cc_email} />
+
+      <div className="flex justify-end">
+        <PageSizeSelect pageSize={pageSize} basePath={BASE_PATH} searchParams={{}} />
+      </div>
+
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold">Upcoming</h2>
         {upcoming.length === 0 ? (
@@ -63,9 +88,21 @@ export default async function OfficeHoursPage({
                 <div className="flex flex-col gap-0.5">
                   <span className="font-medium text-foreground">{formatSlot(slot.starts_at)}</span>
                   {slot.status === "BOOKED" ? (
-                    <span className="text-xs text-accent">
-                      Booked by {slot.student_name}
-                      {slot.topic ? ` — ${slot.topic}` : ""}
+                    <span className="flex flex-col gap-0.5 text-xs text-accent">
+                      <span>
+                        Booked by {slot.student_name}
+                        {slot.topic ? ` — ${slot.topic}` : ""}
+                      </span>
+                      {slot.meeting_url && (
+                        <a
+                          href={slot.meeting_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-fit font-medium hover:underline"
+                        >
+                          Join via Google Meet
+                        </a>
+                      )}
                     </span>
                   ) : (
                     <span className="text-xs text-muted">Open</span>
@@ -102,6 +139,8 @@ export default async function OfficeHoursPage({
           </ul>
         </section>
       )}
+
+      <Pagination page={page} pageSize={pageSize} total={total} basePath={BASE_PATH} searchParams={{ page_size: String(pageSize) }} />
     </main>
   );
 }

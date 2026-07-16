@@ -74,6 +74,16 @@ export function TalkToInstructorPanel({
           <span className="font-medium">{formatSlotTime(booking.starts_at)}</span>.
         </p>
         {booking.topic && <p className="text-xs text-muted">Topic: {booking.topic}</p>}
+        {booking.meeting_url && (
+          <a
+            href={booking.meeting_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="self-start text-xs font-medium text-accent hover:underline"
+          >
+            Join via Google Meet
+          </a>
+        )}
         <button
           type="button"
           onClick={handleCancel}

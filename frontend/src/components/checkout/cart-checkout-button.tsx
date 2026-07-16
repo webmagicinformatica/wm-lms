@@ -25,7 +25,15 @@ function loadRazorpayScript(): Promise<void> {
   });
 }
 
-export function CartCheckoutButton({ itemCount }: { itemCount: number }) {
+export function CartCheckoutButton({
+  kind,
+  itemCount,
+  label,
+}: {
+  kind: "plan" | "orders";
+  itemCount: number;
+  label?: string;
+}) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +42,7 @@ export function CartCheckoutButton({ itemCount }: { itemCount: number }) {
     setPending(true);
     setError(null);
     try {
-      const checkout = await createCartCheckoutAction();
+      const checkout = await createCartCheckoutAction(kind);
 
       if (checkout.status === "free") {
         router.push("/student/my-courses");
@@ -49,9 +57,10 @@ export function CartCheckoutButton({ itemCount }: { itemCount: number }) {
       const razorpay = new window.Razorpay({
         key: checkout.razorpay_key_id,
         // Razorpay Checkout takes either order_id (one-time) or
-        // subscription_id (recurring mandate), never both -- a cart is
-        // always homogeneous (courses/classrooms, or a single plan), so
-        // exactly one of these is ever set on the checkout response.
+        // subscription_id (recurring mandate), never both -- a mixed cart
+        // is checked out in two separate passes (kind="plan" then
+        // kind="orders", or vice versa), so exactly one of these is ever
+        // set on a given checkout response.
         ...(isSubscription
           ? { subscription_id: checkout.razorpay_subscription_id }
           : { amount: Math.round(Number(checkout.amount) * 100), order_id: checkout.razorpay_order_id }),
@@ -101,7 +110,7 @@ export function CartCheckoutButton({ itemCount }: { itemCount: number }) {
         disabled={pending || itemCount === 0}
         className="w-full rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
       >
-        {pending ? "Processing..." : "Checkout"}
+        {pending ? "Processing..." : (label ?? "Checkout")}
       </button>
       {error && <p className="text-sm text-red-600">{error}</p>}
     </div>

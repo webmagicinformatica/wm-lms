@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { BlogPost } from "@/lib/types";
-import { LiveLink } from "@/components/admin/live-link";
+import { AdminBlogTable } from "@/components/admin/admin-blog-table";
 
 export default async function AdminBlogPage() {
   await requireRole("ADMIN");
@@ -24,27 +24,7 @@ export default async function AdminBlogPage() {
         </Link>
       </div>
 
-      {posts.length === 0 ? (
-        <p className="text-sm text-muted">No blog posts yet.</p>
-      ) : (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {posts.map((post) => (
-            <li
-              key={post.id}
-              className="flex flex-col gap-2 rounded-md border border-border bg-surface p-4 hover:border-accent"
-            >
-              <Link href={`/admin/blog/${post.id}/edit`} className="flex flex-col gap-1">
-                <span className="font-medium">{post.title}</span>
-                <span className="flex items-center gap-3 text-xs text-muted">
-                  <span>by {post.author_name}</span>
-                  <span>{post.status}</span>
-                </span>
-              </Link>
-              {post.status === "PUBLISHED" && <LiveLink href={`/blog/${post.slug}`} />}
-            </li>
-          ))}
-        </ul>
-      )}
+      {posts.length === 0 ? <p className="text-sm text-muted">No blog posts yet.</p> : <AdminBlogTable posts={posts} />}
     </main>
   );
 }

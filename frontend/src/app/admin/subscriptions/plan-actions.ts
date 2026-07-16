@@ -8,7 +8,7 @@ import { SubscriptionPlan, SubscriptionPlanDefinitionAdmin } from "@/lib/types";
 import { PLAN_FEATURE_KEYS } from "@/lib/plan-features";
 
 function editPath() {
-  return "/admin/subscription-plans";
+  return "/admin/subscriptions?tab=plans";
 }
 
 function handleActionError(err: unknown): never {
@@ -17,7 +17,7 @@ function handleActionError(err: unknown): never {
     const body = err.body as { detail?: unknown } | null;
     if (body && typeof body.detail === "string") message = body.detail;
   }
-  redirect(`${editPath()}?error=${encodeURIComponent(message)}`);
+  redirect(`${editPath()}&error=${encodeURIComponent(message)}`);
 }
 
 export async function updatePlanDefinitionAction(plan: SubscriptionPlan, formData: FormData) {
@@ -40,7 +40,7 @@ export async function updatePlanDefinitionAction(plan: SubscriptionPlan, formDat
     handleActionError(err);
   }
 
-  revalidatePath("/admin/subscription-plans");
+  revalidatePath("/admin/subscriptions");
   revalidatePath("/pricing");
   redirect(editPath());
 }

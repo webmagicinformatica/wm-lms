@@ -2,6 +2,7 @@ import { CategoryBadge } from "@/components/ui/category-badge";
 import { TagChips } from "@/components/ui/tag-chips";
 import { ToolAvatar } from "@/components/ui/tool-icon";
 import { DemoRegistrationCard } from "@/components/classroom-detail/demo-registration-card";
+import { TalkToAdvisorButton } from "@/components/talk-to-advisor-card";
 import {
   StarIcon,
   ClockIcon,
@@ -140,6 +141,8 @@ export function ClassroomHero({
               )}
             </div>
           )}
+
+          <TalkToAdvisorButton variant="onGradient" />
 
           <TagChips tags={classroom.tags} variant="on-color" />
         </div>

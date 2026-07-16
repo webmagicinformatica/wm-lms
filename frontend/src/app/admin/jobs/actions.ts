@@ -1,10 +1,34 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { ApplyMethod, EmploymentType, Job } from "@/lib/types";
+import { ApplyMethod, EmploymentType, Job, JobStatus } from "@/lib/types";
 import { parseTagNames } from "@/lib/tags";
+
+async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
+  const results = await Promise.allSettled(ids.map(fn));
+  const failed = results.filter((r) => r.status === "rejected").length;
+  return { succeeded: ids.length - failed, failed };
+}
+
+export async function bulkSetJobStatusAction(ids: string[], status: JobStatus) {
+  const result = await settleEach(ids, (id) =>
+    apiFetch<Job>(`/api/admin/jobs/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    }),
+  );
+  revalidatePath("/admin/jobs");
+  return result;
+}
+
+export async function bulkDeleteJobsAction(ids: string[]) {
+  const result = await settleEach(ids, (id) => apiFetch<void>(`/api/admin/jobs/${id}`, { method: "DELETE" }));
+  revalidatePath("/admin/jobs");
+  return result;
+}
 
 function editPath(id: string) {
   return `/admin/jobs/${id}/edit`;

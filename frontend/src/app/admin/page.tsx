@@ -39,7 +39,6 @@ const SECTIONS: Section[] = [
       { label: "Orders & Revenue", href: "/admin/orders" },
       { label: "Enrollments", href: "/admin/enrollments" },
       { label: "Subscriptions", href: "/admin/subscriptions" },
-      { label: "Subscription Plans", href: "/admin/subscription-plans" },
     ],
   },
   {

@@ -34,6 +34,10 @@ class Event(Base):
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     meeting_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    # Populated by create_meet_event() when the event is created (see
+    # api/routes/events.py::create_event) -- lets register_for_event add each
+    # registrant as an attendee, and delete_event remove the invite.
+    google_event_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
     is_public: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)

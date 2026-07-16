@@ -4,6 +4,7 @@ import { SiteMenu } from "@/lib/types";
 import { MenuItemEditor } from "@/components/admin/menu-item-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { updateSiteMenuAction } from "./actions";
+import { AdminPageTabs, SITE_CONTENT_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminSiteMenuPage({
   searchParams,
@@ -15,7 +16,8 @@ export default async function AdminSiteMenuPage({
   const menu = await apiFetch<SiteMenu>("/api/admin/site-menu");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-8">
+    <main className="flex w-full flex-1 flex-col gap-4 p-8">
+      <AdminPageTabs tabs={SITE_CONTENT_TABS} />
       <div>
         <h1 className="text-xl font-semibold">Site Menu</h1>
         <p className="mt-1 text-sm text-muted">

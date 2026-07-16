@@ -8,6 +8,7 @@ import { FooterLegalLinksEditor } from "@/components/admin/footer-legal-links-ed
 import { FooterSocialLinksEditor } from "@/components/admin/footer-social-links-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { updateSiteFooterAction } from "./actions";
+import { AdminPageTabs, SITE_CONTENT_TABS } from "@/components/admin/admin-page-tabs";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -28,7 +29,8 @@ export default async function AdminSiteFooterPage({
   const footer = await apiFetch<FooterSettings>("/api/admin/site-footer");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-8">
+    <main className="flex w-full flex-1 flex-col gap-4 p-8">
+      <AdminPageTabs tabs={SITE_CONTENT_TABS} />
       <div>
         <h1 className="text-xl font-semibold">Site Footer</h1>
         <p className="mt-1 text-sm text-muted">

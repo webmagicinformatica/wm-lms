@@ -5,6 +5,7 @@ import { apiFetch } from "@/lib/api-client";
 import { EmailTrigger } from "@/lib/types";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { toggleTriggerAction } from "./actions";
+import { AdminPageTabs, MAIL_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminEmailTriggersPage({
   searchParams,
@@ -18,6 +19,7 @@ export default async function AdminEmailTriggersPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={MAIL_TABS} />
       <div>
         <h1 className="text-xl font-semibold">Email Triggers</h1>
         <p className="text-sm text-muted">

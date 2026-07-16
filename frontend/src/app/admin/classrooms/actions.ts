@@ -4,13 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import {
-  Classroom,
-  ClassroomBatch,
-  ClassroomItem,
-  ClassroomStatus,
-  ClassroomTestimonial,
-} from "@/lib/types";
+import { Classroom, ClassroomBatch, ClassroomItem, ClassroomStatus } from "@/lib/types";
 import { parseTagNames } from "@/lib/tags";
 
 async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
@@ -337,91 +331,6 @@ export async function updateClassroomLeadFormAction(id: string, formData: FormDa
     await apiFetch<Classroom>(`/api/admin/classrooms/${id}`, {
       method: "PATCH",
       body: JSON.stringify(payload),
-    });
-  } catch (err) {
-    handleActionError(id, err);
-  }
-  redirect(editPath(id));
-}
-
-// --- Testimonials ---
-
-export async function addClassroomTestimonialAction(id: string, formData: FormData) {
-  const authorName = String(formData.get("author_name") ?? "").trim();
-  const quote = String(formData.get("quote") ?? "").trim();
-  if (!authorName || !quote) return;
-
-  const payload = {
-    author_name: authorName,
-    author_title: String(formData.get("author_title") ?? "").trim() || null,
-    author_company: String(formData.get("author_company") ?? "").trim() || null,
-    photo_url: String(formData.get("photo_url") ?? "").trim() || null,
-    quote,
-  };
-
-  try {
-    await apiFetch<ClassroomTestimonial>(`/api/admin/classrooms/${id}/testimonials`, {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-  } catch (err) {
-    handleActionError(id, err);
-  }
-  redirect(editPath(id));
-}
-
-export async function updateClassroomTestimonialAction(
-  id: string,
-  testimonialId: string,
-  formData: FormData,
-) {
-  const payload = {
-    author_name: String(formData.get("author_name") ?? "").trim(),
-    author_title: String(formData.get("author_title") ?? "").trim() || null,
-    author_company: String(formData.get("author_company") ?? "").trim() || null,
-    photo_url: String(formData.get("photo_url") ?? "").trim() || null,
-    quote: String(formData.get("quote") ?? "").trim(),
-  };
-
-  try {
-    await apiFetch<ClassroomTestimonial>(
-      `/api/admin/classrooms/${id}/testimonials/${testimonialId}`,
-      { method: "PATCH", body: JSON.stringify(payload) },
-    );
-  } catch (err) {
-    handleActionError(id, err);
-  }
-  redirect(editPath(id));
-}
-
-export async function removeClassroomTestimonialAction(id: string, testimonialId: string) {
-  try {
-    await apiFetch<void>(`/api/admin/classrooms/${id}/testimonials/${testimonialId}`, {
-      method: "DELETE",
-    });
-  } catch (err) {
-    handleActionError(id, err);
-  }
-  redirect(editPath(id));
-}
-
-export async function moveClassroomTestimonialAction(
-  id: string,
-  items: ClassroomTestimonial[],
-  itemId: string,
-  direction: "up" | "down",
-) {
-  const index = items.findIndex((i) => i.id === itemId);
-  const swapWith = direction === "up" ? index - 1 : index + 1;
-  if (index < 0 || swapWith < 0 || swapWith >= items.length) return;
-
-  const reordered = [...items];
-  [reordered[index], reordered[swapWith]] = [reordered[swapWith], reordered[index]];
-
-  try {
-    await apiFetch<void>(`/api/admin/classrooms/${id}/testimonials/reorder`, {
-      method: "PATCH",
-      body: JSON.stringify(reordered.map((item, i) => ({ id: item.id, order: i }))),
     });
   } catch (err) {
     handleActionError(id, err);

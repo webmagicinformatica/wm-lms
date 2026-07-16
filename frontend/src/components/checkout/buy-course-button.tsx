@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { createOrderAction, verifyOrderAction } from "@/app/courses/[slug]/actions";
+import { addToCartAction, createCartCheckoutAction, verifyCartCheckoutAction } from "@/app/cart/actions";
 
 declare global {
   interface Window {
@@ -42,35 +42,48 @@ export function BuyCourseButton({
     setPending(true);
     setError(null);
     try {
-      const order = await createOrderAction(courseId);
+      // Goes through the same cart machinery as the cart page (add item,
+      // checkout, verify) so a checkout that's started but never paid for
+      // shows up in the cart instead of vanishing -- this button just skips
+      // the "review your cart" step for a one-click feel.
+      const added = await addToCartAction({ courseId });
+      if (added.error) {
+        setError(added.error);
+        setPending(false);
+        return;
+      }
 
-      if (order.status === "free") {
+      const checkout = await createCartCheckoutAction("orders");
+
+      if (checkout.status === "free") {
         router.push("/student/my-courses");
+        router.refresh();
         return;
       }
 
       await loadRazorpayScript();
 
       const razorpay = new window.Razorpay({
-        key: order.razorpay_key_id,
-        amount: Math.round(Number(order.amount) * 100),
-        currency: order.currency,
-        name: "LMS",
+        key: checkout.razorpay_key_id,
+        amount: Math.round(Number(checkout.amount) * 100),
+        currency: checkout.currency,
+        name: "WebMagic Informatica",
         description: courseTitle,
-        order_id: order.razorpay_order_id,
+        order_id: checkout.razorpay_order_id,
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
           razorpay_signature: string;
         }) => {
           try {
-            await verifyOrderAction(
-              order.order_id,
-              response.razorpay_order_id,
+            await verifyCartCheckoutAction(
+              checkout.checkout_id,
+              { razorpayOrderId: response.razorpay_order_id },
               response.razorpay_payment_id,
               response.razorpay_signature,
             );
             router.push("/student/my-courses");
+            router.refresh();
           } catch {
             setError("Payment verification failed. Please contact support.");
           } finally {

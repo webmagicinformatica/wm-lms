@@ -2,6 +2,7 @@ import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { QuizAttemptAdmin } from "@/lib/types";
 import { StatTile } from "@/components/admin/stat-tile";
+import { AdminPageTabs, REFERENCE_DATA_TABS } from "@/components/admin/admin-page-tabs";
 
 type StudentGroup = {
   userId: string;
@@ -67,6 +68,7 @@ export default async function AdminQuizAttemptsPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={REFERENCE_DATA_TABS} />
       <h1 className="text-xl font-semibold">Quiz Attempts</h1>
 
       <div className="flex flex-wrap gap-4">

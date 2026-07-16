@@ -4,6 +4,7 @@ import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { CommunityReport, CommunityReportStatus } from "@/lib/types";
 import { AdminCommunityReportsTable } from "@/components/admin/admin-community-reports-table";
+import { AdminPageTabs, COMMUNITY_TABS } from "@/components/admin/admin-page-tabs";
 
 const STATUS_TABS: { label: string; value: CommunityReportStatus }[] = [
   { label: "Pending", value: "PENDING" },
@@ -28,19 +29,12 @@ export default async function AdminCommunityPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-semibold">Community Reports</h1>
-          <p className="text-sm text-muted">
-            {reports.length} {activeStatus.toLowerCase()}
-          </p>
-        </div>
-        <Link
-          href="/admin/community/posts"
-          className="rounded-md border border-border px-3 py-2 text-sm hover:bg-surface"
-        >
-          Browse all posts
-        </Link>
+      <AdminPageTabs tabs={COMMUNITY_TABS} />
+      <div>
+        <h1 className="text-xl font-semibold">Community Reports</h1>
+        <p className="text-sm text-muted">
+          {reports.length} {activeStatus.toLowerCase()}
+        </p>
       </div>
 
       <div className="flex w-fit gap-1 rounded-md border border-border bg-surface p-1">

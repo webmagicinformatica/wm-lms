@@ -3,6 +3,7 @@ import { apiFetch } from "@/lib/api-client";
 import { Category } from "@/lib/types";
 import { createCategoryAction, deleteCategoryAction } from "@/app/admin/categories/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { AdminPageTabs, REFERENCE_DATA_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminCategoriesPage({
   searchParams,
@@ -23,6 +24,7 @@ export default async function AdminCategoriesPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={REFERENCE_DATA_TABS} />
       <h1 className="text-xl font-semibold">Categories</h1>
       {error && (
         <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">

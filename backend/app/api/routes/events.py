@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -25,6 +25,7 @@ from app.schemas.event import (
     EventUpdate,
     ClassroomSummary,
 )
+from app.services.google_calendar import add_calendar_attendee, create_meet_event, delete_calendar_event
 from app.services.google_contacts import sync_google_contact
 from app.services.mailer import trigger_email
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
@@ -170,6 +171,26 @@ async def create_event(
     db.add(event)
     await db.commit()
     await db.refresh(event, attribute_names=["category", "tags", "tools"])
+
+    # Create the calendar invite immediately, with no attendees yet --
+    # register_for_event adds each registrant to it as they sign up.
+    calendar_event = await create_meet_event(
+        db,
+        source="event",
+        summary=event.title,
+        description=event.description or "",
+        starts_at=event.starts_at,
+        ends_at=event.ends_at or event.starts_at + timedelta(hours=1),
+        attendee_emails=[],
+    )
+    if calendar_event is not None:
+        google_event_id, meet_link = calendar_event
+        event.google_event_id = google_event_id
+        if not event.meeting_url and meet_link:
+            event.meeting_url = meet_link
+        await db.commit()
+        await db.refresh(event, attribute_names=["category", "tags", "tools"])
+
     return (await _events_to_read(db, [event]))[0]
 
 
@@ -238,6 +259,9 @@ async def delete_event(
     await db.delete(event)
     await db.commit()
 
+    if event.google_event_id:
+        await delete_calendar_event(db, event.google_event_id)
+
 
 @router.post(
     "/events/{event_id}/register",
@@ -287,6 +311,8 @@ async def register_for_event(
         },
     )
     sync_google_contact("event_registration", registration.name, registration.email, registration.phone)
+    if event.google_event_id:
+        await add_calendar_attendee(db, event.google_event_id, registration.email)
     return registration
 
 

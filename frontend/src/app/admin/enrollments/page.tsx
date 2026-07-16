@@ -6,6 +6,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { AdminEnrollmentsTable } from "@/components/admin/admin-enrollments-table";
 import { Pagination } from "@/components/admin/pagination";
 import { PageSizeSelect } from "@/components/admin/page-size-select";
+import { AdminPageTabs, COMMERCE_TABS } from "@/components/admin/admin-page-tabs";
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_PAGE_SIZE = 25;
@@ -34,6 +35,7 @@ export default async function AdminEnrollmentsPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={COMMERCE_TABS} />
       <h1 className="text-xl font-semibold">Manual Enrollment</h1>
 
       <form

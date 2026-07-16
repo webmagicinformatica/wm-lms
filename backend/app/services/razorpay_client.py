@@ -79,6 +79,24 @@ def cancel_subscription(razorpay_subscription_id: str, cancel_at_cycle_end: bool
     )
 
 
+def cancel_subscription_best_effort(razorpay_subscription_id: str) -> None:
+    """Like cancel_subscription, but swallows any error Razorpay returns.
+
+    Only use this for a subscription that was never actually authorized
+    (still CREATED, no live mandate) -- Razorpay may have no record of it at
+    all (e.g. test-mode data cleared, or the create call partially failed),
+    in which case there's nothing real to cancel on their end and a raw
+    exception here shouldn't block the local cancellation. Never use this
+    for a genuinely ACTIVE subscription -- a real recurring mandate failing
+    to cancel is a real problem the caller needs to know about, not
+    something to silently swallow.
+    """
+    try:
+        cancel_subscription(razorpay_subscription_id)
+    except Exception:
+        pass
+
+
 def verify_subscription_signature(
     razorpay_subscription_id: str, razorpay_payment_id: str, razorpay_signature: str
 ) -> bool:

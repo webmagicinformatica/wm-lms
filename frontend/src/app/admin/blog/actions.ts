@@ -1,10 +1,34 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { BlogPost } from "@/lib/types";
+import { BlogPost, BlogPostStatus } from "@/lib/types";
 import { parseTagNames } from "@/lib/tags";
+
+async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
+  const results = await Promise.allSettled(ids.map(fn));
+  const failed = results.filter((r) => r.status === "rejected").length;
+  return { succeeded: ids.length - failed, failed };
+}
+
+export async function bulkSetBlogPostStatusAction(ids: string[], status: BlogPostStatus) {
+  const result = await settleEach(ids, (id) =>
+    apiFetch<BlogPost>(`/api/admin/blog/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    }),
+  );
+  revalidatePath("/admin/blog");
+  return result;
+}
+
+export async function bulkDeleteBlogPostsAction(ids: string[]) {
+  const result = await settleEach(ids, (id) => apiFetch<void>(`/api/admin/blog/${id}`, { method: "DELETE" }));
+  revalidatePath("/admin/blog");
+  return result;
+}
 
 function editPath(id: string) {
   return `/admin/blog/${id}/edit`;

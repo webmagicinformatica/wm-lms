@@ -4,10 +4,14 @@ import { useState } from "react";
 
 export function EditorTabs({
   tabs,
+  defaultTabId,
 }: {
   tabs: { id: string; label: string; count?: number; content: React.ReactNode }[];
+  defaultTabId?: string;
 }) {
-  const [active, setActive] = useState(tabs[0].id);
+  const [active, setActive] = useState(
+    defaultTabId && tabs.some((tab) => tab.id === defaultTabId) ? defaultTabId : tabs[0].id,
+  );
 
   return (
     <div className="flex flex-col gap-6">

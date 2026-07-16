@@ -28,6 +28,13 @@ class User(Base):
     # admin from the community post browser), while leaving read access and
     # every other part of the account untouched.
     community_banned: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Instructor-only in practice: an extra attendee this instructor wants
+    # cc'd on every Google Calendar invite for their own office-hours
+    # bookings (see api/routes/instructor_slots.py::book_slot). Admin can
+    # also set this on an instructor's behalf, same override pattern as
+    # InstructorSlot. Talk to Advisor has its own separate, global
+    # equivalent -- GoogleCalendarSettings.cc_email.
+    calendar_cc_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

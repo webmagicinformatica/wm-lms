@@ -1,4 +1,11 @@
 from app.models.achievement import Achievement, AchievementAward, AchievementAwardStatus, AchievementTriggerType
+from app.models.advisor import (
+    AdvisorAvailabilityRule,
+    AdvisorEnquiry,
+    AdvisorEnquiryStatus,
+    AdvisorSlot,
+    AdvisorSlotStatus,
+)
 from app.models.batch import BatchStatus, DeliveryMode
 from app.models.blog import BlogPost, BlogPostStatus
 from app.models.blog_bookmark import BlogPostBookmark
@@ -8,6 +15,7 @@ from app.models.certificate import Certificate, CertificateStatus
 from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.contact_message import ContactMessage
 from app.models.db_backup import BackupFrequency, BackupSettings, BackupStatus, BackupTrigger, DbBackup
+from app.models.error_log import AppErrorLog
 from app.models.email import (
     EmailLog,
     EmailLogStatus,
@@ -28,6 +36,13 @@ from app.models.course import (
 from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
 from app.models.event import Event, EventType
 from app.models.event_registration import EventRegistration
+from app.models.gmail_oauth import GmailOAuthSettings, GmailOAuthState
+from app.models.google_calendar import (
+    GoogleCalendarOAuthState,
+    GoogleCalendarSettings,
+    GoogleCalendarSyncLog,
+    GoogleCalendarSyncStatus,
+)
 from app.models.google_contacts import (
     GoogleContactLink,
     GoogleContactsOAuthState,
@@ -36,7 +51,8 @@ from app.models.google_contacts import (
     GoogleContactSyncStatus,
 )
 from app.models.google_review import GoogleReview
-from app.models.instructor_slot import InstructorSlot, InstructorSlotStatus
+from app.models.homepage import FeaturedCourse
+from app.models.instructor_slot import InstructorAvailabilityRule, InstructorSlot, InstructorSlotStatus
 from app.models.job import ApplyMethod, EmploymentType, JobOpportunity, JobStatus
 from app.models.lab import CourseLabAttachment, Lab, LabType
 from app.models.lead_form import LeadFieldType, LeadForm, LeadFormField, LeadSubmission
@@ -55,7 +71,6 @@ from app.models.classroom import (
     ClassroomBatch,
     ClassroomCourse,
     ClassroomStatus,
-    ClassroomTestimonial,
 )
 from app.models.community import (
     CommunityPost,
@@ -95,6 +110,7 @@ from app.models.user import Role, User
 __all__ = [
     "Role",
     "User",
+    "AppErrorLog",
     "Course",
     "CourseStatus",
     "Section",
@@ -148,7 +164,6 @@ __all__ = [
     "ClassroomCourse",
     "ClassroomBatch",
     "ClassroomStatus",
-    "ClassroomTestimonial",
     "LeadForm",
     "LeadFormField",
     "LeadFieldType",
@@ -178,6 +193,12 @@ __all__ = [
     "CartItem",
     "InstructorSlot",
     "InstructorSlotStatus",
+    "InstructorAvailabilityRule",
+    "AdvisorAvailabilityRule",
+    "AdvisorSlot",
+    "AdvisorSlotStatus",
+    "AdvisorEnquiry",
+    "AdvisorEnquiryStatus",
     "LessonBookmark",
     "Certificate",
     "CertificateStatus",
@@ -207,6 +228,12 @@ __all__ = [
     "GoogleContactLink",
     "GoogleContactSyncLog",
     "GoogleContactSyncStatus",
+    "GoogleCalendarSettings",
+    "GoogleCalendarOAuthState",
+    "GoogleCalendarSyncLog",
+    "GoogleCalendarSyncStatus",
+    "GmailOAuthSettings",
+    "GmailOAuthState",
     "MenuItem",
     "FooterSettings",
     "FooterColumn",
@@ -217,4 +244,5 @@ __all__ = [
     "BackupStatus",
     "DbBackup",
     "PasswordResetToken",
+    "FeaturedCourse",
 ]

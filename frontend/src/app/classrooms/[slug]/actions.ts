@@ -1,7 +1,6 @@
 "use server";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { OrderCreateResponse } from "@/lib/types";
 
 export type LeadSubmitState = {
   success: boolean;
@@ -36,30 +35,4 @@ export async function submitLeadAction(
   }
 
   return { success: true, error: null };
-}
-
-export async function createClassroomOrderAction(
-  classroomId: string,
-  classroomBatchId?: string,
-): Promise<OrderCreateResponse> {
-  return apiFetch<OrderCreateResponse>("/api/orders", {
-    method: "POST",
-    body: JSON.stringify({ classroom_id: classroomId, classroom_batch_id: classroomBatchId ?? null }),
-  });
-}
-
-export async function verifyClassroomOrderAction(
-  orderId: string,
-  razorpayOrderId: string,
-  razorpayPaymentId: string,
-  razorpaySignature: string,
-): Promise<OrderCreateResponse> {
-  return apiFetch<OrderCreateResponse>(`/api/orders/${orderId}/verify`, {
-    method: "POST",
-    body: JSON.stringify({
-      razorpay_order_id: razorpayOrderId,
-      razorpay_payment_id: razorpayPaymentId,
-      razorpay_signature: razorpaySignature,
-    }),
-  });
 }

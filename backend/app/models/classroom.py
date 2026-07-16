@@ -128,11 +128,6 @@ class Classroom(Base):
     batches: Mapped[list["ClassroomBatch"]] = relationship(
         back_populates="classroom", cascade="all, delete-orphan", order_by="ClassroomBatch.start_date"
     )
-    testimonials: Mapped[list["ClassroomTestimonial"]] = relationship(
-        back_populates="classroom",
-        cascade="all, delete-orphan",
-        order_by="ClassroomTestimonial.order",
-    )
 
 
 class ClassroomCourse(Base):
@@ -169,18 +164,3 @@ class ClassroomBatch(Base):
     )
 
     classroom: Mapped[Classroom] = relationship(back_populates="batches")
-
-
-class ClassroomTestimonial(Base):
-    __tablename__ = "classroom_testimonials"
-
-    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
-    classroom_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("classrooms.id"))
-    author_name: Mapped[str] = mapped_column(String(255))
-    author_title: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    author_company: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    photo_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
-    quote: Mapped[str] = mapped_column(Text)
-    order: Mapped[int] = mapped_column(Integer, default=0)
-
-    classroom: Mapped[Classroom] = relationship(back_populates="testimonials")

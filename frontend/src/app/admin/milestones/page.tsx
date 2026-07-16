@@ -10,6 +10,7 @@ import {
 } from "@/app/admin/milestones/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
+import { AdminPageTabs, GAMIFICATION_TABS } from "@/components/admin/admin-page-tabs";
 
 const TRIGGER_LABELS: Record<Milestone["trigger_type"], string> = {
   COURSES_COMPLETED: "Courses completed (threshold)",
@@ -122,6 +123,7 @@ export default async function AdminMilestonesPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={GAMIFICATION_TABS} />
       <div>
         <h1 className="text-xl font-semibold">Milestones</h1>
         <p className="mt-1 text-sm text-muted">

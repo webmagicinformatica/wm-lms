@@ -25,6 +25,7 @@ from app.models.subscription import Subscription, SubscriptionPlan, Subscription
 from app.models.subscription_plan import SubscriptionPlanDefinition
 from app.models.user import Role, User
 from app.schemas.cart import (
+    CartCheckoutRequest,
     CartCheckoutResponse,
     CartCheckoutVerifyRequest,
     CartItemCreate,
@@ -39,6 +40,7 @@ from app.services.cart import fulfill_cart_checkout
 from app.services.enrollment import enroll_user, enroll_user_in_classroom
 from app.services.mailer import trigger_email
 from app.services.razorpay_client import (
+    cancel_subscription_best_effort,
     create_order as create_razorpay_order,
     create_subscription as create_razorpay_subscription,
     verify_payment_signature,
@@ -225,17 +227,40 @@ def _item_target(item: CartItem) -> Course | Classroom:
     return item.course if item.course is not None else item.classroom
 
 
+def _order_items(items: list[CartItem]) -> list[CartItem]:
+    return [item for item in items if item.plan is None]
+
+
 def _cart_currency(items: list[CartItem]) -> str | None:
-    return _item_target(items[0]).currency if items else None
+    order_items = _order_items(items)
+    return _item_target(order_items[0]).currency if order_items else None
 
 
 def _build_cart_read(
     items: list[CartItem], plan_defs: dict[SubscriptionPlan, SubscriptionPlanDefinition]
 ) -> CartRead:
     item_reads = [_cart_item_read(item, plan_defs) for item in items]
-    total = sum((_item_price_currency(item, plan_defs)[0] for item in items), Decimal("0"))
-    currency = _item_price_currency(items[0], plan_defs)[1] if items else "INR"
-    return CartRead(items=item_reads, item_count=len(item_reads), total_amount=total, currency=currency)
+    order_items = _order_items(items)
+    plan_item = next((item for item in items if item.plan is not None), None)
+
+    orders_subtotal = sum(
+        (_item_price_currency(item, plan_defs)[0] for item in order_items), Decimal("0")
+    )
+    plan_subtotal = _item_price_currency(plan_item, plan_defs)[0] if plan_item is not None else None
+    if order_items:
+        currency = _item_price_currency(order_items[0], plan_defs)[1]
+    elif plan_item is not None:
+        currency = _item_price_currency(plan_item, plan_defs)[1]
+    else:
+        currency = "INR"
+
+    return CartRead(
+        items=item_reads,
+        item_count=len(item_reads),
+        orders_subtotal=orders_subtotal,
+        plan_subtotal=plan_subtotal,
+        currency=currency,
+    )
 
 
 @router.get("/cart", response_model=CartRead)
@@ -257,10 +282,10 @@ async def add_cart_item(
     existing_items = await _load_cart_items(db, user.id)
 
     if payload.plan is not None:
-        if existing_items:
+        if any(item.plan is not None for item in existing_items):
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
-                detail="A subscription can't be combined with other items -- checkout or empty your cart first",
+                detail="A subscription is already in your cart",
             )
         plan_def = await _validate_plan_target(db, user, payload.plan)
         item = CartItem(user_id=user.id, plan=payload.plan)
@@ -273,12 +298,6 @@ async def add_cart_item(
             classroom_batch_id=None,
             plan=SubscriptionPlanDefinitionRead.model_validate(plan_def),
             added_at=item.created_at,
-        )
-
-    if any(item.plan is not None for item in existing_items):
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Remove the subscription from your cart before adding a course or classroom",
         )
 
     existing_currency = _cart_currency(existing_items)
@@ -342,30 +361,90 @@ async def remove_cart_item(
     item = await db.get(CartItem, item_id)
     if item is None or item.user_id != user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Cart item not found")
+
+    if item.plan is not None:
+        # A plan cart item and its CREATED Subscription are two views of the
+        # same pending checkout (see _checkout_plan_item) -- removing one
+        # from the cart must cancel the other, mirroring what cancelling
+        # from the profile page does to this cart item.
+        pending_subscription = await db.scalar(
+            select(Subscription).where(
+                Subscription.user_id == user.id,
+                Subscription.plan == item.plan,
+                Subscription.status == SubscriptionStatus.CREATED,
+            )
+        )
+        if pending_subscription is not None:
+            if pending_subscription.source == SubscriptionSource.RAZORPAY:
+                cancel_subscription_best_effort(pending_subscription.razorpay_subscription_id)
+            pending_subscription.status = SubscriptionStatus.CANCELLED
+            pending_subscription.cancelled_at = datetime.now(timezone.utc)
+    else:
+        # Same idea for a course/classroom that has a checkout started but
+        # never paid for -- a one-time Razorpay Order has no live mandate to
+        # cancel on their end (it just expires unused), so this only needs
+        # to update our own records.
+        pending_order = await db.scalar(
+            select(Order).where(
+                Order.user_id == user.id,
+                Order.course_id == item.course_id,
+                Order.classroom_id == item.classroom_id,
+                Order.status == OrderStatus.CREATED,
+            )
+        )
+        if pending_order is not None:
+            pending_order.status = OrderStatus.CANCELLED
+            if pending_order.cart_checkout_id is not None:
+                still_pending = await db.scalar(
+                    select(Order.id).where(
+                        Order.cart_checkout_id == pending_order.cart_checkout_id,
+                        Order.status == OrderStatus.CREATED,
+                        Order.id != pending_order.id,
+                    )
+                )
+                if still_pending is None:
+                    checkout = await db.get(CartCheckout, pending_order.cart_checkout_id)
+                    if checkout is not None and checkout.status == OrderStatus.CREATED:
+                        checkout.status = OrderStatus.CANCELLED
+
     await db.delete(item)
     await db.commit()
 
 
 async def _checkout_plan_item(db: AsyncSession, user: User, item: CartItem) -> CartCheckoutResponse:
-    plan_def = await _validate_plan_target(db, user, item.plan)
-
-    razorpay_subscription = create_razorpay_subscription(
-        plan_def.razorpay_plan_id, notes={"user_id": str(user.id)}
+    # The cart item stays put through the whole pending phase (deleted only
+    # on successful verification or explicit removal -- see
+    # _verify_plan_checkout / remove_cart_item), so re-hitting checkout for
+    # the same pending item (e.g. reopening the Razorpay modal after a
+    # dismiss) must resume the existing CREATED subscription rather than
+    # creating a second one on Razorpay's side.
+    existing = await db.scalar(
+        select(Subscription).where(
+            Subscription.user_id == user.id,
+            Subscription.plan == item.plan,
+            Subscription.status == SubscriptionStatus.CREATED,
+            Subscription.source == SubscriptionSource.RAZORPAY,
+        )
     )
-
-    subscription = Subscription(
-        user_id=user.id,
-        plan=item.plan,
-        status=SubscriptionStatus.CREATED,
-        source=SubscriptionSource.RAZORPAY,
-        razorpay_subscription_id=razorpay_subscription["id"],
-        amount=plan_def.price,
-        currency=plan_def.currency,
-    )
-    db.add(subscription)
-    await db.delete(item)
-    await db.commit()
-    await db.refresh(subscription)
+    if existing is not None:
+        subscription = existing
+    else:
+        plan_def = await _validate_plan_target(db, user, item.plan)
+        razorpay_subscription = create_razorpay_subscription(
+            plan_def.razorpay_plan_id, notes={"user_id": str(user.id)}
+        )
+        subscription = Subscription(
+            user_id=user.id,
+            plan=item.plan,
+            status=SubscriptionStatus.CREATED,
+            source=SubscriptionSource.RAZORPAY,
+            razorpay_subscription_id=razorpay_subscription["id"],
+            amount=plan_def.price,
+            currency=plan_def.currency,
+        )
+        db.add(subscription)
+        await db.commit()
+        await db.refresh(subscription)
 
     settings = get_settings()
     return CartCheckoutResponse(
@@ -378,21 +457,16 @@ async def _checkout_plan_item(db: AsyncSession, user: User, item: CartItem) -> C
     )
 
 
-@router.post("/cart/checkout", response_model=CartCheckoutResponse, status_code=status.HTTP_201_CREATED)
-async def checkout_cart(
-    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
-    db: AsyncSession = Depends(get_db),
+def _order_item_signature(item: CartItem) -> tuple[UUID | None, UUID | None, UUID | None]:
+    return (item.course_id, item.classroom_id, item.classroom_batch_id)
+
+
+async def _checkout_order_items(
+    db: AsyncSession, user: User, order_items: list[CartItem]
 ) -> CartCheckoutResponse:
-    items = await _load_cart_items(db, user.id)
-    if not items:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Cart is empty")
-
-    if items[0].plan is not None:
-        return await _checkout_plan_item(db, user, items[0])
-
     validated: list[tuple[CartItem, Course | Classroom]] = []
     currency: str | None = None
-    for item in items:
+    for item in order_items:
         if item.course_id is not None:
             target = await _validate_course_target(db, user, item.course_id)
         else:
@@ -404,6 +478,48 @@ async def checkout_cart(
                 status_code=status.HTTP_400_BAD_REQUEST, detail="Cart items use different currencies"
             )
         validated.append((item, target))
+
+    current_signature = {_order_item_signature(item) for item, _ in validated}
+
+    # Resume a still-pending checkout for the same items (e.g. the user
+    # reopened the Razorpay modal after dismissing it) instead of minting a
+    # second Razorpay order for them. If the cart has changed since that
+    # checkout was started, it no longer reflects what's about to be paid
+    # for -- cancel it and start clean.
+    existing_checkout = await db.scalar(
+        select(CartCheckout)
+        .where(CartCheckout.user_id == user.id, CartCheckout.status == OrderStatus.CREATED)
+        .order_by(CartCheckout.created_at.desc())
+    )
+    if existing_checkout is not None:
+        existing_orders = list(
+            await db.scalars(
+                select(Order).where(
+                    Order.cart_checkout_id == existing_checkout.id, Order.status == OrderStatus.CREATED
+                )
+            )
+        )
+        existing_signature = {
+            (order.course_id, order.classroom_id, order.classroom_batch_id) for order in existing_orders
+        }
+        if existing_orders and existing_signature == current_signature:
+            razorpay_payment = await db.scalar(
+                select(RazorpayPayment).where(RazorpayPayment.cart_checkout_id == existing_checkout.id)
+            )
+            if razorpay_payment is not None:
+                settings = get_settings()
+                return CartCheckoutResponse(
+                    status="pending",
+                    checkout_id=existing_checkout.id,
+                    amount=existing_checkout.amount,
+                    currency=existing_checkout.currency,
+                    razorpay_order_id=razorpay_payment.razorpay_order_id,
+                    razorpay_key_id=settings.razorpay_key_id,
+                )
+        for order in existing_orders:
+            order.status = OrderStatus.CANCELLED
+        existing_checkout.status = OrderStatus.CANCELLED
+        await db.commit()
 
     checkout = CartCheckout(
         user_id=user.id,
@@ -445,11 +561,10 @@ async def checkout_cart(
                     order_id=order.id,
                     classroom_batch_id=order.classroom_batch_id,
                 )
+            # Fulfilled instantly -- nothing left pending for this item.
+            await db.delete(item)
         else:
             paid_total += target.price
-
-    for item, _target in validated:
-        await db.delete(item)
 
     if paid_total == 0:
         checkout.status = OrderStatus.PAID
@@ -485,6 +600,41 @@ async def checkout_cart(
     )
 
 
+@router.post("/cart/checkout", response_model=CartCheckoutResponse, status_code=status.HTTP_201_CREATED)
+async def checkout_cart(
+    payload: CartCheckoutRequest | None = None,
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> CartCheckoutResponse:
+    items = await _load_cart_items(db, user.id)
+    if not items:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Cart is empty")
+
+    plan_item = next((item for item in items if item.plan is not None), None)
+    order_items = _order_items(items)
+
+    kind = payload.kind if payload is not None else None
+    if kind is None:
+        # A cart mixing a subscription with courses/classrooms is two
+        # independent Razorpay checkouts -- the caller must say which one.
+        # A homogeneous cart can only mean one thing, so infer it for them.
+        if plan_item is not None and order_items:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Your cart has both a subscription and courses/classrooms -- specify which to check out",
+            )
+        kind = "plan" if plan_item is not None else "orders"
+
+    if kind == "plan":
+        if plan_item is None:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No subscription in your cart")
+        return await _checkout_plan_item(db, user, plan_item)
+
+    if not order_items:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No courses or classrooms in your cart")
+    return await _checkout_order_items(db, user, order_items)
+
+
 async def _verify_plan_checkout(
     db: AsyncSession, user: User, subscription_id: UUID, payload: CartCheckoutVerifyRequest
 ) -> CartCheckoutResponse:
@@ -499,6 +649,13 @@ async def _verify_plan_checkout(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Signature verification failed")
 
     subscription.status = SubscriptionStatus.ACTIVE
+
+    cart_item = await db.scalar(
+        select(CartItem).where(CartItem.user_id == user.id, CartItem.plan == subscription.plan)
+    )
+    if cart_item is not None:
+        await db.delete(cart_item)
+
     await db.commit()
     await db.refresh(subscription)
     trigger_email(

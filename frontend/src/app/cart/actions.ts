@@ -41,8 +41,11 @@ export async function getCartAction(): Promise<Cart> {
   return apiFetch<Cart>("/api/cart");
 }
 
-export async function createCartCheckoutAction(): Promise<CartCheckoutResponse> {
-  return apiFetch<CartCheckoutResponse>("/api/cart/checkout", { method: "POST" });
+export async function createCartCheckoutAction(kind: "plan" | "orders"): Promise<CartCheckoutResponse> {
+  return apiFetch<CartCheckoutResponse>("/api/cart/checkout", {
+    method: "POST",
+    body: JSON.stringify({ kind }),
+  });
 }
 
 export async function verifyCartCheckoutAction(

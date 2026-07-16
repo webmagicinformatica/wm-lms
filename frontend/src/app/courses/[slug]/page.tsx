@@ -10,6 +10,7 @@ import { TagChips } from "@/components/ui/tag-chips";
 import { ToolBadges } from "@/components/ui/tool-badges";
 import { ExpandAllButton } from "@/components/course-detail/expand-all-button";
 import { ReviewStack } from "@/components/reviews/review-stack";
+import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
 import { formatDuration } from "@/lib/format";
 import {
   BeakerIcon,
@@ -466,6 +467,8 @@ export default async function CourseDetailPage({
                 <p className="text-xs text-muted">Instructor</p>
               </div>
             </div>
+
+            <TalkToAdvisorCard variant="inline" />
           </aside>
         </div>
 
@@ -475,7 +478,7 @@ export default async function CourseDetailPage({
             Talk to our training experts and get personalized guidance.
           </p>
           <Link
-            href="/login"
+            href="/talk-to-advisor"
             className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
           >
             Talk to Advisor

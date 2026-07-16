@@ -39,7 +39,7 @@ function fromLeadFormFields(fields: LeadFormField[]): EditableField[] {
  * Builds the `fields` JSON array a lead form's create/update action submits.
  * Order is implicit (array index) -- there's no separate reorder endpoint
  * here since LeadFormUpdate replaces the whole field list on save, unlike
- * Classroom's item/testimonial lists which reorder incrementally.
+ * Classroom's item list which reorders incrementally.
  */
 export function LeadFormFieldEditor({ defaultValue }: { defaultValue: LeadFormField[] }) {
   const [fields, setFields] = useState<EditableField[]>(fromLeadFormFields(defaultValue));

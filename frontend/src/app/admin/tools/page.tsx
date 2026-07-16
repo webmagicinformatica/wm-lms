@@ -5,6 +5,7 @@ import { createToolAction, deleteToolAction, updateToolAction } from "@/app/admi
 import { SubmitButton } from "@/components/ui/submit-button";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { ToolAvatar } from "@/components/ui/tool-icon";
+import { AdminPageTabs, REFERENCE_DATA_TABS } from "@/components/admin/admin-page-tabs";
 
 function ToolRow({ tool }: { tool: Tool }) {
   const iconInputId = `tool-icon-${tool.id}`;
@@ -66,6 +67,7 @@ export default async function AdminToolsPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={REFERENCE_DATA_TABS} />
       <div>
         <h1 className="text-xl font-semibold">Tools, Certs & Companies</h1>
         <p className="mt-1 text-sm text-muted">

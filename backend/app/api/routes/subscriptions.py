@@ -17,6 +17,7 @@ from app.schemas.subscription import SubscriptionRead
 from app.services.mailer import trigger_email
 from app.services.razorpay_client import (
     cancel_subscription as cancel_razorpay_subscription,
+    cancel_subscription_best_effort,
     verify_webhook_signature,
 )
 
@@ -110,29 +111,34 @@ async def cancel(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Subscription is not active")
 
     # A CREATED, still-Razorpay-sourced subscription was never actually
-    # paid for (checkout was started, then abandoned) -- its cart item was
-    # already cleared back when checkout was initiated (see cart.py), so
-    # cancelling it here would otherwise leave no trace for the user to
-    # retry from. Put the plan back in their cart, as long as doing so
-    # wouldn't violate the "cart is homogeneous" rule (skip silently if
-    # they've since added something else -- they can always re-add from
-    # /pricing).
+    # authorized (checkout was started, then abandoned) -- Razorpay may not
+    # even recognize the id anymore (e.g. stale/cleared data), so a raw
+    # cancel-API failure here shouldn't block the user from clearing it out.
+    # A genuinely ACTIVE subscription has a real live mandate, so a failed
+    # cancel there is a real problem the caller needs to see.
     was_never_paid = (
         subscription.status == SubscriptionStatus.CREATED
         and subscription.source == SubscriptionSource.RAZORPAY
     )
 
     if subscription.source == SubscriptionSource.RAZORPAY:
-        cancel_razorpay_subscription(subscription.razorpay_subscription_id)
+        if was_never_paid:
+            cancel_subscription_best_effort(subscription.razorpay_subscription_id)
+        else:
+            cancel_razorpay_subscription(subscription.razorpay_subscription_id)
     subscription.status = SubscriptionStatus.CANCELLED
     subscription.cancelled_at = datetime.now(timezone.utc)
 
-    if was_never_paid:
-        other_cart_items = await db.scalar(
-            select(CartItem).where(CartItem.user_id == user.id)
-        )
-        if other_cart_items is None:
-            db.add(CartItem(user_id=user.id, plan=subscription.plan))
+    # The cart item for a pending plan stays in the cart through the whole
+    # CREATED phase (see cart.py's _checkout_plan_item) -- it and this
+    # subscription are two views of the same pending purchase, so
+    # cancelling here must also clear it from the cart, mirroring what
+    # removing it from the cart does to this subscription.
+    cart_item = await db.scalar(
+        select(CartItem).where(CartItem.user_id == user.id, CartItem.plan == subscription.plan)
+    )
+    if cart_item is not None:
+        await db.delete(cart_item)
 
     await db.commit()
     await db.refresh(subscription)

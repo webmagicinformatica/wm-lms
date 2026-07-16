@@ -6,16 +6,17 @@ import { useRouter } from "next/navigation";
 import { createOfficeHourSlotAction } from "@/app/instructor/office-hours/actions";
 
 const fieldClass = "rounded-md border border-border bg-surface px-3 py-2 text-sm";
+const DURATION_OPTIONS = [15, 30, 45, 60];
 
 /** A client component (not a plain form action) because a datetime-local
  * input is a timezone-less string -- `new Date(value)` must run in the
  * instructor's own browser to resolve to the right UTC instant. Doing that
  * conversion server-side would silently use the server's timezone instead.
- * Every slot is a fixed 30-minute block (matches the student-facing 1
- * slot/week, 30-min booking rule), so there's only a start time to pick. */
-export function AddOfficeHourForm() {
+ * Duration defaults to 15 minutes but is configurable per slot. */
+export function AddOfficeHourForm({ instructorId }: { instructorId?: string } = {}) {
   const router = useRouter();
   const [start, setStart] = useState("");
+  const [duration, setDuration] = useState(15);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,7 +26,7 @@ export function AddOfficeHourForm() {
     setSaving(true);
     setError(null);
     try {
-      await createOfficeHourSlotAction(new Date(start).toISOString());
+      await createOfficeHourSlotAction(new Date(start).toISOString(), duration, instructorId);
       setStart("");
       router.refresh();
     } catch {
@@ -41,7 +42,7 @@ export function AddOfficeHourForm() {
       className="flex flex-wrap items-end gap-3 rounded-md border border-border bg-surface p-4"
     >
       <label className="flex flex-col gap-1 text-sm">
-        Start (30-minute slot)
+        Start
         <input
           type="datetime-local"
           value={start}
@@ -49,6 +50,16 @@ export function AddOfficeHourForm() {
           required
           className={fieldClass}
         />
+      </label>
+      <label className="flex flex-col gap-1 text-sm">
+        Duration
+        <select value={duration} onChange={(e) => setDuration(Number(e.target.value))} className={fieldClass}>
+          {DURATION_OPTIONS.map((minutes) => (
+            <option key={minutes} value={minutes}>
+              {minutes} min
+            </option>
+          ))}
+        </select>
       </label>
       <button
         type="submit"

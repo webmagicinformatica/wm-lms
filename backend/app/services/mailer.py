@@ -10,6 +10,8 @@ from sqlalchemy import select
 from app.core.crypto import decrypt_secret
 from app.database import AsyncSessionLocal
 from app.models.email import EmailLog, EmailLogStatus, EmailTrigger, SmtpEncryption, SmtpSettings
+from app.services import gmail_oauth
+from app.services.error_log import record_error
 
 logger = logging.getLogger("app.mailer")
 
@@ -66,18 +68,44 @@ async def _get_smtp_settings(db, *, require_active: bool) -> SmtpSettings | None
     return settings
 
 
+async def _resolve_channel(db, *, require_active: bool):
+    """Picks how outbound mail gets sent. A connected Gmail OAuth account
+    (app.services.gmail_oauth) always wins over the raw-credentials
+    SmtpSettings row when both are configured -- an admin who went through
+    the OAuth connect flow clearly wants that account used, and mixing the
+    two silently would be confusing. Falls back to SmtpSettings otherwise."""
+    gmail_settings = await (
+        gmail_oauth.get_active_settings(db) if require_active else gmail_oauth.get_connected_settings(db)
+    )
+    if gmail_settings is not None:
+        return "gmail", gmail_settings
+
+    smtp_settings = await _get_smtp_settings(db, require_active=require_active)
+    if smtp_settings is not None:
+        return "smtp", smtp_settings
+
+    return None, None
+
+
+def _send_sync(channel: str, settings, to_email: str, subject: str, html_body: str) -> None:
+    if channel == "gmail":
+        gmail_oauth.send_sync(settings, to_email, subject, html_body)
+    else:
+        _smtp_send(settings, to_email, subject, html_body)
+
+
 async def send_email(to_email: str, subject: str, html_body: str, *, trigger_key: str = "manual") -> None:
     """Sends immediately (awaited) and writes an EmailLog row -- used by the
     admin "send test email" actions, which want to know the outcome right
     away rather than fire-and-forget. Ignores is_active so an admin can test
     a connection before flipping the "Active" switch on."""
     async with AsyncSessionLocal() as db:
-        settings = await _get_smtp_settings(db, require_active=False)
+        channel, settings = await _resolve_channel(db, require_active=False)
         if settings is None:
-            raise RuntimeError("SMTP host/from address is not configured yet")
+            raise RuntimeError("No mail channel is configured yet (connect Gmail or set SMTP host/from address)")
 
         try:
-            await asyncio.to_thread(_smtp_send, settings, to_email, subject, html_body)
+            await asyncio.to_thread(_send_sync, channel, settings, to_email, subject, html_body)
             db.add(
                 EmailLog(
                     trigger_key=trigger_key,
@@ -107,7 +135,7 @@ async def _send_triggered_email(trigger_key: str, to_email: str, context: dict[s
         if trigger is None or not trigger.is_enabled:
             return
 
-        settings = await _get_smtp_settings(db, require_active=True)
+        channel, settings = await _resolve_channel(db, require_active=True)
         if settings is None:
             return
 
@@ -115,7 +143,7 @@ async def _send_triggered_email(trigger_key: str, to_email: str, context: dict[s
         body = render_template(trigger.body_html, context)
 
         try:
-            await asyncio.to_thread(_smtp_send, settings, to_email, subject, body)
+            await asyncio.to_thread(_send_sync, channel, settings, to_email, subject, body)
             db.add(
                 EmailLog(
                     trigger_key=trigger_key,
@@ -135,16 +163,24 @@ async def _send_triggered_email(trigger_key: str, to_email: str, context: dict[s
                     error_message=str(exc)[:2000],
                 )
             )
+            await record_error(exc, source="mail", method="trigger", path=f"{trigger_key}: {to_email}")
         await db.commit()
 
 
 async def get_notify_email(db) -> str | None:
     """Where internally-directed triggers (e.g. contact_form_received) should
-    go -- the admin's configured notify_email, falling back to from_email."""
+    go -- the admin's configured notify_email, falling back to from_email,
+    then to the connected Gmail account if that's the only channel set up
+    (a bare Gmail OAuth connection has no notify_email field of its own)."""
     settings = await db.scalar(select(SmtpSettings).limit(1))
-    if settings is None:
-        return None
-    return settings.notify_email or settings.from_email or None
+    if settings is not None and (settings.notify_email or settings.from_email):
+        return settings.notify_email or settings.from_email
+
+    gmail_settings = await gmail_oauth.get_connected_settings(db)
+    if gmail_settings is not None:
+        return gmail_settings.connected_email
+
+    return None
 
 
 def trigger_email(trigger_key: str, to_email: str, context: dict[str, str]) -> None:

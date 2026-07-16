@@ -1,5 +1,4 @@
 import asyncio
-from datetime import datetime, timedelta, timezone
 
 import requests
 from sqlalchemy import delete, func, select
@@ -12,9 +11,15 @@ from app.models.google_review import GoogleReview
 # own API limitation, not something a client can page around) -- Google
 # picks which 5 are "most relevant". There is no way to retrieve all 230+
 # reviews through this API; this is a small live sample, not the full list.
-SYNC_INTERVAL_DAYS = 30
 
 _place_id_cache: dict = {"place_id": None}
+
+
+class GoogleReviewsSyncError(RuntimeError):
+    """Raised when the Places API responds with a non-OK status (e.g. denied
+    key, billing not enabled, quota exceeded) -- distinct from a place that
+    legitimately has zero reviews, so callers can tell the two apart instead
+    of silently wiping the DB on every failed sync."""
 
 
 def _find_place_id(api_key: str, query: str) -> str | None:
@@ -24,7 +29,10 @@ def _find_place_id(api_key: str, query: str) -> str | None:
         timeout=10,
     )
     resp.raise_for_status()
-    candidates = resp.json().get("candidates") or []
+    data = resp.json()
+    if data.get("status") not in ("OK", "ZERO_RESULTS"):
+        raise GoogleReviewsSyncError(data.get("error_message") or data.get("status"))
+    candidates = data.get("candidates") or []
     return candidates[0]["place_id"] if candidates else None
 
 
@@ -39,7 +47,10 @@ def _fetch_place_reviews(api_key: str, place_id: str) -> list[dict]:
         timeout=10,
     )
     resp.raise_for_status()
-    result = resp.json().get("result", {})
+    data = resp.json()
+    if data.get("status") != "OK":
+        raise GoogleReviewsSyncError(data.get("error_message") or data.get("status"))
+    result = data.get("result", {})
     return [
         {
             "author_name": r.get("author_name"),
@@ -85,11 +96,14 @@ def get_profile_url() -> str | None:
 
 
 async def sync_reviews_to_db() -> int:
-    """Fetches fresh reviews from Google and replaces the google_reviews
-    table wholesale (Google only ever returns its top ~5 "most relevant"
-    reviews, so there's no meaningful history to accumulate). Returns the
+    """Fetches fresh reviews from Google and replaces the *synced* (source
+    "google") rows wholesale (Google only ever returns its top ~5 "most
+    relevant" reviews, so there's no meaningful history to accumulate).
+    Admin-added manual reviews (source "manual") are untouched. Returns the
     number of reviews stored; no-op (returns 0) if GOOGLE_PLACES_API_KEY
-    isn't configured."""
+    isn't configured. Raises GoogleReviewsSyncError on a failed API call
+    rather than wiping the previously-stored reviews -- a denied/failed
+    fetch is not the same thing as "this place really has zero reviews"."""
     settings = get_settings()
     if not settings.google_places_api_key:
         return 0
@@ -97,7 +111,7 @@ async def sync_reviews_to_db() -> int:
     reviews = await asyncio.to_thread(_sync_reviews_blocking)
 
     async with AsyncSessionLocal() as db:
-        await db.execute(delete(GoogleReview))
+        await db.execute(delete(GoogleReview).where(GoogleReview.source == "google"))
         for r in reviews:
             db.add(
                 GoogleReview(
@@ -113,11 +127,20 @@ async def sync_reviews_to_db() -> int:
     return len(reviews)
 
 
-async def needs_sync() -> bool:
-    """True if we've never synced, or the last sync was >= SYNC_INTERVAL_DAYS
-    ago. The background loop in app.main checks this once a day."""
+async def get_status() -> dict:
+    """Admin status snapshot -- does not call out to Google (place-id lookup
+    only happens during an actual sync), just reports what's configured and
+    what's currently stored in the DB."""
+    settings = get_settings()
     async with AsyncSessionLocal() as db:
-        last_fetched = await db.scalar(select(func.max(GoogleReview.fetched_at)))
-    if last_fetched is None:
-        return True
-    return datetime.now(timezone.utc) - last_fetched >= timedelta(days=SYNC_INTERVAL_DAYS)
+        review_count = await db.scalar(select(func.count()).select_from(GoogleReview))
+        last_synced_at = await db.scalar(
+            select(func.max(GoogleReview.fetched_at)).where(GoogleReview.source == "google")
+        )
+    return {
+        "configured": bool(settings.google_places_api_key),
+        "place_id": settings.google_place_id or _place_id_cache["place_id"],
+        "profile_url": get_profile_url(),
+        "review_count": review_count or 0,
+        "last_synced_at": last_synced_at,
+    }

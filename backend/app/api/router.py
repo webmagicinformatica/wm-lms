@@ -5,12 +5,16 @@ from app.api.routes import (
     admin_backups,
     admin_candidates,
     admin_email,
+    admin_errors,
+    admin_gmail_oauth,
+    admin_google_calendar,
     admin_google_contacts,
     admin_payments,
     admin_quiz_attempts,
     admin_subscription_plans,
     admin_subscriptions,
     admin_users,
+    advisor,
     analytics,
     auth,
     blog,
@@ -25,6 +29,7 @@ from app.api.routes import (
     dashboard,
     enrollments,
     events,
+    homepage,
     instructor_slots,
     jobs,
     leaderboard,
@@ -61,6 +66,7 @@ api_router.include_router(admin_subscription_plans.router)
 api_router.include_router(subscription_plans.router)
 api_router.include_router(events.router)
 api_router.include_router(instructor_slots.router)
+api_router.include_router(advisor.router)
 api_router.include_router(learning_paths.router)
 api_router.include_router(certifications.router)
 api_router.include_router(certificates.router)
@@ -79,8 +85,12 @@ api_router.include_router(admin_quiz_attempts.router)
 api_router.include_router(admin_users.router)
 api_router.include_router(admin_backups.router)
 api_router.include_router(admin_email.router)
+api_router.include_router(admin_errors.router)
 api_router.include_router(admin_google_contacts.router)
+api_router.include_router(admin_google_calendar.router)
+api_router.include_router(admin_gmail_oauth.router)
 api_router.include_router(community.router)
 api_router.include_router(blog.router)
 api_router.include_router(newsletter.router)
 api_router.include_router(site_content.router)
+api_router.include_router(homepage.router)

@@ -3,6 +3,7 @@ import { apiFetch } from "@/lib/api-client";
 import { CandidateProfile } from "@/lib/types";
 import { StatTile } from "@/components/admin/stat-tile";
 import { TagChips } from "@/components/ui/tag-chips";
+import { AdminPageTabs, CAREERS_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminCandidatesPage({
   searchParams,
@@ -23,6 +24,7 @@ export default async function AdminCandidatesPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={CAREERS_TABS} />
       <h1 className="text-xl font-semibold">Candidates</h1>
 
       <div className="flex flex-wrap gap-4">

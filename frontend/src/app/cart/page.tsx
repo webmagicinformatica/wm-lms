@@ -10,6 +10,8 @@ import { CartIcon } from "@/components/ui/icons";
 export default async function CartPage() {
   await requireRole("ADMIN", "STUDENT");
   const cart = await apiFetch<Cart>("/api/cart");
+  const planItem = cart.items.find((item) => item.plan) ?? null;
+  const orderItems = cart.items.filter((item) => !item.plan);
 
   return (
     <main className="flex-1 bg-background">
@@ -39,70 +41,85 @@ export default async function CartPage() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            <div className="flex flex-col gap-3 lg:col-span-2">
-              {cart.items.map((item) => {
-                if (item.plan) {
-                  return (
-                    <div
-                      key={item.id}
-                      className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4"
-                    >
-                      <Link
-                        href="/pricing"
-                        className="flex-1 font-medium text-foreground hover:text-accent"
-                      >
-                        {item.plan.name} plan
-                        <span className="ml-2 rounded-full bg-background px-2 py-0.5 text-xs text-muted">
-                          Subscription
-                        </span>
-                      </Link>
-                      <span className="text-sm font-semibold text-foreground">
-                        {item.plan.currency} {item.plan.price}
-                        <span className="font-normal text-muted"> / mo</span>
-                      </span>
-                      <RemoveCartItemButton itemId={item.id} />
-                    </div>
-                  );
-                }
-
-                const target = item.course ?? item.classroom!;
-                const href = item.course ? `/courses/${target.slug}` : `/classrooms/${target.slug}`;
-                const isFree = Number(target.price) === 0;
-                return (
-                  <div
-                    key={item.id}
-                    className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4"
-                  >
+          <div className="flex flex-col gap-10">
+            {planItem && (
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+                <div className="flex flex-col gap-3 lg:col-span-2">
+                  <h2 className="text-sm font-semibold text-muted">Subscription</h2>
+                  <div className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4">
                     <Link
-                      href={href}
+                      href="/pricing"
                       className="flex-1 font-medium text-foreground hover:text-accent"
                     >
-                      {target.title}
-                      <span className="ml-2 rounded-full bg-background px-2 py-0.5 text-xs text-muted">
-                        {item.course ? "Course" : "Classroom"}
-                      </span>
+                      {planItem.plan!.name} plan
                     </Link>
                     <span className="text-sm font-semibold text-foreground">
-                      {isFree ? "Free" : `${target.currency} ${target.price}`}
+                      {planItem.plan!.currency} {planItem.plan!.price}
+                      <span className="font-normal text-muted"> / mo</span>
                     </span>
-                    <RemoveCartItemButton itemId={item.id} />
+                    <RemoveCartItemButton itemId={planItem.id} />
                   </div>
-                );
-              })}
-            </div>
+                </div>
 
-            <aside className="h-fit rounded-xl border border-border bg-surface p-5">
-              <div className="flex items-center justify-between border-b border-border pb-3">
-                <span className="text-sm text-muted">Total</span>
-                <span className="text-xl font-bold text-foreground">
-                  {cart.currency} {cart.total_amount}
-                </span>
+                <aside className="h-fit rounded-xl border border-border bg-surface p-5">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
+                    <span className="text-sm text-muted">Subscription total</span>
+                    <span className="text-xl font-bold text-foreground">
+                      {cart.currency} {cart.plan_subtotal}
+                      <span className="text-sm font-normal text-muted"> / mo</span>
+                    </span>
+                  </div>
+                  <div className="pt-4">
+                    <CartCheckoutButton kind="plan" itemCount={1} label="Checkout subscription" />
+                  </div>
+                </aside>
               </div>
-              <div className="pt-4">
-                <CartCheckoutButton itemCount={cart.item_count} />
+            )}
+
+            {orderItems.length > 0 && (
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+                <div className="flex flex-col gap-3 lg:col-span-2">
+                  <h2 className="text-sm font-semibold text-muted">Courses & classrooms</h2>
+                  {orderItems.map((item) => {
+                    const target = item.course ?? item.classroom!;
+                    const href = item.course ? `/courses/${target.slug}` : `/classrooms/${target.slug}`;
+                    const isFree = Number(target.price) === 0;
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4"
+                      >
+                        <Link
+                          href={href}
+                          className="flex-1 font-medium text-foreground hover:text-accent"
+                        >
+                          {target.title}
+                          <span className="ml-2 rounded-full bg-background px-2 py-0.5 text-xs text-muted">
+                            {item.course ? "Course" : "Classroom"}
+                          </span>
+                        </Link>
+                        <span className="text-sm font-semibold text-foreground">
+                          {isFree ? "Free" : `${target.currency} ${target.price}`}
+                        </span>
+                        <RemoveCartItemButton itemId={item.id} />
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <aside className="h-fit rounded-xl border border-border bg-surface p-5">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
+                    <span className="text-sm text-muted">Total</span>
+                    <span className="text-xl font-bold text-foreground">
+                      {cart.currency} {cart.orders_subtotal}
+                    </span>
+                  </div>
+                  <div className="pt-4">
+                    <CartCheckoutButton kind="orders" itemCount={orderItems.length} />
+                  </div>
+                </aside>
               </div>
-            </aside>
+            )}
           </div>
         )}
       </div>

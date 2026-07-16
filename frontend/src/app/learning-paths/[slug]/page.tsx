@@ -11,6 +11,7 @@ import { ToolBadges } from "@/components/ui/tool-badges";
 import { ProgressRing } from "@/components/ui/progress-ring";
 import { PathTabs } from "@/components/learning-path/path-tabs";
 import { CopyLinkButton } from "@/components/learning-path/copy-link-button";
+import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
 import {
   ChevronRightIcon,
   CheckCircleIcon,
@@ -475,6 +476,8 @@ export default async function LearningPathDetailPage({
                 <CopyLinkButton path={`/learning-paths/${path.slug}`} />
               </div>
             </div>
+
+            <TalkToAdvisorCard />
           </aside>
         </div>
       </div>

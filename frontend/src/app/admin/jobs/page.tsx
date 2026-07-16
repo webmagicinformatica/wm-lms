@@ -3,7 +3,8 @@ import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { Job } from "@/lib/types";
-import { LiveLink } from "@/components/admin/live-link";
+import { AdminJobsTable } from "@/components/admin/admin-jobs-table";
+import { AdminPageTabs, CAREERS_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminJobsPage() {
   await requireRole("ADMIN");
@@ -11,6 +12,7 @@ export default async function AdminJobsPage() {
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={CAREERS_TABS} />
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">Job Opportunities</h1>
@@ -24,29 +26,7 @@ export default async function AdminJobsPage() {
         </Link>
       </div>
 
-      {jobs.length === 0 ? (
-        <p className="text-sm text-muted">No job listings yet.</p>
-      ) : (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {jobs.map((job) => (
-            <li
-              key={job.id}
-              className="flex flex-col gap-2 rounded-md border border-border bg-surface p-4 hover:border-accent"
-            >
-              <Link href={`/admin/jobs/${job.id}/edit`} className="flex flex-col gap-1">
-                <span className="font-medium">
-                  {job.title} <span className="font-normal text-muted">· {job.company_name}</span>
-                </span>
-                <span className="flex items-center gap-3 text-xs text-muted">
-                  <span>{job.employment_type.replace("_", " ")}</span>
-                  <span>{job.status}</span>
-                </span>
-              </Link>
-              {job.status === "PUBLISHED" && <LiveLink href={`/jobs/${job.slug}`} />}
-            </li>
-          ))}
-        </ul>
-      )}
+      {jobs.length === 0 ? <p className="text-sm text-muted">No job listings yet.</p> : <AdminJobsTable jobs={jobs} />}
     </main>
   );
 }

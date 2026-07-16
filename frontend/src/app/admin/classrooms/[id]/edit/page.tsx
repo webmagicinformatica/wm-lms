@@ -8,27 +8,22 @@ import { ClassroomCompaniesForm } from "@/components/admin/classroom-companies-f
 import { ClassroomContentFileForm } from "@/components/admin/classroom-content-file-form";
 import { ClassroomLeadFormSelect } from "@/components/admin/classroom-lead-form-select";
 import { ClassroomEventsList } from "@/components/admin/classroom-events-list";
-import { TestimonialList } from "@/components/admin/testimonial-list";
 import { ClassroomBatchList } from "@/components/admin/classroom-batch-list";
 import { CuratedListItems } from "@/components/admin/curated-list-items";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 import { LiveLink } from "@/components/admin/live-link";
 import {
   addClassroomItemAction,
-  addClassroomTestimonialAction,
   deleteClassroomAction,
   moveClassroomItemAction,
-  moveClassroomTestimonialAction,
   publishClassroomAction,
   removeClassroomItemAction,
-  removeClassroomTestimonialAction,
   updateClassroomAction,
   updateClassroomCompaniesAction,
   updateClassroomContentFileAction,
   updateClassroomLeadFormAction,
   updateClassroomMarketingAction,
   updateClassroomStatsAction,
-  updateClassroomTestimonialAction,
 } from "@/app/admin/classrooms/actions";
 
 export default async function EditClassroomPage({
@@ -124,21 +119,6 @@ export default async function EditClassroomPage({
               <ClassroomStatsForm
                 classroom={classroom}
                 updateAction={updateClassroomStatsAction.bind(null, classroom.id)}
-              />
-            ),
-          },
-          {
-            id: "testimonials",
-            label: "Testimonials",
-            count: classroom.testimonials.length,
-            content: (
-              <TestimonialList
-                entityId={classroom.id}
-                items={classroom.testimonials}
-                moveItemAction={moveClassroomTestimonialAction}
-                removeItemAction={removeClassroomTestimonialAction}
-                updateItemAction={updateClassroomTestimonialAction}
-                addItemAction={addClassroomTestimonialAction}
               />
             ),
           },

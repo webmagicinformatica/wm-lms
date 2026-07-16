@@ -78,37 +78,6 @@ class ClassroomRead(BaseModel):
     model_config = {"from_attributes": True, "populate_by_name": True}
 
 
-class ClassroomTestimonialCreate(BaseModel):
-    author_name: str
-    author_title: str | None = None
-    author_company: str | None = None
-    photo_url: str | None = None
-    quote: str
-    order: int = 0
-
-
-class ClassroomTestimonialUpdate(BaseModel):
-    author_name: str | None = None
-    author_title: str | None = None
-    author_company: str | None = None
-    photo_url: str | None = None
-    quote: str | None = None
-    order: int | None = None
-
-
-class ClassroomTestimonialRead(BaseModel):
-    id: UUID
-    classroom_id: UUID
-    author_name: str
-    author_title: str | None
-    author_company: str | None
-    photo_url: str | None
-    quote: str
-    order: int
-
-    model_config = {"from_attributes": True}
-
-
 class ClassroomItemAdd(BaseModel):
     course_id: UUID
     order: int = 0
@@ -168,7 +137,6 @@ class ClassroomBatchRead(BaseModel):
 class ClassroomDetailRead(ClassroomRead):
     items: list[ClassroomItemRead] = []
     batches: list[ClassroomBatchRead] = []
-    testimonials: list[ClassroomTestimonialRead] = []
     hiring_partners: list[ToolRead] = []
     financing_partners: list[ToolRead] = []
     lead_form_id: UUID | None = None
@@ -226,7 +194,6 @@ class ClassroomCatalogDetail(BaseModel):
     certs: list[ToolRead] = []
     courses: list[CourseCatalogItem] = []
     batches: list[ClassroomBatchRead] = []
-    testimonials: list[ClassroomTestimonialRead] = []
     hiring_partners: list[ToolRead] = []
     financing_partners: list[ToolRead] = []
     lead_form: LeadFormPublicRead | None = None

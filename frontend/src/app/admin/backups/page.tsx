@@ -4,6 +4,7 @@ import { BackupSettings, DbBackup } from "@/lib/types";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { FieldGroup } from "@/components/ui/field-group";
 import { AdminBackupsTable } from "@/components/admin/admin-backups-table";
+import { AdminPageTabs, SYSTEM_TABS } from "@/components/admin/admin-page-tabs";
 import { updateBackupSettingsAction } from "./actions";
 
 const FREQUENCIES: BackupSettings["frequency"][] = ["DAILY", "WEEKLY", "MONTHLY"];
@@ -22,7 +23,8 @@ export default async function AdminBackupsPage({
   ]);
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={SYSTEM_TABS} />
       <div>
         <h1 className="text-xl font-semibold">Database Backups</h1>
         <p className="text-sm text-muted">

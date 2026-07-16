@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { LeadFormPage } from "@/lib/types";
-import { LeadFormsTabs } from "@/components/admin/lead-forms-tabs";
+import { AdminPageTabs, BOOKINGS_TABS } from "@/components/admin/admin-page-tabs";
 import { Pagination } from "@/components/admin/pagination";
 import { PageSizeSelect } from "@/components/admin/page-size-select";
 
@@ -50,7 +50,7 @@ export default async function AdminLeadFormsPage({
         </Link>
       </div>
 
-      <LeadFormsTabs active="forms" />
+      <AdminPageTabs tabs={BOOKINGS_TABS} />
 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <form className="flex flex-wrap items-end gap-3">

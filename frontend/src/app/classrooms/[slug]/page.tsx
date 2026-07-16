@@ -1,6 +1,6 @@
 import { apiFetchOrNotFound, apiFetch } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
-import { ClassroomCatalogDetail, Event, StudentEnrollment } from "@/lib/types";
+import { ClassroomCatalogDetail, Event, GoogleReviewList, StudentEnrollment } from "@/lib/types";
 import { ClassroomHero } from "@/components/classroom-detail/classroom-hero";
 import { SectionNav } from "@/components/classroom-detail/section-nav";
 import { StickyCtaSidebar } from "@/components/classroom-detail/sticky-cta-sidebar";
@@ -30,6 +30,11 @@ export default async function ClassroomDetailPage({
   const demoEvent =
     classroomEvents.find((e) => e.type === "DEMO_LECTURE") ?? classroomEvents[0] ?? null;
 
+  // Site-wide Google Reviews carousel (shared across all classroom pages),
+  // replacing what used to be per-classroom admin-curated testimonials.
+  const reviewData = await apiFetch<GoogleReviewList>("/api/reviews?min_rating=4&limit=5");
+  const reviews = reviewData.items.filter((r) => !!r.text);
+
   let isFullyEnrolled = false;
   if (session && (session.role === "STUDENT" || session.role === "ADMIN") && classroom.courses.length > 0) {
     const enrollments = await apiFetch<StudentEnrollment[]>("/api/student/enrollments");
@@ -53,7 +58,7 @@ export default async function ClassroomDetailPage({
     classroom.certs.length > 0;
   const hasSkillsTools = classroom.tools.length > 0 || classroom.skills_covered.length > 0;
   const hasCareerSupport = classroom.career_support_features.length > 0 || classroom.batch_profile.length > 0;
-  const hasReviews = classroom.testimonials.length > 0 || classroom.hiring_partners.length > 0;
+  const hasReviews = reviews.length > 0 || classroom.hiring_partners.length > 0;
   const hasPricing =
     !isFree &&
     (!!(classroom.installment_amount && classroom.installment_months) ||
@@ -112,7 +117,7 @@ export default async function ClassroomDetailPage({
 
           {hasReviews && (
             <div id="reviews" className="flex scroll-mt-32 flex-col gap-12">
-              <TestimonialsCarousel testimonials={classroom.testimonials} />
+              <TestimonialsCarousel testimonials={reviews} profileUrl={reviewData.profile_url} />
               <HiringCompaniesLogos companies={classroom.hiring_partners} />
             </div>
           )}

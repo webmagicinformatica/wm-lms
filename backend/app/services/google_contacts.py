@@ -18,8 +18,16 @@ from app.models.google_contacts import (
     GoogleContactSyncLog,
     GoogleContactSyncStatus,
 )
+from app.services.error_log import record_error
 
 logger = logging.getLogger("app.google_contacts")
+
+
+def _raise_for_status_logged(resp: requests.Response) -> None:
+    if not resp.ok:
+        logger.warning("Google API call failed (%s) %s: %s", resp.status_code, resp.url, resp.text)
+    resp.raise_for_status()
+
 
 TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
 AUTHORIZE_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -30,6 +38,20 @@ PEOPLE_API_BASE = "https://people.googleapis.com/v1"
 # the contacts scope.
 SCOPES = "https://www.googleapis.com/auth/contacts https://www.googleapis.com/auth/userinfo.email"
 STATE_TTL_MINUTES = 10
+
+# Human-readable label for each sync_google_contact() `source` key, written
+# into the contact's Notes field at creation time (see _create_contact_sync)
+# so anyone looking at the contact in Google Contacts can see how it first
+# got there. Falls back to the raw source key if a new one is added here
+# without a label.
+SOURCE_LABELS = {
+    "signup": "Signup",
+    "phone_gate": "Phone number added (phone gate)",
+    "event_registration": "Event registration",
+    "lead_capture": "Lead form / brochure download",
+    "contact_form": "Contact form",
+    "advisor_enquiry": "Talk to Advisor booking",
+}
 
 # Fire-and-forget sends are scheduled via asyncio.create_task -- keep a
 # reference to each task so it isn't garbage-collected mid-flight, mirroring
@@ -63,7 +85,7 @@ def _exchange_code_for_tokens(code: str) -> dict:
         },
         timeout=10,
     )
-    resp.raise_for_status()
+    _raise_for_status_logged(resp)
     return resp.json()
 
 
@@ -79,7 +101,7 @@ def _refresh_access_token_sync(refresh_token: str) -> str:
         },
         timeout=10,
     )
-    resp.raise_for_status()
+    _raise_for_status_logged(resp)
     return resp.json()["access_token"]
 
 
@@ -87,11 +109,11 @@ def _fetch_connected_email_sync(access_token: str) -> str:
     resp = requests.get(
         USERINFO_ENDPOINT, headers={"Authorization": f"Bearer {access_token}"}, timeout=10
     )
-    resp.raise_for_status()
+    _raise_for_status_logged(resp)
     return resp.json().get("email", "")
 
 
-def _create_contact_sync(access_token: str, name: str, email: str | None, phone: str | None) -> str:
+def _create_contact_sync(access_token: str, name: str, email: str | None, phone: str | None, source: str) -> str:
     body: dict = {}
     if name:
         body["names"] = [{"givenName": name}]
@@ -99,6 +121,11 @@ def _create_contact_sync(access_token: str, name: str, email: str | None, phone:
         body["emailAddresses"] = [{"value": email}]
     if phone:
         body["phoneNumbers"] = [{"value": phone}]
+    # Only set at creation, never touched by _update_contact_sync -- a
+    # permanent record of how this contact first entered the system, not
+    # overwritten by whatever source happens to sync it next.
+    label = SOURCE_LABELS.get(source, source)
+    body["biographies"] = [{"value": f"Created via: {label}", "contentType": "TEXT_PLAIN"}]
 
     resp = requests.post(
         f"{PEOPLE_API_BASE}/people:createContact",
@@ -106,7 +133,7 @@ def _create_contact_sync(access_token: str, name: str, email: str | None, phone:
         json=body,
         timeout=10,
     )
-    resp.raise_for_status()
+    _raise_for_status_logged(resp)
     return resp.json()["resourceName"]
 
 
@@ -124,7 +151,7 @@ def _update_contact_sync(
         headers={"Authorization": f"Bearer {access_token}"},
         timeout=10,
     )
-    get_resp.raise_for_status()
+    _raise_for_status_logged(get_resp)
     etag = get_resp.json()["etag"]
 
     body: dict = {"etag": etag}
@@ -148,7 +175,7 @@ def _update_contact_sync(
         json=body,
         timeout=10,
     )
-    resp.raise_for_status()
+    _raise_for_status_logged(resp)
 
 
 def _upsert_contact_sync(
@@ -157,11 +184,12 @@ def _upsert_contact_sync(
     email: str | None,
     phone: str | None,
     existing_resource_name: str | None,
+    source: str,
 ) -> str:
     if existing_resource_name:
         _update_contact_sync(access_token, existing_resource_name, name, email, phone)
         return existing_resource_name
-    return _create_contact_sync(access_token, name, email, phone)
+    return _create_contact_sync(access_token, name, email, phone, source)
 
 
 async def _find_link(
@@ -196,6 +224,7 @@ async def _sync_contact(source: str, name: str, email: str | None, phone: str | 
                 email,
                 phone,
                 link.resource_name if link else None,
+                source,
             )
 
             if link is None:
@@ -227,6 +256,7 @@ async def _sync_contact(source: str, name: str, email: str | None, phone: str | 
                     error_message=str(exc)[:2000],
                 )
             )
+            await record_error(exc, source="google_contacts", method="sync", path=f"{source}: {email or phone or ''}")
         await db.commit()
 
 

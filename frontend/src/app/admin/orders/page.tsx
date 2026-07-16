@@ -6,6 +6,7 @@ import { RevenueByMonthChart } from "@/components/admin/revenue-by-month-chart";
 import { RevenueByCourseChart } from "@/components/admin/revenue-by-course-chart";
 import { RevenueByClassroomChart } from "@/components/admin/revenue-by-classroom-chart";
 import { AdminOrdersTable } from "@/components/admin/admin-orders-table";
+import { AdminPageTabs, COMMERCE_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminOrdersPage() {
   await requireRole("ADMIN");
@@ -17,6 +18,7 @@ export default async function AdminOrdersPage() {
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={COMMERCE_TABS} />
       <h1 className="text-xl font-semibold">Orders & Revenue</h1>
 
       <div className="flex flex-wrap gap-4">

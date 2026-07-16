@@ -69,7 +69,7 @@ export function SubscribeButton({
         return;
       }
 
-      const checkout = await createCartCheckoutAction();
+      const checkout = await createCartCheckoutAction("plan");
 
       await loadRazorpayScript();
 

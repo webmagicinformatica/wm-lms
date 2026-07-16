@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { findStaticImage } from "@/lib/static-image";
-import { Event, LearningPathCatalogItem } from "@/lib/types";
+import { ClassroomCatalogItem, CourseCatalogItem, Event, LearningPathCatalogItem } from "@/lib/types";
+import { ExploreTile } from "@/components/explore-tile";
 import {
   BeakerIcon,
   BriefcaseIcon,
@@ -16,6 +17,7 @@ import {
   UsersIcon,
 } from "@/components/ui/icons";
 import { ReviewStack } from "@/components/reviews/review-stack";
+import { TalkToAdvisorButton } from "@/components/talk-to-advisor-card";
 import { UpcomingEventsPanel } from "@/components/events/upcoming-events-panel";
 import { ALUMNI_COMPANY_LOGOS, AlumniLogoSlot } from "@/components/ui/company-logos";
 
@@ -68,6 +70,17 @@ const HOME_TRACK_SLUGS: {
   },
 ];
 
+// Cycled per-card (classrooms/courses have no dedicated icon field),
+// unrelated to HOME_TRACK_SLUGS' cloud/devops/ai icons above -- just visual
+// variety, and distinct sets so the two sections don't look identical.
+const CLASSROOM_TILE_ICONS = [BroadcastIcon, UsersIcon, TrophyIcon, LayersIcon];
+const COURSE_TILE_ICONS = [BeakerIcon, SparkleIcon, LayersIcon, BroadcastIcon];
+
+function cycledIcon(icons: typeof CLASSROOM_TILE_ICONS, index: number, className: string) {
+  const Icon = icons[index % icons.length];
+  return <Icon className={className} />;
+}
+
 function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; label: string }) {
   return (
     <div className="flex items-center gap-3">
@@ -83,9 +96,11 @@ function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; la
 }
 
 export default async function HomePage() {
-  const [learningPaths, events] = await Promise.all([
+  const [learningPaths, events, featuredCourses, classrooms] = await Promise.all([
     apiFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
     apiFetch<Event[]>("/api/events"),
+    apiFetch<CourseCatalogItem[]>("/api/catalog/featured-courses"),
+    apiFetch<ClassroomCatalogItem[]>("/api/catalog/classrooms"),
   ]);
 
   const homeTracks = HOME_TRACK_SLUGS.flatMap((t) => {
@@ -147,12 +162,7 @@ export default async function HomePage() {
               >
                 Explore Courses &rarr;
               </Link>
-              <Link
-                href="/login"
-                className="rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface"
-              >
-                Talk to an Advisor
-              </Link>
+              <TalkToAdvisorButton />
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-5 text-sm text-muted">
               {FEATURE_ROW.map((f) => (
@@ -203,12 +213,82 @@ export default async function HomePage() {
         </div>
       </div>
 
+      {/* All classrooms */}
+      {classrooms.length > 0 && (
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-10">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground">Explore Our Classrooms</h2>
+              <p className="mt-1 text-sm text-muted">
+                Bundled training programs run as live, scheduled batches
+              </p>
+            </div>
+            <Link href="/classrooms" className="text-sm font-medium text-accent">
+              View all classrooms &rarr;
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {classrooms.map((classroom, index) => (
+              <ExploreTile
+                key={classroom.id}
+                href={`/classrooms/${classroom.slug}`}
+                icon={cycledIcon(CLASSROOM_TILE_ICONS, index, "h-14 w-14")}
+                badge={classroom.category?.name ?? "Classroom"}
+                title={classroom.title}
+                description={classroom.description}
+                ctaLabel="View Classroom"
+                tools={[...classroom.tools, ...classroom.certs]}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Featured courses (admin-curated, /admin/homepage) */}
+      {featuredCourses.length > 0 && (
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-10">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground">Featured Courses</h2>
+              <p className="mt-1 text-sm text-muted">Hand-picked courses to get you started</p>
+            </div>
+            <Link href="/courses" className="text-sm font-medium text-accent">
+              View all courses &rarr;
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredCourses.map((course, index) => (
+              <ExploreTile
+                key={course.id}
+                href={`/courses/${course.slug}`}
+                icon={cycledIcon(COURSE_TILE_ICONS, index, "h-14 w-14")}
+                badge={course.category?.name ?? "Course"}
+                title={course.title}
+                description={course.description}
+                meta={
+                  course.lesson_count > 0
+                    ? `${course.lesson_count} ${course.lesson_count === 1 ? "lesson" : "lessons"}`
+                    : "Coming soon"
+                }
+                ctaLabel="View Course"
+                tools={[...course.tools, ...course.certs]}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Learning tracks (real learning paths: cloud, devops, ai) */}
       {homeTracks.length > 0 && (
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-10">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-foreground">Explore Our Learning Tracks</h2>
-            <p className="mt-1 text-sm text-muted">Curated programs designed for real-world impact</p>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground">Explore Our Learning Tracks</h2>
+              <p className="mt-1 text-sm text-muted">Curated programs designed for real-world impact</p>
+            </div>
+            <Link href="/learning-paths" className="text-sm font-medium text-accent">
+              View all learning paths &rarr;
+            </Link>
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {homeTracks.map(({ badge, title, description, icon, tools, path }) => (

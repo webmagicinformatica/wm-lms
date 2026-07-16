@@ -82,8 +82,8 @@ async def test_smtp_settings(
     try:
         await send_email(
             payload.to_email,
-            "WebMagic Informatica — SMTP test email",
-            "<p>This is a test email from your WebMagic Informatica admin panel. If you received this, your SMTP settings are working.</p>",
+            "WebMagic Informatica — mail test",
+            "<p>This is a test email from your WebMagic Informatica admin panel. If you received this, your outbound mail settings are working.</p>",
             trigger_key="smtp_test",
         )
     except Exception as exc:

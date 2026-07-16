@@ -49,6 +49,28 @@ class Settings(BaseSettings):
     google_contacts_client_secret: str = ""
     google_contacts_redirect_uri: str = ""
 
+    # Google Calendar (Calendar API) — creates a Meet-enabled calendar event
+    # and invites both parties whenever an instructor office-hours slot or
+    # an advisor callback is booked. A separate OAuth 2.0 Web application
+    # client from google_contacts_client_id above (different scope), same
+    # one-client-per-capability convention. Leave blank to disable: the
+    # connect flow returns 503, and create_meet_event() silently returns
+    # None (bookings still succeed, just without a Meet link).
+    google_calendar_client_id: str = ""
+    google_calendar_client_secret: str = ""
+    google_calendar_redirect_uri: str = ""
+
+    # Gmail send (Gmail API, gmail.send scope) — lets an admin connect a real
+    # Gmail account via OAuth and send all app emails through it, as an
+    # alternative to entering raw SMTP host/username/app-password on
+    # SmtpSettings. A separate OAuth 2.0 Web application client from the
+    # others above (different scope), same one-client-per-capability
+    # convention. Leave blank to disable: the connect flow returns 503, and
+    # app.services.mailer falls back to SmtpSettings.
+    google_gmail_client_id: str = ""
+    google_gmail_client_secret: str = ""
+    google_gmail_redirect_uri: str = ""
+
     # YouTube Data API v3 — used to auto-fill Lesson.duration_seconds from a
     # video's actual length when an instructor pastes a YouTube video_url.
     # Leave blank to disable: the lesson just keeps whatever duration_seconds

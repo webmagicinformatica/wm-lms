@@ -4,6 +4,7 @@ import { GoogleContactsStatus, GoogleContactSyncLogPage } from "@/lib/types";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Pagination } from "@/components/admin/pagination";
 import { PageSizeSelect } from "@/components/admin/page-size-select";
+import { AdminPageTabs, INTEGRATIONS_TABS } from "@/components/admin/admin-page-tabs";
 import { connectGoogleContactsAction, disconnectGoogleContactsAction, toggleActiveAction } from "./actions";
 
 const SOURCES = [
@@ -12,6 +13,7 @@ const SOURCES = [
   { value: "event_registration", label: "Event registration" },
   { value: "lead_capture", label: "Lead capture" },
   { value: "contact_form", label: "Contact form" },
+  { value: "advisor_enquiry", label: "Talk to Advisor" },
 ];
 const STATUSES = ["SENT", "FAILED"] as const;
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
@@ -53,6 +55,8 @@ export default async function AdminGoogleContactsPage({
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-8">
+      <AdminPageTabs tabs={INTEGRATIONS_TABS} />
+
       <div>
         <h1 className="text-xl font-semibold">Google Contacts</h1>
         <p className="text-sm text-muted">
@@ -77,7 +81,7 @@ export default async function AdminGoogleContactsPage({
           <>
             <p className="text-sm text-muted">
               No Google account connected yet. Connecting requires an admin to authorize access to a
-              Google account's Contacts.
+              Google account&apos;s Contacts.
             </p>
             <form action={connectGoogleContactsAction}>
               <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
