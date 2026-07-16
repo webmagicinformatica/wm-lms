@@ -75,10 +75,28 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
-          envs: GHCR_ACTOR,GHCR_TOKEN
+          envs: GHCR_ACTOR,GHCR_TOKEN,GOOGLE_CONTACTS_CLIENT_ID,GOOGLE_CONTACTS_CLIENT_SECRET,GOOGLE_CALENDAR_CLIENT_ID,GOOGLE_CALENDAR_CLIENT_SECRET,GOOGLE_GMAIL_CLIENT_ID,GOOGLE_GMAIL_CLIENT_SECRET
           script: |
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
             cd /opt/wm-lms
+
+            # Upsert the Google OAuth client vars into the persistent VM .env
+            # (docker-compose.prod.yml reads it for ${VAR} substitution) so
+            # these three OAuth integrations stop needing manual SSH edits --
+            # every other var in .env is untouched.
+            touch .env
+            upsert() {
+              grep -v "^${1}=" .env > .env.tmp || true
+              mv .env.tmp .env
+              echo "${1}=${2}" >> .env
+            }
+            upsert GOOGLE_CONTACTS_CLIENT_ID "$GOOGLE_CONTACTS_CLIENT_ID"
+            upsert GOOGLE_CONTACTS_CLIENT_SECRET "$GOOGLE_CONTACTS_CLIENT_SECRET"
+            upsert GOOGLE_CALENDAR_CLIENT_ID "$GOOGLE_CALENDAR_CLIENT_ID"
+            upsert GOOGLE_CALENDAR_CLIENT_SECRET "$GOOGLE_CALENDAR_CLIENT_SECRET"
+            upsert GOOGLE_GMAIL_CLIENT_ID "$GOOGLE_GMAIL_CLIENT_ID"
+            upsert GOOGLE_GMAIL_CLIENT_SECRET "$GOOGLE_GMAIL_CLIENT_SECRET"
+
             docker compose -f docker-compose.prod.yml pull
             docker compose -f docker-compose.prod.yml up -d --force-recreate backend frontend
             docker compose -f docker-compose.prod.yml restart caddy
@@ -86,3 +104,9 @@ jobs:
         env:
           GHCR_ACTOR: ${{ github.actor }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GOOGLE_CONTACTS_CLIENT_ID: ${{ secrets.GOOGLE_CONTACTS_CLIENT_ID }}
+          GOOGLE_CONTACTS_CLIENT_SECRET: ${{ secrets.GOOGLE_CONTACTS_CLIENT_SECRET }}
+          GOOGLE_CALENDAR_CLIENT_ID: ${{ secrets.GOOGLE_CALENDAR_CLIENT_ID }}
+          GOOGLE_CALENDAR_CLIENT_SECRET: ${{ secrets.GOOGLE_CALENDAR_CLIENT_SECRET }}
+          GOOGLE_GMAIL_CLIENT_ID: ${{ secrets.GOOGLE_GMAIL_CLIENT_ID }}
+          GOOGLE_GMAIL_CLIENT_SECRET: ${{ secrets.GOOGLE_GMAIL_CLIENT_SECRET }}
