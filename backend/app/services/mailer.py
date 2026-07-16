@@ -130,19 +130,30 @@ async def send_email(to_email: str, subject: str, html_body: str, *, trigger_key
 
 
 async def _send_triggered_email(trigger_key: str, to_email: str, context: dict[str, str]) -> None:
+    """Everything from trigger lookup through the actual send is wrapped in
+    one try/except: this whole coroutine runs unawaited via
+    asyncio.create_task (see trigger_email below), so any exception that
+    escapes it -- not just a send failure, but a bad channel lookup, a
+    broken DB query, whatever -- would otherwise be swallowed by asyncio
+    with no EmailLog row and no record_error, i.e. a completely silent
+    failure. That happened for real: before the Gmail OAuth migration was
+    applied, _resolve_channel's query against the not-yet-existing
+    gmail_oauth_settings table raised here, uncaught, and every trigger
+    (including password reset) silently no-opped."""
+    subject = trigger_key
     async with AsyncSessionLocal() as db:
-        trigger = await db.scalar(select(EmailTrigger).where(EmailTrigger.key == trigger_key))
-        if trigger is None or not trigger.is_enabled:
-            return
-
-        channel, settings = await _resolve_channel(db, require_active=True)
-        if settings is None:
-            return
-
-        subject = render_template(trigger.subject, context)
-        body = render_template(trigger.body_html, context)
-
         try:
+            trigger = await db.scalar(select(EmailTrigger).where(EmailTrigger.key == trigger_key))
+            if trigger is None or not trigger.is_enabled:
+                return
+
+            channel, settings = await _resolve_channel(db, require_active=True)
+            if settings is None:
+                return
+
+            subject = render_template(trigger.subject, context)
+            body = render_template(trigger.body_html, context)
+
             await asyncio.to_thread(_send_sync, channel, settings, to_email, subject, body)
             db.add(
                 EmailLog(
