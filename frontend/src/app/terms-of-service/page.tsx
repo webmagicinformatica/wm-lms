@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service",
+  description: "Read the terms of service governing use of WebMagic Informatica's platform, courses, and subscriptions.",
+  path: "/terms-of-service",
+});
 
 export default function TermsOfServicePage() {
   return (

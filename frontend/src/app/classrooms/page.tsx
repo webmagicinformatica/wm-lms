@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
+
 import { apiFetch } from "@/lib/api-client";
 import { ClassroomCatalogItem } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Classrooms",
+  description:
+    "Explore structured, live-online classrooms combining multiple courses, mentorship, and career support to help you land your next role.",
+  path: "/classrooms",
+});
 import { CollectionCard } from "@/components/collection-card";
 
 export default async function ClassroomsPage() {

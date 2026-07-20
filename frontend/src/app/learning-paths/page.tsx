@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { LearningPathCatalogItem, LearningPathKind } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Learning Paths & Career Tracks",
+  description:
+    "Follow curated learning paths and career tracks that sequence courses toward a specific technology skill or job role.",
+  path: "/learning-paths",
+});
 import { CollectionCard } from "@/components/collection-card";
 
 const KIND_TABS: { label: string; param: string; kind: LearningPathKind }[] = [

@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
+
 import { requirePremiumAccess } from "@/lib/access";
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import { Job } from "@/lib/types";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { TagChips } from "@/components/ui/tag-chips";
+
+// Gated behind requirePremiumAccess(), which hard-redirects anonymous
+// visitors (including crawlers) to /jobs/locked before any content renders
+// -- noindex rather than full metadata, since indexing a page crawlers can
+// never actually see the content of is a doorway-page anti-pattern.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function JobDetailPage({
   params,

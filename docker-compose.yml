@@ -52,6 +52,7 @@ services:
     restart: unless-stopped
     environment:
       API_URL: http://backend:8000
+      SITE_URL: http://localhost:3000
       JWT_SECRET_KEY: dev-secret-change-me
     ports:
       - "3000:3000"

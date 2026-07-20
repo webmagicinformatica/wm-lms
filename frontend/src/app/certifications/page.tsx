@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
+
 import { apiFetch } from "@/lib/api-client";
 import { CertificationCatalogItem } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Certifications",
+  description:
+    "Prepare for industry certifications with curated course bundles covering the skills and tools you need to get certified.",
+  path: "/certifications",
+});
 import { CollectionCard } from "@/components/collection-card";
 
 export default async function CertificationsPage() {

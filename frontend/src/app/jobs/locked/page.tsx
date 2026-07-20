@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Job Opportunities — Premium Perk",
+  description:
+    "Unlock exclusive job opportunities from hiring partners with a WebMagic Informatica Premium subscription.",
+  path: "/jobs/locked",
+});
 
 export default function JobsLockedPage() {
   return (

@@ -40,6 +40,7 @@ from app.api.routes import (
     payments,
     classrooms,
     reviews,
+    seo_settings,
     site_content,
     student_profile,
     subscription_plans,
@@ -94,3 +95,4 @@ api_router.include_router(blog.router)
 api_router.include_router(newsletter.router)
 api_router.include_router(site_content.router)
 api_router.include_router(homepage.router)
+api_router.include_router(seo_settings.router)

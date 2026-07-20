@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
+
 import { apiFetch } from "@/lib/api-client";
 import { AdvisorSlotPublic } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { TalkToAdvisorForm } from "@/components/talk-to-advisor-form";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Talk to an Advisor",
+  description:
+    "Book a free call with a WebMagic Informatica advisor to find the right course or career track for your goals.",
+  path: "/talk-to-advisor",
+});
 import { GraduationCapIcon, MailIcon, PhoneIcon, ShieldCheckIcon } from "@/components/ui/icons";
 
 const HIGHLIGHTS = [

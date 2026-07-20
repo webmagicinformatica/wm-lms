@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
@@ -5,6 +6,8 @@ import { getOptionalSession } from "@/lib/dal";
 import { BlogPostCatalogItem } from "@/lib/types";
 import { estimateReadTime } from "@/lib/read-time";
 import { extractHeadings } from "@/lib/toc";
+import { pageMetadata, blogPostingJsonLd, JsonLd } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 import { TagChips } from "@/components/ui/tag-chips";
 import { ChevronRightIcon, ClockIcon, NewspaperIcon } from "@/components/ui/icons";
 import { SaveButton } from "@/components/blog/save-button";
@@ -15,6 +18,22 @@ import { NewsletterBox } from "@/components/blog/newsletter-box";
 function authorInitials(name: string) {
   const parts = name.trim().split(/\s+/);
   return ((parts[0]?.[0] ?? "") + (parts[parts.length - 1]?.[0] ?? "")).toUpperCase();
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await apiFetchOrNotFound<BlogPostCatalogItem>(`/api/catalog/blog/${slug}`);
+  return pageMetadata({
+    title: post.title,
+    description: post.excerpt,
+    path: `/blog/${slug}`,
+    image: post.thumbnail_url,
+    type: "article",
+  });
 }
 
 export default async function BlogPostPage({
@@ -34,6 +53,7 @@ export default async function BlogPostPage({
 
   return (
     <main className="flex-1 bg-background">
+      <JsonLd data={blogPostingJsonLd(getSiteUrl(), post)} />
       <div className="mx-auto w-full max-w-7xl px-6 py-10">
         <nav className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted">
           <Link href="/" className="hover:text-foreground">

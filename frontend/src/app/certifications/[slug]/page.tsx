@@ -1,12 +1,31 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import { CertificationCatalogDetail } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { CourseBanner } from "@/components/course-banner";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { TagChips } from "@/components/ui/tag-chips";
 import { ToolBadges } from "@/components/ui/tool-badges";
 import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const certification = await apiFetchOrNotFound<CertificationCatalogDetail>(
+    `/api/catalog/certifications/${slug}`,
+  );
+  return pageMetadata({
+    title: certification.title,
+    description: certification.description,
+    path: `/certifications/${slug}`,
+    image: certification.thumbnail_url,
+  });
+}
 
 export default async function CertificationDetailPage({
   params,

@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import { Leaderboard, LearningPathCatalogDetail, MilestoneStudent } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { formatDuration } from "@/lib/format";
 import { CourseBanner } from "@/components/course-banner";
 import { CategoryBadge } from "@/components/ui/category-badge";
@@ -28,6 +30,21 @@ function courseProgress(completedLessonCount: number | null, lessonCount: number
   if (lessonCount === 0 || completedLessonCount === 0) return { status: "not_started", percent: 0 };
   if (completedLessonCount >= lessonCount) return { status: "complete", percent: 100 };
   return { status: "in_progress", percent: Math.round((completedLessonCount / lessonCount) * 100) };
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const path = await apiFetchOrNotFound<LearningPathCatalogDetail>(`/api/catalog/learning-paths/${slug}`);
+  return pageMetadata({
+    title: path.title,
+    description: path.description,
+    path: `/learning-paths/${slug}`,
+    image: path.thumbnail_url,
+  });
 }
 
 export default async function LearningPathDetailPage({

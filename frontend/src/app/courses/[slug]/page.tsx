@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import { CourseCatalogDetail, StudentEnrollment, Subscription } from "@/lib/types";
+import { pageMetadata, courseJsonLd, JsonLd } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 import { BuyCourseButton } from "@/components/checkout/buy-course-button";
 import { AddToCartButton } from "@/components/checkout/add-to-cart-button";
 import { CategoryBadge } from "@/components/ui/category-badge";
@@ -37,6 +40,22 @@ const FEATURES = [
   { icon: <TrophyIcon />, label: "Certificate of Completion" },
   { icon: <BriefcaseIcon />, label: "Career Support & Guidance" },
 ];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const course = await apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
+  return pageMetadata({
+    title: course.title,
+    description: course.description,
+    path: `/courses/${slug}`,
+    image: course.thumbnail_url,
+    type: "article",
+  });
+}
 
 export default async function CourseDetailPage({
   params,
@@ -100,6 +119,7 @@ export default async function CourseDetailPage({
 
   return (
     <main className="flex-1 bg-background">
+      <JsonLd data={courseJsonLd(getSiteUrl(), course)} />
       <div className="mx-auto w-full max-w-7xl px-6 py-10">
         <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
           <Link href="/" className="hover:text-foreground">

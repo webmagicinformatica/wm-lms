@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
+  description: "Read WebMagic Informatica's privacy policy covering what information we collect and how it's used.",
+  path: "/privacy-policy",
+});
+
 export default function PrivacyPolicyPage() {
   return (
     <main className="flex-1 bg-background">

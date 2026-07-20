@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
+
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import { CertificateVerification } from "@/lib/types";
 import { CheckCircleIcon, DownloadIcon, TrophyIcon, XCircleIcon } from "@/components/ui/icons";
+
+// Thin, per-certificate lookup pages -- no search intent for a random
+// certificate number, and indexing thousands of near-identical pages would
+// dilute overall site quality signals.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function VerifyCertificatePage({
   params,

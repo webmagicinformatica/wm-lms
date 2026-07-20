@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { Event } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { ToolIconRow } from "@/components/ui/tool-icon-row";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Upcoming Events & Free Demo Classes",
+  description:
+    "Browse upcoming live demo lectures and batch announcements from WebMagic Informatica's Cloud, DevOps, and AI courses.",
+  path: "/events",
+});
 
 export default async function EventsPage() {
   const events = await apiFetch<Event[]>("/api/events");

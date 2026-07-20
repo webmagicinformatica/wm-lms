@@ -94,7 +94,7 @@ const NAV_GROUPS = [
       {
         label: "Site Content",
         href: "/admin/homepage",
-        activePrefixes: ["/admin/homepage", "/admin/site-menu", "/admin/site-footer"],
+        activePrefixes: ["/admin/homepage", "/admin/site-menu", "/admin/site-footer", "/admin/seo"],
       },
       {
         label: "Mail",

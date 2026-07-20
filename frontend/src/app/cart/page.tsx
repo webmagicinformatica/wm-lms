@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
@@ -6,6 +7,11 @@ import { Cart } from "@/lib/types";
 import { CartCheckoutButton } from "@/components/checkout/cart-checkout-button";
 import { RemoveCartItemButton } from "@/components/checkout/remove-cart-item-button";
 import { CartIcon } from "@/components/ui/icons";
+
+// Login-walled, per-user cart state -- no SEO value.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function CartPage() {
   await requireRole("ADMIN", "STUDENT");

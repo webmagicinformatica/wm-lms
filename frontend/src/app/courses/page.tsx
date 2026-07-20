@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { CourseCatalogItem } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
+
+export const metadata: Metadata = pageMetadata({
+  title: "All Courses",
+  description:
+    "Browse live, instructor-led courses in Cloud, DevOps, and AI with hands-on labs, real projects, and certificates of completion.",
+  path: "/courses",
+});
 import { CourseCard } from "@/components/course-card";
 
 export default async function CourseCatalogPage({

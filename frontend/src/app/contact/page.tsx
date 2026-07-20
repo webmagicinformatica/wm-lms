@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
+import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
 import {
   BuildingIcon,
@@ -91,6 +93,13 @@ const FAQS = [
       "Yes, a completion certificate is issued automatically once you finish all sections of a course or classroom.",
   },
 ];
+
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us",
+  description:
+    "Get in touch with WebMagic Informatica for questions about courses, classrooms, enrollment, or partnerships.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

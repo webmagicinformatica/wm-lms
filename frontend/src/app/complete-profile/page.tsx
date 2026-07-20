@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { requireRole } from "@/lib/dal";
@@ -6,6 +7,11 @@ import { User } from "@/lib/types";
 import { PhoneNumberInput } from "@/components/auth/phone-number-input";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { completeProfileAction } from "@/app/complete-profile/actions";
+
+// Login-walled onboarding step -- no SEO value.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 function safeNext(next: string | undefined): string {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";

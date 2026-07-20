@@ -733,6 +733,17 @@ export type FooterSettings = {
   columns: FooterColumn[];
 };
 
+export type SeoSettings = {
+  id: string;
+  robots_txt: string;
+  sitemap_include_courses: boolean;
+  sitemap_include_classrooms: boolean;
+  sitemap_include_learning_paths: boolean;
+  sitemap_include_certifications: boolean;
+  sitemap_include_blog: boolean;
+  head_scripts: string;
+};
+
 export type LeadFieldType = "TEXT" | "EMAIL" | "PHONE" | "TEXTAREA" | "SELECT" | "CHECKBOX";
 
 export type LeadFormField = {

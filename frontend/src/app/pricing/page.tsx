@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
+import { pageMetadata } from "@/lib/seo";
 import { SubscribeButton } from "@/components/checkout/subscribe-button";
 import { StartTrialButton } from "@/components/checkout/start-trial-button";
 import { SubscriptionPlanDefinition } from "@/lib/types";
@@ -125,6 +127,13 @@ function MoreWaysCard({
     </div>
   );
 }
+
+export const metadata: Metadata = pageMetadata({
+  title: "Pricing & Subscription Plans",
+  description:
+    "Compare WebMagic Informatica's Standard and Premium subscription plans for full access to live courses, classrooms, certifications, and career support.",
+  path: "/pricing",
+});
 
 export default async function PricingPage() {
   const [session, plans] = await Promise.all([

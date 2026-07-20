@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { getOptionalSession } from "@/lib/dal";
+import { pageMetadata } from "@/lib/seo";
 import { CommunitySection } from "@/components/community/community-section";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Community",
+  description:
+    "Join the WebMagic Informatica community to discuss courses, share projects, and connect with fellow learners and instructors.",
+  path: "/community",
+});
 
 export default async function CommunityPage() {
   const session = await getOptionalSession();

@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { BlogPostCatalogItem } from "@/lib/types";
 import { estimateReadTime } from "@/lib/read-time";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
+  description:
+    "Tutorials, career advice, and industry insights on Cloud, DevOps, and AI from the WebMagic Informatica team.",
+  path: "/blog",
+});
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { ClockIcon, NewspaperIcon, XCircleIcon } from "@/components/ui/icons";
 import { findStaticImage } from "@/lib/static-image";

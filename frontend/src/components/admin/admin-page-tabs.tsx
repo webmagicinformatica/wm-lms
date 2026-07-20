@@ -48,6 +48,7 @@ export const SITE_CONTENT_TABS = [
   { label: "Homepage", href: "/admin/homepage" },
   { label: "Site Menu", href: "/admin/site-menu" },
   { label: "Site Footer", href: "/admin/site-footer" },
+  { label: "SEO & Marketing", href: "/admin/seo" },
 ];
 
 export const MAIL_TABS = [

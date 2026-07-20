@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
+import { pageMetadata } from "@/lib/seo";
 import { findStaticImage } from "@/lib/static-image";
 import {
   BeakerIcon,
@@ -117,6 +119,13 @@ function ContactCard({ icon, title, lines, href }: (typeof CONTACT_CHANNELS)[num
   }
   return <div className={className}>{content}</div>;
 }
+
+export const metadata: Metadata = pageMetadata({
+  title: "About Us",
+  description:
+    "Meet the team behind WebMagic Informatica and our mission to deliver live, instructor-led training in Cloud, DevOps, and AI with real career outcomes.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   const aboutImage = findStaticImage("about-team");

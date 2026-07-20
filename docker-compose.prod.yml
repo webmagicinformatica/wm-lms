@@ -51,6 +51,7 @@ services:
     restart: unless-stopped
     environment:
       API_URL: http://backend:8000
+      SITE_URL: https://webmagicinformatica.com
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
     depends_on:
       - backend

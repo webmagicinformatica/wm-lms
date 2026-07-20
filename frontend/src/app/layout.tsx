@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import parse from "html-react-parser";
 import "./globals.css";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { apiFetch } from "@/lib/api-client";
+import { SeoSettings } from "@/lib/types";
+import { getSiteUrl } from "@/lib/site-url";
+import { DEFAULT_DESCRIPTION, JsonLd, organizationJsonLd } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,17 +21,42 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "WebMagic Informatica",
-  description: "Live online training in Cloud, DevOps, and AI with real-world projects and career support.",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: "WebMagic Informatica | Live Online Training in Cloud, DevOps & AI",
+    template: "%s | WebMagic Informatica",
+  },
+  description: DEFAULT_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    siteName: "WebMagic Informatica",
+    type: "website",
+    images: [{ url: "/marketing/hero.png" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  robots: { index: true, follow: true },
 };
 
 const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})()`;
 
-export default function RootLayout({
+async function getHeadScripts(): Promise<string> {
+  try {
+    const seo = await apiFetch<SeoSettings>("/api/public/seo-settings");
+    return seo.head_scripts;
+  } catch {
+    return "";
+  }
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headScripts = await getHeadScripts();
+
   return (
     <html
       lang="en"
@@ -36,6 +66,14 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <JsonLd data={organizationJsonLd(getSiteUrl())} />
+        {/* Admin-pasted snippets (GA/GTM <script> tags, SEMrush/Search Console
+            <meta> verification tags, ...) are parsed into real elements
+            rather than dumped into one dangerouslySetInnerHTML <script> --
+            a nested `</script>` in the pasted HTML would otherwise close our
+            wrapper early and corrupt the page, and verification crawlers
+            need actual server-rendered <meta> tags, not JS-injected ones. */}
+        {headScripts && parse(headScripts)}
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <SiteHeader />

@@ -82,6 +82,7 @@ from app.models.community import (
 from app.models.quiz_attempt import QuizAttempt
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.reference_document import CourseReferenceDocAttachment, ReferenceDocument
+from app.models.seo_settings import SeoSettings
 from app.models.site_content import FooterColumn, FooterLink, FooterSettings, MenuItem
 from app.models.student_profile import StudentProfile
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionSource, SubscriptionStatus
@@ -245,4 +246,5 @@ __all__ = [
     "DbBackup",
     "PasswordResetToken",
     "FeaturedCourse",
+    "SeoSettings",
 ]

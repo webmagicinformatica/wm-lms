@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
+
 import { apiFetchOrNotFound, apiFetch } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import { ClassroomCatalogDetail, Event, GoogleReviewList, StudentEnrollment } from "@/lib/types";
+import { pageMetadata } from "@/lib/seo";
 import { ClassroomHero } from "@/components/classroom-detail/classroom-hero";
 import { SectionNav } from "@/components/classroom-detail/section-nav";
 import { StickyCtaSidebar } from "@/components/classroom-detail/sticky-cta-sidebar";
@@ -16,6 +19,21 @@ import { TestimonialsCarousel } from "@/components/classroom-detail/testimonials
 import { HiringCompaniesLogos } from "@/components/classroom-detail/hiring-companies-logos";
 import { FinancingSection } from "@/components/classroom-detail/financing-section";
 import { FaqAccordion } from "@/components/classroom-detail/faq-accordion";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const classroom = await apiFetchOrNotFound<ClassroomCatalogDetail>(`/api/catalog/classrooms/${slug}`);
+  return pageMetadata({
+    title: classroom.title,
+    description: classroom.description,
+    path: `/classrooms/${slug}`,
+    image: classroom.thumbnail_url,
+  });
+}
 
 export default async function ClassroomDetailPage({
   params,

@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Refund Policy",
+  description: "Read WebMagic Informatica's refund and cancellation policy for courses, classrooms, and subscriptions.",
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (
