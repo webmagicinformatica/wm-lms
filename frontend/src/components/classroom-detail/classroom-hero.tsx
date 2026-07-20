@@ -126,9 +126,8 @@ export function ClassroomHero({
               ))}
               {classroom.tools.length > 0 && (
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-3xl font-bold tracking-tight">{classroom.tools.length}+</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm text-white/70">Tools taught</span>
+                    <span className="text-3xl font-bold tracking-tight">{classroom.tools.length}+</span>
                     <div className="flex -space-x-2">
                       {classroom.tools.slice(0, 6).map((tool) => (
                         <div key={tool.id} className="rounded-full ring-2 ring-teal-600">
@@ -137,6 +136,7 @@ export function ClassroomHero({
                       ))}
                     </div>
                   </div>
+                  <span className="text-sm text-white/70">Tools &amp; Services taught</span>
                 </div>
               )}
             </div>
