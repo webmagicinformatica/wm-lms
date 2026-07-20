@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { BlogPostCatalogItem } from "@/lib/types";
 import { estimateReadTime } from "@/lib/read-time";
 import { pageMetadata } from "@/lib/seo";
+import { CategoryBadge } from "@/components/ui/category-badge";
+import { ClockIcon, NewspaperIcon, XCircleIcon } from "@/components/ui/icons";
+import { findStaticImage } from "@/lib/static-image";
 
 export const metadata: Metadata = pageMetadata({
   title: "Blog",
@@ -12,9 +16,6 @@ export const metadata: Metadata = pageMetadata({
     "Tutorials, career advice, and industry insights on Cloud, DevOps, and AI from the WebMagic Informatica team.",
   path: "/blog",
 });
-import { CategoryBadge } from "@/components/ui/category-badge";
-import { ClockIcon, NewspaperIcon, XCircleIcon } from "@/components/ui/icons";
-import { findStaticImage } from "@/lib/static-image";
 
 export default async function BlogPage({
   searchParams,
@@ -37,8 +38,7 @@ export default async function BlogPage({
       >
         {heroImage && (
           <div className="absolute inset-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={heroImage} alt="" className="h-full w-full object-cover" />
+            <Image src={heroImage} alt="" fill priority sizes="100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/85 to-surface/30" />
           </div>
         )}

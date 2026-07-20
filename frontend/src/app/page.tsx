@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
@@ -127,11 +128,13 @@ export default async function HomePage() {
                 "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={heroImage}
               alt=""
-              className="h-full w-full object-cover"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
               style={{ objectPosition: "65% 35%" }}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent sm:via-background/75" />

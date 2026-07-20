@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { pageMetadata } from "@/lib/seo";
@@ -159,9 +160,8 @@ export default function AboutPage() {
 
           <div className="relative pb-6 sm:pb-8">
             {aboutImage ? (
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-border">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={aboutImage} alt="" className="h-full w-full object-cover" />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border">
+                <Image src={aboutImage} alt="" fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
               </div>
             ) : (
               <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-surface p-8 text-center shadow-sm">

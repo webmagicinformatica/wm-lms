@@ -4,13 +4,13 @@ import Link from "next/link";
 import { requirePremiumAccess } from "@/lib/access";
 import { apiFetch } from "@/lib/api-client";
 import { Job } from "@/lib/types";
+import { CategoryBadge } from "@/components/ui/category-badge";
 
 // Gated behind requirePremiumAccess() -- see jobs/[slug]/page.tsx for why
 // this is noindex rather than full metadata.
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
-import { CategoryBadge } from "@/components/ui/category-badge";
 
 export default async function JobsPage() {
   await requirePremiumAccess();

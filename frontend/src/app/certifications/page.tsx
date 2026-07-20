@@ -4,6 +4,7 @@ import { apiFetch } from "@/lib/api-client";
 import { CertificationCatalogItem } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
+import { CollectionCard } from "@/components/collection-card";
 
 export const metadata: Metadata = pageMetadata({
   title: "Certifications",
@@ -11,7 +12,6 @@ export const metadata: Metadata = pageMetadata({
     "Prepare for industry certifications with curated course bundles covering the skills and tools you need to get certified.",
   path: "/certifications",
 });
-import { CollectionCard } from "@/components/collection-card";
 
 export default async function CertificationsPage() {
   const certifications = await apiFetch<CertificationCatalogItem[]>("/api/catalog/certifications");
