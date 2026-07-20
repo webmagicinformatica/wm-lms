@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const GRADIENTS = [
   "from-indigo-500 to-violet-600",
   "from-sky-500 to-blue-600",
@@ -23,20 +25,27 @@ export function CourseBanner({
   thumbnailUrl,
   className,
   seed = "",
+  sizes = "(min-width: 1024px) 25vw, 50vw",
 }: {
   thumbnailUrl: string | null;
   className: string;
   seed?: string;
+  sizes?: string;
 }) {
-  if (thumbnailUrl) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={thumbnailUrl} alt="" className={`${className} object-cover`} />;
-  }
   // The outer div keeps the caller's className completely untouched (it may
   // already set `position` -- e.g. `absolute inset-0` -- and adding our own
   // `relative` to that same element would silently win the cascade and
   // break the caller's positioning). Our own styling lives on a nested
   // wrapper instead, so it never fights the caller for `position`.
+  if (thumbnailUrl) {
+    return (
+      <div className={className}>
+        <div className="relative h-full w-full overflow-hidden">
+          <Image src={thumbnailUrl} alt="" fill sizes={sizes} className="object-cover" />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={className}>
       <div className={`relative h-full w-full overflow-hidden bg-gradient-to-br ${pickGradient(seed)}`}>

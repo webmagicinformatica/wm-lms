@@ -3,6 +3,15 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   devIndicators: false,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "webmagicprodobject.blob.core.windows.net",
+        pathname: "/lms-files/**",
+      },
+    ],
+  },
   async redirects() {
     return [
       {
