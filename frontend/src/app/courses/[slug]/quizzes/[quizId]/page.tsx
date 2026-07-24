@@ -48,7 +48,7 @@ export default async function QuizPage({
   const currentSection = course.sections.find((s) => s.quizzes.some((q) => q.id === quizId));
   const quizMeta = currentSection?.quizzes.find((q) => q.id === quizId);
 
-  const curriculum = flattenCurriculum(course.sections);
+  const curriculum = flattenCurriculum(course.sections, course.labs);
   const currentIndex = curriculum.findIndex((item) => item.kind === "quiz" && item.id === quizId);
   const prevItem = currentIndex > 0 ? curriculum[currentIndex - 1] : null;
   const nextItem = currentIndex >= 0 && currentIndex < curriculum.length - 1 ? curriculum[currentIndex + 1] : null;
@@ -73,7 +73,9 @@ export default async function QuizPage({
         </nav>
 
         <LessonLayout
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} currentQuizId={quizId} />}
+          sidebar={
+            <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} />
+          }
           aside={
             <aside className="flex w-full flex-col gap-4">
               <CollapsibleCard title="Course">

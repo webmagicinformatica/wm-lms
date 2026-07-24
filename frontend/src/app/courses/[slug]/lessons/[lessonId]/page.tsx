@@ -67,10 +67,11 @@ export default async function LessonPage({
   );
   const lessonMeta = flatLessons.find((l) => l.id === lessonId);
 
-  // Prev/next walks the whole curriculum (lessons + quizzes interleaved by
-  // their in-section order), not just lessons, so a quiz sitting between two
-  // lessons shows up in the flow instead of being skipped.
-  const curriculum = flattenCurriculum(course.sections);
+  // Prev/next walks the whole curriculum (lessons + quizzes + labs
+  // interleaved by their in-section order), not just lessons, so a quiz or
+  // lab sitting between two lessons shows up in the flow instead of being
+  // skipped.
+  const curriculum = flattenCurriculum(course.sections, course.labs);
   const currentCurriculumIndex = curriculum.findIndex((item) => item.kind === "lesson" && item.id === lessonId);
   const prevItem = currentCurriculumIndex > 0 ? curriculum[currentCurriculumIndex - 1] : null;
   const nextItem =
@@ -135,7 +136,9 @@ export default async function LessonPage({
         </nav>
 
         <LessonLayout
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} currentLessonId={lessonId} />}
+          sidebar={
+            <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} />
+          }
           aside={
             <aside className="flex w-full flex-col gap-4">
               {(session?.role === "STUDENT" || session?.role === "ADMIN") && totalLessons > 0 && (
@@ -269,9 +272,14 @@ export default async function LessonPage({
                       </li>
                     ))}
                     {sectionLabs.map((lab) => (
-                      <li key={lab.id} className="flex items-center gap-2 py-2 text-sm text-foreground">
-                        <BeakerIcon className="h-4 w-4 shrink-0 text-muted" />
-                        <span className="min-w-0 truncate">{lab.title}</span>
+                      <li key={lab.id}>
+                        <Link
+                          href={`/courses/${slug}/labs/${lab.id}`}
+                          className="flex items-center gap-2 py-2 text-sm text-foreground hover:text-accent"
+                        >
+                          <BeakerIcon className="h-4 w-4 shrink-0 text-muted" />
+                          <span className="min-w-0 truncate">{lab.title}</span>
+                        </Link>
                       </li>
                     ))}
                   </ul>

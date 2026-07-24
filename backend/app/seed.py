@@ -17,7 +17,7 @@ from app.models.course import (
 from app.models.enrollment import EnrollmentSource
 from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.event import Event, EventType
-from app.models.lab import CourseLabAttachment, Lab, LabType
+from app.models.lab import CourseLabAttachment, Lab
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
 from app.models.reference_document import CourseReferenceDocAttachment, ReferenceDocument
 from app.models.user import Role, User
@@ -116,16 +116,12 @@ async def seed_course(db) -> None:
     lab1 = Lab(
         instructor_id=instructor.id,
         title="Practice: Hello World",
-        description="Write and run your first Python script.",
-        type=LabType.FILE,
-        file_url="https://example.com/labs/hello-world.pdf",
+        description="<p>Write and run your first Python script: create a file called <code>hello.py</code> and use <code>print()</code> to output \"Hello, World!\" to the console. Run it and confirm the output matches.</p>",
     )
     lab2 = Lab(
         instructor_id=instructor.id,
         title="External sandbox",
-        description="Try Python instantly in your browser.",
-        type=LabType.EXTERNAL_LINK,
-        external_url="https://replit.com/languages/python3",
+        description='<p>Try Python instantly in your browser: head over to <a href="https://replit.com/languages/python3" target="_blank" rel="noopener noreferrer">Replit\'s Python sandbox</a> and experiment with the variables you just learned about.</p>',
     )
     db.add_all([lab1, lab2])
     await db.flush()

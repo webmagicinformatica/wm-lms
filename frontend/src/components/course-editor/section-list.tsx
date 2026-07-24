@@ -173,7 +173,7 @@ export function SectionList({
                   {sectionLabs.map((lab) => (
                     <li key={lab.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm hover:bg-background/60">
                       <span className="flex min-w-0 items-center gap-2">
-                        <TypeBadge>{lab.type === "EXTERNAL_LINK" ? "Link" : "Lab"}</TypeBadge>
+                        <TypeBadge>Lab</TypeBadge>
                         <span className="truncate">{lab.title}</span>
                       </span>
                       <div className="flex items-center gap-0.5">

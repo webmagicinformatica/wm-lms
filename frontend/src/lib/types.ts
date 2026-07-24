@@ -1,7 +1,6 @@
 export type CourseStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 export type LessonType = "VIDEO" | "TEXT";
 export type VideoProvider = "YOUTUBE" | "VIMEO" | "S3";
-export type LabType = "FILE" | "EXTERNAL_LINK" | "INTERACTIVE";
 export type LessonResourceType = "EXTERNAL_LINK" | "FILE";
 
 // --- Auth ---
@@ -159,10 +158,6 @@ export type Lab = {
   instructor_id: string;
   title: string;
   description: string | null;
-  type: LabType;
-  file_url: string | null;
-  external_url: string | null;
-  sandbox_config: Record<string, unknown> | null;
   duration_seconds: number | null;
 };
 
@@ -473,12 +468,22 @@ export type SectionPublic = {
   quizzes: QuizSummaryPublic[];
 };
 
+export type LabResourcePublic = {
+  id: string;
+  title: string;
+  type: LessonResourceType;
+  url: string;
+  order: number;
+};
+
 export type LabPublic = {
   id: string;
   section_id: string | null;
+  order: number;
   title: string;
-  type: LabType;
   duration_seconds: number | null;
+  description: string | null;
+  resources: LabResourcePublic[];
 };
 
 export type ReferenceDocumentPublic = {

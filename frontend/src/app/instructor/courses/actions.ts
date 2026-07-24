@@ -8,7 +8,6 @@ import {
   AttachedQuiz,
   Course,
   Lab,
-  LabType,
   Lesson,
   LessonType,
   Quiz,
@@ -330,7 +329,6 @@ export async function moveQuizAction(
 
 export async function createLabAction(courseId: string, formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
-  const type = String(formData.get("type") ?? "FILE") as LabType;
   if (!title) return;
   const sectionId = String(formData.get("section_id") ?? "");
 
@@ -339,10 +337,7 @@ export async function createLabAction(courseId: string, formData: FormData) {
       method: "POST",
       body: JSON.stringify({
         title,
-        description: String(formData.get("description") ?? "") || null,
-        type,
-        file_url: String(formData.get("file_url") ?? "") || null,
-        external_url: String(formData.get("external_url") ?? "") || null,
+        description: String(formData.get("description") ?? "").trim() || null,
         section_id: sectionId || null,
       }),
     });

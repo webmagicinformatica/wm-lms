@@ -343,9 +343,17 @@ export default async function CourseDetailPage({
                           </li>
                         ))}
                         {sectionLabs.map((lab) => (
-                          <li key={lab.id} className="flex items-center gap-2 px-4 py-2.5 pl-7 text-sm text-foreground">
-                            <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                            <span className="min-w-0 truncate">{lab.title}</span>
+                          <li key={lab.id}>
+                            <Link
+                              href={`/courses/${slug}/labs/${lab.id}`}
+                              className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
+                            >
+                              <span className="flex min-w-0 items-center gap-2">
+                                <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                <span className="min-w-0 truncate">{lab.title}</span>
+                              </span>
+                              <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                            </Link>
                           </li>
                         ))}
                       </ul>
@@ -360,9 +368,17 @@ export default async function CourseDetailPage({
                 <h2 className="text-lg font-semibold text-foreground">Additional Labs</h2>
                 <ul className="flex flex-col divide-y divide-border">
                   {unassignedLabs.map((lab) => (
-                    <li key={lab.id} className="flex items-center gap-2 py-2 text-sm text-foreground">
-                      <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                      {lab.title}
+                    <li key={lab.id}>
+                      <Link
+                        href={`/courses/${slug}/labs/${lab.id}`}
+                        className="flex items-center justify-between gap-2 py-2 text-sm text-foreground hover:text-accent"
+                      >
+                        <span className="flex min-w-0 items-center gap-2">
+                          <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                          {lab.title}
+                        </span>
+                        <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                      </Link>
                     </li>
                   ))}
                 </ul>

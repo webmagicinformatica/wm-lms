@@ -7,7 +7,6 @@ import { apiFetch, ApiError } from "@/lib/api-client";
 import {
   Lab,
   LabResource,
-  LabType,
   Lesson,
   LessonResource,
   LessonResourceType,
@@ -154,7 +153,6 @@ export async function deleteLessonResourceAction(lessonId: string, resourceId: s
 
 export async function createLibraryLabAction(formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
-  const type = String(formData.get("type") ?? "FILE") as LabType;
   if (!title) return;
   const durationMinutes = String(formData.get("duration_minutes") ?? "").trim();
 
@@ -164,10 +162,7 @@ export async function createLibraryLabAction(formData: FormData) {
       method: "POST",
       body: JSON.stringify({
         title,
-        description: String(formData.get("description") ?? "") || null,
-        type,
-        file_url: String(formData.get("file_url") ?? "") || null,
-        external_url: String(formData.get("external_url") ?? "") || null,
+        description: String(formData.get("description") ?? "").trim() || null,
         duration_seconds: durationMinutes ? Math.round(Number(durationMinutes) * 60) : null,
       }),
     });
@@ -180,7 +175,6 @@ export async function createLibraryLabAction(formData: FormData) {
 export async function updateLibraryLabAction(labId: string, formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   if (!title) return;
-  const type = String(formData.get("type") ?? "FILE") as LabType;
   const durationMinutes = String(formData.get("duration_minutes") ?? "").trim();
 
   try {
@@ -188,10 +182,7 @@ export async function updateLibraryLabAction(labId: string, formData: FormData) 
       method: "PATCH",
       body: JSON.stringify({
         title,
-        description: String(formData.get("description") ?? "") || null,
-        type,
-        file_url: String(formData.get("file_url") ?? "") || null,
-        external_url: String(formData.get("external_url") ?? "") || null,
+        description: String(formData.get("description") ?? "").trim() || null,
         duration_seconds: durationMinutes ? Math.round(Number(durationMinutes) * 60) : null,
       }),
     });

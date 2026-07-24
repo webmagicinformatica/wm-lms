@@ -5,7 +5,12 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.access import authorize_lesson_access, has_active_subscription, has_course_access
+from app.core.access import (
+    authorize_lab_access,
+    authorize_lesson_access,
+    has_active_subscription,
+    has_course_access,
+)
 from app.core.deps import get_current_user, get_current_user_optional
 from app.database import get_db
 from app.models.course import (
@@ -18,7 +23,7 @@ from app.models.course import (
     SectionQuiz,
 )
 from app.models.catalog_settings import CatalogSettings
-from app.models.lab import CourseLabAttachment
+from app.models.lab import CourseLabAttachment, Lab
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
@@ -33,6 +38,7 @@ from app.schemas.course import (
     CourseCatalogListResponse,
     LessonPublicRead,
 )
+from app.schemas.lab import LabPublicRead
 from app.schemas.lesson_bookmark import LessonBookmarkRead, LessonBookmarkUpdate
 from app.schemas.lesson_progress import LessonProgressRead, LessonProgressUpdate
 from app.schemas.lesson_rating import LessonRatingRead, LessonRatingSubmit, LessonRatingSummary
@@ -210,6 +216,26 @@ async def get_lesson_content(
 
     return LessonPublicRead.from_lesson(
         lesson, order=link.order if link else 0, completed=completed, bookmarked=bookmarked
+    )
+
+
+@router.get("/labs/{lab_id}/content", response_model=LabPublicRead)
+async def get_lab_content(
+    lab_id: UUID,
+    course_id: UUID | None = Query(
+        default=None, description="Which course this lab is being viewed through"
+    ),
+    user: User | None = Depends(get_current_user_optional),
+    db: AsyncSession = Depends(get_db),
+) -> LabPublicRead:
+    lab = await db.get(Lab, lab_id, options=(selectinload(Lab.resources),))
+    if lab is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lab not found")
+
+    link = await authorize_lab_access(db, lab, course_id, user)
+
+    return LabPublicRead.from_lab(
+        lab, section_id=link.section_id if link else None, order=link.order if link else 0
     )
 
 

@@ -1,8 +1,9 @@
 import Link from "next/link";
 
-import { SectionPublic } from "@/lib/types";
+import { LabPublic, SectionPublic } from "@/lib/types";
 import { formatClockDuration, formatCompactDuration } from "@/lib/format";
 import {
+  BeakerIcon,
   CheckCircleIcon,
   ChevronDownIcon,
   LayersIcon,
@@ -14,21 +15,28 @@ import {
 export function LessonSidebar({
   slug,
   sections,
+  labs = [],
   currentLessonId,
   currentQuizId,
+  currentLabId,
 }: {
   slug: string;
   sections: SectionPublic[];
+  labs?: LabPublic[];
   currentLessonId?: string;
   currentQuizId?: string;
+  currentLabId?: string;
 }) {
+  const unassignedLabs = labs.filter((lab) => !lab.section_id);
   return (
     <nav className="flex w-full flex-col gap-2">
       <div className="flex flex-col gap-2">
         {sections.map((section) => {
+          const sectionLabs = labs.filter((lab) => lab.section_id === section.id);
           const containsCurrent =
             section.lessons.some((lesson) => lesson.id === currentLessonId) ||
-            section.quizzes.some((quiz) => quiz.id === currentQuizId);
+            section.quizzes.some((quiz) => quiz.id === currentQuizId) ||
+            sectionLabs.some((lab) => lab.id === currentLabId);
           const lessonCount = section.lessons.length;
           const sectionDuration = formatCompactDuration(
             section.lessons.reduce((sum, lesson) => sum + (lesson.duration_seconds ?? 0), 0),
@@ -108,10 +116,63 @@ export function LessonSidebar({
                     </li>
                   );
                 })}
+                {sectionLabs.map((lab) => {
+                  const isCurrent = lab.id === currentLabId;
+                  return (
+                    <li key={lab.id}>
+                      <Link
+                        href={`/courses/${slug}/labs/${lab.id}`}
+                        className={`flex items-center gap-2 px-3 py-2.5 text-sm transition-colors ${
+                          isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
+                        }`}
+                      >
+                        {isCurrent ? (
+                          <BeakerIcon className="h-4 w-4 shrink-0 text-accent" />
+                        ) : (
+                          <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                        )}
+                        <span className="min-w-0 flex-1 truncate">{lab.title}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </details>
           );
         })}
+        {unassignedLabs.length > 0 && (
+          <details
+            open={unassignedLabs.some((lab) => lab.id === currentLabId)}
+            className="group overflow-hidden rounded-lg border border-border bg-surface"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2.5 [&::-webkit-details-marker]:hidden">
+              <span className="text-sm font-bold text-foreground">Additional Labs</span>
+              <ChevronDownIcon className="h-3.5 w-3.5 shrink-0 text-muted transition-transform group-open:rotate-180" />
+            </summary>
+            <ul className="flex flex-col divide-y divide-border border-t border-border">
+              {unassignedLabs.map((lab) => {
+                const isCurrent = lab.id === currentLabId;
+                return (
+                  <li key={lab.id}>
+                    <Link
+                      href={`/courses/${slug}/labs/${lab.id}`}
+                      className={`flex items-center gap-2 px-3 py-2.5 text-sm transition-colors ${
+                        isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
+                      }`}
+                    >
+                      {isCurrent ? (
+                        <BeakerIcon className="h-4 w-4 shrink-0 text-accent" />
+                      ) : (
+                        <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                      )}
+                      <span className="min-w-0 flex-1 truncate">{lab.title}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        )}
       </div>
     </nav>
   );

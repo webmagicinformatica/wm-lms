@@ -10,7 +10,6 @@ import {
   createLessonAction,
   createQuizAction,
 } from "@/app/instructor/courses/actions";
-import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { PlusIcon } from "@/components/ui/icons";
@@ -192,7 +191,7 @@ export function AddContentControl({
         <select name="lab_id" required className={fieldClass}>
           {libraryLabs.map((l) => (
             <option key={l.id} value={l.id}>
-              {l.title} ({l.type})
+              {l.title}
             </option>
           ))}
         </select>
@@ -243,11 +242,11 @@ export function AddContentControl({
       <p className="text-muted">Adding: Lab</p>
       {modeToggle}
       <input type="hidden" name="section_id" value={sectionId} />
-      <input type="hidden" name="type" value="FILE" />
       <input name="title" placeholder="Lab title" required className={fieldClass} />
-      <RichTextEditor name="description" />
-      <input id="lab-file-url" name="file_url" placeholder="File URL" className={fieldClass} />
-      <FileUploadField targetInputId="lab-file-url" />
+      <label className="flex flex-col gap-1">
+        <span className="text-xs text-muted">Instructions</span>
+        <RichTextEditor name="description" />
+      </label>
       <div className="flex items-center gap-3">
         <SubmitButton className={primaryBtn}>
           Add lab

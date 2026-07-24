@@ -2,7 +2,7 @@ import enum
 import uuid
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Enum, ForeignKey, Integer, JSON, String, Text, UniqueConstraint
+from sqlalchemy import Enum, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -12,12 +12,6 @@ if TYPE_CHECKING:
     from app.models.user import User
 
 
-class LabType(str, enum.Enum):
-    FILE = "FILE"
-    EXTERNAL_LINK = "EXTERNAL_LINK"
-    INTERACTIVE = "INTERACTIVE"
-
-
 class LabResourceType(str, enum.Enum):
     EXTERNAL_LINK = "EXTERNAL_LINK"
     FILE = "FILE"
@@ -25,7 +19,15 @@ class LabResourceType(str, enum.Enum):
 
 class Lab(Base):
     """Standalone, reusable content — owned by its author, not by any one course.
-    Where it appears (which course/section, in what order) lives in `CourseLabAttachment`."""
+    Where it appears (which course/section, in what order) lives in `CourseLabAttachment`.
+
+    `description` is rich-text HTML, same role as Lesson.body_content -- the
+    actual step-by-step instructions a student reads on the lab page (kept
+    under its original column name since a lot of real content already lives
+    there, authored via the course-editor's rich text field). Downloadable
+    files/external links (e.g. starter code, a sandbox link) are
+    supplementary, so they live in `resources` alongside it rather than being
+    the lab's only content."""
 
     __tablename__ = "labs"
 
@@ -33,10 +35,6 @@ class Lab(Base):
     instructor_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
-    type: Mapped[LabType] = mapped_column(Enum(LabType, name="lab_type"))
-    file_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
-    external_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
-    sandbox_config: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     # Instructor-entered estimate (no video to derive it from, unlike Lesson) --
     # feeds into the course's total_duration_seconds alongside lessons/quizzes.
     duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)

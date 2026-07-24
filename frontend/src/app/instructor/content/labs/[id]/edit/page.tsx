@@ -10,6 +10,7 @@ import {
 } from "@/app/instructor/content/actions";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { LabResourceList } from "@/components/course-editor/lab-resource-list";
+import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 
@@ -58,24 +59,8 @@ export default async function EditLibraryLabPage({
                     <input name="title" defaultValue={lab.title} required className={fieldClass} />
                   </label>
                   <label className="flex flex-col gap-1 text-sm">
-                    Description
-                    <textarea name="description" defaultValue={lab.description ?? ""} rows={3} className={fieldClass} />
-                  </label>
-                  <label className="flex flex-col gap-1 text-sm">
-                    Type
-                    <select name="type" defaultValue={lab.type} className={fieldClass}>
-                      <option value="FILE">Downloadable file</option>
-                      <option value="EXTERNAL_LINK">External link</option>
-                    </select>
-                  </label>
-                  <label className="flex flex-col gap-1 text-sm">
-                    File URL (if file)
-                    <input id="lab-edit-file-url" name="file_url" defaultValue={lab.file_url ?? ""} className={fieldClass} />
-                  </label>
-                  <FileUploadField targetInputId="lab-edit-file-url" />
-                  <label className="flex flex-col gap-1 text-sm">
-                    External URL (if link)
-                    <input name="external_url" defaultValue={lab.external_url ?? ""} className={fieldClass} />
+                    <span className="text-xs text-muted">Instructions</span>
+                    <RichTextEditor name="description" defaultValue={lab.description} />
                   </label>
                   <label className="flex flex-col gap-1 text-sm">
                     <span className="text-xs text-muted">Duration (minutes) — feeds into the course&apos;s total duration</span>

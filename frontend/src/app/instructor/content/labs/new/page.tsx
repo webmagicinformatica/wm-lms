@@ -16,14 +16,7 @@ export default async function NewLibraryLabPage() {
           required
           className="rounded-md border border-border bg-surface px-3 py-2"
         />
-        <label className="flex flex-col gap-1 text-sm">
-          Type
-          <select name="type" className="rounded-md border border-border bg-surface px-3 py-2">
-            <option value="FILE">Downloadable file</option>
-            <option value="EXTERNAL_LINK">External link</option>
-          </select>
-        </label>
-        <p className="text-xs text-muted">Add description and the file/link URL after creating.</p>
+        <p className="text-xs text-muted">Add instructions and resources after creating.</p>
         <SubmitButton className="rounded-md bg-accent px-3 py-2 text-accent-foreground hover:bg-accent-hover">
           Create
         </SubmitButton>

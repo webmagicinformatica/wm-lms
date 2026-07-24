@@ -11,6 +11,7 @@ from app.models.classroom import ClassroomBatch, ClassroomCourse
 from app.models.community import CommunityPost, CommunityScope
 from app.models.course import Course, Lesson, Section, SectionLesson
 from app.models.enrollment import Enrollment, EnrollmentStatus
+from app.models.lab import CourseLabAttachment, Lab
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionStatus
 from app.models.subscription_plan import SubscriptionPlanDefinition
 from app.models.user import Role, User
@@ -170,6 +171,36 @@ async def authorize_lesson_access(
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="Login required to view this lesson"
+        )
+
+    if link is None:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="course_id is required")
+
+    course = await db.get(Course, course_id)
+    if not await has_course_access(db, user, course):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Enrollment required")
+
+    return link
+
+
+async def authorize_lab_access(
+    db: AsyncSession, lab: Lab, course_id: UUID | None, user: User | None
+) -> CourseLabAttachment | None:
+    """Raises if the caller can't see this lab's real content/resources.
+    Returns the CourseLabAttachment link (for section_id/order), if course_id
+    was given and matched. Labs have no is_preview carve-out (unlike Lesson)
+    -- every lab requires login + course access."""
+    link = None
+    if course_id is not None:
+        link = await db.scalar(
+            select(CourseLabAttachment).where(
+                CourseLabAttachment.lab_id == lab.id, CourseLabAttachment.course_id == course_id
+            )
+        )
+
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED, detail="Login required to view this lab"
         )
 
     if link is None:

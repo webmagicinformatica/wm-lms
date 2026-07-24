@@ -25,9 +25,7 @@ export function LabList({ courseId, labs }: { courseId: string; labs: AttachedLa
       <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-md border border-border">
         {unassigned.map((lab) => (
           <li key={lab.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm hover:bg-background/60">
-            <span className="min-w-0 truncate">
-              {lab.title} <span className="text-xs text-muted">({lab.type})</span>
-            </span>
+            <span className="min-w-0 truncate">{lab.title}</span>
             <div className="flex items-center gap-0.5">
               <Link href={`/instructor/content/labs/${lab.id}/edit`} aria-label="Edit lab" className={editIconLink}>
                 <PencilIcon />
