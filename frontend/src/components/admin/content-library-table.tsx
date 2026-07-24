@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 
 import {
   bulkDeleteContentAction,
   type ContentKind,
 } from "@/app/instructor/content/actions";
-import { PencilIcon, SearchIcon } from "@/components/ui/icons";
+import { PencilIcon } from "@/components/ui/icons";
 
 export type ContentRow = {
   id: string;
@@ -25,31 +25,23 @@ const KIND_LABELS: Record<ContentKind, string> = {
   QUIZ: "Quiz",
 };
 
+/** Renders exactly the rows it's given -- search/kind filtering happens
+ * server-side (see ContentLibraryFilters) before pagination slices the list,
+ * so this component only owns row selection + bulk delete. */
 export function ContentLibraryTable({ items }: { items: ContentRow[] }) {
-  const [search, setSearch] = useState("");
-  const [kind, setKind] = useState<"" | ContentKind>("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [isPending, startTransition] = useTransition();
   const [message, setMessage] = useState<string | null>(null);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return items.filter((item) => {
-      if (kind && item.kind !== kind) return false;
-      if (q && !item.title.toLowerCase().includes(q)) return false;
-      return true;
-    });
-  }, [items, search, kind]);
-
-  const allFilteredSelected = filtered.length > 0 && filtered.every((item) => selected.has(item.id));
+  const allSelected = items.length > 0 && items.every((item) => selected.has(item.id));
 
   function toggleAll() {
     setSelected((prev) => {
       const next = new Set(prev);
-      if (allFilteredSelected) {
-        filtered.forEach((item) => next.delete(item.id));
+      if (allSelected) {
+        items.forEach((item) => next.delete(item.id));
       } else {
-        filtered.forEach((item) => next.add(item.id));
+        items.forEach((item) => next.add(item.id));
       }
       return next;
     });
@@ -80,33 +72,6 @@ export function ContentLibraryTable({ items }: { items: ContentRow[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-[200px] flex-1">
-          <SearchIcon className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search title…"
-            className="w-full rounded-md border border-border bg-surface py-2 pl-8 pr-3 text-sm"
-          />
-        </div>
-        <select
-          value={kind}
-          onChange={(e) => setKind(e.target.value as ContentKind | "")}
-          className="rounded-md border border-border bg-surface px-3 py-2 text-sm"
-        >
-          <option value="">All content types</option>
-          {(Object.keys(KIND_LABELS) as ContentKind[]).map((k) => (
-            <option key={k} value={k}>
-              {KIND_LABELS[k]}
-            </option>
-          ))}
-        </select>
-        <span className="text-sm text-muted">
-          {filtered.length} of {items.length}
-        </span>
-      </div>
-
       {message && (
         <div className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-muted">{message}</div>
       )}
@@ -132,7 +97,7 @@ export function ContentLibraryTable({ items }: { items: ContentRow[] }) {
         </div>
       )}
 
-      {filtered.length === 0 ? (
+      {items.length === 0 ? (
         <p className="text-sm text-muted">No content matches these filters.</p>
       ) : (
         <div className="overflow-x-auto rounded-md border border-border">
@@ -142,7 +107,7 @@ export function ContentLibraryTable({ items }: { items: ContentRow[] }) {
                 <th className="w-8 py-2 pl-3">
                   <input
                     type="checkbox"
-                    checked={allFilteredSelected}
+                    checked={allSelected}
                     onChange={toggleAll}
                     className="h-4 w-4 rounded border-border"
                     aria-label="Select all"
@@ -156,7 +121,7 @@ export function ContentLibraryTable({ items }: { items: ContentRow[] }) {
               </tr>
             </thead>
             <tbody>
-              {filtered.map((item) => (
+              {items.map((item) => (
                 <tr key={item.id} className="border-b border-border last:border-0 hover:bg-surface">
                   <td className="py-2 pl-3">
                     <input
