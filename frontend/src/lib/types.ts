@@ -512,6 +512,13 @@ export type CourseCatalogItem = {
   completed_lesson_count: number | null;
 };
 
+export type CourseCatalogListResponse = {
+  items: CourseCatalogItem[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
 export type CourseCatalogDetail = CourseCatalogItem & {
   sections: SectionPublic[];
   labs: LabPublic[];
@@ -731,6 +738,11 @@ export type FooterSettings = {
   legal_links: FooterLegalLink[];
   social_links: FooterSocialLink[];
   columns: FooterColumn[];
+};
+
+export type CatalogSettings = {
+  id: string;
+  courses_page_size: number;
 };
 
 export type SeoSettings = {

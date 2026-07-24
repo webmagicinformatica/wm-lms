@@ -11,6 +11,7 @@ from app.models.blog import BlogPost, BlogPostStatus
 from app.models.blog_bookmark import BlogPostBookmark
 from app.models.cart_checkout import CartCheckout
 from app.models.cart_item import CartItem
+from app.models.catalog_settings import CatalogSettings
 from app.models.certificate import Certificate, CertificateStatus
 from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.contact_message import ContactMessage
@@ -192,6 +193,7 @@ __all__ = [
     "EmailLogStatus",
     "CartCheckout",
     "CartItem",
+    "CatalogSettings",
     "InstructorSlot",
     "InstructorSlotStatus",
     "InstructorAvailabilityRule",

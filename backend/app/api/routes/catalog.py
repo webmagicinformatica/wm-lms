@@ -17,6 +17,7 @@ from app.models.course import (
     SectionLesson,
     SectionQuiz,
 )
+from app.models.catalog_settings import CatalogSettings
 from app.models.lab import CourseLabAttachment
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_progress import LessonProgress
@@ -26,7 +27,12 @@ from app.models.reference_document import CourseReferenceDocAttachment
 from app.models.user import User
 from app.schemas.achievement import AchievementStudentRead
 from app.schemas.certificate import CertificateRead
-from app.schemas.course import CourseCatalogDetail, CourseCatalogItem, LessonPublicRead
+from app.schemas.course import (
+    CourseCatalogDetail,
+    CourseCatalogItem,
+    CourseCatalogListResponse,
+    LessonPublicRead,
+)
 from app.schemas.lesson_bookmark import LessonBookmarkRead, LessonBookmarkUpdate
 from app.schemas.lesson_progress import LessonProgressRead, LessonProgressUpdate
 from app.schemas.lesson_rating import LessonRatingRead, LessonRatingSubmit, LessonRatingSummary
@@ -87,36 +93,53 @@ async def _course_rating_map(
     }
 
 
-@router.get("/catalog/courses", response_model=list[CourseCatalogItem])
+@router.get("/catalog/courses", response_model=CourseCatalogListResponse)
 async def list_catalog_courses(
     q: str | None = Query(default=None, description="Search by title"),
     category_id: UUID | None = Query(default=None),
+    page: int = Query(default=1, ge=1),
+    page_size: int | None = Query(default=None, ge=1, le=100),
     db: AsyncSession = Depends(get_db),
-) -> list[CourseCatalogItem]:
+) -> CourseCatalogListResponse:
+    if page_size is None:
+        settings = await db.scalar(select(CatalogSettings).limit(1))
+        page_size = settings.courses_page_size if settings else 12
+
+    filters = [Course.status == CourseStatus.PUBLISHED]
+    if q:
+        filters.append(Course.title.ilike(f"%{q}%"))
+    if category_id:
+        filters.append(Course.category_id == category_id)
+
+    total = await db.scalar(select(func.count()).select_from(Course).where(*filters))
+
     query = (
         select(Course)
-        .where(Course.status == CourseStatus.PUBLISHED)
+        .where(*filters)
         .options(
             selectinload(Course.instructor),
             selectinload(Course.category),
             selectinload(Course.tags),
-    selectinload(Course.tools),
+            selectinload(Course.tools),
             selectinload(Course.sections).selectinload(Section.lesson_links).selectinload(SectionLesson.lesson),
             selectinload(Course.sections).selectinload(Section.quiz_links).selectinload(SectionQuiz.quiz),
             selectinload(Course.lab_attachments).selectinload(CourseLabAttachment.lab),
         )
+        .order_by(Course.created_at.desc())
+        .offset((page - 1) * page_size)
+        .limit(page_size)
     )
-    if q:
-        query = query.where(Course.title.ilike(f"%{q}%"))
-    if category_id:
-        query = query.where(Course.category_id == category_id)
-    query = query.order_by(Course.created_at.desc())
     courses = list(await db.scalars(query))
     rating_map = await _course_rating_map(db, [c.id for c in courses])
-    return [
-        CourseCatalogItem.from_course(c, *rating_map.get(c.id, (None, 0)))
-        for c in courses
-    ]
+    return CourseCatalogListResponse(
+        items=[
+            CourseCatalogItem.from_course(c, *rating_map.get(c.id, (None, 0)))
+            for c in courses
+        ],
+        total=total or 0,
+        page=page,
+        page_size=page_size,
+    )
 
 
 @router.get("/catalog/courses/{slug}", response_model=CourseCatalogDetail)

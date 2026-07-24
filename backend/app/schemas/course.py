@@ -380,6 +380,13 @@ class CourseCatalogItem(BaseModel):
         )
 
 
+class CourseCatalogListResponse(BaseModel):
+    items: list[CourseCatalogItem]
+    total: int
+    page: int
+    page_size: int
+
+
 class CourseCatalogDetail(CourseCatalogItem):
     sections: list[SectionPublicRead] = []
     labs: list[LabPublicRead] = []

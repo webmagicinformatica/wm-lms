@@ -92,6 +92,7 @@ export const COMMERCE_TABS = [
 export const COURSES_TABS = [
   { label: "All Courses", href: "/admin/courses" },
   { label: "Content Library", href: "/instructor/content" },
+  { label: "Catalog Settings", href: "/admin/courses/settings" },
 ];
 
 export const CLASSROOMS_TABS = [

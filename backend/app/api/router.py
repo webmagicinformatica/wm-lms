@@ -20,6 +20,7 @@ from app.api.routes import (
     blog,
     cart,
     catalog,
+    catalog_settings,
     certificates,
     certifications,
     community,
@@ -56,6 +57,7 @@ api_router.include_router(content.router)
 api_router.include_router(courses.router)
 api_router.include_router(uploads.router)
 api_router.include_router(catalog.router)
+api_router.include_router(catalog_settings.router)
 api_router.include_router(cart.router)
 api_router.include_router(contact.router)
 api_router.include_router(enrollments.router)

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
-import { CourseCatalogItem } from "@/lib/types";
+import { CourseCatalogListResponse } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
 import { CourseCard } from "@/components/course-card";
+import { Pagination } from "@/components/admin/pagination";
 
 export const metadata: Metadata = pageMetadata({
   title: "All Courses",
@@ -17,14 +18,18 @@ export const metadata: Metadata = pageMetadata({
 export default async function CourseCatalogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category_id?: string; q?: string }>;
+  searchParams: Promise<{ category_id?: string; q?: string; page?: string }>;
 }) {
-  const { category_id: categoryFilter, q: searchQuery } = await searchParams;
+  const { category_id: categoryFilter, q: searchQuery, page: pageParam } = await searchParams;
+  const page = Math.max(1, Number(pageParam) || 1);
   const params = new URLSearchParams();
   if (searchQuery) params.set("q", searchQuery);
   if (categoryFilter) params.set("category_id", categoryFilter);
-  const query = params.toString() ? `?${params.toString()}` : "";
-  const courses = await apiFetch<CourseCatalogItem[]>(`/api/catalog/courses${query}`);
+  params.set("page", String(page));
+  const query = `?${params.toString()}`;
+  const { items: courses, total, page_size: pageSize } = await apiFetch<CourseCatalogListResponse>(
+    `/api/catalog/courses${query}`,
+  );
 
   return (
     <main className="flex-1 bg-background">
@@ -70,13 +75,22 @@ export default async function CourseCatalogPage({
         {courses.length === 0 ? (
           <p className="text-sm text-muted">No courses available yet.</p>
         ) : (
-          <ul className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.map((course) => (
-              <li key={course.id}>
-                <CourseCard course={course} href={`/courses/${course.slug}`} />
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {courses.map((course) => (
+                <li key={course.id}>
+                  <CourseCard course={course} href={`/courses/${course.slug}`} />
+                </li>
+              ))}
+            </ul>
+            <Pagination
+              page={page}
+              pageSize={pageSize}
+              total={total}
+              basePath="/courses"
+              searchParams={{ q: searchQuery, category_id: categoryFilter }}
+            />
+          </>
         )}
       </div>
     </main>
