@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 
+import { SendIcon } from "@/components/ui/icons";
+
 export function PostComposer({
   onSubmit,
   placeholder = "Start a discussion...",
@@ -39,19 +41,24 @@ export function PostComposer({
         placeholder={placeholder}
         rows={2}
         autoFocus={autoFocus}
-        className="rounded-md border border-border bg-background px-2.5 py-1.5 text-sm text-foreground placeholder:text-muted"
+        className="rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent/60 focus:ring-2 focus:ring-accent/25"
       />
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={handleSubmit}
           disabled={submitting || !body.trim()}
-          className="self-start rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 self-start rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-foreground shadow-sm transition-all hover:bg-accent-hover hover:shadow disabled:opacity-50 disabled:shadow-none"
         >
+          <SendIcon className="h-3 w-3" />
           {submitting ? "Posting..." : "Post"}
         </button>
         {onCancel && (
-          <button type="button" onClick={onCancel} className="text-xs text-muted hover:text-foreground">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="text-xs text-muted transition-colors hover:text-foreground"
+          >
             Cancel
           </button>
         )}

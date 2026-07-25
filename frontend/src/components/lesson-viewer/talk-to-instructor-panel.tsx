@@ -7,7 +7,7 @@ import {
   cancelInstructorBookingAction,
 } from "@/app/courses/[slug]/lessons/[lessonId]/actions";
 import { InstructorSlot, InstructorSlotPublic } from "@/lib/types";
-import { ClockIcon } from "@/components/ui/icons";
+import { ChevronDownIcon, ClockIcon } from "@/components/ui/icons";
 
 function formatSlotTime(iso: string) {
   return new Date(iso).toLocaleString(undefined, {
@@ -67,7 +67,7 @@ export function TalkToInstructorPanel({
 
   if (booking) {
     return (
-      <div className="flex flex-col gap-2 text-sm">
+      <div className="flex flex-col gap-2.5 rounded-xl border border-accent/25 bg-accent/5 p-3 text-sm">
         <p className="text-foreground">
           You&apos;re booked with {instructorName} on{" "}
           <span className="font-medium">{formatSlotTime(booking.starts_at)}</span>.
@@ -87,7 +87,7 @@ export function TalkToInstructorPanel({
           type="button"
           onClick={handleCancel}
           disabled={saving}
-          className="self-start rounded-md border border-border px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground disabled:opacity-50"
+          className="self-start rounded-full border border-border px-3 py-1 text-xs font-medium text-muted transition-colors hover:border-foreground/30 hover:text-foreground disabled:opacity-50"
         >
           {saving ? "Cancelling..." : "Cancel booking"}
         </button>
@@ -103,14 +103,14 @@ export function TalkToInstructorPanel({
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2.5">
       <p className="text-xs text-muted">One 30-minute session per week.</p>
-      <label className="flex items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground">
-        <ClockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+      <div className="relative flex items-center">
+        <ClockIcon className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 shrink-0 text-muted" />
         <select
           value={selectedSlotId}
           onChange={(e) => setSelectedSlotId(e.target.value)}
-          className="w-full bg-transparent text-xs text-foreground outline-none"
+          className="w-full appearance-none rounded-xl border border-border bg-background py-2 pl-8 pr-8 text-xs text-foreground outline-none transition-colors focus:border-accent/60 focus:ring-2 focus:ring-accent/25"
         >
           {slots.map((slot) => (
             <option key={slot.id} value={slot.id}>
@@ -118,19 +118,20 @@ export function TalkToInstructorPanel({
             </option>
           ))}
         </select>
-      </label>
+        <ChevronDownIcon className="pointer-events-none absolute right-2.5 h-3 w-3 shrink-0 text-muted" />
+      </div>
       <textarea
         value={topic}
         onChange={(e) => setTopic(e.target.value)}
         placeholder="What do you need help with? (optional)"
         rows={2}
-        className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted"
+        className="rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent/60 focus:ring-2 focus:ring-accent/25"
       />
       <button
         type="button"
         onClick={handleBook}
         disabled={saving || !selectedSlotId}
-        className="self-start rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+        className="self-start rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-foreground shadow-sm transition-all hover:bg-accent-hover hover:shadow disabled:opacity-50 disabled:shadow-none"
       >
         {saving ? "Booking..." : "Confirm booking"}
       </button>

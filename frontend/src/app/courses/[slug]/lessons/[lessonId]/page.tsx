@@ -31,6 +31,7 @@ import {
   LayersIcon,
   LockIcon,
   PlayCircleIcon,
+  StarIcon,
 } from "@/components/ui/icons";
 
 export default async function LessonPage({
@@ -348,11 +349,14 @@ export default async function LessonPage({
 
           {!requiresEnrollment && lesson && (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
-                <h2 className="text-lg font-semibold text-foreground">How was this lesson?</h2>
+              <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm transition-shadow hover:shadow-md sm:p-6">
+                <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+                  <StarIcon className="h-4 w-4 text-accent" />
+                  How was this lesson?
+                </h2>
                 <LessonRatingWidget lessonId={lessonId} courseId={course.id} summary={ratingSummary} canRate />
               </div>
-              <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
+              <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm transition-shadow hover:shadow-md sm:p-6">
                 <CommunitySection
                   scope="LESSON"
                   courseId={course.id}

@@ -12,6 +12,7 @@ import {
 } from "@/components/community/actions";
 import { PostComposer } from "@/components/community/post-composer";
 import { PostCard } from "@/components/community/post-card";
+import { ChatIcon } from "@/components/ui/icons";
 
 function replaceInTree(posts: CommunityPost[], id: string, updated: CommunityPost): CommunityPost[] {
   return posts.map((post) => {
@@ -94,7 +95,10 @@ export function CommunityThread({
     <div className="flex flex-col gap-4">
       <PostComposer onSubmit={handleCreate} />
       {posts.length === 0 ? (
-        <p className="text-sm text-muted">No posts yet — start the conversation.</p>
+        <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-border py-8 text-center">
+          <ChatIcon className="h-5 w-5 text-muted" />
+          <p className="text-sm text-muted">No posts yet — start the conversation.</p>
+        </div>
       ) : (
         <ul className="flex flex-col gap-3">
           {posts.map((post) => (
