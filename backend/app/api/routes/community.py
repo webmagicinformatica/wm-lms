@@ -1,10 +1,11 @@
 from datetime import datetime, timezone
+from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import func, select
+from sqlalchemy import exists, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import aliased, selectinload
 
 from app.core.access import (
     can_moderate_community_scope,
@@ -17,10 +18,13 @@ from app.core.deps import get_current_user, require_role
 from app.database import get_db
 from app.models.classroom import Classroom
 from app.models.community import CommunityPost, CommunityReport, CommunityReportStatus, CommunityScope, CommunityUpvote
-from app.models.course import Course, Lesson, Section, SectionLesson
+from app.models.course import Course, CourseStatus, Lesson, Section, SectionLesson
+from app.models.event import Event
+from app.models.taxonomy import Tag, community_post_tags
 from app.models.user import Role, User
 from app.schemas.community import (
     CommunityPinUpdate,
+    CommunityPopularTagRead,
     CommunityPostAdminRead,
     CommunityPostCreate,
     CommunityPostDetailRead,
@@ -29,14 +33,16 @@ from app.schemas.community import (
     CommunityReportCreate,
     CommunityReportRead,
     CommunityReportResolve,
+    CommunityStatsRead,
     CommunityUpvoteUpdate,
     CommunityUserBanRead,
     CommunityUserBanUpdate,
 )
+from app.services.taxonomy import get_or_create_tags
 
 router = APIRouter(prefix="/api", tags=["community"])
 
-POST_OPTIONS = (selectinload(CommunityPost.author),)
+POST_OPTIONS = (selectinload(CommunityPost.author), selectinload(CommunityPost.tags))
 
 
 async def _ensure_scope_access(
@@ -113,6 +119,8 @@ async def list_community_posts(
     course_id: UUID | None = Query(default=None),
     classroom_id: UUID | None = Query(default=None),
     lesson_id: UUID | None = Query(default=None),
+    sort: Literal["recent", "popular", "unanswered"] = Query(default="recent"),
+    q: str | None = Query(default=None, description="Search post title/body"),
     limit: int = Query(default=20, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
     user: User = Depends(get_current_user),
@@ -128,17 +136,50 @@ async def list_community_posts(
     elif scope == CommunityScope.LESSON:
         filters.append(CommunityPost.course_id == course_id)
         filters.append(CommunityPost.lesson_id == lesson_id)
-
-    top_level = list(
-        await db.scalars(
-            select(CommunityPost)
-            .where(*filters)
-            .options(*POST_OPTIONS)
-            .order_by(CommunityPost.is_pinned.desc(), CommunityPost.created_at.desc())
-            .limit(limit)
-            .offset(offset)
+    if q:
+        filters.append(
+            or_(CommunityPost.title.ilike(f"%{q}%"), CommunityPost.body.ilike(f"%{q}%"))
         )
-    )
+
+    if sort == "unanswered":
+        ReplyAlias = aliased(CommunityPost)
+        filters.append(
+            ~exists(select(1).select_from(ReplyAlias).where(ReplyAlias.parent_id == CommunityPost.id))
+        )
+
+    if sort == "popular":
+        # Vote counts aren't a stored column, so "popular" can't be a plain
+        # SQL ORDER BY -- fetch a bounded working set (this app's community
+        # is nowhere near Reddit-scale), compute counts via the existing
+        # _vote_data helper, sort in Python, then paginate by slicing.
+        working_set = list(
+            await db.scalars(
+                select(CommunityPost)
+                .where(*filters)
+                .options(*POST_OPTIONS)
+                .order_by(CommunityPost.created_at.desc())
+                .limit(max(limit + offset, 200))
+            )
+        )
+        working_counts, _ = await _vote_data(db, [p.id for p in working_set], user.id)
+        working_set.sort(key=lambda p: working_counts.get(p.id, 0), reverse=True)
+        top_level = working_set[offset : offset + limit]
+    else:
+        order_by = (
+            (CommunityPost.is_pinned.desc(), CommunityPost.created_at.desc())
+            if sort == "recent"
+            else (CommunityPost.created_at.desc(),)
+        )
+        top_level = list(
+            await db.scalars(
+                select(CommunityPost)
+                .where(*filters)
+                .options(*POST_OPTIONS)
+                .order_by(*order_by)
+                .limit(limit)
+                .offset(offset)
+            )
+        )
     if not top_level:
         return []
 
@@ -270,6 +311,8 @@ async def create_community_post(
                 status_code=status.HTTP_400_BAD_REQUEST, detail="Cannot reply to a removed post"
             )
 
+    tags = await get_or_create_tags(db, payload.tag_names) if payload.tag_names else []
+
     post = CommunityPost(
         scope=payload.scope,
         course_id=payload.course_id,
@@ -277,12 +320,14 @@ async def create_community_post(
         lesson_id=payload.lesson_id,
         parent_id=payload.parent_id,
         author_id=user.id,
+        title=payload.title,
+        tags=tags,
         body=payload.body,
         is_pinned=False,
     )
     db.add(post)
     await db.commit()
-    await db.refresh(post, attribute_names=["author"])
+    await db.refresh(post, attribute_names=["author", "tags"])
 
     viewer_can_moderate = await can_moderate_community_scope(db, user, post.scope, post.course_id, post.classroom_id)
     return _build_read(post, upvote_count=0, my_upvoted=False, viewer_can_moderate=viewer_can_moderate)
@@ -409,6 +454,67 @@ async def report_community_post(
         viewer_can_moderate=viewer_can_moderate,
     )
     return CommunityReportRead.from_report(report, post=post_read)
+
+
+@router.get("/community/stats", response_model=CommunityStatsRead)
+async def get_community_stats(db: AsyncSession = Depends(get_db)) -> CommunityStatsRead:
+    """Public, no-auth aggregate counts for the Community hero banner --
+    doesn't personalize per viewer, same reasoning as GET /api/events not
+    needing get_current_user_optional."""
+    member_count = await db.scalar(select(func.count(User.id))) or 0
+    discussion_count = (
+        await db.scalar(
+            select(func.count(CommunityPost.id)).where(
+                CommunityPost.scope == CommunityScope.GLOBAL,
+                CommunityPost.parent_id.is_(None),
+                CommunityPost.is_removed.is_(False),
+            )
+        )
+        or 0
+    )
+    upcoming_event_count = (
+        await db.scalar(
+            select(func.count(Event.id)).where(
+                Event.is_public.is_(True), Event.starts_at >= datetime.now(timezone.utc)
+            )
+        )
+        or 0
+    )
+    course_count = (
+        await db.scalar(select(func.count(Course.id)).where(Course.status == CourseStatus.PUBLISHED)) or 0
+    )
+    return CommunityStatsRead(
+        member_count=member_count,
+        discussion_count=discussion_count,
+        upcoming_event_count=upcoming_event_count,
+        course_count=course_count,
+    )
+
+
+@router.get("/community/tags/popular", response_model=list[CommunityPopularTagRead])
+async def list_popular_community_tags(
+    limit: int = Query(default=10, ge=1, le=50),
+    db: AsyncSession = Depends(get_db),
+) -> list[CommunityPopularTagRead]:
+    """Public, no-auth -- tag usage counts across (non-removed) GLOBAL
+    discussions, for the feed's sidebar chip cloud and Explore-by-Topic
+    grid."""
+    rows = (
+        await db.execute(
+            select(Tag.id, Tag.name, Tag.slug, func.count(community_post_tags.c.community_post_id))
+            .select_from(Tag)
+            .join(community_post_tags, community_post_tags.c.tag_id == Tag.id)
+            .join(CommunityPost, CommunityPost.id == community_post_tags.c.community_post_id)
+            .where(CommunityPost.scope == CommunityScope.GLOBAL, CommunityPost.is_removed.is_(False))
+            .group_by(Tag.id)
+            .order_by(func.count(community_post_tags.c.community_post_id).desc())
+            .limit(limit)
+        )
+    ).all()
+    return [
+        CommunityPopularTagRead(id=tag_id, name=name, slug=slug, count=count)
+        for tag_id, name, slug, count in rows
+    ]
 
 
 @router.get("/admin/community/reports", response_model=list[CommunityReportRead])

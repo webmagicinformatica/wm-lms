@@ -6,10 +6,12 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { CategorySelect } from "@/components/ui/category-select";
 import { FieldGroup } from "@/components/ui/field-group";
+import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { formatTagNames } from "@/lib/tags";
 import { ApplyMethod, Category, Job } from "@/lib/types";
 
 const EMPLOYMENT_TYPES = ["FULL_TIME", "PART_TIME", "CONTRACT", "INTERNSHIP", "FREELANCE"] as const;
+const WORK_MODES = ["ONSITE", "HYBRID", "REMOTE"] as const;
 
 export function JobMetaForm({
   job,
@@ -47,6 +49,17 @@ export function JobMetaForm({
                 className="rounded-md border border-border bg-surface px-3 py-2"
               />
             </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Company logo (optional)
+              <input
+                id="job-logo-url"
+                name="logo_url"
+                defaultValue={job?.logo_url ?? ""}
+                placeholder="https://..."
+                className="rounded-md border border-border bg-surface px-3 py-2"
+              />
+            </label>
+            <FileUploadField targetInputId="job-logo-url" kind="JOB_LOGO" />
             <label className="flex flex-col gap-1 text-sm">
               Description
               <RichTextEditor name="description" defaultValue={job?.description} />
@@ -118,6 +131,77 @@ export function JobMetaForm({
                 ))}
               </select>
             </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Work mode
+              <select
+                name="work_mode"
+                defaultValue={job?.work_mode ?? "ONSITE"}
+                className="rounded-md border border-border bg-surface px-3 py-2"
+              >
+                {WORK_MODES.map((mode) => (
+                  <option key={mode} value={mode}>
+                    {mode.charAt(0) + mode.slice(1).toLowerCase()}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </FieldGroup>
+
+          <FieldGroup title="Salary & experience (optional)">
+            <div className="flex gap-2">
+              <label className="flex flex-1 flex-col gap-1 text-sm">
+                Min salary
+                <input
+                  name="salary_min"
+                  type="number"
+                  min={0}
+                  defaultValue={job?.salary_min ?? ""}
+                  placeholder="800000"
+                  className="rounded-md border border-border bg-surface px-3 py-2"
+                />
+              </label>
+              <label className="flex flex-1 flex-col gap-1 text-sm">
+                Max salary
+                <input
+                  name="salary_max"
+                  type="number"
+                  min={0}
+                  defaultValue={job?.salary_max ?? ""}
+                  placeholder="1200000"
+                  className="rounded-md border border-border bg-surface px-3 py-2"
+                />
+              </label>
+            </div>
+            <label className="flex flex-col gap-1 text-sm">
+              Currency
+              <input
+                name="salary_currency"
+                defaultValue={job?.salary_currency ?? "INR"}
+                className="w-24 rounded-md border border-border bg-surface px-3 py-2"
+              />
+            </label>
+            <div className="flex gap-2">
+              <label className="flex flex-1 flex-col gap-1 text-sm">
+                Min experience (yrs)
+                <input
+                  name="experience_min_years"
+                  type="number"
+                  min={0}
+                  defaultValue={job?.experience_min_years ?? ""}
+                  className="rounded-md border border-border bg-surface px-3 py-2"
+                />
+              </label>
+              <label className="flex flex-1 flex-col gap-1 text-sm">
+                Max experience (yrs)
+                <input
+                  name="experience_max_years"
+                  type="number"
+                  min={0}
+                  defaultValue={job?.experience_max_years ?? ""}
+                  className="rounded-md border border-border bg-surface px-3 py-2"
+                />
+              </label>
+            </div>
           </FieldGroup>
 
           <FieldGroup title="Organization">

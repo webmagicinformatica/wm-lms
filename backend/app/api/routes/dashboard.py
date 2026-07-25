@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.access import has_premium_access
+from app.core.access import PLAN_FEATURES, has_plan_feature, has_premium_access
 from app.core.deps import get_current_user, require_role
 from app.database import get_db
 from app.models.user import Role, User
@@ -15,6 +15,17 @@ async def get_my_premium_access(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, bool]:
     return {"has_premium_access": await has_premium_access(db, user)}
+
+
+@router.get("/me/plan-features")
+async def get_my_plan_features(
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, bool]:
+    """Every known per-plan feature flag (see PLAN_FEATURES), resolved for the
+    current user in one round trip -- the frontend equivalent of
+    has_plan_feature(), so a page gate never has to hardcode a plan name."""
+    return {key: await has_plan_feature(db, user, key) for key in PLAN_FEATURES}
 
 
 @router.get("/admin/ping")

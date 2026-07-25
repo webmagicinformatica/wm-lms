@@ -15,6 +15,7 @@ UploadKind = Literal[
     "TESTIMONIAL_PHOTO",
     "MILESTONE_ICON",
     "ACHIEVEMENT_ICON",
+    "JOB_LOGO",
 ]
 
 

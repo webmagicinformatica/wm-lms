@@ -1,7 +1,7 @@
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { Leaderboard, LeaderboardWindow } from "@/lib/types";
-import { TrophyIcon } from "@/components/ui/icons";
+import { LeaderboardList } from "@/components/leaderboard/leaderboard-list";
 
 export default async function LeaderboardPage({
   searchParams,
@@ -46,42 +46,7 @@ export default async function LeaderboardPage({
           No points earned yet for this window. Complete a course or quiz to get on the board.
         </p>
       ) : (
-        <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-md border border-border">
-          {leaderboard.entries.map((entry) => {
-            const isMe = entry.user_id === session.userId;
-            return (
-              <li
-                key={entry.user_id}
-                className={`flex items-center justify-between gap-3 px-4 py-3 text-sm ${
-                  isMe ? "bg-accent/10" : ""
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex w-8 shrink-0 items-center justify-center text-center font-semibold text-muted">
-                    {entry.rank <= 3 ? (
-                      <TrophyIcon
-                        className={`h-5 w-5 ${
-                          entry.rank === 1
-                            ? "text-yellow-500"
-                            : entry.rank === 2
-                              ? "text-slate-400"
-                              : "text-amber-700"
-                        }`}
-                      />
-                    ) : (
-                      `#${entry.rank}`
-                    )}
-                  </span>
-                  <span className={`font-medium ${isMe ? "text-accent" : "text-foreground"}`}>
-                    {entry.name}
-                    {isMe && " (you)"}
-                  </span>
-                </div>
-                <span className="font-semibold text-accent">{entry.points} pts</span>
-              </li>
-            );
-          })}
-        </ul>
+        <LeaderboardList entries={leaderboard.entries} highlightUserId={session.userId} />
       )}
 
       {!isInTopList && leaderboard.me && (

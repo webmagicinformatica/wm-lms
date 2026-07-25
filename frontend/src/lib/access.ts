@@ -27,3 +27,29 @@ export async function requirePremiumAccess() {
   }
   return session;
 }
+
+/**
+ * Per-feature plan gate (mirrors has_plan_feature/PLAN_FEATURES in
+ * app/core/access.py) -- unlike hasPremiumAccess (a fixed "is this user on
+ * the Premium tier" check), this respects whichever plan(s) an admin has
+ * actually toggled a given feature on for via /admin/subscriptions, so a
+ * page never has to assume which tier unlocks it.
+ */
+export const getMyPlanFeatures = cache(async (): Promise<Record<string, boolean>> => {
+  return apiFetch<Record<string, boolean>>("/api/me/plan-features");
+});
+
+export async function hasPlanFeature(key: string): Promise<boolean> {
+  const features = await getMyPlanFeatures();
+  return features[key] === true;
+}
+
+/** Single choke point for feature-gated pages: Depends(requirePlanFeature("job_board", "/jobs/locked")). */
+export async function requirePlanFeature(key: string, lockedPath: string) {
+  const session = await requireRole("ADMIN", "STUDENT");
+  if (session.role === "ADMIN") return session;
+  if (!(await hasPlanFeature(key))) {
+    redirect(lockedPath);
+  }
+  return session;
+}

@@ -19,6 +19,8 @@ export async function CommunitySection({
   lessonId,
   canModerate,
   title = "Community",
+  sort,
+  q,
 }: {
   scope: CommunityScope;
   courseId?: string;
@@ -26,11 +28,15 @@ export async function CommunitySection({
   lessonId?: string;
   canModerate: boolean;
   title?: string;
+  sort?: "recent" | "popular" | "unanswered";
+  q?: string;
 }) {
   const params = new URLSearchParams({ scope });
   if (courseId) params.set("course_id", courseId);
   if (classroomId) params.set("classroom_id", classroomId);
   if (lessonId) params.set("lesson_id", lessonId);
+  if (sort) params.set("sort", sort);
+  if (q) params.set("q", q);
 
   let posts: CommunityPost[] | null = null;
   let deniedStatus: 401 | 403 | null = null;

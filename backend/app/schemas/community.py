@@ -1,10 +1,11 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from app.models.community import CommunityPost, CommunityReport, CommunityReportStatus, CommunityScope
 from app.models.user import Role
+from app.schemas.taxonomy import TagRead
 
 
 class CommunityPostCreate(BaseModel):
@@ -13,6 +14,8 @@ class CommunityPostCreate(BaseModel):
     classroom_id: UUID | None = None
     lesson_id: UUID | None = None
     parent_id: UUID | None = None
+    title: str | None = None
+    tag_names: list[str] = Field(default_factory=list)
     body: str
 
     @model_validator(mode="after")
@@ -31,6 +34,20 @@ class CommunityPostCreate(BaseModel):
             ok = self.course_id is None and self.classroom_id is None and self.lesson_id is None
         if not ok:
             raise ValueError(f"Invalid course_id/classroom_id/lesson_id combination for scope {self.scope}")
+        return self
+
+    @model_validator(mode="after")
+    def _check_title(self) -> "CommunityPostCreate":
+        """A title makes sense only for a top-level GLOBAL post -- that's
+        the only scope with a browsable feed/single-post page. Replies never
+        get one (whatever scope they're in); top-level COURSE/CLASSROOM/
+        LESSON posts (the still-untouched embedded discussion widgets) stay
+        title-optional so their existing composers keep working unchanged."""
+        is_reply = self.parent_id is not None
+        if is_reply and self.title is not None:
+            raise ValueError("Replies cannot have a title")
+        if not is_reply and self.scope == CommunityScope.GLOBAL and not self.title:
+            raise ValueError("Top-level GLOBAL posts require a title")
         return self
 
 
@@ -64,6 +81,8 @@ class CommunityPostRead(BaseModel):
     author_id: UUID
     author_name: str
     author_role: Role
+    title: str | None
+    tags: list[TagRead]
     body: str | None
     is_pinned: bool
     is_removed: bool
@@ -97,6 +116,8 @@ class CommunityPostRead(BaseModel):
             author_id=post.author_id,
             author_name=post.author.name,
             author_role=post.author.role,
+            title=post.title,
+            tags=[TagRead.model_validate(t) for t in post.tags],
             body=None if hide else post.body,
             is_pinned=post.is_pinned,
             is_removed=post.is_removed,
@@ -187,3 +208,17 @@ class CommunityReportRead(BaseModel):
             created_at=report.created_at,
             post=post,
         )
+
+
+class CommunityStatsRead(BaseModel):
+    member_count: int
+    discussion_count: int
+    upcoming_event_count: int
+    course_count: int
+
+
+class CommunityPopularTagRead(BaseModel):
+    id: UUID
+    name: str
+    slug: str
+    count: int

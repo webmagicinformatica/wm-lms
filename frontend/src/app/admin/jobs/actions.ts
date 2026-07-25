@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { ApplyMethod, EmploymentType, Job, JobStatus } from "@/lib/types";
+import { ApplyMethod, EmploymentType, Job, JobStatus, WorkMode } from "@/lib/types";
 import { parseTagNames } from "@/lib/tags";
 
 async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
@@ -49,13 +49,24 @@ function buildJobPayload(formData: FormData) {
   const applyMethod = String(formData.get("apply_method") ?? "EXTERNAL_LINK") as ApplyMethod;
   const applyUrl = String(formData.get("apply_url") ?? "").trim();
   const applyEmail = String(formData.get("apply_email") ?? "").trim();
+  const salaryMin = String(formData.get("salary_min") ?? "").trim();
+  const salaryMax = String(formData.get("salary_max") ?? "").trim();
+  const expMin = String(formData.get("experience_min_years") ?? "").trim();
+  const expMax = String(formData.get("experience_max_years") ?? "").trim();
 
   return {
     title: String(formData.get("title") ?? "").trim(),
     company_name: String(formData.get("company_name") ?? "").trim(),
+    logo_url: String(formData.get("logo_url") ?? "").trim() || null,
     description: String(formData.get("description") ?? "") || null,
     location: String(formData.get("location") ?? "").trim() || null,
     employment_type: String(formData.get("employment_type") ?? "FULL_TIME") as EmploymentType,
+    work_mode: String(formData.get("work_mode") ?? "ONSITE") as WorkMode,
+    salary_min: salaryMin || null,
+    salary_max: salaryMax || null,
+    salary_currency: String(formData.get("salary_currency") ?? "INR").trim() || "INR",
+    experience_min_years: expMin ? Number(expMin) : null,
+    experience_max_years: expMax ? Number(expMax) : null,
     apply_method: applyMethod,
     apply_url: applyMethod === "EXTERNAL_LINK" ? applyUrl || null : null,
     apply_email: applyMethod === "EMAIL" ? applyEmail || null : null,

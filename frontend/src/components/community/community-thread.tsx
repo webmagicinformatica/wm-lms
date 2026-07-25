@@ -30,6 +30,8 @@ export function CommunityThread({
   classroomId,
   lessonId,
   canModerate,
+  hideComposer = false,
+  postCardVariant = "list",
 }: {
   posts: CommunityPost[];
   scope: CommunityScope;
@@ -37,16 +39,20 @@ export function CommunityThread({
   classroomId?: string;
   lessonId?: string;
   canModerate: boolean;
+  hideComposer?: boolean;
+  postCardVariant?: "list" | "detail";
 }) {
   const [posts, setPosts] = useState(initialPosts);
 
-  async function handleCreate(body: string) {
+  async function handleCreate(input: { body: string; title?: string; tag_names?: string[] }) {
     const post = await createCommunityPostAction({
       scope,
       course_id: courseId,
       classroom_id: classroomId,
       lesson_id: lessonId,
-      body,
+      title: input.title,
+      tag_names: input.tag_names,
+      body: input.body,
     });
     setPosts((prev) => [{ ...post, replies: [] }, ...prev]);
   }
@@ -92,7 +98,7 @@ export function CommunityThread({
 
   return (
     <div className="flex flex-col gap-4">
-      <PostComposer onSubmit={handleCreate} />
+      {!hideComposer && <PostComposer onSubmit={handleCreate} requireTitle={scope === "GLOBAL"} />}
       {posts.length === 0 ? (
         <p className="text-sm text-muted">No posts yet — start the conversation.</p>
       ) : (
@@ -107,6 +113,7 @@ export function CommunityThread({
               onPin={handlePin}
               onRemove={handleRemove}
               onReport={handleReport}
+              variant={postCardVariant}
             />
           ))}
         </ul>

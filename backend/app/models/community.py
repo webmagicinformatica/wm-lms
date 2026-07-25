@@ -3,12 +3,13 @@ import uuid
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Text, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
 if TYPE_CHECKING:
+    from app.models.taxonomy import Tag
     from app.models.user import User
 
 
@@ -46,6 +47,10 @@ class CommunityPost(Base):
         ForeignKey("community_posts.id"), nullable=True
     )
     author_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    # Only set (and required, see schemas/community.py) on top-level GLOBAL
+    # posts -- replies and non-GLOBAL top-level posts (course/classroom/
+    # lesson discussion, still untitled) leave this null.
+    title: Mapped[str | None] = mapped_column(String(255), nullable=True)
     body: Mapped[str] = mapped_column(Text)
     is_pinned: Mapped[bool] = mapped_column(Boolean, default=False)
     is_removed: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -63,6 +68,7 @@ class CommunityPost(Base):
 
     author: Mapped["User"] = relationship(foreign_keys=[author_id])
     removed_by: Mapped["User | None"] = relationship(foreign_keys=[removed_by_id])
+    tags: Mapped[list["Tag"]] = relationship(secondary="community_post_tags")
 
 
 class CommunityUpvote(Base):

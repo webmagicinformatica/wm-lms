@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { CommunityPost } from "@/lib/types";
 import { PostComposer } from "@/components/community/post-composer";
 import { ReportDialog } from "@/components/community/report-dialog";
+import { TagChips } from "@/components/ui/tag-chips";
+import { ChatIcon } from "@/components/ui/icons";
 
 /**
  * Pins locale + timeZone explicitly -- this is a client component, so it's
@@ -26,6 +29,7 @@ export function PostCard({
   onPin,
   onRemove,
   onReport,
+  variant = "list",
 }: {
   post: CommunityPost;
   canModerate: boolean;
@@ -34,10 +38,12 @@ export function PostCard({
   onPin: (postId: string, pinned: boolean) => Promise<void>;
   onRemove: (postId: string, reason: string | null) => Promise<void>;
   onReport: (postId: string, reason: string) => Promise<void>;
+  variant?: "list" | "detail";
 }) {
   const [replying, setReplying] = useState(false);
   const [reporting, setReporting] = useState(false);
   const isReply = post.parent_id !== null;
+  const replyCount = post.replies?.length ?? 0;
 
   return (
     <li
@@ -56,6 +62,15 @@ export function PostCard({
         </span>
         <span>{formatPostDate(post.created_at)}</span>
       </div>
+
+      {!isReply && variant === "list" && post.title && (
+        <div className="flex flex-col gap-1.5">
+          <Link href={`/community/${post.id}`} className="text-base font-semibold text-foreground hover:text-accent">
+            {post.title}
+          </Link>
+          <TagChips tags={post.tags} />
+        </div>
+      )}
 
       {post.is_removed ? (
         <p className="text-sm italic text-muted">
@@ -76,6 +91,12 @@ export function PostCard({
         >
           ▲ {post.upvote_count}
         </button>
+        {!isReply && (
+          <span className="flex items-center gap-1 text-muted">
+            <ChatIcon className="h-3.5 w-3.5" />
+            {replyCount}
+          </span>
+        )}
         {!isReply && !post.is_removed && (
           <button
             type="button"
@@ -118,7 +139,7 @@ export function PostCard({
         <PostComposer
           autoFocus
           placeholder="Write a reply..."
-          onSubmit={async (body) => {
+          onSubmit={async ({ body }) => {
             await onReply(post.id, body);
             setReplying(false);
           }}

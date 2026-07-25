@@ -96,6 +96,13 @@ classroom_tags = Table(
     Column("tag_id", ForeignKey("tags.id"), primary_key=True),
 )
 
+community_post_tags = Table(
+    "community_post_tags",
+    Base.metadata,
+    Column("community_post_id", ForeignKey("community_posts.id"), primary_key=True),
+    Column("tag_id", ForeignKey("tags.id"), primary_key=True),
+)
+
 job_tags = Table(
     "job_tags",
     Base.metadata,

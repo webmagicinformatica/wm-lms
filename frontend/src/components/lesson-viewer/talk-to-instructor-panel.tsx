@@ -9,13 +9,24 @@ import {
 import { InstructorSlot, InstructorSlotPublic } from "@/lib/types";
 import { ClockIcon } from "@/components/ui/icons";
 
+/**
+ * Pins locale + timeZone explicitly -- this is a client component, so it's
+ * server-rendered for the initial paint and then hydrated. `toLocaleString()`
+ * with no arguments falls back to the runtime's default locale/timezone,
+ * which differs between the Node server and the browser and throws a
+ * hydration mismatch (React error #418). Pinning both makes server and
+ * client compute the identical string -- see
+ * components/lesson-viewer/quiz-player.tsx's formatAttemptDate for the same
+ * fix applied elsewhere in this codebase.
+ */
 function formatSlotTime(iso: string) {
-  return new Date(iso).toLocaleString(undefined, {
+  return new Date(iso).toLocaleString("en-US", {
     weekday: "short",
     month: "short",
     day: "numeric",
     hour: "numeric",
     minute: "2-digit",
+    timeZone: "UTC",
   });
 }
 

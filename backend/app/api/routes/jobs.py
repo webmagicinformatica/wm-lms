@@ -1,18 +1,20 @@
 import uuid
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.access import require_plan_feature
-from app.core.deps import require_role
+from app.core.deps import get_current_user, require_role
 from app.core.slugify import slugify
 from app.database import get_db
-from app.models.job import ApplyMethod, JobOpportunity, JobStatus
+from app.models.job import ApplyMethod, EmploymentType, JobOpportunity, JobStatus, WorkMode
+from app.models.saved_job import SavedJob
 from app.models.user import Role, User
-from app.schemas.job import JobCreate, JobRead, JobUpdate
+from app.schemas.job import JobCreate, JobListResponse, JobRead, JobUpdate
+from app.schemas.saved_job import SavedJobRead, SavedJobUpdate
 from app.services.taxonomy import get_or_create_tags
 
 router = APIRouter(prefix="/api", tags=["jobs"])
@@ -21,6 +23,8 @@ DETAIL_OPTIONS = (
     selectinload(JobOpportunity.category),
     selectinload(JobOpportunity.tags),
 )
+
+DEFAULT_PAGE_SIZE = 8
 
 
 async def _unique_slug(db: AsyncSession, title: str) -> str:
@@ -51,6 +55,27 @@ def _validate_apply_target(job: JobOpportunity) -> None:
         )
 
 
+async def _saved_job_ids(db: AsyncSession, user: User | None, job_ids: list[UUID]) -> set[UUID]:
+    """Batch "is this job saved by the current user" lookup -- one query for
+    the whole page instead of one per row. Staff have no saved jobs."""
+    if user is None or user.role != Role.STUDENT or not job_ids:
+        return set()
+    rows = await db.scalars(
+        select(SavedJob.job_id).where(SavedJob.user_id == user.id, SavedJob.job_id.in_(job_ids))
+    )
+    return set(rows)
+
+
+def _stamp_saved(jobs: list[JobOpportunity], saved_ids: set[UUID]) -> list[JobOpportunity]:
+    """Sets a transient (non-mapped) is_saved attribute JobRead.from_attributes
+    picks up -- simplest way to thread a per-user computed flag through
+    FastAPI's response_model=JobRead auto-serialization without hand-building
+    every response object."""
+    for job in jobs:
+        job.is_saved = job.id in saved_ids  # type: ignore[attr-defined]
+    return jobs
+
+
 # --- Admin curation ---
 
 
@@ -66,9 +91,16 @@ async def create_job(
         title=payload.title,
         slug=slug,
         company_name=payload.company_name,
+        logo_url=payload.logo_url,
         description=payload.description,
         location=payload.location,
         employment_type=payload.employment_type,
+        work_mode=payload.work_mode,
+        salary_min=payload.salary_min,
+        salary_max=payload.salary_max,
+        salary_currency=payload.salary_currency,
+        experience_min_years=payload.experience_min_years,
+        experience_max_years=payload.experience_max_years,
         apply_method=payload.apply_method,
         apply_url=payload.apply_url,
         apply_email=payload.apply_email,
@@ -133,27 +165,59 @@ async def delete_job(
     await db.commit()
 
 
-# --- Student-facing (Premium-gated) ---
+# --- Student-facing (plan-gated: job_board feature) ---
 
 
-@router.get("/jobs", response_model=list[JobRead])
+@router.get("/jobs", response_model=JobListResponse)
 async def list_jobs(
-    _: User = Depends(require_plan_feature("job_board")),
+    q: str | None = Query(default=None, description="Search by title or company"),
+    location: str | None = Query(default=None),
+    employment_type: EmploymentType | None = Query(default=None),
+    work_mode: WorkMode | None = Query(default=None),
+    category_id: UUID | None = Query(default=None),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=DEFAULT_PAGE_SIZE, ge=1, le=50),
+    user: User = Depends(require_plan_feature("job_board")),
     db: AsyncSession = Depends(get_db),
-) -> list[JobOpportunity]:
+) -> JobListResponse:
+    filters = [JobOpportunity.status == JobStatus.PUBLISHED]
+    if q:
+        filters.append(
+            JobOpportunity.title.ilike(f"%{q}%") | JobOpportunity.company_name.ilike(f"%{q}%")
+        )
+    if location:
+        filters.append(JobOpportunity.location.ilike(f"%{location}%"))
+    if employment_type:
+        filters.append(JobOpportunity.employment_type == employment_type)
+    if work_mode:
+        filters.append(JobOpportunity.work_mode == work_mode)
+    if category_id:
+        filters.append(JobOpportunity.category_id == category_id)
+
+    total = await db.scalar(select(func.count()).select_from(JobOpportunity).where(*filters))
+
     query = (
         select(JobOpportunity)
-        .where(JobOpportunity.status == JobStatus.PUBLISHED)
+        .where(*filters)
         .order_by(JobOpportunity.created_at.desc())
         .options(*DETAIL_OPTIONS)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
     )
-    return list(await db.scalars(query))
+    jobs = list(await db.scalars(query))
+    saved_ids = await _saved_job_ids(db, user, [j.id for j in jobs])
+    return JobListResponse(
+        items=[JobRead.model_validate(j) for j in _stamp_saved(jobs, saved_ids)],
+        total=total or 0,
+        page=page,
+        page_size=page_size,
+    )
 
 
 @router.get("/jobs/{slug}", response_model=JobRead)
 async def get_job(
     slug: str,
-    _: User = Depends(require_plan_feature("job_board")),
+    user: User = Depends(require_plan_feature("job_board")),
     db: AsyncSession = Depends(get_db),
 ) -> JobOpportunity:
     job = await db.scalar(
@@ -163,4 +227,45 @@ async def get_job(
     )
     if job is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job not found")
+    saved_ids = await _saved_job_ids(db, user, [job.id])
+    _stamp_saved([job], saved_ids)
     return job
+
+
+@router.put("/jobs/{job_id}/save", response_model=SavedJobRead)
+async def set_job_saved(
+    job_id: UUID,
+    payload: SavedJobUpdate,
+    user: User = Depends(require_role(Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> SavedJobRead:
+    job = await db.get(JobOpportunity, job_id)
+    if job is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job not found")
+
+    existing = await db.scalar(
+        select(SavedJob).where(SavedJob.job_id == job_id, SavedJob.user_id == user.id)
+    )
+    if payload.saved:
+        if existing is None:
+            db.add(SavedJob(user_id=user.id, job_id=job_id))
+    elif existing is not None:
+        await db.delete(existing)
+    await db.commit()
+    return SavedJobRead(saved=payload.saved)
+
+
+@router.get("/student/saved-jobs", response_model=list[JobRead])
+async def list_saved_jobs(
+    user: User = Depends(require_role(Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> list[JobOpportunity]:
+    query = (
+        select(JobOpportunity)
+        .join(SavedJob, SavedJob.job_id == JobOpportunity.id)
+        .where(SavedJob.user_id == user.id)
+        .order_by(SavedJob.created_at.desc())
+        .options(*DETAIL_OPTIONS)
+    )
+    jobs = list(await db.scalars(query))
+    return _stamp_saved(jobs, {j.id for j in jobs})

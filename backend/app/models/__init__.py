@@ -54,7 +54,7 @@ from app.models.google_contacts import (
 from app.models.google_review import GoogleReview
 from app.models.homepage import FeaturedCourse
 from app.models.instructor_slot import InstructorAvailabilityRule, InstructorSlot, InstructorSlotStatus
-from app.models.job import ApplyMethod, EmploymentType, JobOpportunity, JobStatus
+from app.models.job import ApplyMethod, EmploymentType, JobOpportunity, JobStatus, WorkMode
 from app.models.lab import CourseLabAttachment, Lab
 from app.models.lead_form import LeadFieldType, LeadForm, LeadFormField, LeadSubmission
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
@@ -83,6 +83,7 @@ from app.models.community import (
 from app.models.quiz_attempt import QuizAttempt
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.reference_document import CourseReferenceDocAttachment, ReferenceDocument
+from app.models.saved_job import SavedJob
 from app.models.seo_settings import SeoSettings
 from app.models.site_content import FooterColumn, FooterLink, FooterSettings, MenuItem
 from app.models.student_profile import StudentProfile
@@ -248,4 +249,6 @@ __all__ = [
     "PasswordResetToken",
     "FeaturedCourse",
     "SeoSettings",
+    "WorkMode",
+    "SavedJob",
 ]

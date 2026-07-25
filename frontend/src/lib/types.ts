@@ -223,7 +223,8 @@ export type UploadKind =
   | "CLASSROOM_BROCHURE"
   | "TESTIMONIAL_PHOTO"
   | "MILESTONE_ICON"
-  | "ACHIEVEMENT_ICON";
+  | "ACHIEVEMENT_ICON"
+  | "JOB_LOGO";
 
 export type UploadResponse = {
   upload_url: string;
@@ -1383,6 +1384,7 @@ export type SubscriptionPlanDefinitionAdmin = SubscriptionPlanDefinition & {
 
 export type JobStatus = "DRAFT" | "PUBLISHED";
 export type EmploymentType = "FULL_TIME" | "PART_TIME" | "CONTRACT" | "INTERNSHIP" | "FREELANCE";
+export type WorkMode = "REMOTE" | "HYBRID" | "ONSITE";
 export type ApplyMethod = "EXTERNAL_LINK" | "EMAIL";
 
 export type Job = {
@@ -1390,9 +1392,16 @@ export type Job = {
   title: string;
   slug: string;
   company_name: string;
+  logo_url: string | null;
   description: string | null;
   location: string | null;
   employment_type: EmploymentType;
+  work_mode: WorkMode;
+  salary_min: string | null;
+  salary_max: string | null;
+  salary_currency: string;
+  experience_min_years: number | null;
+  experience_max_years: number | null;
   apply_method: ApplyMethod;
   apply_url: string | null;
   apply_email: string | null;
@@ -1401,6 +1410,18 @@ export type Job = {
   tags: Tag[];
   created_at: string;
   updated_at: string;
+  is_saved: boolean;
+};
+
+export type JobListResponse = {
+  items: Job[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type SavedJobRead = {
+  saved: boolean;
 };
 
 // --- Student profile / candidate pool (Premium subscription perk) ---
@@ -1811,6 +1832,8 @@ export type CommunityPost = {
   author_id: string;
   author_name: string;
   author_role: "ADMIN" | "INSTRUCTOR" | "STUDENT";
+  title: string | null;
+  tags: Tag[];
   body: string | null;
   is_pinned: boolean;
   is_removed: boolean;
@@ -1820,6 +1843,20 @@ export type CommunityPost = {
   created_at: string;
   updated_at: string;
   replies?: CommunityPost[];
+};
+
+export type CommunityStats = {
+  member_count: number;
+  discussion_count: number;
+  upcoming_event_count: number;
+  course_count: number;
+};
+
+export type PopularTag = {
+  id: string;
+  name: string;
+  slug: string;
+  count: number;
 };
 
 export type CommunityReport = {

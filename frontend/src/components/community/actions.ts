@@ -9,6 +9,8 @@ export async function createCommunityPostAction(payload: {
   classroom_id?: string;
   lesson_id?: string;
   parent_id?: string;
+  title?: string;
+  tag_names?: string[];
   body: string;
 }): Promise<CommunityPost> {
   return apiFetch<CommunityPost>("/api/community/posts", {
