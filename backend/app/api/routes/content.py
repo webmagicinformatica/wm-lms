@@ -18,7 +18,7 @@ from app.models.course import (
     SectionQuiz,
     VideoProvider,
 )
-from app.models.lab import CourseLabAttachment, Lab, LabResource
+from app.models.lab import CourseLabAttachment, Lab, LabResource, LabVideoProvider
 from app.models.quiz_attempt import QuizAttempt
 from app.models.reference_document import CourseReferenceDocAttachment, ReferenceDocument
 from app.models.user import Role, User
@@ -79,6 +79,16 @@ async def _autofill_lesson_duration(lesson: Lesson) -> None:
     duration = await asyncio.to_thread(fetch_duration_seconds, lesson.video_url)
     if duration is not None:
         lesson.duration_seconds = duration
+
+
+async def _autofill_lab_duration(lab: Lab) -> None:
+    """Same as _autofill_lesson_duration -- a lab's own duration_seconds is
+    only a manual fallback once it has a YouTube video walkthrough."""
+    if lab.video_provider != LabVideoProvider.YOUTUBE or not lab.video_url:
+        return
+    duration = await asyncio.to_thread(fetch_duration_seconds, lab.video_url)
+    if duration is not None:
+        lab.duration_seconds = duration
 
 
 # --- Lessons ---
@@ -260,6 +270,7 @@ async def create_content_lab(
 ) -> Lab:
     data = payload.model_dump(exclude={"order", "section_id"})
     lab = Lab(instructor_id=user.id, **data)
+    await _autofill_lab_duration(lab)
     db.add(lab)
     await db.commit()
     await db.refresh(lab)
@@ -320,8 +331,11 @@ async def update_content_lab(
     if lab is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lab not found")
     ensure_content_owner_or_admin(user, lab.instructor_id)
-    for field, value in payload.model_dump(exclude_unset=True).items():
+    updates = payload.model_dump(exclude_unset=True)
+    for field, value in updates.items():
         setattr(lab, field, value)
+    if "video_url" in updates:
+        await _autofill_lab_duration(lab)
     await db.commit()
     await db.refresh(lab)
     return lab

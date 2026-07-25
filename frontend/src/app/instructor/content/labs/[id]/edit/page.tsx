@@ -59,11 +59,23 @@ export default async function EditLibraryLabPage({
                     <input name="title" defaultValue={lab.title} required className={fieldClass} />
                   </label>
                   <label className="flex flex-col gap-1 text-sm">
-                    <span className="text-xs text-muted">Instructions</span>
+                    <span className="text-xs text-muted">Video (optional)</span>
+                    <input
+                      name="video_url"
+                      defaultValue={lab.video_url ?? ""}
+                      placeholder="YouTube URL"
+                      className={fieldClass}
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1 text-sm">
+                    <span className="text-xs text-muted">Instructions (optional)</span>
                     <RichTextEditor name="description" defaultValue={lab.description} />
                   </label>
                   <label className="flex flex-col gap-1 text-sm">
-                    <span className="text-xs text-muted">Duration (minutes) — feeds into the course&apos;s total duration</span>
+                    <span className="text-xs text-muted">
+                      Duration (minutes)
+                      {lab.video_url ? " — auto-filled from the YouTube video on save; only used as a fallback" : " — feeds into the course's total duration"}
+                    </span>
                     <input
                       name="duration_minutes"
                       type="number"

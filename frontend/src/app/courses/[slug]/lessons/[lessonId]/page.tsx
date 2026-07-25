@@ -23,7 +23,6 @@ import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
 import { TalkToInstructorPanel } from "@/components/lesson-viewer/talk-to-instructor-panel";
 import { CommunitySection } from "@/components/community/community-section";
 import {
-  BeakerIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ClockIcon,
@@ -81,7 +80,6 @@ export default async function LessonPage({
 
   const currentSection = course.sections.find((s) => s.lessons.some((l) => l.id === lessonId));
   const sectionDocs = course.reference_documents.filter((doc) => doc.section_id === currentSection?.id);
-  const sectionLabs = course.labs.filter((lab) => lab.section_id === currentSection?.id);
   const lessonDuration = lessonMeta?.duration_seconds ? formatDuration(lessonMeta.duration_seconds) : null;
 
   // completed is only ever true when the catalog fetch above ran for a
@@ -262,24 +260,13 @@ export default async function LessonPage({
                 </CollapsibleCard>
               )}
 
-              {(sectionDocs.length > 0 || sectionLabs.length > 0) && (
+              {sectionDocs.length > 0 && (
                 <CollapsibleCard title="Course resources">
                   <ul className="flex flex-col divide-y divide-border">
                     {sectionDocs.map((doc) => (
                       <li key={doc.id} className="flex items-center gap-2 py-2 text-sm text-foreground">
                         <LayersIcon className="h-4 w-4 shrink-0 text-muted" />
                         <span className="min-w-0 truncate">{doc.title}</span>
-                      </li>
-                    ))}
-                    {sectionLabs.map((lab) => (
-                      <li key={lab.id}>
-                        <Link
-                          href={`/courses/${slug}/labs/${lab.id}`}
-                          className="flex items-center gap-2 py-2 text-sm text-foreground hover:text-accent"
-                        >
-                          <BeakerIcon className="h-4 w-4 shrink-0 text-muted" />
-                          <span className="min-w-0 truncate">{lab.title}</span>
-                        </Link>
                       </li>
                     ))}
                   </ul>

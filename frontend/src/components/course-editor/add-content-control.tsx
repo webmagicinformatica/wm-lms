@@ -243,10 +243,19 @@ export function AddContentControl({
       {modeToggle}
       <input type="hidden" name="section_id" value={sectionId} />
       <input name="title" placeholder="Lab title" required className={fieldClass} />
+
       <label className="flex flex-col gap-1">
-        <span className="text-xs text-muted">Instructions</span>
+        <span className="text-xs text-muted">Video (optional)</span>
+        <input name="video_url" placeholder="YouTube URL" className={fieldClass} />
+      </label>
+
+      <label className="flex flex-col gap-1">
+        <span className="text-xs text-muted">Instructions (optional)</span>
         <RichTextEditor name="description" />
       </label>
+
+      <p className="text-xs text-muted">Fill in either or both — a lab can have a video and written instructions together.</p>
+
       <div className="flex items-center gap-3">
         <SubmitButton className={primaryBtn}>
           Add lab

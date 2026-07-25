@@ -31,7 +31,7 @@ from app.models.order import Order
 from app.models.classroom import Classroom, ClassroomCourse
 from app.models.reference_document import CourseReferenceDocAttachment, ReferenceDocument
 from app.models.user import Role, User
-from app.api.routes.content import _autofill_lesson_duration
+from app.api.routes.content import _autofill_lab_duration, _autofill_lesson_duration
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
 from app.schemas.analytics import (
     CourseAnalytics,
@@ -716,6 +716,7 @@ async def create_lab(
     course = await _get_owned_course(db, course_id, user)
     data = payload.model_dump(exclude={"order", "section_id"})
     lab = Lab(instructor_id=user.id, **data)
+    await _autofill_lab_duration(lab)
     db.add(lab)
     await db.flush()
     db.add(

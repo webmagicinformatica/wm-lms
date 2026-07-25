@@ -17,6 +17,18 @@ class LabResourceType(str, enum.Enum):
     FILE = "FILE"
 
 
+class LabVideoProvider(str, enum.Enum):
+    """Separate from Lesson's VideoProvider (its own Postgres enum type,
+    lab_video_provider) -- same duplication-per-content-type pattern as
+    LabResourceType/LessonResourceType elsewhere in this codebase, so Lab
+    doesn't take a runtime dependency on app.models.course (which itself
+    imports from app.models.lab, so a real import here would be circular)."""
+
+    YOUTUBE = "YOUTUBE"
+    VIMEO = "VIMEO"
+    S3 = "S3"
+
+
 class Lab(Base):
     """Standalone, reusable content — owned by its author, not by any one course.
     Where it appears (which course/section, in what order) lives in `CourseLabAttachment`.
@@ -24,7 +36,9 @@ class Lab(Base):
     `description` is rich-text HTML, same role as Lesson.body_content -- the
     actual step-by-step instructions a student reads on the lab page (kept
     under its original column name since a lot of real content already lives
-    there, authored via the course-editor's rich text field). Downloadable
+    there, authored via the course-editor's rich text field). `video_url` is
+    optional and independent of it -- a lab can have a video walkthrough, the
+    written instructions, both, or neither, same as Lesson. Downloadable
     files/external links (e.g. starter code, a sandbox link) are
     supplementary, so they live in `resources` alongside it rather than being
     the lab's only content."""
@@ -35,8 +49,14 @@ class Lab(Base):
     instructor_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
-    # Instructor-entered estimate (no video to derive it from, unlike Lesson) --
-    # feeds into the course's total_duration_seconds alongside lessons/quizzes.
+    video_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    video_provider: Mapped[LabVideoProvider | None] = mapped_column(
+        Enum(LabVideoProvider, name="lab_video_provider"), nullable=True
+    )
+    # Instructor-entered estimate, used as a fallback for non-video labs (or
+    # if the YouTube lookup fails) -- overwritten by the real video length
+    # when video_url points at a YouTube video, same as Lesson. Feeds into
+    # the course's total_duration_seconds alongside lessons/quizzes.
     duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     instructor: Mapped["User"] = relationship()

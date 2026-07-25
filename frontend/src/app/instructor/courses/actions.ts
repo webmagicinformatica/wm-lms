@@ -331,16 +331,20 @@ export async function createLabAction(courseId: string, formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   if (!title) return;
   const sectionId = String(formData.get("section_id") ?? "");
+  const videoUrl = String(formData.get("video_url") ?? "").trim() || null;
+
+  const payload: Record<string, unknown> = {
+    title,
+    description: String(formData.get("description") ?? "").trim() || null,
+    section_id: sectionId || null,
+  };
+  if (videoUrl) {
+    payload.video_url = videoUrl;
+    payload.video_provider = "YOUTUBE";
+  }
 
   try {
-    await apiFetch<Lab>(`/api/courses/${courseId}/labs`, {
-      method: "POST",
-      body: JSON.stringify({
-        title,
-        description: String(formData.get("description") ?? "").trim() || null,
-        section_id: sectionId || null,
-      }),
-    });
+    await apiFetch<Lab>(`/api/courses/${courseId}/labs`, { method: "POST", body: JSON.stringify(payload) });
   } catch (err) {
     handleActionError(courseId, err);
   }

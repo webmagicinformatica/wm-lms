@@ -158,6 +158,8 @@ export type Lab = {
   instructor_id: string;
   title: string;
   description: string | null;
+  video_url: string | null;
+  video_provider: VideoProvider | null;
   duration_seconds: number | null;
 };
 
@@ -483,6 +485,7 @@ export type LabPublic = {
   title: string;
   duration_seconds: number | null;
   description: string | null;
+  video_url: string | null;
   resources: LabResourcePublic[];
 };
 

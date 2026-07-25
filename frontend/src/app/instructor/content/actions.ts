@@ -154,18 +154,25 @@ export async function deleteLessonResourceAction(lessonId: string, resourceId: s
 export async function createLibraryLabAction(formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   if (!title) return;
+
+  const videoUrl = String(formData.get("video_url") ?? "").trim() || null;
   const durationMinutes = String(formData.get("duration_minutes") ?? "").trim();
+
+  const payload: Record<string, unknown> = {
+    title,
+    description: String(formData.get("description") ?? "").trim() || null,
+  };
+  if (videoUrl) {
+    payload.video_url = videoUrl;
+    payload.video_provider = "YOUTUBE";
+  }
+  // Manual entry -- only takes effect if the backend can't auto-fill it from
+  // the YouTube video itself (see _autofill_lab_duration on the backend).
+  if (durationMinutes) payload.duration_seconds = Math.round(Number(durationMinutes) * 60);
 
   let lab: Lab;
   try {
-    lab = await apiFetch<Lab>("/api/content/labs", {
-      method: "POST",
-      body: JSON.stringify({
-        title,
-        description: String(formData.get("description") ?? "").trim() || null,
-        duration_seconds: durationMinutes ? Math.round(Number(durationMinutes) * 60) : null,
-      }),
-    });
+    lab = await apiFetch<Lab>("/api/content/labs", { method: "POST", body: JSON.stringify(payload) });
   } catch (err) {
     handleLibraryError(LIBRARY_PATH, err);
   }
@@ -175,6 +182,8 @@ export async function createLibraryLabAction(formData: FormData) {
 export async function updateLibraryLabAction(labId: string, formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   if (!title) return;
+
+  const videoUrl = String(formData.get("video_url") ?? "").trim() || null;
   const durationMinutes = String(formData.get("duration_minutes") ?? "").trim();
 
   try {
@@ -183,6 +192,10 @@ export async function updateLibraryLabAction(labId: string, formData: FormData) 
       body: JSON.stringify({
         title,
         description: String(formData.get("description") ?? "").trim() || null,
+        video_url: videoUrl,
+        video_provider: videoUrl ? "YOUTUBE" : null,
+        // Manual entry -- for a video lab the backend overwrites this with the
+        // real YouTube duration right after (see _autofill_lab_duration).
         duration_seconds: durationMinutes ? Math.round(Number(durationMinutes) * 60) : null,
       }),
     });

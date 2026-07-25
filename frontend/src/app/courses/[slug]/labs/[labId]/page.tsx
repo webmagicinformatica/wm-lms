@@ -7,6 +7,7 @@ import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
 import { LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
+import { VideoEmbed } from "@/components/lesson-viewer/video-embed";
 import { CollapsibleCard } from "@/components/lesson-viewer/collapsible-card";
 import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
 import {
@@ -17,6 +18,7 @@ import {
   DownloadIcon,
   ExternalLinkIcon,
   LockIcon,
+  PlayCircleIcon,
 } from "@/components/ui/icons";
 
 export default async function LabPage({
@@ -90,8 +92,12 @@ export default async function LabPage({
                     {labDuration ?? "Self-paced"}
                   </div>
                   <div className="flex items-center gap-2 text-foreground">
-                    <BeakerIcon className="h-4 w-4 shrink-0 text-accent" />
-                    Hands-on lab
+                    {lab?.video_url ? (
+                      <PlayCircleIcon className="h-4 w-4 shrink-0 text-accent" />
+                    ) : (
+                      <BeakerIcon className="h-4 w-4 shrink-0 text-accent" />
+                    )}
+                    {lab?.video_url ? "Video walkthrough" : "Hands-on lab"}
                   </div>
                 </div>
               </CollapsibleCard>
@@ -131,8 +137,12 @@ export default async function LabPage({
                 </span>
               )}
               <span className="flex items-center gap-1 text-muted">
-                <BeakerIcon className="h-3.5 w-3.5" />
-                Hands-on lab
+                {lab?.video_url ? (
+                  <PlayCircleIcon className="h-3.5 w-3.5" />
+                ) : (
+                  <BeakerIcon className="h-3.5 w-3.5" />
+                )}
+                {lab?.video_url ? "Video walkthrough" : "Hands-on lab"}
               </span>
               {labDuration && (
                 <span className="flex items-center gap-1 text-muted">
@@ -159,10 +169,14 @@ export default async function LabPage({
                   View course details
                 </Link>
               </div>
-            ) : lab.description ? (
-              <TextLesson html={lab.description} />
             ) : (
-              <p className="text-sm text-muted">No instructions available for this lab.</p>
+              <>
+                {lab.video_url && <VideoEmbed url={lab.video_url} />}
+                {lab.description && <TextLesson html={lab.description} />}
+                {!lab.video_url && !lab.description && (
+                  <p className="text-sm text-muted">No instructions available for this lab.</p>
+                )}
+              </>
             )}
           </div>
 
