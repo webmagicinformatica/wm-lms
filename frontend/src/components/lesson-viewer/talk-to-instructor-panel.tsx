@@ -31,7 +31,7 @@ export function TalkToInstructorPanel({
   initialBooking: InstructorSlot | null;
 }) {
   const [booking, setBooking] = useState(initialBooking);
-  const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
+  const [selectedSlotId, setSelectedSlotId] = useState<string>(slots[0]?.id ?? "");
   const [topic, setTopic] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,7 +43,6 @@ export function TalkToInstructorPanel({
     try {
       const result = await bookInstructorSlotAction(instructorId, selectedSlotId, topic.trim() || null);
       setBooking(result);
-      setSelectedSlotId(null);
       setTopic("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "That slot was just taken -- pick another.");
@@ -106,42 +105,35 @@ export function TalkToInstructorPanel({
   return (
     <div className="flex flex-col gap-2">
       <p className="text-xs text-muted">One 30-minute session per week.</p>
-      <div className="flex flex-col gap-1.5">
-        {slots.map((slot) => (
-          <button
-            key={slot.id}
-            type="button"
-            onClick={() => setSelectedSlotId(slot.id)}
-            className={`flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-left text-xs transition-colors ${
-              selectedSlotId === slot.id
-                ? "border-accent bg-accent/10 text-accent"
-                : "border-border text-foreground hover:bg-background"
-            }`}
-          >
-            <ClockIcon className="h-3.5 w-3.5 shrink-0" />
-            {formatSlotTime(slot.starts_at)}
-          </button>
-        ))}
-      </div>
-      {selectedSlotId && (
-        <div className="flex flex-col gap-2 border-t border-border pt-2">
-          <textarea
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-            placeholder="What do you need help with? (optional)"
-            rows={2}
-            className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted"
-          />
-          <button
-            type="button"
-            onClick={handleBook}
-            disabled={saving}
-            className="self-start rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
-          >
-            {saving ? "Booking..." : "Confirm booking"}
-          </button>
-        </div>
-      )}
+      <label className="flex items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground">
+        <ClockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+        <select
+          value={selectedSlotId}
+          onChange={(e) => setSelectedSlotId(e.target.value)}
+          className="w-full bg-transparent text-xs text-foreground outline-none"
+        >
+          {slots.map((slot) => (
+            <option key={slot.id} value={slot.id}>
+              {formatSlotTime(slot.starts_at)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <textarea
+        value={topic}
+        onChange={(e) => setTopic(e.target.value)}
+        placeholder="What do you need help with? (optional)"
+        rows={2}
+        className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted"
+      />
+      <button
+        type="button"
+        onClick={handleBook}
+        disabled={saving || !selectedSlotId}
+        className="self-start rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+      >
+        {saving ? "Booking..." : "Confirm booking"}
+      </button>
       {error && <span className="text-xs text-red-600">{error}</span>}
     </div>
   );

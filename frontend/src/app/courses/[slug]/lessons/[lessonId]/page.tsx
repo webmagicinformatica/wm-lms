@@ -214,27 +214,6 @@ export default async function LessonPage({
                 </CollapsibleCard>
               )}
 
-              {!requiresEnrollment && lesson && (
-                <CollapsibleCard title="How was this lesson?">
-                  <LessonRatingWidget lessonId={lessonId} courseId={course.id} summary={ratingSummary} canRate />
-                </CollapsibleCard>
-              )}
-
-              {!requiresEnrollment && lesson && (
-                <CollapsibleCard title="Discussion">
-                  <CommunitySection
-                    scope="LESSON"
-                    courseId={course.id}
-                    lessonId={lessonId}
-                    canModerate={
-                      session?.role === "ADMIN" ||
-                      (session?.role === "INSTRUCTOR" && session.userId === course.instructor_id)
-                    }
-                    title=""
-                  />
-                </CollapsibleCard>
-              )}
-
               {lesson && lesson.resources.length > 0 && (
                 <CollapsibleCard title="Lesson resources">
                   <ul className="flex flex-col divide-y divide-border">
@@ -366,6 +345,27 @@ export default async function LessonPage({
               <span />
             )}
           </div>
+
+          {!requiresEnrollment && lesson && (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
+                <h2 className="text-lg font-semibold text-foreground">How was this lesson?</h2>
+                <LessonRatingWidget lessonId={lessonId} courseId={course.id} summary={ratingSummary} canRate />
+              </div>
+              <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
+                <CommunitySection
+                  scope="LESSON"
+                  courseId={course.id}
+                  lessonId={lessonId}
+                  canModerate={
+                    session?.role === "ADMIN" ||
+                    (session?.role === "INSTRUCTOR" && session.userId === course.instructor_id)
+                  }
+                  title="Discussion"
+                />
+              </div>
+            </div>
+          )}
         </LessonLayout>
       </div>
     </main>
