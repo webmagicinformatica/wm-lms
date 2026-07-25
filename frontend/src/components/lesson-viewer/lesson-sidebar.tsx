@@ -38,9 +38,18 @@ export function LessonSidebar({
             section.quizzes.some((quiz) => quiz.id === currentQuizId) ||
             sectionLabs.some((lab) => lab.id === currentLabId);
           const lessonCount = section.lessons.length;
+          const labCount = sectionLabs.length;
+          const quizCount = section.quizzes.length;
           const sectionDuration = formatCompactDuration(
             section.lessons.reduce((sum, lesson) => sum + (lesson.duration_seconds ?? 0), 0),
           );
+          const itemCounts = [
+            lessonCount > 0 ? `${lessonCount} lesson${lessonCount === 1 ? "" : "s"}` : null,
+            labCount > 0 ? `${labCount} lab${labCount === 1 ? "" : "s"}` : null,
+            quizCount > 0 ? `${quizCount} quiz${quizCount === 1 ? "" : "zes"}` : null,
+          ]
+            .filter(Boolean)
+            .join(" · ");
           return (
             <details
               key={section.id}
@@ -55,9 +64,7 @@ export function LessonSidebar({
                     <ChevronDownIcon className="h-3.5 w-3.5 text-muted transition-transform group-open:rotate-180" />
                   </span>
                 </div>
-                <span className="text-xs text-muted">
-                  {lessonCount} lesson{lessonCount === 1 ? "" : "s"}
-                </span>
+                <span className="text-xs text-muted">{itemCounts}</span>
               </summary>
               <ul className="flex flex-col divide-y divide-border border-t border-border">
                 {section.lessons.map((lesson) => {
