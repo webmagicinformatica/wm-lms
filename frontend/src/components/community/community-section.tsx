@@ -3,7 +3,6 @@ import Link from "next/link";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { CommunityPost, CommunityScope } from "@/lib/types";
 import { CommunityThread } from "@/components/community/community-thread";
-import { ChatIcon } from "@/components/ui/icons";
 
 /**
  * Drops a Community discussion thread into a course/classroom/lesson page
@@ -44,12 +43,7 @@ export async function CommunitySection({
 
   return (
     <section className="flex flex-col gap-3">
-      {title && (
-        <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
-          <ChatIcon className="h-4 w-4 text-accent" />
-          {title}
-        </h2>
-      )}
+      {title && <h2 className="text-lg font-semibold text-foreground">{title}</h2>}
       {deniedStatus === 401 && (
         <div className="flex flex-col gap-2 rounded-lg border border-dashed border-border bg-surface p-4 text-sm text-muted">
           <p>Log in to join the discussion.</p>

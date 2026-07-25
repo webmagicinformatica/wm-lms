@@ -51,10 +51,10 @@ export function LessonRatingWidget({
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2.5">
       {count > 0 && (
-        <span className="inline-flex w-fit items-center gap-1 rounded-full bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
-          <StarIcon className="h-3 w-3" />
+        <span className="flex items-center gap-1 text-xs text-muted">
+          <StarIcon className="h-3 w-3 text-accent" />
           {average?.toFixed(1)} ({count} rating{count === 1 ? "" : "s"})
         </span>
       )}
@@ -69,13 +69,11 @@ export function LessonRatingWidget({
                 aria-label={`Rate ${value} star${value === 1 ? "" : "s"}`}
                 onMouseEnter={() => setHoverRating(value)}
                 onClick={() => setMyRating(value)}
-                className="p-0.5 transition-transform hover:scale-110"
+                className="p-0.5"
               >
                 <StarIcon
                   className={`h-7 w-7 transition-colors ${
-                    value <= displayRating
-                      ? "text-accent drop-shadow-[0_0_6px_rgba(245,158,11,0.35)]"
-                      : "text-border"
+                    value <= displayRating ? "text-accent" : "text-border"
                   }`}
                 />
               </button>
@@ -86,14 +84,14 @@ export function LessonRatingWidget({
             onChange={(e) => setFeedback(e.target.value)}
             placeholder="Write a quick feedback (optional)"
             rows={2}
-            className="rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent/60 focus:ring-2 focus:ring-accent/25"
+            className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted focus:border-accent/50 focus:outline-none"
           />
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleSubmit}
               disabled={myRating < 1 || status === "saving"}
-              className="self-start rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-foreground shadow-sm transition-all hover:bg-accent-hover hover:shadow disabled:opacity-50 disabled:shadow-none"
+              className="self-start rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
             >
               {status === "saving" ? "Submitting..." : "Submit feedback"}
             </button>

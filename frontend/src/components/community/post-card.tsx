@@ -5,12 +5,6 @@ import { useState } from "react";
 import { CommunityPost } from "@/lib/types";
 import { PostComposer } from "@/components/community/post-composer";
 import { ReportDialog } from "@/components/community/report-dialog";
-import { ChevronUpIcon } from "@/components/ui/icons";
-
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase();
-}
 
 /**
  * Pins locale + timeZone explicitly -- this is a client component, so it's
@@ -47,28 +41,20 @@ export function PostCard({
 
   return (
     <li
-      className={`flex flex-col gap-2.5 rounded-xl border p-3.5 transition-shadow hover:shadow-sm ${
+      className={`flex flex-col gap-2 rounded-lg border p-3 ${
         post.is_pinned ? "border-accent/40 bg-accent/5" : "border-border bg-surface"
       }`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-[11px] font-semibold text-accent">
-            {initials(post.author_name)}
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
-              {post.author_name}
-              {post.is_pinned && (
-                <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-medium text-accent">
-                  Pinned
-                </span>
-              )}
-            </span>
-            <span className="text-[11px] uppercase tracking-wide text-muted">{post.author_role}</span>
-          </span>
-        </div>
-        <span className="shrink-0 text-[11px] text-muted">{formatPostDate(post.created_at)}</span>
+      <div className="flex items-center justify-between gap-2 text-xs text-muted">
+        <span>
+          <span className="font-medium text-foreground">{post.author_name}</span>
+          {" · "}
+          <span className="uppercase">{post.author_role}</span>
+          {post.is_pinned && (
+            <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 font-medium text-accent">Pinned</span>
+          )}
+        </span>
+        <span>{formatPostDate(post.created_at)}</span>
       </div>
 
       {post.is_removed ? (
@@ -79,19 +65,16 @@ export function PostCard({
         <p className="whitespace-pre-wrap text-sm text-foreground">{post.body}</p>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 text-xs">
+      <div className="flex flex-wrap items-center gap-3 text-xs">
         <button
           type="button"
           onClick={() => onUpvote(post.id, !post.my_upvoted)}
           disabled={post.is_removed}
-          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-medium transition-colors disabled:opacity-40 ${
-            post.my_upvoted
-              ? "border-accent/40 bg-accent/10 text-accent"
-              : "border-border text-muted hover:text-foreground"
+          className={`font-medium transition-colors disabled:opacity-40 ${
+            post.my_upvoted ? "text-accent" : "text-muted hover:text-foreground"
           }`}
         >
-          <ChevronUpIcon className="h-3 w-3" />
-          {post.upvote_count}
+          ▲ {post.upvote_count}
         </button>
         {!isReply && !post.is_removed && (
           <button
