@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
-import { CourseCatalogDetail, StudentEnrollment, Subscription } from "@/lib/types";
+import { CourseCatalogDetail, StudentEnrollment, Subscription, SubscriptionPlanDefinition } from "@/lib/types";
 import { pageMetadata, courseJsonLd, JsonLd } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 import { BuyCourseButton } from "@/components/checkout/buy-course-button";
@@ -82,6 +82,22 @@ export default async function CourseDetailPage({
   const unlockedBySubscription =
     course.included_in_subscription && subscription?.status === "ACTIVE";
   const firstLessonId = course.sections[0]?.lessons[0]?.id;
+
+  // Cheapest plan's price is shown on the "or subscribe" card so students can
+  // compare it against the one-time price without leaving the page.
+  let cheapestPlan: SubscriptionPlanDefinition | null = null;
+  if (course.included_in_subscription && !isEnrolled && !unlockedBySubscription) {
+    const plans = await apiFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
+      () => [] as SubscriptionPlanDefinition[],
+    );
+    // Exclude the free trial tier here -- "From INR 0" would be a misleading
+    // comparison against the one-time price; the paid starting price is what
+    // actually contrasts with "buy just this course".
+    cheapestPlan =
+      plans
+        .filter((p) => Number(p.price) > 0)
+        .sort((a, b) => Number(a.price) - Number(b.price))[0] ?? null;
+  }
 
   const isFree = Number(course.price) === 0;
   const totalLessons = course.sections.reduce((sum, s) => sum + s.lessons.length, 0);
@@ -418,26 +434,18 @@ export default async function CourseDetailPage({
               </div>
             )}
 
-            <p className="text-2xl font-bold text-foreground">
-              {isFree ? "Free" : `${course.currency} ${course.price}`}
-            </p>
-
-            {!isEnrolled && !unlockedBySubscription && course.included_in_subscription && (
-              <p className="-mt-2 text-sm text-muted">
-                Included with any{" "}
-                <Link href="/pricing" className="font-medium text-accent hover:underline">
-                  monthly subscription
-                </Link>
-              </p>
-            )}
-
             {isEnrolled ? (
-              <Link
-                href="/student/my-courses"
-                className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-              >
-                Go to course
-              </Link>
+              <>
+                <p className="rounded-md bg-accent/10 px-3 py-2 text-center text-xs font-medium text-accent">
+                  You own this course
+                </p>
+                <Link
+                  href="/student/my-courses"
+                  className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+                >
+                  Go to course
+                </Link>
+              </>
             ) : unlockedBySubscription ? (
               <>
                 <p className="rounded-md bg-accent/10 px-3 py-2 text-center text-xs font-medium text-accent">
@@ -452,35 +460,61 @@ export default async function CourseDetailPage({
                   </Link>
                 )}
               </>
-            ) : !session ? (
-              <Link
-                href="/login"
-                className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-              >
-                Log in to enroll
-              </Link>
             ) : (
-              <>
-                <BuyCourseButton
-                  courseId={course.id}
-                  courseTitle={course.title}
-                  isFree={isFree}
-                />
-                <AddToCartButton target={{ courseId: course.id }} />
-              </>
-            )}
+              <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                    Buy just this course
+                  </p>
+                  <p className="text-2xl font-bold text-foreground">
+                    {isFree ? "Free" : `${course.currency} ${course.price}`}
+                  </p>
+                  <p className="text-xs text-muted">One-time purchase · yours forever</p>
+                  {!session ? (
+                    <Link
+                      href="/login"
+                      className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+                    >
+                      Log in to enroll
+                    </Link>
+                  ) : (
+                    <>
+                      <BuyCourseButton
+                        courseId={course.id}
+                        courseTitle={course.title}
+                        isFree={isFree}
+                      />
+                      <AddToCartButton target={{ courseId: course.id }} />
+                    </>
+                  )}
+                </div>
 
-            {!isEnrolled && !unlockedBySubscription && course.included_in_subscription && (
-              <div className="flex flex-col gap-2 border-t border-border pt-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-                  Or subscribe for unlimited access
-                </p>
-                <Link
-                  href="/pricing"
-                  className="block w-full rounded-md border border-accent px-4 py-2 text-center text-sm font-medium text-accent transition-colors hover:bg-accent/10"
-                >
-                  Compare subscription plans
-                </Link>
+                {course.included_in_subscription && cheapestPlan && (
+                  <>
+                    <div className="flex items-center gap-3">
+                      <div className="h-px flex-1 bg-border" />
+                      <span className="text-[11px] font-semibold text-muted">OR</span>
+                      <div className="h-px flex-1 bg-border" />
+                    </div>
+
+                    <div className="flex flex-col gap-2 rounded-lg border border-accent/30 bg-accent/5 p-3">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">
+                        Unlock with a subscription
+                      </p>
+                      <p className="text-sm text-foreground">Full catalog access, not just this course</p>
+                      <p className="text-lg font-bold text-foreground">
+                        From {cheapestPlan.currency} {cheapestPlan.price}
+                        <span className="text-xs font-normal text-muted"> /month</span>
+                      </p>
+                      <Link
+                        href="/pricing"
+                        className="block w-full rounded-md border border-accent px-4 py-2 text-center text-sm font-medium text-accent transition-colors hover:bg-accent/10"
+                      >
+                        {session ? "View subscription plans" : "Log in to subscribe"}
+                      </Link>
+                    </div>
+                  </>
+                )}
               </div>
             )}
 
