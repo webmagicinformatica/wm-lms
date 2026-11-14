@@ -6,9 +6,10 @@ worker. With more workers or replicas each one would keep its own counts
 
 Client IP resolution, which matters more than the counting:
 
-- Requests from the internet reach the backend through Caddy, which
-  overwrites X-Forwarded-For with the real remote address (it ignores any
-  client-supplied value because no trusted_proxies are configured).
+- Requests from the internet reach the backend through Cloudflare, then
+  Caddy. Caddy resolves the visitor IP from CF-Connecting-IP (trusted only
+  from Cloudflare's ranges) and overwrites X-Forwarded-For with it, so any
+  client-supplied value is discarded. See the Caddyfile.
 - Login/register/password-reset and the server actions go browser ->
   Next.js -> backend:8000 directly, bypassing Caddy. Without help the
   backend would see the frontend container's IP for every user and one

@@ -40,5 +40,8 @@ webmagicinformatica.com, www.webmagicinformatica.com {
 
 api.webmagicinformatica.com {
 	import security_headers
+	# The API only returns JSON, so it never needs to load or be framed by
+	# anything. The site's own (Report-Only) CSP lives in frontend/next.config.ts.
+	header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
 	import proxy_to backend:8000
 }

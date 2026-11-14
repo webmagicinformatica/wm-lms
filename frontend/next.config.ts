@@ -1,5 +1,74 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+const BLOB_ORIGIN = "https://webmagicprodobject.blob.core.windows.net";
+
+/**
+ * Content-Security-Policy, shipped as Report-Only: violations are reported to
+ * /api/csp-report (logged by the backend as `csp-violation`) but nothing is
+ * blocked yet. Once the logs stay clean for a while, rename the header below
+ * to `Content-Security-Policy` to enforce it.
+ *
+ * Every third-party origin is listed next to the code that needs it. When you
+ * add a new embed, script or API call from the browser, add its origin here.
+ *
+ * 'unsafe-inline' on script-src is required for now: Next.js streams inline
+ * hydration scripts, layout.tsx has an inline theme script, and admins can
+ * paste analytics snippets into SEO settings (rendered in <head>). Nonces
+ * would remove it but force every page to render dynamically, which
+ * conflicts with caching public pages (#8).
+ */
+const csp = {
+  "default-src": ["'self'"],
+  "script-src": [
+    "'self'",
+    "'unsafe-inline'",
+    ...(isDev ? ["'unsafe-eval'"] : []), // React dev tooling uses eval
+    "https://checkout.razorpay.com", // components/checkout/*
+    "https://accounts.google.com/gsi/client", // components/auth/google-sign-in-button.tsx
+    // Admin SEO settings > head scripts (GA4 / GTM snippets)
+    "https://www.googletagmanager.com",
+    "https://www.google-analytics.com",
+  ],
+  "style-src": ["'self'", "'unsafe-inline'", "https://accounts.google.com/gsi/style"],
+  // Course/blog/job descriptions are admin-authored HTML that may reference
+  // images on any HTTPS host, so images stay open to https:.
+  "img-src": ["'self'", "data:", "blob:", "https:"],
+  "font-src": ["'self'", "data:"], // next/font self-hosts Geist
+  "media-src": ["'self'", BLOB_ORIGIN],
+  "connect-src": [
+    "'self'",
+    ...(isDev ? ["ws:"] : []), // dev server HMR
+    BLOB_ORIGIN, // direct PUT uploads (course-editor/file-upload-field.tsx)
+    "https://get.geojs.io", // lib/phone-countries.ts country auto-detect
+    "https://accounts.google.com/gsi/",
+    "https://api.razorpay.com",
+    "https://lumberjack.razorpay.com",
+    "https://www.google-analytics.com",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    "https://www.googletagmanager.com",
+  ],
+  "frame-src": [
+    "https://www.youtube.com", // lesson-viewer/video-embed.tsx
+    "https://www.youtube-nocookie.com",
+    "https://api.razorpay.com", // Razorpay checkout modal
+    "https://checkout.razorpay.com",
+    "https://accounts.google.com/gsi/", // Google sign-in button iframe
+  ],
+  "worker-src": ["'self'", "blob:"],
+  "object-src": ["'none'"],
+  "base-uri": ["'self'"],
+  "form-action": ["'self'"],
+  "frame-ancestors": ["'self'"],
+  "report-uri": ["/api/csp-report"],
+  "report-to": ["csp"],
+};
+
+const cspHeader = Object.entries(csp)
+  .map(([directive, sources]) => `${directive} ${sources.join(" ")}`)
+  .join("; ");
+
 const nextConfig: NextConfig = {
   output: "standalone",
   devIndicators: false,
@@ -11,6 +80,17 @@ const nextConfig: NextConfig = {
         pathname: "/lms-files/**",
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy-Report-Only", value: cspHeader },
+          { key: "Reporting-Endpoints", value: 'csp="/api/csp-report"' },
+        ],
+      },
+    ];
   },
   async redirects() {
     return [

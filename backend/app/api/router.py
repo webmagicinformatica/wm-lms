@@ -25,6 +25,7 @@ from app.api.routes import (
     certifications,
     community,
     contact,
+    csp_report,
     content,
     courses,
     dashboard,
@@ -60,6 +61,7 @@ api_router.include_router(catalog.router)
 api_router.include_router(catalog_settings.router)
 api_router.include_router(cart.router)
 api_router.include_router(contact.router)
+api_router.include_router(csp_report.router)
 api_router.include_router(enrollments.router)
 api_router.include_router(payments.router)
 api_router.include_router(admin_payments.router)
