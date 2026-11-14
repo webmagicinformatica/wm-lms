@@ -29,7 +29,7 @@ import {
   QuizIcon,
   ShieldCheckIcon,
   SparkleIcon,
-  TagIcon,
+  StarIcon,
   TrophyIcon,
   UsersIcon,
 } from "@/components/ui/icons";
@@ -129,9 +129,6 @@ export default async function CourseDetailPage({
   }
   includesList.push({ icon: <TrophyIcon />, label: "Certificate of completion" });
   includesList.push({ icon: <LockIcon />, label: "Lifetime access" });
-  for (const highlight of course.highlights) {
-    includesList.push({ icon: <TagIcon />, label: highlight });
-  }
 
   return (
     <main className="flex-1 bg-background">
@@ -189,6 +186,25 @@ export default async function CourseDetailPage({
                 ))}
               </div>
             </div>
+
+            {course.highlights.length > 0 && (
+              <section className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-sm">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                    <StarIcon className="h-4 w-4" />
+                  </span>
+                  <h2 className="text-sm font-semibold text-foreground">Highlights</h2>
+                </div>
+                <ul className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                  {course.highlights.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-foreground">
+                      <StarIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {infoStrip.length > 0 && (
               <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:grid-cols-3">
