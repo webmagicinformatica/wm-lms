@@ -26,6 +26,7 @@ from app.schemas.instructor_slot import (
 from app.services.availability import generate_instructor_slots
 from app.services.google_calendar import create_meet_event, delete_calendar_event, get_calendar_settings
 from app.services.mailer import render_template
+from app.services.site_features import require_feature
 
 DEFAULT_INSTRUCTOR_EVENT_TITLE = "1:1 session with {{instructor_name}}"
 
@@ -55,7 +56,10 @@ def _read(slot: InstructorSlot, student_name: str | None) -> InstructorSlotRead:
 # --- Instructor: manage own office-hours slots ---
 
 
-@router.post("/instructor/slots", response_model=InstructorSlotRead, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/instructor/slots", response_model=InstructorSlotRead, status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def create_slot(
     payload: InstructorSlotCreate,
     user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
@@ -73,7 +77,10 @@ async def create_slot(
     return _read(slot, student_name=None)
 
 
-@router.get("/instructor/slots", response_model=InstructorSlotPage)
+@router.get(
+    "/instructor/slots", response_model=InstructorSlotPage,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def list_my_slots(
     instructor_id: UUID | None = Query(
         default=None, description="Admin-only: view another instructor's slots"
@@ -96,7 +103,10 @@ async def list_my_slots(
     return InstructorSlotPage(items=items, total=total, page=page, page_size=page_size)
 
 
-@router.delete("/instructor/slots/{slot_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/instructor/slots/{slot_id}", status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def delete_own_slot(
     slot_id: UUID,
     user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
@@ -114,7 +124,10 @@ async def delete_own_slot(
     await db.commit()
 
 
-@router.delete("/instructor/slots", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/instructor/slots", status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def delete_all_slots(
     instructor_id: UUID | None = Query(
         default=None, description="Admin-only: target another instructor's slots"
@@ -138,7 +151,10 @@ async def delete_all_slots(
 # --- Students: browse an instructor's open slots, book, cancel ---
 
 
-@router.get("/instructors/{instructor_id}/slots", response_model=list[InstructorSlotPublicRead])
+@router.get(
+    "/instructors/{instructor_id}/slots", response_model=list[InstructorSlotPublicRead],
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def list_instructor_open_slots(
     instructor_id: UUID,
     user: User = Depends(get_current_user),
@@ -156,7 +172,10 @@ async def list_instructor_open_slots(
     return [InstructorSlotPublicRead.model_validate(s) for s in slots]
 
 
-@router.get("/instructors/{instructor_id}/slots/mine", response_model=InstructorSlotRead | None)
+@router.get(
+    "/instructors/{instructor_id}/slots/mine", response_model=InstructorSlotRead | None,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def get_my_booking_with_instructor(
     instructor_id: UUID,
     user: User = Depends(get_current_user),
@@ -178,7 +197,10 @@ async def get_my_booking_with_instructor(
     return _read(slot, student_name=user.name) if slot is not None else None
 
 
-@router.post("/instructors/{instructor_id}/slots/{slot_id}/book", response_model=InstructorSlotRead)
+@router.post(
+    "/instructors/{instructor_id}/slots/{slot_id}/book", response_model=InstructorSlotRead,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def book_slot(
     instructor_id: UUID,
     slot_id: UUID,
@@ -269,7 +291,8 @@ async def book_slot(
 
 
 @router.post(
-    "/instructors/{instructor_id}/slots/{slot_id}/cancel-booking", response_model=InstructorSlotRead
+    "/instructors/{instructor_id}/slots/{slot_id}/cancel-booking", response_model=InstructorSlotRead,
+    dependencies=[Depends(require_feature("live_training"))],
 )
 async def cancel_my_booking(
     instructor_id: UUID,
@@ -304,6 +327,7 @@ async def cancel_my_booking(
     "/instructor/availability-rules",
     response_model=InstructorAvailabilityRuleRead,
     status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_feature("live_training"))],
 )
 async def create_availability_rule(
     payload: InstructorAvailabilityRuleCreate,
@@ -325,7 +349,10 @@ async def create_availability_rule(
     return InstructorAvailabilityRuleRead.model_validate(rule)
 
 
-@router.get("/instructor/availability-rules", response_model=list[InstructorAvailabilityRuleRead])
+@router.get(
+    "/instructor/availability-rules", response_model=list[InstructorAvailabilityRuleRead],
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def list_availability_rules(
     instructor_id: UUID | None = Query(
         default=None, description="Admin-only: view another instructor's rules"
@@ -342,7 +369,10 @@ async def list_availability_rules(
     return [InstructorAvailabilityRuleRead.model_validate(r) for r in rules]
 
 
-@router.patch("/instructor/availability-rules/{rule_id}", response_model=InstructorAvailabilityRuleRead)
+@router.patch(
+    "/instructor/availability-rules/{rule_id}", response_model=InstructorAvailabilityRuleRead,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def update_availability_rule(
     rule_id: UUID,
     payload: InstructorAvailabilityRuleUpdate,
@@ -360,7 +390,10 @@ async def update_availability_rule(
     return InstructorAvailabilityRuleRead.model_validate(rule)
 
 
-@router.delete("/instructor/availability-rules/{rule_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/instructor/availability-rules/{rule_id}", status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def delete_availability_rule(
     rule_id: UUID,
     user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
@@ -377,7 +410,10 @@ async def delete_availability_rule(
 # Advisor's equivalent is the site-wide GoogleCalendarSettings.cc_email) ---
 
 
-@router.get("/instructor/calendar-cc", response_model=InstructorCalendarCcRead)
+@router.get(
+    "/instructor/calendar-cc", response_model=InstructorCalendarCcRead,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def get_calendar_cc(
     instructor_id: UUID | None = Query(
         default=None, description="Admin-only: view another instructor's calendar CC"
@@ -390,7 +426,10 @@ async def get_calendar_cc(
     return InstructorCalendarCcRead(calendar_cc_email=target.calendar_cc_email if target else None)
 
 
-@router.patch("/instructor/calendar-cc", response_model=InstructorCalendarCcRead)
+@router.patch(
+    "/instructor/calendar-cc", response_model=InstructorCalendarCcRead,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def update_calendar_cc(
     payload: InstructorCalendarCcUpdate,
     user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),

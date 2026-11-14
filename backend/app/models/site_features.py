@@ -1,0 +1,26 @@
+import uuid
+
+from sqlalchemy import Boolean
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database import Base
+
+
+class SiteFeatures(Base):
+    """Singleton row (same pattern as CatalogSettings) holding admin on/off
+    switches for whole areas of the site. Switching an area off hides it in the
+    UI and makes its public/student endpoints refuse requests; nothing is
+    deleted, so switching it back on restores everything as it was.
+    Admins always bypass the switches (see app.services.site_features)."""
+
+    __tablename__ = "site_features"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    # Live/instructor-led training: advisor & instructor slot booking, events
+    # and demo lectures, classrooms (live cohort programs).
+    live_training_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    # Selling subscription plans (pricing page, plan checkout, trials).
+    subscriptions_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    # Every course enrolls for free regardless of its stored price. Prices are
+    # kept, so switching this off restores them.
+    all_courses_free: Mapped[bool] = mapped_column(Boolean, default=False)

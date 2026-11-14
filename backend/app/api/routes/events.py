@@ -29,6 +29,7 @@ from app.services.google_calendar import add_calendar_attendee, create_meet_even
 from app.services.google_contacts import sync_google_contact
 from app.services.mailer import trigger_email
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
+from app.services.site_features import require_feature
 
 router = APIRouter(prefix="/api", tags=["events"])
 
@@ -94,7 +95,10 @@ async def _events_to_read(db: AsyncSession, events: list[Event]) -> list[EventRe
     return [_event_to_read(e, direct_classrooms, course_classrooms) for e in events]
 
 
-@router.get("/events", response_model=list[EventRead])
+@router.get(
+    "/events", response_model=list[EventRead],
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def list_public_events(
     classroom_id: UUID | None = None, db: AsyncSession = Depends(get_db)
 ) -> list[EventRead]:
@@ -134,7 +138,10 @@ async def get_event_admin(
     return (await _events_to_read(db, [event]))[0]
 
 
-@router.get("/events/{event_id}", response_model=EventRead)
+@router.get(
+    "/events/{event_id}", response_model=EventRead,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def get_public_event(event_id: UUID, db: AsyncSession = Depends(get_db)) -> EventRead:
     event = await _get_event_or_404(db, event_id)
     if not event.is_public:
@@ -142,7 +149,10 @@ async def get_public_event(event_id: UUID, db: AsyncSession = Depends(get_db)) -
     return (await _events_to_read(db, [event]))[0]
 
 
-@router.post("/events", response_model=EventRead, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/events", response_model=EventRead, status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def create_event(
     payload: EventCreate,
     user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
@@ -194,7 +204,10 @@ async def create_event(
     return (await _events_to_read(db, [event]))[0]
 
 
-@router.patch("/events/{event_id}", response_model=EventRead)
+@router.patch(
+    "/events/{event_id}", response_model=EventRead,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def update_event(
     event_id: UUID,
     payload: EventUpdate,
@@ -237,7 +250,10 @@ async def update_event(
     return (await _events_to_read(db, [event]))[0]
 
 
-@router.delete("/events/{event_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/events/{event_id}", status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def delete_event(
     event_id: UUID,
     user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
@@ -267,6 +283,7 @@ async def delete_event(
     "/events/{event_id}/register",
     response_model=EventRegistrationRead,
     status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_feature("live_training"))],
 )
 async def register_for_event(
     event_id: UUID,

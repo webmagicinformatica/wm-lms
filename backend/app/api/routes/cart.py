@@ -39,6 +39,7 @@ from app.schemas.taxonomy import CategoryRead
 from app.services.cart import fulfill_cart_checkout
 from app.services.enrollment import enroll_user, enroll_user_in_classroom
 from app.services.mailer import trigger_email
+from app.services.site_features import ensure_enabled, get_site_features
 from app.services.razorpay_client import (
     cancel_subscription_best_effort,
     create_order as create_razorpay_order,
@@ -273,6 +274,22 @@ async def get_cart(
     return _build_cart_read(items, plan_defs)
 
 
+async def _ensure_items_allowed(
+    db: AsyncSession, user: User, *, plan: bool, classroom: bool, course: bool
+) -> None:
+    """Applies the Admin > Site features switches to cart contents."""
+    features = await get_site_features(db)
+    if plan:
+        ensure_enabled(features, "subscriptions", user)
+    if classroom:
+        ensure_enabled(features, "live_training", user)
+    if course and features.all_courses_free:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="All courses are free right now -- enroll directly from the course page.",
+        )
+
+
 @router.post("/cart/items", response_model=CartItemRead, status_code=status.HTTP_201_CREATED)
 async def add_cart_item(
     payload: CartItemCreate,
@@ -280,6 +297,13 @@ async def add_cart_item(
     db: AsyncSession = Depends(get_db),
 ) -> CartItemRead:
     existing_items = await _load_cart_items(db, user.id)
+    await _ensure_items_allowed(
+        db,
+        user,
+        plan=payload.plan is not None,
+        classroom=payload.classroom_id is not None,
+        course=payload.course_id is not None,
+    )
 
     if payload.plan is not None:
         if any(item.plan is not None for item in existing_items):
@@ -609,6 +633,14 @@ async def checkout_cart(
     items = await _load_cart_items(db, user.id)
     if not items:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Cart is empty")
+    # Items may have been added before an admin switched an area off.
+    await _ensure_items_allowed(
+        db,
+        user,
+        plan=any(item.plan is not None for item in items),
+        classroom=any(item.classroom_id is not None for item in items),
+        course=any(item.course_id is not None for item in items),
+    )
 
     plan_item = next((item for item in items if item.plan is not None), None)
     order_items = _order_items(items)

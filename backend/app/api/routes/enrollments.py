@@ -1,6 +1,10 @@
+import csv
+import io
+import re
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.responses import Response
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -189,6 +193,7 @@ async def list_all_enrollments(
             user_id=e.user_id,
             user_name=user_by_id[e.user_id].name,
             user_email=user_by_id[e.user_id].email,
+            user_phone=user_by_id[e.user_id].phone_number,
             course_id=e.course_id,
             course_title=e.course.title,
             source=e.source,
@@ -200,6 +205,63 @@ async def list_all_enrollments(
         for e in enrollments
     ]
     return AdminEnrollmentListResponse(items=items, total=total, page=page, page_size=page_size)
+
+
+EXPORT_ROW_LIMIT = 50_000
+_PHONE_LIKE = re.compile(r"\+?[0-9 ()-]+")
+
+
+def _csv_cell(value: object) -> str:
+    """Neutralises spreadsheet formula injection: student names are
+    user-supplied, and a cell starting with =, +, - or @ would run as a
+    formula when the export is opened in Excel/Sheets."""
+    text = "" if value is None else str(value)
+    if _PHONE_LIKE.fullmatch(text):  # "+91 90000 00001" can't carry a formula
+        return text
+    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
+
+
+@router.get("/admin/enrollments/export.csv")
+async def export_enrollments_csv(
+    q: str | None = Query(default=None),
+    course_id: UUID | None = Query(default=None),
+    source: EnrollmentSource | None = Query(default=None),
+    status_filter: EnrollmentStatus | None = Query(default=None, alias="status"),
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    """Same filters as the admin enrollments table, every matching row, as a
+    CSV of the student's contact details for each enrollment."""
+    query = _filter_enrollments(
+        select(Enrollment, User)
+        .join(User, User.id == Enrollment.user_id)
+        .options(selectinload(Enrollment.course)),
+        course_id,
+        source,
+        status_filter,
+        q,
+    ).order_by(Enrollment.enrolled_at.desc()).limit(EXPORT_ROW_LIMIT)
+
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(["Name", "Email", "Phone", "Course", "Source", "Status", "Enrolled at (UTC)"])
+    for enrollment, user in (await db.execute(query)).all():
+        writer.writerow(
+            [
+                _csv_cell(user.name),
+                _csv_cell(user.email),
+                _csv_cell(user.phone_number),
+                _csv_cell(enrollment.course.title),
+                enrollment.source.value,
+                enrollment.status.value,
+                enrollment.enrolled_at.strftime("%Y-%m-%d %H:%M"),
+            ]
+        )
+    return Response(
+        content="\ufeff" + buffer.getvalue(),  # BOM so Excel reads UTF-8 names correctly
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="enrollments.csv"'},
+    )
 
 
 @router.get("/admin/enrollments/counts-by-course", response_model=list[EnrollmentCountByCourse])

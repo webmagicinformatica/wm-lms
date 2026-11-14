@@ -20,6 +20,7 @@ from app.services.razorpay_client import (
     cancel_subscription_best_effort,
     verify_webhook_signature,
 )
+from app.services.site_features import require_feature
 
 router = APIRouter(prefix="/api/subscriptions", tags=["subscriptions"])
 
@@ -50,7 +51,10 @@ async def get_my_subscription(
 TRIAL_DURATION = timedelta(days=7)
 
 
-@router.post("/trial", response_model=SubscriptionRead, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/trial", response_model=SubscriptionRead, status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_feature("subscriptions"))],
+)
 async def start_trial(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
