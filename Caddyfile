@@ -1,3 +1,15 @@
+{
+	servers {
+		# Cloudflare proxies both domains, so the TCP peer Caddy sees is a
+		# Cloudflare edge, not the visitor. Trust only Cloudflare's published
+		# ranges (https://www.cloudflare.com/ips/) to supply the visitor IP
+		# via CF-Connecting-IP; anyone hitting the origin directly can't spoof
+		# it, because their own address isn't in this list.
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
 (security_headers) {
 	header {
 		# HSTS without includeSubDomains/preload for now, so an HTTP-only
@@ -12,12 +24,21 @@
 	}
 }
 
+# Upstreams get exactly one X-Forwarded-For value: the real visitor IP
+# resolved above. backend/app/core/rate_limit.py and
+# frontend/src/lib/client-ip.ts rely on that.
+(proxy_to) {
+	reverse_proxy {args[0]} {
+		header_up X-Forwarded-For {client_ip}
+	}
+}
+
 webmagicinformatica.com, www.webmagicinformatica.com {
 	import security_headers
-	reverse_proxy frontend:3000
+	import proxy_to frontend:3000
 }
 
 api.webmagicinformatica.com {
 	import security_headers
-	reverse_proxy backend:8000
+	import proxy_to backend:8000
 }
