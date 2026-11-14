@@ -23,6 +23,7 @@ import {
   TrophyIcon,
 } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
+import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 
 type CourseProgress = { status: "complete" | "in_progress" | "not_started"; percent: number };
 
@@ -53,6 +54,7 @@ export default async function LearningPathDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const features = await getSiteFeatures();
   const { slug } = await params;
   const [path, session] = await Promise.all([
     apiFetchOrNotFound<LearningPathCatalogDetail>(`/api/catalog/learning-paths/${slug}`),
@@ -162,7 +164,7 @@ export default async function LearningPathDetailPage({
                   )}
                 </div>
                 <span className="shrink-0 text-sm font-semibold text-foreground">
-                  {Number(course.price) === 0 ? "Free" : formatMoney(course.price, course.currency)}
+                  {effectivePrice(course.price, features) === 0 ? "Free" : formatMoney(course.price, course.currency)}
                 </span>
               </Link>
             </li>

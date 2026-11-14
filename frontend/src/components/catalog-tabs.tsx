@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { getSiteFeatures } from "@/lib/site-features";
+
 const TABS = [
   { label: "Courses", href: "/courses" },
   { label: "Classrooms", href: "/classrooms" },
@@ -7,14 +9,17 @@ const TABS = [
   { label: "Certifications", href: "/certifications" },
 ] as const;
 
-export function CatalogTabs({
+export async function CatalogTabs({
   active,
 }: {
   active: "courses" | "classrooms" | "learning-paths" | "certifications";
 }) {
+  // Classrooms are live cohort programs, hidden while live training is off.
+  const { live_training_enabled } = await getSiteFeatures();
+  const tabs = live_training_enabled ? TABS : TABS.filter((tab) => tab.href !== "/classrooms");
   return (
     <div className="flex gap-6 border-b border-border">
-      {TABS.map((tab) => {
+      {tabs.map((tab) => {
         const isActive = tab.href === `/${active}`;
         return (
           <Link

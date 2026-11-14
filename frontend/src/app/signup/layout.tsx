@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Sign Up",
   description:
-    "Create a free WebMagic Informatica account to start learning Cloud, DevOps, and AI with live instructor-led courses.",
+    "Create a free WebMagic Informatica account to start learning Cloud, DevOps, and AI with hands-on, expert-led courses.",
   path: "/signup",
 });
 

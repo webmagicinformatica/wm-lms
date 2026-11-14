@@ -2,7 +2,7 @@ import { BeakerIcon, BriefcaseIcon, BroadcastIcon, TrophyIcon } from "@/componen
 import { AuthIllustration } from "@/components/auth/auth-illustration";
 
 const FEATURES = [
-  { icon: <BroadcastIcon className="h-5 w-5" />, title: "Live & Interactive", description: "Learn from industry experts in real-time" },
+  { icon: <BroadcastIcon className="h-5 w-5" />, title: "Expert-led Courses", description: "Learn from industry practitioners" },
   { icon: <BeakerIcon className="h-5 w-5" />, title: "Hands-on Labs", description: "Practice in real environments" },
   { icon: <BriefcaseIcon className="h-5 w-5" />, title: "Career Guidance", description: "Resume, LinkedIn, interview prep" },
   { icon: <TrophyIcon className="h-5 w-5" />, title: "Career Support", description: "Get guidance and support to grow faster" },

@@ -9,6 +9,8 @@ import { Pagination } from "@/components/admin/pagination";
 import { PageSizeSelect } from "@/components/admin/page-size-select";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { TrashIcon } from "@/components/ui/icons";
+import { notFound } from "next/navigation";
+import { getSiteFeatures } from "@/lib/site-features";
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_PAGE_SIZE = 25;
@@ -37,7 +39,10 @@ export default async function OfficeHoursPage({
 }: {
   searchParams: Promise<{ error?: string; page?: string; page_size?: string }>;
 }) {
-  await requireRole("ADMIN", "INSTRUCTOR");
+  const session = await requireRole("ADMIN", "INSTRUCTOR");
+  // Office hours are live sessions; hidden from instructors while live
+  // training is switched off (Admin > Site features). Admins keep access.
+  if (session.role !== "ADMIN" && !(await getSiteFeatures()).live_training_enabled) notFound();
   const { error, page: pageParam, page_size: pageSizeParam } = await searchParams;
   const page = Math.max(1, Number(pageParam) || 1);
   const pageSize = PAGE_SIZE_OPTIONS.includes(Number(pageSizeParam))

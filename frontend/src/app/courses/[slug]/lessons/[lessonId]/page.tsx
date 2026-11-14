@@ -32,6 +32,7 @@ import {
   LockIcon,
   PlayCircleIcon,
 } from "@/components/ui/icons";
+import { getSiteFeatures } from "@/lib/site-features";
 
 export default async function LessonPage({
   params,
@@ -99,10 +100,12 @@ export default async function LessonPage({
   // booking flow without a separate student account. Instructors viewing
   // their own course aren't a booking audience, so they're excluded.
   const session = await getOptionalSession();
+  // 1:1 instructor sessions are live training (Admin > Site features).
+  const liveTraining = (await getSiteFeatures()).live_training_enabled;
   let hasPremiumAccess = false;
   let openSlots: InstructorSlotPublic[] = [];
   let myBooking: InstructorSlot | null = null;
-  if (session?.role === "STUDENT" || session?.role === "ADMIN") {
+  if (liveTraining && (session?.role === "STUDENT" || session?.role === "ADMIN")) {
     hasPremiumAccess = await apiFetch<{ has_premium_access: boolean }>("/api/me/premium-access").then(
       (r) => r.has_premium_access,
     );
@@ -175,7 +178,7 @@ export default async function LessonPage({
                 </div>
               </CollapsibleCard>
 
-              {(session === null || session?.role === "STUDENT" || session?.role === "ADMIN") && (
+              {liveTraining && (session === null || session?.role === "STUDENT" || session?.role === "ADMIN") && (
                 <CollapsibleCard title="Talk to instructor">
                   {session === null ? (
                     <div className="flex flex-col gap-2 text-xs text-muted">

@@ -1886,3 +1886,10 @@ export type CommunityUserBan = {
   email: string;
   community_banned: boolean;
 };
+
+export type SiteFeatures = {
+  id: string;
+  live_training_enabled: boolean;
+  subscriptions_enabled: boolean;
+  all_courses_free: boolean;
+};

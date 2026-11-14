@@ -4,12 +4,14 @@ import { RegisterForm } from "@/components/events/register-form";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { TagChips } from "@/components/ui/tag-chips";
 import { ToolBadges } from "@/components/ui/tool-badges";
+import { requireLiveTraining } from "@/lib/site-features";
 
 export default async function EventDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireLiveTraining();
   const { id } = await params;
   const event = await apiFetch<Event>(`/api/events/${id}`);
 

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/icons";
 import { isSubscriptionActive, isSubscriptionPending } from "@/lib/subscription";
 import { getMySubscriptionAction } from "./actions";
+import { requireSubscriptions } from "@/lib/site-features";
 
 const PLAN_LABELS: Record<string, string> = {
   TRIAL: "Trial",
@@ -136,6 +137,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function PricingPage() {
+  await requireSubscriptions();
   const [session, plans] = await Promise.all([
     getOptionalSession(),
     apiFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans"),

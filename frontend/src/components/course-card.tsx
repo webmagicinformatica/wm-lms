@@ -7,6 +7,7 @@ import { CategoryBadge } from "@/components/ui/category-badge";
 import { ToolIconRow } from "@/components/ui/tool-icon-row";
 import { ChevronRightIcon, ClockIcon, LayersIcon, SparkleIcon, StarIcon } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
+import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 
 /** Shared course card used on the catalog browse page and the student's "my
  * courses" page. Mirrors the requested layout (hero banner with overlaid
@@ -15,7 +16,7 @@ import { formatMoney } from "@/lib/format-money";
  * ribbon, wishlist heart, or level pill, since nothing in the data model
  * backs those. The banner's price/subscription badges take the visual slots
  * the mockup used for a wishlist heart, since those are real equivalents. */
-export function CourseCard({
+export async function CourseCard({
   course,
   href,
   progress,
@@ -25,7 +26,8 @@ export function CourseCard({
   progress?: EnrollmentProgress;
 }) {
   const duration = formatDuration(course.total_duration_seconds);
-  const isFree = Number(course.price) === 0;
+  const features = await getSiteFeatures();
+  const isFree = effectivePrice(course.price, features) === 0;
   const initial = course.instructor_name.trim().charAt(0).toUpperCase() || "?";
 
   return (
@@ -39,7 +41,7 @@ export function CourseCard({
 
         <div className="relative flex h-full flex-col justify-between p-4">
           <div className="flex items-start justify-between gap-2">
-            {course.included_in_subscription && !isFree ? (
+            {features.subscriptions_enabled && course.included_in_subscription && !isFree ? (
               <span
                 title="Also unlocked by any subscription plan"
                 className="flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground shadow-sm"

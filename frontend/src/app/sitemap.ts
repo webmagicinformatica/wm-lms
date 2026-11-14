@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { apiFetch } from "@/lib/api-client";
 import { getSiteUrl } from "@/lib/site-url";
+import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
 
 type SitemapUrls = { entries: { loc: string; lastmod: string | null }[] };
 
@@ -27,9 +28,16 @@ const STATIC_PAGES: { path: string; changeFrequency: MetadataRoute.Sitemap[numbe
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
-  const { entries } = await apiFetch<SitemapUrls>("/api/public/sitemap-urls");
+  const [{ entries: allEntries }, features] = await Promise.all([
+    apiFetch<SitemapUrls>("/api/public/sitemap-urls"),
+    getSiteFeatures(),
+  ]);
+  // Leave switched-off areas (Admin > Site features) out, so search engines
+  // stop listing pages that currently 404.
+  const hidden = hiddenPathPrefixes(features);
+  const entries = allEntries.filter(({ loc }) => !isHiddenHref(loc, hidden));
 
-  const staticEntries: MetadataRoute.Sitemap = STATIC_PAGES.map(({ path, changeFrequency, priority }) => ({
+  const staticEntries: MetadataRoute.Sitemap = STATIC_PAGES.filter(({ path }) => !isHiddenHref(path, hidden)).map(({ path, changeFrequency, priority }) => ({
     url: `${siteUrl}${path}`,
     changeFrequency,
     priority,

@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
+import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -66,7 +67,8 @@ export default async function CourseDetailPage({
 }) {
   const { slug } = await params;
   const course = await apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
-  const session = await getOptionalSession();
+  const [session, features] = await Promise.all([getOptionalSession(), getSiteFeatures()]);
+  const live = features.live_training_enabled;
 
   let isEnrolled = false;
   let subscription: Subscription | null = null;
@@ -88,7 +90,12 @@ export default async function CourseDetailPage({
   // Cheapest plan's price is shown on the "or subscribe" card so students can
   // compare it against the one-time price without leaving the page.
   let cheapestPlan: SubscriptionPlanDefinition | null = null;
-  if (course.included_in_subscription && !isEnrolled && !unlockedBySubscription) {
+  if (
+    features.subscriptions_enabled &&
+    course.included_in_subscription &&
+    !isEnrolled &&
+    !unlockedBySubscription
+  ) {
     const plans = await apiFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
       () => [] as SubscriptionPlanDefinition[],
     );
@@ -101,7 +108,10 @@ export default async function CourseDetailPage({
         .sort((a, b) => Number(a.price) - Number(b.price))[0] ?? null;
   }
 
-  const isFree = Number(course.price) === 0;
+  const isFree = effectivePrice(course.price, features) === 0;
+  const heroFeatures = live
+    ? FEATURES
+    : [{ icon: <PlayCircleIcon />, label: "Self-paced Video Lessons" }, ...FEATURES.slice(1)];
   const totalLessons = course.sections.reduce((sum, s) => sum + s.lessons.length, 0);
   // Backend-computed sum of lesson + quiz + lab durations (see
   // CourseCatalogItem.from_course in backend/app/schemas/course.py).
@@ -134,7 +144,7 @@ export default async function CourseDetailPage({
 
   return (
     <main className="flex-1 bg-background">
-      <JsonLd data={courseJsonLd(getSiteUrl(), course)} />
+      <JsonLd data={courseJsonLd(getSiteUrl(), isFree ? { ...course, price: 0 } : course)} />
       <div className="mx-auto w-full max-w-7xl px-6 py-10">
         <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
           <Link href="/" className="hover:text-foreground">
@@ -180,7 +190,7 @@ export default async function CourseDetailPage({
                 </div>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/20 pt-4 text-sm">
-                {FEATURES.map((f) => (
+                {heroFeatures.map((f) => (
                   <span key={f.label} className="flex items-center gap-2 text-white/90">
                     <span className="text-white">{f.icon}</span>
                     {f.label}
@@ -562,6 +572,7 @@ export default async function CourseDetailPage({
           </aside>
         </div>
 
+        {live && (
         <div className="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-border bg-surface p-8 text-center shadow-sm">
           <h2 className="text-xl font-bold text-foreground">Not sure if this course is right for you?</h2>
           <p className="max-w-md text-sm text-muted">
@@ -574,6 +585,7 @@ export default async function CourseDetailPage({
             Talk to Advisor
           </Link>
         </div>
+        )}
       </div>
     </main>
   );

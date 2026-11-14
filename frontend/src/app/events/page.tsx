@@ -6,6 +6,7 @@ import { Event } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { ToolIconRow } from "@/components/ui/tool-icon-row";
+import { requireLiveTraining } from "@/lib/site-features";
 
 export const metadata: Metadata = pageMetadata({
   title: "Upcoming Events & Free Demo Classes",
@@ -15,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function EventsPage() {
+  await requireLiveTraining();
   const events = await apiFetch<Event[]>("/api/events");
 
   return (

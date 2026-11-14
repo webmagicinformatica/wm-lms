@@ -10,15 +10,18 @@ const NAV_ITEMS = [
   { label: "Office Hours", href: "/instructor/office-hours" },
 ];
 
-export function InstructorSidebar() {
+export function InstructorSidebar({ showOfficeHours = true }: { showOfficeHours?: boolean }) {
   const pathname = usePathname();
+  const items = showOfficeHours
+    ? NAV_ITEMS
+    : NAV_ITEMS.filter((item) => item.href !== "/instructor/office-hours");
 
   return (
     <nav className="flex w-56 shrink-0 flex-col gap-1 border-r border-border bg-surface p-4">
       <span className="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-muted">
         Instructor
       </span>
-      {NAV_ITEMS.map((item) => {
+      {items.map((item) => {
         const isActive =
           item.href === "/instructor" ? pathname === "/instructor" : pathname.startsWith(item.href);
         return (

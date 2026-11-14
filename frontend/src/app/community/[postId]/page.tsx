@@ -13,6 +13,7 @@ import { TopLearnersWidget } from "@/components/community/top-learners-widget";
 import { CommunityGuidelinesCard } from "@/components/community/community-guidelines-card";
 import { TagChips } from "@/components/ui/tag-chips";
 import { ChevronRightIcon } from "@/components/ui/icons";
+import { getSiteFeatures } from "@/lib/site-features";
 
 function formatPostDate(iso: string): string {
   return new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
@@ -59,8 +60,9 @@ export default async function CommunityPostPage({
     if (err.status !== 401) throw err;
   }
 
+  const live = (await getSiteFeatures()).live_training_enabled;
   const [events, tags] = await Promise.all([
-    apiFetch<Event[]>("/api/events"),
+    live ? apiFetch<Event[]>("/api/events") : Promise.resolve([] as Event[]),
     apiFetch<PopularTag[]>("/api/community/tags/popular?limit=12"),
   ]);
 

@@ -1,14 +1,19 @@
 import Link from "next/link";
 
 import { PhoneIcon } from "@/components/ui/icons";
+import { getSiteFeatures } from "@/lib/site-features";
 
-export function TalkToAdvisorButton({
+// Both components render nothing while live training (advisor calls) is
+// switched off in Admin > Site features, so every page using them follows.
+
+export async function TalkToAdvisorButton({
   variant = "light",
   fullWidth = false,
 }: {
   variant?: "light" | "onGradient";
   fullWidth?: boolean;
 }) {
+  if (!(await getSiteFeatures()).live_training_enabled) return null;
   return (
     <Link
       href="/talk-to-advisor"
@@ -28,13 +33,14 @@ export function TalkToAdvisorButton({
   );
 }
 
-export function TalkToAdvisorCard({
+export async function TalkToAdvisorCard({
   learnersCount,
   variant = "card",
 }: {
   learnersCount?: number | null;
   variant?: "card" | "inline";
 }) {
+  if (!(await getSiteFeatures()).live_training_enabled) return null;
   return (
     <div
       className={
