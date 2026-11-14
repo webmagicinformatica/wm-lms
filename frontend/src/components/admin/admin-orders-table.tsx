@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { bulkDeleteOrdersAction, deleteOrderAction } from "@/app/admin/orders/actions";
 import { Order } from "@/lib/types";
 import { TrashIcon } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 export function AdminOrdersTable({ orders }: { orders: Order[] }) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -132,7 +133,7 @@ export function AdminOrdersTable({ orders }: { orders: Order[] }) {
                 </td>
                 <td className="py-2 pr-3 text-xs text-muted">{order.classroom_id ? "Classroom" : "Course"}</td>
                 <td className="py-2 pr-3">
-                  {order.currency} {order.amount}
+                  {formatMoney(order.amount, order.currency)}
                 </td>
                 <td className="py-2 pr-3">{order.status}</td>
                 <td className="py-2 pr-3">{order.payment_method}</td>

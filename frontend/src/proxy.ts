@@ -80,7 +80,9 @@ export async function proxy(request: NextRequest) {
   );
   if (matchedPrefix) {
     if (!session) {
-      return NextResponse.redirect(new URL("/login", request.url));
+      const loginUrl = new URL("/login", request.url);
+      loginUrl.searchParams.set("next", pathname + request.nextUrl.search);
+      return NextResponse.redirect(loginUrl);
     }
 
     const allowedPrefix = ROLE_PATH_PREFIX[session.role];

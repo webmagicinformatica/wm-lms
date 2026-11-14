@@ -5,6 +5,7 @@ import { apiFetch } from "@/lib/api-client";
 import { SubscriptionAdminRead } from "@/lib/types";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { cancelSubscriptionAdminAction, updateSubscriptionAction } from "../../actions";
+import { formatMoney } from "@/lib/format-money";
 
 const STATUSES = ["CREATED", "ACTIVE", "HALTED", "CANCELLED", "COMPLETED"] as const;
 const PLANS = ["TRIAL", "STANDARD", "PREMIUM"] as const;
@@ -121,7 +122,7 @@ export default async function EditSubscriptionPage({
           <div>
             <p className="text-xs uppercase tracking-wide">Amount</p>
             <p className="text-foreground">
-              {subscription.currency} {subscription.amount}
+              {formatMoney(subscription.amount, subscription.currency)}
             </p>
           </div>
           <div>

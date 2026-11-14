@@ -4,6 +4,7 @@ import { BuyClassroomButton } from "@/components/checkout/buy-classroom-button";
 import { AddToCartButton } from "@/components/checkout/add-to-cart-button";
 import { ClockIcon, StarIcon } from "@/components/ui/icons";
 import { ClassroomCatalogDetail } from "@/lib/types";
+import { formatMoney } from "@/lib/format-money";
 
 export function StickyCtaSidebar({
   classroom,
@@ -21,7 +22,7 @@ export function StickyCtaSidebar({
       <div className="h-1.5 bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500" />
       <div className="p-6">
         <p className="text-3xl font-bold tracking-tight text-foreground">
-          {isFree ? "Free" : `${classroom.currency} ${classroom.price}`}
+          {isFree ? "Free" : formatMoney(classroom.price, classroom.currency)}
         </p>
 
         {(classroom.rating != null || classroom.duration_text) && (

@@ -11,6 +11,7 @@ import {
   RouteIcon,
   TrophyIcon,
 } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 function formatDate(value: string | null) {
   if (!value) return "—";
@@ -265,7 +266,7 @@ export function UserDetailTabs({ user }: { user: AdminUserDetail }) {
                         </td>
                         <td className="py-1.5 pr-3 text-xs text-muted">{s.source}</td>
                         <td className="py-1.5 pr-3">
-                          {s.currency} {s.amount}
+                          {formatMoney(s.amount, s.currency)}
                         </td>
                         <td className="py-1.5 pr-3 text-xs">{formatDate(s.current_period_end)}</td>
                         <td className="py-1.5 pr-3 text-xs">{formatDate(s.created_at)}</td>
@@ -305,7 +306,7 @@ export function UserDetailTabs({ user }: { user: AdminUserDetail }) {
                           {o.classroom_title && <span className="ml-1 text-xs text-muted">(classroom)</span>}
                         </td>
                         <td className="py-1.5 pr-3">
-                          {o.currency} {o.amount}
+                          {formatMoney(o.amount, o.currency)}
                         </td>
                         <td className="py-1.5 pr-3">
                           <Badge

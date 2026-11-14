@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
+import { nextPathFromLocation } from "@/lib/next-path";
 
 const ROLE_HOME: Record<string, string> = {
   ADMIN: "/admin",
@@ -60,7 +61,7 @@ export function GoogleSignInButton() {
             const meResponse = await fetch("/api/auth/me");
             if (!meResponse.ok) throw new Error("Could not load account after sign-in");
             const me = await meResponse.json();
-            router.push(ROLE_HOME[me.role] ?? "/");
+            router.push(nextPathFromLocation() ?? ROLE_HOME[me.role] ?? "/");
             router.refresh();
           } catch {
             setError("Signed in, but couldn't load your account. Please try again.");
