@@ -41,7 +41,7 @@ export async function CourseCard({
 
         <div className="relative flex h-full flex-col justify-between p-4">
           <div className="flex items-start justify-between gap-2">
-            {features.subscriptions_enabled && course.included_in_subscription && !isFree ? (
+            {features.subscriptions_enabled && course.included_in_subscription && !isFree && !course.coming_soon ? (
               <span
                 title="Also unlocked by any subscription plan"
                 className="flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground shadow-sm"
@@ -52,10 +52,16 @@ export async function CourseCard({
             ) : (
               <span />
             )}
-            {!progress && (
-              <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-900 shadow-sm">
-                {isFree ? "Free" : formatMoney(course.price, course.currency)}
+            {course.coming_soon ? (
+              <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-sky-700 shadow-sm">
+                Coming soon
               </span>
+            ) : (
+              !progress && (
+                <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-900 shadow-sm">
+                  {isFree ? "Free" : formatMoney(course.price, course.currency)}
+                </span>
+              )
             )}
           </div>
 

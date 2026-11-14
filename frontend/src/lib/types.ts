@@ -1898,3 +1898,13 @@ export type SiteFeatures = {
   subscriptions_enabled: boolean;
   all_courses_free: boolean;
 };
+
+export type CourseWaitlistEntry = {
+  id: string;
+  course_id: string;
+  course_title: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  created_at: string;
+};

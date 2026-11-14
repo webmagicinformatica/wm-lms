@@ -37,6 +37,7 @@ import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 import { sectionEntries } from "@/lib/curriculum";
+import { NotifyMeForm } from "@/components/course/notify-me-form";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -110,6 +111,7 @@ export default async function CourseDetailPage({
   }
 
   const isFree = effectivePrice(course.price, features) === 0;
+  const comingSoon = course.coming_soon === true;
   const heroFeatures = live
     ? FEATURES
     : [{ icon: <PlayCircleIcon />, label: "Self-paced Video Lessons" }, ...FEATURES.slice(1)];
@@ -171,6 +173,9 @@ export default async function CourseDetailPage({
           <div className="flex flex-col gap-6">
             <div className={`flex flex-col gap-4 rounded-2xl bg-gradient-to-br ${gradient} p-8 text-white shadow-sm`}>
               <div className="flex flex-wrap items-center gap-2">
+                {comingSoon && (
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-sky-700">Coming soon</span>
+                )}
                 <CategoryBadge category={course.category} variant="on-color" />
                 <TagChips tags={course.tags} variant="on-color" />
               </div>
@@ -219,7 +224,7 @@ export default async function CourseDetailPage({
               </section>
             )}
 
-            {infoStrip.length > 0 && (
+            {!comingSoon && infoStrip.length > 0 && (
               <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:grid-cols-3">
                 {infoStrip.map((item) => (
                   <div key={item.label} className="flex items-center gap-3">
@@ -315,6 +320,15 @@ export default async function CourseDetailPage({
               </section>
             )}
 
+            {comingSoon ? (
+              <section className="flex flex-col gap-2 rounded-xl border border-dashed border-border bg-surface p-5">
+                <h2 className="text-lg font-semibold text-foreground">Course Content</h2>
+                <p className="text-sm text-muted">
+                  This course is still being built. Join the waitlist and we&apos;ll let you know as soon as it
+                  launches.
+                </p>
+              </section>
+            ) : (
             <section className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold text-foreground">Course Content</h2>
@@ -390,6 +404,7 @@ export default async function CourseDetailPage({
                 })}
               </div>
             </section>
+            )}
 
             {unassignedLabs.length > 0 && (
               <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm">
@@ -452,7 +467,15 @@ export default async function CourseDetailPage({
               </div>
             )}
 
-            {isEnrolled ? (
+            {comingSoon ? (
+              <div className="flex flex-col gap-3 rounded-lg border border-border bg-background p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">
+                  Coming soon
+                </p>
+                <p className="text-sm text-foreground">This course isn&apos;t available yet. Get notified when it launches.</p>
+                <NotifyMeForm slug={slug} loggedIn={!!session} />
+              </div>
+            ) : isEnrolled ? (
               <>
                 <p className="rounded-md bg-accent/10 px-3 py-2 text-center text-xs font-medium text-accent">
                   You own this course
@@ -587,7 +610,9 @@ export default async function CourseDetailPage({
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs text-muted">{course.title}</p>
             <p className="text-lg font-bold leading-tight text-foreground">
-              {isEnrolled || unlockedBySubscription
+              {comingSoon
+                ? "Coming soon"
+                : isEnrolled || unlockedBySubscription
                 ? "You have access"
                 : isFree
                   ? "Free"
@@ -595,7 +620,14 @@ export default async function CourseDetailPage({
             </p>
           </div>
           <div className="w-44 shrink-0">
-            {isEnrolled ? (
+            {comingSoon ? (
+              <a
+                href="#enroll"
+                className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+              >
+                Notify me
+              </a>
+            ) : isEnrolled ? (
               <Link
                 href={firstLessonId ? `/courses/${slug}/lessons/${firstLessonId}` : "/student/my-courses"}
                 className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
