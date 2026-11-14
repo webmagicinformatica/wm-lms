@@ -102,14 +102,14 @@ export default async function AdminEnrollmentsPage({
             <p className="text-sm text-muted">{total} total</p>
           </div>
           <div className="flex flex-wrap items-end gap-3">
-            <form className="flex items-end gap-2">
-              <label className="flex flex-col gap-1 text-sm">
+            <form className="flex w-full items-end gap-2 sm:w-auto">
+              <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm">
                 Search
                 <input
                   name="q"
                   defaultValue={q ?? ""}
                   placeholder="Student name, email, or course"
-                  className="w-64 rounded-md border border-border bg-surface px-3 py-2 text-sm"
+                  className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm sm:w-64"
                 />
               </label>
               <button
@@ -120,6 +120,13 @@ export default async function AdminEnrollmentsPage({
               </button>
             </form>
             <PageSizeSelect pageSize={pageSize} basePath="/admin/enrollments" searchParams={{ q }} />
+            <a
+              href={`/admin/enrollments/export${q ? `?q=${encodeURIComponent(q)}` : ""}`}
+              download
+              className="rounded-md border border-border px-4 py-2 text-sm hover:bg-background"
+            >
+              Download CSV
+            </a>
           </div>
         </div>
 

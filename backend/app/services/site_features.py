@@ -1,0 +1,57 @@
+"""Admin on/off switches for whole areas of the site (see models.site_features).
+
+Endpoints of a switched-off area depend on `require_feature(...)`, which
+answers 404 "currently unavailable" to everyone except admins, so a hidden
+page can't be reached by calling the API directly either.
+"""
+
+from typing import Literal
+
+from fastapi import Depends, HTTPException, status
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.deps import get_current_user_optional
+from app.database import get_db
+from app.models.site_features import SiteFeatures
+from app.models.user import Role, User
+
+Feature = Literal["live_training", "subscriptions"]
+
+UNAVAILABLE = "This feature is currently unavailable."
+
+
+async def get_site_features(db: AsyncSession) -> SiteFeatures:
+    features = await db.scalar(select(SiteFeatures).limit(1))
+    if features is None:
+        features = SiteFeatures(live_training_enabled=True, subscriptions_enabled=True, all_courses_free=False)
+        db.add(features)
+        await db.commit()
+        features = await db.scalar(select(SiteFeatures).limit(1))
+    return features
+
+
+def is_enabled(features: SiteFeatures, feature: Feature) -> bool:
+    return features.live_training_enabled if feature == "live_training" else features.subscriptions_enabled
+
+
+def ensure_enabled(features: SiteFeatures, feature: Feature, user: User | None = None) -> None:
+    """Inline check for handlers that only gate part of their work (e.g. the
+    cart, which mixes courses, classrooms and plans)."""
+    if user is not None and user.role == Role.ADMIN:
+        return
+    if not is_enabled(features, feature):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=UNAVAILABLE)
+
+
+def require_feature(feature: Feature):
+    """FastAPI dependency: 404 unless the area is switched on or the caller is
+    an admin. Works on public endpoints too (identity is optional)."""
+
+    async def dependency(
+        user: User | None = Depends(get_current_user_optional),
+        db: AsyncSession = Depends(get_db),
+    ) -> None:
+        ensure_enabled(await get_site_features(db), feature, user)
+
+    return dependency

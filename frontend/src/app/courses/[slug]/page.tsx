@@ -35,6 +35,8 @@ import {
 } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
+import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
+import { sectionEntries } from "@/lib/curriculum";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -66,7 +68,8 @@ export default async function CourseDetailPage({
 }) {
   const { slug } = await params;
   const course = await apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
-  const session = await getOptionalSession();
+  const [session, features] = await Promise.all([getOptionalSession(), getSiteFeatures()]);
+  const live = features.live_training_enabled;
 
   let isEnrolled = false;
   let subscription: Subscription | null = null;
@@ -88,7 +91,12 @@ export default async function CourseDetailPage({
   // Cheapest plan's price is shown on the "or subscribe" card so students can
   // compare it against the one-time price without leaving the page.
   let cheapestPlan: SubscriptionPlanDefinition | null = null;
-  if (course.included_in_subscription && !isEnrolled && !unlockedBySubscription) {
+  if (
+    features.subscriptions_enabled &&
+    course.included_in_subscription &&
+    !isEnrolled &&
+    !unlockedBySubscription
+  ) {
     const plans = await apiFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
       () => [] as SubscriptionPlanDefinition[],
     );
@@ -101,7 +109,10 @@ export default async function CourseDetailPage({
         .sort((a, b) => Number(a.price) - Number(b.price))[0] ?? null;
   }
 
-  const isFree = Number(course.price) === 0;
+  const isFree = effectivePrice(course.price, features) === 0;
+  const heroFeatures = live
+    ? FEATURES
+    : [{ icon: <PlayCircleIcon />, label: "Self-paced Video Lessons" }, ...FEATURES.slice(1)];
   const totalLessons = course.sections.reduce((sum, s) => sum + s.lessons.length, 0);
   // Backend-computed sum of lesson + quiz + lab durations (see
   // CourseCatalogItem.from_course in backend/app/schemas/course.py).
@@ -134,7 +145,7 @@ export default async function CourseDetailPage({
 
   return (
     <main className="flex-1 bg-background">
-      <JsonLd data={courseJsonLd(getSiteUrl(), course)} />
+      <JsonLd data={courseJsonLd(getSiteUrl(), isFree ? { ...course, price: 0 } : course)} />
       <div className="mx-auto w-full max-w-7xl px-6 py-10">
         <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
           <Link href="/" className="hover:text-foreground">
@@ -180,7 +191,7 @@ export default async function CourseDetailPage({
                 </div>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/20 pt-4 text-sm">
-                {FEATURES.map((f) => (
+                {heroFeatures.map((f) => (
                   <span key={f.label} className="flex items-center gap-2 text-white/90">
                     <span className="text-white">{f.icon}</span>
                     {f.label}
@@ -330,66 +341,49 @@ export default async function CourseDetailPage({
                         </span>
                       </summary>
                       <ul className="flex flex-col divide-y divide-border border-t border-border">
-                        {section.lessons.map((lesson) => (
-                          <li key={lesson.id}>
-                            <Link
-                              href={`/courses/${slug}/lessons/${lesson.id}`}
-                              className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
-                            >
-                              <span className="flex min-w-0 items-center gap-2">
-                                {lesson.type === "VIDEO" ? (
-                                  <PlayCircleIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                        {sectionEntries(section, course.labs).map((entry) => {
+                          const href =
+                            entry.kind === "lesson"
+                              ? `/courses/${slug}/lessons/${entry.item.id}`
+                              : entry.kind === "quiz"
+                                ? `/courses/${slug}/quizzes/${entry.item.id}`
+                                : `/courses/${slug}/labs/${entry.item.id}`;
+                          return (
+                            <li key={`${entry.kind}-${entry.item.id}`}>
+                              <Link
+                                href={href}
+                                className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
+                              >
+                                <span className="flex min-w-0 items-center gap-2">
+                                  {entry.kind === "lesson" ? (
+                                    entry.item.type === "VIDEO" ? (
+                                      <PlayCircleIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                    ) : (
+                                      <LayersIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                    )
+                                  ) : entry.kind === "quiz" ? (
+                                    <QuizIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                  ) : (
+                                    <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                  )}
+                                  <span className="min-w-0 truncate">
+                                    {entry.item.title}
+                                    {entry.kind === "quiz" && (
+                                      <span className="text-xs text-muted"> ({entry.item.question_count} Q)</span>
+                                    )}
+                                  </span>
+                                </span>
+                                {entry.item.is_preview ? (
+                                  <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
+                                    Free preview
+                                  </span>
                                 ) : (
-                                  <LayersIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                  <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
                                 )}
-                                <span className="min-w-0 truncate">{lesson.title}</span>
-                              </span>
-                              {lesson.is_preview ? (
-                                <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
-                                  Free preview
-                                </span>
-                              ) : (
-                                <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                              )}
-                            </Link>
-                          </li>
-                        ))}
-                        {section.quizzes.map((quiz) => (
-                          <li key={quiz.id}>
-                            <Link
-                              href={`/courses/${slug}/quizzes/${quiz.id}`}
-                              className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
-                            >
-                              <span className="flex min-w-0 items-center gap-2">
-                                <QuizIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                                <span className="min-w-0 truncate">
-                                  {quiz.title} <span className="text-xs text-muted">({quiz.question_count} Q)</span>
-                                </span>
-                              </span>
-                              {quiz.is_preview ? (
-                                <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
-                                  Free preview
-                                </span>
-                              ) : (
-                                <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                              )}
-                            </Link>
-                          </li>
-                        ))}
-                        {sectionLabs.map((lab) => (
-                          <li key={lab.id}>
-                            <Link
-                              href={`/courses/${slug}/labs/${lab.id}`}
-                              className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
-                            >
-                              <span className="flex min-w-0 items-center gap-2">
-                                <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                                <span className="min-w-0 truncate">{lab.title}</span>
-                              </span>
-                              <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                            </Link>
-                          </li>
-                        ))}
+                              </Link>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </details>
                   );
@@ -411,7 +405,13 @@ export default async function CourseDetailPage({
                           <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
                           {lab.title}
                         </span>
-                        <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                        {lab.is_preview ? (
+                          <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
+                            Free preview
+                          </span>
+                        ) : (
+                          <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                        )}
                       </Link>
                     </li>
                   ))}
@@ -432,13 +432,13 @@ export default async function CourseDetailPage({
               </section>
             )}
 
-            <section className="flex flex-col gap-3">
-              <h2 className="text-lg font-semibold text-foreground">What Students Say</h2>
-              <ReviewStack limit={3} minRating={4} />
-            </section>
+            <ReviewStack limit={3} minRating={4} title="What Students Say" />
           </div>
 
-          <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20">
+          <aside
+            id="enroll"
+            className="flex h-fit scroll-mt-20 flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20"
+          >
             {course.thumbnail_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -562,6 +562,7 @@ export default async function CourseDetailPage({
           </aside>
         </div>
 
+        {live && (
         <div className="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-border bg-surface p-8 text-center shadow-sm">
           <h2 className="text-xl font-bold text-foreground">Not sure if this course is right for you?</h2>
           <p className="max-w-md text-sm text-muted">
@@ -573,6 +574,52 @@ export default async function CourseDetailPage({
           >
             Talk to Advisor
           </Link>
+        </div>
+        )}
+      </div>
+      {/* Phones: the sidebar's enroll box sits below the whole curriculum, so
+          keep the price and the main action pinned to the bottom of the screen. */}
+      <div
+        id="mobile-enroll-bar"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.15)] backdrop-blur lg:hidden"
+      >
+        <div className="mx-auto flex max-w-xl items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs text-muted">{course.title}</p>
+            <p className="text-lg font-bold leading-tight text-foreground">
+              {isEnrolled || unlockedBySubscription
+                ? "You have access"
+                : isFree
+                  ? "Free"
+                  : formatMoney(course.price, course.currency)}
+            </p>
+          </div>
+          <div className="w-44 shrink-0">
+            {isEnrolled ? (
+              <Link
+                href={firstLessonId ? `/courses/${slug}/lessons/${firstLessonId}` : "/student/my-courses"}
+                className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+              >
+                Go to course
+              </Link>
+            ) : unlockedBySubscription ? (
+              <Link
+                href={firstLessonId ? `/courses/${slug}/lessons/${firstLessonId}` : "/student/my-courses"}
+                className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+              >
+                Start learning
+              </Link>
+            ) : !session ? (
+              <Link
+                href={loginHref(`/courses/${slug}`)}
+                className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+              >
+                {isFree ? "Enroll for free" : "Log in to enroll"}
+              </Link>
+            ) : (
+              <BuyCourseButton courseId={course.id} courseTitle={course.title} isFree={isFree} />
+            )}
+          </div>
         </div>
       </div>
     </main>

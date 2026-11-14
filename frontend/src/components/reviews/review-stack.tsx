@@ -26,15 +26,25 @@ export async function ReviewStack({
   limit = 3,
   minRating = 4,
   className = "",
+  title,
 }: {
   limit?: number;
   minRating?: number;
   className?: string;
+  /** Optional heading, rendered only when there are reviews to show. */
+  title?: string;
 }) {
   const data = await apiFetch<ReviewList>(`/api/reviews?min_rating=${minRating}&limit=${limit}`).catch(
     () => ({ items: [], profile_url: null }) as ReviewList,
   );
   if (data.items.length === 0) return null;
 
-  return <ReviewCarousel items={data.items} profileUrl={data.profile_url} className={className} />;
+  const carousel = <ReviewCarousel items={data.items} profileUrl={data.profile_url} className={className} />;
+  if (!title) return carousel;
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-lg font-semibold text-foreground">{title}</h2>
+      {carousel}
+    </section>
+  );
 }

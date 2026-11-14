@@ -4,6 +4,7 @@ import { apiFetch } from "@/lib/api-client";
 import { CourseCatalogListResponse } from "@/lib/types";
 import { BookOpenIcon, ChevronRightIcon, SparkleIcon } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
+import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 
 /** Sidebar cross-sell on the Jobs pages: recommends courses (optionally
  * biased by a job's category, e.g. "Cloud", "DevOps") instead of generic
@@ -16,6 +17,7 @@ export async function RelatedCourses({
   categoryId?: string | null;
   title?: string;
 }) {
+  const features = await getSiteFeatures();
   const params = new URLSearchParams({ page_size: "3" });
   if (categoryId) params.set("category_id", categoryId);
   const { items: courses } = await apiFetch<CourseCatalogListResponse>(
@@ -51,9 +53,11 @@ export async function RelatedCourses({
                   {course.title}
                 </p>
                 <p className="mt-0.5 text-xs text-muted">
-                  {course.included_in_subscription
-                    ? "Included with subscription"
-                    : Number(course.price) === 0
+                  {effectivePrice(course.price, features) === 0
+                    ? "Free"
+                    : features.subscriptions_enabled && course.included_in_subscription
+                      ? "Included with subscription"
+                      : Number(course.price) === 0
                       ? "Free"
                       : formatMoney(course.price, course.currency)}
                 </p>

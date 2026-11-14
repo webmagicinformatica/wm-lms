@@ -86,6 +86,10 @@ export default async function EditLibraryLabPage({
                       className={fieldClass}
                     />
                   </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" name="is_preview" defaultChecked={lab.is_preview ?? false} /> Free preview
+                    <span className="text-xs text-muted">(anyone can open it, even without enrolling)</span>
+                  </label>
                   <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
                     Save
                   </SubmitButton>

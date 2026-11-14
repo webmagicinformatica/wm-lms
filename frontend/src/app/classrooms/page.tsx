@@ -5,6 +5,7 @@ import { ClassroomCatalogItem } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
 import { CollectionCard } from "@/components/collection-card";
+import { requireLiveTraining } from "@/lib/site-features";
 
 export const metadata: Metadata = pageMetadata({
   title: "Classrooms",
@@ -14,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function ClassroomsPage() {
+  await requireLiveTraining();
   const classrooms = await apiFetch<ClassroomCatalogItem[]>("/api/catalog/classrooms");
 
   return (

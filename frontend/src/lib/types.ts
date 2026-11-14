@@ -161,6 +161,7 @@ export type Lab = {
   video_url: string | null;
   video_provider: VideoProvider | null;
   duration_seconds: number | null;
+  is_preview?: boolean;
 };
 
 export type AttachedLab = Lab & {
@@ -485,6 +486,7 @@ export type LabPublic = {
   order: number;
   title: string;
   duration_seconds: number | null;
+  is_preview: boolean;
   description: string | null;
   video_url: string | null;
   resources: LabResourcePublic[];
@@ -950,6 +952,7 @@ export type AdminEnrollment = {
   user_id: string;
   user_name: string;
   user_email: string;
+  user_phone: string | null;
   course_id: string;
   course_title: string;
   source: EnrollmentSource;
@@ -1885,4 +1888,11 @@ export type CommunityUserBan = {
   name: string;
   email: string;
   community_banned: boolean;
+};
+
+export type SiteFeatures = {
+  id: string;
+  live_training_enabled: boolean;
+  subscriptions_enabled: boolean;
+  all_courses_free: boolean;
 };

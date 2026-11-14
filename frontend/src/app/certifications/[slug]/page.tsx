@@ -10,6 +10,7 @@ import { TagChips } from "@/components/ui/tag-chips";
 import { ToolBadges } from "@/components/ui/tool-badges";
 import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
 import { formatMoney } from "@/lib/format-money";
+import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 
 export async function generateMetadata({
   params,
@@ -33,6 +34,7 @@ export default async function CertificationDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const features = await getSiteFeatures();
   const { slug } = await params;
   const certification = await apiFetchOrNotFound<CertificationCatalogDetail>(
     `/api/catalog/certifications/${slug}`,
@@ -112,7 +114,7 @@ export default async function CertificationDetailPage({
                       )}
                     </div>
                     <span className="shrink-0 text-sm font-semibold text-foreground">
-                      {Number(course.price) === 0 ? "Free" : formatMoney(course.price, course.currency)}
+                      {effectivePrice(course.price, features) === 0 ? "Free" : formatMoney(course.price, course.currency)}
                     </span>
                   </Link>
                 </li>

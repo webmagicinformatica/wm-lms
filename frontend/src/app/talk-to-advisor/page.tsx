@@ -5,6 +5,7 @@ import { AdvisorSlotPublic } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import { TalkToAdvisorForm } from "@/components/talk-to-advisor-form";
 import { GraduationCapIcon, MailIcon, PhoneIcon, ShieldCheckIcon } from "@/components/ui/icons";
+import { requireLiveTraining } from "@/lib/site-features";
 
 export const metadata: Metadata = pageMetadata({
   title: "Talk to an Advisor",
@@ -32,6 +33,7 @@ const HIGHLIGHTS = [
 ];
 
 export default async function TalkToAdvisorPage() {
+  await requireLiveTraining();
   const slots = await apiFetch<AdvisorSlotPublic[]>("/api/public/advisor-slots");
 
   return (

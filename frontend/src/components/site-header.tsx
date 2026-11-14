@@ -8,6 +8,7 @@ import { MobileNav, SiteNav } from "@/components/site-nav";
 import { SearchBox } from "@/components/search-box";
 import { ProfileMenu } from "@/components/profile-menu";
 import { CloudIcon, CartIcon } from "@/components/ui/icons";
+import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
 
 const ROLE_HOME: Record<string, string> = {
   ADMIN: "/admin",
@@ -20,7 +21,19 @@ export async function SiteHeader() {
   const me = session ? await apiFetchOrNullOn401<User>("/api/auth/me") : null;
   const cart =
     me && (me.role === "STUDENT" || me.role === "ADMIN") ? await apiFetch<Cart>("/api/cart") : null;
-  const menu = await apiFetch<SiteMenu>("/api/public/site-menu");
+  const [rawMenu, features] = await Promise.all([
+    apiFetch<SiteMenu>("/api/public/site-menu"),
+    getSiteFeatures(),
+  ]);
+  // Drop links into switched-off areas (Admin > Site features), and any
+  // dropdown left with nothing in it.
+  const hidden = hiddenPathPrefixes(features);
+  const menu: SiteMenu = {
+    items: rawMenu.items
+      .filter((item) => !isHiddenHref(item.href, hidden))
+      .map((item) => ({ ...item, children: item.children.filter((c) => !isHiddenHref(c.href, hidden)) }))
+      .filter((item) => item.href || item.children.length > 0),
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
@@ -51,7 +64,10 @@ export async function SiteHeader() {
               </span>
             )}
           </Link>
-          <ThemeToggle />
+          {/* On phones the theme switch lives in the ☰ menu to keep the header on one line. */}
+          <div className="hidden sm:block">
+            <ThemeToggle />
+          </div>
           {me ? (
             <ProfileMenu name={me.name} dashboardHref={ROLE_HOME[me.role] ?? "/courses"} />
           ) : (

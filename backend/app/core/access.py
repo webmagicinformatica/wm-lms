@@ -25,6 +25,16 @@ PLAN_FEATURES = {
 }
 
 
+async def _subscriptions_switched_off(db: AsyncSession) -> bool:
+    """While an admin has subscriptions switched off (Admin > Site features)
+    nothing can be bought, so every plan perk is open to every student
+    instead of being permanently locked. Switching subscriptions back on
+    restores the paid gates."""
+    from app.services.site_features import get_site_features  # avoids an import cycle via core.deps
+
+    return not (await get_site_features(db)).subscriptions_enabled
+
+
 def not_expired_clause():
     """A subscription past its current_period_end is treated as not live --
     this is how TRIAL auto-expiry works without a cron job (nothing flips
@@ -74,6 +84,8 @@ async def has_plan_feature(db: AsyncSession, user: User, feature_key: str) -> bo
     pass."""
     if user.role in (Role.ADMIN, Role.INSTRUCTOR):
         return True
+    if await _subscriptions_switched_off(db):
+        return True
     subscription = await db.scalar(
         select(Subscription).where(
             Subscription.user_id == user.id,
@@ -112,6 +124,8 @@ async def has_premium_access(db: AsyncSession, user: User) -> bool:
     badge) -- membership-tier concept, independent of the per-feature gates
     above. Staff bypass, matching has_plan_feature."""
     if user.role in (Role.ADMIN, Role.INSTRUCTOR):
+        return True
+    if await _subscriptions_switched_off(db):
         return True
     return await has_active_subscription(db, user.id, plan=SubscriptionPlan.PREMIUM)
 
@@ -188,8 +202,8 @@ async def authorize_lab_access(
 ) -> CourseLabAttachment | None:
     """Raises if the caller can't see this lab's real content/resources.
     Returns the CourseLabAttachment link (for section_id/order), if course_id
-    was given and matched. Labs have no is_preview carve-out (unlike Lesson)
-    -- every lab requires login + course access."""
+    was given and matched. Preview labs are open to anyone, like preview
+    lessons and quizzes; every other lab requires login + course access."""
     link = None
     if course_id is not None:
         link = await db.scalar(
@@ -197,6 +211,9 @@ async def authorize_lab_access(
                 CourseLabAttachment.lab_id == lab.id, CourseLabAttachment.course_id == course_id
             )
         )
+
+    if lab.is_preview:
+        return link
 
     if user is None:
         raise HTTPException(

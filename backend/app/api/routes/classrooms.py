@@ -41,6 +41,7 @@ from app.schemas.classroom import (
 from app.schemas.lead_form import LeadFormFieldRead, LeadFormPublicRead
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
+from app.services.site_features import require_feature
 
 router = APIRouter(prefix="/api", tags=["classrooms"])
 
@@ -343,7 +344,10 @@ async def delete_classroom_batch(
 # --- Public catalog ---
 
 
-@router.get("/catalog/classrooms", response_model=list[ClassroomCatalogItem])
+@router.get(
+    "/catalog/classrooms", response_model=list[ClassroomCatalogItem],
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def list_classrooms_catalog(db: AsyncSession = Depends(get_db)) -> list[ClassroomCatalogItem]:
     course_count = func.count(ClassroomCourse.id).label("course_count")
     query = (
@@ -373,7 +377,10 @@ async def list_classrooms_catalog(db: AsyncSession = Depends(get_db)) -> list[Cl
     ]
 
 
-@router.get("/catalog/classrooms/{slug}", response_model=ClassroomCatalogDetail)
+@router.get(
+    "/catalog/classrooms/{slug}", response_model=ClassroomCatalogDetail,
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def get_classroom_catalog(slug: str, db: AsyncSession = Depends(get_db)) -> ClassroomCatalogDetail:
     classroom = await db.scalar(
         select(Classroom)

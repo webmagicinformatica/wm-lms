@@ -26,13 +26,13 @@ export function ProfileMenu({ name, dashboardHref }: { name: string; dashboardHr
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full px-2 py-1.5 text-sm text-foreground transition-colors hover:bg-background"
+        className="flex items-center gap-2 rounded-full px-1 py-1.5 text-sm text-foreground transition-colors hover:bg-background sm:px-2"
       >
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-accent">
           <UserIcon className="h-4 w-4" />
         </span>
         <span className="hidden max-w-[10rem] truncate font-medium lg:inline">{name}</span>
-        <ChevronDownIcon className={`h-3.5 w-3.5 text-muted transition-transform ${open ? "rotate-180" : ""}`} />
+        <ChevronDownIcon className={`hidden h-3.5 w-3.5 text-muted transition-transform sm:block ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (

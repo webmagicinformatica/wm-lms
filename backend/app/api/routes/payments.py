@@ -30,6 +30,7 @@ from app.services.razorpay_client import (
     verify_payment_signature,
     verify_webhook_signature,
 )
+from app.services.site_features import ensure_enabled, get_site_features
 
 router = APIRouter(prefix="/api", tags=["payments"])
 
@@ -51,11 +52,14 @@ async def _create_course_order(
     if existing is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Already enrolled")
 
-    if course.price == 0:
+    # "All courses free" (Admin > Site features) enrolls without payment but
+    # leaves the stored price alone, so switching it off restores pricing.
+    free_mode = (await get_site_features(db)).all_courses_free
+    if course.price == 0 or free_mode:
         order = Order(
             user_id=user.id,
             course_id=course.id,
-            amount=course.price,
+            amount=0,
             currency=course.currency,
             status=OrderStatus.PAID,
             payment_method=PaymentMethod.FREE,
@@ -107,6 +111,7 @@ async def _create_course_order(
 async def _create_classroom_order(
     payload: OrderCreate, user: User, db: AsyncSession
 ) -> OrderCreateResponse:
+    ensure_enabled(await get_site_features(db), "live_training", user)
     classroom = await db.get(Classroom, payload.classroom_id, options=(CLASSROOM_ITEMS_OPTION,))
     if classroom is None or classroom.status != ClassroomStatus.PUBLISHED:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Classroom not found")

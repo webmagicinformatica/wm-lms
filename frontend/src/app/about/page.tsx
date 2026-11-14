@@ -124,7 +124,7 @@ function ContactCard({ icon, title, lines, href }: (typeof CONTACT_CHANNELS)[num
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
-    "Meet the team behind WebMagic Informatica and our mission to deliver live, instructor-led training in Cloud, DevOps, and AI with real career outcomes.",
+    "Meet the team behind WebMagic Informatica and our mission to deliver hands-on, expert-led training in Cloud, DevOps, and AI with real career outcomes.",
   path: "/about",
 });
 
@@ -166,9 +166,9 @@ export default function AboutPage() {
             ) : (
               <div className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-surface p-8 text-center shadow-sm">
                 <CloudIcon className="h-10 w-10 text-accent" />
-                <p className="text-sm font-medium text-foreground">Live, instructor-led classrooms</p>
+                <p className="text-sm font-medium text-foreground">Hands-on, expert-led training</p>
                 <p className="max-w-xs text-xs text-muted">
-                  Real projects, small batches, and mentors who&apos;ve shipped in the cloud.
+                  Real projects and mentors who&apos;ve shipped in the cloud.
                 </p>
               </div>
             )}

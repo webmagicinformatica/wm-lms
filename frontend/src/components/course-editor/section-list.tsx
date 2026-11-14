@@ -7,15 +7,17 @@ import {
   deleteQuizAction,
   deleteReferenceDocAction,
   deleteSectionAction,
-  moveLessonAction,
-  moveQuizAction,
   moveSectionAction,
+  moveSectionContentAction,
+  type SectionContentRef,
 } from "@/app/instructor/courses/actions";
 import { AddContentControl } from "@/components/course-editor/add-content-control";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { ChevronDownIcon, ChevronUpIcon, PencilIcon, TrashIcon } from "@/components/ui/icons";
 import {
   AttachedLab,
+  AttachedLesson,
+  AttachedQuiz,
   AttachedReferenceDoc,
   LibraryLab,
   LibraryLesson,
@@ -57,6 +59,11 @@ function MoveButtons({
   );
 }
 
+type EditorEntry =
+  | { kind: "lesson"; item: AttachedLesson }
+  | { kind: "quiz"; item: AttachedQuiz }
+  | { kind: "lab"; item: AttachedLab };
+
 function TypeBadge({ children }: { children: React.ReactNode }) {
   return (
     <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
@@ -89,6 +96,13 @@ export function SectionList({
       <div className="flex flex-col gap-3">
         {sections.map((section, sectionIndex) => {
           const sectionLabs = labs.filter((lab) => lab.section_id === section.id);
+          // Same merged order the public course page and lesson player use.
+          const entries: EditorEntry[] = [
+            ...section.lessons.map((item) => ({ kind: "lesson" as const, item })),
+            ...section.quizzes.map((item) => ({ kind: "quiz" as const, item })),
+            ...sectionLabs.map((item) => ({ kind: "lab" as const, item })),
+          ].sort((a, b) => a.item.order - b.item.order);
+          const refs: SectionContentRef[] = entries.map((e) => ({ kind: e.kind, id: e.item.id }));
           const sectionDocs = docs.filter((doc) => doc.section_id === section.id);
           const rowCount =
             section.lessons.length + section.quizzes.length + sectionLabs.length + sectionDocs.length;
@@ -113,7 +127,10 @@ export function SectionList({
 
               {rowCount > 0 && (
                 <ul className="mt-2 flex flex-col divide-y divide-border overflow-hidden rounded-md border border-border bg-surface">
-                  {section.lessons.map((lesson, lessonIndex) => (
+                  {entries.map((entry, entryIndex) => {
+                    if (entry.kind === "lesson") {
+                      const lesson = entry.item;
+                      return (
                     <li key={lesson.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm hover:bg-background/60">
                       <span className="min-w-0 truncate">
                         {lesson.title}{" "}
@@ -124,10 +141,10 @@ export function SectionList({
                       </span>
                       <div className="flex items-center gap-0.5">
                         <MoveButtons
-                          disableUp={lessonIndex === 0}
-                          disableDown={lessonIndex === section.lessons.length - 1}
-                          onUp={moveLessonAction.bind(null, courseId, section.id, section.lessons, lesson.id, "up")}
-                          onDown={moveLessonAction.bind(null, courseId, section.id, section.lessons, lesson.id, "down")}
+                          disableUp={entryIndex === 0}
+                          disableDown={entryIndex === entries.length - 1}
+                          onUp={moveSectionContentAction.bind(null, courseId, section.id, refs, entryIndex, "up")}
+                          onDown={moveSectionContentAction.bind(null, courseId, section.id, refs, entryIndex, "down")}
                         />
                         <Link href={`/instructor/content/lessons/${lesson.id}/edit`} aria-label="Edit lesson" className={editIconLink}>
                           <PencilIcon />
@@ -139,8 +156,11 @@ export function SectionList({
                         </form>
                       </div>
                     </li>
-                  ))}
-                  {section.quizzes.map((quiz, quizIndex) => (
+                      );
+                    }
+                    if (entry.kind === "quiz") {
+                      const quiz = entry.item;
+                      return (
                     <li key={quiz.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm hover:bg-background/60">
                       <span className="flex min-w-0 items-center gap-2">
                         <TypeBadge>Quiz</TypeBadge>
@@ -154,10 +174,10 @@ export function SectionList({
                       </span>
                       <div className="flex items-center gap-0.5">
                         <MoveButtons
-                          disableUp={quizIndex === 0}
-                          disableDown={quizIndex === section.quizzes.length - 1}
-                          onUp={moveQuizAction.bind(null, courseId, section.id, section.quizzes, quiz.id, "up")}
-                          onDown={moveQuizAction.bind(null, courseId, section.id, section.quizzes, quiz.id, "down")}
+                          disableUp={entryIndex === 0}
+                          disableDown={entryIndex === entries.length - 1}
+                          onUp={moveSectionContentAction.bind(null, courseId, section.id, refs, entryIndex, "up")}
+                          onDown={moveSectionContentAction.bind(null, courseId, section.id, refs, entryIndex, "down")}
                         />
                         <Link href={`/instructor/content/quizzes/${quiz.id}/edit`} aria-label="Edit quiz" className={editIconLink}>
                           <PencilIcon />
@@ -169,14 +189,25 @@ export function SectionList({
                         </form>
                       </div>
                     </li>
-                  ))}
-                  {sectionLabs.map((lab) => (
+                      );
+                    }
+                    const lab = entry.item;
+                    return (
                     <li key={lab.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm hover:bg-background/60">
                       <span className="flex min-w-0 items-center gap-2">
                         <TypeBadge>Lab</TypeBadge>
-                        <span className="truncate">{lab.title}</span>
+                        <span className="truncate">
+                          {lab.title}
+                          {lab.is_preview && <span className="text-xs text-muted"> (preview)</span>}
+                        </span>
                       </span>
                       <div className="flex items-center gap-0.5">
+                        <MoveButtons
+                          disableUp={entryIndex === 0}
+                          disableDown={entryIndex === entries.length - 1}
+                          onUp={moveSectionContentAction.bind(null, courseId, section.id, refs, entryIndex, "up")}
+                          onDown={moveSectionContentAction.bind(null, courseId, section.id, refs, entryIndex, "down")}
+                        />
                         <Link href={`/instructor/content/labs/${lab.id}/edit`} aria-label="Edit lab" className={editIconLink}>
                           <PencilIcon />
                         </Link>
@@ -187,7 +218,8 @@ export function SectionList({
                         </form>
                       </div>
                     </li>
-                  ))}
+                    );
+                  })}
                   {sectionDocs.map((doc) => (
                     <li key={doc.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm hover:bg-background/60">
                       <span className="flex min-w-0 items-center gap-2">

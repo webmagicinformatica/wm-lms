@@ -20,6 +20,8 @@ import {
   LockIcon,
   PlayCircleIcon,
 } from "@/components/ui/icons";
+import { canAccessWholeCourse } from "@/lib/course-access";
+import { loginHref } from "@/lib/next-path";
 
 export default async function LabPage({
   params,
@@ -37,7 +39,7 @@ export default async function LabPage({
   } catch (err) {
     if (!(err instanceof ApiError)) throw err;
     if (err.status === 401) {
-      redirect("/login");
+      redirect(loginHref(`/courses/${slug}/labs/${labId}`));
     }
     if (err.status === 403) {
       requiresEnrollment = true;
@@ -82,7 +84,7 @@ export default async function LabPage({
         </nav>
 
         <LessonLayout
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} />}
+          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={await canAccessWholeCourse(course)} />}
           aside={
             <aside className="flex w-full flex-col gap-4">
               <CollapsibleCard title="Lab details">
@@ -163,10 +165,10 @@ export default async function LabPage({
                   This lab is only available to students enrolled in {course.title}.
                 </p>
                 <Link
-                  href={`/courses/${slug}`}
+                  href={`/courses/${slug}#enroll`}
                   className="mt-1 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
                 >
-                  View course details
+                  Enroll to unlock
                 </Link>
               </div>
             ) : (

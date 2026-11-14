@@ -32,6 +32,7 @@ from app.services.availability import generate_advisor_slots
 from app.services.google_calendar import create_meet_event, get_calendar_settings
 from app.services.google_contacts import sync_google_contact
 from app.services.mailer import get_notify_email, render_template, trigger_email
+from app.services.site_features import require_feature
 
 router = APIRouter(prefix="/api", tags=["advisor"])
 
@@ -162,7 +163,10 @@ async def update_advisor_enquiry_status(
 # --- Public: browse open slots, book a callback ---
 
 
-@router.get("/public/advisor-slots", response_model=list[AdvisorSlotPublicRead])
+@router.get(
+    "/public/advisor-slots", response_model=list[AdvisorSlotPublicRead],
+    dependencies=[Depends(require_feature("live_training"))],
+)
 async def list_open_advisor_slots(db: AsyncSession = Depends(get_db)) -> list[AdvisorSlotPublicRead]:
     slots = await db.scalars(
         select(AdvisorSlot)
@@ -179,6 +183,7 @@ async def list_open_advisor_slots(db: AsyncSession = Depends(get_db)) -> list[Ad
     "/public/advisor-slots/{slot_id}/book",
     response_model=AdvisorEnquiryRead,
     status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_feature("live_training"))],
 )
 async def book_advisor_slot(
     slot_id: UUID,

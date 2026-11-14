@@ -27,6 +27,7 @@ const NAV_GROUPS = [
       { label: "Dashboard", href: "/admin" },
       { label: "Analytics", href: "/admin/analytics" },
       { label: "Users", href: "/admin/users" },
+      { label: "Site Features", href: "/admin/site-features" },
       { label: "Community", href: "/admin/community" },
     ],
   },

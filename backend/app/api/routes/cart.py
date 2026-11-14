@@ -39,6 +39,7 @@ from app.schemas.taxonomy import CategoryRead
 from app.services.cart import fulfill_cart_checkout
 from app.services.enrollment import enroll_user, enroll_user_in_classroom
 from app.services.mailer import trigger_email
+from app.services.site_features import ensure_enabled, get_site_features
 from app.services.razorpay_client import (
     cancel_subscription_best_effort,
     create_order as create_razorpay_order,
@@ -237,14 +238,20 @@ def _cart_currency(items: list[CartItem]) -> str | None:
 
 
 def _build_cart_read(
-    items: list[CartItem], plan_defs: dict[SubscriptionPlan, SubscriptionPlanDefinition]
+    items: list[CartItem],
+    plan_defs: dict[SubscriptionPlan, SubscriptionPlanDefinition],
+    courses_free: bool = False,
 ) -> CartRead:
     item_reads = [_cart_item_read(item, plan_defs) for item in items]
     order_items = _order_items(items)
     plan_item = next((item for item in items if item.plan is not None), None)
 
     orders_subtotal = sum(
-        (_item_price_currency(item, plan_defs)[0] for item in order_items), Decimal("0")
+        (
+            Decimal("0") if courses_free and item.course_id is not None else _item_price_currency(item, plan_defs)[0]
+            for item in order_items
+        ),
+        Decimal("0"),
     )
     plan_subtotal = _item_price_currency(plan_item, plan_defs)[0] if plan_item is not None else None
     if order_items:
@@ -270,7 +277,16 @@ async def get_cart(
 ) -> CartRead:
     items = await _load_cart_items(db, user.id)
     plan_defs = await _load_plan_defs(db, items)
-    return _build_cart_read(items, plan_defs)
+    return _build_cart_read(items, plan_defs, (await get_site_features(db)).all_courses_free)
+
+
+async def _ensure_items_allowed(db: AsyncSession, user: User, *, plan: bool, classroom: bool) -> None:
+    """Applies the Admin > Site features switches to cart contents."""
+    features = await get_site_features(db)
+    if plan:
+        ensure_enabled(features, "subscriptions", user)
+    if classroom:
+        ensure_enabled(features, "live_training", user)
 
 
 @router.post("/cart/items", response_model=CartItemRead, status_code=status.HTTP_201_CREATED)
@@ -280,6 +296,12 @@ async def add_cart_item(
     db: AsyncSession = Depends(get_db),
 ) -> CartItemRead:
     existing_items = await _load_cart_items(db, user.id)
+    await _ensure_items_allowed(
+        db,
+        user,
+        plan=payload.plan is not None,
+        classroom=payload.classroom_id is not None,
+    )
 
     if payload.plan is not None:
         if any(item.plan is not None for item in existing_items):
@@ -480,6 +502,7 @@ async def _checkout_order_items(
         validated.append((item, target))
 
     current_signature = {_order_item_signature(item) for item, _ in validated}
+    free_mode = (await get_site_features(db)).all_courses_free
 
     # Resume a still-pending checkout for the same items (e.g. the user
     # reopened the Razorpay modal after dismissing it) instead of minting a
@@ -502,7 +525,7 @@ async def _checkout_order_items(
         existing_signature = {
             (order.course_id, order.classroom_id, order.classroom_batch_id) for order in existing_orders
         }
-        if existing_orders and existing_signature == current_signature:
+        if existing_orders and existing_signature == current_signature and not free_mode:
             razorpay_payment = await db.scalar(
                 select(RazorpayPayment).where(RazorpayPayment.cart_checkout_id == existing_checkout.id)
             )
@@ -534,12 +557,15 @@ async def _checkout_order_items(
     paid_total = Decimal("0")
     for item, target in validated:
         is_course = item.course_id is not None
-        free = target.price == 0
+        # "All courses free" (Admin > Site features) prices courses at 0
+        # without touching the stored price.
+        price = Decimal("0") if is_course and free_mode else target.price
+        free = price == 0
         order = Order(
             user_id=user.id,
             course_id=target.id if is_course else None,
             classroom_id=target.id if not is_course else None,
-            amount=target.price,
+            amount=price,
             currency=target.currency,
             classroom_batch_id=item.classroom_batch_id if not is_course else None,
             cart_checkout_id=checkout.id,
@@ -564,7 +590,7 @@ async def _checkout_order_items(
             # Fulfilled instantly -- nothing left pending for this item.
             await db.delete(item)
         else:
-            paid_total += target.price
+            paid_total += price
 
     if paid_total == 0:
         checkout.status = OrderStatus.PAID
@@ -609,6 +635,13 @@ async def checkout_cart(
     items = await _load_cart_items(db, user.id)
     if not items:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Cart is empty")
+    # Items may have been added before an admin switched an area off.
+    await _ensure_items_allowed(
+        db,
+        user,
+        plan=any(item.plan is not None for item in items),
+        classroom=any(item.classroom_id is not None for item in items),
+    )
 
     plan_item = next((item for item in items if item.plan is not None), None)
     order_items = _order_items(items)

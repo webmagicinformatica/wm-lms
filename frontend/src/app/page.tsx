@@ -12,6 +12,7 @@ import {
   CloudIcon,
   InfinityIcon,
   LayersIcon,
+  PlayCircleIcon,
   SparkleIcon,
   StarIcon,
   TrophyIcon,
@@ -21,6 +22,7 @@ import { ReviewStack } from "@/components/reviews/review-stack";
 import { TalkToAdvisorButton } from "@/components/talk-to-advisor-card";
 import { UpcomingEventsPanel } from "@/components/events/upcoming-events-panel";
 import { ALUMNI_COMPANY_LOGOS, AlumniLogoSlot } from "@/components/ui/company-logos";
+import { getSiteFeatures } from "@/lib/site-features";
 
 const FEATURE_ROW = [
   { icon: <BroadcastIcon />, label: "Live Classes" },
@@ -28,6 +30,20 @@ const FEATURE_ROW = [
   { icon: <BeakerIcon />, label: "Hands-on Labs" },
   { icon: <TrophyIcon />, label: "Career Support" },
 ];
+
+// Shown while live training is switched off (Admin > Site features).
+const ONLINE_FEATURE_ROW = [
+  { icon: <PlayCircleIcon />, label: "Self-paced Video" },
+  { icon: <BeakerIcon />, label: "Hands-on Labs" },
+  { icon: <InfinityIcon />, label: "Lifetime Access" },
+  { icon: <TrophyIcon />, label: "Certificates" },
+];
+
+const ONLINE_WHY_US_FIRST = {
+  icon: <PlayCircleIcon className="h-6 w-6" />,
+  title: "Learn at Your Pace",
+  description: "Watch, pause and revisit lessons anytime",
+};
 
 const WHY_US = [
   { icon: <BroadcastIcon className="h-6 w-6" />, title: "Live & Interactive", description: "Learn from industry experts in real-time" },
@@ -97,11 +113,17 @@ function Stat({ icon, value, label }: { icon: React.ReactNode; value: string; la
 }
 
 export default async function HomePage() {
+  const features = await getSiteFeatures();
+  const live = features.live_training_enabled;
+  const featureRow = live ? FEATURE_ROW : ONLINE_FEATURE_ROW;
+  const whyUs = live ? WHY_US : [ONLINE_WHY_US_FIRST, ...WHY_US.slice(1)];
   const [learningPaths, events, featuredCourses, classrooms] = await Promise.all([
     apiFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
-    apiFetch<Event[]>("/api/events"),
+    live ? apiFetch<Event[]>("/api/events") : Promise.resolve([] as Event[]),
     apiFetch<CourseCatalogItem[]>("/api/catalog/featured-courses"),
-    apiFetch<ClassroomCatalogItem[]>("/api/catalog/classrooms"),
+    live
+      ? apiFetch<ClassroomCatalogItem[]>("/api/catalog/classrooms")
+      : Promise.resolve([] as ClassroomCatalogItem[]),
   ]);
 
   const homeTracks = HOME_TRACK_SLUGS.flatMap((t) => {
@@ -146,17 +168,24 @@ export default async function HomePage() {
           <div className="flex max-w-xl flex-col gap-5">
             <span className="flex w-fit items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground">
               <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground">
-                ● LIVE
+                {live ? "● LIVE" : features.all_courses_free ? "FREE" : "ONLINE"}
               </span>
-              Instructor-Led &middot; Interactive &middot; Hands-on
+              {live ? (
+                <>Instructor-Led &middot; Interactive &middot; Hands-on</>
+              ) : (
+                <>Self-paced &middot; Online &middot; Hands-on</>
+              )}
             </span>
             <h1 className="text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
               Learn <span className="text-accent">Cloud</span>. Master <span className="text-accent">DevOps</span>.
               Build with <span className="text-accent">AI</span>.
             </h1>
             <p className="max-w-lg text-lg text-muted">
-              Live online training with real-world projects, industry experts, and career support
-              to help you grow faster.
+              {live
+                ? "Live online training with real-world projects, industry experts, and career support to help you grow faster."
+                : `Self-paced online courses with hands-on labs and real-world projects${
+                    features.all_courses_free ? ", completely free" : ""
+                  }. Learn anytime, from anywhere.`}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
@@ -165,10 +194,10 @@ export default async function HomePage() {
               >
                 Explore Courses &rarr;
               </Link>
-              <TalkToAdvisorButton />
+              {live && <TalkToAdvisorButton />}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-5 text-sm text-muted">
-              {FEATURE_ROW.map((f) => (
+              {featureRow.map((f) => (
                 <span key={f.label} className="flex items-center gap-2">
                   <span className="text-accent">{f.icon}</span>
                   {f.label}
@@ -343,7 +372,7 @@ export default async function HomePage() {
       <div className="mx-auto w-full max-w-7xl px-6 py-10">
         <h2 className="text-center text-2xl font-bold text-foreground">Why Learners Choose Us</h2>
         <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
-          {WHY_US.map((item) => (
+          {whyUs.map((item) => (
             <div key={item.title} className="flex flex-col items-center gap-2 text-center">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
                 {item.icon}
@@ -368,8 +397,9 @@ export default async function HomePage() {
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 py-16 text-center">
           <h2 className="text-2xl font-bold text-foreground">Ready to start learning?</h2>
           <p className="max-w-xl text-muted">
-            Create a free account and enroll in a self-paced course in minutes, or join an
-            upcoming live cohort.
+            {live
+              ? "Create a free account and enroll in a self-paced course in minutes, or join an upcoming live cohort."
+              : "Create a free account and enroll in a self-paced course in minutes."}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -378,12 +408,14 @@ export default async function HomePage() {
             >
               Browse courses
             </Link>
-            <Link
-              href="/events"
-              className="rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-background"
-            >
-              See upcoming events
-            </Link>
+            {live && (
+              <Link
+                href="/events"
+                className="rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-background"
+              >
+                See upcoming events
+              </Link>
+            )}
           </div>
         </div>
       </div>

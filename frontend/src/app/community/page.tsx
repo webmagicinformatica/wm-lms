@@ -14,6 +14,7 @@ import { TopLearnersWidget } from "@/components/community/top-learners-widget";
 import { CommunityGuidelinesCard } from "@/components/community/community-guidelines-card";
 import { ExploreTopicsGrid } from "@/components/community/explore-topics-grid";
 import { NewsletterBox } from "@/components/blog/newsletter-box";
+import { getSiteFeatures } from "@/lib/site-features";
 
 export const metadata: Metadata = pageMetadata({
   title: "Community",
@@ -31,9 +32,10 @@ export default async function CommunityPage({
   const sort: "recent" | "popular" | "unanswered" =
     sortParam === "popular" || sortParam === "unanswered" ? sortParam : "recent";
 
+  const live = (await getSiteFeatures()).live_training_enabled;
   const [session, events, tags] = await Promise.all([
     getOptionalSession(),
-    apiFetch<Event[]>("/api/events"),
+    live ? apiFetch<Event[]>("/api/events") : Promise.resolve([] as Event[]),
     apiFetch<PopularTag[]>("/api/community/tags/popular?limit=12"),
   ]);
 

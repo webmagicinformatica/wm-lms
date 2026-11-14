@@ -8,6 +8,7 @@ import { CartCheckoutButton } from "@/components/checkout/cart-checkout-button";
 import { RemoveCartItemButton } from "@/components/checkout/remove-cart-item-button";
 import { CartIcon } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
+import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 
 // Login-walled, per-user cart state -- no SEO value.
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 
 export default async function CartPage() {
   await requireRole("ADMIN", "STUDENT");
-  const cart = await apiFetch<Cart>("/api/cart");
+  const [cart, features] = await Promise.all([apiFetch<Cart>("/api/cart"), getSiteFeatures()]);
   const planItem = cart.items.find((item) => item.plan) ?? null;
   const orderItems = cart.items.filter((item) => !item.plan);
 
@@ -90,7 +91,7 @@ export default async function CartPage() {
                   {orderItems.map((item) => {
                     const target = item.course ?? item.classroom!;
                     const href = item.course ? `/courses/${target.slug}` : `/classrooms/${target.slug}`;
-                    const isFree = Number(target.price) === 0;
+                    const isFree = item.course ? effectivePrice(target.price, features) === 0 : Number(target.price) === 0;
                     return (
                       <div
                         key={item.id}

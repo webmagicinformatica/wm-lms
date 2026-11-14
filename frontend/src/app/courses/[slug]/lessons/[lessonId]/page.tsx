@@ -32,6 +32,9 @@ import {
   LockIcon,
   PlayCircleIcon,
 } from "@/components/ui/icons";
+import { getSiteFeatures } from "@/lib/site-features";
+import { canAccessWholeCourse } from "@/lib/course-access";
+import { loginHref } from "@/lib/next-path";
 
 export default async function LessonPage({
   params,
@@ -49,7 +52,7 @@ export default async function LessonPage({
   } catch (err) {
     if (!(err instanceof ApiError)) throw err;
     if (err.status === 401) {
-      redirect("/login");
+      redirect(loginHref(`/courses/${slug}/lessons/${lessonId}`));
     }
     if (err.status === 403) {
       requiresEnrollment = true;
@@ -99,10 +102,12 @@ export default async function LessonPage({
   // booking flow without a separate student account. Instructors viewing
   // their own course aren't a booking audience, so they're excluded.
   const session = await getOptionalSession();
+  // 1:1 instructor sessions are live training (Admin > Site features).
+  const liveTraining = (await getSiteFeatures()).live_training_enabled;
   let hasPremiumAccess = false;
   let openSlots: InstructorSlotPublic[] = [];
   let myBooking: InstructorSlot | null = null;
-  if (session?.role === "STUDENT" || session?.role === "ADMIN") {
+  if (liveTraining && (session?.role === "STUDENT" || session?.role === "ADMIN")) {
     hasPremiumAccess = await apiFetch<{ has_premium_access: boolean }>("/api/me/premium-access").then(
       (r) => r.has_premium_access,
     );
@@ -135,7 +140,7 @@ export default async function LessonPage({
 
         <LessonLayout
           sidebar={
-            <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} />
+            <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={await canAccessWholeCourse(course)} />
           }
           aside={
             <aside className="flex w-full flex-col gap-4">
@@ -175,7 +180,7 @@ export default async function LessonPage({
                 </div>
               </CollapsibleCard>
 
-              {(session === null || session?.role === "STUDENT" || session?.role === "ADMIN") && (
+              {liveTraining && (session === null || session?.role === "STUDENT" || session?.role === "ADMIN") && (
                 <CollapsibleCard title="Talk to instructor">
                   {session === null ? (
                     <div className="flex flex-col gap-2 text-xs text-muted">
@@ -297,10 +302,10 @@ export default async function LessonPage({
                   This lesson is only available to students enrolled in {course.title}.
                 </p>
                 <Link
-                  href={`/courses/${slug}`}
+                  href={`/courses/${slug}#enroll`}
                   className="mt-1 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
                 >
-                  View course details
+                  Enroll to unlock
                 </Link>
               </div>
             ) : (

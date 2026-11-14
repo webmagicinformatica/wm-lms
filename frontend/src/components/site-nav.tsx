@@ -22,6 +22,7 @@ import {
   UsersIcon,
 } from "@/components/ui/icons";
 import { MenuItem } from "@/lib/types";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const ICON_MAP: Record<string, typeof HomeIcon> = {
   home: HomeIcon,
@@ -227,6 +228,11 @@ export function MobileNav({ items, loggedIn }: { items: MenuItem[]; loggedIn: bo
               ),
             )}
           </nav>
+
+          <div className="mt-4 flex items-center justify-between border-t border-border px-3 pt-4 text-sm text-muted sm:hidden">
+            Theme
+            <ThemeToggle />
+          </div>
 
           {!loggedIn && (
             <div className="mt-6 grid grid-cols-2 gap-3 border-t border-border pt-6">

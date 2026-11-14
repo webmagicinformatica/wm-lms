@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { LabPublic, SectionPublic } from "@/lib/types";
+import { LabPublic, LessonPublic, QuizSummaryPublic, SectionPublic } from "@/lib/types";
+import { sectionEntries } from "@/lib/curriculum";
 import { formatClockDuration, formatCompactDuration } from "@/lib/format";
 import {
   BeakerIcon,
@@ -19,6 +20,7 @@ export function LessonSidebar({
   currentLessonId,
   currentQuizId,
   currentLabId,
+  unlocked = false,
 }: {
   slug: string;
   sections: SectionPublic[];
@@ -26,8 +28,90 @@ export function LessonSidebar({
   currentLessonId?: string;
   currentQuizId?: string;
   currentLabId?: string;
+  /** Viewer can open every item (enrolled, subscribed or staff): no lock icons. */
+  unlocked?: boolean;
 }) {
   const unassignedLabs = labs.filter((lab) => !lab.section_id);
+
+  function renderLesson(lesson: LessonPublic) {
+    const isCurrent = lesson.id === currentLessonId;
+    return (
+      <li key={lesson.id}>
+        <Link
+          href={`/courses/${slug}/lessons/${lesson.id}`}
+          className={`flex items-center gap-2 px-3 py-2.5 text-sm transition-colors ${
+            isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
+          }`}
+        >
+          {lesson.completed ? (
+            <CheckCircleIcon
+              className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-emerald-500"}`}
+            />
+          ) : isCurrent || lesson.is_preview || unlocked ? (
+            lesson.type === "VIDEO" ? (
+              <PlayCircleIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
+            ) : (
+              <LayersIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
+            )
+          ) : (
+            <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+          )}
+          <span className="min-w-0 flex-1 truncate">{lesson.title}</span>
+          {lesson.duration_seconds ? (
+            <span className={`shrink-0 text-xs ${isCurrent ? "text-accent/80" : "text-muted"}`}>
+              {formatClockDuration(lesson.duration_seconds)}
+            </span>
+          ) : null}
+        </Link>
+      </li>
+    );
+  }
+
+  function renderQuiz(quiz: QuizSummaryPublic) {
+    const isCurrent = quiz.id === currentQuizId;
+    return (
+      <li key={quiz.id}>
+        <Link
+          href={`/courses/${slug}/quizzes/${quiz.id}`}
+          className={`flex items-center gap-2 px-3 py-2.5 text-sm transition-colors ${
+            isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
+          }`}
+        >
+          {isCurrent || quiz.is_preview || unlocked ? (
+            <QuizIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
+          ) : (
+            <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+          )}
+          <span className="min-w-0 flex-1 truncate">{quiz.title}</span>
+          <span className={`shrink-0 text-xs ${isCurrent ? "text-accent/80" : "text-muted"}`}>
+            {quiz.question_count} Q
+          </span>
+        </Link>
+      </li>
+    );
+  }
+
+  function renderLab(lab: LabPublic) {
+    const isCurrent = lab.id === currentLabId;
+    return (
+      <li key={lab.id}>
+        <Link
+          href={`/courses/${slug}/labs/${lab.id}`}
+          className={`flex items-center gap-2 px-3 py-2.5 text-sm transition-colors ${
+            isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
+          }`}
+        >
+          {isCurrent || lab.is_preview || unlocked ? (
+            <BeakerIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
+          ) : (
+            <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+          )}
+          <span className="min-w-0 flex-1 truncate">{lab.title}</span>
+        </Link>
+      </li>
+    );
+  }
+
   return (
     <nav className="flex w-full flex-col gap-2">
       <div className="flex flex-col gap-2">
@@ -67,82 +151,13 @@ export function LessonSidebar({
                 <span className="text-xs text-muted">{itemCounts}</span>
               </summary>
               <ul className="flex flex-col divide-y divide-border border-t border-border">
-                {section.lessons.map((lesson) => {
-                  const isCurrent = lesson.id === currentLessonId;
-                  return (
-                    <li key={lesson.id}>
-                      <Link
-                        href={`/courses/${slug}/lessons/${lesson.id}`}
-                        className={`flex items-center gap-2 px-3 py-2.5 text-sm transition-colors ${
-                          isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
-                        }`}
-                      >
-                        {lesson.completed ? (
-                          <CheckCircleIcon
-                            className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-emerald-500"}`}
-                          />
-                        ) : isCurrent || lesson.is_preview ? (
-                          lesson.type === "VIDEO" ? (
-                            <PlayCircleIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
-                          ) : (
-                            <LayersIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
-                          )
-                        ) : (
-                          <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                        )}
-                        <span className="min-w-0 flex-1 truncate">{lesson.title}</span>
-                        {lesson.duration_seconds ? (
-                          <span className={`shrink-0 text-xs ${isCurrent ? "text-accent/80" : "text-muted"}`}>
-                            {formatClockDuration(lesson.duration_seconds)}
-                          </span>
-                        ) : null}
-                      </Link>
-                    </li>
-                  );
-                })}
-                {section.quizzes.map((quiz) => {
-                  const isCurrent = quiz.id === currentQuizId;
-                  return (
-                    <li key={quiz.id}>
-                      <Link
-                        href={`/courses/${slug}/quizzes/${quiz.id}`}
-                        className={`flex items-center gap-2 px-3 py-2.5 text-sm transition-colors ${
-                          isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
-                        }`}
-                      >
-                        {isCurrent || quiz.is_preview ? (
-                          <QuizIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
-                        ) : (
-                          <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                        )}
-                        <span className="min-w-0 flex-1 truncate">{quiz.title}</span>
-                        <span className={`shrink-0 text-xs ${isCurrent ? "text-accent/80" : "text-muted"}`}>
-                          {quiz.question_count} Q
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-                {sectionLabs.map((lab) => {
-                  const isCurrent = lab.id === currentLabId;
-                  return (
-                    <li key={lab.id}>
-                      <Link
-                        href={`/courses/${slug}/labs/${lab.id}`}
-                        className={`flex items-center gap-2 px-3 py-2.5 text-sm transition-colors ${
-                          isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
-                        }`}
-                      >
-                        {isCurrent ? (
-                          <BeakerIcon className="h-4 w-4 shrink-0 text-accent" />
-                        ) : (
-                          <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                        )}
-                        <span className="min-w-0 flex-1 truncate">{lab.title}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
+                {sectionEntries(section, labs).map((entry) =>
+                  entry.kind === "lesson"
+                    ? renderLesson(entry.item)
+                    : entry.kind === "quiz"
+                      ? renderQuiz(entry.item)
+                      : renderLab(entry.item),
+                )}
               </ul>
             </details>
           );
@@ -167,8 +182,8 @@ export function LessonSidebar({
                         isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
                       }`}
                     >
-                      {isCurrent ? (
-                        <BeakerIcon className="h-4 w-4 shrink-0 text-accent" />
+                      {isCurrent || lab.is_preview || unlocked ? (
+                        <BeakerIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
                       ) : (
                         <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
                       )}

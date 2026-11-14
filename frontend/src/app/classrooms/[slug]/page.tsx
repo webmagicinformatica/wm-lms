@@ -19,6 +19,7 @@ import { TestimonialsCarousel } from "@/components/classroom-detail/testimonials
 import { HiringCompaniesLogos } from "@/components/classroom-detail/hiring-companies-logos";
 import { FinancingSection } from "@/components/classroom-detail/financing-section";
 import { FaqAccordion } from "@/components/classroom-detail/faq-accordion";
+import { requireLiveTraining } from "@/lib/site-features";
 
 export async function generateMetadata({
   params,
@@ -40,6 +41,7 @@ export default async function ClassroomDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await requireLiveTraining();
   const { slug } = await params;
   const classroom = await apiFetchOrNotFound<ClassroomCatalogDetail>(`/api/catalog/classrooms/${slug}`);
   const session = await getOptionalSession();

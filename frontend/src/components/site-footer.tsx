@@ -4,6 +4,7 @@ import { apiFetch } from "@/lib/api-client";
 import { FooterSettings } from "@/lib/types";
 import { HIGHLIGHT_STAT_ICON_MAP, SOCIAL_ICON_MAP } from "@/lib/footer-icons";
 import { CloudIcon } from "@/components/ui/icons";
+import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
 
 function HighlightIcon({ iconKey, className }: { iconKey: string | null; className: string }) {
   const Icon = iconKey ? HIGHLIGHT_STAT_ICON_MAP[iconKey] : undefined;
@@ -11,13 +12,25 @@ function HighlightIcon({ iconKey, className }: { iconKey: string | null; classNa
 }
 
 export async function SiteFooter() {
-  const footer = await apiFetch<FooterSettings>("/api/public/site-footer");
+  const [rawFooter, features] = await Promise.all([
+    apiFetch<FooterSettings>("/api/public/site-footer"),
+    getSiteFeatures(),
+  ]);
+  // Drop links into switched-off areas (Admin > Site features).
+  const hidden = hiddenPathPrefixes(features);
+  const footer: FooterSettings = {
+    ...rawFooter,
+    columns: rawFooter.columns
+      .map((column) => ({ ...column, links: column.links.filter((link) => !isHiddenHref(link.href, hidden)) }))
+      .filter((column) => column.links.length > 0),
+    legal_links: rawFooter.legal_links.filter((link) => !isHiddenHref(link.href, hidden)),
+  };
 
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto w-full max-w-7xl px-6 py-12">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-6">
-          <div className="flex flex-col gap-4 lg:col-span-2">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-6">
+          <div className="col-span-2 flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2 text-foreground">
               <CloudIcon className="h-8 w-8 text-accent" />
               <span className="flex flex-col leading-none">

@@ -55,7 +55,7 @@ export default function SignupPage() {
       <div className="relative mx-auto flex w-full max-w-7xl">
         <AuthHeroPanel
           title="Start Your Learning Journey"
-          subtitle="Join learners building real skills in Cloud, DevOps, and AI with live classes and hands-on projects."
+          subtitle="Join learners building real skills in Cloud, DevOps, and AI with hands-on courses and projects."
         />
 
         <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6 sm:p-10">

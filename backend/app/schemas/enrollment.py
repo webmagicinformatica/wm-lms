@@ -55,6 +55,7 @@ class AdminEnrollmentRead(BaseModel):
     user_id: UUID
     user_name: str
     user_email: str
+    user_phone: str | None = None
     course_id: UUID
     course_title: str
     source: EnrollmentSource

@@ -197,6 +197,7 @@ export async function updateLibraryLabAction(labId: string, formData: FormData) 
         // Manual entry -- for a video lab the backend overwrites this with the
         // real YouTube duration right after (see _autofill_lab_duration).
         duration_seconds: durationMinutes ? Math.round(Number(durationMinutes) * 60) : null,
+        is_preview: formData.get("is_preview") === "on",
       }),
     });
   } catch (err) {

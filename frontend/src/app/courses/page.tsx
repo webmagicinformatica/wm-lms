@@ -7,11 +7,12 @@ import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
 import { CourseCard } from "@/components/course-card";
 import { Pagination } from "@/components/admin/pagination";
+import { getSiteFeatures } from "@/lib/site-features";
 
 export const metadata: Metadata = pageMetadata({
   title: "All Courses",
   description:
-    "Browse live, instructor-led courses in Cloud, DevOps, and AI with hands-on labs, real projects, and certificates of completion.",
+    "Browse expert-led courses in Cloud, DevOps, and AI with hands-on labs, real projects, and certificates of completion.",
   path: "/courses",
 });
 
@@ -21,6 +22,7 @@ export default async function CourseCatalogPage({
   searchParams: Promise<{ category_id?: string; q?: string; page?: string }>;
 }) {
   const { category_id: categoryFilter, q: searchQuery, page: pageParam } = await searchParams;
+  const live = (await getSiteFeatures()).live_training_enabled;
   const page = Math.max(1, Number(pageParam) || 1);
   const params = new URLSearchParams();
   if (searchQuery) params.set("q", searchQuery);
@@ -39,15 +41,18 @@ export default async function CourseCatalogPage({
             Learn skills that get you hired
           </h1>
           <p className="max-w-2xl text-muted">
-            Self-paced courses, live online cohorts, and in-person workshops taught by
-            working practitioners.
+            {live
+              ? "Self-paced courses, live online cohorts, and in-person workshops taught by working practitioners."
+              : "Self-paced online courses taught by working practitioners. Learn anytime, from anywhere."}
           </p>
-          <Link
-            href="/events"
-            className="mt-2 w-fit text-sm font-medium text-accent hover:text-accent-hover"
-          >
-            See upcoming demo lectures &amp; batches &rarr;
-          </Link>
+          {live && (
+            <Link
+              href="/events"
+              className="mt-2 w-fit text-sm font-medium text-accent hover:text-accent-hover"
+            >
+              See upcoming demo lectures &amp; batches &rarr;
+            </Link>
+          )}
         </div>
       </div>
 
