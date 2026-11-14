@@ -113,7 +113,9 @@ export default async function LessonPage({
   // their own course aren't a booking audience, so they're excluded.
   const session = await getOptionalSession();
   // 1:1 instructor sessions are live training (Admin > Site features).
-  const liveTraining = (await getSiteFeatures()).live_training_enabled;
+  const siteFeatures = await getSiteFeatures();
+  const liveTraining = siteFeatures.live_training_enabled;
+  const discussionsOn = siteFeatures.lesson_discussions_enabled;
   let hasPremiumAccess = false;
   let openSlots: InstructorSlotPublic[] = [];
   let myBooking: InstructorSlot | null = null;
@@ -340,10 +342,11 @@ export default async function LessonPage({
             {prevItem ? (
               <Link
                 href={curriculumItemHref(slug, prevItem)}
+                aria-label={`Previous: ${prevItem.title}`}
                 className="flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface"
               >
                 <ChevronLeftIcon className="h-4 w-4" />
-                Previous: {prevItem.title}
+                Previous<span className="hidden max-w-[16rem] truncate sm:inline">: {prevItem.title}</span>
               </Link>
             ) : (
               <span />
@@ -351,9 +354,10 @@ export default async function LessonPage({
             {nextItem ? (
               <Link
                 href={curriculumItemHref(slug, nextItem)}
+                aria-label={`Next: ${nextItem.title}`}
                 className="flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
               >
-                Next: {nextItem.title}
+                Next<span className="hidden max-w-[16rem] truncate sm:inline">: {nextItem.title}</span>
                 <ChevronRightIcon className="h-4 w-4" />
               </Link>
             ) : (
@@ -362,11 +366,12 @@ export default async function LessonPage({
           </div>
 
           {!requiresEnrollment && lesson && (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className={`grid grid-cols-1 gap-6 ${discussionsOn ? "lg:grid-cols-2" : ""}`}>
               <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
                 <h2 className="text-lg font-semibold text-foreground">How was this lesson?</h2>
                 <LessonRatingWidget lessonId={lessonId} courseId={course.id} summary={ratingSummary} canRate />
               </div>
+{discussionsOn && (
               <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
                 <CommunitySection
                   scope="LESSON"
@@ -379,6 +384,7 @@ export default async function LessonPage({
                   title="Discussion"
                 />
               </div>
+              )}
             </div>
           )}
         </LessonLayout>

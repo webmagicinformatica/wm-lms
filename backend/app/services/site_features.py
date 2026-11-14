@@ -16,7 +16,7 @@ from app.database import get_db
 from app.models.site_features import SiteFeatures
 from app.models.user import Role, User
 
-Feature = Literal["live_training", "subscriptions"]
+Feature = Literal["live_training", "subscriptions", "lesson_discussions"]
 
 UNAVAILABLE = "This feature is currently unavailable."
 
@@ -24,7 +24,12 @@ UNAVAILABLE = "This feature is currently unavailable."
 async def get_site_features(db: AsyncSession) -> SiteFeatures:
     features = await db.scalar(select(SiteFeatures).limit(1))
     if features is None:
-        features = SiteFeatures(live_training_enabled=True, subscriptions_enabled=True, all_courses_free=False)
+        features = SiteFeatures(
+            live_training_enabled=True,
+            subscriptions_enabled=True,
+            all_courses_free=False,
+            lesson_discussions_enabled=True,
+        )
         db.add(features)
         await db.commit()
         features = await db.scalar(select(SiteFeatures).limit(1))
@@ -32,7 +37,11 @@ async def get_site_features(db: AsyncSession) -> SiteFeatures:
 
 
 def is_enabled(features: SiteFeatures, feature: Feature) -> bool:
-    return features.live_training_enabled if feature == "live_training" else features.subscriptions_enabled
+    if feature == "live_training":
+        return features.live_training_enabled
+    if feature == "lesson_discussions":
+        return features.lesson_discussions_enabled
+    return features.subscriptions_enabled
 
 
 def ensure_enabled(features: SiteFeatures, feature: Feature, user: User | None = None) -> None:

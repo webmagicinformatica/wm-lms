@@ -38,6 +38,7 @@ import { loginHref } from "@/lib/next-path";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 import { sectionEntries } from "@/lib/curriculum";
 import { NotifyMeForm } from "@/components/course/notify-me-form";
+import { ExpandableHtml } from "@/components/expandable-html";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -171,7 +172,7 @@ export default async function CourseDetailPage({
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
           <div className="flex flex-col gap-6">
-            <div className={`flex flex-col gap-4 rounded-2xl bg-gradient-to-br ${gradient} p-8 text-white shadow-sm`}>
+            <div className={`flex flex-col gap-3 rounded-2xl bg-gradient-to-br ${gradient} p-5 text-white shadow-sm sm:gap-4 sm:p-8`}>
               <div className="flex flex-wrap items-center gap-2">
                 {comingSoon && (
                   <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-sky-700">Coming soon</span>
@@ -179,14 +180,15 @@ export default async function CourseDetailPage({
                 <CategoryBadge category={course.category} variant="on-color" />
                 <TagChips tags={course.tags} variant="on-color" />
               </div>
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{course.title}</h1>
+              <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">{course.title}</h1>
               {course.description && (
-                <div
+                <ExpandableHtml
+                  html={course.description}
                   className="prose prose-invert max-w-none text-white/85"
-                  dangerouslySetInnerHTML={{ __html: course.description }}
+                  buttonClassName="text-white"
                 />
               )}
-              <div className="mt-2 flex items-center gap-3">
+              <div className="flex items-center gap-3 sm:mt-2">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-semibold">
                   {course.instructor_name.charAt(0).toUpperCase()}
                 </span>
@@ -195,7 +197,7 @@ export default async function CourseDetailPage({
                   <p className="text-xs text-white/70">Instructor</p>
                 </div>
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/20 pt-4 text-sm">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-2 border-t border-white/20 pt-3 text-xs sm:mt-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3 sm:pt-4 sm:text-sm">
                 {heroFeatures.map((f) => (
                   <span key={f.label} className="flex items-center gap-2 text-white/90">
                     <span className="text-white">{f.icon}</span>
@@ -225,10 +227,13 @@ export default async function CourseDetailPage({
             )}
 
             {!comingSoon && infoStrip.length > 0 && (
-              <div className="grid grid-cols-1 gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:grid-cols-3">
+              <div
+                className="grid gap-3 rounded-2xl border border-border bg-surface p-3 shadow-sm sm:p-4"
+                style={{ gridTemplateColumns: `repeat(${infoStrip.length}, minmax(0, 1fr))` }}
+              >
                 {infoStrip.map((item) => (
                   <div key={item.label} className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                    <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent sm:flex">
                       {item.icon}
                     </span>
                     <div className="flex flex-col leading-tight">
@@ -459,10 +464,10 @@ export default async function CourseDetailPage({
               <img
                 src={course.thumbnail_url}
                 alt={course.title}
-                className="aspect-video w-full rounded-lg object-cover"
+                className="hidden aspect-video w-full rounded-lg object-cover lg:block"
               />
             ) : (
-              <div className={`flex aspect-video w-full items-center justify-center rounded-lg bg-gradient-to-br ${gradient}`}>
+              <div className={`hidden aspect-video w-full items-center justify-center rounded-lg bg-gradient-to-br lg:flex ${gradient}`}>
                 <PlayCircleIcon className="h-10 w-10 text-white/70" />
               </div>
             )}

@@ -38,6 +38,7 @@ from app.schemas.community import (
     CommunityUserBanRead,
     CommunityUserBanUpdate,
 )
+from app.services.site_features import ensure_enabled, get_site_features
 from app.services.taxonomy import get_or_create_tags
 
 router = APIRouter(prefix="/api", tags=["community"])
@@ -274,6 +275,8 @@ async def create_community_post(
     await _ensure_scope_access(db, user, payload.scope, payload.course_id, payload.classroom_id)
 
     if payload.scope == CommunityScope.LESSON:
+        # Admin > Site features can switch lesson discussions off.
+        ensure_enabled(await get_site_features(db), "lesson_discussions", user)
         lesson = await db.get(Lesson, payload.lesson_id)
         if lesson is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found")

@@ -197,10 +197,11 @@ export default async function LabPage({
             {prevItem ? (
               <Link
                 href={curriculumItemHref(slug, prevItem)}
+                aria-label={`Previous: ${prevItem.title}`}
                 className="flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface"
               >
                 <ChevronLeftIcon className="h-4 w-4" />
-                Previous: {prevItem.title}
+                Previous<span className="hidden max-w-[16rem] truncate sm:inline">: {prevItem.title}</span>
               </Link>
             ) : (
               <span />
@@ -208,9 +209,10 @@ export default async function LabPage({
             {nextItem ? (
               <Link
                 href={curriculumItemHref(slug, nextItem)}
+                aria-label={`Next: ${nextItem.title}`}
                 className="flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
               >
-                Next: {nextItem.title}
+                Next<span className="hidden max-w-[16rem] truncate sm:inline">: {nextItem.title}</span>
                 <ChevronRightIcon className="h-4 w-4" />
               </Link>
             ) : (
