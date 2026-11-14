@@ -21,6 +21,7 @@ import {
   PlayCircleIcon,
 } from "@/components/ui/icons";
 import { canAccessWholeCourse } from "@/lib/course-access";
+import { loginHref } from "@/lib/next-path";
 
 export default async function LabPage({
   params,
@@ -38,7 +39,7 @@ export default async function LabPage({
   } catch (err) {
     if (!(err instanceof ApiError)) throw err;
     if (err.status === 401) {
-      redirect("/login");
+      redirect(loginHref(`/courses/${slug}/labs/${labId}`));
     }
     if (err.status === 403) {
       requiresEnrollment = true;

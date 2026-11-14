@@ -34,6 +34,7 @@ import {
 } from "@/components/ui/icons";
 import { getSiteFeatures } from "@/lib/site-features";
 import { canAccessWholeCourse } from "@/lib/course-access";
+import { loginHref } from "@/lib/next-path";
 
 export default async function LessonPage({
   params,
@@ -51,7 +52,7 @@ export default async function LessonPage({
   } catch (err) {
     if (!(err instanceof ApiError)) throw err;
     if (err.status === 401) {
-      redirect("/login");
+      redirect(loginHref(`/courses/${slug}/lessons/${lessonId}`));
     }
     if (err.status === 403) {
       requiresEnrollment = true;

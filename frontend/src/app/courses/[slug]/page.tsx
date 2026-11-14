@@ -36,6 +36,7 @@ import {
 import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
+import { sectionEntries } from "@/lib/curriculum";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -340,66 +341,49 @@ export default async function CourseDetailPage({
                         </span>
                       </summary>
                       <ul className="flex flex-col divide-y divide-border border-t border-border">
-                        {section.lessons.map((lesson) => (
-                          <li key={lesson.id}>
-                            <Link
-                              href={`/courses/${slug}/lessons/${lesson.id}`}
-                              className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
-                            >
-                              <span className="flex min-w-0 items-center gap-2">
-                                {lesson.type === "VIDEO" ? (
-                                  <PlayCircleIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                        {sectionEntries(section, course.labs).map((entry) => {
+                          const href =
+                            entry.kind === "lesson"
+                              ? `/courses/${slug}/lessons/${entry.item.id}`
+                              : entry.kind === "quiz"
+                                ? `/courses/${slug}/quizzes/${entry.item.id}`
+                                : `/courses/${slug}/labs/${entry.item.id}`;
+                          return (
+                            <li key={`${entry.kind}-${entry.item.id}`}>
+                              <Link
+                                href={href}
+                                className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
+                              >
+                                <span className="flex min-w-0 items-center gap-2">
+                                  {entry.kind === "lesson" ? (
+                                    entry.item.type === "VIDEO" ? (
+                                      <PlayCircleIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                    ) : (
+                                      <LayersIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                    )
+                                  ) : entry.kind === "quiz" ? (
+                                    <QuizIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                  ) : (
+                                    <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                  )}
+                                  <span className="min-w-0 truncate">
+                                    {entry.item.title}
+                                    {entry.kind === "quiz" && (
+                                      <span className="text-xs text-muted"> ({entry.item.question_count} Q)</span>
+                                    )}
+                                  </span>
+                                </span>
+                                {entry.item.is_preview ? (
+                                  <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
+                                    Free preview
+                                  </span>
                                 ) : (
-                                  <LayersIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                  <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
                                 )}
-                                <span className="min-w-0 truncate">{lesson.title}</span>
-                              </span>
-                              {lesson.is_preview ? (
-                                <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
-                                  Free preview
-                                </span>
-                              ) : (
-                                <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                              )}
-                            </Link>
-                          </li>
-                        ))}
-                        {section.quizzes.map((quiz) => (
-                          <li key={quiz.id}>
-                            <Link
-                              href={`/courses/${slug}/quizzes/${quiz.id}`}
-                              className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
-                            >
-                              <span className="flex min-w-0 items-center gap-2">
-                                <QuizIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                                <span className="min-w-0 truncate">
-                                  {quiz.title} <span className="text-xs text-muted">({quiz.question_count} Q)</span>
-                                </span>
-                              </span>
-                              {quiz.is_preview ? (
-                                <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
-                                  Free preview
-                                </span>
-                              ) : (
-                                <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                              )}
-                            </Link>
-                          </li>
-                        ))}
-                        {sectionLabs.map((lab) => (
-                          <li key={lab.id}>
-                            <Link
-                              href={`/courses/${slug}/labs/${lab.id}`}
-                              className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
-                            >
-                              <span className="flex min-w-0 items-center gap-2">
-                                <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                                <span className="min-w-0 truncate">{lab.title}</span>
-                              </span>
-                              <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                            </Link>
-                          </li>
-                        ))}
+                              </Link>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </details>
                   );
@@ -421,7 +405,13 @@ export default async function CourseDetailPage({
                           <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
                           {lab.title}
                         </span>
-                        <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                        {lab.is_preview ? (
+                          <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
+                            Free preview
+                          </span>
+                        ) : (
+                          <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                        )}
                       </Link>
                     </li>
                   ))}

@@ -12,6 +12,7 @@ import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
 import { checkQuizAnswerAction, submitQuizAction } from "@/app/courses/[slug]/quizzes/[quizId]/actions";
 import { ChevronLeftIcon, ChevronRightIcon, LockIcon, QuizIcon } from "@/components/ui/icons";
 import { canAccessWholeCourse } from "@/lib/course-access";
+import { loginHref } from "@/lib/next-path";
 
 export default async function QuizPage({
   params,
@@ -29,7 +30,7 @@ export default async function QuizPage({
   } catch (err) {
     if (!(err instanceof ApiError)) throw err;
     if (err.status === 401) {
-      redirect("/login");
+      redirect(loginHref(`/courses/${slug}/quizzes/${quizId}`));
     }
     if (err.status === 403) {
       requiresEnrollment = true;

@@ -404,3 +404,36 @@ export async function getUploadUrlAction(
     body: JSON.stringify({ file_name: fileName, content_type: contentType, kind }),
   });
 }
+
+// --- Mixed section order ---
+// Lessons, quizzes and labs share one order space within a section (see
+// lib/curriculum.ts sectionEntries). Moving any item swaps it with its
+// neighbour of whatever type, then renumbers the whole section 0..n-1 in one
+// call, so the interleaving (lab after its lecture, quiz last) survives.
+
+export type SectionContentRef = { kind: "lesson" | "quiz" | "lab"; id: string };
+
+export async function moveSectionContentAction(
+  courseId: string,
+  sectionId: string,
+  entries: SectionContentRef[],
+  index: number,
+  direction: "up" | "down",
+) {
+  const swapWith = direction === "up" ? index - 1 : index + 1;
+  if (index < 0 || index >= entries.length || swapWith < 0 || swapWith >= entries.length) return;
+
+  const items = [...entries];
+  [items[index], items[swapWith]] = [items[swapWith], items[index]];
+
+  try {
+    await apiFetch<void>(`/api/sections/${sectionId}/contents/reorder`, {
+      method: "PATCH",
+      body: JSON.stringify(items.map((item, i) => ({ kind: item.kind, id: item.id, order: i }))),
+    });
+  } catch (err) {
+    handleActionError(courseId, err);
+  }
+
+  redirect(editPath(courseId));
+}

@@ -1,4 +1,4 @@
-import { LabPublic, SectionPublic } from "@/lib/types";
+import { LabPublic, LessonPublic, QuizSummaryPublic, SectionPublic } from "@/lib/types";
 
 export type CurriculumItem = {
   kind: "lesson" | "quiz" | "lab";
@@ -20,37 +20,16 @@ export type CurriculumItem = {
  * the end, matching the "Additional Labs" bucket shown on the course page.
  */
 export function flattenCurriculum(sections: SectionPublic[], labs: LabPublic[] = []): CurriculumItem[] {
-  const sectionItems = sections.flatMap((section) => {
-    const items: CurriculumItem[] = [
-      ...section.lessons.map((l) => ({
-        kind: "lesson" as const,
-        id: l.id,
-        title: l.title,
-        order: l.order,
-        sectionId: section.id,
-        sectionTitle: section.title,
-      })),
-      ...section.quizzes.map((q) => ({
-        kind: "quiz" as const,
-        id: q.id,
-        title: q.title,
-        order: q.order,
-        sectionId: section.id,
-        sectionTitle: section.title,
-      })),
-      ...labs
-        .filter((lab) => lab.section_id === section.id)
-        .map((lab) => ({
-          kind: "lab" as const,
-          id: lab.id,
-          title: lab.title,
-          order: lab.order,
-          sectionId: section.id,
-          sectionTitle: section.title,
-        })),
-    ];
-    return items.sort((a, b) => a.order - b.order);
-  });
+  const sectionItems = sections.flatMap((section) =>
+    sectionEntries(section, labs).map((entry) => ({
+      kind: entry.kind,
+      id: entry.item.id,
+      title: entry.item.title,
+      order: entry.item.order,
+      sectionId: section.id,
+      sectionTitle: section.title,
+    })),
+  );
 
   const unassignedLabs = labs
     .filter((lab) => !lab.section_id)
@@ -65,6 +44,27 @@ export function flattenCurriculum(sections: SectionPublic[], labs: LabPublic[] =
     }));
 
   return [...sectionItems, ...unassignedLabs];
+}
+
+export type SectionEntry =
+  | { kind: "lesson"; item: LessonPublic }
+  | { kind: "quiz"; item: QuizSummaryPublic }
+  | { kind: "lab"; item: LabPublic };
+
+/**
+ * One section's lessons, quizzes and labs merged into the order the
+ * instructor set (each attachment's `order`), so a lab sits right after the
+ * lecture it belongs to and a closing quiz comes last. Every curriculum list
+ * (course page, lesson sidebar, prev/next) goes through this so they agree.
+ */
+export function sectionEntries(section: SectionPublic, labs: LabPublic[] = []): SectionEntry[] {
+  const entries: SectionEntry[] = [
+    ...section.lessons.map((item) => ({ kind: "lesson" as const, item })),
+    ...section.quizzes.map((item) => ({ kind: "quiz" as const, item })),
+    ...labs.filter((lab) => lab.section_id === section.id).map((item) => ({ kind: "lab" as const, item })),
+  ];
+  // Stable sort: equal orders keep lessons, then quizzes, then labs.
+  return entries.sort((a, b) => a.item.order - b.item.order);
 }
 
 export function curriculumItemHref(slug: string, item: CurriculumItem): string {

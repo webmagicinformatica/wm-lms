@@ -1,4 +1,5 @@
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -20,6 +21,14 @@ from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead, certs_field, t
 
 
 class ReorderItem(BaseModel):
+    id: UUID
+    order: int
+
+
+class SectionContentReorderItem(BaseModel):
+    """One lesson, quiz or lab in a section's mixed curriculum order."""
+
+    kind: Literal["lesson", "quiz", "lab"]
     id: UUID
     order: int
 

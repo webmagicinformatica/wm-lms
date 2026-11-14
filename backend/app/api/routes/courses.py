@@ -49,6 +49,7 @@ from app.schemas.course import (
     LessonCreate,
     LessonRead,
     ReorderItem,
+    SectionContentReorderItem,
     SectionCreate,
     SectionRead,
     SectionUpdate,
@@ -697,6 +698,44 @@ async def reorder_quizzes(
                 SectionQuiz.section_id == section_id, SectionQuiz.quiz_id == item.id
             )
         )
+        if link is not None:
+            link.order = item.order
+    await db.commit()
+
+
+@router.patch("/sections/{section_id}/contents/reorder", status_code=status.HTTP_204_NO_CONTENT)
+async def reorder_section_contents(
+    section_id: UUID,
+    items: list[SectionContentReorderItem],
+    user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    """Sets the order of a section's lessons, quizzes and labs together, in
+    one transaction. Lessons, quizzes and labs share one order space within a
+    section (see frontend lib/curriculum.ts sectionEntries), so the
+    per-type reorder routes above would collapse the interleaving; the
+    course editor uses this instead."""
+    section, course = await _get_section_with_course(db, section_id)
+    ensure_course_owner_or_admin(user, course.instructor_id)
+    for item in items:
+        if item.kind == "lesson":
+            link = await db.scalar(
+                select(SectionLesson).where(
+                    SectionLesson.section_id == section_id, SectionLesson.lesson_id == item.id
+                )
+            )
+        elif item.kind == "quiz":
+            link = await db.scalar(
+                select(SectionQuiz).where(SectionQuiz.section_id == section_id, SectionQuiz.quiz_id == item.id)
+            )
+        else:
+            link = await db.scalar(
+                select(CourseLabAttachment).where(
+                    CourseLabAttachment.course_id == course.id,
+                    CourseLabAttachment.section_id == section_id,
+                    CourseLabAttachment.lab_id == item.id,
+                )
+            )
         if link is not None:
             link.order = item.order
     await db.commit()

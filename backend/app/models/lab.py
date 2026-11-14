@@ -2,7 +2,7 @@ import enum
 import uuid
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Enum, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, Enum, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -58,6 +58,9 @@ class Lab(Base):
     # when video_url points at a YouTube video, same as Lesson. Feeds into
     # the course's total_duration_seconds alongside lessons/quizzes.
     duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # Same carve-out as Lesson/Quiz.is_preview: anyone (even logged out) may
+    # open a preview lab, so a free-preview section can include its lab.
+    is_preview: Mapped[bool] = mapped_column(Boolean, default=False)
 
     instructor: Mapped["User"] = relationship()
     course_links: Mapped[list["CourseLabAttachment"]] = relationship(

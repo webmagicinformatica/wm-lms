@@ -16,6 +16,7 @@ class LabCreate(BaseModel):
     video_url: str | None = None
     video_provider: LabVideoProvider | None = None
     duration_seconds: int | None = None
+    is_preview: bool = False
     section_id: UUID | None = None  # only used by the course-scoped convenience create route
     order: int = 0  # ditto
 
@@ -26,6 +27,7 @@ class LabUpdate(BaseModel):
     video_url: str | None = None
     video_provider: LabVideoProvider | None = None
     duration_seconds: int | None = None
+    is_preview: bool | None = None
 
 
 class LabRead(BaseModel):
@@ -36,6 +38,7 @@ class LabRead(BaseModel):
     video_url: str | None
     video_provider: LabVideoProvider | None
     duration_seconds: int | None
+    is_preview: bool = False
 
     model_config = {"from_attributes": True}
 
@@ -67,6 +70,7 @@ class AttachedLabRead(LabRead):
             video_url=lab.video_url,
             video_provider=lab.video_provider,
             duration_seconds=lab.duration_seconds,
+            is_preview=lab.is_preview,
             section_id=attachment.section_id,
             order=attachment.order,
         )
@@ -84,6 +88,7 @@ class LabPublicRead(BaseModel):
     order: int
     title: str
     duration_seconds: int | None
+    is_preview: bool = False
     description: str | None = None
     video_url: str | None = None
     resources: list[LabResourcePublicRead] = []
@@ -96,6 +101,7 @@ class LabPublicRead(BaseModel):
             order=attachment.order,
             title=attachment.lab.title,
             duration_seconds=attachment.lab.duration_seconds,
+            is_preview=attachment.lab.is_preview,
         )
 
     @classmethod
@@ -108,6 +114,7 @@ class LabPublicRead(BaseModel):
             order=order,
             title=lab.title,
             duration_seconds=lab.duration_seconds,
+            is_preview=lab.is_preview,
             description=lab.description,
             video_url=lab.video_url,
             resources=[

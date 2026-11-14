@@ -161,6 +161,7 @@ export type Lab = {
   video_url: string | null;
   video_provider: VideoProvider | null;
   duration_seconds: number | null;
+  is_preview?: boolean;
 };
 
 export type AttachedLab = Lab & {
@@ -485,6 +486,7 @@ export type LabPublic = {
   order: number;
   title: string;
   duration_seconds: number | null;
+  is_preview: boolean;
   description: string | null;
   video_url: string | null;
   resources: LabResourcePublic[];

@@ -202,8 +202,8 @@ async def authorize_lab_access(
 ) -> CourseLabAttachment | None:
     """Raises if the caller can't see this lab's real content/resources.
     Returns the CourseLabAttachment link (for section_id/order), if course_id
-    was given and matched. Labs have no is_preview carve-out (unlike Lesson)
-    -- every lab requires login + course access."""
+    was given and matched. Preview labs are open to anyone, like preview
+    lessons and quizzes; every other lab requires login + course access."""
     link = None
     if course_id is not None:
         link = await db.scalar(
@@ -211,6 +211,9 @@ async def authorize_lab_access(
                 CourseLabAttachment.lab_id == lab.id, CourseLabAttachment.course_id == course_id
             )
         )
+
+    if lab.is_preview:
+        return link
 
     if user is None:
         raise HTTPException(
