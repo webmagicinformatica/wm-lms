@@ -39,6 +39,7 @@ import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 import { sectionEntries } from "@/lib/curriculum";
 import { NotifyMeForm } from "@/components/course/notify-me-form";
 import { ExpandableHtml } from "@/components/expandable-html";
+import { EnrolledCourseView } from "@/components/course/enrolled-course-view";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -145,6 +146,13 @@ export default async function CourseDetailPage({
   }
   includesList.push({ icon: <TrophyIcon />, label: "Certificate of completion" });
   includesList.push({ icon: <LockIcon />, label: "Lifetime access" });
+
+  // Students who already have the course see just its title, their progress
+  // and the curriculum; the rest of this page is for deciding to enroll.
+  // Admins/instructors keep the full page so they can review it.
+  if (session?.role === "STUDENT" && (isEnrolled || unlockedBySubscription) && !comingSoon) {
+    return <EnrolledCourseView course={course} slug={slug} />;
+  }
 
   return (
     <main className="flex-1 bg-background">

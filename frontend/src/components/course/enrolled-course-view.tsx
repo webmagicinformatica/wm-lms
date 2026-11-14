@@ -1,0 +1,171 @@
+import Link from "next/link";
+
+import { curriculumItemHref, flattenCurriculum, sectionEntries } from "@/lib/curriculum";
+import { formatClockDuration } from "@/lib/format";
+import { CourseCatalogDetail } from "@/lib/types";
+import {
+  BeakerIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  LayersIcon,
+  PlayCircleIcon,
+  QuizIcon,
+} from "@/components/ui/icons";
+
+/**
+ * What a student who already has access sees on a course page: just the
+ * title, their progress with a "Continue" button, and the course content.
+ * The marketing material (description, highlights, reviews, enroll box) is
+ * for people deciding whether to enroll, so it's left out here.
+ */
+export function EnrolledCourseView({ course, slug }: { course: CourseCatalogDetail; slug: string }) {
+  const lessons = course.sections.flatMap((s) => s.lessons);
+  const done = lessons.filter((l) => l.completed).length;
+  const percent = lessons.length > 0 ? Math.round((done / lessons.length) * 100) : 0;
+
+  // Resume at the first unfinished lesson in curriculum order; once every
+  // lesson is complete, "Review course" goes back to the start.
+  const curriculum = flattenCurriculum(course.sections, course.labs);
+  const completedIds = new Set(lessons.filter((l) => l.completed).map((l) => l.id));
+  const resume =
+    curriculum.find((item) => item.kind === "lesson" && !completedIds.has(item.id)) ?? curriculum[0] ?? null;
+  const allDone = lessons.length > 0 && done === lessons.length;
+  const resumeSectionId = resume?.sectionId ?? null;
+  const unassignedLabs = course.labs.filter((lab) => !lab.section_id);
+
+  return (
+    <main className="flex-1 bg-background">
+      <div className="mx-auto w-full max-w-4xl px-6 py-8 sm:py-10">
+        <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
+          <Link href="/student/my-courses" className="hover:text-foreground">
+            My Courses
+          </Link>
+          <ChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate text-foreground">{course.title}</span>
+        </nav>
+
+        <header className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{course.title}</h1>
+            {lessons.length > 0 && (
+              <div className="flex items-center gap-3">
+                <div className="h-2 w-full max-w-xs overflow-hidden rounded-full bg-background">
+                  <div className="h-full rounded-full bg-emerald-500" style={{ width: `${percent}%` }} />
+                </div>
+                <span className="shrink-0 text-sm text-muted">
+                  {done} of {lessons.length} lessons done
+                </span>
+              </div>
+            )}
+          </div>
+          {resume && (
+            <Link
+              href={curriculumItemHref(slug, resume)}
+              className="shrink-0 rounded-md bg-accent px-5 py-2.5 text-center text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+            >
+              {allDone ? "Review course" : done === 0 ? "Start learning" : "Continue learning"}
+            </Link>
+          )}
+        </header>
+
+        <section className="mt-6 flex flex-col gap-3">
+          <h2 className="text-lg font-semibold text-foreground">Course Content</h2>
+          <div className="flex flex-col gap-2">
+            {course.sections.map((section, index) => {
+              const entries = sectionEntries(section, course.labs);
+              const sectionDone = section.lessons.filter((l) => l.completed).length;
+              const open = resumeSectionId ? section.id === resumeSectionId : index === 0;
+              return (
+                <details
+                  key={section.id}
+                  open={open}
+                  className="group overflow-hidden rounded-lg border border-border bg-surface"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+                    <span className="flex min-w-0 items-center gap-2 font-medium text-foreground">
+                      <ChevronDownIcon className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
+                      <span className="truncate">{section.title}</span>
+                    </span>
+                    {section.lessons.length > 0 && (
+                      <span className="shrink-0 text-xs text-muted">
+                        {sectionDone}/{section.lessons.length}
+                      </span>
+                    )}
+                  </summary>
+                  <ul className="flex flex-col divide-y divide-border border-t border-border">
+                    {entries.map((entry) => {
+                      const isResume = resume?.kind === entry.kind && resume.id === entry.item.id;
+                      const completed = entry.kind === "lesson" && entry.item.completed;
+                      return (
+                        <li key={`${entry.kind}-${entry.item.id}`}>
+                          <Link
+                            href={curriculumItemHref(slug, {
+                              kind: entry.kind,
+                              id: entry.item.id,
+                              title: entry.item.title,
+                              order: entry.item.order,
+                              sectionId: section.id,
+                              sectionTitle: section.title,
+                            })}
+                            className={`flex items-center gap-2.5 px-4 py-2.5 text-sm transition-colors ${
+                              isResume ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
+                            }`}
+                          >
+                            {completed ? (
+                              <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-500" />
+                            ) : entry.kind === "lesson" ? (
+                              entry.item.type === "VIDEO" ? (
+                                <PlayCircleIcon className="h-4 w-4 shrink-0 text-muted" />
+                              ) : (
+                                <LayersIcon className="h-4 w-4 shrink-0 text-muted" />
+                              )
+                            ) : entry.kind === "quiz" ? (
+                              <QuizIcon className="h-4 w-4 shrink-0 text-muted" />
+                            ) : (
+                              <BeakerIcon className="h-4 w-4 shrink-0 text-muted" />
+                            )}
+                            <span className="min-w-0 flex-1 truncate">{entry.item.title}</span>
+                            {entry.kind === "lesson" && entry.item.duration_seconds ? (
+                              <span className="shrink-0 text-xs text-muted">
+                                {formatClockDuration(entry.item.duration_seconds)}
+                              </span>
+                            ) : entry.kind === "quiz" ? (
+                              <span className="shrink-0 text-xs text-muted">{entry.item.question_count} Q</span>
+                            ) : null}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+              );
+            })}
+
+            {unassignedLabs.length > 0 && (
+              <details className="group overflow-hidden rounded-lg border border-border bg-surface">
+                <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-medium text-foreground [&::-webkit-details-marker]:hidden">
+                  <ChevronDownIcon className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
+                  Additional Labs
+                </summary>
+                <ul className="flex flex-col divide-y divide-border border-t border-border">
+                  {unassignedLabs.map((lab) => (
+                    <li key={lab.id}>
+                      <Link
+                        href={`/courses/${slug}/labs/${lab.id}`}
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-foreground hover:bg-background/60"
+                      >
+                        <BeakerIcon className="h-4 w-4 shrink-0 text-muted" />
+                        <span className="min-w-0 flex-1 truncate">{lab.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
