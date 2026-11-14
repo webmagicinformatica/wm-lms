@@ -41,8 +41,10 @@ export function ExploreTile({
         <h3 className="text-xl font-bold leading-snug text-foreground group-hover:text-accent">
           {title}
         </h3>
+        {/* div, not p: descriptions are rich text with their own <p>s, and a
+            nested <p> makes the browser rewrite the markup (hydration error). */}
         {description && (
-          <p
+          <div
             className="prose prose-sm line-clamp-2 max-w-none text-sm text-muted"
             dangerouslySetInnerHTML={{ __html: description }}
           />

@@ -147,7 +147,15 @@ export function SiteNav({ items }: { items: MenuItem[] }) {
  * visitors also get Log in / Sign up here, since the header hides Log in and Sign up
  * on narrow screens to make room.
  */
-export function MobileNav({ items, loggedIn }: { items: MenuItem[]; loggedIn: boolean }) {
+export function MobileNav({
+  items,
+  loggedIn,
+  isStudent = false,
+}: {
+  items: MenuItem[];
+  loggedIn: boolean;
+  isStudent?: boolean;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [openPath, setOpenPath] = useState(pathname);
@@ -214,6 +222,15 @@ export function MobileNav({ items, loggedIn }: { items: MenuItem[]; loggedIn: bo
           id="mobile-nav"
           className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto overscroll-contain border-t border-border bg-surface px-4 pb-8 pt-3"
         >
+          {isStudent && (
+            <Link
+              href="/student/my-courses"
+              onClick={() => setOpen(false)}
+              className="mb-2 block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+            >
+              My Learning
+            </Link>
+          )}
           <nav className="flex flex-col gap-0.5">
             {items.map((item) =>
               item.children.length > 0 ? (

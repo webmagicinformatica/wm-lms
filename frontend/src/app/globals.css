@@ -39,8 +39,20 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Standard 16px base. (This was 112.5% / 18px, which rendered the whole
+   site ~12.5% larger than usual and left little room on screen.) */
 html {
-  font-size: 112.5%;
+  font-size: 100%;
+}
+
+/* iOS Safari zooms the page when a form field under 16px is focused, so
+   keep fields at 16px on phones; desktop keeps the design's text sizes. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 body {
