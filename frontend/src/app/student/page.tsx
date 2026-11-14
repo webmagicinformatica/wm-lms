@@ -140,6 +140,7 @@ export default async function StudentDashboard() {
               >
                 <CourseBanner
                   thumbnailUrl={continueCourse.course.thumbnail_url}
+                  alt={continueCourse.course.title}
                   className="h-40 w-full shrink-0 sm:h-auto sm:w-56"
                 />
                 <div className="flex flex-1 flex-col gap-2 p-5">
@@ -207,6 +208,7 @@ export default async function StudentDashboard() {
                     >
                       <CourseBanner
                         thumbnailUrl={enrollment.course.thumbnail_url}
+                        alt={enrollment.course.title}
                         className="h-12 w-16 shrink-0 rounded-md"
                       />
                       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -251,6 +253,7 @@ export default async function StudentDashboard() {
                     >
                       <CourseBanner
                         thumbnailUrl={enrollment.course.thumbnail_url}
+                        alt={enrollment.course.title}
                         className="h-9 w-9 shrink-0 rounded-md"
                       />
                       <div className="flex min-w-0 flex-1 flex-col">

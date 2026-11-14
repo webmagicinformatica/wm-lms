@@ -155,7 +155,9 @@ async def get_catalog_course(
     db: AsyncSession = Depends(get_db),
 ) -> CourseCatalogDetail:
     course = await db.scalar(
-        select(Course).where(Course.slug == slug, Course.status == CourseStatus.PUBLISHED).options(
+        select(Course)
+        .where(Course.slug == slug, Course.status.in_([CourseStatus.PUBLISHED, CourseStatus.COMING_SOON]))
+        .options(
             *CATALOG_DETAIL_OPTIONS
         )
     )

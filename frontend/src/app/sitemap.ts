@@ -6,16 +6,16 @@ import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-fe
 
 type SitemapUrls = { entries: { loc: string; lastmod: string | null }[] };
 
+// Only pages a logged-out crawler can actually read: /career-tracks is a
+// redirect and /jobs requires login, so neither is listed.
 const STATIC_PAGES: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
   { path: "/courses", changeFrequency: "daily", priority: 0.9 },
   { path: "/classrooms", changeFrequency: "daily", priority: 0.9 },
   { path: "/learning-paths", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/career-tracks", changeFrequency: "weekly", priority: 0.8 },
   { path: "/certifications", changeFrequency: "weekly", priority: 0.8 },
   { path: "/blog", changeFrequency: "daily", priority: 0.8 },
   { path: "/events", changeFrequency: "weekly", priority: 0.7 },
-  { path: "/jobs", changeFrequency: "weekly", priority: 0.6 },
   { path: "/community", changeFrequency: "weekly", priority: 0.6 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.6 },
   { path: "/about", changeFrequency: "monthly", priority: 0.4 },

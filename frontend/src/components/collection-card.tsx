@@ -44,7 +44,7 @@ export function CollectionCard({
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl"
     >
       <div className="relative h-44 w-full shrink-0 overflow-hidden">
-        <CourseBanner thumbnailUrl={thumbnailUrl} seed={title} className="absolute inset-0 h-full w-full" />
+        <CourseBanner thumbnailUrl={thumbnailUrl} alt={title} seed={title} className="absolute inset-0 h-full w-full" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
 
         <div className="relative flex h-full flex-col justify-between p-4">

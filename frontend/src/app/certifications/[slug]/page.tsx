@@ -11,6 +11,7 @@ import { ToolBadges } from "@/components/ui/tool-badges";
 import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
 import { formatMoney } from "@/lib/format-money";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
+import { ComingSoonBadge } from "@/components/coming-soon-badge";
 
 export async function generateMetadata({
   params,
@@ -43,7 +44,7 @@ export default async function CertificationDetailPage({
   return (
     <main className="flex-1 bg-background">
       <div className="bg-gradient-to-br from-emerald-500 to-green-600">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-12 text-white">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-7 sm:py-12 text-white">
           <div className="flex flex-wrap items-center gap-2">
             <span className="w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
               Certification
@@ -58,7 +59,9 @@ export default async function CertificationDetailPage({
             />
           )}
           <p className="text-sm text-white/70">
-            {certification.courses.length} courses to help you get certified
+            {certification.courses.filter((c) => !c.coming_soon).length} courses to help you get certified
+            {certification.courses.some((c) => c.coming_soon) &&
+              `, ${certification.courses.filter((c) => c.coming_soon).length} more coming soon`}
           </p>
           <TagChips tags={certification.tags} variant="on-color" />
         </div>
@@ -99,11 +102,13 @@ export default async function CertificationDetailPage({
                     </span>
                     <CourseBanner
                       thumbnailUrl={course.thumbnail_url}
+                      alt={course.title}
                       className="h-14 w-20 shrink-0 rounded-md"
                     />
                     <div className="flex flex-1 flex-col gap-1">
-                      <span className="font-semibold text-foreground group-hover:text-accent">
+                      <span className="flex flex-wrap items-center gap-2 font-semibold text-foreground group-hover:text-accent">
                         {course.title}
+                        {course.coming_soon && <ComingSoonBadge />}
                       </span>
                       <span className="text-xs text-muted">by {course.instructor_name}</span>
                       {course.description && (
@@ -113,9 +118,11 @@ export default async function CertificationDetailPage({
                         />
                       )}
                     </div>
-                    <span className="shrink-0 text-sm font-semibold text-foreground">
-                      {effectivePrice(course.price, features) === 0 ? "Free" : formatMoney(course.price, course.currency)}
-                    </span>
+                    {!course.coming_soon && (
+                      <span className="shrink-0 text-sm font-semibold text-foreground">
+                        {effectivePrice(course.price, features) === 0 ? "Free" : formatMoney(course.price, course.currency)}
+                      </span>
+                    )}
                   </Link>
                 </li>
               ))}

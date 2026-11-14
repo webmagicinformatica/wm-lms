@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { ChevronDownIcon, PanelLeftIcon, PanelRightIcon } from "@/components/ui/icons";
@@ -17,10 +18,11 @@ const collapsedRailBtn =
  * shared toolbar, and collapses to a slim icon rail when hidden so there's
  * still a way to bring it back.
  *
- * On phones the columns stack, so the order changes: the lesson itself (or
- * its "enroll to view" notice) comes first, right under the title; the
- * curriculum follows as a collapsed "Course content" button; lesson details
- * come last. The desktop Hide/Show toggles don't apply there. */
+ * On phones the columns stack: the lesson itself (or its "enroll to view"
+ * notice) comes first, and the curriculum lives in a slim "Course content"
+ * bar that sticks under the site header while scrolling and opens as a
+ * scrollable panel (closing again after navigating). Lesson details come
+ * last. The desktop Hide/Show toggles don't apply there. */
 export function LessonLayout({
   sidebar,
   aside,
@@ -33,23 +35,33 @@ export function LessonLayout({
   const [showSidebar, setShowSidebar] = useState(true);
   const [showAside, setShowAside] = useState(true);
   const [mobileCurriculumOpen, setMobileCurriculumOpen] = useState(false);
+  const pathname = usePathname();
+  const [openPath, setOpenPath] = useState(pathname);
+  if (openPath !== pathname) {
+    setOpenPath(pathname);
+    setMobileCurriculumOpen(false);
+  }
 
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+      {/* Phone: sticky "Course content" bar under the site header. */}
+      <div className="sticky top-16 z-20 -mx-6 -mt-2 border-b border-border bg-background/95 px-6 py-2 backdrop-blur lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileCurriculumOpen((o) => !o)}
+          aria-expanded={mobileCurriculumOpen}
+          className="flex w-full items-center justify-between rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground"
+        >
+          Course content
+          <ChevronDownIcon
+            className={`h-4 w-4 text-muted transition-transform ${mobileCurriculumOpen ? "rotate-180" : ""}`}
+          />
+        </button>
+        {mobileCurriculumOpen && <div className="mt-2 max-h-[60vh] overflow-y-auto overscroll-contain pb-1">{sidebar}</div>}
+      </div>
+
       {showSidebar ? (
-        <div className="order-2 flex w-full flex-col gap-2 lg:order-none lg:sticky lg:top-20 lg:h-fit lg:w-72 lg:shrink-0">
-          {/* Phone: one tappable row that expands the curriculum. */}
-          <button
-            type="button"
-            onClick={() => setMobileCurriculumOpen((o) => !o)}
-            aria-expanded={mobileCurriculumOpen}
-            className="flex w-full items-center justify-between rounded-lg border border-border bg-surface px-4 py-3 text-sm font-semibold text-foreground lg:hidden"
-          >
-            Course content
-            <ChevronDownIcon
-              className={`h-4 w-4 text-muted transition-transform ${mobileCurriculumOpen ? "rotate-180" : ""}`}
-            />
-          </button>
+        <div className="hidden w-full flex-col gap-2 lg:sticky lg:top-20 lg:flex lg:h-fit lg:w-72 lg:shrink-0">
           <div className="hidden items-center justify-between px-1 lg:flex">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">Course content</p>
             <button type="button" onClick={() => setShowSidebar(false)} className={toggleBtn}>
@@ -57,7 +69,7 @@ export function LessonLayout({
               Hide
             </button>
           </div>
-          <div className={mobileCurriculumOpen ? "block" : "hidden lg:block"}>{sidebar}</div>
+          {sidebar}
         </div>
       ) : (
         <button

@@ -1,0 +1,75 @@
+name: Server diagnostics
+
+# Read-only health report for the production VM: memory/disk/CPU, out-of-
+# memory kills and the tail of the previous boot's logs (to explain a hang
+# after a reboot), container status/memory, and recent container logs.
+# Changes nothing on the server.
+#
+# Run it from Actions > Server diagnostics > Run workflow. It also runs when
+# this file changes on a claude/* branch, so it can be used before it reaches
+# main.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/server-diagnostics.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Collect diagnostics over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          command_timeout: 5m
+          script: |
+            section() { echo; echo "==================== $1 ===================="; }
+            S=""; [ "$(id -u)" -ne 0 ] && S="sudo -n"
+
+            section "uptime / boots"
+            uptime
+            last -x reboot shutdown 2>/dev/null | head -n 8 || true
+            $S journalctl --list-boots --no-pager 2>/dev/null | tail -n 5 || true
+
+            section "machine size"
+            nproc
+            free -m
+            swapon --show || echo "no swap"
+            df -h / /var/lib/docker 2>/dev/null | uniq
+
+            section "out-of-memory events (current + previous boot)"
+            for b in 0 -1; do
+              echo "--- boot $b ---"
+              $S journalctl -k -b "$b" --no-pager 2>/dev/null \
+                | grep -iE "out of memory|oom-kill|oom_reaper|killed process|invoked oom-killer|hung_task|blocked for more than" \
+                | tail -n 40 || echo "(no kernel journal for boot $b)"
+            done
+
+            section "previous boot: last 80 system log lines before it stopped"
+            $S journalctl -b -1 --no-pager -n 80 2>/dev/null || echo "(previous boot journal not available)"
+
+            section "containers"
+            cd /opt/wm-lms
+            docker compose -f docker-compose.prod.yml ps
+            docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}"
+            docker inspect --format '{{.Name}} restarts={{.RestartCount}} oomkilled={{.State.OOMKilled}} started={{.State.StartedAt}}' $(docker compose -f docker-compose.prod.yml ps -q) 2>/dev/null
+            grep -nE "mem_limit|memory:|deploy:|restart:" docker-compose.prod.yml || true
+
+            section "docker disk usage"
+            docker system df
+
+            section "top memory processes"
+            ps -eo pid,comm,rss,%mem --sort=-rss | head -n 15
+
+            for svc in backend frontend caddy; do
+              section "logs: $svc (last 60 lines, errors highlighted)"
+              docker compose -f docker-compose.prod.yml logs --no-color --tail=60 "$svc" 2>&1 | cut -c1-300
+            done

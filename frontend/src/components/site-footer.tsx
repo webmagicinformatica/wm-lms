@@ -3,7 +3,7 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api-client";
 import { FooterSettings } from "@/lib/types";
 import { HIGHLIGHT_STAT_ICON_MAP, SOCIAL_ICON_MAP } from "@/lib/footer-icons";
-import { CloudIcon } from "@/components/ui/icons";
+import { ChevronDownIcon, CloudIcon } from "@/components/ui/icons";
 import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
 
 function HighlightIcon({ iconKey, className }: { iconKey: string | null; className: string }) {
@@ -28,9 +28,9 @@ export async function SiteFooter() {
 
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto w-full max-w-7xl px-6 py-12">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-6">
-          <div className="col-span-2 flex flex-col gap-4">
+      <div className="mx-auto w-full max-w-7xl px-6 py-8 lg:py-12">
+        <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-10">
+          <div className="flex flex-col gap-3 lg:col-span-2 lg:gap-4">
             <Link href="/" className="flex items-center gap-2 text-foreground">
               <CloudIcon className="h-8 w-8 text-accent" />
               <span className="flex flex-col leading-none">
@@ -42,8 +42,10 @@ export async function SiteFooter() {
             </Link>
             {footer.tagline && <p className="max-w-xs text-sm text-muted">{footer.tagline}</p>}
 
+            {/* Phones: highlights and stats are dropped to keep the footer short
+                (the homepage shows the same trust signals); link columns collapse. */}
             {footer.highlights.length > 0 && (
-              <div className="flex flex-col gap-3 pt-2">
+              <div className="hidden flex-col gap-3 pt-2 lg:flex">
                 {footer.highlights.map((highlight, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
@@ -56,8 +58,27 @@ export async function SiteFooter() {
             )}
           </div>
 
+          {/* Phones: one tappable row per column. */}
+          <div className="flex flex-col divide-y divide-border border-y border-border lg:hidden">
+            {footer.columns.map((column) => (
+              <details key={column.id} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-xs font-semibold uppercase tracking-wider text-foreground [&::-webkit-details-marker]:hidden">
+                  {column.title}
+                  <ChevronDownIcon className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 pb-4">
+                  {column.links.map((link) => (
+                    <Link key={link.id} href={link.href} className="text-sm text-muted hover:text-foreground">
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+
           {footer.columns.map((column) => (
-            <div key={column.id} className="flex flex-col gap-3">
+            <div key={column.id} className="hidden flex-col gap-3 lg:flex">
               <div className="flex flex-col gap-1">
                 <span className="text-xs font-semibold uppercase tracking-wider text-foreground">
                   {column.title}
@@ -80,7 +101,7 @@ export async function SiteFooter() {
         </div>
 
         {footer.stats.length > 0 && (
-          <div className="mt-10 grid grid-cols-2 gap-6 rounded-2xl border border-border bg-background p-6 sm:grid-cols-4">
+          <div className="mt-10 hidden gap-6 rounded-2xl border border-border bg-background p-6 sm:grid sm:grid-cols-4">
             {footer.stats.map((stat, i) => (
               <div key={i} className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
@@ -97,12 +118,12 @@ export async function SiteFooter() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-2.5 px-6 py-4 text-center text-xs text-muted sm:flex-row sm:justify-between sm:py-5 sm:text-left">
           <span>
             &copy; {new Date().getFullYear()} {footer.copyright_text}
           </span>
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             {footer.legal_links.map((link, i) => (
               <span key={link.href} className="flex items-center gap-2">
                 {i > 0 && <span className="text-border">|</span>}

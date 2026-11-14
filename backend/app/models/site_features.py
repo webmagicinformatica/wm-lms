@@ -24,3 +24,7 @@ class SiteFeatures(Base):
     # Every course enrolls for free regardless of its stored price. Prices are
     # kept, so switching this off restores them.
     all_courses_free: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Discussion threads under each lesson. Off hides them and blocks new
+    # lesson posts; existing posts are kept. The main Community forum is
+    # unaffected.
+    lesson_discussions_enabled: Mapped[bool] = mapped_column(Boolean, default=True)

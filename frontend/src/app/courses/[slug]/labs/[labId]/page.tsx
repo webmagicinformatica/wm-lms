@@ -1,8 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { CourseCatalogDetail, LabPublic } from "@/lib/types";
+import { LabPublic } from "@/lib/types";
 import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
 import { LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
@@ -22,6 +23,16 @@ import {
 } from "@/components/ui/icons";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
+import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; labId: string }>;
+}): Promise<Metadata> {
+  const { slug, labId } = await params;
+  return curriculumItemMetadata(slug, "lab", labId);
+}
 
 export default async function LabPage({
   params,
@@ -30,7 +41,7 @@ export default async function LabPage({
 }) {
   const { slug, labId } = await params;
 
-  const course = await apiFetch<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
+  const course = await getCatalogCourse(slug);
 
   let lab: LabPublic | null = null;
   let requiresEnrollment = false;
@@ -186,10 +197,11 @@ export default async function LabPage({
             {prevItem ? (
               <Link
                 href={curriculumItemHref(slug, prevItem)}
+                aria-label={`Previous: ${prevItem.title}`}
                 className="flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface"
               >
                 <ChevronLeftIcon className="h-4 w-4" />
-                Previous: {prevItem.title}
+                Previous<span className="hidden max-w-[16rem] truncate sm:inline">: {prevItem.title}</span>
               </Link>
             ) : (
               <span />
@@ -197,9 +209,10 @@ export default async function LabPage({
             {nextItem ? (
               <Link
                 href={curriculumItemHref(slug, nextItem)}
+                aria-label={`Next: ${nextItem.title}`}
                 className="flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
               >
-                Next: {nextItem.title}
+                Next<span className="hidden max-w-[16rem] truncate sm:inline">: {nextItem.title}</span>
                 <ChevronRightIcon className="h-4 w-4" />
               </Link>
             ) : (

@@ -348,6 +348,7 @@ class CourseCatalogItem(BaseModel):
     # learning-path catalog detail); None means "not computed for this
     # request", not "zero completed".
     completed_lesson_count: int | None = None
+    coming_soon: bool = False
 
     model_config = {"populate_by_name": True}
 
@@ -386,6 +387,7 @@ class CourseCatalogItem(BaseModel):
             average_rating=average_rating,
             rating_count=rating_count,
             completed_lesson_count=completed_lesson_count,
+            coming_soon=course.status == CourseStatus.COMING_SOON,
         )
 
 
@@ -414,6 +416,16 @@ class CourseCatalogDetail(CourseCatalogItem):
         completed_lesson_ids: set[UUID] | None = None,
     ) -> "CourseCatalogDetail":
         base = CourseCatalogItem.from_course(course, average_rating, rating_count)
+        if base.coming_soon:
+            # A planned course has no public curriculum yet: whatever draft
+            # content it holds stays private until it's published.
+            return cls(
+                **base.model_dump(),
+                highlights=course.highlights,
+                who_this_is_for=course.who_this_is_for,
+                prerequisites=course.prerequisites,
+                learning_outcomes=course.learning_outcomes,
+            )
         return cls(
             **base.model_dump(),
             highlights=course.highlights,

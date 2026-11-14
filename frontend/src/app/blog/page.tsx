@@ -43,7 +43,7 @@ export default async function BlogPage({
           </div>
         )}
         <div
-          className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-12 ${
+          className={`relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-7 sm:py-12 ${
             heroImage ? "min-h-[280px] justify-end sm:min-h-[360px]" : ""
           }`}
         >
@@ -91,7 +91,7 @@ export default async function BlogPage({
                 >
                   {post.thumbnail_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={post.thumbnail_url} alt="" className="h-40 w-full object-cover" />
+                    <img src={post.thumbnail_url} alt={post.title} className="h-40 w-full object-cover" />
                   ) : (
                     <div className="flex h-40 w-full items-center justify-center bg-gradient-to-br from-sky-500 to-indigo-600">
                       <NewspaperIcon className="h-10 w-10 text-white/70" />

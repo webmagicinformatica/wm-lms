@@ -1,4 +1,4 @@
-export type CourseStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
+export type CourseStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED" | "COMING_SOON";
 export type LessonType = "VIDEO" | "TEXT";
 export type VideoProvider = "YOUTUBE" | "VIMEO" | "S3";
 export type LessonResourceType = "EXTERNAL_LINK" | "FILE";
@@ -521,6 +521,8 @@ export type CourseCatalogItem = {
   // Only populated on endpoints that know the current user (e.g. the
   // learning-path detail page); null means "not computed", not "zero done".
   completed_lesson_count: number | null;
+  /** Planned course: listed with a badge, can't be enrolled in yet. */
+  coming_soon?: boolean;
 };
 
 export type CourseCatalogListResponse = {
@@ -1895,4 +1897,15 @@ export type SiteFeatures = {
   live_training_enabled: boolean;
   subscriptions_enabled: boolean;
   all_courses_free: boolean;
+  lesson_discussions_enabled: boolean;
+};
+
+export type CourseWaitlistEntry = {
+  id: string;
+  course_id: string;
+  course_title: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  created_at: string;
 };

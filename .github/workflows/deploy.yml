@@ -97,6 +97,19 @@ jobs:
             upsert GOOGLE_GMAIL_CLIENT_ID "$GOOGLE_GMAIL_CLIENT_ID"
             upsert GOOGLE_GMAIL_CLIENT_SECRET "$GOOGLE_GMAIL_CLIENT_SECRET"
 
+            # Make sure the VM has a 2 GB swap file (idempotent). Without swap a
+            # traffic spike freezes the whole 1.9 GB VM instead of slowing it
+            # down. Containers are memory-capped in docker-compose.prod.yml.
+            S=""; [ "$(id -u)" -ne 0 ] && S="sudo -n"
+            if ! swapon --show=NAME --noheadings | grep -q .; then
+              { [ -f /swapfile ] || $S fallocate -l 2G /swapfile; } \
+                && $S chmod 600 /swapfile && $S mkswap /swapfile >/dev/null \
+                && $S swapon /swapfile \
+                && { grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' | $S tee -a /etc/fstab >/dev/null; } \
+                && echo "swap enabled" || echo "WARNING: could not enable swap"
+            fi
+            echo 'vm.swappiness=10' | $S tee /etc/sysctl.d/99-wm-lms-swap.conf >/dev/null && $S sysctl -q -p /etc/sysctl.d/99-wm-lms-swap.conf || true
+
             # Validate the freshly copied Caddyfile in a throwaway container
             # before touching anything: if it's broken, fail the job here and
             # the running Caddy keeps serving its old, in-memory config.

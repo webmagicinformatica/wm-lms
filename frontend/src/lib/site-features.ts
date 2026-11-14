@@ -18,7 +18,13 @@ export const getSiteFeatures = cache(async (): Promise<SiteFeatures> => {
   try {
     return await apiFetch<SiteFeatures>("/api/public/site-features");
   } catch {
-    return { id: "", live_training_enabled: true, subscriptions_enabled: true, all_courses_free: false };
+    return {
+      id: "",
+      live_training_enabled: true,
+      subscriptions_enabled: true,
+      all_courses_free: false,
+      lesson_discussions_enabled: true,
+    };
   }
 });
 

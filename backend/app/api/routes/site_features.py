@@ -28,6 +28,7 @@ async def update_site_features(
     features.live_training_enabled = payload.live_training_enabled
     features.subscriptions_enabled = payload.subscriptions_enabled
     features.all_courses_free = payload.all_courses_free
+    features.lesson_discussions_enabled = payload.lesson_discussions_enabled
     await db.commit()
     return features
 

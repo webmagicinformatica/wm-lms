@@ -227,10 +227,14 @@ async def list_learning_paths_catalog(
     kind: LearningPathKind | None = Query(default=None, description="Filter to TECHNOLOGY or CAREER_TRACK paths"),
     db: AsyncSession = Depends(get_db),
 ) -> list[dict]:
-    course_count = func.count(LearningPathCourse.id).label("course_count")
+    # Counts only courses a visitor can take now (not drafts or coming-soon).
+    course_count = func.count(Course.id).label("course_count")
     query = (
         select(LearningPath, course_count)
         .outerjoin(LearningPathCourse, LearningPathCourse.learning_path_id == LearningPath.id)
+        .outerjoin(
+            Course, (Course.id == LearningPathCourse.course_id) & (Course.status == CourseStatus.PUBLISHED)
+        )
         .where(LearningPath.status == LearningPathStatus.PUBLISHED)
         .group_by(LearningPath.id)
         .order_by(LearningPath.created_at.desc())
@@ -270,8 +274,12 @@ async def get_learning_path_catalog(
     if path is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Learning path not found")
 
+    # Coming-soon courses are listed too (flagged via coming_soon), so a path
+    # shows its whole planned course list.
     published_items = [
-        item for item in sorted(path.items, key=lambda i: i.order) if item.course.status == CourseStatus.PUBLISHED
+        item
+        for item in sorted(path.items, key=lambda i: i.order)
+        if item.course.status in (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)
     ]
 
     completed_counts: dict[UUID, int] = {}

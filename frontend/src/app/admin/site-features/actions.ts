@@ -16,6 +16,7 @@ export async function updateSiteFeaturesAction(formData: FormData) {
         live_training_enabled: formData.get("live_training_enabled") === "on",
         subscriptions_enabled: formData.get("subscriptions_enabled") === "on",
         all_courses_free: formData.get("all_courses_free") === "on",
+        lesson_discussions_enabled: formData.get("lesson_discussions_enabled") === "on",
       }),
     });
   } catch (err) {

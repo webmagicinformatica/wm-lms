@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
+import { ComingSoonBadge } from "@/components/coming-soon-badge";
 
 type CourseProgress = { status: "complete" | "in_progress" | "not_started"; percent: number };
 
@@ -72,19 +73,23 @@ export default async function LearningPathDetailPage({
     (m) => m.trigger_type === "LEARNING_PATH_COMPLETED" && (m.learning_path_id === path.id || m.learning_path_id === null),
   );
 
-  const totalLessons = path.courses.reduce((sum, c) => sum + c.lesson_count, 0);
-  const totalDurationSeconds = path.courses.reduce((sum, c) => sum + c.total_duration_seconds, 0);
+  // Coming-soon courses are listed in order but don't count toward totals,
+  // progress or "start here" -- they can't be taken yet.
+  const available = path.courses.filter((c) => !c.coming_soon);
+  const comingSoonCount = path.courses.length - available.length;
+  const totalLessons = available.reduce((sum, c) => sum + c.lesson_count, 0);
+  const totalDurationSeconds = available.reduce((sum, c) => sum + c.total_duration_seconds, 0);
   const duration = formatDuration(totalDurationSeconds);
 
   const progressByCourse = new Map(
-    path.courses.map((c) => [c.id, courseProgress(c.completed_lesson_count, c.lesson_count)]),
+    available.map((c) => [c.id, courseProgress(c.completed_lesson_count, c.lesson_count)]),
   );
-  const hasProgress = session !== null && path.courses.length > 0;
-  const completedLessons = path.courses.reduce((sum, c) => sum + (c.completed_lesson_count ?? 0), 0);
+  const hasProgress = session !== null && available.length > 0;
+  const completedLessons = available.reduce((sum, c) => sum + (c.completed_lesson_count ?? 0), 0);
   const overallPercent = hasProgress && totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
   const completedCourses = [...progressByCourse.values()].filter((p) => p?.status === "complete").length;
   const inProgressCourses = [...progressByCourse.values()].filter((p) => p?.status === "in_progress").length;
-  const notStartedCourses = path.courses.length - completedCourses - inProgressCourses;
+  const notStartedCourses = available.length - completedCourses - inProgressCourses;
   const isCareerTrack = path.kind === "CAREER_TRACK";
   const noun = isCareerTrack ? "track" : "path";
   const gradient = isCareerTrack ? "from-amber-500 to-orange-600" : "from-fuchsia-500 to-purple-600";
@@ -120,6 +125,7 @@ export default async function LearningPathDetailPage({
               >
                 <CourseBanner
                   thumbnailUrl={course.thumbnail_url}
+                  alt={course.title}
                   className="h-14 w-20 shrink-0 rounded-md"
                 />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -127,6 +133,7 @@ export default async function LearningPathDetailPage({
                     <span className="font-semibold text-foreground group-hover:text-accent">
                       {course.title}
                     </span>
+                    {course.coming_soon && <ComingSoonBadge />}
                     {progress?.status === "complete" && (
                       <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600">
                         Complete
@@ -139,6 +146,7 @@ export default async function LearningPathDetailPage({
                     )}
                   </div>
                   <span className="text-xs text-muted">by {course.instructor_name}</span>
+                  {!course.coming_soon && (
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                     {courseDuration && (
                       <span className="flex items-center gap-1">
@@ -151,6 +159,7 @@ export default async function LearningPathDetailPage({
                       {course.lesson_count} {course.lesson_count === 1 ? "lesson" : "lessons"}
                     </span>
                   </div>
+                  )}
                   {progress && progress.status !== "not_started" && (
                     <div className="mt-1 flex items-center gap-2">
                       <div className="h-1.5 w-32 max-w-full overflow-hidden rounded-full bg-background">
@@ -163,9 +172,11 @@ export default async function LearningPathDetailPage({
                     </div>
                   )}
                 </div>
-                <span className="shrink-0 text-sm font-semibold text-foreground">
-                  {effectivePrice(course.price, features) === 0 ? "Free" : formatMoney(course.price, course.currency)}
-                </span>
+                {!course.coming_soon && (
+                  <span className="shrink-0 text-sm font-semibold text-foreground">
+                    {effectivePrice(course.price, features) === 0 ? "Free" : formatMoney(course.price, course.currency)}
+                  </span>
+                )}
               </Link>
             </li>
           );
@@ -201,10 +212,12 @@ export default async function LearningPathDetailPage({
                       {course.title}
                     </Link>
                   </td>
-                  <td className="py-2.5 pr-3 text-muted">{course.lesson_count}</td>
-                  <td className="py-2.5 pr-3 text-muted">{courseDuration ?? "—"}</td>
+                  <td className="py-2.5 pr-3 text-muted">{course.coming_soon ? "—" : course.lesson_count}</td>
+                  <td className="py-2.5 pr-3 text-muted">{course.coming_soon ? "—" : (courseDuration ?? "—")}</td>
                   <td className="py-2.5 pr-4">
-                    {progress?.status === "complete" ? (
+                    {course.coming_soon ? (
+                      <ComingSoonBadge />
+                    ) : progress?.status === "complete" ? (
                       <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600">
                         Complete
                       </span>
@@ -275,7 +288,7 @@ export default async function LearningPathDetailPage({
                   <div className="h-full rounded-full bg-accent" style={{ width: `${overallPercent}%` }} />
                 </div>
                 <span className="text-xs font-medium text-muted">
-                  {completedCourses}/{path.courses.length} courses
+                  {completedCourses}/{available.length} courses
                 </span>
               </div>
             )}
@@ -367,7 +380,7 @@ export default async function LearningPathDetailPage({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={path.thumbnail_url}
-                  alt=""
+                  alt={path.title}
                   className="h-40 w-full shrink-0 rounded-2xl object-cover sm:w-56"
                 />
               ) : (
@@ -395,7 +408,8 @@ export default async function LearningPathDetailPage({
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
                   <span className="flex items-center gap-1.5">
                     <RouteIcon className="h-4 w-4" />
-                    {path.courses.length} {path.courses.length === 1 ? "course" : "courses"}
+                    {available.length} {available.length === 1 ? "course" : "courses"}
+                    {comingSoonCount > 0 && ` + ${comingSoonCount} coming soon`}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <LayersIcon className="h-4 w-4" />
@@ -409,9 +423,9 @@ export default async function LearningPathDetailPage({
                   )}
                 </div>
                 <TagChips tags={path.tags} />
-                {path.courses.length > 0 && (
+                {available.length > 0 && (
                   <Link
-                    href={`/courses/${path.courses[0].slug}`}
+                    href={`/courses/${available[0].slug}`}
                     className="mt-1 w-fit rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
                   >
                     Start {isCareerTrack ? "Career Track" : "Learning Path"}
@@ -454,7 +468,7 @@ export default async function LearningPathDetailPage({
                 </div>
               </div>
             ) : (
-              path.courses.length > 0 && (
+              available.length > 0 && (
                 <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5 text-center shadow-sm">
                   <p className="text-sm text-muted">Log in to track your progress through this {noun}.</p>
                   <Link

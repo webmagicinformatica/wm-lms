@@ -7,6 +7,7 @@ class SiteFeaturesUpdate(BaseModel):
     live_training_enabled: bool
     subscriptions_enabled: bool
     all_courses_free: bool
+    lesson_discussions_enabled: bool = True
 
 
 class SiteFeaturesRead(SiteFeaturesUpdate):

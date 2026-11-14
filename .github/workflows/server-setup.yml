@@ -1,0 +1,60 @@
+name: Server setup (swap + memory caps)
+
+# Applies the VM resilience settings immediately, without a full deploy:
+# a 2 GB swap file (persisted in /etc/fstab) and live memory caps on the
+# running containers via `docker update` (no restart). The same caps live in
+# docker-compose.prod.yml and deploy.yml re-checks swap on every deploy, so
+# this workflow is only needed to apply them between deploys. Idempotent.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/server-setup.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Enable swap and cap container memory over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          command_timeout: 5m
+          script: |
+            set -e
+            S=""; [ "$(id -u)" -ne 0 ] && S="sudo -n"
+
+            echo "== before =="; free -m
+
+            if ! swapon --show=NAME --noheadings | grep -q .; then
+              [ -f /swapfile ] || $S fallocate -l 2G /swapfile
+              $S chmod 600 /swapfile
+              $S mkswap /swapfile >/dev/null
+              $S swapon /swapfile
+              echo "swap enabled"
+            else
+              echo "swap already enabled"
+            fi
+            grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' | $S tee -a /etc/fstab >/dev/null
+            echo 'vm.swappiness=10' | $S tee /etc/sysctl.d/99-wm-lms-swap.conf >/dev/null
+            $S sysctl -q -p /etc/sysctl.d/99-wm-lms-swap.conf
+
+            cd /opt/wm-lms
+            cap() { # service memory memory+swap
+              id=$(docker compose -f docker-compose.prod.yml ps -q "$1")
+              [ -n "$id" ] && docker update --memory "$2" --memory-swap "$3" "$id" >/dev/null && echo "capped $1 at $2 (+swap $3)"
+            }
+            cap postgres 448m 704m
+            cap backend 512m 768m
+            cap frontend 512m 768m
+            cap caddy 128m 256m
+
+            echo "== after =="; free -m; swapon --show
+            docker stats --no-stream --format "table {{.Name}}\t{{.MemUsage}}\t{{.MemPerc}}"

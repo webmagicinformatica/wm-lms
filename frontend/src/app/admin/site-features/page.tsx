@@ -35,6 +35,13 @@ const SWITCHES: Switch[] = [
       "Every course shows as Free with an “Enroll for free” button, whatever its price. Your real prices stay saved.",
     whenOff: "Courses use the prices set on each course.",
   },
+  {
+    name: "lesson_discussions_enabled",
+    title: "Lesson discussions",
+    whenOn: "Each lesson page has a Discussion box where students can post questions and replies.",
+    whenOff:
+      "The Discussion box is hidden on lesson pages and new lesson posts are blocked. Existing posts are kept, and the main Community forum stays on.",
+  },
 ];
 
 export default async function AdminSiteFeaturesPage({
