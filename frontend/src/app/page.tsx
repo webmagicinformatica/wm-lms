@@ -3,7 +3,14 @@ import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { findStaticImage } from "@/lib/static-image";
-import { ClassroomCatalogItem, CourseCatalogItem, Event, LearningPathCatalogItem } from "@/lib/types";
+import {
+  ClassroomCatalogItem,
+  CourseCatalogItem,
+  CourseCatalogListResponse,
+  Event,
+  LearningPathCatalogItem,
+  StudentEnrollment,
+} from "@/lib/types";
 import { ExploreTile } from "@/components/explore-tile";
 import {
   BeakerIcon,
@@ -22,7 +29,8 @@ import { ReviewStack } from "@/components/reviews/review-stack";
 import { TalkToAdvisorButton } from "@/components/talk-to-advisor-card";
 import { UpcomingEventsPanel } from "@/components/events/upcoming-events-panel";
 import { ALUMNI_COMPANY_LOGOS, AlumniLogoSlot } from "@/components/ui/company-logos";
-import { getSiteFeatures } from "@/lib/site-features";
+import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
+import { getOptionalSession } from "@/lib/dal";
 
 const FEATURE_ROW = [
   { icon: <BroadcastIcon />, label: "Live Classes" },
@@ -44,6 +52,12 @@ const ONLINE_WHY_US_FIRST = {
   title: "Learn at Your Pace",
   description: "Watch, pause and revisit lessons anytime",
 };
+
+const HOW_IT_WORKS = [
+  { title: "Sign up free", text: "Create your free account in under a minute." },
+  { title: "Learn and practise", text: "Watch short video lessons and try everything in hands-on labs." },
+  { title: "Earn your certificate", text: "Finish the course and quizzes to get a certificate of completion." },
+];
 
 const WHY_US = [
   { icon: <BroadcastIcon className="h-6 w-6" />, title: "Live & Interactive", description: "Learn from industry experts in real-time" },
@@ -117,14 +131,35 @@ export default async function HomePage() {
   const live = features.live_training_enabled;
   const featureRow = live ? FEATURE_ROW : ONLINE_FEATURE_ROW;
   const whyUs = live ? WHY_US : [ONLINE_WHY_US_FIRST, ...WHY_US.slice(1)];
-  const [learningPaths, events, featuredCourses, classrooms] = await Promise.all([
+  const session = await getOptionalSession();
+  const isStudent = session?.role === "STUDENT";
+  const [learningPaths, events, curatedCourses, classrooms, latestCourses, enrollments] = await Promise.all([
     apiFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
     live ? apiFetch<Event[]>("/api/events") : Promise.resolve([] as Event[]),
     apiFetch<CourseCatalogItem[]>("/api/catalog/featured-courses"),
     live
       ? apiFetch<ClassroomCatalogItem[]>("/api/catalog/classrooms")
       : Promise.resolve([] as ClassroomCatalogItem[]),
+    apiFetch<CourseCatalogListResponse>("/api/catalog/courses?page=1&page_size=12").catch(
+      () => ({ items: [] as CourseCatalogItem[] }) as CourseCatalogListResponse,
+    ),
+    isStudent
+      ? apiFetch<StudentEnrollment[]>("/api/student/enrollments").catch(() => [] as StudentEnrollment[])
+      : Promise.resolve([] as StudentEnrollment[]),
   ]);
+
+  // Featured: the admin-curated picks first (Admin > Homepage), topped up to
+  // six with the newest published courses so the section is never sparse.
+  const featuredCourses = [
+    ...curatedCourses,
+    ...latestCourses.items.filter((c) => !c.coming_soon && !curatedCourses.some((f) => f.id === c.id)),
+  ].slice(0, 6);
+  const isFreeCourse = (c: CourseCatalogItem) => effectivePrice(c.price, features) === 0;
+
+  // Logged-in students: the course they're furthest into but haven't finished.
+  const resumeEnrollment = enrollments
+    .filter((e) => e.status === "ACTIVE" && e.progress.percent < 100)
+    .sort((a, b) => b.progress.percent - a.progress.percent)[0];
 
   const homeTracks = HOME_TRACK_SLUGS.flatMap((t) => {
     const path = learningPaths.find((p) => p.slug === t.slug);
@@ -189,12 +224,21 @@ export default async function HomePage() {
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
-                href="/courses"
+                href={session ? "/courses" : "/signup"}
                 className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
               >
-                Explore Courses &rarr;
+                {features.all_courses_free && !session ? "Start learning free" : "Explore Courses"} &rarr;
               </Link>
-              {live && <TalkToAdvisorButton />}
+              {live ? (
+                <TalkToAdvisorButton />
+              ) : (
+                <Link
+                  href="/learning-paths"
+                  className="rounded-md border border-border bg-surface/80 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                >
+                  Browse learning paths
+                </Link>
+              )}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-5 text-sm text-muted">
               {featureRow.map((f) => (
@@ -276,7 +320,34 @@ export default async function HomePage() {
         </div>
       )}
 
-      {/* Featured courses (admin-curated, /admin/homepage) */}
+      {/* Logged-in students: jump straight back into their current course. */}
+      {resumeEnrollment && (
+        <div className="mx-auto w-full max-w-7xl px-6 pt-8">
+          <Link
+            href={`/courses/${resumeEnrollment.course.slug}`}
+            className="group flex flex-col gap-3 rounded-2xl border border-accent/40 bg-accent/5 p-5 transition-colors hover:border-accent sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wide text-accent">Continue learning</p>
+              <p className="truncate text-lg font-semibold text-foreground">{resumeEnrollment.course.title}</p>
+              <div className="mt-2 flex items-center gap-3">
+                <div className="h-1.5 w-40 overflow-hidden rounded-full bg-background">
+                  <div
+                    className="h-full rounded-full bg-emerald-500"
+                    style={{ width: `${resumeEnrollment.progress.percent}%` }}
+                  />
+                </div>
+                <span className="text-xs text-muted">{Math.round(resumeEnrollment.progress.percent)}% complete</span>
+              </div>
+            </div>
+            <span className="shrink-0 rounded-md bg-accent px-5 py-2.5 text-center text-sm font-semibold text-accent-foreground transition-colors group-hover:bg-accent-hover">
+              Continue &rarr;
+            </span>
+          </Link>
+        </div>
+      )}
+
+      {/* Featured courses (admin-curated, /admin/homepage, topped up to 6) */}
       {featuredCourses.length > 0 && (
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-10">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -294,7 +365,7 @@ export default async function HomePage() {
                 key={course.id}
                 href={`/courses/${course.slug}`}
                 icon={cycledIcon(COURSE_TILE_ICONS, index, "h-14 w-14")}
-                badge={course.category?.name ?? "Course"}
+                badge={isFreeCourse(course) ? `Free · ${course.category?.name ?? "Course"}` : (course.category?.name ?? "Course")}
                 title={course.title}
                 description={course.description}
                 meta={
@@ -368,7 +439,31 @@ export default async function HomePage() {
         </div>
       )}
 
-      {/* Why learners choose us */}
+      {/* Self-paced mode: a 3-step "How it works" instead of the generic
+          why-us list. */}
+      {!live && (
+        <div className="mx-auto w-full max-w-7xl px-6 py-10">
+          <h2 className="text-center text-2xl font-bold text-foreground">How it works</h2>
+          <ol className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {HOW_IT_WORKS.map((step, i) => (
+              <li key={step.title} className="flex gap-4 rounded-2xl border border-border bg-surface p-5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="font-semibold text-foreground">{step.title}</h3>
+                  <p className="mt-1 text-sm text-muted">
+                    {i === 0 && !features.all_courses_free ? "Create your account and pick a course." : step.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {/* Why learners choose us (live-training mode) */}
+      {live && (
       <div className="mx-auto w-full max-w-7xl px-6 py-10">
         <h2 className="text-center text-2xl font-bold text-foreground">Why Learners Choose Us</h2>
         <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
@@ -383,6 +478,7 @@ export default async function HomePage() {
           ))}
         </div>
       </div>
+      )}
 
       {/* Live Google reviews (auto-rotating carousel) + upcoming live sessions (real data) */}
       <div className="mx-auto w-full max-w-7xl px-6 py-10">
@@ -395,16 +491,30 @@ export default async function HomePage() {
       {/* Final CTA */}
       <div className="border-t border-border bg-surface">
         <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 py-16 text-center">
-          <h2 className="text-2xl font-bold text-foreground">Ready to start learning?</h2>
+          <h2 className="text-2xl font-bold text-foreground">
+            {session ? "Keep learning" : features.all_courses_free ? "Create your free account" : "Ready to start learning?"}
+          </h2>
           <p className="max-w-xl text-muted">
             {live
               ? "Create a free account and enroll in a self-paced course in minutes, or join an upcoming live cohort."
               : "Create a free account and enroll in a self-paced course in minutes."}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
+            {!session && (
+              <Link
+                href="/signup"
+                className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+              >
+                Sign up free
+              </Link>
+            )}
             <Link
               href="/courses"
-              className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+              className={
+                session
+                  ? "rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+                  : "rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-background"
+              }
             >
               Browse courses
             </Link>

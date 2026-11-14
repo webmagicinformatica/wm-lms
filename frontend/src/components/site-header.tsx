@@ -69,7 +69,17 @@ export async function SiteHeader() {
             <ThemeToggle />
           </div>
           {me ? (
-            <ProfileMenu name={me.name} dashboardHref={ROLE_HOME[me.role] ?? "/courses"} />
+            <>
+              {me.role === "STUDENT" && (
+                <Link
+                  href="/student/my-courses"
+                  className="hidden whitespace-nowrap rounded-md border border-accent/50 px-3 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10 sm:block"
+                >
+                  My Learning
+                </Link>
+              )}
+              <ProfileMenu name={me.name} dashboardHref={ROLE_HOME[me.role] ?? "/courses"} />
+            </>
           ) : (
             <>
               <Link
@@ -86,7 +96,7 @@ export async function SiteHeader() {
               </Link>
             </>
           )}
-          <MobileNav items={menu.items} loggedIn={!!me} />
+          <MobileNav items={menu.items} loggedIn={!!me} isStudent={me?.role === "STUDENT"} />
         </div>
       </div>
     </header>
