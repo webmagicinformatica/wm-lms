@@ -13,7 +13,7 @@ export function AuthHeroPanel({ title, subtitle }: { title: string; subtitle: st
     <div className="relative hidden p-10 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
       <div className="relative">
         <div className="mb-1 h-1 w-10 rounded-full bg-accent" />
-        <h1 className="max-w-sm text-3xl font-bold tracking-tight text-foreground">{title}</h1>
+        <p className="max-w-sm text-3xl font-bold tracking-tight text-foreground">{title}</p>
         <p className="mt-3 max-w-sm text-sm text-muted">{subtitle}</p>
 
         <ul className="mt-8 flex flex-col gap-4">

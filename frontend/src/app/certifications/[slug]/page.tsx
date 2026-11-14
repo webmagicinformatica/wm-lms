@@ -102,6 +102,7 @@ export default async function CertificationDetailPage({
                     </span>
                     <CourseBanner
                       thumbnailUrl={course.thumbnail_url}
+                      alt={course.title}
                       className="h-14 w-20 shrink-0 rounded-md"
                     />
                     <div className="flex flex-1 flex-col gap-1">

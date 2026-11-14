@@ -122,7 +122,7 @@ export default async function BlogPostPage({
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={post.thumbnail_url}
-                alt=""
+                alt={post.title}
                 className="h-80 w-full rounded-2xl object-cover"
               />
             ) : (

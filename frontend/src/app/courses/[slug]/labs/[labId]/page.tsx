@@ -1,8 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { CourseCatalogDetail, LabPublic } from "@/lib/types";
+import { LabPublic } from "@/lib/types";
 import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
 import { LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
@@ -22,6 +23,16 @@ import {
 } from "@/components/ui/icons";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
+import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; labId: string }>;
+}): Promise<Metadata> {
+  const { slug, labId } = await params;
+  return curriculumItemMetadata(slug, "lab", labId);
+}
 
 export default async function LabPage({
   params,
@@ -30,7 +41,7 @@ export default async function LabPage({
 }) {
   const { slug, labId } = await params;
 
-  const course = await apiFetch<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
+  const course = await getCatalogCourse(slug);
 
   let lab: LabPublic | null = null;
   let requiresEnrollment = false;

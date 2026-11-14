@@ -125,6 +125,7 @@ export default async function LearningPathDetailPage({
               >
                 <CourseBanner
                   thumbnailUrl={course.thumbnail_url}
+                  alt={course.title}
                   className="h-14 w-20 shrink-0 rounded-md"
                 />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -379,7 +380,7 @@ export default async function LearningPathDetailPage({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={path.thumbnail_url}
-                  alt=""
+                  alt={path.title}
                   className="h-40 w-full shrink-0 rounded-2xl object-cover sm:w-56"
                 />
               ) : (

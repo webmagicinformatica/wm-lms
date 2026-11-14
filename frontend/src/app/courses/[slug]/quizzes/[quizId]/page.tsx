@@ -1,9 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
-import { CourseCatalogDetail, QuizAttempt, QuizPublic } from "@/lib/types";
+import { QuizAttempt, QuizPublic } from "@/lib/types";
 import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
 import { QuizPlayer } from "@/components/lesson-viewer/quiz-player";
@@ -13,6 +14,16 @@ import { checkQuizAnswerAction, submitQuizAction } from "@/app/courses/[slug]/qu
 import { ChevronLeftIcon, ChevronRightIcon, LockIcon, QuizIcon } from "@/components/ui/icons";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
+import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; quizId: string }>;
+}): Promise<Metadata> {
+  const { slug, quizId } = await params;
+  return curriculumItemMetadata(slug, "quiz", quizId);
+}
 
 export default async function QuizPage({
   params,
@@ -21,7 +32,7 @@ export default async function QuizPage({
 }) {
   const { slug, quizId } = await params;
 
-  const course = await apiFetch<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
+  const course = await getCatalogCourse(slug);
 
   let quiz: QuizPublic | null = null;
   let requiresEnrollment = false;

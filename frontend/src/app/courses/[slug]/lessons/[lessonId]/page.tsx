@@ -1,10 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import {
-  CourseCatalogDetail,
   InstructorSlot,
   InstructorSlotPublic,
   LessonPublic,
@@ -35,6 +35,16 @@ import {
 import { getSiteFeatures } from "@/lib/site-features";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
+import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; lessonId: string }>;
+}): Promise<Metadata> {
+  const { slug, lessonId } = await params;
+  return curriculumItemMetadata(slug, "lesson", lessonId);
+}
 
 export default async function LessonPage({
   params,
@@ -43,7 +53,7 @@ export default async function LessonPage({
 }) {
   const { slug, lessonId } = await params;
 
-  const course = await apiFetch<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
+  const course = await getCatalogCourse(slug);
 
   let lesson: LessonPublic | null = null;
   let requiresEnrollment = false;

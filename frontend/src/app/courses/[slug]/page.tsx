@@ -458,7 +458,7 @@ export default async function CourseDetailPage({
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={course.thumbnail_url}
-                alt=""
+                alt={course.title}
                 className="aspect-video w-full rounded-lg object-cover"
               />
             ) : (

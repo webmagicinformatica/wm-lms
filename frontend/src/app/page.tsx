@@ -355,7 +355,7 @@ export default async function HomePage() {
                         <img
                           key={tool}
                           src={`/marketing/logos/tools/${tool}.png`}
-                          alt=""
+                          alt={tool.replace(/[-_]/g, " ")}
                           className="h-8 w-8 object-contain"
                         />
                       ))}

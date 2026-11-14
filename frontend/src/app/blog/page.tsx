@@ -91,7 +91,7 @@ export default async function BlogPage({
                 >
                   {post.thumbnail_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={post.thumbnail_url} alt="" className="h-40 w-full object-cover" />
+                    <img src={post.thumbnail_url} alt={post.title} className="h-40 w-full object-cover" />
                   ) : (
                     <div className="flex h-40 w-full items-center justify-center bg-gradient-to-br from-sky-500 to-indigo-600">
                       <NewspaperIcon className="h-10 w-10 text-white/70" />

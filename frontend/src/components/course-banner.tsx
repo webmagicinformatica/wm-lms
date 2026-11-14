@@ -26,11 +26,14 @@ export function CourseBanner({
   className,
   seed = "",
   sizes = "(min-width: 1024px) 25vw, 50vw",
+  alt = "",
 }: {
   thumbnailUrl: string | null;
   className: string;
   seed?: string;
   sizes?: string;
+  /** Describe the cover (usually the course/path title) for screen readers and search. */
+  alt?: string;
 }) {
   // The outer div keeps the caller's className completely untouched (it may
   // already set `position` -- e.g. `absolute inset-0` -- and adding our own
@@ -41,7 +44,7 @@ export function CourseBanner({
     return (
       <div className={className}>
         <div className="relative h-full w-full overflow-hidden">
-          <Image src={thumbnailUrl} alt="" fill sizes={sizes} className="object-cover" />
+          <Image src={thumbnailUrl} alt={alt} fill sizes={sizes} className="object-cover" />
         </div>
       </div>
     );
