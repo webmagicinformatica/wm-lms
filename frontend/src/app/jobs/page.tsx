@@ -65,7 +65,7 @@ export default async function JobsPage({
   return (
     <main className="flex-1 bg-background">
       <div className="border-b border-border bg-surface">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-7 sm:py-12">
           <span className="flex w-fit items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
             <TrophyIcon className="h-3.5 w-3.5" />
             Premium perk

@@ -44,7 +44,7 @@ export default async function CertificationDetailPage({
   return (
     <main className="flex-1 bg-background">
       <div className="bg-gradient-to-br from-emerald-500 to-green-600">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-12 text-white">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-6 py-7 sm:py-12 text-white">
           <div className="flex flex-wrap items-center gap-2">
             <span className="w-fit rounded-full bg-white/15 px-3 py-1 text-xs font-medium">
               Certification

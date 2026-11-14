@@ -35,7 +35,7 @@ export async function CourseCard({
       href={href}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl"
     >
-      <div className="relative h-44 w-full shrink-0 overflow-hidden">
+      <div className="relative h-32 w-full shrink-0 overflow-hidden sm:h-44">
         <CourseBanner thumbnailUrl={course.thumbnail_url} alt={course.title} seed={course.id} className="absolute inset-0 h-full w-full" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
 
@@ -123,7 +123,9 @@ export async function CourseCard({
         )}
 
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
-          <div className="flex min-w-0 items-center gap-2">
+          {/* Phones: with progress shown, the full-width "Continue" button
+              is the useful part; the instructor name would only truncate. */}
+          <div className={`min-w-0 items-center gap-2 ${progress ? "hidden sm:flex" : "flex"}`}>
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-semibold text-accent">
               {initial}
             </span>
@@ -133,7 +135,7 @@ export async function CourseCard({
             </div>
           </div>
 
-          <span className="flex shrink-0 items-center gap-1 rounded-full bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground transition-colors group-hover:bg-accent-hover">
+          <span className={`flex shrink-0 items-center justify-center gap-1 rounded-full bg-accent px-3.5 py-2 text-xs font-semibold ${progress ? "max-sm:flex-1" : ""} text-accent-foreground transition-colors group-hover:bg-accent-hover`}>
             {progress ? "Continue Learning" : "View Course"}
             <ChevronRightIcon className="h-3.5 w-3.5" />
           </span>

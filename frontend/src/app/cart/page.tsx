@@ -24,7 +24,7 @@ export default async function CartPage() {
   return (
     <main className="flex-1 bg-background">
       <div className="border-b border-border bg-surface">
-        <div className="mx-auto flex w-full max-w-4xl flex-col gap-3 px-6 py-12">
+        <div className="mx-auto flex w-full max-w-4xl flex-col gap-3 px-6 py-7 sm:py-12">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Your cart</h1>
           <p className="max-w-2xl text-muted">
             {cart.item_count === 0
