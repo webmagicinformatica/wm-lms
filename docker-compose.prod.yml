@@ -1,7 +1,14 @@
+# Memory caps keep one runaway container (e.g. under a traffic flood) from
+# exhausting the 1.9 GB VM and freezing it: the container is OOM-killed and
+# restarted by `restart: unless-stopped` instead. memswap_limit lets each one
+# spill a little into the VM's 2 GB swap file first (set up by deploy.yml).
+# Normal usage is ~100-210 MB per service; raise these if the VM is resized.
 services:
   postgres:
     image: postgres:16
     restart: unless-stopped
+    mem_limit: 448m
+    memswap_limit: 704m
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -19,6 +26,8 @@ services:
   backend:
     image: ghcr.io/webmagicinformatica/wm-lms-backend:latest
     restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 768m
     environment:
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
@@ -50,6 +59,8 @@ services:
   frontend:
     image: ghcr.io/webmagicinformatica/wm-lms-frontend:latest
     restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 768m
     environment:
       API_URL: http://backend:8000
       SITE_URL: https://webmagicinformatica.com
@@ -60,6 +71,8 @@ services:
   caddy:
     image: caddy:2
     restart: unless-stopped
+    mem_limit: 128m
+    memswap_limit: 256m
     ports:
       - "80:80"
       - "443:443"
