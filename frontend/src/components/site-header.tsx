@@ -64,7 +64,10 @@ export async function SiteHeader() {
               </span>
             )}
           </Link>
-          <ThemeToggle />
+          {/* On phones the theme switch lives in the ☰ menu to keep the header on one line. */}
+          <div className="hidden sm:block">
+            <ThemeToggle />
+          </div>
           {me ? (
             <ProfileMenu name={me.name} dashboardHref={ROLE_HOME[me.role] ?? "/courses"} />
           ) : (

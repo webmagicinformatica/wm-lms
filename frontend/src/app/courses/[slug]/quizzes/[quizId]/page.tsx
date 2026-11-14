@@ -121,10 +121,10 @@ export default async function QuizPage({
                   This quiz is only available to students enrolled in {course.title}.
                 </p>
                 <Link
-                  href={`/courses/${slug}`}
+                  href={`/courses/${slug}#enroll`}
                   className="mt-1 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
                 >
-                  View course details
+                  Enroll to unlock
                 </Link>
               </div>
             ) : (

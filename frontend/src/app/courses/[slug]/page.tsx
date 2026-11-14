@@ -435,7 +435,10 @@ export default async function CourseDetailPage({
             <ReviewStack limit={3} minRating={4} title="What Students Say" />
           </div>
 
-          <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20">
+          <aside
+            id="enroll"
+            className="flex h-fit scroll-mt-20 flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20"
+          >
             {course.thumbnail_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -573,6 +576,51 @@ export default async function CourseDetailPage({
           </Link>
         </div>
         )}
+      </div>
+      {/* Phones: the sidebar's enroll box sits below the whole curriculum, so
+          keep the price and the main action pinned to the bottom of the screen. */}
+      <div
+        id="mobile-enroll-bar"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.15)] backdrop-blur lg:hidden"
+      >
+        <div className="mx-auto flex max-w-xl items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs text-muted">{course.title}</p>
+            <p className="text-lg font-bold leading-tight text-foreground">
+              {isEnrolled || unlockedBySubscription
+                ? "You have access"
+                : isFree
+                  ? "Free"
+                  : formatMoney(course.price, course.currency)}
+            </p>
+          </div>
+          <div className="w-44 shrink-0">
+            {isEnrolled ? (
+              <Link
+                href={firstLessonId ? `/courses/${slug}/lessons/${firstLessonId}` : "/student/my-courses"}
+                className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+              >
+                Go to course
+              </Link>
+            ) : unlockedBySubscription ? (
+              <Link
+                href={firstLessonId ? `/courses/${slug}/lessons/${firstLessonId}` : "/student/my-courses"}
+                className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+              >
+                Start learning
+              </Link>
+            ) : !session ? (
+              <Link
+                href={loginHref(`/courses/${slug}`)}
+                className="block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+              >
+                {isFree ? "Enroll for free" : "Log in to enroll"}
+              </Link>
+            ) : (
+              <BuyCourseButton courseId={course.id} courseTitle={course.title} isFree={isFree} />
+            )}
+          </div>
+        </div>
       </div>
     </main>
   );

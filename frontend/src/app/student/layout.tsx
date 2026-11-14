@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { requireRole } from "@/lib/dal";
 import { StudentSidebar } from "@/components/student/student-sidebar";
+import { ResponsiveSidebar } from "@/components/responsive-sidebar";
 
 // Login-walled student area -- no SEO value.
 export const metadata: Metadata = {
@@ -15,9 +16,11 @@ export default async function StudentLayout({ children }: { children: React.Reac
   await requireRole("ADMIN", "STUDENT");
 
   return (
-    <div className="flex flex-1">
-      <StudentSidebar />
-      <div className="flex flex-1 flex-col">{children}</div>
+    <div className="flex flex-1 flex-col lg:flex-row">
+      <ResponsiveSidebar label="Dashboard menu">
+        <StudentSidebar />
+      </ResponsiveSidebar>
+      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </div>
   );
 }
