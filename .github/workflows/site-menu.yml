@@ -1,0 +1,70 @@
+name: Apply site menu
+
+# Replaces the live header menu with ops/site-menu.json, using the same code
+# path as Admin > Site Content > Site Menu (_replace_menu). Prints the
+# previous menu first, so the job log doubles as a backup.
+# Pricing/Events/Classrooms/Talk-to-advisor links are hidden automatically
+# while their Site Features switch is off, so they can stay in the file.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["ops/site-menu.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Encode menu
+        id: menu
+        run: |
+          python3 -c "import json; json.load(open('ops/site-menu.json'))"
+          echo "b64=$(base64 -w0 ops/site-menu.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Replace the menu on the VM
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          MENU_B64: ${{ steps.menu.outputs.b64 }}
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          envs: MENU_B64
+          command_timeout: 3m
+          script: |
+            set -e
+            cd /opt/wm-lms
+            docker compose -f docker-compose.prod.yml exec -T -e MENU_B64="$MENU_B64" backend python - <<'PY'
+            import asyncio, base64, json
+            from app.database import AsyncSessionLocal
+            from app.api.routes.site_content import _get_menu, _replace_menu
+            from app.schemas.site_content import SiteMenuUpdate
+            import os
+
+            def show(menu):
+                for item in menu.items:
+                    print(f"  {item.order} {item.label} -> {item.href}")
+                    for child in item.children:
+                        print(f"      {child.order} {child.label} -> {child.href}")
+
+            async def main():
+                new = SiteMenuUpdate.model_validate(json.loads(base64.b64decode(os.environ["MENU_B64"])))
+                async with AsyncSessionLocal() as db:
+                    before = await _get_menu(db)
+                    print("BEFORE (backup):"); show(before)
+                    print("BACKUP JSON:", json.dumps({"items": [
+                        {"label": i.label, "href": i.href, "icon_key": i.icon_key, "order": i.order,
+                         "children": [{"label": c.label, "href": c.href, "icon_key": c.icon_key, "order": c.order} for c in i.children]}
+                        for i in before.items]}))
+                    await _replace_menu(db, new)
+                    print("AFTER:"); show(await _get_menu(db))
+
+            asyncio.run(main())
+            PY

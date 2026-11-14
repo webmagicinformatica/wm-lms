@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "label": "Courses", "href": "/courses", "icon_key": "layers" },
+    { "label": "Learning Paths", "href": "/learning-paths", "icon_key": "route" },
+    { "label": "Certifications", "href": "/certifications", "icon_key": "trophy" },
+    { "label": "Pricing", "href": "/pricing", "icon_key": "tag" },
+    { "label": "Blog", "href": "/blog", "icon_key": "newspaper" },
+    { "label": "Contact", "href": "/contact", "icon_key": "mail" }
+  ]
+}
