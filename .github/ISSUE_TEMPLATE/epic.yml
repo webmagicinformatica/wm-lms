@@ -1,0 +1,36 @@
+name: Epic
+description: A larger goal, broken down into task sub-issues.
+title: "Epic: "
+labels: ["epic"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An epic groups related tasks. After creating it, add each task as a
+        **sub-issue** (the "Create sub-issue" / "Add existing issue" button on
+        this issue). The issue-tracking workflow keeps a progress comment here
+        and closes the epic automatically once every sub-issue is closed.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What problem does this epic solve, and why now?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in and out of scope.
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: The outcome that lets us close this epic.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [security, performance, devops, housekeeping, ui, feature, other]

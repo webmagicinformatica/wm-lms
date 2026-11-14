@@ -1,0 +1,35 @@
+name: Task
+description: One concrete piece of work, usually a sub-issue of an epic.
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Link this task to its epic by adding it as a sub-issue of the epic.
+        When you open a PR for it, put `Closes #<this issue>` in the PR
+        description: the task gets an "in progress" label while the PR is
+        open, and closes when the PR merges.
+  - type: input
+    id: epic
+    attributes:
+      label: Epic
+      description: Parent epic number, e.g. #1 (also add this task as its sub-issue).
+      placeholder: "#1"
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: The change to make and why.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Concrete, checkable acceptance criteria.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / gotchas
