@@ -4,7 +4,7 @@ import { apiFetch, apiFetchOrNullOn401 } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import { Cart, SiteMenu, User } from "@/lib/types";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { SiteNav } from "@/components/site-nav";
+import { MobileNav, SiteNav } from "@/components/site-nav";
 import { SearchBox } from "@/components/search-box";
 import { ProfileMenu } from "@/components/profile-menu";
 import { CloudIcon, CartIcon } from "@/components/ui/icons";
@@ -24,8 +24,8 @@ export async function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-6">
-        <Link href="/" className="flex items-center gap-2 text-foreground">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2 text-foreground">
           <CloudIcon className="h-8 w-8 text-accent" />
           <span className="flex flex-col leading-none">
             <span className="text-lg font-bold tracking-tight">WebMagic</span>
@@ -37,7 +37,7 @@ export async function SiteHeader() {
 
         <SiteNav items={menu.items} />
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1 sm:gap-1.5">
           <SearchBox />
           <Link
             href="/cart"
@@ -58,18 +58,19 @@ export async function SiteHeader() {
             <>
               <Link
                 href="/login"
-                className="rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
+                className="hidden whitespace-nowrap rounded-md px-3 py-2 text-sm text-muted transition-colors hover:text-foreground sm:block"
               >
                 Log in
               </Link>
               <Link
                 href="/signup"
-                className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+                className="hidden whitespace-nowrap rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground sm:block transition-colors hover:bg-accent-hover"
               >
                 Sign up
               </Link>
             </>
           )}
+          <MobileNav items={menu.items} loggedIn={!!me} />
         </div>
       </div>
     </header>
