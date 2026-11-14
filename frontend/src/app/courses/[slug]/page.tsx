@@ -150,8 +150,146 @@ export default async function CourseDetailPage({
   // Students who already have the course see just its title, their progress
   // and the curriculum; the rest of this page is for deciding to enroll.
   // Admins/instructors keep the full page so they can review it.
+  // The right-hand sidebar (enroll / "Go to course", what's included,
+  // instructor). Shared by the full page and the enrolled view.
+  const sidebar = (
+    <aside
+      id="enroll"
+      className="flex h-fit scroll-mt-20 flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20"
+    >
+      {course.thumbnail_url ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={course.thumbnail_url}
+          alt={course.title}
+          className="hidden aspect-video w-full rounded-lg object-cover lg:block"
+        />
+      ) : (
+        <div className={`hidden aspect-video w-full items-center justify-center rounded-lg bg-gradient-to-br lg:flex ${gradient}`}>
+          <PlayCircleIcon className="h-10 w-10 text-white/70" />
+        </div>
+      )}
+
+      {comingSoon ? (
+        <div className="flex flex-col gap-3 rounded-lg border border-border bg-background p-3">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">
+            Coming soon
+          </p>
+          <p className="text-sm text-foreground">This course isn&apos;t available yet. Get notified when it launches.</p>
+          <NotifyMeForm slug={slug} loggedIn={!!session} />
+        </div>
+      ) : isEnrolled ? (
+        <>
+          <p className="rounded-md bg-accent/10 px-3 py-2 text-center text-xs font-medium text-accent">
+            You own this course
+          </p>
+          <Link
+            href="/student/my-courses"
+            className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+          >
+            Go to course
+          </Link>
+        </>
+      ) : unlockedBySubscription ? (
+        <>
+          <p className="rounded-md bg-accent/10 px-3 py-2 text-center text-xs font-medium text-accent">
+            Included in your {subscription?.plan === "PREMIUM" ? "Premium" : "Standard"} plan
+          </p>
+          {firstLessonId && (
+            <Link
+              href={`/courses/${slug}/lessons/${firstLessonId}`}
+              className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+            >
+              Start learning
+            </Link>
+          )}
+        </>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+              {isFree ? "Free course" : "Buy just this course"}
+            </p>
+            <p className="text-2xl font-bold text-foreground">
+              {isFree ? "Free" : formatMoney(course.price, course.currency)}
+            </p>
+            <p className="text-xs text-muted">
+              {isFree ? "Enroll at no cost · lifetime access" : "One-time purchase · yours forever"}
+            </p>
+            {!session ? (
+              <Link
+                href={loginHref(`/courses/${slug}`)}
+                className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+              >
+                {isFree ? "Log in to enroll for free" : "Log in to enroll"}
+              </Link>
+            ) : (
+              <>
+                <BuyCourseButton
+                  courseId={course.id}
+                  courseTitle={course.title}
+                  isFree={isFree}
+                />
+                {!isFree && <AddToCartButton target={{ courseId: course.id }} />}
+              </>
+            )}
+          </div>
+
+          {!isFree && course.included_in_subscription && cheapestPlan && (
+            <>
+              <div className="flex items-center gap-3">
+                <div className="h-px flex-1 bg-border" />
+                <span className="text-[11px] font-semibold text-muted">OR</span>
+                <div className="h-px flex-1 bg-border" />
+              </div>
+
+              <div className="flex flex-col gap-2 rounded-lg border border-accent/30 bg-accent/5 p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">
+                  Unlock with a subscription
+                </p>
+                <p className="text-sm text-foreground">Full catalog access, not just this course</p>
+                <p className="text-lg font-bold text-foreground">
+                  From {formatMoney(cheapestPlan.price, cheapestPlan.currency)}
+                  <span className="text-xs font-normal text-muted"> /month</span>
+                </p>
+                <Link
+                  href="/pricing"
+                  className="block w-full rounded-md border border-accent px-4 py-2 text-center text-sm font-medium text-accent transition-colors hover:bg-accent/10"
+                >
+                  View subscription plans
+                </Link>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      <div className="flex flex-col gap-2 border-t border-border pt-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted">This course includes</p>
+        {includesList.map((item, i) => (
+          <div key={i} className="flex items-center gap-2 text-sm text-foreground">
+            <span className="shrink-0 text-accent">{item.icon}</span>
+            <span className="truncate">{item.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex items-center gap-3 border-t border-border pt-4">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
+          {course.instructor_name.charAt(0).toUpperCase()}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium text-foreground">{course.instructor_name}</p>
+          <p className="text-xs text-muted">Instructor</p>
+        </div>
+      </div>
+
+      <TalkToAdvisorCard variant="inline" />
+    </aside>
+  );
+
   if (session?.role === "STUDENT" && (isEnrolled || unlockedBySubscription) && !comingSoon) {
-    return <EnrolledCourseView course={course} slug={slug} />;
+    return <EnrolledCourseView course={course} slug={slug} sidebar={sidebar} />;
   }
 
   return (
@@ -463,139 +601,7 @@ export default async function CourseDetailPage({
             <ReviewStack limit={3} minRating={4} title="What Students Say" />
           </div>
 
-          <aside
-            id="enroll"
-            className="flex h-fit scroll-mt-20 flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20"
-          >
-            {course.thumbnail_url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={course.thumbnail_url}
-                alt={course.title}
-                className="hidden aspect-video w-full rounded-lg object-cover lg:block"
-              />
-            ) : (
-              <div className={`hidden aspect-video w-full items-center justify-center rounded-lg bg-gradient-to-br lg:flex ${gradient}`}>
-                <PlayCircleIcon className="h-10 w-10 text-white/70" />
-              </div>
-            )}
-
-            {comingSoon ? (
-              <div className="flex flex-col gap-3 rounded-lg border border-border bg-background p-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-sky-600 dark:text-sky-400">
-                  Coming soon
-                </p>
-                <p className="text-sm text-foreground">This course isn&apos;t available yet. Get notified when it launches.</p>
-                <NotifyMeForm slug={slug} loggedIn={!!session} />
-              </div>
-            ) : isEnrolled ? (
-              <>
-                <p className="rounded-md bg-accent/10 px-3 py-2 text-center text-xs font-medium text-accent">
-                  You own this course
-                </p>
-                <Link
-                  href="/student/my-courses"
-                  className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-                >
-                  Go to course
-                </Link>
-              </>
-            ) : unlockedBySubscription ? (
-              <>
-                <p className="rounded-md bg-accent/10 px-3 py-2 text-center text-xs font-medium text-accent">
-                  Included in your {subscription?.plan === "PREMIUM" ? "Premium" : "Standard"} plan
-                </p>
-                {firstLessonId && (
-                  <Link
-                    href={`/courses/${slug}/lessons/${firstLessonId}`}
-                    className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-                  >
-                    Start learning
-                  </Link>
-                )}
-              </>
-            ) : (
-              <div className="flex flex-col gap-3">
-                <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                    {isFree ? "Free course" : "Buy just this course"}
-                  </p>
-                  <p className="text-2xl font-bold text-foreground">
-                    {isFree ? "Free" : formatMoney(course.price, course.currency)}
-                  </p>
-                  <p className="text-xs text-muted">
-                    {isFree ? "Enroll at no cost · lifetime access" : "One-time purchase · yours forever"}
-                  </p>
-                  {!session ? (
-                    <Link
-                      href={loginHref(`/courses/${slug}`)}
-                      className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-                    >
-                      {isFree ? "Log in to enroll for free" : "Log in to enroll"}
-                    </Link>
-                  ) : (
-                    <>
-                      <BuyCourseButton
-                        courseId={course.id}
-                        courseTitle={course.title}
-                        isFree={isFree}
-                      />
-                      {!isFree && <AddToCartButton target={{ courseId: course.id }} />}
-                    </>
-                  )}
-                </div>
-
-                {!isFree && course.included_in_subscription && cheapestPlan && (
-                  <>
-                    <div className="flex items-center gap-3">
-                      <div className="h-px flex-1 bg-border" />
-                      <span className="text-[11px] font-semibold text-muted">OR</span>
-                      <div className="h-px flex-1 bg-border" />
-                    </div>
-
-                    <div className="flex flex-col gap-2 rounded-lg border border-accent/30 bg-accent/5 p-3">
-                      <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">
-                        Unlock with a subscription
-                      </p>
-                      <p className="text-sm text-foreground">Full catalog access, not just this course</p>
-                      <p className="text-lg font-bold text-foreground">
-                        From {formatMoney(cheapestPlan.price, cheapestPlan.currency)}
-                        <span className="text-xs font-normal text-muted"> /month</span>
-                      </p>
-                      <Link
-                        href="/pricing"
-                        className="block w-full rounded-md border border-accent px-4 py-2 text-center text-sm font-medium text-accent transition-colors hover:bg-accent/10"
-                      >
-                        View subscription plans
-                      </Link>
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
-
-            <div className="flex flex-col gap-2 border-t border-border pt-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">This course includes</p>
-              {includesList.map((item, i) => (
-                <div key={i} className="flex items-center gap-2 text-sm text-foreground">
-                  <span className="shrink-0 text-accent">{item.icon}</span>
-                  <span className="truncate">{item.label}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3 border-t border-border pt-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
-                {course.instructor_name.charAt(0).toUpperCase()}
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-foreground">{course.instructor_name}</p>
-                <p className="text-xs text-muted">Instructor</p>
-              </div>
-            </div>
-
-            <TalkToAdvisorCard variant="inline" />
-          </aside>
+          {sidebar}
         </div>
 
         {live && (
