@@ -13,6 +13,7 @@ from app.models.cart_checkout import CartCheckout
 from app.models.cart_item import CartItem
 from app.models.catalog_settings import CatalogSettings
 from app.models.site_features import SiteFeatures
+from app.models.course_waitlist import CourseWaitlistEntry
 from app.models.certificate import Certificate, CertificateStatus
 from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.contact_message import ContactMessage
@@ -196,6 +197,7 @@ __all__ = [
     "CartItem",
     "CatalogSettings",
     "SiteFeatures",
+    "CourseWaitlistEntry",
     "InstructorSlot",
     "InstructorSlotStatus",
     "InstructorAvailabilityRule",

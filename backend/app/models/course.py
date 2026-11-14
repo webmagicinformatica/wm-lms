@@ -17,6 +17,10 @@ class CourseStatus(str, enum.Enum):
     DRAFT = "DRAFT"
     PUBLISHED = "PUBLISHED"
     ARCHIVED = "ARCHIVED"
+    # Planned course: listed (with a badge) on learning paths and
+    # certification tracks and has a public page with a waitlist, but can't
+    # be enrolled in or bought, and isn't in the main catalog.
+    COMING_SOON = "COMING_SOON"
 
 
 class LessonType(str, enum.Enum):

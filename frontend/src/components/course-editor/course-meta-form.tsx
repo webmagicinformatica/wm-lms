@@ -24,15 +24,25 @@ export function CourseMetaForm({ course, categories }: { course: Course; categor
               : "bg-background text-muted"
           }`}
         >
-          {course.status}
+          {course.status === "COMING_SOON" ? "COMING SOON" : course.status}
         </span>
-        {course.status === "DRAFT" ? (
+        {course.status !== "PUBLISHED" && (
           <form action={publishCourseAction.bind(null, course.id, "PUBLISHED")}>
             <SubmitButton className="rounded-md border border-border px-3 py-1 text-sm hover:bg-background">Publish</SubmitButton>
           </form>
-        ) : (
+        )}
+        {course.status === "DRAFT" && (
+          <form action={publishCourseAction.bind(null, course.id, "COMING_SOON")}>
+            <SubmitButton className="rounded-md border border-border px-3 py-1 text-sm hover:bg-background">
+              Mark as coming soon
+            </SubmitButton>
+          </form>
+        )}
+        {course.status !== "DRAFT" && (
           <form action={publishCourseAction.bind(null, course.id, "DRAFT")}>
-            <SubmitButton className="rounded-md border border-border px-3 py-1 text-sm hover:bg-background">Unpublish</SubmitButton>
+            <SubmitButton className="rounded-md border border-border px-3 py-1 text-sm hover:bg-background">
+              {course.status === "PUBLISHED" ? "Unpublish" : "Back to draft"}
+            </SubmitButton>
           </form>
         )}
         {course.status === "DRAFT" && (

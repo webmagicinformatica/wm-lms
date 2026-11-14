@@ -1,6 +1,5 @@
 import csv
 import io
-import re
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -11,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.api.routes.catalog import _course_rating_map
+from app.core.csv_export import csv_cell
 from app.core.deps import require_role
 from app.database import get_db
 from app.models.course import Course, Section, SectionLesson, SectionQuiz
@@ -208,17 +208,6 @@ async def list_all_enrollments(
 
 
 EXPORT_ROW_LIMIT = 50_000
-_PHONE_LIKE = re.compile(r"\+?[0-9 ()-]+")
-
-
-def _csv_cell(value: object) -> str:
-    """Neutralises spreadsheet formula injection: student names are
-    user-supplied, and a cell starting with =, +, - or @ would run as a
-    formula when the export is opened in Excel/Sheets."""
-    text = "" if value is None else str(value)
-    if _PHONE_LIKE.fullmatch(text):  # "+91 90000 00001" can't carry a formula
-        return text
-    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
 
 
 @router.get("/admin/enrollments/export.csv")
@@ -248,10 +237,10 @@ async def export_enrollments_csv(
     for enrollment, user in (await db.execute(query)).all():
         writer.writerow(
             [
-                _csv_cell(user.name),
-                _csv_cell(user.email),
-                _csv_cell(user.phone_number),
-                _csv_cell(enrollment.course.title),
+                csv_cell(user.name),
+                csv_cell(user.email),
+                csv_cell(user.phone_number),
+                csv_cell(enrollment.course.title),
                 enrollment.source.value,
                 enrollment.status.value,
                 enrollment.enrolled_at.strftime("%Y-%m-%d %H:%M"),

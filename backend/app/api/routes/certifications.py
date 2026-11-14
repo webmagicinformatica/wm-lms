@@ -223,10 +223,14 @@ async def reorder_certification_items(
 
 @router.get("/catalog/certifications", response_model=list[CertificationCatalogItem])
 async def list_certifications_catalog(db: AsyncSession = Depends(get_db)) -> list[CertificationCatalogItem]:
-    course_count = func.count(CertificationCourse.id).label("course_count")
+    # Counts only courses a visitor can take now (not drafts or coming-soon).
+    course_count = func.count(Course.id).label("course_count")
     query = (
         select(Certification, course_count)
         .outerjoin(CertificationCourse, CertificationCourse.certification_id == Certification.id)
+        .outerjoin(
+            Course, (Course.id == CertificationCourse.course_id) & (Course.status == CourseStatus.PUBLISHED)
+        )
         .where(Certification.status == CertificationStatus.PUBLISHED)
         .group_by(Certification.id)
         .order_by(Certification.created_at.desc())
@@ -262,7 +266,7 @@ async def get_certification_catalog(slug: str, db: AsyncSession = Depends(get_db
     published_courses = [
         CourseCatalogItem.from_course(item.course)
         for item in sorted(certification.items, key=lambda i: i.order)
-        if item.course.status == CourseStatus.PUBLISHED
+        if item.course.status in (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)
     ]
     return CertificationCatalogDetail(
         id=certification.id,

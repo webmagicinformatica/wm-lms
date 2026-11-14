@@ -90,7 +90,7 @@ export async function updateCourseAction(courseId: string, formData: FormData) {
   redirect(editPath(courseId));
 }
 
-export async function publishCourseAction(courseId: string, status: "DRAFT" | "PUBLISHED") {
+export async function publishCourseAction(courseId: string, status: "DRAFT" | "PUBLISHED" | "COMING_SOON") {
   try {
     await apiFetch<Course>(`/api/courses/${courseId}`, {
       method: "PATCH",
