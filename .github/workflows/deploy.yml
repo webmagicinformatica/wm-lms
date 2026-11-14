@@ -97,6 +97,13 @@ jobs:
             upsert GOOGLE_GMAIL_CLIENT_ID "$GOOGLE_GMAIL_CLIENT_ID"
             upsert GOOGLE_GMAIL_CLIENT_SECRET "$GOOGLE_GMAIL_CLIENT_SECRET"
 
+            # Validate the freshly copied Caddyfile in a throwaway container
+            # before touching anything: if it's broken, fail the job here and
+            # the running Caddy keeps serving its old, in-memory config.
+            docker compose -f docker-compose.prod.yml run --rm --no-deps -T caddy \
+              caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile \
+              || { echo "Caddyfile is invalid -- aborting deploy"; exit 1; }
+
             docker compose -f docker-compose.prod.yml pull
             docker compose -f docker-compose.prod.yml up -d --force-recreate backend frontend
             docker compose -f docker-compose.prod.yml restart caddy

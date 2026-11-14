@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import require_role
+from app.core.rate_limit import rate_limit
 from app.database import get_db
 from app.models.newsletter import NewsletterSubscriber
 from app.models.user import Role, User
@@ -12,7 +13,10 @@ router = APIRouter(prefix="/api", tags=["newsletter"])
 
 
 @router.post(
-    "/newsletter/subscribe", response_model=NewsletterSubscriberRead, status_code=status.HTTP_201_CREATED
+    "/newsletter/subscribe",
+    response_model=NewsletterSubscriberRead,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("newsletter", 20, 3600))],
 )
 async def subscribe_to_newsletter(
     payload: NewsletterSubscribeCreate, db: AsyncSession = Depends(get_db)

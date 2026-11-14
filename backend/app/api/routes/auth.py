@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.core.deps import get_current_user
+from app.core.rate_limit import limit_identifier, rate_limit
 from app.core.security import (
     create_token,
     decode_token,
@@ -50,7 +51,12 @@ def _issue_token_pair(user: User) -> TokenPair:
     )
 
 
-@router.post("/register", response_model=TokenPair, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/register",
+    response_model=TokenPair,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("register", 20, 3600))],
+)
 async def register(payload: UserCreate, db: AsyncSession = Depends(get_db)) -> TokenPair:
     existing = await db.scalar(select(User).where(User.email == payload.email))
     if existing is not None:
@@ -71,8 +77,9 @@ async def register(payload: UserCreate, db: AsyncSession = Depends(get_db)) -> T
     return _issue_token_pair(user)
 
 
-@router.post("/login", response_model=TokenPair)
+@router.post("/login", response_model=TokenPair, dependencies=[Depends(rate_limit("login", 30, 300))])
 async def login(payload: UserLogin, db: AsyncSession = Depends(get_db)) -> TokenPair:
+    limit_identifier("login", payload.email, 10, 900)
     user = await db.scalar(select(User).where(User.email == payload.email))
     if user is None or user.password_hash is None or not verify_password(
         payload.password, user.password_hash
@@ -84,7 +91,7 @@ async def login(payload: UserLogin, db: AsyncSession = Depends(get_db)) -> Token
     return _issue_token_pair(user)
 
 
-@router.post("/google", response_model=TokenPair)
+@router.post("/google", response_model=TokenPair, dependencies=[Depends(rate_limit("google", 30, 300))])
 async def google_auth(payload: GoogleAuthRequest, db: AsyncSession = Depends(get_db)) -> TokenPair:
     if not settings.google_client_id:
         raise HTTPException(
@@ -185,8 +192,13 @@ async def update_phone(
     return _issue_token_pair(user)
 
 
-@router.post("/forgot-password", status_code=status.HTTP_204_NO_CONTENT)
+@router.post(
+    "/forgot-password",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(rate_limit("forgot_password", 10, 3600))],
+)
 async def forgot_password(payload: ForgotPasswordRequest, db: AsyncSession = Depends(get_db)) -> None:
+    limit_identifier("forgot_password", payload.email, 5, 3600)
     user = await db.scalar(select(User).where(User.email == payload.email))
     if user is not None:
         # One live token per user -- clears out any earlier unused/expired
@@ -213,7 +225,11 @@ async def forgot_password(payload: ForgotPasswordRequest, db: AsyncSession = Dep
     # the response itself would let a caller enumerate registered emails.
 
 
-@router.post("/reset-password", response_model=TokenPair)
+@router.post(
+    "/reset-password",
+    response_model=TokenPair,
+    dependencies=[Depends(rate_limit("reset_password", 20, 3600))],
+)
 async def reset_password(payload: ResetPasswordRequest, db: AsyncSession = Depends(get_db)) -> TokenPair:
     token_hash = hash_reset_token(payload.token)
     reset_token = await db.scalar(

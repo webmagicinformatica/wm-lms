@@ -24,6 +24,7 @@ services:
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
       CORS_ORIGINS: '["https://webmagicinformatica.com","https://www.webmagicinformatica.com"]'
       FRONTEND_BASE_URL: https://webmagicinformatica.com
+      ENABLE_API_DOCS: "false"
       RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID}
       RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET}
       RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET}

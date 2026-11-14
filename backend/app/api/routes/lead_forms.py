@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import require_role
+from app.core.rate_limit import rate_limit
 from app.database import get_db
 from app.models.classroom import Classroom
 from app.models.lead_form import LeadFieldType, LeadForm, LeadFormField, LeadSubmission
@@ -197,7 +198,10 @@ async def list_lead_submissions(
 
 
 @router.post(
-    "/public/lead-submissions", response_model=LeadSubmissionRead, status_code=status.HTTP_201_CREATED
+    "/public/lead-submissions",
+    response_model=LeadSubmissionRead,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("lead_submission", 30, 3600))],
 )
 async def submit_lead(
     payload: LeadSubmissionCreate, db: AsyncSession = Depends(get_db)

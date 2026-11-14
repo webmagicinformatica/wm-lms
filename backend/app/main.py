@@ -58,7 +58,14 @@ async def lifespan(app: FastAPI):
         task.cancel()
 
 
-app = FastAPI(title="LMS API", lifespan=lifespan)
+_docs = settings.enable_api_docs
+app = FastAPI(
+    title="LMS API",
+    lifespan=lifespan,
+    docs_url="/docs" if _docs else None,
+    redoc_url="/redoc" if _docs else None,
+    openapi_url="/openapi.json" if _docs else None,
+)
 
 app.add_middleware(
     CORSMiddleware,

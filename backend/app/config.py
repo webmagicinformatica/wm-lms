@@ -77,6 +77,11 @@ class Settings(BaseSettings):
     # was entered manually (or None) rather than erroring.
     youtube_api_key: str = ""
 
+    # Serves /docs, /redoc and /openapi.json. On for local dev; prod sets
+    # ENABLE_API_DOCS=false so the full route map (admin endpoints included)
+    # isn't public.
+    enable_api_docs: bool = True
+
     # Public site origin, used to print a verification URL on generated
     # certificate PDFs (e.g. https://webmagicinformatica.com).
     frontend_base_url: str = "http://localhost:3000"

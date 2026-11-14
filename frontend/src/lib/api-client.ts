@@ -1,7 +1,9 @@
 import "server-only";
 
-import { cookies } from "next/headers";
+import { cookies, headers as requestHeaders } from "next/headers";
 import { notFound } from "next/navigation";
+
+import { forwardedIpHeaders } from "@/lib/client-ip";
 
 export class ApiError extends Error {
   status: number;
@@ -27,6 +29,9 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   headers.set("Content-Type", "application/json");
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
+  }
+  for (const [name, value] of Object.entries(forwardedIpHeaders(await requestHeaders()))) {
+    headers.set(name, value);
   }
 
   const response = await fetch(`${process.env.API_URL}${path}`, {

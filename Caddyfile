@@ -1,7 +1,23 @@
+(security_headers) {
+	header {
+		# HSTS without includeSubDomains/preload for now, so an HTTP-only
+		# subdomain elsewhere can't get locked out. Tighten once confirmed.
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		-Server
+		-X-Powered-By
+	}
+}
+
 webmagicinformatica.com, www.webmagicinformatica.com {
+	import security_headers
 	reverse_proxy frontend:3000
 }
 
 api.webmagicinformatica.com {
+	import security_headers
 	reverse_proxy backend:8000
 }

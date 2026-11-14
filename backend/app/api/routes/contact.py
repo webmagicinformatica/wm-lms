@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.rate_limit import rate_limit
 from app.database import get_db
 from app.models.contact_message import ContactMessage
 from app.schemas.contact_message import ContactMessageCreate, ContactMessageRead
@@ -10,7 +11,12 @@ from app.services.mailer import get_notify_email, trigger_email
 router = APIRouter(prefix="/api", tags=["contact"])
 
 
-@router.post("/contact", response_model=ContactMessageRead, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/contact",
+    response_model=ContactMessageRead,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("contact", 10, 3600))],
+)
 async def submit_contact_message(
     payload: ContactMessageCreate, db: AsyncSession = Depends(get_db)
 ) -> ContactMessage:
