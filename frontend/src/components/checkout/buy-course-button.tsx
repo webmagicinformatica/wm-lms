@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { addToCartAction, createCartCheckoutAction, verifyCartCheckoutAction } from "@/app/cart/actions";
+import { createCourseOrderAction, verifyCourseOrderAction } from "@/app/courses/[slug]/order-actions";
 
 declare global {
   interface Window {
     Razorpay: new (options: Record<string, unknown>) => { open: () => void };
   }
 }
+
+const SLOW_MS = 30_000;
 
 function loadRazorpayScript(): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -25,6 +27,38 @@ function loadRazorpayScript(): Promise<void> {
   });
 }
 
+/** Rejects if `promise` takes longer than `ms`, so the button never spins forever. */
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      },
+    );
+  });
+}
+
+type Phase = "idle" | "working" | "payment" | "done";
+
+const LABEL: Record<Phase, string> = {
+  idle: "",
+  working: "Enrolling…",
+  payment: "Complete payment in the window…",
+  done: "Enrolled! Opening your courses…",
+};
+
+/**
+ * Enroll / Buy button on a course page. Orders just this course (see
+ * createCourseOrderAction), then either goes straight to My Courses (free)
+ * or opens Razorpay (paid). Every exit path -- success, error, timeout,
+ * payment window closed -- leaves the button in a clear state.
+ */
 export function BuyCourseButton({
   courseId,
   courseTitle,
@@ -35,82 +69,83 @@ export function BuyCourseButton({
   isFree: boolean;
 }) {
   const router = useRouter();
-  const [pending, setPending] = useState(false);
+  const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
 
+  function finishEnrolled() {
+    setPhase("done");
+    router.push("/student/my-courses");
+    router.refresh();
+  }
+
+  function fail(message: string) {
+    setError(message);
+    setPhase("idle");
+  }
+
   async function handleClick() {
-    setPending(true);
+    setPhase("working");
     setError(null);
     try {
-      // Goes through the same cart machinery as the cart page (add item,
-      // checkout, verify) so a checkout that's started but never paid for
-      // shows up in the cart instead of vanishing -- this button just skips
-      // the "review your cart" step for a one-click feel.
-      const added = await addToCartAction({ courseId });
-      if (added.error) {
-        setError(added.error);
-        setPending(false);
-        return;
+      const result = await withTimeout(createCourseOrderAction(courseId), SLOW_MS);
+      if (!result.ok) {
+        if (result.alreadyEnrolled) return finishEnrolled();
+        return fail(result.error);
       }
+      const order = result.data;
+      if (order.status === "free" || order.status === "paid") return finishEnrolled();
 
-      const checkout = await createCartCheckoutAction("orders");
-
-      if (checkout.status === "free") {
-        router.push("/student/my-courses");
-        router.refresh();
-        return;
+      if (!order.razorpay_order_id || !order.razorpay_key_id) {
+        return fail("Online payment isn't available right now. Please try again later.");
       }
+      await withTimeout(loadRazorpayScript(), SLOW_MS);
 
-      await loadRazorpayScript();
-
+      setPhase("payment");
       const razorpay = new window.Razorpay({
-        key: checkout.razorpay_key_id,
-        amount: Math.round(Number(checkout.amount) * 100),
-        currency: checkout.currency,
+        key: order.razorpay_key_id,
+        amount: Math.round(Number(order.amount) * 100),
+        currency: order.currency,
         name: "WebMagic Informatica",
         description: courseTitle,
-        order_id: checkout.razorpay_order_id,
+        order_id: order.razorpay_order_id,
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
           razorpay_signature: string;
         }) => {
-          try {
-            await verifyCartCheckoutAction(
-              checkout.checkout_id,
-              { razorpayOrderId: response.razorpay_order_id },
-              response.razorpay_payment_id,
-              response.razorpay_signature,
-            );
-            router.push("/student/my-courses");
-            router.refresh();
-          } catch {
-            setError("Payment verification failed. Please contact support.");
-          } finally {
-            setPending(false);
-          }
+          setPhase("working");
+          const verified = await verifyCourseOrderAction(order.order_id, response);
+          if (verified.ok) finishEnrolled();
+          else fail(verified.error);
         },
-        modal: {
-          ondismiss: () => setPending(false),
-        },
+        modal: { ondismiss: () => setPhase("idle") },
       });
       razorpay.open();
-    } catch {
-      setError("Something went wrong starting checkout. Please try again.");
-      setPending(false);
+    } catch (err) {
+      fail(
+        err instanceof Error && err.message === "timeout"
+          ? "This is taking longer than usual. Please check your connection and try again."
+          : "Something went wrong starting checkout. Please try again.",
+      );
     }
   }
 
+  const busy = phase !== "idle";
   return (
     <div className="flex flex-col gap-2">
       <button
         onClick={handleClick}
-        disabled={pending}
-        className="w-full rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+        disabled={busy}
+        aria-busy={busy}
+        className="w-full rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-70"
       >
-        {pending ? "Processing..." : isFree ? "Enroll for free" : "Buy course"}
+        {busy ? LABEL[phase] : isFree ? "Enroll for free" : "Buy course"}
       </button>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-red-600">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
