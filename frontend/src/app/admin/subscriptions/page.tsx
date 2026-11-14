@@ -14,6 +14,7 @@ import { PLAN_FEATURE_KEYS } from "@/lib/plan-features";
 import { grantManualSubscriptionAction } from "./actions";
 import { updatePlanDefinitionAction } from "./plan-actions";
 import { AdminPageTabs, COMMERCE_TABS } from "@/components/admin/admin-page-tabs";
+import { formatMoney } from "@/lib/format-money";
 
 const STATUSES = ["CREATED", "ACTIVE", "HALTED", "CANCELLED", "COMPLETED"] as const;
 const PLANS = ["TRIAL", "STANDARD", "PREMIUM"] as const;
@@ -168,7 +169,7 @@ function SubscriptionsTab({
                       {sub.granted_by_admin_id && <div>comped</div>}
                     </td>
                     <td className="py-2 pr-3">
-                      {sub.currency} {sub.amount}
+                      {formatMoney(sub.amount, sub.currency)}
                     </td>
                     <td className="py-2 pr-3 max-w-[200px] truncate text-xs text-muted" title={sub.note ?? ""}>
                       {sub.note ?? "—"}

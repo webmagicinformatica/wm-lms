@@ -22,6 +22,7 @@ import {
   RouteIcon,
   TrophyIcon,
 } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 type CourseProgress = { status: "complete" | "in_progress" | "not_started"; percent: number };
 
@@ -161,7 +162,7 @@ export default async function LearningPathDetailPage({
                   )}
                 </div>
                 <span className="shrink-0 text-sm font-semibold text-foreground">
-                  {Number(course.price) === 0 ? "Free" : `${course.currency} ${course.price}`}
+                  {Number(course.price) === 0 ? "Free" : formatMoney(course.price, course.currency)}
                 </span>
               </Link>
             </li>

@@ -7,6 +7,7 @@ import { bulkDeleteClassroomsAction, bulkSetClassroomStatusAction } from "@/app/
 import { Classroom, ClassroomStatus } from "@/lib/types";
 import { LiveLink } from "@/components/admin/live-link";
 import { PencilIcon, SearchIcon } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 export type ClassroomRow = Classroom & {
   orderCount: number;
@@ -228,7 +229,7 @@ export function AdminClassroomsTable({ classrooms }: { classrooms: ClassroomRow[
                   </td>
                   <td className="py-2 pr-3 text-muted">{classroom.category?.name ?? "—"}</td>
                   <td className="py-2 pr-3">
-                    {classroom.currency} {classroom.price}
+                    {formatMoney(classroom.price, classroom.currency)}
                   </td>
                   <td className="py-2 pr-3">
                     <span

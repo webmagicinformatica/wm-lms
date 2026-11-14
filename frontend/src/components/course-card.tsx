@@ -6,6 +6,7 @@ import { CourseBanner } from "@/components/course-banner";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { ToolIconRow } from "@/components/ui/tool-icon-row";
 import { ChevronRightIcon, ClockIcon, LayersIcon, SparkleIcon, StarIcon } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 /** Shared course card used on the catalog browse page and the student's "my
  * courses" page. Mirrors the requested layout (hero banner with overlaid
@@ -38,17 +39,20 @@ export function CourseCard({
 
         <div className="relative flex h-full flex-col justify-between p-4">
           <div className="flex items-start justify-between gap-2">
-            {course.included_in_subscription ? (
-              <span className="flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground shadow-sm">
+            {course.included_in_subscription && !isFree ? (
+              <span
+                title="Also unlocked by any subscription plan"
+                className="flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground shadow-sm"
+              >
                 <SparkleIcon className="h-3 w-3" />
-                Subscription
+                In subscription
               </span>
             ) : (
               <span />
             )}
             {!progress && (
               <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-900 shadow-sm">
-                {isFree ? "Free" : `${course.currency} ${course.price}`}
+                {isFree ? "Free" : formatMoney(course.price, course.currency)}
               </span>
             )}
           </div>

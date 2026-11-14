@@ -7,6 +7,7 @@ import { Cart } from "@/lib/types";
 import { CartCheckoutButton } from "@/components/checkout/cart-checkout-button";
 import { RemoveCartItemButton } from "@/components/checkout/remove-cart-item-button";
 import { CartIcon } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 // Login-walled, per-user cart state -- no SEO value.
 export const metadata: Metadata = {
@@ -60,7 +61,7 @@ export default async function CartPage() {
                       {planItem.plan!.name} plan
                     </Link>
                     <span className="text-sm font-semibold text-foreground">
-                      {planItem.plan!.currency} {planItem.plan!.price}
+                      {formatMoney(planItem.plan!.price, planItem.plan!.currency)}
                       <span className="font-normal text-muted"> / mo</span>
                     </span>
                     <RemoveCartItemButton itemId={planItem.id} />
@@ -71,7 +72,7 @@ export default async function CartPage() {
                   <div className="flex items-center justify-between border-b border-border pb-3">
                     <span className="text-sm text-muted">Subscription total</span>
                     <span className="text-xl font-bold text-foreground">
-                      {cart.currency} {cart.plan_subtotal}
+                      {formatMoney(cart.plan_subtotal, cart.currency)}
                       <span className="text-sm font-normal text-muted"> / mo</span>
                     </span>
                   </div>
@@ -105,7 +106,7 @@ export default async function CartPage() {
                           </span>
                         </Link>
                         <span className="text-sm font-semibold text-foreground">
-                          {isFree ? "Free" : `${target.currency} ${target.price}`}
+                          {isFree ? "Free" : formatMoney(target.price, target.currency)}
                         </span>
                         <RemoveCartItemButton itemId={item.id} />
                       </div>
@@ -117,7 +118,7 @@ export default async function CartPage() {
                   <div className="flex items-center justify-between border-b border-border pb-3">
                     <span className="text-sm text-muted">Total</span>
                     <span className="text-xl font-bold text-foreground">
-                      {cart.currency} {cart.orders_subtotal}
+                      {formatMoney(cart.orders_subtotal, cart.currency)}
                     </span>
                   </div>
                   <div className="pt-4">

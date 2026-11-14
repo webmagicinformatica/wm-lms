@@ -9,6 +9,7 @@ import { CategoryBadge } from "@/components/ui/category-badge";
 import { TagChips } from "@/components/ui/tag-chips";
 import { ToolBadges } from "@/components/ui/tool-badges";
 import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
+import { formatMoney } from "@/lib/format-money";
 
 export async function generateMetadata({
   params,
@@ -111,7 +112,7 @@ export default async function CertificationDetailPage({
                       )}
                     </div>
                     <span className="shrink-0 text-sm font-semibold text-foreground">
-                      {Number(course.price) === 0 ? "Free" : `${course.currency} ${course.price}`}
+                      {Number(course.price) === 0 ? "Free" : formatMoney(course.price, course.currency)}
                     </span>
                   </Link>
                 </li>

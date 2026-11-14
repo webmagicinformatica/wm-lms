@@ -7,6 +7,7 @@ import { bulkDeleteCoursesAction, bulkSetCourseStatusAction } from "@/app/admin/
 import { Course, CourseStatus } from "@/lib/types";
 import { LiveLink } from "@/components/admin/live-link";
 import { PencilIcon, SearchIcon } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 export type CourseRow = Course & {
   enrolledCount: number;
@@ -239,7 +240,7 @@ export function AdminCoursesTable({ courses }: { courses: CourseRow[] }) {
                   </td>
                   <td className="py-2 pr-3 text-muted">{course.category?.name ?? "—"}</td>
                   <td className="py-2 pr-3">
-                    {course.currency} {course.price}
+                    {formatMoney(course.price, course.currency)}
                   </td>
                   <td className="py-2 pr-3">
                     <span

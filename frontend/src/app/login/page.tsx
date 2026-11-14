@@ -9,6 +9,7 @@ import { AuthHeroPanel } from "@/components/auth/auth-hero-panel";
 import { AuthTrustBadges } from "@/components/auth/auth-trust-badges";
 import { AuthInput } from "@/components/auth/auth-input";
 import { LockIcon, MailIcon } from "@/components/ui/icons";
+import { nextPathFromLocation } from "@/lib/next-path";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -46,7 +47,7 @@ export default function LoginPage() {
         INSTRUCTOR: "/instructor",
         STUDENT: "/student",
       };
-      router.push(roleHome[me.role] ?? "/login");
+      router.push(nextPathFromLocation() ?? roleHome[me.role] ?? "/login");
       router.refresh();
     } catch {
       setError("Signed in, but couldn't load your account. Please try again.");

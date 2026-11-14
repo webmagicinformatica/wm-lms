@@ -33,6 +33,8 @@ import {
   TrophyIcon,
   UsersIcon,
 } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
+import { loginHref } from "@/lib/next-path";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -480,18 +482,20 @@ export default async function CourseDetailPage({
               <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3">
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                    Buy just this course
+                    {isFree ? "Free course" : "Buy just this course"}
                   </p>
                   <p className="text-2xl font-bold text-foreground">
-                    {isFree ? "Free" : `${course.currency} ${course.price}`}
+                    {isFree ? "Free" : formatMoney(course.price, course.currency)}
                   </p>
-                  <p className="text-xs text-muted">One-time purchase · yours forever</p>
+                  <p className="text-xs text-muted">
+                    {isFree ? "Enroll at no cost · lifetime access" : "One-time purchase · yours forever"}
+                  </p>
                   {!session ? (
                     <Link
-                      href="/login"
+                      href={loginHref(`/courses/${slug}`)}
                       className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
                     >
-                      Log in to enroll
+                      {isFree ? "Log in to enroll for free" : "Log in to enroll"}
                     </Link>
                   ) : (
                     <>
@@ -500,12 +504,12 @@ export default async function CourseDetailPage({
                         courseTitle={course.title}
                         isFree={isFree}
                       />
-                      <AddToCartButton target={{ courseId: course.id }} />
+                      {!isFree && <AddToCartButton target={{ courseId: course.id }} />}
                     </>
                   )}
                 </div>
 
-                {course.included_in_subscription && cheapestPlan && (
+                {!isFree && course.included_in_subscription && cheapestPlan && (
                   <>
                     <div className="flex items-center gap-3">
                       <div className="h-px flex-1 bg-border" />
@@ -519,14 +523,14 @@ export default async function CourseDetailPage({
                       </p>
                       <p className="text-sm text-foreground">Full catalog access, not just this course</p>
                       <p className="text-lg font-bold text-foreground">
-                        From {cheapestPlan.currency} {cheapestPlan.price}
+                        From {formatMoney(cheapestPlan.price, cheapestPlan.currency)}
                         <span className="text-xs font-normal text-muted"> /month</span>
                       </p>
                       <Link
                         href="/pricing"
                         className="block w-full rounded-md border border-accent px-4 py-2 text-center text-sm font-medium text-accent transition-colors hover:bg-accent/10"
                       >
-                        {session ? "View subscription plans" : "Log in to subscribe"}
+                        View subscription plans
                       </Link>
                     </div>
                   </>

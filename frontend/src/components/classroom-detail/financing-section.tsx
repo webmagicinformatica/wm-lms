@@ -1,5 +1,6 @@
 import { TagIcon } from "@/components/ui/icons";
 import { Tool } from "@/lib/types";
+import { formatMoney } from "@/lib/format-money";
 
 export function FinancingSection({
   price,
@@ -31,11 +32,11 @@ export function FinancingSection({
       </h2>
       <div className="flex flex-wrap items-baseline gap-3">
         <span className="text-3xl font-bold tracking-tight text-foreground">
-          {currency} {price}
+          {formatMoney(price, currency)}
         </span>
         {hasInstallmentPlan && (
           <span className="text-sm text-muted">
-            or {currency} {installmentAmount}/month for {installmentMonths} months
+            or {formatMoney(installmentAmount, currency)}/month for {installmentMonths} months
           </span>
         )}
       </div>

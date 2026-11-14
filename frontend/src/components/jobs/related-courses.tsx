@@ -3,6 +3,7 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api-client";
 import { CourseCatalogListResponse } from "@/lib/types";
 import { BookOpenIcon, ChevronRightIcon, SparkleIcon } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 /** Sidebar cross-sell on the Jobs pages: recommends courses (optionally
  * biased by a job's category, e.g. "Cloud", "DevOps") instead of generic
@@ -54,7 +55,7 @@ export async function RelatedCourses({
                     ? "Included with subscription"
                     : Number(course.price) === 0
                       ? "Free"
-                      : `${course.currency} ${course.price}`}
+                      : formatMoney(course.price, course.currency)}
                 </p>
               </div>
               <ChevronRightIcon className="mt-1 h-3.5 w-3.5 shrink-0 text-muted group-hover:text-accent" />

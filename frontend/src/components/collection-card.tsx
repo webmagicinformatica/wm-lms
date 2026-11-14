@@ -5,6 +5,7 @@ import { CourseBanner } from "@/components/course-banner";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { ToolIconRow } from "@/components/ui/tool-icon-row";
 import { ChevronRightIcon, LayersIcon } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 /** Same visual language as CourseCard, generalized for the three curated
  * collection types (learning path, classroom, certification) that don't
@@ -57,7 +58,7 @@ export function CollectionCard({
             )}
             {price && (
               <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-slate-900 shadow-sm">
-                {isFree ? "Free" : `${price.currency} ${price.price}`}
+                {isFree ? "Free" : formatMoney(price.price, price.currency)}
               </span>
             )}
           </div>
