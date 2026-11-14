@@ -11,6 +11,7 @@ import { CollapsibleCard } from "@/components/lesson-viewer/collapsible-card";
 import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
 import { checkQuizAnswerAction, submitQuizAction } from "@/app/courses/[slug]/quizzes/[quizId]/actions";
 import { ChevronLeftIcon, ChevronRightIcon, LockIcon, QuizIcon } from "@/components/ui/icons";
+import { canAccessWholeCourse } from "@/lib/course-access";
 
 export default async function QuizPage({
   params,
@@ -74,7 +75,7 @@ export default async function QuizPage({
 
         <LessonLayout
           sidebar={
-            <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} />
+            <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={await canAccessWholeCourse(course)} />
           }
           aside={
             <aside className="flex w-full flex-col gap-4">

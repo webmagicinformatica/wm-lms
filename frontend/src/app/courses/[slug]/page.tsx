@@ -442,10 +442,7 @@ export default async function CourseDetailPage({
               </section>
             )}
 
-            <section className="flex flex-col gap-3">
-              <h2 className="text-lg font-semibold text-foreground">What Students Say</h2>
-              <ReviewStack limit={3} minRating={4} />
-            </section>
+            <ReviewStack limit={3} minRating={4} title="What Students Say" />
           </div>
 
           <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20">

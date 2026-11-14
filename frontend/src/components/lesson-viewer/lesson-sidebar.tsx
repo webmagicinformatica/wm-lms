@@ -19,6 +19,7 @@ export function LessonSidebar({
   currentLessonId,
   currentQuizId,
   currentLabId,
+  unlocked = false,
 }: {
   slug: string;
   sections: SectionPublic[];
@@ -26,6 +27,8 @@ export function LessonSidebar({
   currentLessonId?: string;
   currentQuizId?: string;
   currentLabId?: string;
+  /** Viewer can open every item (enrolled, subscribed or staff): no lock icons. */
+  unlocked?: boolean;
 }) {
   const unassignedLabs = labs.filter((lab) => !lab.section_id);
   return (
@@ -81,7 +84,7 @@ export function LessonSidebar({
                           <CheckCircleIcon
                             className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-emerald-500"}`}
                           />
-                        ) : isCurrent || lesson.is_preview ? (
+                        ) : isCurrent || lesson.is_preview || unlocked ? (
                           lesson.type === "VIDEO" ? (
                             <PlayCircleIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
                           ) : (
@@ -110,7 +113,7 @@ export function LessonSidebar({
                           isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
                         }`}
                       >
-                        {isCurrent || quiz.is_preview ? (
+                        {isCurrent || quiz.is_preview || unlocked ? (
                           <QuizIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
                         ) : (
                           <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
@@ -133,8 +136,8 @@ export function LessonSidebar({
                           isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
                         }`}
                       >
-                        {isCurrent ? (
-                          <BeakerIcon className="h-4 w-4 shrink-0 text-accent" />
+                        {isCurrent || unlocked ? (
+                          <BeakerIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
                         ) : (
                           <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
                         )}
@@ -167,8 +170,8 @@ export function LessonSidebar({
                         isCurrent ? "bg-accent/10 font-medium text-accent" : "text-foreground hover:bg-background/60"
                       }`}
                     >
-                      {isCurrent ? (
-                        <BeakerIcon className="h-4 w-4 shrink-0 text-accent" />
+                      {isCurrent || unlocked ? (
+                        <BeakerIcon className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-muted"}`} />
                       ) : (
                         <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
                       )}

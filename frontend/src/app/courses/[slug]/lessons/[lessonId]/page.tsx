@@ -33,6 +33,7 @@ import {
   PlayCircleIcon,
 } from "@/components/ui/icons";
 import { getSiteFeatures } from "@/lib/site-features";
+import { canAccessWholeCourse } from "@/lib/course-access";
 
 export default async function LessonPage({
   params,
@@ -138,7 +139,7 @@ export default async function LessonPage({
 
         <LessonLayout
           sidebar={
-            <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} />
+            <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={await canAccessWholeCourse(course)} />
           }
           aside={
             <aside className="flex w-full flex-col gap-4">

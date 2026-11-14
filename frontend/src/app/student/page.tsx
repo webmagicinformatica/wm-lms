@@ -297,21 +297,24 @@ export default async function StudentDashboard() {
             )}
           </section>
 
+          {(milestones.length > 0 || myEntry) && (
           <section className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-5">
             <h2 className="text-base font-semibold">Milestone Progress</h2>
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-medium text-foreground">
-                {milestonesEarned} of {milestones.length} earned
-              </span>
-            </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-background">
-              <div
-                className="h-full rounded-full bg-accent"
-                style={{
-                  width: `${milestones.length === 0 ? 0 : Math.round((milestonesEarned / milestones.length) * 100)}%`,
-                }}
-              />
-            </div>
+            {milestones.length > 0 && (
+              <>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-medium text-foreground">
+                    {milestonesEarned} of {milestones.length} earned
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-background">
+                  <div
+                    className="h-full rounded-full bg-accent"
+                    style={{ width: `${Math.round((milestonesEarned / milestones.length) * 100)}%` }}
+                  />
+                </div>
+              </>
+            )}
             {myEntry && (
               <Link
                 href="/student/leaderboard"
@@ -322,6 +325,7 @@ export default async function StudentDashboard() {
               </Link>
             )}
           </section>
+          )}
         </div>
       </div>
     </main>

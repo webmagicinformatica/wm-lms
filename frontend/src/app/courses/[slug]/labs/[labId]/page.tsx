@@ -20,6 +20,7 @@ import {
   LockIcon,
   PlayCircleIcon,
 } from "@/components/ui/icons";
+import { canAccessWholeCourse } from "@/lib/course-access";
 
 export default async function LabPage({
   params,
@@ -82,7 +83,7 @@ export default async function LabPage({
         </nav>
 
         <LessonLayout
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} />}
+          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={await canAccessWholeCourse(course)} />}
           aside={
             <aside className="flex w-full flex-col gap-4">
               <CollapsibleCard title="Lab details">
