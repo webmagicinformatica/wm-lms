@@ -334,6 +334,7 @@ export function AdminEnrollmentsTable({
                   <td className="py-2 pr-3">
                     <div className="font-medium">{e.user_name}</div>
                     <div className="text-xs text-muted">{e.user_email}</div>
+                    {e.user_phone && <div className="text-xs text-muted">{e.user_phone}</div>}
                   </td>
                   <td className="py-2 pr-3">{e.course_title}</td>
                   <td className="py-2 pr-3">{e.source}</td>

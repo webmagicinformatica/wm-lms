@@ -950,6 +950,7 @@ export type AdminEnrollment = {
   user_id: string;
   user_name: string;
   user_email: string;
+  user_phone: string | null;
   course_id: string;
   course_title: string;
   source: EnrollmentSource;

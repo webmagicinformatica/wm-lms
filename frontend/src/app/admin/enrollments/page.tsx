@@ -120,6 +120,13 @@ export default async function AdminEnrollmentsPage({
               </button>
             </form>
             <PageSizeSelect pageSize={pageSize} basePath="/admin/enrollments" searchParams={{ q }} />
+            <a
+              href={`/admin/enrollments/export${q ? `?q=${encodeURIComponent(q)}` : ""}`}
+              download
+              className="rounded-md border border-border px-4 py-2 text-sm hover:bg-background"
+            >
+              Download CSV
+            </a>
           </div>
         </div>
 
