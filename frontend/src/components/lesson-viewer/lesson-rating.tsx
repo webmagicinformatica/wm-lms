@@ -6,101 +6,106 @@ import { submitLessonRatingAction } from "@/app/courses/[slug]/lessons/[lessonId
 import { LessonRatingSummary } from "@/lib/types";
 import { StarIcon } from "@/components/ui/icons";
 
+/**
+ * One-line "Rate this lesson" row under the lesson. A single tap on a star
+ * saves the rating (no submit step, so it costs the student one click);
+ * after that an optional comment box can be opened. Lesson ratings also
+ * roll up into the course's rating on the catalog, so this stays visible
+ * on every lesson rather than only after completion.
+ */
 export function LessonRatingWidget({
   lessonId,
   courseId,
   summary,
-  canRate,
 }: {
   lessonId: string;
   courseId: string;
   summary: LessonRatingSummary;
-  canRate: boolean;
 }) {
-  const [average, setAverage] = useState(summary.average);
-  const [count, setCount] = useState(summary.count);
   const [myRating, setMyRating] = useState(summary.my_rating?.rating ?? 0);
   const [feedback, setFeedback] = useState(summary.my_rating?.feedback ?? "");
   const [hoverRating, setHoverRating] = useState(0);
+  const [commentOpen, setCommentOpen] = useState(false);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
 
   const displayRating = hoverRating || myRating;
 
-  async function handleSubmit() {
-    if (myRating < 1) return;
+  async function save(rating: number, comment: string) {
     setStatus("saving");
     try {
-      await submitLessonRatingAction(lessonId, courseId, myRating, feedback.trim() || null);
+      await submitLessonRatingAction(lessonId, courseId, rating, comment.trim() || null);
       setStatus("saved");
-      // Optimistic local recompute: exact server-side average would need a
-      // refetch, but this keeps the UI responsive without one for the
-      // common case of a single student rating once.
-      if (summary.my_rating === null) {
-        const nextCount = count + 1;
-        const nextAverage = ((average ?? 0) * count + myRating) / nextCount;
-        setAverage(Math.round(nextAverage * 100) / 100);
-        setCount(nextCount);
-      } else {
-        const prevRating = summary.my_rating.rating;
-        const nextAverage = ((average ?? 0) * count - prevRating + myRating) / count;
-        setAverage(Math.round(nextAverage * 100) / 100);
-      }
     } catch {
       setStatus("error");
     }
   }
 
-  return (
-    <div className="flex flex-col gap-2.5">
-      {count > 0 && (
-        <span className="flex items-center gap-1 text-xs text-muted">
-          <StarIcon className="h-3 w-3 text-accent" />
-          {average?.toFixed(1)} ({count} rating{count === 1 ? "" : "s"})
-        </span>
-      )}
+  function pick(value: number) {
+    setMyRating(value);
+    void save(value, feedback);
+  }
 
-      {canRate ? (
-        <>
-          <div className="flex items-center gap-1" onMouseLeave={() => setHoverRating(0)}>
-            {[1, 2, 3, 4, 5].map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-label={`Rate ${value} star${value === 1 ? "" : "s"}`}
-                onMouseEnter={() => setHoverRating(value)}
-                onClick={() => setMyRating(value)}
-                className="p-0.5"
-              >
-                <StarIcon
-                  className={`h-7 w-7 transition-colors ${
-                    value <= displayRating ? "text-accent" : "text-border"
-                  }`}
-                />
-              </button>
-            ))}
-          </div>
+  return (
+    <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface px-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="text-sm font-medium text-foreground">
+          {myRating > 0 ? "Your rating" : "Rate this lesson"}
+        </span>
+        <div className="flex items-center" onMouseLeave={() => setHoverRating(0)}>
+          {[1, 2, 3, 4, 5].map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-label={`Rate ${value} star${value === 1 ? "" : "s"}`}
+              aria-pressed={myRating === value}
+              onMouseEnter={() => setHoverRating(value)}
+              onFocus={() => setHoverRating(value)}
+              onBlur={() => setHoverRating(0)}
+              onClick={() => pick(value)}
+              disabled={status === "saving"}
+              className="rounded p-1 disabled:opacity-60"
+            >
+              <StarIcon
+                className={`h-6 w-6 transition-colors ${value <= displayRating ? "text-accent" : "text-border"}`}
+              />
+            </button>
+          ))}
+        </div>
+        {status === "saved" && <span className="text-xs text-emerald-600 dark:text-emerald-400">Saved. Thank you!</span>}
+        {status === "error" && <span className="text-xs text-red-600">Couldn&apos;t save. Try again.</span>}
+        {myRating > 0 && !commentOpen && (
+          <button
+            type="button"
+            onClick={() => setCommentOpen(true)}
+            className="text-xs font-medium text-accent hover:text-accent-hover sm:ml-auto"
+          >
+            {feedback ? "Edit comment" : "Add a comment"}
+          </button>
+        )}
+      </div>
+
+      {commentOpen && (
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+          <label className="sr-only" htmlFor={`lesson-feedback-${lessonId}`}>
+            Comment on this lesson (optional)
+          </label>
           <textarea
+            id={`lesson-feedback-${lessonId}`}
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
-            placeholder="Write a quick feedback (optional)"
+            placeholder="What worked, or what was unclear? (optional)"
             rows={2}
-            className="rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted focus:border-accent/50 focus:outline-none"
+            className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted focus:border-accent/50 focus:outline-none"
           />
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleSubmit}
-              disabled={myRating < 1 || status === "saving"}
-              className="self-start rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
-            >
-              {status === "saving" ? "Submitting..." : "Submit feedback"}
-            </button>
-            {status === "saved" && <span className="text-xs text-emerald-600">Thanks for your feedback!</span>}
-            {status === "error" && <span className="text-xs text-red-600">Couldn&apos;t save. Try again.</span>}
-          </div>
-        </>
-      ) : (
-        count === 0 && <p className="text-xs text-muted">No ratings yet for this lesson.</p>
+          <button
+            type="button"
+            onClick={() => save(myRating, feedback).then(() => setCommentOpen(false))}
+            disabled={status === "saving"}
+            className="self-start rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+          >
+            {status === "saving" ? "Saving…" : "Send"}
+          </button>
+        </div>
       )}
     </div>
   );

@@ -128,7 +128,9 @@ export default async function LessonPage({
   const isLearner = session?.role === "STUDENT" || session?.role === "ADMIN";
   const unlocked = !requiresEnrollment && lesson !== null;
   const resources = lesson?.resources ?? [];
-  const showRating = unlocked && lesson !== null && (lesson.completed || ratingSummary.my_rating !== null);
+  // Signed-in viewers with access can rate any lesson (ratings also make up
+  // the course's rating in the catalog).
+  const showRating = unlocked && lesson !== null && session !== null;
 
   return (
     <>
@@ -211,14 +213,7 @@ export default async function LessonPage({
               }
             />
 
-            {showRating && (
-              <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-start sm:gap-6 sm:p-5">
-                <h2 className="shrink-0 text-sm font-semibold text-foreground sm:pt-1">Rate this lesson</h2>
-                <div className="min-w-0 flex-1">
-                  <LessonRatingWidget lessonId={lessonId} courseId={course.id} summary={ratingSummary} canRate />
-                </div>
-              </div>
-            )}
+            {showRating && <LessonRatingWidget lessonId={lessonId} courseId={course.id} summary={ratingSummary} />}
 
             {(resources.length > 0 || sectionDocs.length > 0) && (
               <section className="flex flex-col gap-2">

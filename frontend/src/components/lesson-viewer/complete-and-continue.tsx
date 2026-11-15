@@ -14,7 +14,7 @@ import { VIDEO_ENDED_EVENT } from "@/components/lesson-viewer/video-embed";
  *   (or just "Mark as complete" on the last item);
  * - done: a "Completed" chip (click to undo) and a plain "Next" link.
  * When the lesson's video plays to the end it's marked done automatically
- * and the page refreshes, so the rating prompt appears. A new certificate or
+ * and the page refreshes (progress and the sidebar tick update). A new certificate or
  * milestone is shown here instead of navigating away, so it isn't missed. */
 export function CompleteAndContinue({
   lessonId,
@@ -64,7 +64,7 @@ export function CompleteAndContinue({
     }
   }
 
-  // Video finished -> mark done (once) and stay, so the student can rate it.
+  // Video finished -> mark done (once) and stay on the page.
   useEffect(() => {
     async function onEnded() {
       if (completedRef.current) return;
