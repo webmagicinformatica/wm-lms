@@ -54,7 +54,7 @@ export default async function EditEventPage({
         {event.is_public && <LiveLink href={`/events/${event.id}`} />}
       </div>
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {error}
         </div>
       )}
@@ -71,7 +71,7 @@ export default async function EditEventPage({
                   <span
                     className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                       event.is_public
-                        ? "bg-green-500/10 text-green-700 dark:text-green-400"
+                        ? "bg-success/10 text-success"
                         : "bg-background text-muted"
                     }`}
                   >
@@ -79,7 +79,7 @@ export default async function EditEventPage({
                   </span>
                   <form action={deleteEventAction.bind(null, event.id)} className="ml-auto">
                     <ConfirmSubmitButton
-                      className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+                      className="rounded border border-danger/40 px-3 py-1 text-sm text-danger"
                       title={`Delete "${event.title}"?`}
                       message="This cannot be undone."
                     >

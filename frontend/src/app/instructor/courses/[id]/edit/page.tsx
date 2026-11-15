@@ -55,7 +55,9 @@ export default async function EditCoursePage({
             title={course.title}
             status={course.status}
             updatedAt={course.updated_at ?? null}
-            previewHref={course.status === "DRAFT" || course.status === "ARCHIVED" ? null : `/courses/${course.slug}`}
+            // Drafts/archived courses render for ADMIN and the owning
+            // instructor only (GET /api/catalog/courses/{slug}).
+            previewHref={`/courses/${course.slug}`}
             coursesHref={session.role === "ADMIN" ? "/admin/courses" : "/instructor/courses"}
             publishAction={publishCourseAction.bind(null, course.id, "PUBLISHED")}
             comingSoonAction={publishCourseAction.bind(null, course.id, "COMING_SOON")}
@@ -67,7 +69,7 @@ export default async function EditCoursePage({
           {error && (
             <div
               role="alert"
-              className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-800 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-300"
+              className="rounded-md border border-danger/40 bg-danger/10 p-3 text-sm text-danger"
             >
               {error}
             </div>
@@ -80,9 +82,9 @@ export default async function EditCoursePage({
           <CourseEditorTabPanel id="details" part="danger" className="max-w-2xl">
             <section
               aria-labelledby="danger-zone-heading"
-              className="flex flex-col gap-3 rounded-lg border border-red-300 p-4 dark:border-red-500/40"
+              className="flex flex-col gap-3 rounded-lg border border-danger/40 p-4"
             >
-              <h2 id="danger-zone-heading" className="text-sm font-semibold text-red-700 dark:text-red-400">
+              <h2 id="danger-zone-heading" className="text-sm font-semibold text-danger">
                 Danger zone
               </h2>
               {course.status === "DRAFT" ? (

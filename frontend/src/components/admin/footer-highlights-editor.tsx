@@ -51,7 +51,7 @@ export function FooterHighlightsEditor({ defaultValue }: { defaultValue: FooterH
             placeholder="e.g. Instructor-Led Training"
             className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
           />
-          <button type="button" onClick={() => removeItem(index)} className="text-xs text-red-600">
+          <button type="button" onClick={() => removeItem(index)} className="text-xs text-danger">
             Remove
           </button>
         </div>

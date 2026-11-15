@@ -97,7 +97,7 @@ export function AdminCandidatesTable({
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
                       candidate.has_premium_access
-                        ? "bg-green-500/15 text-green-800 dark:text-green-300"
+                        ? "bg-success/15 text-success"
                         : "bg-background text-muted"
                     }`}
                   >

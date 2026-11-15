@@ -24,7 +24,7 @@ export function AdminListFooter({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <PageSizeSelect pageSize={pageSize} basePath={basePath} searchParams={searchParams} />
-      {totalPages > 1 ? (
+      {totalPages > 1 || page > totalPages ? (
         <Pagination
           page={page}
           pageSize={pageSize}

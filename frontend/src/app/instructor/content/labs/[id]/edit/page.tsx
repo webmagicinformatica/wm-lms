@@ -33,7 +33,7 @@ export default async function EditLibraryLabPage({
         </p>
       </div>
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
 
       <EditorTabs

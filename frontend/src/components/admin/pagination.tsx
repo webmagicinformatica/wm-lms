@@ -14,7 +14,6 @@ export function Pagination({
   searchParams: Record<string, string | undefined>;
 }) {
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  if (totalPages <= 1) return null;
 
   function hrefFor(targetPage: number) {
     const params = new URLSearchParams();
@@ -24,6 +23,23 @@ export function Pagination({
     params.set("page", String(targetPage));
     return `${basePath}?${params.toString()}`;
   }
+
+  if (page > totalPages) {
+    // e.g. the last row on the final page was just deleted: the table is
+    // empty, so offer the way back instead of "Showing 51–40 of 40".
+    return (
+      <p className="text-sm text-muted">
+        Page {page} is past the end of this list.{" "}
+        <Link
+          href={hrefFor(totalPages)}
+          className="font-semibold text-foreground underline underline-offset-4 hover:text-accent"
+        >
+          Go to the last page ({totalPages})
+        </Link>
+      </p>
+    );
+  }
+  if (totalPages <= 1) return null;
 
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);

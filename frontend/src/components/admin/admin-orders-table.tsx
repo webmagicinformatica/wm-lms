@@ -28,9 +28,9 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
 
 // Tinted pill + a text colour that clears 4.5:1 on both themes' surfaces.
 const STATUS_STYLES: Record<OrderStatus, string> = {
-  PAID: "bg-green-500/15 text-green-800 dark:text-green-300",
-  CREATED: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
-  FAILED: "bg-red-500/15 text-red-800 dark:text-red-300",
+  PAID: "bg-success/15 text-success",
+  CREATED: "bg-warning/15 text-warning",
+  FAILED: "bg-danger/15 text-danger",
   CANCELLED: "bg-background text-muted",
 };
 
@@ -239,7 +239,7 @@ export function AdminOrdersTable({
                         aria-label={`Delete order ${shortId(order.id)}`}
                         disabled={isPending}
                         onClick={() => setConfirmIds([order.id])}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted hover:bg-red-500/10 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50 dark:hover:text-red-300"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted hover:bg-danger/10 hover:text-danger focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
                       >
                         <TrashIcon className="h-4 w-4" />
                       </button>

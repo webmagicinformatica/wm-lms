@@ -12,6 +12,7 @@ from app.core.access import (
     has_course_access,
 )
 from app.core.deps import get_current_user, get_current_user_optional
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.database import get_db
 from app.models.catalog_settings import CatalogSettings
 from app.models.course import (
@@ -29,7 +30,7 @@ from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
 from app.models.quiz_attempt import QuizAttempt
 from app.models.reference_document import CourseReferenceDocAttachment
-from app.models.user import User
+from app.models.user import Role, User
 from app.schemas.achievement import AchievementStudentRead
 from app.schemas.certificate import CertificateRead
 from app.schemas.course import (
@@ -122,7 +123,7 @@ async def list_catalog_courses(
 
     filters = [Course.status == CourseStatus.PUBLISHED]
     if q:
-        filters.append(Course.title.ilike(f"%{q}%"))
+        filters.append(Course.title.ilike(contains_pattern(q), escape=LIKE_ESCAPE))
     if category_id:
         filters.append(Course.category_id == category_id)
 
@@ -157,6 +158,12 @@ async def list_catalog_courses(
     )
 
 
+def _can_preview_unpublished(user: User | None, course: Course) -> bool:
+    return user is not None and (
+        user.role == Role.ADMIN or (user.role == Role.INSTRUCTOR and user.id == course.instructor_id)
+    )
+
+
 @router.get("/catalog/courses/{slug}", response_model=CourseCatalogDetail)
 async def get_catalog_course(
     slug: str,
@@ -164,13 +171,14 @@ async def get_catalog_course(
     db: AsyncSession = Depends(get_db),
 ) -> CourseCatalogDetail:
     course = await db.scalar(
-        select(Course)
-        .where(Course.slug == slug, Course.status.in_([CourseStatus.PUBLISHED, CourseStatus.COMING_SOON]))
-        .options(
-            *CATALOG_DETAIL_OPTIONS
-        )
+        select(Course).where(Course.slug == slug).options(*CATALOG_DETAIL_OPTIONS)
     )
-    if course is None:
+    # Drafts/archived courses 404 for everyone except an ADMIN or the owning
+    # INSTRUCTOR, so the course editor's Preview works before publishing.
+    if course is None or (
+        course.status not in (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)
+        and not _can_preview_unpublished(user, course)
+    ):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
 
     average_rating, rating_count = (await _course_rating_map(db, [course.id])).get(course.id, (None, 0))

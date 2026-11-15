@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
-import { apiFetch } from "@/lib/api-client";
+import { apiFetch, settledOrNull } from "@/lib/api-client";
 import { formatMoney } from "@/lib/format-money";
 import type {
   AdminAttentionItem,
@@ -10,6 +10,7 @@ import type {
   AdminDashboardRange,
 } from "@/lib/types";
 import { AdminPage } from "@/components/admin/admin-page";
+import { RetryButton } from "@/components/admin/retry-button";
 import { WeeklyBarsChart } from "@/components/admin/weekly-bars-chart";
 import { LogoutButton } from "@/components/logout-button";
 import { PlusIcon } from "@/components/ui/icons";
@@ -42,7 +43,7 @@ function Delta({ changePercent, suffix }: { changePercent: number | null; suffix
   if (changePercent === null) return <span className="text-sm text-muted">No data for the {suffix}</span>;
   const up = changePercent >= 0;
   return (
-    <span className={`text-sm font-medium ${up ? "text-green-700 dark:text-green-400" : "text-red-700 dark:text-red-400"}`}>
+    <span className={`text-sm font-medium ${up ? "text-success" : "text-danger"}`}>
       <span aria-hidden="true">{up ? "▲" : "▼"} </span>
       <span className="sr-only">{up ? "Up" : "Down"} </span>
       {Math.abs(changePercent)}% vs {suffix}
@@ -74,15 +75,15 @@ function KpiCard({
 }
 
 const SEVERITY_STYLES: Record<AdminAttentionItem["severity"], { dot: string; label: string }> = {
-  critical: { dot: "bg-red-600 dark:bg-red-400", label: "Critical" },
-  warning: { dot: "bg-amber-500 dark:bg-amber-400", label: "Warning" },
+  critical: { dot: "bg-danger", label: "Critical" },
+  warning: { dot: "bg-warning", label: "Warning" },
   info: { dot: "bg-blue-600 dark:bg-blue-400", label: "Info" },
 };
 
 const ORDER_STATUS_STYLES: Record<AdminDashboardOrder["status"], string> = {
-  PAID: "bg-green-500/10 text-green-700 dark:text-green-400",
-  CREATED: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  FAILED: "bg-red-500/10 text-red-700 dark:text-red-400",
+  PAID: "bg-success/10 text-success",
+  CREATED: "bg-warning/10 text-warning",
+  FAILED: "bg-danger/10 text-danger",
   CANCELLED: "bg-background text-muted",
 };
 
@@ -122,9 +123,65 @@ export default async function AdminDashboardPage({
   const { range: rawRange } = await searchParams;
   const range = RANGES.find((r) => r.key === rawRange) ?? RANGES[1];
 
-  const data = await apiFetch<AdminDashboard>(`/api/admin/dashboard?range=${range.key}`);
   // eslint-disable-next-line react-hooks/purity -- server component, rendered once per request
   const now = Date.now();
+  const actions = (
+    <>
+      <nav aria-label="Date range" className="flex gap-1 rounded-lg border border-border bg-surface p-1">
+        {RANGES.map((r) => (
+          <Link
+            key={r.key}
+            href={`/admin?range=${r.key}`}
+            aria-current={r.key === range.key ? "page" : undefined}
+            className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+              r.key === range.key ? "bg-accent text-accent-foreground" : "text-foreground hover:bg-background"
+            }`}
+          >
+            {r.label}
+          </Link>
+        ))}
+      </nav>
+      <Link
+        href="/instructor/courses/new"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <PlusIcon className="h-4 w-4" />
+        New course
+      </Link>
+      <LogoutButton />
+    </>
+  );
+  const description = (
+    <>
+      {formatDay(new Date(now).toISOString(), { weekday: "long", day: "numeric", month: "long" })} · figures for the{" "}
+      {range.long}
+    </>
+  );
+
+  // Everything comes from one endpoint, so a failure here would otherwise
+  // take the whole page to the admin error screen. Keep the page (title,
+  // range picker, nav) and show an inline card with a retry instead; a 401
+  // still goes to /login (settledOrNull).
+  const [dashboard] = await Promise.allSettled([
+    apiFetch<AdminDashboard>(`/api/admin/dashboard?range=${range.key}`),
+  ]);
+  const data = settledOrNull(dashboard, "admin dashboard");
+  if (!data) {
+    return (
+      <AdminPage title="Dashboard" description={description} actions={actions}>
+        <section
+          role="alert"
+          className="flex flex-col items-start gap-3 rounded-xl border border-l-4 border-border border-l-danger bg-surface p-5"
+        >
+          <h2 className="text-base font-semibold text-foreground">The dashboard figures couldn&apos;t load</h2>
+          <p className="text-sm text-muted">
+            Something went wrong while fetching the numbers. Try again, or open a section from the menu.
+          </p>
+          <RetryButton />
+        </section>
+      </AdminPage>
+    );
+  }
   const { kpis, counts } = data;
   const subsNet = kpis.active_subscriptions.current - kpis.active_subscriptions.previous;
   const previousLabel = `previous ${range.label}`;
@@ -156,38 +213,8 @@ export default async function AdminDashboardPage({
   return (
     <AdminPage
       title="Dashboard"
-      description={
-        <>
-          {formatDay(new Date(now).toISOString(), { weekday: "long", day: "numeric", month: "long" })} · figures for the{" "}
-          {range.long}
-        </>
-      }
-      actions={
-        <>
-          <nav aria-label="Date range" className="flex gap-1 rounded-lg border border-border bg-surface p-1">
-            {RANGES.map((r) => (
-              <Link
-                key={r.key}
-                href={`/admin?range=${r.key}`}
-                aria-current={r.key === range.key ? "page" : undefined}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
-                  r.key === range.key ? "bg-accent text-accent-foreground" : "text-foreground hover:bg-background"
-                }`}
-              >
-                {r.label}
-              </Link>
-            ))}
-          </nav>
-          <Link
-            href="/instructor/courses/new"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <PlusIcon className="h-4 w-4" />
-            New course
-          </Link>
-          <LogoutButton />
-        </>
-      }
+      description={description}
+      actions={actions}
     >
       <section aria-label="Key metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard label="Revenue" value={formatMoney(kpis.revenue.current)} href="/admin/orders">
@@ -203,14 +230,16 @@ export default async function AdminDashboardPage({
           <span
             className={`text-sm font-medium ${
               subsNet > 0
-                ? "text-green-700 dark:text-green-400"
+                ? "text-success"
                 : subsNet < 0
-                  ? "text-red-700 dark:text-red-400"
+                  ? "text-danger"
                   : "text-muted"
             }`}
           >
             {subsNet === 0 ? "No net change" : `${subsNet > 0 ? "▲" : "▼"} ${Math.abs(subsNet)} net ${subsNet > 0 ? "new" : "lost"}`}{" "}
             in {range.long}
+            {/* previous is reconstructed from cancellations, so reactivations skew it */}
+            <span className="text-muted"> (approx.)</span>
           </span>
         </KpiCard>
       </section>

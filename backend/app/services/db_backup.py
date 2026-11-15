@@ -1,11 +1,12 @@
 import asyncio
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
@@ -24,6 +25,38 @@ _FREQUENCY_MIN_HOURS = {
     BackupFrequency.WEEKLY: 24 * 6,
     BackupFrequency.MONTHLY: 24 * 27,
 }
+
+# A RUNNING row older than this is assumed orphaned (e.g. the process
+# restarted mid-dump) and is marked FAILED so it no longer blocks new runs.
+RUNNING_BACKUP_STALE_AFTER = timedelta(hours=2)
+_INTERRUPTED_MESSAGE = "Interrupted: the server stopped before this backup finished."
+
+
+class BackupAlreadyRunning(Exception):
+    """Another backup holds the single RUNNING slot (enforced in the DB by
+    the uq_db_backups_one_running partial unique index)."""
+
+
+async def fail_orphaned_backups(db: AsyncSession, *, older_than: timedelta | None = None) -> int:
+    """Marks RUNNING rows FAILED -- all of them (on startup, when no dump can
+    still be in progress in this single-process app) or only those older
+    than ``older_than``. Returns how many rows were updated."""
+    now = datetime.now(timezone.utc)
+    stmt = update(DbBackup).where(DbBackup.status == BackupStatus.RUNNING)
+    if older_than is not None:
+        stmt = stmt.where(DbBackup.started_at < now - older_than)
+    result = await db.execute(
+        stmt.values(status=BackupStatus.FAILED, error_message=_INTERRUPTED_MESSAGE, finished_at=now)
+    )
+    await db.commit()
+    return result.rowcount or 0
+
+
+async def fail_orphaned_backups_on_startup() -> None:
+    async with AsyncSessionLocal() as db:
+        count = await fail_orphaned_backups(db)
+    if count:
+        logger.warning("marked %d interrupted backup(s) as FAILED on startup", count)
 
 
 async def get_backup_settings(db: AsyncSession) -> BackupSettings | None:
@@ -89,10 +122,18 @@ async def _apply_retention(db: AsyncSession, retention_count: int) -> None:
 async def start_backup_record(db: AsyncSession, trigger: BackupTrigger) -> DbBackup:
     """Inserts the RUNNING log row a backup run will fill in. Split from
     perform_backup so the manual "Run backup now" route can return
-    immediately and let the UI poll the row's status while pg_dump runs."""
+    immediately and let the UI poll the row's status while pg_dump runs.
+    Raises BackupAlreadyRunning if another backup is in progress."""
+    await fail_orphaned_backups(db, older_than=RUNNING_BACKUP_STALE_AFTER)
     record = DbBackup(status=BackupStatus.RUNNING, trigger=trigger)
     db.add(record)
-    await db.commit()
+    try:
+        await db.commit()
+    except IntegrityError as exc:
+        # The partial unique index allows only one RUNNING row: a manual or
+        # scheduled backup is already in progress.
+        await db.rollback()
+        raise BackupAlreadyRunning() from exc
     await db.refresh(record)
     return record
 
@@ -154,4 +195,7 @@ async def maybe_run_scheduled_backup() -> None:
             if elapsed_hours < _FREQUENCY_MIN_HOURS[settings.frequency]:
                 return
 
-        await run_backup(db, BackupTrigger.SCHEDULED)
+        try:
+            await run_backup(db, BackupTrigger.SCHEDULED)
+        except BackupAlreadyRunning:
+            logger.info("scheduled backup skipped: another backup is already running")

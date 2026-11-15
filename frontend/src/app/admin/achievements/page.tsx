@@ -91,7 +91,7 @@ function AchievementRow({ achievement, quizzes }: { achievement: Achievement; qu
         </Link>
         <form action={deleteAchievementAction.bind(null, achievement.id)}>
           <ConfirmSubmitButton
-            className="text-xs text-red-600"
+            className="text-xs text-danger"
             title={`Delete "${achievement.title}"?`}
             message="This cannot be undone."
           >
@@ -123,7 +123,7 @@ export default async function AdminAchievementsPage({
     >
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
 
       <form

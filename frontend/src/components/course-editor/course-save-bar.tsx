@@ -6,6 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { EyeIcon } from "@/components/ui/icons";
 import { CourseStatus } from "@/lib/types";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 
 type StatusAction = (formData: FormData) => void | Promise<void>;
 
@@ -18,7 +19,7 @@ const STATUS_LABELS: Record<CourseStatus, string> = {
 
 const STATUS_PILL: Record<CourseStatus, string> = {
   DRAFT: "border-border bg-background text-muted",
-  PUBLISHED: "border-green-600/30 bg-green-500/10 text-green-800 dark:text-green-300",
+  PUBLISHED: "border-success/30 bg-success/10 text-success",
   COMING_SOON: "border-sky-600/30 bg-sky-500/10 text-sky-800 dark:text-sky-300",
   ARCHIVED: "border-border bg-background text-muted",
 };
@@ -128,21 +129,26 @@ export function CourseSaveBar({
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty, saving]);
 
-  function confirmDiscard(event: React.FormEvent<HTMLFormElement>) {
-    if (
-      dirty &&
-      !window.confirm("You have unsaved changes. Changing the status reloads the editor and discards them. Continue?")
-    ) {
-      event.preventDefault();
-    }
-  }
-
+  // With unsaved meta edits, a status change asks first (same dialog as the
+  // editor's deletes) because its redirect reloads the editor.
   const statusForm = (action: StatusAction, label: string, primary: boolean) => (
-    <form action={action} onSubmit={confirmDiscard}>
+    <form action={action}>
       <input type="hidden" name="return_to" value={returnTo} />
-      <button type="submit" className={primary ? primaryBtn : ghostBtn}>
-        {label}
-      </button>
+      {dirty ? (
+        <ConfirmSubmitButton
+          className={primary ? primaryBtn : ghostBtn}
+          title="Discard unsaved changes?"
+          message="Changing the status reloads the editor, so your unsaved changes will be lost. Save first to keep them."
+          confirmLabel={`Discard and ${label.charAt(0).toLowerCase()}${label.slice(1)}`}
+          pendingLabel="Updating…"
+        >
+          {label}
+        </ConfirmSubmitButton>
+      ) : (
+        <button type="submit" className={primary ? primaryBtn : ghostBtn}>
+          {label}
+        </button>
+      )}
     </form>
   );
 
@@ -188,7 +194,17 @@ export function CourseSaveBar({
 
       <div className="flex flex-wrap items-center gap-2">
         {previewHref ? (
-          <a href={previewHref} target="_blank" rel="noopener noreferrer" className={ghostBtn}>
+          <a
+            href={previewHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={ghostBtn}
+            title={
+              status === "DRAFT" || status === "ARCHIVED"
+                ? "Not public yet: only admins and this course's instructor can open the page."
+                : undefined
+            }
+          >
             <EyeIcon className="h-4 w-4" />
             Preview
             <span className="sr-only">(opens in a new tab)</span>

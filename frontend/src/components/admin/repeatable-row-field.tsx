@@ -62,7 +62,7 @@ export function RepeatableRowField({
               <button
                 type="button"
                 onClick={() => removeRow(index)}
-                className="text-xs text-red-600"
+                className="text-xs text-danger"
               >
                 Remove
               </button>

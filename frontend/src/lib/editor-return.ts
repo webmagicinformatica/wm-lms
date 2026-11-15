@@ -10,12 +10,31 @@
  * so `return_to` can't be abused as an open redirect.
  */
 
-const COURSE_EDITOR_PATH = /^\/instructor\/courses\/[A-Za-z0-9-]+\/edit(?:\?[^#\s]*)?$/;
+const COURSE_EDITOR_PATH = /^\/instructor\/courses\/[A-Za-z0-9-]+\/edit$/;
+/** The only query params the course editor reads (tab, selected item). */
+const EDITOR_PARAMS = ["tab", "item"] as const;
 
 export function readReturnTo(formData: FormData | undefined, fallback: string): string {
   const raw = formData?.get("return_to");
-  if (typeof raw !== "string" || !COURSE_EDITOR_PATH.test(raw)) return fallback;
-  return raw;
+  // Must be a plain root-relative path: not `//host`, `/\host`, or absolute.
+  if (typeof raw !== "string" || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\")) {
+    return fallback;
+  }
+  let url: URL;
+  try {
+    url = new URL(raw, "http://localhost");
+  } catch {
+    return fallback;
+  }
+  if (url.origin !== "http://localhost" || !COURSE_EDITOR_PATH.test(url.pathname)) return fallback;
+  // Re-serialize only the known params, dropping anything else.
+  const params = new URLSearchParams();
+  for (const key of EDITOR_PARAMS) {
+    const value = url.searchParams.get(key);
+    if (value) params.set(key, value);
+  }
+  const query = params.toString();
+  return query ? `${url.pathname}?${query}` : url.pathname;
 }
 
 /** Like readReturnTo, but only accepts the editor of one specific course. */

@@ -8,6 +8,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.access import require_plan_feature
 from app.core.deps import get_current_user, require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.core.slugify import slugify
 from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
@@ -207,10 +208,11 @@ async def list_jobs(
     filters = [JobOpportunity.status == JobStatus.PUBLISHED]
     if q:
         filters.append(
-            JobOpportunity.title.ilike(f"%{q}%") | JobOpportunity.company_name.ilike(f"%{q}%")
+            JobOpportunity.title.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
+            | JobOpportunity.company_name.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
         )
     if location:
-        filters.append(JobOpportunity.location.ilike(f"%{location}%"))
+        filters.append(JobOpportunity.location.ilike(contains_pattern(location), escape=LIKE_ESCAPE))
     if employment_type:
         filters.append(JobOpportunity.employment_type == employment_type)
     if work_mode:

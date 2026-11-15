@@ -150,7 +150,7 @@ export function AdminCommunityReportsTable({
                 <div className="mb-1 text-xs text-muted">
                   Post by {report.post.author_name} ({report.post.author_role})
                   {report.post.is_removed && (
-                    <span className="ml-2 rounded-full bg-red-500/10 px-2 py-0.5 text-red-600">Removed</span>
+                    <span className="ml-2 rounded-full bg-danger/10 px-2 py-0.5 text-danger">Removed</span>
                   )}
                 </div>
                 <p className="whitespace-pre-wrap text-foreground">{report.post.body ?? "[removed]"}</p>
@@ -203,7 +203,7 @@ export function AdminCommunityReportsTable({
                           }
                         });
                       }}
-                      className="rounded-md border border-red-300 px-2.5 py-1 text-red-600 hover:bg-red-500/10 disabled:opacity-50"
+                      className="rounded-md border border-danger/40 px-2.5 py-1 text-danger hover:bg-danger/10 disabled:opacity-50"
                     >
                       Remove post
                     </button>

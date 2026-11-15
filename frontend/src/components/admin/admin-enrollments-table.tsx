@@ -128,7 +128,7 @@ function EnrollmentEditForm({
           </label>
         </div>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-danger">{error}</p>}
 
         <div className="flex justify-end gap-2">
           <button
@@ -281,7 +281,7 @@ export function AdminEnrollmentsTable({
             type="button"
             disabled={isPending}
             onClick={handleBulkDelete}
-            className="rounded-md border border-red-300 px-2.5 py-1 text-red-600 hover:bg-red-500/10 disabled:opacity-50"
+            className="rounded-md border border-danger/40 px-2.5 py-1 text-danger hover:bg-danger/10 disabled:opacity-50"
           >
             Delete
           </button>
@@ -341,7 +341,7 @@ export function AdminEnrollmentsTable({
                   <td className="py-2 pr-3">
                     <span
                       className={`rounded-full px-2 py-0.5 text-xs ${
-                        e.status === "ACTIVE" ? "bg-green-100 text-green-800" : "bg-background text-muted"
+                        e.status === "ACTIVE" ? "bg-success/10 text-success" : "bg-background text-muted"
                       }`}
                     >
                       {e.status}
@@ -367,7 +367,7 @@ export function AdminEnrollmentsTable({
                         aria-label="Delete enrollment"
                         disabled={isPending && pendingId === e.id}
                         onClick={() => handleDeleteOne(e)}
-                        className="flex h-7 w-7 items-center justify-center rounded-md text-muted hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
+                        className="flex h-7 w-7 items-center justify-center rounded-md text-muted hover:bg-danger/10 hover:text-danger disabled:opacity-50"
                       >
                         <TrashIcon />
                       </button>

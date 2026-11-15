@@ -51,6 +51,7 @@ SOURCE_LABELS = {
     "lead_capture": "Lead form / brochure download",
     "contact_form": "Contact form",
     "advisor_enquiry": "Talk to Advisor booking",
+    "profile_update": "Name changed (My Profile)",
 }
 
 # Fire-and-forget sends are scheduled via asyncio.create_task -- keep a

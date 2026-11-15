@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { KeyboardEvent, useEffect, useRef, useState, useTransition } from "react";
 
 import { SearchIcon } from "@/components/ui/icons";
@@ -24,13 +24,15 @@ export function MyCoursesToolbar({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const [, startTransition] = useTransition();
   const [query, setQuery] = useState(q);
   const tabRefs = useRef<Record<CourseTab, HTMLButtonElement | null>>({ progress: null, completed: null, all: null });
 
   function navigate(changes: Partial<{ tab: string; q: string; sort: string }>) {
-    const params = new URLSearchParams(searchParams.toString());
+    // Read the live URL, not the searchParams captured at render: the
+    // debounced search below can fire after a tab click has already changed
+    // ?tab=, and a stale snapshot would drop it.
+    const params = new URLSearchParams(window.location.search);
     for (const [key, value] of Object.entries(changes)) {
       if (value) params.set(key, value);
       else params.delete(key);

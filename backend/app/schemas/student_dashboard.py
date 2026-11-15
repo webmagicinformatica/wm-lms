@@ -23,6 +23,7 @@ class StudentEnrollmentSummary(BaseModel):
     status: EnrollmentStatus
     enrolled_at: datetime
     lesson_count: int
+    total_duration_seconds: int
     completed_count: int
     percent: float
     last_activity_at: datetime | None

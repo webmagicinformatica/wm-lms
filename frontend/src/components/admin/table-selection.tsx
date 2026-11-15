@@ -114,7 +114,7 @@ export const BULK_BUTTON_CLASS =
   "inline-flex min-h-9 items-center gap-2 rounded-lg border border-border px-3 font-medium hover:bg-background focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50";
 
 export const BULK_DANGER_BUTTON_CLASS =
-  "inline-flex min-h-9 items-center gap-2 rounded-lg border border-red-300 px-3 font-medium text-red-700 hover:bg-red-500/10 focus-visible:outline-2 focus-visible:outline-red-500 disabled:opacity-50 dark:border-red-900 dark:text-red-300";
+  "inline-flex min-h-9 items-center gap-2 rounded-lg border border-danger/40 px-3 font-medium text-danger hover:bg-danger/10 focus-visible:outline-2 focus-visible:outline-danger disabled:opacity-50";
 
 /**
  * Destructive-action confirmation that makes the admin type a word (DELETE)
@@ -179,7 +179,7 @@ export function TypedConfirmDialog({
       >
         <div
           aria-hidden="true"
-          className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-500/15 text-red-700 dark:text-red-300"
+          className="flex h-11 w-11 items-center justify-center rounded-xl bg-danger/15 text-danger"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
@@ -213,7 +213,7 @@ export function TypedConfirmDialog({
           <button
             type="submit"
             disabled={!matches || pending}
-            className="min-h-11 rounded-lg bg-red-600 px-4 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 rounded-lg bg-danger px-4 text-sm font-semibold text-danger-foreground hover:bg-danger/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50"
           >
             {pending ? "Deleting…" : confirmLabel}
           </button>

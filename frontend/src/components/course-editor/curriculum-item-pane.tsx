@@ -210,7 +210,7 @@ export async function CurriculumItemPane({
                     : "This removes the empty section. This can't be undone."
                 }
                 confirmLabel="Delete section"
-                className={`${toolBtn} border-red-300 text-red-700 hover:bg-red-500/10 dark:border-red-500/40 dark:text-red-400`}
+                className={`${toolBtn} border-danger/40 text-danger hover:bg-danger/10`}
               >
                 Delete section
               </ConfirmSubmitButton>
@@ -276,7 +276,7 @@ export async function CurriculumItemPane({
                 message="It stays in your content library and in any other course using it."
                 confirmLabel="Remove"
                 pendingLabel="Removing…"
-                className={`${toolBtn} border-red-300 text-red-700 hover:bg-red-500/10 dark:border-red-500/40 dark:text-red-400`}
+                className={`${toolBtn} border-danger/40 text-danger hover:bg-danger/10`}
               >
                 Remove from course…
               </ConfirmSubmitButton>
@@ -329,7 +329,7 @@ export async function CurriculumItemPane({
       message="It stays in your content library and in any other course using it. Students lose access to it in this course."
       confirmLabel="Remove"
       pendingLabel="Removing…"
-      className={`${toolBtn} border-red-300 text-red-700 hover:bg-red-500/10 dark:border-red-500/40 dark:text-red-400`}
+      className={`${toolBtn} border-danger/40 text-danger hover:bg-danger/10`}
     >
       Remove from course…
     </ConfirmSubmitButton>

@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.database import get_db
 from app.models.google_calendar import GoogleCalendarSettings, GoogleCalendarSyncLog, GoogleCalendarSyncStatus
 from app.models.user import Role, User
@@ -127,9 +128,10 @@ def _filter_logs(query, source: str | None, sync_status: GoogleCalendarSyncStatu
     if sync_status:
         query = query.where(GoogleCalendarSyncLog.status == sync_status)
     if q:
-        pattern = f"%{q}%"
+        pattern = contains_pattern(q)
         query = query.where(
-            GoogleCalendarSyncLog.summary.ilike(pattern) | GoogleCalendarSyncLog.attendees.ilike(pattern)
+            GoogleCalendarSyncLog.summary.ilike(pattern, escape=LIKE_ESCAPE)
+            | GoogleCalendarSyncLog.attendees.ilike(pattern, escape=LIKE_ESCAPE)
         )
     return query
 

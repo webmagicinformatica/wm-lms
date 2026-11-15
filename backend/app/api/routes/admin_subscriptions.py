@@ -14,6 +14,7 @@ from app.api.routes.subscriptions import LIVE_STATUSES, get_plan_definition
 from app.core.access import get_live_subscription
 from app.core.csv_export import csv_cell
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionSource, SubscriptionStatus
@@ -54,7 +55,10 @@ def _filtered_subscriptions(
     if plan is not None:
         query = query.where(Subscription.plan == plan)
     if q:
-        query = query.where(User.email.ilike(f"%{q}%") | User.name.ilike(f"%{q}%"))
+        pattern = contains_pattern(q)
+        query = query.where(
+            User.email.ilike(pattern, escape=LIKE_ESCAPE) | User.name.ilike(pattern, escape=LIKE_ESCAPE)
+        )
     if ids:
         query = query.where(Subscription.id.in_(ids))
     return query

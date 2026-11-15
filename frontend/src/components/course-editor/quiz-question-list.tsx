@@ -9,7 +9,7 @@ import { McqData, MatchData, QuizQuestion, TrueFalseData } from "@/lib/types";
 const iconBtn =
   "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-background";
 const dangerIconBtn =
-  "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400";
+  "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-danger/10 hover:text-danger";
 
 const TYPE_LABELS: Record<QuizQuestion["type"], string> = {
   MCQ: "Multiple choice",

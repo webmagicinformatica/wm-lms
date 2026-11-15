@@ -3,6 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import { KeyboardEvent, ReactNode, useRef } from "react";
 
+import { CheckCircleIcon, XCircleIcon } from "@/components/ui/icons";
+
 const TABS = [
   { key: "profile", label: "Profile" },
   { key: "career", label: "Career profile" },
@@ -14,6 +16,37 @@ export type ProfileTabKey = (typeof TABS)[number]["key"];
 
 function parseTab(value: string | null): ProfileTabKey {
   return TABS.some((t) => t.key === value) ? (value as ProfileTabKey) : "profile";
+}
+
+/** The ?error= / ?success= banner after a profile form redirect. Read on the
+ * client so it goes away when selectTab drops those params (a server-rendered
+ * banner would stay above a different tab until the next reload). */
+export function ProfileFlash() {
+  const searchParams = useSearchParams();
+  const error = searchParams.get("error");
+  const success = searchParams.get("success");
+  return (
+    <>
+      {error && (
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl border border-danger/50 bg-danger/10 p-4 text-sm text-foreground"
+        >
+          <XCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-danger" />
+          {error}
+        </div>
+      )}
+      {success && (
+        <div
+          role="status"
+          className="flex items-start gap-2 rounded-xl border border-success/50 bg-success/10 p-4 text-sm text-foreground"
+        >
+          <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-success" />
+          {success}
+        </div>
+      )}
+    </>
+  );
 }
 
 /** WAI-ARIA tabs for My Profile: arrow keys / Home / End move between tabs

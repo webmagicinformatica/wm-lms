@@ -8,7 +8,7 @@ import { PlusIcon, TrashIcon } from "@/components/ui/icons";
 
 const fieldClass = "rounded-md border border-border bg-surface px-3 py-2";
 const iconBtn =
-  "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400";
+  "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-danger/10 hover:text-danger";
 
 /**
  * Builds the `data` JSON blob the backend expects per question type (see

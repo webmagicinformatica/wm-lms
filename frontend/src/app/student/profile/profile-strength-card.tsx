@@ -43,7 +43,7 @@ export function ProfileStrengthCard({ items }: { items: StrengthItem[] }) {
         {items.map((item) => (
           <li key={item.label} className="flex items-center gap-2.5 text-sm">
             {item.done ? (
-              <CheckCircleIcon className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircleIcon className="h-5 w-5 shrink-0 text-success" />
             ) : (
               <span aria-hidden="true" className="h-5 w-5 shrink-0 rounded-full border-2 border-border" />
             )}

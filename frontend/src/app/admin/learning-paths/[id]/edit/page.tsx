@@ -41,7 +41,7 @@ export default async function EditLearningPathPage({
         {path.status === "PUBLISHED" && <LiveLink href={`/learning-paths/${path.slug}`} />}
       </div>
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {error}
         </div>
       )}

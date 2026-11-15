@@ -134,7 +134,8 @@ export function CurriculumTree({
         </span>
       </div>
       <p className="text-xs text-muted">
-        Drag to reorder, or select an item and use Move up / Move down.
+        Drag to reorder within a section, or select an item and use Move up / Move down. To move an
+        item to another section, remove it here and add it there.
         <span role="status" aria-live="polite" className="ml-1 font-medium text-foreground">
           {pending ? "Saving new order…" : ""}
         </span>

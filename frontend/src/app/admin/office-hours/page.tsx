@@ -95,7 +95,7 @@ export default async function AdminOfficeHoursPage({
       </div>
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
 
       <InstructorSelect instructors={instructors} selectedId={instructorId} basePath="/admin/office-hours" />
@@ -165,7 +165,7 @@ export default async function AdminOfficeHoursPage({
                           ariaLabel="Delete slot"
                           title={`Delete the ${formatSlot(slot.starts_at)} slot?`}
                           message="This cannot be undone."
-                          className="flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-500/10 hover:text-red-600"
+                          className="flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-danger/10 hover:text-danger"
                         >
                           <TrashIcon />
                         </ConfirmSubmitButton>

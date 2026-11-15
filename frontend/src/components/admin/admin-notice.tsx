@@ -2,12 +2,12 @@ import { CheckCircleIcon, XCircleIcon } from "@/components/ui/icons";
 
 const TONES = {
   error: {
-    border: "border-l-red-600 dark:border-l-red-400",
-    icon: "text-red-700 dark:text-red-400",
+    border: "border-l-danger",
+    icon: "text-danger",
   },
   success: {
-    border: "border-l-green-600 dark:border-l-green-400",
-    icon: "text-green-700 dark:text-green-400",
+    border: "border-l-success",
+    icon: "text-success",
   },
 } as const;
 

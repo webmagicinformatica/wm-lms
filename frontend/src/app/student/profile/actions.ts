@@ -56,6 +56,9 @@ export async function updateProfileAction(formData: FormData) {
     ...optionalText(formData, "linkedin_url"),
     ...optionalText(formData, "portfolio_url"),
   };
+  // The Career form always renders the skills input, so an emptied field
+  // arrives as "" and clears the skills. Only a form without that input
+  // (e.g. the Profile tab) leaves them untouched.
   if (formData.has("skills")) {
     payload.skill_names = parseTagNames(String(formData.get("skills") ?? ""));
   }
@@ -85,6 +88,22 @@ export async function updatePersonalDetailsAction(formData: FormData) {
     redirect(tabPath("profile", { error: "Enter a valid mobile number." }));
   }
 
+  // Phone first: it is the change most likely to be rejected (invalid, or
+  // already on another account), and nothing else has been saved yet if it
+  // is -- so the error is accurate.
+  if (phone !== currentPhone) {
+    try {
+      // Changing the phone reissues tokens (they carry the phone-gate claim).
+      const tokens = await apiFetch<TokenPair>("/api/auth/me/phone", {
+        method: "PATCH",
+        body: JSON.stringify({ phone_number: phone }),
+      });
+      await setAuthCookies(tokens);
+    } catch (err) {
+      handleActionError(err, "profile");
+    }
+  }
+
   try {
     await Promise.all([
       apiFetch<User>("/api/auth/me", { method: "PATCH", body: JSON.stringify({ name }) }),
@@ -95,16 +114,16 @@ export async function updatePersonalDetailsAction(formData: FormData) {
           })
         : Promise.resolve(null),
     ]);
-    if (phone !== currentPhone) {
-      // Changing the phone reissues tokens (they carry the phone-gate claim).
-      const tokens = await apiFetch<TokenPair>("/api/auth/me/phone", {
-        method: "PATCH",
-        body: JSON.stringify({ phone_number: phone }),
-      });
-      await setAuthCookies(tokens);
-    }
   } catch (err) {
-    handleActionError(err, "profile");
+    const message = errorMessage(err);
+    redirect(
+      tabPath("profile", {
+        error:
+          phone !== currentPhone
+            ? `Your mobile number was saved, but your name or photo wasn't: ${message}`
+            : message,
+      }),
+    );
   }
 
   redirect(tabPath("profile", { success: "Your details have been saved." }));

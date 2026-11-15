@@ -38,7 +38,7 @@ export default async function MilestoneAwardPage({
       </div>
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
 
       <form
@@ -76,15 +76,15 @@ export default async function MilestoneAwardPage({
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                     award.status === "AWARDED"
-                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                      : "bg-red-500/10 text-red-600 dark:text-red-400"
+                      ? "bg-success/10 text-success"
+                      : "bg-danger/10 text-danger"
                   }`}
                 >
                   {award.status}
                 </span>
                 {award.status === "AWARDED" ? (
                   <form action={revokeMilestoneAwardAction.bind(null, id, award.id)}>
-                    <SubmitButton className="text-xs text-red-600">Revoke</SubmitButton>
+                    <SubmitButton className="text-xs text-danger">Revoke</SubmitButton>
                   </form>
                 ) : (
                   <form action={reinstateMilestoneAwardAction.bind(null, id, award.id)}>

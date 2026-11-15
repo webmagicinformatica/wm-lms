@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from app.api.router import api_router
 from app.config import get_settings
 from app.services.availability import generate_all_slots
-from app.services.db_backup import maybe_run_scheduled_backup
+from app.services.db_backup import fail_orphaned_backups_on_startup, maybe_run_scheduled_backup
 from app.services.error_log import record_error
 from app.services.notifications import run_inactivity_reminders
 
@@ -24,6 +24,12 @@ async def _db_backup_loop() -> None:
     """Runs for the life of the process. Checks once an hour whether a
     scheduled DB backup is due per the admin-configured backup_settings row
     (see app.services.db_backup), and if so, runs it."""
+    try:
+        # Single process: any RUNNING row at startup was cut off by a restart.
+        await fail_orphaned_backups_on_startup()
+    except Exception as exc:
+        logger.exception("could not clear interrupted backups on startup")
+        await record_error(exc, source="backup_loop")
     while True:
         try:
             await maybe_run_scheduled_backup()

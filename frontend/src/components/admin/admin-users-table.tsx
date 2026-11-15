@@ -32,7 +32,7 @@ export function RoleBadge({ role }: { role: AdminUser["role"] }) {
 const BUTTON =
   "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md border border-border px-3 text-sm font-medium hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50";
 const DANGER_BUTTON =
-  "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md border border-red-300 px-3 text-sm font-medium text-red-700 hover:bg-red-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-50 dark:border-red-500/40 dark:text-red-400";
+  "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-md border border-danger/40 px-3 text-sm font-medium text-danger hover:bg-danger/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:opacity-50";
 
 function SortHeader({
 column,

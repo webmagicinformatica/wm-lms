@@ -1,0 +1,29 @@
+name: Rewards backfill
+
+# Manual only: award every milestone/achievement students already qualify for
+# (app/scripts/backfill_rewards.py). Run after deploying a new milestone or
+# achievement definition. Idempotent, safe to re-run.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: rewards-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Run rewards backfill on VM
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          command_timeout: 20m
+          script: |
+            set -e
+            cd /opt/wm-lms
+            docker compose -f docker-compose.prod.yml exec -T backend python -m app.scripts.backfill_rewards

@@ -68,10 +68,10 @@ export default async function AdminGoogleContactsPage({
       </div>
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
       {success && (
-        <div className="rounded border border-green-300 bg-green-50 p-3 text-sm text-green-800">
+        <div className="rounded border border-success/40 bg-success/10 p-3 text-sm text-success">
           {success}
         </div>
       )}
@@ -107,7 +107,7 @@ export default async function AdminGoogleContactsPage({
             </form>
 
             <form action={disconnectGoogleContactsAction} className="border-t border-border pt-4">
-              <SubmitButton className="self-start rounded-md border border-red-300 px-3 py-2 text-sm text-red-700 hover:bg-red-50">
+              <SubmitButton className="self-start rounded-md border border-danger/40 px-3 py-2 text-sm text-danger hover:bg-danger/10">
                 Disconnect
               </SubmitButton>
             </form>
@@ -205,8 +205,8 @@ export default async function AdminGoogleContactsPage({
                         <span
                           className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                             log.status === "SENT"
-                              ? "bg-green-500/10 text-green-700 dark:text-green-400"
-                              : "bg-red-500/10 text-red-700 dark:text-red-400"
+                              ? "bg-success/10 text-success"
+                              : "bg-danger/10 text-danger"
                           }`}
                           title={log.error_message ?? undefined}
                         >

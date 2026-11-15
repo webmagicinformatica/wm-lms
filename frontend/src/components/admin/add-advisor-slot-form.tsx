@@ -79,7 +79,7 @@ export function AddAdvisorSlotForm() {
       >
         {saving ? "Adding..." : "Add slot"}
       </button>
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span className="text-xs text-danger">{error}</span>}
     </form>
   );
 }

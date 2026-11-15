@@ -83,7 +83,7 @@ export function ContentLibraryTable({ items }: { items: ContentRow[] }) {
             type="button"
             disabled={isPending}
             onClick={runBulkDelete}
-            className="rounded-md border border-red-300 px-2.5 py-1 text-red-600 hover:bg-red-500/10 disabled:opacity-50"
+            className="rounded-md border border-danger/40 px-2.5 py-1 text-danger hover:bg-danger/10 disabled:opacity-50"
           >
             Delete
           </button>

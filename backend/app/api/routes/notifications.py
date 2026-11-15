@@ -69,7 +69,7 @@ async def unsubscribe(payload: PushUnsubscribeRequest, db: AsyncSession = Depend
         await db.commit()
 
 
-# --- student: own preferences (My Profile > Notifications) --------------------------------
+# --- own preferences (student My Profile > Notifications; instructors via API) --------
 
 _PREFERENCE_COLUMNS = {
     "reminders_push": "notify_reminders_push",
@@ -85,7 +85,7 @@ def _preferences(user: User) -> NotificationPreferences:
 
 @router.get("/me/notification-preferences", response_model=NotificationPreferences)
 async def get_my_preferences(
-    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT, Role.INSTRUCTOR)),
 ) -> NotificationPreferences:
     return _preferences(user)
 
@@ -93,7 +93,7 @@ async def get_my_preferences(
 @router.put("/me/notification-preferences", response_model=NotificationPreferences)
 async def update_my_preferences(
     payload: NotificationPreferencesUpdate,
-    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT, Role.INSTRUCTOR)),
     db: AsyncSession = Depends(get_db),
 ) -> NotificationPreferences:
     for key, value in payload.model_dump(exclude_none=True).items():
@@ -109,7 +109,7 @@ async def update_my_preferences(
     dependencies=[Depends(rate_limit("push_self_test", 5, 3600))],
 )
 async def send_my_test(
-    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT, Role.INSTRUCTOR)),
     db: AsyncSession = Depends(get_db),
 ) -> None:
     """Push a test to the caller's own subscribed browsers."""

@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.csv_export import csv_cell
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.core.pagination import count_rows
 from app.database import get_db
 from app.models.course import Course
@@ -67,21 +68,22 @@ def _orders_query(
         query = query.where(Order.classroom_id == classroom_id)
     if date_from is not None:
         query = query.where(Order.created_at >= datetime.combine(date_from, time.min, tzinfo=timezone.utc))
-    if date_to is not None:
-        # Inclusive of the whole "to" day.
+    if date_to is not None and date_to < date.max:
+        # Inclusive of the whole "to" day. (date.max itself means "no upper
+        # bound" -- adding a day to it would overflow into a 500.)
         query = query.where(
             Order.created_at < datetime.combine(date_to + timedelta(days=1), time.min, tzinfo=timezone.utc)
         )
     if ids:
         query = query.where(Order.id.in_(ids))
     if q:
-        term = f"%{q.strip()}%"
+        term = contains_pattern(q.strip())
         query = query.where(
-            User.name.ilike(term)
-            | User.email.ilike(term)
-            | cast(Order.id, String).ilike(term)
-            | Course.title.ilike(term)
-            | Classroom.title.ilike(term)
+            User.name.ilike(term, escape=LIKE_ESCAPE)
+            | User.email.ilike(term, escape=LIKE_ESCAPE)
+            | cast(Order.id, String).ilike(term, escape=LIKE_ESCAPE)
+            | Course.title.ilike(term, escape=LIKE_ESCAPE)
+            | Classroom.title.ilike(term, escape=LIKE_ESCAPE)
         )
     return query
 

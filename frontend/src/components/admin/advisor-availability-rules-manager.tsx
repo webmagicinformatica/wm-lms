@@ -137,7 +137,7 @@ export function AdvisorAvailabilityRulesManager({ rules }: { rules: AdvisorAvail
         >
           {saving ? "Adding..." : "Add rule"}
         </button>
-        {error && <span className="text-xs text-red-600">{error}</span>}
+        {error && <span className="text-xs text-danger">{error}</span>}
       </form>
 
       {rules.length > 0 && (
@@ -163,7 +163,7 @@ export function AdvisorAvailabilityRulesManager({ rules }: { rules: AdvisorAvail
                     ariaLabel="Delete rule"
                     title={"Delete this availability rule?"}
                     message="This cannot be undone."
-                    className="flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-500/10 hover:text-red-600"
+                    className="flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-danger/10 hover:text-danger"
                   >
                     <TrashIcon />
                   </ConfirmSubmitButton>

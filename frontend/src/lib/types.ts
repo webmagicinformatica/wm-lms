@@ -265,6 +265,9 @@ export type LessonPublic = {
   resources: LessonResourcePublic[];
 };
 
+/** GET /api/student/bookmarks/count */
+export type BookmarkCount = { count: number };
+
 export type BookmarkedLesson = {
   lesson_id: string;
   lesson_title: string;
@@ -1944,6 +1947,7 @@ export type StudentEnrollmentSummary = {
   status: EnrollmentStatus;
   enrolled_at: string;
   lesson_count: number;
+  total_duration_seconds: number;
   completed_count: number;
   percent: number;
   last_activity_at: string | null;

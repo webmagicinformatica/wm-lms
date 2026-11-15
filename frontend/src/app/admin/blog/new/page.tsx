@@ -21,7 +21,7 @@ export default async function NewBlogPostPage({
       description="Set the title and details first; you can write the body after creating it."
     >
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {error}
         </div>
       )}

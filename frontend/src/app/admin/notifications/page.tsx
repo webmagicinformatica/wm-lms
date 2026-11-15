@@ -113,8 +113,8 @@ export default async function AdminNotificationsPage({
         </p>
       </div>
 
-      {error && <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>}
-      {success && <div className="rounded border border-green-300 bg-green-50 p-3 text-sm text-green-800">{success}</div>}
+      {error && <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>}
+      {success && <div className="rounded border border-success/40 bg-success/10 p-3 text-sm text-success">{success}</div>}
 
       <section className="grid max-w-4xl grid-cols-2 gap-3 md:grid-cols-4">
         {[
@@ -178,14 +178,14 @@ export default async function AdminNotificationsPage({
                         <span className="text-muted">Nothing sent yet</span>
                       )}
                       {sub.failure_count > 0 && (
-                        <p className="text-xs text-red-600">{sub.failure_count} failed attempt(s)</p>
+                        <p className="text-xs text-danger">{sub.failure_count} failed attempt(s)</p>
                       )}
                     </td>
                     <td className="px-4 py-2 text-right">
                       <form action={removeSubscriberAction}>
                         <input type="hidden" name="id" value={sub.id} />
                         <ConfirmSubmitButton
-                          className="text-xs font-medium text-muted underline hover:text-red-600"
+                          className="text-xs font-medium text-muted underline hover:text-danger"
                           title="Remove this subscriber?"
                           message="This device will stop receiving push notifications until it opts in again."
                           confirmLabel="Remove"
@@ -351,7 +351,7 @@ export default async function AdminNotificationsPage({
                     </td>
                     <td className="whitespace-nowrap px-4 py-2 text-right">
                       {entry.push_sent}
-                      {entry.push_failed > 0 && <span className="text-xs text-red-600"> ({entry.push_failed} failed)</span>}
+                      {entry.push_failed > 0 && <span className="text-xs text-danger"> ({entry.push_failed} failed)</span>}
                     </td>
                     <td className="px-4 py-2 text-right">{entry.emails_queued}</td>
                   </tr>

@@ -37,14 +37,14 @@ export function useToast(): ToastApi {
 }
 
 const KIND_STYLES: Record<ToastKind, string> = {
-  success: "border-l-green-600 dark:border-l-green-400",
-  error: "border-l-red-600 dark:border-l-red-400",
+  success: "border-l-success",
+  error: "border-l-danger",
   info: "border-l-accent",
 };
 
 const KIND_ICON_STYLES: Record<ToastKind, string> = {
-  success: "text-green-700 dark:text-green-400",
-  error: "text-red-700 dark:text-red-400",
+  success: "text-success",
+  error: "text-danger",
   info: "text-muted",
 };
 

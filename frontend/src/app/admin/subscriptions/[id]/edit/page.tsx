@@ -54,7 +54,7 @@ export default async function EditSubscriptionPage({
     >
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
 
       <form action={updateWithId} className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm">
@@ -143,7 +143,7 @@ export default async function EditSubscriptionPage({
 
       {isLive && (
         <form action={cancelSubscriptionAdminAction.bind(null, subscription.id)}>
-          <SubmitButton className="rounded-md border border-red-300 px-3 py-2 text-sm text-red-600">
+          <SubmitButton className="rounded-md border border-danger/40 px-3 py-2 text-sm text-danger">
             Cancel subscription
           </SubmitButton>
         </form>

@@ -28,7 +28,7 @@ export default async function EditLeadFormPage({
       tabs={<AdminPageTabs tabs={BOOKINGS_TABS} />}
     >
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {error}
         </div>
       )}
@@ -49,7 +49,7 @@ export default async function EditLeadFormPage({
       </form>
       <form action={deleteLeadFormAction.bind(null, id)} className="self-start">
         <ConfirmSubmitButton
-          className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+          className="rounded border border-danger/40 px-3 py-1 text-sm text-danger"
           title={`Delete "${leadForm.name}"?`}
           message="This cannot be undone."
         >

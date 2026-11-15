@@ -16,7 +16,7 @@ export function QuizModeBadge({ isPractice }: { isPractice: boolean }) {
   return (
     <span
       className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-        isPractice ? "bg-background text-muted" : "bg-amber-500/15 text-amber-800 dark:text-amber-300"
+        isPractice ? "bg-background text-muted" : "bg-warning/15 text-warning"
       }`}
     >
       {isPractice ? "Practice" : "Exam"}
@@ -28,7 +28,7 @@ export function QuizResultBadge({ passed }: { passed: boolean }) {
   return (
     <span
       className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-        passed ? "bg-green-500/15 text-green-800 dark:text-green-300" : "bg-red-500/15 text-red-800 dark:text-red-300"
+        passed ? "bg-success/15 text-success" : "bg-danger/15 text-danger"
       }`}
     >
       {passed ? "Passed" : "Failed"}

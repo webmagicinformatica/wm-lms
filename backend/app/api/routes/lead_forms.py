@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.core.rate_limit import rate_limit
 from app.database import get_db
 from app.models.classroom import Classroom
@@ -55,7 +56,7 @@ async def _get_or_404(db: AsyncSession, lead_form_id: UUID) -> LeadForm:
 
 def _filter_lead_forms(query, q: str | None):
     if q:
-        query = query.where(LeadForm.name.ilike(f"%{q}%"))
+        query = query.where(LeadForm.name.ilike(contains_pattern(q), escape=LIKE_ESCAPE))
     return query
 
 
@@ -167,7 +168,7 @@ def _filter_lead_submissions(
         # `data` is a free-form JSON blob keyed by admin-defined field_key --
         # there's no fixed name/email/phone column to search, so cast to
         # text and search across every field's value at once.
-        query = query.where(cast(LeadSubmission.data, String).ilike(f"%{q}%"))
+        query = query.where(cast(LeadSubmission.data, String).ilike(contains_pattern(q), escape=LIKE_ESCAPE))
     return query
 
 

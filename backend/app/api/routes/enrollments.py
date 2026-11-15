@@ -13,6 +13,7 @@ from sqlalchemy.orm import selectinload
 from app.api.routes.catalog import _course_rating_map
 from app.core.csv_export import csv_cell
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.database import get_db
 from app.models.course import Course, Section, SectionLesson, SectionQuiz
 from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
@@ -29,10 +30,25 @@ from app.schemas.enrollment import (
     EnrollmentUpdate,
     StudentEnrollmentRead,
 )
-from app.schemas.lesson_bookmark import BookmarkedLessonRead
+from app.schemas.lesson_bookmark import BookmarkCount, BookmarkedLessonRead
 from app.services.enrollment import enroll_user
 
 router = APIRouter(prefix="/api", tags=["enrollments"])
+
+
+@router.get("/student/bookmarks/count", response_model=BookmarkCount)
+async def count_my_bookmarks(
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> BookmarkCount:
+    """Just the number, for the student sidebar badge -- the full list joins
+    every bookmarked lesson's course for link-back context."""
+    # Same rows the list shows: skip lessons detached from every section.
+    linked = select(SectionLesson.id).where(SectionLesson.lesson_id == LessonBookmark.lesson_id).exists()
+    count = await db.scalar(
+        select(func.count(LessonBookmark.id)).where(LessonBookmark.user_id == user.id, linked)
+    )
+    return BookmarkCount(count=count or 0)
 
 
 @router.get("/student/bookmarks", response_model=list[BookmarkedLessonRead])
@@ -155,7 +171,10 @@ def _filter_enrollments(query, course_id: UUID | None, source, status_filter, q:
     if status_filter is not None:
         query = query.where(Enrollment.status == status_filter)
     if q:
-        query = query.where(User.name.ilike(f"%{q}%") | User.email.ilike(f"%{q}%"))
+        pattern = contains_pattern(q)
+        query = query.where(
+            User.name.ilike(pattern, escape=LIKE_ESCAPE) | User.email.ilike(pattern, escape=LIKE_ESCAPE)
+        )
     return query
 
 

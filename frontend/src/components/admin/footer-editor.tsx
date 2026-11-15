@@ -116,7 +116,7 @@ export function FooterEditor({ defaultValue }: { defaultValue: FooterColumn[] })
                   <button
                     type="button"
                     onClick={() => removeColumn(columnIndex)}
-                    className="text-xs text-red-600"
+                    className="text-xs text-danger"
                   >
                     Remove column
                   </button>
@@ -141,7 +141,7 @@ export function FooterEditor({ defaultValue }: { defaultValue: FooterColumn[] })
                     <button
                       type="button"
                       onClick={() => removeLink(columnIndex, linkIndex)}
-                      className="text-xs text-red-600"
+                      className="text-xs text-danger"
                     >
                       Remove
                     </button>

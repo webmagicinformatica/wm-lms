@@ -43,7 +43,7 @@ async def send_purchase_confirmation(db: AsyncSession, order: Order) -> None:
     )
 
 
-async def _award_rewards_after_enrollment(db: AsyncSession, user_id: UUID) -> bool:
+async def award_rewards_after_enrollment(db: AsyncSession, user_id: UUID) -> bool:
     """Enrollment is one of the reward-awarding events (see
     app.services.rewards) -- it catches up a student whose progress
     predates a milestone definition. Best-effort: a failure here must never
@@ -70,8 +70,14 @@ async def enroll_user(
     source: EnrollmentSource,
     order_id: UUID | None = None,
     classroom_batch_id: UUID | None = None,
+    *,
+    award_rewards: bool = True,
 ) -> Enrollment:
-    """Idempotent: returns the existing ACTIVE enrollment if one already exists."""
+    """Idempotent: returns the existing ACTIVE enrollment if one already exists.
+
+    ``award_rewards=False`` skips the post-enrollment milestone sweep; callers
+    enrolling into several courses at once (classrooms, carts) pass it and run
+    one sweep after the loop via award_rewards_after_enrollment."""
     existing = await db.scalar(
         select(Enrollment).where(
             Enrollment.user_id == user_id,
@@ -92,7 +98,7 @@ async def enroll_user(
     db.add(enrollment)
     await db.commit()
     await db.refresh(enrollment)
-    if not await _award_rewards_after_enrollment(db, user_id):
+    if award_rewards and not await award_rewards_after_enrollment(db, user_id):
         # The rollback expired every loaded object; reload before returning.
         await db.refresh(enrollment)
 
@@ -121,8 +127,9 @@ async def enroll_user_in_classroom(
     """Enrolls the user in every course bundled into the classroom -- one
     Enrollment row per course, all sharing the same order_id so revenue
     tracing (and the student's "my courses" list) works exactly like a
-    direct course purchase."""
-    return [
+    direct course purchase. The milestone sweep runs once for the whole
+    classroom rather than once per course."""
+    enrollments = [
         await enroll_user(
             db,
             user_id,
@@ -130,9 +137,15 @@ async def enroll_user_in_classroom(
             source,
             order_id=order_id,
             classroom_batch_id=classroom_batch_id,
+            award_rewards=False,
         )
         for item in classroom.items
     ]
+    if enrollments and not await award_rewards_after_enrollment(db, user_id):
+        # The rollback expired every loaded object; reload before returning.
+        for enrollment in enrollments:
+            await db.refresh(enrollment)
+    return enrollments
 
 
 async def fulfill_order(db: AsyncSession, order: Order) -> None:

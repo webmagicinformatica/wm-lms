@@ -23,7 +23,7 @@ export function DashboardError({
       role="alert"
       className="flex flex-1 flex-col items-center justify-center gap-4 p-4 py-24 text-center sm:p-6 lg:p-8"
     >
-      <span className="text-sm font-semibold text-red-600">Error</span>
+      <span className="text-sm font-semibold text-danger">Error</span>
       <h1 className="text-2xl font-bold text-foreground">This page couldn&apos;t load</h1>
       <p className="max-w-sm text-sm text-muted">
         Something went wrong while loading this page. Try again, or pick another page from the menu.

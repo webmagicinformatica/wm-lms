@@ -85,9 +85,9 @@ export function AdminUserDangerZone({
   return (
     <section
       aria-labelledby="user-danger-zone"
-      className="flex flex-col gap-3 rounded-xl border border-red-300 bg-surface p-4 dark:border-red-500/40"
+      className="flex flex-col gap-3 rounded-xl border border-danger/40 bg-surface p-4"
     >
-      <h3 id="user-danger-zone" className="text-sm font-semibold text-red-700 dark:text-red-400">
+      <h3 id="user-danger-zone" className="text-sm font-semibold text-danger">
         Danger zone
       </h3>
       <form action={action}>

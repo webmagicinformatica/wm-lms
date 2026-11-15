@@ -17,7 +17,7 @@ export default async function NewJobPage({
     <main className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-4 p-8">
       <h1 className="text-xl font-semibold">New Job</h1>
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {error}
         </div>
       )}
