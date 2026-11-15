@@ -11,6 +11,16 @@ function HighlightIcon({ iconKey, className }: { iconKey: string | null; classNa
   return Icon ? <Icon className={className} /> : null;
 }
 
+// Self-paced mode (live training off): the admin-set highlights talk about
+// instructor-led training, so show these instead, and drop stats about live
+// sessions.
+const ONLINE_HIGHLIGHTS = [
+  { icon_key: "graduation-cap", label: "Self-paced video courses" },
+  { icon_key: "code", label: "Hands-on labs and projects" },
+  { icon_key: "shield-check", label: "Certificate on completion" },
+];
+const LIVE_ONLY = /\b(instructor|live|sessions?|batch(es)?|mentors?|workshops?|bootcamps?)\b/i;
+
 export async function SiteFooter() {
   const [rawFooter, features] = await Promise.all([
     apiFetch<FooterSettings>("/api/public/site-footer"),
@@ -21,9 +31,19 @@ export async function SiteFooter() {
   const footer: FooterSettings = {
     ...rawFooter,
     columns: rawFooter.columns
-      .map((column) => ({ ...column, links: column.links.filter((link) => !isHiddenHref(link.href, hidden)) }))
+      .map((column) => ({
+        ...column,
+        links: column.links.filter(
+          (link) =>
+            !isHiddenHref(link.href, hidden) && (features.live_training_enabled || !LIVE_ONLY.test(link.label)),
+        ),
+      }))
       .filter((column) => column.links.length > 0),
     legal_links: rawFooter.legal_links.filter((link) => !isHiddenHref(link.href, hidden)),
+    highlights: features.live_training_enabled ? rawFooter.highlights : ONLINE_HIGHLIGHTS,
+    stats: features.live_training_enabled
+      ? rawFooter.stats
+      : rawFooter.stats.filter((stat) => !LIVE_ONLY.test(stat.label)),
   };
 
   return (
@@ -101,7 +121,7 @@ export async function SiteFooter() {
         </div>
 
         {footer.stats.length > 0 && (
-          <div className="mt-10 hidden gap-6 rounded-2xl border border-border bg-background p-6 sm:grid sm:grid-cols-4">
+          <div className="mt-10 hidden gap-6 rounded-2xl border border-border bg-background p-6 sm:flex sm:flex-wrap sm:justify-around">
             {footer.stats.map((stat, i) => (
               <div key={i} className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
