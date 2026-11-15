@@ -1,8 +1,9 @@
+from datetime import datetime
 from decimal import Decimal
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.models.course import (
     Course,
@@ -179,6 +180,8 @@ class CourseUpdate(BaseModel):
     who_this_is_for: list[str] | None = None
     prerequisites: list[str] | None = None
     learning_outcomes: list[str] | None = None
+    seo_title: str | None = Field(default=None, max_length=255)
+    seo_description: str | None = None
 
 
 class CourseRead(BaseModel):
@@ -201,6 +204,11 @@ class CourseRead(BaseModel):
     who_this_is_for: list[str]
     prerequisites: list[str]
     learning_outcomes: list[str]
+    seo_title: str | None = None
+    seo_description: str | None = None
+    # When the course row itself (details/pricing/SEO/status) was last saved
+    # -- shown as "last saved" in the course editor's save bar.
+    updated_at: datetime | None = None
 
     model_config = {"from_attributes": True, "populate_by_name": True}
 
@@ -232,6 +240,9 @@ class CourseDetailRead(CourseRead):
             who_this_is_for=course.who_this_is_for,
             prerequisites=course.prerequisites,
             learning_outcomes=course.learning_outcomes,
+            seo_title=course.seo_title,
+            seo_description=course.seo_description,
+            updated_at=course.updated_at,
             sections=[SectionDetailRead.from_section(section) for section in course.sections],
             labs=[AttachedLabRead.from_attachment(a) for a in course.lab_attachments],
             reference_documents=[
@@ -406,6 +417,8 @@ class CourseCatalogDetail(CourseCatalogItem):
     who_this_is_for: list[str] = []
     prerequisites: list[str] = []
     learning_outcomes: list[str] = []
+    seo_title: str | None = None
+    seo_description: str | None = None
 
     @classmethod
     def from_course(
@@ -425,6 +438,8 @@ class CourseCatalogDetail(CourseCatalogItem):
                 who_this_is_for=course.who_this_is_for,
                 prerequisites=course.prerequisites,
                 learning_outcomes=course.learning_outcomes,
+                seo_title=course.seo_title,
+                seo_description=course.seo_description,
             )
         return cls(
             **base.model_dump(),
@@ -432,6 +447,8 @@ class CourseCatalogDetail(CourseCatalogItem):
             who_this_is_for=course.who_this_is_for,
             prerequisites=course.prerequisites,
             learning_outcomes=course.learning_outcomes,
+            seo_title=course.seo_title,
+            seo_description=course.seo_description,
             sections=[
                 SectionPublicRead.from_section(section, completed_lesson_ids) for section in course.sections
             ],

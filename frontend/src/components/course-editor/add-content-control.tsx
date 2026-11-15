@@ -12,6 +12,7 @@ import {
 } from "@/app/instructor/courses/actions";
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { CurrentUrlInput } from "@/components/course-editor/current-url-input";
 import { PlusIcon } from "@/components/ui/icons";
 import { LibraryLab, LibraryLesson, LibraryQuiz } from "@/lib/types";
 
@@ -135,6 +136,7 @@ export function AddContentControl({
           action={attachLessonAction.bind(null, courseId, sectionId)}
           className="flex flex-col gap-2 rounded-md border border-border p-3 text-sm"
         >
+          <CurrentUrlInput />
           <p className="text-muted">Attach an existing lesson from your library</p>
           {modeToggle}
           <select name="lesson_id" required className={fieldClass}>
@@ -160,6 +162,7 @@ export function AddContentControl({
           action={attachQuizAction.bind(null, courseId, sectionId)}
           className="flex flex-col gap-2 rounded-md border border-border p-3 text-sm"
         >
+          <CurrentUrlInput />
           <p className="text-muted">Attach an existing quiz from your library</p>
           {modeToggle}
           <select name="quiz_id" required className={fieldClass}>
@@ -185,6 +188,7 @@ export function AddContentControl({
         action={attachLabAction.bind(null, courseId)}
         className="flex flex-col gap-2 rounded-md border border-border p-3 text-sm"
       >
+        <CurrentUrlInput />
         <p className="text-muted">Attach an existing lab/link from your library</p>
         {modeToggle}
         <input type="hidden" name="section_id" value={sectionId} />
@@ -217,6 +221,7 @@ export function AddContentControl({
         action={createQuizAction.bind(null, courseId, sectionId)}
         className="flex flex-col gap-2 rounded-md border border-border p-3 text-sm"
       >
+        <CurrentUrlInput />
         <p className="text-muted">Adding: Quiz</p>
         {modeToggle}
         <input name="title" placeholder="Quiz title" required className={fieldClass} />
@@ -239,6 +244,7 @@ export function AddContentControl({
       action={createLabAction.bind(null, courseId)}
       className="flex flex-col gap-2 rounded-md border border-border p-3 text-sm"
     >
+      <CurrentUrlInput />
       <p className="text-muted">Adding: Lab</p>
       {modeToggle}
       <input type="hidden" name="section_id" value={sectionId} />
@@ -282,6 +288,7 @@ function LessonForm({
       action={createLessonAction.bind(null, courseId, sectionId)}
       className="flex flex-col gap-2 rounded-md border border-border p-3 text-sm"
     >
+      <CurrentUrlInput />
       <p className="text-muted">Adding: Lesson</p>
       {modeToggle}
       <input name="title" placeholder="Lesson title" required className={fieldClass} />

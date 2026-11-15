@@ -19,9 +19,12 @@ const iconBtn =
 export function QuizQuestionForm({
   action,
   nextOrder,
+  returnTo,
 }: {
   action: (formData: FormData) => void;
   nextOrder: number;
+  /** Course-editor URL to come back to after adding (see ReturnToInput). */
+  returnTo?: string;
 }) {
   const [type, setType] = useState<QuizQuestionType>("MCQ");
   const [options, setOptions] = useState(["", ""]);
@@ -44,6 +47,7 @@ export function QuizQuestionForm({
     formData.set("type", type);
     formData.set("data", JSON.stringify(data));
     formData.set("order", String(nextOrder));
+    if (returnTo) formData.set("return_to", returnTo);
     action(formData);
   }
 

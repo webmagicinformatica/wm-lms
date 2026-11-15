@@ -70,6 +70,11 @@ export type Course = {
   who_this_is_for: string[];
   prerequisites: string[];
   learning_outcomes: string[];
+  // Search overrides for the public course page (course editor > SEO tab).
+  seo_title?: string | null;
+  seo_description?: string | null;
+  // When the course row itself was last saved (course editor save bar).
+  updated_at?: string | null;
 };
 
 // Lesson/Lab/ReferenceDocument are standalone, reusable content (owned by
@@ -540,6 +545,8 @@ export type CourseCatalogDetail = CourseCatalogItem & {
   who_this_is_for: string[];
   prerequisites: string[];
   learning_outcomes: string[];
+  seo_title?: string | null;
+  seo_description?: string | null;
 };
 
 // --- Batches & Events ---
