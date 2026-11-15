@@ -1481,6 +1481,13 @@ export type AdminUser = {
   has_premium_access: boolean;
   active_subscription: AdminSubscriptionSummary | null;
   student_profile: AdminStudentProfileSummary | null;
+  community_banned: boolean;
+  last_active_at: string | null;
+};
+
+export type AdminUserBulkRoleResult = {
+  updated: number;
+  skipped_self: boolean;
 };
 
 export type AdminEnrollmentDetail = {

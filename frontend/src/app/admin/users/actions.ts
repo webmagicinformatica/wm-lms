@@ -4,7 +4,107 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { AdminUser } from "@/lib/types";
+import { AdminUser, AdminUserBulkRoleResult } from "@/lib/types";
+
+const ROLES: readonly AdminUser["role"][] = ["ADMIN", "INSTRUCTOR", "STUDENT"];
+
+function errorMessage(err: unknown): string {
+  if (err instanceof ApiError) {
+    const body = err.body as { detail?: unknown } | null;
+    if (body && typeof body.detail === "string") return body.detail;
+  }
+  return "Something went wrong. Please try again.";
+}
+
+/**
+ * Where a drawer/full-page form should land afterwards. Only same-app
+ * /admin/users paths are honoured (never an open redirect); anything else
+ * falls back to the user's full page.
+ */
+function returnPath(formData: FormData, fallback: string): string {
+  const raw = String(formData.get("return_to") ?? "");
+  return raw.startsWith("/admin/users") && !raw.startsWith("//") ? raw : fallback;
+}
+
+function withParams(path: string, set: Record<string, string>, drop: string[] = []): string {
+  const url = new URL(path, "http://internal");
+  for (const key of [...drop, "error", "notice", "success"]) url.searchParams.delete(key);
+  for (const [key, value] of Object.entries(set)) url.searchParams.set(key, value);
+  const query = url.searchParams.toString();
+  return query ? `${url.pathname}?${query}` : url.pathname;
+}
+
+export async function bulkChangeRoleAction(
+  ids: string[],
+  role: AdminUser["role"],
+): Promise<AdminUserBulkRoleResult | { error: string }> {
+  if (ids.length === 0 || !ROLES.includes(role)) return { error: "Pick at least one user and a role." };
+  try {
+    const result = await apiFetch<AdminUserBulkRoleResult>("/api/admin/users/bulk-role", {
+      method: "POST",
+      body: JSON.stringify({ user_ids: ids, role }),
+    });
+    revalidatePath("/admin/users");
+    return result;
+  } catch (err) {
+    return { error: errorMessage(err) };
+  }
+}
+
+export async function setUserRoleAction(id: string, formData: FormData) {
+  const back = returnPath(formData, `/admin/users/${id}`);
+  const role = String(formData.get("role") ?? "") as AdminUser["role"];
+  if (!ROLES.includes(role)) redirect(withParams(back, { error: "Pick a valid role." }));
+
+  let target: string;
+  try {
+    const result = await apiFetch<AdminUserBulkRoleResult>("/api/admin/users/bulk-role", {
+      method: "POST",
+      body: JSON.stringify({ user_ids: [id], role }),
+    });
+    target = result.skipped_self
+      ? withParams(back, { error: "You can't change your own role." })
+      : withParams(back, { notice: `Role changed to ${role.toLowerCase()}.` });
+  } catch (err) {
+    target = withParams(back, { error: errorMessage(err) });
+  }
+  revalidatePath("/admin/users");
+  redirect(target);
+}
+
+export async function setCommunityBanAction(id: string, formData: FormData) {
+  const back = returnPath(formData, `/admin/users/${id}`);
+  const banned = formData.get("banned") === "true";
+  let target: string;
+  try {
+    await apiFetch<unknown>(`/api/admin/community/users/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ banned }),
+    });
+    target = withParams(back, {
+      notice: banned ? "Banned from community." : "Community ban lifted.",
+    });
+  } catch (err) {
+    target = withParams(back, { error: errorMessage(err) });
+  }
+  revalidatePath("/admin/users");
+  revalidatePath("/admin/community/posts");
+  redirect(target);
+}
+
+/** Delete from the list drawer: stays on the (filtered) list either way. */
+export async function deleteUserFromDrawerAction(id: string, formData: FormData) {
+  const back = returnPath(formData, "/admin/users");
+  let target: string;
+  try {
+    await apiFetch<void>(`/api/admin/users/${id}`, { method: "DELETE" });
+    target = withParams(back, { notice: "User deleted." }, ["user"]);
+  } catch (err) {
+    target = withParams(back, { error: errorMessage(err) });
+  }
+  revalidatePath("/admin/users");
+  redirect(target);
+}
 
 async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
   const results = await Promise.allSettled(ids.map(fn));
