@@ -1,4 +1,6 @@
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
@@ -18,6 +20,7 @@ from app.schemas.notifications import (
     PushPublicKey,
     PushSubscribeRequest,
     PushUnsubscribeRequest,
+    SubscriberRead,
 )
 from app.services import notifications as svc
 
@@ -143,3 +146,71 @@ async def send_broadcast(
 async def run_reminders_now(_: User = Depends(require_role(Role.ADMIN))):
     """Run today's come-back reminders now (same rules as the daily run)."""
     return await svc.run_inactivity_reminders(force=True)
+
+
+def _device_label(user_agent: str | None) -> str:
+    """'Chrome on Android', 'Safari on iPhone'... from the browser's user agent."""
+    ua = user_agent or ""
+    browser = next(
+        (label for token, label in (("Edg/", "Edge"), ("OPR/", "Opera"), ("SamsungBrowser/", "Samsung Internet"),
+                                    ("Firefox/", "Firefox"), ("Chrome/", "Chrome"), ("Safari/", "Safari"))
+         if token in ua),
+        "Browser",
+    )
+    system = next(
+        (label for token, label in (("Android", "Android"), ("iPhone", "iPhone"), ("iPad", "iPad"),
+                                    ("Mac OS", "Mac"), ("Windows", "Windows"), ("Linux", "Linux"))
+         if token in ua),
+        "unknown device",
+    )
+    return f"{browser} on {system}"
+
+
+_PUSH_SERVICES = {
+    "fcm.googleapis.com": "Google (Chrome, Edge, Android)",
+    "updates.push.services.mozilla.com": "Mozilla (Firefox)",
+    "web.push.apple.com": "Apple (Safari)",
+}
+
+
+@router.get("/admin/notifications/subscribers", response_model=list[SubscriberRead])
+async def list_subscribers(
+    _: User = Depends(require_role(Role.ADMIN)), db: AsyncSession = Depends(get_db)
+) -> list[SubscriberRead]:
+    rows = (
+        await db.execute(
+            select(PushSubscription, User)
+            .join(User, User.id == PushSubscription.user_id, isouter=True)
+            .order_by(PushSubscription.created_at.desc())
+        )
+    ).all()
+    result = []
+    for sub, user in rows:
+        host = urlparse(sub.endpoint).hostname or ""
+        service = next((label for domain, label in _PUSH_SERVICES.items() if host.endswith(domain)), host)
+        result.append(
+            SubscriberRead(
+                id=sub.id,
+                name=user.name if user else None,
+                email=user.email if user else None,
+                role=user.role.value if user else None,
+                device=_device_label(sub.user_agent),
+                push_service=service,
+                created_at=sub.created_at,
+                last_success_at=sub.last_success_at,
+                failure_count=sub.failure_count or 0,
+            )
+        )
+    return result
+
+
+@router.delete("/admin/notifications/subscribers/{subscription_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def remove_subscriber(
+    subscription_id: UUID,
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    sub = await db.get(PushSubscription, subscription_id)
+    if sub is not None:
+        await db.delete(sub)
+        await db.commit()

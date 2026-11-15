@@ -96,3 +96,17 @@ class NotificationLogRead(BaseModel):
     push_failed: int
     emails_queued: int
     created_at: datetime
+
+
+class SubscriberRead(BaseModel):
+    """One subscribed browser/device, for Admin > Notifications."""
+
+    id: UUID
+    name: str | None
+    email: str | None
+    role: str | None
+    device: str
+    push_service: str
+    created_at: datetime
+    last_success_at: datetime | None
+    failure_count: int

@@ -86,3 +86,13 @@ export async function runRemindersNowAction() {
   }
   done(result ? `Reminders run: ${result.body}` : "Reminders run: nobody needed a reminder right now.");
 }
+
+export async function removeSubscriberAction(formData: FormData) {
+  const id = String(formData.get("id") ?? "");
+  try {
+    await apiFetch(`/api/admin/notifications/subscribers/${encodeURIComponent(id)}`, { method: "DELETE" });
+  } catch (err) {
+    done(errorMessage(err), "error");
+  }
+  done("Device removed. It won't get notifications unless it turns them on again.");
+}
