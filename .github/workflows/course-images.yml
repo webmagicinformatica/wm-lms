@@ -1,17 +1,19 @@
 name: Apply course images
 
-# Sets course pictures (thumbnail_url) from ops/course-images/<course-slug>.jpg|png:
-# each file is uploaded to Azure Blob Storage with the backend's own storage
-# code, then the course with that slug is pointed at it. The previous URL of
-# every course is printed first, so the job log doubles as a backup (paste an
-# old URL back in Admin > Courses to revert).
-# Files whose slug matches no course are reported and skipped.
+# Sets pictures (thumbnail_url) from
+#   ops/course-images/<course-slug>.jpg|png
+#   ops/learning-path-images/<learning-path-slug>.jpg|png
+#   ops/certification-images/<certification-slug>.jpg|png
+# Each file is uploaded to Azure Blob Storage with the backend's own storage
+# code, then the item with that slug is pointed at it. The previous URL is
+# printed first, so the job log doubles as a backup (paste an old URL back in
+# the admin editor to revert). Files whose slug matches nothing are skipped.
 
 on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["ops/course-images/**"]
+    paths: ["ops/course-images/**", "ops/learning-path-images/**", "ops/certification-images/**"]
 
 permissions:
   contents: read
@@ -29,9 +31,9 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
-          source: "ops/course-images/*"
+          source: "ops/course-images/*,ops/learning-path-images/*,ops/certification-images/*"
           target: /tmp/wm-course-images/
-          strip_components: 2
+          strip_components: 1
           rm: true
 
       - name: Upload and set course pictures
@@ -44,7 +46,7 @@ jobs:
           script: |
             set -e
             cd /opt/wm-lms
-            ls -la /tmp/wm-course-images/
+            ls -laR /tmp/wm-course-images/
             CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
             docker exec "$CID" rm -rf /tmp/course-images
             docker cp /tmp/wm-course-images "$CID":/tmp/course-images
@@ -52,30 +54,37 @@ jobs:
             import asyncio, hashlib, pathlib
             from sqlalchemy import select
             from app.database import AsyncSessionLocal
+            from app.models.certification import Certification
             from app.models.course import Course
+            from app.models.learning_path import LearningPath
             from app.services.storage import upload_bytes
 
             TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
+            KINDS = {"course-images": Course, "learning-path-images": LearningPath, "certification-images": Certification}
 
             async def main():
-                files = sorted(p for p in pathlib.Path("/tmp/course-images").iterdir() if p.suffix.lower() in TYPES)
+                root = pathlib.Path("/tmp/course-images")
                 async with AsyncSessionLocal() as db:
-                    for path in files:
-                        slug = path.stem
-                        course = await db.scalar(select(Course).where(Course.slug == slug))
-                        if course is None:
-                            print(f"SKIP {slug}: no course with this slug")
+                    for folder, model in KINDS.items():
+                        if not (root / folder).is_dir():
                             continue
-                        data = path.read_bytes()
-                        digest = hashlib.sha256(data).hexdigest()[:10]
-                        url = upload_bytes(f"course-images/{slug}-{digest}{path.suffix.lower()}", data, TYPES[path.suffix.lower()])
-                        print(f"BACKUP {slug}: {course.thumbnail_url}")
-                        if course.thumbnail_url == url:
-                            print(f"SAME   {slug}: already set")
-                            continue
-                        course.thumbnail_url = url
-                        await db.commit()
-                        print(f"SET    {slug}: {url}")
+                        print(f"== {folder}")
+                        for path in sorted(p for p in (root / folder).iterdir() if p.suffix.lower() in TYPES):
+                            slug = path.stem
+                            item = await db.scalar(select(model).where(model.slug == slug))
+                            if item is None:
+                                print(f"SKIP {slug}: no {model.__name__} with this slug")
+                                continue
+                            data = path.read_bytes()
+                            digest = hashlib.sha256(data).hexdigest()[:10]
+                            url = upload_bytes(f"{folder}/{slug}-{digest}{path.suffix.lower()}", data, TYPES[path.suffix.lower()])
+                            print(f"BACKUP {slug}: {item.thumbnail_url}")
+                            if item.thumbnail_url == url:
+                                print(f"SAME   {slug}: already set")
+                                continue
+                            item.thumbnail_url = url
+                            await db.commit()
+                            print(f"SET    {slug}: {url}")
 
             asyncio.run(main())
             PY
