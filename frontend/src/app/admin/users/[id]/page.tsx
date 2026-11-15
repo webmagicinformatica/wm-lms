@@ -3,130 +3,160 @@ import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import { AdminUserDetail } from "@/lib/types";
-import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { deleteUserAndRedirectAction, resetUserPasswordAction } from "@/app/admin/users/actions";
-import { UserDetailTabs } from "@/components/admin/user-detail-tabs";
+import { UserDetailTabs, Badge, ProfileLinks, SectionCard } from "@/components/admin/user-detail-tabs";
 import { AdminResetPasswordForm } from "@/components/admin/admin-reset-password-form";
-import { CalendarIcon, MailIcon, PhoneIcon, ShieldCheckIcon } from "@/components/ui/icons";
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleDateString("en-IN", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
-
-function initials(name: string) {
-  const parts = name.trim().split(/\s+/);
-  const letters = parts.length > 1 ? [parts[0][0], parts[parts.length - 1][0]] : [parts[0]?.[0] ?? "?"];
-  return letters.join("").toUpperCase();
-}
-
-function StatTile({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex-1 rounded-md border border-border bg-surface p-3">
-      <div className="text-xs text-muted">{label}</div>
-      <div className="mt-0.5 text-xl font-semibold">{value}</div>
-    </div>
-  );
-}
+import { AdminUserAccountControls, AdminUserDangerZone } from "@/components/admin/admin-user-controls";
+import { RoleBadge } from "@/components/admin/admin-users-table";
+import { formatDate, initials } from "@/components/admin/user-format";
+import { StatTile } from "@/components/admin/stat-tile";
+import { AdminPage } from "@/components/admin/admin-page";
+import { AdminNotice } from "@/components/admin/admin-notice";
+import { CalendarIcon, ClockIcon, MailIcon, PhoneIcon, ShieldCheckIcon } from "@/components/ui/icons";
+import { formatMoney } from "@/lib/format-money";
 
 export default async function AdminUserDetailPage({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; success?: string; notice?: string }>;
 }) {
   const session = await requireRole("ADMIN");
   const { id } = await params;
-  const { error } = await searchParams;
+  const { error, success, notice } = await searchParams;
 
   const user = await apiFetchOrNotFound<AdminUserDetail>(`/api/admin/users/${id}`);
   const isSelf = user.id === session.userId;
+  const sub = user.active_subscription;
+  const flash = success ?? notice;
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 p-8">
-      <Link href="/admin/users" className="w-fit text-sm text-muted hover:underline">
-        ← All users
-      </Link>
-
-      {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
-      )}
-
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-lg border border-border bg-surface p-5">
-        <div className="flex items-start gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent/15 text-lg font-semibold text-accent">
+    <AdminPage
+      tabs={
+        <nav aria-label="Breadcrumb" className="text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li>People</li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/admin/users" className="underline-offset-2 hover:text-foreground hover:underline">
+                Users
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <span aria-current="page" className="font-medium text-foreground">
+                {user.name}
+              </span>
+            </li>
+          </ol>
+        </nav>
+      }
+      title={
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span
+            aria-hidden="true"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent/20 text-base font-semibold"
+          >
             {initials(user.name)}
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-semibold">{user.name}</h1>
-              <span
-                className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                  user.role === "ADMIN"
-                    ? "bg-purple-100 text-purple-800"
-                    : user.role === "INSTRUCTOR"
-                      ? "bg-blue-100 text-blue-800"
-                      : "bg-background text-muted"
-                }`}
-              >
-                {user.role}
-              </span>
-              {user.has_premium_access && (
-                <span className="flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">
-                  <ShieldCheckIcon className="h-3 w-3" />
-                  Premium
-                </span>
-              )}
-            </div>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-              <span className="flex items-center gap-1.5">
-                <MailIcon className="h-3.5 w-3.5" />
-                {user.email}
-              </span>
-              {user.phone_number && (
-                <span className="flex items-center gap-1.5">
-                  <PhoneIcon className="h-3.5 w-3.5" />
-                  {user.phone_number}
-                </span>
-              )}
-              <span className="flex items-center gap-1.5">
-                <CalendarIcon className="h-3.5 w-3.5" />
-                Joined {formatDate(user.created_at)}
-              </span>
-              <span className="capitalize">{user.auth_provider === "google" ? "Google sign-in" : "Password sign-in"}</span>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-start gap-2">
-          <AdminResetPasswordForm action={resetUserPasswordAction.bind(null, user.id)} />
-          {!isSelf && (
-            <form action={deleteUserAndRedirectAction.bind(null, user.id)}>
-              <ConfirmSubmitButton
-                className="rounded-md border border-red-300 px-3 py-2 text-sm text-red-600 hover:bg-red-500/10"
-                title={`Delete ${user.name}?`}
-                message="Their account is permanently removed. This cannot be undone."
-                confirmText={user.email}
-                confirmLabel="Delete user"
-              >
-                Delete user
-              </ConfirmSubmitButton>
-            </form>
+          </span>
+          <span className="min-w-0 break-words">{user.name}</span>
+          <span className="flex flex-wrap items-center gap-2 text-sm font-normal tracking-normal">
+            <RoleBadge role={user.role} />
+            {user.has_premium_access && (
+              <Badge tone="green">
+                <ShieldCheckIcon className="h-3 w-3" />
+                Premium
+              </Badge>
+            )}
+            {user.community_banned && <Badge tone="red">Community banned</Badge>}
+            {isSelf && <Badge>You</Badge>}
+          </span>
+        </span>
+      }
+      description={
+        <span className="flex flex-wrap gap-x-4 gap-y-1">
+          <span className="flex min-w-0 items-center gap-1.5">
+            <MailIcon className="h-3.5 w-3.5 shrink-0" />
+            <span className="break-all">{user.email}</span>
+          </span>
+          {user.phone_number && (
+            <span className="flex items-center gap-1.5">
+              <PhoneIcon className="h-3.5 w-3.5" />
+              {user.phone_number}
+            </span>
           )}
-        </div>
-      </div>
+          <span className="flex items-center gap-1.5">
+            <CalendarIcon className="h-3.5 w-3.5" />
+            Joined {formatDate(user.created_at)}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <ClockIcon className="h-3.5 w-3.5" />
+            {user.last_active_at ? `Last active ${formatDate(user.last_active_at)}` : "Never active"}
+          </span>
+          <span>{user.auth_provider === "google" ? "Google sign-in" : "Password sign-in"}</span>
+        </span>
+      }
+      actions={<AdminResetPasswordForm action={resetUserPasswordAction.bind(null, user.id)} />}
+    >
+      {error && <AdminNotice tone="error">{error}</AdminNotice>}
+      {flash && <AdminNotice tone="success">{flash}</AdminNotice>}
 
-      <div className="flex flex-wrap gap-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Active enrollments" value={String(user.enrollments_count)} />
         <StatTile label="Certificates" value={String(user.certificates_count)} />
         <StatTile label="Paid orders" value={String(user.orders_count)} />
-        <StatTile label="Lifetime spend" value={`₹${user.total_spent}`} />
+        <StatTile label="Lifetime spend" value={formatMoney(user.total_spent)} />
       </div>
 
-      <UserDetailTabs user={user} />
-    </main>
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0">
+          <UserDetailTabs user={user} />
+        </div>
+
+        <aside aria-label="Account" className="flex flex-col gap-4">
+          <SectionCard title="Subscription">
+            {sub ? (
+              <div className="flex flex-col gap-1 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-medium">{sub.plan}</span>
+                  <Badge tone={sub.status === "ACTIVE" ? "green" : "amber"}>
+                    {sub.status === "ACTIVE" ? "Active" : "Unpaid"}
+                  </Badge>
+                </div>
+                <span className="text-muted">
+                  {sub.source}
+                  {sub.current_period_end && ` · until ${formatDate(sub.current_period_end)}`}
+                </span>
+              </div>
+            ) : (
+              <p className="text-sm text-muted">No live subscription.</p>
+            )}
+            <Link href="/admin/subscriptions" className="w-fit text-sm font-medium underline underline-offset-2 hover:text-accent">
+              Manage subscriptions
+            </Link>
+          </SectionCard>
+
+          {user.student_profile && (
+            <SectionCard title="Profile">
+              <p className="text-sm">{user.student_profile.headline ?? <span className="text-muted">No headline</span>}</p>
+              <ProfileLinks
+                resumeUrl={user.student_profile.resume_url}
+                linkedinUrl={user.student_profile.linkedin_url}
+                portfolioUrl={user.student_profile.portfolio_url}
+              />
+            </SectionCard>
+          )}
+
+          <SectionCard title="Account">
+            <AdminUserAccountControls user={user} isSelf={isSelf} returnTo={`/admin/users/${user.id}`} />
+          </SectionCard>
+
+          {!isSelf && (
+            <AdminUserDangerZone name={user.name} email={user.email} action={deleteUserAndRedirectAction.bind(null, user.id)} />
+          )}
+        </aside>
+      </div>
+    </AdminPage>
   );
 }

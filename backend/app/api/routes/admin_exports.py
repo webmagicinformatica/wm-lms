@@ -1,8 +1,7 @@
-"""Admin CSV downloads that don't sit naturally on their resource's router.
-
-`/api/admin/users/export.csv` would be shadowed by `/api/admin/users/{user_id}`
-(registered first, and a non-UUID id 422s instead of falling through), so
-these live under their own `/api/admin/exports/` prefix.
+"""Admin CSV downloads that don't sit naturally on their resource's router,
+under their own `/api/admin/exports/` prefix. (The users CSV lives on
+admin_users.py as `/api/admin/users/export.csv`, declared before
+`/users/{user_id}` so it isn't shadowed.)
 """
 
 import csv
@@ -33,41 +32,6 @@ def _csv_response(buffer: io.StringIO, filename: str) -> Response:
         media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
-
-
-@router.get("/users.csv")
-async def export_users_csv(
-    role: Role | None = Query(default=None),
-    q: str | None = Query(default=None, description="Search by name, email or phone"),
-    _admin: User = Depends(require_role(Role.ADMIN)),
-    db: AsyncSession = Depends(get_db),
-) -> Response:
-    """Same filters as the admin users table (role + search), newest first."""
-    query = select(User)
-    if role is not None:
-        query = query.where(User.role == role)
-    if q:
-        query = query.where(
-            User.name.ilike(f"%{q}%") | User.email.ilike(f"%{q}%") | User.phone_number.ilike(f"%{q}%")
-        )
-    query = query.order_by(User.created_at.desc()).limit(EXPORT_ROW_LIMIT)
-
-    buffer = io.StringIO()
-    writer = csv.writer(buffer)
-    writer.writerow(["Name", "Email", "Phone", "Role", "Sign-in", "Joined (UTC)", "Last active (UTC)"])
-    for user in await db.scalars(query):
-        writer.writerow(
-            [
-                csv_cell(user.name),
-                csv_cell(user.email),
-                csv_cell(user.phone_number),
-                user.role.value,
-                "Google" if user.google_sub else "Password",
-                user.created_at.strftime("%Y-%m-%d %H:%M"),
-                user.last_active_at.strftime("%Y-%m-%d %H:%M") if user.last_active_at else "",
-            ]
-        )
-    return _csv_response(buffer, "users.csv")
 
 
 @router.get("/lead-submissions.csv")

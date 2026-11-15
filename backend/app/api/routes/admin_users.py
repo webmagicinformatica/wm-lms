@@ -1,14 +1,19 @@
-from datetime import datetime, timezone
+import csv
+import io
+import logging
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import func, select
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.access import not_expired_clause
+from app.core.csv_export import csv_cell
 from app.core.deps import require_role
 from app.core.security import hash_password
 from app.database import get_db
@@ -35,6 +40,8 @@ from app.schemas.admin_user import (
     AdminStudentProfileSummary,
     AdminSubscriptionDetail,
     AdminSubscriptionSummary,
+    AdminUserBulkRoleResult,
+    AdminUserBulkRoleUpdate,
     AdminUserCreate,
     AdminUserDetail,
     AdminUserListResponse,
@@ -44,6 +51,8 @@ from app.schemas.admin_user import (
 from app.services.mailer import trigger_email
 
 router = APIRouter(prefix="/api/admin", tags=["admin-users"])
+
+logger = logging.getLogger("admin.users")
 
 
 async def _lesson_totals_by_course(db: AsyncSession, course_ids: list[UUID]) -> dict[UUID, int]:
@@ -77,7 +86,39 @@ async def _completed_lessons_by_course(
     return dict(rows.all())
 
 
-def _filter_users(query, role: Role | None, q: str | None):
+# Users with no lesson/lab/quiz activity in this window count as "inactive"
+# for the admin list's status filter (last_active_at is bumped at most hourly).
+ACTIVE_WINDOW = timedelta(days=30)
+EXPORT_ROW_LIMIT = 50_000
+# Ids per IN (...) in _build_user_reads: asyncpg caps a statement at 32767
+# bind parameters, and the full export can pass EXPORT_ROW_LIMIT users.
+READ_CHUNK_SIZE = 5_000
+# "Export selected" ids travel in the query string; matches the UI's cap.
+EXPORT_SELECTED_LIMIT = 500
+
+UserPlanFilter = Literal["TRIAL", "STANDARD", "PREMIUM", "NONE"]
+UserStatusFilter = Literal["active", "inactive", "banned"]
+UserSortKey = Literal["name", "email", "role", "created_at", "last_active_at"]
+
+
+def _active_plan_user_ids(plan: SubscriptionPlan | None = None):
+    query = select(Subscription.user_id).where(
+        Subscription.status == SubscriptionStatus.ACTIVE,
+        not_expired_clause(),
+    )
+    if plan is not None:
+        query = query.where(Subscription.plan == plan)
+    return query
+
+
+def _filter_users(
+    query,
+    role: Role | None,
+    q: str | None,
+    plan: str | None = None,
+    user_status: str | None = None,
+    ids: list[UUID] | None = None,
+):
     if role is not None:
         query = query.where(User.role == role)
     if q:
@@ -86,79 +127,44 @@ def _filter_users(query, role: Role | None, q: str | None):
             | User.email.ilike(f"%{q}%")
             | User.phone_number.ilike(f"%{q}%")
         )
+    if plan == "NONE":
+        query = query.where(User.id.not_in(_active_plan_user_ids()))
+    elif plan:
+        query = query.where(User.id.in_(_active_plan_user_ids(SubscriptionPlan(plan))))
+    if user_status == "banned":
+        query = query.where(User.community_banned.is_(True))
+    elif user_status in ("active", "inactive"):
+        cutoff = datetime.now(timezone.utc) - ACTIVE_WINDOW
+        recent = User.last_active_at >= cutoff
+        query = query.where(recent if user_status == "active" else (User.last_active_at.is_(None) | ~recent))
+    if ids:
+        query = query.where(User.id.in_(ids))
     return query
 
 
-@router.get("/users", response_model=AdminUserListResponse)
-async def list_users(
-    q: str | None = Query(default=None, description="Search by name, email, or phone number"),
-    role: Role | None = Query(default=None, description="Filter by role"),
-    page: int = Query(default=1, ge=1),
-    page_size: int = Query(default=25, ge=1, le=100),
-    _admin: User = Depends(require_role(Role.ADMIN)),
-    db: AsyncSession = Depends(get_db),
-) -> AdminUserListResponse:
-    # Summary stats (total/premium/google/revenue) reflect the whole filtered
-    # set, not just the current page -- computed as SQL aggregates so they
-    # stay cheap regardless of how many users match.
-    total = await db.scalar(_filter_users(select(func.count(User.id)), role, q)) or 0
+def _order_users(query, sort: str, order: str):
+    column = {
+        "name": func.lower(User.name),
+        "email": func.lower(User.email),
+        "role": User.role,
+        "created_at": User.created_at,
+        "last_active_at": User.last_active_at,
+    }[sort]
+    ordered = column.asc() if order == "asc" else column.desc()
+    # Never-active users sort last either way; id keeps paging stable on ties.
+    return query.order_by(ordered.nulls_last(), User.id)
 
-    google_count = (
-        await db.scalar(
-            _filter_users(select(func.count(User.id)).where(User.google_sub.is_not(None)), role, q)
-        )
-        or 0
-    )
 
-    premium_subscriber_ids = select(Subscription.user_id).where(
-        Subscription.status == SubscriptionStatus.ACTIVE,
-        Subscription.plan == SubscriptionPlan.PREMIUM,
-        not_expired_clause(),
-    )
-    premium_count = (
-        await db.scalar(
-            _filter_users(
-                select(func.count(User.id)).where(
-                    User.role.in_((Role.ADMIN, Role.INSTRUCTOR)) | User.id.in_(premium_subscriber_ids)
-                ),
-                role,
-                q,
-            )
-        )
-        or 0
-    )
-
-    total_revenue = (
-        await db.scalar(
-            _filter_users(
-                select(func.coalesce(func.sum(Order.amount), 0))
-                .select_from(User)
-                .join(Order, Order.user_id == User.id)
-                .where(Order.status == OrderStatus.PAID),
-                role,
-                q,
-            )
-        )
-        or Decimal("0")
-    )
-
-    summary = AdminUserListSummary(
-        total_users=total,
-        premium_count=premium_count,
-        google_count=google_count,
-        total_revenue=total_revenue,
-    )
-
-    page_query = (
-        _filter_users(select(User), role, q)
-        .order_by(User.created_at.desc())
-        .offset((page - 1) * page_size)
-        .limit(page_size)
-    )
-    users = list(await db.scalars(page_query))
+async def _build_user_reads(db: AsyncSession, users: list[User]) -> list[AdminUserRead]:
+    """Per-row aggregates (enrollments, certificates, paid orders, live
+    subscription, profile) for a page of users, in a fixed number of queries."""
     if not users:
-        return AdminUserListResponse(items=[], total=total, page=page, page_size=page_size, summary=summary)
-
+        return []
+    if len(users) > READ_CHUNK_SIZE:
+        results: list[AdminUserRead] = []
+        for start in range(0, len(users), READ_CHUNK_SIZE):
+            results.extend(await _build_user_reads(db, users[start : start + READ_CHUNK_SIZE]))
+        return results
     user_ids = [user.id for user in users]
 
     enrollment_rows = await db.execute(
@@ -196,7 +202,7 @@ async def list_users(
     profiles = await db.scalars(select(StudentProfile).where(StudentProfile.user_id.in_(user_ids)))
     profile_by_user = {profile.user_id: profile for profile in profiles}
 
-    results: list[AdminUserRead] = []
+    reads: list[AdminUserRead] = []
     for user in users:
         subscription = subscription_by_user.get(user.id)
         profile = profile_by_user.get(user.id)
@@ -207,7 +213,7 @@ async def list_users(
                 and subscription.status == SubscriptionStatus.ACTIVE
                 and subscription.plan == SubscriptionPlan.PREMIUM)
         )
-        results.append(
+        reads.append(
             AdminUserRead(
                 id=user.id,
                 name=user.name,
@@ -241,10 +247,197 @@ async def list_users(
                     if profile
                     else None
                 ),
+                community_banned=bool(user.community_banned),
+                last_active_at=user.last_active_at,
             )
         )
+    return reads
 
+
+@router.get("/users", response_model=AdminUserListResponse)
+async def list_users(
+    q: str | None = Query(default=None, description="Search by name, email, or phone number"),
+    role: Role | None = Query(default=None, description="Filter by role"),
+    plan: UserPlanFilter | None = Query(default=None, description="Active subscription plan, or NONE"),
+    user_status: UserStatusFilter | None = Query(
+        default=None, alias="status", description="active / inactive (last 30 days) or community-banned"
+    ),
+    sort: UserSortKey = Query(default="created_at"),
+    order: Literal["asc", "desc"] = Query(default="desc"),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=25, ge=1, le=100),
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> AdminUserListResponse:
+    def filtered(query):
+        return _filter_users(query, role, q, plan, user_status)
+
+    # Summary stats (total/premium/google/revenue) reflect the whole filtered
+    # set, not just the current page -- computed as SQL aggregates so they
+    # stay cheap regardless of how many users match.
+    total = await db.scalar(filtered(select(func.count(User.id)))) or 0
+
+    google_count = (
+        await db.scalar(filtered(select(func.count(User.id)).where(User.google_sub.is_not(None))))
+        or 0
+    )
+
+    premium_subscriber_ids = _active_plan_user_ids(SubscriptionPlan.PREMIUM)
+    premium_count = (
+        await db.scalar(
+            filtered(
+                select(func.count(User.id)).where(
+                    User.role.in_((Role.ADMIN, Role.INSTRUCTOR)) | User.id.in_(premium_subscriber_ids)
+                )
+            )
+        )
+        or 0
+    )
+
+    total_revenue = (
+        await db.scalar(
+            filtered(
+                select(func.coalesce(func.sum(Order.amount), 0))
+                .select_from(User)
+                .join(Order, Order.user_id == User.id)
+                .where(Order.status == OrderStatus.PAID)
+            )
+        )
+        or Decimal("0")
+    )
+
+    summary = AdminUserListSummary(
+        total_users=total,
+        premium_count=premium_count,
+        google_count=google_count,
+        total_revenue=total_revenue,
+    )
+
+    page_query = (
+        _order_users(filtered(select(User)), sort, order)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    )
+    users = list(await db.scalars(page_query))
+    results = await _build_user_reads(db, users)
     return AdminUserListResponse(items=results, total=total, page=page, page_size=page_size, summary=summary)
+
+
+@router.get("/users/export.csv")
+async def export_users_csv(
+    q: str | None = Query(default=None),
+    role: Role | None = Query(default=None),
+    plan: UserPlanFilter | None = Query(default=None),
+    user_status: UserStatusFilter | None = Query(default=None, alias="status"),
+    ids: list[UUID] | None = Query(default=None, description="Only these users (export selected)"),
+    sort: UserSortKey = Query(default="created_at"),
+    order: Literal["asc", "desc"] = Query(default="desc"),
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    """Same filters and sort as the admin user list, every matching row (or
+    just `ids`), as a CSV. Declared before /users/{user_id} so "export.csv"
+    is never parsed as a user id."""
+    if ids and len(ids) > EXPORT_SELECTED_LIMIT:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=f"Export at most {EXPORT_SELECTED_LIMIT} selected users at a time.",
+        )
+    users = list(
+        await db.scalars(
+            _order_users(_filter_users(select(User), role, q, plan, user_status, ids), sort, order).limit(
+                EXPORT_ROW_LIMIT
+            )
+        )
+    )
+    rows = await _build_user_reads(db, users)
+
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(
+        [
+            "Name",
+            "Email",
+            "Phone",
+            "Role",
+            "Sign-in",
+            "Plan",
+            "Subscription status",
+            "Active enrollments",
+            "Certificates",
+            "Paid orders",
+            "Total spent",
+            "Community banned",
+            "Joined (UTC)",
+            "Last active (UTC)",
+        ]
+    )
+    for row in rows:
+        sub = row.active_subscription
+        writer.writerow(
+            [
+                csv_cell(row.name),
+                csv_cell(row.email),
+                csv_cell(row.phone_number),
+                row.role.value,
+                row.auth_provider,
+                sub.plan if sub else "",
+                sub.status if sub else "",
+                row.enrollments_count,
+                row.certificates_count,
+                row.orders_count,
+                row.total_spent,
+                "yes" if row.community_banned else "no",
+                row.created_at.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M"),
+                row.last_active_at.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M")
+                if row.last_active_at
+                else "",
+            ]
+        )
+    return Response(
+        content="\ufeff" + buffer.getvalue(),  # BOM so Excel reads UTF-8 names correctly
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="users.csv"'},
+    )
+
+
+@router.post("/users/bulk-role", response_model=AdminUserBulkRoleResult)
+async def bulk_update_user_role(
+    payload: AdminUserBulkRoleUpdate,
+    admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> AdminUserBulkRoleResult:
+    """Sets one role on many users -- also the single-user role change (the
+    drawer and full page send a one-id list), so this is the only role-write
+    path. The acting admin is always skipped so nobody can demote themselves
+    out of the admin console, via bulk or otherwise.
+
+    There is no audit table, `updated_at` column or token version on users:
+    role checks re-read `users.role` from the DB on every request
+    (deps.get_current_user) and on token refresh, so a demotion takes effect
+    on the backend immediately. The change is logged for the record."""
+    requested = set(payload.user_ids)
+    target_ids = requested - {admin.id}
+    updated = 0
+    if target_ids:
+        result = await db.execute(
+            update(User)
+            .where(User.id.in_(target_ids), User.role != payload.role)
+            .values(role=payload.role)
+            .returning(User.id)
+        )
+        changed_ids = list(result.scalars())
+        updated = len(changed_ids)
+        await db.commit()
+        if changed_ids:
+            logger.info(
+                "admin %s set role %s on %d user(s): %s",
+                admin.id,
+                payload.role.value,
+                updated,
+                ", ".join(str(user_id) for user_id in changed_ids),
+            )
+    return AdminUserBulkRoleResult(updated=updated, skipped_self=admin.id in requested)
 
 
 @router.get("/users/{user_id}", response_model=AdminUserDetail)
@@ -553,6 +746,8 @@ async def get_user_detail(
         subscriptions=subscription_details,
         certificates=certificate_details,
         candidate_profile=candidate_profile,
+        community_banned=bool(user.community_banned),
+        last_active_at=user.last_active_at,
     )
 
 

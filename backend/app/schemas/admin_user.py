@@ -37,6 +37,8 @@ class AdminUserRead(BaseModel):
     has_premium_access: bool
     active_subscription: AdminSubscriptionSummary | None
     student_profile: AdminStudentProfileSummary | None
+    community_banned: bool = False
+    last_active_at: datetime | None = None
 
     model_config = {"from_attributes": True}
 
@@ -67,6 +69,16 @@ class AdminUserCreate(BaseModel):
     @classmethod
     def validate_phone_number(cls, value: str) -> str:
         return _validate_phone_number(value)
+
+
+class AdminUserBulkRoleUpdate(BaseModel):
+    user_ids: list[UUID] = Field(min_length=1, max_length=500)
+    role: Role
+
+
+class AdminUserBulkRoleResult(BaseModel):
+    updated: int
+    skipped_self: bool
 
 
 class AdminPasswordReset(BaseModel):

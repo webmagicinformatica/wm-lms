@@ -666,9 +666,13 @@ async def list_all_community_posts(
 async def set_community_user_ban(
     user_id: UUID,
     payload: CommunityUserBanUpdate,
-    _admin: User = Depends(require_role(Role.ADMIN)),
+    admin: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> CommunityUserBanRead:
+    if payload.banned and user_id == admin.id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="You can't ban yourself from the community."
+        )
     target = await db.get(User, user_id)
     if target is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
