@@ -59,7 +59,9 @@ export async function generateMetadata({
     title: course.title,
     description: course.description,
     path: `/courses/${slug}`,
-    image: course.thumbnail_url,
+    // Generated preview with the title on it (opengraph-image.tsx); the
+    // thumbnail itself is text-free.
+    image: `/courses/${slug}/opengraph-image`,
     type: "article",
   });
 }
