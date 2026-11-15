@@ -3,7 +3,7 @@ import "server-only";
 import { cache } from "react";
 
 import { apiFetch } from "@/lib/api-client";
-import { BookmarkedLesson, StudentEnrollmentSummary, User } from "@/lib/types";
+import { BookmarkCount, BookmarkedLesson, StudentEnrollmentSummary, User } from "@/lib/types";
 
 /**
  * Per-request cached reads shared by the student layout (sidebar user card
@@ -18,6 +18,9 @@ export const getEnrollmentSummaries = cache(() =>
 );
 
 export const getMyBookmarks = cache(() => apiFetch<BookmarkedLesson[]>("/api/student/bookmarks"));
+
+/** Just the number of bookmarks, for the sidebar badge. */
+export const getMyBookmarkCount = cache(() => apiFetch<BookmarkCount>("/api/student/bookmarks/count"));
 
 /** Lesson player URL for a course's lesson. */
 export function lessonHref(courseSlug: string, lessonId: string) {

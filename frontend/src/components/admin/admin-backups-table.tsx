@@ -21,8 +21,8 @@ function formatSize(bytes: number | null): string {
 }
 
 const STATUS_STYLES: Record<DbBackup["status"], string> = {
-  SUCCESS: "bg-green-500/10 text-green-700 dark:text-green-400",
-  FAILED: "bg-red-500/10 text-red-700 dark:text-red-400",
+  SUCCESS: "bg-success/10 text-success",
+  FAILED: "bg-danger/10 text-danger",
   RUNNING: "bg-accent/10 text-accent",
 };
 
@@ -139,7 +139,7 @@ export function AdminBackupsTable({ backups: serverBackups }: { backups: DbBacku
                         type="button"
                         disabled={isPending}
                         onClick={() => deleteBackup(backup)}
-                        className="text-red-600 hover:underline disabled:opacity-50"
+                        className="text-danger hover:underline disabled:opacity-50"
                       >
                         Delete
                       </button>

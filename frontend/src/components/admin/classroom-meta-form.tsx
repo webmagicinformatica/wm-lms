@@ -28,7 +28,7 @@ export function ClassroomMetaForm({
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-medium ${
             classroom.status === "PUBLISHED"
-              ? "bg-green-500/10 text-green-700 dark:text-green-400"
+              ? "bg-success/10 text-success"
               : "bg-background text-muted"
           }`}
         >
@@ -49,7 +49,7 @@ export function ClassroomMetaForm({
         )}
         <form action={onDelete} className="ml-auto">
           <ConfirmSubmitButton
-            className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+            className="rounded border border-danger/40 px-3 py-1 text-sm text-danger"
             title={`Delete "${classroom.title}"?`}
             message="This cannot be undone."
           >

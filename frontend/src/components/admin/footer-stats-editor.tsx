@@ -57,7 +57,7 @@ export function FooterStatsEditor({ defaultValue }: { defaultValue: FooterStat[]
             placeholder="Value (e.g. 10K+ Learners)"
             className="w-40 rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
           />
-          <button type="button" onClick={() => removeItem(index)} className="text-xs text-red-600">
+          <button type="button" onClick={() => removeItem(index)} className="text-xs text-danger">
             Remove
           </button>
         </div>

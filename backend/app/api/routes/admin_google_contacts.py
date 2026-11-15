@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.database import get_db
 from app.models.google_contacts import GoogleContactsSettings, GoogleContactSyncLog, GoogleContactSyncStatus
 from app.models.user import Role, User
@@ -121,11 +122,11 @@ def _filter_logs(query, source: str | None, sync_status: GoogleContactSyncStatus
     if sync_status:
         query = query.where(GoogleContactSyncLog.status == sync_status)
     if q:
-        pattern = f"%{q}%"
+        pattern = contains_pattern(q)
         query = query.where(
-            GoogleContactSyncLog.name.ilike(pattern)
-            | GoogleContactSyncLog.email.ilike(pattern)
-            | GoogleContactSyncLog.phone.ilike(pattern)
+            GoogleContactSyncLog.name.ilike(pattern, escape=LIKE_ESCAPE)
+            | GoogleContactSyncLog.email.ilike(pattern, escape=LIKE_ESCAPE)
+            | GoogleContactSyncLog.phone.ilike(pattern, escape=LIKE_ESCAPE)
         )
     return query
 

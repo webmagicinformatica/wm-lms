@@ -12,9 +12,11 @@ from sqlalchemy.orm import selectinload
 from app.core.access import premium_user_ids_subquery
 from app.core.csv_export import csv_cell
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern, escape_like
 from app.core.pagination import PageParams, count_rows
 from app.database import get_db
 from app.models.student_profile import StudentProfile
+from app.models.subscription import Subscription
 from app.models.taxonomy import Tag
 from app.models.user import Role, User
 from app.schemas.student_profile import StudentProfileAdminRead
@@ -50,13 +52,13 @@ def _candidates_query(skill: str | None, q: str | None, ids: list[UUID] | None =
     query = select(StudentProfile).join(User, User.id == StudentProfile.user_id)
     if skill:
         query = query.join(StudentProfile.skills).where(
-            (Tag.slug == skill) | (Tag.name.ilike(skill))
+            (Tag.slug == skill) | (Tag.name.ilike(escape_like(skill), escape=LIKE_ESCAPE))
         )
     if q:
         query = query.where(
-            User.name.ilike(f"%{q}%")
-            | User.email.ilike(f"%{q}%")
-            | StudentProfile.headline.ilike(f"%{q}%")
+            User.name.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
+            | User.email.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
+            | StudentProfile.headline.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
         )
     if ids:
         query = query.where(StudentProfile.id.in_(ids))
@@ -121,27 +123,34 @@ async def list_candidates_paged(
         )
     )
 
+    # Both summary counts in one conditional-aggregate query over the
+    # filtered profiles (premium membership as an IN subquery, not a loaded
+    # id set).
     premium_subquery = premium_user_ids_subquery()
     filtered_ids = base.with_only_columns(StudentProfile.id).subquery()
-    with_cv = await db.scalar(
-        select(func.count())
-        .select_from(StudentProfile)
-        .where(StudentProfile.id.in_(select(filtered_ids.c.id)), StudentProfile.resume_url.is_not(None))
-    ) or 0
-    premium = await db.scalar(
-        select(func.count())
-        .select_from(StudentProfile)
-        .where(StudentProfile.id.in_(select(filtered_ids.c.id)), StudentProfile.user_id.in_(premium_subquery))
-    ) or 0
+    with_cv, premium = (
+        await db.execute(
+            select(
+                func.count().filter(StudentProfile.resume_url.is_not(None)),
+                func.count().filter(StudentProfile.user_id.in_(premium_subquery)),
+            ).where(StudentProfile.id.in_(select(filtered_ids.c.id)))
+        )
+    ).one()
 
-    premium_user_ids = set(await db.scalars(premium_subquery)) if profiles else set()
+    # Premium flags for this page's rows only.
+    page_user_ids = [profile.user_id for profile in profiles]
+    premium_user_ids = (
+        set(await db.scalars(premium_subquery.where(Subscription.user_id.in_(page_user_ids))))
+        if profiles
+        else set()
+    )
 
     return CandidateListResponse(
         items=[_to_admin_read(profile, premium_user_ids) for profile in profiles],
         total=total,
         page=page_params.page,
         page_size=page_params.page_size,
-        summary=CandidateSummary(total_profiles=total, with_cv=with_cv, premium=premium),
+        summary=CandidateSummary(total_profiles=total, with_cv=with_cv or 0, premium=premium or 0),
     )
 
 

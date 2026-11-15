@@ -22,7 +22,7 @@ export function ConfirmDeleteAllButton({
         title={`${label}?`}
         message={confirmMessage}
         confirmLabel={label}
-        className="rounded-md border border-border px-3 py-2 text-sm text-red-600 hover:bg-background disabled:opacity-50"
+        className="rounded-md border border-border px-3 py-2 text-sm text-danger hover:bg-background disabled:opacity-50"
       >
         {label}
       </ConfirmSubmitButton>

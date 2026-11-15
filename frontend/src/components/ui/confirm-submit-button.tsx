@@ -24,7 +24,7 @@ import { useFormStatus } from "react-dom";
  */
 export function ConfirmSubmitButton({
   children,
-  className = "rounded-md border border-red-300 px-3 py-2 text-sm text-red-700 transition-colors hover:bg-red-500/10 dark:border-red-500/40 dark:text-red-400",
+  className = "rounded-md border border-danger/40 px-3 py-2 text-sm text-danger transition-colors hover:bg-danger/10",
   ariaLabel,
   title = "Are you sure?",
   message,
@@ -136,7 +136,7 @@ export function ConfirmSubmitButton({
           <button
             type="submit"
             disabled={!matches || pending}
-            className="min-h-10 rounded-md bg-red-700 px-4 text-sm font-medium text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-50"
+            className="min-h-10 rounded-md bg-danger px-4 text-sm font-medium text-danger-foreground hover:bg-danger/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:opacity-50"
           >
             {pending ? pendingLabel : confirmLabel}
           </button>

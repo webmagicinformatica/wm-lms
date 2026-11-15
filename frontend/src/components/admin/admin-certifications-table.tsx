@@ -159,7 +159,7 @@ export function AdminCertificationsTable({ certifications }: { certifications: C
               if (!window.confirm(`Delete ${selected.size} certification(s)? This cannot be undone.`)) return;
               runBulk(() => bulkDeleteCertificationsAction(Array.from(selected)), "Deleted");
             }}
-            className="rounded-md border border-red-300 px-2.5 py-1 text-red-600 hover:bg-red-500/10 disabled:opacity-50"
+            className="rounded-md border border-danger/40 px-2.5 py-1 text-danger hover:bg-danger/10 disabled:opacity-50"
           >
             Delete
           </button>
@@ -238,8 +238,8 @@ export function AdminCertificationsTable({ certifications }: { certifications: C
                     <span
                       className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                         certification.status === "PUBLISHED"
-                          ? "bg-green-500/10 text-green-700 dark:text-green-400"
-                          : "bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                          ? "bg-success/10 text-success"
+                          : "bg-warning/10 text-warning"
                       }`}
                     >
                       {certification.status}

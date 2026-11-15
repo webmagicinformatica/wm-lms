@@ -155,7 +155,7 @@ export function LeadFormFieldEditor({ defaultValue }: { defaultValue: LeadFormFi
                 <button
                   type="button"
                   onClick={() => removeField(index)}
-                  className="text-xs text-red-600"
+                  className="text-xs text-danger"
                 >
                   Remove
                 </button>

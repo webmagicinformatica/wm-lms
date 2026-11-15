@@ -10,7 +10,7 @@ export const COURSE_TABS: { key: CourseTab; label: string }[] = [
 ];
 
 export const COURSE_SORTS: { key: CourseSort; label: string }[] = [
-  { key: "recent", label: "Recently studied" },
+  { key: "recent", label: "Recent activity" },
   { key: "progress", label: "Progress" },
   { key: "title", label: "A–Z" },
 ];

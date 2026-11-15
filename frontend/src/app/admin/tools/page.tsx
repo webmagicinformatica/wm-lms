@@ -31,7 +31,7 @@ function ToolRow({ tool }: { tool: Tool }) {
       </form>
       <form action={deleteToolAction.bind(null, tool.id)} className="self-end">
         <ConfirmSubmitButton
-          className="text-xs text-red-600"
+          className="text-xs text-danger"
           title={`Delete "${tool.name}"?`}
           message="This cannot be undone."
         >
@@ -89,7 +89,7 @@ export default async function AdminToolsPage({
       </div>
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {error}
         </div>
       )}

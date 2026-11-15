@@ -86,7 +86,7 @@ export function AdminCertificatesTable({ certificates }: { certificates: Certifi
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-300 bg-red-500/10 px-3 py-2 text-sm text-red-600">
+        <div className="rounded-md border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-danger">
           {error}
         </div>
       )}
@@ -124,8 +124,8 @@ export function AdminCertificatesTable({ certificates }: { certificates: Certifi
                     <span
                       className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                         certificate.status === "ISSUED"
-                          ? "bg-green-500/10 text-green-700 dark:text-green-400"
-                          : "bg-red-500/10 text-red-700 dark:text-red-400"
+                          ? "bg-success/10 text-success"
+                          : "bg-danger/10 text-danger"
                       }`}
                     >
                       {certificate.status}
@@ -164,7 +164,7 @@ export function AdminCertificatesTable({ certificates }: { certificates: Certifi
                         aria-label="Delete certificate"
                         disabled={isPending && pendingId === certificate.id}
                         onClick={() => handleDelete(certificate)}
-                        className="flex h-7 w-7 items-center justify-center rounded-md text-muted hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
+                        className="flex h-7 w-7 items-center justify-center rounded-md text-muted hover:bg-danger/10 hover:text-danger disabled:opacity-50"
                       >
                         <TrashIcon />
                       </button>

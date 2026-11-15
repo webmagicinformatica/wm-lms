@@ -28,7 +28,7 @@ export default async function AdminCategoriesPage({
       <AdminPageTabs tabs={REFERENCE_DATA_TABS} />
       <h1 className="text-xl font-semibold">Categories</h1>
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {error}
         </div>
       )}
@@ -75,7 +75,7 @@ export default async function AdminCategoriesPage({
                 <span className="font-medium text-foreground">{category.name}</span>
                 <form action={deleteCategoryAction.bind(null, category.id)}>
                   <ConfirmSubmitButton
-                    className="text-xs text-red-600"
+                    className="text-xs text-danger"
                     title={`Delete "${category.name}"?`}
                     message="This cannot be undone."
                   >
@@ -93,7 +93,7 @@ export default async function AdminCategoriesPage({
                       <span className="text-muted">{child.name}</span>
                       <form action={deleteCategoryAction.bind(null, child.id)}>
                         <ConfirmSubmitButton
-                          className="text-xs text-red-600"
+                          className="text-xs text-danger"
                           title={`Delete "${child.name}"?`}
                           message="This cannot be undone."
                         >

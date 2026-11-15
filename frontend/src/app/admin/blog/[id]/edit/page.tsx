@@ -34,7 +34,7 @@ export default async function EditBlogPostPage({
         {post.status === "PUBLISHED" && <LiveLink href={`/blog/${post.slug}`} />}
       </div>
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {error}
         </div>
       )}
@@ -43,7 +43,7 @@ export default async function EditBlogPostPage({
           <span
             className={`rounded-full px-2.5 py-1 text-xs font-medium ${
               post.status === "PUBLISHED"
-                ? "bg-green-500/10 text-green-700 dark:text-green-400"
+                ? "bg-success/10 text-success"
                 : "bg-background text-muted"
             }`}
           >
@@ -64,7 +64,7 @@ export default async function EditBlogPostPage({
           )}
           <form action={deleteBlogPostAction.bind(null, post.id)} className="ml-auto">
             <ConfirmSubmitButton
-              className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+              className="rounded border border-danger/40 px-3 py-1 text-sm text-danger"
               title={`Delete "${post.title}"?`}
               message="This cannot be undone."
             >

@@ -19,8 +19,8 @@ import { cancelSubscriptionAction } from "@/app/pricing/actions";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { PushOptIn } from "@/components/push-opt-in";
-import { CheckCircleIcon, GoogleIcon, InfoIcon, MailIcon, XCircleIcon } from "@/components/ui/icons";
-import { ProfileTabs } from "@/app/student/profile/profile-tabs";
+import { GoogleIcon, InfoIcon, MailIcon } from "@/components/ui/icons";
+import { ProfileFlash, ProfileTabs } from "@/app/student/profile/profile-tabs";
 import { ProfileStrengthCard, StrengthItem } from "@/app/student/profile/profile-strength-card";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
@@ -65,13 +65,8 @@ function buildStrengthItems(
   return items;
 }
 
-export default async function StudentProfilePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string; success?: string; tab?: string }>;
-}) {
+export default async function StudentProfilePage() {
   await requireRole("ADMIN", "STUDENT");
-  const { error, success } = await searchParams;
   const [profile, isPremium, me, subscription, preferences, certificates] = await Promise.all([
     apiFetchOrNull<StudentProfile>("/api/student/profile"),
     hasPremiumAccess(),
@@ -297,8 +292,19 @@ export default async function StudentProfilePage({
           </p>
         </div>
         <form action={changePasswordAction} className="flex flex-col gap-4">
-          {/* Lets password managers file the new password under this account. */}
-          <input type="text" name="username" autoComplete="username" value={me.email} readOnly hidden />
+          {/* Lets password managers file the new password under this account.
+              Visually hidden rather than `hidden`: most managers skip
+              display:none fields. Kept out of the tab order and a11y tree. */}
+          <input
+            type="text"
+            name="username"
+            autoComplete="username"
+            value={me.email}
+            readOnly
+            tabIndex={-1}
+            aria-hidden="true"
+            className="sr-only"
+          />
           {me.has_password && (
             <label className={labelClass}>
               Current password
@@ -384,7 +390,7 @@ export default async function StudentProfilePage({
             </p>
             <form action={cancelSubscriptionAction.bind(null, activeSubscription.id)}>
               <SubmitButton
-                className={`inline-flex min-h-11 items-center rounded-lg border border-red-500/50 px-4 text-sm font-semibold text-red-700 transition-colors hover:bg-red-500/10 dark:text-red-300 ${focusRing}`}
+                className={`inline-flex min-h-11 items-center rounded-lg border border-danger/50 px-4 text-sm font-semibold text-danger transition-colors hover:bg-danger/10 ${focusRing}`}
               >
                 Cancel subscription
               </SubmitButton>
@@ -522,24 +528,11 @@ export default async function StudentProfilePage({
         </div>
       )}
 
-      {error && (
-        <div
-          role="alert"
-          className="flex items-start gap-2 rounded-xl border border-red-500/50 bg-red-500/10 p-4 text-sm text-foreground"
-        >
-          <XCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
-          {error}
-        </div>
-      )}
-      {success && (
-        <div
-          role="status"
-          className="flex items-start gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/10 p-4 text-sm text-foreground"
-        >
-          <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-          {success}
-        </div>
-      )}
+      {/* Client-rendered from ?error= / ?success= so the banner clears as
+          soon as a tab switch drops those params from the URL. */}
+      <Suspense>
+        <ProfileFlash />
+      </Suspense>
 
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,48rem)_20rem]">
         <div className="min-w-0 max-w-3xl">
@@ -564,7 +557,7 @@ export default async function StudentProfilePage({
 
 function SignInStatus({ on }: { on: boolean }) {
   return on ? (
-    <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-foreground">Connected</span>
+    <span className="rounded-full bg-success/15 px-2.5 py-0.5 text-xs font-semibold text-foreground">Connected</span>
   ) : (
     <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted">Not set up</span>
   );

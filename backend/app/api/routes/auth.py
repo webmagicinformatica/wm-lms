@@ -192,9 +192,13 @@ async def update_me(
     """Self-service personal details (My Profile > Profile). Only the display
     name for now -- email is the login identity, and phone goes through
     PATCH /me/phone because it reissues tokens."""
+    name_changed = user.name != payload.name
     user.name = payload.name
     await db.commit()
     await db.refresh(user)
+    if name_changed:
+        # Keep the Google contact's name in step, like register/phone do.
+        sync_google_contact("profile_update", user.name, user.email, user.phone_number)
     return _user_read(user)
 
 

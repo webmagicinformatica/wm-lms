@@ -24,3 +24,7 @@ class BookmarkedLessonRead(BaseModel):
     section_title: str | None
     duration_seconds: int | None
     bookmarked_at: datetime
+
+
+class BookmarkCount(BaseModel):
+    count: int

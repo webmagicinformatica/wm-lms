@@ -165,7 +165,7 @@ export function AdminCoursesTable({ courses }: { courses: CourseRow[] }) {
               if (!window.confirm(`Delete ${selected.size} course(s)? This cannot be undone.`)) return;
               runBulk(() => bulkDeleteCoursesAction(Array.from(selected)), "Deleted");
             }}
-            className="rounded-md border border-red-300 px-2.5 py-1 text-red-600 hover:bg-red-500/10 disabled:opacity-50"
+            className="rounded-md border border-danger/40 px-2.5 py-1 text-danger hover:bg-danger/10 disabled:opacity-50"
           >
             Delete
           </button>
@@ -243,10 +243,10 @@ export function AdminCoursesTable({ courses }: { courses: CourseRow[] }) {
                     <span
                       className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                         course.status === "PUBLISHED"
-                          ? "bg-green-500/10 text-green-700 dark:text-green-400"
+                          ? "bg-success/10 text-success"
                           : course.status === "ARCHIVED"
                             ? "bg-background text-muted"
-                            : "bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                            : "bg-warning/10 text-warning"
                       }`}
                     >
                       {course.status}

@@ -206,7 +206,7 @@ function PlansTab({ plans, error }: { plans: SubscriptionPlanDefinitionAdmin[]; 
       </p>
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl">

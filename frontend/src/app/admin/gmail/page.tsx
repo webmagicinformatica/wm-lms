@@ -35,10 +35,10 @@ export default async function AdminGmailPage({
       </div>
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
       {success && (
-        <div className="rounded border border-green-300 bg-green-50 p-3 text-sm text-green-800">
+        <div className="rounded border border-success/40 bg-success/10 p-3 text-sm text-success">
           {success}
         </div>
       )}
@@ -91,7 +91,7 @@ export default async function AdminGmailPage({
             </form>
 
             <form action={disconnectGmailAction} className="border-t border-border pt-4">
-              <SubmitButton className="self-start rounded-md border border-red-300 px-3 py-2 text-sm text-red-700 hover:bg-red-50">
+              <SubmitButton className="self-start rounded-md border border-danger/40 px-3 py-2 text-sm text-danger hover:bg-danger/10">
                 Disconnect
               </SubmitButton>
             </form>

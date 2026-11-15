@@ -10,8 +10,9 @@ import {
   CourseCatalogListResponse,
   Event,
   LearningPathCatalogItem,
-  StudentEnrollment,
+  StudentEnrollmentSummary,
 } from "@/lib/types";
+import { getEnrollmentSummaries } from "@/lib/student";
 import { ExploreTile } from "@/components/explore-tile";
 import {
   BroadcastIcon,
@@ -105,8 +106,8 @@ export default async function HomePage() {
       () => ({ items: [] as CourseCatalogItem[] }) as CourseCatalogListResponse,
     ),
     isStudent
-      ? apiFetch<StudentEnrollment[]>("/api/student/enrollments").catch(() => [] as StudentEnrollment[])
-      : Promise.resolve([] as StudentEnrollment[]),
+      ? getEnrollmentSummaries().catch(() => [] as StudentEnrollmentSummary[])
+      : Promise.resolve([] as StudentEnrollmentSummary[]),
   ]);
 
   // Course row: the admin-curated picks first (Admin > Homepage), then the
@@ -132,8 +133,8 @@ export default async function HomePage() {
 
   // Logged-in students: the course they're furthest into but haven't finished.
   const resumeEnrollment = enrollments
-    .filter((e) => e.status === "ACTIVE" && e.progress.percent < 100)
-    .sort((a, b) => b.progress.percent - a.progress.percent)[0];
+    .filter((e) => e.status === "ACTIVE" && e.percent < 100)
+    .sort((a, b) => b.percent - a.percent)[0];
 
   const homeTracks = HOME_TRACK_SLUGS.flatMap((t) => {
     const path = learningPaths.find((p) => p.slug === t.slug);
@@ -244,17 +245,17 @@ export default async function HomePage() {
       {resumeEnrollment && (
         <div className="mx-auto w-full max-w-7xl px-6 pt-10">
           <Link
-            href={`/courses/${resumeEnrollment.course.slug}`}
+            href={`/courses/${resumeEnrollment.slug}`}
             className="group flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/30 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted">Continue learning</p>
-              <p className="truncate text-lg font-semibold text-foreground">{resumeEnrollment.course.title}</p>
+              <p className="truncate text-lg font-semibold text-foreground">{resumeEnrollment.title}</p>
               <div className="mt-2 flex items-center gap-3">
                 <div className="h-1.5 w-40 overflow-hidden rounded-full bg-background">
-                  <div className="h-full rounded-full bg-emerald-500" style={{ width: `${clampPercent(resumeEnrollment.progress.percent)}%` }} />
+                  <div className="h-full rounded-full bg-emerald-500" style={{ width: `${clampPercent(resumeEnrollment.percent)}%` }} />
                 </div>
-                <span className="text-xs text-muted">{Math.round(clampPercent(resumeEnrollment.progress.percent))}% complete</span>
+                <span className="text-xs text-muted">{Math.round(clampPercent(resumeEnrollment.percent))}% complete</span>
               </div>
             </div>
             <span className="shrink-0 rounded-lg bg-accent px-5 py-2.5 text-center text-sm font-semibold text-accent-foreground transition-colors group-hover:bg-accent-hover">

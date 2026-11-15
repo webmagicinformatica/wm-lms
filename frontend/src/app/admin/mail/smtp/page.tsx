@@ -36,10 +36,10 @@ export default async function AdminSmtpSettingsPage({
       </div>
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
       {success && (
-        <div className="rounded border border-green-300 bg-green-50 p-3 text-sm text-green-800">
+        <div className="rounded border border-success/40 bg-success/10 p-3 text-sm text-success">
           {success}
         </div>
       )}

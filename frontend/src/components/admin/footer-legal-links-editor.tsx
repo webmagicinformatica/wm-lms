@@ -37,7 +37,7 @@ export function FooterLegalLinksEditor({ defaultValue }: { defaultValue: FooterL
             placeholder="/path"
             className="w-40 rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-xs"
           />
-          <button type="button" onClick={() => removeItem(index)} className="text-xs text-red-600">
+          <button type="button" onClick={() => removeItem(index)} className="text-xs text-danger">
             Remove
           </button>
         </div>

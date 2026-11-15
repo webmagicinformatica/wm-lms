@@ -105,7 +105,7 @@ function MilestoneRow({ milestone, learningPaths }: { milestone: Milestone; lear
         </Link>
         <form action={deleteMilestoneAction.bind(null, milestone.id)}>
           <ConfirmSubmitButton
-            className="text-xs text-red-600"
+            className="text-xs text-danger"
             title={`Delete "${milestone.title}"?`}
             message="This cannot be undone."
           >
@@ -137,7 +137,7 @@ export default async function AdminMilestonesPage({
     >
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
 
       <form

@@ -10,6 +10,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.csv_export import csv_cell
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
 from app.models.course import Course, Quiz
@@ -55,10 +56,10 @@ def _filtered(
     )
     if q:
         query = query.where(
-            User.name.ilike(f"%{q}%")
-            | User.email.ilike(f"%{q}%")
-            | Quiz.title.ilike(f"%{q}%")
-            | Course.title.ilike(f"%{q}%")
+            User.name.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
+            | User.email.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
+            | Quiz.title.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
+            | Course.title.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
         )
     if quiz_id:
         query = query.where(QuizAttempt.quiz_id == quiz_id)

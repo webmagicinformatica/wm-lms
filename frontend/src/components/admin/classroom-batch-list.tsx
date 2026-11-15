@@ -33,7 +33,7 @@ export function ClassroomBatchList({
               </span>
               <form action={deleteClassroomBatchAction.bind(null, classroomId, batch.id)}>
                 <ConfirmSubmitButton
-                  className="text-xs text-red-600"
+                  className="text-xs text-danger"
                   title={`Delete batch "${batch.title}"?`}
                   message="This cannot be undone."
                 >

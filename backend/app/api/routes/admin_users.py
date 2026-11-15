@@ -15,6 +15,7 @@ from sqlalchemy.orm import selectinload
 from app.core.access import not_expired_clause
 from app.core.csv_export import csv_cell
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.core.security import hash_password
 from app.database import get_db
 from app.models.cart_item import CartItem
@@ -123,9 +124,9 @@ def _filter_users(
         query = query.where(User.role == role)
     if q:
         query = query.where(
-            User.name.ilike(f"%{q}%")
-            | User.email.ilike(f"%{q}%")
-            | User.phone_number.ilike(f"%{q}%")
+            User.name.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
+            | User.email.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
+            | User.phone_number.ilike(contains_pattern(q), escape=LIKE_ESCAPE)
         )
     if plan == "NONE":
         query = query.where(User.id.not_in(_active_plan_user_ids()))

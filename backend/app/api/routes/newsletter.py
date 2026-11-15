@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.core.rate_limit import rate_limit
 from app.core.csv_export import csv_cell
 from app.core.pagination import PageParams, paginate_scalars
@@ -46,7 +47,7 @@ async def subscribe_to_newsletter(
 def _subscribers_query(q: str | None):
     query = select(NewsletterSubscriber)
     if q:
-        query = query.where(NewsletterSubscriber.email.ilike(f"%{q}%"))
+        query = query.where(NewsletterSubscriber.email.ilike(contains_pattern(q), escape=LIKE_ESCAPE))
     return query
 
 

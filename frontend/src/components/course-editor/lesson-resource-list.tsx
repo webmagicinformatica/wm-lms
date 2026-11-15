@@ -4,7 +4,7 @@ import { DownloadIcon, ExternalLinkIcon, TrashIcon } from "@/components/ui/icons
 import { LessonResource } from "@/lib/types";
 
 const dangerIconBtn =
-  "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400";
+  "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-danger/10 hover:text-danger";
 
 export function LessonResourceList({
   lessonId,

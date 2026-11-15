@@ -15,6 +15,7 @@ from app.core.access import (
     has_course_access,
 )
 from app.core.deps import get_current_user, require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.database import get_db
 from app.models.classroom import Classroom
 from app.models.community import CommunityPost, CommunityReport, CommunityReportStatus, CommunityScope, CommunityUpvote
@@ -139,7 +140,10 @@ async def list_community_posts(
         filters.append(CommunityPost.lesson_id == lesson_id)
     if q:
         filters.append(
-            or_(CommunityPost.title.ilike(f"%{q}%"), CommunityPost.body.ilike(f"%{q}%"))
+            or_(
+                CommunityPost.title.ilike(contains_pattern(q), escape=LIKE_ESCAPE),
+                CommunityPost.body.ilike(contains_pattern(q), escape=LIKE_ESCAPE),
+            )
         )
 
     if sort == "unanswered":
@@ -631,7 +635,7 @@ async def list_all_community_posts(
     if is_removed is not None:
         filters.append(CommunityPost.is_removed == is_removed)
     if q:
-        filters.append(CommunityPost.body.ilike(f"%{q}%"))
+        filters.append(CommunityPost.body.ilike(contains_pattern(q), escape=LIKE_ESCAPE))
 
     posts = list(
         await db.scalars(

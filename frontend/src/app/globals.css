@@ -13,6 +13,15 @@
   --accent: #f5a800;
   --accent-hover: #d99400;
   --accent-foreground: #171410;
+  /* Status colours. Each passes 4.5:1 as text on --background/--surface
+     (also on a 10-15% tint of itself), and -foreground passes 4.5:1 on the
+     solid colour. */
+  --danger: #b91c1c;
+  --danger-foreground: #ffffff;
+  --success: #03694a;
+  --success-foreground: #ffffff;
+  --warning: #9a3f0b;
+  --warning-foreground: #ffffff;
 }
 
 [data-theme="dark"] {
@@ -24,6 +33,12 @@
   --accent: #fbbf24;
   --accent-hover: #fcd34d;
   --accent-foreground: #171410;
+  --danger: #f87171;
+  --danger-foreground: #0b1120;
+  --success: #34d399;
+  --success-foreground: #0b1120;
+  --warning: #fbbf24;
+  --warning-foreground: #0b1120;
 }
 
 @theme inline {
@@ -35,6 +50,12 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

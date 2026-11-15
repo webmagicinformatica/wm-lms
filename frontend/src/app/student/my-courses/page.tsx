@@ -3,7 +3,8 @@ import { Suspense } from "react";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { Certificate, StudentEnrollment } from "@/lib/types";
+import { getEnrollmentSummaries } from "@/lib/student";
+import { Certificate, StudentEnrollmentSummary } from "@/lib/types";
 import { MyCourseCard } from "@/components/student/my-course-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { BookOpenIcon, SearchIcon, TrophyIcon } from "@/components/ui/icons";
@@ -12,16 +13,16 @@ import { PushOptIn } from "@/components/push-opt-in";
 import { MyCoursesToolbar } from "./my-courses-toolbar";
 import { COURSE_TABS, CourseSort, PANEL_ID, parseSort, parseTab, tabId } from "./filters";
 
-function sortEnrollments(list: StudentEnrollment[], sort: CourseSort): StudentEnrollment[] {
+function sortEnrollments(list: StudentEnrollmentSummary[], sort: CourseSort): StudentEnrollmentSummary[] {
   const sorted = [...list];
   if (sort === "title") {
-    sorted.sort((a, b) => a.course.title.localeCompare(b.course.title));
+    sorted.sort((a, b) => a.title.localeCompare(b.title));
   } else if (sort === "progress") {
-    sorted.sort((a, b) => b.progress.percent - a.progress.percent || a.course.title.localeCompare(b.course.title));
+    sorted.sort((a, b) => b.percent - a.percent || a.title.localeCompare(b.title));
   } else {
     // Recently studied first; never-started courses fall back to when the
     // student enrolled.
-    const key = (e: StudentEnrollment) => Date.parse(e.last_studied_at ?? e.enrolled_at ?? "") || 0;
+    const key = (e: StudentEnrollmentSummary) => Date.parse(e.last_activity_at ?? e.enrolled_at ?? "") || 0;
     sorted.sort((a, b) => key(b) - key(a));
   }
   return sorted;
@@ -39,14 +40,16 @@ export default async function MyCoursesPage({
   const q = (params.q ?? "").trim();
 
   const [enrollments, certificates] = await Promise.all([
-    apiFetch<StudentEnrollment[]>("/api/student/enrollments"),
+    // Slim SQL-aggregate rows; the full /api/student/enrollments payload
+    // (nested course tree per enrollment) isn't needed for the cards.
+    getEnrollmentSummaries(),
     apiFetch<Certificate[]>("/api/student/certificates").catch(() => [] as Certificate[]),
   ]);
   const active = enrollments.filter((e) => e.status === "ACTIVE");
   const certificateByCourse = new Map(
     certificates.filter((c) => c.status === "ISSUED" && c.course_id).map((c) => [c.course_id as string, c]),
   );
-  const isCompleted = (e: StudentEnrollment) => e.progress.percent >= 100 || certificateByCourse.has(e.course_id);
+  const isCompleted = (e: StudentEnrollmentSummary) => e.percent >= 100 || certificateByCourse.has(e.course_id);
 
   const completed = active.filter(isCompleted);
   const inProgress = active.filter((e) => !isCompleted(e));
@@ -54,7 +57,7 @@ export default async function MyCoursesPage({
   const byTab = tab === "progress" ? inProgress : tab === "completed" ? completed : active;
   const needle = q.toLowerCase();
   const visible = sortEnrollments(
-    needle ? byTab.filter((e) => e.course.title.toLowerCase().includes(needle)) : byTab,
+    needle ? byTab.filter((e) => e.title.toLowerCase().includes(needle)) : byTab,
     sort,
   );
   const tabLabel = COURSE_TABS.find((t) => t.key === tab)?.label ?? "";
@@ -118,7 +121,7 @@ export default async function MyCoursesPage({
                 </h2>
                 <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-4 lg:gap-5">
                   {visible.map((enrollment) => (
-                    <li key={enrollment.id}>
+                    <li key={enrollment.enrollment_id}>
                       <MyCourseCard
                         enrollment={enrollment}
                         completed={isCompleted(enrollment)}

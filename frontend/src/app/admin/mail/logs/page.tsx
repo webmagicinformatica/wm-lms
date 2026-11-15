@@ -51,8 +51,8 @@ export default async function AdminEmailLogsPage({
                     <span
                       className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                         log.status === "SENT"
-                          ? "bg-green-500/10 text-green-700 dark:text-green-400"
-                          : "bg-red-500/10 text-red-700 dark:text-red-400"
+                          ? "bg-success/10 text-success"
+                          : "bg-danger/10 text-danger"
                       }`}
                       title={log.error_message ?? undefined}
                     >

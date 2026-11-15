@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 import { apiFetchOrNotFound, apiFetch } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
-import { ClassroomCatalogDetail, Event, GoogleReviewList, StudentEnrollment } from "@/lib/types";
+import { ClassroomCatalogDetail, Event, GoogleReviewList } from "@/lib/types";
+import { getEnrollmentSummaries } from "@/lib/student";
 import { pageMetadata } from "@/lib/seo";
 import { ClassroomHero } from "@/components/classroom-detail/classroom-hero";
 import { SectionNav } from "@/components/classroom-detail/section-nav";
@@ -57,7 +58,7 @@ export default async function ClassroomDetailPage({
 
   let isFullyEnrolled = false;
   if (session && (session.role === "STUDENT" || session.role === "ADMIN") && classroom.courses.length > 0) {
-    const enrollments = await apiFetch<StudentEnrollment[]>("/api/student/enrollments");
+    const enrollments = await getEnrollmentSummaries();
     const enrolledCourseIds = new Set(
       enrollments.filter((e) => e.status === "ACTIVE").map((e) => e.course_id),
     );

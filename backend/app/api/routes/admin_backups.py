@@ -1,4 +1,3 @@
-from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response, status
@@ -14,12 +13,8 @@ from app.schemas.pagination import Page
 from app.models.db_backup import BackupSettings, BackupStatus, BackupTrigger, DbBackup
 from app.models.user import Role, User
 from app.schemas.db_backup import BackupSettingsRead, BackupSettingsUpdate, DbBackupRead
-from app.services.db_backup import perform_backup, start_backup_record
+from app.services.db_backup import BackupAlreadyRunning, perform_backup, start_backup_record
 from app.services.storage import delete_blob, open_blob_download
-
-# A RUNNING row older than this is assumed orphaned (e.g. the process
-# restarted mid-dump) and no longer blocks a new manual run.
-RUNNING_BACKUP_STALE_AFTER = timedelta(hours=2)
 
 router = APIRouter(prefix="/api/admin/backups", tags=["admin-backups"])
 
@@ -85,15 +80,10 @@ async def run_backup_now(
     """Starts a backup and returns its RUNNING row immediately; pg_dump and
     the upload run as a background task. Poll GET /{id} (or the list) for
     the final SUCCESS/FAILED status."""
-    in_progress = await db.scalar(
-        select(DbBackup.id).where(
-            DbBackup.status == BackupStatus.RUNNING,
-            DbBackup.started_at > datetime.now(timezone.utc) - RUNNING_BACKUP_STALE_AFTER,
-        )
-    )
-    if in_progress is not None:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="A backup is already running.")
-    record = await start_backup_record(db, BackupTrigger.MANUAL)
+    try:
+        record = await start_backup_record(db, BackupTrigger.MANUAL)
+    except BackupAlreadyRunning:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="A backup is already running.") from None
     background_tasks.add_task(perform_backup, record.id)
     return record
 

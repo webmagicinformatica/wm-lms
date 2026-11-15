@@ -200,8 +200,9 @@ async def check_and_issue_for_course(db: AsyncSession, user: User, course_id: UU
 
 async def backfill_certificates_for_user(db: AsyncSession, user: User) -> list[Certificate]:
     """Catches completions that happened before this feature existed (or
-    lesson-progress rows written outside the normal PUT-progress flow) --
-    run opportunistically whenever a student views their certificates."""
+    lesson-progress rows written outside the normal PUT-progress flow, or a
+    course that reached 100% because lessons were removed) -- run by
+    app/scripts/backfill_rewards.py, never on a GET."""
     course_ids = set(
         await db.scalars(
             select(Section.course_id)

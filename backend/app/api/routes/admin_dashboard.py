@@ -6,8 +6,9 @@ old dashboard page fetched full course/event/job/candidate lists just to
 call .length on them.
 """
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import String, cast, func, or_, select
@@ -15,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.routes.analytics import RangeKey, _resolve_range
 from app.core.deps import require_role
+from app.core.like import LIKE_ESCAPE, contains_pattern, prefix_pattern
 from app.database import get_db
 from app.models.advisor import AdvisorEnquiry, AdvisorEnquiryStatus
 from app.models.certification import Certification
@@ -329,13 +331,26 @@ async def _attention(db: AsyncSession, now: datetime, badges: AdminNavBadges) ->
     return items
 
 
+# Weekly chart buckets follow the business's local week (Mon 00:00 IST), not
+# the server's/DB session's time zone -- otherwise an order paid at 02:00 IST
+# on a Monday lands in the previous week.
+SITE_TIMEZONE = "Asia/Kolkata"
+
+
 async def _weekly(db: AsyncSession, now: datetime) -> list[WeeklyPoint]:
-    this_week = (now - timedelta(days=now.weekday())).date()
+    site_tz = ZoneInfo(SITE_TIMEZONE)
+    local_now = now.astimezone(site_tz)
+    this_week = (local_now - timedelta(days=local_now.weekday())).date()
     weeks = [this_week - timedelta(weeks=i) for i in range(WEEKS_IN_SERIES - 1, -1, -1)]
-    since = _day_start(weeks[0])
+    since = datetime.combine(weeks[0], time.min, tzinfo=site_tz)
+
+    def _local_week(column):
+        # timezone(zone, timestamptz) -> local wall-clock timestamp, so
+        # date_trunc does not depend on the DB session's TimeZone setting.
+        return func.date_trunc("week", func.timezone(SITE_TIMEZONE, column))
 
     paid_moment = func.coalesce(Order.paid_at, Order.created_at)
-    revenue_week = func.date_trunc("week", paid_moment)
+    revenue_week = _local_week(paid_moment)
     revenue_rows = (
         await db.execute(
             select(revenue_week, func.sum(Order.amount))
@@ -343,7 +358,7 @@ async def _weekly(db: AsyncSession, now: datetime) -> list[WeeklyPoint]:
             .group_by(revenue_week)
         )
     ).all()
-    enroll_week = func.date_trunc("week", Enrollment.enrolled_at)
+    enroll_week = _local_week(Enrollment.enrolled_at)
     enroll_rows = (
         await db.execute(
             select(enroll_week, func.count(Enrollment.id))
@@ -453,10 +468,6 @@ async def admin_nav_badges(
     return await _nav_badges(db, datetime.now(timezone.utc))
 
 
-def _escape_like(value: str) -> str:
-    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-
-
 @router.get("/search", response_model=AdminSearchResponse)
 async def admin_search(
     q: str = Query(min_length=1, max_length=100),
@@ -469,12 +480,12 @@ async def admin_search(
     term = q.strip()
     if not term:
         return AdminSearchResponse(query=q, results=[])
-    pattern = f"%{_escape_like(term)}%"
+    pattern = contains_pattern(term)
     results: list[AdminSearchResult] = []
 
     users = await db.scalars(
         select(User)
-        .where(or_(User.name.ilike(pattern, escape="\\"), User.email.ilike(pattern, escape="\\")))
+        .where(or_(User.name.ilike(pattern, escape=LIKE_ESCAPE), User.email.ilike(pattern, escape=LIKE_ESCAPE)))
         .order_by(User.created_at.desc())
         .limit(SEARCH_LIMIT_PER_KIND)
     )
@@ -497,11 +508,11 @@ async def admin_search(
             .outerjoin(Classroom, Classroom.id == Order.classroom_id)
             .where(
                 or_(
-                    cast(Order.id, String).ilike(f"{_escape_like(term)}%", escape="\\"),
-                    User.email.ilike(pattern, escape="\\"),
-                    User.name.ilike(pattern, escape="\\"),
-                    Course.title.ilike(pattern, escape="\\"),
-                    Classroom.title.ilike(pattern, escape="\\"),
+                    cast(Order.id, String).ilike(prefix_pattern(term), escape=LIKE_ESCAPE),
+                    User.email.ilike(pattern, escape=LIKE_ESCAPE),
+                    User.name.ilike(pattern, escape=LIKE_ESCAPE),
+                    Course.title.ilike(pattern, escape=LIKE_ESCAPE),
+                    Classroom.title.ilike(pattern, escape=LIKE_ESCAPE),
                 )
             )
             .order_by(Order.created_at.desc())
@@ -523,7 +534,7 @@ async def admin_search(
 
     courses = await db.scalars(
         select(Course)
-        .where(or_(Course.title.ilike(pattern, escape="\\"), Course.slug.ilike(pattern, escape="\\")))
+        .where(or_(Course.title.ilike(pattern, escape=LIKE_ESCAPE), Course.slug.ilike(pattern, escape=LIKE_ESCAPE)))
         .order_by(Course.updated_at.desc())
         .limit(SEARCH_LIMIT_PER_KIND)
     )

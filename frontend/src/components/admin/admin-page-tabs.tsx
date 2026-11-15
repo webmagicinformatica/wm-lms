@@ -10,14 +10,19 @@ export function AdminPageTabs({ tabs }: { tabs: { label: string; href: string }[
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
-    <div className="flex gap-6 border-b border-border">
+    // At phone width the row scrolls inside its own box (never the page):
+    // min-w-0 lets it shrink inside flex/grid parents, tabs don't wrap. The
+    // divider is an inset shadow rather than border-b + -mb-px on the tabs,
+    // which would overflow the scroll box by 1px and add a vertical scrollbar.
+    <div className="flex min-w-0 max-w-full gap-6 overflow-x-auto overscroll-x-contain shadow-[inset_0_-1px_0_var(--border-color)] [scrollbar-width:thin]">
       {tabs.map((tab) => {
         const isActive = tab.href === activeHref;
         return (
           <Link
             key={tab.href}
             href={tab.href}
-            className={`-mb-px border-b-2 px-1 pb-3 text-sm font-medium transition-colors ${
+            aria-current={isActive ? "page" : undefined}
+            className={`shrink-0 whitespace-nowrap border-b-2 px-1 pb-3 text-sm font-medium transition-colors ${
               isActive
                 ? "border-accent text-foreground"
                 : "border-transparent text-muted hover:text-foreground"

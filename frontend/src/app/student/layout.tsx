@@ -4,7 +4,7 @@ import { requireRole } from "@/lib/dal";
 import { apiFetchOrNull } from "@/lib/api-client";
 import { getSiteFeatures } from "@/lib/site-features";
 import { getMySubscription, isSubscriptionActive, PLAN_LABELS } from "@/lib/subscription";
-import { getEnrollmentSummaries, getMe, getMyBookmarks } from "@/lib/student";
+import { getEnrollmentSummaries, getMe, getMyBookmarkCount } from "@/lib/student";
 import { StudentProfile, Subscription } from "@/lib/types";
 import {
   StudentSidebar,
@@ -40,13 +40,14 @@ export default async function StudentLayout({ children }: { children: React.Reac
 
   // Sidebar extras (user card, counts) are best-effort: any failing call just
   // leaves its bit out rather than breaking every student page. The summary
-  // and bookmark reads are per-request cached and reused by the dashboard.
+  // read is per-request cached and reused by the dashboard; bookmarks use the
+  // count-only endpoint.
   const [me, subscription, features, summaries, bookmarks, profile] = await Promise.allSettled([
     getMe(),
     getMySubscription(),
     getSiteFeatures(),
     getEnrollmentSummaries(),
-    getMyBookmarks(),
+    getMyBookmarkCount(),
     apiFetchOrNull<StudentProfile>("/api/student/profile"),
   ]);
 
@@ -63,10 +64,9 @@ export default async function StudentLayout({ children }: { children: React.Reac
     : null;
 
   const summaryRows = value(summaries);
-  const bookmarkRows = value(bookmarks);
   const counts: StudentSidebarCounts = {
     courses: summaryRows?.filter((s) => s.status === "ACTIVE").length,
-    bookmarks: bookmarkRows?.length,
+    bookmarks: value(bookmarks)?.count,
   };
 
   return (

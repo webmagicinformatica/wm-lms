@@ -14,9 +14,9 @@ function formatDate(iso: string): string {
 }
 
 const SOURCE_STYLES: Record<string, string> = {
-  http: "bg-red-500/10 text-red-700 dark:text-red-400",
-  backup_loop: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  slot_generation_loop: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+  http: "bg-danger/10 text-danger",
+  backup_loop: "bg-warning/10 text-warning",
+  slot_generation_loop: "bg-warning/10 text-warning",
   google_calendar: "bg-blue-500/10 text-blue-700 dark:text-blue-400",
   google_contacts: "bg-blue-500/10 text-blue-700 dark:text-blue-400",
   mail: "bg-purple-500/10 text-purple-700 dark:text-purple-400",
@@ -44,7 +44,7 @@ export function AdminErrorLogTable({ errors: initialErrors }: { errors: AppError
             type="button"
             disabled={isPending}
             onClick={clearErrors}
-            className="rounded-md border border-border px-3 py-2 text-sm text-red-600 hover:bg-background disabled:opacity-50"
+            className="rounded-md border border-border px-3 py-2 text-sm text-danger hover:bg-background disabled:opacity-50"
           >
             Clear log
           </button>

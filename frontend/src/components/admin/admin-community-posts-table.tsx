@@ -88,7 +88,7 @@ export function AdminCommunityPostsTable({ posts: initialPosts }: { posts: Commu
                 </Link>
                 <div className="text-xs text-muted">{post.author_email}</div>
                 {post.author_banned && (
-                  <span className="mt-1 inline-block rounded-full bg-red-500/10 px-2 py-0.5 text-xs text-red-600">
+                  <span className="mt-1 inline-block rounded-full bg-danger/10 px-2 py-0.5 text-xs text-danger">
                     Banned
                   </span>
                 )}
@@ -105,7 +105,7 @@ export function AdminCommunityPostsTable({ posts: initialPosts }: { posts: Commu
                   {post.is_removed ? "[removed]" : post.body}
                 </p>
                 {post.is_removed && (
-                  <span className="mt-1 inline-block rounded-full bg-red-500/10 px-2 py-0.5 text-xs text-red-600">
+                  <span className="mt-1 inline-block rounded-full bg-danger/10 px-2 py-0.5 text-xs text-danger">
                     Removed{post.removed_reason ? `: ${post.removed_reason}` : ""}
                   </span>
                 )}
@@ -133,7 +133,7 @@ export function AdminCommunityPostsTable({ posts: initialPosts }: { posts: Commu
                       type="button"
                       disabled={isPending}
                       onClick={() => removePost(post)}
-                      className="rounded-md border border-red-300 px-2 py-1 text-red-600 hover:bg-red-500/10 disabled:opacity-50"
+                      className="rounded-md border border-danger/40 px-2 py-1 text-danger hover:bg-danger/10 disabled:opacity-50"
                     >
                       Remove
                     </button>

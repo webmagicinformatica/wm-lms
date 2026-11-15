@@ -41,10 +41,10 @@ export default async function AdminGoogleReviewsPage({
       </div>
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
+        <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
       {success && (
-        <div className="rounded border border-green-300 bg-green-50 p-3 text-sm text-green-800">
+        <div className="rounded border border-success/40 bg-success/10 p-3 text-sm text-success">
           {success}
         </div>
       )}
@@ -194,7 +194,7 @@ export default async function AdminGoogleReviewsPage({
                       className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                         review.source === "manual"
                           ? "bg-accent/10 text-accent"
-                          : "bg-green-500/10 text-green-700 dark:text-green-400"
+                          : "bg-success/10 text-success"
                       }`}
                     >
                       {review.source === "manual" ? "Manual" : "Google"}
@@ -207,7 +207,7 @@ export default async function AdminGoogleReviewsPage({
                     <form action={deleteReviewAction}>
                       <input type="hidden" name="id" value={review.id} />
                       <ConfirmSubmitButton
-                        className="text-xs text-red-700 hover:underline dark:text-red-400"
+                        className="text-xs text-danger hover:underline"
                         title={`Delete review by ${review.author_name ?? "Anonymous"}?`}
                         message="This cannot be undone."
                       >

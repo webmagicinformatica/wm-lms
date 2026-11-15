@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import BigInteger, Boolean, DateTime, Enum, Integer, String, Text
+from sqlalchemy import BigInteger, Boolean, DateTime, Enum, Index, Integer, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -56,6 +56,16 @@ class DbBackup(Base):
     anonymous access disabled."""
 
     __tablename__ = "db_backups"
+    # At most one RUNNING backup at a time (manual or scheduled): a second
+    # insert fails, which start_backup_record turns into BackupAlreadyRunning.
+    __table_args__ = (
+        Index(
+            "uq_db_backups_one_running",
+            "status",
+            unique=True,
+            postgresql_where=text("status = 'RUNNING'"),
+        ),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     status: Mapped[BackupStatus] = mapped_column(Enum(BackupStatus, name="db_backup_status"))

@@ -169,7 +169,7 @@ export function MenuItemEditor({ defaultValue }: { defaultValue: MenuItem[] }) {
                   >
                     &darr;
                   </button>
-                  <button type="button" onClick={() => removeItem(index)} className="text-xs text-red-600">
+                  <button type="button" onClick={() => removeItem(index)} className="text-xs text-danger">
                     Remove
                   </button>
                 </div>
@@ -203,7 +203,7 @@ export function MenuItemEditor({ defaultValue }: { defaultValue: MenuItem[] }) {
                     <button
                       type="button"
                       onClick={() => removeChild(index, childIndex)}
-                      className="text-xs text-red-600"
+                      className="text-xs text-danger"
                     >
                       Remove
                     </button>

@@ -13,8 +13,9 @@ from sqlalchemy.orm import selectinload
 
 from app.core.deps import require_role
 from app.database import get_db
-from app.models.course import Course, CourseStatus, Lesson, Section, SectionLesson
+from app.models.course import Course, CourseStatus, Lesson, Quiz, Section, SectionLesson, SectionQuiz
 from app.models.enrollment import Enrollment, EnrollmentStatus
+from app.models.lab import CourseLabAttachment, Lab
 from app.models.lesson_progress import LessonProgress
 from app.models.milestone import Milestone, MilestoneAward, MilestoneTriggerType
 from app.models.taxonomy import Category
@@ -53,6 +54,32 @@ async def _lesson_totals(db: AsyncSession, course_ids: list[UUID]) -> dict[UUID,
         .group_by(Section.course_id)
     )
     return dict(rows.all())
+
+
+async def _duration_totals(db: AsyncSession, course_ids: list[UUID]) -> dict[UUID, int]:
+    """Lessons + quizzes + labs per course, in seconds -- the same sum as the
+    catalog card's total_duration_seconds (CourseCatalogItem.from_course)."""
+    totals: dict[UUID, int] = {}
+    queries = (
+        select(Section.course_id, func.coalesce(func.sum(Lesson.duration_seconds), 0))
+        .join(SectionLesson, SectionLesson.section_id == Section.id)
+        .join(Lesson, Lesson.id == SectionLesson.lesson_id)
+        .where(Section.course_id.in_(course_ids))
+        .group_by(Section.course_id),
+        select(Section.course_id, func.coalesce(func.sum(Quiz.duration_seconds), 0))
+        .join(SectionQuiz, SectionQuiz.section_id == Section.id)
+        .join(Quiz, Quiz.id == SectionQuiz.quiz_id)
+        .where(Section.course_id.in_(course_ids))
+        .group_by(Section.course_id),
+        select(CourseLabAttachment.course_id, func.coalesce(func.sum(Lab.duration_seconds), 0))
+        .join(Lab, Lab.id == CourseLabAttachment.lab_id)
+        .where(CourseLabAttachment.course_id.in_(course_ids))
+        .group_by(CourseLabAttachment.course_id),
+    )
+    for query in queries:
+        for course_id, seconds in (await db.execute(query)).all():
+            totals[course_id] = totals.get(course_id, 0) + int(seconds or 0)
+    return totals
 
 
 async def _completed_totals(
@@ -116,6 +143,7 @@ async def list_my_enrollment_summaries(
         return []
     course_ids = [course.id for _, course, _ in rows]
     totals = await _lesson_totals(db, course_ids)
+    durations = await _duration_totals(db, course_ids)
     completed = await _completed_totals(db, user.id, course_ids)
     next_lessons = await _next_lessons(db, user.id, course_ids)
 
@@ -136,6 +164,7 @@ async def list_my_enrollment_summaries(
                 status=enrollment.status,
                 enrolled_at=enrollment.enrolled_at,
                 lesson_count=lesson_count,
+                total_duration_seconds=durations.get(course.id, 0),
                 completed_count=completed_count,
                 percent=min(100.0, round(completed_count / lesson_count * 100, 1)) if lesson_count else 0.0,
                 last_activity_at=last_activity,

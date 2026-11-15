@@ -50,9 +50,9 @@ export type BadgeTone = "neutral" | "green" | "red" | "amber" | "blue" | "accent
 // on both the light and the dark surface.
 const TONE_CLASSES: Record<BadgeTone, string> = {
   neutral: "border border-border bg-background text-muted",
-  green: "bg-green-500/15 text-green-800 dark:text-green-300",
-  red: "bg-red-500/15 text-red-800 dark:text-red-300",
-  amber: "bg-amber-500/15 text-amber-900 dark:text-amber-300",
+  green: "bg-success/15 text-success",
+  red: "bg-danger/15 text-danger",
+  amber: "bg-warning/15 text-warning",
   blue: "bg-sky-500/15 text-sky-900 dark:text-sky-300",
   accent: "bg-accent/20 text-foreground",
 };
@@ -333,8 +333,8 @@ export function CartCard({ user }: { user: AdminUserDetail }) {
 export function CareerSection({ user }: { user: AdminUserDetail }) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex gap-3 rounded-xl border border-amber-500/40 bg-amber-500/5 p-3 text-sm text-muted">
-        <BriefcaseIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
+      <div className="flex gap-3 rounded-xl border border-warning/40 bg-warning/5 p-3 text-sm text-muted">
+        <BriefcaseIcon className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
         <p>
           This platform doesn&apos;t track in-app job applications — job listings link out to an external URL or
           email, and students apply off-platform. What admins control here is this student&apos;s{" "}
@@ -380,7 +380,7 @@ export function CareerSection({ user }: { user: AdminUserDetail }) {
           <div className="flex flex-col gap-2">
             {user.certificates.map((c) => (
               <div key={c.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-3">
-                <TrophyIcon className="h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300" />
+                <TrophyIcon className="h-5 w-5 shrink-0 text-warning" />
                 <div className="min-w-0 flex-1">
                   <div className="font-medium">{c.title}</div>
                   <div className="text-xs text-muted">

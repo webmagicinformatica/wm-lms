@@ -83,7 +83,7 @@ export function CuratedListItems({
                   onDown={moveItemAction.bind(null, entityId, items, item.id, "down")}
                 />
                 <form action={removeItemAction.bind(null, entityId, item.id)}>
-                  <SubmitButton className="text-xs text-red-600">Remove</SubmitButton>
+                  <SubmitButton className="text-xs text-danger">Remove</SubmitButton>
                 </form>
               </div>
             </li>

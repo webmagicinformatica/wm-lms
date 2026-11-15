@@ -49,7 +49,7 @@ export function BadgeCard({
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
         {earned ? (
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
-            <CheckCircleIcon className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircleIcon className="h-4 w-4 text-success" />
             Earned{earnedAt ? ` ${new Date(earnedAt).toLocaleDateString()}` : ""}
           </span>
         ) : (

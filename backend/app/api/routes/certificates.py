@@ -22,7 +22,6 @@ from app.schemas.certificate import (
 )
 from app.services.certificate import (
     admin_issue_certificate,
-    backfill_certificates_for_user,
     certificate_pdf_blob_name,
 )
 from app.services.rewards import award_progress_rewards
@@ -38,10 +37,9 @@ async def list_my_certificates(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> list[Certificate]:
-    if await backfill_certificates_for_user(db, user):
-        # A certificate was just issued -- that's the event that can earn a
-        # CERTIFICATES_EARNED / COURSES_COMPLETED milestone.
-        await award_progress_rewards(db, user, achievements=False)
+    # Read-only: certificates are issued on the event that earns them (lesson
+    # completion, see check_and_issue_for_course in PUT lesson progress). The
+    # catch-up for older progress is app/scripts/backfill_rewards.py.
     certificates = list(
         await db.scalars(
             select(Certificate)
