@@ -7,7 +7,7 @@ import { getOptionalSession } from "@/lib/dal";
 import { LabPublic } from "@/lib/types";
 import { flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
-import { LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
+import { LessonRail, LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
 import { VideoEmbed } from "@/components/lesson-viewer/video-embed";
 import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
@@ -84,6 +84,7 @@ export default async function LabPage({
         <div className="w-full px-4 py-4 sm:py-6 lg:px-6">
           <LessonLayout
             sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={await canAccessWholeCourse(course)} />}
+            rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={await canAccessWholeCourse(course)} />}
           >
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2 text-xs">

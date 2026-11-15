@@ -199,3 +199,96 @@ export function LessonSidebar({
     </nav>
   );
 }
+
+/**
+ * The collapsed course content: a slim strip with one square per item, in
+ * curriculum order. Lessons are numbered 1, 2, 3… across the course (a tick
+ * once done), labs and quizzes show their icon, sections are separated by a
+ * thin rule, the current item is highlighted and every square links to its
+ * item, with the title as the tooltip.
+ */
+export function LessonRail({
+  slug,
+  sections,
+  labs = [],
+  currentLessonId,
+  currentQuizId,
+  currentLabId,
+  unlocked = false,
+}: {
+  slug: string;
+  sections: SectionPublic[];
+  labs?: LabPublic[];
+  currentLessonId?: string;
+  currentQuizId?: string;
+  currentLabId?: string;
+  unlocked?: boolean;
+}) {
+  let lessonNumber = 0;
+  const groups = [
+    ...sections.map((section) => ({ id: section.id, title: section.title, entries: sectionEntries(section, labs) })),
+    ...(labs.some((lab) => !lab.section_id)
+      ? [
+          {
+            id: "additional-labs",
+            title: "Additional Labs",
+            entries: labs.filter((lab) => !lab.section_id).map((item) => ({ kind: "lab" as const, item })),
+          },
+        ]
+      : []),
+  ];
+
+  return (
+    <nav aria-label="Course content" className="flex flex-col items-center gap-1.5">
+      {groups.map((group, groupIndex) => (
+        <div key={group.id} className="flex flex-col items-center gap-1.5">
+          {groupIndex > 0 && <span title={group.title} className="my-1.5 h-px w-6 bg-border" />}
+          {group.entries.map((entry) => {
+            const isCurrent =
+              (entry.kind === "lesson" && entry.item.id === currentLessonId) ||
+              (entry.kind === "quiz" && entry.item.id === currentQuizId) ||
+              (entry.kind === "lab" && entry.item.id === currentLabId);
+            const done = entry.kind === "lesson" && entry.item.completed;
+            const open = isCurrent || unlocked || entry.item.is_preview;
+            if (entry.kind === "lesson") lessonNumber += 1;
+            const path = entry.kind === "lesson" ? "lessons" : entry.kind === "quiz" ? "quizzes" : "labs";
+            const kindLabel = entry.kind === "lesson" ? `Lesson ${lessonNumber}` : entry.kind === "quiz" ? "Quiz" : "Lab";
+            // Titles often already start with "Lab:" / "Quiz:"; don't say it twice.
+            const label = new RegExp(`^${kindLabel}\\b`, "i").test(entry.item.title)
+              ? entry.item.title
+              : `${kindLabel}: ${entry.item.title}`;
+            return (
+              <Link
+                key={`${entry.kind}-${entry.item.id}`}
+                href={`/courses/${slug}/${path}/${entry.item.id}`}
+                title={`${label}${done ? " (done)" : ""}`}
+                aria-label={`${label}${done ? ", done" : ""}`}
+                aria-current={isCurrent ? "page" : undefined}
+                data-current={isCurrent ? "true" : undefined}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-semibold transition-colors ${
+                  isCurrent
+                    ? "bg-accent text-accent-foreground shadow-sm"
+                    : done
+                      ? "bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 dark:text-emerald-400"
+                      : "border border-border bg-surface text-muted hover:border-accent hover:text-foreground"
+                }`}
+              >
+                {done && !isCurrent ? (
+                  <CheckCircleIcon className="h-4 w-4" />
+                ) : !open ? (
+                  <LockIcon className="h-3.5 w-3.5" />
+                ) : entry.kind === "lesson" ? (
+                  lessonNumber
+                ) : entry.kind === "quiz" ? (
+                  <QuizIcon className="h-4 w-4" />
+                ) : (
+                  <BeakerIcon className="h-4 w-4" />
+                )}
+              </Link>
+            );
+          })}
+        </div>
+      ))}
+    </nav>
+  );
+}

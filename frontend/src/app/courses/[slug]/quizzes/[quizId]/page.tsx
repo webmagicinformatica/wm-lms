@@ -6,7 +6,7 @@ import { apiFetch, ApiError } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import { QuizAttempt, QuizPublic } from "@/lib/types";
 import { flattenCurriculum } from "@/lib/curriculum";
-import { LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
+import { LessonRail, LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
 import { QuizPlayer } from "@/components/lesson-viewer/quiz-player";
 import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
 import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
@@ -74,9 +74,8 @@ export default async function QuizPage({
       <main className="flex-1 bg-background">
         <div className="w-full px-4 py-4 sm:py-6 lg:px-6">
           <LessonLayout
-            sidebar={
-              <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={await canAccessWholeCourse(course)} />
-            }
+            sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={await canAccessWholeCourse(course)} />}
+            rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={await canAccessWholeCourse(course)} />}
           >
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2 text-xs">

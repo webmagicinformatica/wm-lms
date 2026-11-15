@@ -1,15 +1,37 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { ChevronDownIcon, PanelLeftIcon } from "@/components/ui/icons";
+import { ChevronDownIcon, ChevronsLeftIcon, ChevronsRightIcon } from "@/components/ui/icons";
 
-const toggleBtn =
-  "flex items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground";
+const STORAGE_KEY = "lesson-sidebar-collapsed";
+const CHANGE_EVENT = "lesson-sidebar-collapsed-change";
+
+// The collapsed choice lives in localStorage (per viewer, remembered across
+// lessons); the server and first paint assume expanded.
+function subscribeCollapsed(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(CHANGE_EVENT, onChange);
+  };
+}
+function readCollapsed() {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+const iconBtn =
+  "flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-foreground";
 
 /** Two-column study layout under the StudyBar: the curriculum on the left
- * (hideable on desktop for even more room) and the lesson filling the rest.
+ * and the lesson filling the rest. On desktop the curriculum collapses
+ * (« button) to a slim numbered strip (`rail`) rather than disappearing,
+ * and the choice is remembered across lessons.
  * Progress lives in the StudyBar, and resources/discussion sit under the
  * lesson, so there is no right-hand column taking width from the video.
  *
@@ -18,12 +40,31 @@ const toggleBtn =
  * panel (closing again after navigating). */
 export function LessonLayout({
   sidebar,
+  rail,
   children,
 }: {
   sidebar: React.ReactNode;
+  /** Collapsed curriculum: one numbered square per item. */
+  rail: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const [showSidebar, setShowSidebar] = useState(true);
+  const collapsed = useSyncExternalStore(subscribeCollapsed, readCollapsed, () => false);
+  const column = useRef<HTMLDivElement>(null);
+
+  // Keep the current item in view inside the (scrollable) column.
+  useEffect(() => {
+    const current = column.current?.querySelector<HTMLElement>('[data-current="true"], [aria-current="page"]');
+    current?.scrollIntoView({ block: "nearest" });
+  }, [collapsed]);
+
+  function setCollapsedAndRemember(next: boolean) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
+    } catch {
+      /* storage unavailable: the choice just won't stick */
+    }
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  }
   const [mobileCurriculumOpen, setMobileCurriculumOpen] = useState(false);
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState(pathname);
@@ -50,27 +91,41 @@ export function LessonLayout({
         {mobileCurriculumOpen && <div className="mt-2 max-h-[60vh] overflow-y-auto overscroll-contain pb-1">{sidebar}</div>}
       </div>
 
-      {showSidebar ? (
-        <div className="hidden w-72 shrink-0 flex-col gap-2 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:pb-4">
-          <div className="flex items-center justify-between px-1">
+      {collapsed ? (
+        <div
+          ref={column}
+          className="hidden w-12 shrink-0 flex-col items-center gap-2 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:pb-4"
+        >
+          <button
+            type="button"
+            onClick={() => setCollapsedAndRemember(false)}
+            aria-label="Expand course content"
+            title="Expand course content"
+            className={iconBtn}
+          >
+            <ChevronsRightIcon className="h-4 w-4" />
+          </button>
+          {rail}
+        </div>
+      ) : (
+        <div
+          ref={column}
+          className="hidden w-72 shrink-0 flex-col gap-2 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:pb-4"
+        >
+          <div className="flex items-center justify-between pl-1">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">Course content</p>
-            <button type="button" onClick={() => setShowSidebar(false)} className={toggleBtn}>
-              <PanelLeftIcon className="h-3.5 w-3.5" />
-              Hide
+            <button
+              type="button"
+              onClick={() => setCollapsedAndRemember(true)}
+              aria-label="Collapse course content"
+              title="Collapse course content"
+              className={iconBtn}
+            >
+              <ChevronsLeftIcon className="h-4 w-4" />
             </button>
           </div>
           {sidebar}
         </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setShowSidebar(true)}
-          aria-label="Show course content"
-          title="Show course content"
-          className="sticky top-20 hidden h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:text-foreground lg:flex"
-        >
-          <PanelLeftIcon className="h-4 w-4" />
-        </button>
       )}
 
       <div className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col gap-6">{children}</div>
