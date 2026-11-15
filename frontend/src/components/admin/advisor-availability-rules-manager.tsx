@@ -9,7 +9,7 @@ import {
   toggleAdvisorAvailabilityRuleAction,
 } from "@/app/admin/advisor/slots/actions";
 import { AdvisorAvailabilityRule } from "@/lib/types";
-import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { TrashIcon } from "@/components/ui/icons";
 
 const DAY_LABELS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -159,12 +159,14 @@ export function AdvisorAvailabilityRulesManager({ rules }: { rules: AdvisorAvail
                   Active
                 </label>
                 <form action={deleteAdvisorAvailabilityRuleAction.bind(null, rule.id)}>
-                  <SubmitButton
+                  <ConfirmSubmitButton
                     ariaLabel="Delete rule"
+                    title={"Delete this availability rule?"}
+                    message="This cannot be undone."
                     className="flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-500/10 hover:text-red-600"
                   >
                     <TrashIcon />
-                  </SubmitButton>
+                  </ConfirmSubmitButton>
                 </form>
               </div>
             </li>

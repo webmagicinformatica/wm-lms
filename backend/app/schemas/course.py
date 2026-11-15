@@ -389,7 +389,9 @@ class CourseCatalogItem(BaseModel):
             tools=[ToolRead.model_validate(t) for t in course.tool_items],
             certs=[ToolRead.model_validate(t) for t in course.cert_items],
             included_in_subscription=course.included_in_subscription,
-            lesson_count=len(lessons),
+            # Distinct ids: one lesson can be linked into two sections of the
+            # same course, and progress counts it once.
+            lesson_count=len({lesson.id for lesson in lessons}),
             total_duration_seconds=(
                 sum(lesson.duration_seconds or 0 for lesson in lessons)
                 + sum(quiz.duration_seconds or 0 for quiz in quizzes)

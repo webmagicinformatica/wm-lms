@@ -5,7 +5,7 @@ import { apiFetch } from "@/lib/api-client";
 import { LibraryReferenceDoc } from "@/lib/types";
 import { deleteLibraryReferenceDocAction } from "@/app/instructor/content/actions";
 import { ReferenceDocDetailsForm } from "@/components/course-editor/content-item-forms";
-import { ConfirmSubmitButton } from "@/components/admin/confirm-submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 
 export default async function EditLibraryReferenceDocPage({
   params,
@@ -44,7 +44,7 @@ export default async function EditLibraryReferenceDocPage({
               ? `It is still attached to ${doc.attachment_count} course(s) -- detach it there first, or the delete will be refused.`
               : "This permanently deletes the document. This can't be undone."
           }
-          confirmText="Delete document"
+          confirmLabel="Delete document"
         >
           Delete document
         </ConfirmSubmitButton>

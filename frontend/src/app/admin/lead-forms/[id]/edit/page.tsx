@@ -6,6 +6,7 @@ import { LeadFormFieldEditor } from "@/components/admin/lead-form-field-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { AdminPageTabs, BOOKINGS_TABS } from "@/components/admin/admin-page-tabs";
 import { AdminPage } from "@/components/admin/admin-page";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 
 export default async function EditLeadFormPage({
   params,
@@ -47,9 +48,13 @@ export default async function EditLeadFormPage({
         </SubmitButton>
       </form>
       <form action={deleteLeadFormAction.bind(null, id)} className="self-start">
-        <SubmitButton className="rounded border border-red-300 px-3 py-1 text-sm text-red-600">
+        <ConfirmSubmitButton
+          className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+          title={`Delete "${leadForm.name}"?`}
+          message="This cannot be undone."
+        >
           Delete
-        </SubmitButton>
+        </ConfirmSubmitButton>
       </form>
     </AdminPage>
   );

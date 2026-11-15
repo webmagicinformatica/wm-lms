@@ -88,7 +88,7 @@ async def admin_analytics_summary(
     now = datetime.now(timezone.utc)
     at_risk_cutoff = now - timedelta(days=14)
     lessons_per_course = (
-        select(Section.course_id.label("course_id"), func.count(SectionLesson.id).label("total"))
+        select(Section.course_id.label("course_id"), func.count(func.distinct(SectionLesson.lesson_id)).label("total"))
         .join(SectionLesson, SectionLesson.section_id == Section.id)
         .group_by(Section.course_id)
         .subquery()
@@ -97,7 +97,9 @@ async def admin_analytics_summary(
         select(
             LessonProgress.user_id.label("user_id"),
             Section.course_id.label("course_id"),
-            func.count(LessonProgress.id).label("done"),
+            # Distinct lesson ids: a lesson linked into two sections of
+            # one course would otherwise count twice.
+            func.count(func.distinct(LessonProgress.lesson_id)).label("done"),
         )
         .select_from(LessonProgress)
         .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)

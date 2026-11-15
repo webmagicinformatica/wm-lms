@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import { AdminUserDetail } from "@/lib/types";
-import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { deleteUserAndRedirectAction, resetUserPasswordAction } from "@/app/admin/users/actions";
 import { UserDetailTabs } from "@/components/admin/user-detail-tabs";
 import { AdminResetPasswordForm } from "@/components/admin/admin-reset-password-form";
@@ -105,12 +105,15 @@ export default async function AdminUserDetailPage({
           <AdminResetPasswordForm action={resetUserPasswordAction.bind(null, user.id)} />
           {!isSelf && (
             <form action={deleteUserAndRedirectAction.bind(null, user.id)}>
-              <SubmitButton
+              <ConfirmSubmitButton
                 className="rounded-md border border-red-300 px-3 py-2 text-sm text-red-600 hover:bg-red-500/10"
-                pendingLabel="Deleting..."
+                title={`Delete ${user.name}?`}
+                message="Their account is permanently removed. This cannot be undone."
+                confirmText={user.email}
+                confirmLabel="Delete user"
               >
                 Delete user
-              </SubmitButton>
+              </ConfirmSubmitButton>
             </form>
           )}
         </div>

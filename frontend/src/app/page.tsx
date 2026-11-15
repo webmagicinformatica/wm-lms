@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { findStaticImage } from "@/lib/static-image";
+import { clampPercent } from "@/lib/format";
 import {
   ClassroomCatalogItem,
   CourseCatalogItem,
@@ -251,9 +252,9 @@ export default async function HomePage() {
               <p className="truncate text-lg font-semibold text-foreground">{resumeEnrollment.course.title}</p>
               <div className="mt-2 flex items-center gap-3">
                 <div className="h-1.5 w-40 overflow-hidden rounded-full bg-background">
-                  <div className="h-full rounded-full bg-emerald-500" style={{ width: `${resumeEnrollment.progress.percent}%` }} />
+                  <div className="h-full rounded-full bg-emerald-500" style={{ width: `${clampPercent(resumeEnrollment.progress.percent)}%` }} />
                 </div>
-                <span className="text-xs text-muted">{Math.round(resumeEnrollment.progress.percent)}% complete</span>
+                <span className="text-xs text-muted">{Math.round(clampPercent(resumeEnrollment.progress.percent))}% complete</span>
               </div>
             </div>
             <span className="shrink-0 rounded-lg bg-accent px-5 py-2.5 text-center text-sm font-semibold text-accent-foreground transition-colors group-hover:bg-accent-hover">

@@ -17,7 +17,7 @@ import {
   renameSectionAction,
   type SectionContentRef,
 } from "@/app/instructor/courses/actions";
-import { ConfirmSubmitButton } from "@/components/admin/confirm-submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { AddContentControl } from "@/components/course-editor/add-content-control";
 import {
   LabDetailsForm,
@@ -209,7 +209,7 @@ export async function CurriculumItemPane({
                     ? `The section's ${itemCount} item(s) are detached from this course but stay in your content library. This can't be undone.`
                     : "This removes the empty section. This can't be undone."
                 }
-                confirmText="Delete section"
+                confirmLabel="Delete section"
                 className={`${toolBtn} border-red-300 text-red-700 hover:bg-red-500/10 dark:border-red-500/40 dark:text-red-400`}
               >
                 Delete section
@@ -274,7 +274,7 @@ export async function CurriculumItemPane({
               <ConfirmSubmitButton
                 title="Remove this document from the course?"
                 message="It stays in your content library and in any other course using it."
-                confirmText="Remove"
+                confirmLabel="Remove"
                 pendingLabel="Removing…"
                 className={`${toolBtn} border-red-300 text-red-700 hover:bg-red-500/10 dark:border-red-500/40 dark:text-red-400`}
               >
@@ -327,7 +327,7 @@ export async function CurriculumItemPane({
     <ConfirmSubmitButton
       title={`Remove this ${kindLabel.toLowerCase()} from the course?`}
       message="It stays in your content library and in any other course using it. Students lose access to it in this course."
-      confirmText="Remove"
+      confirmLabel="Remove"
       pendingLabel="Removing…"
       className={`${toolBtn} border-red-300 text-red-700 hover:bg-red-500/10 dark:border-red-500/40 dark:text-red-400`}
     >

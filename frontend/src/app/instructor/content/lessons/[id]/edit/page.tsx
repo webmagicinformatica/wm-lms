@@ -6,7 +6,7 @@ import { LibraryLessonDetail } from "@/lib/types";
 import { addLessonResourceAction, deleteLibraryLessonAction } from "@/app/instructor/content/actions";
 import { LessonDetailsForm, ResourceAddForm } from "@/components/course-editor/content-item-forms";
 import { LessonResourceList } from "@/components/course-editor/lesson-resource-list";
-import { ConfirmSubmitButton } from "@/components/admin/confirm-submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 
 export default async function EditLibraryLessonPage({
@@ -53,7 +53,7 @@ export default async function EditLibraryLessonPage({
                         ? `It is still attached to ${lesson.attachment_count} section(s) -- detach it there first, or the delete will be refused.`
                         : "This permanently deletes the lesson. This can't be undone."
                     }
-                    confirmText="Delete lesson"
+                    confirmLabel="Delete lesson"
                   >
                     Delete lesson
                   </ConfirmSubmitButton>

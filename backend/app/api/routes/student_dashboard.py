@@ -137,7 +137,7 @@ async def list_my_enrollment_summaries(
                 enrolled_at=enrollment.enrolled_at,
                 lesson_count=lesson_count,
                 completed_count=completed_count,
-                percent=round(completed_count / lesson_count * 100, 1) if lesson_count else 0.0,
+                percent=min(100.0, round(completed_count / lesson_count * 100, 1)) if lesson_count else 0.0,
                 last_activity_at=last_activity,
                 next_lesson_id=next_lesson[0] if next_lesson else None,
                 next_lesson_title=next_lesson[1] if next_lesson else None,

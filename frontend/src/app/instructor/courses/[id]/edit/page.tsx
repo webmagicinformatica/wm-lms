@@ -9,7 +9,7 @@ import { CourseSaveBar } from "@/components/course-editor/course-save-bar";
 import { CurriculumItemPane } from "@/components/course-editor/curriculum-item-pane";
 import { buildCurriculumTree, parseItemKey } from "@/components/course-editor/curriculum-model";
 import { CurriculumTree } from "@/components/course-editor/curriculum-tree";
-import { ConfirmSubmitButton } from "@/components/admin/confirm-submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 
 export default async function EditCoursePage({
   params,
@@ -96,7 +96,7 @@ export default async function EditCoursePage({
                   <ConfirmSubmitButton
                     title={`Delete "${course.title}"?`}
                     message="The course, its sections and its settings are deleted permanently. Lessons, labs, quizzes and documents stay in your content library. This can't be undone."
-                    confirmText="Delete course"
+                    confirmLabel="Delete course"
                   >
                     Delete course
                   </ConfirmSubmitButton>

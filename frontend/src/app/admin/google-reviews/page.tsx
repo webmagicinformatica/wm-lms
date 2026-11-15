@@ -4,6 +4,7 @@ import { GoogleReviewsStatus, AdminGoogleReview, Paginated } from "@/lib/types";
 import { parsePageParams } from "@/lib/admin-list-params";
 import { AdminListFooter } from "@/components/admin/list-footer";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { AdminPageTabs, INTEGRATIONS_TABS } from "@/components/admin/admin-page-tabs";
 import { syncGoogleReviewsAction, addManualReviewAction, deleteReviewAction } from "./actions";
 
@@ -205,12 +206,13 @@ export default async function AdminGoogleReviewsPage({
                     </span>
                     <form action={deleteReviewAction}>
                       <input type="hidden" name="id" value={review.id} />
-                      <SubmitButton
+                      <ConfirmSubmitButton
                         className="text-xs text-red-700 hover:underline dark:text-red-400"
-                        pendingLabel="Deleting..."
+                        title={`Delete review by ${review.author_name ?? "Anonymous"}?`}
+                        message="This cannot be undone."
                       >
                         Delete
-                      </SubmitButton>
+                      </ConfirmSubmitButton>
                     </form>
                   </div>
                 </div>

@@ -6,7 +6,7 @@ import { LibraryLabDetail } from "@/lib/types";
 import { addLabResourceAction, deleteLibraryLabAction } from "@/app/instructor/content/actions";
 import { LabDetailsForm, ResourceAddForm } from "@/components/course-editor/content-item-forms";
 import { LabResourceList } from "@/components/course-editor/lab-resource-list";
-import { ConfirmSubmitButton } from "@/components/admin/confirm-submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 
 export default async function EditLibraryLabPage({
@@ -53,7 +53,7 @@ export default async function EditLibraryLabPage({
                         ? `It is still attached to ${lab.attachment_count} course(s) -- detach it there first, or the delete will be refused.`
                         : "This permanently deletes the lab. This can't be undone."
                     }
-                    confirmText="Delete lab"
+                    confirmLabel="Delete lab"
                   >
                     Delete lab
                   </ConfirmSubmitButton>

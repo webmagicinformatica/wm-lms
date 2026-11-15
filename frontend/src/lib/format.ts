@@ -1,3 +1,9 @@
+/** Progress percents come from the backend, but clamp anyway so a counting
+ * bug can never render "120% complete" or overflow a progress bar. */
+export function clampPercent(percent: number): number {
+  return Math.max(0, Math.min(100, percent));
+}
+
 export function formatDuration(totalSeconds: number): string | null {
   if (totalSeconds <= 0) return null;
   const hours = Math.floor(totalSeconds / 3600);

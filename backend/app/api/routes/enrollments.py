@@ -114,12 +114,18 @@ async def list_my_enrollments(
 
     rating_map = await _course_rating_map(db, course_ids)
 
+    # Distinct lesson ids: a lesson linked into two sections of one course
+    # joins twice and would otherwise be counted twice.
     completed_counts: dict[UUID, int] = {}
     last_studied: dict[UUID, datetime | None] = {}
     if course_ids:
         rows = (
             await db.execute(
-                select(Section.course_id, func.count(LessonProgress.id), func.max(LessonProgress.completed_at))
+                select(
+                    Section.course_id,
+                    func.count(func.distinct(LessonProgress.lesson_id)),
+                    func.max(LessonProgress.completed_at),
+                )
                 .select_from(LessonProgress)
                 .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
                 .join(Section, Section.id == SectionLesson.section_id)

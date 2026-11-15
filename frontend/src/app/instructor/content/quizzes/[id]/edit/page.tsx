@@ -12,7 +12,7 @@ import { QuizDetailsForm, ResourceAddForm } from "@/components/course-editor/con
 import { QuizQuestionForm } from "@/components/course-editor/quiz-question-form";
 import { QuizQuestionList } from "@/components/course-editor/quiz-question-list";
 import { QuizResourceList } from "@/components/course-editor/quiz-resource-list";
-import { ConfirmSubmitButton } from "@/components/admin/confirm-submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 
 export default async function EditLibraryQuizPage({
@@ -53,7 +53,7 @@ export default async function EditLibraryQuizPage({
                   <ConfirmSubmitButton
                     title="Delete this quiz?"
                     message="This permanently deletes the quiz and its questions from your content library. This can't be undone."
-                    confirmText="Delete quiz"
+                    confirmLabel="Delete quiz"
                   >
                     Delete quiz
                   </ConfirmSubmitButton>

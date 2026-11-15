@@ -9,6 +9,7 @@ import {
   updateMilestoneAction,
 } from "@/app/admin/milestones/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { AdminPageTabs, GAMIFICATION_TABS } from "@/components/admin/admin-page-tabs";
 import { AdminPage } from "@/components/admin/admin-page";
@@ -103,7 +104,13 @@ function MilestoneRow({ milestone, learningPaths }: { milestone: Milestone; lear
           Manage awards
         </Link>
         <form action={deleteMilestoneAction.bind(null, milestone.id)}>
-          <SubmitButton className="text-xs text-red-600">Delete</SubmitButton>
+          <ConfirmSubmitButton
+            className="text-xs text-red-600"
+            title={`Delete "${milestone.title}"?`}
+            message="This cannot be undone."
+          >
+            Delete
+          </ConfirmSubmitButton>
         </form>
       </div>
     </li>

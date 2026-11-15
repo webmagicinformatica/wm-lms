@@ -19,7 +19,7 @@ import { AdminPageTabs, BOOKINGS_TABS } from "@/components/admin/admin-page-tabs
 import { Pagination } from "@/components/admin/pagination";
 import { PageSizeSelect } from "@/components/admin/page-size-select";
 import { ConfirmDeleteAllButton } from "@/components/admin/confirm-delete-all-button";
-import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { TrashIcon } from "@/components/ui/icons";
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
@@ -161,12 +161,14 @@ export default async function AdminOfficeHoursPage({
                     </div>
                     {slot.status === "OPEN" && (
                       <form action={deleteAdminOfficeHourSlotAction.bind(null, slot.id, instructorId)}>
-                        <SubmitButton
+                        <ConfirmSubmitButton
                           ariaLabel="Delete slot"
+                          title={`Delete the ${formatSlot(slot.starts_at)} slot?`}
+                          message="This cannot be undone."
                           className="flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-500/10 hover:text-red-600"
                         >
                           <TrashIcon />
-                        </SubmitButton>
+                        </ConfirmSubmitButton>
                       </form>
                     )}
                   </li>
