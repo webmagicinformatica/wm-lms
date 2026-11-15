@@ -22,7 +22,7 @@ export function ResponsiveSidebar({ label = "Menu", children }: { label?: string
 
   return (
     <>
-      <div className="hidden lg:flex">{children}</div>
+      <div className="hidden lg:flex lg:min-h-0 lg:overflow-hidden">{children}</div>
       <div className="border-b border-border bg-surface lg:hidden">
         <button
           type="button"

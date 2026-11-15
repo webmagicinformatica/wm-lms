@@ -4,7 +4,7 @@ import { requireRole } from "@/lib/dal";
 import { getSiteFeatures } from "@/lib/site-features";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { InstructorSidebar } from "@/components/instructor/instructor-sidebar";
-import { ResponsiveSidebar } from "@/components/responsive-sidebar";
+import { DashboardShell } from "@/components/dashboard-shell";
 
 // Login-walled instructor console -- no SEO value.
 export const metadata: Metadata = {
@@ -16,15 +16,17 @@ export default async function InstructorLayout({ children }: { children: React.R
   const features = await getSiteFeatures();
 
   return (
-    <div className="flex flex-1 flex-col lg:flex-row">
-      <ResponsiveSidebar label={session.role === "ADMIN" ? "Admin menu" : "Instructor menu"}>
-        {session.role === "ADMIN" ? (
+    <DashboardShell
+      label={session.role === "ADMIN" ? "Admin menu" : "Instructor menu"}
+      sidebar={
+        session.role === "ADMIN" ? (
           <AdminSidebar />
         ) : (
           <InstructorSidebar showOfficeHours={features.live_training_enabled} />
-        )}
-      </ResponsiveSidebar>
-      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
-    </div>
+        )
+      }
+    >
+      {children}
+    </DashboardShell>
   );
 }

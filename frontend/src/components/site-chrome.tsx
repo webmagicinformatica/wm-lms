@@ -16,3 +16,12 @@ export function HideOnStudyRoutes({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   return isStudyRoute(pathname) ? null : <>{children}</>;
 }
+
+/** Student, instructor and admin areas use DashboardShell, which fills the
+ * viewport with independently scrolling panes -- no site footer there. */
+const DASHBOARD_ROUTE = /^\/(student|instructor|admin)(\/|$)/;
+
+export function HideOnDashboardRoutes({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  return pathname !== null && (DASHBOARD_ROUTE.test(pathname) || isStudyRoute(pathname)) ? null : <>{children}</>;
+}

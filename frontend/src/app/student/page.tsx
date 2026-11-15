@@ -103,7 +103,7 @@ export default async function StudentDashboard() {
   const milestonesEarned = milestones.filter((m) => m.earned).length;
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-8">
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2.5">
           <h1 className="text-2xl font-bold text-foreground">Welcome back, {me.name.split(" ")[0]}! 👋</h1>

@@ -27,7 +27,7 @@ export default async function MyMilestonesPage() {
   const earnedCount = milestones.filter((m) => m.earned).length;
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-8">
       <div>
         <h1 className="text-xl font-semibold">My Milestones</h1>
         <p className="text-sm text-muted">
