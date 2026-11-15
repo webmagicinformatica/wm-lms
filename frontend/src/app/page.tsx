@@ -31,6 +31,7 @@ import { UpcomingEventsPanel } from "@/components/events/upcoming-events-panel";
 import { ALUMNI_COMPANY_LOGOS, AlumniLogoSlot } from "@/components/ui/company-logos";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 import { getOptionalSession } from "@/lib/dal";
+import { HeroCoursePlayer } from "@/components/home/hero-course-player";
 
 const FEATURE_ROW = [
   { icon: <BroadcastIcon />, label: "Live Classes" },
@@ -165,7 +166,9 @@ export default async function HomePage() {
     const path = learningPaths.find((p) => p.slug === t.slug);
     return path ? [{ ...t, path }] : [];
   });
-  const heroImage = findStaticImage("hero");
+  // The hero photo shows a live class, so it's only used in live-training
+  // mode; self-paced mode shows the course-player illustration instead.
+  const heroImage = live ? findStaticImage("hero") : null;
 
   return (
     <main className="flex-1 bg-background">
@@ -200,6 +203,7 @@ export default async function HomePage() {
         )}
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-14">
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-center lg:gap-12">
           <div className="flex max-w-xl flex-col gap-5">
             <span className="flex w-fit items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground">
               <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground">
@@ -251,31 +255,11 @@ export default async function HomePage() {
           </div>
 
           {!heroImage && (
-            <div className="mx-auto mt-10 max-w-lg rounded-2xl border border-border bg-surface p-6 shadow-sm">
-              <div className="flex items-center gap-2 border-b border-border pb-3 text-sm font-medium text-muted">
-                <CloudIcon className="h-4 w-4 text-accent" />
-                Modern Cloud Architecture
-              </div>
-              <div className="flex flex-col items-center gap-6 py-10">
-                <div className="grid grid-cols-3 gap-3 text-xs font-semibold">
-                  <div className="rounded-lg border border-border bg-background px-4 py-3 text-center text-foreground">
-                    VPC
-                  </div>
-                  <div className="rounded-lg border border-accent bg-accent/10 px-4 py-3 text-center text-accent">
-                    Kubernetes
-                  </div>
-                  <div className="rounded-lg border border-border bg-background px-4 py-3 text-center text-foreground">
-                    RDS
-                  </div>
-                </div>
-                <div className="flex gap-4 text-xs font-bold uppercase tracking-wide text-muted">
-                  <span>AWS</span>
-                  <span>Azure</span>
-                  <span>GCP</span>
-                </div>
-              </div>
+            <div className="hidden lg:block">
+              <HeroCoursePlayer />
             </div>
           )}
+          </div>
 
           {/* Stats bar -- real WebMagic Informatica numbers (webmagicinformatica.com, Jul 2026) */}
           <div className="pb-12 pt-24">
