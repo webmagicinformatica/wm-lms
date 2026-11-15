@@ -7,6 +7,7 @@ import {
 } from "@/lib/curriculum";
 import { formatClockDuration } from "@/lib/format";
 import { CourseCatalogDetail } from "@/lib/types";
+import { PushOptIn } from "@/components/push-opt-in";
 import {
   BeakerIcon,
   CheckCircleIcon,
@@ -67,6 +68,7 @@ export function EnrolledCourseView({
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
           <div className="flex min-w-0 flex-col">
+            <PushOptIn audience="course" className="mb-6" />
             <header className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
