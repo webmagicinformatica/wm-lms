@@ -6,6 +6,7 @@ import { FieldGroup } from "@/components/ui/field-group";
 import { AdminBackupsTable } from "@/components/admin/admin-backups-table";
 import { AdminPageTabs, SYSTEM_TABS } from "@/components/admin/admin-page-tabs";
 import { updateBackupSettingsAction } from "./actions";
+import { AdminPage } from "@/components/admin/admin-page";
 
 const FREQUENCIES: BackupSettings["frequency"][] = ["DAILY", "WEEKLY", "MONTHLY"];
 
@@ -23,15 +24,11 @@ export default async function AdminBackupsPage({
   ]);
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 p-8">
-      <AdminPageTabs tabs={SYSTEM_TABS} />
-      <div>
-        <h1 className="text-xl font-semibold">Database Backups</h1>
-        <p className="text-sm text-muted">
-          Back up the app database on demand or on a schedule. Every backup is uploaded to Azure Blob
-          Storage as a pg_dump file and can be downloaded from the history below.
-        </p>
-      </div>
+    <AdminPage
+      title="Database Backups"
+      description="Back up the app database on demand or on a schedule. Every backup is uploaded to Azure Blob Storage as a pg_dump file and can be downloaded from the history below."
+      tabs={<AdminPageTabs tabs={SYSTEM_TABS} />}
+    >
 
       {error && (
         <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
@@ -109,6 +106,6 @@ export default async function AdminBackupsPage({
       <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm">
         <AdminBackupsTable backups={backups} />
       </section>
-    </main>
+    </AdminPage>
   );
 }

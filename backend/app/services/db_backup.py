@@ -86,16 +86,23 @@ async def _apply_retention(db: AsyncSession, retention_count: int) -> None:
         await db.commit()
 
 
-async def run_backup(db: AsyncSession, trigger: BackupTrigger) -> DbBackup:
+async def start_backup_record(db: AsyncSession, trigger: BackupTrigger) -> DbBackup:
+    """Inserts the RUNNING log row a backup run will fill in. Split from
+    perform_backup so the manual "Run backup now" route can return
+    immediately and let the UI poll the row's status while pg_dump runs."""
     record = DbBackup(status=BackupStatus.RUNNING, trigger=trigger)
     db.add(record)
     await db.commit()
     await db.refresh(record)
+    return record
 
+
+async def _finish_backup(db: AsyncSession, record: DbBackup) -> DbBackup:
     try:
         data = await _dump_database()
         blob_name = backup_blob_name(record.id)
-        upload_bytes(blob_name, data, "application/octet-stream")
+        # The Azure SDK client is synchronous -- keep it off the event loop.
+        await asyncio.to_thread(upload_bytes, blob_name, data, "application/octet-stream")
         record.status = BackupStatus.SUCCESS
         record.blob_name = blob_name
         record.size_bytes = len(data)
@@ -111,6 +118,21 @@ async def run_backup(db: AsyncSession, trigger: BackupTrigger) -> DbBackup:
     if settings is not None:
         await _apply_retention(db, settings.retention_count)
     return record
+
+
+async def perform_backup(backup_id: UUID) -> None:
+    """Background-task entry point: runs the dump for an existing RUNNING
+    row in its own DB session (the request's session is closed by then)."""
+    async with AsyncSessionLocal() as db:
+        record = await db.get(DbBackup, backup_id)
+        if record is None or record.status != BackupStatus.RUNNING:
+            return
+        await _finish_backup(db, record)
+
+
+async def run_backup(db: AsyncSession, trigger: BackupTrigger) -> DbBackup:
+    record = await start_backup_record(db, trigger)
+    return await _finish_backup(db, record)
 
 
 async def maybe_run_scheduled_backup() -> None:

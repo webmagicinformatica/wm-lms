@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 
+import { useToast } from "@/components/ui/toast";
 import {
   bulkDismissCommunityReportsAction,
   bulkResolveCommunityReportsAction,
@@ -30,7 +31,7 @@ export function AdminCommunityReportsTable({
   const [isPending, startTransition] = useTransition();
   const [handled, setHandled] = useState<Set<string>>(new Set());
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [message, setMessage] = useState<string | null>(null);
+  const toast = useToast();
 
   const visible = reports.filter((r) => !handled.has(r.id));
 
@@ -54,22 +55,19 @@ export function AdminCommunityReportsTable({
   function runBulk(action: (ids: string[]) => Promise<{ succeeded: number; failed: number }>, verb: string) {
     const ids = Array.from(selected);
     startTransition(async () => {
-      const result = await action(ids);
-      setMessage(
-        result.failed > 0
-          ? `${verb}: ${result.succeeded} succeeded, ${result.failed} failed.`
-          : `${verb} ${result.succeeded} report${result.succeeded === 1 ? "" : "s"}.`,
-      );
-      setHandled((prev) => new Set([...prev, ...ids]));
-      setSelected(new Set());
+      try {
+        const result = await action(ids);
+        toast.fromBulk(result, verb, "report");
+        if (result.failed === 0) setHandled((prev) => new Set([...prev, ...ids]));
+        setSelected(new Set());
+      } catch {
+        toast.error(`${verb} failed. Please try again.`);
+      }
     });
   }
 
   return (
     <div className="flex flex-col gap-3">
-      {message && (
-        <div className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-muted">{message}</div>
-      )}
 
       {isPendingView && selected.size > 0 && (
         <div className="flex flex-wrap items-center gap-2 rounded-md border border-accent/30 bg-accent/5 px-3 py-2 text-sm">
@@ -165,8 +163,10 @@ export function AdminCommunityReportsTable({
                     disabled={isPending || isHandled}
                     onClick={() =>
                       startTransition(async () => {
-                        await dismissCommunityReportAction(report.id);
-                        setHandled((prev) => new Set(prev).add(report.id));
+                        const result = await dismissCommunityReportAction(report.id);
+                        if (toast.fromResult(result, "Report dismissed.")) {
+                          setHandled((prev) => new Set(prev).add(report.id));
+                        }
                       })
                     }
                     className="rounded-md border border-border px-2.5 py-1 hover:bg-background disabled:opacity-50"
@@ -178,8 +178,10 @@ export function AdminCommunityReportsTable({
                     disabled={isPending || isHandled}
                     onClick={() =>
                       startTransition(async () => {
-                        await resolveCommunityReportAction(report.id);
-                        setHandled((prev) => new Set(prev).add(report.id));
+                        const result = await resolveCommunityReportAction(report.id);
+                        if (toast.fromResult(result, "Report marked resolved.")) {
+                          setHandled((prev) => new Set(prev).add(report.id));
+                        }
                       })
                     }
                     className="rounded-md border border-border px-2.5 py-1 hover:bg-background disabled:opacity-50"
@@ -193,9 +195,12 @@ export function AdminCommunityReportsTable({
                       onClick={() => {
                         if (!window.confirm("Remove this post? Students will see it as removed.")) return;
                         startTransition(async () => {
-                          await removeCommunityPostAction(report.post_id, "Reported content");
-                          await resolveCommunityReportAction(report.id);
-                          setHandled((prev) => new Set(prev).add(report.id));
+                          const removed = await removeCommunityPostAction(report.post_id, "Reported content");
+                          if (!toast.fromResult(removed)) return;
+                          const resolved = await resolveCommunityReportAction(report.id);
+                          if (toast.fromResult(resolved, "Post removed and report resolved.")) {
+                            setHandled((prev) => new Set(prev).add(report.id));
+                          }
                         });
                       }}
                       className="rounded-md border border-red-300 px-2.5 py-1 text-red-600 hover:bg-red-500/10 disabled:opacity-50"

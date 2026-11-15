@@ -4,6 +4,7 @@ from app.api.routes import (
     achievements,
     admin_backups,
     admin_candidates,
+    admin_dashboard,
     admin_email,
     admin_errors,
     admin_gmail_oauth,
@@ -108,3 +109,4 @@ api_router.include_router(seo_settings.router)
 api_router.include_router(site_features.router)
 api_router.include_router(notifications.router)
 api_router.include_router(student_dashboard.router)
+api_router.include_router(admin_dashboard.router)

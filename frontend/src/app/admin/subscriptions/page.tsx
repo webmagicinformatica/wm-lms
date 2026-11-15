@@ -15,6 +15,7 @@ import { grantManualSubscriptionAction } from "./actions";
 import { updatePlanDefinitionAction } from "./plan-actions";
 import { AdminPageTabs, COMMERCE_TABS } from "@/components/admin/admin-page-tabs";
 import { formatMoney } from "@/lib/format-money";
+import { AdminPage } from "@/components/admin/admin-page";
 
 const STATUSES = ["CREATED", "ACTIVE", "HALTED", "CANCELLED", "COMPLETED"] as const;
 const PLANS = ["TRIAL", "STANDARD", "PREMIUM"] as const;
@@ -318,9 +319,11 @@ export default async function AdminSubscriptionsPage({
   ]);
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-8">
-      <AdminPageTabs tabs={COMMERCE_TABS} />
-      <h1 className="text-xl font-semibold">Subscriptions</h1>
+    <AdminPage
+      title="Subscriptions"
+      description="Active and past member subscriptions, and the plans members can subscribe to."
+      tabs={<AdminPageTabs tabs={COMMERCE_TABS} />}
+    >
 
       <EditorTabs
         defaultTabId={tab === "plans" ? "plans" : "subscriptions"}
@@ -339,6 +342,6 @@ export default async function AdminSubscriptionsPage({
           },
         ]}
       />
-    </main>
+    </AdminPage>
   );
 }

@@ -2,6 +2,8 @@ import { requireRole } from "@/lib/dal";
 import { createLeadFormAction } from "@/app/admin/lead-forms/actions";
 import { LeadFormFieldEditor } from "@/components/admin/lead-form-field-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { AdminPageTabs, BOOKINGS_TABS } from "@/components/admin/admin-page-tabs";
+import { AdminPage } from "@/components/admin/admin-page";
 
 export default async function NewLeadFormPage({
   searchParams,
@@ -12,8 +14,12 @@ export default async function NewLeadFormPage({
   const { error } = await searchParams;
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 p-8">
-      <h1 className="text-xl font-semibold">New Lead Form</h1>
+    <AdminPage
+      width="form"
+      title="New Lead Form"
+      description="Build a form to capture leads from classroom pages."
+      tabs={<AdminPageTabs tabs={BOOKINGS_TABS} />}
+    >
       {error && (
         <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
           {error}
@@ -34,6 +40,6 @@ export default async function NewLeadFormPage({
           Create
         </SubmitButton>
       </form>
-    </main>
+    </AdminPage>
   );
 }
