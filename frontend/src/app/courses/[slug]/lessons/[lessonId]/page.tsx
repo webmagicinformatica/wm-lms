@@ -12,7 +12,7 @@ import {
 } from "@/lib/types";
 import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
-import { LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
+import { LessonRail, LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
 import { VideoEmbed } from "@/components/lesson-viewer/video-embed";
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
 import { LessonRatingWidget } from "@/components/lesson-viewer/lesson-rating";
@@ -128,7 +128,9 @@ export default async function LessonPage({
   const isLearner = session?.role === "STUDENT" || session?.role === "ADMIN";
   const unlocked = !requiresEnrollment && lesson !== null;
   const resources = lesson?.resources ?? [];
-  const showRating = unlocked && lesson !== null && (lesson.completed || ratingSummary.my_rating !== null);
+  // Signed-in viewers with access can rate any lesson (ratings also make up
+  // the course's rating in the catalog).
+  const showRating = unlocked && lesson !== null && session !== null;
 
   return (
     <>
@@ -136,9 +138,8 @@ export default async function LessonPage({
       <main className="flex-1 bg-background">
         <div className="w-full px-4 py-4 sm:py-6 lg:px-6">
           <LessonLayout
-            sidebar={
-              <LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={await canAccessWholeCourse(course)} />
-            }
+            sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={await canAccessWholeCourse(course)} />}
+            rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={await canAccessWholeCourse(course)} />}
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex min-w-0 flex-col gap-2">
@@ -212,14 +213,7 @@ export default async function LessonPage({
               }
             />
 
-            {showRating && (
-              <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-start sm:gap-6 sm:p-5">
-                <h2 className="shrink-0 text-sm font-semibold text-foreground sm:pt-1">Rate this lesson</h2>
-                <div className="min-w-0 flex-1">
-                  <LessonRatingWidget lessonId={lessonId} courseId={course.id} summary={ratingSummary} canRate />
-                </div>
-              </div>
-            )}
+            {showRating && <LessonRatingWidget lessonId={lessonId} courseId={course.id} summary={ratingSummary} />}
 
             {(resources.length > 0 || sectionDocs.length > 0) && (
               <section className="flex flex-col gap-2">
