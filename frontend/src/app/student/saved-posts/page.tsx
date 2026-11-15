@@ -11,7 +11,7 @@ export default async function SavedPostsPage() {
   const saved = await apiFetch<SavedBlogPost[]>("/api/blog/saved");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-8">
       <div>
         <h1 className="text-xl font-semibold">Saved Articles</h1>
         <p className="text-sm text-muted">Blog posts you&apos;ve saved to read later.</p>

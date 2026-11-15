@@ -12,7 +12,7 @@ export default async function BookmarksPage() {
   const bookmarks = await apiFetch<BookmarkedLesson[]>("/api/student/bookmarks");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-8">
       <div>
         <h1 className="text-xl font-semibold">Bookmarks</h1>
         <p className="text-sm text-muted">Lessons you&apos;ve saved to come back to later.</p>

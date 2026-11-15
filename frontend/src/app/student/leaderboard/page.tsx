@@ -15,7 +15,7 @@ export default async function LeaderboardPage({
   const isInTopList = leaderboard.entries.some((e) => e.user_id === session.userId);
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-8">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">Leaderboard</h1>

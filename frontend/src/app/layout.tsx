@@ -5,7 +5,7 @@ import "./globals.css";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { HideOnStudyRoutes } from "@/components/site-chrome";
+import { HideOnDashboardRoutes, HideOnStudyRoutes } from "@/components/site-chrome";
 import { PushOptIn } from "@/components/push-opt-in";
 import { apiFetch } from "@/lib/api-client";
 import { SeoSettings } from "@/lib/types";
@@ -85,9 +85,9 @@ export default async function RootLayout({
           <SiteHeader />
         </HideOnStudyRoutes>
         {children}
-        <HideOnStudyRoutes>
+        <HideOnDashboardRoutes>
           <SiteFooter />
-        </HideOnStudyRoutes>
+        </HideOnDashboardRoutes>
         {/* Slides in a few seconds after landing to offer notifications. */}
         <HideOnStudyRoutes>
           <PushOptIn variant="popup" audience="popup" />

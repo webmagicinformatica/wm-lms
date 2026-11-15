@@ -33,7 +33,7 @@ export default async function StudentProfilePage({
   ]);
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-8">
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2.5">
           <h1 className="text-xl font-semibold">My Profile</h1>
