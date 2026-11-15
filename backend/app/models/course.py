@@ -84,6 +84,11 @@ class Course(Base):
     who_this_is_for: Mapped[list[str]] = mapped_column(JSON, default=list)
     prerequisites: Mapped[list[str]] = mapped_column(JSON, default=list)
     learning_outcomes: Mapped[list[str]] = mapped_column(JSON, default=list)
+    # Search-engine overrides for the public course page's <title> and meta
+    # description (course editor > SEO tab). Null falls back to the course
+    # title/description.
+    seo_title: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    seo_description: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

@@ -6,7 +6,16 @@ import { QuizResource } from "@/lib/types";
 const dangerIconBtn =
   "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400";
 
-export function QuizResourceList({ quizId, resources }: { quizId: string; resources: QuizResource[] }) {
+export function QuizResourceList({
+  quizId,
+  resources,
+  returnTo,
+}: {
+  quizId: string;
+  resources: QuizResource[];
+  /** Course-editor URL to come back to after deleting (see ReturnToInput). */
+  returnTo?: string;
+}) {
   if (resources.length === 0) {
     return <p className="text-sm text-muted">No resources added yet.</p>;
   }
@@ -29,6 +38,7 @@ export function QuizResourceList({ quizId, resources }: { quizId: string; resour
             <span className="min-w-0 truncate">{resource.title}</span>
           </a>
           <form action={deleteQuizResourceAction.bind(null, quizId, resource.id)}>
+            {returnTo && <input type="hidden" name="return_to" value={returnTo} />}
             <SubmitButton ariaLabel="Delete resource" className={dangerIconBtn}>
               <TrashIcon />
             </SubmitButton>

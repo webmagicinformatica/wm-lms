@@ -7,16 +7,13 @@ import {
   addQuizQuestionAction,
   addQuizResourceAction,
   deleteLibraryQuizAction,
-  updateLibraryQuizAction,
 } from "@/app/instructor/content/actions";
+import { QuizDetailsForm, ResourceAddForm } from "@/components/course-editor/content-item-forms";
 import { QuizQuestionForm } from "@/components/course-editor/quiz-question-form";
 import { QuizQuestionList } from "@/components/course-editor/quiz-question-list";
 import { QuizResourceList } from "@/components/course-editor/quiz-resource-list";
-import { FileUploadField } from "@/components/course-editor/file-upload-field";
-import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/admin/confirm-submit-button";
 import { EditorTabs } from "@/components/admin/editor-tabs";
-
-const fieldClass = "rounded-md border border-border bg-surface px-3 py-2";
 
 export default async function EditLibraryQuizPage({
   params,
@@ -50,42 +47,16 @@ export default async function EditLibraryQuizPage({
             label: "Details",
             content: (
               <div className="flex flex-col gap-4">
-                <form
-                  action={updateLibraryQuizAction.bind(null, quiz.id)}
-                  className="flex flex-col gap-3 rounded-md border border-border bg-surface p-4"
-                >
-                  <label className="flex flex-col gap-1 text-sm">
-                    Title
-                    <input name="title" defaultValue={quiz.title} required className={fieldClass} />
-                  </label>
-                  <label className="flex flex-col gap-1 text-sm">
-                    <span className="text-xs text-muted">Description (optional)</span>
-                    <textarea name="description" defaultValue={quiz.description ?? ""} rows={2} className={fieldClass} />
-                  </label>
-                  <label className="flex flex-col gap-1 text-sm">
-                    <span className="text-xs text-muted">Duration (minutes) — feeds into the course&apos;s total duration</span>
-                    <input
-                      name="duration_minutes"
-                      type="number"
-                      min={0}
-                      step="1"
-                      defaultValue={quiz.duration_seconds ? Math.round(quiz.duration_seconds / 60) : ""}
-                      placeholder="e.g. 10"
-                      className={fieldClass}
-                    />
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" name="is_preview" defaultChecked={quiz.is_preview} /> Free preview
-                  </label>
-                  <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
-                    Save
-                  </SubmitButton>
-                </form>
+                <QuizDetailsForm quiz={quiz} />
 
                 <form action={deleteLibraryQuizAction.bind(null, quiz.id)}>
-                  <SubmitButton className="rounded-md border border-red-300 px-3 py-2 text-sm text-red-600">
+                  <ConfirmSubmitButton
+                    title="Delete this quiz?"
+                    message="This permanently deletes the quiz and its questions from your content library. This can't be undone."
+                    confirmText="Delete quiz"
+                  >
                     Delete quiz
-                  </SubmitButton>
+                  </ConfirmSubmitButton>
                 </form>
               </div>
             ),
@@ -115,31 +86,7 @@ export default async function EditLibraryQuizPage({
                   Reference docs or external links students can access alongside this quiz.
                 </p>
                 <QuizResourceList quizId={quiz.id} resources={quiz.resources} />
-
-                <form
-                  action={addQuizResourceAction.bind(null, quiz.id)}
-                  className="flex flex-col gap-3 rounded-md border border-dashed border-border p-3"
-                >
-                  <label className="flex flex-col gap-1 text-sm">
-                    Title
-                    <input name="title" required className={fieldClass} placeholder="e.g. Cheat sheet" />
-                  </label>
-                  <label className="flex flex-col gap-1 text-sm">
-                    Type
-                    <select name="type" defaultValue="EXTERNAL_LINK" className={fieldClass}>
-                      <option value="EXTERNAL_LINK">External link</option>
-                      <option value="FILE">Reference doc</option>
-                    </select>
-                  </label>
-                  <label className="flex flex-col gap-1 text-sm">
-                    URL
-                    <input id="quiz-resource-url" name="url" required className={fieldClass} placeholder="https://..." />
-                  </label>
-                  <FileUploadField targetInputId="quiz-resource-url" kind="LESSON_RESOURCE" />
-                  <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
-                    Add resource
-                  </SubmitButton>
-                </form>
+                <ResourceAddForm action={addQuizResourceAction.bind(null, quiz.id)} urlInputId="quiz-resource-url" />
               </section>
             ),
           },

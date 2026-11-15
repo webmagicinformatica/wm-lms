@@ -56,8 +56,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const course = await apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
   return pageMetadata({
-    title: course.title,
-    description: course.description,
+    // Course editor > SEO tab overrides, falling back to the course's own copy.
+    title: course.seo_title || course.title,
+    description: course.seo_description || course.description,
     path: `/courses/${slug}`,
     // Generated preview with the title on it (opengraph-image.tsx); the
     // thumbnail itself is text-free.

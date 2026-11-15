@@ -9,9 +9,12 @@ const dangerIconBtn =
 export function LessonResourceList({
   lessonId,
   resources,
+  returnTo,
 }: {
   lessonId: string;
   resources: LessonResource[];
+  /** Course-editor URL to come back to after deleting (see ReturnToInput). */
+  returnTo?: string;
 }) {
   if (resources.length === 0) {
     return <p className="text-sm text-muted">No resources added yet.</p>;
@@ -35,6 +38,7 @@ export function LessonResourceList({
             <span className="min-w-0 truncate">{resource.title}</span>
           </a>
           <form action={deleteLessonResourceAction.bind(null, lessonId, resource.id)}>
+            {returnTo && <input type="hidden" name="return_to" value={returnTo} />}
             <SubmitButton ariaLabel="Delete resource" className={dangerIconBtn}>
               <TrashIcon />
             </SubmitButton>
