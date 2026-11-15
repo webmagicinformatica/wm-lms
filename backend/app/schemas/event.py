@@ -4,6 +4,7 @@ from uuid import UUID
 from pydantic import BaseModel, EmailStr, field_validator
 
 from app.models.event import EventType
+from app.schemas.pagination import Page
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead, certs_field, tools_field
 from app.schemas.user import _validate_phone_number
 
@@ -89,3 +90,10 @@ class EventRegistrationRead(BaseModel):
     attended: bool | None
 
     model_config = {"from_attributes": True}
+
+
+class EventAdminPage(Page[EventRead]):
+    """Admin events table page; registration_counts is keyed by event id
+    for the events on this page."""
+
+    registration_counts: dict[UUID, int]

@@ -6,7 +6,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import get_current_user, require_role
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.certificate import Certificate, CertificateStatus
 from app.models.classroom import Classroom
 from app.models.course import Course
@@ -23,6 +25,7 @@ from app.services.certificate import (
     backfill_certificates_for_user,
     certificate_pdf_blob_name,
 )
+from app.services.rewards import award_progress_rewards
 from app.services.storage import download_bytes
 
 router = APIRouter(prefix="/api", tags=["certificates"])
@@ -35,7 +38,10 @@ async def list_my_certificates(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> list[Certificate]:
-    await backfill_certificates_for_user(db, user)
+    if await backfill_certificates_for_user(db, user):
+        # A certificate was just issued -- that's the event that can earn a
+        # CERTIFICATES_EARNED / COURSES_COMPLETED milestone.
+        await award_progress_rewards(db, user, achievements=False)
     certificates = list(
         await db.scalars(
             select(Certificate)
@@ -95,19 +101,24 @@ async def download_certificate_by_number(
     return _pdf_response(certificate.id, certificate.certificate_number)
 
 
-@router.get("/admin/certificates", response_model=list[CertificateAdminRead])
+@router.get("/admin/certificates", response_model=Page[CertificateAdminRead])
 async def list_certificates_admin(
+    page_params: PageParams = Depends(),
     _: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
-) -> list[Certificate]:
-    certificates = list(
-        await db.scalars(
-            select(Certificate)
-            .order_by(Certificate.issued_at.desc())
-            .options(*DETAIL_OPTIONS, selectinload(Certificate.user))
-        )
+) -> Page[CertificateAdminRead]:
+    query = (
+        select(Certificate)
+        .order_by(Certificate.issued_at.desc(), Certificate.id)
+        .options(*DETAIL_OPTIONS, selectinload(Certificate.user))
     )
-    return [CertificateAdminRead.from_certificate(c) for c in certificates]
+    certificates, total = await paginate_scalars(db, query, page_params)
+    return Page[CertificateAdminRead](
+        items=[CertificateAdminRead.from_certificate(c) for c in certificates],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
 
 
 @router.patch("/admin/certificates/{certificate_id}", response_model=CertificateAdminRead)
@@ -120,8 +131,11 @@ async def update_certificate_status(
     certificate = await db.get(Certificate, certificate_id, options=(*DETAIL_OPTIONS, selectinload(Certificate.user)))
     if certificate is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Certificate not found")
+    reinstated = certificate.status != CertificateStatus.ISSUED and payload.status == CertificateStatus.ISSUED
     certificate.status = payload.status
     await db.commit()
+    if reinstated:
+        await award_progress_rewards(db, certificate.user, achievements=False)
     await db.refresh(certificate, attribute_names=["course", "classroom", "user"])
     return CertificateAdminRead.from_certificate(certificate)
 
@@ -168,5 +182,6 @@ async def issue_certificate_manually(
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Classroom not found")
 
     certificate = await admin_issue_certificate(db, target_user, course=course, classroom=classroom)
+    await award_progress_rewards(db, target_user, achievements=False)
     await db.refresh(certificate, attribute_names=["course", "classroom", "user"])
     return CertificateAdminRead.from_certificate(certificate)

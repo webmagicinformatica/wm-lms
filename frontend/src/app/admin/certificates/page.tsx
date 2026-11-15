@@ -2,13 +2,22 @@ import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { CertificateAdmin } from "@/lib/types";
+import { CertificateAdmin, Paginated } from "@/lib/types";
+import { parsePageParams } from "@/lib/admin-list-params";
+import { AdminListFooter } from "@/components/admin/list-footer";
 import { AdminCertificatesTable } from "@/components/admin/admin-certificates-table";
 import { AdminPageTabs, REFERENCE_DATA_TABS } from "@/components/admin/admin-page-tabs";
 
-export default async function AdminCertificatesPage() {
+export default async function AdminCertificatesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string; page_size?: string }>;
+}) {
   await requireRole("ADMIN");
-  const certificates = await apiFetch<CertificateAdmin[]>("/api/admin/certificates");
+  const { page, pageSize } = parsePageParams(await searchParams);
+  const { items: certificates, total } = await apiFetch<Paginated<CertificateAdmin>>(
+    `/api/admin/certificates?page=${page}&page_size=${pageSize}`,
+  );
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
@@ -17,7 +26,7 @@ export default async function AdminCertificatesPage() {
         <div>
           <h1 className="text-xl font-semibold">Certificates</h1>
           <p className="text-sm text-muted">
-            {certificates.length} issued — awarded automatically on course/program completion
+            {total} issued — awarded automatically on course/program completion
           </p>
         </div>
         <Link
@@ -28,11 +37,12 @@ export default async function AdminCertificatesPage() {
         </Link>
       </div>
 
-      {certificates.length === 0 ? (
+      {total === 0 ? (
         <p className="text-sm text-muted">No certificates issued yet.</p>
       ) : (
-        <AdminCertificatesTable certificates={certificates} />
+        <AdminCertificatesTable key={`${page}-${pageSize}`} certificates={certificates} />
       )}
+      <AdminListFooter page={page} pageSize={pageSize} total={total} basePath="/admin/certificates" />
     </main>
   );
 }

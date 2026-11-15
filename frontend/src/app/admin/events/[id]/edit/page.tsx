@@ -1,6 +1,8 @@
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { Category, Course, Event, EventRegistration, Classroom } from "@/lib/types";
+import { Category, Course, Event, EventRegistration, Classroom, Paginated } from "@/lib/types";
+import { parsePageParams } from "@/lib/admin-list-params";
+import { AdminListFooter } from "@/components/admin/list-footer";
 import { deleteEventAction, updateEventAction } from "@/app/admin/events/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
@@ -23,19 +25,25 @@ export default async function EditEventPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; tab?: string; page?: string; page_size?: string }>;
 }) {
   await requireRole("ADMIN");
   const { id } = await params;
-  const { error } = await searchParams;
+  const query = await searchParams;
+  const { error } = query;
+  // page/page_size page through the Registrations tab.
+  const { page, pageSize } = parsePageParams(query);
 
-  const [event, courses, categories, classrooms, registrations] = await Promise.all([
+  const [event, courses, categories, classrooms, registrationPage] = await Promise.all([
     apiFetch<Event>(`/api/admin/events/${id}`),
     apiFetch<Course[]>("/api/courses"),
     apiFetch<Category[]>("/api/catalog/categories"),
     apiFetch<Classroom[]>("/api/admin/classrooms"),
-    apiFetch<EventRegistration[]>(`/api/admin/events/${id}/registrations`),
+    apiFetch<Paginated<EventRegistration>>(
+      `/api/admin/events/${id}/registrations/paged?page=${page}&page_size=${pageSize}`,
+    ),
   ]);
+  const { items: registrations, total: registrationTotal } = registrationPage;
 
   const updateWithId = updateEventAction.bind(null, event.id);
 
@@ -52,6 +60,7 @@ export default async function EditEventPage({
       )}
 
       <EditorTabs
+        defaultTabId={query.tab}
         tabs={[
           {
             id: "details",
@@ -234,10 +243,10 @@ export default async function EditEventPage({
           {
             id: "registrations",
             label: "Registrations",
-            count: registrations.length,
+            count: registrationTotal,
             content: (
               <section className="flex flex-col gap-2">
-                {registrations.length === 0 ? (
+                {registrationTotal === 0 ? (
                   <p className="text-sm text-muted">No registrations yet.</p>
                 ) : (
                   <table className="w-full text-left text-sm">
@@ -259,6 +268,13 @@ export default async function EditEventPage({
                     </tbody>
                   </table>
                 )}
+                <AdminListFooter
+                  page={page}
+                  pageSize={pageSize}
+                  total={registrationTotal}
+                  basePath={`/admin/events/${id}/edit`}
+                  searchParams={{ tab: "registrations" }}
+                />
               </section>
             ),
           },

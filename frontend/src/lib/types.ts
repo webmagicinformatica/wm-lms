@@ -12,6 +12,9 @@ export type User = {
   phone_number: string | null;
   role: "ADMIN" | "INSTRUCTOR" | "STUDENT";
   has_password: boolean;
+  /** Account can sign in with Google. */
+  has_google?: boolean;
+  created_at?: string | null;
 };
 
 export type TokenPair = {
@@ -70,6 +73,11 @@ export type Course = {
   who_this_is_for: string[];
   prerequisites: string[];
   learning_outcomes: string[];
+  // Search overrides for the public course page (course editor > SEO tab).
+  seo_title?: string | null;
+  seo_description?: string | null;
+  // When the course row itself was last saved (course editor save bar).
+  updated_at?: string | null;
 };
 
 // Lesson/Lab/ReferenceDocument are standalone, reusable content (owned by
@@ -540,6 +548,8 @@ export type CourseCatalogDetail = CourseCatalogItem & {
   who_this_is_for: string[];
   prerequisites: string[];
   learning_outcomes: string[];
+  seo_title?: string | null;
+  seo_description?: string | null;
 };
 
 // --- Batches & Events ---
@@ -988,6 +998,9 @@ export type StudentEnrollment = {
   status: EnrollmentStatus;
   course: CourseCatalogItem;
   progress: EnrollmentProgress;
+  enrolled_at?: string | null;
+  /** Latest lesson completion in this course; null = not started. */
+  last_studied_at?: string | null;
 };
 
 // --- Certificates ---
@@ -1481,6 +1494,13 @@ export type AdminUser = {
   has_premium_access: boolean;
   active_subscription: AdminSubscriptionSummary | null;
   student_profile: AdminStudentProfileSummary | null;
+  community_banned: boolean;
+  last_active_at: string | null;
+};
+
+export type AdminUserBulkRoleResult = {
+  updated: number;
+  skipped_self: boolean;
 };
 
 export type AdminEnrollmentDetail = {
@@ -1908,4 +1928,230 @@ export type CourseWaitlistEntry = {
   email: string;
   phone: string | null;
   created_at: string;
+};
+
+// --- Student dashboard (slim SQL-aggregate endpoints) ---
+
+/** GET /api/student/enrollment-summaries -- most recently studied first. */
+export type StudentEnrollmentSummary = {
+  enrollment_id: string;
+  course_id: string;
+  slug: string;
+  title: string;
+  thumbnail_url: string | null;
+  category_id: string | null;
+  category_name: string | null;
+  status: EnrollmentStatus;
+  enrolled_at: string;
+  lesson_count: number;
+  completed_count: number;
+  percent: number;
+  last_activity_at: string | null;
+  next_lesson_id: string | null;
+  next_lesson_title: string | null;
+  next_section_title: string | null;
+};
+
+/** GET /api/student/courses/{course_id}/enrollment */
+export type EnrollmentCheck = {
+  course_id: string;
+  enrolled: boolean;
+};
+
+/** GET /api/student/courses/{course_id}/up-next */
+export type UpNextLesson = {
+  lesson_id: string;
+  title: string;
+  type: LessonType;
+  duration_seconds: number | null;
+  section_title: string;
+  section_number: number;
+  lesson_number: number;
+};
+
+export type ActivityDay = {
+  date: string;
+  lessons_completed: number;
+};
+
+export type NextMilestone = {
+  id: string;
+  title: string;
+  icon_url: string | null;
+  points: number;
+  trigger_type: MilestoneTriggerType;
+  threshold: number;
+  current: number;
+};
+
+/** GET /api/student/dashboard/activity -- counted in lessons; the app
+ * doesn't track time spent. */
+export type StudentDashboardActivity = {
+  timezone: string;
+  today: string;
+  week: ActivityDay[];
+  streak_days: number;
+  studied_today: boolean;
+  lessons_this_week: number;
+  lessons_last_week: number;
+  courses_completed: number;
+  certificates_earned: number;
+  next_milestone: NextMilestone | null;
+};
+
+/** GET /api/student/recommendations */
+export type CourseRecommendation = {
+  course_id: string;
+  slug: string;
+  title: string;
+  thumbnail_url: string | null;
+  category_name: string | null;
+  lesson_count: number;
+  reason: string;
+};
+
+// --- Student notification preferences (My Profile > Notifications) ---
+
+export type NotificationPreferences = {
+  reminders_push: boolean;
+  reminders_email: boolean;
+  new_courses_push: boolean;
+  announcements_push: boolean;
+};
+
+// --- Admin dashboard (GET /api/admin/dashboard) + command-palette search ---
+
+export type AdminDashboardRange = "7d" | "30d" | "90d";
+
+export type AdminIntTrend = { current: number; previous: number; change_percent: number | null };
+export type AdminDecimalTrend = { current: string; previous: string; change_percent: number | null };
+
+export type AdminNavBadges = {
+  community_reports: number;
+  advisor_enquiries: number;
+  lead_submissions_7d: number;
+  errors_24h: number;
+  backup_failed: boolean;
+};
+
+export type AdminAttentionItem = {
+  key: string;
+  severity: "critical" | "warning" | "info";
+  title: string;
+  detail: string;
+  cta: string;
+  href: string;
+  count: number | null;
+};
+
+export type AdminDashboardOrder = {
+  id: string;
+  user_id: string;
+  customer_name: string;
+  customer_email: string;
+  item_title: string;
+  amount: string;
+  currency: string;
+  status: "CREATED" | "PAID" | "FAILED" | "CANCELLED";
+  created_at: string;
+};
+
+export type AdminDashboardEvent = {
+  id: string;
+  title: string;
+  type: string;
+  starts_at: string;
+  registration_count: number;
+};
+
+export type AdminDashboard = {
+  range_start: string;
+  range_end: string;
+  counts: {
+    courses: number;
+    published_courses: number;
+    classrooms: number;
+    upcoming_events: number;
+    learning_paths: number;
+    certifications: number;
+    jobs: number;
+    open_jobs: number;
+    candidates: number;
+  };
+  kpis: {
+    revenue: AdminDecimalTrend;
+    new_enrollments: AdminIntTrend;
+    active_learners: AdminIntTrend;
+    active_subscriptions: AdminIntTrend;
+  };
+  attention: AdminAttentionItem[];
+  badges: AdminNavBadges;
+  weekly: { week_start: string; revenue: string; enrollments: number }[];
+  latest_orders: AdminDashboardOrder[];
+  upcoming_events: AdminDashboardEvent[];
+};
+
+export type AdminSearchResult = {
+  kind: "user" | "order" | "course";
+  id: string;
+  title: string;
+  subtitle: string;
+  href: string;
+};
+
+export type AdminSearchResponse = { query: string; results: AdminSearchResult[] };
+
+// ---- Admin tables: paginated list envelopes (page/page_size/total) ----
+
+/** Shape of every paginated admin list endpoint (backend schemas/pagination.py Page[T]). */
+export type Paginated<T> = {
+  items: T[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type AdminOrder = Order & {
+  user_name: string;
+  user_email: string;
+  item_title: string | null;
+};
+
+export type AdminOrderListResponse = Paginated<AdminOrder>;
+
+export type QuizAttemptAdminSummary = {
+  total_attempts: number;
+  passed: number;
+  exam_attempts: number;
+  courses: number;
+};
+
+export type QuizAttemptAdminListResponse = Paginated<QuizAttemptAdmin> & {
+  summary: QuizAttemptAdminSummary;
+};
+
+export type CandidateListSummary = {
+  total_profiles: number;
+  with_cv: number;
+  premium: number;
+};
+
+export type CandidateListResponse = Paginated<CandidateProfile> & {
+  summary: CandidateListSummary;
+};
+
+export type EventAdminPage = Paginated<Event> & {
+  /** Registration count per event id, for the events on this page. */
+  registration_counts: Record<string, number>;
+};
+
+export type CourseWaitlistCourseCount = {
+  course_id: string;
+  course_title: string;
+  count: number;
+};
+
+export type CourseWaitlistPage = Paginated<CourseWaitlistEntry> & {
+  /** Sign-ups per course across every page. */
+  by_course: CourseWaitlistCourseCount[];
 };

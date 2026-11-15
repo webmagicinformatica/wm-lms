@@ -4,6 +4,8 @@ import { LeadForm } from "@/lib/types";
 import { deleteLeadFormAction, updateLeadFormAction } from "@/app/admin/lead-forms/actions";
 import { LeadFormFieldEditor } from "@/components/admin/lead-form-field-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { AdminPageTabs, BOOKINGS_TABS } from "@/components/admin/admin-page-tabs";
+import { AdminPage } from "@/components/admin/admin-page";
 import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 
 export default async function EditLeadFormPage({
@@ -19,8 +21,12 @@ export default async function EditLeadFormPage({
   const leadForm = await apiFetch<LeadForm>(`/api/admin/lead-forms/${id}`);
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 p-8">
-      <h1 className="text-xl font-semibold">{leadForm.name}</h1>
+    <AdminPage
+      width="form"
+      title={leadForm.name}
+      description="Edit the form's name and fields."
+      tabs={<AdminPageTabs tabs={BOOKINGS_TABS} />}
+    >
       {error && (
         <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
           {error}
@@ -50,6 +56,6 @@ export default async function EditLeadFormPage({
           Delete
         </ConfirmSubmitButton>
       </form>
-    </main>
+    </AdminPage>
   );
 }

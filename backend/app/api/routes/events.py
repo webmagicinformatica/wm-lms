@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -11,6 +11,7 @@ from app.core.deps import (
     get_current_user_optional,
     require_role,
 )
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
 from app.models.course import Course
 from app.models.event import Event
@@ -18,6 +19,7 @@ from app.models.event_registration import EventRegistration
 from app.models.classroom import Classroom, ClassroomCourse, ClassroomStatus
 from app.models.user import Role, User
 from app.schemas.event import (
+    EventAdminPage,
     EventCreate,
     EventRead,
     EventRegistrationCreate,
@@ -25,6 +27,7 @@ from app.schemas.event import (
     EventUpdate,
     ClassroomSummary,
 )
+from app.schemas.pagination import Page
 from app.services.google_calendar import add_calendar_attendee, create_meet_event, delete_calendar_event
 from app.services.google_contacts import sync_google_contact
 from app.services.mailer import trigger_email
@@ -126,6 +129,37 @@ async def list_all_events_admin(
     query = select(Event).order_by(Event.starts_at.desc()).options(*EVENT_OPTIONS)
     events = list(await db.scalars(query))
     return await _events_to_read(db, events)
+
+
+@router.get("/admin/events/paged", response_model=EventAdminPage)
+async def list_events_admin_paged(
+    page_params: PageParams = Depends(),
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> EventAdminPage:
+    """Paginated admin events table, with each event's registration count
+    (one grouped query instead of a registrations fetch per row). The
+    unpaginated /admin/events stays for pickers and the dashboard."""
+    query = select(Event).order_by(Event.starts_at.desc(), Event.id).options(*EVENT_OPTIONS)
+    events, total = await paginate_scalars(db, query, page_params)
+    counts: dict[UUID, int] = {}
+    if events:
+        counts = dict(
+            (
+                await db.execute(
+                    select(EventRegistration.event_id, func.count(EventRegistration.id))
+                    .where(EventRegistration.event_id.in_([e.id for e in events]))
+                    .group_by(EventRegistration.event_id)
+                )
+            ).all()
+        )
+    return EventAdminPage(
+        items=await _events_to_read(db, events),
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+        registration_counts={e.id: counts.get(e.id, 0) for e in events},
+    )
 
 
 @router.get("/admin/events/{event_id}", response_model=EventRead)
@@ -350,3 +384,36 @@ async def list_event_registrations(
 
     query = select(EventRegistration).where(EventRegistration.event_id == event_id)
     return list(await db.scalars(query))
+
+
+@router.get(
+    "/admin/events/{event_id}/registrations/paged", response_model=Page[EventRegistrationRead]
+)
+async def list_event_registrations_paged(
+    event_id: UUID,
+    page_params: PageParams = Depends(),
+    user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
+    db: AsyncSession = Depends(get_db),
+) -> Page[EventRegistrationRead]:
+    """Same access rules as list_event_registrations, one page at a time."""
+    event = await _get_event_or_404(db, event_id)
+    if event.course_id is not None:
+        course = await db.get(Course, event.course_id)
+        ensure_course_owner_or_admin(user, course.instructor_id)
+    elif user.role != Role.ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Only admins can view this event's registrations"
+        )
+
+    query = (
+        select(EventRegistration)
+        .where(EventRegistration.event_id == event_id)
+        .order_by(EventRegistration.created_at.desc(), EventRegistration.id)
+    )
+    registrations, total = await paginate_scalars(db, query, page_params)
+    return Page[EventRegistrationRead](
+        items=[EventRegistrationRead.model_validate(r) for r in registrations],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )

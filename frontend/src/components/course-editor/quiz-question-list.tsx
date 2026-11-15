@@ -2,6 +2,7 @@
 
 import { deleteQuizQuestionAction, reorderQuizQuestionsAction } from "@/app/instructor/content/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { ChevronDownIcon, ChevronUpIcon, TrashIcon } from "@/components/ui/icons";
 import { McqData, MatchData, QuizQuestion, TrueFalseData } from "@/lib/types";
 
@@ -32,7 +33,17 @@ function AnswerSummary({ question }: { question: QuizQuestion }) {
   );
 }
 
-export function QuizQuestionList({ quizId, questions }: { quizId: string; questions: QuizQuestion[] }) {
+export function QuizQuestionList({
+  quizId,
+  questions,
+  returnTo,
+}: {
+  quizId: string;
+  questions: QuizQuestion[];
+  /** Course-editor URL to come back to after a change (see ReturnToInput). */
+  returnTo?: string;
+}) {
+  const back = returnTo ? <input type="hidden" name="return_to" value={returnTo} /> : null;
   if (questions.length === 0) {
     return <p className="text-sm text-muted">No questions added yet.</p>;
   }
@@ -50,11 +61,13 @@ export function QuizQuestionList({ quizId, questions }: { quizId: string; questi
             </div>
             <div className="flex shrink-0 items-center gap-0.5">
               <form action={reorderQuizQuestionsAction.bind(null, quizId, questions, question.id, "up")}>
+                {back}
                 <SubmitButton disabled={index === 0} pendingLabel="…" ariaLabel="Move up" className={iconBtn}>
                   <ChevronUpIcon />
                 </SubmitButton>
               </form>
               <form action={reorderQuizQuestionsAction.bind(null, quizId, questions, question.id, "down")}>
+                {back}
                 <SubmitButton
                   disabled={index === questions.length - 1}
                   pendingLabel="…"
@@ -65,9 +78,16 @@ export function QuizQuestionList({ quizId, questions }: { quizId: string; questi
                 </SubmitButton>
               </form>
               <form action={deleteQuizQuestionAction.bind(null, quizId, question.id)}>
-                <SubmitButton ariaLabel="Delete question" className={dangerIconBtn}>
+                {back}
+                <ConfirmSubmitButton
+                  ariaLabel={`Delete question ${index + 1}`}
+                  title={`Delete question ${index + 1}?`}
+                  message="The question and its answer options are removed. This cannot be undone."
+                  pendingLabel="…"
+                  className={dangerIconBtn}
+                >
                   <TrashIcon />
-                </SubmitButton>
+                </ConfirmSubmitButton>
               </form>
             </div>
           </div>

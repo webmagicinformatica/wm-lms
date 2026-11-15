@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 
+import { useToast } from "@/components/ui/toast";
 import { bulkDeleteCoursesAction, bulkSetCourseStatusAction } from "@/app/admin/courses/actions";
 import { Course, CourseStatus } from "@/lib/types";
 import { LiveLink } from "@/components/admin/live-link";
@@ -22,7 +23,7 @@ export function AdminCoursesTable({ courses }: { courses: CourseRow[] }) {
   const [categoryId, setCategoryId] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [isPending, startTransition] = useTransition();
-  const [message, setMessage] = useState<string | null>(null);
+  const toast = useToast();
 
   const categories = useMemo(() => {
     const map = new Map<string, string>();
@@ -73,13 +74,12 @@ export function AdminCoursesTable({ courses }: { courses: CourseRow[] }) {
 
   function runBulk(action: () => Promise<{ succeeded: number; failed: number }>, verb: string) {
     startTransition(async () => {
-      const result = await action();
-      setMessage(
-        result.failed > 0
-          ? `${verb}: ${result.succeeded} succeeded, ${result.failed} failed.`
-          : `${verb} ${result.succeeded} course${result.succeeded === 1 ? "" : "s"}.`,
-      );
-      setSelected(new Set());
+      try {
+        toast.fromBulk(await action(), verb, "course");
+        setSelected(new Set());
+      } catch {
+        toast.error(`${verb} failed. Please try again.`);
+      }
     });
   }
 
@@ -124,9 +124,6 @@ export function AdminCoursesTable({ courses }: { courses: CourseRow[] }) {
         </span>
       </div>
 
-      {message && (
-        <div className="rounded-md border border-border bg-surface px-3 py-2 text-sm text-muted">{message}</div>
-      )}
 
       {selected.size > 0 && (
         <div className="flex flex-wrap items-center gap-2 rounded-md border border-accent/30 bg-accent/5 px-3 py-2 text-sm">

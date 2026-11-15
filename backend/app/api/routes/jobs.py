@@ -9,7 +9,9 @@ from sqlalchemy.orm import selectinload
 from app.core.access import require_plan_feature
 from app.core.deps import get_current_user, require_role
 from app.core.slugify import slugify
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.job import ApplyMethod, EmploymentType, JobOpportunity, JobStatus, WorkMode
 from app.models.saved_job import SavedJob
 from app.models.user import Role, User
@@ -123,6 +125,28 @@ async def list_jobs_admin(
         select(JobOpportunity).order_by(JobOpportunity.created_at.desc()).options(*DETAIL_OPTIONS)
     )
     return list(await db.scalars(query))
+
+
+@router.get("/admin/jobs/paged", response_model=Page[JobRead])
+async def list_jobs_admin_paged(
+    page_params: PageParams = Depends(),
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Page[JobRead]:
+    """Paginated admin jobs table (the unpaginated /admin/jobs stays for the
+    dashboard)."""
+    query = (
+        select(JobOpportunity)
+        .order_by(JobOpportunity.created_at.desc(), JobOpportunity.id)
+        .options(*DETAIL_OPTIONS)
+    )
+    jobs, total = await paginate_scalars(db, query, page_params)
+    return Page[JobRead](
+        items=[JobRead.model_validate(j) for j in jobs],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
 
 
 @router.get("/admin/jobs/{job_id}", response_model=JobRead)

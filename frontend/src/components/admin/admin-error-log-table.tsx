@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 
+import { useToast } from "@/components/ui/toast";
 import { clearErrorsAction } from "@/app/admin/errors/actions";
 import { AppErrorLog } from "@/lib/types";
 
@@ -24,12 +25,13 @@ const SOURCE_STYLES: Record<string, string> = {
 export function AdminErrorLogTable({ errors: initialErrors }: { errors: AppErrorLog[] }) {
   const [errors, setErrors] = useState(initialErrors);
   const [isPending, startTransition] = useTransition();
+  const toast = useToast();
 
   function clearErrors() {
     if (!window.confirm("Clear the entire error log? This cannot be undone.")) return;
     startTransition(async () => {
-      await clearErrorsAction();
-      setErrors([]);
+      const result = await clearErrorsAction();
+      if (toast.fromResult(result, "Error log cleared.")) setErrors([]);
     });
   }
 

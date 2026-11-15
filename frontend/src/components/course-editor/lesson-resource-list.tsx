@@ -1,5 +1,5 @@
 import { deleteLessonResourceAction } from "@/app/instructor/content/actions";
-import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { DownloadIcon, ExternalLinkIcon, TrashIcon } from "@/components/ui/icons";
 import { LessonResource } from "@/lib/types";
 
@@ -9,9 +9,12 @@ const dangerIconBtn =
 export function LessonResourceList({
   lessonId,
   resources,
+  returnTo,
 }: {
   lessonId: string;
   resources: LessonResource[];
+  /** Course-editor URL to come back to after deleting (see ReturnToInput). */
+  returnTo?: string;
 }) {
   if (resources.length === 0) {
     return <p className="text-sm text-muted">No resources added yet.</p>;
@@ -35,9 +38,16 @@ export function LessonResourceList({
             <span className="min-w-0 truncate">{resource.title}</span>
           </a>
           <form action={deleteLessonResourceAction.bind(null, lessonId, resource.id)}>
-            <SubmitButton ariaLabel="Delete resource" className={dangerIconBtn}>
+            {returnTo && <input type="hidden" name="return_to" value={returnTo} />}
+            <ConfirmSubmitButton
+              ariaLabel={`Delete resource ${resource.title}`}
+              title={`Delete "${resource.title}"?`}
+              message="The resource is removed for every student. This cannot be undone."
+              pendingLabel="…"
+              className={dangerIconBtn}
+            >
               <TrashIcon />
-            </SubmitButton>
+            </ConfirmSubmitButton>
           </form>
         </li>
       ))}

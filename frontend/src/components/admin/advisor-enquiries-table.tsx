@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 
+import { useToast } from "@/components/ui/toast";
 import { updateAdvisorEnquiryStatusAction } from "@/app/admin/advisor/enquiries/actions";
 import { AdvisorEnquiry, AdvisorEnquiryStatus } from "@/lib/types";
 
@@ -16,11 +17,18 @@ function formatDate(iso: string): string {
 export function AdvisorEnquiriesTable({ enquiries }: { enquiries: AdvisorEnquiry[] }) {
   const [isPending, startTransition] = useTransition();
   const [rows, setRows] = useState(enquiries);
+  const toast = useToast();
 
   function handleStatusChange(id: string, status: AdvisorEnquiryStatus) {
+    const previous = rows.find((r) => r.id === id)?.status;
     setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
     startTransition(async () => {
-      await updateAdvisorEnquiryStatusAction(id, status);
+      const result = await updateAdvisorEnquiryStatusAction(id, status);
+      const label = status.charAt(0) + status.slice(1).toLowerCase();
+      if (!toast.fromResult(result, `Enquiry marked ${label}.`) && previous) {
+        // Roll back the optimistic update so the select shows the real status.
+        setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status: previous } : r)));
+      }
     });
   }
 

@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 
 import { deleteBackupAction, runBackupAction } from "@/app/admin/backups/actions";
 import { DbBackup } from "@/lib/types";
+import { useToast } from "@/components/ui/toast";
 
 // Pins locale + timeZone explicitly to avoid a hydration mismatch (React
 // error #418) -- see components/lesson-viewer/quiz-player.tsx's
@@ -25,24 +26,60 @@ const STATUS_STYLES: Record<DbBackup["status"], string> = {
   RUNNING: "bg-accent/10 text-accent",
 };
 
-export function AdminBackupsTable({ backups: initialBackups }: { backups: DbBackup[] }) {
-  const [backups, setBackups] = useState(initialBackups);
+const POLL_INTERVAL_MS = 3000;
+
+export function AdminBackupsTable({ backups: serverBackups }: { backups: DbBackup[] }) {
+  // Server data is the source of truth (refreshed by polling below); a
+  // just-started backup is shown optimistically until the refreshed list
+  // includes it, and deleted rows are hidden until the list drops them.
+  const [optimistic, setOptimistic] = useState<DbBackup | null>(null);
+  const [deletedIds, setDeletedIds] = useState<Set<string>>(new Set());
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+  const toast = useToast();
+  const watchedId = useRef<string | null>(null);
+
+  const backups = [
+    ...(optimistic && !serverBackups.some((b) => b.id === optimistic.id) ? [optimistic] : []),
+    ...serverBackups,
+  ].filter((b) => !deletedIds.has(b.id));
+  const hasRunning = backups.some((b) => b.status === "RUNNING");
+
+  // "Run backup now" returns immediately and the dump runs as a backend
+  // background task, so re-fetch the server data until nothing is RUNNING.
+  useEffect(() => {
+    if (!hasRunning) return;
+    const timer = setInterval(() => router.refresh(), POLL_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [hasRunning, router]);
+
+  // Announce the outcome of the backup this admin started once it settles.
+  useEffect(() => {
+    const watched = serverBackups.find((b) => b.id === watchedId.current);
+    if (!watched || watched.status === "RUNNING") return;
+    watchedId.current = null;
+    if (watched.status === "SUCCESS") toast.success("Backup finished and uploaded.");
+    else toast.error(`Backup failed: ${watched.error_message ?? "unknown error"}`);
+  }, [serverBackups, toast]);
 
   function runBackup() {
     startTransition(async () => {
-      const backup = await runBackupAction();
-      setBackups((prev) => [backup, ...prev]);
-      router.refresh();
+      const result = await runBackupAction();
+      if (toast.fromResult(result, "Backup started. This list updates when it finishes.")) {
+        watchedId.current = result.data.id;
+        setOptimistic(result.data);
+        router.refresh();
+      }
     });
   }
 
   function deleteBackup(backup: DbBackup) {
     if (!window.confirm("Delete this backup? The file will be permanently removed from storage.")) return;
     startTransition(async () => {
-      await deleteBackupAction(backup.id);
-      setBackups((prev) => prev.filter((b) => b.id !== backup.id));
+      const result = await deleteBackupAction(backup.id);
+      if (toast.fromResult(result, "Backup deleted.")) {
+        setDeletedIds((prev) => new Set(prev).add(backup.id));
+      }
     });
   }
 
@@ -52,11 +89,11 @@ export function AdminBackupsTable({ backups: initialBackups }: { backups: DbBack
         <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">Backup history</h2>
         <button
           type="button"
-          disabled={isPending}
+          disabled={isPending || hasRunning}
           onClick={runBackup}
           className="rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover disabled:opacity-50"
         >
-          {isPending ? "Running backup..." : "Run backup now"}
+          {isPending ? "Starting backup..." : hasRunning ? "Backup running..." : "Run backup now"}
         </button>
       </div>
 

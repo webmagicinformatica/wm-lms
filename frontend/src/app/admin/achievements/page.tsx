@@ -12,6 +12,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { AdminPageTabs, GAMIFICATION_TABS } from "@/components/admin/admin-page-tabs";
+import { AdminPage } from "@/components/admin/admin-page";
 
 const TRIGGER_LABELS: Record<Achievement["trigger_type"], string> = {
   QUIZ_PERFECT_SCORE: "Perfect quiz score",
@@ -115,16 +116,11 @@ export default async function AdminAchievementsPage({
   ]);
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-8">
-      <AdminPageTabs tabs={GAMIFICATION_TABS} />
-      <div>
-        <h1 className="text-xl font-semibold">Achievements</h1>
-        <p className="mt-1 text-sm text-muted">
-          One-off skill/quality badges: a perfect quiz score, passing a number of quizzes, or a purely
-          admin-awarded recognition (no automatic trigger). Each carries a point value that feeds the
-          leaderboard.
-        </p>
-      </div>
+    <AdminPage
+      title="Achievements"
+      description="One-off skill/quality badges: a perfect quiz score, passing a number of quizzes, or a purely admin-awarded recognition (no automatic trigger). Each carries a point value that feeds the leaderboard."
+      tabs={<AdminPageTabs tabs={GAMIFICATION_TABS} />}
+    >
 
       {error && (
         <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
@@ -203,6 +199,6 @@ export default async function AdminAchievementsPage({
           ))}
         </ul>
       )}
-    </main>
+    </AdminPage>
   );
 }

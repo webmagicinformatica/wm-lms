@@ -1,0 +1,176 @@
+import {
+  REFERENCE_DATA_TABS,
+  GAMIFICATION_TABS,
+  SITE_CONTENT_TABS,
+  MAIL_TABS,
+  CAREERS_TABS,
+  COMMUNITY_TABS,
+  BOOKINGS_TABS,
+  INTEGRATIONS_TABS,
+  COMMERCE_TABS,
+  COURSES_TABS,
+  CLASSROOMS_TABS,
+  LEARNING_PATHS_TABS,
+  SYSTEM_TABS,
+} from "@/components/admin/admin-page-tabs";
+import type { AdminNavBadges } from "@/lib/types";
+
+export type AdminNavItem = {
+  label: string;
+  href: string;
+  /** Routes that light this item up: exact match or prefix + "/". Defaults to [href]. */
+  activePrefixes?: string[];
+  /** Match only the exact href (the Dashboard at /admin). */
+  exact?: boolean;
+  /** Which AdminNavBadges field drives this item's attention badge. */
+  badge?: keyof AdminNavBadges;
+};
+
+export type AdminNavGroup = { label: string; items: AdminNavItem[] };
+
+/**
+ * Admin information architecture. Every route under app/admin must be
+ * reachable from here, either directly or via the in-page tab bar of the
+ * item whose activePrefixes cover it (see admin-page-tabs.tsx).
+ */
+export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
+  {
+    label: "Overview",
+    items: [
+      { label: "Dashboard", href: "/admin", exact: true },
+      { label: "Analytics", href: "/admin/analytics" },
+    ],
+  },
+  {
+    label: "Catalog",
+    items: [
+      { label: "Courses", href: "/admin/courses", activePrefixes: ["/admin/courses", "/instructor/content"] },
+      {
+        label: "Classrooms & Events",
+        href: "/admin/classrooms",
+        activePrefixes: ["/admin/classrooms", "/admin/events"],
+      },
+      {
+        label: "Learning Paths",
+        href: "/admin/learning-paths",
+        activePrefixes: ["/admin/learning-paths", "/admin/certifications"],
+      },
+      { label: "Blog", href: "/admin/blog" },
+      {
+        label: "Reference & Records",
+        href: "/admin/certificates",
+        activePrefixes: ["/admin/certificates", "/admin/quiz-attempts", "/admin/tools", "/admin/categories"],
+      },
+    ],
+  },
+  {
+    label: "People",
+    items: [
+      { label: "Users", href: "/admin/users" },
+      { label: "Community", href: "/admin/community", badge: "community_reports" },
+      {
+        label: "Enquiries & Leads",
+        href: "/admin/advisor/enquiries",
+        activePrefixes: ["/admin/advisor", "/admin/lead-forms", "/admin/office-hours"],
+        badge: "advisor_enquiries",
+      },
+      { label: "Course Waitlist", href: "/admin/course-waitlist" },
+      { label: "Jobs & Candidates", href: "/admin/jobs", activePrefixes: ["/admin/jobs", "/admin/candidates"] },
+    ],
+  },
+  {
+    label: "Commerce",
+    items: [
+      { label: "Orders", href: "/admin/orders" },
+      {
+        label: "Subscriptions & Plans",
+        href: "/admin/subscriptions",
+        activePrefixes: ["/admin/subscriptions", "/admin/subscription-plans"],
+      },
+      { label: "Enrollments", href: "/admin/enrollments" },
+    ],
+  },
+  {
+    label: "Engagement",
+    items: [
+      {
+        label: "Gamification",
+        href: "/admin/milestones",
+        activePrefixes: ["/admin/milestones", "/admin/achievements", "/admin/leaderboard"],
+      },
+      { label: "Notifications", href: "/admin/notifications" },
+      { label: "Mail", href: "/admin/mail/smtp", activePrefixes: ["/admin/mail"] },
+      { label: "Newsletter", href: "/admin/newsletter" },
+    ],
+  },
+  {
+    label: "Site",
+    items: [
+      {
+        label: "Homepage & Menu",
+        href: "/admin/homepage",
+        activePrefixes: ["/admin/homepage", "/admin/site-menu", "/admin/site-footer"],
+      },
+      { label: "SEO", href: "/admin/seo" },
+      { label: "Site Features", href: "/admin/site-features" },
+    ],
+  },
+  {
+    label: "System",
+    items: [
+      {
+        label: "Integrations",
+        href: "/admin/google-contacts",
+        activePrefixes: ["/admin/google-contacts", "/admin/google-calendar", "/admin/google-reviews", "/admin/gmail"],
+      },
+      { label: "Backups", href: "/admin/backups", badge: "backup_failed" },
+      { label: "Error log", href: "/admin/errors", badge: "errors_24h" },
+    ],
+  },
+];
+
+export function isNavItemActive(item: AdminNavItem, pathname: string): boolean {
+  if (item.exact) return pathname === item.href;
+  return (item.activePrefixes ?? [item.href]).some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
+/** Badge text for an item ("3", "99+", "!") or null when there's nothing to flag. */
+export function navBadgeText(item: AdminNavItem, badges: AdminNavBadges | null): string | null {
+  if (!item.badge || !badges) return null;
+  const value = badges[item.badge];
+  if (typeof value === "boolean") return value ? "!" : null;
+  if (!value) return null;
+  return value > 99 ? "99+" : String(value);
+}
+
+export type AdminPageEntry = { label: string; href: string; section: string };
+
+/**
+ * Every admin destination the command palette can jump to: the nav items
+ * plus the pages that only sit behind an in-page tab bar (e.g. "SMTP
+ * Settings" under Mail), so settings nested a level down are findable too.
+ */
+export const ADMIN_PAGE_INDEX: AdminPageEntry[] = [
+  ...ADMIN_NAV_GROUPS.flatMap((group) =>
+    group.items.map((item) => ({ label: item.label, href: item.href, section: group.label })),
+  ),
+  ...REFERENCE_DATA_TABS.map((tab) => ({ ...tab, section: "Reference & Records" })),
+  ...GAMIFICATION_TABS.map((tab) => ({ ...tab, section: "Gamification" })),
+  ...SITE_CONTENT_TABS.map((tab) => ({ ...tab, section: "Site" })),
+  ...MAIL_TABS.map((tab) => ({ ...tab, section: "Mail" })),
+  ...CAREERS_TABS.map((tab) => ({ ...tab, section: "Jobs & Candidates" })),
+  ...COMMUNITY_TABS.map((tab) => ({ ...tab, section: "Community" })),
+  ...BOOKINGS_TABS.map((tab) => ({ ...tab, section: "Enquiries & Leads" })),
+  ...INTEGRATIONS_TABS.map((tab) => ({ ...tab, section: "Integrations" })),
+  ...COMMERCE_TABS.map((tab) => ({ ...tab, section: "Commerce" })),
+  ...COURSES_TABS.map((tab) => ({ ...tab, section: "Courses" })),
+  ...CLASSROOMS_TABS.map((tab) => ({ ...tab, section: "Classrooms & Events" })),
+  ...LEARNING_PATHS_TABS.map((tab) => ({ ...tab, section: "Learning Paths" })),
+  ...SYSTEM_TABS.map((tab) => ({ ...tab, section: "System" })),
+  { label: "Subscription Plans", href: "/admin/subscriptions?tab=plans", section: "Commerce" },
+  { label: "New course", href: "/instructor/courses/new", section: "Create" },
+  { label: "New blog post", href: "/admin/blog/new", section: "Create" },
+  { label: "New user", href: "/admin/users/new", section: "Create" },
+].filter((entry, index, all) => all.findIndex((e) => e.href === entry.href) === index);

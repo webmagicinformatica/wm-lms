@@ -56,11 +56,30 @@ export default async function LessonPage({
 
   const course = await getCatalogCourse(slug);
 
+  // Everything below depends only on the course (or on nothing), so fetch
+  // it in parallel instead of one round-trip after another. The lesson
+  // fetch is settled rather than awaited directly, since its 401/403 are
+  // expected outcomes handled below (redirect() must not run inside
+  // Promise.all).
+  const [lessonResult, ratingSummary, session, siteFeatures, wholeCourseUnlocked] = await Promise.all([
+    apiFetch<LessonPublic>(`/api/lessons/${lessonId}/content?course_id=${course.id}`).then(
+      (value) => ({ ok: true as const, value }),
+      (error: unknown) => ({ ok: false as const, error }),
+    ),
+    apiFetch<LessonRatingSummary>(`/api/lessons/${lessonId}/rating`).catch(
+      () => ({ average: null, count: 0, my_rating: null }) satisfies LessonRatingSummary,
+    ),
+    getOptionalSession(),
+    getSiteFeatures(),
+    canAccessWholeCourse(course),
+  ]);
+
   let lesson: LessonPublic | null = null;
   let requiresEnrollment = false;
-  try {
-    lesson = await apiFetch<LessonPublic>(`/api/lessons/${lessonId}/content?course_id=${course.id}`);
-  } catch (err) {
+  if (lessonResult.ok) {
+    lesson = lessonResult.value;
+  } else {
+    const err = lessonResult.error;
     if (!(err instanceof ApiError)) throw err;
     if (err.status === 401) {
       redirect(loginHref(`/courses/${slug}/lessons/${lessonId}`));
@@ -96,18 +115,13 @@ export default async function LessonPage({
   const sectionDocs = course.reference_documents.filter((doc) => doc.section_id === currentSection?.id);
   const lessonDuration = lessonMeta?.duration_seconds ? formatDuration(lessonMeta.duration_seconds) : null;
 
-  const ratingSummary = await apiFetch<LessonRatingSummary>(`/api/lessons/${lessonId}/rating`).catch(
-    () => ({ average: null, count: 0, my_rating: null }) satisfies LessonRatingSummary,
-  );
-
   // "Talk to instructor" is for students booking 1:1 time -- admins can see
   // it too (same STUDENT-or-ADMIN pattern used for enrollment access
   // elsewhere, e.g. course/[slug]/page.tsx), useful for verifying the
   // booking flow without a separate student account. Instructors viewing
   // their own course aren't a booking audience, so they're excluded.
-  const session = await getOptionalSession();
-  // 1:1 instructor sessions are live training (Admin > Site features).
-  const siteFeatures = await getSiteFeatures();
+  // (session fetched above.) 1:1 instructor sessions are live training
+  // (Admin > Site features).
   const liveTraining = siteFeatures.live_training_enabled;
   const discussionsOn = siteFeatures.lesson_discussions_enabled;
   let hasPremiumAccess = false;
@@ -138,8 +152,8 @@ export default async function LessonPage({
       <main className="flex-1 bg-background">
         <div className="w-full px-4 py-4 sm:py-6 lg:px-6">
           <LessonLayout
-            sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={await canAccessWholeCourse(course)} />}
-            rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={await canAccessWholeCourse(course)} />}
+            sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} />}
+            rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} />}
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex min-w-0 flex-col gap-2">

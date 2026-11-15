@@ -6,18 +6,25 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import Response
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.csv_export import csv_cell
 from app.core.deps import get_current_user_optional, require_role
 from app.core.rate_limit import rate_limit
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
 from app.models.course import Course, CourseStatus
 from app.models.course_waitlist import CourseWaitlistEntry
 from app.models.user import Role, User
-from app.schemas.course_waitlist import CourseWaitlistEntryRead, CourseWaitlistJoin, CourseWaitlistJoinResult
+from app.schemas.course_waitlist import (
+    CourseWaitlistCourseCount,
+    CourseWaitlistEntryRead,
+    CourseWaitlistJoin,
+    CourseWaitlistJoinResult,
+    CourseWaitlistPage,
+)
 from app.services.google_contacts import sync_google_contact
 
 router = APIRouter(prefix="/api", tags=["course-waitlist"])
@@ -66,35 +73,59 @@ async def join_course_waitlist(
     return CourseWaitlistJoinResult(joined=True, already_on_list=False)
 
 
-async def _entries(db: AsyncSession, course_id: UUID | None) -> list[CourseWaitlistEntry]:
+def _entries_query(course_id: UUID | None):
     query = (
         select(CourseWaitlistEntry)
         .options(selectinload(CourseWaitlistEntry.course))
-        .order_by(CourseWaitlistEntry.created_at.desc())
+        .order_by(CourseWaitlistEntry.created_at.desc(), CourseWaitlistEntry.id)
     )
     if course_id is not None:
         query = query.where(CourseWaitlistEntry.course_id == course_id)
-    return list(await db.scalars(query))
+    return query
 
 
-@router.get("/admin/course-waitlist", response_model=list[CourseWaitlistEntryRead])
+async def _entries(db: AsyncSession, course_id: UUID | None) -> list[CourseWaitlistEntry]:
+    return list(await db.scalars(_entries_query(course_id)))
+
+
+@router.get("/admin/course-waitlist", response_model=CourseWaitlistPage)
 async def list_course_waitlist(
     course_id: UUID | None = Query(default=None),
+    page_params: PageParams = Depends(),
     _admin: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
-) -> list[CourseWaitlistEntryRead]:
-    return [
-        CourseWaitlistEntryRead(
-            id=e.id,
-            course_id=e.course_id,
-            course_title=e.course.title,
-            name=e.name,
-            email=e.email,
-            phone=e.phone,
-            created_at=e.created_at,
-        )
-        for e in await _entries(db, course_id)
+) -> CourseWaitlistPage:
+    entries, total = await paginate_scalars(db, _entries_query(course_id), page_params)
+    count_query = (
+        select(Course.id, Course.title, func.count(CourseWaitlistEntry.id))
+        .join(CourseWaitlistEntry, CourseWaitlistEntry.course_id == Course.id)
+        .group_by(Course.id, Course.title)
+        .order_by(func.count(CourseWaitlistEntry.id).desc(), Course.title)
+    )
+    if course_id is not None:
+        count_query = count_query.where(Course.id == course_id)
+    by_course = [
+        CourseWaitlistCourseCount(course_id=row[0], course_title=row[1], count=row[2])
+        for row in (await db.execute(count_query)).all()
     ]
+    return CourseWaitlistPage(
+        by_course=by_course,
+        items=[
+            CourseWaitlistEntryRead(
+                id=e.id,
+                course_id=e.course_id,
+                course_title=e.course.title,
+                name=e.name,
+                email=e.email,
+                phone=e.phone,
+                created_at=e.created_at,
+            )
+            for e in entries
+        ],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
 
 
 @router.get("/admin/course-waitlist/export.csv")

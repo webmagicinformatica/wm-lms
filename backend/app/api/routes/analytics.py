@@ -3,7 +3,7 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import require_role
@@ -78,49 +78,70 @@ async def admin_analytics_summary(
         )
     ).one()
 
-    active_rows = (
+    total_enrollments = await db.scalar(select(func.count(Enrollment.id))) or 0
+
+    # Completion is computed entirely in SQL: per active enrollment, compare
+    # the lessons the student has completed in that course against the
+    # course's lesson count, then aggregate per course. This used to load
+    # every active enrollment row (and every per-user progress count) into
+    # Python, which grows linearly with the student base.
+    now = datetime.now(timezone.utc)
+    at_risk_cutoff = now - timedelta(days=14)
+    lessons_per_course = (
+        select(Section.course_id.label("course_id"), func.count(func.distinct(SectionLesson.lesson_id)).label("total"))
+        .join(SectionLesson, SectionLesson.section_id == Section.id)
+        .group_by(Section.course_id)
+        .subquery()
+    )
+    progress_per_user_course = (
+        select(
+            LessonProgress.user_id.label("user_id"),
+            Section.course_id.label("course_id"),
+            # Distinct lesson ids: a lesson linked into two sections of
+            # one course would otherwise count twice.
+            func.count(func.distinct(LessonProgress.lesson_id)).label("done"),
+        )
+        .select_from(LessonProgress)
+        .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
+        .join(Section, Section.id == SectionLesson.section_id)
+        .group_by(LessonProgress.user_id, Section.course_id)
+        .subquery()
+    )
+    done = func.coalesce(progress_per_user_course.c.done, 0)
+    is_completed = and_(lessons_per_course.c.total > 0, done >= lessons_per_course.c.total)
+    per_course_rows = (
         await db.execute(
-            select(Enrollment.user_id, Enrollment.course_id).where(
-                Enrollment.status == EnrollmentStatus.ACTIVE
+            select(
+                Enrollment.course_id,
+                func.count(Enrollment.id),
+                func.count(Enrollment.id).filter(is_completed),
+                # "At risk": enrolled 14+ days ago and no lesson completed yet.
+                func.count(Enrollment.id).filter(Enrollment.enrolled_at <= at_risk_cutoff, done == 0),
             )
+            .outerjoin(lessons_per_course, lessons_per_course.c.course_id == Enrollment.course_id)
+            .outerjoin(
+                progress_per_user_course,
+                and_(
+                    progress_per_user_course.c.user_id == Enrollment.user_id,
+                    progress_per_user_course.c.course_id == Enrollment.course_id,
+                ),
+            )
+            .where(Enrollment.status == EnrollmentStatus.ACTIVE)
+            .group_by(Enrollment.course_id)
         )
     ).all()
-    total_enrollments = await db.scalar(select(func.count(Enrollment.id))) or 0
-    active_enrollments = len(active_rows)
-    course_ids = {row[1] for row in active_rows}
 
-    total_lessons_by_course: dict[UUID, int] = {}
-    if course_ids:
-        rows = await db.execute(
-            select(Section.course_id, func.count(func.distinct(SectionLesson.lesson_id)))
-            .join(SectionLesson, SectionLesson.section_id == Section.id)
-            .where(Section.course_id.in_(course_ids))
-            .group_by(Section.course_id)
-        )
-        total_lessons_by_course = dict(rows.all())
-
-    completed_by_user_course: dict[tuple[UUID, UUID], int] = {}
-    if course_ids:
-        rows = await db.execute(
-            select(LessonProgress.user_id, Section.course_id, func.count(func.distinct(LessonProgress.lesson_id)))
-            .select_from(LessonProgress)
-            .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
-            .join(Section, Section.id == SectionLesson.section_id)
-            .where(Section.course_id.in_(course_ids))
-            .group_by(LessonProgress.user_id, Section.course_id)
-        )
-        completed_by_user_course = {(row[0], row[1]): row[2] for row in rows.all()}
-
-    completed_enrollments = 0
     enrollment_count_by_course: dict[UUID, int] = {}
     completed_count_by_course: dict[UUID, int] = {}
-    for user_id, course_id in active_rows:
-        enrollment_count_by_course[course_id] = enrollment_count_by_course.get(course_id, 0) + 1
-        total_lessons = total_lessons_by_course.get(course_id, 0)
-        completed = completed_by_user_course.get((user_id, course_id), 0)
-        if total_lessons > 0 and completed >= total_lessons:
-            completed_enrollments += 1
-            completed_count_by_course[course_id] = completed_count_by_course.get(course_id, 0) + 1
+    at_risk_students = 0
+    for course_id, enrolled, completed, at_risk in per_course_rows:
+        enrollment_count_by_course[course_id] = enrolled
+        if completed:
+            completed_count_by_course[course_id] = completed
+        at_risk_students += at_risk
+    course_ids = set(enrollment_count_by_course)
+    active_enrollments = sum(enrollment_count_by_course.values())
+    completed_enrollments = sum(completed_count_by_course.values())
 
     overall_completion_rate_percent = (
         round(completed_enrollments / active_enrollments * 100, 1) if active_enrollments else 0.0
@@ -154,7 +175,6 @@ async def admin_analytics_summary(
 
     # --- Engagement: activity is measured off LessonProgress.completed_at,
     # independent of the range picker (always trailing 7d/30d from now) ---
-    now = datetime.now(timezone.utc)
     active_learners_7d = await db.scalar(
         select(func.count(func.distinct(LessonProgress.user_id))).where(
             LessonProgress.completed_at >= now - timedelta(days=7)
@@ -172,22 +192,6 @@ async def admin_analytics_summary(
     ) or 0
     avg_lessons_per_active_learner = (
         round(lessons_completed_30d / active_learners_30d, 1) if active_learners_30d else 0.0
-    )
-
-    # A student is "at risk" if they enrolled 14+ days ago and haven't
-    # completed a single lesson in that course yet.
-    at_risk_cutoff = now - timedelta(days=14)
-    at_risk_rows = (
-        await db.execute(
-            select(Enrollment.user_id, Enrollment.course_id).where(
-                Enrollment.status == EnrollmentStatus.ACTIVE, Enrollment.enrolled_at <= at_risk_cutoff
-            )
-        )
-    ).all()
-    at_risk_students = sum(
-        1
-        for user_id, course_id in at_risk_rows
-        if completed_by_user_course.get((user_id, course_id), 0) == 0
     )
 
     engagement = EngagementMetrics(

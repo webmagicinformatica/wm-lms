@@ -2,6 +2,8 @@ import { requireRole } from "@/lib/dal";
 import { createUserAction } from "@/app/admin/users/actions";
 import { PhoneNumberInput } from "@/components/auth/phone-number-input";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { AdminPage } from "@/components/admin/admin-page";
+import { AdminNotice } from "@/components/admin/admin-notice";
 
 const ROLES = ["STUDENT", "INSTRUCTOR", "ADMIN"] as const;
 
@@ -14,11 +16,8 @@ export default async function NewUserPage({
   const { error } = await searchParams;
 
   return (
-    <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-4 p-8">
-      <h1 className="text-xl font-semibold">New User</h1>
-      {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
-      )}
+    <AdminPage title="New user" width="form">
+      {error && <AdminNotice tone="error">{error}</AdminNotice>}
       <form action={createUserAction} className="flex flex-col gap-4">
         <label className="flex flex-col gap-1 text-sm">
           Name
@@ -62,6 +61,6 @@ export default async function NewUserPage({
           Create User
         </SubmitButton>
       </form>
-    </main>
+    </AdminPage>
   );
 }

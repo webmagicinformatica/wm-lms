@@ -1,42 +1,136 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { StudentEnrollment } from "@/lib/types";
-import { CourseCard } from "@/components/course-card";
+import { Certificate, StudentEnrollment } from "@/lib/types";
+import { MyCourseCard } from "@/components/student/my-course-card";
+import { EmptyState } from "@/components/ui/empty-state";
+import { BookOpenIcon, SearchIcon, TrophyIcon } from "@/components/ui/icons";
 import { PushOptIn } from "@/components/push-opt-in";
 
-export default async function MyCoursesPage() {
-  await requireRole("ADMIN", "STUDENT");
+import { MyCoursesToolbar } from "./my-courses-toolbar";
+import { COURSE_TABS, CourseSort, PANEL_ID, parseSort, parseTab, tabId } from "./filters";
 
-  const enrollments = await apiFetch<StudentEnrollment[]>("/api/student/enrollments");
+function sortEnrollments(list: StudentEnrollment[], sort: CourseSort): StudentEnrollment[] {
+  const sorted = [...list];
+  if (sort === "title") {
+    sorted.sort((a, b) => a.course.title.localeCompare(b.course.title));
+  } else if (sort === "progress") {
+    sorted.sort((a, b) => b.progress.percent - a.progress.percent || a.course.title.localeCompare(b.course.title));
+  } else {
+    // Recently studied first; never-started courses fall back to when the
+    // student enrolled.
+    const key = (e: StudentEnrollment) => Date.parse(e.last_studied_at ?? e.enrolled_at ?? "") || 0;
+    sorted.sort((a, b) => key(b) - key(a));
+  }
+  return sorted;
+}
+
+export default async function MyCoursesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string; q?: string; sort?: string }>;
+}) {
+  await requireRole("ADMIN", "STUDENT");
+  const params = await searchParams;
+  const tab = parseTab(params.tab);
+  const sort = parseSort(params.sort);
+  const q = (params.q ?? "").trim();
+
+  const [enrollments, certificates] = await Promise.all([
+    apiFetch<StudentEnrollment[]>("/api/student/enrollments"),
+    apiFetch<Certificate[]>("/api/student/certificates").catch(() => [] as Certificate[]),
+  ]);
   const active = enrollments.filter((e) => e.status === "ACTIVE");
+  const certificateByCourse = new Map(
+    certificates.filter((c) => c.status === "ISSUED" && c.course_id).map((c) => [c.course_id as string, c]),
+  );
+  const isCompleted = (e: StudentEnrollment) => e.progress.percent >= 100 || certificateByCourse.has(e.course_id);
+
+  const completed = active.filter(isCompleted);
+  const inProgress = active.filter((e) => !isCompleted(e));
+  const counts = { progress: inProgress.length, completed: completed.length, all: active.length };
+  const byTab = tab === "progress" ? inProgress : tab === "completed" ? completed : active;
+  const needle = q.toLowerCase();
+  const visible = sortEnrollments(
+    needle ? byTab.filter((e) => e.course.title.toLowerCase().includes(needle)) : byTab,
+    sort,
+  );
+  const tabLabel = COURSE_TABS.find((t) => t.key === tab)?.label ?? "";
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
-      <h1 className="text-xl font-semibold">My Courses</h1>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">My Courses</h1>
+          <p className="mt-1 text-sm text-muted">
+            {active.length} enrolled · {inProgress.length} in progress · {completed.length} completed
+          </p>
+        </div>
+        <Link
+          href="/courses"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        >
+          Explore catalog
+        </Link>
+      </div>
+
       <PushOptIn audience="student" />
 
       {active.length === 0 ? (
-        <p className="text-sm text-muted">
-          You&apos;re not enrolled in any courses yet.{" "}
-          <Link href="/courses" className="text-accent underline hover:text-accent-hover">
-            Browse courses
-          </Link>
-          .
-        </p>
+        <EmptyState
+          icon={<BookOpenIcon />}
+          title="You're not enrolled in any courses yet"
+          action={{ href: "/courses", label: "Browse courses" }}
+        >
+          Pick a course from the catalog to start learning. It will show up here with your progress.
+        </EmptyState>
       ) : (
-        <ul className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {active.map((enrollment) => (
-            <li key={enrollment.id}>
-              <CourseCard
-                course={enrollment.course}
-                href={`/courses/${enrollment.course.slug}`}
-                progress={enrollment.progress}
-              />
-            </li>
-          ))}
-        </ul>
+        <>
+          <Suspense>
+            <MyCoursesToolbar tab={tab} q={q} sort={sort} counts={counts} />
+          </Suspense>
+
+          <section id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(tab)} tabIndex={0} className="rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
+            {visible.length === 0 ? (
+              q ? (
+                <EmptyState icon={<SearchIcon />} title={`No courses match “${q}”`}>
+                  Try a different search, or look under another tab.
+                </EmptyState>
+              ) : tab === "completed" ? (
+                <EmptyState icon={<TrophyIcon />} title="No completed courses yet">
+                  Finish every lesson in a course to complete it and earn its certificate.
+                </EmptyState>
+              ) : (
+                <EmptyState
+                  icon={<BookOpenIcon />}
+                  title="Nothing in progress"
+                  action={{ href: "/courses", label: "Find your next course" }}
+                >
+                  You&apos;ve completed every course you&apos;re enrolled in. Nice work.
+                </EmptyState>
+              )
+            ) : (
+              <>
+                <h2 className="sr-only">
+                  {tabLabel} courses ({visible.length})
+                </h2>
+                <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-4 lg:gap-5">
+                  {visible.map((enrollment) => (
+                    <li key={enrollment.id}>
+                      <MyCourseCard
+                        enrollment={enrollment}
+                        completed={isCompleted(enrollment)}
+                        certificate={certificateByCourse.get(enrollment.course_id)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        </>
       )}
     </main>
   );

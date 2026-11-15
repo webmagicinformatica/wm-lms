@@ -20,11 +20,7 @@ from app.schemas.achievement import (
     AchievementStudentRead,
     AchievementUpdate,
 )
-from app.services.achievement import (
-    admin_award_achievement,
-    admin_revoke_achievement_award,
-    check_and_award_achievements,
-)
+from app.services.achievement import admin_award_achievement, admin_revoke_achievement_award
 
 router = APIRouter(prefix="/api", tags=["achievements"])
 
@@ -190,7 +186,8 @@ async def list_my_achievements(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> list[AchievementStudentRead]:
-    await check_and_award_achievements(db, user)
+    # Read-only: awards are granted by the events that earn them (see
+    # app.services.rewards), never as a side effect of viewing this list.
     achievements = list(await db.scalars(select(Achievement).order_by(Achievement.created_at.asc())))
     awards = {
         a.achievement_id: a

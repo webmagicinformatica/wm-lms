@@ -1,3 +1,4 @@
+import logging
 from uuid import UUID
 
 from sqlalchemy import select
@@ -10,6 +11,8 @@ from app.models.order import Order
 from app.models.classroom import Classroom, ClassroomCourse
 from app.models.user import User
 from app.services.mailer import trigger_email
+
+logger = logging.getLogger(__name__)
 
 CLASSROOM_ITEMS_OPTION = selectinload(Classroom.items).selectinload(ClassroomCourse.course)
 
@@ -38,6 +41,26 @@ async def send_purchase_confirmation(db: AsyncSession, order: Order) -> None:
             "order_id": str(order.id),
         },
     )
+
+
+async def _award_rewards_after_enrollment(db: AsyncSession, user_id: UUID) -> bool:
+    """Enrollment is one of the reward-awarding events (see
+    app.services.rewards) -- it catches up a student whose progress
+    predates a milestone definition. Best-effort: a failure here must never
+    undo or fail the enrollment/payment that triggered it."""
+    # Imported here: rewards -> milestone -> certificate pulls in a wide
+    # import graph that payment/cart routes load this module through.
+    from app.services.rewards import award_progress_rewards
+
+    try:
+        user = await db.get(User, user_id)
+        if user is not None:
+            await award_progress_rewards(db, user, achievements=False)
+        return True
+    except Exception:  # noqa: BLE001 -- best-effort side effect
+        logger.exception("Awarding milestones after enrollment failed for user %s", user_id)
+        await db.rollback()
+        return False
 
 
 async def enroll_user(
@@ -69,6 +92,9 @@ async def enroll_user(
     db.add(enrollment)
     await db.commit()
     await db.refresh(enrollment)
+    if not await _award_rewards_after_enrollment(db, user_id):
+        # The rollback expired every loaded object; reload before returning.
+        await db.refresh(enrollment)
 
     if order_id is None:
         # Not part of a purchase (which sends purchase_confirmation instead)

@@ -4,21 +4,29 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 
 /**
- * Drop-in replacement for `SubmitButton` on destructive forms: the trigger
+ * The one confirm-before-submit button for destructive forms (admin deletes,
+ * course-editor removes). Drop-in replacement for `SubmitButton`: the trigger
  * opens a native modal <dialog> (focus-trapped, Escape cancels) and only the
  * dialog's confirm button actually submits the enclosing form. Because the
  * dialog renders inside the <form>, hidden inputs and bound Server Actions
  * work unchanged.
  *
+ *   <form action={deleteSectionAction.bind(null, courseId, section.id)}>
+ *     <ConfirmSubmitButton title="Delete this section?" message="Its content is detached.">
+ *       Delete section
+ *     </ConfirmSubmitButton>
+ *   </form>
+ *
+ * `confirmLabel` is the dialog's confirm button text (default "Delete").
  * `confirmText` additionally requires the admin to type an exact string
  * (e.g. the user's email) before the confirm button enables -- reserve it for
  * deletes that cascade widely.
  */
 export function ConfirmSubmitButton({
   children,
-  className,
+  className = "rounded-md border border-red-300 px-3 py-2 text-sm text-red-700 transition-colors hover:bg-red-500/10 dark:border-red-500/40 dark:text-red-400",
   ariaLabel,
-  title,
+  title = "Are you sure?",
   message,
   confirmLabel = "Delete",
   pendingLabel = "Deleting...",
@@ -27,7 +35,7 @@ export function ConfirmSubmitButton({
   children: React.ReactNode;
   className?: string;
   ariaLabel?: string;
-  title: string;
+  title?: string;
   message?: React.ReactNode;
   confirmLabel?: string;
   pendingLabel?: string;
@@ -121,14 +129,14 @@ export function ConfirmSubmitButton({
             onClick={() => dialogRef.current?.close()}
             disabled={pending}
             ref={cancelRef}
-            className="rounded-md border border-border px-3 py-2 text-sm hover:bg-background disabled:opacity-50"
+            className="min-h-10 rounded-md border border-border px-4 text-sm font-medium hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground disabled:opacity-50"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={!matches || pending}
-            className="rounded-md bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+            className="min-h-10 rounded-md bg-red-700 px-4 text-sm font-medium text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-50"
           >
             {pending ? pendingLabel : confirmLabel}
           </button>

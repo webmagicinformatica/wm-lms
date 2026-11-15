@@ -1,19 +1,27 @@
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { EmailLog } from "@/lib/types";
+import { EmailLog, Paginated } from "@/lib/types";
+import { parsePageParams } from "@/lib/admin-list-params";
+import { AdminListFooter } from "@/components/admin/list-footer";
 import { AdminPageTabs, MAIL_TABS } from "@/components/admin/admin-page-tabs";
 
-export default async function AdminEmailLogsPage() {
+export default async function AdminEmailLogsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string; page_size?: string }>;
+}) {
   await requireRole("ADMIN");
-
-  const logs = await apiFetch<EmailLog[]>("/api/admin/mail/logs");
+  const { page, pageSize } = parsePageParams(await searchParams);
+  const { items: logs, total } = await apiFetch<Paginated<EmailLog>>(
+    `/api/admin/mail/logs?page=${page}&page_size=${pageSize}`,
+  );
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
       <AdminPageTabs tabs={MAIL_TABS} />
       <div>
         <h1 className="text-xl font-semibold">Send Logs</h1>
-        <p className="text-sm text-muted">The last 100 email send attempts, across every trigger.</p>
+        <p className="text-sm text-muted">Every email send attempt across all triggers, most recent first ({total} in total).</p>
       </div>
 
       {logs.length === 0 ? (
@@ -57,6 +65,7 @@ export default async function AdminEmailLogsPage() {
           </table>
         </div>
       )}
+      <AdminListFooter page={page} pageSize={pageSize} total={total} basePath="/admin/mail/logs" />
     </main>
   );
 }

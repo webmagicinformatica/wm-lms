@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
+import { readReturnTo, withErrorParam, withoutErrorParam } from "@/lib/editor-return";
 import {
   Lab,
   LabResource,
@@ -38,13 +39,23 @@ function quizEditPath(id: string) {
  * backend validation/ownership/409 errors back to the given page with a
  * friendly message instead of letting them crash the Server Action.
  */
-function handleLibraryError(returnPath: string, err: unknown): never {
+function handleLibraryError(returnPath: string, err: unknown, formData?: FormData): never {
   let message = "Something went wrong. Please try again.";
   if (err instanceof ApiError) {
     const body = err.body as { detail?: unknown } | null;
     if (body && typeof body.detail === "string") message = body.detail;
   }
-  redirect(`${returnPath}?error=${encodeURIComponent(message)}`);
+  redirect(withErrorParam(readReturnTo(formData, returnPath), message));
+}
+
+/**
+ * The same edit/resource/question forms are also rendered inside the course
+ * editor's Curriculum pane, with a hidden `return_to` pointing back at it --
+ * honour that (course-editor paths only, see lib/editor-return.ts) so the
+ * editor keeps the item selected instead of jumping to the library page.
+ */
+function libraryBack(defaultPath: string, formData?: FormData) {
+  return withoutErrorParam(readReturnTo(formData, defaultPath));
 }
 
 // --- Lessons ---
@@ -103,9 +114,9 @@ export async function updateLibraryLessonAction(lessonId: string, formData: Form
       }),
     });
   } catch (err) {
-    handleLibraryError(lessonEditPath(lessonId), err);
+    handleLibraryError(lessonEditPath(lessonId), err, formData);
   }
-  redirect(lessonEditPath(lessonId));
+  redirect(libraryBack(lessonEditPath(lessonId), formData));
 }
 
 export async function deleteLibraryLessonAction(lessonId: string) {
@@ -133,20 +144,20 @@ export async function addLessonResourceAction(lessonId: string, formData: FormDa
       body: JSON.stringify({ title, type, url }),
     });
   } catch (err) {
-    handleLibraryError(lessonEditPath(lessonId), err);
+    handleLibraryError(lessonEditPath(lessonId), err, formData);
   }
-  redirect(lessonEditPath(lessonId));
+  redirect(libraryBack(lessonEditPath(lessonId), formData));
 }
 
-export async function deleteLessonResourceAction(lessonId: string, resourceId: string) {
+export async function deleteLessonResourceAction(lessonId: string, resourceId: string, formData?: FormData) {
   try {
     await apiFetch<void>(`/api/content/lessons/${lessonId}/resources/${resourceId}`, {
       method: "DELETE",
     });
   } catch (err) {
-    handleLibraryError(lessonEditPath(lessonId), err);
+    handleLibraryError(lessonEditPath(lessonId), err, formData);
   }
-  redirect(lessonEditPath(lessonId));
+  redirect(libraryBack(lessonEditPath(lessonId), formData));
 }
 
 // --- Labs ---
@@ -201,9 +212,9 @@ export async function updateLibraryLabAction(labId: string, formData: FormData) 
       }),
     });
   } catch (err) {
-    handleLibraryError(labEditPath(labId), err);
+    handleLibraryError(labEditPath(labId), err, formData);
   }
-  redirect(labEditPath(labId));
+  redirect(libraryBack(labEditPath(labId), formData));
 }
 
 export async function deleteLibraryLabAction(labId: string) {
@@ -229,20 +240,20 @@ export async function addLabResourceAction(labId: string, formData: FormData) {
       body: JSON.stringify({ title, type, url }),
     });
   } catch (err) {
-    handleLibraryError(labEditPath(labId), err);
+    handleLibraryError(labEditPath(labId), err, formData);
   }
-  redirect(labEditPath(labId));
+  redirect(libraryBack(labEditPath(labId), formData));
 }
 
-export async function deleteLabResourceAction(labId: string, resourceId: string) {
+export async function deleteLabResourceAction(labId: string, resourceId: string, formData?: FormData) {
   try {
     await apiFetch<void>(`/api/content/labs/${labId}/resources/${resourceId}`, {
       method: "DELETE",
     });
   } catch (err) {
-    handleLibraryError(labEditPath(labId), err);
+    handleLibraryError(labEditPath(labId), err, formData);
   }
-  redirect(labEditPath(labId));
+  redirect(libraryBack(labEditPath(labId), formData));
 }
 
 // --- Reference documents ---
@@ -283,9 +294,9 @@ export async function updateLibraryReferenceDocAction(docId: string, formData: F
       }),
     });
   } catch (err) {
-    handleLibraryError(docEditPath(docId), err);
+    handleLibraryError(docEditPath(docId), err, formData);
   }
-  redirect(docEditPath(docId));
+  redirect(libraryBack(docEditPath(docId), formData));
 }
 
 export async function deleteLibraryReferenceDocAction(docId: string) {
@@ -339,9 +350,9 @@ export async function updateLibraryQuizAction(quizId: string, formData: FormData
       }),
     });
   } catch (err) {
-    handleLibraryError(quizEditPath(quizId), err);
+    handleLibraryError(quizEditPath(quizId), err, formData);
   }
-  redirect(quizEditPath(quizId));
+  redirect(libraryBack(quizEditPath(quizId), formData));
 }
 
 export async function deleteLibraryQuizAction(quizId: string) {
@@ -367,20 +378,20 @@ export async function addQuizResourceAction(quizId: string, formData: FormData) 
       body: JSON.stringify({ title, type, url }),
     });
   } catch (err) {
-    handleLibraryError(quizEditPath(quizId), err);
+    handleLibraryError(quizEditPath(quizId), err, formData);
   }
-  redirect(quizEditPath(quizId));
+  redirect(libraryBack(quizEditPath(quizId), formData));
 }
 
-export async function deleteQuizResourceAction(quizId: string, resourceId: string) {
+export async function deleteQuizResourceAction(quizId: string, resourceId: string, formData?: FormData) {
   try {
     await apiFetch<void>(`/api/content/quizzes/${quizId}/resources/${resourceId}`, {
       method: "DELETE",
     });
   } catch (err) {
-    handleLibraryError(quizEditPath(quizId), err);
+    handleLibraryError(quizEditPath(quizId), err, formData);
   }
-  redirect(quizEditPath(quizId));
+  redirect(libraryBack(quizEditPath(quizId), formData));
 }
 
 // --- Bulk delete (content library table) ---
@@ -413,7 +424,7 @@ export async function addQuizQuestionAction(quizId: string, formData: FormData) 
   try {
     data = JSON.parse(dataJson);
   } catch {
-    handleLibraryError(quizEditPath(quizId), new Error("Malformed question data"));
+    handleLibraryError(quizEditPath(quizId), new Error("Malformed question data"), formData);
   }
 
   try {
@@ -422,18 +433,18 @@ export async function addQuizQuestionAction(quizId: string, formData: FormData) 
       body: JSON.stringify({ type, prompt, data, order: Number(formData.get("order") ?? 0), explanation }),
     });
   } catch (err) {
-    handleLibraryError(quizEditPath(quizId), err);
+    handleLibraryError(quizEditPath(quizId), err, formData);
   }
-  redirect(quizEditPath(quizId));
+  redirect(libraryBack(quizEditPath(quizId), formData));
 }
 
-export async function deleteQuizQuestionAction(quizId: string, questionId: string) {
+export async function deleteQuizQuestionAction(quizId: string, questionId: string, formData?: FormData) {
   try {
     await apiFetch<void>(`/api/content/quizzes/${quizId}/questions/${questionId}`, { method: "DELETE" });
   } catch (err) {
-    handleLibraryError(quizEditPath(quizId), err);
+    handleLibraryError(quizEditPath(quizId), err, formData);
   }
-  redirect(quizEditPath(quizId));
+  redirect(libraryBack(quizEditPath(quizId), formData));
 }
 
 export async function reorderQuizQuestionsAction(
@@ -441,6 +452,7 @@ export async function reorderQuizQuestionsAction(
   questions: QuizQuestion[],
   questionId: string,
   direction: "up" | "down",
+  formData?: FormData,
 ) {
   const index = questions.findIndex((q) => q.id === questionId);
   const swapWith = direction === "up" ? index - 1 : index + 1;
@@ -455,7 +467,7 @@ export async function reorderQuizQuestionsAction(
       body: JSON.stringify(reordered.map((q, i) => ({ id: q.id, order: i }))),
     });
   } catch (err) {
-    handleLibraryError(quizEditPath(quizId), err);
+    handleLibraryError(quizEditPath(quizId), err, formData);
   }
-  redirect(quizEditPath(quizId));
+  redirect(libraryBack(quizEditPath(quizId), formData));
 }

@@ -6,7 +6,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import require_role
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.google_review import GoogleReview
 from app.models.user import Role, User
 from app.schemas.review import (
@@ -50,17 +52,23 @@ async def get_review_sync_status(
     return GoogleReviewsStatusRead(**await get_status())
 
 
-@router.get("/admin/reviews", response_model=list[AdminReviewRead])
+@router.get("/admin/reviews", response_model=Page[AdminReviewRead])
 async def list_all_reviews(
+    page_params: PageParams = Depends(),
     db: AsyncSession = Depends(get_db),
     user: User = Depends(require_role(Role.ADMIN)),
-) -> list[AdminReviewRead]:
+) -> Page[AdminReviewRead]:
     """Every stored review regardless of rating -- both synced-from-Google
     and admin-added manual ones -- so the admin page can show what's really
     in the table (the public /api/reviews endpoint filters by min_rating)."""
-    query = select(GoogleReview).order_by(GoogleReview.review_time.desc().nulls_last())
-    reviews = list(await db.scalars(query))
-    return [AdminReviewRead.model_validate(r) for r in reviews]
+    query = select(GoogleReview).order_by(GoogleReview.review_time.desc().nulls_last(), GoogleReview.id)
+    reviews, total = await paginate_scalars(db, query, page_params)
+    return Page[AdminReviewRead](
+        items=[AdminReviewRead.model_validate(r) for r in reviews],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
 
 
 @router.post("/admin/reviews", response_model=AdminReviewRead)

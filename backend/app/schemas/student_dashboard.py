@@ -1,0 +1,92 @@
+from datetime import date, datetime
+from uuid import UUID
+
+from pydantic import BaseModel
+
+from app.models.course import LessonType
+from app.models.enrollment import EnrollmentStatus
+from app.models.milestone import MilestoneTriggerType
+
+
+class StudentEnrollmentSummary(BaseModel):
+    """Slim per-enrollment progress row -- SQL aggregates only, no nested
+    course tree. For pages that need "how far along am I, and where do I
+    pick up" rather than the full catalog card (/api/student/enrollments)."""
+
+    enrollment_id: UUID
+    course_id: UUID
+    slug: str
+    title: str
+    thumbnail_url: str | None
+    category_id: UUID | None
+    category_name: str | None
+    status: EnrollmentStatus
+    enrolled_at: datetime
+    lesson_count: int
+    completed_count: int
+    percent: float
+    last_activity_at: datetime | None
+    next_lesson_id: UUID | None
+    next_lesson_title: str | None
+    next_section_title: str | None
+
+
+class EnrollmentCheck(BaseModel):
+    course_id: UUID
+    enrolled: bool
+
+
+class UpNextLesson(BaseModel):
+    lesson_id: UUID
+    title: str
+    type: LessonType
+    duration_seconds: int | None
+    section_title: str
+    # 1-based positions in the course outline, e.g. section 4, lesson 3 -> "4.3".
+    section_number: int
+    lesson_number: int
+
+
+class ActivityDay(BaseModel):
+    date: date
+    lessons_completed: int
+
+
+class NextMilestone(BaseModel):
+    id: UUID
+    title: str
+    icon_url: str | None
+    points: int
+    trigger_type: MilestoneTriggerType
+    threshold: int
+    current: int
+
+
+class StudentDashboardActivity(BaseModel):
+    """Learning activity derived from LessonProgress.completed_at. There's no
+    time-on-task tracking in this app, so activity is counted in lessons, not
+    minutes."""
+
+    timezone: str
+    today: date
+    # Monday..Sunday of the current week, in `timezone`.
+    week: list[ActivityDay]
+    # Consecutive days (ending today, or yesterday if nothing yet today) with
+    # at least one lesson completed.
+    streak_days: int
+    studied_today: bool
+    lessons_this_week: int
+    lessons_last_week: int
+    courses_completed: int
+    certificates_earned: int
+    next_milestone: NextMilestone | None
+
+
+class CourseRecommendation(BaseModel):
+    course_id: UUID
+    slug: str
+    title: str
+    thumbnail_url: str | None
+    category_name: str | None
+    lesson_count: int
+    reason: str

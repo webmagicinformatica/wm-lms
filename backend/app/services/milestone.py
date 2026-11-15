@@ -1,7 +1,9 @@
 from uuid import UUID
 
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.models.certificate import Certificate, CertificateStatus
 from app.models.course import Section, SectionLesson
@@ -99,37 +101,56 @@ async def _existing_milestone_award(
     )
 
 
+async def _insert_award_if_absent(db: AsyncSession, user_id: UUID, milestone: Milestone) -> UUID | None:
+    """INSERT ... ON CONFLICT DO NOTHING on the (user, milestone) unique
+    constraint. Returns the new award's id, or None when a row already
+    existed -- including one a concurrent request inserted a moment ago, so
+    two lesson completions racing each other can't both award (and both
+    write ledger points for) the same milestone."""
+    stmt = (
+        pg_insert(MilestoneAward)
+        .values(user_id=user_id, milestone_id=milestone.id, points_awarded=milestone.points)
+        .on_conflict_do_nothing(constraint="uq_milestone_award_user_milestone")
+        .returning(MilestoneAward.id)
+    )
+    return (await db.execute(stmt)).scalar_one_or_none()
+
+
 async def award_milestone_if_eligible(
     db: AsyncSession, user: User, milestone: Milestone
 ) -> MilestoneAward | None:
     """No-op if the user already has an award row for this milestone --
     issued or revoked -- so a manual revoke isn't immediately undone by this
-    lazily re-running (same rationale as Certificate's docstring)."""
+    re-running (same rationale as Certificate's docstring). Idempotent under
+    concurrency: see _insert_award_if_absent."""
     if await _existing_milestone_award(db, user.id, milestone.id) is not None:
         return None
     if not await _is_eligible(db, user.id, milestone):
         return None
-    award = MilestoneAward(user_id=user.id, milestone_id=milestone.id, points_awarded=milestone.points)
-    db.add(award)
-    await db.flush()
+    award_id = await _insert_award_if_absent(db, user.id, milestone)
+    if award_id is None:
+        # Nothing was written (a concurrent request awarded it first), so
+        # there's nothing to roll back.
+        return None
     await write_ledger_entry(
         db,
         user.id,
         points=milestone.points,
         source_type=PointsLedgerSourceType.MILESTONE,
-        milestone_award_id=award.id,
+        milestone_award_id=award_id,
     )
     await db.commit()
-    await db.refresh(award, attribute_names=["milestone"])
-    return award
+    return await db.scalar(
+        select(MilestoneAward).where(MilestoneAward.id == award_id).options(selectinload(MilestoneAward.milestone))
+    )
 
 
 async def check_and_award_milestones(db: AsyncSession, user: User) -> list[MilestoneAward]:
     """Evaluates every milestone definition against the user's current
     progress. Milestone checks are cheap global aggregates (not scoped to a
-    single course like certificate issuance), so this one function serves
-    both the post-lesson-completion hook and the student-page backfill --
-    unlike certificates there's no narrower-scoped hook to broaden from."""
+    single course like certificate issuance). Called only from the events
+    that can change eligibility (via app.services.rewards.award_progress_rewards)
+    -- never from a GET handler, which stay read-only."""
     milestones = list(await db.scalars(select(Milestone)))
     awarded: list[MilestoneAward] = []
     for milestone in milestones:
@@ -162,19 +183,20 @@ async def admin_award_milestone(db: AsyncSession, user: User, milestone: Milesto
             await db.refresh(existing)
         return existing
 
-    award = MilestoneAward(user_id=user.id, milestone_id=milestone.id, points_awarded=milestone.points)
-    db.add(award)
-    await db.flush()
+    award_id = await _insert_award_if_absent(db, user.id, milestone)
+    if award_id is None:
+        # Lost a race with a concurrent award of the same milestone -- that
+        # request wrote the ledger entry; return its row as-is.
+        return await _existing_milestone_award(db, user.id, milestone.id)
     await write_ledger_entry(
         db,
         user.id,
         points=milestone.points,
         source_type=PointsLedgerSourceType.MILESTONE,
-        milestone_award_id=award.id,
+        milestone_award_id=award_id,
     )
     await db.commit()
-    await db.refresh(award)
-    return award
+    return await db.get(MilestoneAward, award_id)
 
 
 async def admin_revoke_milestone_award(db: AsyncSession, award: MilestoneAward) -> MilestoneAward:

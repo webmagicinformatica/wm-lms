@@ -1,12 +1,21 @@
 import { deleteLabResourceAction } from "@/app/instructor/content/actions";
-import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { DownloadIcon, ExternalLinkIcon, TrashIcon } from "@/components/ui/icons";
 import { LabResource } from "@/lib/types";
 
 const dangerIconBtn =
   "flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400";
 
-export function LabResourceList({ labId, resources }: { labId: string; resources: LabResource[] }) {
+export function LabResourceList({
+  labId,
+  resources,
+  returnTo,
+}: {
+  labId: string;
+  resources: LabResource[];
+  /** Course-editor URL to come back to after deleting (see ReturnToInput). */
+  returnTo?: string;
+}) {
   if (resources.length === 0) {
     return <p className="text-sm text-muted">No resources added yet.</p>;
   }
@@ -29,9 +38,16 @@ export function LabResourceList({ labId, resources }: { labId: string; resources
             <span className="min-w-0 truncate">{resource.title}</span>
           </a>
           <form action={deleteLabResourceAction.bind(null, labId, resource.id)}>
-            <SubmitButton ariaLabel="Delete resource" className={dangerIconBtn}>
+            {returnTo && <input type="hidden" name="return_to" value={returnTo} />}
+            <ConfirmSubmitButton
+              ariaLabel={`Delete resource ${resource.title}`}
+              title={`Delete "${resource.title}"?`}
+              message="The resource is removed for every student. This cannot be undone."
+              pendingLabel="…"
+              className={dangerIconBtn}
+            >
               <TrashIcon />
-            </SubmitButton>
+            </ConfirmSubmitButton>
           </form>
         </li>
       ))}

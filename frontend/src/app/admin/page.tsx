@@ -1,164 +1,390 @@
 import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
-import { apiFetch, settledOrNull } from "@/lib/api-client";
-import {
-  User,
-  AdminEnrollmentListResponse,
-  CandidateProfile,
-  Certification,
-  Course,
-  Event,
-  Job,
-  LearningPath,
-  OrderSummary,
-  Classroom,
-  SubscriptionSummary,
+import { apiFetch } from "@/lib/api-client";
+import { formatMoney } from "@/lib/format-money";
+import type {
+  AdminAttentionItem,
+  AdminDashboard,
+  AdminDashboardOrder,
+  AdminDashboardRange,
 } from "@/lib/types";
-import { StatTile } from "@/components/admin/stat-tile";
+import { AdminPage } from "@/components/admin/admin-page";
+import { WeeklyBarsChart } from "@/components/admin/weekly-bars-chart";
 import { LogoutButton } from "@/components/logout-button";
+import { PlusIcon } from "@/components/ui/icons";
 
-// Shown on a tile whose backing API call failed (see settledOrNull).
-const UNAVAILABLE = "—";
-
-// The admin events endpoint returns past events too; only future starts
-// count as "upcoming".
-function countUpcoming(events: Event[]) {
-  const now = Date.now();
-  return events.filter((e) => new Date(e.starts_at).getTime() > now).length;
-}
-
-type QuickLink = { label: string; href: string; hint?: string };
-type Section = { title: string; links: QuickLink[] };
-
-const SECTIONS: Section[] = [
-  {
-    title: "Catalog",
-    links: [
-      { label: "All Courses", href: "/admin/courses" },
-      { label: "Content Library", href: "/instructor/content" },
-      { label: "Classrooms", href: "/admin/classrooms" },
-      { label: "Learning Paths", href: "/admin/learning-paths" },
-      { label: "Certifications", href: "/admin/certifications" },
-      { label: "Categories", href: "/admin/categories" },
-      { label: "Events", href: "/admin/events" },
-    ],
-  },
-  {
-    title: "Commerce",
-    links: [
-      { label: "Orders & Revenue", href: "/admin/orders" },
-      { label: "Enrollments", href: "/admin/enrollments" },
-      { label: "Subscriptions", href: "/admin/subscriptions" },
-    ],
-  },
-  {
-    title: "Careers",
-    links: [
-      { label: "Job Opportunities", href: "/admin/jobs" },
-      { label: "Candidates", href: "/admin/candidates" },
-    ],
-  },
+const RANGES: { key: AdminDashboardRange; label: string; long: string }[] = [
+  { key: "7d", label: "7 days", long: "last 7 days" },
+  { key: "30d", label: "30 days", long: "last 30 days" },
+  { key: "90d", label: "90 days", long: "last 90 days" },
 ];
 
-export default async function AdminDashboard() {
+// Server-rendered only, but pinned to IST so the dates match what the
+// admins (and the event schedule) mean by "today".
+const TIME_ZONE = "Asia/Kolkata";
+
+function formatDay(iso: string, options: Intl.DateTimeFormatOptions): string {
+  return new Date(iso).toLocaleString("en-IN", { timeZone: TIME_ZONE, ...options });
+}
+
+function relativeTime(iso: string, now: number): string {
+  const minutes = Math.max(1, Math.round((now - new Date(iso).getTime()) / 60000));
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} h ago`;
+  const days = Math.round(hours / 24);
+  if (days < 30) return `${days} d ago`;
+  return formatDay(iso, { day: "numeric", month: "short" });
+}
+
+function Delta({ changePercent, suffix }: { changePercent: number | null; suffix: string }) {
+  if (changePercent === null) return <span className="text-sm text-muted">No data for the {suffix}</span>;
+  const up = changePercent >= 0;
+  return (
+    <span className={`text-sm font-medium ${up ? "text-green-700 dark:text-green-400" : "text-red-700 dark:text-red-400"}`}>
+      <span aria-hidden="true">{up ? "▲" : "▼"} </span>
+      <span className="sr-only">{up ? "Up" : "Down"} </span>
+      {Math.abs(changePercent)}% vs {suffix}
+    </span>
+  );
+}
+
+function KpiCard({
+  label,
+  value,
+  href,
+  children,
+}: {
+  label: string;
+  value: string;
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className="flex flex-col gap-1.5 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5"
+    >
+      <span className="text-sm text-muted">{label}</span>
+      <strong className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{value}</strong>
+      {children}
+    </Link>
+  );
+}
+
+const SEVERITY_STYLES: Record<AdminAttentionItem["severity"], { dot: string; label: string }> = {
+  critical: { dot: "bg-red-600 dark:bg-red-400", label: "Critical" },
+  warning: { dot: "bg-amber-500 dark:bg-amber-400", label: "Warning" },
+  info: { dot: "bg-blue-600 dark:bg-blue-400", label: "Info" },
+};
+
+const ORDER_STATUS_STYLES: Record<AdminDashboardOrder["status"], string> = {
+  PAID: "bg-green-500/10 text-green-700 dark:text-green-400",
+  CREATED: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+  FAILED: "bg-red-500/10 text-red-700 dark:text-red-400",
+  CANCELLED: "bg-background text-muted",
+};
+
+const ORDER_STATUS_LABELS: Record<AdminDashboardOrder["status"], string> = {
+  PAID: "Paid",
+  CREATED: "Pending",
+  FAILED: "Failed",
+  CANCELLED: "Cancelled",
+};
+
+function Card({ title, action, children, className = "" }: {
+  title: string;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <section aria-label={title} className={`flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-surface p-4 sm:p-5 ${className}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-base font-semibold text-foreground">{title}</h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+const cardLinkClass =
+  "rounded text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
+
+export default async function AdminDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ range?: string }>;
+}) {
   await requireRole("ADMIN");
+  const { range: rawRange } = await searchParams;
+  const range = RANGES.find((r) => r.key === rawRange) ?? RANGES[1];
 
-  // allSettled, not all: one slow or failing endpoint shows "—" on its own
-  // tile(s) rather than throwing the whole dashboard into the error screen.
-  const results = await Promise.allSettled([
-    apiFetch<User>("/api/auth/me"),
-    apiFetch<Course[]>("/api/courses"),
-    apiFetch<Classroom[]>("/api/admin/classrooms"),
-    apiFetch<Event[]>("/api/admin/events"),
-    apiFetch<LearningPath[]>("/api/admin/learning-paths"),
-    apiFetch<Certification[]>("/api/admin/certifications"),
-    apiFetch<AdminEnrollmentListResponse>("/api/admin/enrollments?page_size=1"),
-    apiFetch<Job[]>("/api/admin/jobs"),
-    apiFetch<CandidateProfile[]>("/api/admin/candidates"),
-    apiFetch<OrderSummary>("/api/admin/orders/summary"),
-    apiFetch<SubscriptionSummary>("/api/admin/subscriptions/summary"),
-  ]);
-  const me = settledOrNull(results[0], "me");
-  const courses = settledOrNull(results[1], "courses");
-  const classrooms = settledOrNull(results[2], "classrooms");
-  const events = settledOrNull(results[3], "events");
-  const learningPaths = settledOrNull(results[4], "learning paths");
-  const certifications = settledOrNull(results[5], "certifications");
-  const enrollments = settledOrNull(results[6], "enrollments");
-  const jobs = settledOrNull(results[7], "jobs");
-  const candidates = settledOrNull(results[8], "candidates");
-  const orderSummary = settledOrNull(results[9], "order summary");
-  const subscriptionSummary = settledOrNull(results[10], "subscription summary");
+  const data = await apiFetch<AdminDashboard>(`/api/admin/dashboard?range=${range.key}`);
+  // eslint-disable-next-line react-hooks/purity -- server component, rendered once per request
+  const now = Date.now();
+  const { kpis, counts } = data;
+  const subsNet = kpis.active_subscriptions.current - kpis.active_subscriptions.previous;
+  const previousLabel = `previous ${range.label}`;
 
-  const upcomingEvents = events ? countUpcoming(events) : undefined;
-  const publishedCourses = courses?.filter((c) => c.status === "PUBLISHED").length;
-  const publishedClassrooms = classrooms?.filter((p) => p.status === "PUBLISHED").length;
-  const openJobs = jobs?.filter((j) => j.status === "PUBLISHED").length;
-  const catalogItems =
-    courses && classrooms && learningPaths && certifications
-      ? courses.length + classrooms.length + learningPaths.length + certifications.length
-      : null;
+  const weekLabel = (iso: string) => formatDay(`${iso}T00:00:00Z`, { day: "numeric", month: "short", timeZone: "UTC" });
+  const revenuePoints = data.weekly.map((w) => ({
+    label: weekLabel(w.week_start),
+    value: Number(w.revenue),
+    display: formatMoney(w.revenue),
+  }));
+  const enrollmentPoints = data.weekly.map((w) => ({
+    label: weekLabel(w.week_start),
+    value: w.enrollments,
+    display: `${w.enrollments} enrollment${w.enrollments === 1 ? "" : "s"}`,
+  }));
+  const revenueTotal = data.weekly.reduce((sum, w) => sum + Number(w.revenue), 0);
+  const enrollmentTotal = data.weekly.reduce((sum, w) => sum + w.enrollments, 0);
+
+  const catalog = [
+    { label: "Courses", value: `${counts.published_courses} / ${counts.courses}`, hint: "published", href: "/admin/courses" },
+    { label: "Classrooms", value: String(counts.classrooms), href: "/admin/classrooms" },
+    { label: "Upcoming events", value: String(counts.upcoming_events), href: "/admin/events" },
+    { label: "Learning paths", value: String(counts.learning_paths), href: "/admin/learning-paths" },
+    { label: "Certifications", value: String(counts.certifications), href: "/admin/certifications" },
+    { label: "Jobs", value: `${counts.open_jobs} / ${counts.jobs}`, hint: "open", href: "/admin/jobs" },
+    { label: "Candidates", value: String(counts.candidates), href: "/admin/candidates" },
+  ];
 
   return (
-    <main className="flex flex-1 flex-col gap-8 p-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-semibold">Admin dashboard</h1>
-          {me && (
-            <p className="text-sm text-muted">
-              Signed in as {me.name} ({me.email})
-            </p>
-          )}
-        </div>
-        <LogoutButton />
-      </div>
-
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        <StatTile label="Total revenue" value={orderSummary ? `₹${orderSummary.total_revenue}` : UNAVAILABLE} />
-        <StatTile label="Paid orders" value={orderSummary ? String(orderSummary.total_orders) : UNAVAILABLE} />
-        <StatTile
-          label="Active subscribers"
-          value={subscriptionSummary ? String(subscriptionSummary.active_count) : UNAVAILABLE}
-        />
-        <StatTile label="Catalog items" value={catalogItems !== null ? String(catalogItems) : UNAVAILABLE} />
-        <StatTile label="Enrollments" value={enrollments ? String(enrollments.total) : UNAVAILABLE} />
-        <StatTile label="Candidates" value={candidates ? String(candidates.length) : UNAVAILABLE} />
+    <AdminPage
+      title="Dashboard"
+      description={
+        <>
+          {formatDay(new Date(now).toISOString(), { weekday: "long", day: "numeric", month: "long" })} · figures for the{" "}
+          {range.long}
+        </>
+      }
+      actions={
+        <>
+          <nav aria-label="Date range" className="flex gap-1 rounded-lg border border-border bg-surface p-1">
+            {RANGES.map((r) => (
+              <Link
+                key={r.key}
+                href={`/admin?range=${r.key}`}
+                aria-current={r.key === range.key ? "page" : undefined}
+                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${
+                  r.key === range.key ? "bg-accent text-accent-foreground" : "text-foreground hover:bg-background"
+                }`}
+              >
+                {r.label}
+              </Link>
+            ))}
+          </nav>
+          <Link
+            href="/instructor/courses/new"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <PlusIcon className="h-4 w-4" />
+            New course
+          </Link>
+          <LogoutButton />
+        </>
+      }
+    >
+      <section aria-label="Key metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <KpiCard label="Revenue" value={formatMoney(kpis.revenue.current)} href="/admin/orders">
+          <Delta changePercent={kpis.revenue.change_percent} suffix={previousLabel} />
+        </KpiCard>
+        <KpiCard label="New enrollments" value={String(kpis.new_enrollments.current)} href="/admin/enrollments">
+          <Delta changePercent={kpis.new_enrollments.change_percent} suffix={previousLabel} />
+        </KpiCard>
+        <KpiCard label="Active learners" value={String(kpis.active_learners.current)} href="/admin/analytics">
+          <Delta changePercent={kpis.active_learners.change_percent} suffix={previousLabel} />
+        </KpiCard>
+        <KpiCard label="Active subscriptions" value={String(kpis.active_subscriptions.current)} href="/admin/subscriptions">
+          <span
+            className={`text-sm font-medium ${
+              subsNet > 0
+                ? "text-green-700 dark:text-green-400"
+                : subsNet < 0
+                  ? "text-red-700 dark:text-red-400"
+                  : "text-muted"
+            }`}
+          >
+            {subsNet === 0 ? "No net change" : `${subsNet > 0 ? "▲" : "▼"} ${Math.abs(subsNet)} net ${subsNet > 0 ? "new" : "lost"}`}{" "}
+            in {range.long}
+          </span>
+        </KpiCard>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile
-          label="Published courses"
-          value={courses ? `${publishedCourses} / ${courses.length}` : UNAVAILABLE}
-        />
-        <StatTile
-          label="Published classrooms"
-          value={classrooms ? `${publishedClassrooms} / ${classrooms.length}` : UNAVAILABLE}
-        />
-        <StatTile label="Upcoming events" value={upcomingEvents !== undefined ? String(upcomingEvents) : UNAVAILABLE} />
-        <StatTile label="Open job listings" value={jobs ? `${openJobs} / ${jobs.length}` : UNAVAILABLE} />
-      </section>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {SECTIONS.map((section) => (
-          <section key={section.title} className="rounded-lg border border-border bg-surface p-4">
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">
-              {section.title}
-            </h2>
-            <div className="flex flex-col gap-1">
-              {section.links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-md px-3 py-2 text-sm hover:bg-background"
-                >
-                  {link.label}
-                </Link>
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
+        <Card
+          title="Needs attention"
+          className="xl:col-span-2"
+          action={
+            <span className="text-sm text-muted">
+              {data.attention.length} item{data.attention.length === 1 ? "" : "s"}
+            </span>
+          }
+        >
+          {data.attention.length === 0 ? (
+            <p className="text-sm text-muted">Nothing needs attention right now.</p>
+          ) : (
+            <ul className="-mx-2 flex flex-col">
+              {data.attention.map((item) => (
+                <li key={item.key}>
+                  <Link
+                    href={item.href}
+                    className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-2.5 hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                  >
+                    <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${SEVERITY_STYLES[item.severity].dot}`} />
+                    <span className="sr-only">{SEVERITY_STYLES[item.severity].label}: </span>
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="text-sm font-medium text-foreground">{item.title}</span>
+                      <span className="truncate text-xs text-muted">{item.detail}</span>
+                    </span>
+                    <span className="shrink-0 text-sm font-semibold text-foreground">
+                      {item.cta} <span aria-hidden="true">→</span>
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
-          </section>
-        ))}
+            </ul>
+          )}
+        </Card>
+
+        <Card
+          title="Revenue & enrollments"
+          className="xl:col-span-3"
+          action={<span className="text-sm text-muted">Last 12 weeks</span>}
+        >
+          <WeeklyBarsChart
+            title="Revenue"
+            points={revenuePoints}
+            barClassName="bg-accent"
+            total={`${formatMoney(revenueTotal)} total`}
+          />
+          <WeeklyBarsChart
+            title="Enrollments"
+            points={enrollmentPoints}
+            barClassName="bg-blue-600 dark:bg-blue-400"
+            total={`${enrollmentTotal} total`}
+          />
+        </Card>
       </div>
-    </main>
+
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
+        <Card
+          title="Latest orders"
+          className="xl:col-span-3"
+          action={
+            <Link href="/admin/orders" className={cardLinkClass}>
+              All orders <span aria-hidden="true">→</span>
+            </Link>
+          }
+        >
+          {data.latest_orders.length === 0 ? (
+            <p className="text-sm text-muted">No orders yet.</p>
+          ) : (
+            <div className="-mx-4 overflow-x-auto sm:-mx-5">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border text-xs text-muted">
+                    <th scope="col" className="px-4 py-2 font-semibold sm:px-5">Customer</th>
+                    <th scope="col" className="px-4 py-2 font-semibold">Item</th>
+                    <th scope="col" className="px-4 py-2 font-semibold">Amount</th>
+                    <th scope="col" className="px-4 py-2 font-semibold">Status</th>
+                    <th scope="col" className="px-4 py-2 font-semibold sm:pr-5">When</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.latest_orders.map((order) => (
+                    <tr key={order.id} className="border-b border-border last:border-b-0">
+                      <td className="px-4 py-3 sm:px-5">
+                        <Link href={`/admin/users/${order.user_id}`} className="flex flex-col rounded hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+                          <span className="font-medium text-foreground">{order.customer_name}</span>
+                          <span className="text-xs text-muted">{order.customer_email}</span>
+                        </Link>
+                      </td>
+                      <td className="px-4 py-3 text-foreground">{order.item_title}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-foreground">{formatMoney(order.amount, order.currency)}</td>
+                      <td className="px-4 py-3">
+                        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${ORDER_STATUS_STYLES[order.status]}`}>
+                          {ORDER_STATUS_LABELS[order.status]}
+                        </span>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-muted sm:pr-5">
+                        <time dateTime={order.created_at}>{relativeTime(order.created_at, now)}</time>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Card>
+
+        <Card
+          title="Upcoming events"
+          className="xl:col-span-2"
+          action={
+            <Link href="/admin/events" className={cardLinkClass}>
+              Manage
+            </Link>
+          }
+        >
+          {data.upcoming_events.length === 0 ? (
+            <p className="text-sm text-muted">No upcoming events scheduled.</p>
+          ) : (
+            <ul className="flex flex-col">
+              {data.upcoming_events.map((event) => (
+                <li key={event.id} className="border-t border-border pt-3 first:border-t-0 first:pt-0 [&+li]:mt-3">
+                  <Link
+                    href={`/admin/events/${event.id}/edit`}
+                    className="flex items-center gap-3 rounded-lg hover:bg-background focus-visible:outline-2 focus-visible:outline-accent"
+                  >
+                    <time
+                      dateTime={event.starts_at}
+                      className="flex w-12 shrink-0 flex-col items-center rounded-lg border border-border bg-background py-1.5"
+                    >
+                      <span className="text-[11px] font-semibold uppercase text-muted">
+                        {formatDay(event.starts_at, { month: "short" })}
+                      </span>
+                      <strong className="text-lg leading-tight text-foreground">
+                        {formatDay(event.starts_at, { day: "numeric" })}
+                      </strong>
+                    </time>
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <strong className="truncate text-sm text-foreground">{event.title}</strong>
+                      <span className="text-xs text-muted">
+                        {formatDay(event.starts_at, { weekday: "short", hour: "numeric", minute: "2-digit" })} ·{" "}
+                        {event.registration_count} registered
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+
+      <section aria-label="Catalog at a glance" className="flex flex-col gap-3">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Catalog at a glance</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
+          {catalog.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className="flex flex-col gap-0.5 rounded-xl border border-border bg-surface px-4 py-3 hover:border-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span className="text-xs text-muted">{item.label}</span>
+              <span className="text-lg font-semibold text-foreground">
+                {item.value}
+                {item.hint && <span className="ml-1 text-xs font-normal text-muted">{item.hint}</span>}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </AdminPage>
   );
 }

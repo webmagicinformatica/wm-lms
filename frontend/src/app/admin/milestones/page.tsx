@@ -12,6 +12,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { AdminPageTabs, GAMIFICATION_TABS } from "@/components/admin/admin-page-tabs";
+import { AdminPage } from "@/components/admin/admin-page";
 
 const TRIGGER_LABELS: Record<Milestone["trigger_type"], string> = {
   COURSES_COMPLETED: "Courses completed (threshold)",
@@ -129,16 +130,11 @@ export default async function AdminMilestonesPage({
   ]);
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-8">
-      <AdminPageTabs tabs={GAMIFICATION_TABS} />
-      <div>
-        <h1 className="text-xl font-semibold">Milestones</h1>
-        <p className="mt-1 text-sm text-muted">
-          Sequential progress-tier badges, auto-awarded when a student crosses a threshold (courses
-          completed, certificates earned) or finishes a learning path. Each carries a point value that
-          feeds the leaderboard.
-        </p>
-      </div>
+    <AdminPage
+      title="Milestones"
+      description="Sequential progress-tier badges, auto-awarded when a student crosses a threshold (courses completed, certificates earned) or finishes a learning path. Each carries a point value that feeds the leaderboard."
+      tabs={<AdminPageTabs tabs={GAMIFICATION_TABS} />}
+    >
 
       {error && (
         <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
@@ -230,6 +226,6 @@ export default async function AdminMilestonesPage({
           ))}
         </ul>
       )}
-    </main>
+    </AdminPage>
   );
 }

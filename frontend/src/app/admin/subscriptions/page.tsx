@@ -1,12 +1,17 @@
-import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import {
+  Paginated,
   SubscriptionAdminRead,
   SubscriptionPlanDefinitionAdmin,
   SubscriptionSummary,
 } from "@/lib/types";
+import { buildQuery, parsePageParams, parseSort, SortState } from "@/lib/admin-list-params";
+import { DownloadIcon } from "@/components/ui/icons";
+import { AdminSubscriptionsTable } from "@/components/admin/admin-subscriptions-table";
+import { Pagination } from "@/components/admin/pagination";
+import { PageSizeSelect } from "@/components/admin/page-size-select";
 import { StatTile } from "@/components/admin/stat-tile";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -14,25 +19,45 @@ import { PLAN_FEATURE_KEYS } from "@/lib/plan-features";
 import { grantManualSubscriptionAction } from "./actions";
 import { updatePlanDefinitionAction } from "./plan-actions";
 import { AdminPageTabs, COMMERCE_TABS } from "@/components/admin/admin-page-tabs";
-import { formatMoney } from "@/lib/format-money";
+import { AdminPage } from "@/components/admin/admin-page";
 
 const STATUSES = ["CREATED", "ACTIVE", "HALTED", "CANCELLED", "COMPLETED"] as const;
 const PLANS = ["TRIAL", "STANDARD", "PREMIUM"] as const;
 const PLAN_LABELS: Record<string, string> = { TRIAL: "Trial", STANDARD: "Standard", PREMIUM: "Premium" };
+const SUBSCRIPTION_SORT_KEYS = ["date", "amount", "period_end", "email"] as const;
+type SubscriptionSortKey = (typeof SUBSCRIPTION_SORT_KEYS)[number];
 
 function SubscriptionsTab({
   summary,
   subscriptions,
+  total,
+  page,
+  pageSize,
+  sort,
   status,
   plan,
   q,
 }: {
   summary: SubscriptionSummary;
   subscriptions: SubscriptionAdminRead[];
+  total: number;
+  page: number;
+  pageSize: number;
+  sort: SortState<SubscriptionSortKey>;
   status?: string;
   plan?: string;
   q?: string;
 }) {
+  const urlState: Record<string, string | undefined> = {
+    tab: "subscriptions",
+    status,
+    plan,
+    q,
+    sort: sort.key === "date" && sort.dir === "desc" ? undefined : sort.key,
+    dir: sort.key === "date" && sort.dir === "desc" ? undefined : sort.dir,
+    page_size: pageSize === 25 ? undefined : String(pageSize),
+  };
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap gap-4">
@@ -119,7 +144,7 @@ function SubscriptionsTab({
             </select>
           </label>
           <label className="flex flex-col gap-1 text-sm">
-            Email search
+            Name or email
             <input
               name="q"
               defaultValue={q ?? ""}
@@ -134,68 +159,40 @@ function SubscriptionsTab({
       </section>
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold">All Subscriptions</h2>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold">All Subscriptions</h2>
+            <p className="text-sm text-muted">{total} matching</p>
+          </div>
+          <a
+            href={`/admin/subscriptions/export${buildQuery({ status, plan, q })}`}
+            download
+            className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm hover:bg-background"
+          >
+            <DownloadIcon className="h-4 w-4" />
+            Download CSV
+          </a>
+        </div>
         {subscriptions.length === 0 ? (
           <p className="text-sm text-muted">No subscriptions match these filters.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="py-2 pr-3">User</th>
-                  <th className="py-2 pr-3">Plan</th>
-                  <th className="py-2 pr-3">Status</th>
-                  <th className="py-2 pr-3">Source</th>
-                  <th className="py-2 pr-3">Amount</th>
-                  <th className="py-2 pr-3">Note</th>
-                  <th className="py-2 pr-3" />
-                </tr>
-              </thead>
-              <tbody>
-                {subscriptions.map((sub) => (
-                  <tr key={sub.id} className="border-b border-border hover:bg-surface">
-                    <td className="py-2 pr-3">
-                      <Link
-                        href={`/admin/subscriptions/${sub.id}/edit`}
-                        className="font-medium text-accent hover:underline"
-                      >
-                        {sub.user_email}
-                      </Link>
-                    </td>
-                    <td className="py-2 pr-3">{sub.plan}</td>
-                    <td className="py-2 pr-3">{sub.status}</td>
-                    <td className="py-2 pr-3 text-xs text-muted">
-                      {sub.source}
-                      {sub.granted_by_admin_id && <div>comped</div>}
-                    </td>
-                    <td className="py-2 pr-3">
-                      {formatMoney(sub.amount, sub.currency)}
-                    </td>
-                    <td className="py-2 pr-3 max-w-[200px] truncate text-xs text-muted" title={sub.note ?? ""}>
-                      {sub.note ?? "—"}
-                    </td>
-                    <td className="py-2 pr-3 flex items-center gap-2">
-                      <Link
-                        href={`/admin/subscriptions/${sub.id}/edit`}
-                        className="rounded-md border border-border px-2 py-1 text-xs hover:bg-background"
-                      >
-                        Edit
-                      </Link>
-                      {sub.plan === "PREMIUM" && (
-                        <Link
-                          href={`/admin/candidates?q=${encodeURIComponent(sub.user_email)}`}
-                          className="rounded-md border border-border px-2 py-1 text-xs hover:bg-background"
-                        >
-                          View candidate
-                        </Link>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <AdminSubscriptionsTable
+            subscriptions={subscriptions}
+            sort={sort}
+            basePath="/admin/subscriptions"
+            searchParams={urlState}
+          />
         )}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <PageSizeSelect pageSize={pageSize} basePath="/admin/subscriptions" searchParams={urlState} />
+          <Pagination
+            page={page}
+            pageSize={pageSize}
+            total={total}
+            basePath="/admin/subscriptions"
+            searchParams={{ ...urlState, page_size: String(pageSize) }}
+          />
+        </div>
       </section>
     </div>
   );
@@ -300,27 +297,38 @@ function PlansTab({ plans, error }: { plans: SubscriptionPlanDefinitionAdmin[]; 
 export default async function AdminSubscriptionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string; status?: string; plan?: string; q?: string; error?: string }>;
+  searchParams: Promise<{
+    tab?: string;
+    status?: string;
+    plan?: string;
+    q?: string;
+    error?: string;
+    sort?: string;
+    dir?: string;
+    page?: string;
+    page_size?: string;
+  }>;
 }) {
   await requireRole("ADMIN");
-  const { tab, status, plan, q, error } = await searchParams;
+  const params = await searchParams;
+  const { tab, status, plan, q, error } = params;
+  const { page, pageSize } = parsePageParams(params);
+  const sort = parseSort(params, SUBSCRIPTION_SORT_KEYS, { key: "date", dir: "desc" });
 
-  const query = new URLSearchParams();
-  if (status) query.set("status", status);
-  if (plan) query.set("plan", plan);
-  if (q) query.set("q", q);
-  const qs = query.toString();
-
-  const [summary, subscriptions, plans] = await Promise.all([
+  const [summary, { items: subscriptions, total }, plans] = await Promise.all([
     apiFetch<SubscriptionSummary>("/api/admin/subscriptions/summary"),
-    apiFetch<SubscriptionAdminRead[]>(`/api/admin/subscriptions${qs ? `?${qs}` : ""}`),
+    apiFetch<Paginated<SubscriptionAdminRead>>(
+      `/api/admin/subscriptions${buildQuery({ status, plan, q, sort: sort.key, dir: sort.dir, page, page_size: pageSize })}`,
+    ),
     apiFetch<SubscriptionPlanDefinitionAdmin[]>("/api/admin/subscription-plans"),
   ]);
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-8">
-      <AdminPageTabs tabs={COMMERCE_TABS} />
-      <h1 className="text-xl font-semibold">Subscriptions</h1>
+    <AdminPage
+      title="Subscriptions"
+      description="Active and past member subscriptions, and the plans members can subscribe to."
+      tabs={<AdminPageTabs tabs={COMMERCE_TABS} />}
+    >
 
       <EditorTabs
         defaultTabId={tab === "plans" ? "plans" : "subscriptions"}
@@ -329,7 +337,17 @@ export default async function AdminSubscriptionsPage({
             id: "subscriptions",
             label: "Subscriptions",
             content: (
-              <SubscriptionsTab summary={summary} subscriptions={subscriptions} status={status} plan={plan} q={q} />
+              <SubscriptionsTab
+                summary={summary}
+                subscriptions={subscriptions}
+                total={total}
+                page={page}
+                pageSize={pageSize}
+                sort={sort}
+                status={status}
+                plan={plan}
+                q={q}
+              />
             ),
           },
           {
@@ -339,6 +357,6 @@ export default async function AdminSubscriptionsPage({
           },
         ]}
       />
-    </main>
+    </AdminPage>
   );
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
-import { CourseCatalogDetail, StudentEnrollment, Subscription, SubscriptionPlanDefinition } from "@/lib/types";
+import { CourseCatalogDetail, EnrollmentCheck, Subscription, SubscriptionPlanDefinition } from "@/lib/types";
 import { pageMetadata, courseJsonLd, JsonLd } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 import { BuyCourseButton } from "@/components/checkout/buy-course-button";
@@ -56,8 +56,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const course = await apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
   return pageMetadata({
-    title: course.title,
-    description: course.description,
+    // Course editor > SEO tab overrides, falling back to the course's own copy.
+    title: course.seo_title || course.title,
+    description: course.seo_description || course.description,
     path: `/courses/${slug}`,
     // Generated preview with the title on it (opengraph-image.tsx); the
     // thumbnail itself is text-free.
@@ -79,11 +80,11 @@ export default async function CourseDetailPage({
   let isEnrolled = false;
   let subscription: Subscription | null = null;
   if (session && (session.role === "STUDENT" || session.role === "ADMIN")) {
-    const [enrollments, mySubscription] = await Promise.all([
-      apiFetch<StudentEnrollment[]>("/api/student/enrollments"),
+    const [enrollment, mySubscription] = await Promise.all([
+      apiFetch<EnrollmentCheck>(`/api/student/courses/${course.id}/enrollment`),
       apiFetch<Subscription | null>("/api/subscriptions/me"),
     ]);
-    isEnrolled = enrollments.some((e) => e.course_id === course.id && e.status === "ACTIVE");
+    isEnrolled = enrollment.enrolled;
     subscription = mySubscription;
   }
   // Mirrors _has_active_subscription() + Course.included_in_subscription in
