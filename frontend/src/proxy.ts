@@ -1,3 +1,4 @@
+import { decodeJwt } from "jose";
 import { NextRequest, NextResponse } from "next/server";
 
 import { Role, SessionPayload, verifyAccessToken } from "@/lib/session";
@@ -18,7 +19,32 @@ const PHONE_GATE_EXEMPT_PREFIXES = ["/complete-profile", "/login", "/signup", "/
 const ACCESS_TOKEN_MAX_AGE = 30 * 60; // seconds, matches backend access token TTL
 const REFRESH_TOKEN_MAX_AGE = 30 * 24 * 60 * 60; // seconds, matches backend refresh token TTL
 
+// Renew the access token this long before it expires, so a page render or
+// API call never starts with a token that runs out halfway through.
+const RENEW_BEFORE_SECONDS = 5 * 60;
+
 type RefreshedTokens = { access_token: string; refresh_token: string };
+
+function expiresSoon(token: string | undefined): boolean {
+  if (!token) return true;
+  try {
+    const { exp } = decodeJwt(token);
+    return typeof exp !== "number" || exp - Date.now() / 1000 < RENEW_BEFORE_SECONDS;
+  } catch {
+    return true;
+  }
+}
+
+/** Continue to the page with the renewed tokens: the browser gets the new
+ * cookies, and this same request's Cookie header is updated so server
+ * components and API calls during this render already see them. */
+function nextWithTokens(request: NextRequest, tokens: RefreshedTokens): NextResponse {
+  request.cookies.set("access_token", tokens.access_token);
+  request.cookies.set("refresh_token", tokens.refresh_token);
+  const headers = new Headers(request.headers);
+  headers.set("cookie", request.cookies.toString());
+  return withAuthCookies(NextResponse.next({ request: { headers } }), tokens);
+}
 
 /**
  * A cookie's has_phone=false claim can be stale — e.g. the number was added
@@ -73,7 +99,24 @@ export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const token = request.cookies.get("access_token")?.value;
-  const session = await verifyAccessToken(token);
+  let session = await verifyAccessToken(token);
+  let refreshedTokens: RefreshedTokens | null = null;
+
+  // The access token lives 30 minutes; the refresh token 30 days. Renew the
+  // access token whenever it's missing, expired or about to expire, so people
+  // stay logged in while they use the site (each renewal also extends the
+  // refresh token). Without this, everyone was logged out 30 minutes after
+  // logging in.
+  // Never on the auth routes themselves: renewing during logout would log
+  // the user straight back in.
+  const isAuthRoute = pathname.startsWith("/api/auth/");
+  if (!isAuthRoute && request.cookies.has("refresh_token") && (!session || expiresSoon(token))) {
+    const refreshed = await tryRefresh(request);
+    if (refreshed) {
+      refreshedTokens = refreshed.tokens;
+      session = refreshed.session;
+    }
+  }
 
   const matchedPrefix = PROTECTED_PREFIXES.find((prefix) =>
     pathname.startsWith(prefix),
@@ -90,7 +133,8 @@ export async function proxy(request: NextRequest) {
     const isAdmin = session.role === "ADMIN";
 
     if (!isOwnArea && !isAdmin) {
-      return NextResponse.redirect(new URL(allowedPrefix, request.url));
+      const response = NextResponse.redirect(new URL(allowedPrefix, request.url));
+      return refreshedTokens ? withAuthCookies(response, refreshedTokens) : response;
     }
   }
 
@@ -102,9 +146,8 @@ export async function proxy(request: NextRequest) {
   // -verified users until their token naturally expires.
   const isExempt = PHONE_GATE_EXEMPT_PREFIXES.some((prefix) => pathname.startsWith(prefix));
   let needsPhoneGate = session?.role === "STUDENT" && session.has_phone === false && !isExempt;
-  let refreshedTokens: RefreshedTokens | null = null;
 
-  if (needsPhoneGate) {
+  if (needsPhoneGate && !refreshedTokens) {
     // The claim might just be stale (e.g. the number was added from
     // another tab/device) — re-derive it from the DB via a token refresh
     // before committing to the redirect, so that case doesn't loop the user
@@ -123,8 +166,7 @@ export async function proxy(request: NextRequest) {
     return refreshedTokens ? withAuthCookies(response, refreshedTokens) : response;
   }
 
-  const response = NextResponse.next();
-  return refreshedTokens ? withAuthCookies(response, refreshedTokens) : response;
+  return refreshedTokens ? nextWithTokens(request, refreshedTokens) : NextResponse.next();
 }
 
 export const config = {
