@@ -1,0 +1,61 @@
+name: Notifications diagnostics
+
+# Read-only: prints push subscriptions (push service host, signed-in or
+# visitor, browser, last successful delivery, failure count -- no emails or
+# keys), the latest notification sends, and push errors from the backend log.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/notifications-diagnostics.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Inspect notifications on the VM
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i "$CID" python - <<'PY'
+            import asyncio
+            from urllib.parse import urlparse
+            from sqlalchemy import select
+            from app.database import AsyncSessionLocal
+            from app.models.notifications import NotificationLog, PushSubscription, NotificationSettings
+
+            def browser(ua):
+                ua = ua or ""
+                for name in ("Edg/", "OPR/", "Firefox/", "Chrome/", "Safari/"):
+                    if name in ua:
+                        os_ = "Android" if "Android" in ua else "iPhone" if "iPhone" in ua else "Mac" if "Mac OS" in ua else "Windows" if "Windows" in ua else "Linux" if "Linux" in ua else "?"
+                        return f"{name.rstrip('/')} on {os_}"
+                return ua[:40] or "-"
+
+            async def main():
+                async with AsyncSessionLocal() as db:
+                    s = await db.scalar(select(NotificationSettings).limit(1))
+                    print("settings:", "present" if s else "missing", "| vapid key:", bool(s and s.vapid_public_key))
+                    subs = (await db.scalars(select(PushSubscription).order_by(PushSubscription.created_at))).all()
+                    print(f"SUBSCRIPTIONS ({len(subs)}):")
+                    for x in subs:
+                        print(f"  {urlparse(x.endpoint).hostname:32} {'student/admin' if x.user_id else 'visitor':14} {browser(x.user_agent):22} created={x.created_at:%Y-%m-%d %H:%M} last_ok={x.last_success_at} failures={x.failure_count}")
+                    logs = (await db.scalars(select(NotificationLog).order_by(NotificationLog.created_at.desc()).limit(10))).all()
+                    print("RECENT SENDS:")
+                    for l in logs:
+                        print(f"  {l.created_at:%Y-%m-%d %H:%M} {l.kind.value:11} sent={l.push_sent} failed={l.push_failed} emails={l.emails_queued} | {l.title[:50]}")
+            asyncio.run(main())
+            PY
+            echo "PUSH ERRORS IN BACKEND LOG (last 2 days):"
+            docker logs --since 48h "$CID" 2>&1 | grep -i "push failed\|webpush\|notification" | tail -20 || true
