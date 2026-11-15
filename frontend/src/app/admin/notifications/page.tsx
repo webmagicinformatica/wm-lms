@@ -2,6 +2,9 @@ import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
+import { Paginated } from "@/lib/types";
+import { parsePageParams } from "@/lib/admin-list-params";
+import { AdminListFooter } from "@/components/admin/list-footer";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { PushOptIn } from "@/components/push-opt-in";
 import {
@@ -87,13 +90,15 @@ function formatWhen(iso: string) {
 export default async function AdminNotificationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; success?: string }>;
+  searchParams: Promise<{ error?: string; success?: string; page?: string; page_size?: string }>;
 }) {
   await requireRole("ADMIN");
-  const { error, success } = await searchParams;
-  const [{ settings, stats }, log, subscribers] = await Promise.all([
+  const params = await searchParams;
+  const { error, success } = params;
+  const { page, pageSize } = parsePageParams(params);
+  const [{ settings, stats }, { items: log, total: logTotal }, subscribers] = await Promise.all([
     apiFetch<Overview>("/api/admin/notifications"),
-    apiFetch<LogEntry[]>("/api/admin/notifications/log"),
+    apiFetch<Paginated<LogEntry>>(`/api/admin/notifications/log?page=${page}&page_size=${pageSize}`),
     apiFetch<Subscriber[]>("/api/admin/notifications/subscribers"),
   ]);
 
@@ -311,7 +316,9 @@ export default async function AdminNotificationsPage({
       </form>
 
       <section className="flex max-w-4xl flex-col gap-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Recent notifications</h2>
+        <h2 id="notification-log" className="text-sm font-semibold uppercase tracking-wide text-muted">
+          Recent notifications ({logTotal.toLocaleString("en-IN")})
+        </h2>
         {log.length === 0 ? (
           <p className="text-sm text-muted">Nothing sent yet.</p>
         ) : (
@@ -346,6 +353,7 @@ export default async function AdminNotificationsPage({
             </table>
           </div>
         )}
+        <AdminListFooter page={page} pageSize={pageSize} total={logTotal} basePath="/admin/notifications" />
       </section>
     </main>
   );

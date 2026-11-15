@@ -26,3 +26,19 @@ class CourseWaitlistEntryRead(BaseModel):
     email: str
     phone: str | None
     created_at: datetime
+
+
+class CourseWaitlistCourseCount(BaseModel):
+    course_id: UUID
+    course_title: str
+    count: int
+
+
+class CourseWaitlistPage(BaseModel):
+    """One page of waitlist sign-ups, plus per-course totals across every page."""
+
+    items: list[CourseWaitlistEntryRead]
+    total: int
+    page: int
+    page_size: int
+    by_course: list[CourseWaitlistCourseCount]

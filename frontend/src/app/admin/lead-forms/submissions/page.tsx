@@ -4,6 +4,8 @@ import { LeadFormPage, LeadSubmissionPage } from "@/lib/types";
 import { AdminPageTabs, BOOKINGS_TABS } from "@/components/admin/admin-page-tabs";
 import { Pagination } from "@/components/admin/pagination";
 import { PageSizeSelect } from "@/components/admin/page-size-select";
+import { DownloadIcon } from "@/components/ui/icons";
+import { buildQuery } from "@/lib/admin-list-params";
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_PAGE_SIZE = 25;
@@ -90,11 +92,21 @@ export default async function AdminLeadSubmissionsPage({
             Filter
           </button>
         </form>
-        <PageSizeSelect
-          pageSize={pageSize}
-          basePath={BASE_PATH}
-          searchParams={{ q, lead_form_id, classroom_id }}
-        />
+        <div className="flex flex-wrap items-center gap-3">
+          <PageSizeSelect
+            pageSize={pageSize}
+            basePath={BASE_PATH}
+            searchParams={{ q, lead_form_id, classroom_id }}
+          />
+          <a
+            href={`${BASE_PATH}/export${buildQuery({ q, lead_form_id, classroom_id })}`}
+            download
+            className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm hover:bg-background"
+          >
+            <DownloadIcon className="h-4 w-4" />
+            Download CSV
+          </a>
+        </div>
       </div>
 
       {submissions.length === 0 ? (

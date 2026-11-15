@@ -1,12 +1,21 @@
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { CourseWaitlistEntry } from "@/lib/types";
+import { CourseWaitlistPage } from "@/lib/types";
+import { parsePageParams } from "@/lib/admin-list-params";
+import { AdminListFooter } from "@/components/admin/list-footer";
 
-export default async function AdminCourseWaitlistPage() {
+export default async function AdminCourseWaitlistPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string; page_size?: string }>;
+}) {
   await requireRole("ADMIN");
-  const entries = await apiFetch<CourseWaitlistEntry[]>("/api/admin/course-waitlist");
-  const byCourse = new Map<string, number>();
-  for (const e of entries) byCourse.set(e.course_title, (byCourse.get(e.course_title) ?? 0) + 1);
+  const { page, pageSize } = parsePageParams(await searchParams);
+  const {
+    items: entries,
+    total,
+    by_course: byCourse,
+  } = await apiFetch<CourseWaitlistPage>(`/api/admin/course-waitlist?page=${page}&page_size=${pageSize}`);
 
   return (
     <main className="flex w-full flex-1 flex-col gap-4 p-4 sm:p-8">
@@ -18,7 +27,7 @@ export default async function AdminCourseWaitlistPage() {
             from its editor (&ldquo;Mark as coming soon&rdquo;).
           </p>
         </div>
-        {entries.length > 0 && (
+        {total > 0 && (
           <a
             href="/admin/course-waitlist/export"
             download
@@ -29,11 +38,11 @@ export default async function AdminCourseWaitlistPage() {
         )}
       </div>
 
-      {byCourse.size > 0 && (
+      {byCourse.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          {[...byCourse.entries()].map(([title, count]) => (
-            <span key={title} className="rounded-full border border-border bg-surface px-3 py-1 text-xs">
-              {title}: <strong>{count}</strong>
+          {byCourse.map((row) => (
+            <span key={row.course_id} className="rounded-full border border-border bg-surface px-3 py-1 text-xs">
+              {row.course_title}: <strong>{row.count}</strong>
             </span>
           ))}
         </div>
@@ -67,6 +76,7 @@ export default async function AdminCourseWaitlistPage() {
           </table>
         </div>
       )}
+      <AdminListFooter page={page} pageSize={pageSize} total={total} basePath="/admin/course-waitlist" />
     </main>
   );
 }

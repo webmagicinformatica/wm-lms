@@ -9,7 +9,9 @@ from sqlalchemy.orm import selectinload
 
 from app.core.deps import require_role, ensure_course_owner_or_admin
 from app.core.slugify import slugify
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.cart_item import CartItem
 from app.models.certificate import Certificate
 from app.models.certification import Certification, CertificationCourse
@@ -167,6 +169,28 @@ async def list_courses(
     if user.role == Role.INSTRUCTOR:
         query = query.where(Course.instructor_id == user.id)
     return list(await db.scalars(query))
+
+
+@router.get("/admin/courses", response_model=Page[CourseRead])
+async def list_courses_admin_paged(
+    page_params: PageParams = Depends(),
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Page[CourseRead]:
+    """Paginated admin "All Courses" table. /courses (unpaginated, also
+    instructor-scoped) stays for pickers and the instructor dashboard."""
+    query = (
+        select(Course)
+        .order_by(Course.created_at.desc(), Course.id)
+        .options(selectinload(Course.category), selectinload(Course.tags), selectinload(Course.tools))
+    )
+    courses, total = await paginate_scalars(db, query, page_params)
+    return Page[CourseRead](
+        items=[CourseRead.model_validate(c) for c in courses],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
 
 
 @router.get("/courses/{course_id}", response_model=CourseDetailRead)

@@ -1,18 +1,24 @@
+import csv
+import io
 from datetime import datetime, timezone
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.api.routes.subscriptions import LIVE_STATUSES, get_plan_definition
 from app.core.access import get_live_subscription
+from app.core.csv_export import csv_cell
 from app.core.deps import require_role
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionSource, SubscriptionStatus
 from app.models.user import Role, User
+from app.schemas.pagination import Page
 from app.schemas.subscription import (
     SubscriptionAdminRead,
     SubscriptionAdminUpdate,
@@ -27,24 +33,100 @@ router = APIRouter(prefix="/api/admin/subscriptions", tags=["admin-subscriptions
 USER_OPTION = selectinload(Subscription.user)
 
 
-@router.get("", response_model=list[SubscriptionAdminRead])
-async def list_subscriptions(
-    sub_status: SubscriptionStatus | None = Query(default=None, alias="status"),
-    plan: SubscriptionPlan | None = Query(default=None),
-    q: str | None = Query(default=None, description="Search by user email"),
-    _admin: User = Depends(require_role(Role.ADMIN)),
-    db: AsyncSession = Depends(get_db),
-) -> list[SubscriptionAdminRead]:
-    query = select(Subscription).options(USER_OPTION).order_by(Subscription.created_at.desc())
+SUBSCRIPTION_SORT_COLUMNS = {
+    "date": Subscription.created_at,
+    "amount": Subscription.amount,
+    "period_end": Subscription.current_period_end,
+    "email": User.email,
+}
+EXPORT_ROW_LIMIT = 50_000
+
+
+def _filtered_subscriptions(
+    sub_status: SubscriptionStatus | None,
+    plan: SubscriptionPlan | None,
+    q: str | None,
+    ids: list[UUID] | None = None,
+):
+    query = select(Subscription).join(User, User.id == Subscription.user_id).options(USER_OPTION)
     if sub_status is not None:
         query = query.where(Subscription.status == sub_status)
     if plan is not None:
         query = query.where(Subscription.plan == plan)
     if q:
-        query = query.join(User, User.id == Subscription.user_id).where(User.email.ilike(f"%{q}%"))
+        query = query.where(User.email.ilike(f"%{q}%") | User.name.ilike(f"%{q}%"))
+    if ids:
+        query = query.where(Subscription.id.in_(ids))
+    return query
 
-    subscriptions = await db.scalars(query)
-    return [SubscriptionAdminRead.from_subscription(s) for s in subscriptions]
+
+@router.get("", response_model=Page[SubscriptionAdminRead])
+async def list_subscriptions(
+    sub_status: SubscriptionStatus | None = Query(default=None, alias="status"),
+    plan: SubscriptionPlan | None = Query(default=None),
+    q: str | None = Query(default=None, description="Search by user email or name"),
+    sort: Literal["date", "amount", "period_end", "email"] = Query(default="date"),
+    direction: Literal["asc", "desc"] = Query(default="desc", alias="dir"),
+    page_params: PageParams = Depends(),
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Page[SubscriptionAdminRead]:
+    column = SUBSCRIPTION_SORT_COLUMNS[sort]
+    ordering = column.asc().nulls_last() if direction == "asc" else column.desc().nulls_last()
+    query = _filtered_subscriptions(sub_status, plan, q).order_by(ordering, Subscription.id)
+    subscriptions, total = await paginate_scalars(db, query, page_params)
+    return Page[SubscriptionAdminRead](
+        items=[SubscriptionAdminRead.from_subscription(s) for s in subscriptions],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
+
+
+@router.get("/export.csv")
+async def export_subscriptions_csv(
+    sub_status: SubscriptionStatus | None = Query(default=None, alias="status"),
+    plan: SubscriptionPlan | None = Query(default=None),
+    q: str | None = Query(default=None),
+    ids: list[UUID] | None = Query(default=None, description='Only these subscriptions ("Export selected")'),
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    """Same filters as the admin subscriptions table, every matching row
+    (or just the selected `ids`), newest first."""
+    query = (
+        _filtered_subscriptions(sub_status, plan, q, ids)
+        .order_by(Subscription.created_at.desc())
+        .limit(EXPORT_ROW_LIMIT)
+    )
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(
+        ["Name", "Email", "Plan", "Status", "Source", "Amount", "Currency", "Period ends (UTC)",
+         "Created at (UTC)", "Cancelled at (UTC)", "Razorpay subscription", "Note"]
+    )
+    for sub in await db.scalars(query):
+        writer.writerow(
+            [
+                csv_cell(sub.user.name),
+                csv_cell(sub.user.email),
+                sub.plan.value,
+                sub.status.value,
+                sub.source.value,
+                str(sub.amount),
+                sub.currency,
+                sub.current_period_end.strftime("%Y-%m-%d %H:%M") if sub.current_period_end else "",
+                sub.created_at.strftime("%Y-%m-%d %H:%M"),
+                sub.cancelled_at.strftime("%Y-%m-%d %H:%M") if sub.cancelled_at else "",
+                csv_cell(sub.razorpay_subscription_id),
+                csv_cell(sub.note),
+            ]
+        )
+    return Response(
+        content="\ufeff" + buffer.getvalue(),  # BOM so Excel reads UTF-8 names correctly
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="subscriptions.csv"'},
+    )
 
 
 @router.get("/summary", response_model=SubscriptionSummary)

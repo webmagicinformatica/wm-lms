@@ -265,3 +265,20 @@ class QuizAttemptAdminRead(BaseModel):
             passed=attempt.passed,
             created_at=attempt.created_at,
         )
+
+
+class QuizAttemptAdminSummary(BaseModel):
+    """Totals over the whole filtered set (not just the current page)."""
+
+    total_attempts: int
+    passed: int
+    exam_attempts: int
+    courses: int
+
+
+class QuizAttemptAdminListResponse(BaseModel):
+    items: list[QuizAttemptAdminRead]
+    total: int
+    page: int
+    page_size: int
+    summary: QuizAttemptAdminSummary

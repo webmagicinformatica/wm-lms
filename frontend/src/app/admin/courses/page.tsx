@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { Course, EnrollmentCountByCourse, OrderSummary } from "@/lib/types";
+import { Course, EnrollmentCountByCourse, OrderSummary, Paginated } from "@/lib/types";
 import { AdminCoursesTable, CourseRow } from "@/components/admin/admin-courses-table";
 import { AdminPageTabs, COURSES_TABS } from "@/components/admin/admin-page-tabs";
 import { Pagination } from "@/components/admin/pagination";
@@ -23,8 +23,8 @@ export default async function AdminCoursesPage({
     ? Number(pageSizeParam)
     : DEFAULT_PAGE_SIZE;
 
-  const [courses, enrollmentCounts, orderSummary] = await Promise.all([
-    apiFetch<Course[]>("/api/courses"),
+  const [{ items: courses, total }, enrollmentCounts, orderSummary] = await Promise.all([
+    apiFetch<Paginated<Course>>(`/api/admin/courses?page=${page}&page_size=${pageSize}`),
     apiFetch<EnrollmentCountByCourse[]>("/api/admin/enrollments/counts-by-course"),
     apiFetch<OrderSummary>("/api/admin/orders/summary"),
   ]);
@@ -32,12 +32,11 @@ export default async function AdminCoursesPage({
   const enrolledCountByCourse = new Map(enrollmentCounts.map((row) => [row.course_id, row.count]));
   const revenueByCourse = new Map(orderSummary.by_course.map((row) => [row.course_id, row.total_revenue]));
 
-  const rows: CourseRow[] = courses.map((course) => ({
+  const pageRows: CourseRow[] = courses.map((course) => ({
     ...course,
     enrolledCount: enrolledCountByCourse.get(course.id) ?? 0,
     revenue: revenueByCourse.get(course.id) ?? null,
   }));
-  const pageRows = rows.slice((page - 1) * pageSize, page * pageSize);
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
@@ -45,7 +44,7 @@ export default async function AdminCoursesPage({
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">All Courses</h1>
-          <p className="text-sm text-muted">{courses.length} total</p>
+          <p className="text-sm text-muted">{total} total</p>
         </div>
         <Link
           href="/instructor/courses/new"
@@ -55,7 +54,7 @@ export default async function AdminCoursesPage({
         </Link>
       </div>
 
-      {courses.length === 0 ? (
+      {total === 0 ? (
         <p className="text-sm text-muted">No courses yet.</p>
       ) : (
         <>
@@ -66,7 +65,7 @@ export default async function AdminCoursesPage({
           <Pagination
             page={page}
             pageSize={pageSize}
-            total={rows.length}
+            total={total}
             basePath="/admin/courses"
             searchParams={{ page_size: String(pageSize) }}
           />

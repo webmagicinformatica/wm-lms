@@ -5,6 +5,7 @@ from app.api.routes import (
     admin_backups,
     admin_candidates,
     admin_email,
+    admin_exports,
     admin_errors,
     admin_gmail_oauth,
     admin_google_calendar,
@@ -95,6 +96,7 @@ api_router.include_router(admin_users.router)
 api_router.include_router(admin_backups.router)
 api_router.include_router(admin_email.router)
 api_router.include_router(admin_errors.router)
+api_router.include_router(admin_exports.router)
 api_router.include_router(admin_google_contacts.router)
 api_router.include_router(admin_google_calendar.router)
 api_router.include_router(admin_gmail_oauth.router)

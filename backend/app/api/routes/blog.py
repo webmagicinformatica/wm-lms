@@ -8,7 +8,9 @@ from sqlalchemy.orm import selectinload
 
 from app.core.deps import get_current_user, get_current_user_optional, require_role
 from app.core.slugify import slugify
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.blog import BlogPost, BlogPostStatus
 from app.models.blog_bookmark import BlogPostBookmark
 from app.models.taxonomy import Category
@@ -68,14 +70,20 @@ async def create_blog_post(
     return BlogPostRead.from_post(post)
 
 
-@router.get("/admin/blog", response_model=list[BlogPostRead])
+@router.get("/admin/blog", response_model=Page[BlogPostRead])
 async def list_blog_posts_admin(
+    page_params: PageParams = Depends(),
     _: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
-) -> list[BlogPostRead]:
-    query = select(BlogPost).order_by(BlogPost.created_at.desc()).options(*DETAIL_OPTIONS)
-    posts = list(await db.scalars(query))
-    return [BlogPostRead.from_post(post) for post in posts]
+) -> Page[BlogPostRead]:
+    query = select(BlogPost).order_by(BlogPost.created_at.desc(), BlogPost.id).options(*DETAIL_OPTIONS)
+    posts, total = await paginate_scalars(db, query, page_params)
+    return Page[BlogPostRead](
+        items=[BlogPostRead.from_post(post) for post in posts],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
 
 
 @router.get("/admin/blog/{post_id}", response_model=BlogPostRead)

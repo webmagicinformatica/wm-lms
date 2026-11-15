@@ -1,11 +1,16 @@
-from datetime import datetime, timezone
+import csv
+import io
+from datetime import date, datetime, time, timedelta, timezone
+from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import delete, func, select, update
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from sqlalchemy import String, cast, delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.csv_export import csv_cell
 from app.core.deps import require_role
+from app.core.pagination import count_rows
 from app.database import get_db
 from app.models.course import Course
 from app.models.enrollment import Enrollment, EnrollmentSource
@@ -15,28 +20,157 @@ from app.models.razorpay_payment import RazorpayPayment
 from app.models.classroom import Classroom
 from app.models.user import Role, User
 from app.schemas.manual_payment import ManualPaymentCreate
-from app.schemas.order import OrderByCourse, OrderByMonth, OrderByClassroom, OrderRead, OrderSummary
+from app.schemas.order import (
+    AdminOrderListResponse,
+    AdminOrderRead,
+    OrderByClassroom,
+    OrderByCourse,
+    OrderByMonth,
+    OrderRead,
+    OrderSummary,
+)
 from app.services.enrollment import enroll_user
 
 router = APIRouter(prefix="/api/admin", tags=["admin-payments"])
 
 
-@router.get("/orders", response_model=list[OrderRead])
-async def list_orders(
-    order_status: OrderStatus | None = Query(default=None, alias="status"),
-    course_id: UUID | None = Query(default=None),
-    classroom_id: UUID | None = Query(default=None),
-    _admin: User = Depends(require_role(Role.ADMIN)),
-    db: AsyncSession = Depends(get_db),
-) -> list[Order]:
-    query = select(Order).order_by(Order.created_at.desc())
+ORDER_SORT_COLUMNS = {"date": Order.created_at, "amount": Order.amount}
+EXPORT_ROW_LIMIT = 50_000
+
+
+def _item_title_expr():
+    return func.coalesce(Course.title, Classroom.title)
+
+
+def _orders_query(
+    order_status: OrderStatus | None,
+    course_id: UUID | None,
+    classroom_id: UUID | None,
+    q: str | None,
+    date_from: date | None,
+    date_to: date | None,
+    ids: list[UUID] | None = None,
+):
+    """Orders joined to their buyer and purchased item, with the admin
+    table's filters applied. Selects (Order, User, item title)."""
+    query = (
+        select(Order, User, _item_title_expr().label("item_title"))
+        .join(User, User.id == Order.user_id)
+        .outerjoin(Course, Course.id == Order.course_id)
+        .outerjoin(Classroom, Classroom.id == Order.classroom_id)
+    )
     if order_status is not None:
         query = query.where(Order.status == order_status)
     if course_id is not None:
         query = query.where(Order.course_id == course_id)
     if classroom_id is not None:
         query = query.where(Order.classroom_id == classroom_id)
-    return list(await db.scalars(query))
+    if date_from is not None:
+        query = query.where(Order.created_at >= datetime.combine(date_from, time.min, tzinfo=timezone.utc))
+    if date_to is not None:
+        # Inclusive of the whole "to" day.
+        query = query.where(
+            Order.created_at < datetime.combine(date_to + timedelta(days=1), time.min, tzinfo=timezone.utc)
+        )
+    if ids:
+        query = query.where(Order.id.in_(ids))
+    if q:
+        term = f"%{q.strip()}%"
+        query = query.where(
+            User.name.ilike(term)
+            | User.email.ilike(term)
+            | cast(Order.id, String).ilike(term)
+            | Course.title.ilike(term)
+            | Classroom.title.ilike(term)
+        )
+    return query
+
+
+def _to_admin_order(order: Order, user: User, item_title: str | None) -> AdminOrderRead:
+    return AdminOrderRead(
+        **OrderRead.model_validate(order).model_dump(),
+        user_name=user.name,
+        user_email=user.email,
+        item_title=item_title,
+    )
+
+
+@router.get("/orders", response_model=AdminOrderListResponse)
+async def list_orders(
+    order_status: OrderStatus | None = Query(default=None, alias="status"),
+    course_id: UUID | None = Query(default=None),
+    classroom_id: UUID | None = Query(default=None),
+    q: str | None = Query(default=None, description="Search buyer name/email, order ID, or item title"),
+    date_from: date | None = Query(default=None, description="Created on/after this day (UTC)"),
+    date_to: date | None = Query(default=None, description="Created on/before this day (UTC)"),
+    sort: Literal["date", "amount"] = Query(default="date"),
+    direction: Literal["asc", "desc"] = Query(default="desc", alias="dir"),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=25, ge=1, le=100),
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> AdminOrderListResponse:
+    query = _orders_query(order_status, course_id, classroom_id, q, date_from, date_to)
+    total = await count_rows(db, query)
+
+    column = ORDER_SORT_COLUMNS[sort]
+    ordering = column.asc() if direction == "asc" else column.desc()
+    rows = (
+        await db.execute(
+            query.order_by(ordering, Order.id).offset((page - 1) * page_size).limit(page_size)
+        )
+    ).all()
+    return AdminOrderListResponse(
+        items=[_to_admin_order(order, user, title) for order, user, title in rows],
+        total=total,
+        page=page,
+        page_size=page_size,
+    )
+
+
+@router.get("/orders/export.csv")
+async def export_orders_csv(
+    order_status: OrderStatus | None = Query(default=None, alias="status"),
+    course_id: UUID | None = Query(default=None),
+    classroom_id: UUID | None = Query(default=None),
+    q: str | None = Query(default=None),
+    date_from: date | None = Query(default=None),
+    date_to: date | None = Query(default=None),
+    ids: list[UUID] | None = Query(default=None, description="Only these orders (\"Export selected\")"),
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    """Same filters as the admin orders table, every matching row (or just
+    the selected `ids`), newest first."""
+    query = _orders_query(order_status, course_id, classroom_id, q, date_from, date_to, ids)
+    rows = (await db.execute(query.order_by(Order.created_at.desc()).limit(EXPORT_ROW_LIMIT))).all()
+
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow(
+        ["Order ID", "Customer", "Email", "Item", "Amount", "Currency", "Status", "Method",
+         "Created at (UTC)", "Paid at (UTC)"]
+    )
+    for order, user, item_title in rows:
+        writer.writerow(
+            [
+                str(order.id),
+                csv_cell(user.name),
+                csv_cell(user.email),
+                csv_cell(item_title),
+                str(order.amount),
+                order.currency,
+                order.status.value,
+                order.payment_method.value,
+                order.created_at.strftime("%Y-%m-%d %H:%M"),
+                order.paid_at.strftime("%Y-%m-%d %H:%M") if order.paid_at else "",
+            ]
+        )
+    return Response(
+        content="\ufeff" + buffer.getvalue(),  # BOM so Excel reads UTF-8 names correctly
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="orders.csv"'},
+    )
 
 
 @router.delete("/orders/{order_id}", status_code=status.HTTP_204_NO_CONTENT)
