@@ -1909,3 +1909,83 @@ export type CourseWaitlistEntry = {
   phone: string | null;
   created_at: string;
 };
+
+// --- Student dashboard (slim SQL-aggregate endpoints) ---
+
+/** GET /api/student/enrollment-summaries -- most recently studied first. */
+export type StudentEnrollmentSummary = {
+  enrollment_id: string;
+  course_id: string;
+  slug: string;
+  title: string;
+  thumbnail_url: string | null;
+  category_id: string | null;
+  category_name: string | null;
+  status: EnrollmentStatus;
+  enrolled_at: string;
+  lesson_count: number;
+  completed_count: number;
+  percent: number;
+  last_activity_at: string | null;
+  next_lesson_id: string | null;
+  next_lesson_title: string | null;
+  next_section_title: string | null;
+};
+
+/** GET /api/student/courses/{course_id}/enrollment */
+export type EnrollmentCheck = {
+  course_id: string;
+  enrolled: boolean;
+};
+
+/** GET /api/student/courses/{course_id}/up-next */
+export type UpNextLesson = {
+  lesson_id: string;
+  title: string;
+  type: LessonType;
+  duration_seconds: number | null;
+  section_title: string;
+  section_number: number;
+  lesson_number: number;
+};
+
+export type ActivityDay = {
+  date: string;
+  lessons_completed: number;
+};
+
+export type NextMilestone = {
+  id: string;
+  title: string;
+  icon_url: string | null;
+  points: number;
+  trigger_type: MilestoneTriggerType;
+  threshold: number;
+  current: number;
+};
+
+/** GET /api/student/dashboard/activity -- counted in lessons; the app
+ * doesn't track time spent. */
+export type StudentDashboardActivity = {
+  timezone: string;
+  today: string;
+  week: ActivityDay[];
+  streak_days: number;
+  studied_today: boolean;
+  lessons_this_week: number;
+  lessons_last_week: number;
+  courses_completed: number;
+  certificates_earned: number;
+  next_milestone: NextMilestone | null;
+};
+
+/** GET /api/student/recommendations */
+export type CourseRecommendation = {
+  course_id: string;
+  slug: string;
+  title: string;
+  thumbnail_url: string | null;
+  category_name: string | null;
+  lesson_count: number;
+  reason: string;
+};

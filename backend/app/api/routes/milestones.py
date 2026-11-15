@@ -20,7 +20,7 @@ from app.schemas.milestone import (
     MilestoneStudentRead,
     MilestoneUpdate,
 )
-from app.services.milestone import admin_award_milestone, admin_revoke_milestone_award, check_and_award_milestones
+from app.services.milestone import admin_award_milestone, admin_revoke_milestone_award
 
 router = APIRouter(prefix="/api", tags=["milestones"])
 
@@ -186,7 +186,8 @@ async def list_my_milestones(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> list[MilestoneStudentRead]:
-    await check_and_award_milestones(db, user)
+    # Read-only: awards are granted by the events that earn them (see
+    # app.services.rewards), never as a side effect of viewing this list.
     milestones = list(await db.scalars(select(Milestone).order_by(Milestone.created_at.asc())))
     awards = {
         a.milestone_id: a

@@ -1,7 +1,9 @@
 from uuid import UUID
 
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.models.achievement import (
     Achievement,
@@ -65,6 +67,18 @@ async def _existing_achievement_award(
     )
 
 
+async def _insert_award_if_absent(db: AsyncSession, user_id: UUID, achievement: Achievement) -> UUID | None:
+    """INSERT ... ON CONFLICT DO NOTHING on the (user, achievement) unique
+    constraint -- see app.services.milestone._insert_award_if_absent."""
+    stmt = (
+        pg_insert(AchievementAward)
+        .values(user_id=user_id, achievement_id=achievement.id, points_awarded=achievement.points)
+        .on_conflict_do_nothing(constraint="uq_achievement_award_user_achievement")
+        .returning(AchievementAward.id)
+    )
+    return (await db.execute(stmt)).scalar_one_or_none()
+
+
 async def award_achievement_if_eligible(
     db: AsyncSession, user: User, achievement: Achievement
 ) -> AchievementAward | None:
@@ -72,21 +86,24 @@ async def award_achievement_if_eligible(
         return None
     if not await _is_eligible(db, user.id, achievement):
         return None
-    award = AchievementAward(
-        user_id=user.id, achievement_id=achievement.id, points_awarded=achievement.points
-    )
-    db.add(award)
-    await db.flush()
+    award_id = await _insert_award_if_absent(db, user.id, achievement)
+    if award_id is None:
+        # Nothing was written (a concurrent request awarded it first), so
+        # there's nothing to roll back.
+        return None
     await write_ledger_entry(
         db,
         user.id,
         points=achievement.points,
         source_type=PointsLedgerSourceType.ACHIEVEMENT,
-        achievement_award_id=award.id,
+        achievement_award_id=award_id,
     )
     await db.commit()
-    await db.refresh(award, attribute_names=["achievement"])
-    return award
+    return await db.scalar(
+        select(AchievementAward)
+        .where(AchievementAward.id == award_id)
+        .options(selectinload(AchievementAward.achievement))
+    )
 
 
 async def check_and_award_achievements(db: AsyncSession, user: User) -> list[AchievementAward]:
@@ -120,21 +137,18 @@ async def admin_award_achievement(db: AsyncSession, user: User, achievement: Ach
             await db.refresh(existing)
         return existing
 
-    award = AchievementAward(
-        user_id=user.id, achievement_id=achievement.id, points_awarded=achievement.points
-    )
-    db.add(award)
-    await db.flush()
+    award_id = await _insert_award_if_absent(db, user.id, achievement)
+    if award_id is None:
+        return await _existing_achievement_award(db, user.id, achievement.id)
     await write_ledger_entry(
         db,
         user.id,
         points=achievement.points,
         source_type=PointsLedgerSourceType.ACHIEVEMENT,
-        achievement_award_id=award.id,
+        achievement_award_id=award_id,
     )
     await db.commit()
-    await db.refresh(award)
-    return award
+    return await db.get(AchievementAward, award_id)
 
 
 async def admin_revoke_achievement_award(db: AsyncSession, award: AchievementAward) -> AchievementAward:
