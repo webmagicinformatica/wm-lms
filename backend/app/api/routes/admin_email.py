@@ -4,7 +4,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.crypto import encrypt_secret
 from app.core.deps import require_role
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.email import EmailLog, EmailTrigger, SmtpSettings
 from app.models.user import Role, User
 from app.schemas.email import (
@@ -142,11 +144,17 @@ async def test_trigger(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
 
 
-@router.get("/logs", response_model=list[EmailLogRead])
+@router.get("/logs", response_model=Page[EmailLogRead])
 async def list_logs(
+    page_params: PageParams = Depends(),
     _admin: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
-) -> list[EmailLog]:
-    return list(
-        await db.scalars(select(EmailLog).order_by(EmailLog.created_at.desc()).limit(100))
+) -> Page[EmailLogRead]:
+    query = select(EmailLog).order_by(EmailLog.created_at.desc(), EmailLog.id)
+    logs, total = await paginate_scalars(db, query, page_params)
+    return Page[EmailLogRead](
+        items=[EmailLogRead.model_validate(log) for log in logs],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
     )

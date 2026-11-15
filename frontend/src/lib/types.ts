@@ -2086,3 +2086,58 @@ export type AdminSearchResult = {
 };
 
 export type AdminSearchResponse = { query: string; results: AdminSearchResult[] };
+
+// ---- Admin tables: paginated list envelopes (page/page_size/total) ----
+
+/** Shape of every paginated admin list endpoint (backend schemas/pagination.py Page[T]). */
+export type Paginated<T> = {
+  items: T[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type AdminOrder = Order & {
+  user_name: string;
+  user_email: string;
+  item_title: string | null;
+};
+
+export type AdminOrderListResponse = Paginated<AdminOrder>;
+
+export type QuizAttemptAdminSummary = {
+  total_attempts: number;
+  passed: number;
+  exam_attempts: number;
+  courses: number;
+};
+
+export type QuizAttemptAdminListResponse = Paginated<QuizAttemptAdmin> & {
+  summary: QuizAttemptAdminSummary;
+};
+
+export type CandidateListSummary = {
+  total_profiles: number;
+  with_cv: number;
+  premium: number;
+};
+
+export type CandidateListResponse = Paginated<CandidateProfile> & {
+  summary: CandidateListSummary;
+};
+
+export type EventAdminPage = Paginated<Event> & {
+  /** Registration count per event id, for the events on this page. */
+  registration_counts: Record<string, number>;
+};
+
+export type CourseWaitlistCourseCount = {
+  course_id: string;
+  course_title: string;
+  count: number;
+};
+
+export type CourseWaitlistPage = Paginated<CourseWaitlistEntry> & {
+  /** Sign-ups per course across every page. */
+  by_course: CourseWaitlistCourseCount[];
+};

@@ -8,7 +8,9 @@ from sqlalchemy.orm import selectinload
 
 from app.core.deps import require_role
 from app.core.slugify import slugify
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.cart_item import CartItem
 from app.models.certificate import Certificate
 from app.models.course import Course, CourseStatus, Section, SectionLesson, SectionQuiz
@@ -132,6 +134,32 @@ async def list_classrooms_admin(
         )
     )
     return list(await db.scalars(query))
+
+
+@router.get("/admin/classrooms/paged", response_model=Page[ClassroomRead])
+async def list_classrooms_admin_paged(
+    page_params: PageParams = Depends(),
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Page[ClassroomRead]:
+    """Paginated admin classrooms table (the unpaginated /admin/classrooms
+    stays for pickers and the dashboard)."""
+    query = (
+        select(Classroom)
+        .order_by(Classroom.created_at.desc(), Classroom.id)
+        .options(
+            selectinload(Classroom.category),
+            selectinload(Classroom.tags),
+            selectinload(Classroom.tools),
+        )
+    )
+    classrooms, total = await paginate_scalars(db, query, page_params)
+    return Page[ClassroomRead](
+        items=[ClassroomRead.model_validate(c) for c in classrooms],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
 
 
 @router.get("/admin/classrooms/{classroom_id}", response_model=ClassroomDetailRead)

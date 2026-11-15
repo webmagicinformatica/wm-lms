@@ -8,7 +8,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import require_role
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.db_backup import BackupSettings, BackupStatus, BackupTrigger, DbBackup
 from app.models.user import Role, User
 from app.schemas.db_backup import BackupSettingsRead, BackupSettingsUpdate, DbBackupRead
@@ -58,12 +60,20 @@ async def update_backup_settings_route(
     return settings
 
 
-@router.get("", response_model=list[DbBackupRead])
+@router.get("", response_model=Page[DbBackupRead])
 async def list_backups(
+    page_params: PageParams = Depends(),
     _admin: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
-) -> list[DbBackup]:
-    return list(await db.scalars(select(DbBackup).order_by(DbBackup.started_at.desc()).limit(50)))
+) -> Page[DbBackupRead]:
+    query = select(DbBackup).order_by(DbBackup.started_at.desc(), DbBackup.id)
+    backups, total = await paginate_scalars(db, query, page_params)
+    return Page[DbBackupRead](
+        items=[DbBackupRead.model_validate(b) for b in backups],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
 
 
 @router.post("/run", response_model=DbBackupRead, status_code=status.HTTP_202_ACCEPTED)

@@ -6,7 +6,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import get_current_user, require_role
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.certificate import Certificate, CertificateStatus
 from app.models.classroom import Classroom
 from app.models.course import Course
@@ -99,19 +101,24 @@ async def download_certificate_by_number(
     return _pdf_response(certificate.id, certificate.certificate_number)
 
 
-@router.get("/admin/certificates", response_model=list[CertificateAdminRead])
+@router.get("/admin/certificates", response_model=Page[CertificateAdminRead])
 async def list_certificates_admin(
+    page_params: PageParams = Depends(),
     _: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
-) -> list[Certificate]:
-    certificates = list(
-        await db.scalars(
-            select(Certificate)
-            .order_by(Certificate.issued_at.desc())
-            .options(*DETAIL_OPTIONS, selectinload(Certificate.user))
-        )
+) -> Page[CertificateAdminRead]:
+    query = (
+        select(Certificate)
+        .order_by(Certificate.issued_at.desc(), Certificate.id)
+        .options(*DETAIL_OPTIONS, selectinload(Certificate.user))
     )
-    return [CertificateAdminRead.from_certificate(c) for c in certificates]
+    certificates, total = await paginate_scalars(db, query, page_params)
+    return Page[CertificateAdminRead](
+        items=[CertificateAdminRead.from_certificate(c) for c in certificates],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
+    )
 
 
 @router.patch("/admin/certificates/{certificate_id}", response_model=CertificateAdminRead)

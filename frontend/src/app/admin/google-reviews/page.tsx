@@ -1,6 +1,8 @@
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { GoogleReviewsStatus, AdminGoogleReview } from "@/lib/types";
+import { GoogleReviewsStatus, AdminGoogleReview, Paginated } from "@/lib/types";
+import { parsePageParams } from "@/lib/admin-list-params";
+import { AdminListFooter } from "@/components/admin/list-footer";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { AdminPageTabs, INTEGRATIONS_TABS } from "@/components/admin/admin-page-tabs";
 import { syncGoogleReviewsAction, addManualReviewAction, deleteReviewAction } from "./actions";
@@ -10,14 +12,16 @@ const RATINGS = [5, 4, 3, 2, 1];
 export default async function AdminGoogleReviewsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; success?: string }>;
+  searchParams: Promise<{ error?: string; success?: string; page?: string; page_size?: string }>;
 }) {
   await requireRole("ADMIN");
-  const { error, success } = await searchParams;
+  const params = await searchParams;
+  const { error, success } = params;
+  const { page, pageSize } = parsePageParams(params);
 
-  const [status, reviews] = await Promise.all([
+  const [status, { items: reviews, total }] = await Promise.all([
     apiFetch<GoogleReviewsStatus>("/api/admin/reviews/status"),
-    apiFetch<AdminGoogleReview[]>("/api/admin/reviews"),
+    apiFetch<Paginated<AdminGoogleReview>>(`/api/admin/reviews?page=${page}&page_size=${pageSize}`),
   ]);
 
   return (
@@ -166,7 +170,7 @@ export default async function AdminGoogleReviewsPage({
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-semibold">Current Reviews</h2>
+        <h2 className="text-sm font-semibold">Current Reviews ({total})</h2>
 
         {reviews.length === 0 ? (
           <p className="text-sm text-muted">No reviews yet.</p>
@@ -218,6 +222,7 @@ export default async function AdminGoogleReviewsPage({
             ))}
           </div>
         )}
+        <AdminListFooter page={page} pageSize={pageSize} total={total} basePath="/admin/google-reviews" />
       </section>
     </main>
   );

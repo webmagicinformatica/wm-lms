@@ -8,7 +8,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import get_current_user_optional, require_role
 from app.core.rate_limit import rate_limit
+from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
+from app.schemas.pagination import Page
 from app.models.notifications import NotificationLog, PushSubscription
 from app.models.user import Role, User
 from app.schemas.notifications import (
@@ -165,12 +167,19 @@ async def update_settings(
     return settings
 
 
-@router.get("/admin/notifications/log", response_model=list[NotificationLogRead])
+@router.get("/admin/notifications/log", response_model=Page[NotificationLogRead])
 async def get_log(
-    _: User = Depends(require_role(Role.ADMIN)), db: AsyncSession = Depends(get_db)
-) -> list[NotificationLog]:
-    return list(
-        (await db.scalars(select(NotificationLog).order_by(NotificationLog.created_at.desc()).limit(50))).all()
+    page_params: PageParams = Depends(),
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> Page[NotificationLogRead]:
+    query = select(NotificationLog).order_by(NotificationLog.created_at.desc(), NotificationLog.id)
+    entries, total = await paginate_scalars(db, query, page_params)
+    return Page[NotificationLogRead](
+        items=[NotificationLogRead.model_validate(e) for e in entries],
+        total=total,
+        page=page_params.page,
+        page_size=page_params.page_size,
     )
 
 

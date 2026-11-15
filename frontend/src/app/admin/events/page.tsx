@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
-import { Event, EventRegistration } from "@/lib/types";
+import { EventAdminPage } from "@/lib/types";
 import { AdminEventsTable, EventRow } from "@/components/admin/admin-events-table";
 import { AdminPageTabs, CLASSROOMS_TABS } from "@/components/admin/admin-page-tabs";
 import { Pagination } from "@/components/admin/pagination";
@@ -23,18 +23,15 @@ export default async function AdminEventsPage({
     ? Number(pageSizeParam)
     : DEFAULT_PAGE_SIZE;
 
-  const events = await apiFetch<Event[]>("/api/admin/events");
-  const pageEvents = events.slice((page - 1) * pageSize, page * pageSize);
+  const {
+    items: pageEvents,
+    total,
+    registration_counts: registrationCounts,
+  } = await apiFetch<EventAdminPage>(`/api/admin/events/paged?page=${page}&page_size=${pageSize}`);
 
-  const registrationCounts = await Promise.all(
-    pageEvents.map((event) =>
-      apiFetch<EventRegistration[]>(`/api/admin/events/${event.id}/registrations`).then((regs) => regs.length),
-    ),
-  );
-
-  const pageRows: EventRow[] = pageEvents.map((event, i) => ({
+  const pageRows: EventRow[] = pageEvents.map((event) => ({
     ...event,
-    registrationCount: registrationCounts[i],
+    registrationCount: registrationCounts[event.id] ?? 0,
   }));
 
   return (
@@ -43,7 +40,7 @@ export default async function AdminEventsPage({
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">Events</h1>
-          <p className="text-sm text-muted">{events.length} total</p>
+          <p className="text-sm text-muted">{total} total</p>
         </div>
         <Link
           href="/admin/events/new"
@@ -53,7 +50,7 @@ export default async function AdminEventsPage({
         </Link>
       </div>
 
-      {events.length === 0 ? (
+      {total === 0 ? (
         <p className="text-sm text-muted">No events yet.</p>
       ) : (
         <>
@@ -64,7 +61,7 @@ export default async function AdminEventsPage({
           <Pagination
             page={page}
             pageSize={pageSize}
-            total={events.length}
+            total={total}
             basePath="/admin/events"
             searchParams={{ page_size: String(pageSize) }}
           />

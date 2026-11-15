@@ -52,6 +52,22 @@ class OrderRead(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class AdminOrderRead(OrderRead):
+    """An order row for the admin orders table, with the buyer and the
+    purchased item resolved so the table doesn't need follow-up lookups."""
+
+    user_name: str
+    user_email: str
+    item_title: str | None
+
+
+class AdminOrderListResponse(BaseModel):
+    items: list[AdminOrderRead]
+    total: int
+    page: int
+    page_size: int
+
+
 class OrderByCourse(BaseModel):
     course_id: UUID
     course_title: str
