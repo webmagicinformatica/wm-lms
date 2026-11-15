@@ -1,8 +1,9 @@
 import Link from "next/link";
 
 import { requireRole } from "@/lib/dal";
-import { apiFetch } from "@/lib/api-client";
+import { apiFetch, settledOrNull } from "@/lib/api-client";
 import {
+  User,
   AdminEnrollmentListResponse,
   CandidateProfile,
   Certification,
@@ -16,6 +17,16 @@ import {
 } from "@/lib/types";
 import { StatTile } from "@/components/admin/stat-tile";
 import { LogoutButton } from "@/components/logout-button";
+
+// Shown on a tile whose backing API call failed (see settledOrNull).
+const UNAVAILABLE = "—";
+
+// The admin events endpoint returns past events too; only future starts
+// count as "upcoming".
+function countUpcoming(events: Event[]) {
+  const now = Date.now();
+  return events.filter((e) => new Date(e.starts_at).getTime() > now).length;
+}
 
 type QuickLink = { label: string; href: string; hint?: string };
 type Section = { title: string; links: QuickLink[] };
@@ -51,51 +62,81 @@ const SECTIONS: Section[] = [
 ];
 
 export default async function AdminDashboard() {
-  const session = await requireRole("ADMIN");
+  await requireRole("ADMIN");
 
-  const [courses, classrooms, events, learningPaths, certifications, enrollments, jobs, candidates, orderSummary, subscriptionSummary] =
-    await Promise.all([
-      apiFetch<Course[]>("/api/courses"),
-      apiFetch<Classroom[]>("/api/admin/classrooms"),
-      apiFetch<Event[]>("/api/admin/events"),
-      apiFetch<LearningPath[]>("/api/admin/learning-paths"),
-      apiFetch<Certification[]>("/api/admin/certifications"),
-      apiFetch<AdminEnrollmentListResponse>("/api/admin/enrollments?page_size=1"),
-      apiFetch<Job[]>("/api/admin/jobs"),
-      apiFetch<CandidateProfile[]>("/api/admin/candidates"),
-      apiFetch<OrderSummary>("/api/admin/orders/summary"),
-      apiFetch<SubscriptionSummary>("/api/admin/subscriptions/summary"),
-    ]);
+  // allSettled, not all: one slow or failing endpoint shows "—" on its own
+  // tile(s) rather than throwing the whole dashboard into the error screen.
+  const results = await Promise.allSettled([
+    apiFetch<User>("/api/auth/me"),
+    apiFetch<Course[]>("/api/courses"),
+    apiFetch<Classroom[]>("/api/admin/classrooms"),
+    apiFetch<Event[]>("/api/admin/events"),
+    apiFetch<LearningPath[]>("/api/admin/learning-paths"),
+    apiFetch<Certification[]>("/api/admin/certifications"),
+    apiFetch<AdminEnrollmentListResponse>("/api/admin/enrollments?page_size=1"),
+    apiFetch<Job[]>("/api/admin/jobs"),
+    apiFetch<CandidateProfile[]>("/api/admin/candidates"),
+    apiFetch<OrderSummary>("/api/admin/orders/summary"),
+    apiFetch<SubscriptionSummary>("/api/admin/subscriptions/summary"),
+  ]);
+  const me = settledOrNull(results[0], "me");
+  const courses = settledOrNull(results[1], "courses");
+  const classrooms = settledOrNull(results[2], "classrooms");
+  const events = settledOrNull(results[3], "events");
+  const learningPaths = settledOrNull(results[4], "learning paths");
+  const certifications = settledOrNull(results[5], "certifications");
+  const enrollments = settledOrNull(results[6], "enrollments");
+  const jobs = settledOrNull(results[7], "jobs");
+  const candidates = settledOrNull(results[8], "candidates");
+  const orderSummary = settledOrNull(results[9], "order summary");
+  const subscriptionSummary = settledOrNull(results[10], "subscription summary");
 
-  const publishedCourses = courses.filter((c) => c.status === "PUBLISHED").length;
-  const publishedClassrooms = classrooms.filter((p) => p.status === "PUBLISHED").length;
-  const openJobs = jobs.filter((j) => j.status === "PUBLISHED").length;
-  const catalogItems = courses.length + classrooms.length + learningPaths.length + certifications.length;
+  const upcomingEvents = events ? countUpcoming(events) : undefined;
+  const publishedCourses = courses?.filter((c) => c.status === "PUBLISHED").length;
+  const publishedClassrooms = classrooms?.filter((p) => p.status === "PUBLISHED").length;
+  const openJobs = jobs?.filter((j) => j.status === "PUBLISHED").length;
+  const catalogItems =
+    courses && classrooms && learningPaths && certifications
+      ? courses.length + classrooms.length + learningPaths.length + certifications.length
+      : null;
 
   return (
     <main className="flex flex-1 flex-col gap-8 p-8">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">Admin dashboard</h1>
-          <p className="text-sm text-muted">Signed in as {session.userId}</p>
+          {me && (
+            <p className="text-sm text-muted">
+              Signed in as {me.name} ({me.email})
+            </p>
+          )}
         </div>
         <LogoutButton />
       </div>
 
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        <StatTile label="Total revenue" value={`₹${orderSummary.total_revenue}`} />
-        <StatTile label="Paid orders" value={String(orderSummary.total_orders)} />
-        <StatTile label="Active subscribers" value={String(subscriptionSummary.active_count)} />
-        <StatTile label="Catalog items" value={String(catalogItems)} />
-        <StatTile label="Enrollments" value={String(enrollments.total)} />
-        <StatTile label="Candidates" value={String(candidates.length)} />
+        <StatTile label="Total revenue" value={orderSummary ? `₹${orderSummary.total_revenue}` : UNAVAILABLE} />
+        <StatTile label="Paid orders" value={orderSummary ? String(orderSummary.total_orders) : UNAVAILABLE} />
+        <StatTile
+          label="Active subscribers"
+          value={subscriptionSummary ? String(subscriptionSummary.active_count) : UNAVAILABLE}
+        />
+        <StatTile label="Catalog items" value={catalogItems !== null ? String(catalogItems) : UNAVAILABLE} />
+        <StatTile label="Enrollments" value={enrollments ? String(enrollments.total) : UNAVAILABLE} />
+        <StatTile label="Candidates" value={candidates ? String(candidates.length) : UNAVAILABLE} />
       </section>
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile label="Published courses" value={`${publishedCourses} / ${courses.length}`} />
-        <StatTile label="Published classrooms" value={`${publishedClassrooms} / ${classrooms.length}`} />
-        <StatTile label="Upcoming events" value={String(events.length)} />
-        <StatTile label="Open job listings" value={`${openJobs} / ${jobs.length}`} />
+        <StatTile
+          label="Published courses"
+          value={courses ? `${publishedCourses} / ${courses.length}` : UNAVAILABLE}
+        />
+        <StatTile
+          label="Published classrooms"
+          value={classrooms ? `${publishedClassrooms} / ${classrooms.length}` : UNAVAILABLE}
+        />
+        <StatTile label="Upcoming events" value={upcomingEvents !== undefined ? String(upcomingEvents) : UNAVAILABLE} />
+        <StatTile label="Open job listings" value={jobs ? `${openJobs} / ${jobs.length}` : UNAVAILABLE} />
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

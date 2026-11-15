@@ -9,6 +9,7 @@ import {
   updateAchievementAction,
 } from "@/app/admin/achievements/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { AdminPageTabs, GAMIFICATION_TABS } from "@/components/admin/admin-page-tabs";
 
@@ -88,7 +89,13 @@ function AchievementRow({ achievement, quizzes }: { achievement: Achievement; qu
           Manage awards
         </Link>
         <form action={deleteAchievementAction.bind(null, achievement.id)}>
-          <SubmitButton className="text-xs text-red-600">Delete</SubmitButton>
+          <ConfirmSubmitButton
+            className="text-xs text-red-600"
+            title={`Delete "${achievement.title}"?`}
+            message="This cannot be undone."
+          >
+            Delete
+          </ConfirmSubmitButton>
         </form>
       </div>
     </li>

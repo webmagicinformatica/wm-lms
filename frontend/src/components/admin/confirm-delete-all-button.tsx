@@ -1,8 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 
+/**
+ * Bulk "delete all" trigger. Wraps the action in a form so it shares the
+ * accessible confirm dialog with every other admin delete; the Server Action
+ * revalidates its own path, so no manual router.refresh() is needed.
+ */
 export function ConfirmDeleteAllButton({
   action,
   confirmMessage,
@@ -12,25 +16,16 @@ export function ConfirmDeleteAllButton({
   confirmMessage: string;
   label?: string;
 }) {
-  const [isPending, startTransition] = useTransition();
-  const router = useRouter();
-
-  function handleClick() {
-    if (!window.confirm(confirmMessage)) return;
-    startTransition(async () => {
-      await action();
-      router.refresh();
-    });
-  }
-
   return (
-    <button
-      type="button"
-      disabled={isPending}
-      onClick={handleClick}
-      className="rounded-md border border-border px-3 py-2 text-sm text-red-600 hover:bg-background disabled:opacity-50"
-    >
-      {isPending ? "Deleting..." : label}
-    </button>
+    <form action={async () => action()}>
+      <ConfirmSubmitButton
+        title={`${label}?`}
+        message={confirmMessage}
+        confirmLabel={label}
+        className="rounded-md border border-border px-3 py-2 text-sm text-red-600 hover:bg-background disabled:opacity-50"
+      >
+        {label}
+      </ConfirmSubmitButton>
+    </form>
   );
 }

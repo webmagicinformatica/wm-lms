@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { PushOptIn } from "@/components/push-opt-in";
 import {
   removeSubscriberAction,
@@ -178,9 +179,15 @@ export default async function AdminNotificationsPage({
                     <td className="px-4 py-2 text-right">
                       <form action={removeSubscriberAction}>
                         <input type="hidden" name="id" value={sub.id} />
-                        <SubmitButton className="text-xs font-medium text-muted underline hover:text-red-600">
+                        <ConfirmSubmitButton
+                          className="text-xs font-medium text-muted underline hover:text-red-600"
+                          title="Remove this subscriber?"
+                          message="This device will stop receiving push notifications until it opts in again."
+                          confirmLabel="Remove"
+                          pendingLabel="Removing..."
+                        >
                           Remove
-                        </SubmitButton>
+                        </ConfirmSubmitButton>
                       </form>
                     </td>
                   </tr>

@@ -12,7 +12,7 @@ export default async function MyAchievementsPage() {
   const earnedCount = achievements.filter((a) => a.earned).length;
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <div>
         <h1 className="text-xl font-semibold">My Achievements</h1>
         <p className="text-sm text-muted">
@@ -24,7 +24,7 @@ export default async function MyAchievementsPage() {
       {achievements.length === 0 ? (
         <p className="text-sm text-muted">No achievements have been set up yet.</p>
       ) : (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {achievements.map((achievement) => (
             <li
               key={achievement.id}

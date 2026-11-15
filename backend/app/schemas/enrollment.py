@@ -103,7 +103,7 @@ class StudentEnrollmentRead(BaseModel):
         completed_lessons: int = 0,
     ) -> "StudentEnrollmentRead":
         course = CourseCatalogItem.from_course(enrollment.course, average_rating, rating_count)
-        percent = round(completed_lessons / course.lesson_count * 100, 1) if course.lesson_count else 0.0
+        percent = min(100.0, round(completed_lessons / course.lesson_count * 100, 1)) if course.lesson_count else 0.0
         return cls(
             id=enrollment.id,
             course_id=enrollment.course_id,

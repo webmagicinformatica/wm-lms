@@ -3,6 +3,7 @@ import { apiFetch } from "@/lib/api-client";
 import { Category, Course, Event, EventRegistration, Classroom } from "@/lib/types";
 import { deleteEventAction, updateEventAction } from "@/app/admin/events/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { CategorySelect } from "@/components/ui/category-select";
 import { FieldGroup } from "@/components/ui/field-group";
@@ -68,9 +69,13 @@ export default async function EditEventPage({
                     {event.is_public ? "Public" : "Private"}
                   </span>
                   <form action={deleteEventAction.bind(null, event.id)} className="ml-auto">
-                    <SubmitButton className="rounded border border-red-300 px-3 py-1 text-sm text-red-600">
+                    <ConfirmSubmitButton
+                      className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+                      title={`Delete "${event.title}"?`}
+                      message="This cannot be undone."
+                    >
                       Delete event
-                    </SubmitButton>
+                    </ConfirmSubmitButton>
                   </form>
                 </div>
 

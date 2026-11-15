@@ -1,4 +1,5 @@
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { CategorySelect } from "@/components/ui/category-select";
@@ -67,9 +68,13 @@ export function CuratedListMetaForm({
           </form>
         )}
         <form action={onDelete} className="ml-auto">
-          <SubmitButton className="rounded border border-red-300 px-3 py-1 text-sm text-red-600">
+          <ConfirmSubmitButton
+            className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+            title={`Delete "${title}"?`}
+            message="This cannot be undone."
+          >
             Delete
-          </SubmitButton>
+          </ConfirmSubmitButton>
         </form>
       </div>
 

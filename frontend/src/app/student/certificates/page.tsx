@@ -12,7 +12,7 @@ export default async function MyCertificatesPage() {
   const issued = certificates.filter((c) => c.status === "ISSUED");
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <div>
         <h1 className="text-xl font-semibold">My Certificates</h1>
         <p className="text-sm text-muted">
@@ -29,7 +29,7 @@ export default async function MyCertificatesPage() {
           to earn your first one.
         </p>
       ) : (
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {issued.map((certificate) => (
             <li
               key={certificate.id}

@@ -11,7 +11,7 @@ export default async function SavedPostsPage() {
   const saved = await apiFetch<SavedBlogPost[]>("/api/blog/saved");
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <div>
         <h1 className="text-xl font-semibold">Saved Articles</h1>
         <p className="text-sm text-muted">Blog posts you&apos;ve saved to read later.</p>
@@ -26,12 +26,12 @@ export default async function SavedPostsPage() {
           </p>
         </div>
       ) : (
-        <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-md border border-border">
+        <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
           {saved.map((post) => (
             <li key={post.blog_post_id}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-background/60"
+                className="flex h-full items-center gap-3 rounded-xl border border-border bg-surface p-4 text-sm transition-colors hover:border-accent"
               >
                 {post.thumbnail_url ? (
                   // eslint-disable-next-line @next/next/no-img-element

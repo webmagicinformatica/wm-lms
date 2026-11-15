@@ -217,13 +217,19 @@ async def get_course_analytics(
             .order_by(Section.order, SectionLesson.order)
         )
     ).all()
+    # A lesson linked into two sections comes back twice; keep the first
+    # (course-order) occurrence so totals and per-lesson rows count it once.
+    unique_lessons: dict[UUID, str] = {}
+    for lesson_id, title in lessons:
+        unique_lessons.setdefault(lesson_id, title)
+    lessons = list(unique_lessons.items())
     total_lessons = len(lessons)
 
     completion_by_lesson: dict[UUID, int] = {}
     completed_by_user: dict[UUID, int] = {}
     if active_user_ids:
         completion_rows = await db.execute(
-            select(LessonProgress.lesson_id, func.count(LessonProgress.id))
+            select(LessonProgress.lesson_id, func.count(func.distinct(LessonProgress.user_id)))
             .select_from(LessonProgress)
             .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
             .join(Section, Section.id == SectionLesson.section_id)
@@ -233,7 +239,7 @@ async def get_course_analytics(
         completion_by_lesson = dict(completion_rows.all())
 
         per_user_rows = await db.execute(
-            select(LessonProgress.user_id, func.count(LessonProgress.id))
+            select(LessonProgress.user_id, func.count(func.distinct(LessonProgress.lesson_id)))
             .select_from(LessonProgress)
             .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
             .join(Section, Section.id == SectionLesson.section_id)

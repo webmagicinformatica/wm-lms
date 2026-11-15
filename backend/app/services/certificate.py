@@ -30,17 +30,18 @@ def _generate_certificate_number() -> str:
 
 
 async def _course_lesson_totals(db: AsyncSession, user_id: UUID, course_id: UUID) -> tuple[int, int]:
-    """Returns (completed, total) lesson-link counts for one course, using the
+    """Returns (completed, total) distinct-lesson counts for one course, using the
     same join shape as StudentEnrollmentRead.from_enrollment's progress
     percent (app/schemas/enrollment.py) so "100% complete" means the same
-    thing everywhere."""
+    thing everywhere. Distinct lesson ids, because a lesson linked into two
+    sections would otherwise count twice and push percent past 100."""
     total = await db.scalar(
-        select(func.count(SectionLesson.id))
+        select(func.count(func.distinct(SectionLesson.lesson_id)))
         .join(Section, SectionLesson.section_id == Section.id)
         .where(Section.course_id == course_id)
     )
     completed = await db.scalar(
-        select(func.count(LessonProgress.id))
+        select(func.count(func.distinct(LessonProgress.lesson_id)))
         .select_from(LessonProgress)
         .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
         .join(Section, Section.id == SectionLesson.section_id)

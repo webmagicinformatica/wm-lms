@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cookies, headers as requestHeaders } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { forwardedIpHeaders } from "@/lib/client-ip";
 
@@ -106,4 +106,21 @@ export async function apiFetchOrNullOn401<T>(path: string, init: RequestInit = {
     }
     throw err;
   }
+}
+
+/**
+ * Unwraps one entry of a dashboard's Promise.allSettled batch: a fulfilled
+ * call returns its value, a failed one is logged and returns null so only
+ * the tile that depends on it degrades instead of the whole page erroring.
+ * A 401 is never swallowed -- it means the session cookie no longer maps to
+ * a real user (see apiFetchOrNullOn401), so it goes to /login like the
+ * page-level guards do.
+ */
+export function settledOrNull<T>(result: PromiseSettledResult<T>, label: string): T | null {
+  if (result.status === "fulfilled") return result.value;
+  if (result.reason instanceof ApiError && result.reason.status === 401) {
+    redirect("/login");
+  }
+  console.error(`Dashboard fetch failed: ${label}`, result.reason);
+  return null;
 }
