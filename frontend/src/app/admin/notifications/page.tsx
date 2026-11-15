@@ -5,6 +5,7 @@ import { apiFetch } from "@/lib/api-client";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { PushOptIn } from "@/components/push-opt-in";
 import {
+  removeSubscriberAction,
   runRemindersNowAction,
   saveNotificationSettingsAction,
   sendBroadcastAction,
@@ -37,6 +38,18 @@ type LogEntry = {
   push_failed: number;
   emails_queued: number;
   created_at: string;
+};
+
+type Subscriber = {
+  id: string;
+  name: string | null;
+  email: string | null;
+  role: string | null;
+  device: string;
+  push_service: string;
+  created_at: string;
+  last_success_at: string | null;
+  failure_count: number;
 };
 
 const KIND_LABEL: Record<LogEntry["kind"], string> = {
@@ -78,9 +91,10 @@ export default async function AdminNotificationsPage({
 }) {
   await requireRole("ADMIN");
   const { error, success } = await searchParams;
-  const [{ settings, stats }, log] = await Promise.all([
+  const [{ settings, stats }, log, subscribers] = await Promise.all([
     apiFetch<Overview>("/api/admin/notifications"),
     apiFetch<LogEntry[]>("/api/admin/notifications/log"),
+    apiFetch<Subscriber[]>("/api/admin/notifications/subscribers"),
   ]);
 
   return (
@@ -108,6 +122,77 @@ export default async function AdminNotificationsPage({
             <p className="text-xs text-muted">{s.label}</p>
           </div>
         ))}
+      </section>
+
+      <section className="flex max-w-4xl flex-col gap-3">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
+          Subscribed devices ({subscribers.length.toLocaleString("en-IN")})
+        </h2>
+        {subscribers.length === 0 ? (
+          <p className="text-sm text-muted">No one has turned on notifications yet.</p>
+        ) : (
+          <div className="max-h-[28rem] overflow-auto rounded-lg border border-border">
+            <table className="w-full text-left text-sm">
+              <thead className="sticky top-0 bg-surface text-xs uppercase tracking-wide text-muted">
+                <tr>
+                  <th className="px-4 py-2 font-medium">Who</th>
+                  <th className="px-4 py-2 font-medium">Device</th>
+                  <th className="px-4 py-2 font-medium">Subscribed</th>
+                  <th className="px-4 py-2 font-medium">Last delivered</th>
+                  <th className="px-4 py-2 font-medium">
+                    <span className="sr-only">Remove</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {subscribers.map((sub) => (
+                  <tr key={sub.id} className="align-top">
+                    <td className="px-4 py-2">
+                      {sub.email ? (
+                        <>
+                          <p className="font-medium text-foreground">{sub.name}</p>
+                          <p className="text-xs text-muted">
+                            {sub.email}
+                            {sub.role && sub.role !== "STUDENT" ? ` · ${sub.role.toLowerCase()}` : ""}
+                          </p>
+                        </>
+                      ) : (
+                        <span className="text-muted">Visitor (not logged in)</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-2">
+                      <p className="text-foreground">{sub.device}</p>
+                      <p className="text-xs text-muted">{sub.push_service}</p>
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-2 text-muted">{formatWhen(sub.created_at)}</td>
+                    <td className="whitespace-nowrap px-4 py-2">
+                      {sub.last_success_at ? (
+                        <span className="text-muted">{formatWhen(sub.last_success_at)}</span>
+                      ) : (
+                        <span className="text-muted">Nothing sent yet</span>
+                      )}
+                      {sub.failure_count > 0 && (
+                        <p className="text-xs text-red-600">{sub.failure_count} failed attempt(s)</p>
+                      )}
+                    </td>
+                    <td className="px-4 py-2 text-right">
+                      <form action={removeSubscriberAction}>
+                        <input type="hidden" name="id" value={sub.id} />
+                        <SubmitButton className="text-xs font-medium text-muted underline hover:text-red-600">
+                          Remove
+                        </SubmitButton>
+                      </form>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="text-xs text-muted">
+          “Last delivered” means the push service (Google, Apple or Mozilla) accepted the notification. If someone still
+          doesn’t see it, notifications for their browser are usually switched off in their phone or computer settings.
+        </p>
       </section>
 
       <section className="flex max-w-4xl flex-col gap-3">
