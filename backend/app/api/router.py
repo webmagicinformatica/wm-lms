@@ -53,6 +53,7 @@ from app.api.routes import (
     taxonomy,
     uploads,
 )
+from app.api.routes import student_dashboard
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -106,3 +107,4 @@ api_router.include_router(homepage.router)
 api_router.include_router(seo_settings.router)
 api_router.include_router(site_features.router)
 api_router.include_router(notifications.router)
+api_router.include_router(student_dashboard.router)

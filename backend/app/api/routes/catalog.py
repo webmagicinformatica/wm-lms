@@ -56,9 +56,8 @@ from app.schemas.quiz import (
     QuizSubmitRequest,
     QuizSubmitResult,
 )
-from app.services.achievement import check_and_award_achievements
 from app.services.certificate import check_and_issue_for_course
-from app.services.milestone import check_and_award_milestones
+from app.services.rewards import award_progress_rewards
 from app.services.notifications import touch_activity
 from app.services.quiz import (
     PASS_THRESHOLD,
@@ -361,7 +360,12 @@ async def set_lesson_progress(
     awarded_milestones = []
     if payload.completed and course_id is not None:
         issued_certificates = await check_and_issue_for_course(db, user, course_id)
-        awarded_milestones = await check_and_award_milestones(db, user)
+        # Lesson completion (and any certificate it just issued) can only
+        # move milestone counters; quiz-based achievements are awarded on
+        # quiz submission.
+        awarded_milestones = (
+            await award_progress_rewards(db, user, achievements=False)
+        ).milestones
 
     return LessonProgressRead(
         completed=payload.completed,
@@ -572,7 +576,9 @@ async def submit_quiz(
         )
         await db.commit()
         if not payload.is_practice:
-            awarded_achievements = await check_and_award_achievements(db, user)
+            awarded_achievements = (
+                await award_progress_rewards(db, user, milestones=False)
+            ).achievements
 
     return QuizSubmitResult(
         score=score,
