@@ -1909,3 +1909,85 @@ export type CourseWaitlistEntry = {
   phone: string | null;
   created_at: string;
 };
+
+// --- Admin dashboard (GET /api/admin/dashboard) + command-palette search ---
+
+export type AdminDashboardRange = "7d" | "30d" | "90d";
+
+export type AdminIntTrend = { current: number; previous: number; change_percent: number | null };
+export type AdminDecimalTrend = { current: string; previous: string; change_percent: number | null };
+
+export type AdminNavBadges = {
+  community_reports: number;
+  advisor_enquiries: number;
+  lead_submissions_7d: number;
+  errors_24h: number;
+  backup_failed: boolean;
+};
+
+export type AdminAttentionItem = {
+  key: string;
+  severity: "critical" | "warning" | "info";
+  title: string;
+  detail: string;
+  cta: string;
+  href: string;
+  count: number | null;
+};
+
+export type AdminDashboardOrder = {
+  id: string;
+  user_id: string;
+  customer_name: string;
+  customer_email: string;
+  item_title: string;
+  amount: string;
+  currency: string;
+  status: "CREATED" | "PAID" | "FAILED" | "CANCELLED";
+  created_at: string;
+};
+
+export type AdminDashboardEvent = {
+  id: string;
+  title: string;
+  type: string;
+  starts_at: string;
+  registration_count: number;
+};
+
+export type AdminDashboard = {
+  range_start: string;
+  range_end: string;
+  counts: {
+    courses: number;
+    published_courses: number;
+    classrooms: number;
+    upcoming_events: number;
+    learning_paths: number;
+    certifications: number;
+    jobs: number;
+    open_jobs: number;
+    candidates: number;
+  };
+  kpis: {
+    revenue: AdminDecimalTrend;
+    new_enrollments: AdminIntTrend;
+    active_learners: AdminIntTrend;
+    active_subscriptions: AdminIntTrend;
+  };
+  attention: AdminAttentionItem[];
+  badges: AdminNavBadges;
+  weekly: { week_start: string; revenue: string; enrollments: number }[];
+  latest_orders: AdminDashboardOrder[];
+  upcoming_events: AdminDashboardEvent[];
+};
+
+export type AdminSearchResult = {
+  kind: "user" | "order" | "course";
+  id: string;
+  title: string;
+  subtitle: string;
+  href: string;
+};
+
+export type AdminSearchResponse = { query: string; results: AdminSearchResult[] };

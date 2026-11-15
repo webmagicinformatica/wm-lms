@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 
+import { useToast } from "@/components/ui/toast";
 import {
   pinCommunityPostAdminAction,
   removeCommunityPostAction,
@@ -27,6 +28,7 @@ function scopeTarget(post: CommunityPostAdmin): string {
 export function AdminCommunityPostsTable({ posts: initialPosts }: { posts: CommunityPostAdmin[] }) {
   const [posts, setPosts] = useState(initialPosts);
   const [isPending, startTransition] = useTransition();
+  const toast = useToast();
 
   function updatePost(id: string, patch: Partial<CommunityPostAdmin>) {
     setPosts((prev) => prev.map((p) => (p.id === id ? { ...p, ...patch } : p)));
@@ -34,16 +36,20 @@ export function AdminCommunityPostsTable({ posts: initialPosts }: { posts: Commu
 
   function togglePin(post: CommunityPostAdmin) {
     startTransition(async () => {
-      const updated = await pinCommunityPostAdminAction(post.id, !post.is_pinned);
-      updatePost(post.id, { is_pinned: updated.is_pinned });
+      const result = await pinCommunityPostAdminAction(post.id, !post.is_pinned);
+      if (toast.fromResult(result, result.ok && result.data.is_pinned ? "Post pinned." : "Post unpinned.")) {
+        updatePost(post.id, { is_pinned: result.data.is_pinned });
+      }
     });
   }
 
   function removePost(post: CommunityPostAdmin) {
     if (!window.confirm("Remove this post? It will show as removed to non-moderators.")) return;
     startTransition(async () => {
-      const updated = await removeCommunityPostAction(post.id, "Removed by admin");
-      updatePost(post.id, { is_removed: updated.is_removed, removed_reason: updated.removed_reason });
+      const result = await removeCommunityPostAction(post.id, "Removed by admin");
+      if (toast.fromResult(result, "Post removed.")) {
+        updatePost(post.id, { is_removed: result.data.is_removed, removed_reason: result.data.removed_reason });
+      }
     });
   }
 
@@ -51,7 +57,9 @@ export function AdminCommunityPostsTable({ posts: initialPosts }: { posts: Commu
     const nextBanned = !post.author_banned;
     if (nextBanned && !window.confirm(`Ban ${post.author_name} from posting in Community?`)) return;
     startTransition(async () => {
-      await setCommunityUserBanAction(post.author_id, nextBanned);
+      const result = await setCommunityUserBanAction(post.author_id, nextBanned);
+      const done = nextBanned ? `${post.author_name} is banned from Community.` : `${post.author_name} can post again.`;
+      if (!toast.fromResult(result, done)) return;
       setPosts((prev) => prev.map((p) => (p.author_id === post.author_id ? { ...p, author_banned: nextBanned } : p)));
     });
   }

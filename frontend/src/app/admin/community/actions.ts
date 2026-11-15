@@ -3,67 +3,95 @@
 import { revalidatePath } from "next/cache";
 
 import { apiFetch } from "@/lib/api-client";
+import { handleActionError, settleEach } from "@/lib/action-error";
+import type { ActionResult, BulkActionResult } from "@/lib/action-result";
 import { CommunityPost, CommunityReport, CommunityReportStatus, CommunityUserBan } from "@/lib/types";
 
-async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
-  const results = await Promise.allSettled(ids.map(fn));
-  const failed = results.filter((r) => r.status === "rejected").length;
-  return { succeeded: ids.length - failed, failed };
-}
-
 async function resolveReport(reportId: string, status: CommunityReportStatus): Promise<CommunityReport> {
-  const report = await apiFetch<CommunityReport>(`/api/admin/community/reports/${reportId}`, {
+  return apiFetch<CommunityReport>(`/api/admin/community/reports/${reportId}`, {
     method: "PATCH",
     body: JSON.stringify({ status }),
   });
-  revalidatePath("/admin/community");
-  return report;
 }
 
-export async function resolveCommunityReportAction(reportId: string): Promise<CommunityReport> {
-  return resolveReport(reportId, "RESOLVED");
+async function resolveReportAction(
+  reportId: string,
+  status: CommunityReportStatus,
+): Promise<ActionResult<CommunityReport>> {
+  try {
+    const report = await resolveReport(reportId, status);
+    revalidatePath("/admin/community");
+    return { ok: true, data: report };
+  } catch (err) {
+    return handleActionError(err);
+  }
 }
 
-export async function dismissCommunityReportAction(reportId: string): Promise<CommunityReport> {
-  return resolveReport(reportId, "DISMISSED");
+export async function resolveCommunityReportAction(reportId: string): Promise<ActionResult<CommunityReport>> {
+  return resolveReportAction(reportId, "RESOLVED");
 }
 
-export async function bulkResolveCommunityReportsAction(ids: string[]) {
+export async function dismissCommunityReportAction(reportId: string): Promise<ActionResult<CommunityReport>> {
+  return resolveReportAction(reportId, "DISMISSED");
+}
+
+export async function bulkResolveCommunityReportsAction(ids: string[]): Promise<BulkActionResult> {
   const result = await settleEach(ids, (id) => resolveReport(id, "RESOLVED"));
   revalidatePath("/admin/community");
   return result;
 }
 
-export async function bulkDismissCommunityReportsAction(ids: string[]) {
+export async function bulkDismissCommunityReportsAction(ids: string[]): Promise<BulkActionResult> {
   const result = await settleEach(ids, (id) => resolveReport(id, "DISMISSED"));
   revalidatePath("/admin/community");
   return result;
 }
 
-export async function removeCommunityPostAction(postId: string, reason: string | null): Promise<CommunityPost> {
-  const post = await apiFetch<CommunityPost>(`/api/community/posts/${postId}/remove`, {
-    method: "POST",
-    body: JSON.stringify({ reason }),
-  });
-  revalidatePath("/admin/community");
-  revalidatePath("/admin/community/posts");
-  return post;
+export async function removeCommunityPostAction(
+  postId: string,
+  reason: string | null,
+): Promise<ActionResult<CommunityPost>> {
+  try {
+    const post = await apiFetch<CommunityPost>(`/api/community/posts/${postId}/remove`, {
+      method: "POST",
+      body: JSON.stringify({ reason }),
+    });
+    revalidatePath("/admin/community");
+    revalidatePath("/admin/community/posts");
+    return { ok: true, data: post };
+  } catch (err) {
+    return handleActionError(err);
+  }
 }
 
-export async function pinCommunityPostAdminAction(postId: string, pinned: boolean): Promise<CommunityPost> {
-  const post = await apiFetch<CommunityPost>(`/api/community/posts/${postId}/pin`, {
-    method: "PATCH",
-    body: JSON.stringify({ pinned }),
-  });
-  revalidatePath("/admin/community/posts");
-  return post;
+export async function pinCommunityPostAdminAction(
+  postId: string,
+  pinned: boolean,
+): Promise<ActionResult<CommunityPost>> {
+  try {
+    const post = await apiFetch<CommunityPost>(`/api/community/posts/${postId}/pin`, {
+      method: "PATCH",
+      body: JSON.stringify({ pinned }),
+    });
+    revalidatePath("/admin/community/posts");
+    return { ok: true, data: post };
+  } catch (err) {
+    return handleActionError(err);
+  }
 }
 
-export async function setCommunityUserBanAction(userId: string, banned: boolean): Promise<CommunityUserBan> {
-  const result = await apiFetch<CommunityUserBan>(`/api/admin/community/users/${userId}`, {
-    method: "PATCH",
-    body: JSON.stringify({ banned }),
-  });
-  revalidatePath("/admin/community/posts");
-  return result;
+export async function setCommunityUserBanAction(
+  userId: string,
+  banned: boolean,
+): Promise<ActionResult<CommunityUserBan>> {
+  try {
+    const result = await apiFetch<CommunityUserBan>(`/api/admin/community/users/${userId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ banned }),
+    });
+    revalidatePath("/admin/community/posts");
+    return { ok: true, data: result };
+  } catch (err) {
+    return handleActionError(err);
+  }
 }

@@ -3,18 +3,15 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
-import { apiFetch, ApiError } from "@/lib/api-client";
+import { apiFetch } from "@/lib/api-client";
+import { actionErrorMessage, handleActionError } from "@/lib/action-error";
+import type { ActionResult } from "@/lib/action-result";
 import { BackupSettings, DbBackup } from "@/lib/types";
 
 const PATH = "/admin/backups";
 
-function handleActionError(err: unknown): never {
-  let message = "Something went wrong. Please try again.";
-  if (err instanceof ApiError) {
-    const body = err.body as { detail?: unknown } | null;
-    if (body && typeof body.detail === "string") message = body.detail;
-  }
-  redirect(`${PATH}?error=${encodeURIComponent(message)}`);
+function redirectWithError(err: unknown): never {
+  redirect(`${PATH}?error=${encodeURIComponent(actionErrorMessage(err))}`);
 }
 
 export async function updateBackupSettingsAction(formData: FormData) {
@@ -31,20 +28,31 @@ export async function updateBackupSettingsAction(formData: FormData) {
       body: JSON.stringify(payload),
     });
   } catch (err) {
-    handleActionError(err);
+    redirectWithError(err);
   }
 
   revalidatePath(PATH);
   redirect(`${PATH}?success=${encodeURIComponent("Backup schedule saved.")}`);
 }
 
-export async function runBackupAction(): Promise<DbBackup> {
-  const backup = await apiFetch<DbBackup>("/api/admin/backups/run", { method: "POST" });
-  revalidatePath(PATH);
-  return backup;
+/** Starts a backup; the backend returns the RUNNING row at once and does the
+ * dump in the background, so the UI polls until it settles. */
+export async function runBackupAction(): Promise<ActionResult<DbBackup>> {
+  try {
+    const backup = await apiFetch<DbBackup>("/api/admin/backups/run", { method: "POST" });
+    revalidatePath(PATH);
+    return { ok: true, data: backup };
+  } catch (err) {
+    return handleActionError(err);
+  }
 }
 
-export async function deleteBackupAction(id: string): Promise<void> {
-  await apiFetch<void>(`/api/admin/backups/${id}`, { method: "DELETE" });
-  revalidatePath(PATH);
+export async function deleteBackupAction(id: string): Promise<ActionResult> {
+  try {
+    await apiFetch<void>(`/api/admin/backups/${id}`, { method: "DELETE" });
+    revalidatePath(PATH);
+    return { ok: true, data: undefined };
+  } catch (err) {
+    return handleActionError(err);
+  }
 }

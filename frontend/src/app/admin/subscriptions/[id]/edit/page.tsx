@@ -6,6 +6,7 @@ import { SubscriptionAdminRead } from "@/lib/types";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { cancelSubscriptionAdminAction, updateSubscriptionAction } from "../../actions";
 import { formatMoney } from "@/lib/format-money";
+import { AdminPage } from "@/components/admin/admin-page";
 
 const STATUSES = ["CREATED", "ACTIVE", "HALTED", "CANCELLED", "COMPLETED"] as const;
 const PLANS = ["TRIAL", "STANDARD", "PREMIUM"] as const;
@@ -36,19 +37,21 @@ export default async function EditSubscriptionPage({
   const isLive = subscription.status === "CREATED" || subscription.status === "ACTIVE";
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 p-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-semibold">{subscription.user_email}</h1>
-          <p className="text-xs text-muted">
-            {SOURCE_LABELS[subscription.source] ?? subscription.source} · created{" "}
-            {new Date(subscription.created_at).toLocaleDateString()}
-          </p>
-        </div>
+    <AdminPage
+      width="form"
+      title={subscription.user_email}
+      description={
+        <>
+          {SOURCE_LABELS[subscription.source] ?? subscription.source} · created{" "}
+          {new Date(subscription.created_at).toLocaleDateString()}
+        </>
+      }
+      actions={
         <Link href="/admin/subscriptions" className="text-sm text-accent hover:underline">
           &larr; Back to subscriptions
         </Link>
-      </div>
+      }
+    >
 
       {error && (
         <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>
@@ -145,6 +148,6 @@ export default async function EditSubscriptionPage({
           </SubmitButton>
         </form>
       )}
-    </main>
+    </AdminPage>
   );
 }

@@ -87,3 +87,18 @@ def download_bytes(blob_name: str) -> bytes:
         blob_name=blob_name,
     )
     return client.download_blob().readall()
+
+
+def open_blob_download(blob_name: str):
+    """Starts a blob download and returns the SDK's StorageStreamDownloader
+    without reading the body, so callers can stream it in chunks (via
+    .chunks()) instead of holding a whole multi-hundred-MB backup in memory
+    like download_bytes does. This makes a blocking network call -- call it
+    from a threadpool in async code."""
+    settings = get_settings()
+    client = BlobClient.from_connection_string(
+        settings.azure_storage_connection_string,
+        container_name=settings.azure_storage_container,
+        blob_name=blob_name,
+    )
+    return client.download_blob()
