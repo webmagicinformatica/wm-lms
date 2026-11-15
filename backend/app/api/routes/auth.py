@@ -33,6 +33,7 @@ from app.schemas.user import (
     UserCreate,
     UserLogin,
     UserRead,
+    UserSelfUpdate,
 )
 from app.services.google_contacts import sync_google_contact
 from app.services.mailer import trigger_email
@@ -164,8 +165,7 @@ async def refresh(payload: RefreshRequest, db: AsyncSession = Depends(get_db)) -
     return _issue_token_pair(user)
 
 
-@router.get("/me", response_model=UserRead)
-async def me(user: User = Depends(get_current_user)) -> UserRead:
+def _user_read(user: User) -> UserRead:
     return UserRead(
         id=user.id,
         name=user.name,
@@ -173,7 +173,29 @@ async def me(user: User = Depends(get_current_user)) -> UserRead:
         phone_number=user.phone_number,
         role=user.role,
         has_password=user.password_hash is not None,
+        has_google=user.google_sub is not None,
+        created_at=user.created_at,
     )
+
+
+@router.get("/me", response_model=UserRead)
+async def me(user: User = Depends(get_current_user)) -> UserRead:
+    return _user_read(user)
+
+
+@router.patch("/me", response_model=UserRead)
+async def update_me(
+    payload: UserSelfUpdate,
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> UserRead:
+    """Self-service personal details (My Profile > Profile). Only the display
+    name for now -- email is the login identity, and phone goes through
+    PATCH /me/phone because it reissues tokens."""
+    user.name = payload.name
+    await db.commit()
+    await db.refresh(user)
+    return _user_read(user)
 
 
 @router.patch("/me/phone", response_model=TokenPair)

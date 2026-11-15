@@ -93,6 +93,10 @@ class StudentEnrollmentRead(BaseModel):
     status: EnrollmentStatus
     course: CourseCatalogItem
     progress: EnrollmentProgress
+    enrolled_at: datetime | None = None
+    # Most recent lesson completion in this course (None = not started).
+    # Drives "Last studied ..." and the "Recently studied" sort on My Courses.
+    last_studied_at: datetime | None = None
 
     @classmethod
     def from_enrollment(
@@ -101,6 +105,7 @@ class StudentEnrollmentRead(BaseModel):
         average_rating: float | None = None,
         rating_count: int = 0,
         completed_lessons: int = 0,
+        last_studied_at: datetime | None = None,
     ) -> "StudentEnrollmentRead":
         course = CourseCatalogItem.from_course(enrollment.course, average_rating, rating_count)
         percent = round(completed_lessons / course.lesson_count * 100, 1) if course.lesson_count else 0.0
@@ -111,4 +116,6 @@ class StudentEnrollmentRead(BaseModel):
             status=enrollment.status,
             course=course,
             progress=EnrollmentProgress(completed_lessons=completed_lessons, percent=percent),
+            enrolled_at=enrollment.enrolled_at,
+            last_studied_at=last_studied_at,
         )

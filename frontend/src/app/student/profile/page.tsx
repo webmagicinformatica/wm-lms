@@ -1,22 +1,69 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { requireRole } from "@/lib/dal";
 import { hasPremiumAccess } from "@/lib/access";
 import { apiFetch, apiFetchOrNull } from "@/lib/api-client";
 import { getMySubscription, isSubscriptionActive, isSubscriptionPending, PLAN_LABELS } from "@/lib/subscription";
-import { StudentProfile, User } from "@/lib/types";
+import { Certificate, NotificationPreferences, StudentProfile, User } from "@/lib/types";
 import { formatTagNames } from "@/lib/tags";
 import {
   updateProfileAction,
+  updatePersonalDetailsAction,
   getStudentUploadUrlAction,
   changePasswordAction,
+  updateNotificationPreferencesAction,
+  sendTestNotificationAction,
 } from "@/app/student/profile/actions";
 import { cancelSubscriptionAction } from "@/app/pricing/actions";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { PushOptIn } from "@/components/push-opt-in";
+import { CheckCircleIcon, GoogleIcon, InfoIcon, MailIcon, XCircleIcon } from "@/components/ui/icons";
 import { ProfileTabs } from "@/app/student/profile/profile-tabs";
+import { ProfileStrengthCard, StrengthItem } from "@/app/student/profile/profile-strength-card";
 
-const fieldClass = "rounded-md border border-border bg-surface px-3 py-2";
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+const fieldClass = `min-h-11 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted ${focusRing}`;
+const labelClass = "flex flex-col gap-1.5 text-sm font-medium";
+const hintClass = "text-xs font-normal text-muted";
+const cardClass = "flex flex-col gap-5 rounded-2xl border border-border bg-surface p-5 sm:p-6";
+const primaryButton = `inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50 ${focusRing}`;
+const ghostButton = `inline-flex min-h-11 items-center justify-center rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-background disabled:opacity-50 ${focusRing}`;
+
+const DEFAULT_PREFERENCES: NotificationPreferences = {
+  reminders_push: true,
+  reminders_email: true,
+  new_courses_push: true,
+  announcements_push: true,
+};
+
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() || "?";
+}
+
+function buildStrengthItems(
+  profile: StudentProfile | null,
+  me: User,
+  certificateCount: number,
+  isPremium: boolean,
+): StrengthItem[] {
+  const items: StrengthItem[] = [
+    { label: "Profile photo", done: Boolean(profile?.avatar_url), href: "/student/profile" },
+    { label: "Phone number", done: Boolean(me.phone_number), href: "/student/profile" },
+    { label: "Headline", done: Boolean(profile?.headline), href: "/student/profile?tab=career" },
+    { label: "Skills", done: Boolean(profile?.skills.length), href: "/student/profile?tab=career" },
+    { label: "LinkedIn profile", done: Boolean(profile?.linkedin_url), href: "/student/profile?tab=career" },
+    { label: "Portfolio link", done: Boolean(profile?.portfolio_url), href: "/student/profile?tab=career" },
+  ];
+  // CV upload is a Premium perk -- only count it for students who can add one.
+  if (isPremium) {
+    items.push({ label: "CV uploaded", done: Boolean(profile?.resume_url), href: "/student/profile?tab=career" });
+  }
+  items.push({ label: "First certificate", done: certificateCount > 0, href: "/student/my-courses" });
+  return items;
+}
 
 export default async function StudentProfilePage({
   searchParams,
@@ -24,236 +71,501 @@ export default async function StudentProfilePage({
   searchParams: Promise<{ error?: string; success?: string; tab?: string }>;
 }) {
   await requireRole("ADMIN", "STUDENT");
-  const { error, success, tab } = await searchParams;
-  const [profile, isPremium, me, subscription] = await Promise.all([
+  const { error, success } = await searchParams;
+  const [profile, isPremium, me, subscription, preferences, certificates] = await Promise.all([
     apiFetchOrNull<StudentProfile>("/api/student/profile"),
     hasPremiumAccess(),
     apiFetch<User>("/api/auth/me"),
     getMySubscription(),
+    apiFetch<NotificationPreferences>("/api/me/notification-preferences").catch(() => DEFAULT_PREFERENCES),
+    apiFetch<Certificate[]>("/api/student/certificates").catch(() => [] as Certificate[]),
   ]);
+  const issuedCertificates = certificates.filter((c) => c.status === "ISSUED").length;
+  const planLabel = subscription ? (PLAN_LABELS[subscription.plan] ?? subscription.plan) : null;
+  const activeSubscription = subscription && isSubscriptionActive(subscription) ? subscription : null;
+  const memberSince = me.created_at
+    ? new Date(me.created_at).toLocaleDateString(undefined, { month: "short", year: "numeric" })
+    : null;
+  const strengthItems = buildStrengthItems(profile, me, issuedCertificates, isPremium);
+
+  const avatar = (size: string) =>
+    profile?.avatar_url ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={profile.avatar_url}
+        alt=""
+        referrerPolicy="no-referrer"
+        className={`${size} shrink-0 rounded-full border border-border object-cover`}
+      />
+    ) : (
+      <span
+        aria-hidden="true"
+        className={`${size} flex shrink-0 items-center justify-center rounded-full bg-accent font-bold text-accent-foreground`}
+      >
+        {initials(me.name)}
+      </span>
+    );
+
+  const profilePanel = (
+    <form action={updatePersonalDetailsAction} className={cardClass}>
+      <div>
+        <h2 className="text-lg font-semibold">Personal details</h2>
+        <p className="mt-1 text-sm text-muted">Shown on your certificates and community posts.</p>
+      </div>
+
+      <div role="group" aria-labelledby="profile-photo-label" className="flex flex-wrap items-center gap-4">
+        {avatar("h-16 w-16 text-lg")}
+        <div className="flex min-w-0 flex-col gap-2">
+          <span id="profile-photo-label" className="text-sm font-medium">
+            Profile photo
+          </span>
+          <input id="profile-avatar-url" type="hidden" name="avatar_url" defaultValue={profile?.avatar_url ?? ""} />
+          <FileUploadField targetInputId="profile-avatar-url" kind="AVATAR" uploadAction={getStudentUploadUrlAction} />
+          <span className={hintClass}>Square image works best. Save to apply a new photo.</span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label className={labelClass}>
+          Full name
+          <input name="name" required maxLength={255} autoComplete="name" defaultValue={me.name} className={fieldClass} />
+        </label>
+        <label className={labelClass}>
+          Email
+          <input type="email" value={me.email} readOnly aria-describedby="profile-email-hint" className={`${fieldClass} cursor-not-allowed bg-surface text-muted`} />
+          <span id="profile-email-hint" className={hintClass}>
+            Your sign-in email can&apos;t be changed here.
+          </span>
+        </label>
+        <label className={labelClass}>
+          Phone
+          <input
+            type="tel"
+            name="phone_number"
+            required
+            autoComplete="tel"
+            defaultValue={me.phone_number ?? ""}
+            className={fieldClass}
+          />
+          <span className={hintClass}>Include your country code, e.g. +91.</span>
+        </label>
+        <input type="hidden" name="current_phone_number" value={me.phone_number ?? ""} />
+      </div>
+
+      <div className="flex flex-wrap justify-end gap-2">
+        <button type="reset" className={ghostButton}>
+          Discard
+        </button>
+        <SubmitButton className={primaryButton}>Save changes</SubmitButton>
+      </div>
+    </form>
+  );
+
+  const careerPanel = (
+    <form action={updateProfileAction} className={cardClass}>
+      <div>
+        <h2 className="text-lg font-semibold">Career profile</h2>
+        <p className="mt-1 text-sm text-muted">
+          This is what we share with recruiters who reach out looking for candidates.
+        </p>
+      </div>
+      <label className={labelClass}>
+        Headline
+        <input
+          name="headline"
+          maxLength={255}
+          defaultValue={profile?.headline ?? ""}
+          placeholder="e.g. Aspiring Backend Engineer"
+          className={fieldClass}
+        />
+        <span className={hintClass}>One line about what you do or want to do.</span>
+      </label>
+      <label className={labelClass}>
+        Skills
+        <input
+          name="skills"
+          placeholder="AWS, Kubernetes, Python"
+          defaultValue={profile ? formatTagNames(profile.skills) : ""}
+          className={fieldClass}
+        />
+        <span className={hintClass}>Separate skills with commas.</span>
+      </label>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <label className={labelClass}>
+          LinkedIn URL
+          <input
+            type="url"
+            name="linkedin_url"
+            inputMode="url"
+            autoComplete="url"
+            defaultValue={profile?.linkedin_url ?? ""}
+            placeholder="https://linkedin.com/in/..."
+            className={fieldClass}
+          />
+        </label>
+        <label className={labelClass}>
+          Portfolio / GitHub URL
+          <input
+            type="url"
+            name="portfolio_url"
+            inputMode="url"
+            defaultValue={profile?.portfolio_url ?? ""}
+            placeholder="https://..."
+            className={fieldClass}
+          />
+        </label>
+      </div>
+
+      <div className="flex flex-col gap-2 rounded-xl border border-border bg-background p-4">
+        <label htmlFor="profile-resume-url" className="flex items-center gap-2 text-sm font-medium">
+          CV / résumé URL
+          {!isPremium && (
+            <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-foreground">Premium</span>
+          )}
+        </label>
+        <input
+          id="profile-resume-url"
+          type="url"
+          name="resume_url"
+          inputMode="url"
+          defaultValue={profile?.resume_url ?? ""}
+          placeholder="https://..."
+          disabled={!isPremium}
+          className={`${fieldClass} disabled:cursor-not-allowed disabled:opacity-60`}
+        />
+        <input
+          id="profile-resume-file-name"
+          type="hidden"
+          name="resume_file_name"
+          defaultValue={profile?.resume_file_name ?? ""}
+          disabled={!isPremium}
+        />
+        {isPremium ? (
+          <>
+            <FileUploadField
+              targetInputId="profile-resume-url"
+              fileNameInputId="profile-resume-file-name"
+              kind="CV"
+              uploadAction={getStudentUploadUrlAction}
+            />
+            {profile?.resume_file_name && (
+              <p className={hintClass}>
+                Current file:{" "}
+                {profile.resume_url ? (
+                  <a
+                    href={profile.resume_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-foreground underline underline-offset-2"
+                  >
+                    {profile.resume_file_name}
+                  </a>
+                ) : (
+                  profile.resume_file_name
+                )}
+              </p>
+            )}
+          </>
+        ) : (
+          <p className={hintClass}>
+            Resume upload is a Premium perk.{" "}
+            <Link href="/pricing" className="font-medium text-foreground underline underline-offset-2">
+              Upgrade to Premium
+            </Link>{" "}
+            to add your resume and get discovered by recruiters.
+          </p>
+        )}
+      </div>
+
+      <div className="flex justify-end">
+        <SubmitButton className={primaryButton}>Save career profile</SubmitButton>
+      </div>
+    </form>
+  );
+
+  const securityPanel = (
+    <div className="flex flex-col gap-6">
+      <section aria-labelledby="password-heading" className={cardClass}>
+        <div>
+          <h2 id="password-heading" className="text-lg font-semibold">
+            {me.has_password ? "Change password" : "Set a password"}
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            {me.has_password
+              ? "Change the password you use to sign in."
+              : "Your account currently signs in with Google only. Set a password below to also enable email sign-in."}
+          </p>
+        </div>
+        <form action={changePasswordAction} className="flex flex-col gap-4">
+          {/* Lets password managers file the new password under this account. */}
+          <input type="text" name="username" autoComplete="username" value={me.email} readOnly hidden />
+          {me.has_password && (
+            <label className={labelClass}>
+              Current password
+              <input
+                type="password"
+                name="current_password"
+                required
+                autoComplete="current-password"
+                className={fieldClass}
+              />
+            </label>
+          )}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className={labelClass}>
+              New password
+              <input
+                type="password"
+                name="new_password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                aria-describedby="new-password-hint"
+                className={fieldClass}
+              />
+              <span id="new-password-hint" className={hintClass}>
+                At least 8 characters.
+              </span>
+            </label>
+            <label className={labelClass}>
+              Confirm new password
+              <input
+                type="password"
+                name="confirm_password"
+                required
+                minLength={8}
+                autoComplete="new-password"
+                className={fieldClass}
+              />
+            </label>
+          </div>
+          <div className="flex justify-end">
+            <SubmitButton className={primaryButton} pendingLabel="Saving...">
+              {me.has_password ? "Update password" : "Set password"}
+            </SubmitButton>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="signin-heading" className={cardClass}>
+        <h2 id="signin-heading" className="text-lg font-semibold">
+          Sign-in methods
+        </h2>
+        <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
+          <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+            <span className="flex items-center gap-2">
+              <MailIcon className="h-4 w-4 text-muted" />
+              Email &amp; password · {me.email}
+            </span>
+            <SignInStatus on={me.has_password} />
+          </li>
+          <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+            <span className="flex items-center gap-2">
+              <GoogleIcon className="h-4 w-4" />
+              Google
+            </span>
+            <SignInStatus on={Boolean(me.has_google)} />
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="plan-heading" className={cardClass}>
+        <h2 id="plan-heading" className="text-lg font-semibold">
+          Subscription
+        </h2>
+        {activeSubscription ? (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-foreground">
+              {planLabel} plan
+              {activeSubscription.current_period_end
+                ? `, renews ${new Date(activeSubscription.current_period_end).toLocaleDateString()}`
+                : ""}
+              .
+            </p>
+            <form action={cancelSubscriptionAction.bind(null, activeSubscription.id)}>
+              <SubmitButton
+                className={`inline-flex min-h-11 items-center rounded-lg border border-red-500/50 px-4 text-sm font-semibold text-red-700 transition-colors hover:bg-red-500/10 dark:text-red-300 ${focusRing}`}
+              >
+                Cancel subscription
+              </SubmitButton>
+            </form>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted">You&apos;re on the free plan.</p>
+            <Link href="/pricing" className={ghostButton}>
+              See plans
+            </Link>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+
+  const notificationRows: {
+    title: string;
+    description: string;
+    options: { name: keyof NotificationPreferences; label: string }[];
+  }[] = [
+    {
+      title: "Study reminders",
+      description: "A nudge when you haven't opened a lesson for a while. Email is used only when push isn't on.",
+      options: [
+        { name: "reminders_push", label: "Push" },
+        { name: "reminders_email", label: "Email" },
+      ],
+    },
+    {
+      title: "New courses",
+      description: "When a new course is published.",
+      options: [{ name: "new_courses_push", label: "Push" }],
+    },
+    {
+      title: "Announcements",
+      description: "Occasional news from the WebMagic team.",
+      options: [{ name: "announcements_push", label: "Push" }],
+    },
+  ];
+
+  const notificationsPanel = (
+    <div className="flex flex-col gap-6">
+      <form action={updateNotificationPreferencesAction} className={cardClass}>
+        <div>
+          <h2 className="text-lg font-semibold">What we notify you about</h2>
+          <p className="mt-1 text-sm text-muted">Choose which notifications reach you, and how.</p>
+        </div>
+        <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
+          {notificationRows.map((row) => (
+            <li key={row.title}>
+              <fieldset className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <legend className="sr-only">{row.title}</legend>
+                <div className="flex min-w-0 flex-col gap-0.5">
+                  <span className="text-sm font-semibold" aria-hidden="true">
+                    {row.title}
+                  </span>
+                  <span className="text-sm text-muted">{row.description}</span>
+                </div>
+                <div className="flex shrink-0 gap-4">
+                  {row.options.map((option) => (
+                    <label key={option.name} className="flex min-h-11 items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        name={option.name}
+                        defaultChecked={preferences[option.name]}
+                        className={`h-4 w-4 accent-[var(--accent)] ${focusRing}`}
+                      />
+                      {option.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </li>
+          ))}
+        </ul>
+        <div className="flex justify-end">
+          <SubmitButton className={primaryButton}>Save preferences</SubmitButton>
+        </div>
+      </form>
+
+      <section aria-labelledby="browser-push-heading" className={cardClass}>
+        <div>
+          <h2 id="browser-push-heading" className="text-lg font-semibold">
+            Push on this browser
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Push notifications arrive only on browsers where you turned them on.
+          </p>
+        </div>
+        <PushOptIn audience="student" variant="inline" />
+        <form action={sendTestNotificationAction} className="flex justify-end">
+          <SubmitButton className={ghostButton} pendingLabel="Sending...">
+            Send test notification
+          </SubmitButton>
+        </form>
+      </section>
+    </div>
+  );
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 p-8">
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2.5">
-          <h1 className="text-xl font-semibold">My Profile</h1>
-          {subscription && isSubscriptionActive(subscription) && (
-            <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent">
-              {PLAN_LABELS[subscription.plan] ?? subscription.plan} Plan
-            </span>
-          )}
+    <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <div className="flex flex-wrap items-center gap-4">
+        {avatar("h-16 w-16 text-xl")}
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl font-bold tracking-tight">{me.name}</h1>
+            {activeSubscription && (
+              <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-foreground">
+                {planLabel} plan
+              </span>
+            )}
+          </div>
+          <p className="break-words text-sm text-muted">
+            {[profile?.headline, me.email, memberSince ? `Member since ${memberSince}` : null]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
         </div>
-        <p className="text-sm text-muted">
-          Keep your details up to date — this is what we share with recruiters who reach out
-          looking for candidates.
-        </p>
       </div>
 
       {subscription && isSubscriptionPending(subscription) && !isSubscriptionActive(subscription) && (
-        <div className="flex flex-col gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-foreground">
-            You have a {PLAN_LABELS[subscription.plan] ?? subscription.plan} checkout that was started
-            but never paid for.
+        <div
+          role="status"
+          className="flex flex-col gap-3 rounded-xl border border-accent/50 bg-accent/10 p-4 text-sm sm:flex-row sm:items-center"
+        >
+          <InfoIcon className="h-5 w-5 shrink-0 text-foreground" />
+          <p className="flex-1 text-foreground">
+            You have a {planLabel} checkout that was started but never paid for.
           </p>
           <form action={cancelSubscriptionAction.bind(null, subscription.id)}>
-            <SubmitButton className="rounded-md border border-amber-600 px-3 py-1.5 text-xs font-medium text-amber-700 hover:bg-amber-500/10 dark:text-amber-400">
-              Cancel it
-            </SubmitButton>
-          </form>
-        </div>
-      )}
-      {subscription && isSubscriptionActive(subscription) && (
-        <div className="flex flex-col gap-2 rounded-md border border-border bg-surface p-3 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-foreground">
-            {PLAN_LABELS[subscription.plan] ?? subscription.plan} plan, billed monthly.
-          </p>
-          <form action={cancelSubscriptionAction.bind(null, subscription.id)}>
-            <SubmitButton className="rounded-md border border-red-300 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-500/10">
-              Cancel subscription
-            </SubmitButton>
+            <SubmitButton className={ghostButton}>Cancel it</SubmitButton>
           </form>
         </div>
       )}
 
       {error && (
-        <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl border border-red-500/50 bg-red-500/10 p-4 text-sm text-foreground"
+        >
+          <XCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
           {error}
         </div>
       )}
       {success && (
-        <div className="rounded border border-green-300 bg-green-50 p-3 text-sm text-green-800">
+        <div
+          role="status"
+          className="flex items-start gap-2 rounded-xl border border-emerald-500/50 bg-emerald-500/10 p-4 text-sm text-foreground"
+        >
+          <CheckCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           {success}
         </div>
       )}
 
-      <ProfileTabs
-        initialTab={tab === "security" ? "security" : "profile"}
-        profile={
-          <form action={updateProfileAction} className="flex flex-col gap-4">
-            <div className="flex flex-col gap-2 text-sm">
-              Profile Photo
-              <div className="flex items-center gap-3">
-                {profile?.avatar_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={profile.avatar_url}
-                    alt="Profile photo"
-                    referrerPolicy="no-referrer"
-                    className="h-14 w-14 rounded-full border border-border object-cover"
-                  />
-                ) : (
-                  <div className="h-14 w-14 rounded-full border border-border bg-surface" />
-                )}
-                <input
-                  id="profile-avatar-url"
-                  type="hidden"
-                  name="avatar_url"
-                  defaultValue={profile?.avatar_url ?? ""}
-                />
-                <FileUploadField
-                  targetInputId="profile-avatar-url"
-                  kind="AVATAR"
-                  uploadAction={getStudentUploadUrlAction}
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-1 text-sm">
-                Headline
-                <input
-                  name="headline"
-                  defaultValue={profile?.headline ?? ""}
-                  placeholder="e.g. Aspiring Backend Engineer"
-                  className={fieldClass}
-                />
-              </label>
-              <label className="flex flex-col gap-1 text-sm">
-                Skills
-                <input
-                  name="skills"
-                  placeholder="comma, separated, skills"
-                  defaultValue={profile ? formatTagNames(profile.skills) : ""}
-                  className={fieldClass}
-                />
-              </label>
-              <label className="flex flex-col gap-1 text-sm">
-                LinkedIn URL
-                <input
-                  name="linkedin_url"
-                  defaultValue={profile?.linkedin_url ?? ""}
-                  placeholder="https://linkedin.com/in/..."
-                  className={fieldClass}
-                />
-              </label>
-              <label className="flex flex-col gap-1 text-sm">
-                Portfolio URL
-                <input
-                  name="portfolio_url"
-                  defaultValue={profile?.portfolio_url ?? ""}
-                  placeholder="https://..."
-                  className={fieldClass}
-                />
-              </label>
-              <div className="flex flex-col gap-1 text-sm sm:col-span-2">
-                <span className="flex items-center gap-2">
-                  CV / Resume URL
-                  {!isPremium && (
-                    <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">
-                      Premium
-                    </span>
-                  )}
-                </span>
-                <input
-                  id="profile-resume-url"
-                  name="resume_url"
-                  defaultValue={profile?.resume_url ?? ""}
-                  placeholder="https://..."
-                  disabled={!isPremium}
-                  className={`${fieldClass} disabled:cursor-not-allowed disabled:opacity-50`}
-                />
-              </div>
-            </div>
-            <input
-              id="profile-resume-file-name"
-              type="hidden"
-              name="resume_file_name"
-              defaultValue={profile?.resume_file_name ?? ""}
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,48rem)_20rem]">
+        <div className="min-w-0 max-w-3xl">
+          <Suspense>
+            <ProfileTabs
+              panels={{
+                profile: profilePanel,
+                career: careerPanel,
+                security: securityPanel,
+                notifications: notificationsPanel,
+              }}
             />
-            {isPremium ? (
-              <>
-                <FileUploadField
-                  targetInputId="profile-resume-url"
-                  fileNameInputId="profile-resume-file-name"
-                  kind="CV"
-                  uploadAction={getStudentUploadUrlAction}
-                />
-                {profile?.resume_file_name && (
-                  <p className="text-xs text-muted">Current file: {profile.resume_file_name}</p>
-                )}
-              </>
-            ) : (
-              <p className="text-xs text-muted">
-                Resume upload is a Premium perk.{" "}
-                <Link href="/pricing" className="text-accent hover:underline">
-                  Upgrade to Premium
-                </Link>{" "}
-                to add your resume and get discovered by recruiters.
-              </p>
-            )}
-            <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
-              Save
-            </SubmitButton>
-          </form>
-        }
-        security={
-          <div className="max-w-xl">
-            <p className="mb-4 text-sm text-muted">
-              {me.has_password
-                ? "Change the password you use to sign in."
-                : "Your account currently signs in with Google only. Set a password below to also enable email sign-in."}
-            </p>
-            <form action={changePasswordAction} className="flex flex-col gap-3">
-              {me.has_password && (
-                <label className="flex flex-col gap-1 text-sm">
-                  Current Password
-                  <input
-                    type="password"
-                    name="current_password"
-                    required
-                    className={fieldClass}
-                  />
-                </label>
-              )}
-              <label className="flex flex-col gap-1 text-sm">
-                New Password
-                <input
-                  type="password"
-                  name="new_password"
-                  required
-                  minLength={8}
-                  className={fieldClass}
-                />
-              </label>
-              <label className="flex flex-col gap-1 text-sm">
-                Confirm New Password
-                <input
-                  type="password"
-                  name="confirm_password"
-                  required
-                  minLength={8}
-                  className={fieldClass}
-                />
-              </label>
-              <SubmitButton
-                className="mt-2 w-fit rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
-                pendingLabel="Saving..."
-              >
-                {me.has_password ? "Update Password" : "Set Password"}
-              </SubmitButton>
-            </form>
-          </div>
-        }
-      />
+          </Suspense>
+        </div>
+        <aside aria-label="Profile completeness" className="flex flex-col gap-6 xl:sticky xl:top-6">
+          <ProfileStrengthCard items={strengthItems} />
+        </aside>
+      </div>
     </main>
+  );
+}
+
+function SignInStatus({ on }: { on: boolean }) {
+  return on ? (
+    <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-foreground">Connected</span>
+  ) : (
+    <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-semibold text-muted">Not set up</span>
   );
 }

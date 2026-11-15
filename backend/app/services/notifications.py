@@ -207,6 +207,18 @@ async def touch_activity(db: AsyncSession, user: User | None) -> None:
     await db.commit()
 
 
+async def _subscriptions_opted_in(db: AsyncSession, preference) -> list[PushSubscription]:
+    """Every push subscription except those belonging to a user who turned
+    `preference` (a User.notify_* column) off. Anonymous (visitor)
+    subscriptions have no preferences and always receive."""
+    query = (
+        select(PushSubscription)
+        .outerjoin(User, User.id == PushSubscription.user_id)
+        .where(or_(PushSubscription.user_id.is_(None), preference.is_(True)))
+    )
+    return list((await db.scalars(query)).all())
+
+
 # --- triggers --------------------------------------------------------------------------
 
 
@@ -245,7 +257,7 @@ async def announce_new_course(course_id: UUID) -> None:
             title = render(settings.new_course_title, context)
             body = render(settings.new_course_body, context)
             if settings.new_course_enabled:
-                subs = list((await db.scalars(select(PushSubscription))).all())
+                subs = await _subscriptions_opted_in(db, User.notify_new_courses_push)
                 sent, failed = await send_push(db, subs, title=title, body=body, url=url, tag=f"course-{course.id}")
             await _log(db, NotificationKind.NEW_COURSE, title, body, url, sent, failed, emails=len(waitlist))
         except Exception as exc:
@@ -303,12 +315,16 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
             title = render(settings.inactivity_title, context)
             body = render(settings.inactivity_body, context)
 
-            subs = list((await db.scalars(select(PushSubscription).where(PushSubscription.user_id == user.id))).all())
-            sent, failed = await send_push(db, subs, title=title, body=body, url=url, tag="come-back")
+            sent = failed = 0
+            if user.notify_reminders_push:
+                subs = list(
+                    (await db.scalars(select(PushSubscription).where(PushSubscription.user_id == user.id))).all()
+                )
+                sent, failed = await send_push(db, subs, title=title, body=body, url=url, tag="come-back")
             total_sent += sent
             total_failed += failed
             emailed = False
-            if sent == 0 and settings.inactivity_email_fallback:
+            if sent == 0 and settings.inactivity_email_fallback and user.notify_reminders_email:
                 trigger_email(
                     "inactivity_reminder",
                     user.email,
@@ -344,15 +360,17 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
 
 
 async def broadcast(db: AsyncSession, *, title: str, body: str, url: str, admin_id: UUID) -> NotificationLog:
-    subs = list((await db.scalars(select(PushSubscription))).all())
+    subs = await _subscriptions_opted_in(db, User.notify_announcements_push)
     sent, failed = await send_push(db, subs, title=title, body=body, url=url, tag="announcement")
     return await _log(db, NotificationKind.BROADCAST, title, body, url, sent, failed, created_by_id=admin_id)
 
 
-async def send_test(db: AsyncSession, admin: User) -> NotificationLog:
+async def send_test(db: AsyncSession, admin: User, path: str = "/admin/notifications") -> NotificationLog:
+    """Push a test to every browser `admin` subscribed (any signed-in user:
+    students use it from My Profile > Notifications with path set)."""
     subs = list((await db.scalars(select(PushSubscription).where(PushSubscription.user_id == admin.id))).all())
     title = "Test notification"
     body = "Push notifications are working on this device."
-    url = site_url("/admin/notifications")
+    url = site_url(path)
     sent, failed = await send_push(db, subs, title=title, body=body, url=url, tag="test")
     return await _log(db, NotificationKind.TEST, title, body, url, sent, failed, created_by_id=admin.id)

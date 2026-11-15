@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import get_current_user_optional, require_role
+from app.core.rate_limit import rate_limit
 from app.database import get_db
 from app.models.notifications import NotificationLog, PushSubscription
 from app.models.user import Role, User
@@ -22,6 +23,7 @@ from app.schemas.notifications import (
     PushUnsubscribeRequest,
     SubscriberRead,
 )
+from app.schemas.user import NotificationPreferences, NotificationPreferencesUpdate
 from app.services import notifications as svc
 
 router = APIRouter(prefix="/api", tags=["notifications"])
@@ -63,6 +65,59 @@ async def unsubscribe(payload: PushUnsubscribeRequest, db: AsyncSession = Depend
     if sub is not None:
         await db.delete(sub)
         await db.commit()
+
+
+# --- student: own preferences (My Profile > Notifications) --------------------------------
+
+_PREFERENCE_COLUMNS = {
+    "reminders_push": "notify_reminders_push",
+    "reminders_email": "notify_reminders_email",
+    "new_courses_push": "notify_new_courses_push",
+    "announcements_push": "notify_announcements_push",
+}
+
+
+def _preferences(user: User) -> NotificationPreferences:
+    return NotificationPreferences(**{key: getattr(user, column) for key, column in _PREFERENCE_COLUMNS.items()})
+
+
+@router.get("/me/notification-preferences", response_model=NotificationPreferences)
+async def get_my_preferences(
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+) -> NotificationPreferences:
+    return _preferences(user)
+
+
+@router.put("/me/notification-preferences", response_model=NotificationPreferences)
+async def update_my_preferences(
+    payload: NotificationPreferencesUpdate,
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> NotificationPreferences:
+    for key, value in payload.model_dump(exclude_none=True).items():
+        setattr(user, _PREFERENCE_COLUMNS[key], value)
+    await db.commit()
+    await db.refresh(user)
+    return _preferences(user)
+
+
+@router.post(
+    "/me/notifications/test",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(rate_limit("push_self_test", 5, 3600))],
+)
+async def send_my_test(
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    """Push a test to the caller's own subscribed browsers."""
+    has_device = await db.scalar(select(PushSubscription.id).where(PushSubscription.user_id == user.id).limit(1))
+    if has_device is None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Turn on notifications in this browser first, then send a test.",
+        )
+    await svc.send_test(db, user, path="/student/profile?tab=notifications")
 
 
 # --- admin -----------------------------------------------------------------------------

@@ -12,6 +12,9 @@ export type User = {
   phone_number: string | null;
   role: "ADMIN" | "INSTRUCTOR" | "STUDENT";
   has_password: boolean;
+  /** Account can sign in with Google. */
+  has_google?: boolean;
+  created_at?: string | null;
 };
 
 export type TokenPair = {
@@ -988,6 +991,9 @@ export type StudentEnrollment = {
   status: EnrollmentStatus;
   course: CourseCatalogItem;
   progress: EnrollmentProgress;
+  enrolled_at?: string | null;
+  /** Latest lesson completion in this course; null = not started. */
+  last_studied_at?: string | null;
 };
 
 // --- Certificates ---
@@ -1908,4 +1914,13 @@ export type CourseWaitlistEntry = {
   email: string;
   phone: string | null;
   created_at: string;
+};
+
+// --- Student notification preferences (My Profile > Notifications) ---
+
+export type NotificationPreferences = {
+  reminders_push: boolean;
+  reminders_email: boolean;
+  new_courses_push: boolean;
+  announcements_push: boolean;
 };

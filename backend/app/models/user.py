@@ -45,3 +45,11 @@ class User(Base):
     # NotificationSettings.inactivity_max_reminders and reset on activity.
     inactivity_reminders_sent: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     last_inactivity_reminder_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    # Per-student notification preferences (My Profile > Notifications).
+    # All default on -- what every account received before they existed.
+    # Honoured by app/services/notifications.py.
+    notify_reminders_push: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    notify_reminders_email: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    notify_new_courses_push: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    notify_announcements_push: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
