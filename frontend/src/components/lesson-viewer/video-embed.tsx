@@ -1,3 +1,11 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+/** Fired on window when the embedded video finishes playing. The lesson's
+ * "Complete & continue" control listens for it to mark the lesson done. */
+export const VIDEO_ENDED_EVENT = "wm:video-ended";
+
 function toEmbedUrl(url: string): string | null {
   try {
     const parsed = new URL(url);
@@ -6,10 +14,11 @@ function toEmbedUrl(url: string): string | null {
     if (parsed.hostname.includes("youtu.be")) {
       videoId = parsed.pathname.slice(1);
     } else if (parsed.hostname.includes("youtube.com")) {
-      videoId = parsed.searchParams.get("v");
+      videoId = parsed.searchParams.get("v") ?? parsed.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1] ?? null;
     }
 
-    return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+    // enablejsapi lets the page hear the player's state changes (ended).
+    return videoId ? `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&modestbranding=1` : null;
   } catch {
     return null;
   }
@@ -17,17 +26,51 @@ function toEmbedUrl(url: string): string | null {
 
 export function VideoEmbed({ url }: { url: string }) {
   const embedUrl = toEmbedUrl(url);
+  const frame = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    let fired = false;
+    function onMessage(e: MessageEvent) {
+      if (fired || !/^https:\/\/(www\.)?youtube(-nocookie)?\.com$/.test(e.origin)) return;
+      if (e.source !== frame.current?.contentWindow) return;
+      let data: { event?: string; info?: unknown } | null = null;
+      try {
+        data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+      } catch {
+        return;
+      }
+      const ended =
+        (data?.event === "onStateChange" && data.info === 0) ||
+        (data?.event === "infoDelivery" &&
+          typeof data.info === "object" &&
+          data.info !== null &&
+          (data.info as { playerState?: number }).playerState === 0);
+      if (ended) {
+        fired = true;
+        window.dispatchEvent(new Event(VIDEO_ENDED_EVENT));
+      }
+    }
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
+  // Ask the player to start posting its state to this page.
+  function subscribe() {
+    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+  }
 
   if (!embedUrl) {
     return <p className="text-sm text-red-600">Could not load video: invalid URL</p>;
   }
 
   return (
-    <div className="aspect-video w-full overflow-hidden rounded-md border border-border">
+    <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-black shadow-lg">
       <iframe
+        ref={frame}
         src={embedUrl}
         title="Lesson video"
         className="h-full w-full"
+        onLoad={subscribe}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
       />

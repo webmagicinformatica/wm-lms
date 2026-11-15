@@ -9,10 +9,13 @@ export function LessonBookmarkToggle({
   lessonId,
   courseId,
   initialBookmarked,
+  compact = false,
 }: {
   lessonId: string;
   courseId: string;
   initialBookmarked: boolean;
+  /** Icon-only button (lesson title row). */
+  compact?: boolean;
 }) {
   const [bookmarked, setBookmarked] = useState(initialBookmarked);
   const [saving, setSaving] = useState(false);
@@ -28,6 +31,23 @@ export function LessonBookmarkToggle({
     } finally {
       setSaving(false);
     }
+  }
+
+  if (compact) {
+    return (
+      <button
+        type="button"
+        onClick={toggle}
+        disabled={saving}
+        aria-label={bookmarked ? "Remove bookmark" : "Bookmark this lesson"}
+        title={bookmarked ? "Bookmarked" : "Bookmark this lesson"}
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors disabled:opacity-50 ${
+          bookmarked ? "border-accent/30 bg-accent/10 text-accent" : "border-border text-muted hover:bg-surface hover:text-foreground"
+        }`}
+      >
+        <BookmarkIcon className="h-4 w-4" filled={bookmarked} />
+      </button>
+    );
   }
 
   return (

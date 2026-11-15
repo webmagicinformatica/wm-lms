@@ -5,6 +5,7 @@ import "./globals.css";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { HideOnStudyRoutes } from "@/components/site-chrome";
 import { apiFetch } from "@/lib/api-client";
 import { SeoSettings } from "@/lib/types";
 import { getSiteUrl } from "@/lib/site-url";
@@ -76,9 +77,13 @@ export default async function RootLayout({
         {headScripts && parse(headScripts)}
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <SiteHeader />
+        <HideOnStudyRoutes>
+          <SiteHeader />
+        </HideOnStudyRoutes>
         {children}
-        <SiteFooter />
+        <HideOnStudyRoutes>
+          <SiteFooter />
+        </HideOnStudyRoutes>
       </body>
     </html>
   );

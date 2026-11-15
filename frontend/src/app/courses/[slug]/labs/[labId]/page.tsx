@@ -3,18 +3,17 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
+import { getOptionalSession } from "@/lib/dal";
 import { LabPublic } from "@/lib/types";
-import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
+import { flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
 import { LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
 import { VideoEmbed } from "@/components/lesson-viewer/video-embed";
-import { CollapsibleCard } from "@/components/lesson-viewer/collapsible-card";
+import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
 import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
 import {
   BeakerIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   ClockIcon,
   DownloadIcon,
   ExternalLinkIcon,
@@ -75,106 +74,41 @@ export default async function LabPage({
   const currentSection = course.sections.find((s) => s.id === labMeta?.section_id);
   const labDuration = labMeta?.duration_seconds ? formatDuration(labMeta.duration_seconds) : null;
 
+  const session = await getOptionalSession();
+  const isLearner = session?.role === "STUDENT" || session?.role === "ADMIN";
+
   return (
-    <main className="flex-1 bg-background">
-      <div className="w-full px-6 py-8 lg:px-10">
-        <nav className="mb-6 flex flex-wrap items-center gap-1.5 border-b border-border pb-4 text-sm text-muted">
-          <Link href="/" className="hover:text-foreground">
-            Home
-          </Link>
-          <ChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
-          <Link href="/courses" className="hover:text-foreground">
-            Courses
-          </Link>
-          <ChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
-          <Link href={`/courses/${slug}`} className="max-w-[220px] truncate hover:text-foreground">
-            {course.title}
-          </Link>
-          <ChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate font-medium text-foreground">{labMeta?.title ?? "Lab"}</span>
-        </nav>
-
-        <LessonLayout
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={await canAccessWholeCourse(course)} />}
-          aside={
-            <aside className="flex w-full flex-col gap-4">
-              <CollapsibleCard title="Lab details">
-                <div className="flex flex-col gap-2.5 text-sm">
-                  <div className="flex items-center gap-2 text-foreground">
-                    <ClockIcon className="h-4 w-4 shrink-0 text-accent" />
-                    {labDuration ?? "Self-paced"}
-                  </div>
-                  <div className="flex items-center gap-2 text-foreground">
-                    {lab?.video_url ? (
-                      <PlayCircleIcon className="h-4 w-4 shrink-0 text-accent" />
-                    ) : (
-                      <BeakerIcon className="h-4 w-4 shrink-0 text-accent" />
-                    )}
-                    {lab?.video_url ? "Video walkthrough" : "Hands-on lab"}
-                  </div>
-                </div>
-              </CollapsibleCard>
-
-              {lab && lab.resources.length > 0 && (
-                <CollapsibleCard title="Lab resources">
-                  <ul className="flex flex-col divide-y divide-border">
-                    {lab.resources.map((resource) => (
-                      <li key={resource.id}>
-                        <a
-                          href={resource.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          download={resource.type === "FILE" ? true : undefined}
-                          className="flex items-center gap-2 py-2 text-sm text-foreground hover:text-accent"
-                        >
-                          {resource.type === "FILE" ? (
-                            <DownloadIcon className="h-4 w-4 shrink-0 text-muted" />
-                          ) : (
-                            <ExternalLinkIcon className="h-4 w-4 shrink-0 text-muted" />
-                          )}
-                          <span className="min-w-0 truncate">{resource.title}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </CollapsibleCard>
-              )}
-            </aside>
-          }
-        >
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              {currentSection && (
-                <span className="rounded-full bg-accent/10 px-2.5 py-1 font-medium text-accent">
-                  {currentSection.title}
-                </span>
-              )}
-              <span className="flex items-center gap-1 text-muted">
-                {lab?.video_url ? (
-                  <PlayCircleIcon className="h-3.5 w-3.5" />
-                ) : (
-                  <BeakerIcon className="h-3.5 w-3.5" />
+    <>
+      <StudyBar slug={slug} course={course} showProgress={isLearner} isStudent={session?.role === "STUDENT"} signedIn={session !== null} />
+      <main className="flex-1 bg-background">
+        <div className="w-full px-4 py-4 sm:py-6 lg:px-6">
+          <LessonLayout
+            sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={await canAccessWholeCourse(course)} />}
+          >
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                {currentSection && (
+                  <span className="rounded-full bg-accent/10 px-2.5 py-1 font-medium text-accent">{currentSection.title}</span>
                 )}
-                {lab?.video_url ? "Video walkthrough" : "Hands-on lab"}
-              </span>
-              {labDuration && (
                 <span className="flex items-center gap-1 text-muted">
-                  <ClockIcon className="h-3.5 w-3.5" />
-                  {labDuration}
+                  {lab?.video_url ? <PlayCircleIcon className="h-3.5 w-3.5" /> : <BeakerIcon className="h-3.5 w-3.5" />}
+                  {lab?.video_url ? "Video walkthrough" : "Hands-on lab"}
                 </span>
-              )}
+                {labDuration && (
+                  <span className="flex items-center gap-1 text-muted">
+                    <ClockIcon className="h-3.5 w-3.5" />
+                    {labDuration}
+                  </span>
+                )}
+              </div>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{labMeta?.title ?? "Lab"}</h1>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">{labMeta?.title ?? "Lab"}</h1>
-          </div>
 
-          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
             {requiresEnrollment || !lab ? (
-              <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-background py-16 text-center">
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-surface py-16 text-center">
                 <LockIcon className="h-8 w-8 text-muted" />
                 <h2 className="text-base font-semibold text-foreground">Enrollment required</h2>
-                <p className="max-w-sm text-sm text-muted">
-                  This lab is only available to students enrolled in {course.title}.
-                </p>
+                <p className="max-w-sm text-sm text-muted">This lab is only available to students enrolled in {course.title}.</p>
                 <Link
                   href={`/courses/${slug}#enroll`}
                   className="mt-1 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
@@ -185,42 +119,48 @@ export default async function LabPage({
             ) : (
               <>
                 {lab.video_url && <VideoEmbed url={lab.video_url} />}
-                {lab.description && <TextLesson html={lab.description} />}
+                {lab.description && (
+                  <article className={lab.video_url ? "pt-2" : "rounded-2xl border border-border bg-surface px-5 py-6 sm:px-10 sm:py-10"}>
+                    <TextLesson html={lab.description} />
+                  </article>
+                )}
                 {!lab.video_url && !lab.description && (
-                  <p className="text-sm text-muted">No instructions available for this lab.</p>
+                  <p className="rounded-2xl border border-border bg-surface px-5 py-4 text-sm text-muted">
+                    No instructions available for this lab.
+                  </p>
                 )}
               </>
             )}
-          </div>
 
-          <div className="flex items-center justify-between gap-3">
-            {prevItem ? (
-              <Link
-                href={curriculumItemHref(slug, prevItem)}
-                aria-label={`Previous: ${prevItem.title}`}
-                className="flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface"
-              >
-                <ChevronLeftIcon className="h-4 w-4" />
-                Previous<span className="hidden max-w-[16rem] truncate sm:inline">: {prevItem.title}</span>
-              </Link>
-            ) : (
-              <span />
+            <ItemNav slug={slug} prev={prevItem} next={nextItem} />
+
+            {lab && lab.resources.length > 0 && (
+              <section className="flex flex-col gap-2">
+                <h2 className="text-sm font-semibold text-foreground">Lab resources</h2>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {lab.resources.map((resource) => (
+                    <a
+                      key={resource.id}
+                      href={resource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download={resource.type === "FILE" ? true : undefined}
+                      className="flex items-center gap-2.5 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
+                    >
+                      {resource.type === "FILE" ? (
+                        <DownloadIcon className="h-4 w-4 shrink-0 text-muted" />
+                      ) : (
+                        <ExternalLinkIcon className="h-4 w-4 shrink-0 text-muted" />
+                      )}
+                      <span className="min-w-0 truncate">{resource.title}</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
             )}
-            {nextItem ? (
-              <Link
-                href={curriculumItemHref(slug, nextItem)}
-                aria-label={`Next: ${nextItem.title}`}
-                className="flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-              >
-                Next<span className="hidden max-w-[16rem] truncate sm:inline">: {nextItem.title}</span>
-                <ChevronRightIcon className="h-4 w-4" />
-              </Link>
-            ) : (
-              <span />
-            )}
-          </div>
-        </LessonLayout>
-      </div>
-    </main>
+          </LessonLayout>
+        </div>
+      </main>
+    </>
   );
 }
