@@ -4,6 +4,7 @@ import { Category, Job } from "@/lib/types";
 import { JobMetaForm } from "@/components/admin/job-meta-form";
 import { LiveLink } from "@/components/admin/live-link";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import {
   deleteJobAction,
   publishJobAction,
@@ -62,9 +63,13 @@ export default async function EditJobPage({
             </form>
           )}
           <form action={deleteJobAction.bind(null, job.id)} className="ml-auto">
-            <SubmitButton className="rounded border border-red-300 px-3 py-1 text-sm text-red-600">
+            <ConfirmSubmitButton
+              className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+              title={`Delete "${job.title}"?`}
+              message="This cannot be undone."
+            >
               Delete
-            </SubmitButton>
+            </ConfirmSubmitButton>
           </form>
         </div>
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { CourseCatalogItem, EnrollmentProgress } from "@/lib/types";
-import { formatDuration } from "@/lib/format";
+import { clampPercent, formatDuration } from "@/lib/format";
 import { CourseBanner } from "@/components/course-banner";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { ToolIconRow } from "@/components/ui/tool-icon-row";
@@ -110,11 +110,11 @@ export async function CourseCard({
             <div className="h-2 w-full overflow-hidden rounded-full bg-background">
               <div
                 className="h-full rounded-full bg-emerald-500 transition-[width]"
-                style={{ width: `${Math.min(100, progress.percent)}%` }}
+                style={{ width: `${clampPercent(progress.percent)}%` }}
               />
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-emerald-600">{progress.percent}% Complete</span>
+              <span className="font-semibold text-emerald-600">{clampPercent(progress.percent)}% Complete</span>
               <span className="text-muted">
                 {progress.completed_lessons} / {course.lesson_count} Lessons
               </span>

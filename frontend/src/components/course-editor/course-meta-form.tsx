@@ -4,6 +4,7 @@ import {
   updateCourseAction,
 } from "@/app/instructor/courses/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { CategorySelect } from "@/components/ui/category-select";
@@ -47,9 +48,13 @@ export function CourseMetaForm({ course, categories }: { course: Course; categor
         )}
         {course.status === "DRAFT" && (
           <form action={deleteCourseAction.bind(null, course.id)} className="ml-auto">
-            <SubmitButton className="rounded border border-red-300 px-3 py-1 text-sm text-red-600">
+            <ConfirmSubmitButton
+              className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+              title={`Delete "${course.title}"?`}
+              message="This cannot be undone."
+            >
               Delete course
-            </SubmitButton>
+            </ConfirmSubmitButton>
           </form>
         )}
       </div>

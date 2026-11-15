@@ -13,7 +13,7 @@ export default async function MyCoursesPage() {
   const active = enrollments.filter((e) => e.status === "ACTIVE");
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <h1 className="text-xl font-semibold">My Courses</h1>
       <PushOptIn audience="student" />
 

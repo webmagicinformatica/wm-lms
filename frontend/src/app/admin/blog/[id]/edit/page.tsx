@@ -4,6 +4,7 @@ import { BlogPost, Category } from "@/lib/types";
 import { BlogMetaForm } from "@/components/admin/blog-meta-form";
 import { LiveLink } from "@/components/admin/live-link";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import {
   deleteBlogPostAction,
   publishBlogPostAction,
@@ -62,9 +63,13 @@ export default async function EditBlogPostPage({
             </form>
           )}
           <form action={deleteBlogPostAction.bind(null, post.id)} className="ml-auto">
-            <SubmitButton className="rounded border border-red-300 px-3 py-1 text-sm text-red-600">
+            <ConfirmSubmitButton
+              className="rounded border border-red-300 px-3 py-1 text-sm text-red-600"
+              title={`Delete "${post.title}"?`}
+              message="This cannot be undone."
+            >
               Delete
-            </SubmitButton>
+            </ConfirmSubmitButton>
           </form>
         </div>
 

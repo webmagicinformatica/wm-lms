@@ -13,6 +13,7 @@ import {
 } from "@/app/instructor/courses/actions";
 import { AddContentControl } from "@/components/course-editor/add-content-control";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { ChevronDownIcon, ChevronUpIcon, PencilIcon, TrashIcon } from "@/components/ui/icons";
 import {
   AttachedLab,
@@ -118,9 +119,14 @@ export function SectionList({
                     onDown={moveSectionAction.bind(null, courseId, sections, section.id, "down")}
                   />
                   <form action={deleteSectionAction.bind(null, courseId, section.id)}>
-                    <SubmitButton ariaLabel="Delete section" className={dangerIconBtn}>
+                    <ConfirmSubmitButton
+                      ariaLabel="Delete section"
+                      className={dangerIconBtn}
+                      title={`Delete section "${section.title}"?`}
+                      message="This cannot be undone."
+                    >
                       <TrashIcon />
-                    </SubmitButton>
+                    </ConfirmSubmitButton>
                   </form>
                 </div>
               </div>

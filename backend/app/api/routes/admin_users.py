@@ -53,7 +53,7 @@ async def _lesson_totals_by_course(db: AsyncSession, course_ids: list[UUID]) -> 
     if not course_ids:
         return {}
     rows = await db.execute(
-        select(Section.course_id, func.count(SectionLesson.id))
+        select(Section.course_id, func.count(func.distinct(SectionLesson.lesson_id)))
         .join(SectionLesson, SectionLesson.section_id == Section.id)
         .where(Section.course_id.in_(course_ids))
         .group_by(Section.course_id)
@@ -67,7 +67,7 @@ async def _completed_lessons_by_course(
     if not course_ids:
         return {}
     rows = await db.execute(
-        select(Section.course_id, func.count(LessonProgress.id))
+        select(Section.course_id, func.count(func.distinct(LessonProgress.lesson_id)))
         .select_from(LessonProgress)
         .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
         .join(Section, Section.id == SectionLesson.section_id)

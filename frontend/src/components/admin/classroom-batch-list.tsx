@@ -4,6 +4,7 @@ import {
   updateClassroomBatchStatusAction,
 } from "@/app/admin/classrooms/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { ClassroomBatch } from "@/lib/types";
 
 export function ClassroomBatchList({
@@ -31,7 +32,13 @@ export function ClassroomBatchList({
                 </span>
               </span>
               <form action={deleteClassroomBatchAction.bind(null, classroomId, batch.id)}>
-                <SubmitButton className="text-xs text-red-600">Delete</SubmitButton>
+                <ConfirmSubmitButton
+                  className="text-xs text-red-600"
+                  title={`Delete batch "${batch.title}"?`}
+                  message="This cannot be undone."
+                >
+                  Delete
+                </ConfirmSubmitButton>
               </form>
             </div>
             {batch.location && <p className="text-xs text-muted">📍 {batch.location}</p>}

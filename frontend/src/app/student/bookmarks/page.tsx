@@ -12,7 +12,7 @@ export default async function BookmarksPage() {
   const bookmarks = await apiFetch<BookmarkedLesson[]>("/api/student/bookmarks");
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <div>
         <h1 className="text-xl font-semibold">Bookmarks</h1>
         <p className="text-sm text-muted">Lessons you&apos;ve saved to come back to later.</p>
@@ -27,12 +27,12 @@ export default async function BookmarksPage() {
           </p>
         </div>
       ) : (
-        <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-md border border-border">
+        <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
           {bookmarks.map((bookmark) => (
             <li key={bookmark.lesson_id}>
               <Link
                 href={`/courses/${bookmark.course_slug}/lessons/${bookmark.lesson_id}`}
-                className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-background/60"
+                className="flex h-full items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 text-sm transition-colors hover:border-accent"
               >
                 <div className="flex min-w-0 flex-col gap-0.5">
                   <span className="min-w-0 truncate font-medium text-foreground">{bookmark.lesson_title}</span>

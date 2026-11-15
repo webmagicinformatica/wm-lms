@@ -3,6 +3,7 @@ import { apiFetch } from "@/lib/api-client";
 import { Category } from "@/lib/types";
 import { createCategoryAction, deleteCategoryAction } from "@/app/admin/categories/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { AdminPageTabs, REFERENCE_DATA_TABS } from "@/components/admin/admin-page-tabs";
 
 export default async function AdminCategoriesPage({
@@ -73,7 +74,13 @@ export default async function AdminCategoriesPage({
               <div className="flex items-center justify-between">
                 <span className="font-medium text-foreground">{category.name}</span>
                 <form action={deleteCategoryAction.bind(null, category.id)}>
-                  <SubmitButton className="text-xs text-red-600">Delete</SubmitButton>
+                  <ConfirmSubmitButton
+                    className="text-xs text-red-600"
+                    title={`Delete "${category.name}"?`}
+                    message="This cannot be undone."
+                  >
+                    Delete
+                  </ConfirmSubmitButton>
                 </form>
               </div>
               {(childrenByParent.get(category.id) ?? []).length > 0 && (
@@ -85,7 +92,13 @@ export default async function AdminCategoriesPage({
                     >
                       <span className="text-muted">{child.name}</span>
                       <form action={deleteCategoryAction.bind(null, child.id)}>
-                        <SubmitButton className="text-xs text-red-600">Delete</SubmitButton>
+                        <ConfirmSubmitButton
+                          className="text-xs text-red-600"
+                          title={`Delete "${child.name}"?`}
+                          message="This cannot be undone."
+                        >
+                          Delete
+                        </ConfirmSubmitButton>
                       </form>
                     </li>
                   ))}

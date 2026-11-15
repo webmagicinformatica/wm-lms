@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
 import { requireRole } from "@/lib/dal";
-import { apiFetch, ApiError } from "@/lib/api-client";
+import { apiFetch, settledOrNull } from "@/lib/api-client";
+import { clampPercent } from "@/lib/format";
 import { getMySubscription, isSubscriptionActive, PLAN_LABELS } from "@/lib/subscription";
 import {
   AchievementStudent,
@@ -44,69 +44,80 @@ function StatTile({
   );
 }
 
+// Shown on a tile whose backing API call failed (see settledOrNull).
+const UNAVAILABLE = "—";
+
+function LoadFailed({ what }: { what: string }) {
+  return (
+    <p className="rounded-xl border border-dashed border-border p-5 text-sm text-muted">
+      Couldn&apos;t load {what} right now. Refresh to try again.
+    </p>
+  );
+}
+
 export default async function StudentDashboard() {
   const session = await requireRole("ADMIN", "STUDENT");
 
-  // requireRole only verifies the access_token cookie's signature/expiry
-  // locally -- it can't know if the user it names still exists. A 401 here
-  // means the token no longer resolves to a real account (e.g. deleted,
-  // or a database restore reassigned ids), so treat it like an invalid
-  // session rather than crashing the page.
-  let me: User;
-  let enrollments: StudentEnrollment[];
-  let certificates: Certificate[];
-  let milestones: MilestoneStudent[];
-  let achievements: AchievementStudent[];
-  let leaderboard: Leaderboard;
-  let subscription: Awaited<ReturnType<typeof getMySubscription>>;
-  try {
-    [me, enrollments, certificates, milestones, achievements, leaderboard, subscription] = await Promise.all([
-      apiFetch<User>("/api/auth/me"),
-      apiFetch<StudentEnrollment[]>("/api/student/enrollments"),
-      apiFetch<Certificate[]>("/api/student/certificates"),
-      apiFetch<MilestoneStudent[]>("/api/student/milestones"),
-      apiFetch<AchievementStudent[]>("/api/student/achievements"),
-      apiFetch<Leaderboard>("/api/leaderboard?window=all_time"),
-      getMySubscription(),
-    ]);
-  } catch (err) {
-    if (err instanceof ApiError && err.status === 401) {
-      redirect("/login");
-    }
-    throw err;
-  }
+  // allSettled, not all: each tile/section degrades on its own when its call
+  // fails. settledOrNull still sends a 401 to /login -- requireRole only
+  // verifies the access_token cookie locally, so a token whose user no
+  // longer exists (deleted, or a DB restore reassigned ids) surfaces here.
+  const results = await Promise.allSettled([
+    apiFetch<User>("/api/auth/me"),
+    apiFetch<StudentEnrollment[]>("/api/student/enrollments"),
+    apiFetch<Certificate[]>("/api/student/certificates"),
+    apiFetch<MilestoneStudent[]>("/api/student/milestones"),
+    apiFetch<AchievementStudent[]>("/api/student/achievements"),
+    apiFetch<Leaderboard>("/api/leaderboard?window=all_time"),
+    getMySubscription(),
+  ]);
+  const me = settledOrNull(results[0], "me");
+  const enrollments = settledOrNull(results[1], "enrollments")?.map((e) => ({
+    ...e,
+    progress: { ...e.progress, percent: clampPercent(e.progress.percent) },
+  }));
+  const certificates = settledOrNull(results[2], "certificates");
+  const milestones = settledOrNull(results[3], "milestones");
+  const achievements = settledOrNull(results[4], "achievements");
+  const leaderboard = settledOrNull(results[5], "leaderboard");
+  const subscription = settledOrNull(results[6], "subscription");
 
-  const active = enrollments.filter((e) => e.status === "ACTIVE");
+  const active = enrollments?.filter((e) => e.status === "ACTIVE") ?? [];
   const completed = active.filter((e) => e.progress.percent >= 100);
   const inProgress = active
     .filter((e) => e.progress.percent < 100)
     .sort((a, b) => b.progress.percent - a.progress.percent);
-  const issuedCertificates = certificates.filter((c) => c.status === "ISSUED");
+  const issuedCertificates = certificates?.filter((c) => c.status === "ISSUED");
 
   const continueCourse = inProgress[0];
   const upNext = inProgress.slice(1, 4);
 
-  const myEntry =
-    leaderboard.entries.find((entry) => entry.user_id === session.userId) ?? leaderboard.me;
+  const myEntry = leaderboard
+    ? (leaderboard.entries.find((entry) => entry.user_id === session.userId) ?? leaderboard.me)
+    : null;
 
   const earnedBadges = [
-    ...milestones
+    ...(milestones ?? [])
       .filter((m) => m.earned)
       .map((m) => ({ id: m.id, title: m.title, icon_url: m.icon_url, earned_at: m.earned_at })),
-    ...achievements
+    ...(achievements ?? [])
       .filter((a) => a.earned)
       .map((a) => ({ id: a.id, title: a.title, icon_url: a.icon_url, earned_at: a.earned_at })),
   ]
     .sort((a, b) => new Date(b.earned_at ?? 0).getTime() - new Date(a.earned_at ?? 0).getTime())
     .slice(0, 4);
+  const badgesFailed = milestones === null && achievements === null;
 
-  const milestonesEarned = milestones.filter((m) => m.earned).length;
+  const milestonesEarned = milestones?.filter((m) => m.earned).length ?? 0;
+  const firstName = me?.name.split(" ")[0];
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2.5">
-          <h1 className="text-2xl font-bold text-foreground">Welcome back, {me.name.split(" ")[0]}! 👋</h1>
+          <h1 className="text-2xl font-bold text-foreground">
+            Welcome back{firstName ? `, ${firstName}` : ""}! 👋
+          </h1>
           {subscription && isSubscriptionActive(subscription) && (
             <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent">
               {PLAN_LABELS[subscription.plan] ?? subscription.plan} Plan
@@ -117,10 +128,22 @@ export default async function StudentDashboard() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        <StatTile icon={BookOpenIcon} value={active.length} label="Courses Enrolled" />
-        <StatTile icon={CheckCircleIcon} value={completed.length} label="Courses Completed" />
-        <StatTile icon={DownloadIcon} value={issuedCertificates.length} label="Certificates Earned" />
-        <StatTile icon={StarIcon} value={myEntry?.points ?? 0} label="Leaderboard Points" />
+        <StatTile icon={BookOpenIcon} value={enrollments ? active.length : UNAVAILABLE} label="Courses Enrolled" />
+        <StatTile
+          icon={CheckCircleIcon}
+          value={enrollments ? completed.length : UNAVAILABLE}
+          label="Courses Completed"
+        />
+        <StatTile
+          icon={DownloadIcon}
+          value={issuedCertificates ? issuedCertificates.length : UNAVAILABLE}
+          label="Certificates Earned"
+        />
+        <StatTile
+          icon={StarIcon}
+          value={leaderboard ? (myEntry?.points ?? 0) : UNAVAILABLE}
+          label="Leaderboard Points"
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -133,7 +156,9 @@ export default async function StudentDashboard() {
               </Link>
             </div>
 
-            {continueCourse ? (
+            {!enrollments ? (
+              <LoadFailed what="your courses" />
+            ) : continueCourse ? (
               <Link
                 href={`/courses/${continueCourse.course.slug}`}
                 className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-accent sm:flex-row"
@@ -154,7 +179,7 @@ export default async function StudentDashboard() {
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-background">
                       <div
                         className="h-full rounded-full bg-accent"
-                        style={{ width: `${Math.min(100, continueCourse.progress.percent)}%` }}
+                        style={{ width: `${continueCourse.progress.percent}%` }}
                       />
                     </div>
                     <div className="flex items-center justify-between text-xs text-muted">
@@ -194,7 +219,9 @@ export default async function StudentDashboard() {
               </Link>
             </div>
 
-            {active.length === 0 ? (
+            {!enrollments ? (
+              <LoadFailed what="your courses" />
+            ) : active.length === 0 ? (
               <p className="rounded-xl border border-border bg-surface p-5 text-sm text-muted">
                 No enrolled courses yet.
               </p>
@@ -218,7 +245,7 @@ export default async function StudentDashboard() {
                         <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-background">
                           <div
                             className="h-full rounded-full bg-accent"
-                            style={{ width: `${Math.min(100, enrollment.progress.percent)}%` }}
+                            style={{ width: `${enrollment.progress.percent}%` }}
                           />
                         </div>
                       </div>
@@ -241,7 +268,9 @@ export default async function StudentDashboard() {
                 View all
               </Link>
             </div>
-            {upNext.length === 0 ? (
+            {!enrollments ? (
+              <LoadFailed what="your courses" />
+            ) : upNext.length === 0 ? (
               <p className="text-sm text-muted">Nothing queued up right now.</p>
             ) : (
               <ul className="flex flex-col divide-y divide-border">
@@ -277,7 +306,9 @@ export default async function StudentDashboard() {
                 View all
               </Link>
             </div>
-            {earnedBadges.length === 0 ? (
+            {badgesFailed ? (
+              <LoadFailed what="your badges" />
+            ) : earnedBadges.length === 0 ? (
               <p className="text-sm text-muted">
                 Complete lessons and quizzes to start earning badges.
               </p>
@@ -300,10 +331,10 @@ export default async function StudentDashboard() {
             )}
           </section>
 
-          {(milestones.length > 0 || myEntry) && (
+          {((milestones && milestones.length > 0) || myEntry) && (
           <section className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-5">
             <h2 className="text-base font-semibold">Milestone Progress</h2>
-            {milestones.length > 0 && (
+            {milestones && milestones.length > 0 && (
               <>
                 <div className="flex items-center justify-between text-sm">
                   <span className="font-medium text-foreground">

@@ -3,6 +3,7 @@ import { apiFetch } from "@/lib/api-client";
 import { Tool } from "@/lib/types";
 import { createToolAction, deleteToolAction, updateToolAction } from "@/app/admin/tools/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { ToolAvatar } from "@/components/ui/tool-icon";
 import { AdminPageTabs, REFERENCE_DATA_TABS } from "@/components/admin/admin-page-tabs";
@@ -29,7 +30,13 @@ function ToolRow({ tool }: { tool: Tool }) {
         </SubmitButton>
       </form>
       <form action={deleteToolAction.bind(null, tool.id)} className="self-end">
-        <SubmitButton className="text-xs text-red-600">Delete</SubmitButton>
+        <ConfirmSubmitButton
+          className="text-xs text-red-600"
+          title={`Delete "${tool.name}"?`}
+          message="This cannot be undone."
+        >
+          Delete
+        </ConfirmSubmitButton>
       </form>
     </li>
   );

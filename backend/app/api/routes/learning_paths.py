@@ -287,7 +287,7 @@ async def get_learning_path_catalog(
         course_ids = [item.course.id for item in published_items]
         rows = (
             await db.execute(
-                select(Section.course_id, func.count(LessonProgress.id))
+                select(Section.course_id, func.count(func.distinct(LessonProgress.lesson_id)))
                 .select_from(LessonProgress)
                 .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
                 .join(Section, Section.id == SectionLesson.section_id)
