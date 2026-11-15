@@ -120,6 +120,19 @@ jobs:
             docker compose -f docker-compose.prod.yml pull
             docker compose -f docker-compose.prod.yml up -d --force-recreate backend frontend
             docker compose -f docker-compose.prod.yml restart caddy
+
+            # Award milestones/achievements students already qualify for.
+            # Awards happen on the events that earn them, so this catches up
+            # progress that predates a new milestone/achievement definition.
+            # Idempotent; waits for the backend (it runs migrations on start).
+            for i in $(seq 1 30); do
+              docker compose -f docker-compose.prod.yml exec -T backend \
+                python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" \
+                >/dev/null 2>&1 && break
+              sleep 5
+            done
+            docker compose -f docker-compose.prod.yml exec -T backend python -m app.scripts.backfill_rewards \
+              || echo "WARNING: rewards backfill failed"
             docker image prune -f
         env:
           GHCR_ACTOR: ${{ github.actor }}
