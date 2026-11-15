@@ -3,28 +3,62 @@
 import { redirect } from "next/navigation";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
+import { setAuthCookies } from "@/lib/auth-cookies";
 import { parseTagNames } from "@/lib/tags";
-import { StudentProfile, UploadKind, UploadResponse } from "@/lib/types";
+import {
+  NotificationPreferences,
+  StudentProfile,
+  TokenPair,
+  UploadKind,
+  UploadResponse,
+  User,
+} from "@/lib/types";
 
-function handleActionError(err: unknown): never {
-  let message = "Something went wrong. Please try again.";
+export type ProfileTab = "profile" | "career" | "security" | "notifications";
+
+function tabPath(tab: ProfileTab, params: Record<string, string> = {}): string {
+  const search = new URLSearchParams(tab === "profile" ? params : { tab, ...params });
+  const qs = search.toString();
+  return qs ? `/student/profile?${qs}` : "/student/profile";
+}
+
+function errorMessage(err: unknown): string {
   if (err instanceof ApiError) {
     const body = err.body as { detail?: unknown } | null;
-    if (body && typeof body.detail === "string") message = body.detail;
+    if (body && typeof body.detail === "string") return body.detail;
+    // FastAPI validation errors: [{ msg: "..." }, ...]
+    if (body && Array.isArray(body.detail) && typeof body.detail[0]?.msg === "string") {
+      return String(body.detail[0].msg).replace(/^Value error, /, "");
+    }
   }
-  redirect(`/student/profile?error=${encodeURIComponent(message)}`);
+  return "Something went wrong. Please try again.";
+}
+
+function handleActionError(err: unknown, tab: ProfileTab = "profile"): never {
+  redirect(tabPath(tab, { error: errorMessage(err) }));
+}
+
+/** Only the fields this form actually submitted -- the Profile and Career
+ * tabs each submit part of the student profile, and a field a form doesn't
+ * contain must not be cleared. (A disabled input, like the CV URL for a
+ * non-Premium student, isn't submitted either.) */
+function optionalText(formData: FormData, name: string): Record<string, string | null> {
+  if (!formData.has(name)) return {};
+  return { [name]: String(formData.get(name) ?? "").trim() || null };
 }
 
 export async function updateProfileAction(formData: FormData) {
-  const payload = {
-    avatar_url: String(formData.get("avatar_url") ?? "").trim() || null,
-    headline: String(formData.get("headline") ?? "").trim() || null,
-    resume_url: String(formData.get("resume_url") ?? "").trim() || null,
-    resume_file_name: String(formData.get("resume_file_name") ?? "").trim() || null,
-    linkedin_url: String(formData.get("linkedin_url") ?? "").trim() || null,
-    portfolio_url: String(formData.get("portfolio_url") ?? "").trim() || null,
-    skill_names: parseTagNames(String(formData.get("skills") ?? "")),
+  const payload: Record<string, unknown> = {
+    ...optionalText(formData, "avatar_url"),
+    ...optionalText(formData, "headline"),
+    ...optionalText(formData, "resume_url"),
+    ...optionalText(formData, "resume_file_name"),
+    ...optionalText(formData, "linkedin_url"),
+    ...optionalText(formData, "portfolio_url"),
   };
+  if (formData.has("skills")) {
+    payload.skill_names = parseTagNames(String(formData.get("skills") ?? ""));
+  }
 
   try {
     await apiFetch<StudentProfile>("/api/student/profile", {
@@ -32,10 +66,48 @@ export async function updateProfileAction(formData: FormData) {
       body: JSON.stringify(payload),
     });
   } catch (err) {
-    handleActionError(err);
+    handleActionError(err, "career");
   }
 
-  redirect("/student/profile");
+  redirect(tabPath("career", { success: "Career profile saved." }));
+}
+
+/** Profile tab: photo (stored on the student profile), name and phone. */
+export async function updatePersonalDetailsAction(formData: FormData) {
+  const name = String(formData.get("name") ?? "").trim();
+  const phone = String(formData.get("phone_number") ?? "").trim();
+  const currentPhone = String(formData.get("current_phone_number") ?? "").trim();
+
+  if (!name) {
+    redirect(tabPath("profile", { error: "Enter your full name." }));
+  }
+  if (!phone) {
+    redirect(tabPath("profile", { error: "Enter a valid mobile number." }));
+  }
+
+  try {
+    await Promise.all([
+      apiFetch<User>("/api/auth/me", { method: "PATCH", body: JSON.stringify({ name }) }),
+      formData.has("avatar_url")
+        ? apiFetch<StudentProfile>("/api/student/profile", {
+            method: "PATCH",
+            body: JSON.stringify(optionalText(formData, "avatar_url")),
+          })
+        : Promise.resolve(null),
+    ]);
+    if (phone !== currentPhone) {
+      // Changing the phone reissues tokens (they carry the phone-gate claim).
+      const tokens = await apiFetch<TokenPair>("/api/auth/me/phone", {
+        method: "PATCH",
+        body: JSON.stringify({ phone_number: phone }),
+      });
+      await setAuthCookies(tokens);
+    }
+  } catch (err) {
+    handleActionError(err, "profile");
+  }
+
+  redirect(tabPath("profile", { success: "Your details have been saved." }));
 }
 
 // Thin wrapper kept separate from instructor/courses/actions.ts so this
@@ -51,15 +123,13 @@ export async function getStudentUploadUrlAction(
   });
 }
 
-const SECURITY_PATH = "/student/profile?tab=security";
-
 export async function changePasswordAction(formData: FormData) {
   const currentPassword = String(formData.get("current_password") ?? "").trim();
   const newPassword = String(formData.get("new_password") ?? "");
   const confirmPassword = String(formData.get("confirm_password") ?? "");
 
   if (newPassword !== confirmPassword) {
-    redirect(`${SECURITY_PATH}&error=${encodeURIComponent("New passwords do not match.")}`);
+    redirect(tabPath("security", { error: "New passwords do not match." }));
   }
 
   try {
@@ -71,13 +141,40 @@ export async function changePasswordAction(formData: FormData) {
       }),
     });
   } catch (err) {
-    let message = "Something went wrong. Please try again.";
-    if (err instanceof ApiError) {
-      const body = err.body as { detail?: unknown } | null;
-      if (body && typeof body.detail === "string") message = body.detail;
-    }
-    redirect(`${SECURITY_PATH}&error=${encodeURIComponent(message)}`);
+    handleActionError(err, "security");
   }
 
-  redirect(`${SECURITY_PATH}&success=${encodeURIComponent("Your password has been updated.")}`);
+  redirect(tabPath("security", { success: "Your password has been updated." }));
+}
+
+export async function updateNotificationPreferencesAction(formData: FormData) {
+  // Unchecked checkboxes aren't submitted, so every preference is sent
+  // explicitly: present = on, absent = off.
+  const payload: NotificationPreferences = {
+    reminders_push: formData.has("reminders_push"),
+    reminders_email: formData.has("reminders_email"),
+    new_courses_push: formData.has("new_courses_push"),
+    announcements_push: formData.has("announcements_push"),
+  };
+
+  try {
+    await apiFetch<NotificationPreferences>("/api/me/notification-preferences", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    handleActionError(err, "notifications");
+  }
+
+  redirect(tabPath("notifications", { success: "Notification preferences saved." }));
+}
+
+export async function sendTestNotificationAction() {
+  try {
+    await apiFetch<void>("/api/me/notifications/test", { method: "POST" });
+  } catch (err) {
+    handleActionError(err, "notifications");
+  }
+
+  redirect(tabPath("notifications", { success: "Test notification sent to your subscribed browsers." }));
 }

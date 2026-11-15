@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import UUID
 
 from pydantic import BaseModel, EmailStr, field_validator
@@ -39,6 +40,9 @@ class UserRead(BaseModel):
     # False for a Google-only account -- lets the frontend's "change
     # password" form skip asking for a current password that doesn't exist.
     has_password: bool
+    # True when the account can sign in with Google (Account & security tab).
+    has_google: bool = False
+    created_at: datetime | None = None
 
     model_config = {"from_attributes": True}
 
@@ -94,3 +98,35 @@ class ChangePasswordRequest(BaseModel):
         if len(value) < 8:
             raise ValueError("Password must be at least 8 characters")
         return value
+
+
+class UserSelfUpdate(BaseModel):
+    """PATCH /api/auth/me -- the personal details a user edits themselves.
+    Email is not editable here (it is the login identity); phone has its own
+    endpoint because changing it reissues tokens."""
+
+    name: str
+
+    @field_validator("name")
+    @classmethod
+    def validate_name(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if not value:
+            raise ValueError("Name cannot be empty")
+        if len(value) > 255:
+            raise ValueError("Name must be 255 characters or fewer")
+        return value
+
+
+class NotificationPreferences(BaseModel):
+    reminders_push: bool
+    reminders_email: bool
+    new_courses_push: bool
+    announcements_push: bool
+
+
+class NotificationPreferencesUpdate(BaseModel):
+    reminders_push: bool | None = None
+    reminders_email: bool | None = None
+    new_courses_push: bool | None = None
+    announcements_push: bool | None = None

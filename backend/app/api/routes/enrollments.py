@@ -1,5 +1,6 @@
 import csv
 import io
+from datetime import datetime
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -114,10 +115,11 @@ async def list_my_enrollments(
     rating_map = await _course_rating_map(db, course_ids)
 
     completed_counts: dict[UUID, int] = {}
+    last_studied: dict[UUID, datetime | None] = {}
     if course_ids:
         rows = (
             await db.execute(
-                select(Section.course_id, func.count(LessonProgress.id))
+                select(Section.course_id, func.count(LessonProgress.id), func.max(LessonProgress.completed_at))
                 .select_from(LessonProgress)
                 .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
                 .join(Section, Section.id == SectionLesson.section_id)
@@ -125,13 +127,15 @@ async def list_my_enrollments(
                 .group_by(Section.course_id)
             )
         ).all()
-        completed_counts = dict(rows)
+        completed_counts = {course_id: count for course_id, count, _ in rows}
+        last_studied = {course_id: latest for course_id, _, latest in rows}
 
     return [
         StudentEnrollmentRead.from_enrollment(
             e,
             *rating_map.get(e.course_id, (None, 0)),
             completed_counts.get(e.course_id, 0),
+            last_studied.get(e.course_id),
         )
         for e in enrollments
     ]
