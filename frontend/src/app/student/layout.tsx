@@ -74,7 +74,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
       <StudentSidebar
         user={user}
         counts={counts}
-        liveTraining={value(features)?.live_training_enabled ?? true}
+        liveTraining={value(features)?.live_training_enabled ?? false}
       />
     }>
       {children}

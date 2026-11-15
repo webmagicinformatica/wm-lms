@@ -1,5 +1,5 @@
 import { deleteLabResourceAction } from "@/app/instructor/content/actions";
-import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { DownloadIcon, ExternalLinkIcon, TrashIcon } from "@/components/ui/icons";
 import { LabResource } from "@/lib/types";
 
@@ -39,9 +39,15 @@ export function LabResourceList({
           </a>
           <form action={deleteLabResourceAction.bind(null, labId, resource.id)}>
             {returnTo && <input type="hidden" name="return_to" value={returnTo} />}
-            <SubmitButton ariaLabel="Delete resource" className={dangerIconBtn}>
+            <ConfirmSubmitButton
+              ariaLabel={`Delete resource ${resource.title}`}
+              title={`Delete "${resource.title}"?`}
+              message="The resource is removed for every student. This cannot be undone."
+              pendingLabel="…"
+              className={dangerIconBtn}
+            >
               <TrashIcon />
-            </SubmitButton>
+            </ConfirmSubmitButton>
           </form>
         </li>
       ))}

@@ -181,7 +181,7 @@ class CourseUpdate(BaseModel):
     prerequisites: list[str] | None = None
     learning_outcomes: list[str] | None = None
     seo_title: str | None = Field(default=None, max_length=255)
-    seo_description: str | None = None
+    seo_description: str | None = Field(default=None, max_length=500)
 
 
 class CourseRead(BaseModel):

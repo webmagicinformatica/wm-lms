@@ -242,6 +242,7 @@ export function CourseMetaForm({ course, categories }: { course: Course; categor
               <textarea
                 name="seo_description"
                 rows={3}
+                maxLength={500}
                 defaultValue={course.seo_description ?? ""}
                 placeholder="A one- or two-sentence summary of the course"
                 aria-describedby="seo-description-help"

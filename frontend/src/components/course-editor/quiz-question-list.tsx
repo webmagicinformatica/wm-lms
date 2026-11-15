@@ -2,6 +2,7 @@
 
 import { deleteQuizQuestionAction, reorderQuizQuestionsAction } from "@/app/instructor/content/actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { ChevronDownIcon, ChevronUpIcon, TrashIcon } from "@/components/ui/icons";
 import { McqData, MatchData, QuizQuestion, TrueFalseData } from "@/lib/types";
 
@@ -78,9 +79,15 @@ export function QuizQuestionList({
               </form>
               <form action={deleteQuizQuestionAction.bind(null, quizId, question.id)}>
                 {back}
-                <SubmitButton ariaLabel="Delete question" className={dangerIconBtn}>
+                <ConfirmSubmitButton
+                  ariaLabel={`Delete question ${index + 1}`}
+                  title={`Delete question ${index + 1}?`}
+                  message="The question and its answer options are removed. This cannot be undone."
+                  pendingLabel="…"
+                  className={dangerIconBtn}
+                >
                   <TrashIcon />
-                </SubmitButton>
+                </ConfirmSubmitButton>
               </form>
             </div>
           </div>
