@@ -1,0 +1,83 @@
+name: Apply course images
+
+# Sets course pictures (thumbnail_url) from ops/course-images/<course-slug>.jpg|png:
+# each file is uploaded to Azure Blob Storage with the backend's own storage
+# code, then the course with that slug is pointed at it. The previous URL of
+# every course is printed first, so the job log doubles as a backup (paste an
+# old URL back in Admin > Courses to revert).
+# Files whose slug matches no course are reported and skipped.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["ops/course-images/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy images to the VM
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          source: "ops/course-images/*"
+          target: /tmp/wm-course-images/
+          strip_components: 2
+          rm: true
+
+      - name: Upload and set course pictures
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          command_timeout: 5m
+          script: |
+            set -e
+            cd /opt/wm-lms
+            ls -la /tmp/wm-course-images/
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec "$CID" rm -rf /tmp/course-images
+            docker cp /tmp/wm-course-images "$CID":/tmp/course-images
+            docker exec -i "$CID" python - <<'PY'
+            import asyncio, hashlib, pathlib
+            from sqlalchemy import select
+            from app.database import AsyncSessionLocal
+            from app.models.course import Course
+            from app.services.storage import upload_bytes
+
+            TYPES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
+
+            async def main():
+                files = sorted(p for p in pathlib.Path("/tmp/course-images").iterdir() if p.suffix.lower() in TYPES)
+                async with AsyncSessionLocal() as db:
+                    for path in files:
+                        slug = path.stem
+                        course = await db.scalar(select(Course).where(Course.slug == slug))
+                        if course is None:
+                            print(f"SKIP {slug}: no course with this slug")
+                            continue
+                        data = path.read_bytes()
+                        digest = hashlib.sha256(data).hexdigest()[:10]
+                        url = upload_bytes(f"course-images/{slug}-{digest}{path.suffix.lower()}", data, TYPES[path.suffix.lower()])
+                        print(f"BACKUP {slug}: {course.thumbnail_url}")
+                        if course.thumbnail_url == url:
+                            print(f"SAME   {slug}: already set")
+                            continue
+                        course.thumbnail_url = url
+                        await db.commit()
+                        print(f"SET    {slug}: {url}")
+
+            asyncio.run(main())
+            PY
+            docker exec "$CID" rm -rf /tmp/course-images
+            rm -rf /tmp/wm-course-images
