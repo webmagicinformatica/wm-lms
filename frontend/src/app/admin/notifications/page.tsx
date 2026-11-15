@@ -1,0 +1,267 @@
+import Link from "next/link";
+
+import { requireRole } from "@/lib/dal";
+import { apiFetch } from "@/lib/api-client";
+import { SubmitButton } from "@/components/ui/submit-button";
+import { PushOptIn } from "@/components/push-opt-in";
+import {
+  runRemindersNowAction,
+  saveNotificationSettingsAction,
+  sendBroadcastAction,
+  sendTestNotificationAction,
+} from "./actions";
+
+type Overview = {
+  settings: {
+    new_course_enabled: boolean;
+    new_course_title: string;
+    new_course_body: string;
+    inactivity_enabled: boolean;
+    inactivity_days: number;
+    inactivity_max_reminders: number;
+    inactivity_email_fallback: boolean;
+    inactivity_title: string;
+    inactivity_body: string;
+    inactivity_last_run_at: string | null;
+  };
+  stats: { devices: number; devices_signed_in: number; devices_visitors: number; students_inactive_now: number };
+};
+
+type LogEntry = {
+  id: string;
+  kind: "NEW_COURSE" | "INACTIVITY" | "BROADCAST" | "TEST";
+  title: string;
+  body: string;
+  url: string | null;
+  push_sent: number;
+  push_failed: number;
+  emails_queued: number;
+  created_at: string;
+};
+
+const KIND_LABEL: Record<LogEntry["kind"], string> = {
+  NEW_COURSE: "New course",
+  INACTIVITY: "Come-back reminders",
+  BROADCAST: "Announcement",
+  TEST: "Test",
+};
+
+const input =
+  "w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent/60 focus:outline-none";
+const label = "flex flex-col gap-1.5 text-sm font-medium text-foreground";
+const card = "flex flex-col gap-4 rounded-lg border border-border bg-surface p-5";
+
+function Toggle({ name, defaultChecked, title, hint }: { name: string; defaultChecked: boolean; title: string; hint: string }) {
+  return (
+    <label className="flex cursor-pointer items-start gap-4">
+      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="peer sr-only" />
+      <span
+        aria-hidden
+        className="relative mt-0.5 h-6 w-11 shrink-0 rounded-full bg-border transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-accent"
+      />
+      <span className="flex flex-col gap-0.5">
+        <span className="text-sm font-semibold text-foreground">{title}</span>
+        <span className="text-xs text-muted">{hint}</span>
+      </span>
+    </label>
+  );
+}
+
+function formatWhen(iso: string) {
+  return new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
+}
+
+export default async function AdminNotificationsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; success?: string }>;
+}) {
+  await requireRole("ADMIN");
+  const { error, success } = await searchParams;
+  const [{ settings, stats }, log] = await Promise.all([
+    apiFetch<Overview>("/api/admin/notifications"),
+    apiFetch<LogEntry[]>("/api/admin/notifications/log"),
+  ]);
+
+  return (
+    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+      <div>
+        <h1 className="text-xl font-semibold">Notifications</h1>
+        <p className="mt-1 max-w-2xl text-sm text-muted">
+          Browser push notifications for new courses and come-back reminders, plus one-off announcements.
+          Visitors and students opt in with the bell card on the homepage and My Learning.
+        </p>
+      </div>
+
+      {error && <div className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>}
+      {success && <div className="rounded border border-green-300 bg-green-50 p-3 text-sm text-green-800">{success}</div>}
+
+      <section className="grid max-w-4xl grid-cols-2 gap-3 md:grid-cols-4">
+        {[
+          { label: "Subscribed devices", value: stats.devices },
+          { label: "Students", value: stats.devices_signed_in },
+          { label: "Visitors", value: stats.devices_visitors },
+          { label: `Students away ${settings.inactivity_days}+ days`, value: stats.students_inactive_now },
+        ].map((s) => (
+          <div key={s.label} className="rounded-lg border border-border bg-surface p-4">
+            <p className="text-2xl font-bold text-foreground">{s.value.toLocaleString("en-IN")}</p>
+            <p className="text-xs text-muted">{s.label}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="flex max-w-4xl flex-col gap-3">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">This browser</h2>
+        <PushOptIn audience="student" variant="inline" />
+        <form action={sendTestNotificationAction}>
+          <SubmitButton className="rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground hover:bg-surface">
+            Send a test to my devices
+          </SubmitButton>
+        </form>
+      </section>
+
+      <form action={saveNotificationSettingsAction} className="flex max-w-4xl flex-col gap-4">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Automatic notifications</h2>
+
+        <div className={card}>
+          <Toggle
+            name="new_course_enabled"
+            defaultChecked={settings.new_course_enabled}
+            title="New course published"
+            hint="Sent once to every subscribed device the first time a course is published. Its “Notify me” list also gets an email."
+          />
+          <div className="grid gap-4 md:grid-cols-2">
+            <label className={label}>
+              Title
+              <input name="new_course_title" defaultValue={settings.new_course_title} maxLength={120} required className={input} />
+            </label>
+            <label className={label}>
+              Message
+              <input name="new_course_body" defaultValue={settings.new_course_body} maxLength={300} required className={input} />
+            </label>
+          </div>
+          <p className="text-xs text-muted">
+            <code>{"{{course_title}}"}</code> is replaced with the course name. Tapping the notification opens the course page.
+          </p>
+        </div>
+
+        <div className={card}>
+          <Toggle
+            name="inactivity_enabled"
+            defaultChecked={settings.inactivity_enabled}
+            title="Come-back reminder"
+            hint="Each morning (about 9:30 IST), students who haven’t opened a lesson for the set number of days get a reminder, at most once a week, stopping after the maximum until they come back."
+          />
+          <div className="grid gap-4 md:grid-cols-2">
+            <label className={label}>
+              Remind after this many days away
+              <input type="number" name="inactivity_days" min={1} max={90} defaultValue={settings.inactivity_days} required className={input} />
+            </label>
+            <label className={label}>
+              Maximum reminders until they return
+              <input type="number" name="inactivity_max_reminders" min={1} max={12} defaultValue={settings.inactivity_max_reminders} required className={input} />
+            </label>
+            <label className={label}>
+              Title
+              <input name="inactivity_title" defaultValue={settings.inactivity_title} maxLength={120} required className={input} />
+            </label>
+            <label className={label}>
+              Message
+              <input name="inactivity_body" defaultValue={settings.inactivity_body} maxLength={300} required className={input} />
+            </label>
+          </div>
+          <Toggle
+            name="inactivity_email_fallback"
+            defaultChecked={settings.inactivity_email_fallback}
+            title="Email students who don’t have notifications on"
+            hint="Uses the “Come-back reminder” email (Mail › Triggers)."
+          />
+          <p className="text-xs text-muted">
+            <code>{"{{course_title}}"}</code> is the course they were last studying; tapping opens it.{" "}
+            {settings.inactivity_last_run_at
+              ? `Last run: ${formatWhen(settings.inactivity_last_run_at)}.`
+              : "Not run yet."}{" "}
+            <Link href="/admin/mail/triggers/inactivity_reminder" className="text-accent underline">
+              Edit the emails
+            </Link>
+          </p>
+        </div>
+
+        <SubmitButton className="self-start rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover">
+          Save settings
+        </SubmitButton>
+      </form>
+
+      <form action={runRemindersNowAction} className="max-w-4xl">
+        <SubmitButton className="rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground hover:bg-surface">
+          Run come-back reminders now
+        </SubmitButton>
+        <span className="ml-3 text-xs text-muted">Same rules as the daily run, so nobody is reminded twice in a week.</span>
+      </form>
+
+      <form action={sendBroadcastAction} className={`${card} max-w-4xl`}>
+        <div>
+          <h2 className="text-base font-semibold text-foreground">Send an announcement</h2>
+          <p className="text-xs text-muted">
+            Goes to all {stats.devices.toLocaleString("en-IN")} subscribed device{stats.devices === 1 ? "" : "s"} right away.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <label className={label}>
+            Title
+            <input name="title" maxLength={120} required placeholder="New AI path launched" className={input} />
+          </label>
+          <label className={label}>
+            Link (page on the site)
+            <input name="url" maxLength={1024} required defaultValue="/courses" placeholder="/learning-paths/ai" className={input} />
+          </label>
+        </div>
+        <label className={label}>
+          Message
+          <textarea name="body" maxLength={300} required rows={2} placeholder="Build AI agents with MCP, free." className={input} />
+        </label>
+        <SubmitButton className="self-start rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover">
+          Send announcement
+        </SubmitButton>
+      </form>
+
+      <section className="flex max-w-4xl flex-col gap-3">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Recent notifications</h2>
+        {log.length === 0 ? (
+          <p className="text-sm text-muted">Nothing sent yet.</p>
+        ) : (
+          <div className="overflow-x-auto rounded-lg border border-border">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-surface text-xs uppercase tracking-wide text-muted">
+                <tr>
+                  <th className="px-4 py-2 font-medium">When</th>
+                  <th className="px-4 py-2 font-medium">Type</th>
+                  <th className="px-4 py-2 font-medium">Notification</th>
+                  <th className="px-4 py-2 text-right font-medium">Pushes</th>
+                  <th className="px-4 py-2 text-right font-medium">Emails</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {log.map((entry) => (
+                  <tr key={entry.id} className="align-top">
+                    <td className="whitespace-nowrap px-4 py-2 text-muted">{formatWhen(entry.created_at)}</td>
+                    <td className="whitespace-nowrap px-4 py-2">{KIND_LABEL[entry.kind]}</td>
+                    <td className="px-4 py-2">
+                      <p className="font-medium text-foreground">{entry.title}</p>
+                      <p className="text-xs text-muted">{entry.body}</p>
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-2 text-right">
+                      {entry.push_sent}
+                      {entry.push_failed > 0 && <span className="text-xs text-red-600"> ({entry.push_failed} failed)</span>}
+                    </td>
+                    <td className="px-4 py-2 text-right">{entry.emails_queued}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}

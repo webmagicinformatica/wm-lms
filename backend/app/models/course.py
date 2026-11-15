@@ -59,6 +59,9 @@ class Course(Base):
     status: Mapped[CourseStatus] = mapped_column(
         Enum(CourseStatus, name="course_status"), default=CourseStatus.DRAFT
     )
+    # When subscribers were told this course launched (null = not yet). Set
+    # once, so re-publishing never announces a course twice.
+    new_course_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     instructor_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
     category_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("categories.id"), nullable=True

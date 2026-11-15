@@ -28,6 +28,7 @@ const NAV_GROUPS = [
       { label: "Analytics", href: "/admin/analytics" },
       { label: "Users", href: "/admin/users" },
       { label: "Site Features", href: "/admin/site-features" },
+      { label: "Notifications", href: "/admin/notifications" },
       { label: "Course Waitlist", href: "/admin/course-waitlist" },
       { label: "Community", href: "/admin/community" },
     ],

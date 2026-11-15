@@ -32,6 +32,7 @@ import { ALUMNI_COMPANY_LOGOS } from "@/components/ui/company-logos";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 import { getOptionalSession } from "@/lib/dal";
 import { HeroCoursePlayer } from "@/components/home/hero-course-player";
+import { PushOptIn } from "@/components/push-opt-in";
 
 // Short proof points under the hero buttons.
 const HERO_POINTS_LIVE = ["Live classes", "Small batches", "Hands-on labs", "Career support"];
@@ -338,6 +339,9 @@ export default async function HomePage() {
           )}
         </section>
       )}
+
+      {/* Opt in to push notifications (asks only on click). */}
+      <PushOptIn audience={isStudent ? "student" : "visitor"} className="mx-auto w-full max-w-7xl px-6 pt-12" />
 
       {/* Why learners pick us */}
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pt-20">

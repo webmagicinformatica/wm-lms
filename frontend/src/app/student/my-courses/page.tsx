@@ -4,6 +4,7 @@ import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { StudentEnrollment } from "@/lib/types";
 import { CourseCard } from "@/components/course-card";
+import { PushOptIn } from "@/components/push-opt-in";
 
 export default async function MyCoursesPage() {
   await requireRole("ADMIN", "STUDENT");
@@ -14,6 +15,7 @@ export default async function MyCoursesPage() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-8">
       <h1 className="text-xl font-semibold">My Courses</h1>
+      <PushOptIn audience="student" />
 
       {active.length === 0 ? (
         <p className="text-sm text-muted">

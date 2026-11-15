@@ -33,6 +33,7 @@ from app.models.reference_document import CourseReferenceDocAttachment, Referenc
 from app.models.user import Role, User
 from app.api.routes.content import _autofill_lab_duration, _autofill_lesson_duration
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
+from app.services.notifications import maybe_announce_new_course
 from app.schemas.analytics import (
     CourseAnalytics,
     LessonCompletionRow,
@@ -149,6 +150,7 @@ async def create_course(
     db.add(course)
     await db.commit()
     await db.refresh(course, attribute_names=["category", "tags", "tools"])
+    maybe_announce_new_course(course)
     return course
 
 
@@ -342,6 +344,7 @@ async def update_course(
         course.tools = merged_tools
     await db.commit()
     await db.refresh(course, attribute_names=["category", "tags", "tools"])
+    maybe_announce_new_course(course)
     return course
 
 

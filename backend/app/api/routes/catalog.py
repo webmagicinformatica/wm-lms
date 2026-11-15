@@ -13,6 +13,7 @@ from app.core.access import (
 )
 from app.core.deps import get_current_user, get_current_user_optional
 from app.database import get_db
+from app.models.catalog_settings import CatalogSettings
 from app.models.course import (
     Course,
     CourseStatus,
@@ -22,7 +23,6 @@ from app.models.course import (
     SectionLesson,
     SectionQuiz,
 )
-from app.models.catalog_settings import CatalogSettings
 from app.models.lab import CourseLabAttachment, Lab
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_progress import LessonProgress
@@ -41,7 +41,11 @@ from app.schemas.course import (
 from app.schemas.lab import LabPublicRead
 from app.schemas.lesson_bookmark import LessonBookmarkRead, LessonBookmarkUpdate
 from app.schemas.lesson_progress import LessonProgressRead, LessonProgressUpdate
-from app.schemas.lesson_rating import LessonRatingRead, LessonRatingSubmit, LessonRatingSummary
+from app.schemas.lesson_rating import (
+    LessonRatingRead,
+    LessonRatingSubmit,
+    LessonRatingSummary,
+)
 from app.schemas.milestone import MilestoneStudentRead
 from app.schemas.quiz import (
     QuizAttemptRead,
@@ -55,7 +59,13 @@ from app.schemas.quiz import (
 from app.services.achievement import check_and_award_achievements
 from app.services.certificate import check_and_issue_for_course
 from app.services.milestone import check_and_award_milestones
-from app.services.quiz import PASS_THRESHOLD, correct_answer_summary, grade_answer, strip_answer_key
+from app.services.notifications import touch_activity
+from app.services.quiz import (
+    PASS_THRESHOLD,
+    correct_answer_summary,
+    grade_answer,
+    strip_answer_key,
+)
 
 router = APIRouter(prefix="/api", tags=["catalog"])
 
@@ -197,6 +207,7 @@ async def get_lesson_content(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found")
 
     link = await authorize_lesson_access(db, lesson, course_id, user)
+    await touch_activity(db, user)
 
     completed = False
     bookmarked = False
@@ -235,6 +246,7 @@ async def get_lab_content(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lab not found")
 
     link = await authorize_lab_access(db, lab, course_id, user)
+    await touch_activity(db, user)
 
     return LabPublicRead.from_lab(
         lab, section_id=link.section_id if link else None, order=link.order if link else 0
@@ -451,6 +463,7 @@ async def get_quiz_content(
     if quiz is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Quiz not found")
     await _authorize_quiz_access(db, quiz, course_id, user)
+    await touch_activity(db, user)
     return _build_quiz_public(quiz)
 
 

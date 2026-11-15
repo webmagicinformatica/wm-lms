@@ -11,6 +11,7 @@ from app.config import get_settings
 from app.services.availability import generate_all_slots
 from app.services.db_backup import maybe_run_scheduled_backup
 from app.services.error_log import record_error
+from app.services.notifications import run_inactivity_reminders
 
 settings = get_settings()
 logger = logging.getLogger(__name__)
@@ -47,11 +48,27 @@ async def _slot_generation_loop() -> None:
         await asyncio.sleep(SLOT_GENERATION_CHECK_INTERVAL_SECONDS)
 
 
+NOTIFICATION_CHECK_INTERVAL_SECONDS = 3600
+
+
+async def _inactivity_reminder_loop() -> None:
+    """Hourly check; run_inactivity_reminders itself makes sure the
+    come-back reminders go out at most once a day, in the morning (IST)."""
+    while True:
+        try:
+            await run_inactivity_reminders()
+        except Exception as exc:
+            logger.exception("inactivity reminders failed, will retry next cycle")
+            await record_error(exc, source="inactivity_reminder_loop")
+        await asyncio.sleep(NOTIFICATION_CHECK_INTERVAL_SECONDS)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     tasks = [
         asyncio.create_task(_db_backup_loop()),
         asyncio.create_task(_slot_generation_loop()),
+        asyncio.create_task(_inactivity_reminder_loop()),
     ]
     yield
     for task in tasks:

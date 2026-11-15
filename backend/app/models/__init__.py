@@ -110,9 +110,19 @@ from app.models.taxonomy import (
     classroom_tools,
     student_profile_skills,
 )
+from app.models.notifications import (
+    NotificationKind,
+    NotificationLog,
+    NotificationSettings,
+    PushSubscription,
+)
 from app.models.user import Role, User
 
 __all__ = [
+    "NotificationKind",
+    "NotificationLog",
+    "NotificationSettings",
+    "PushSubscription",
     "Role",
     "User",
     "AppErrorLog",

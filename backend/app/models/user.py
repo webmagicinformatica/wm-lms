@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Enum, String
+from sqlalchemy import Boolean, DateTime, Enum, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -38,3 +38,10 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )
+    # Last time the user opened a lesson, lab or quiz (updated at most hourly).
+    # Drives the weekly "pick up where you left off" reminder.
+    last_active_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Reminders sent since the user was last active; capped by
+    # NotificationSettings.inactivity_max_reminders and reset on activity.
+    inactivity_reminders_sent: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    last_inactivity_reminder_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

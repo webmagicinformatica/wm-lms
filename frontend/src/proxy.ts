@@ -128,5 +128,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)"],
+  // sw.js, the app manifest and icons are fetched by the browser itself
+  // (service worker, Add to Home Screen) and must never redirect.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|sw.js|manifest.webmanifest|icons/).*)"],
 };
