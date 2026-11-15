@@ -23,6 +23,11 @@ const COPY = {
     title: "Stay on track",
     text: "Get a nudge if you haven’t studied for a week, and hear about new courses first.",
   },
+  // Right after enrolling: the moment students are most likely to say yes.
+  course: {
+    title: "Get reminders for this course?",
+    text: "We’ll nudge you if you haven’t studied for a week. Works in this browser, no app needed.",
+  },
 };
 
 function urlBase64ToUint8Array(base64: string) {
@@ -71,7 +76,7 @@ export function PushOptIn({
   variant = "card",
   className,
 }: {
-  audience?: "visitor" | "student";
+  audience?: "visitor" | "student" | "course";
   variant?: "card" | "inline";
   /** Wrapper classes (spacing), applied only while something is shown. */
   className?: string;
