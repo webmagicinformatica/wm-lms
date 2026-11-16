@@ -25,21 +25,32 @@ import { SectionNav, SectionNavItem } from "@/components/learning-path/section-n
 import { FaqAccordion } from "@/components/learning-path/faq-accordion";
 import { NotifyMeButton } from "@/components/learning-path/notify-me-button";
 import {
+  BTN_GHOST,
+  BTN_PRIMARY,
+  BookIcon,
+  CARD,
+  CertLogo,
+  CheckIcon,
+  ClockIcon,
+  CourseCover,
+  EYEBROW,
+  MedalIcon,
+  PlayIcon,
+  SECTION,
+} from "@/components/learning-path/page-ui";
+import {
   HERO_BAND,
   NEUTRAL_CHIP,
   PROVIDER_NAMES,
-  PROVIDER_TILE,
   Provider,
   SOON_BADGE,
   SUCCESS_BADGE,
   SUCCESS_TEXT,
   certProvider,
-  courseProvider,
   groupByStage,
   levelRange,
   plural,
   prepCourseFor,
-  providerLabel,
 } from "@/components/learning-path/path-helpers";
 
 type CourseProgress = { status: "complete" | "in_progress" | "not_started"; percent: number };
@@ -49,87 +60,6 @@ function courseProgress(completedLessonCount: number | null, lessonCount: number
   if (lessonCount === 0 || completedLessonCount === 0) return { status: "not_started", percent: 0 };
   if (completedLessonCount >= lessonCount) return { status: "complete", percent: 100 };
   return { status: "in_progress", percent: Math.round((completedLessonCount / lessonCount) * 100) };
-}
-
-// --- Small presentational pieces (mockup: LearningPath.dc.html) ---
-
-const BTN =
-  "inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold transition-colors whitespace-nowrap";
-const BTN_PRIMARY = `${BTN} bg-accent text-accent-foreground hover:bg-accent-hover`;
-const BTN_GHOST = `${BTN} border border-border bg-transparent text-foreground hover:border-slate-400 dark:hover:border-[#3a4766]`;
-const CARD = "rounded-[14px] border border-border bg-surface";
-const EYEBROW = "text-xs font-semibold uppercase tracking-[0.08em] text-amber-700 dark:text-accent";
-const SECTION = "flex scroll-mt-32 flex-col";
-
-function Svg({ children, className = "h-4 w-4", fill = "none" }: { children: React.ReactNode; className?: string; fill?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill={fill} stroke={fill === "none" ? "currentColor" : undefined} strokeWidth={2} aria-hidden="true" className={className}>
-      {children}
-    </svg>
-  );
-}
-const BookIcon = () => (
-  <Svg className="h-4 w-4 text-accent">
-    <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2ZM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8Z" />
-  </Svg>
-);
-const MedalIcon = () => (
-  <Svg className="h-4 w-4 text-accent">
-    <circle cx="12" cy="9" r="6" />
-    <path d="m9 14-2 8 5-3 5 3-2-8" />
-  </Svg>
-);
-const ClockIcon = () => (
-  <Svg className="h-4 w-4 text-accent">
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
-  </Svg>
-);
-const PlayIcon = () => (
-  <Svg className="h-4 w-4" fill="currentColor">
-    <path d="M7 4v16l13-8Z" />
-  </Svg>
-);
-function CheckIcon({ className }: { className: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true" className={className}>
-      <path d="m5 12 5 5 9-10" />
-    </svg>
-  );
-}
-
-function ProviderTile({ provider, label, className }: { provider: Provider; label: string; className: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center font-bold ${PROVIDER_TILE[provider]} ${className}`}
-    >
-      {label}
-    </span>
-  );
-}
-
-function CertLogo({ cert, className }: { cert: Tool; className: string }) {
-  const provider = certProvider(cert);
-  return <ProviderTile provider={provider} label={providerLabel(provider, cert.name)} className={className} />;
-}
-
-function CourseCover({ course, size }: { course: LearningPathCourseCatalogItem; size: "row" | "compact" }) {
-  const box = size === "row" ? "h-14 w-[88px] text-[15px]" : "h-14 w-14 text-[13px]";
-  if (course.thumbnail_url) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={course.thumbnail_url} alt="" className={`${box} shrink-0 rounded-[10px] object-cover`} />
-    );
-  }
-  const provider = courseProvider(course);
-  return (
-    <ProviderTile
-      provider={provider}
-      label={providerLabel(provider, `${course.title} ${course.category?.name ?? ""}`)}
-      className={`${box} rounded-[10px]`}
-    />
-  );
 }
 
 function certSubline(cert: Tool, prefix = ""): string | null {

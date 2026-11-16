@@ -46,6 +46,8 @@ export function CuratedListItems({
   removeItemAction,
   addItemAction,
   stageAction,
+  stageHint,
+  stagePlaceholder = "Stage label (optional)",
 }: {
   entityId: string;
   items: CuratedItem[];
@@ -60,14 +62,21 @@ export function CuratedListItems({
   addItemAction: (entityId: string, formData: FormData) => Promise<void>;
   /** Learning paths only: per-course roadmap stage label ("Stage 1 · Foundations"). */
   stageAction?: (entityId: string, itemId: string, formData: FormData) => Promise<void>;
+  /** Overrides the learning-path help text above the list when stageAction is set. */
+  stageHint?: string;
+  stagePlaceholder?: string;
 }) {
   return (
     <section className="flex flex-col gap-4 rounded-md border border-border bg-surface p-4">
       <h2 className="text-lg font-semibold">Courses</h2>
       {stageAction && (
         <p className="text-xs text-muted">
-          Stage labels group the public roadmap: consecutive courses with the same label (e.g.
-          &quot;Stage 1 · Foundations&quot;) appear under one heading. Leave blank for no heading.
+          {stageHint ?? (
+            <>
+              Stage labels group the public roadmap: consecutive courses with the same label (e.g.
+              &quot;Stage 1 · Foundations&quot;) appear under one heading. Leave blank for no heading.
+            </>
+          )}
         </p>
       )}
 
@@ -89,8 +98,8 @@ export function CuratedListItems({
                   <input
                     name="stage"
                     defaultValue={item.stage ?? ""}
-                    placeholder="Stage label (optional)"
-                    aria-label={`Roadmap stage for ${item.course.title}`}
+                    placeholder={stagePlaceholder}
+                    aria-label={`Stage label for ${item.course.title}`}
                     maxLength={120}
                     className="w-56 rounded-md border border-border bg-surface px-2 py-1 text-xs"
                   />

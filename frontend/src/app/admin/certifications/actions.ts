@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { Certification, CertificationItem, CuratedListStatus } from "@/lib/types";
+import { Certification, CertificationItem, CuratedListStatus, Tool } from "@/lib/types";
 import { parseTagNames } from "@/lib/tags";
 
 async function settleEach(ids: string[], fn: (id: string) => Promise<unknown>) {
@@ -85,6 +85,104 @@ export async function updateCertificationAction(id: string, formData: FormData) 
   }
 
   redirect(editPath(id));
+}
+
+function jsonRows(formData: FormData, name: string): Record<string, unknown>[] {
+  try {
+    const parsed = JSON.parse(String(formData.get(name) ?? "[]"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function text(formData: FormData, name: string): string | null {
+  return String(formData.get(name) ?? "").trim() || null;
+}
+
+function intOrNull(formData: FormData, name: string): number | null {
+  const raw = String(formData.get(name) ?? "").trim();
+  const n = Number.parseInt(raw, 10);
+  return raw && Number.isFinite(n) ? n : null;
+}
+
+/** "Exam details" tab: exam facts, domains, and exam code/level on the linked certification tool. */
+export async function updateCertificationExamAction(id: string, formData: FormData) {
+  const payload = {
+    exam_duration: text(formData, "exam_duration"),
+    exam_questions: text(formData, "exam_questions"),
+    exam_fee: text(formData, "exam_fee"),
+    exam_delivery: text(formData, "exam_delivery"),
+    official_url: text(formData, "official_url"),
+    facts_checked_on: text(formData, "facts_checked_on"),
+    practice_target_percent: intOrNull(formData, "practice_target_percent"),
+    no_coding: formData.get("no_coding") === "on",
+    exam_domains: jsonRows(formData, "exam_domains")
+      .map((row) => {
+        const weight = Number.parseInt(String(row.weight_percent ?? "").trim(), 10);
+        return {
+          name: String(row.name ?? "").trim(),
+          weight_percent: Number.isFinite(weight) ? weight : null,
+          course_id: String(row.course_id ?? "").trim() || null,
+        };
+      })
+      .filter((row) => row.name),
+  };
+  const toolId = String(formData.get("exam_tool_id") ?? "");
+
+  try {
+    await apiFetch<Certification>(`/api/admin/certifications/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+    if (toolId) {
+      await apiFetch<Tool>(`/api/admin/tools/${toolId}`, {
+        method: "PATCH",
+        body: JSON.stringify({ exam_code: text(formData, "exam_code"), level: text(formData, "level") }),
+      });
+    }
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  revalidatePath("/certifications", "layout");
+  redirect(`${editPath(id)}?tab=exam`);
+}
+
+/** "Page content" tab: "Am I ready?" checklist and FAQs. */
+export async function updateCertificationContentAction(id: string, formData: FormData) {
+  const payload = {
+    readiness_items: jsonRows(formData, "readiness_items")
+      .map((row) => String(row.text ?? "").trim())
+      .filter(Boolean),
+    readiness_threshold: intOrNull(formData, "readiness_threshold"),
+    faqs: jsonRows(formData, "faqs")
+      .map((row) => ({ question: String(row.question ?? "").trim(), answer: String(row.answer ?? "").trim() }))
+      .filter((row) => row.question && row.answer),
+  };
+
+  try {
+    await apiFetch<Certification>(`/api/admin/certifications/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  revalidatePath("/certifications", "layout");
+  redirect(`${editPath(id)}?tab=content`);
+}
+
+export async function updateCertificationItemStageAction(id: string, itemId: string, formData: FormData) {
+  const stage = String(formData.get("stage") ?? "").trim();
+  try {
+    await apiFetch<CertificationItem>(`/api/admin/certifications/${id}/items/${itemId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ stage: stage || null }),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  redirect(`${editPath(id)}?tab=courses`);
 }
 
 export async function publishCertificationAction(id: string, status: "DRAFT" | "PUBLISHED") {

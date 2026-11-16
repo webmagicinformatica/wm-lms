@@ -5,6 +5,7 @@ import { CuratedListMetaForm } from "@/components/admin/curated-list-meta-form";
 import { CuratedListItems } from "@/components/admin/curated-list-items";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 import { LiveLink } from "@/components/admin/live-link";
+import { CertificationContentForm, CertificationExamForm } from "@/components/admin/certification-content-form";
 import {
   addCertificationItemAction,
   deleteCertificationAction,
@@ -12,6 +13,9 @@ import {
   publishCertificationAction,
   removeCertificationItemAction,
   updateCertificationAction,
+  updateCertificationContentAction,
+  updateCertificationExamAction,
+  updateCertificationItemStageAction,
 } from "@/app/admin/certifications/actions";
 
 export default async function EditCertificationPage({
@@ -19,11 +23,11 @@ export default async function EditCertificationPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; tab?: string }>;
 }) {
   await requireRole("ADMIN");
   const { id } = await params;
-  const { error } = await searchParams;
+  const { error, tab } = await searchParams;
 
   const [certification, courses, categories] = await Promise.all([
     apiFetch<CertificationDetail>(`/api/admin/certifications/${id}`),
@@ -49,6 +53,7 @@ export default async function EditCertificationPage({
       )}
 
       <EditorTabs
+        defaultTabId={tab}
         tabs={[
           {
             id: "details",
@@ -72,6 +77,26 @@ export default async function EditCertificationPage({
             ),
           },
           {
+            id: "exam",
+            label: "Exam details",
+            content: (
+              <CertificationExamForm
+                certification={certification}
+                updateAction={updateCertificationExamAction.bind(null, certification.id)}
+              />
+            ),
+          },
+          {
+            id: "content",
+            label: "Page content",
+            content: (
+              <CertificationContentForm
+                certification={certification}
+                updateAction={updateCertificationContentAction.bind(null, certification.id)}
+              />
+            ),
+          },
+          {
             id: "courses",
             label: "Courses",
             count: certification.items.length,
@@ -83,6 +108,9 @@ export default async function EditCertificationPage({
                 moveItemAction={moveCertificationItemAction}
                 removeItemAction={removeCertificationItemAction}
                 addItemAction={addCertificationItemAction}
+                stageAction={updateCertificationItemStageAction}
+                stagePlaceholder="Step label, e.g. Foundations"
+                stageHint="Step labels show on the public prep plan as “Step 1 · Foundations”. Leave blank for just “Step 1”."
               />
             ),
           },

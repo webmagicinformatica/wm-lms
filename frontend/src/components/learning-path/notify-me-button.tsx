@@ -19,11 +19,18 @@ export function NotifyMeButton({
   courseTitle,
   loggedIn,
   compact = false,
+  fullWidth = false,
+  label = "Notify me",
+  doneLabel = "We'll email you",
 }: {
   slug: string;
   courseTitle: string;
   loggedIn: boolean;
   compact?: boolean;
+  /** Phone cards: the button spans the card. */
+  fullWidth?: boolean;
+  label?: string;
+  doneLabel?: string;
 }) {
   const [state, formAction, pending] = useActionState<WaitlistState, FormData>(
     joinWaitlistAction.bind(null, slug),
@@ -51,7 +58,7 @@ export function NotifyMeButton({
   }, [formOpen]);
 
   const size = compact ? "min-h-9 px-3 text-[13px]" : "min-h-10 px-[18px] text-sm";
-  const base = `inline-flex shrink-0 items-center justify-center gap-2 rounded-[10px] border font-semibold transition-colors ${size}`;
+  const base = `inline-flex shrink-0 items-center justify-center gap-2 rounded-[10px] border font-semibold transition-colors ${size} ${fullWidth ? "w-full" : ""}`;
 
   if (done) {
     return (
@@ -60,7 +67,7 @@ export function NotifyMeButton({
         className={`${base} border-green-600/40 dark:border-[#86efac]/40 ${SUCCESS_TEXT}`}
         title={state.status === "already" ? "You're already on the list for this course." : undefined}
       >
-        We&apos;ll email you
+        {doneLabel}
       </span>
     );
   }
@@ -75,13 +82,13 @@ export function NotifyMeButton({
       onClick={loggedIn ? undefined : () => setFormOpen((v) => !v)}
       className={`${base} border-border bg-transparent text-foreground hover:border-slate-400 dark:hover:border-[#3a4766] disabled:opacity-60`}
     >
-      {pending ? "Saving…" : "Notify me"}
+      {pending ? "Saving…" : label}
     </button>
   );
 
   if (loggedIn) {
     return (
-      <form action={formAction} className="flex shrink-0 flex-col items-end gap-1">
+      <form action={formAction} className={`flex shrink-0 flex-col gap-1 ${fullWidth ? "w-full" : "items-end"}`}>
         {button}
         {state.status === "error" && <span className="text-xs text-danger">{state.message}</span>}
       </form>
@@ -89,7 +96,7 @@ export function NotifyMeButton({
   }
 
   return (
-    <div ref={wrapperRef} className="relative shrink-0">
+    <div ref={wrapperRef} className={`relative shrink-0 ${fullWidth ? "w-full" : ""}`}>
       {button}
       {formOpen && (
         <form
