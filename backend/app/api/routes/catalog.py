@@ -62,6 +62,7 @@ from app.schemas.quiz import (
 )
 from app.services.certificate import check_and_issue_for_course
 from app.services.rewards import award_progress_rewards
+from app.services.enrollment_stats import course_enrollment_counts
 from app.services.notifications import touch_activity
 from app.services.quiz import (
     PASS_THRESHOLD,
@@ -150,9 +151,12 @@ async def list_catalog_courses(
     )
     courses = list(await db.scalars(query))
     rating_map = await _course_rating_map(db, [c.id for c in courses])
+    enrolled = await course_enrollment_counts(db, [c.id for c in courses])
     return CourseCatalogListResponse(
         items=[
-            CourseCatalogItem.from_course(c, *rating_map.get(c.id, (None, 0)))
+            CourseCatalogItem.from_course(c, *rating_map.get(c.id, (None, 0))).model_copy(
+                update={"enrollment_count": enrolled.get(c.id, 0)}
+            )
             for c in courses
         ],
         total=total or 0,
@@ -198,9 +202,9 @@ async def get_catalog_course(
                 )
             )
 
-    return CourseCatalogDetail.from_course(
-        course, average_rating, rating_count, completed_lesson_ids
-    )
+    detail = CourseCatalogDetail.from_course(course, average_rating, rating_count, completed_lesson_ids)
+    detail.enrollment_count = (await course_enrollment_counts(db, [course.id])).get(course.id, 0)
+    return detail
 
 
 @router.get("/lessons/{lesson_id}/content", response_model=LessonPublicRead)

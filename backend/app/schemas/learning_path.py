@@ -123,6 +123,8 @@ class LearningPathCatalogItem(BaseModel):
     id: UUID
     title: str
     slug: str
+    # Distinct students enrolled in any of its courses.
+    learner_count: int = 0
     description: str | None
     thumbnail_url: str | None
     kind: LearningPathKind
@@ -159,6 +161,8 @@ class LearningPathCatalogDetail(BaseModel):
     id: UUID
     title: str
     slug: str
+    # Distinct students enrolled in any of its courses.
+    learner_count: int = 0
     description: str | None
     thumbnail_url: str | None
     kind: LearningPathKind

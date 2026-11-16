@@ -1,3 +1,4 @@
+import { UsersIcon } from "@/components/ui/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -249,6 +250,8 @@ export default async function CertificationDetailPage({
     includes.push(certificateCourses === courses.length ? "Certificate for each course" : "Course completion certificates");
   }
   if (cert.learning_paths[0]) includes.push(`Part of the ${cert.learning_paths[0].title} path`);
+
+  const learners = cert.learner_count ?? 0;
 
   // --- Hero ---
   const levelChip = [level, cert.no_coding ? "no coding" : null].filter(Boolean).join(" · ");
@@ -526,7 +529,7 @@ export default async function CertificationDetailPage({
               )}
 
               {/* Desktop stats line */}
-              {(courses.length > 0 || questionCount > 0) && (
+              {(courses.length > 0 || questionCount > 0 || learners > 0) && (
                 <div className="hidden flex-wrap gap-[22px] text-sm text-foreground sm:flex">
                   {courses.length > 0 && (
                     <span className="flex items-center gap-2">
@@ -544,7 +547,24 @@ export default async function CertificationDetailPage({
                       <span className="text-muted">· {plural(questionCount, "question")}</span>
                     </span>
                   )}
+                  {learners > 0 && (
+                    <span className="flex items-center gap-2">
+                      <UsersIcon className="h-4 w-4 text-accent" />
+                      <strong>{learners.toLocaleString("en-IN")}</strong>
+                      <span className="text-muted">{learners === 1 ? "student" : "students"} enrolled</span>
+                    </span>
+                  )}
                 </div>
+              )}
+
+              {learners > 0 && (
+                <p className="flex items-center gap-2 text-sm text-muted sm:hidden">
+                  <UsersIcon className="h-4 w-4 text-accent" />
+                  <span>
+                    <strong className="text-foreground">{learners.toLocaleString("en-IN")}</strong>{" "}
+                    {learners === 1 ? "student" : "students"} enrolled
+                  </span>
+                </p>
               )}
 
               {/* Phone stat tiles */}

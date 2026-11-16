@@ -1,3 +1,4 @@
+import { UsersIcon } from "@/components/ui/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -214,6 +215,8 @@ export default async function LearningPathDetailPage({
     includes.push(certificateCourses === path.courses.length ? "Certificate for each course" : "Course completion certificates");
   }
   includes.push(path.milestones.length > 0 ? "Milestones and leaderboard" : "Points on the leaderboard");
+
+  const learners = path.learner_count ?? 0;
 
   // --- Hero data ---
   const certProviders = [
@@ -571,7 +574,24 @@ export default async function LearningPathDetailPage({
                     </span>
                   </span>
                 )}
+                {learners > 0 && (
+                  <span className="flex items-center gap-2">
+                    <UsersIcon className="h-4 w-4 text-accent" />
+                    <strong>{learners.toLocaleString("en-IN")}</strong>
+                    <span className="text-muted">{learners === 1 ? "student" : "students"} enrolled</span>
+                  </span>
+                )}
               </div>
+
+              {learners > 0 && (
+                <p className="flex items-center gap-2 text-sm text-muted sm:hidden">
+                  <UsersIcon className="h-4 w-4 text-accent" />
+                  <span>
+                    <strong className="text-foreground">{learners.toLocaleString("en-IN")}</strong>{" "}
+                    {learners === 1 ? "student" : "students"} enrolled
+                  </span>
+                </p>
+              )}
 
               {/* Phone stat tiles */}
               <div className={`grid gap-2 sm:hidden ${hasCerts ? "grid-cols-3" : "grid-cols-2"}`}>

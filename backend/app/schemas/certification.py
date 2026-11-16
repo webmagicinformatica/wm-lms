@@ -150,6 +150,8 @@ class CertificationCatalogItem(BaseModel):
     id: UUID
     title: str
     slug: str
+    # Distinct students enrolled in any of its courses.
+    learner_count: int = 0
     description: str | None
     thumbnail_url: str | None
     course_count: int
@@ -190,6 +192,8 @@ class CertificationCatalogDetail(BaseModel):
     id: UUID
     title: str
     slug: str
+    # Distinct students enrolled in any of its courses.
+    learner_count: int = 0
     description: str | None
     thumbnail_url: str | None
     category: CategoryRead | None = None
