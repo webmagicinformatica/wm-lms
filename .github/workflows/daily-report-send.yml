@@ -2,15 +2,15 @@ name: Send daily report now
 
 # Emails the daily report (visitors, sign-ups, enrollments, ...) to the admin
 # notification address right away. "today" = so far today (India time),
-# "yesterday" = the full previous day, as the 09:00 email sends.
+# "yesterday" = the full previous day, as the 09:00 email sends, or a date
+# like 2026-11-16.
 
 on:
   workflow_dispatch:
     inputs:
       day:
-        description: "Which day to report"
-        type: choice
-        options: [today, yesterday]
+        description: "today, yesterday, or a date (YYYY-MM-DD, India time)"
+        required: true
         default: today
 
 permissions:
@@ -36,13 +36,16 @@ jobs:
             CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
             docker exec -i -e REPORT_DAY="$REPORT_DAY" "$CID" python - <<'PY'
             import asyncio, os
-            from datetime import timedelta
+            from datetime import date, timedelta
             from app.services.daily_report import send_report
             from app.services.site_visits import today_ist
 
+            choice = os.environ.get("REPORT_DAY", "today").strip()
             day = today_ist()
-            if os.environ.get("REPORT_DAY") == "yesterday":
+            if choice == "yesterday":
                 day -= timedelta(days=1)
+            elif choice != "today":
+                day = date.fromisoformat(choice)
             sent_to = asyncio.run(send_report(day))
             print("report for", day, "sent:", bool(sent_to))
             assert sent_to, "no notify email set or sending failed"
