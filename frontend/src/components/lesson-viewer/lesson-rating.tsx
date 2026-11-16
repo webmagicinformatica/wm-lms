@@ -4,14 +4,26 @@ import { useState } from "react";
 
 import { submitLessonRatingAction } from "@/app/courses/[slug]/lessons/[lessonId]/actions";
 import { LessonRatingSummary } from "@/lib/types";
-import { StarIcon } from "@/components/ui/icons";
+
+function Star({ filled }: { filled: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={`h-6 w-6 ${filled ? "fill-accent" : "fill-none"} stroke-accent`}
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9Z" />
+    </svg>
+  );
+}
 
 /**
- * One-line "Rate this lesson" row under the lesson. A single tap on a star
- * saves the rating (no submit step, so it costs the student one click);
- * after that an optional comment box can be opened. Lesson ratings also
- * roll up into the course's rating on the catalog, so this stays visible
- * on every lesson rather than only after completion.
+ * "Rate this lesson" card beside the lesson text (Overview tab). A single
+ * tap on a star saves the rating (no submit step, so it costs the student
+ * one click); after that an optional comment box can be opened. Lesson
+ * ratings also roll up into the course's rating on the catalog.
  */
 export function LessonRatingWidget({
   lessonId,
@@ -46,46 +58,48 @@ export function LessonRatingWidget({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface px-4 py-3">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="text-sm font-medium text-foreground">
-          {myRating > 0 ? "Your rating" : "Rate this lesson"}
-        </span>
-        <div className="flex items-center" onMouseLeave={() => setHoverRating(0)}>
-          {[1, 2, 3, 4, 5].map((value) => (
-            <button
-              key={value}
-              type="button"
-              aria-label={`Rate ${value} star${value === 1 ? "" : "s"}`}
-              aria-pressed={myRating === value}
-              onMouseEnter={() => setHoverRating(value)}
-              onFocus={() => setHoverRating(value)}
-              onBlur={() => setHoverRating(0)}
-              onClick={() => pick(value)}
-              disabled={status === "saving"}
-              className="rounded p-1 disabled:opacity-60"
-            >
-              <StarIcon
-                className={`h-6 w-6 transition-colors ${value <= displayRating ? "text-accent" : "text-border"}`}
-              />
-            </button>
-          ))}
-        </div>
-        {status === "saved" && <span className="text-xs text-emerald-600 dark:text-emerald-400">Saved. Thank you!</span>}
-        {status === "error" && <span className="text-xs text-red-600">Couldn&apos;t save. Try again.</span>}
-        {myRating > 0 && !commentOpen && (
+    <div className="flex flex-col gap-2.5 rounded-[14px] border border-border bg-surface p-4">
+      <h2 className="text-sm font-semibold text-foreground">{myRating > 0 ? "Your rating" : "Rate this lesson"}</h2>
+      <div role="radiogroup" aria-label="Your rating" className="flex gap-1" onMouseLeave={() => setHoverRating(0)}>
+        {[1, 2, 3, 4, 5].map((value) => (
           <button
+            key={value}
             type="button"
-            onClick={() => setCommentOpen(true)}
-            className="text-xs font-medium text-accent hover:text-accent-hover sm:ml-auto"
+            role="radio"
+            aria-checked={myRating === value}
+            aria-label={`${value} star${value === 1 ? "" : "s"}`}
+            onMouseEnter={() => setHoverRating(value)}
+            onClick={() => pick(value)}
+            disabled={status === "saving"}
+            className="flex h-10 w-10 items-center justify-center rounded-lg disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            {feedback ? "Edit comment" : "Add a comment"}
+            <Star filled={value <= displayRating} />
           </button>
-        )}
+        ))}
       </div>
+      <p className="text-xs text-muted" aria-live="polite">
+        {status === "saved" ? (
+          <span className="text-success">Saved. Thank you!</span>
+        ) : status === "error" ? (
+          <span className="text-danger">Couldn&apos;t save. Try again.</span>
+        ) : summary.count > 0 && summary.average !== null ? (
+          `${summary.average.toFixed(1)} average · ${summary.count} rating${summary.count === 1 ? "" : "s"}`
+        ) : (
+          "No ratings yet"
+        )}
+      </p>
+      {myRating > 0 && !commentOpen && (
+        <button
+          type="button"
+          onClick={() => setCommentOpen(true)}
+          className="self-start text-xs font-semibold text-accent hover:text-accent-hover"
+        >
+          {feedback ? "Edit comment" : "Add a comment"}
+        </button>
+      )}
 
       {commentOpen && (
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
+        <div className="flex flex-col gap-2">
           <label className="sr-only" htmlFor={`lesson-feedback-${lessonId}`}>
             Comment on this lesson (optional)
           </label>
@@ -94,14 +108,14 @@ export function LessonRatingWidget({
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
             placeholder="What worked, or what was unclear? (optional)"
-            rows={2}
-            className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted focus:border-accent/50 focus:outline-none"
+            rows={3}
+            className="min-w-0 rounded-[10px] border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
           />
           <button
             type="button"
             onClick={() => save(myRating, feedback).then(() => setCommentOpen(false))}
             disabled={status === "saving"}
-            className="self-start rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+            className="inline-flex min-h-10 items-center self-start rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
           >
             {status === "saving" ? "Saving…" : "Send"}
           </button>

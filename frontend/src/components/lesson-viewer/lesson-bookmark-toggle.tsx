@@ -55,11 +55,10 @@ export function LessonBookmarkToggle({
       type="button"
       onClick={toggle}
       disabled={saving}
-      aria-label={bookmarked ? "Remove bookmark" : "Bookmark this lesson"}
-      className={`flex w-fit items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-50 ${
-        bookmarked
-          ? "border-accent/30 bg-accent/10 text-accent"
-          : "border-border text-foreground hover:bg-surface"
+      aria-pressed={bookmarked}
+      title={bookmarked ? "Remove bookmark" : "Bookmark this lesson"}
+      className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[10px] border px-4 text-sm font-semibold transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+        bookmarked ? "border-accent text-accent" : "border-border text-foreground hover:bg-surface"
       }`}
     >
       <BookmarkIcon className="h-4 w-4" filled={bookmarked} />
