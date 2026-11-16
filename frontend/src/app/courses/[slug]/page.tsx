@@ -135,6 +135,15 @@ export default async function CourseDetailPage({
     value: `${course.sections.length} section${course.sections.length === 1 ? "" : "s"} · ${totalLessons} lesson${totalLessons === 1 ? "" : "s"}`,
   });
 
+  const enrolled = course.enrollment_count ?? 0;
+  if (enrolled > 0) {
+    infoStrip.push({
+      icon: <UsersIcon />,
+      label: "Enrolled",
+      value: `${enrolled.toLocaleString("en-IN")} student${enrolled === 1 ? "" : "s"}`,
+    });
+  }
+
   const includesList: { icon: React.ReactNode; label: string }[] = [
     { icon: <PlayCircleIcon />, label: `${totalLessons} lesson${totalLessons === 1 ? "" : "s"}` },
   ];

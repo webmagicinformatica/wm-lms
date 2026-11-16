@@ -30,6 +30,7 @@ from app.schemas.learning_path import (
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead
 from app.services.catalog_course_items import completed_lesson_counts, path_course_item
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
+from app.services.enrollment_stats import learning_path_learner_counts
 
 router = APIRouter(prefix="/api", tags=["learning-paths"])
 
@@ -275,6 +276,7 @@ async def list_learning_paths_catalog(
     if kind is not None:
         query = query.where(LearningPath.kind == kind)
     rows = (await db.execute(query)).all()
+    learners = await learning_path_learner_counts(db, [path.id for path, _ in rows])
     return [
         LearningPathCatalogItem(
             id=path.id,
@@ -284,6 +286,7 @@ async def list_learning_paths_catalog(
             thumbnail_url=path.thumbnail_url,
             kind=path.kind,
             course_count=count,
+            learner_count=learners.get(path.id, 0),
             category=CategoryRead.model_validate(path.category) if path.category else None,
             tools=[ToolRead.model_validate(t) for t in path.tool_items],
             certs=[ToolRead.model_validate(t) for t in path.cert_items],
@@ -351,4 +354,5 @@ async def get_learning_path_catalog(
         prerequisites=path.prerequisites,
         faqs=path.faqs or [],
         milestones=[LearningPathMilestonePublic.model_validate(m, from_attributes=True) for m in milestones],
+        learner_count=(await learning_path_learner_counts(db, [path.id])).get(path.id, 0),
     )

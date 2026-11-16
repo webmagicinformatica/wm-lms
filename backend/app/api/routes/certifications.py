@@ -33,6 +33,7 @@ from app.schemas.course import ReorderItem
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead
 from app.services.catalog_course_items import completed_lesson_counts, path_course_item
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
+from app.services.enrollment_stats import certification_learner_counts
 
 router = APIRouter(prefix="/api", tags=["certifications"])
 
@@ -279,6 +280,7 @@ async def list_certifications_catalog(db: AsyncSession = Depends(get_db)) -> lis
         .options(selectinload(Certification.category), selectinload(Certification.tools))
     )
     rows = (await db.execute(query)).all()
+    learners = await certification_learner_counts(db, [certification.id for certification, _ in rows])
     return [
         CertificationCatalogItem(
             id=certification.id,
@@ -287,6 +289,7 @@ async def list_certifications_catalog(db: AsyncSession = Depends(get_db)) -> lis
             description=certification.description,
             thumbnail_url=certification.thumbnail_url,
             course_count=count,
+            learner_count=learners.get(certification.id, 0),
             category=CategoryRead.model_validate(certification.category) if certification.category else None,
             tools=[ToolRead.model_validate(t) for t in certification.tool_items],
             certs=[ToolRead.model_validate(t) for t in certification.cert_items],
@@ -362,7 +365,9 @@ async def get_certification_catalog(
             )
         )
 
+    learner_count = (await certification_learner_counts(db, [certification.id])).get(certification.id, 0)
     return CertificationCatalogDetail(
+        learner_count=learner_count,
         id=certification.id,
         title=certification.title,
         slug=certification.slug,

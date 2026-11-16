@@ -381,6 +381,8 @@ class CourseCatalogItem(BaseModel):
     # request", not "zero completed".
     completed_lesson_count: int | None = None
     coming_soon: bool = False
+    # Students actively enrolled (filled in by the catalog endpoints).
+    enrollment_count: int = 0
 
     model_config = {"populate_by_name": True}
 

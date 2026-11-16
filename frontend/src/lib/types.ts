@@ -549,6 +549,8 @@ export type CourseCatalogItem = {
   completed_lesson_count: number | null;
   /** Planned course: listed with a badge, can't be enrolled in yet. */
   coming_soon?: boolean;
+  /** Students actively enrolled. */
+  enrollment_count?: number;
 };
 
 export type CourseCatalogListResponse = {
@@ -644,6 +646,8 @@ export type LearningPathDetail = LearningPath & {
 };
 
 export type LearningPathCatalogItem = {
+  /** Distinct students enrolled in any of its courses. */
+  learner_count?: number;
   id: string;
   title: string;
   slug: string;
@@ -677,6 +681,8 @@ export type LearningPathMilestonePublic = {
 };
 
 export type LearningPathCatalogDetail = {
+  /** Distinct students enrolled in any of its courses. */
+  learner_count?: number;
   id: string;
   title: string;
   slug: string;
@@ -748,6 +754,8 @@ export type CertificationDetail = Certification & {
 };
 
 export type CertificationCatalogItem = {
+  /** Distinct students enrolled in any of its courses. */
+  learner_count?: number;
   id: string;
   title: string;
   slug: string;
@@ -781,6 +789,8 @@ export type CertificationPathLink = {
 };
 
 export type CertificationCatalogDetail = CertificationPageContent & {
+  /** Distinct students enrolled in any of its courses. */
+  learner_count?: number;
   id: string;
   title: string;
   slug: string;
