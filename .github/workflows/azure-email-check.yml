@@ -1,0 +1,77 @@
+name: Azure email check
+
+# From inside the production backend container: gets a token for Azure
+# Communication Services with the VM's managed identity (never printed), and
+# sends one test email to the site's admin notification address (looked up
+# in the database, so no address lives in this file). Prints only statuses.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/azure-email-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Send a test email via Azure Communication Services
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i "$CID" python - <<'PY'
+            import asyncio, time, requests
+            from app.database import AsyncSessionLocal
+            from app.services.mailer import get_notify_email
+
+            ENDPOINT = "https://webmagic-acs.india.communication.azure.com"
+            SENDER = "noreply@webmagicinformatica.com"
+
+            r = requests.get(
+                "http://169.254.169.254/metadata/identity/oauth2/token",
+                params={"api-version": "2018-02-01", "resource": "https://communication.azure.com"},
+                headers={"Metadata": "true"}, timeout=10,
+            )
+            print("managed identity token:", r.status_code, "expires_in" in r.text)
+            token = r.json()["access_token"]
+
+            async def to_addr():
+                async with AsyncSessionLocal() as db:
+                    return await get_notify_email(db)
+            to = asyncio.run(to_addr())
+            print("admin notification address configured:", bool(to))
+
+            res = requests.post(
+                f"{ENDPOINT}/emails:send", params={"api-version": "2023-03-31"},
+                headers={"Authorization": f"Bearer {token}"},
+                json={
+                    "senderAddress": SENDER,
+                    "recipients": {"to": [{"address": to}]},
+                    "content": {
+                        "subject": "Azure email is connected",
+                        "html": "<p>This test email was sent by webmagicinformatica.com through Azure Communication Services.</p>",
+                    },
+                },
+                timeout=20,
+            )
+            print("send:", res.status_code, res.text[:200])
+            op = res.headers.get("operation-location")
+            for _ in range(12):
+                if not op:
+                    break
+                s = requests.get(op, headers={"Authorization": f"Bearer {token}"}, timeout=10).json()
+                print("status:", s.get("status"), s.get("error"))
+                if s.get("status") in ("Succeeded", "Failed", "Canceled"):
+                    break
+                time.sleep(5)
+            PY
