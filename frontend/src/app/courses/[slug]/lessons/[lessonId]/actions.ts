@@ -1,14 +1,7 @@
 "use server";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { Certificate, InstructorSlot, LessonNote, LessonRating, MilestoneStudent } from "@/lib/types";
-
-export async function saveLessonNoteAction(lessonId: string, courseId: string, body: string): Promise<LessonNote> {
-  return apiFetch<LessonNote>(`/api/lessons/${lessonId}/note?course_id=${courseId}`, {
-    method: "PUT",
-    body: JSON.stringify({ body }),
-  });
-}
+import { Certificate, InstructorSlot, LessonRating, MilestoneStudent } from "@/lib/types";
 
 export async function submitLessonRatingAction(
   lessonId: string,

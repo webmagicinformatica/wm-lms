@@ -92,7 +92,7 @@ export function CompleteAndContinue({
             onClick={() => save(false).then(() => router.refresh()).catch(() => {})}
             disabled={saving}
             title="Mark as not done"
-            className="flex items-center gap-1.5 rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-sm font-medium text-success transition-colors hover:bg-success/15 disabled:opacity-60"
+            className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-600 transition-colors hover:bg-emerald-500/15 disabled:opacity-60 dark:text-emerald-400"
           >
             <CheckCircleIcon className="h-4 w-4" />
             <span className="hidden sm:inline">Completed</span>

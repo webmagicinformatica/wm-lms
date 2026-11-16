@@ -89,16 +89,16 @@ export default async function QuizPage({
                   </span>
                 )}
                 {quizMeta?.is_preview && (
-                  <span className="rounded-full bg-success/10 px-2.5 py-1 font-medium text-success">Free preview</span>
+                  <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-600">Free preview</span>
                 )}
               </div>
               <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{quizMeta?.title ?? "Quiz"}</h1>
-              {quizMeta?.description && <p className="max-w-[42rem] text-sm text-muted">{quizMeta.description}</p>}
+              {quizMeta?.description && <p className="text-sm text-muted">{quizMeta.description}</p>}
             </div>
 
-            <div className="flex w-full flex-col gap-4">
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
               {requiresEnrollment || !quiz ? (
-                <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-surface px-4 py-16 text-center">
+                <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-background py-16 text-center">
                   <LockIcon className="h-8 w-8 text-muted" />
                   <h2 className="text-base font-semibold text-foreground">Enrollment required</h2>
                   <p className="max-w-sm text-sm text-muted">This quiz is only available to students enrolled in {course.title}.</p>
@@ -113,7 +113,6 @@ export default async function QuizPage({
                 <QuizPlayer
                   quiz={quiz}
                   initialAttempts={myAttempts}
-                  estimatedSeconds={quizMeta?.duration_seconds ?? null}
                   onSubmit={submitQuizAction.bind(null, quizId, course.id)}
                   onCheck={checkQuizAnswerAction.bind(null, quizId, course.id)}
                 />
