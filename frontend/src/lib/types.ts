@@ -294,6 +294,15 @@ export type LessonRatingSummary = {
   my_rating: LessonRating | null;
 };
 
+/** The signed-in user's private notes for one lesson. */
+export type LessonNote = {
+  body: string;
+  updated_at: string | null;
+};
+
+/** Mirrors LESSON_NOTE_MAX_CHARS in backend/app/models/lesson_note.py. */
+export const LESSON_NOTE_MAX_CHARS = 20_000;
+
 export type InstructorSlotStatus = "OPEN" | "BOOKED";
 
 /** Full detail -- returned to the instructor managing their own slots, and

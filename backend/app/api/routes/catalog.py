@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -26,6 +27,7 @@ from app.models.course import (
 )
 from app.models.lab import CourseLabAttachment, Lab
 from app.models.lesson_bookmark import LessonBookmark
+from app.models.lesson_note import LessonNote
 from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
 from app.models.quiz_attempt import QuizAttempt
@@ -41,6 +43,7 @@ from app.schemas.course import (
 )
 from app.schemas.lab import LabPublicRead
 from app.schemas.lesson_bookmark import LessonBookmarkRead, LessonBookmarkUpdate
+from app.schemas.lesson_note import LessonNoteRead, LessonNoteUpdate
 from app.schemas.lesson_progress import LessonProgressRead, LessonProgressUpdate
 from app.schemas.lesson_rating import (
     LessonRatingRead,
@@ -415,6 +418,62 @@ async def set_lesson_bookmark(
 
     await db.commit()
     return LessonBookmarkRead(bookmarked=payload.bookmarked)
+
+
+@router.get("/lessons/{lesson_id}/note", response_model=LessonNoteRead)
+async def get_lesson_note(
+    lesson_id: UUID,
+    course_id: UUID | None = Query(
+        default=None, description="Which course's section this lesson is being viewed through"
+    ),
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> LessonNoteRead:
+    """The signed-in user's private notes for this lesson (empty if none)."""
+    lesson = await db.get(Lesson, lesson_id)
+    if lesson is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found")
+
+    # Same gate as the lesson content: notes only for lessons you can view.
+    await authorize_lesson_access(db, lesson, course_id, user)
+
+    note = await db.scalar(
+        select(LessonNote).where(LessonNote.lesson_id == lesson_id, LessonNote.user_id == user.id)
+    )
+    if note is None:
+        return LessonNoteRead(body="", updated_at=None)
+    return LessonNoteRead(body=note.body, updated_at=note.updated_at)
+
+
+@router.put("/lessons/{lesson_id}/note", response_model=LessonNoteRead)
+async def save_lesson_note(
+    lesson_id: UUID,
+    payload: LessonNoteUpdate,
+    course_id: UUID | None = Query(
+        default=None, description="Which course's section this lesson is being viewed through"
+    ),
+    user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> LessonNoteRead:
+    lesson = await db.get(Lesson, lesson_id)
+    if lesson is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found")
+
+    await authorize_lesson_access(db, lesson, course_id, user)
+
+    note = await db.scalar(
+        select(LessonNote).where(LessonNote.lesson_id == lesson_id, LessonNote.user_id == user.id)
+    )
+    now = datetime.now(timezone.utc)
+    if note is None:
+        note = LessonNote(user_id=user.id, lesson_id=lesson_id, body=payload.body, updated_at=now)
+        db.add(note)
+    else:
+        note.body = payload.body
+        note.updated_at = now
+
+    await db.commit()
+    return LessonNoteRead(body=payload.body, updated_at=now)
 
 
 def _build_quiz_public(quiz: Quiz) -> QuizPublicRead:

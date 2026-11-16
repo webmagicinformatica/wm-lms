@@ -45,7 +45,7 @@ export function LessonSidebar({
         >
           {lesson.completed ? (
             <CheckCircleIcon
-              className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-emerald-500"}`}
+              className={`h-4 w-4 shrink-0 ${isCurrent ? "text-accent" : "text-success"}`}
             />
           ) : isCurrent || lesson.is_preview || unlocked ? (
             lesson.type === "VIDEO" ? (
@@ -269,7 +269,7 @@ export function LessonRail({
                   isCurrent
                     ? "bg-accent text-accent-foreground shadow-sm"
                     : done
-                      ? "bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 dark:text-emerald-400"
+                      ? "bg-success/10 text-success hover:bg-success/20"
                       : "border border-border bg-surface text-muted hover:border-accent hover:text-foreground"
                 }`}
               >

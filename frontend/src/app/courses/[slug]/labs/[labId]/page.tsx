@@ -11,15 +11,10 @@ import { LessonRail, LessonSidebar } from "@/components/lesson-viewer/lesson-sid
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
 import { VideoEmbed } from "@/components/lesson-viewer/video-embed";
 import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
-import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
-import {
-  BeakerIcon,
-  ClockIcon,
-  DownloadIcon,
-  ExternalLinkIcon,
-  LockIcon,
-  PlayCircleIcon,
-} from "@/components/ui/icons";
+import { LessonLayout, TheatreToggle } from "@/components/lesson-viewer/lesson-layout";
+import { LessonPanelTabs } from "@/components/lesson-viewer/lesson-panel-tabs";
+import { ResourceList } from "@/components/lesson-viewer/resource-list";
+import { BeakerIcon, ClockIcon, LockIcon, PlayCircleIcon } from "@/components/ui/icons";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
 import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
@@ -74,8 +69,39 @@ export default async function LabPage({
   const currentSection = course.sections.find((s) => s.id === labMeta?.section_id);
   const labDuration = labMeta?.duration_seconds ? formatDuration(labMeta.duration_seconds) : null;
 
-  const session = await getOptionalSession();
+  const [session, wholeCourseUnlocked] = await Promise.all([getOptionalSession(), canAccessWholeCourse(course)]);
   const isLearner = session?.role === "STUDENT" || session?.role === "ADMIN";
+
+  const unlocked = !requiresEnrollment && lab !== null;
+  const hasVideo = unlocked && Boolean(lab?.video_url);
+  const resources = lab?.resources ?? [];
+
+  const titleBlock = (
+    <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex min-w-0 flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {currentSection && (
+            <span className="rounded-full bg-accent/10 px-2.5 py-1 font-medium text-accent">{currentSection.title}</span>
+          )}
+          <span className="flex items-center gap-1 text-muted">
+            {lab?.video_url ? <PlayCircleIcon className="h-3.5 w-3.5" /> : <BeakerIcon className="h-3.5 w-3.5" />}
+            {lab?.video_url ? "Video walkthrough" : "Hands-on lab"}
+          </span>
+          {labDuration && (
+            <span className="flex items-center gap-1 text-muted">
+              <ClockIcon className="h-3.5 w-3.5" />
+              {labDuration}
+            </span>
+          )}
+          {labMeta?.is_preview && (
+            <span className="rounded-full bg-success/10 px-2.5 py-1 font-medium text-success">Free preview</span>
+          )}
+        </div>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{labMeta?.title ?? "Lab"}</h1>
+      </div>
+      {hasVideo && <TheatreToggle />}
+    </div>
+  );
 
   return (
     <>
@@ -83,30 +109,29 @@ export default async function LabPage({
       <main className="flex-1 bg-background">
         <div className="w-full px-4 py-4 sm:py-6 lg:px-6">
           <LessonLayout
-            sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={await canAccessWholeCourse(course)} />}
-            rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={await canAccessWholeCourse(course)} />}
+            sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={wholeCourseUnlocked} />}
+            rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={wholeCourseUnlocked} />}
+            aside={
+              resources.length > 0 ? (
+                <LessonPanelTabs
+                  label="Lab tools"
+                  tabs={[
+                    {
+                      id: "resources",
+                      label: "Lab resources",
+                      count: resources.length,
+                      content: <ResourceList resources={resources} />,
+                    },
+                  ]}
+                />
+              ) : undefined
+            }
           >
-            <div className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                {currentSection && (
-                  <span className="rounded-full bg-accent/10 px-2.5 py-1 font-medium text-accent">{currentSection.title}</span>
-                )}
-                <span className="flex items-center gap-1 text-muted">
-                  {lab?.video_url ? <PlayCircleIcon className="h-3.5 w-3.5" /> : <BeakerIcon className="h-3.5 w-3.5" />}
-                  {lab?.video_url ? "Video walkthrough" : "Hands-on lab"}
-                </span>
-                {labDuration && (
-                  <span className="flex items-center gap-1 text-muted">
-                    <ClockIcon className="h-3.5 w-3.5" />
-                    {labDuration}
-                  </span>
-                )}
-              </div>
-              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{labMeta?.title ?? "Lab"}</h1>
-            </div>
+            {hasVideo && lab?.video_url && <VideoEmbed url={lab.video_url} />}
+            {titleBlock}
 
-            {requiresEnrollment || !lab ? (
-              <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-surface py-16 text-center">
+            {!unlocked || !lab ? (
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-surface px-4 py-16 text-center">
                 <LockIcon className="h-8 w-8 text-muted" />
                 <h2 className="text-base font-semibold text-foreground">Enrollment required</h2>
                 <p className="max-w-sm text-sm text-muted">This lab is only available to students enrolled in {course.title}.</p>
@@ -119,9 +144,14 @@ export default async function LabPage({
               </div>
             ) : (
               <>
-                {lab.video_url && <VideoEmbed url={lab.video_url} />}
                 {lab.description && (
-                  <article className={lab.video_url ? "pt-2" : "rounded-2xl border border-border bg-surface px-5 py-6 sm:px-10 sm:py-10"}>
+                  <article
+                    className={
+                      lab.video_url
+                        ? "border-t border-border pt-6"
+                        : "rounded-2xl border border-border bg-surface px-5 py-6 sm:px-10 sm:py-10"
+                    }
+                  >
                     <TextLesson html={lab.description} />
                   </article>
                 )}
@@ -134,31 +164,6 @@ export default async function LabPage({
             )}
 
             <ItemNav slug={slug} prev={prevItem} next={nextItem} />
-
-            {lab && lab.resources.length > 0 && (
-              <section className="flex flex-col gap-2">
-                <h2 className="text-sm font-semibold text-foreground">Lab resources</h2>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {lab.resources.map((resource) => (
-                    <a
-                      key={resource.id}
-                      href={resource.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      download={resource.type === "FILE" ? true : undefined}
-                      className="flex items-center gap-2.5 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
-                    >
-                      {resource.type === "FILE" ? (
-                        <DownloadIcon className="h-4 w-4 shrink-0 text-muted" />
-                      ) : (
-                        <ExternalLinkIcon className="h-4 w-4 shrink-0 text-muted" />
-                      )}
-                      <span className="min-w-0 truncate">{resource.title}</span>
-                    </a>
-                  ))}
-                </div>
-              </section>
-            )}
           </LessonLayout>
         </div>
       </main>

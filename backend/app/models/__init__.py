@@ -61,6 +61,7 @@ from app.models.lab import CourseLabAttachment, Lab
 from app.models.lead_form import LeadFieldType, LeadForm, LeadFormField, LeadSubmission
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
 from app.models.lesson_bookmark import LessonBookmark
+from app.models.lesson_note import LessonNote
 from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
 from app.models.manual_payment import ManualPayment, ManualPaymentMethod
@@ -217,6 +218,7 @@ __all__ = [
     "AdvisorEnquiry",
     "AdvisorEnquiryStatus",
     "LessonBookmark",
+    "LessonNote",
     "Certificate",
     "CertificateStatus",
     "QuizAttempt",
