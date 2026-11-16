@@ -19,6 +19,8 @@ from app.schemas.email import (
     SmtpTestRequest,
 )
 from app.services.mailer import send_email, send_trigger_test
+from app.config import get_settings
+from app.services import azure_email
 
 router = APIRouter(prefix="/api/admin/mail", tags=["admin-mail"])
 
@@ -44,6 +46,16 @@ def _to_smtp_read(settings: SmtpSettings) -> SmtpSettingsRead:
         is_active=settings.is_active,
         updated_at=settings.updated_at,
     )
+
+
+@router.get("/provider")
+async def get_mail_provider(_admin: User = Depends(require_role(Role.ADMIN))) -> dict:
+    """Which channel sends site email when Azure is configured by environment
+    (it then takes priority over Gmail/SMTP), so the admin pages can say so."""
+    settings = get_settings()
+    if azure_email.is_configured():
+        return {"provider": "azure", "sender": settings.acs_email_sender}
+    return {"provider": None, "sender": None}
 
 
 @router.get("/smtp", response_model=SmtpSettingsRead)

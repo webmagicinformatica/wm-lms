@@ -1,0 +1,53 @@
+name: Azure email check
+
+# From inside the production backend container: sends one test email to the
+# site's admin notification address (looked up in the database, so no address
+# lives in this file) through the app's own mailer, which uses Azure
+# Communication Services when ACS_EMAIL_* is set. Prints only statuses.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Send a test email via Azure Communication Services
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i "$CID" python - <<'PY'
+            import asyncio
+            from sqlalchemy import select
+            from app.database import AsyncSessionLocal
+            from app.models.email import EmailLog
+            from app.services import azure_email
+            from app.services.mailer import get_notify_email, send_email
+
+            async def main():
+                print("azure configured in the app:", azure_email.is_configured())
+                async with AsyncSessionLocal() as db:
+                    to = await get_notify_email(db)
+                print("admin notification address configured:", bool(to))
+                await send_email(
+                    to,
+                    "Test: site email now goes through Azure",
+                    "<p>This test was sent by webmagicinformatica.com through its normal email system, "
+                    "which now uses Azure Communication Services.</p>",
+                    trigger_key="azure_check",
+                )
+                async with AsyncSessionLocal() as db:
+                    row = await db.scalar(select(EmailLog).order_by(EmailLog.created_at.desc()).limit(1))
+                    print("email log:", row.trigger_key, row.status.value, (row.error_message or "")[:200])
+            asyncio.run(main())
+            PY

@@ -17,7 +17,13 @@ export default async function AdminSmtpSettingsPage({
   await requireRole("ADMIN");
   const { error, success } = await searchParams;
 
-  const settings = await apiFetch<SmtpSettings>("/api/admin/mail/smtp");
+  const [settings, provider] = await Promise.all([
+    apiFetch<SmtpSettings>("/api/admin/mail/smtp"),
+    apiFetch<{ provider: "azure" | null; sender: string | null }>("/api/admin/mail/provider").catch(() => ({
+      provider: null,
+      sender: null,
+    })),
+  ]);
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-8">
@@ -34,6 +40,17 @@ export default async function AdminSmtpSettingsPage({
           , that OAuth connection takes priority over these settings.
         </p>
       </div>
+
+      {provider.provider === "azure" && (
+        <div className="rounded-lg border border-accent/40 bg-accent/5 p-4 text-sm text-foreground">
+          <p className="font-semibold">Emails are sent through Azure Communication Services</p>
+          <p className="mt-1 text-muted">
+            Every email the site sends goes from <strong className="text-foreground">{provider.sender}</strong> via
+            Azure, which takes priority over the SMTP settings below and the Gmail connection. Replies go to your
+            notification address. Use “Send test email” below to check it.
+          </p>
+        </div>
+      )}
 
       {error && (
         <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
