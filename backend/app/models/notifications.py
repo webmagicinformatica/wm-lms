@@ -1,8 +1,8 @@
 import enum
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Date, DateTime, Enum, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -62,6 +62,11 @@ class NotificationSettings(Base):
         String(300), default="Your next lesson in {{course_title}} is waiting. A few minutes today keeps it going."
     )
     inactivity_last_run_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    # Daily report email (yesterday's visitors, sign-ups, enrollments...) to
+    # the admin notification address, each morning India time.
+    daily_report_enabled: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    daily_report_last_sent_on: Mapped[date | None] = mapped_column(Date, nullable=True)
 
 
 class NotificationKind(str, enum.Enum):

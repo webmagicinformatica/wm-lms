@@ -11,6 +11,7 @@ import { PushOptIn } from "@/components/push-opt-in";
 import {
   removeSubscriberAction,
   runRemindersNowAction,
+  sendDailyReportNowAction,
   saveNotificationSettingsAction,
   sendBroadcastAction,
   sendTestNotificationAction,
@@ -28,6 +29,8 @@ type Overview = {
     inactivity_title: string;
     inactivity_body: string;
     inactivity_last_run_at: string | null;
+    daily_report_enabled?: boolean;
+    daily_report_last_sent_on?: string | null;
   };
   stats: { devices: number; devices_signed_in: number; devices_visitors: number; students_inactive_now: number };
 };
@@ -284,9 +287,30 @@ export default async function AdminNotificationsPage({
           </p>
         </div>
 
+        <div className={card}>
+          <Toggle
+            name="daily_report_enabled"
+            defaultChecked={settings.daily_report_enabled ?? true}
+            title="Daily report email"
+            hint="Every morning (from 9:00 IST) yesterday’s visitors, sign-ups, enrollments, learning activity and site health, compared with the day before. Goes to the Notify email set under Mail › SMTP."
+          />
+          <p className="text-xs text-muted">
+            {settings.daily_report_last_sent_on
+              ? `Last sent for the morning of ${settings.daily_report_last_sent_on}.`
+              : "Not sent yet."}
+          </p>
+        </div>
+
         <SubmitButton className="self-start rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover">
           Save settings
         </SubmitButton>
+      </form>
+
+      <form action={sendDailyReportNowAction} className="max-w-4xl">
+        <SubmitButton className="rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground hover:bg-surface">
+          Email me today’s report so far
+        </SubmitButton>
+        <span className="ml-3 text-xs text-muted">The scheduled report covers the whole of yesterday.</span>
       </form>
 
       <form action={runRemindersNowAction} className="max-w-4xl">

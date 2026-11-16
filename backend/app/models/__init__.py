@@ -117,9 +117,12 @@ from app.models.notifications import (
     NotificationSettings,
     PushSubscription,
 )
+from app.models.site_visit import SitePageView, SiteVisitor
 from app.models.user import Role, User
 
 __all__ = [
+    "SitePageView",
+    "SiteVisitor",
     "NotificationKind",
     "NotificationLog",
     "NotificationSettings",

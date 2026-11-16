@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -45,6 +45,8 @@ class NotificationSettingsRead(BaseModel):
     inactivity_title: str
     inactivity_body: str
     inactivity_last_run_at: datetime | None
+    daily_report_enabled: bool = True
+    daily_report_last_sent_on: date | None = None
 
 
 class NotificationSettingsUpdate(BaseModel):
@@ -57,6 +59,7 @@ class NotificationSettingsUpdate(BaseModel):
     inactivity_email_fallback: bool
     inactivity_title: str = Field(min_length=1, max_length=120)
     inactivity_body: str = Field(min_length=1, max_length=300)
+    daily_report_enabled: bool = True
 
 
 class NotificationStats(BaseModel):

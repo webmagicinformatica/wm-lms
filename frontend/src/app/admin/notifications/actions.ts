@@ -37,6 +37,7 @@ export async function saveNotificationSettingsAction(formData: FormData) {
         inactivity_email_fallback: formData.get("inactivity_email_fallback") === "on",
         inactivity_title: String(formData.get("inactivity_title") ?? ""),
         inactivity_body: String(formData.get("inactivity_body") ?? ""),
+        daily_report_enabled: formData.get("daily_report_enabled") === "on",
       }),
     });
   } catch (err) {
@@ -95,4 +96,15 @@ export async function removeSubscriberAction(formData: FormData) {
     done(errorMessage(err), "error");
   }
   done("Device removed. It won't get notifications unless it turns them on again.");
+}
+
+export async function sendDailyReportNowAction() {
+  let sentTo = "";
+  try {
+    const result = await apiFetch<{ sent_to: string }>("/api/admin/reports/daily/send", { method: "POST" });
+    sentTo = result.sent_to;
+  } catch (err) {
+    done(errorMessage(err), "error");
+  }
+  done(`Report sent to ${sentTo}. It should arrive in a minute.`);
 }

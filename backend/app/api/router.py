@@ -6,8 +6,8 @@ from app.api.routes import (
     admin_candidates,
     admin_dashboard,
     admin_email,
-    admin_exports,
     admin_errors,
+    admin_exports,
     admin_gmail_oauth,
     admin_google_calendar,
     admin_google_contacts,
@@ -49,6 +49,7 @@ from app.api.routes import (
     seo_settings,
     site_content,
     site_features,
+    site_visits,
     student_profile,
     subscription_plans,
     subscriptions,
@@ -110,5 +111,6 @@ api_router.include_router(homepage.router)
 api_router.include_router(seo_settings.router)
 api_router.include_router(site_features.router)
 api_router.include_router(notifications.router)
+api_router.include_router(site_visits.router)
 api_router.include_router(student_dashboard.router)
 api_router.include_router(admin_dashboard.router)
