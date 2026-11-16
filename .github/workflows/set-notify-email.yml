@@ -1,0 +1,57 @@
+name: Set admin notification email
+
+# Sets where the site sends admin notifications (contact form, enquiries, ...)
+# -- the "Notify email" field of Admin > Mail > SMTP, which is also the
+# Reply-To of emails sent through Azure. The address is a run input, so it
+# never lives in the repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: "Email address for admin notifications"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Update the setting on the VM
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          NOTIFY_EMAIL: ${{ inputs.email }}
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          envs: NOTIFY_EMAIL
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i -e NOTIFY_EMAIL="$NOTIFY_EMAIL" "$CID" python - <<'PY'
+            import asyncio, os, re
+            from sqlalchemy import select
+            from app.database import AsyncSessionLocal
+            from app.models.email import SmtpSettings
+            from app.services.mailer import get_notify_email
+
+            email = os.environ["NOTIFY_EMAIL"].strip()
+            assert re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email), "not an email address"
+
+            async def main():
+                async with AsyncSessionLocal() as db:
+                    row = await db.scalar(select(SmtpSettings).limit(1))
+                    if row is None:
+                        row = SmtpSettings()
+                        db.add(row)
+                    print("previous notify email set:", bool(row.notify_email))
+                    row.notify_email = email
+                    await db.commit()
+                    print("notify email now resolves to the new address:", (await get_notify_email(db)) == email)
+            asyncio.run(main())
+            PY
