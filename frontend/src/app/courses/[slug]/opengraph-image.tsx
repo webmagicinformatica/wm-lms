@@ -10,9 +10,10 @@ import { CourseCatalogDetail } from "@/lib/types";
 /**
  * The link-preview image for a course (WhatsApp, LinkedIn, X, Slack...),
  * generated per course: brand, category, title and course facts on the
- * left, the course's own picture on the right. The picture on the website
- * (thumbnail_url) can therefore stay text-free -- the title only appears
- * where it's needed, here.
+ * left, the course's own picture shown whole in a frame on the right.
+ * Covers may or may not carry their own title text, so the picture is never
+ * used as a faded backdrop behind ours (its text would ghost through) and
+ * never cropped (an edge icon or title would be cut off).
  *
  * The course page's generateMetadata points og:image and twitter:image here.
  */
@@ -29,9 +30,16 @@ async function toDataUrl(url: string | null): Promise<string | null> {
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
     if (!res.ok) return null;
-    const type = res.headers.get("content-type") ?? "image/png";
-    if (!/^image\/(png|jpe?g)/.test(type)) return null; // satori: png/jpeg only
     const buf = Buffer.from(await res.arrayBuffer());
+    // satori renders png/jpeg only. Sniff the bytes rather than trusting the
+    // content-type: blob storage often serves uploads as octet-stream.
+    const type =
+      buf.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]))
+        ? "image/png"
+        : buf.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff]))
+          ? "image/jpeg"
+          : null;
+    if (!type) return null;
     return `data:${type};base64,${buf.toString("base64")}`;
   } catch {
     return null;
@@ -74,22 +82,24 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", background: BG, fontFamily: "Geist", position: "relative" }}>
-        {/* Course picture, full-bleed on the right, fading into the background. */}
+        {/* Course picture, whole and framed, vertically centred on the right. */}
         {picture && (
-          <div style={{ display: "flex", position: "absolute", right: 0, top: 0, width: 640, height: 630 }}>
+          <div
+            style={{
+              display: "flex",
+              position: "absolute",
+              right: 48,
+              top: 166,
+              width: 512,
+              height: 288,
+              borderRadius: 18,
+              overflow: "hidden",
+              border: "2px solid rgba(255,255,255,0.12)",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
+            }}
+          >
             {/* eslint-disable-next-line jsx-a11y/alt-text */}
-            <img src={picture} width={640} height={630} style={{ objectFit: "cover", width: 640, height: 630 }} />
-            <div
-              style={{
-                display: "flex",
-                position: "absolute",
-                left: 0,
-                top: 0,
-                width: 640,
-                height: 630,
-                backgroundImage: `linear-gradient(90deg, ${BG} 0%, rgba(11,16,32,0.75) 25%, rgba(11,16,32,0) 55%)`,
-              }}
-            />
+            <img src={picture} width={512} height={288} style={{ objectFit: "contain", width: 512, height: 288, background: BG }} />
           </div>
         )}
         {!picture && (
@@ -112,7 +122,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            width: picture ? 640 : 1000,
+            width: picture ? 610 : 1000,
             height: "100%",
             padding: "56px 40px 52px 64px",
           }}
