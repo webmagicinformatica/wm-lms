@@ -1,0 +1,49 @@
+name: Send daily report now
+
+# Emails the daily report (visitors, sign-ups, enrollments, ...) to the admin
+# notification address right away. "today" = so far today (India time),
+# "yesterday" = the full previous day, as the 09:00 email sends.
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Which day to report"
+        type: choice
+        options: [today, yesterday]
+        default: today
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Send from the backend container
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          REPORT_DAY: ${{ inputs.day }}
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          envs: REPORT_DAY
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i -e REPORT_DAY="$REPORT_DAY" "$CID" python - <<'PY'
+            import asyncio, os
+            from datetime import timedelta
+            from app.services.daily_report import send_report
+            from app.services.site_visits import today_ist
+
+            day = today_ist()
+            if os.environ.get("REPORT_DAY") == "yesterday":
+                day -= timedelta(days=1)
+            sent_to = asyncio.run(send_report(day))
+            print("report for", day, "sent:", bool(sent_to))
+            assert sent_to, "no notify email set or sending failed"
+            PY
