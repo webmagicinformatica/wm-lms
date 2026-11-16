@@ -1,9 +1,9 @@
 import enum
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, Enum, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, Date, DateTime, Enum, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -32,6 +32,25 @@ class Certification(Base):
     category_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("categories.id"), nullable=True
     )
+    # Public detail page content (all optional; each section/tile is hidden
+    # while empty). Exam code and level live on the linked CERT tool
+    # (tools.exam_code/level), shared with learning path pages.
+    exam_duration: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    exam_questions: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    exam_fee: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    exam_delivery: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    official_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    facts_checked_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+    # "Book with <provider> when your practice scores are consistently above N%".
+    practice_target_percent: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    no_coding: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # [{"name", "weight_percent", "course_id"}] -- exam sections from the guide.
+    exam_domains: Mapped[list[dict]] = mapped_column(JSON, default=list)
+    # "Am I ready?" self-check statements; threshold = ticks needed for the
+    # "go straight to the exam prep" recommendation (null = 80% of them).
+    readiness_items: Mapped[list[str]] = mapped_column(JSON, default=list)
+    readiness_threshold: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    faqs: Mapped[list[dict]] = mapped_column(JSON, default=list)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )
@@ -66,6 +85,9 @@ class CertificationCourse(Base):
     certification_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("certifications.id"))
     course_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("courses.id"))
     order: Mapped[int] = mapped_column(Integer, default=0)
+    # Prep-plan step label, e.g. "Foundations" or "Exam prep" (shown as
+    # "Step N · <stage>"); null = just "Step N".
+    stage: Mapped[str | None] = mapped_column(String(120), nullable=True)
 
     certification: Mapped[Certification] = relationship(back_populates="items")
     course: Mapped["Course"] = relationship()

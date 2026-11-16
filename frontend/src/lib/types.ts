@@ -695,7 +695,32 @@ export type LearningPathCatalogDetail = {
   milestones: LearningPathMilestonePublic[];
 };
 
-export type Certification = {
+/** One exam section from the official guide (admin-entered). */
+export type CertificationExamDomain = {
+  name: string;
+  weight_percent: number | null;
+  course_id: string | null;
+};
+
+/** Public-page fields of a certification track; every one optional (sections hide while empty). */
+export type CertificationPageContent = {
+  exam_duration: string | null;
+  exam_questions: string | null;
+  exam_fee: string | null;
+  exam_delivery: string | null;
+  official_url: string | null;
+  /** ISO date (YYYY-MM-DD) the exam facts were last checked against the official guide. */
+  facts_checked_on: string | null;
+  /** "Book ... when your practice scores are consistently above N%". */
+  practice_target_percent: number | null;
+  no_coding: boolean;
+  readiness_items: string[];
+  /** Ticks needed for the "go straight to exam prep" line; null = 80% of the items. */
+  readiness_threshold: number | null;
+  faqs: LearningPathFaq[];
+};
+
+export type Certification = CertificationPageContent & {
   id: string;
   title: string;
   slug: string;
@@ -706,12 +731,15 @@ export type Certification = {
   tags: Tag[];
   tools: Tool[];
   certs: Tool[];
+  exam_domains: CertificationExamDomain[];
 };
 
 export type CertificationItem = {
   id: string;
   course_id: string;
   order: number;
+  /** Prep-plan step label ("Foundations", "Exam prep"). */
+  stage?: string | null;
   course: Course;
 };
 
@@ -731,7 +759,28 @@ export type CertificationCatalogItem = {
   certs: Tool[];
 };
 
-export type CertificationCatalogDetail = {
+export type CertificationCourseCatalogItem = LearningPathCourseCatalogItem & {
+  /** Quiz questions across the course's quizzes (0 for coming-soon courses). */
+  question_count: number;
+};
+
+export type CertificationDomainPublic = {
+  name: string;
+  weight_percent: number | null;
+  course_title: string | null;
+  course_slug: string | null;
+};
+
+/** A published learning path sharing one of this track's certifications. */
+export type CertificationPathLink = {
+  id: string;
+  title: string;
+  slug: string;
+  kind: LearningPathKind;
+  certs: Tool[];
+};
+
+export type CertificationCatalogDetail = CertificationPageContent & {
   id: string;
   title: string;
   slug: string;
@@ -741,7 +790,9 @@ export type CertificationCatalogDetail = {
   tags: Tag[];
   tools: Tool[];
   certs: Tool[];
-  courses: CourseCatalogItem[];
+  courses: CertificationCourseCatalogItem[];
+  exam_domains: CertificationDomainPublic[];
+  learning_paths: CertificationPathLink[];
 };
 
 // --- Classrooms (sellable course bundles, own price + batches) ---

@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 
-type RowField = { key: string; label: string; type?: "text" | "number" | "textarea" };
+type RowField = {
+  key: string;
+  label: string;
+  type?: "text" | "number" | "textarea" | "select";
+  /** type "select" only; an empty-value option is always offered first. */
+  options?: { value: string; label: string }[];
+};
 
 /**
  * Admin editor for a Classroom.list[dict] column (hero_stats, market_stats,
@@ -50,7 +56,22 @@ export function RepeatableRowField({
           {rows.map((row, index) => (
             <li key={index} className="flex flex-wrap items-center gap-2">
               {fields.map((f) =>
-                f.type === "textarea" ? (
+                f.type === "select" ? (
+                  <select
+                    key={f.key}
+                    aria-label={f.label}
+                    value={row[f.key] ?? ""}
+                    onChange={(e) => updateRow(index, f.key, e.target.value)}
+                    className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
+                  >
+                    <option value="">{f.label}</option>
+                    {(f.options ?? []).map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                ) : f.type === "textarea" ? (
                   <textarea
                     key={f.key}
                     placeholder={f.label}

@@ -29,6 +29,26 @@ export const SUCCESS_TEXT = "text-green-700 dark:text-[#86efac]";
 export const SUCCESS_BADGE = "bg-green-600/10 text-green-700 dark:bg-[#86efac]/15 dark:text-[#86efac]";
 export const SOON_BADGE = "bg-sky-500/10 text-sky-700 dark:bg-[#7dd3fc]/12 dark:text-[#7dd3fc]";
 
+/** Longer provider names for certification pages ("Exam details from Google Cloud"). */
+export const PROVIDER_FULL_NAMES: Record<Exclude<Provider, "OTHER">, string> = {
+  AWS: "AWS",
+  AZ: "Microsoft Azure",
+  GCP: "Google Cloud",
+};
+
+/** Provider-coloured text on a neutral chip (mockup: Google Cloud chip #c4b5fd). */
+export const PROVIDER_TEXT: Record<Provider, string> = {
+  AWS: "text-amber-800 dark:text-[#fcd34d]",
+  AZ: "text-sky-800 dark:text-[#7dd3fc]",
+  GCP: "text-violet-700 dark:text-[#c4b5fd]",
+  OTHER: "text-slate-700 dark:text-[#cbd5e1]",
+};
+
+/** Cloud provider named in free text (title, cert name), or "OTHER". */
+export function textProvider(text: string): Provider {
+  return detect(text);
+}
+
 function detect(text: string): Provider {
   const t = ` ${text.toLowerCase()} `;
   if (/\b(aws|amazon|bedrock|sagemaker)\b/.test(t)) return "AWS";

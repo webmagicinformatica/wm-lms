@@ -6,25 +6,32 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.deps import require_role
+from app.core.deps import get_current_user_optional, require_role
 from app.core.slugify import slugify
 from app.database import get_db
 from app.models.certification import Certification, CertificationCourse, CertificationStatus
-from app.models.course import Course, CourseStatus, Section, SectionLesson, SectionQuiz
+from app.models.course import Course, CourseStatus, Quiz, Section, SectionLesson, SectionQuiz
 from app.models.lab import CourseLabAttachment
+from app.models.learning_path import LearningPath, LearningPathStatus
+from app.models.taxonomy import learning_path_tools
 from app.models.user import Role, User
 from app.schemas.certification import (
     CertificationCatalogDetail,
     CertificationCatalogItem,
+    CertificationCourseCatalogItem,
+    CertificationDomainPublic,
+    CertificationPathLink,
     CertificationCreate,
     CertificationDetailRead,
     CertificationItemAdd,
     CertificationItemRead,
+    CertificationItemUpdate,
     CertificationRead,
     CertificationUpdate,
 )
-from app.schemas.course import CourseCatalogItem, ReorderItem
+from app.schemas.course import ReorderItem
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead
+from app.services.catalog_course_items import completed_lesson_counts, path_course_item
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
 
 router = APIRouter(prefix="/api", tags=["certifications"])
@@ -43,7 +50,8 @@ DETAIL_OPTIONS = (
     .selectinload(CertificationCourse.course)
     .selectinload(Course.sections)
     .selectinload(Section.quiz_links)
-    .selectinload(SectionQuiz.quiz),
+    .selectinload(SectionQuiz.quiz)
+    .selectinload(Quiz.questions),
     selectinload(Certification.items)
     .selectinload(CertificationCourse.course)
     .selectinload(Course.lab_attachments)
@@ -136,6 +144,13 @@ async def update_certification(
     tag_names = updates.pop("tag_names", None)
     tool_names = updates.pop("tool_names", None)
     cert_names = updates.pop("cert_names", None)
+    for field in ("exam_domains", "readiness_items", "faqs", "no_coding"):
+        if field in updates and updates[field] is None:
+            updates.pop(field)  # non-nullable columns: null means "leave as is"
+    if "exam_domains" in updates:
+        updates["exam_domains"] = [
+            {**d, "course_id": str(d["course_id"]) if d.get("course_id") else None} for d in updates["exam_domains"]
+        ]
     for field, value in updates.items():
         setattr(certification, field, value)
     if tag_names is not None:
@@ -175,7 +190,10 @@ async def add_certification_item(
     if course is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
     item = CertificationCourse(
-        certification_id=certification.id, course_id=course.id, order=payload.order
+        certification_id=certification.id,
+        course_id=course.id,
+        order=payload.order,
+        stage=(payload.stage or "").strip() or None,
     )
     db.add(item)
     await db.commit()
@@ -218,6 +236,30 @@ async def reorder_certification_items(
     await db.commit()
 
 
+@router.patch(
+    "/admin/certifications/{certification_id}/items/{item_id}",
+    response_model=CertificationItemRead,
+)
+async def update_certification_item(
+    certification_id: UUID,
+    item_id: UUID,
+    payload: CertificationItemUpdate,
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> CertificationCourse:
+    """Sets the prep-plan stage label ("Foundations", "Exam prep") shown on
+    the public page as "Step N · <stage>" (blank clears it)."""
+    item = await db.get(CertificationCourse, item_id)
+    if item is None or item.certification_id != certification_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Item not found")
+    if "stage" in payload.model_fields_set:
+        item.stage = (payload.stage or "").strip() or None
+    await db.commit()
+    await db.refresh(item, attribute_names=["course"])
+    await db.refresh(item.course, attribute_names=["category", "tags", "tools"])
+    return item
+
+
 # --- Public catalog ---
 
 
@@ -254,7 +296,11 @@ async def list_certifications_catalog(db: AsyncSession = Depends(get_db)) -> lis
 
 
 @router.get("/catalog/certifications/{slug}", response_model=CertificationCatalogDetail)
-async def get_certification_catalog(slug: str, db: AsyncSession = Depends(get_db)) -> CertificationCatalogDetail:
+async def get_certification_catalog(
+    slug: str,
+    user: User | None = Depends(get_current_user_optional),
+    db: AsyncSession = Depends(get_db),
+) -> CertificationCatalogDetail:
     certification = await db.scalar(
         select(Certification)
         .where(Certification.slug == slug, Certification.status == CertificationStatus.PUBLISHED)
@@ -263,11 +309,59 @@ async def get_certification_catalog(slug: str, db: AsyncSession = Depends(get_db
     if certification is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Certification not found")
 
-    published_courses = [
-        CourseCatalogItem.from_course(item.course)
+    published_items = [
+        item
         for item in sorted(certification.items, key=lambda i: i.order)
         if item.course.status in (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)
     ]
+    completed_counts = (
+        await completed_lesson_counts(db, user.id, [item.course.id for item in published_items])
+        if user is not None
+        else {}
+    )
+    courses: list[CertificationCourseCatalogItem] = []
+    for item in published_items:
+        base = path_course_item(item, completed_counts.get(item.course.id, 0) if user is not None else None)
+        question_count = 0
+        if not base.coming_soon:
+            quizzes = {link.quiz.id: link.quiz for section in item.course.sections for link in section.quiz_links}
+            question_count = sum(len(quiz.questions) for quiz in quizzes.values())
+        courses.append(CertificationCourseCatalogItem(**base.model_dump(), question_count=question_count))
+
+    by_id = {str(c.id): c for c in courses}
+    domains = []
+    for domain in certification.exam_domains or []:
+        course = by_id.get(str(domain.get("course_id"))) if domain.get("course_id") else None
+        domains.append(
+            CertificationDomainPublic(
+                name=domain.get("name", ""),
+                weight_percent=domain.get("weight_percent"),
+                course_title=course.title if course else None,
+                course_slug=course.slug if course else None,
+            )
+        )
+
+    # Learning paths linking the same certification (shared CERT tool), the
+    # reverse of the path page's "Prepares you for" list.
+    cert_ids = [t.id for t in certification.cert_items]
+    paths: list[LearningPath] = []
+    if cert_ids:
+        paths = list(
+            await db.scalars(
+                select(LearningPath)
+                .where(
+                    LearningPath.status == LearningPathStatus.PUBLISHED,
+                    LearningPath.id.in_(
+                        select(learning_path_tools.c.learning_path_id).where(
+                            learning_path_tools.c.tool_id.in_(cert_ids)
+                        )
+                    ),
+                )
+                .order_by(LearningPath.title)
+                .options(selectinload(LearningPath.tools))
+            )
+        )
+
     return CertificationCatalogDetail(
         id=certification.id,
         title=certification.title,
@@ -278,5 +372,27 @@ async def get_certification_catalog(slug: str, db: AsyncSession = Depends(get_db
         tags=[TagRead.model_validate(tag) for tag in certification.tags],
         tools=[ToolRead.model_validate(t) for t in certification.tool_items],
         certs=[ToolRead.model_validate(t) for t in certification.cert_items],
-        courses=published_courses,
+        courses=courses,
+        exam_duration=certification.exam_duration,
+        exam_questions=certification.exam_questions,
+        exam_fee=certification.exam_fee,
+        exam_delivery=certification.exam_delivery,
+        official_url=certification.official_url,
+        facts_checked_on=certification.facts_checked_on,
+        practice_target_percent=certification.practice_target_percent,
+        no_coding=certification.no_coding,
+        exam_domains=domains,
+        readiness_items=certification.readiness_items or [],
+        readiness_threshold=certification.readiness_threshold,
+        faqs=certification.faqs or [],
+        learning_paths=[
+            CertificationPathLink(
+                id=p.id,
+                title=p.title,
+                slug=p.slug,
+                kind=p.kind,
+                certs=[ToolRead.model_validate(t) for t in p.cert_items],
+            )
+            for p in paths
+        ],
     )

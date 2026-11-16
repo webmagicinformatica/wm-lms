@@ -12,16 +12,14 @@ from app.database import get_db
 from app.models.course import Course, CourseStatus, Section, SectionLesson, SectionQuiz
 from app.models.lab import CourseLabAttachment
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
-from app.models.lesson_progress import LessonProgress
 from app.models.milestone import Milestone, MilestoneTriggerType
 from app.models.user import Role, User
-from app.schemas.course import CourseCatalogItem, ReorderItem
+from app.schemas.course import ReorderItem
 from app.schemas.learning_path import (
     LearningPathCatalogDetail,
     LearningPathCatalogItem,
     LearningPathCreate,
     LearningPathDetailRead,
-    LearningPathCourseCatalogItem,
     LearningPathItemAdd,
     LearningPathItemRead,
     LearningPathItemUpdate,
@@ -30,6 +28,7 @@ from app.schemas.learning_path import (
     LearningPathUpdate,
 )
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead
+from app.services.catalog_course_items import completed_lesson_counts, path_course_item
 from app.services.taxonomy import create_mixed_tools, get_or_create_tags, update_mixed_tools
 
 router = APIRouter(prefix="/api", tags=["learning-paths"])
@@ -252,29 +251,6 @@ async def update_learning_path_item(
     return item
 
 
-def _path_course_item(item: LearningPathCourse, completed_lesson_count: int | None) -> LearningPathCourseCatalogItem:
-    course = item.course
-    base = CourseCatalogItem.from_course(course, completed_lesson_count=completed_lesson_count)
-    preview_lesson_id = None
-    quiz_ids: set[UUID] = set()
-    if not base.coming_soon:
-        for section in sorted(course.sections, key=lambda sec: sec.order):
-            quiz_ids.update(link.quiz.id for link in section.quiz_links)
-            if preview_lesson_id is None:
-                for link in sorted(section.lesson_links, key=lambda ln: ln.order):
-                    if link.lesson.is_preview:
-                        preview_lesson_id = link.lesson.id
-                        break
-    return LearningPathCourseCatalogItem(
-        **base.model_dump(),
-        stage=item.stage,
-        quiz_count=len(quiz_ids),
-        lab_count=0 if base.coming_soon else len(course.lab_attachments),
-        certificate_enabled=course.certificate_enabled,
-        preview_lesson_id=preview_lesson_id,
-    )
-
-
 # --- Public catalog ---
 
 
@@ -338,23 +314,14 @@ async def get_learning_path_catalog(
         if item.course.status in (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)
     ]
 
-    completed_counts: dict[UUID, int] = {}
-    if user is not None and published_items:
-        course_ids = [item.course.id for item in published_items]
-        rows = (
-            await db.execute(
-                select(Section.course_id, func.count(func.distinct(LessonProgress.lesson_id)))
-                .select_from(LessonProgress)
-                .join(SectionLesson, SectionLesson.lesson_id == LessonProgress.lesson_id)
-                .join(Section, Section.id == SectionLesson.section_id)
-                .where(LessonProgress.user_id == user.id, Section.course_id.in_(course_ids))
-                .group_by(Section.course_id)
-            )
-        ).all()
-        completed_counts = dict(rows)
+    completed_counts = (
+        await completed_lesson_counts(db, user.id, [item.course.id for item in published_items])
+        if user is not None
+        else {}
+    )
 
     published_courses = [
-        _path_course_item(item, completed_counts.get(item.course.id, 0) if user is not None else None)
+        path_course_item(item, completed_counts.get(item.course.id, 0) if user is not None else None)
         for item in published_items
     ]
     milestones = list(
