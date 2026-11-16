@@ -71,8 +71,8 @@ export function LessonRatingWidget({
             </button>
           ))}
         </div>
-        {status === "saved" && <span className="text-xs text-success">Saved. Thank you!</span>}
-        {status === "error" && <span className="text-xs text-danger">Couldn&apos;t save. Try again.</span>}
+        {status === "saved" && <span className="text-xs text-emerald-600 dark:text-emerald-400">Saved. Thank you!</span>}
+        {status === "error" && <span className="text-xs text-red-600">Couldn&apos;t save. Try again.</span>}
         {myRating > 0 && !commentOpen && (
           <button
             type="button"

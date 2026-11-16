@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent, useId, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import Link from "next/link";
 
 import {
@@ -13,69 +13,11 @@ import {
   QuizSubmitAnswer,
   QuizSubmitResult,
 } from "@/lib/types";
-import { formatDuration } from "@/lib/format";
 import { CheckCircleIcon, ClockIcon, EyeIcon, EyeOffIcon, TrophyIcon, XCircleIcon } from "@/components/ui/icons";
 
 type AnswerValue = number | boolean | Record<string, string>;
 type QuizMode = "exam" | "practice";
 type Stage = "start" | "playing" | "result";
-
-const OPTION_KEYS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-/** One answer option (MCQ / true-false): a radio with a letter key. After
- * checking, the right answer and a wrong pick are labelled in words, not
- * only by colour. */
-function OptionButton({
-  letter,
-  label,
-  selected,
-  correct,
-  wrong,
-  disabled,
-  onSelect,
-}: {
-  letter: string;
-  label: string;
-  selected: boolean;
-  correct: boolean;
-  wrong: boolean;
-  disabled: boolean;
-  onSelect: () => void;
-}) {
-  const tone = correct
-    ? "border-success bg-success/10"
-    : wrong
-      ? "border-danger bg-danger/10"
-      : selected
-        ? "border-accent bg-accent/10"
-        : "border-border bg-background hover:border-accent/60";
-  const keyTone = correct
-    ? "bg-success text-success-foreground"
-    : wrong
-      ? "bg-danger text-danger-foreground"
-      : selected
-        ? "bg-accent text-accent-foreground"
-        : "bg-surface text-muted";
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={selected}
-      disabled={disabled}
-      onClick={onSelect}
-      className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left text-sm text-foreground transition-colors disabled:cursor-default sm:text-base ${tone} ${focusRing}`}
-    >
-      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-bold ${keyTone}`}>
-        {letter}
-      </span>
-      <span className="min-w-0 flex-1 leading-snug">{label}</span>
-      {correct && <span className="shrink-0 text-xs font-bold text-success">Correct answer</span>}
-      {wrong && <span className="shrink-0 text-xs font-bold text-danger">Your answer</span>}
-    </button>
-  );
-}
 
 function QuestionCard({
   question,
@@ -84,8 +26,6 @@ function QuestionCard({
   onChange,
   result,
   disabled,
-  announce = false,
-  anchorId,
 }: {
   question: QuizQuestionPublic;
   index: number;
@@ -93,71 +33,81 @@ function QuestionCard({
   onChange: (value: AnswerValue) => void;
   result?: QuizQuestionResult;
   disabled: boolean;
-  /** Announce the verdict to screen readers (practice "Check answer"). */
-  announce?: boolean;
-  anchorId?: string;
 }) {
-  const promptId = useId();
-  const cardBorder = result ? (result.correct ? "border-success/50" : "border-danger/50") : "border-border";
+  const cardBorder = result ? (result.correct ? "border-emerald-500/50" : "border-red-500/50") : "border-border";
 
   return (
-    <div
-      id={anchorId}
-      className={`flex scroll-mt-24 flex-col gap-4 rounded-2xl border ${cardBorder} bg-surface p-4 shadow-sm sm:p-6`}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <h2 id={promptId} className="text-base font-semibold leading-snug text-foreground sm:text-lg">
-          <span className="text-muted">{index + 1}.</span> {question.prompt}
-        </h2>
+    <div className={`flex flex-col gap-3 rounded-xl border ${cardBorder} bg-surface p-4 shadow-sm`}>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-sm font-medium text-foreground">
+          {index + 1}. {question.prompt}
+        </p>
         {result && (
           <span className="shrink-0">
             {result.correct ? (
-              <CheckCircleIcon className="h-5 w-5 text-success" />
+              <CheckCircleIcon className="h-5 w-5 text-emerald-500" />
             ) : (
-              <XCircleIcon className="h-5 w-5 text-danger" />
+              <XCircleIcon className="h-5 w-5 text-red-500" />
             )}
-            <span className="sr-only">{result.correct ? "Correct" : "Incorrect"}</span>
           </span>
         )}
       </div>
 
       {(question.type === "MCQ" || question.type === "FILL_BLANK") && (
-        <div role="radiogroup" aria-labelledby={promptId} className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           {(question.data as McqData).options.map((option, i) => {
             const selected = value === i;
-            const isCorrectAnswer = Boolean(result) && result!.correct_answer === i;
+            const isCorrectAnswer = result && result.correct_answer === i;
             return (
-              <OptionButton
+              <button
                 key={i}
-                letter={OPTION_KEYS[i] ?? String(i + 1)}
-                label={option}
-                selected={selected}
-                correct={isCorrectAnswer}
-                wrong={Boolean(result) && selected && !isCorrectAnswer}
+                type="button"
                 disabled={disabled}
-                onSelect={() => onChange(i)}
-              />
+                onClick={() => onChange(i)}
+                className={`cursor-pointer rounded-md border px-3 py-2 text-left text-sm transition-colors disabled:cursor-default ${
+                  result
+                    ? isCorrectAnswer
+                      ? "border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                      : selected
+                        ? "border-red-500 bg-red-500/10 text-red-700 dark:text-red-400"
+                        : "border-border"
+                    : selected
+                      ? "border-accent bg-accent/10"
+                      : "border-border hover:bg-background"
+                }`}
+              >
+                {option}
+              </button>
             );
           })}
         </div>
       )}
 
       {question.type === "TRUE_FALSE" && (
-        <div role="radiogroup" aria-labelledby={promptId} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {[true, false].map((bool, i) => {
+        <div className="flex gap-2">
+          {[true, false].map((bool) => {
             const selected = value === bool;
-            const isCorrectAnswer = Boolean(result) && result!.correct_answer === bool;
+            const isCorrectAnswer = result && result.correct_answer === bool;
             return (
-              <OptionButton
+              <button
                 key={String(bool)}
-                letter={OPTION_KEYS[i]}
-                label={bool ? "True" : "False"}
-                selected={selected}
-                correct={isCorrectAnswer}
-                wrong={Boolean(result) && selected && !isCorrectAnswer}
+                type="button"
                 disabled={disabled}
-                onSelect={() => onChange(bool)}
-              />
+                onClick={() => onChange(bool)}
+                className={`flex-1 cursor-pointer rounded-md border px-3 py-2 text-sm transition-colors disabled:cursor-default ${
+                  result
+                    ? isCorrectAnswer
+                      ? "border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                      : selected
+                        ? "border-red-500 bg-red-500/10 text-red-700 dark:text-red-400"
+                        : "border-border"
+                    : selected
+                      ? "border-accent bg-accent/10"
+                      : "border-border hover:bg-background"
+                }`}
+              >
+                {bool ? "True" : "False"}
+              </button>
             );
           })}
         </div>
@@ -171,17 +121,15 @@ function QuestionCard({
             const correctMap = result?.correct_answer as Record<string, string> | undefined;
             const isRowCorrect = correctMap && correctMap[left] === current;
             return (
-              <label key={left} className="flex flex-col gap-1.5 text-sm sm:flex-row sm:items-center sm:gap-2">
-                <span className="font-medium text-foreground sm:w-1/3 sm:shrink-0 sm:truncate">{left}</span>
-                <span className="hidden text-muted sm:inline" aria-hidden="true">
-                  &rarr;
-                </span>
+              <div key={left} className="flex items-center gap-2 text-sm">
+                <span className="w-1/3 shrink-0 truncate font-medium text-foreground">{left}</span>
+                <span className="text-muted">&rarr;</span>
                 <select
                   disabled={disabled}
                   value={current}
                   onChange={(e) => onChange({ ...(value as Record<string, string>), [left]: e.target.value })}
-                  className={`min-w-0 flex-1 rounded-md border bg-background px-2 py-2 text-sm text-foreground ${focusRing} ${
-                    result ? (isRowCorrect ? "border-success" : "border-danger") : "border-border"
+                  className={`flex-1 rounded-md border bg-surface px-2 py-1.5 text-sm ${
+                    result ? (isRowCorrect ? "border-emerald-500" : "border-red-500") : "border-border"
                   }`}
                 >
                   <option value="" disabled>
@@ -194,31 +142,19 @@ function QuestionCard({
                   ))}
                 </select>
                 {result && !isRowCorrect && correctMap && (
-                  <span className="shrink-0 text-xs font-medium text-success">Correct: {correctMap[left]}</span>
+                  <span className="shrink-0 text-xs text-emerald-600 dark:text-emerald-400">{correctMap[left]}</span>
                 )}
-              </label>
+              </div>
             );
           })}
         </div>
       )}
 
-      {result && (
-        <div
-          role={announce ? "status" : undefined}
-          className={`flex flex-col gap-1 rounded-xl border px-4 py-3 text-sm ${
-            result.correct ? "border-success/40 bg-success/10" : "border-danger/40 bg-danger/10"
-          }`}
-        >
-          <strong className={result.correct ? "text-success" : "text-danger"}>
-            {result.correct ? "Correct" : "Not quite"}
-          </strong>
-          {result.explanation && (
-            <p className="leading-relaxed text-foreground">
-              <span className="font-medium">Explanation: </span>
-              {result.explanation}
-            </p>
-          )}
-        </div>
+      {result?.explanation && (
+        <p className="rounded-md bg-background px-3 py-2 text-xs text-muted">
+          <span className="font-medium text-foreground">Explanation: </span>
+          {result.explanation}
+        </p>
       )}
     </div>
   );
@@ -272,39 +208,26 @@ function QuestionTimer({ totalSeconds, onExpire }: { totalSeconds: number; onExp
   const urgent = timeLeft <= 10;
   return (
     <span
-      role="timer"
-      aria-label={`Time left on this question: ${formatSeconds(timeLeft)}`}
-      className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold tabular-nums ${
-        urgent ? "border-danger/50 bg-danger/10 text-danger" : "border-border bg-background text-foreground"
+      className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold ${
+        urgent
+          ? "border-red-500/50 bg-red-500/10 text-red-600 dark:text-red-400"
+          : "border-border bg-background text-foreground"
       }`}
     >
       <ClockIcon className="h-4 w-4" />
       {formatSeconds(timeLeft)}
-      <span className="hidden text-xs font-normal text-muted sm:inline">per question</span>
     </span>
-  );
-}
-
-function StatTile({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="rounded-lg border border-border bg-background p-3 text-center">
-      <div className="text-lg font-bold text-foreground">{value}</div>
-      <div className="text-xs text-muted">{label}</div>
-    </div>
   );
 }
 
 export function QuizPlayer({
   quiz,
   initialAttempts = [],
-  estimatedSeconds = null,
   onSubmit,
   onCheck,
 }: {
   quiz: QuizPublic;
   initialAttempts?: QuizAttempt[];
-  /** The quiz's estimated duration from the curriculum, if set (shown in "About this quiz"). */
-  estimatedSeconds?: number | null;
   onSubmit: (answers: QuizSubmitAnswer[], isPractice: boolean) => Promise<QuizSubmitResult>;
   onCheck: (questionId: string, answer: AnswerValue) => Promise<QuizQuestionResult>;
 }) {
@@ -376,15 +299,6 @@ export function QuizPlayer({
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: value }));
   }
 
-  function handleClearAnswer() {
-    if (!currentQuestion) return;
-    setAnswers((prev) => {
-      const next = { ...prev };
-      delete next[currentQuestion.id];
-      return next;
-    });
-  }
-
   async function handleCheckAnswer() {
     if (!currentQuestion) return;
     const value = answers[currentQuestion.id];
@@ -400,177 +314,41 @@ export function QuizPlayer({
 
   const resultsByQuestion = new Map(result?.results.map((r) => [r.question_id, r]) ?? []);
   const percent = result ? Math.round((result.score / Math.max(result.total, 1)) * 100) : 0;
-  const officialAttempts = attempts.filter((a) => !a.is_practice).length;
-
-  // --- Side column: question navigator, quiz facts, attempts -------------
-
-  const navigator =
-    stage === "playing" ? (
-      <section className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4">
-        <h2 className="text-sm font-semibold text-foreground">Questions</h2>
-        {/* Status only while playing: questions are timed one at a time, so
-            they're answered in order rather than jumped between. */}
-        <ol className="grid grid-cols-5 gap-2">
-          {questions.map((q, i) => {
-            const isCurrent = i === currentIndex;
-            const answered = answers[q.id] !== undefined;
-            const done = i < currentIndex;
-            return (
-              <li
-                key={q.id}
-                aria-current={isCurrent ? "step" : undefined}
-                className={`flex h-9 items-center justify-center rounded-lg text-xs font-semibold ${
-                  isCurrent
-                    ? "border-2 border-accent text-accent"
-                    : answered
-                      ? "bg-accent text-accent-foreground"
-                      : done
-                        ? "border border-dashed border-border text-muted"
-                        : "border border-border bg-background text-muted"
-                }`}
-              >
-                <span className="sr-only">Question </span>
-                {i + 1}
-                <span className="sr-only">
-                  {isCurrent ? ", current" : answered ? ", answered" : done ? ", skipped" : ", not reached"}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted" aria-hidden="true">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-accent" />
-            Answered
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm border-2 border-accent" />
-            Current
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm border border-dashed border-muted" />
-            Skipped
-          </span>
-        </div>
-      </section>
-    ) : stage === "result" && result ? (
-      <section className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4">
-        <h2 className="text-sm font-semibold text-foreground">Review questions</h2>
-        <ol className="grid grid-cols-5 gap-2">
-          {questions.map((q, i) => {
-            const r = resultsByQuestion.get(q.id);
-            return (
-              <li key={q.id}>
-                <a
-                  href={`#quiz-review-${i + 1}`}
-                  aria-label={`Question ${i + 1}, ${r?.correct ? "correct" : "incorrect"}`}
-                  className={`flex h-9 items-center justify-center rounded-lg text-xs font-semibold ${focusRing} ${
-                    r?.correct ? "bg-success text-success-foreground" : "bg-danger text-danger-foreground"
-                  }`}
-                >
-                  {i + 1}
-                </a>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-    ) : null;
-
-  const aside = (
-    <div className="flex flex-col gap-4">
-      {navigator}
-      <section className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 text-sm">
-        <h2 className="text-sm font-semibold text-foreground">About this quiz</h2>
-        <dl className="flex flex-col gap-1.5">
-          <div className="flex justify-between gap-2">
-            <dt className="text-muted">To pass</dt>
-            <dd className="font-semibold text-foreground">
-              {Math.round(quiz.pass_threshold * 100)}% ({Math.ceil(quiz.pass_threshold * questions.length)} of{" "}
-              {questions.length})
-            </dd>
-          </div>
-          <div className="flex justify-between gap-2">
-            <dt className="text-muted">Per question</dt>
-            <dd className="font-semibold text-foreground">{quiz.time_limit_seconds} seconds</dd>
-          </div>
-          {estimatedSeconds ? (
-            <div className="flex justify-between gap-2">
-              <dt className="text-muted">Estimated time</dt>
-              <dd className="font-semibold text-foreground">{formatDuration(estimatedSeconds)}</dd>
-            </div>
-          ) : null}
-          <div className="flex justify-between gap-2">
-            <dt className="text-muted">Graded attempts</dt>
-            <dd className="font-semibold text-foreground">{officialAttempts}</dd>
-          </div>
-        </dl>
-      </section>
-      {attempts.length > 0 && (
-        <section className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4">
-          <h2 className="text-sm font-semibold text-foreground">Your attempts</h2>
-          <ul className="flex flex-col divide-y divide-border">
-            {attempts.map((attempt) => {
-              const attemptPercent = Math.round((attempt.score / Math.max(attempt.total, 1)) * 100);
-              return (
-                <li key={attempt.id} className="flex flex-col gap-1 py-2 text-sm first:pt-0 last:pb-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-foreground">
-                      {attempt.score} / {attempt.total} ({attemptPercent}%)
-                    </span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                        attempt.passed ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
-                      }`}
-                    >
-                      {attempt.passed ? "Passed" : "Failed"}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 text-xs text-muted">
-                    <span>{formatAttemptDate(attempt.created_at)}</span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 font-medium ${
-                        attempt.is_practice ? "bg-background text-muted" : "bg-accent/10 text-accent"
-                      }`}
-                    >
-                      {attempt.is_practice ? "Practice" : "Exam"}
-                    </span>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-    </div>
-  );
-
-  // --- Main column --------------------------------------------------------
-
-  let main: React.ReactNode = null;
 
   if (stage === "start") {
-    main = (
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
+    return (
+      <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <StatTile value={String(questions.length)} label="Questions" />
-          <StatTile value={`${quiz.time_limit_seconds}s`} label="Per question" />
-          <StatTile value={`${quiz.points_per_question} pt`} label="Per question" />
-          <StatTile value={`${Math.round(quiz.pass_threshold * 100)}%`} label="To pass" />
+          <div className="rounded-lg border border-border bg-background p-3 text-center">
+            <div className="text-lg font-bold text-foreground">{questions.length}</div>
+            <div className="text-xs text-muted">Questions</div>
+          </div>
+          <div className="rounded-lg border border-border bg-background p-3 text-center">
+            <div className="text-lg font-bold text-foreground">{quiz.time_limit_seconds}s</div>
+            <div className="text-xs text-muted">Per question</div>
+          </div>
+          <div className="rounded-lg border border-border bg-background p-3 text-center">
+            <div className="text-lg font-bold text-foreground">{quiz.points_per_question} pt</div>
+            <div className="text-xs text-muted">Per question</div>
+          </div>
+          <div className="rounded-lg border border-border bg-background p-3 text-center">
+            <div className="text-lg font-bold text-foreground">{Math.round(quiz.pass_threshold * 100)}%</div>
+            <div className="text-xs text-muted">To pass</div>
+          </div>
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row">
           <button
             type="button"
             onClick={() => handleStart("exam")}
-            className={`flex-1 cursor-pointer rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover ${focusRing}`}
+            className="flex-1 cursor-pointer rounded-md bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
           >
             Start Quiz
           </button>
           <button
             type="button"
             onClick={() => handleStart("practice")}
-            className={`flex-1 cursor-pointer rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-background ${focusRing}`}
+            className="flex-1 cursor-pointer rounded-md border border-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
           >
             Start Practice Mode
           </button>
@@ -579,28 +357,64 @@ export function QuizPlayer({
           Practice mode lets you reveal the correct answer and explanation after each question. It doesn&apos;t
           count toward your official pass/fail record.
         </p>
+
+        {attempts.length > 0 && (
+          <div className="flex flex-col gap-2">
+            <h3 className="text-sm font-semibold text-foreground">Your attempts</h3>
+            <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-md border border-border">
+              {attempts.map((attempt) => {
+                const attemptPercent = Math.round((attempt.score / Math.max(attempt.total, 1)) * 100);
+                return (
+                  <li
+                    key={attempt.id}
+                    className="flex items-center justify-between gap-3 px-3 py-2 text-sm"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                          attempt.is_practice ? "bg-background text-muted" : "bg-accent/10 text-accent"
+                        }`}
+                      >
+                        {attempt.is_practice ? "Practice" : "Exam"}
+                      </span>
+                      <span className="text-foreground">
+                        {attempt.score} / {attempt.total} ({attemptPercent}%)
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                          attempt.passed
+                            ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                            : "bg-red-500/10 text-red-600 dark:text-red-400"
+                        }`}
+                      >
+                        {attempt.passed ? "Passed" : "Failed"}
+                      </span>
+                      <span className="shrink-0 text-xs text-muted">{formatAttemptDate(attempt.created_at)}</span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </div>
     );
-  } else if (stage === "playing" && currentQuestion) {
+  }
+
+  if (stage === "playing" && currentQuestion) {
     const hasAnswer = answers[currentQuestion.id] !== undefined;
     const showCheckButton = mode === "practice" && revealInstantly && !currentChecked;
 
-    main = (
+    return (
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex flex-1 flex-col gap-1">
             <span className="text-xs font-medium text-muted">
               Question {currentIndex + 1} of {questions.length}
-              {mode === "practice" && " · Practice"}
             </span>
-            <div
-              className="h-1.5 w-full overflow-hidden rounded-full bg-border"
-              role="progressbar"
-              aria-label="Quiz progress"
-              aria-valuemin={1}
-              aria-valuemax={questions.length}
-              aria-valuenow={currentIndex + 1}
-            >
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-background">
               <div
                 className="h-full rounded-full bg-accent transition-all"
                 style={{ width: `${((currentIndex + 1) / questions.length) * 100}%` }}
@@ -618,8 +432,7 @@ export function QuizPlayer({
           <button
             type="button"
             onClick={() => setRevealInstantly((v) => !v)}
-            aria-pressed={revealInstantly}
-            className={`flex w-fit cursor-pointer items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-surface ${focusRing}`}
+            className="flex w-fit cursor-pointer items-center gap-1.5 rounded-md border border-border px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-surface"
           >
             {revealInstantly ? <EyeIcon className="h-3.5 w-3.5" /> : <EyeOffIcon className="h-3.5 w-3.5" />}
             Show answer &amp; explanation instantly: {revealInstantly ? "On" : "Off"}
@@ -633,60 +446,47 @@ export function QuizPlayer({
           onChange={handleAnswerChange}
           result={currentChecked}
           disabled={!!currentChecked}
-          announce
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            {hasAnswer && !currentChecked && (
-              <button
-                type="button"
-                onClick={handleClearAnswer}
-                className={`cursor-pointer rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-foreground ${focusRing}`}
-              >
-                Clear answer
-              </button>
-            )}
-          </div>
-          <div className="flex items-center gap-2">
-            {showCheckButton ? (
-              <button
-                type="button"
-                disabled={!hasAnswer || checking}
-                onClick={handleCheckAnswer}
-                className={`cursor-pointer rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
-              >
-                {checking ? "Checking..." : "Check answer"}
-              </button>
-            ) : null}
+        <div className="flex items-center justify-end gap-2">
+          {showCheckButton ? (
             <button
               type="button"
-              disabled={submitting}
-              onClick={() => goToNext(answers)}
-              className={`cursor-pointer rounded-md bg-accent px-5 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
+              disabled={!hasAnswer || checking}
+              onClick={handleCheckAnswer}
+              className="cursor-pointer rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {submitting ? "Submitting..." : isLastQuestion ? "Finish quiz" : "Next question"}
+              {checking ? "Checking..." : "Check answer"}
             </button>
-          </div>
+          ) : null}
+          <button
+            type="button"
+            disabled={submitting}
+            onClick={() => goToNext(answers)}
+            className="cursor-pointer rounded-md bg-accent px-5 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {submitting ? "Submitting..." : isLastQuestion ? "Finish quiz" : "Next question"}
+          </button>
         </div>
       </div>
     );
-  } else if (stage === "result" && result) {
-    main = (
+  }
+
+  if (stage === "result" && result) {
+    return (
       <div className="flex flex-col gap-4">
         <div
-          role="status"
-          className={`flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 ${
-            result.passed ? "border-success/50 bg-success/10" : "border-danger/50 bg-danger/10"
+          className={`flex flex-col gap-2 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
+            result.passed ? "border-emerald-500/50 bg-emerald-500/10" : "border-red-500/50 bg-red-500/10"
           }`}
         >
           <div className="flex items-center gap-3">
-            <TrophyIcon className={`h-8 w-8 shrink-0 ${result.passed ? "text-success" : "text-danger"}`} />
+            <TrophyIcon className={`h-8 w-8 ${result.passed ? "text-emerald-500" : "text-red-500"}`} />
             <div>
               <p className="text-lg font-bold text-foreground">
                 Score: {result.score} / {result.total} ({percent}%)
               </p>
-              <p className={`text-sm font-medium ${result.passed ? "text-success" : "text-danger"}`}>
+              <p className={`text-sm font-medium ${result.passed ? "text-emerald-600" : "text-red-600"}`}>
                 {result.passed
                   ? "Passed"
                   : `Not passed -- ${Math.round(result.pass_threshold * 100)}% needed to pass`}
@@ -697,7 +497,7 @@ export function QuizPlayer({
           <button
             type="button"
             onClick={() => setStage("start")}
-            className={`shrink-0 cursor-pointer rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background ${focusRing}`}
+            className="shrink-0 cursor-pointer rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background"
           >
             Retake quiz
           </button>
@@ -721,11 +521,10 @@ export function QuizPlayer({
         )}
 
         <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold text-foreground">Review</h2>
+          <h3 className="text-sm font-semibold text-foreground">Review</h3>
           {questions.map((question, index) => (
             <QuestionCard
               key={question.id}
-              anchorId={`quiz-review-${index + 1}`}
               question={question}
               index={index}
               value={answers[question.id]}
@@ -739,18 +538,5 @@ export function QuizPlayer({
     );
   }
 
-  if (main === null) return null;
-
-  // Question beside its navigator/facts when the content area is wide
-  // enough (container query), stacked below that.
-  return (
-    <div className="@container">
-      <div className="grid grid-cols-1 items-start gap-6 @4xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0">{main}</div>
-        <aside aria-label="Quiz details" className="min-w-0 @4xl:sticky @4xl:top-20">
-          {aside}
-        </aside>
-      </div>
-    </div>
-  );
+  return null;
 }

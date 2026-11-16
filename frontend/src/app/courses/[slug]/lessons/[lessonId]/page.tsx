@@ -7,7 +7,6 @@ import { getOptionalSession } from "@/lib/dal";
 import {
   InstructorSlot,
   InstructorSlotPublic,
-  LessonNote,
   LessonPublic,
   LessonRatingSummary,
 } from "@/lib/types";
@@ -20,14 +19,16 @@ import { LessonRatingWidget } from "@/components/lesson-viewer/lesson-rating";
 import { CompleteAndContinue } from "@/components/lesson-viewer/complete-and-continue";
 import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
 import { LessonBookmarkToggle } from "@/components/lesson-viewer/lesson-bookmark-toggle";
-import { LessonLayout, TheatreToggle } from "@/components/lesson-viewer/lesson-layout";
-import { LessonPanelTab, LessonPanelTabs } from "@/components/lesson-viewer/lesson-panel-tabs";
-import { LessonNotes } from "@/components/lesson-viewer/lesson-notes";
-import { ResourceList } from "@/components/lesson-viewer/resource-list";
+import { CollapsibleCard } from "@/components/lesson-viewer/collapsible-card";
+import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
 import { TalkToInstructorPanel } from "@/components/lesson-viewer/talk-to-instructor-panel";
 import { CommunitySection } from "@/components/community/community-section";
 import {
+  ChatIcon,
+  ChevronDownIcon,
   ClockIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
   LayersIcon,
   LockIcon,
   PlayCircleIcon,
@@ -60,7 +61,7 @@ export default async function LessonPage({
   // fetch is settled rather than awaited directly, since its 401/403 are
   // expected outcomes handled below (redirect() must not run inside
   // Promise.all).
-  const [lessonResult, ratingSummary, session, siteFeatures, wholeCourseUnlocked, note] = await Promise.all([
+  const [lessonResult, ratingSummary, session, siteFeatures, wholeCourseUnlocked] = await Promise.all([
     apiFetch<LessonPublic>(`/api/lessons/${lessonId}/content?course_id=${course.id}`).then(
       (value) => ({ ok: true as const, value }),
       (error: unknown) => ({ ok: false as const, error }),
@@ -71,9 +72,6 @@ export default async function LessonPage({
     getOptionalSession(),
     getSiteFeatures(),
     canAccessWholeCourse(course),
-    // The viewer's private notes: null when signed out or without access
-    // (the Notes tab is then hidden).
-    apiFetch<LessonNote>(`/api/lessons/${lessonId}/note?course_id=${course.id}`).catch(() => null),
   ]);
 
   let lesson: LessonPublic | null = null;
@@ -147,122 +145,6 @@ export default async function LessonPage({
   // Signed-in viewers with access can rate any lesson (ratings also make up
   // the course's rating in the catalog).
   const showRating = unlocked && lesson !== null && session !== null;
-  const canModerate =
-    session?.role === "ADMIN" || (session?.role === "INSTRUCTOR" && session.userId === course.instructor_id);
-
-  // Side-panel tabs: only the ones whose feature is on and has something to
-  // show. Beside the lesson on wide screens, under it otherwise.
-  const panelTabs: LessonPanelTab[] = [];
-  if (unlocked && session !== null && note !== null) {
-    panelTabs.push({
-      id: "notes",
-      label: "Notes",
-      content: <LessonNotes key={lessonId} lessonId={lessonId} courseId={course.id} initialBody={note.body} />,
-    });
-  }
-  if (resources.length > 0 || sectionDocs.length > 0) {
-    panelTabs.push({
-      id: "resources",
-      label: "Resources",
-      count: resources.length + sectionDocs.length,
-      content: <ResourceList resources={resources} sectionDocs={sectionDocs} />,
-    });
-  }
-  if (unlocked && discussionsOn) {
-    panelTabs.push({
-      id: "discussion",
-      label: "Discussion",
-      content: (
-        <CommunitySection
-          scope="LESSON"
-          courseId={course.id}
-          lessonId={lessonId}
-          canModerate={canModerate}
-          title="Questions and answers"
-        />
-      ),
-    });
-  }
-  if (liveTraining && (session === null || isLearner)) {
-    panelTabs.push({
-      id: "instructor",
-      label: "Instructor",
-      content: (
-        <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold text-foreground">Talk to instructor</h2>
-          {session === null ? (
-            <div className="flex flex-col gap-2 text-sm text-muted">
-              <p>
-                Log in to book a 1:1 doubt-solving session with {course.instructor_name} (one 30-minute slot per week).
-              </p>
-              <Link
-                href="/login"
-                className="self-start rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-              >
-                Log in
-              </Link>
-            </div>
-          ) : hasPremiumAccess ? (
-            <TalkToInstructorPanel
-              instructorId={course.instructor_id}
-              instructorName={course.instructor_name}
-              slots={openSlots}
-              initialBooking={myBooking}
-            />
-          ) : (
-            <div className="flex flex-col gap-2 text-sm text-muted">
-              <p>
-                Book a 1:1 doubt-solving session with {course.instructor_name} -- one 30-minute slot per week, available
-                on the Premium plan.
-              </p>
-              <Link
-                href="/pricing"
-                className="self-start rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-              >
-                Upgrade to Premium
-              </Link>
-            </div>
-          )}
-        </div>
-      ),
-    });
-  }
-
-  const hasVideo = unlocked && lesson !== null && Boolean(lesson.video_url);
-
-  const titleBlock = (
-    <div className="flex flex-wrap items-start justify-between gap-3">
-      <div className="flex min-w-0 flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          {currentSection && (
-            <span className="rounded-full bg-accent/10 px-2.5 py-1 font-medium text-accent">{currentSection.title}</span>
-          )}
-          {lessonMeta && (
-            <span className="flex items-center gap-1 text-muted">
-              {lessonMeta.type === "VIDEO" ? <PlayCircleIcon className="h-3.5 w-3.5" /> : <LayersIcon className="h-3.5 w-3.5" />}
-              {lessonMeta.type === "VIDEO" ? "Video lesson" : "Reading"}
-            </span>
-          )}
-          {lessonDuration && (
-            <span className="flex items-center gap-1 text-muted">
-              <ClockIcon className="h-3.5 w-3.5" />
-              {lessonDuration}
-            </span>
-          )}
-          {lessonMeta?.is_preview && (
-            <span className="rounded-full bg-success/10 px-2.5 py-1 font-medium text-success">Free preview</span>
-          )}
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{lessonMeta?.title ?? "Lesson"}</h1>
-      </div>
-      <div className="flex shrink-0 items-center gap-2">
-        {hasVideo && <TheatreToggle />}
-        {unlocked && lesson && (
-          <LessonBookmarkToggle lessonId={lessonId} courseId={course.id} initialBookmarked={lesson.bookmarked} />
-        )}
-      </div>
-    </div>
-  );
 
   return (
     <>
@@ -272,15 +154,38 @@ export default async function LessonPage({
           <LessonLayout
             sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} />}
             rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} />}
-            aside={panelTabs.length > 0 ? <LessonPanelTabs tabs={panelTabs} label="Lesson tools" /> : undefined}
           >
-            {/* Video lessons lead with the (height-capped) player so it and
-                the title under it fit on one screen; others lead with the title. */}
-            {hasVideo && lesson?.video_url && <VideoEmbed url={lesson.video_url} />}
-            {titleBlock}
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex min-w-0 flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  {currentSection && (
+                    <span className="rounded-full bg-accent/10 px-2.5 py-1 font-medium text-accent">{currentSection.title}</span>
+                  )}
+                  {lessonMeta && (
+                    <span className="flex items-center gap-1 text-muted">
+                      {lessonMeta.type === "VIDEO" ? <PlayCircleIcon className="h-3.5 w-3.5" /> : <LayersIcon className="h-3.5 w-3.5" />}
+                      {lessonMeta.type === "VIDEO" ? "Video lesson" : "Reading"}
+                    </span>
+                  )}
+                  {lessonDuration && (
+                    <span className="flex items-center gap-1 text-muted">
+                      <ClockIcon className="h-3.5 w-3.5" />
+                      {lessonDuration}
+                    </span>
+                  )}
+                  {lessonMeta?.is_preview && (
+                    <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-600">Free preview</span>
+                  )}
+                </div>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{lessonMeta?.title ?? "Lesson"}</h1>
+              </div>
+              {unlocked && lesson && (
+                <LessonBookmarkToggle lessonId={lessonId} courseId={course.id} initialBookmarked={lesson.bookmarked} compact />
+              )}
+            </div>
 
             {!unlocked || !lesson ? (
-              <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-surface px-4 py-16 text-center">
+              <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border bg-surface py-16 text-center">
                 <LockIcon className="h-8 w-8 text-muted" />
                 <h2 className="text-base font-semibold text-foreground">Enrollment required</h2>
                 <p className="max-w-sm text-sm text-muted">This lesson is only available to students enrolled in {course.title}.</p>
@@ -293,14 +198,9 @@ export default async function LessonPage({
               </div>
             ) : (
               <>
+                {lesson.video_url && <VideoEmbed url={lesson.video_url} />}
                 {lesson.body_content && (
-                  <article
-                    className={
-                      lesson.video_url
-                        ? "border-t border-border pt-6"
-                        : "rounded-2xl border border-border bg-surface px-5 py-6 sm:px-10 sm:py-10"
-                    }
-                  >
+                  <article className={lesson.video_url ? "pt-2" : "rounded-2xl border border-border bg-surface px-5 py-6 sm:px-10 sm:py-10"}>
                     <TextLesson html={lesson.body_content} />
                   </article>
                 )}
@@ -328,10 +228,102 @@ export default async function LessonPage({
             />
 
             {showRating && <LessonRatingWidget lessonId={lessonId} courseId={course.id} summary={ratingSummary} />}
+
+            {(resources.length > 0 || sectionDocs.length > 0) && (
+              <section className="flex flex-col gap-2">
+                <h2 className="text-sm font-semibold text-foreground">Resources</h2>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {resources.map((resource) => (
+                    <a
+                      key={resource.id}
+                      href={resource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download={resource.type === "FILE" ? true : undefined}
+                      className="flex items-center gap-2.5 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
+                    >
+                      {resource.type === "FILE" ? (
+                        <DownloadIcon className="h-4 w-4 shrink-0 text-muted" />
+                      ) : (
+                        <ExternalLinkIcon className="h-4 w-4 shrink-0 text-muted" />
+                      )}
+                      <span className="min-w-0 truncate">{resource.title}</span>
+                    </a>
+                  ))}
+                  {sectionDocs.map((doc) => (
+                    <div key={doc.id} className="flex items-center gap-2.5 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-foreground">
+                      <LayersIcon className="h-4 w-4 shrink-0 text-muted" />
+                      <span className="min-w-0 truncate">{doc.title}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {liveTraining && (session === null || isLearner) && (
+              <CollapsibleCard title="Talk to instructor" defaultOpen={false}>
+                {session === null ? (
+                  <div className="flex flex-col gap-2 text-xs text-muted">
+                    <p>
+                      Log in to book a 1:1 doubt-solving session with {course.instructor_name} (one 30-minute slot per
+                      week).
+                    </p>
+                    <Link
+                      href="/login"
+                      className="self-start rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+                    >
+                      Log in
+                    </Link>
+                  </div>
+                ) : hasPremiumAccess ? (
+                  <TalkToInstructorPanel
+                    instructorId={course.instructor_id}
+                    instructorName={course.instructor_name}
+                    slots={openSlots}
+                    initialBooking={myBooking}
+                  />
+                ) : (
+                  <div className="flex flex-col gap-2 text-xs text-muted">
+                    <p>
+                      Book a 1:1 doubt-solving session with {course.instructor_name} -- one 30-minute slot per week,
+                      available on the Premium plan.
+                    </p>
+                    <Link
+                      href="/pricing"
+                      className="self-start rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+                    >
+                      Upgrade to Premium
+                    </Link>
+                  </div>
+                )}
+              </CollapsibleCard>
+            )}
+
+            {unlocked && discussionsOn && (
+              <details className="group rounded-2xl border border-border bg-surface">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 sm:px-5 [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                    <ChatIcon className="h-4 w-4 text-muted" />
+                    Discussion
+                  </span>
+                  <ChevronDownIcon className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="border-t border-border px-4 pb-5 pt-4 sm:px-5">
+                  <CommunitySection
+                    scope="LESSON"
+                    courseId={course.id}
+                    lessonId={lessonId}
+                    canModerate={
+                      session?.role === "ADMIN" || (session?.role === "INSTRUCTOR" && session.userId === course.instructor_id)
+                    }
+                    title="Questions and answers"
+                  />
+                </div>
+              </details>
+            )}
           </LessonLayout>
         </div>
       </main>
     </>
   );
 }
-

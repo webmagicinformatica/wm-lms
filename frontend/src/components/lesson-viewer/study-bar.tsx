@@ -54,7 +54,7 @@ export function StudyBar({
           {showProgress && progress.total > 0 && (
             <div className="flex items-center gap-2" title={`${progress.done} of ${progress.total} lessons done`}>
               <div className="hidden h-1.5 w-28 overflow-hidden rounded-full bg-border sm:block">
-                <div className="h-full rounded-full bg-success" style={{ width: `${progress.percent}%` }} />
+                <div className="h-full rounded-full bg-emerald-500" style={{ width: `${progress.percent}%` }} />
               </div>
               <span className="text-xs font-medium text-muted">
                 <span className="text-foreground">{progress.percent}%</span>
@@ -124,17 +124,6 @@ export function ItemNav({
           </Link>
         ) : (
           <span />
-        )}
-        {keyboard && (
-          <span className="hidden items-center gap-1.5 self-center text-xs text-muted 2xl:flex">
-            <kbd aria-label="Left arrow" className="flex h-5 w-5 items-center justify-center rounded border border-border">
-              <ChevronLeftIcon className="h-3 w-3" />
-            </kbd>
-            <kbd aria-label="Right arrow" className="flex h-5 w-5 items-center justify-center rounded border border-border">
-              <ChevronRightIcon className="h-3 w-3" />
-            </kbd>
-            <span>previous / next</span>
-          </span>
         )}
         {nextSlot ??
           (next ? (
