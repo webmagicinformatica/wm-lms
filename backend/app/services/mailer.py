@@ -10,7 +10,7 @@ from sqlalchemy import select
 from app.core.crypto import decrypt_secret
 from app.database import AsyncSessionLocal
 from app.models.email import EmailLog, EmailLogStatus, EmailTrigger, SmtpEncryption, SmtpSettings
-from app.services import gmail_oauth
+from app.services import azure_email, gmail_oauth
 from app.services.error_log import record_error
 
 logger = logging.getLogger("app.mailer")
@@ -73,7 +73,15 @@ async def _resolve_channel(db, *, require_active: bool):
     (app.services.gmail_oauth) always wins over the raw-credentials
     SmtpSettings row when both are configured -- an admin who went through
     the OAuth connect flow clearly wants that account used, and mixing the
-    two silently would be confusing. Falls back to SmtpSettings otherwise."""
+    two silently would be confusing. Falls back to SmtpSettings otherwise.
+
+    Azure Communication Services (configured by environment, see
+    app.services.azure_email) takes precedence over both. Its "settings" is
+    the reply-to address: the admin's notify/from address, so replies to
+    site emails still reach the team's inbox."""
+    if azure_email.is_configured():
+        return "azure", azure_email.AzureChannel(reply_to=await get_notify_email(db))
+
     gmail_settings = await (
         gmail_oauth.get_active_settings(db) if require_active else gmail_oauth.get_connected_settings(db)
     )
@@ -88,7 +96,9 @@ async def _resolve_channel(db, *, require_active: bool):
 
 
 def _send_sync(channel: str, settings, to_email: str, subject: str, html_body: str) -> None:
-    if channel == "gmail":
+    if channel == "azure":
+        azure_email.send_sync(to_email, subject, html_body, reply_to=settings.reply_to)
+    elif channel == "gmail":
         gmail_oauth.send_sync(settings, to_email, subject, html_body)
     else:
         _smtp_send(settings, to_email, subject, html_body)

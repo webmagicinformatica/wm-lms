@@ -86,6 +86,12 @@ class Settings(BaseSettings):
     # certificate PDFs (e.g. https://webmagicinformatica.com).
     frontend_base_url: str = "http://localhost:3000"
 
+    # Azure Communication Services Email (app.services.azure_email). When both
+    # are set, all site email goes through Azure; authentication is the VM's
+    # managed identity, so there is no key. Empty = use Gmail/SMTP settings.
+    acs_email_endpoint: str = ""
+    acs_email_sender: str = ""
+
 
 @lru_cache
 def get_settings() -> Settings:

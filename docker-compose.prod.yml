@@ -52,6 +52,10 @@ services:
       YOUTUBE_API_KEY: ${YOUTUBE_API_KEY}
       AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING}
       AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER}
+      # Site email via Azure Communication Services. No key: the VM's managed
+      # identity has the "Communication and Email Service Owner" role on it.
+      ACS_EMAIL_ENDPOINT: https://webmagic-acs.india.communication.azure.com
+      ACS_EMAIL_SENDER: noreply@webmagicinformatica.com
     depends_on:
       postgres:
         condition: service_healthy
