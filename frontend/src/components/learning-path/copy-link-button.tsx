@@ -2,23 +2,30 @@
 
 import { useState } from "react";
 
-export function CopyLinkButton({ path }: { path: string }) {
+/** Copies `url` (an absolute link built from the site URL on the server). */
+export function CopyLinkButton({ url, className }: { url: string; className?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
-    const url = `${window.location.origin}${path}`;
-    await navigator.clipboard.writeText(url);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard blocked (insecure context / permissions): leave the label as is.
+    }
   }
 
   return (
     <button
       type="button"
       onClick={copy}
-      className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+      className={
+        className ??
+        "inline-flex min-h-[34px] shrink-0 items-center rounded-[10px] bg-accent px-3 text-[13px] font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+      }
     >
-      {copied ? "Copied!" : "Copy link"}
+      {copied ? "Copied" : "Copy link"}
     </button>
   );
 }

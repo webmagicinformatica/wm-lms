@@ -1,49 +1,43 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
-const TABS = [
-  ["overview", "Path Overview"],
-  ["curriculum", "Curriculum"],
-  ["milestones", "Milestones"],
-  ["leaderboard", "Leaderboard"],
-] as const;
-
-type TabId = (typeof TABS)[number][0];
-
-export function PathTabs({
-  overview,
-  curriculum,
-  milestones,
-  leaderboard,
-}: {
-  overview: React.ReactNode;
-  curriculum: React.ReactNode;
-  milestones: React.ReactNode;
-  leaderboard: React.ReactNode;
-}) {
-  const [active, setActive] = useState<TabId>("overview");
-  const panels: Record<TabId, React.ReactNode> = { overview, curriculum, milestones, leaderboard };
+/** Milestones / Leaderboard tabs for logged-in learners (accessible tablist). */
+export function PathTabs({ tabs }: { tabs: { id: string; label: string; content: React.ReactNode }[] }) {
+  const [active, setActive] = useState(tabs[0]?.id ?? "");
+  const baseId = useId();
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex gap-6 overflow-x-auto border-b border-border">
-        {TABS.map(([id, label]) => (
+    <div className="flex flex-col gap-5">
+      <div role="tablist" className="flex gap-6 overflow-x-auto border-b border-border">
+        {tabs.map(({ id, label }) => (
           <button
             key={id}
+            id={`${baseId}-tab-${id}`}
             type="button"
+            role="tab"
+            aria-selected={active === id}
+            aria-controls={`${baseId}-panel-${id}`}
             onClick={() => setActive(id)}
-            className={`-mb-px shrink-0 border-b-2 px-1 pb-3 text-sm font-medium transition-colors ${
-              active === id
-                ? "border-accent text-foreground"
-                : "border-transparent text-muted hover:text-foreground"
+            className={`-mb-px shrink-0 border-b-2 px-1 pb-3 text-sm font-semibold transition-colors ${
+              active === id ? "border-accent text-accent" : "border-transparent text-muted hover:text-foreground"
             }`}
           >
             {label}
           </button>
         ))}
       </div>
-      {panels[active]}
+      {tabs.map(({ id, content }) => (
+        <div
+          key={id}
+          id={`${baseId}-panel-${id}`}
+          role="tabpanel"
+          aria-labelledby={`${baseId}-tab-${id}`}
+          hidden={active !== id}
+        >
+          {content}
+        </div>
+      ))}
     </div>
   );
 }

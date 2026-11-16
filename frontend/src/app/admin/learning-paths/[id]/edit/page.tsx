@@ -5,6 +5,7 @@ import { CuratedListMetaForm } from "@/components/admin/curated-list-meta-form";
 import { CuratedListItems } from "@/components/admin/curated-list-items";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 import { LiveLink } from "@/components/admin/live-link";
+import { LearningPathContentForm } from "@/components/admin/learning-path-content-form";
 import {
   addLearningPathItemAction,
   deleteLearningPathAction,
@@ -12,6 +13,8 @@ import {
   publishLearningPathAction,
   removeLearningPathItemAction,
   updateLearningPathAction,
+  updateLearningPathContentAction,
+  updateLearningPathItemStageAction,
 } from "@/app/admin/learning-paths/actions";
 
 export default async function EditLearningPathPage({
@@ -19,11 +22,11 @@ export default async function EditLearningPathPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; tab?: string }>;
 }) {
   await requireRole("ADMIN");
   const { id } = await params;
-  const { error } = await searchParams;
+  const { error, tab } = await searchParams;
 
   const [path, courses, categories] = await Promise.all([
     apiFetch<LearningPathDetail>(`/api/admin/learning-paths/${id}`),
@@ -47,6 +50,7 @@ export default async function EditLearningPathPage({
       )}
 
       <EditorTabs
+        defaultTabId={tab}
         tabs={[
           {
             id: "details",
@@ -71,6 +75,16 @@ export default async function EditLearningPathPage({
             ),
           },
           {
+            id: "content",
+            label: "Page content",
+            content: (
+              <LearningPathContentForm
+                path={path}
+                updateAction={updateLearningPathContentAction.bind(null, path.id)}
+              />
+            ),
+          },
+          {
             id: "courses",
             label: "Courses",
             count: path.items.length,
@@ -82,6 +96,7 @@ export default async function EditLearningPathPage({
                 moveItemAction={moveLearningPathItemAction}
                 removeItemAction={removeLearningPathItemAction}
                 addItemAction={addLearningPathItemAction}
+                stageAction={updateLearningPathItemStageAction}
               />
             ),
           },

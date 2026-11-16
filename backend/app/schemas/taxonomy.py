@@ -40,6 +40,9 @@ class ToolRead(BaseModel):
     slug: str
     kind: ToolKind
     icon_url: str | None
+    # CERT only (optional).
+    exam_code: str | None = None
+    level: str | None = None
 
     model_config = {"from_attributes": True}
 
@@ -57,6 +60,8 @@ class ToolCreate(BaseModel):
 class ToolUpdate(BaseModel):
     name: str | None = None
     icon_url: str | None = None
+    exam_code: str | None = None
+    level: str | None = None
 
 
 # Every *Read/*CatalogItem schema across course/event/classroom/

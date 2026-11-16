@@ -34,11 +34,18 @@ export async function createToolAction(formData: FormData) {
 export async function updateToolAction(id: string, formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
   const iconUrl = String(formData.get("icon_url") ?? "").trim();
+  // Only CERT rows render these inputs; leave the fields untouched otherwise.
+  const certFields = formData.has("exam_code")
+    ? {
+        exam_code: String(formData.get("exam_code") ?? "").trim() || null,
+        level: String(formData.get("level") ?? "").trim() || null,
+      }
+    : {};
 
   try {
     await apiFetch<Tool>(`/api/admin/tools/${id}`, {
       method: "PATCH",
-      body: JSON.stringify({ name: name || undefined, icon_url: iconUrl || null }),
+      body: JSON.stringify({ name: name || undefined, icon_url: iconUrl || null, ...certFields }),
     });
   } catch (err) {
     handleActionError(err);

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type RowField = { key: string; label: string; type?: "text" | "number" };
+type RowField = { key: string; label: string; type?: "text" | "number" | "textarea" };
 
 /**
  * Admin editor for a Classroom.list[dict] column (hero_stats, market_stats,
@@ -49,16 +49,29 @@ export function RepeatableRowField({
         <ul className="flex flex-col gap-2">
           {rows.map((row, index) => (
             <li key={index} className="flex flex-wrap items-center gap-2">
-              {fields.map((f) => (
-                <input
-                  key={f.key}
-                  type={f.type ?? "text"}
-                  placeholder={f.label}
-                  value={row[f.key] ?? ""}
-                  onChange={(e) => updateRow(index, f.key, e.target.value)}
-                  className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
-                />
-              ))}
+              {fields.map((f) =>
+                f.type === "textarea" ? (
+                  <textarea
+                    key={f.key}
+                    placeholder={f.label}
+                    aria-label={f.label}
+                    rows={2}
+                    value={row[f.key] ?? ""}
+                    onChange={(e) => updateRow(index, f.key, e.target.value)}
+                    className="min-w-0 flex-[2_1_16rem] rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
+                  />
+                ) : (
+                  <input
+                    key={f.key}
+                    type={f.type ?? "text"}
+                    placeholder={f.label}
+                    aria-label={f.label}
+                    value={row[f.key] ?? ""}
+                    onChange={(e) => updateRow(index, f.key, e.target.value)}
+                    className="min-w-0 flex-1 rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
+                  />
+                ),
+              )}
               <button
                 type="button"
                 onClick={() => removeRow(index)}
