@@ -1,10 +1,11 @@
 import Link from "next/link";
 
-import { CurriculumItem, curriculumItemHref } from "@/lib/curriculum";
+import { CurriculumItem, curriculumItemHref, sectionEntries } from "@/lib/curriculum";
 import { CourseCatalogDetail } from "@/lib/types";
-import { ChevronLeftIcon, ChevronRightIcon, CloudIcon } from "@/components/ui/icons";
+import type { Role } from "@/lib/session";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { KeyboardNav } from "@/components/lesson-viewer/keyboard-nav";
+import { AskInstructorButton, CourseContentToggle } from "@/components/lesson-viewer/study-bar-controls";
 import { loginHref } from "@/lib/next-path";
 
 /** Lesson-based progress for the study bar. `completed` is only ever true
@@ -19,134 +20,177 @@ export function courseProgress(course: CourseCatalogDetail) {
   };
 }
 
-/** Slim top bar for lesson/lab/quiz pages, replacing the site header there:
- * logo, back to the course, course title, progress, theme toggle. */
+const KIND_LABEL = { lesson: "Lesson", quiz: "Quiz", lab: "Lab" } as const;
+
+/** "Section 4 · Lesson 3 of 6": where the current item sits in its section
+ * (lessons, labs and quizzes all count, in curriculum order). */
+export function itemPosition(course: CourseCatalogDetail, kind: CurriculumItem["kind"], id: string): string | null {
+  for (const [i, section] of course.sections.entries()) {
+    const entries = sectionEntries(section, course.labs);
+    const index = entries.findIndex((e) => e.kind === kind && e.item.id === id);
+    if (index >= 0) return `Section ${i + 1} · ${KIND_LABEL[kind]} ${index + 1} of ${entries.length}`;
+  }
+  const extra = course.labs.filter((lab) => !lab.section_id).sort((a, b) => a.order - b.order);
+  const index = kind === "lab" ? extra.findIndex((lab) => lab.id === id) : -1;
+  return index >= 0 ? `Additional labs · Lab ${index + 1} of ${extra.length}` : null;
+}
+
+const DASHBOARD: Record<Role, string> = { STUDENT: "/student", INSTRUCTOR: "/instructor", ADMIN: "/admin" };
+
+/** Top bar for lesson/lab/quiz pages, replacing the site header there
+ * (LessonPlayer mockup): course content toggle, back to the dashboard,
+ * course title with the current position, course progress, "Ask
+ * instructor" and the theme toggle. */
 export function StudyBar({
   slug,
   course,
-  showProgress,
-  isStudent,
-  signedIn,
+  current,
+  role,
+  askInstructor = null,
 }: {
   slug: string;
   course: CourseCatalogDetail;
-  showProgress: boolean;
-  isStudent: boolean;
-  signedIn: boolean;
+  current: { kind: CurriculumItem["kind"]; id: string };
+  /** Signed-in viewer's role (null when signed out). */
+  role: Role | null;
+  /** Talk to instructor panel; null hides the button. */
+  askInstructor?: React.ReactNode;
 }) {
   const progress = courseProgress(course);
+  const showProgress = (role === "STUDENT" || role === "ADMIN") && progress.total > 0;
+  const position = itemPosition(course, current.kind, current.id);
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface/95 backdrop-blur">
-      <div className="flex h-14 items-center gap-3 px-4 lg:px-6">
-        <Link href="/" aria-label="WebMagic Informatica home" className="shrink-0 text-accent">
-          <CloudIcon className="h-7 w-7" />
-        </Link>
-        <span className="h-6 w-px shrink-0 bg-border" />
+    <header className="sticky top-0 z-30 border-b border-border bg-surface">
+      <div className="flex h-14 items-center gap-2.5 px-3 sm:gap-3.5 sm:px-4">
+        <CourseContentToggle />
         <Link
-          href={`/courses/${slug}`}
-          className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-foreground hover:text-accent"
+          href={role ? DASHBOARD[role] : `/courses/${slug}`}
+          className="hidden shrink-0 items-center gap-1.5 text-[13px] text-foreground/80 transition-colors hover:text-accent sm:flex"
         >
-          <ChevronLeftIcon className="h-4 w-4 shrink-0 text-muted" />
-          <span className="truncate">{course.title}</span>
+          ← {role ? "Dashboard" : "Course"}
         </Link>
-
-        <div className="ml-auto flex shrink-0 items-center gap-3">
-          {showProgress && progress.total > 0 && (
-            <div className="flex items-center gap-2" title={`${progress.done} of ${progress.total} lessons done`}>
-              <div className="hidden h-1.5 w-28 overflow-hidden rounded-full bg-border sm:block">
-                <div className="h-full rounded-full bg-emerald-500" style={{ width: `${progress.percent}%` }} />
-              </div>
-              <span className="text-xs font-medium text-muted">
-                <span className="text-foreground">{progress.percent}%</span>
-                <span className="hidden sm:inline"> complete</span>
-              </span>
-            </div>
-          )}
-          <ThemeToggle />
-          {!signedIn && (
-            <Link
-              href={loginHref(`/courses/${slug}`)}
-              className="rounded-md bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
-            >
-              Log in
-            </Link>
-          )}
-          {isStudent && (
-            <Link
-              href="/student/my-courses"
-              className="hidden rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent sm:block"
-            >
-              My Learning
-            </Link>
-          )}
+        <span aria-hidden="true" className="hidden h-[22px] w-px shrink-0 bg-border sm:block" />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <Link
+            href={`/courses/${slug}`}
+            className="truncate text-sm font-semibold text-foreground transition-colors hover:text-accent"
+          >
+            {course.title}
+          </Link>
+          {position && <span className="truncate text-xs text-muted">{position}</span>}
         </div>
+        {showProgress && (
+          <div
+            className="flex shrink-0 items-center gap-2.5 md:w-[220px]"
+            title={`${progress.done} of ${progress.total} lessons done`}
+          >
+            <div
+              role="progressbar"
+              aria-label="Course progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progress.percent}
+              className="hidden h-1.5 flex-1 overflow-hidden rounded-full bg-border md:block"
+            >
+              <div className="h-full rounded-full bg-accent" style={{ width: `${progress.percent}%` }} />
+            </div>
+            <span className="text-xs font-semibold text-foreground">{progress.percent}%</span>
+          </div>
+        )}
+        {askInstructor && <AskInstructorButton>{askInstructor}</AskInstructorButton>}
+        <ThemeToggle />
+        {!role && (
+          <Link
+            href={loginHref(`/courses/${slug}`)}
+            className="inline-flex min-h-10 shrink-0 items-center rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+          >
+            Log in
+          </Link>
+        )}
       </div>
     </header>
   );
 }
 
-/** Previous / Next links with a small label above the item title. `next`
- * can be replaced (lesson pages put "Complete & continue" there). */
+function Kbd({ children, label }: { children: React.ReactNode; label: string }) {
+  return (
+    <kbd
+      aria-label={label}
+      className="rounded-[5px] border border-border px-[5px] py-px font-sans text-[11px] leading-4 text-muted"
+    >
+      {children}
+    </kbd>
+  );
+}
+
+const navBtn =
+  "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-[10px] px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/** Bottom bar: "← Previous: …" (ghost), keyboard hints, "Next: … →"
+ * (primary). */
 export function ItemNav({
   slug,
   prev,
   next,
-  nextSlot,
   keyboard = true,
+  completeHint = false,
 }: {
   slug: string;
   prev: CurriculumItem | null;
   next: CurriculumItem | null;
-  nextSlot?: React.ReactNode;
-  /** Off on quiz pages, where arrow keys belong to the answer options. */
+  /** Off on quiz pages, where the keys belong to the answer options. */
   keyboard?: boolean;
+  /** Show the "M mark complete" hint (lesson pages with completion). */
+  completeHint?: boolean;
 }) {
   return (
     <>
-      {keyboard && <KeyboardNav
-        prevHref={prev ? curriculumItemHref(slug, prev) : null}
-        nextHref={next ? curriculumItemHref(slug, next) : null}
-      />}
-      <div className="flex items-stretch justify-between gap-3">
+      {keyboard && (
+        <KeyboardNav
+          prevHref={prev ? curriculumItemHref(slug, prev) : null}
+          nextHref={next ? curriculumItemHref(slug, next) : null}
+        />
+      )}
+      <nav
+        aria-label="Lesson navigation"
+        className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
+      >
         {prev ? (
           <Link
             href={curriculumItemHref(slug, prev)}
-            aria-label={`Previous: ${prev.title}`}
-            className="group flex min-w-0 items-center gap-3 rounded-lg border border-border px-3 py-2 transition-colors hover:bg-surface sm:px-4"
+            className={`${navBtn} max-w-full border border-border text-foreground hover:bg-surface sm:max-w-[45%]`}
           >
-            <ChevronLeftIcon className="h-4 w-4 shrink-0 text-muted group-hover:text-foreground" />
-            <span className="flex min-w-0 flex-col">
-              <span className="text-xs text-muted">Previous</span>
-              <span className="hidden max-w-[16rem] truncate text-sm font-medium text-foreground sm:block">
-                {prev.title}
-              </span>
-            </span>
+            <span className="truncate">← Previous: {prev.title}</span>
           </Link>
         ) : (
           <span />
         )}
-        {nextSlot ??
-          (next ? (
-            <Link
-              href={curriculumItemHref(slug, next)}
-              aria-label={`Next: ${next.title}`}
-              className="group flex min-w-0 items-center gap-3 rounded-lg bg-accent px-3 py-2 text-accent-foreground transition-colors hover:bg-accent-hover sm:px-4"
-            >
-              <span className="flex min-w-0 flex-col text-right">
-                <span className="text-xs opacity-80">Next</span>
-                <span className="hidden max-w-[16rem] truncate text-sm font-semibold sm:block">{next.title}</span>
-              </span>
-              <ChevronRightIcon className="h-4 w-4 shrink-0" />
-            </Link>
-          ) : (
-            <Link
-              href={`/courses/${slug}`}
-              className="flex items-center rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-surface"
-            >
-              Back to course
-            </Link>
-          ))}
-      </div>
+        {keyboard && (
+          <span className="hidden items-center gap-1.5 text-xs text-muted xl:flex">
+            <Kbd label="Left arrow">←</Kbd>
+            <Kbd label="Right arrow">→</Kbd>
+            previous / next
+            {completeHint && (
+              <>
+                {" · "}
+                <Kbd label="M">M</Kbd> mark complete
+              </>
+            )}
+          </span>
+        )}
+        {next ? (
+          <Link
+            href={curriculumItemHref(slug, next)}
+            className={`${navBtn} max-w-full bg-accent text-accent-foreground hover:bg-accent-hover sm:max-w-[45%]`}
+          >
+            <span className="truncate">Next: {next.title} →</span>
+          </Link>
+        ) : (
+          <Link href={`/courses/${slug}`} className={`${navBtn} border border-border text-foreground hover:bg-surface`}>
+            Back to course
+          </Link>
+        )}
+      </nav>
     </>
   );
 }

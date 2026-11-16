@@ -11,7 +11,9 @@ import { QuizPlayer } from "@/components/lesson-viewer/quiz-player";
 import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
 import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
 import { checkQuizAnswerAction, submitQuizAction } from "@/app/courses/[slug]/quizzes/[quizId]/actions";
-import { LockIcon, QuizIcon } from "@/components/ui/icons";
+import { LockIcon } from "@/components/ui/icons";
+import { AskInstructorContent, showAskInstructor } from "@/components/lesson-viewer/ask-instructor";
+import { getSiteFeatures } from "@/lib/site-features";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
 import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
@@ -50,7 +52,12 @@ export default async function QuizPage({
     }
   }
 
-  const session = await getOptionalSession();
+  const [session, wholeCourseUnlocked, siteFeatures] = await Promise.all([
+    getOptionalSession(),
+    canAccessWholeCourse(course),
+    getSiteFeatures(),
+  ]);
+  const role = session?.role ?? null;
   let myAttempts: QuizAttempt[] = [];
   if (quiz) {
     if (session) {
@@ -66,62 +73,68 @@ export default async function QuizPage({
   const prevItem = currentIndex > 0 ? curriculum[currentIndex - 1] : null;
   const nextItem = currentIndex >= 0 && currentIndex < curriculum.length - 1 ? curriculum[currentIndex + 1] : null;
 
-  const isLearner = session?.role === "STUDENT" || session?.role === "ADMIN";
+  const meta = [
+    "Quiz",
+    quizMeta ? `${quizMeta.question_count} question${quizMeta.question_count === 1 ? "" : "s"}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <>
-      <StudyBar slug={slug} course={course} showProgress={isLearner} isStudent={session?.role === "STUDENT"} signedIn={session !== null} />
-      <main className="flex-1 bg-background">
-        <div className="w-full px-4 py-4 sm:py-6 lg:px-6">
-          <LessonLayout
-            sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={await canAccessWholeCourse(course)} />}
-            rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={await canAccessWholeCourse(course)} />}
-          >
-            <div className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                {currentSection && (
-                  <span className="rounded-full bg-accent/10 px-2.5 py-1 font-medium text-accent">{currentSection.title}</span>
-                )}
-                {quizMeta && (
-                  <span className="flex items-center gap-1 text-muted">
-                    <QuizIcon className="h-3.5 w-3.5" />
-                    {quizMeta.question_count} question{quizMeta.question_count === 1 ? "" : "s"}
+      <StudyBar
+        slug={slug}
+        course={course}
+        current={{ kind: "quiz", id: quizId }}
+        role={role}
+        askInstructor={
+          showAskInstructor(siteFeatures.live_training_enabled, role) ? <AskInstructorContent course={course} /> : null
+        }
+      />
+      <main className="flex flex-1 flex-col bg-background">
+        <LessonLayout
+          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={wholeCourseUnlocked} />}
+          rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={wholeCourseUnlocked} />}
+        >
+          <>
+            <div className="flex flex-col gap-1">
+              <h1 className="text-2xl font-bold text-foreground">{quizMeta?.title ?? "Quiz"}</h1>
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
+                {meta}
+                {quizMeta?.is_preview && (
+                  <span className="rounded-full bg-success/10 px-2 py-0.5 text-xs font-semibold text-success">
+                    Free preview
                   </span>
                 )}
-                {quizMeta?.is_preview && (
-                  <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-600">Free preview</span>
-                )}
-              </div>
-              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{quizMeta?.title ?? "Quiz"}</h1>
-              {quizMeta?.description && <p className="text-sm text-muted">{quizMeta.description}</p>}
+              </p>
+              {quizMeta?.description && <p className="mt-1 max-w-[42rem] text-sm text-muted">{quizMeta.description}</p>}
             </div>
 
-            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-6">
-              {requiresEnrollment || !quiz ? (
-                <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-background py-16 text-center">
-                  <LockIcon className="h-8 w-8 text-muted" />
-                  <h2 className="text-base font-semibold text-foreground">Enrollment required</h2>
-                  <p className="max-w-sm text-sm text-muted">This quiz is only available to students enrolled in {course.title}.</p>
-                  <Link
-                    href={`/courses/${slug}#enroll`}
-                    className="mt-1 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-                  >
-                    Enroll to unlock
-                  </Link>
-                </div>
-              ) : (
-                <QuizPlayer
-                  quiz={quiz}
-                  initialAttempts={myAttempts}
-                  onSubmit={submitQuizAction.bind(null, quizId, course.id)}
-                  onCheck={checkQuizAnswerAction.bind(null, quizId, course.id)}
-                />
-              )}
-            </div>
+            {requiresEnrollment || !quiz ? (
+              <div className="flex flex-col items-center gap-3 rounded-[14px] border border-dashed border-border bg-surface px-4 py-16 text-center">
+                <LockIcon className="h-8 w-8 text-muted" />
+                <h2 className="text-base font-semibold text-foreground">Enrollment required</h2>
+                <p className="max-w-sm text-sm text-muted">This quiz is only available to students enrolled in {course.title}.</p>
+                <Link
+                  href={`/courses/${slug}#enroll`}
+                  className="mt-1 inline-flex min-h-11 items-center rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+                >
+                  Enroll to unlock
+                </Link>
+              </div>
+            ) : (
+              <QuizPlayer
+                quiz={quiz}
+                initialAttempts={myAttempts}
+                estimatedSeconds={quizMeta?.duration_seconds ?? null}
+                onSubmit={submitQuizAction.bind(null, quizId, course.id)}
+                onCheck={checkQuizAnswerAction.bind(null, quizId, course.id)}
+              />
+            )}
 
             <ItemNav slug={slug} prev={prevItem} next={nextItem} keyboard={false} />
-          </LessonLayout>
-        </div>
+          </>
+        </LessonLayout>
       </main>
     </>
   );

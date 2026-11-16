@@ -1,55 +1,57 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 
-import { ChevronDownIcon, ChevronsLeftIcon, ChevronsRightIcon } from "@/components/ui/icons";
+import { ChevronDownIcon, ChevronsRightIcon, TheatreIcon } from "@/components/ui/icons";
+import {
+  COLLAPSED_KEY,
+  CURRICULUM_TOGGLE_EVENT,
+  THEATRE_KEY,
+  collapseCurriculum,
+  expandCurriculum,
+  useFlag,
+  writeFlag,
+} from "@/components/lesson-viewer/lesson-prefs";
 
-const STORAGE_KEY = "lesson-sidebar-collapsed";
-const CHANGE_EVENT = "lesson-sidebar-collapsed-change";
+const TheatreContext = createContext<{ theatre: boolean; setTheatre: (on: boolean) => void }>({
+  theatre: false,
+  setTheatre: () => {},
+});
 
-// The collapsed choice lives in localStorage (per viewer, remembered across
-// lessons); the server and first paint assume expanded.
-function subscribeCollapsed(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  window.addEventListener(CHANGE_EVENT, onChange);
-  return () => {
-    window.removeEventListener("storage", onChange);
-    window.removeEventListener(CHANGE_EVENT, onChange);
-  };
-}
-function readCollapsed() {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-const iconBtn =
-  "flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-foreground";
-
-/** Two-column study layout under the StudyBar: the curriculum on the left
- * and the lesson filling the rest. On desktop the curriculum collapses
- * (« button) to a slim numbered strip (`rail`) rather than disappearing,
- * and the choice is remembered across lessons.
- * Progress lives in the StudyBar, and resources/discussion sit under the
- * lesson, so there is no right-hand column taking width from the video.
+/** Study layout under the StudyBar, shared by lesson, lab and quiz pages
+ * (LessonPlayer mockup):
  *
- * On phones the lesson comes first, with the curriculum in a slim "Course
- * content" bar that sticks under the StudyBar and opens as a scrollable
- * panel (closing again after navigating). */
+ * - left: the course content (`sidebar`), a full-height 320px column. The «
+ *   button in its header collapses it to a slim numbered strip (`rail`) and
+ *   » expands it again; the choice is remembered across lessons in
+ *   localStorage ("lesson-sidebar-collapsed"). The study bar's course
+ *   content button does the same.
+ * - right: the lesson itself (`children`), centered in a 1080px column.
+ *   There is no third column.
+ *
+ * Theatre mode (toggled next to the lesson title, remembered as
+ * "lesson-theatre-mode") shows the course content as the rail and lets the
+ * lesson column (and so the video) grow; it does not change the remembered
+ * collapse choice. Expanding the course content (») leaves theatre mode.
+ *
+ * On phones the lesson comes first, with the course content in a slim
+ * "Course content" bar that sticks under the StudyBar and opens as a
+ * scrollable panel (closing again after navigating). */
 export function LessonLayout({
   sidebar,
   rail,
   children,
 }: {
   sidebar: React.ReactNode;
-  /** Collapsed curriculum: one numbered square per item. */
+  /** Collapsed course content: one numbered square per item. */
   rail: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const collapsed = useSyncExternalStore(subscribeCollapsed, readCollapsed, () => false);
-  const column = useRef<HTMLDivElement>(null);
+  const collapsedPref = useFlag(COLLAPSED_KEY);
+  const theatre = useFlag(THEATRE_KEY);
+  const collapsed = collapsedPref || theatre;
+  const column = useRef<HTMLElement>(null);
 
   // Keep the current item in view inside the (scrollable) column.
   useEffect(() => {
@@ -57,14 +59,6 @@ export function LessonLayout({
     current?.scrollIntoView({ block: "nearest" });
   }, [collapsed]);
 
-  function setCollapsedAndRemember(next: boolean) {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
-    } catch {
-      /* storage unavailable: the choice just won't stick */
-    }
-    window.dispatchEvent(new Event(CHANGE_EVENT));
-  }
   const [mobileCurriculumOpen, setMobileCurriculumOpen] = useState(false);
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState(pathname);
@@ -73,62 +67,93 @@ export function LessonLayout({
     setMobileCurriculumOpen(false);
   }
 
-  return (
-    <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-      {/* Phone: sticky "Course content" bar under the StudyBar. */}
-      <div className="sticky top-14 z-20 -mx-4 -mt-4 border-b border-border bg-background/95 px-4 py-2 backdrop-blur lg:hidden">
-        <button
-          type="button"
-          onClick={() => setMobileCurriculumOpen((o) => !o)}
-          aria-expanded={mobileCurriculumOpen}
-          className="flex w-full items-center justify-between rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground"
-        >
-          Course content
-          <ChevronDownIcon
-            className={`h-4 w-4 text-muted transition-transform ${mobileCurriculumOpen ? "rotate-180" : ""}`}
-          />
-        </button>
-        {mobileCurriculumOpen && <div className="mt-2 max-h-[60vh] overflow-y-auto overscroll-contain pb-1">{sidebar}</div>}
-      </div>
+  // The study bar's course content button.
+  useEffect(() => {
+    function onToggle() {
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        if (collapsed) expandCurriculum();
+        else collapseCurriculum();
+      } else {
+        setMobileCurriculumOpen((o) => !o);
+      }
+    }
+    window.addEventListener(CURRICULUM_TOGGLE_EVENT, onToggle);
+    return () => window.removeEventListener(CURRICULUM_TOGGLE_EVENT, onToggle);
+  }, [collapsed]);
 
-      {collapsed ? (
-        <div
-          ref={column}
-          className="hidden w-12 shrink-0 flex-col items-center gap-2 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:pb-4"
-        >
+  const desktopColumn = "hidden shrink-0 border-r border-border bg-surface lg:sticky lg:top-14 lg:flex lg:h-[calc(100dvh-3.5rem)] lg:flex-col lg:overflow-y-auto lg:overscroll-contain";
+
+  return (
+    <TheatreContext.Provider value={{ theatre, setTheatre: (on) => writeFlag(THEATRE_KEY, on) }}>
+      <div className="flex flex-1 flex-col lg:flex-row lg:items-start">
+        {/* Phone: sticky "Course content" bar under the StudyBar. */}
+        <div className="sticky top-14 z-20 border-b border-border bg-background/95 px-4 py-2 backdrop-blur lg:hidden">
           <button
             type="button"
-            onClick={() => setCollapsedAndRemember(false)}
-            aria-label="Expand course content"
-            title="Expand course content"
-            className={iconBtn}
+            onClick={() => setMobileCurriculumOpen((o) => !o)}
+            aria-expanded={mobileCurriculumOpen}
+            className="flex min-h-11 w-full items-center justify-between rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <ChevronsRightIcon className="h-4 w-4" />
+            Course content
+            <ChevronDownIcon
+              className={`h-4 w-4 text-muted transition-transform ${mobileCurriculumOpen ? "rotate-180" : ""}`}
+            />
           </button>
-          {rail}
+          {mobileCurriculumOpen && (
+            <div className="mt-2 max-h-[65vh] overflow-y-auto overscroll-contain rounded-[14px] border border-border bg-surface">
+              {sidebar}
+            </div>
+          )}
         </div>
-      ) : (
-        <div
-          ref={column}
-          className="hidden w-72 shrink-0 flex-col gap-2 lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:pb-4"
-        >
-          <div className="flex items-center justify-between pl-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Course content</p>
-            <button
-              type="button"
-              onClick={() => setCollapsedAndRemember(true)}
-              aria-label="Collapse course content"
-              title="Collapse course content"
-              className={iconBtn}
-            >
-              <ChevronsLeftIcon className="h-4 w-4" />
-            </button>
-          </div>
-          {sidebar}
-        </div>
-      )}
 
-      <div className="mx-auto flex w-full min-w-0 max-w-6xl flex-1 flex-col gap-6">{children}</div>
-    </div>
+        {collapsed ? (
+          <aside ref={column} className={`${desktopColumn} w-14 items-center gap-2 pb-3`}>
+            {/* Stays in reach while the strip scrolls. */}
+            <div className="sticky top-0 z-10 flex w-full justify-center bg-surface pt-3 pb-1">
+              <button
+                type="button"
+                onClick={expandCurriculum}
+                aria-label="Expand course content"
+                title="Expand course content"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-background hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <ChevronsRightIcon className="h-4 w-4" />
+              </button>
+            </div>
+            {/* Own wrapper: a server-passed element can't sit in a children array (React key warning). */}
+            <div className="flex flex-col items-center">{rail}</div>
+          </aside>
+        ) : (
+          <aside ref={column} className={`${desktopColumn} w-80`}>
+            {sidebar}
+          </aside>
+        )}
+
+        <div className="min-w-0 flex-1 px-4 pb-10 pt-4 sm:pt-6 lg:px-8">
+          <div className={`mx-auto flex w-full flex-col gap-[18px] ${theatre ? "max-w-[100rem]" : "max-w-[1080px]"}`}>
+            {children}
+          </div>
+        </div>
+      </div>
+    </TheatreContext.Provider>
+  );
+}
+
+/** "Theatre mode" button for pages with a video (desktop only). */
+export function TheatreToggle() {
+  const { theatre, setTheatre } = useContext(TheatreContext);
+  return (
+    <button
+      type="button"
+      onClick={() => setTheatre(!theatre)}
+      aria-pressed={theatre}
+      title={theatre ? "Exit theatre mode" : "Theatre mode: shrink the course content so the video can grow"}
+      className={`hidden min-h-11 shrink-0 items-center gap-2 rounded-[10px] border px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:inline-flex ${
+        theatre ? "border-accent text-accent" : "border-border text-foreground hover:bg-surface"
+      }`}
+    >
+      <TheatreIcon className="h-4 w-4" />
+      Theatre
+    </button>
   );
 }

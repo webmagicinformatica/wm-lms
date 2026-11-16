@@ -2,32 +2,34 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { setLessonProgressAction } from "@/app/courses/[slug]/lessons/[lessonId]/actions";
 import { Certificate, MilestoneStudent } from "@/lib/types";
-import { CheckCircleIcon, ChevronRightIcon, TrophyIcon } from "@/components/ui/icons";
+import { CheckCircleIcon, TrophyIcon } from "@/components/ui/icons";
 import { VIDEO_ENDED_EVENT } from "@/components/lesson-viewer/video-embed";
 
-/** The lesson's main action, in the "Next" spot:
+/** The lesson's completion button, in the row under the video (primary):
  * - not done yet: "Complete & continue" marks the lesson done and moves on
- *   (or just "Mark as complete" on the last item);
- * - done: a "Completed" chip (click to undo) and a plain "Next" link.
- * When the lesson's video plays to the end it's marked done automatically
- * and the page refreshes (progress and the sidebar tick update). A new certificate or
- * milestone is shown here instead of navigating away, so it isn't missed. */
+ *   to the next item (just "Mark complete" on the last item);
+ * - done: "Completed — undo" (click to mark it not done again).
+ * When the lesson's video plays to the end, or the viewer presses M, it's
+ * marked done and the page refreshes (progress and the sidebar tick update)
+ * without navigating. A new certificate or milestone is shown on its own row
+ * under the title row instead of navigating away, so it isn't missed.
+ *
+ * Renders as a fragment: the button sits in the (flex-wrap) title row and
+ * the celebration takes a full row of it. */
 export function CompleteAndContinue({
   lessonId,
   courseId,
   initialCompleted,
   nextHref,
-  nextTitle,
 }: {
   lessonId: string;
   courseId: string;
   initialCompleted: boolean;
   nextHref: string | null;
-  nextTitle: string | null;
 }) {
   const router = useRouter();
   const [completed, setCompleted] = useState(initialCompleted);
@@ -64,63 +66,65 @@ export function CompleteAndContinue({
     }
   }
 
-  // Video finished -> mark done (once) and stay on the page.
+  // Video finished or M pressed -> mark done (once) and stay on the page.
+  const markDoneInPlace = useEffectEvent(async () => {
+    if (completedRef.current) return;
+    try {
+      await save(true);
+      router.refresh();
+    } catch {
+      /* ignore */
+    }
+  });
+
   useEffect(() => {
-    async function onEnded() {
-      if (completedRef.current) return;
-      try {
-        await save(true);
-        router.refresh();
-      } catch {
-        /* ignore */
-      }
+    function onEnded() {
+      void markDoneInPlace();
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+      if (e.key !== "m" && e.key !== "M") return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      void markDoneInPlace();
     }
     window.addEventListener(VIDEO_ENDED_EVENT, onEnded);
-    return () => window.removeEventListener(VIDEO_ENDED_EVENT, onEnded);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener(VIDEO_ENDED_EVENT, onEnded);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [lessonId]);
 
-  const primary =
-    "group flex min-w-0 items-center gap-3 rounded-lg bg-accent px-3 py-2 text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-60 sm:px-4";
+  const btn =
+    "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[10px] px-4 text-sm font-semibold transition-colors disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
   return (
-    <div className="flex flex-col items-end gap-3">
-      <div className="flex items-center gap-2">
-        {completed && (
-          <button
-            type="button"
-            onClick={() => save(false).then(() => router.refresh()).catch(() => {})}
-            disabled={saving}
-            title="Mark as not done"
-            className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-600 transition-colors hover:bg-emerald-500/15 disabled:opacity-60 dark:text-emerald-400"
-          >
-            <CheckCircleIcon className="h-4 w-4" />
-            <span className="hidden sm:inline">Completed</span>
-          </button>
-        )}
-
-        {!completed ? (
-          <button type="button" onClick={completeAndContinue} disabled={saving} className={primary}>
-            <CheckCircleIcon className="h-4 w-4 shrink-0" />
-            <span className="flex min-w-0 flex-col text-left">
-              <span className="text-sm font-semibold">{nextHref ? "Complete & continue" : "Mark as complete"}</span>
-              {nextTitle && <span className="hidden max-w-[16rem] truncate text-xs opacity-80 sm:block">Next: {nextTitle}</span>}
-            </span>
-            {nextHref && <ChevronRightIcon className="h-4 w-4 shrink-0" />}
-          </button>
-        ) : nextHref ? (
-          <Link href={nextHref} aria-label={`Next: ${nextTitle}`} className={primary}>
-            <span className="flex min-w-0 flex-col text-right">
-              <span className="text-xs opacity-80">Next</span>
-              <span className="hidden max-w-[16rem] truncate text-sm font-semibold sm:block">{nextTitle}</span>
-            </span>
-            <ChevronRightIcon className="h-4 w-4 shrink-0" />
-          </Link>
-        ) : null}
-      </div>
+    <>
+      {completed ? (
+        <button
+          type="button"
+          onClick={() => save(false).then(() => router.refresh()).catch(() => {})}
+          disabled={saving}
+          title="Mark as not done"
+          className={`${btn} border border-success/40 bg-success/10 text-success hover:bg-success/15`}
+        >
+          <CheckCircleIcon className="h-4 w-4" />
+          Completed — undo
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={completeAndContinue}
+          disabled={saving}
+          className={`${btn} bg-accent text-accent-foreground hover:bg-accent-hover`}
+        >
+          {nextHref ? "Complete & continue" : "Mark complete"}
+        </button>
+      )}
 
       {(certificates.length > 0 || milestones.length > 0) && (
-        <div className="flex w-full max-w-md flex-col gap-2 rounded-lg border border-accent/30 bg-accent/5 p-3 text-sm">
+        <div role="status" className="flex basis-full flex-col gap-2 rounded-[14px] border border-accent/30 bg-accent/5 p-3 text-sm">
           {certificates.map((certificate) => (
             <div key={certificate.id} className="flex items-center gap-2">
               <TrophyIcon className="h-5 w-5 shrink-0 text-accent" />
@@ -151,6 +155,6 @@ export function CompleteAndContinue({
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }
