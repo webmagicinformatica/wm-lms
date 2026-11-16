@@ -3,7 +3,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, Enum, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, DateTime, Enum, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -45,6 +45,13 @@ class LearningPath(Base):
     category_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("categories.id"), nullable=True
     )
+    # Public detail page content (all optional; each section is hidden while
+    # empty). outcomes: list of "you'll be able to..." lines; faqs: list of
+    # {"question", "answer"} dicts.
+    outcomes: Mapped[list[str]] = mapped_column(JSON, default=list)
+    audience: Mapped[str | None] = mapped_column(Text, nullable=True)
+    prerequisites: Mapped[str | None] = mapped_column(Text, nullable=True)
+    faqs: Mapped[list[dict]] = mapped_column(JSON, default=list)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )
@@ -79,6 +86,9 @@ class LearningPathCourse(Base):
     learning_path_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("learning_paths.id"))
     course_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("courses.id"))
     order: Mapped[int] = mapped_column(Integer, default=0)
+    # Roadmap stage label, e.g. "Stage 1 · Foundations". Consecutive courses
+    # with the same label are grouped on the public page; null = no heading.
+    stage: Mapped[str | None] = mapped_column(String(120), nullable=True)
 
     learning_path: Mapped[LearningPath] = relationship(back_populates="items")
     course: Mapped["Course"] = relationship()

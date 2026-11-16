@@ -89,6 +89,52 @@ export async function updateLearningPathAction(id: string, formData: FormData) {
   redirect(editPath(id));
 }
 
+function jsonRows(formData: FormData, name: string): Record<string, unknown>[] {
+  try {
+    const parsed = JSON.parse(String(formData.get(name) ?? "[]"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function updateLearningPathContentAction(id: string, formData: FormData) {
+  const payload = {
+    outcomes: jsonRows(formData, "outcomes")
+      .map((row) => String(row.text ?? "").trim())
+      .filter(Boolean),
+    audience: String(formData.get("audience") ?? "").trim() || null,
+    prerequisites: String(formData.get("prerequisites") ?? "").trim() || null,
+    faqs: jsonRows(formData, "faqs")
+      .map((row) => ({ question: String(row.question ?? "").trim(), answer: String(row.answer ?? "").trim() }))
+      .filter((row) => row.question && row.answer),
+  };
+
+  try {
+    await apiFetch<LearningPath>(`/api/admin/learning-paths/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  revalidatePath("/learning-paths", "layout");
+  redirect(`${editPath(id)}?tab=content`);
+}
+
+export async function updateLearningPathItemStageAction(id: string, itemId: string, formData: FormData) {
+  const stage = String(formData.get("stage") ?? "").trim();
+  try {
+    await apiFetch<LearningPathItem>(`/api/admin/learning-paths/${id}/items/${itemId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ stage: stage || null }),
+    });
+  } catch (err) {
+    handleActionError(id, err);
+  }
+  redirect(`${editPath(id)}?tab=courses`);
+}
+
 export async function publishLearningPathAction(id: string, status: "DRAFT" | "PUBLISHED") {
   try {
     await apiFetch<LearningPath>(`/api/admin/learning-paths/${id}`, {

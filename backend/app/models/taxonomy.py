@@ -56,6 +56,9 @@ class Tool(Base):
     # Best-effort auto-matched (see app/services/icon_lookup.py) or filled in
     # manually by an admin via the Tools admin page. Null until resolved.
     icon_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    # CERT only, optional: shown on learning path certification cards.
+    exam_code: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    level: Mapped[str | None] = mapped_column(String(50), nullable=True)
 
 
 # Plain association tables (no extra columns needed) -- one per content type,

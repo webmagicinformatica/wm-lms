@@ -1,7 +1,7 @@
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Course } from "@/lib/types";
 
-type CuratedItem = { id: string; course_id: string; order: number; course: Course };
+type CuratedItem = { id: string; course_id: string; order: number; stage?: string | null; course: Course };
 
 function MoveButtons({
   disableUp,
@@ -45,6 +45,7 @@ export function CuratedListItems({
   moveItemAction,
   removeItemAction,
   addItemAction,
+  stageAction,
 }: {
   entityId: string;
   items: CuratedItem[];
@@ -57,10 +58,18 @@ export function CuratedListItems({
   ) => Promise<void>;
   removeItemAction: (entityId: string, itemId: string) => Promise<void>;
   addItemAction: (entityId: string, formData: FormData) => Promise<void>;
+  /** Learning paths only: per-course roadmap stage label ("Stage 1 · Foundations"). */
+  stageAction?: (entityId: string, itemId: string, formData: FormData) => Promise<void>;
 }) {
   return (
     <section className="flex flex-col gap-4 rounded-md border border-border bg-surface p-4">
       <h2 className="text-lg font-semibold">Courses</h2>
+      {stageAction && (
+        <p className="text-xs text-muted">
+          Stage labels group the public roadmap: consecutive courses with the same label (e.g.
+          &quot;Stage 1 · Foundations&quot;) appear under one heading. Leave blank for no heading.
+        </p>
+      )}
 
       {items.length === 0 ? (
         <p className="text-sm text-muted">No courses added yet.</p>
@@ -69,12 +78,27 @@ export function CuratedListItems({
           {items.map((item, index) => (
             <li
               key={item.id}
-              className="flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border px-3 py-2 text-sm"
             >
-              <span>
+              <span className="min-w-0 flex-1">
                 {item.course.title}{" "}
                 <span className="text-xs text-muted">({item.course.status})</span>
               </span>
+              {stageAction && (
+                <form action={stageAction.bind(null, entityId, item.id)} className="flex items-center gap-1.5">
+                  <input
+                    name="stage"
+                    defaultValue={item.stage ?? ""}
+                    placeholder="Stage label (optional)"
+                    aria-label={`Roadmap stage for ${item.course.title}`}
+                    maxLength={120}
+                    className="w-56 rounded-md border border-border bg-surface px-2 py-1 text-xs"
+                  />
+                  <SubmitButton className="rounded-md border border-border px-2 py-1 text-xs hover:bg-background">
+                    Save
+                  </SubmitButton>
+                </form>
+              )}
               <div className="flex items-center gap-2">
                 <MoveButtons
                   disableUp={index === 0}

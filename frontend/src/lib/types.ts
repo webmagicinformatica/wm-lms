@@ -51,6 +51,10 @@ export type Tool = {
   slug: string;
   kind: ToolKind;
   icon_url: string | null;
+  /** CERT only (optional): exam code, e.g. "AIF-C01". */
+  exam_code?: string | null;
+  /** CERT only (optional): e.g. "Foundational", "Associate", "Professional". */
+  level?: string | null;
 };
 
 export type Course = {
@@ -529,6 +533,8 @@ export type CourseCatalogItem = {
   currency: string;
   instructor_id: string;
   instructor_name: string;
+  /** Byline name; null when the owner is an admin account with a placeholder name ("Admin"). */
+  instructor_display_name?: string | null;
   category: Category | null;
   tags: Tag[];
   tools: Tool[];
@@ -619,12 +625,17 @@ export type LearningPath = {
   tags: Tag[];
   tools: Tool[];
   certs: Tool[];
+  outcomes: string[];
+  audience: string | null;
+  prerequisites: string | null;
+  faqs: LearningPathFaq[];
 };
 
 export type LearningPathItem = {
   id: string;
   course_id: string;
   order: number;
+  stage?: string | null;
   course: Course;
 };
 
@@ -645,6 +656,26 @@ export type LearningPathCatalogItem = {
   certs: Tool[];
 };
 
+export type LearningPathFaq = { question: string; answer: string };
+
+export type LearningPathCourseCatalogItem = CourseCatalogItem & {
+  /** Roadmap stage label ("Stage 1 · Foundations"); consecutive equal labels are grouped. */
+  stage: string | null;
+  quiz_count: number;
+  lab_count: number;
+  certificate_enabled: boolean;
+  /** First free-preview lesson, for "Watch first lesson". */
+  preview_lesson_id: string | null;
+};
+
+export type LearningPathMilestonePublic = {
+  id: string;
+  title: string;
+  description: string | null;
+  icon_url: string | null;
+  points: number;
+};
+
 export type LearningPathCatalogDetail = {
   id: string;
   title: string;
@@ -656,7 +687,12 @@ export type LearningPathCatalogDetail = {
   tags: Tag[];
   tools: Tool[];
   certs: Tool[];
-  courses: CourseCatalogItem[];
+  courses: LearningPathCourseCatalogItem[];
+  outcomes: string[];
+  audience: string | null;
+  prerequisites: string | null;
+  faqs: LearningPathFaq[];
+  milestones: LearningPathMilestonePublic[];
 };
 
 export type Certification = {

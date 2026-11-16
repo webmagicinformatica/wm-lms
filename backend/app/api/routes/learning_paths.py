@@ -13,6 +13,7 @@ from app.models.course import Course, CourseStatus, Section, SectionLesson, Sect
 from app.models.lab import CourseLabAttachment
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
 from app.models.lesson_progress import LessonProgress
+from app.models.milestone import Milestone, MilestoneTriggerType
 from app.models.user import Role, User
 from app.schemas.course import CourseCatalogItem, ReorderItem
 from app.schemas.learning_path import (
@@ -20,8 +21,11 @@ from app.schemas.learning_path import (
     LearningPathCatalogItem,
     LearningPathCreate,
     LearningPathDetailRead,
+    LearningPathCourseCatalogItem,
     LearningPathItemAdd,
     LearningPathItemRead,
+    LearningPathItemUpdate,
+    LearningPathMilestonePublic,
     LearningPathRead,
     LearningPathUpdate,
 )
@@ -179,7 +183,12 @@ async def add_learning_path_item(
     course = await db.get(Course, payload.course_id)
     if course is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
-    item = LearningPathCourse(learning_path_id=path.id, course_id=course.id, order=payload.order)
+    item = LearningPathCourse(
+        learning_path_id=path.id,
+        course_id=course.id,
+        order=payload.order,
+        stage=(payload.stage or "").strip() or None,
+    )
     db.add(item)
     await db.commit()
     await db.refresh(item, attribute_names=["course"])
@@ -217,6 +226,53 @@ async def reorder_learning_path_items(
         if row is not None and row.learning_path_id == path_id:
             row.order = item.order
     await db.commit()
+
+
+@router.patch(
+    "/admin/learning-paths/{path_id}/items/{item_id}",
+    response_model=LearningPathItemRead,
+)
+async def update_learning_path_item(
+    path_id: UUID,
+    item_id: UUID,
+    payload: LearningPathItemUpdate,
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> LearningPathCourse:
+    """Sets the roadmap stage label shown above this course on the public
+    page (blank clears it)."""
+    item = await db.get(LearningPathCourse, item_id)
+    if item is None or item.learning_path_id != path_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Item not found")
+    if "stage" in payload.model_fields_set:
+        item.stage = (payload.stage or "").strip() or None
+    await db.commit()
+    await db.refresh(item, attribute_names=["course"])
+    await db.refresh(item.course, attribute_names=["category", "tags", "tools"])
+    return item
+
+
+def _path_course_item(item: LearningPathCourse, completed_lesson_count: int | None) -> LearningPathCourseCatalogItem:
+    course = item.course
+    base = CourseCatalogItem.from_course(course, completed_lesson_count=completed_lesson_count)
+    preview_lesson_id = None
+    quiz_ids: set[UUID] = set()
+    if not base.coming_soon:
+        for section in sorted(course.sections, key=lambda sec: sec.order):
+            quiz_ids.update(link.quiz.id for link in section.quiz_links)
+            if preview_lesson_id is None:
+                for link in sorted(section.lesson_links, key=lambda ln: ln.order):
+                    if link.lesson.is_preview:
+                        preview_lesson_id = link.lesson.id
+                        break
+    return LearningPathCourseCatalogItem(
+        **base.model_dump(),
+        stage=item.stage,
+        quiz_count=len(quiz_ids),
+        lab_count=0 if base.coming_soon else len(course.lab_attachments),
+        certificate_enabled=course.certificate_enabled,
+        preview_lesson_id=preview_lesson_id,
+    )
 
 
 # --- Public catalog ---
@@ -298,12 +354,19 @@ async def get_learning_path_catalog(
         completed_counts = dict(rows)
 
     published_courses = [
-        CourseCatalogItem.from_course(
-            item.course,
-            completed_lesson_count=completed_counts.get(item.course.id, 0) if user is not None else None,
-        )
+        _path_course_item(item, completed_counts.get(item.course.id, 0) if user is not None else None)
         for item in published_items
     ]
+    milestones = list(
+        await db.scalars(
+            select(Milestone)
+            .where(
+                Milestone.trigger_type == MilestoneTriggerType.LEARNING_PATH_COMPLETED,
+                (Milestone.learning_path_id == path.id) | (Milestone.learning_path_id.is_(None)),
+            )
+            .order_by(Milestone.points, Milestone.created_at)
+        )
+    )
     return LearningPathCatalogDetail(
         id=path.id,
         title=path.title,
@@ -316,4 +379,9 @@ async def get_learning_path_catalog(
         tools=[ToolRead.model_validate(t) for t in path.tool_items],
         certs=[ToolRead.model_validate(t) for t in path.cert_items],
         courses=published_courses,
+        outcomes=path.outcomes or [],
+        audience=path.audience,
+        prerequisites=path.prerequisites,
+        faqs=path.faqs or [],
+        milestones=[LearningPathMilestonePublic.model_validate(m, from_attributes=True) for m in milestones],
     )

@@ -110,7 +110,9 @@ export default async function CertificationDetailPage({
                         {course.title}
                         {course.coming_soon && <ComingSoonBadge />}
                       </span>
-                      <span className="text-xs text-muted">by {course.instructor_name}</span>
+                      {course.instructor_display_name && (
+                        <span className="text-xs text-muted">by {course.instructor_display_name}</span>
+                      )}
                       {course.description && (
                         <div
                           className="prose prose-sm line-clamp-1 max-w-none text-sm text-muted"
