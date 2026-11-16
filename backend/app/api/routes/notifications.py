@@ -278,3 +278,24 @@ async def remove_subscriber(
     if sub is not None:
         await db.delete(sub)
         await db.commit()
+
+
+@router.post("/admin/reports/daily/send")
+async def send_daily_report_now(
+    _: User = Depends(require_role(Role.ADMIN)),
+) -> dict:
+    """Emails the daily report for today so far (the scheduled one covers
+    yesterday) to the admin notification address."""
+    from app.services.daily_report import send_report
+    from app.services.site_visits import today_ist
+
+    try:
+        to = await send_report(today_ist())
+    except Exception as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"Couldn't send the report: {exc}")
+    if to is None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Set a notification email under Mail > SMTP (Notify email) first.",
+        )
+    return {"sent_to": to}

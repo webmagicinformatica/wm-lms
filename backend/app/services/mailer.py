@@ -10,7 +10,9 @@ from sqlalchemy import select
 from app.core.crypto import decrypt_secret
 from app.database import AsyncSessionLocal
 from app.models.email import EmailLog, EmailLogStatus, EmailTrigger, SmtpEncryption, SmtpSettings
+from app.config import get_settings
 from app.services import azure_email, gmail_oauth
+from app.services.email_layout import wrap_email
 from app.services.error_log import record_error
 
 logger = logging.getLogger("app.mailer")
@@ -96,6 +98,8 @@ async def _resolve_channel(db, *, require_active: bool):
 
 
 def _send_sync(channel: str, settings, to_email: str, subject: str, html_body: str) -> None:
+    # Every email goes out in the branded frame (no-op if already wrapped).
+    html_body = wrap_email(html_body)
     if channel == "azure":
         azure_email.send_sync(to_email, subject, html_body, reply_to=settings.reply_to)
     elif channel == "gmail":
@@ -161,6 +165,8 @@ async def _send_triggered_email(trigger_key: str, to_email: str, context: dict[s
             if settings is None:
                 return
 
+            # Variables every template can use, on top of the trigger's own.
+            context = {"site_url": get_settings().frontend_base_url.rstrip("/"), **context}
             subject = render_template(trigger.subject, context)
             body = render_template(trigger.body_html, context)
 
@@ -219,7 +225,36 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
     if trigger is None:
         raise RuntimeError("Trigger not found")
 
-    sample_context = {"user_name": "Test User", "user_email": to_email}
+    site = get_settings().frontend_base_url.rstrip("/")
+    # Realistic sample values so a test looks like the real email.
+    sample_context = {
+        "site_url": site,
+        "user_name": "Test User",
+        "user_email": to_email,
+        "name": "Test User",
+        "email": to_email,
+        "phone": "+91 98765 43210",
+        "course_title": "Docker For Beginners",
+        "course_url": f"{site}/courses/docker-for-beginners",
+        "resume_url": f"{site}/courses/docker-for-beginners",
+        "reset_url": f"{site}/reset-password?token=sample",
+        "title": "Docker For Beginners",
+        "certificate_number": "WM-2026-000123",
+        "verify_url": f"{site}/certificates/verify/WM-2026-000123",
+        "item_title": "Docker For Beginners",
+        "amount": "0",
+        "currency": "INR",
+        "order_id": "ORD-SAMPLE-1",
+        "plan_name": "Premium",
+        "sender_name": "Test User",
+        "sender_email": to_email,
+        "message": "Hello! This is a sample message from the contact form.",
+        "event_title": "Live Q&A: Kubernetes basics",
+        "event_starts_at": "Sat, 21 Nov 2026, 7:00 PM IST",
+        "meeting_url": "https://meet.google.com/abc-defg-hij",
+        "slot_time": "Sat, 21 Nov 2026, 7:00 PM IST",
+        "meet_link": "https://meet.google.com/abc-defg-hij",
+    }
     subject = render_template(trigger.subject, sample_context)
     body = render_template(trigger.body_html, sample_context)
     await send_email(to_email, subject, body, trigger_key=trigger_key)

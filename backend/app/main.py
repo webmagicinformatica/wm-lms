@@ -10,6 +10,7 @@ from app.api.router import api_router
 from app.config import get_settings
 from app.services.availability import generate_all_slots
 from app.services.db_backup import fail_orphaned_backups_on_startup, maybe_run_scheduled_backup
+from app.services.daily_report import maybe_send_daily_report
 from app.services.error_log import record_error
 from app.services.notifications import run_inactivity_reminders
 
@@ -66,6 +67,11 @@ async def _inactivity_reminder_loop() -> None:
         except Exception as exc:
             logger.exception("inactivity reminders failed, will retry next cycle")
             await record_error(exc, source="inactivity_reminder_loop")
+        try:
+            await maybe_send_daily_report()
+        except Exception as exc:
+            logger.exception("daily report check failed, will retry next cycle")
+            await record_error(exc, source="daily_report_loop")
         await asyncio.sleep(NOTIFICATION_CHECK_INTERVAL_SECONDS)
 
 
