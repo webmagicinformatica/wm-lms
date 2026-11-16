@@ -1,0 +1,56 @@
+name: Send sample emails
+
+# Emails sample copies of site emails (filled with example values) to the
+# admin notification address, to see exactly what students receive.
+
+on:
+  workflow_dispatch:
+    inputs:
+      emails:
+        description: "Email keys, comma separated (see Admin > Mail > Triggers)"
+        required: true
+        default: user_welcome,enrollment_confirmation,inactivity_reminder
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Send from the backend container
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          EMAIL_KEYS: ${{ inputs.emails }}
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          envs: EMAIL_KEYS
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i -e EMAIL_KEYS="$EMAIL_KEYS" "$CID" python - <<'PY'
+            import asyncio, os
+            from app.database import AsyncSessionLocal
+            from app.services.mailer import get_notify_email, send_trigger_test
+
+            keys = [k.strip() for k in os.environ["EMAIL_KEYS"].split(",") if k.strip()]
+
+            async def main():
+                failed = 0
+                async with AsyncSessionLocal() as db:
+                    to = await get_notify_email(db)
+                    assert to, "no notify email set"
+                    for key in keys:
+                        try:
+                            await send_trigger_test(key, to, db)
+                            print("sent:", key)
+                        except Exception as exc:
+                            failed += 1
+                            print("FAILED:", key, exc)
+                assert not failed, f"{failed} sample(s) failed"
+            asyncio.run(main())
+            PY
