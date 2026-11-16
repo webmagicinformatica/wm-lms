@@ -2,6 +2,16 @@ type IconProps = { className?: string };
 
 const base = "h-3.5 w-3.5";
 
+/** Wide screen: the lesson page's "Theatre mode" toggle. */
+export function TheatreIcon({ className = base }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+      <rect x="2" y="6" width="20" height="12" rx="2" />
+      <path d="M6 10v4M18 10v4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function PencilIcon({ className = base }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>

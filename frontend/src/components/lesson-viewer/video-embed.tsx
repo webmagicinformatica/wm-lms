@@ -60,11 +60,15 @@ export function VideoEmbed({ url }: { url: string }) {
   }
 
   if (!embedUrl) {
-    return <p className="text-sm text-red-600">Could not load video: invalid URL</p>;
+    return <p className="text-sm text-danger">Could not load video: invalid URL</p>;
   }
 
+  // Sized to the viewport height, not just the column width, so the player's
+  // controls and the lesson title below it stay above the fold:
+  // width = min(column, (100dvh - study bar - title/nav allowance) * 16/9),
+  // never narrower than 20rem (short landscape screens), centered.
   return (
-    <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-black shadow-lg">
+    <div className="mx-auto aspect-video w-full max-w-[max(20rem,calc((100dvh-13rem)*16/9))] overflow-hidden rounded-xl border border-border bg-black shadow-lg">
       <iframe
         ref={frame}
         src={embedUrl}

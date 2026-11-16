@@ -102,7 +102,7 @@ export function TalkToInstructorPanel({
         >
           {saving ? "Cancelling..." : "Cancel booking"}
         </button>
-        {error && <span className="text-xs text-red-600">{error}</span>}
+        {error && <span className="text-xs text-danger">{error}</span>}
       </div>
     );
   }
@@ -145,7 +145,7 @@ export function TalkToInstructorPanel({
       >
         {saving ? "Booking..." : "Confirm booking"}
       </button>
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span className="text-xs text-danger">{error}</span>}
     </div>
   );
 }
