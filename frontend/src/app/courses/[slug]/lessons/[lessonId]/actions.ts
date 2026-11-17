@@ -14,12 +14,19 @@ export async function submitLessonRatingAction(
   lessonId: string,
   courseId: string,
   rating: number,
-  feedback: string | null,
-): Promise<LessonRating> {
-  return apiFetch<LessonRating>(`/api/lessons/${lessonId}/rating?course_id=${courseId}`, {
-    method: "PUT",
-    body: JSON.stringify({ rating, feedback }),
-  });
+  feedback: string,
+): Promise<{ ok: true; rating: LessonRating } | { ok: false; error: string }> {
+  try {
+    const saved = await apiFetch<LessonRating>(`/api/lessons/${lessonId}/rating?course_id=${courseId}`, {
+      method: "PUT",
+      body: JSON.stringify({ rating, feedback }),
+    });
+    return { ok: true, rating: saved };
+  } catch (err) {
+    // The server explains what's wrong with the review (too short, not real words...).
+    const detail = err instanceof ApiError ? (err.body as { detail?: unknown } | null)?.detail : null;
+    return { ok: false, error: typeof detail === "string" ? detail : "Couldn't save. Please try again." };
+  }
 }
 
 export async function setLessonProgressAction(

@@ -64,6 +64,7 @@ from app.services.certificate import check_and_issue_for_course
 from app.services.rewards import award_progress_rewards
 from app.services.enrollment_stats import course_enrollment_counts
 from app.services.notifications import touch_activity
+from app.services.review_quality import review_problem
 from app.services.quiz import (
     PASS_THRESHOLD,
     correct_answer_summary,
@@ -320,6 +321,13 @@ async def submit_lesson_rating(
     # gate as get_lesson_content (enrolled/preview/subscribed/owner/admin).
     await authorize_lesson_access(db, lesson, course_id, user)
 
+    # Every rating needs a short written review (a few real words), so a
+    # stray tap or "asdf" can't move a course's stars.
+    problem = review_problem(payload.feedback)
+    if problem:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=problem)
+    feedback = " ".join((payload.feedback or "").split())
+
     existing = await db.scalar(
         select(LessonRating).where(
             LessonRating.lesson_id == lesson_id, LessonRating.user_id == user.id
@@ -327,11 +335,11 @@ async def submit_lesson_rating(
     )
     if existing is not None:
         existing.rating = payload.rating
-        existing.feedback = payload.feedback
+        existing.feedback = feedback
         rating = existing
     else:
         rating = LessonRating(
-            user_id=user.id, lesson_id=lesson_id, rating=payload.rating, feedback=payload.feedback
+            user_id=user.id, lesson_id=lesson_id, rating=payload.rating, feedback=feedback
         )
         db.add(rating)
 

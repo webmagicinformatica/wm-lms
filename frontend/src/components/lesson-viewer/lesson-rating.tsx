@@ -19,11 +19,21 @@ function Star({ filled }: { filled: boolean }) {
   );
 }
 
+const MIN_WORDS = 3;
+const MIN_CHARS = 15;
+
+/** Quick client-side mirror of the server's length rules (the server also
+ * rejects gibberish and explains why). */
+function wordCount(text: string) {
+  return text.split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
+}
+
 /**
- * "Rate this lesson" card beside the lesson text (Overview tab). A single
- * tap on a star saves the rating (no submit step, so it costs the student
- * one click); after that an optional comment box can be opened. Lesson
- * ratings also roll up into the course's rating on the catalog.
+ * "Rate this lesson" card beside the lesson text (Overview tab). Picking
+ * stars opens a short review box; the rating is only saved together with a
+ * few words of written review, so a stray tap can't change a course's
+ * rating. Lesson ratings also roll up into the course's rating on the
+ * catalog.
  */
 export function LessonRatingWidget({
   lessonId,
@@ -34,32 +44,56 @@ export function LessonRatingWidget({
   courseId: string;
   summary: LessonRatingSummary;
 }) {
-  const [myRating, setMyRating] = useState(summary.my_rating?.rating ?? 0);
-  const [feedback, setFeedback] = useState(summary.my_rating?.feedback ?? "");
+  const saved = summary.my_rating;
+  const [savedRating, setSavedRating] = useState(saved?.rating ?? 0);
+  const [savedFeedback, setSavedFeedback] = useState(saved?.feedback ?? "");
+  const [myRating, setMyRating] = useState(saved?.rating ?? 0);
+  const [feedback, setFeedback] = useState(saved?.feedback ?? "");
   const [hoverRating, setHoverRating] = useState(0);
-  const [commentOpen, setCommentOpen] = useState(false);
-  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [editing, setEditing] = useState(false);
+  const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
+  const [error, setError] = useState("");
 
   const displayRating = hoverRating || myRating;
-
-  async function save(rating: number, comment: string) {
-    setStatus("saving");
-    try {
-      await submitLessonRatingAction(lessonId, courseId, rating, comment.trim() || null);
-      setStatus("saved");
-    } catch {
-      setStatus("error");
-    }
-  }
+  const words = wordCount(feedback);
+  const longEnough = words >= MIN_WORDS && feedback.trim().length >= MIN_CHARS;
+  const showForm = editing || (myRating > 0 && savedRating === 0);
 
   function pick(value: number) {
     setMyRating(value);
-    void save(value, feedback);
+    setEditing(true);
+    setStatus("idle");
+    setError("");
+  }
+
+  async function submit() {
+    if (!longEnough || myRating === 0) return;
+    setStatus("saving");
+    setError("");
+    const result = await submitLessonRatingAction(lessonId, courseId, myRating, feedback.trim());
+    if (result.ok) {
+      setSavedRating(result.rating.rating);
+      setSavedFeedback(result.rating.feedback ?? "");
+      setEditing(false);
+      setStatus("saved");
+    } else {
+      setError(result.error);
+      setStatus("idle");
+    }
+  }
+
+  function cancel() {
+    setMyRating(savedRating);
+    setFeedback(savedFeedback);
+    setEditing(false);
+    setError("");
   }
 
   return (
     <div className="flex flex-col gap-2.5 rounded-[14px] border border-border bg-surface p-4">
-      <h2 className="text-sm font-semibold text-foreground">{myRating > 0 ? "Your rating" : "Rate this lesson"}</h2>
+      <h2 className="text-sm font-semibold text-foreground">
+        {savedRating > 0 && !editing ? "Your rating" : "Rate this lesson"}
+      </h2>
       <div role="radiogroup" aria-label="Your rating" className="flex gap-1" onMouseLeave={() => setHoverRating(0)}>
         {[1, 2, 3, 4, 5].map((value) => (
           <button
@@ -77,49 +111,74 @@ export function LessonRatingWidget({
           </button>
         ))}
       </div>
-      <p className="text-xs text-muted" aria-live="polite">
-        {status === "saved" ? (
-          <span className="text-success">Saved. Thank you!</span>
-        ) : status === "error" ? (
-          <span className="text-danger">Couldn&apos;t save. Try again.</span>
-        ) : summary.count > 0 && summary.average !== null ? (
-          `${summary.average.toFixed(1)} average · ${summary.count} rating${summary.count === 1 ? "" : "s"}`
-        ) : (
-          "No ratings yet"
-        )}
-      </p>
-      {myRating > 0 && !commentOpen && (
-        <button
-          type="button"
-          onClick={() => setCommentOpen(true)}
-          className="self-start text-xs font-semibold text-accent hover:text-accent-hover"
-        >
-          {feedback ? "Edit comment" : "Add a comment"}
-        </button>
-      )}
 
-      {commentOpen && (
+      {showForm ? (
         <div className="flex flex-col gap-2">
-          <label className="sr-only" htmlFor={`lesson-feedback-${lessonId}`}>
-            Comment on this lesson (optional)
+          <label className="text-xs font-medium text-foreground" htmlFor={`lesson-feedback-${lessonId}`}>
+            Tell us why, in a few words
           </label>
           <textarea
             id={`lesson-feedback-${lessonId}`}
             value={feedback}
-            onChange={(e) => setFeedback(e.target.value)}
-            placeholder="What worked, or what was unclear? (optional)"
+            onChange={(e) => {
+              setFeedback(e.target.value);
+              setError("");
+            }}
+            placeholder="What worked well, or what was unclear?"
             rows={3}
+            maxLength={1000}
             className="min-w-0 rounded-[10px] border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
           />
-          <button
-            type="button"
-            onClick={() => save(myRating, feedback).then(() => setCommentOpen(false))}
-            disabled={status === "saving"}
-            className="inline-flex min-h-10 items-center self-start rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
-          >
-            {status === "saving" ? "Saving…" : "Send"}
-          </button>
+          <p className="text-xs" aria-live="polite">
+            {error ? (
+              <span className="text-danger">{error}</span>
+            ) : longEnough ? (
+              <span className="text-success">Looks good.</span>
+            ) : (
+              <span className="text-muted">
+                A short review is needed to submit a rating
+                {words > 0 && words < MIN_WORDS ? ` (${MIN_WORDS - words} more word${MIN_WORDS - words === 1 ? "" : "s"})` : ""}.
+              </span>
+            )}
+          </p>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={submit}
+              disabled={status === "saving" || !longEnough}
+              className="inline-flex min-h-10 items-center rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover disabled:opacity-50"
+            >
+              {status === "saving" ? "Submitting…" : "Submit rating"}
+            </button>
+            <button type="button" onClick={cancel} className="text-xs font-semibold text-muted hover:text-foreground">
+              Cancel
+            </button>
+          </div>
         </div>
+      ) : (
+        <>
+          {savedRating > 0 && savedFeedback && (
+            <p className="text-sm text-foreground/80 [overflow-wrap:anywhere]">&ldquo;{savedFeedback}&rdquo;</p>
+          )}
+          <p className="text-xs text-muted" aria-live="polite">
+            {status === "saved" ? (
+              <span className="text-success">Saved. Thank you!</span>
+            ) : summary.count > 0 && summary.average !== null ? (
+              `${summary.average.toFixed(1)} average · ${summary.count} rating${summary.count === 1 ? "" : "s"}`
+            ) : (
+              "No ratings yet"
+            )}
+          </p>
+          {savedRating > 0 && (
+            <button
+              type="button"
+              onClick={() => setEditing(true)}
+              className="self-start text-xs font-semibold text-accent hover:text-accent-hover"
+            >
+              Edit your review
+            </button>
+          )}
+        </>
       )}
     </div>
   );
