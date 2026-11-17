@@ -6,7 +6,9 @@ from pydantic import BaseModel, Field
 
 class LessonRatingSubmit(BaseModel):
     rating: int = Field(ge=1, le=5)
-    feedback: str | None = None
+    # Required in practice: the route rejects ratings without a real review
+    # (app.services.review_quality) with a readable message.
+    feedback: str | None = Field(default=None, max_length=2000)
 
 
 class LessonRatingRead(BaseModel):
