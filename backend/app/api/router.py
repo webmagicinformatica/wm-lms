@@ -7,6 +7,7 @@ from app.api.routes import (
     admin_dashboard,
     admin_email,
     admin_errors,
+    admin_ratings,
     admin_exports,
     admin_gmail_oauth,
     admin_google_calendar,
@@ -112,5 +113,6 @@ api_router.include_router(seo_settings.router)
 api_router.include_router(site_features.router)
 api_router.include_router(notifications.router)
 api_router.include_router(site_visits.router)
+api_router.include_router(admin_ratings.router)
 api_router.include_router(student_dashboard.router)
 api_router.include_router(admin_dashboard.router)
