@@ -4,8 +4,8 @@
 Visitors, page views, top pages and referrers (app.services.site_visits),
 new sign-ups, enrollments and top courses, active learners, lessons
 completed, certificates issued, quiz attempts and pass rate, new push
-subscribers, contact messages, "Notify me" sign-ups, emails sent/failed and
-site errors.
+subscribers, contact messages, "Notify me" sign-ups, new lesson ratings with
+their written reviews, emails sent/failed and site errors.
 """
 
 import logging
@@ -30,7 +30,8 @@ from app.models.notifications import PushSubscription
 from app.models.quiz_attempt import QuizAttempt
 from app.models.site_visit import SitePageView, SiteVisitor
 from app.models.user import Role, User
-from app.services.email_layout import FONT, INK, LINE, MUTED, TEXT, button
+from app.services.email_layout import AMBER, FONT, INK, LINE, MUTED, TEXT, button
+from app.services.ratings import ReviewRow, reviews_between
 from app.services.site_visits import IST, today_ist
 
 logger = logging.getLogger(__name__)
@@ -164,6 +165,31 @@ def _list_table(title: str, rows: list[tuple[str, int]], empty: str) -> str:
     return head + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px">{body}</table>'
 
 
+def _stars(n: int) -> str:
+    return f'<span style="color:{AMBER};letter-spacing:1px">{"★" * n}</span><span style="color:{LINE};letter-spacing:1px">{"★" * (5 - n)}</span>'
+
+
+def _reviews_section(reviews: list[ReviewRow], site: str) -> str:
+    head = f"<h2>New reviews ({len(reviews)})</h2>"
+    if not reviews:
+        return head + '<p class="small">No new lesson ratings.</p>'
+    cards = []
+    for r in reviews[:20]:
+        where = escape(r.course_title or "") + (" › " if r.course_title else "") + escape(r.lesson_title)
+        cards.append(
+            f'<div style="border:1px solid {LINE};border-radius:12px;padding:12px 16px;margin:0 0 10px">'
+            f'<div style="font-family:{FONT};font-size:16px">{_stars(r.rating)}'
+            f'<span style="font-size:13px;font-weight:700;color:{INK};margin-left:6px">{r.rating}/5</span></div>'
+            f'<div style="font-family:{FONT};font-size:15px;line-height:1.55;color:{INK};margin:6px 0">“{escape(r.feedback or "")}”</div>'
+            f'<div style="font-family:{FONT};font-size:12px;line-height:1.5;color:{MUTED}">{where}<br>'
+            f"{escape(r.user_name)} · {escape(r.user_email)}</div></div>"
+        )
+    more = (
+        f'<p class="small">…and {len(reviews) - 20} more in Admin › Ratings.</p>' if len(reviews) > 20 else ""
+    )
+    return head + "".join(cards) + more + f'<p class="small"><a href="{site}/admin/ratings">See all ratings</a></p>'
+
+
 async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
     """(subject, html body) for `day`."""
     now, before = await collect(db, day), await collect(db, day - timedelta(days=1))
@@ -206,6 +232,9 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
         )
     ).one()
 
+    reviews = await reviews_between(db, start, end)
+    low_reviews = sum(1 for r in reviews if r.rating <= 2)
+
     site = get_settings().frontend_base_url.rstrip("/")
     pretty = day.strftime("%A, %-d %B %Y")
     pass_rate = f"{round(now.quiz_passed / now.quiz_attempts * 100)}% passed" if now.quiz_attempts else ""
@@ -216,6 +245,8 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
         attention.append(f"{now.emails_failed} email(s) failed to send")
     if now.errors:
         attention.append(f"{now.errors} site error(s) were logged")
+    if low_reviews:
+        attention.append(f"{low_reviews} low rating(s) of 1–2 stars")
     if now.contact_messages:
         attention.append(f"{now.contact_messages} new contact message(s) to answer")
     attention_html = (
@@ -239,6 +270,7 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
 <h2>Learning</h2>
 {_tiles([("Active learners", now.active_learners, before.active_learners, "opened and finished a lesson"), ("Lessons completed", now.lessons_completed, before.lessons_completed),
          ("Quiz attempts", now.quiz_attempts, before.quiz_attempts, pass_rate), ("Certificates issued", now.certificates, before.certificates)])}
+{_reviews_section(reviews, site)}
 {_list_table("Most enrolled courses", [(t, c) for t, c in top_courses], "No new enrollments.")}
 {_list_table("Top pages", [(p, v) for p, v in top_pages], "No visits recorded yet.")}
 {_list_table("Where visitors came from", [(h, c) for h, c in referrers], "No referrals from other sites (direct visits, bookmarks or apps).")}
