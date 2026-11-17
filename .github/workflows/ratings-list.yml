@@ -1,0 +1,56 @@
+name: List lesson ratings
+
+# Prints every lesson rating (course, lesson, stars, feedback, who, when),
+# newest first. The repository is private, so only collaborators see the log.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Query the backend container
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i "$CID" python - <<'PY'
+            import asyncio
+            from sqlalchemy import select
+            from app.database import AsyncSessionLocal
+            from app.models.course import Course, Lesson, Section, SectionLesson
+            from app.models.lesson_rating import LessonRating
+            from app.models.user import User
+
+            async def main():
+                async with AsyncSessionLocal() as db:
+                    rows = (await db.execute(
+                        select(LessonRating, Lesson.title, Course.title, User.name, User.email)
+                        .join(Lesson, Lesson.id == LessonRating.lesson_id)
+                        .join(User, User.id == LessonRating.user_id)
+                        .outerjoin(SectionLesson, SectionLesson.lesson_id == Lesson.id)
+                        .outerjoin(Section, Section.id == SectionLesson.section_id)
+                        .outerjoin(Course, Course.id == Section.course_id)
+                        .order_by(LessonRating.updated_at.desc())
+                    )).all()
+                    print(f"{len(rows)} rating row(s)")
+                    for r, lesson, course, name, email in rows:
+                        print("----")
+                        print(f"course:   {course}")
+                        print(f"lesson:   {lesson}")
+                        print(f"stars:    {r.rating}")
+                        print(f"feedback: {r.feedback or '(none)'}")
+                        print(f"by:       {name} <{email}>")
+                        print(f"rated:    {r.created_at:%Y-%m-%d %H:%M} UTC (updated {r.updated_at:%Y-%m-%d %H:%M})")
+            asyncio.run(main())
+            PY
