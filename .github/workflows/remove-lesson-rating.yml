@@ -1,0 +1,66 @@
+name: Remove a lesson rating
+
+# Deletes one student's rating of one lesson (e.g. a rating given by
+# mistake). Matches the student's email and the exact lesson title, and
+# refuses to delete anything unless exactly one rating matches. The email
+# is a run input, so it never lives in the repository.
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: "Email of the student who left the rating"
+        required: true
+      lesson_title:
+        description: "Exact lesson title"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Delete from the backend container
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          RATER_EMAIL: ${{ inputs.email }}
+          LESSON_TITLE: ${{ inputs.lesson_title }}
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          envs: RATER_EMAIL,LESSON_TITLE
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i -e RATER_EMAIL="$RATER_EMAIL" -e LESSON_TITLE="$LESSON_TITLE" "$CID" python - <<'PY'
+            import asyncio, os
+            from sqlalchemy import func, select
+            from app.database import AsyncSessionLocal
+            from app.models.course import Lesson
+            from app.models.lesson_rating import LessonRating
+            from app.models.user import User
+
+            email = os.environ["RATER_EMAIL"].strip().lower()
+            title = os.environ["LESSON_TITLE"].strip()
+
+            async def main():
+                async with AsyncSessionLocal() as db:
+                    rows = (await db.scalars(
+                        select(LessonRating)
+                        .join(User, User.id == LessonRating.user_id)
+                        .join(Lesson, Lesson.id == LessonRating.lesson_id)
+                        .where(func.lower(User.email) == email, Lesson.title == title)
+                    )).all()
+                    assert len(rows) == 1, f"expected exactly 1 matching rating, found {len(rows)}; nothing deleted"
+                    print(f"deleting a {rows[0].rating}-star rating on: {title}")
+                    await db.delete(rows[0])
+                    await db.commit()
+                    left = await db.scalar(select(func.count(LessonRating.id)))
+                    print(f"done; {left} rating(s) left on the site")
+            asyncio.run(main())
+            PY
