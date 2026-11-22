@@ -10,7 +10,7 @@ on:
       script:
         description: "Script to run"
         type: choice
-        options: [create_docker_zero_to_pro]
+        options: [create_docker_zero_to_pro, backfill_newsletter_from_enrollments, site_stats]
         required: true
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
           script: |
             set -e
             case "$SCRIPT" in
-              create_docker_zero_to_pro) ;;
+              create_docker_zero_to_pro|backfill_newsletter_from_enrollments|site_stats) ;;
               *) echo "unknown script: $SCRIPT"; exit 1 ;;
             esac
             cd /opt/wm-lms
