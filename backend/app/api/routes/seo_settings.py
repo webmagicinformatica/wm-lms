@@ -11,6 +11,7 @@ from app.models.course import Course, CourseStatus
 from app.models.learning_path import LearningPath, LearningPathStatus
 from app.models.seo_settings import SeoSettings
 from app.models.user import Role, User
+from app.core.public_cache import cached, invalidate
 from app.schemas.seo_settings import SeoSettingsRead, SeoSettingsUpdate, SitemapEntry, SitemapUrls
 
 router = APIRouter(prefix="/api", tags=["seo-settings"])
@@ -48,12 +49,16 @@ async def update_seo_settings(
     settings.sitemap_include_blog = payload.sitemap_include_blog
     settings.head_scripts = payload.head_scripts
     await db.commit()
+    invalidate("seo-settings")
     return settings
 
 
 @router.get("/public/seo-settings", response_model=SeoSettingsRead)
-async def get_public_seo_settings(db: AsyncSession = Depends(get_db)) -> SeoSettings:
-    return await _get_settings(db)
+async def get_public_seo_settings(db: AsyncSession = Depends(get_db)) -> SeoSettingsRead:
+    async def load() -> SeoSettingsRead:
+        return SeoSettingsRead.model_validate(await _get_settings(db))
+
+    return await cached("seo-settings", load)
 
 
 @router.get("/public/sitemap-urls", response_model=SitemapUrls)

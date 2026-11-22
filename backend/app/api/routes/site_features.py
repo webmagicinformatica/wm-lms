@@ -5,6 +5,7 @@ from app.core.deps import require_role
 from app.database import get_db
 from app.models.site_features import SiteFeatures
 from app.models.user import Role, User
+from app.core.public_cache import cached, invalidate
 from app.schemas.site_features import SiteFeaturesRead, SiteFeaturesUpdate
 from app.services.site_features import get_site_features
 
@@ -30,9 +31,13 @@ async def update_site_features(
     features.all_courses_free = payload.all_courses_free
     features.lesson_discussions_enabled = payload.lesson_discussions_enabled
     await db.commit()
+    invalidate("site-features")
     return features
 
 
 @router.get("/public/site-features", response_model=SiteFeaturesRead)
-async def get_public_site_features(db: AsyncSession = Depends(get_db)) -> SiteFeatures:
-    return await get_site_features(db)
+async def get_public_site_features(db: AsyncSession = Depends(get_db)) -> SiteFeaturesRead:
+    async def load() -> SiteFeaturesRead:
+        return SiteFeaturesRead.model_validate(await get_site_features(db))
+
+    return await cached("site-features", load)

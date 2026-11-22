@@ -7,7 +7,19 @@ from app.config import get_settings
 
 settings = get_settings()
 
-engine = create_async_engine(settings.database_url, echo=False)
+# Bigger than SQLAlchemy's default (5 + 10 overflow), which ran out under
+# traffic bursts and failed whole pages with TimeoutError. Postgres allows
+# 100 connections; this single process uses at most 30. pre_ping drops
+# connections Postgres closed (e.g. after a restart) instead of erroring.
+engine = create_async_engine(
+    settings.database_url,
+    echo=False,
+    pool_size=10,
+    max_overflow=20,
+    pool_timeout=15,
+    pool_pre_ping=True,
+    pool_recycle=1800,
+)
 AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 
