@@ -146,9 +146,11 @@ export default async function CourseDetailPage({
     });
   }
 
-  const includesList: { icon: React.ReactNode; label: string }[] = [
-    { icon: <PlayCircleIcon />, label: `${totalLessons} lesson${totalLessons === 1 ? "" : "s"}` },
-  ];
+  const includesList: { icon: React.ReactNode; label: string }[] = [];
+  // Coming-soon courses hide their curriculum, so there's nothing to count yet.
+  if (totalLessons > 0) {
+    includesList.push({ icon: <PlayCircleIcon />, label: `${totalLessons} lesson${totalLessons === 1 ? "" : "s"}` });
+  }
   const practiceLabs = course.labs.filter(isPracticeLab).length;
   const guidedLabs = course.labs.length - practiceLabs;
   if (practiceLabs > 0) {

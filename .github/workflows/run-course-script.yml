@@ -1,0 +1,42 @@
+name: Run a course setup script
+
+# Runs one of the course scripts in backend/app/scripts inside the live
+# backend container (e.g. create a course skeleton). Scripts are written to
+# be safe to re-run. Add new ones to the list below.
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script to run"
+        type: choice
+        options: [create_docker_zero_to_pro]
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Run in the backend container
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          SCRIPT: ${{ inputs.script }}
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          envs: SCRIPT
+          command_timeout: 5m
+          script: |
+            set -e
+            case "$SCRIPT" in
+              create_docker_zero_to_pro) ;;
+              *) echo "unknown script: $SCRIPT"; exit 1 ;;
+            esac
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec "$CID" python -m "app.scripts.$SCRIPT"
