@@ -7,7 +7,6 @@ import { LabPublic, SectionPublic } from "@/lib/types";
 import { SectionEntry, sectionEntries } from "@/lib/curriculum";
 import { formatCompactDuration } from "@/lib/format";
 import {
-  BeakerIcon,
   CheckCircleIcon,
   ChevronsLeftIcon,
   LockIcon,
@@ -15,6 +14,7 @@ import {
   SearchIcon,
 } from "@/components/ui/icons";
 import { collapseCurriculum } from "@/components/lesson-viewer/lesson-prefs";
+import { LabKindIcon, labKindLabel } from "@/components/lab-kind";
 
 type Current = { currentLessonId?: string; currentQuizId?: string; currentLabId?: string };
 
@@ -53,7 +53,7 @@ function entryHref(slug: string, entry: SectionEntry) {
 /** "Video · 14m", "Reading · 8m", "Lab · 35m", "Quiz · 10 Qs". */
 function entryMeta(entry: SectionEntry) {
   if (entry.kind === "quiz") return `Quiz · ${entry.item.question_count} Q${entry.item.question_count === 1 ? "" : "s"}`;
-  const kind = entry.kind === "lab" ? "Lab" : entry.item.type === "VIDEO" ? "Video" : "Reading";
+  const kind = entry.kind === "lab" ? labKindLabel(entry.item) : entry.item.type === "VIDEO" ? "Video" : "Reading";
   const length = entry.item.duration_seconds ? formatCompactDuration(entry.item.duration_seconds) : null;
   return length ? `${kind} · ${length}` : kind;
 }
@@ -212,7 +212,7 @@ export function LessonSidebar({
                           ) : entry.kind === "quiz" ? (
                             <QuizIcon className="h-2.5 w-2.5" />
                           ) : (
-                            <BeakerIcon className="h-2.5 w-2.5" />
+                            <LabKindIcon lab={entry.item} className="h-2.5 w-2.5" />
                           )}
                         </span>
                         <span className="min-w-0 flex-1 text-[13px] leading-[1.35]">
@@ -272,7 +272,8 @@ export function LessonRail({
             const done = entry.kind === "lesson" && entry.item.completed;
             const open = isCurrent || unlocked || entry.item.is_preview;
             const lessonNumber = entry.kind === "lesson" ? numbers.get(entry.item.id) : undefined;
-            const kindLabel = entry.kind === "lesson" ? `Lesson ${lessonNumber}` : entry.kind === "quiz" ? "Quiz" : "Lab";
+            const kindLabel =
+              entry.kind === "lesson" ? `Lesson ${lessonNumber}` : entry.kind === "quiz" ? "Quiz" : labKindLabel(entry.item);
             // Titles often already start with "Lab:" / "Quiz:"; don't say it twice.
             const label = new RegExp(`^${kindLabel}\\b`, "i").test(entry.item.title)
               ? entry.item.title
@@ -302,7 +303,7 @@ export function LessonRail({
                 ) : entry.kind === "quiz" ? (
                   <QuizIcon className="h-4 w-4" />
                 ) : (
-                  <BeakerIcon className="h-4 w-4" />
+                  <LabKindIcon lab={entry.item} className="h-4 w-4" />
                 )}
               </Link>
             );

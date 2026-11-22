@@ -10,6 +10,13 @@ type Line = { kind: "cmd" | "out" | "ok" | "sys"; text: string };
 
 const PROMPT = "learner@webmagic:~$";
 
+/** A new simulator with the lab's setup (e.g. broken containers) already done. */
+function freshSim(lab: DockerLabDef) {
+  const sim = new DockerSim();
+  for (const cmd of lab.setup ?? []) sim.exec(cmd);
+  return sim;
+}
+
 const INTRO: Line[] = [
   {
     kind: "sys",
@@ -35,7 +42,9 @@ export function DockerLab({
   courseHref?: string;
   courseLabel?: string;
 }) {
-  const simRef = useRef<DockerSim>(new DockerSim());
+  const simRef = useRef<DockerSim | null>(null);
+  if (simRef.current === null) simRef.current = freshSim(lab);
+  const intro: Line[] = lab.intro ? [...INTRO, { kind: "sys", text: lab.intro }] : INTRO;
   const [lines, setLines] = useState<Line[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
   const [history, setHistory] = useState<string[]>([]);
@@ -47,7 +56,7 @@ export function DockerLab({
   const restoredRef = useRef(false);
 
   function runCommand(command: string, fromStep: number, quiet = false) {
-    const sim = simRef.current;
+    const sim = simRef.current ?? (simRef.current = freshSim(lab));
     const result = sim.exec(command);
     let next = fromStep;
     const passed: string[] = [];
@@ -83,13 +92,13 @@ export function DockerLab({
     setLines(
       saved.length
         ? [
-            ...INTRO,
+            ...intro,
             {
               kind: "sys",
               text: `Welcome back: your progress was restored (${idx} of ${lab.steps.length} steps done).`,
             },
           ]
-        : INTRO,
+        : intro,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -153,11 +162,11 @@ export function DockerLab({
   }
 
   function reset() {
-    simRef.current = new DockerSim();
+    simRef.current = freshSim(lab);
     setStepIndex(0);
     setHistory([]);
     setJustPassed(null);
-    setLines(INTRO);
+    setLines(intro);
     saveInputs(lab.slug, []);
     inputRef.current?.focus();
   }
@@ -230,7 +239,7 @@ export function DockerLab({
             ) : (
               <pre
                 key={i}
-                className="whitespace-pre-wrap break-words font-mono text-[#cbd5e1]"
+                className="overflow-x-auto whitespace-pre font-mono text-[#cbd5e1]"
               >
                 {line.text}
               </pre>

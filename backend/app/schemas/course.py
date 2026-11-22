@@ -383,6 +383,10 @@ class CourseCatalogItem(BaseModel):
     coming_soon: bool = False
     # Students actively enrolled (filled in by the catalog endpoints).
     enrollment_count: int = 0
+    # Labs attached to the course, and how many of those are in-browser
+    # practice labs (Lab.simulator set): "Includes 3 practice labs".
+    lab_count: int = 0
+    practice_lab_count: int = 0
 
     model_config = {"populate_by_name": True}
 
@@ -397,7 +401,10 @@ class CourseCatalogItem(BaseModel):
         lessons = [link.lesson for section in course.sections for link in section.lesson_links]
         quizzes = [link.quiz for section in course.sections for link in section.quiz_links]
         labs = [attachment.lab for attachment in course.lab_attachments]
+        unique_labs = {lab.id: lab for lab in labs}
         return cls(
+            lab_count=len(unique_labs),
+            practice_lab_count=sum(1 for lab in unique_labs.values() if lab.simulator),
             id=course.id,
             title=course.title,
             slug=course.slug,
@@ -433,6 +440,9 @@ class CourseCatalogListResponse(BaseModel):
     total: int
     page: int
     page_size: int
+    # Published courses with at least one in-browser practice lab, so the
+    # catalog only offers the "Practice labs" filter when it finds something.
+    practice_lab_course_count: int = 0
 
 
 class CourseCatalogDetail(CourseCatalogItem):

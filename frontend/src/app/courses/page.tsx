@@ -8,6 +8,7 @@ import { CatalogTabs } from "@/components/catalog-tabs";
 import { CourseCard } from "@/components/course-card";
 import { Pagination } from "@/components/admin/pagination";
 import { getSiteFeatures } from "@/lib/site-features";
+import { TerminalIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMetadata({
   title: "All Courses",
@@ -19,17 +20,24 @@ export const metadata: Metadata = pageMetadata({
 export default async function CourseCatalogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category_id?: string; q?: string; page?: string }>;
+  searchParams: Promise<{ category_id?: string; q?: string; page?: string; practice_labs?: string }>;
 }) {
-  const { category_id: categoryFilter, q: searchQuery, page: pageParam } = await searchParams;
+  const { category_id: categoryFilter, q: searchQuery, page: pageParam, practice_labs } = await searchParams;
+  const practiceOnly = practice_labs === "1";
   const live = (await getSiteFeatures()).live_training_enabled;
   const page = Math.max(1, Number(pageParam) || 1);
   const params = new URLSearchParams();
   if (searchQuery) params.set("q", searchQuery);
   if (categoryFilter) params.set("category_id", categoryFilter);
+  if (practiceOnly) params.set("practice_labs", "true");
   params.set("page", String(page));
   const query = `?${params.toString()}`;
-  const { items: courses, total, page_size: pageSize } = await apiFetch<CourseCatalogListResponse>(
+  const {
+    items: courses,
+    total,
+    page_size: pageSize,
+    practice_lab_course_count: practiceCourses = 0,
+  } = await apiFetch<CourseCatalogListResponse>(
     `/api/catalog/courses${query}`,
   );
 
@@ -58,6 +66,25 @@ export default async function CourseCatalogPage({
 
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 py-10">
         <CatalogTabs active="courses" />
+
+        {(practiceCourses > 0 || practiceOnly) && (
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <Link
+              href={practiceOnly ? "/courses" : "/courses?practice_labs=1"}
+              aria-pressed={practiceOnly}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-medium transition-colors ${
+                practiceOnly
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-border bg-surface text-foreground hover:border-accent"
+              }`}
+            >
+              <TerminalIcon className="h-4 w-4" />
+              With in-browser practice labs
+              {practiceOnly ? <span aria-hidden="true">&times;</span> : <span className="text-muted">({practiceCourses})</span>}
+            </Link>
+            <span className="text-xs text-muted">Practise in a realistic terminal on the page. Nothing to install.</span>
+          </div>
+        )}
 
         {searchQuery && (
           <div className="flex items-center gap-2 text-sm text-muted">
@@ -93,7 +120,7 @@ export default async function CourseCatalogPage({
               pageSize={pageSize}
               total={total}
               basePath="/courses"
-              searchParams={{ q: searchQuery, category_id: categoryFilter }}
+              searchParams={{ q: searchQuery, category_id: categoryFilter, practice_labs: practiceOnly ? "1" : undefined }}
             />
           </>
         )}

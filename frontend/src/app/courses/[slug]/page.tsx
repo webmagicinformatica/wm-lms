@@ -32,6 +32,7 @@ import {
   StarIcon,
   TrophyIcon,
   UsersIcon,
+  TerminalIcon,
 } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
@@ -40,6 +41,7 @@ import { sectionEntries } from "@/lib/curriculum";
 import { NotifyMeForm } from "@/components/course/notify-me-form";
 import { ExpandableHtml } from "@/components/expandable-html";
 import { EnrolledCourseView } from "@/components/course/enrolled-course-view";
+import { isPracticeLab, LabKindIcon, PracticeBadge } from "@/components/lab-kind";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -147,8 +149,16 @@ export default async function CourseDetailPage({
   const includesList: { icon: React.ReactNode; label: string }[] = [
     { icon: <PlayCircleIcon />, label: `${totalLessons} lesson${totalLessons === 1 ? "" : "s"}` },
   ];
-  if (course.labs.length > 0) {
-    includesList.push({ icon: <BeakerIcon />, label: `${course.labs.length} hands-on lab${course.labs.length === 1 ? "" : "s"}` });
+  const practiceLabs = course.labs.filter(isPracticeLab).length;
+  const guidedLabs = course.labs.length - practiceLabs;
+  if (practiceLabs > 0) {
+    includesList.push({
+      icon: <TerminalIcon />,
+      label: `${practiceLabs} in-browser practice lab${practiceLabs === 1 ? "" : "s"} (no setup)`,
+    });
+  }
+  if (guidedLabs > 0) {
+    includesList.push({ icon: <BeakerIcon />, label: `${guidedLabs} guided hands-on lab${guidedLabs === 1 ? "" : "s"}` });
   }
   if (course.reference_documents.length > 0) {
     includesList.push({
@@ -384,6 +394,24 @@ export default async function CourseDetailPage({
               </section>
             )}
 
+            {!comingSoon && practiceLabs > 0 && (
+              <section className="flex items-start gap-3 rounded-xl border border-accent/40 bg-accent/10 p-4 shadow-sm">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                  <TerminalIcon className="h-5 w-5" />
+                </span>
+                <div className="flex flex-col gap-1">
+                  <h2 className="text-sm font-semibold text-foreground">
+                    Includes {practiceLabs} in-browser practice lab{practiceLabs === 1 ? "" : "s"}
+                  </h2>
+                  <p className="text-sm text-foreground/80">
+                    Practise in a realistic terminal right on this page, with step-by-step checks and instant feedback.
+                    Nothing to install and no extra account needed.
+                    {guidedLabs > 0 && " Then do the guided labs on the real tools."}
+                  </p>
+                </div>
+              </section>
+            )}
+
             {!comingSoon && infoStrip.length > 0 && (
               <div
                 className="grid gap-3 rounded-2xl border border-border bg-surface p-3 shadow-sm sm:p-4"
@@ -541,7 +569,7 @@ export default async function CourseDetailPage({
                                   ) : entry.kind === "quiz" ? (
                                     <QuizIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
                                   ) : (
-                                    <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                    <LabKindIcon lab={entry.item} className="h-3.5 w-3.5 shrink-0 text-muted" />
                                   )}
                                   <span className="min-w-0 truncate">
                                     {entry.item.title}
@@ -549,6 +577,7 @@ export default async function CourseDetailPage({
                                       <span className="text-xs text-muted"> ({entry.item.question_count} Q)</span>
                                     )}
                                   </span>
+                                  {entry.kind === "lab" && isPracticeLab(entry.item) && <PracticeBadge />}
                                 </span>
                                 {entry.item.is_preview ? (
                                   <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
@@ -580,8 +609,9 @@ export default async function CourseDetailPage({
                         className="flex items-center justify-between gap-2 py-2 text-sm text-foreground hover:text-accent"
                       >
                         <span className="flex min-w-0 items-center gap-2">
-                          <BeakerIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                          <LabKindIcon lab={lab} className="h-3.5 w-3.5 shrink-0 text-muted" />
                           {lab.title}
+                          {isPracticeLab(lab) && <PracticeBadge />}
                         </span>
                         {lab.is_preview ? (
                           <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">

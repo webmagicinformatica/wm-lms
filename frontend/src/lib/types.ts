@@ -554,13 +554,16 @@ export type CourseCatalogItem = {
   coming_soon?: boolean;
   /** Students actively enrolled. */
   enrollment_count?: number;
+  /** In-browser practice labs (Lab.simulator set) among the course's labs. */
+  practice_lab_count?: number;
 };
 
 export type CourseCatalogListResponse = {
   items: CourseCatalogItem[];
   total: number;
   page: number;
-  page_size: number;
+  page_size: number;  /** Published courses that have at least one in-browser practice lab. */
+  practice_lab_course_count?: number;
 };
 
 export type CourseCatalogDetail = CourseCatalogItem & {
