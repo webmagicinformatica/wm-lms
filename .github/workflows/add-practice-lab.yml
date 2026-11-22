@@ -15,7 +15,7 @@ on:
       simulator:
         description: "Practice lab key"
         type: choice
-        options: [docker-first-container]
+        options: [docker-first-container, docker-debug-containers]
         required: true
       title:
         description: "Lab title shown in the course"
@@ -66,13 +66,19 @@ jobs:
             want_section = os.environ.get("SECTION_TITLE", "").strip()
 
             DESCRIPTIONS = {
-                "docker-first-container": "<p>Use the <strong>practice terminal</strong> to run your first web server with Docker: pull an image, start a container, publish a port, read its logs and clean up. It's a safe simulation that runs in your browser, so nothing to install.</p>",
+                "docker-first-container": "<p>A quick warm-up before the guided lab: check Docker, run <code>hello-world</code>, start nginx on port 8080, read its logs and clean up, in a <strong>practice terminal</strong> right here in your browser. Nothing to install.</p><p>Then do the real thing in your codespace in the guided lab.</p>",
+                "docker-debug-containers": "<p>A warm-up before the guided lab: three ShopKart containers are already running, each broken a different way (a crash loop, a wrong port, an out-of-memory kill). Find each cause with <code>ps</code>, <code>logs</code>, <code>inspect</code> and <code>exec</code>, then fix it, in a <strong>practice terminal</strong> right here in your browser.</p><p>Then do the real thing in your codespace in the guided lab.</p>",
             }
 
             async def main():
                 async with AsyncSessionLocal() as db:
                     course = await db.scalar(select(Course).where(Course.slug == slug))
-                    assert course, f"no course with slug {slug}"
+                    if course is None:
+                        rows = (await db.execute(select(Course.slug, Course.title, Course.status).order_by(Course.title))).all()
+                        print(f"no course with slug {slug!r}. Courses on the site:")
+                        for s, t, st in rows:
+                            print(f"  {s}  |  {t}  |  {st.value if hasattr(st, 'value') else st}")
+                        raise SystemExit(1)
                     existing = await db.scalar(
                         select(Lab.id).join(CourseLabAttachment, CourseLabAttachment.lab_id == Lab.id)
                         .where(CourseLabAttachment.course_id == course.id, Lab.simulator == sim)
@@ -100,6 +106,8 @@ jobs:
                     await db.flush()
                     db.add(CourseLabAttachment(course_id=course.id, lab_id=lab.id, section_id=section.id if section else None, order=order))
                     await db.commit()
+                    sections_titles = [s.title for s in sections]
+                    print(f"sections: {sections_titles}")
                     print(f"added lab {lab.id} to {slug}, section {section.title if section else '(none)'!r}, position {order}")
                     print(f"open: /courses/{slug}/labs/{lab.id}")
             asyncio.run(main())

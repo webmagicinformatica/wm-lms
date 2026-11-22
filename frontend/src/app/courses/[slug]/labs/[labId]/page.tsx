@@ -21,6 +21,7 @@ import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
 import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
 import { SimLabPlayer } from "@/components/sim/sim-lab-player";
+import { isPracticeLab, LabKindIcon, labKindLabel } from "@/components/lab-kind";
 
 export async function generateMetadata({
   params,
@@ -104,7 +105,8 @@ export default async function LabPage({
   }
 
   const simulator = unlocked ? (lab?.simulator ?? null) : null;
-  const meta = [simulator ? "Interactive lab" : lab?.video_url ? "Lab · video walkthrough" : "Hands-on lab", labDuration]
+  const practice = isPracticeLab(labMeta ?? lab ?? {});
+  const meta = [labKindLabel(labMeta ?? lab ?? {}), lab?.video_url ? "video walkthrough" : null, labDuration]
     .filter(Boolean)
     .join(" · ");
 
@@ -156,6 +158,26 @@ export default async function LabPage({
               </div>
             ) : (
               <>
+                <p
+                  className={`flex items-start gap-2.5 rounded-[12px] border px-3.5 py-2.5 text-sm ${
+                    practice ? "border-accent/40 bg-accent/10" : "border-border bg-surface"
+                  }`}
+                >
+                  <LabKindIcon lab={labMeta ?? lab} className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
+                  <span className="text-foreground/85">
+                    {practice ? (
+                      <>
+                        <strong className="text-foreground">Practice lab:</strong> runs right here in your browser.
+                        Nothing to install, nothing to sign up for. Type the commands yourself; each step is checked for you.
+                      </>
+                    ) : (
+                      <>
+                        <strong className="text-foreground">Guided lab:</strong> you&apos;ll work with the real tools,
+                        usually with your own free account. Follow the steps below at your own pace.
+                      </>
+                    )}
+                  </span>
+                </p>
                 {simulator && (
                   <SimLabPlayer
                     simulator={simulator}

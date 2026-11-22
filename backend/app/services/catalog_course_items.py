@@ -31,7 +31,7 @@ def path_course_item(
                         preview_lesson_id = link.lesson.id
                         break
     return LearningPathCourseCatalogItem(
-        **base.model_dump(),
+        **base.model_dump(exclude={"lab_count"}),
         stage=item.stage,
         quiz_count=len(quiz_ids),
         lab_count=0 if base.coming_soon else len(course.lab_attachments),

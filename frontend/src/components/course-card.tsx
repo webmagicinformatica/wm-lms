@@ -5,7 +5,7 @@ import { clampPercent, formatDuration } from "@/lib/format";
 import { CourseBanner } from "@/components/course-banner";
 import { CategoryBadge } from "@/components/ui/category-badge";
 import { ToolIconRow } from "@/components/ui/tool-icon-row";
-import { ChevronRightIcon, ClockIcon, LayersIcon, SparkleIcon, StarIcon } from "@/components/ui/icons";
+import { ChevronRightIcon, ClockIcon, LayersIcon, SparkleIcon, StarIcon, TerminalIcon } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 
@@ -91,6 +91,13 @@ export async function CourseCard({
         )}
 
         <ToolIconRow tools={[...course.tools, ...course.certs]} />
+
+        {!course.coming_soon && (course.practice_lab_count ?? 0) > 0 && (
+          <span className="flex w-fit items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent">
+            <TerminalIcon className="h-3.5 w-3.5" />
+            {course.practice_lab_count} practice lab{course.practice_lab_count === 1 ? "" : "s"} · in your browser
+          </span>
+        )}
 
         <div className="flex items-center justify-between gap-2">
           <span className="flex w-fit items-center gap-1.5 rounded-full bg-background px-2.5 py-1 text-xs font-medium text-muted">

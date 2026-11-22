@@ -1,3 +1,4 @@
+import { dockerDebugContainers } from "@/lib/sim/labs/docker-debug-containers";
 import { dockerFirstContainer } from "@/lib/sim/labs/docker-first-container";
 import type { SimLabDef } from "@/lib/sim/types";
 
@@ -11,4 +12,5 @@ import type { SimLabDef } from "@/lib/sim/types";
  * use the real tools with their own accounts. */
 export const SIM_LABS: Record<string, SimLabDef> = {
   [dockerFirstContainer.slug]: dockerFirstContainer,
+  [dockerDebugContainers.slug]: dockerDebugContainers,
 };

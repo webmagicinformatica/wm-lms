@@ -9,7 +9,6 @@ import { formatClockDuration } from "@/lib/format";
 import { CourseCatalogDetail } from "@/lib/types";
 import { PushOptIn } from "@/components/push-opt-in";
 import {
-  BeakerIcon,
   CheckCircleIcon,
   ChevronDownIcon,
   ChevronRightIcon,
@@ -17,6 +16,7 @@ import {
   PlayCircleIcon,
   QuizIcon,
 } from "@/components/ui/icons";
+import { isPracticeLab, LabKindIcon, PracticeBadge } from "@/components/lab-kind";
 
 /**
  * What a student who already has access sees on a course page: the title
@@ -167,11 +167,12 @@ export function EnrolledCourseView({
                                 ) : entry.kind === "quiz" ? (
                                   <QuizIcon className="h-4 w-4 shrink-0 text-muted" />
                                 ) : (
-                                  <BeakerIcon className="h-4 w-4 shrink-0 text-muted" />
+                                  <LabKindIcon lab={entry.item} className="h-4 w-4 shrink-0 text-muted" />
                                 )}
                                 <span className="min-w-0 flex-1 truncate">
                                   {entry.item.title}
                                 </span>
+                                {entry.kind === "lab" && isPracticeLab(entry.item) && <PracticeBadge />}
                                 {entry.kind === "lesson" &&
                                 entry.item.duration_seconds ? (
                                   <span className="shrink-0 text-xs text-muted">
@@ -206,10 +207,11 @@ export function EnrolledCourseView({
                             href={`/courses/${slug}/labs/${lab.id}`}
                             className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-foreground hover:bg-background/60"
                           >
-                            <BeakerIcon className="h-4 w-4 shrink-0 text-muted" />
+                            <LabKindIcon lab={lab} className="h-4 w-4 shrink-0 text-muted" />
                             <span className="min-w-0 flex-1 truncate">
                               {lab.title}
                             </span>
+                            {isPracticeLab(lab) && <PracticeBadge />}
                           </Link>
                         </li>
                       ))}

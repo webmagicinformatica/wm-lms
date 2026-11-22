@@ -25,6 +25,11 @@ type LabBase = {
 
 export type DockerLabDef = LabBase & {
   kind: "docker";
+  /** Commands run silently before the learner starts (e.g. start broken
+   * containers to debug). */
+  setup?: string[];
+  /** Extra line shown in the terminal's welcome message. */
+  intro?: string;
   steps: LabStep<
     import("@/lib/sim/docker-sim").DockerSim,
     import("@/lib/sim/docker-sim").SimEvent

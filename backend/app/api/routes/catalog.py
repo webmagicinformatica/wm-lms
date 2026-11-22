@@ -118,6 +118,7 @@ async def _course_rating_map(
 async def list_catalog_courses(
     q: str | None = Query(default=None, description="Search by title"),
     category_id: UUID | None = Query(default=None),
+    practice_labs: bool = Query(default=False, description="Only courses with in-browser practice labs"),
     page: int = Query(default=1, ge=1),
     page_size: int | None = Query(default=None, ge=1, le=100),
     db: AsyncSession = Depends(get_db),
@@ -131,8 +132,18 @@ async def list_catalog_courses(
         filters.append(Course.title.ilike(contains_pattern(q), escape=LIKE_ESCAPE))
     if category_id:
         filters.append(Course.category_id == category_id)
+    has_practice_lab = Course.id.in_(
+        select(CourseLabAttachment.course_id)
+        .join(Lab, Lab.id == CourseLabAttachment.lab_id)
+        .where(Lab.simulator.is_not(None))
+    )
+    if practice_labs:
+        filters.append(has_practice_lab)
 
     total = await db.scalar(select(func.count()).select_from(Course).where(*filters))
+    practice_lab_course_count = await db.scalar(
+        select(func.count()).select_from(Course).where(Course.status == CourseStatus.PUBLISHED, has_practice_lab)
+    )
 
     query = (
         select(Course)
@@ -163,6 +174,7 @@ async def list_catalog_courses(
         total=total or 0,
         page=page,
         page_size=page_size,
+        practice_lab_course_count=practice_lab_course_count or 0,
     )
 
 

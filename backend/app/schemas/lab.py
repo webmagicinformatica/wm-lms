@@ -107,6 +107,9 @@ class LabPublicRead(BaseModel):
             title=attachment.lab.title,
             duration_seconds=attachment.lab.duration_seconds,
             is_preview=attachment.lab.is_preview,
+            # Public: only says "this is a practice lab" (badge in the
+            # curriculum); the lab itself still needs enrollment to open.
+            simulator=attachment.lab.simulator,
         )
 
     @classmethod
