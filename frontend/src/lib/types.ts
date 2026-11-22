@@ -174,6 +174,8 @@ export type Lab = {
   video_provider: VideoProvider | null;
   duration_seconds: number | null;
   is_preview?: boolean;
+  /** Key of an in-browser practice lab (lib/sim/labs), or null. */
+  simulator?: string | null;
 };
 
 export type AttachedLab = Lab & {
@@ -513,6 +515,7 @@ export type LabPublic = {
   is_preview: boolean;
   description: string | null;
   video_url: string | null;
+  simulator?: string | null;
   resources: LabResourcePublic[];
 };
 

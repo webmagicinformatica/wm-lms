@@ -61,6 +61,11 @@ class Lab(Base):
     # Same carve-out as Lesson/Quiz.is_preview: anyone (even logged out) may
     # open a preview lab, so a free-preview section can include its lab.
     is_preview: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Optional interactive practice that runs in the student's browser (a
+    # simulated Docker terminal, a practice AI chat...), shown on the lab
+    # page above the written instructions. The value is a lab key from the
+    # frontend's lib/sim/labs registry, e.g. "docker-first-container".
+    simulator: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
     instructor: Mapped["User"] = relationship()
     course_links: Mapped[list["CourseLabAttachment"]] = relationship(

@@ -1,25 +1,5 @@
-import type { DockerSim, SimEvent } from "@/lib/sim/docker-sim";
-
-export type LabStep = {
-  title: string;
-  /** What to do and why, shown above the terminal. Plain text, `code` allowed. */
-  instructions: string;
-  /** The command that completes the step (shown on "Show hint"). */
-  hint: string;
-  /** Passes when the learner has done the step. */
-  check: (sim: DockerSim, event: SimEvent) => boolean;
-  /** One-line "what just happened" shown after the step passes. */
-  explain: string;
-};
-
-export type SimLab = {
-  slug: string;
-  title: string;
-  summary: string;
-  minutes: number;
-  level: string;
-  steps: LabStep[];
-};
+import type { DockerSim } from "@/lib/sim/docker-sim";
+import type { DockerLabDef } from "@/lib/sim/types";
 
 const webRunning = (sim: DockerSim) => {
   const c = sim.container("web");
@@ -31,7 +11,11 @@ const webRunning = (sim: DockerSim) => {
   );
 };
 
-export const dockerFirstContainer: SimLab = {
+export const dockerFirstContainer: DockerLabDef = {
+  kind: "docker",
+  doneTitle: "🎉 You ran your first container!",
+  doneBody:
+    "You pulled an image, started a web server, published a port, read its logs and cleaned up: the everyday Docker workflow. Keep experimenting in the terminal, e.g. `docker run -d -p 9090:80 httpd`.",
   slug: "docker-first-container",
   title: "Run your first web server with Docker",
   summary:

@@ -8,6 +8,7 @@ import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Lab, Lesson, Quiz, ReferenceDocument, UploadKind } from "@/lib/types";
+import { SIM_LAB_OPTIONS } from "@/lib/sim/labs/options";
 
 /**
  * Edit forms for standalone content (lesson / lab / quiz / reference doc),
@@ -19,7 +20,8 @@ import { Lab, Lesson, Quiz, ReferenceDocument, UploadKind } from "@/lib/types";
 
 const fieldClass =
   "rounded-md border border-border bg-surface px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
-const formClass = "flex flex-col gap-3 rounded-md border border-border bg-surface p-4";
+const formClass =
+  "flex flex-col gap-3 rounded-md border border-border bg-surface p-4";
 const saveBtn =
   "self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover";
 
@@ -27,56 +29,108 @@ export function ReturnToInput({ value }: { value?: string }) {
   return value ? <input type="hidden" name="return_to" value={value} /> : null;
 }
 
-export function LessonDetailsForm({ lesson, returnTo }: { lesson: Lesson; returnTo?: string }) {
+export function LessonDetailsForm({
+  lesson,
+  returnTo,
+}: {
+  lesson: Lesson;
+  returnTo?: string;
+}) {
   return (
-    <form action={updateLibraryLessonAction.bind(null, lesson.id)} className={formClass}>
+    <form
+      action={updateLibraryLessonAction.bind(null, lesson.id)}
+      className={formClass}
+    >
       <ReturnToInput value={returnTo} />
       <label className="flex flex-col gap-1 text-sm">
         Title
-        <input name="title" defaultValue={lesson.title} required className={fieldClass} />
+        <input
+          name="title"
+          defaultValue={lesson.title}
+          required
+          className={fieldClass}
+        />
       </label>
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">Video (optional)</span>
-        <input name="video_url" defaultValue={lesson.video_url ?? ""} placeholder="YouTube URL" className={fieldClass} />
+        <input
+          name="video_url"
+          defaultValue={lesson.video_url ?? ""}
+          placeholder="YouTube URL"
+          className={fieldClass}
+        />
       </label>
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">
           Duration (minutes)
-          {lesson.video_url ? " — auto-filled from the YouTube video on save; only used as a fallback" : ""}
+          {lesson.video_url
+            ? " — auto-filled from the YouTube video on save; only used as a fallback"
+            : ""}
         </span>
         <input
           name="duration_minutes"
           type="number"
           min={0}
           step="1"
-          defaultValue={lesson.duration_seconds ? Math.round(lesson.duration_seconds / 60) : ""}
+          defaultValue={
+            lesson.duration_seconds
+              ? Math.round(lesson.duration_seconds / 60)
+              : ""
+          }
           placeholder="e.g. 12"
           className={fieldClass}
         />
       </label>
       <div className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">Text / notes (optional)</span>
-        <RichTextEditor name="body_content" defaultValue={lesson.body_content} />
+        <RichTextEditor
+          name="body_content"
+          defaultValue={lesson.body_content}
+        />
       </div>
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" name="is_preview" defaultChecked={lesson.is_preview} /> Free preview
+        <input
+          type="checkbox"
+          name="is_preview"
+          defaultChecked={lesson.is_preview}
+        />{" "}
+        Free preview
       </label>
       <SubmitButton className={saveBtn}>Save</SubmitButton>
     </form>
   );
 }
 
-export function LabDetailsForm({ lab, returnTo }: { lab: Lab; returnTo?: string }) {
+export function LabDetailsForm({
+  lab,
+  returnTo,
+}: {
+  lab: Lab;
+  returnTo?: string;
+}) {
   return (
-    <form action={updateLibraryLabAction.bind(null, lab.id)} className={formClass}>
+    <form
+      action={updateLibraryLabAction.bind(null, lab.id)}
+      className={formClass}
+    >
       <ReturnToInput value={returnTo} />
       <label className="flex flex-col gap-1 text-sm">
         Title
-        <input name="title" defaultValue={lab.title} required className={fieldClass} />
+        <input
+          name="title"
+          defaultValue={lab.title}
+          required
+          className={fieldClass}
+        />
       </label>
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">Video (optional)</span>
-        <input name="video_url" defaultValue={lab.video_url ?? ""} placeholder="YouTube URL" className={fieldClass} />
+        <input
+          name="video_url"
+          defaultValue={lab.video_url ?? ""}
+          placeholder="YouTube URL"
+          className={fieldClass}
+        />
       </label>
       <div className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">Instructions (optional)</span>
@@ -94,46 +148,102 @@ export function LabDetailsForm({ lab, returnTo }: { lab: Lab; returnTo?: string 
           type="number"
           min={0}
           step="1"
-          defaultValue={lab.duration_seconds ? Math.round(lab.duration_seconds / 60) : ""}
+          defaultValue={
+            lab.duration_seconds ? Math.round(lab.duration_seconds / 60) : ""
+          }
           placeholder="e.g. 30"
           className={fieldClass}
         />
       </label>
+      <label className="flex flex-col gap-1 text-sm">
+        <span className="text-xs text-muted">
+          Interactive practice (optional): a simulated terminal or AI chat that
+          runs in the student&apos;s browser, shown above the instructions. No
+          servers needed.
+        </span>
+        <select
+          name="simulator"
+          defaultValue={lab.simulator ?? ""}
+          className={fieldClass}
+        >
+          <option value="">None</option>
+          {SIM_LAB_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </label>
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" name="is_preview" defaultChecked={lab.is_preview ?? false} /> Free preview
-        <span className="text-xs text-muted">(anyone can open it, even without enrolling)</span>
+        <input
+          type="checkbox"
+          name="is_preview"
+          defaultChecked={lab.is_preview ?? false}
+        />{" "}
+        Free preview
+        <span className="text-xs text-muted">
+          (anyone can open it, even without enrolling)
+        </span>
       </label>
       <SubmitButton className={saveBtn}>Save</SubmitButton>
     </form>
   );
 }
 
-export function QuizDetailsForm({ quiz, returnTo }: { quiz: Quiz; returnTo?: string }) {
+export function QuizDetailsForm({
+  quiz,
+  returnTo,
+}: {
+  quiz: Quiz;
+  returnTo?: string;
+}) {
   return (
-    <form action={updateLibraryQuizAction.bind(null, quiz.id)} className={formClass}>
+    <form
+      action={updateLibraryQuizAction.bind(null, quiz.id)}
+      className={formClass}
+    >
       <ReturnToInput value={returnTo} />
       <label className="flex flex-col gap-1 text-sm">
         Title
-        <input name="title" defaultValue={quiz.title} required className={fieldClass} />
+        <input
+          name="title"
+          defaultValue={quiz.title}
+          required
+          className={fieldClass}
+        />
       </label>
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">Description (optional)</span>
-        <textarea name="description" defaultValue={quiz.description ?? ""} rows={2} className={fieldClass} />
+        <textarea
+          name="description"
+          defaultValue={quiz.description ?? ""}
+          rows={2}
+          className={fieldClass}
+        />
       </label>
       <label className="flex flex-col gap-1 text-sm">
-        <span className="text-xs text-muted">Duration (minutes) — feeds into the course&apos;s total duration</span>
+        <span className="text-xs text-muted">
+          Duration (minutes) — feeds into the course&apos;s total duration
+        </span>
         <input
           name="duration_minutes"
           type="number"
           min={0}
           step="1"
-          defaultValue={quiz.duration_seconds ? Math.round(quiz.duration_seconds / 60) : ""}
+          defaultValue={
+            quiz.duration_seconds ? Math.round(quiz.duration_seconds / 60) : ""
+          }
           placeholder="e.g. 10"
           className={fieldClass}
         />
       </label>
       <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" name="is_preview" defaultChecked={quiz.is_preview} /> Free preview
+        <input
+          type="checkbox"
+          name="is_preview"
+          defaultChecked={quiz.is_preview}
+        />{" "}
+        Free preview
       </label>
       <SubmitButton className={saveBtn}>Save</SubmitButton>
     </form>
@@ -151,20 +261,38 @@ export function ReferenceDocDetailsForm({
 }) {
   const fileInputId = `${idPrefix}-file-url`;
   return (
-    <form action={updateLibraryReferenceDocAction.bind(null, doc.id)} className={formClass}>
+    <form
+      action={updateLibraryReferenceDocAction.bind(null, doc.id)}
+      className={formClass}
+    >
       <ReturnToInput value={returnTo} />
       <label className="flex flex-col gap-1 text-sm">
         Title
-        <input name="title" defaultValue={doc.title} required className={fieldClass} />
+        <input
+          name="title"
+          defaultValue={doc.title}
+          required
+          className={fieldClass}
+        />
       </label>
       <label className="flex flex-col gap-1 text-sm">
         File URL
-        <input id={fileInputId} name="file_url" defaultValue={doc.file_url} required className={fieldClass} />
+        <input
+          id={fileInputId}
+          name="file_url"
+          defaultValue={doc.file_url}
+          required
+          className={fieldClass}
+        />
       </label>
       <FileUploadField targetInputId={fileInputId} kind="REFERENCE_DOC" />
       <label className="flex flex-col gap-1 text-sm">
         File type
-        <input name="file_type" defaultValue={doc.file_type} className={fieldClass} />
+        <input
+          name="file_type"
+          defaultValue={doc.file_type}
+          className={fieldClass}
+        />
       </label>
       <SubmitButton className={saveBtn}>Save</SubmitButton>
     </form>
@@ -184,11 +312,19 @@ export function ResourceAddForm({
   returnTo?: string;
 }) {
   return (
-    <form action={action} className="flex flex-col gap-3 rounded-md border border-dashed border-border p-3">
+    <form
+      action={action}
+      className="flex flex-col gap-3 rounded-md border border-dashed border-border p-3"
+    >
       <ReturnToInput value={returnTo} />
       <label className="flex flex-col gap-1 text-sm">
         Title
-        <input name="title" required className={fieldClass} placeholder="e.g. Cheat sheet" />
+        <input
+          name="title"
+          required
+          className={fieldClass}
+          placeholder="e.g. Cheat sheet"
+        />
       </label>
       <label className="flex flex-col gap-1 text-sm">
         Type
@@ -199,7 +335,13 @@ export function ResourceAddForm({
       </label>
       <label className="flex flex-col gap-1 text-sm">
         URL
-        <input id={urlInputId} name="url" required className={fieldClass} placeholder="https://..." />
+        <input
+          id={urlInputId}
+          name="url"
+          required
+          className={fieldClass}
+          placeholder="https://..."
+        />
       </label>
       <FileUploadField targetInputId={urlInputId} kind={uploadKind} />
       <SubmitButton className={saveBtn}>Add resource</SubmitButton>

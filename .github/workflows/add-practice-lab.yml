@@ -1,0 +1,107 @@
+name: Add practice lab to a course
+
+# Creates a course lab that plays an in-browser practice simulator (see
+# frontend/src/lib/sim/labs) and attaches it to the course, at the end of
+# the chosen section (default: the last one). Only enrolled students can
+# open it, like any course lab. Skips if the course already has a lab with
+# this simulator.
+
+on:
+  workflow_dispatch:
+    inputs:
+      course_slug:
+        description: "Course URL slug, e.g. ai-for-beginners"
+        required: true
+      simulator:
+        description: "Practice lab key"
+        type: choice
+        options: [ai-prompt-basics, docker-first-container]
+        required: true
+      title:
+        description: "Lab title shown in the course"
+        required: true
+      minutes:
+        description: "Estimated minutes"
+        required: true
+        default: "15"
+      section_title:
+        description: "Put it in this section (exact title). Empty = last section"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Create and attach from the backend container
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          COURSE_SLUG: ${{ inputs.course_slug }}
+          SIMULATOR: ${{ inputs.simulator }}
+          LAB_TITLE: ${{ inputs.title }}
+          MINUTES: ${{ inputs.minutes }}
+          SECTION_TITLE: ${{ inputs.section_title }}
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          envs: COURSE_SLUG,SIMULATOR,LAB_TITLE,MINUTES,SECTION_TITLE
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i -e COURSE_SLUG="$COURSE_SLUG" -e SIMULATOR="$SIMULATOR" -e LAB_TITLE="$LAB_TITLE" -e MINUTES="$MINUTES" -e SECTION_TITLE="$SECTION_TITLE" "$CID" python - <<'PY'
+            import asyncio, os
+            from sqlalchemy import func, select
+            from app.database import AsyncSessionLocal
+            from app.models.course import Course, Section, SectionLesson
+            from app.models.lab import CourseLabAttachment, Lab
+
+            slug, sim = os.environ["COURSE_SLUG"].strip(), os.environ["SIMULATOR"].strip()
+            title, minutes = os.environ["LAB_TITLE"].strip(), int(os.environ.get("MINUTES") or 15)
+            want_section = os.environ.get("SECTION_TITLE", "").strip()
+
+            DESCRIPTIONS = {
+                "ai-prompt-basics": "<p>Practise writing prompts with a <strong>practice AI assistant</strong> that runs right here in your browser. Follow the steps: each one adds an ingredient of a great prompt (context, tone, length, a role, a format) and you'll see the answer improve.</p><p>Afterwards, try the same prompts in ChatGPT, Gemini, Claude or Copilot.</p>",
+                "docker-first-container": "<p>Use the <strong>practice terminal</strong> to run your first web server with Docker: pull an image, start a container, publish a port, read its logs and clean up. It's a safe simulation that runs in your browser, so nothing to install.</p>",
+            }
+
+            async def main():
+                async with AsyncSessionLocal() as db:
+                    course = await db.scalar(select(Course).where(Course.slug == slug))
+                    assert course, f"no course with slug {slug}"
+                    existing = await db.scalar(
+                        select(Lab.id).join(CourseLabAttachment, CourseLabAttachment.lab_id == Lab.id)
+                        .where(CourseLabAttachment.course_id == course.id, Lab.simulator == sim)
+                    )
+                    if existing:
+                        print(f"course already has this practice lab ({existing}); nothing to do")
+                        return
+                    sections = list(await db.scalars(select(Section).where(Section.course_id == course.id).order_by(Section.order)))
+                    section = None
+                    if want_section:
+                        section = next((s for s in sections if s.title.strip().lower() == want_section.lower()), None)
+                        assert section, f"no section titled {want_section!r}; sections: {[s.title for s in sections]}"
+                    elif sections:
+                        section = sections[-1]
+                    order = 0
+                    if section is not None:
+                        lessons = await db.scalar(select(func.max(SectionLesson.order)).where(SectionLesson.section_id == section.id)) or 0
+                        labs = await db.scalar(select(func.max(CourseLabAttachment.order)).where(CourseLabAttachment.section_id == section.id)) or 0
+                        order = max(lessons, labs) + 1
+                    lab = Lab(
+                        instructor_id=course.instructor_id, title=title, description=DESCRIPTIONS.get(sim),
+                        duration_seconds=minutes * 60, is_preview=False, simulator=sim,
+                    )
+                    db.add(lab)
+                    await db.flush()
+                    db.add(CourseLabAttachment(course_id=course.id, lab_id=lab.id, section_id=section.id if section else None, order=order))
+                    await db.commit()
+                    print(f"added lab {lab.id} to {slug}, section {section.title if section else '(none)'!r}, position {order}")
+                    print(f"open: /courses/{slug}/labs/{lab.id}")
+            asyncio.run(main())
+            PY

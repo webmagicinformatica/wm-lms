@@ -5,21 +5,34 @@ import { redirect } from "next/navigation";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import { LabPublic } from "@/lib/types";
-import { flattenCurriculum } from "@/lib/curriculum";
+import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
-import { LessonRail, LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
+import {
+  LessonRail,
+  LessonSidebar,
+} from "@/components/lesson-viewer/lesson-sidebar";
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
 import { VideoEmbed } from "@/components/lesson-viewer/video-embed";
 import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
-import { LessonLayout, TheatreToggle } from "@/components/lesson-viewer/lesson-layout";
+import {
+  LessonLayout,
+  TheatreToggle,
+} from "@/components/lesson-viewer/lesson-layout";
 import { LessonTab, LessonTabs } from "@/components/lesson-viewer/lesson-tabs";
 import { ResourceList } from "@/components/lesson-viewer/resource-list";
-import { AskInstructorContent, showAskInstructor } from "@/components/lesson-viewer/ask-instructor";
+import {
+  AskInstructorContent,
+  showAskInstructor,
+} from "@/components/lesson-viewer/ask-instructor";
 import { LockIcon } from "@/components/ui/icons";
 import { getSiteFeatures } from "@/lib/site-features";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
-import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
+import {
+  curriculumItemMetadata,
+  getCatalogCourse,
+} from "@/lib/curriculum-metadata";
+import { SimLabPlayer } from "@/components/sim/sim-lab-player";
 
 export async function generateMetadata({
   params,
@@ -42,7 +55,9 @@ export default async function LabPage({
   let lab: LabPublic | null = null;
   let requiresEnrollment = false;
   try {
-    lab = await apiFetch<LabPublic>(`/api/labs/${labId}/content?course_id=${course.id}`);
+    lab = await apiFetch<LabPublic>(
+      `/api/labs/${labId}/content?course_id=${course.id}`,
+    );
   } catch (err) {
     if (!(err instanceof ApiError)) throw err;
     if (err.status === 401) {
@@ -61,14 +76,20 @@ export default async function LabPage({
   const labMeta = course.labs.find((l) => l.id === labId);
 
   const curriculum = flattenCurriculum(course.sections, course.labs);
-  const currentCurriculumIndex = curriculum.findIndex((item) => item.kind === "lab" && item.id === labId);
-  const prevItem = currentCurriculumIndex > 0 ? curriculum[currentCurriculumIndex - 1] : null;
+  const currentCurriculumIndex = curriculum.findIndex(
+    (item) => item.kind === "lab" && item.id === labId,
+  );
+  const prevItem =
+    currentCurriculumIndex > 0 ? curriculum[currentCurriculumIndex - 1] : null;
   const nextItem =
-    currentCurriculumIndex >= 0 && currentCurriculumIndex < curriculum.length - 1
+    currentCurriculumIndex >= 0 &&
+    currentCurriculumIndex < curriculum.length - 1
       ? curriculum[currentCurriculumIndex + 1]
       : null;
 
-  const labDuration = labMeta?.duration_seconds ? formatDuration(labMeta.duration_seconds) : null;
+  const labDuration = labMeta?.duration_seconds
+    ? formatDuration(labMeta.duration_seconds)
+    : null;
 
   const [session, wholeCourseUnlocked, siteFeatures] = await Promise.all([
     getOptionalSession(),
@@ -89,7 +110,9 @@ export default async function LabPage({
       content: lab.description ? (
         <TextLesson html={lab.description} />
       ) : (
-        <p className="text-[15px] text-muted">No instructions available for this lab.</p>
+        <p className="text-[15px] text-muted">
+          No instructions available for this lab.
+        </p>
       ),
     });
     if (resources.length > 0) {
@@ -102,7 +125,17 @@ export default async function LabPage({
     }
   }
 
-  const meta = [lab?.video_url ? "Lab · video walkthrough" : "Hands-on lab", labDuration].filter(Boolean).join(" · ");
+  const simulator = unlocked ? (lab?.simulator ?? null) : null;
+  const meta = [
+    simulator
+      ? "Interactive lab"
+      : lab?.video_url
+        ? "Lab · video walkthrough"
+        : "Hands-on lab",
+    labDuration,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <>
@@ -112,20 +145,40 @@ export default async function LabPage({
         current={{ kind: "lab", id: labId }}
         role={role}
         askInstructor={
-          showAskInstructor(siteFeatures.live_training_enabled, role) ? <AskInstructorContent course={course} /> : null
+          showAskInstructor(siteFeatures.live_training_enabled, role) ? (
+            <AskInstructorContent course={course} />
+          ) : null
         }
       />
       <main className="flex flex-1 flex-col bg-background">
         <LessonLayout
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={wholeCourseUnlocked} />}
-          rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={wholeCourseUnlocked} />}
+          sidebar={
+            <LessonSidebar
+              slug={slug}
+              sections={course.sections}
+              labs={course.labs}
+              currentLabId={labId}
+              unlocked={wholeCourseUnlocked}
+            />
+          }
+          rail={
+            <LessonRail
+              slug={slug}
+              sections={course.sections}
+              labs={course.labs}
+              currentLabId={labId}
+              unlocked={wholeCourseUnlocked}
+            />
+          }
         >
           <>
             {hasVideo && lab?.video_url && <VideoEmbed url={lab.video_url} />}
 
             <div className="flex flex-wrap items-start gap-x-2 gap-y-3">
               <div className="mr-2 flex min-w-[min(100%,16rem)] flex-1 flex-col gap-1">
-                <h1 className="text-2xl font-bold text-foreground">{labMeta?.title ?? "Lab"}</h1>
+                <h1 className="text-2xl font-bold text-foreground">
+                  {labMeta?.title ?? "Lab"}
+                </h1>
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
                   {meta}
                   {labMeta?.is_preview && (
@@ -141,8 +194,13 @@ export default async function LabPage({
             {!unlocked || !lab ? (
               <div className="flex flex-col items-center gap-3 rounded-[14px] border border-dashed border-border bg-surface px-4 py-16 text-center">
                 <LockIcon className="h-8 w-8 text-muted" />
-                <h2 className="text-base font-semibold text-foreground">Enrollment required</h2>
-                <p className="max-w-sm text-sm text-muted">This lab is only available to students enrolled in {course.title}.</p>
+                <h2 className="text-base font-semibold text-foreground">
+                  Enrollment required
+                </h2>
+                <p className="max-w-sm text-sm text-muted">
+                  This lab is only available to students enrolled in{" "}
+                  {course.title}.
+                </p>
                 <Link
                   href={`/courses/${slug}#enroll`}
                   className="mt-1 inline-flex min-h-11 items-center rounded-[10px] bg-accent px-4 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
@@ -151,7 +209,26 @@ export default async function LabPage({
                 </Link>
               </div>
             ) : (
-              <LessonTabs tabs={tabs} label="Lab details" />
+              <>
+                {simulator && (
+                  <SimLabPlayer
+                    simulator={simulator}
+                    courseHref={
+                      nextItem
+                        ? curriculumItemHref(slug, nextItem)
+                        : `/courses/${slug}`
+                    }
+                    courseLabel={
+                      nextItem
+                        ? "Continue to the next item"
+                        : "Back to the course"
+                    }
+                  />
+                )}
+                {(!simulator || lab.description || resources.length > 0) && (
+                  <LessonTabs tabs={tabs} label="Lab details" />
+                )}
+              </>
             )}
 
             <ItemNav slug={slug} prev={prevItem} next={nextItem} />
