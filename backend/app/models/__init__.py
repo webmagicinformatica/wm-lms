@@ -112,6 +112,7 @@ from app.models.taxonomy import (
     student_profile_skills,
 )
 from app.models.notifications import (
+    NotificationDelivery,
     NotificationKind,
     NotificationLog,
     NotificationSettings,
@@ -124,6 +125,7 @@ __all__ = [
     "SitePageView",
     "SiteVisitor",
     "NotificationKind",
+    "NotificationDelivery",
     "NotificationLog",
     "NotificationSettings",
     "PushSubscription",

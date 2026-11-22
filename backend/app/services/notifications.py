@@ -22,7 +22,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from py_vapid import Vapid02
 from pywebpush import WebPushException, webpush
-from sqlalchemy import and_, or_, select, update
+from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
@@ -31,6 +31,7 @@ from app.models.course import Course, CourseStatus
 from app.models.course_waitlist import CourseWaitlistEntry
 from app.models.enrollment import Enrollment, EnrollmentStatus
 from app.models.notifications import (
+    NotificationDelivery,
     NotificationKind,
     NotificationLog,
     NotificationSettings,
@@ -199,6 +200,18 @@ async def touch_activity(db: AsyncSession, user: User | None) -> None:
     if user is None:
         return
     now = datetime.now(timezone.utc)
+    # Back after a come-back reminder: mark those reminders as worked.
+    if user.last_inactivity_reminder_at is not None and (
+        user.last_active_at is None or user.last_active_at < user.last_inactivity_reminder_at
+    ):
+        await db.execute(
+            update(NotificationDelivery)
+            .where(NotificationDelivery.user_id == user.id, NotificationDelivery.returned_at.is_(None))
+            .values(returned_at=now)
+        )
+        if user.last_active_at is not None and now - user.last_active_at < ACTIVITY_TOUCH_INTERVAL:
+            await db.commit()
+            return
     if user.last_active_at is not None and now - user.last_active_at < ACTIVITY_TOUCH_INTERVAL:
         return
     await db.execute(
@@ -265,6 +278,48 @@ async def announce_new_course(course_id: UUID) -> None:
             await record_error(exc, source="notifications", method="announce_new_course", path=str(course_id))
 
 
+def latest_published_enrollment_at():
+    """When the student last enrolled in a published course (correlated to
+    User): the starting point for someone who enrolled but never opened a
+    lesson."""
+    return (
+        select(func.max(Enrollment.enrolled_at))
+        .join(Course, Course.id == Enrollment.course_id)
+        .where(
+            Enrollment.user_id == User.id,
+            Enrollment.status == EnrollmentStatus.ACTIVE,
+            Course.status == CourseStatus.PUBLISHED,
+        )
+        .correlate(User)
+        .scalar_subquery()
+    )
+
+
+def away_filters(settings: NotificationSettings, now: datetime) -> list:
+    """Students enrolled in a published course who haven't opened a lesson
+    for `inactivity_days`, counting from their last lesson, or from when they
+    enrolled if they never started."""
+    cutoff = now - timedelta(days=max(settings.inactivity_days, 1))
+    enrolled_at = latest_published_enrollment_at()
+    return [
+        User.role == Role.STUDENT,
+        enrolled_at.is_not(None),
+        func.coalesce(User.last_active_at, enrolled_at) < cutoff,
+    ]
+
+
+def due_for_reminder_filters(settings: NotificationSettings, now: datetime) -> list:
+    """away_filters + not yet at the reminder limit + a week since the last one."""
+    return [
+        *away_filters(settings, now),
+        User.inactivity_reminders_sent < settings.inactivity_max_reminders,
+        or_(
+            User.last_inactivity_reminder_at.is_(None),
+            User.last_inactivity_reminder_at <= now - REMINDER_SPACING,
+        ),
+    ]
+
+
 async def run_inactivity_reminders(force: bool = False) -> NotificationLog | None:
     """Remind students who haven't opened a lesson for `inactivity_days`:
     by push where they allowed it, otherwise by email (if enabled). At most
@@ -281,23 +336,10 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
         settings.inactivity_last_run_at = now
         await db.commit()
 
-        cutoff = now - timedelta(days=max(settings.inactivity_days, 1))
-        users = (
-            await db.scalars(
-                select(User).where(
-                    User.role == Role.STUDENT,
-                    User.last_active_at.is_not(None),
-                    User.last_active_at < cutoff,
-                    User.inactivity_reminders_sent < settings.inactivity_max_reminders,
-                    or_(
-                        User.last_inactivity_reminder_at.is_(None),
-                        User.last_inactivity_reminder_at <= now - REMINDER_SPACING,
-                    ),
-                )
-            )
-        ).all()
+        users = (await db.scalars(select(User).where(*due_for_reminder_filters(settings, now)))).all()
 
         total_sent = total_failed = emails = reminded = 0
+        delivery_ids: list[UUID] = []
         for user in users:
             # The course to come back to: their most recent active enrollment
             # in a published course.
@@ -310,7 +352,15 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
             )
             if course is None:
                 continue
-            url = site_url(f"/courses/{course.slug}")
+            course_url = site_url(f"/courses/{course.slug}")
+            # The link goes through /r/<id> so a click is recorded, then on to the course.
+            delivery = NotificationDelivery(
+                user_id=user.id, course_id=course.id, kind=NotificationKind.INACTIVITY, channel="push",
+                target_url=course_url, sent_at=now,
+            )
+            db.add(delivery)
+            await db.flush()
+            url = site_url(f"/r/{delivery.id}")
             context = {"course_title": course.title, "user_name": user.name.split(" ")[0] if user.name else "there"}
             title = render(settings.inactivity_title, context)
             body = render(settings.inactivity_body, context)
@@ -332,7 +382,9 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
                 )
                 emails += 1
                 emailed = True
+                delivery.channel = "email"
             if sent or emailed:
+                delivery_ids.append(delivery.id)
                 reminded += 1
                 await db.execute(
                     update(User)
@@ -343,10 +395,13 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
                     )
                 )
                 await db.commit()
+            else:
+                await db.delete(delivery)
+                await db.commit()
 
         if reminded == 0 and not force:
             return None
-        return await _log(
+        entry = await _log(
             db,
             NotificationKind.INACTIVITY,
             "Come-back reminders",
@@ -357,6 +412,12 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
             total_failed,
             emails=emails,
         )
+        if delivery_ids:
+            await db.execute(
+                update(NotificationDelivery).where(NotificationDelivery.id.in_(delivery_ids)).values(log_id=entry.id)
+            )
+            await db.commit()
+        return entry
 
 
 async def broadcast(db: AsyncSession, *, title: str, body: str, url: str, admin_id: UUID) -> NotificationLog:

@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -11,9 +11,12 @@ from app.core.rate_limit import rate_limit
 from app.core.pagination import PageParams, paginate_scalars
 from app.database import get_db
 from app.schemas.pagination import Page
-from app.models.notifications import NotificationLog, PushSubscription
+from app.models.course import Course
+from app.models.notifications import NotificationDelivery, NotificationKind, NotificationLog, PushSubscription
 from app.models.user import Role, User
 from app.schemas.notifications import (
+    ReminderReport,
+    ReminderRow,
     BroadcastRequest,
     NotificationLogRead,
     NotificationOverview,
@@ -131,11 +134,8 @@ async def _stats(db: AsyncSession) -> NotificationStats:
     signed_in = await db.scalar(
         select(func.count(PushSubscription.id)).where(PushSubscription.user_id.is_not(None))
     ) or 0
-    cutoff = datetime.now(timezone.utc) - timedelta(days=settings.inactivity_days)
     inactive = await db.scalar(
-        select(func.count(User.id)).where(
-            User.role == Role.STUDENT, User.last_active_at.is_not(None), User.last_active_at < cutoff
-        )
+        select(func.count(User.id)).where(*svc.away_filters(settings, datetime.now(timezone.utc)))
     ) or 0
     return NotificationStats(
         devices=devices, devices_signed_in=signed_in, devices_visitors=devices - signed_in,
@@ -204,6 +204,71 @@ async def send_broadcast(
 ) -> NotificationLog:
     url = svc.site_url(payload.url) if payload.url.startswith("/") else payload.url
     return await svc.broadcast(db, title=payload.title, body=payload.body, url=url, admin_id=admin.id)
+
+
+@router.post("/public/r/{delivery_id}")
+async def open_reminder_link(delivery_id: UUID, db: AsyncSession = Depends(get_db)) -> dict:
+    """A reminder's link was opened (the frontend's /r/<id> calls this):
+    record the first click and return where to send them."""
+    delivery = await db.get(NotificationDelivery, delivery_id)
+    if delivery is None:
+        return {"url": svc.site_url("/student/my-courses")}
+    if delivery.clicked_at is None:
+        delivery.clicked_at = datetime.now(timezone.utc)
+        await db.commit()
+    return {"url": delivery.target_url}
+
+
+@router.get("/admin/notifications/reminders", response_model=ReminderReport)
+async def reminder_report(
+    days: int = Query(default=30, ge=1, le=365),
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> ReminderReport:
+    """Are come-back reminders working? Who was reminded, who clicked, who
+    came back and opened a lesson, plus who is waiting for one."""
+    now = datetime.now(timezone.utc)
+    since = now - timedelta(days=days)
+    settings = await svc.get_notification_settings(db)
+    D = NotificationDelivery
+    in_window = (D.kind == NotificationKind.INACTIVITY, D.sent_at >= since)
+
+    async def count(*extra) -> int:
+        return await db.scalar(select(func.count(D.id)).where(*in_window, *extra)) or 0
+
+    rows = (
+        await db.execute(
+            select(D, User.name, User.email, Course.title)
+            .join(User, User.id == D.user_id)
+            .outerjoin(Course, Course.id == D.course_id)
+            .where(*in_window)
+            .order_by(D.sent_at.desc())
+            .limit(200)
+        )
+    ).all()
+    away = svc.away_filters(settings, now)
+    return ReminderReport(
+        days=days,
+        reminded=await count(),
+        by_push=await count(D.channel == "push"),
+        by_email=await count(D.channel == "email"),
+        clicked=await count(D.clicked_at.is_not(None)),
+        came_back=await count(D.returned_at.is_not(None)),
+        away_now=await db.scalar(select(func.count(User.id)).where(*away)) or 0,
+        due_next_run=await db.scalar(
+            select(func.count(User.id)).where(*svc.due_for_reminder_filters(settings, now))
+        ) or 0,
+        maxed_out=await db.scalar(
+            select(func.count(User.id)).where(*away, User.inactivity_reminders_sent >= settings.inactivity_max_reminders)
+        ) or 0,
+        items=[
+            ReminderRow(
+                id=d.id, name=name, email=email, course_title=title, channel=d.channel,
+                sent_at=d.sent_at, clicked_at=d.clicked_at, returned_at=d.returned_at,
+            )
+            for d, name, email, title in rows
+        ],
+    )
 
 
 @router.post("/admin/notifications/run-reminders", response_model=NotificationLogRead | None)
