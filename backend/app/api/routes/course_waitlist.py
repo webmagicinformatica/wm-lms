@@ -25,7 +25,10 @@ from app.schemas.course_waitlist import (
     CourseWaitlistJoinResult,
     CourseWaitlistPage,
 )
+from app.config import get_settings
+from app.models.newsletter import NewsletterSubscriber
 from app.services.google_contacts import sync_google_contact
+from app.services.mailer import trigger_email
 
 router = APIRouter(prefix="/api", tags=["course-waitlist"])
 
@@ -55,12 +58,17 @@ async def join_course_waitlist(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Please enter your name and email."
         )
 
+    # "Notify me" also signs them up for email updates (the newsletter list).
+    if await db.scalar(select(NewsletterSubscriber.id).where(NewsletterSubscriber.email == email)) is None:
+        db.add(NewsletterSubscriber(email=email))
+
     existing = await db.scalar(
         select(CourseWaitlistEntry).where(
             CourseWaitlistEntry.course_id == course.id, CourseWaitlistEntry.email == email
         )
     )
     if existing is not None:
+        await db.commit()
         return CourseWaitlistJoinResult(joined=True, already_on_list=True)
 
     db.add(
@@ -70,6 +78,12 @@ async def join_course_waitlist(
     )
     await db.commit()
     sync_google_contact("course_waitlist", name, email, phone)
+    site = get_settings().frontend_base_url.rstrip("/")
+    trigger_email(
+        "course_waitlist_joined",
+        email,
+        {"user_name": name.split()[0] if name else "there", "course_title": course.title, "course_url": f"{site}/courses/{course.slug}"},
+    )
     return CourseWaitlistJoinResult(joined=True, already_on_list=False)
 
 

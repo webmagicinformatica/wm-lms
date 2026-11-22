@@ -53,19 +53,36 @@ export function CourseMetaForm({ course, categories }: { course: Course; categor
             </div>
           </FieldGroup>
 
-          <FieldGroup title="Course includes">
+          <FieldGroup title="Highlights">
             <label className="flex flex-col gap-1 text-sm">
               One per line
               <textarea
                 name="highlights"
                 rows={4}
-                placeholder={"Downloadable resources\n24/7 doubt support"}
+                placeholder={"One real app all the way through\nEvery lab has starter files and answers"}
                 defaultValue={course.highlights.join("\n")}
                 className={fieldClass}
               />
               <span className="text-xs text-muted">
-                Shown as extra bullets under &quot;This course includes&quot; on the course page,
-                alongside the auto-generated lesson count, certificate, and lifetime access.
+                The &quot;Highlights&quot; box near the top of the course page: what makes this course worth taking.
+              </span>
+            </label>
+          </FieldGroup>
+
+          <FieldGroup title="This course includes">
+            <label className="flex flex-col gap-1 text-sm">
+              Extra items, one per line
+              <textarea
+                name="includes"
+                rows={4}
+                placeholder={"Starter files and solutions for every lab\nDownloadable cheat sheet\nAccess on mobile and desktop"}
+                defaultValue={(course.includes ?? []).join("\n")}
+                className={fieldClass}
+              />
+              <span className="text-xs text-muted">
+                Added to the &quot;This course includes&quot; list in the course page sidebar. These are filled in
+                automatically: video lessons (and hours), readings, guided labs, practice labs, quizzes, reference
+                documents, certificate of completion and lifetime access.
               </span>
             </label>
           </FieldGroup>

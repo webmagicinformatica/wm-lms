@@ -74,6 +74,8 @@ export type Course = {
   included_in_subscription: boolean;
   certificate_enabled: boolean;
   highlights: string[];
+  /** Extra "This course includes" bullets. */
+  includes?: string[];
   who_this_is_for: string[];
   prerequisites: string[];
   learning_outcomes: string[];
@@ -571,6 +573,7 @@ export type CourseCatalogDetail = CourseCatalogItem & {
   labs: LabPublic[];
   reference_documents: ReferenceDocumentPublic[];
   highlights: string[];
+  includes?: string[];
   who_this_is_for: string[];
   prerequisites: string[];
   learning_outcomes: string[];

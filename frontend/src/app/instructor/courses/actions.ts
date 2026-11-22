@@ -90,6 +90,8 @@ export async function updateCourseAction(courseId: string, formData: FormData) {
     included_in_subscription: formData.get("included_in_subscription") === "on",
     certificate_enabled: formData.get("certificate_enabled") === "on",
     highlights: parseLines(formData.get("highlights")),
+    // Only sent when the form has the field, so other forms don't wipe it.
+    ...(formData.has("includes") ? { includes: parseLines(formData.get("includes")) } : {}),
     who_this_is_for: parseLines(formData.get("who_this_is_for")),
     prerequisites: parseLines(formData.get("prerequisites")),
     learning_outcomes: parseLines(formData.get("learning_outcomes")),

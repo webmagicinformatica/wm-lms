@@ -79,6 +79,9 @@ class Course(Base):
     # includes" list on the course page, on top of the auto-computed ones
     # (lesson count, certificate, etc).
     highlights: Mapped[list[str]] = mapped_column(JSON, default=list)
+    # Extra bullets for "This course includes" on the course page, after the
+    # automatic ones (lessons, quizzes, labs, certificate...).
+    includes: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
     # Course-page copy: who the course targets, what a student should already
     # know, and what they'll be able to do after finishing it.
     who_this_is_for: Mapped[list[str]] = mapped_column(JSON, default=list)

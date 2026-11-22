@@ -3,11 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
-import {
-  getPushPublicKeyAction,
-  removePushSubscriptionAction,
-  savePushSubscriptionAction,
-} from "@/app/actions/push";
+import { removePushSubscriptionAction, savePushSubscriptionAction } from "@/app/actions/push";
+import { PUSH_CHANGED_EVENT, subscribeThisBrowser, subscriptionToJSON } from "@/lib/push-client";
 import { BellIcon, CloseIcon } from "@/components/ui/icons";
 
 type State = "hidden" | "prompt" | "working" | "subscribed" | "denied" | "ios-install" | "error";
@@ -21,7 +18,7 @@ const POPUP_DELAY_MS = 3000;
 // Pages where a pop-up would get in the way.
 const POPUP_SKIP = /^\/(admin|instructor|login|signup|register|complete-profile|forgot-password|reset-password)(\/|$)/;
 // Tells every opt-in on the page that the subscription changed.
-const CHANGED_EVENT = "push-subscription-changed";
+const CHANGED_EVENT = PUSH_CHANGED_EVENT;
 
 const COPY = {
   visitor: {
@@ -43,12 +40,6 @@ const COPY = {
   },
 };
 
-function urlBase64ToUint8Array(base64: string) {
-  const padding = "=".repeat((4 - (base64.length % 4)) % 4);
-  const raw = atob((base64 + padding).replace(/-/g, "+").replace(/_/g, "/"));
-  return Uint8Array.from(raw, (c) => c.charCodeAt(0));
-}
-
 function isIos() {
   return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 }
@@ -67,11 +58,6 @@ function recentlyDismissed(key = DISMISS_KEY, days = DISMISS_DAYS) {
   } catch {
     return false;
   }
-}
-
-function toJSON(sub: PushSubscription) {
-  const json = sub.toJSON() as { endpoint: string; keys: { p256dh: string; auth: string } };
-  return { endpoint: json.endpoint, keys: json.keys };
 }
 
 /**
@@ -119,7 +105,7 @@ export function PushOptIn({
           next = "subscribed";
           // Keep the server copy fresh and linked to the account if they've
           // since logged in.
-          void savePushSubscriptionAction(toJSON(existing), navigator.userAgent);
+          void savePushSubscriptionAction(subscriptionToJSON(existing), navigator.userAgent);
         } else {
           next = "prompt";
         }
@@ -170,22 +156,10 @@ export function PushOptIn({
         setState(permission === "denied" ? "denied" : "prompt");
         return;
       }
-      const key = await getPushPublicKeyAction();
-      if (!key) throw new Error("no key");
-      const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
-      await navigator.serviceWorker.ready;
-      const sub =
-        (await registration.pushManager.getSubscription()) ??
-        (await registration.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(key),
-        }));
-      const saved = await savePushSubscriptionAction(toJSON(sub), navigator.userAgent);
+      // subscribeThisBrowser also tells the other opt-ins on the page.
+      const saved = await subscribeThisBrowser();
       setState(saved ? "subscribed" : "error");
-      if (saved) {
-        window.dispatchEvent(new Event(CHANGED_EVENT));
-        if (variant === "popup") setTimeout(() => setState("hidden"), 2500);
-      }
+      if (saved && variant === "popup") setTimeout(() => setState("hidden"), 2500);
     } catch {
       setState("error");
     }
