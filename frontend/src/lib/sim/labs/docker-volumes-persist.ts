@@ -33,7 +33,7 @@ export const dockerVolumesPersist: DockerLabDef = {
     API_RUN,
   ],
   intro:
-    "ShopKart is running for you: `db` (PostgreSQL, seeded with 8 products) and `api` on the `shopkart` network, API on port 8000. Start with: docker ps",
+    "ShopKart is running for you: db (PostgreSQL, seeded with 8 products) and api on the shopkart network, API on port 8000. Start with: docker ps",
   doneTitle: "🎉 Your data survives now!",
   doneBody:
     "The writable layer survives stop and restart but goes with `docker rm`. PostgreSQL's image declares a volume, so without a name you get anonymous volumes that are left behind and never reused; a named volume (`-v shopkart-db:...`) comes back with every new container. Bind mounts bring your own folders in, tmpfs lives in memory. This section's guided lab does it all for real in your codespace.",
