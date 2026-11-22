@@ -1,5 +1,9 @@
 # LMS — Handoff / Implementation Plan (Phases 1–5)
 
+> **Current direction (Nov 2026 onward): see [docs/growth-plan.md](docs/growth-plan.md)** for the
+> growth plan and 90-day roadmap. Tick items there as they ship. The phase plan below is the
+> original build history.
+
 ## Context
 
 The user is building a Learning Management System, modeled loosely on LearnPress (a WordPress LMS plugin), with three pillars: **Courses** (video/text lectures, labs, reference documents), **Events** (batch announcements + demo lectures), and **Purchasing** (online via Razorpay + offline/manual, recorded by an admin). Three roles: Admin, Instructor, Student.
