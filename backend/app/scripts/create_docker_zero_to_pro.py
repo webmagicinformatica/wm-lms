@@ -3,7 +3,7 @@
 Course page copy, category, tools, 12 sections of lesson placeholders (the
 videos are added later), the guided Codespaces labs (instructions converted
 from the course repo, github.com/webmagicinformatica/docker-shopkart, into
-data/docker_zero_to_pro_labs.json) and two in-browser practice warm-ups.
+data/docker_zero_to_pro_labs.json) and six in-browser practice warm-ups.
 
 The course is created as COMING_SOON: it has a public page with a "Notify
 me" waitlist but can't be enrolled in until it's published from the admin
@@ -100,6 +100,7 @@ SECTIONS: list[tuple[str, list[tuple]]] = [
         ("lesson", "Debugging Containers: logs, inspect and stats"),
         ("practice", "docker-debug-containers", "Warm-up: Debug three broken containers", 15),
         ("lab", "debug-containers"),
+        ("practice", "docker-lifecycle-inspect", "Warm-up: The container lifecycle, inside and out", 15),
     ]),
     ("Building images with Dockerfiles", [
         ("lesson", "Your First Dockerfile: FROM, COPY, RUN, CMD"),
@@ -119,6 +120,8 @@ SECTIONS: list[tuple[str, list[tuple]]] = [
         ("lesson", "Publishing Ports: What -p Really Does"),
         ("lesson", "Volumes, Bind Mounts and tmpfs"),
         ("lab", "network-storage"),
+        ("practice", "docker-networks-by-name", "Warm-up: Containers that find each other by name", 15),
+        ("practice", "docker-volumes-persist", "Warm-up: Keep your data with volumes", 15),
     ]),
     ("The full stack with Docker Compose", [
         ("lesson", "Why Compose: One File for the Whole Stack"),
@@ -126,6 +129,7 @@ SECTIONS: list[tuple[str, list[tuple]]] = [
         ("lesson", "Healthchecks and Startup Order"),
         ("lesson", "Overrides, Profiles and a Fast Dev Loop"),
         ("lab", "compose"),
+        ("practice", "docker-compose-basics", "Warm-up: The ShopKart stack with Docker Compose", 15),
     ]),
     ("Configuration and secrets", [
         ("lesson", "One Image, Many Environments: Env Vars and Env Files"),
@@ -182,6 +186,18 @@ PRACTICE_HTML = {
         "way (a crash loop, a wrong port, an out-of-memory kill). Find each cause with <code>ps</code>, "
         "<code>logs</code>, <code>inspect</code> and <code>exec</code>, then fix it.</p>"
         "<p>Then do the real thing in your codespace in the next lab.</p>"
+    ),
+    "docker-lifecycle-inspect": (
+        "<p>Take containers through their whole life (create, start, stop, kill, rm) and read their exit codes, then look inside a running one with <code>logs</code>, <code>exec</code>, <code>inspect</code>, <code>top</code> and <code>stats</code>, in a <strong>practice terminal</strong> right here in your browser.</p><p>Good before this section's guided lab, or as a quick review after it.</p>"
+    ),
+    "docker-networks-by-name": (
+        "<p>See why containers on the default bridge can't find each other by name, create a network with built-in DNS and connect ShopKart's API to PostgreSQL as <code>db</code>, in a <strong>practice terminal</strong> right here in your browser.</p><p>Good before this section's guided lab, or as a quick review after it.</p>"
+    ),
+    "docker-volumes-persist": (
+        "<p>Watch a container forget its files, lose a product when the database is recreated, then keep it with a named volume; plus a bind mount and tmpfs, in a <strong>practice terminal</strong> right here in your browser.</p><p>Good before this section's guided lab, or as a quick review after it.</p>"
+    ),
+    "docker-compose-basics": (
+        "<p>Start ShopKart's web, API, PostgreSQL and Redis from one <code>compose.yaml</code>, then work with services: <code>ps</code>, <code>logs</code>, <code>exec</code>, scaling, stop and start, and <code>down</code> versus <code>down -v</code>, in a <strong>practice terminal</strong> right here in your browser.</p><p>Good before this section's guided lab, or as a quick review after it.</p>"
     ),
 }
 

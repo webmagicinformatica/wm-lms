@@ -30,6 +30,14 @@ export type DockerLabDef = LabBase & {
   setup?: string[];
   /** Extra line shown in the terminal's welcome message. */
   intro?: string;
+  /** Files on the learner's machine (relative to `cwd`), e.g. a compose.yaml. */
+  files?: Record<string, string>;
+  /** The terminal's working folder (default /home/learner). */
+  cwd?: string;
+  /** Images already on the machine, e.g. ones built in an earlier lab. */
+  images?: string[];
+  /** The compose.yaml in `cwd`, as data for the simulated Compose. */
+  compose?: import("@/lib/sim/compose").ComposeProject;
   steps: LabStep<
     import("@/lib/sim/docker-sim").DockerSim,
     import("@/lib/sim/docker-sim").SimEvent

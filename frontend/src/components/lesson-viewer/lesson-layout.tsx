@@ -27,7 +27,8 @@ const TheatreContext = createContext<{ theatre: boolean; setTheatre: (on: boolea
  *   » expands it again; the choice is remembered across lessons in
  *   localStorage ("lesson-sidebar-collapsed"). The study bar's course
  *   content button does the same.
- * - right: the lesson itself (`children`), centered in a 1080px column.
+ * - right: the lesson itself (`children`), centered in a 1080px column
+ *   (up to 100rem with `wide`, used by practice labs).
  *   There is no third column.
  *
  * Theatre mode (toggled next to the lesson title, remembered as
@@ -42,11 +43,15 @@ export function LessonLayout({
   sidebar,
   rail,
   children,
+  wide = false,
 }: {
   sidebar: React.ReactNode;
   /** Collapsed course content: one numbered square per item. */
   rail: React.ReactNode;
   children: React.ReactNode;
+  /** Let the lesson column use the whole width next to the course content
+   * (practice labs: steps beside a terminal), as theatre mode does. */
+  wide?: boolean;
 }) {
   const collapsedPref = useFlag(COLLAPSED_KEY);
   const theatre = useFlag(THEATRE_KEY);
@@ -130,7 +135,7 @@ export function LessonLayout({
         )}
 
         <div className="min-w-0 flex-1 px-4 pb-10 pt-4 sm:pt-6 lg:px-8">
-          <div className={`mx-auto flex w-full flex-col gap-[18px] ${theatre ? "max-w-[100rem]" : "max-w-[1080px]"}`}>
+          <div className={`mx-auto flex w-full flex-col gap-[18px] ${theatre || wide ? "max-w-[100rem]" : "max-w-[1080px]"}`}>
             {children}
           </div>
         </div>

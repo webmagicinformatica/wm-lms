@@ -113,7 +113,7 @@ export function LabShell({
         </div>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
         <ol className="flex flex-col gap-2">
           {lab.steps.map((s, i) => {
             const state =
