@@ -1,0 +1,69 @@
+name: Show error log
+
+# Prints the site's recent errors (Admin > Errors): a summary grouped by
+# source/type/path, then the latest occurrences with tracebacks.
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days back"
+        required: true
+        default: "14"
+
+permissions:
+  contents: read
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Query the backend container
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          DAYS: ${{ inputs.days }}
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          envs: DAYS
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i -e DAYS="$DAYS" "$CID" python - <<'PY'
+            import asyncio, os
+            from datetime import datetime, timedelta, timezone
+            from sqlalchemy import func, select
+            from app.database import AsyncSessionLocal
+            from app.models.error_log import AppErrorLog as E
+
+            since = datetime.now(timezone.utc) - timedelta(days=int(os.environ.get("DAYS") or 14))
+
+            async def main():
+                async with AsyncSessionLocal() as db:
+                    total = await db.scalar(select(func.count(E.id)))
+                    print(f"total rows ever: {total}")
+                    groups = (await db.execute(
+                        select(E.source, E.error_type, E.method, E.path, func.count(), func.min(E.created_at), func.max(E.created_at))
+                        .where(E.created_at >= since)
+                        .group_by(E.source, E.error_type, E.method, E.path)
+                        .order_by(func.count().desc())
+                    )).all()
+                    print(f"=== GROUPS since {since:%Y-%m-%d} ===")
+                    for s, t, m, p, n, first, last in groups:
+                        print(f"{n:5d}x  {s} | {t} | {m} {p} | first {first:%m-%d %H:%M} last {last:%m-%d %H:%M}")
+                    seen = set()
+                    rows = (await db.scalars(select(E).where(E.created_at >= since).order_by(E.created_at.desc()))).all()
+                    print("=== LATEST OF EACH GROUP ===")
+                    for e in rows:
+                        key = (e.source, e.error_type, e.method, e.path)
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        print(f"\n##### {e.created_at:%Y-%m-%d %H:%M} {e.source} {e.method} {e.path}")
+                        print(f"{e.error_type}: {e.message[:800]}")
+                        print(e.traceback[-3000:])
+            asyncio.run(main())
+            PY
