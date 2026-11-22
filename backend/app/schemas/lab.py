@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.models.lab import CourseLabAttachment, Lab, LabVideoProvider
 from app.schemas.lab_resource import LabResourcePublicRead
@@ -17,6 +17,7 @@ class LabCreate(BaseModel):
     video_provider: LabVideoProvider | None = None
     duration_seconds: int | None = None
     is_preview: bool = False
+    simulator: str | None = Field(default=None, max_length=64)
     section_id: UUID | None = None  # only used by the course-scoped convenience create route
     order: int = 0  # ditto
 
@@ -28,6 +29,7 @@ class LabUpdate(BaseModel):
     video_provider: LabVideoProvider | None = None
     duration_seconds: int | None = None
     is_preview: bool | None = None
+    simulator: str | None = Field(default=None, max_length=64)
 
 
 class LabRead(BaseModel):
@@ -39,6 +41,7 @@ class LabRead(BaseModel):
     video_provider: LabVideoProvider | None
     duration_seconds: int | None
     is_preview: bool = False
+    simulator: str | None = None
 
     model_config = {"from_attributes": True}
 
@@ -71,6 +74,7 @@ class AttachedLabRead(LabRead):
             video_provider=lab.video_provider,
             duration_seconds=lab.duration_seconds,
             is_preview=lab.is_preview,
+            simulator=lab.simulator,
             section_id=attachment.section_id,
             order=attachment.order,
         )
@@ -91,6 +95,7 @@ class LabPublicRead(BaseModel):
     is_preview: bool = False
     description: str | None = None
     video_url: str | None = None
+    simulator: str | None = None
     resources: list[LabResourcePublicRead] = []
 
     @classmethod
@@ -117,6 +122,7 @@ class LabPublicRead(BaseModel):
             is_preview=lab.is_preview,
             description=lab.description,
             video_url=lab.video_url,
+            simulator=lab.simulator,
             resources=[
                 LabResourcePublicRead.from_resource(r) for r in sorted(lab.resources, key=lambda r: r.order)
             ],

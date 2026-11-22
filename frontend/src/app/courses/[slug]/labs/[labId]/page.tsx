@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
 import { LabPublic } from "@/lib/types";
-import { flattenCurriculum } from "@/lib/curriculum";
+import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
 import { LessonRail, LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
@@ -20,6 +20,7 @@ import { getSiteFeatures } from "@/lib/site-features";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
 import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
+import { SimLabPlayer } from "@/components/sim/sim-lab-player";
 
 export async function generateMetadata({
   params,
@@ -102,7 +103,10 @@ export default async function LabPage({
     }
   }
 
-  const meta = [lab?.video_url ? "Lab · video walkthrough" : "Hands-on lab", labDuration].filter(Boolean).join(" · ");
+  const simulator = unlocked ? (lab?.simulator ?? null) : null;
+  const meta = [simulator ? "Interactive lab" : lab?.video_url ? "Lab · video walkthrough" : "Hands-on lab", labDuration]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <>
@@ -151,7 +155,16 @@ export default async function LabPage({
                 </Link>
               </div>
             ) : (
-              <LessonTabs tabs={tabs} label="Lab details" />
+              <>
+                {simulator && (
+                  <SimLabPlayer
+                    simulator={simulator}
+                    courseHref={nextItem ? curriculumItemHref(slug, nextItem) : `/courses/${slug}`}
+                    courseLabel={nextItem ? "Continue to the next item" : "Back to the course"}
+                  />
+                )}
+                {(!simulator || lab.description || resources.length > 0) && <LessonTabs tabs={tabs} label="Lab details" />}
+              </>
             )}
 
             <ItemNav slug={slug} prev={prevItem} next={nextItem} />

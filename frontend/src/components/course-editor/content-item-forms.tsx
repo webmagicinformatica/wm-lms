@@ -8,6 +8,7 @@ import { FileUploadField } from "@/components/course-editor/file-upload-field";
 import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Lab, Lesson, Quiz, ReferenceDocument, UploadKind } from "@/lib/types";
+import { SIM_LAB_OPTIONS } from "@/lib/sim/labs/options";
 
 /**
  * Edit forms for standalone content (lesson / lab / quiz / reference doc),
@@ -98,6 +99,20 @@ export function LabDetailsForm({ lab, returnTo }: { lab: Lab; returnTo?: string 
           placeholder="e.g. 30"
           className={fieldClass}
         />
+      </label>
+      <label className="flex flex-col gap-1 text-sm">
+        <span className="text-xs text-muted">
+          Interactive practice (optional): a simulated terminal or AI chat that runs in the student&apos;s browser, shown
+          above the instructions. No servers needed.
+        </span>
+        <select name="simulator" defaultValue={lab.simulator ?? ""} className={fieldClass}>
+          <option value="">None</option>
+          {SIM_LAB_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
       </label>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="is_preview" defaultChecked={lab.is_preview ?? false} /> Free preview

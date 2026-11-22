@@ -209,6 +209,7 @@ export async function updateLibraryLabAction(labId: string, formData: FormData) 
         // real YouTube duration right after (see _autofill_lab_duration).
         duration_seconds: durationMinutes ? Math.round(Number(durationMinutes) * 60) : null,
         is_preview: formData.get("is_preview") === "on",
+        simulator: String(formData.get("simulator") ?? "") || null,
       }),
     });
   } catch (err) {
