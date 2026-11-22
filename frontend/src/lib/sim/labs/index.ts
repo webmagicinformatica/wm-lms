@@ -1,5 +1,9 @@
+import { dockerComposeBasics } from "@/lib/sim/labs/docker-compose-basics";
 import { dockerDebugContainers } from "@/lib/sim/labs/docker-debug-containers";
 import { dockerFirstContainer } from "@/lib/sim/labs/docker-first-container";
+import { dockerLifecycleInspect } from "@/lib/sim/labs/docker-lifecycle-inspect";
+import { dockerNetworksByName } from "@/lib/sim/labs/docker-networks-by-name";
+import { dockerVolumesPersist } from "@/lib/sim/labs/docker-volumes-persist";
 import type { SimLabDef } from "@/lib/sim/types";
 
 /** Every in-browser practice lab, by key. A course lab opts in by setting
@@ -13,4 +17,8 @@ import type { SimLabDef } from "@/lib/sim/types";
 export const SIM_LABS: Record<string, SimLabDef> = {
   [dockerFirstContainer.slug]: dockerFirstContainer,
   [dockerDebugContainers.slug]: dockerDebugContainers,
+  [dockerLifecycleInspect.slug]: dockerLifecycleInspect,
+  [dockerNetworksByName.slug]: dockerNetworksByName,
+  [dockerVolumesPersist.slug]: dockerVolumesPersist,
+  [dockerComposeBasics.slug]: dockerComposeBasics,
 };

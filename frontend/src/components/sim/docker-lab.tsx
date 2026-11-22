@@ -6,13 +6,17 @@ import { LabShell, loadSaved, saveInputs } from "@/components/sim/lab-shell";
 import { DockerSim } from "@/lib/sim/docker-sim";
 import type { DockerLabDef } from "@/lib/sim/types";
 
-type Line = { kind: "cmd" | "out" | "ok" | "sys"; text: string };
+type Line = { kind: "cmd" | "out" | "ok" | "sys"; text: string; prompt?: string };
 
-const PROMPT = "learner@webmagic:~$";
+function prompt(cwd: string) {
+  const home = "/home/learner";
+  const short = cwd === home ? "~" : cwd.startsWith(`${home}/`) ? `~${cwd.slice(home.length)}` : cwd;
+  return `learner@webmagic:${short}$`;
+}
 
 /** A new simulator with the lab's setup (e.g. broken containers) already done. */
 function freshSim(lab: DockerLabDef) {
-  const sim = new DockerSim();
+  const sim = new DockerSim({ files: lab.files, cwd: lab.cwd, images: lab.images, compose: lab.compose });
   for (const cmd of lab.setup ?? []) sim.exec(cmd);
   return sim;
 }
@@ -50,6 +54,7 @@ export function DockerLab({
   const [history, setHistory] = useState<string[]>([]);
   const [historyPos, setHistoryPos] = useState<number | null>(null);
   const [input, setInput] = useState("");
+  const [cwd, setCwd] = useState(lab.cwd ?? "/home/learner");
   const [justPassed, setJustPassed] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -57,21 +62,25 @@ export function DockerLab({
 
   function runCommand(command: string, fromStep: number, quiet = false) {
     const sim = simRef.current ?? (simRef.current = freshSim(lab));
+    const before = prompt(sim.cwd);
     const result = sim.exec(command);
     let next = fromStep;
     const passed: string[] = [];
-    while (
-      next < lab.steps.length &&
-      lab.steps[next].check(sim, result.event)
-    ) {
-      passed.push(lab.steps[next].explain);
-      next += 1;
+    // A line can run several commands (`a && b; c`): check each one.
+    for (const event of result.events ?? [result.event]) {
+      while (
+        next < lab.steps.length &&
+        lab.steps[next].check(sim, event)
+      ) {
+        passed.push(lab.steps[next].explain);
+        next += 1;
+      }
     }
     if (!quiet) {
       setLines((prev) => {
         const base: Line[] = result.clear
           ? []
-          : [...prev, { kind: "cmd", text: command }];
+          : [...prev, { kind: "cmd", text: command, prompt: before }];
         if (result.output) base.push({ kind: "out", text: result.output });
         for (const p of passed) base.push({ kind: "ok", text: `✓ ${p}` });
         return base;
@@ -88,6 +97,7 @@ export function DockerLab({
     let idx = 0;
     for (const cmd of saved) idx = runCommand(cmd, idx, true).next;
     setStepIndex(idx);
+    setCwd(simRef.current?.cwd ?? lab.cwd ?? "/home/learner");
     setHistory(saved);
     setLines(
       saved.length
@@ -116,6 +126,7 @@ export function DockerLab({
       return;
     }
     const { next, passed } = runCommand(command, stepIndex);
+    setCwd(simRef.current?.cwd ?? cwd);
     const nextHistory = [...history, command];
     setHistory(nextHistory);
     saveInputs(lab.slug, nextHistory);
@@ -163,6 +174,7 @@ export function DockerLab({
 
   function reset() {
     simRef.current = freshSim(lab);
+    setCwd(lab.cwd ?? "/home/learner");
     setStepIndex(0);
     setHistory([]);
     setJustPassed(null);
@@ -185,7 +197,7 @@ export function DockerLab({
       courseLabel={courseLabel}
     >
       <div
-        className="flex h-[460px] flex-col overflow-hidden rounded-[14px] border border-[#1e293b] bg-[#0b1020] shadow-lg sm:h-[520px]"
+        className="flex h-[460px] flex-col overflow-hidden rounded-[14px] border border-[#1e293b] bg-[#0b1020] shadow-lg sm:h-[520px] xl:h-[max(560px,min(calc(100dvh-240px),860px))]"
         onClick={() => {
           if (!window.getSelection()?.toString()) inputRef.current?.focus();
         }}
@@ -220,7 +232,7 @@ export function DockerLab({
                 key={i}
                 className="whitespace-pre-wrap break-words text-[#e2e8f0]"
               >
-                <span className="text-[#22c55e]">{PROMPT}</span> {line.text}
+                <span className="text-[#22c55e]">{line.prompt ?? prompt(cwd)}</span> {line.text}
               </div>
             ) : line.kind === "ok" ? (
               <div
@@ -250,7 +262,7 @@ export function DockerLab({
               htmlFor="sim-terminal-input"
               className="shrink-0 text-[#22c55e]"
             >
-              {PROMPT}
+              {prompt(cwd)}
             </label>
             <input
               id="sim-terminal-input"
