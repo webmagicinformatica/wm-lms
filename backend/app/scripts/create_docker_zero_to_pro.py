@@ -186,12 +186,28 @@ PRACTICE_HTML = {
 }
 
 
+# Icons for tools the server couldn't auto-match (only filled in when empty).
+TOOL_ICONS = {
+    "docker": "https://cdn.simpleicons.org/docker",
+    "docker-compose": "https://cdn.simpleicons.org/docker",
+    "github-actions": "https://cdn.simpleicons.org/githubactions",
+    "postgresql": "https://cdn.simpleicons.org/postgresql",
+    "redis": "https://cdn.simpleicons.org/redis",
+    "nginx": "https://cdn.simpleicons.org/nginx",
+    "python": "https://cdn.simpleicons.org/python",
+    "trivy": "https://cdn.simpleicons.org/trivy",
+}
+
+
 async def _apply_copy(db, course: Course) -> None:
     for key in ("description", "highlights", "who_this_is_for", "prerequisites", "learning_outcomes", "seo_title", "seo_description"):
         setattr(course, key, COURSE[key])
     tools = await update_mixed_tools(db, list(course.tools), COURSE["tools"], None)
     if tools is not None:
         course.tools = tools
+        for tool in tools:
+            if not tool.icon_url and tool.slug in TOOL_ICONS:
+                tool.icon_url = TOOL_ICONS[tool.slug]
 
 
 async def main() -> None:
