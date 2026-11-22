@@ -145,6 +145,7 @@ async def create_course(
         included_in_subscription=payload.included_in_subscription,
         certificate_enabled=payload.certificate_enabled,
         highlights=payload.highlights,
+        includes=payload.includes,
         who_this_is_for=payload.who_this_is_for,
         prerequisites=payload.prerequisites,
         learning_outcomes=payload.learning_outcomes,

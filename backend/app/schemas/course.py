@@ -158,6 +158,7 @@ class CourseCreate(BaseModel):
     included_in_subscription: bool = True
     certificate_enabled: bool = True
     highlights: list[str] = []
+    includes: list[str] = []
     who_this_is_for: list[str] = []
     prerequisites: list[str] = []
     learning_outcomes: list[str] = []
@@ -178,6 +179,7 @@ class CourseUpdate(BaseModel):
     included_in_subscription: bool | None = None
     certificate_enabled: bool | None = None
     highlights: list[str] | None = None
+    includes: list[str] | None = None
     who_this_is_for: list[str] | None = None
     prerequisites: list[str] | None = None
     learning_outcomes: list[str] | None = None
@@ -202,6 +204,7 @@ class CourseRead(BaseModel):
     included_in_subscription: bool
     certificate_enabled: bool
     highlights: list[str]
+    includes: list[str] = []
     who_this_is_for: list[str]
     prerequisites: list[str]
     learning_outcomes: list[str]
@@ -238,6 +241,7 @@ class CourseDetailRead(CourseRead):
             included_in_subscription=course.included_in_subscription,
             certificate_enabled=course.certificate_enabled,
             highlights=course.highlights,
+            includes=course.includes or [],
             who_this_is_for=course.who_this_is_for,
             prerequisites=course.prerequisites,
             learning_outcomes=course.learning_outcomes,
@@ -450,6 +454,7 @@ class CourseCatalogDetail(CourseCatalogItem):
     labs: list[LabPublicRead] = []
     reference_documents: list[ReferenceDocumentPublicRead] = []
     highlights: list[str] = []
+    includes: list[str] = []
     who_this_is_for: list[str] = []
     prerequisites: list[str] = []
     learning_outcomes: list[str] = []
@@ -465,30 +470,32 @@ class CourseCatalogDetail(CourseCatalogItem):
         completed_lesson_ids: set[UUID] | None = None,
     ) -> "CourseCatalogDetail":
         base = CourseCatalogItem.from_course(course, average_rating, rating_count)
+        sections = [SectionPublicRead.from_section(section, completed_lesson_ids) for section in course.sections]
+        labs = [LabPublicRead.from_attachment(a) for a in course.lab_attachments]
         if base.coming_soon:
-            # A planned course has no public curriculum yet: whatever draft
-            # content it holds stays private until it's published.
-            return cls(
-                **base.model_dump(),
-                highlights=course.highlights,
-                who_this_is_for=course.who_this_is_for,
-                prerequisites=course.prerequisites,
-                learning_outcomes=course.learning_outcomes,
-                seo_title=course.seo_title,
-                seo_description=course.seo_description,
-            )
+            # A planned course shows its outline (titles only) so people can
+            # see what they're signing up for, but nothing is previewable
+            # until it's published.
+            for section in sections:
+                for lesson in section.lessons:
+                    lesson.is_preview = False
+                    lesson.video_url = None
+                    lesson.body_content = None
+                for quiz in section.quizzes:
+                    quiz.is_preview = False
+            for lab in labs:
+                lab.is_preview = False
         return cls(
             **base.model_dump(),
             highlights=course.highlights,
+            includes=course.includes or [],
             who_this_is_for=course.who_this_is_for,
             prerequisites=course.prerequisites,
             learning_outcomes=course.learning_outcomes,
             seo_title=course.seo_title,
             seo_description=course.seo_description,
-            sections=[
-                SectionPublicRead.from_section(section, completed_lesson_ids) for section in course.sections
-            ],
-            labs=[LabPublicRead.from_attachment(a) for a in course.lab_attachments],
+            sections=sections,
+            labs=labs,
             reference_documents=[
                 ReferenceDocumentPublicRead.from_attachment(a) for a in course.reference_doc_attachments
             ],

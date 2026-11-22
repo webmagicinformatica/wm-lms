@@ -17,7 +17,6 @@ import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
 import { formatDuration } from "@/lib/format";
 import {
   BeakerIcon,
-  BriefcaseIcon,
   BroadcastIcon,
   CheckCircleIcon,
   ChevronDownIcon,
@@ -47,7 +46,6 @@ const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
   { icon: <BeakerIcon />, label: "Hands-on Labs & Projects" },
   { icon: <TrophyIcon />, label: "Certificate of Completion" },
-  { icon: <BriefcaseIcon />, label: "Career Support & Guidance" },
 ];
 
 export async function generateMetadata({
@@ -147,26 +145,43 @@ export default async function CourseDetailPage({
   }
 
   const includesList: { icon: React.ReactNode; label: string }[] = [];
-  // Coming-soon courses hide their curriculum, so there's nothing to count yet.
-  if (totalLessons > 0) {
-    includesList.push({ icon: <PlayCircleIcon />, label: `${totalLessons} lesson${totalLessons === 1 ? "" : "s"}` });
+  const videoLessons = course.sections.reduce((sum, s) => sum + s.lessons.filter((l) => l.type === "VIDEO").length, 0);
+  const readings = totalLessons - videoLessons;
+  const quizCount = course.sections.reduce((sum, s) => sum + s.quizzes.length, 0);
+  const videoSeconds = course.sections.reduce(
+    (sum, s) => sum + s.lessons.reduce((t, l) => t + (l.type === "VIDEO" ? (l.duration_seconds ?? 0) : 0), 0),
+    0,
+  );
+  if (videoLessons > 0) {
+    const hours = videoSeconds >= 1800 ? ` (${formatDuration(videoSeconds)})` : "";
+    includesList.push({ icon: <PlayCircleIcon />, label: `${videoLessons} video lesson${videoLessons === 1 ? "" : "s"}${hours}` });
+  }
+  if (readings > 0) {
+    includesList.push({ icon: <LayersIcon />, label: `${readings} reading${readings === 1 ? "" : "s"}` });
   }
   const practiceLabs = course.labs.filter(isPracticeLab).length;
   const guidedLabs = course.labs.length - practiceLabs;
+  if (guidedLabs > 0) {
+    includesList.push({ icon: <BeakerIcon />, label: `${guidedLabs} guided hands-on lab${guidedLabs === 1 ? "" : "s"}` });
+  }
   if (practiceLabs > 0) {
     includesList.push({
       icon: <TerminalIcon />,
       label: `${practiceLabs} in-browser practice lab${practiceLabs === 1 ? "" : "s"} (no setup)`,
     });
   }
-  if (guidedLabs > 0) {
-    includesList.push({ icon: <BeakerIcon />, label: `${guidedLabs} guided hands-on lab${guidedLabs === 1 ? "" : "s"}` });
+  if (quizCount > 0) {
+    includesList.push({ icon: <QuizIcon />, label: `${quizCount} quiz${quizCount === 1 ? "" : "zes"}` });
   }
   if (course.reference_documents.length > 0) {
     includesList.push({
       icon: <LayersIcon />,
       label: `${course.reference_documents.length} reference document${course.reference_documents.length === 1 ? "" : "s"}`,
     });
+  }
+  // Extra bullets from the course editor (Course details > This course includes).
+  for (const extra of course.includes ?? []) {
+    includesList.push({ icon: <CheckCircleIcon />, label: extra });
   }
   includesList.push({ icon: <TrophyIcon />, label: "Certificate of completion" });
   includesList.push({ icon: <LockIcon />, label: "Lifetime access" });
@@ -396,7 +411,7 @@ export default async function CourseDetailPage({
               </section>
             )}
 
-            {!comingSoon && practiceLabs > 0 && (
+            {practiceLabs > 0 && (
               <section className="flex items-start gap-3 rounded-xl border border-accent/40 bg-accent/10 p-4 shadow-sm">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
                   <TerminalIcon className="h-5 w-5" />
@@ -513,7 +528,7 @@ export default async function CourseDetailPage({
               </section>
             )}
 
-            {comingSoon ? (
+            {comingSoon && course.sections.length === 0 ? (
               <section className="flex flex-col gap-2 rounded-xl border border-dashed border-border bg-surface p-5">
                 <h2 className="text-lg font-semibold text-foreground">Course Content</h2>
                 <p className="text-sm text-muted">
@@ -527,6 +542,15 @@ export default async function CourseDetailPage({
                 <h2 className="text-lg font-semibold text-foreground">Course Content</h2>
                 {course.sections.length > 1 && <ExpandAllButton />}
               </div>
+              {comingSoon && (
+                <p className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sm text-foreground/85">
+                  Here&apos;s what the course will cover. Lessons and labs open when it launches:{" "}
+                  <a href="#enroll" className="font-semibold text-accent hover:underline">
+                    get notified
+                  </a>
+                  .
+                </p>
+              )}
               <div className="flex flex-col gap-2">
                 {course.sections.map((section, index) => {
                   const sectionLabs = course.labs.filter((lab) => lab.section_id === section.id);
@@ -558,7 +582,7 @@ export default async function CourseDetailPage({
                           return (
                             <li key={`${entry.kind}-${entry.item.id}`}>
                               <Link
-                                href={href}
+                                href={comingSoon ? "#enroll" : href}
                                 className="flex items-center justify-between gap-2 px-4 py-2.5 pl-7 text-sm text-foreground hover:bg-background/60"
                               >
                                 <span className="flex min-w-0 items-center gap-2">
@@ -607,7 +631,7 @@ export default async function CourseDetailPage({
                   {unassignedLabs.map((lab) => (
                     <li key={lab.id}>
                       <Link
-                        href={`/courses/${slug}/labs/${lab.id}`}
+                        href={comingSoon ? "#enroll" : `/courses/${slug}/labs/${lab.id}`}
                         className="flex items-center justify-between gap-2 py-2 text-sm text-foreground hover:text-accent"
                       >
                         <span className="flex min-w-0 items-center gap-2">
