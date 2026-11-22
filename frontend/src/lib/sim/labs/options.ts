@@ -6,8 +6,4 @@ export const SIM_LAB_OPTIONS: { value: string; label: string }[] = [
     value: "docker-first-container",
     label: "Docker terminal: Run your first web server",
   },
-  {
-    value: "ai-prompt-basics",
-    label: "AI chat: Write prompts that get great answers",
-  },
 ];
