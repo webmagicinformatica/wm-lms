@@ -94,3 +94,31 @@ class NotificationLog(Base):
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, index=True)
+
+
+class NotificationDelivery(Base):
+    """One reminder sent to one student (come-back reminders), so the admin
+    can see who was reminded, whether they clicked it, and whether they came
+    back and opened a lesson afterwards. The link in the push/email points at
+    /r/<id>, which records the click and redirects to the course."""
+
+    __tablename__ = "notification_deliveries"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    log_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("notification_log.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    course_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("courses.id", ondelete="SET NULL"), nullable=True
+    )
+    kind: Mapped[NotificationKind] = mapped_column(
+        Enum(NotificationKind, name="notification_kind", create_type=False)
+    )
+    # "push" or "email": how this reminder reached them.
+    channel: Mapped[str] = mapped_column(String(16))
+    target_url: Mapped[str] = mapped_column(String(1024))
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, index=True)
+    clicked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # First time they opened a lesson/lab/quiz after this reminder.
+    returned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

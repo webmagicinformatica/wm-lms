@@ -26,7 +26,7 @@ from app.models.email import EmailLog, EmailLogStatus
 from app.models.enrollment import Enrollment
 from app.models.error_log import AppErrorLog
 from app.models.lesson_progress import LessonProgress
-from app.models.notifications import PushSubscription
+from app.models.notifications import NotificationDelivery, PushSubscription
 from app.models.quiz_attempt import QuizAttempt
 from app.models.site_visit import SitePageView, SiteVisitor
 from app.models.user import Role, User
@@ -66,6 +66,8 @@ class DayStats:
     emails_sent: int
     emails_failed: int
     errors: int
+    reminders_sent: int
+    reminders_worked: int
 
 
 async def collect(db: AsyncSession, day: date) -> DayStats:
@@ -123,6 +125,12 @@ async def collect(db: AsyncSession, day: date) -> DayStats:
         emails_sent=int(emails_sent),
         emails_failed=int(emails_failed),
         errors=await _count(db, select(func.count(AppErrorLog.id)).where(*between(AppErrorLog.created_at))),
+        reminders_sent=await _count(
+            db, select(func.count(NotificationDelivery.id)).where(*between(NotificationDelivery.sent_at))
+        ),
+        reminders_worked=await _count(
+            db, select(func.count(NotificationDelivery.id)).where(*between(NotificationDelivery.returned_at))
+        ),
     )
 
 
@@ -269,7 +277,8 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
          ("Notification subscribers", now.push_subscribers, before.push_subscribers), ("“Notify me” sign-ups", now.waitlist_signups, before.waitlist_signups)])}
 <h2>Learning</h2>
 {_tiles([("Active learners", now.active_learners, before.active_learners, "opened and finished a lesson"), ("Lessons completed", now.lessons_completed, before.lessons_completed),
-         ("Quiz attempts", now.quiz_attempts, before.quiz_attempts, pass_rate), ("Certificates issued", now.certificates, before.certificates)])}
+         ("Quiz attempts", now.quiz_attempts, before.quiz_attempts, pass_rate), ("Certificates issued", now.certificates, before.certificates),
+         ("Come-back reminders sent", now.reminders_sent, before.reminders_sent, "to students away a week or more"), ("Came back after a reminder", now.reminders_worked, before.reminders_worked, "opened a lesson again")])}
 {_reviews_section(reviews, site)}
 {_list_table("Most enrolled courses", [(t, c) for t, c in top_courses], "No new enrollments.")}
 {_list_table("Top pages", [(p, v) for p, v in top_pages], "No visits recorded yet.")}

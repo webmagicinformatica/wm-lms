@@ -35,6 +35,32 @@ type Overview = {
   stats: { devices: number; devices_signed_in: number; devices_visitors: number; students_inactive_now: number };
 };
 
+type ReminderReport = {
+  days: number;
+  reminded: number;
+  by_push: number;
+  by_email: number;
+  clicked: number;
+  came_back: number;
+  away_now: number;
+  due_next_run: number;
+  maxed_out: number;
+  items: {
+    id: string;
+    name: string;
+    email: string;
+    course_title: string | null;
+    channel: string;
+    sent_at: string;
+    clicked_at: string | null;
+    returned_at: string | null;
+  }[];
+};
+
+function pct(part: number, whole: number) {
+  return whole > 0 ? `${Math.round((part / whole) * 100)}%` : "–";
+}
+
 type LogEntry = {
   id: string;
   kind: "NEW_COURSE" | "INACTIVITY" | "BROADCAST" | "TEST";
@@ -100,10 +126,11 @@ export default async function AdminNotificationsPage({
   const params = await searchParams;
   const { error, success } = params;
   const { page, pageSize } = parsePageParams(params);
-  const [{ settings, stats }, { items: log, total: logTotal }, subscribers] = await Promise.all([
+  const [{ settings, stats }, { items: log, total: logTotal }, subscribers, reminders] = await Promise.all([
     apiFetch<Overview>("/api/admin/notifications"),
     apiFetch<Paginated<LogEntry>>(`/api/admin/notifications/log?page=${page}&page_size=${pageSize}`),
     apiFetch<Subscriber[]>("/api/admin/notifications/subscribers"),
+    apiFetch<ReminderReport>("/api/admin/notifications/reminders?days=30"),
   ]);
 
   return (
@@ -124,13 +151,99 @@ export default async function AdminNotificationsPage({
           { label: "Subscribed devices", value: stats.devices },
           { label: "Students", value: stats.devices_signed_in },
           { label: "Visitors", value: stats.devices_visitors },
-          { label: `Students away ${settings.inactivity_days}+ days`, value: stats.students_inactive_now },
+          { label: `Enrolled students away ${settings.inactivity_days}+ days`, value: stats.students_inactive_now },
         ].map((s) => (
           <div key={s.label} className="rounded-lg border border-border bg-surface p-4">
             <p className="text-2xl font-bold text-foreground">{s.value.toLocaleString("en-IN")}</p>
             <p className="text-xs text-muted">{s.label}</p>
           </div>
         ))}
+      </section>
+
+      <section className="flex max-w-4xl flex-col gap-3" id="reminders">
+        <div>
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">
+            Come-back reminders: are they working? (last {reminders.days} days)
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Students enrolled in a course who haven&apos;t opened a lesson for {settings.inactivity_days} days (or never
+            started) get a reminder: a push notification, or an email if they have no notifications on. Up to{" "}
+            {settings.inactivity_max_reminders} reminders, a week apart. A reminder <strong>worked</strong> when the
+            student opens a lesson afterwards.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-lg border border-border bg-surface p-4">
+            <p className="text-2xl font-bold text-foreground">{reminders.reminded.toLocaleString("en-IN")}</p>
+            <p className="text-xs text-muted">
+              Reminders sent · {reminders.by_push} push, {reminders.by_email} email
+            </p>
+          </div>
+          <div className="rounded-lg border border-border bg-surface p-4">
+            <p className="text-2xl font-bold text-foreground">
+              {reminders.clicked.toLocaleString("en-IN")}{" "}
+              <span className="text-sm font-medium text-muted">{pct(reminders.clicked, reminders.reminded)}</span>
+            </p>
+            <p className="text-xs text-muted">Opened the reminder link</p>
+          </div>
+          <div className="rounded-lg border border-success/40 bg-success/10 p-4">
+            <p className="text-2xl font-bold text-foreground">
+              {reminders.came_back.toLocaleString("en-IN")}{" "}
+              <span className="text-sm font-medium text-muted">{pct(reminders.came_back, reminders.reminded)}</span>
+            </p>
+            <p className="text-xs text-muted">Came back and opened a lesson</p>
+          </div>
+        </div>
+        <p className="text-sm text-muted">
+          Right now: <strong className="text-foreground">{reminders.away_now.toLocaleString("en-IN")}</strong> enrolled
+          students are away {settings.inactivity_days}+ days ·{" "}
+          <strong className="text-foreground">{reminders.due_next_run.toLocaleString("en-IN")}</strong> will get a
+          reminder in the next daily run ·{" "}
+          <strong className="text-foreground">{reminders.maxed_out.toLocaleString("en-IN")}</strong> already had all{" "}
+          {settings.inactivity_max_reminders} reminders.
+        </p>
+        {reminders.items.length === 0 ? (
+          <p className="text-sm text-muted">No reminders sent in the last {reminders.days} days.</p>
+        ) : (
+          <div className="max-h-[28rem] overflow-auto rounded-lg border border-border">
+            <table className="w-full text-left text-sm">
+              <thead className="sticky top-0 bg-surface text-xs uppercase tracking-wide text-muted">
+                <tr>
+                  <th className="px-4 py-2 font-medium">Student</th>
+                  <th className="px-4 py-2 font-medium">Course</th>
+                  <th className="px-4 py-2 font-medium">Sent</th>
+                  <th className="px-4 py-2 font-medium">Opened link</th>
+                  <th className="px-4 py-2 font-medium">Came back</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {reminders.items.map((r) => (
+                  <tr key={r.id} className="align-top">
+                    <td className="px-4 py-2">
+                      <p className="font-medium text-foreground">{r.name}</p>
+                      <p className="text-xs text-muted">{r.email}</p>
+                    </td>
+                    <td className="px-4 py-2 text-foreground">{r.course_title ?? "–"}</td>
+                    <td className="whitespace-nowrap px-4 py-2">
+                      <p className="text-foreground">{formatWhen(r.sent_at)}</p>
+                      <p className="text-xs text-muted">{r.channel === "push" ? "Push notification" : "Email"}</p>
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-2">
+                      {r.clicked_at ? <span className="text-foreground">{formatWhen(r.clicked_at)}</span> : <span className="text-muted">Not yet</span>}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-2">
+                      {r.returned_at ? (
+                        <span className="font-medium text-success">✓ {formatWhen(r.returned_at)}</span>
+                      ) : (
+                        <span className="text-muted">Not yet</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       <section className="flex max-w-4xl flex-col gap-3">

@@ -113,3 +113,31 @@ class SubscriberRead(BaseModel):
     created_at: datetime
     last_success_at: datetime | None
     failure_count: int
+
+
+class ReminderRow(BaseModel):
+    """One come-back reminder, for Admin > Notifications."""
+
+    id: UUID
+    name: str
+    email: str
+    course_title: str | None
+    channel: str
+    sent_at: datetime
+    clicked_at: datetime | None
+    returned_at: datetime | None
+
+
+class ReminderReport(BaseModel):
+    days: int
+    reminded: int
+    by_push: int
+    by_email: int
+    clicked: int
+    came_back: int
+    # Students enrolled in a published course and away inactivity_days+:
+    away_now: int
+    # ...of whom: due a reminder at the next run / already had the maximum.
+    due_next_run: int
+    maxed_out: int
+    items: list[ReminderRow]
