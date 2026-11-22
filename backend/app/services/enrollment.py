@@ -11,6 +11,7 @@ from app.models.order import Order
 from app.models.classroom import Classroom, ClassroomCourse
 from app.models.user import User
 from app.services.mailer import trigger_email
+from app.services.newsletter import ensure_newsletter_subscriber
 
 logger = logging.getLogger(__name__)
 
@@ -96,6 +97,10 @@ async def enroll_user(
         classroom_batch_id=classroom_batch_id,
     )
     db.add(enrollment)
+    # Enrolled students also get our email updates (new courses etc.).
+    student = await db.get(User, user_id)
+    if student is not None and student.email:
+        await ensure_newsletter_subscriber(db, student.email)
     await db.commit()
     await db.refresh(enrollment)
     if award_rewards and not await award_rewards_after_enrollment(db, user_id):

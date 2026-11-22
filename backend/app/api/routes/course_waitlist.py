@@ -26,7 +26,7 @@ from app.schemas.course_waitlist import (
     CourseWaitlistPage,
 )
 from app.config import get_settings
-from app.models.newsletter import NewsletterSubscriber
+from app.services.newsletter import ensure_newsletter_subscriber
 from app.services.google_contacts import sync_google_contact
 from app.services.mailer import trigger_email
 
@@ -59,8 +59,7 @@ async def join_course_waitlist(
         )
 
     # "Notify me" also signs them up for email updates (the newsletter list).
-    if await db.scalar(select(NewsletterSubscriber.id).where(NewsletterSubscriber.email == email)) is None:
-        db.add(NewsletterSubscriber(email=email))
+    await ensure_newsletter_subscriber(db, email)
 
     existing = await db.scalar(
         select(CourseWaitlistEntry).where(

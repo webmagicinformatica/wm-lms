@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { createCourseOrderAction, verifyCourseOrderAction } from "@/app/courses/[slug]/order-actions";
+import { enablePushFromGesture } from "@/lib/push-client";
 
 declare global {
   interface Window {
@@ -84,6 +85,10 @@ export function BuyCourseButton({
   }
 
   async function handleClick() {
+    // Free enrollments also turn on notifications (study reminders, new
+    // courses). Asked here, synchronously in the click, because browsers
+    // only show the permission prompt during a user gesture.
+    if (isFree) void enablePushFromGesture();
     setPhase("working");
     setError(null);
     try {
