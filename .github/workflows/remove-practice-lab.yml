@@ -1,0 +1,74 @@
+name: Remove practice lab from a course
+
+# Undoes "Add practice lab to a course": detaches the course's lab(s) that
+# use this simulator and deletes the lab itself when no other course uses
+# it. Normal labs (no simulator) are never touched.
+
+on:
+  workflow_dispatch:
+    inputs:
+      course_slug:
+        description: "Course URL slug, e.g. ai-for-beginners"
+        required: true
+      simulator:
+        description: "Practice lab key the lab uses, e.g. ai-prompt-basics"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Remove from the backend container
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          COURSE_SLUG: ${{ inputs.course_slug }}
+          SIMULATOR: ${{ inputs.simulator }}
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
+          envs: COURSE_SLUG,SIMULATOR
+          command_timeout: 3m
+          script: |
+            cd /opt/wm-lms
+            CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
+            docker exec -i -e COURSE_SLUG="$COURSE_SLUG" -e SIMULATOR="$SIMULATOR" "$CID" python - <<'PY'
+            import asyncio, os
+            from sqlalchemy import func, select
+            from app.database import AsyncSessionLocal
+            from app.models.course import Course
+            from app.models.lab import CourseLabAttachment, Lab, LabResource
+
+            slug, sim = os.environ["COURSE_SLUG"].strip(), os.environ["SIMULATOR"].strip()
+            assert sim, "simulator is required"
+
+            async def main():
+                async with AsyncSessionLocal() as db:
+                    course = await db.scalar(select(Course).where(Course.slug == slug))
+                    assert course, f"no course with slug {slug}"
+                    rows = (await db.execute(
+                        select(CourseLabAttachment, Lab)
+                        .join(Lab, Lab.id == CourseLabAttachment.lab_id)
+                        .where(CourseLabAttachment.course_id == course.id, Lab.simulator == sim)
+                    )).all()
+                    if not rows:
+                        print("no practice lab with that simulator in this course; nothing to do")
+                        return
+                    for attachment, lab in rows:
+                        await db.delete(attachment)
+                        await db.flush()
+                        others = await db.scalar(select(func.count(CourseLabAttachment.id)).where(CourseLabAttachment.lab_id == lab.id))
+                        if others:
+                            print(f"detached '{lab.title}' ({lab.id}); kept the lab, still used by {others} other course(s)")
+                        else:
+                            for res in list(await db.scalars(select(LabResource).where(LabResource.lab_id == lab.id))):
+                                await db.delete(res)
+                            await db.delete(lab)
+                            print(f"removed '{lab.title}' ({lab.id})")
+                    await db.commit()
+            asyncio.run(main())
+            PY

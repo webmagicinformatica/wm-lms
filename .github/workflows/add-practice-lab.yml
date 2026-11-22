@@ -15,7 +15,7 @@ on:
       simulator:
         description: "Practice lab key"
         type: choice
-        options: [ai-prompt-basics, docker-first-container]
+        options: [docker-first-container]
         required: true
       title:
         description: "Lab title shown in the course"
@@ -66,7 +66,6 @@ jobs:
             want_section = os.environ.get("SECTION_TITLE", "").strip()
 
             DESCRIPTIONS = {
-                "ai-prompt-basics": "<p>Practise writing prompts with a <strong>practice AI assistant</strong> that runs right here in your browser. Follow the steps: each one adds an ingredient of a great prompt (context, tone, length, a role, a format) and you'll see the answer improve.</p><p>Afterwards, try the same prompts in ChatGPT, Gemini, Claude or Copilot.</p>",
                 "docker-first-container": "<p>Use the <strong>practice terminal</strong> to run your first web server with Docker: pull an image, start a container, publish a port, read its logs and clean up. It's a safe simulation that runs in your browser, so nothing to install.</p>",
             }
 

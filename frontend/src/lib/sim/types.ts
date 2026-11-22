@@ -31,12 +31,4 @@ export type DockerLabDef = LabBase & {
   >[];
 };
 
-export type PromptLabDef = LabBase & {
-  kind: "prompt";
-  steps: LabStep<
-    import("@/lib/sim/prompt-sim").PromptSim,
-    import("@/lib/sim/prompt-sim").PromptEvent
-  >[];
-};
-
-export type SimLabDef = DockerLabDef | PromptLabDef;
+export type SimLabDef = DockerLabDef;
