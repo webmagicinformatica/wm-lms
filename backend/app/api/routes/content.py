@@ -2,7 +2,7 @@ import asyncio
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -19,6 +19,10 @@ from app.models.course import (
     VideoProvider,
 )
 from app.models.lab import CourseLabAttachment, Lab, LabResource, LabVideoProvider
+from app.models.community import CommunityPost
+from app.models.lesson_bookmark import LessonBookmark
+from app.models.lesson_progress import LessonProgress
+from app.models.lesson_rating import LessonRating
 from app.models.quiz_attempt import QuizAttempt
 from app.models.reference_document import CourseReferenceDocAttachment, ReferenceDocument
 from app.models.user import Role, User
@@ -192,6 +196,13 @@ async def delete_content_lesson(
             status_code=status.HTTP_409_CONFLICT,
             detail=f"This lesson is attached to {count} section(s). Detach it first.",
         )
+    # Students' progress, bookmarks and ratings on a removed lesson have
+    # nothing left to point at; discussion posts stay, just unlinked. Without
+    # this the delete crashed on the foreign keys.
+    await db.execute(delete(LessonProgress).where(LessonProgress.lesson_id == lesson_id))
+    await db.execute(delete(LessonBookmark).where(LessonBookmark.lesson_id == lesson_id))
+    await db.execute(delete(LessonRating).where(LessonRating.lesson_id == lesson_id))
+    await db.execute(update(CommunityPost).where(CommunityPost.lesson_id == lesson_id).values(lesson_id=None))
     await db.delete(lesson)
     await db.commit()
 

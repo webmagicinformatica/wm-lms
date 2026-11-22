@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import time
 import secrets
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
@@ -26,7 +27,10 @@ logger = logging.getLogger("app.google_contacts")
 def _raise_for_status_logged(resp: requests.Response) -> None:
     if not resp.ok:
         logger.warning("Google API call failed (%s) %s: %s", resp.status_code, resp.url, resp.text)
-    resp.raise_for_status()
+        # Keep Google's explanation in the error (Admin > Errors shows it).
+        raise requests.HTTPError(
+            f"{resp.status_code} {resp.reason} for {resp.url.split('?')[0]}: {resp.text[:500]}", response=resp
+        )
 
 
 TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
@@ -139,6 +143,23 @@ def _create_contact_sync(access_token: str, name: str, email: str | None, phone:
 
 
 def _update_contact_sync(
+    access_token: str, resource_name: str, name: str, email: str | None, phone: str | None
+) -> None:
+    # Several sign-ups by the same person in quick succession (e.g. "Notify
+    # me" on a few courses) update one contact concurrently; Google rejects
+    # all but the first with a 400 because the etag moved on. Re-read the
+    # etag and try again.
+    for attempt in range(3):
+        try:
+            _update_contact_once(access_token, resource_name, name, email, phone)
+            return
+        except requests.HTTPError as exc:
+            if exc.response is None or exc.response.status_code != 400 or attempt == 2:
+                raise
+            time.sleep(1 + attempt)
+
+
+def _update_contact_once(
     access_token: str, resource_name: str, name: str, email: str | None, phone: str | None
 ) -> None:
     # updatePersonFields scopes which field groups get replaced -- fields

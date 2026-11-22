@@ -7,6 +7,7 @@ from app.core.deps import require_role
 from app.database import get_db
 from app.models.site_content import FooterColumn, FooterLink, FooterSettings, MenuItem
 from app.models.user import Role, User
+from app.core.public_cache import cached, invalidate
 from app.schemas.site_content import (
     FooterSettingsRead,
     FooterSettingsUpdate,
@@ -64,12 +65,13 @@ async def update_site_menu(
     db: AsyncSession = Depends(get_db),
 ) -> SiteMenuRead:
     await _replace_menu(db, payload)
+    invalidate("site-menu")
     return await _get_menu(db)
 
 
 @router.get("/public/site-menu", response_model=SiteMenuRead)
 async def get_public_site_menu(db: AsyncSession = Depends(get_db)) -> SiteMenuRead:
-    return await _get_menu(db)
+    return await cached("site-menu", lambda: _get_menu(db))
 
 
 FOOTER_QUERY = select(FooterSettings).options(
@@ -127,9 +129,13 @@ async def update_site_footer(
         for i, col in enumerate(payload.columns)
     ]
     await db.commit()
+    invalidate("site-footer")
     return settings
 
 
 @router.get("/public/site-footer", response_model=FooterSettingsRead)
-async def get_public_site_footer(db: AsyncSession = Depends(get_db)) -> FooterSettings:
-    return await _get_footer(db)
+async def get_public_site_footer(db: AsyncSession = Depends(get_db)) -> FooterSettingsRead:
+    async def load() -> FooterSettingsRead:
+        return FooterSettingsRead.model_validate(await _get_footer(db))
+
+    return await cached("site-footer", load)

@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -365,6 +365,13 @@ async def update_course(
     tag_names = updates.pop("tag_names", None)
     tool_names = updates.pop("tool_names", None)
     cert_names = updates.pop("cert_names", None)
+    if updates.get("slug") and updates["slug"] != course.slug:
+        taken = await db.scalar(select(Course.id).where(Course.slug == updates["slug"], Course.id != course.id))
+        if taken:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=f"The URL “/courses/{updates['slug']}” is already used by another course. Choose a different one.",
+            )
     for field, value in updates.items():
         setattr(course, field, value)
     if tag_names is not None:
@@ -513,6 +520,11 @@ async def delete_section(
 ) -> None:
     section, course = await _get_section_with_course(db, section_id)
     ensure_course_owner_or_admin(user, course.instructor_id)
+    # Labs placed in this section stay attached to the course, just without a
+    # section (deleting used to crash on this foreign key).
+    await db.execute(
+        update(CourseLabAttachment).where(CourseLabAttachment.section_id == section_id).values(section_id=None)
+    )
     await db.delete(section)
     await db.commit()
 
