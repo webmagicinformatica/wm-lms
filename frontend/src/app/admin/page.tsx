@@ -114,13 +114,70 @@ function Card({ title, action, children, className = "" }: {
 const cardLinkClass =
   "rounded text-sm font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
 
+type DayNumbers = {
+  visitors: number;
+  page_views: number;
+  signups: number;
+  enrollments: number;
+  active_learners: number;
+  lessons_completed: number;
+  certificates: number;
+  quiz_attempts: number;
+  quiz_passed: number;
+  contact_messages: number;
+  emails_failed: number;
+  errors: number;
+  reminders_sent: number;
+  reminders_worked: number;
+};
+type DailyReport = { day: string; current: DayNumbers; previous: DayNumbers };
+
+const DAY_TILES: { key: keyof DayNumbers; label: string; href?: string; badWhenUp?: boolean }[] = [
+  { key: "visitors", label: "Visitors", href: "/admin/analytics" },
+  { key: "page_views", label: "Page views", href: "/admin/analytics" },
+  { key: "signups", label: "New sign-ups", href: "/admin/users" },
+  { key: "enrollments", label: "Enrollments", href: "/admin/enrollments" },
+  { key: "active_learners", label: "Active learners", href: "/admin/analytics" },
+  { key: "lessons_completed", label: "Lessons completed" },
+  { key: "certificates", label: "Certificates issued", href: "/admin/certificates" },
+  { key: "quiz_attempts", label: "Quiz attempts", href: "/admin/quiz-attempts" },
+  { key: "reminders_sent", label: "Come-back reminders", href: "/admin/notifications#reminders" },
+  { key: "reminders_worked", label: "Came back after one", href: "/admin/notifications#reminders" },
+  { key: "contact_messages", label: "Contact messages", badWhenUp: true },
+  { key: "emails_failed", label: "Emails failed", href: "/admin/mail/logs", badWhenUp: true },
+  { key: "errors", label: "Site errors", href: "/admin/errors", badWhenUp: true },
+];
+
+function DayTile({ label, now, before, href, badWhenUp }: { label: string; now: number; before: number; href?: string; badWhenUp?: boolean }) {
+  const diff = now - before;
+  const good = badWhenUp ? diff < 0 : diff > 0;
+  const body = (
+    <>
+      <span className="text-xs text-muted">{label}</span>
+      <span className={`text-xl font-bold ${badWhenUp && now > 0 ? "text-danger" : "text-foreground"}`}>{now.toLocaleString("en-IN")}</span>
+      <span className={`text-xs ${diff === 0 ? "text-muted" : good ? "text-success" : "text-danger"}`}>
+        {diff === 0 ? "same as day before" : `${diff > 0 ? "▲" : "▼"} ${Math.abs(diff).toLocaleString("en-IN")} vs day before`}
+      </span>
+    </>
+  );
+  const cls = "flex flex-col gap-0.5 rounded-lg border border-border bg-background p-3";
+  return href ? (
+    <Link href={href} className={`${cls} transition-colors hover:border-accent`}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls}>{body}</div>
+  );
+}
+
 export default async function AdminDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: string }>;
+  searchParams: Promise<{ range?: string; day?: string }>;
 }) {
   await requireRole("ADMIN");
-  const { range: rawRange } = await searchParams;
+  const { range: rawRange, day: rawDay } = await searchParams;
+  const reportDay = rawDay === "yesterday" ? "yesterday" : "today";
   const range = RANGES.find((r) => r.key === rawRange) ?? RANGES[1];
 
   // eslint-disable-next-line react-hooks/purity -- server component, rendered once per request
@@ -141,6 +198,24 @@ export default async function AdminDashboardPage({
           </Link>
         ))}
       </nav>
+      <a
+        href="/"
+        target="_blank"
+        rel="noopener"
+        className="inline-flex min-h-10 items-center rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:bg-background"
+        title="Open the public site in a new tab"
+      >
+        View site ↗
+      </a>
+      <a
+        href="/student/my-courses"
+        target="_blank"
+        rel="noopener"
+        className="inline-flex min-h-10 items-center rounded-lg border border-border px-3 text-sm font-medium text-foreground hover:bg-background"
+        title="My Learning as a student sees it, with your own enrollments. Enroll in a course to walk through it as a learner."
+      >
+        Student view ↗
+      </a>
       <Link
         href="/instructor/courses/new"
         className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
@@ -162,10 +237,12 @@ export default async function AdminDashboardPage({
   // take the whole page to the admin error screen. Keep the page (title,
   // range picker, nav) and show an inline card with a retry instead; a 401
   // still goes to /login (settledOrNull).
-  const [dashboard] = await Promise.allSettled([
+  const [dashboard, daily] = await Promise.allSettled([
     apiFetch<AdminDashboard>(`/api/admin/dashboard?range=${range.key}`),
+    apiFetch<DailyReport>(`/api/admin/reports/daily?day=${reportDay}`),
   ]);
   const data = settledOrNull(dashboard, "admin dashboard");
+  const dayReport = settledOrNull(daily, "daily report numbers");
   if (!data) {
     return (
       <AdminPage title="Dashboard" description={description} actions={actions}>
@@ -243,6 +320,50 @@ export default async function AdminDashboardPage({
           </span>
         </KpiCard>
       </section>
+
+      {dayReport && (
+        <Card
+          title={reportDay === "today" ? "Today so far" : "Yesterday"}
+          action={
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              <span className="text-muted">
+                {formatDay(`${dayReport.day}T12:00:00Z`, { weekday: "short", day: "numeric", month: "short" })} · India time
+              </span>
+              <nav aria-label="Day" className="flex rounded-lg border border-border p-0.5">
+                {(["today", "yesterday"] as const).map((d) => (
+                  <Link
+                    key={d}
+                    href={`/admin?range=${range.key}&day=${d}`}
+                    aria-current={d === reportDay ? "page" : undefined}
+                    className={`rounded-md px-2.5 py-1 text-xs font-medium ${d === reportDay ? "bg-accent text-accent-foreground" : "text-foreground hover:bg-background"}`}
+                  >
+                    {d === "today" ? "Today" : "Yesterday"}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          }
+        >
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
+            {DAY_TILES.map((t) => (
+              <DayTile
+                key={t.key}
+                label={t.label}
+                now={dayReport.current[t.key]}
+                before={dayReport.previous[t.key]}
+                href={t.href}
+                badWhenUp={t.badWhenUp}
+              />
+            ))}
+          </div>
+          <p className="text-xs text-muted">
+            The same numbers as the daily report email (sent at 9 AM for the day before).{" "}
+            <Link href="/admin/notifications" className="underline hover:text-foreground">
+              Email me today&apos;s report
+            </Link>
+          </p>
+        </Card>
+      )}
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
         <Card
