@@ -364,3 +364,23 @@ async def send_daily_report_now(
             detail="Set a notification email under Mail > SMTP (Notify email) first.",
         )
     return {"sent_to": to}
+
+
+@router.get("/admin/reports/daily")
+async def get_daily_report_numbers(
+    day: str = Query(default="today", pattern="^(today|yesterday)$"),
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """The daily report's numbers for the dashboard: today so far, or all of
+    yesterday (India time), each with the day before for comparison."""
+    from dataclasses import asdict
+    from datetime import timedelta as _td
+
+    from app.services.daily_report import collect
+    from app.services.site_visits import today_ist
+
+    target = today_ist() - _td(days=1 if day == "yesterday" else 0)
+    now = await collect(db, target)
+    before = await collect(db, target - _td(days=1))
+    return {"day": target.isoformat(), "current": asdict(now), "previous": asdict(before)}
