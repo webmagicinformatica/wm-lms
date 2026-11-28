@@ -14,7 +14,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function CertificationsPage() {
-  const certifications = await apiFetch<CertificationCatalogItem[]>("/api/catalog/certifications");
+  // Tracks with no courses yet are not listed (an empty card reads as an unfinished site).
+  const certifications = (await apiFetch<CertificationCatalogItem[]>("/api/catalog/certifications")).filter(
+    (c) => c.course_count > 0,
+  );
 
   return (
     <main className="flex-1 bg-background">

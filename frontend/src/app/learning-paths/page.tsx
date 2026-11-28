@@ -28,9 +28,11 @@ export default async function LearningPathsPage({
   const activeTab = KIND_TABS.find((t) => t.param === kindParam) ?? KIND_TABS[0];
   const isCareerTrack = activeTab.kind === "CAREER_TRACK";
 
-  const paths = await apiFetch<LearningPathCatalogItem[]>(
-    `/api/catalog/learning-paths?kind=${activeTab.kind}`,
-  );
+  // Paths with no courses yet aren't listed: an empty "0 courses" card reads
+  // as an unfinished site (and AdSense reviewers reject "under construction").
+  const paths = (
+    await apiFetch<LearningPathCatalogItem[]>(`/api/catalog/learning-paths?kind=${activeTab.kind}`)
+  ).filter((p) => p.course_count > 0);
 
   return (
     <main className="flex-1 bg-background">
