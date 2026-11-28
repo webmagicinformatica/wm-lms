@@ -12,6 +12,7 @@ import { apiFetch } from "@/lib/api-client";
 import { SeoSettings } from "@/lib/types";
 import { getSiteUrl } from "@/lib/site-url";
 import { DEFAULT_DESCRIPTION, JsonLd, organizationJsonLd } from "@/lib/seo";
+import { ADSENSE_CLIENT } from "@/lib/adsense";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -72,6 +73,13 @@ export default async function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Google AdSense (lib/adsense.ts). Plain <script> so it is in the
+            server-rendered <head>, where AdSense verification looks for it. */}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+          crossOrigin="anonymous"
+        />
         <JsonLd data={organizationJsonLd(getSiteUrl())} />
         {/* Admin-pasted snippets (GA/GTM <script> tags, SEMrush/Search Console
             <meta> verification tags, ...) are parsed into real elements
