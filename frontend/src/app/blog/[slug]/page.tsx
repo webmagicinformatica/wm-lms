@@ -133,7 +133,7 @@ export default async function BlogPostPage({
 
             {contentWithIds && (
               <div
-                className="prose prose-sm dark:prose-invert max-w-none"
+                className="prose prose-sm dark:prose-invert max-w-none prose-code:before:content-none prose-code:after:content-none"
                 dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
             )}
