@@ -73,7 +73,7 @@ export function ProfileMenu({
 }: {
   name: string;
   dashboardHref: string;
-  /** Adds the learner links (My Learning, Profile). */
+  /** Adds the learner links (My Learning, Rewards, Refer a friend, Profile). */
   isStudent?: boolean;
   /** Plan row at the top of the menu; shown only when `plan.enabled`. Omit for admins. */
   plan?: ProfileMenuPlan | null;
@@ -144,6 +144,12 @@ export function ProfileMenu({
             <>
               <Link href="/student/my-courses" onClick={close} className={ROW}>
                 My Learning
+              </Link>
+              <Link href="/student/milestones" onClick={close} className={ROW}>
+                Rewards
+              </Link>
+              <Link href="/student/referrals" onClick={close} className={ROW}>
+                Refer a friend
               </Link>
               <Link href="/student/profile" onClick={close} className={ROW}>
                 Profile
