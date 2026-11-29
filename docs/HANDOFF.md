@@ -1,7 +1,7 @@
 # Handoff: WebMagic LMS (webmagicinformatica.com)
 
 Everything someone (or a new Claude session on another account) needs to carry on.
-Read this first, then `docs/TRACKER.md` (what's done, in progress, next, and what needs the owner)
+Read this first, then `docs/BLUEPRINT.md` (the plan and how we work), `docs/TRACKER.md` (what's done, in progress, next, and what needs the owner)
 and `CLAUDE.md` (the owner's working rules).
 
 Last updated: 29 Nov 2026.
@@ -131,6 +131,16 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   /learn, /admin, /login, /signup, /checkout; no vignette or desktop anchor ads).
 - **Security:** the website admin password was shared in chat; it must be changed (and 2-step sign-in turned on for
   the Microsoft/Azure account if it uses the same password).
+
+## 8b. Docs map
+
+| File | What |
+|---|---|
+| `docs/BLUEPRINT.md` | Plan, roadmap by phase, decisions agreed, how we work |
+| `docs/TRACKER.md` | Every work item (ID, status, owner) and what's waiting on the owner |
+| `docs/CHANGELOG.md` | What shipped, by date, with PRs |
+| `docs/guides/learner-guide.md`, `docs/guides/admin-guide.md` | User guides |
+| `docs/testing/` | Test reports per phase; screenshots in `docs/screenshots/` |
 
 ## 9. Known gotchas
 
