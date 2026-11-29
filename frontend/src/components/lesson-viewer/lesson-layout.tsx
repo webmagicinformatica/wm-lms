@@ -134,7 +134,7 @@ export function LessonLayout({
           </aside>
         )}
 
-        <div className="min-w-0 flex-1 px-4 pb-10 pt-4 sm:pt-6 lg:px-8">
+        <div className="min-w-0 flex-1 px-4 pb-28 pt-4 sm:pt-6 lg:px-8">
           <div className={`mx-auto flex w-full flex-col gap-[18px] ${theatre || wide ? "max-w-[100rem]" : "max-w-[1080px]"}`}>
             {children}
           </div>

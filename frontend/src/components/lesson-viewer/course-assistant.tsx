@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { askAssistantAction, type AssistantAnswer } from "@/app/courses/[slug]/assistant-actions";
 import { miniMarkdown } from "@/lib/mini-markdown";
 
 type Turn = { question: string; answer?: AssistantAnswer; error?: string };
+
+/** Window event that asks the assistant a question: `new CustomEvent(ASK_AI_EVENT, { detail: { question } })`. */
+export const ASK_AI_EVENT = "lesson:ask-ai";
 
 /** "Ask AI" tab on lesson pages: questions answered from this course's own
  * material, with links to the lessons, labs or quizzes used. */
@@ -24,10 +27,22 @@ export function CourseAssistant({
   const [busy, setBusy] = useState(false);
   const [remaining, setRemaining] = useState(initialRemaining);
 
-  async function ask(e: React.FormEvent) {
-    e.preventDefault();
-    const q = question.trim();
-    if (q.length < 3 || busy) return;
+  const busyRef = useRef(false);
+  const pendingRef = useRef<string | null>(null);
+  const remainingRef = useRef(initialRemaining);
+
+  async function send(raw: string) {
+    const q = raw.trim();
+    if (q.length < 3) return;
+    if (busyRef.current) {
+      pendingRef.current = q; // asked while an answer is on its way: send it next
+      return;
+    }
+    if (remainingRef.current <= 0) {
+      setTurns((t) => [...t, { question: q, error: "You've used today's AI questions. They reset at midnight." }]);
+      return;
+    }
+    busyRef.current = true;
     setBusy(true);
     setQuestion("");
     setTurns((t) => [...t, { question: q }]);
@@ -37,9 +52,32 @@ export function CourseAssistant({
       next[next.length - 1] = result.ok ? { question: q, answer: result.data } : { question: q, error: result.error };
       return next;
     });
-    if (result.ok) setRemaining(result.data.remaining_today);
+    if (result.ok) {
+      setRemaining(result.data.remaining_today);
+      remainingRef.current = result.data.remaining_today;
+    }
     setBusy(false);
+    busyRef.current = false;
+    const next = pendingRef.current;
+    pendingRef.current = null;
+    if (next) void send(next);
   }
+
+  function ask(e: React.FormEvent) {
+    e.preventDefault();
+    void send(question);
+  }
+
+  // Starter questions from the Ask AI card above the tabs (ASK_AI_EVENT).
+  useEffect(() => {
+    function onAsk(e: Event) {
+      const q = (e as CustomEvent<{ question?: string }>).detail?.question;
+      if (q) void send(q);
+    }
+    window.addEventListener(ASK_AI_EVENT, onAsk);
+    return () => window.removeEventListener(ASK_AI_EVENT, onAsk);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="flex flex-col gap-4">

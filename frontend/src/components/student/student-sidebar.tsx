@@ -41,6 +41,9 @@ export type StudentSidebarUser = {
   planLabel: string | null;
   /** e.g. "renews 12 Dec" / "ends 12 Dec" -- null when unknown. */
   planDetail: string | null;
+  /** Premium is on for the site and this learner lacks it (never true for
+   *  admins). Computed from the Premium status, like the header pill. */
+  freePlan?: boolean;
 };
 
 export type StudentSidebarCounts = {
@@ -108,6 +111,11 @@ export function StudentSidebar({
   // ResponsiveSidebar mounts this nav twice (desktop column + phone menu),
   // so group-label ids must be unique per instance.
   const idPrefix = useId();
+  // Free plan: say so, and offer the upgrade as a quiet text link under the
+  // card (never nested in it). Hidden on the dashboard, whose banner is that
+  // page's one upgrade prompt.
+  const freePlan = Boolean(premium && user?.freePlan);
+  const showUpgradeLink = freePlan && pathname !== "/student";
 
   // Kept short on purpose: related pages live behind one entry and switch
   // with tabs on the page (components/student/hub-tabs.tsx).
@@ -170,7 +178,7 @@ export function StudentSidebar({
       {user && (
         <Link
           href="/student/profile"
-          className="mb-2 flex items-center gap-3 rounded-xl border border-border bg-background p-3 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          className={`${showUpgradeLink ? "mb-1" : "mb-2"} flex items-center gap-3 rounded-xl border border-border bg-background p-3 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground`}
         >
           {user.avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -191,7 +199,9 @@ export function StudentSidebar({
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-sm font-semibold text-foreground">{user.name}</span>
             <span className="truncate text-xs text-muted">
-              {user.planLabel ? (
+              {freePlan ? (
+                "Free plan"
+              ) : user.planLabel ? (
                 <>
                   <span className="font-medium text-foreground">{user.planLabel}</span>
                   {user.planDetail && <> &middot; {user.planDetail}</>}
@@ -201,6 +211,15 @@ export function StudentSidebar({
               )}
             </span>
           </span>
+        </Link>
+      )}
+      {showUpgradeLink && (
+        <Link
+          href="/premium?from=sidebar"
+          className="mb-2 flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        >
+          <SparkleIcon className="h-3.5 w-3.5 text-accent" />
+          Upgrade to Premium
         </Link>
       )}
 

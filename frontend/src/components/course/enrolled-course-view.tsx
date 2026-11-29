@@ -29,10 +29,13 @@ export function EnrolledCourseView({
   course,
   slug,
   sidebar,
+  extra,
 }: {
   course: CourseCatalogDetail;
   slug: string;
   sidebar: React.ReactNode;
+  /** Shown under the progress header: the completion nudge and skills/jobs teaser (Premium Career). */
+  extra?: React.ReactNode;
 }) {
   const lessons = course.sections.flatMap((s) => s.lessons);
   const done = lessons.filter((l) => l.completed).length;
@@ -101,6 +104,8 @@ export function EnrolledCourseView({
                 </Link>
               )}
             </header>
+
+            {extra && <div className="mt-6 flex flex-col gap-6">{extra}</div>}
 
             <section className="mt-6 flex flex-col gap-3">
               <h2 className="text-lg font-semibold text-foreground">

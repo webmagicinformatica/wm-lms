@@ -30,7 +30,30 @@ export type CareerMatches = {
   matches: JobMatch[];
 };
 
-export type CourseCareer = { premium: boolean; job_count: number; jobs: JobMatch[] };
+export type CourseCareer = {
+  course_id: string;
+  premium: boolean;
+  job_count: number;
+  /** Skills the course teaches: the lesson Careers tab shows when this or job_count > 0. */
+  skill_count: number;
+  jobs: JobMatch[];
+};
+
+/** Public GET /api/catalog/courses/{slug}/career: course page teaser (no slugs or apply links). */
+export type PublicCourseCareer = {
+  skills: string[];
+  job_count: number;
+  jobs: { title: string; company_name: string; location: string | null; work_mode: string }[];
+};
+
+/** POST /api/cv/add-course-skills */
+export type AddCourseSkillsResult = {
+  added: string[];
+  already: string[];
+  /** Not saved to the CV: it is at its 60-skill limit. */
+  skipped: string[];
+  suggestion: string | null;
+};
 
 export type Verdict = { readiness: number; label: "ready" | "almost" | "not_yet"; text: string };
 

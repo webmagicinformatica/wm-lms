@@ -12,8 +12,18 @@ function duration(fromIso: string, toIso: string) {
 }
 
 /** The scored attempt: headline result, per-domain breakdown, then every
- * question with the learner's answer, the correct one and why. */
-export function ExamResult({ attempt, filter }: { attempt: MockAttempt; filter: "all" | "wrong" }) {
+ * question with the learner's answer, the correct one and why. `upsell` is
+ * the Premium prompt the page passes for learners without Premium, shown
+ * right after the score. */
+export function ExamResult({
+  attempt,
+  filter,
+  upsell,
+}: {
+  attempt: MockAttempt;
+  filter: "all" | "wrong";
+  upsell?: React.ReactNode;
+}) {
   const results = attempt.results ?? [];
   const shown = filter === "wrong" ? results.filter((r) => !r.is_correct) : results;
   const wrongCount = results.filter((r) => !r.is_correct).length;
@@ -48,6 +58,8 @@ export function ExamResult({ attempt, filter }: { attempt: MockAttempt; filter: 
           <p className="text-xs text-muted">Scaled score (est.) · pass 720</p>
         </div>
       </section>
+
+      {upsell}
 
       {attempt.domain_results && attempt.domain_results.length > 0 && (
         <section className="flex flex-col gap-3">

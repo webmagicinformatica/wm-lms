@@ -59,3 +59,20 @@ get every pack with Premium.
 
 After buying Premium, a short onboarding asks about your situation, target roles and CV, so matching and
 the AI tools fit you.
+
+### Where you'll see Premium (while it's on)
+
+- **Plan badge and menu**: the header shows a small **Free** or **Premium** badge. Open your profile menu
+  for your plan (a Premium pass shows "until" its end date), **Upgrade to Premium** on the free plan, and
+  quick links to Dashboard, My Learning and Profile. The side menu also says "Free plan" with an upgrade link.
+- **Go Premium**: a link in the site menu for visitors and learners who don't have Premium yet.
+- **Dashboard banner**: free-plan learners see a short "You're on the free plan" banner. Close it and it
+  stays hidden for 7 days.
+- **Ask AI tab**: on lesson pages, free-plan learners see a locked **Ask AI** tab with an example answer
+  and an **Unlock with Premium** button. Premium members can ask questions (up to 20 a day).
+- **Skills and jobs on course pages**: each course page lists the **Skills you'll earn** and the jobs
+  that use them. Without Premium the jobs are blurred.
+- **Add this course's skills to my CV**: on the lesson **Jobs** tab, Premium members can add the
+  course's skills to their CV and profile in one click, and get a suggested CV bullet to paste in.
+- **Upgrade prompts**: after a mock test score, and when you finish a course, you'll see one short
+  Premium prompt. There is never more than one prompt on a page.

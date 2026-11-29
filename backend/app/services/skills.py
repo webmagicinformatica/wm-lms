@@ -177,3 +177,13 @@ async def courses_teaching(db: AsyncSession, skill_names: list[str]) -> dict[str
 
 def course_skill_keys(course: Course) -> set[str]:
     return {norm(n) for n in _course_skill_names(course)}
+
+
+def course_skill_names(course: Course) -> list[str]:
+    """Display names of the skills a course teaches, one per normalised key, in course order."""
+    seen: dict[str, str] = {}
+    for n in _course_skill_names(course):
+        key = norm(n)
+        if key and key not in seen:
+            seen[key] = n.strip()
+    return list(seen.values())

@@ -1,6 +1,7 @@
 "use server";
 
 import { apiFetch, ApiError, apiUpload } from "@/lib/api-client";
+import type { AddCourseSkillsResult } from "@/lib/career";
 import type { CvData, CvResponse, CvTheme } from "@/lib/cv";
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -65,5 +66,26 @@ export async function tailorCvAction(
     return { ok: true, data: await apiFetch("/api/cv/tailor", { method: "POST", body: JSON.stringify({ job_slug: jobSlug }) }) };
   } catch (err) {
     return fail(err, "Couldn't tailor your CV just now.");
+  }
+}
+
+/** Lesson Careers tab: add a course's skills to the CV + profile, plus one AI CV bullet (may be null). */
+export async function addCourseSkillsAction(courseId: string): Promise<Result<AddCourseSkillsResult>> {
+  try {
+    return {
+      ok: true,
+      data: await apiFetch<AddCourseSkillsResult>("/api/cv/add-course-skills", {
+        method: "POST",
+        body: JSON.stringify({ course_id: courseId }),
+      }),
+    };
+  } catch (err) {
+    if (err instanceof ApiError) {
+      if (err.status === 402) return { ok: false, error: "Adding course skills to your CV is part of Premium." };
+      if (err.status === 404) return { ok: false, error: "This isn't available right now." };
+      if (err.status === 429) return { ok: false, error: "You've done this a lot in the last hour. Please try again later." };
+      if (err.status === 503) return { ok: false, error: "The AI isn't available just now. Please try again later." };
+    }
+    return fail(err, "Couldn't add the skills just now. Please try again.");
   }
 }

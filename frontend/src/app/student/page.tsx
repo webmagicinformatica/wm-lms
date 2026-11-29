@@ -9,6 +9,9 @@ import { getSiteFeatures } from "@/lib/site-features";
 import type { CareerMatches } from "@/lib/career";
 import { JobMatchCard } from "@/components/career/job-match-card";
 import { YouTubePrompt } from "@/components/youtube-prompt";
+import { DismissibleNudge } from "@/components/premium/dismissible-nudge";
+import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
+import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 import { continueHref, getEnrollmentSummaries, getMe, getMyBookmarks, lessonHref } from "@/lib/student";
 import {
   AchievementStudent,
@@ -566,7 +569,7 @@ function BookmarksCard({ bookmarks }: { bookmarks: BookmarkedLesson[] }) {
 
 // --- Page -------------------------------------------------------------------
 
-function JobsCard({ matches }: { matches: CareerMatches }) {
+function JobsCard({ matches, upsell }: { matches: CareerMatches; upsell: boolean }) {
   return (
     <section aria-labelledby="jobs-heading" className={`${CARD} flex flex-col gap-3 p-4 sm:p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -596,9 +599,12 @@ function JobsCard({ matches }: { matches: CareerMatches }) {
             {matches.good_matches > 0 ? "jobs match your skills" : "open jobs to explore"}
             {matches.best_score > 0 && <span className="text-muted"> (best {matches.best_score}%)</span>}
           </p>
-          <Link href="/premium" className={TEXT_LINK}>
-            See your matches with Premium →
-          </Link>
+          {/* The free-plan banner above is this page's one upgrade prompt. */}
+          {!upsell && (
+            <Link href="/premium?from=dashboard-jobs" className={TEXT_LINK}>
+              See your matches with Premium →
+            </Link>
+          )}
         </div>
       )}
     </section>
@@ -621,6 +627,7 @@ export default async function StudentDashboard() {
     milestonesResult,
     achievementsResult,
     jobsResult,
+    premiumResult,
   ] = await Promise.allSettled([
     getMe(),
     getEnrollmentSummaries(),
@@ -632,6 +639,7 @@ export default async function StudentDashboard() {
     apiFetch<MilestoneStudent[]>("/api/student/milestones"),
     apiFetch<AchievementStudent[]>("/api/student/achievements"),
     features.premium_enabled ? apiFetch<CareerMatches>("/api/career/matches?limit=3") : Promise.resolve(null),
+    getPremiumStatus(),
   ]);
   const jobMatches = jobsResult.status === "fulfilled" ? jobsResult.value : null;
 
@@ -653,6 +661,14 @@ export default async function StudentDashboard() {
   const bookmarks = settled(bookmarksResult);
   const milestones = settled(milestonesResult);
   const achievements = settled(achievementsResult);
+  // Free-plan banner: Premium on for the site and this learner lacks it
+  // (admins always count as active, so they never see it).
+  const premium = settled(premiumResult);
+  const showUpgradeBanner = shouldUpsell(premium);
+  const jobsPerk =
+    jobMatches && !jobMatches.premium && jobMatches.good_matches > 0
+      ? `${jobMatches.good_matches} ${jobMatches.good_matches === 1 ? "job matches" : "jobs match"} your skills: see them with your match score`
+      : "Jobs matched to your skills, with your match score";
 
   const active = (summaries ?? []).filter((s) => s.status === "ACTIVE");
   // Summaries come most-recently-studied first, so the first unfinished one
@@ -680,6 +696,21 @@ export default async function StudentDashboard() {
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
       {features.premium_enabled && <OnboardingNudge />}
+      {showUpgradeBanner && premium && (
+        <DismissibleNudge storageKey="dashboard-upgrade-banner-dismissed-at" label="Hide this for 7 days">
+          <UpgradeNudge
+            title="You're on the free plan"
+            text="Premium turns your learning into job offers."
+            perks={[
+              jobsPerk,
+              "CV check and an AI cover letter for every job",
+              "AI mock interviews and every certification mock test",
+            ]}
+            price={`${rupees(premium.monthly_price)} / 30 days`}
+            from="dashboard-banner"
+          />
+        </DismissibleNudge>
+      )}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-[28px]">
@@ -794,7 +825,7 @@ export default async function StudentDashboard() {
           {features.live_training_enabled && events && (
             <LiveSessionsCard events={events.slice(0, 3)} timeZone={timeZone} />
           )}
-          {jobMatches && <JobsCard matches={jobMatches} />}
+          {jobMatches && <JobsCard matches={jobMatches} upsell={showUpgradeBanner} />}
           <MilestoneCard activity={activity} milestones={milestones} closest={closestToDone} />
           <BadgesCard milestones={milestones} achievements={achievements} />
           {bookmarks && <BookmarksCard bookmarks={bookmarks} />}

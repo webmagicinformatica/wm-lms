@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { pageMetadata } from "@/lib/seo";
-import { BriefcaseIcon, CheckCircleIcon, SendIcon, TrophyIcon, UsersIcon } from "@/components/ui/icons";
+import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import { TrophyIcon } from "@/components/ui/icons";
+import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
 
 export const metadata: Metadata = pageMetadata({
   title: "Job Opportunities — Premium Perk",
@@ -12,12 +14,13 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const PERKS = [
-  { icon: <BriefcaseIcon />, label: "Curated openings from our hiring partners" },
-  { icon: <UsersIcon />, label: "A profile recruiters can discover when they reach out to us" },
-  { icon: <SendIcon />, label: "Apply directly — no extra platform or middleman" },
+  "Curated openings from our hiring partners",
+  "A profile recruiters can discover when they reach out to us",
+  "Apply directly — no extra platform or middleman",
 ];
 
-export default function JobsLockedPage() {
+export default async function JobsLockedPage() {
+  const premium = await getPremiumStatus();
   return (
     <main className="flex-1 bg-background">
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 px-6 py-20 text-center">
@@ -37,29 +40,30 @@ export default function JobsLockedPage() {
           </p>
         </div>
 
-        <ul className="flex w-full flex-col gap-3 rounded-2xl border border-border bg-surface p-5 text-left shadow-sm">
-          {PERKS.map((perk) => (
-            <li key={perk.label} className="flex items-center gap-3 text-sm text-foreground">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
-                {perk.icon}
-              </span>
-              {perk.label}
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex flex-col items-center gap-2">
+        {premium && shouldUpsell(premium) ? (
+          <div className="w-full text-left">
+            <UpgradeNudge
+              title="Unlock Job Opportunities with Premium"
+              perks={PERKS}
+              price={`${rupees(premium.monthly_price)} / 30 days`}
+              from="jobs-locked"
+            />
+          </div>
+        ) : premium?.active ? (
           <Link
-            href="/pricing"
-            className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+            href="/jobs"
+            className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 text-sm font-semibold text-accent-foreground hover:bg-accent-hover"
           >
-            View Premium plan
+            Browse jobs
           </Link>
-          <p className="flex items-center gap-1.5 text-xs text-muted">
-            <CheckCircleIcon className="h-3.5 w-3.5 text-accent" />
-            Cancel anytime
-          </p>
-        </div>
+        ) : (
+          <Link
+            href="/courses"
+            className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface px-5 text-sm font-semibold text-foreground hover:bg-background"
+          >
+            Browse courses
+          </Link>
+        )}
       </div>
     </main>
   );
