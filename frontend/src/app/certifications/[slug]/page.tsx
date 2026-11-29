@@ -140,7 +140,8 @@ export default async function CertificationDetailPage({
     getOptionalSession(),
     apiFetch<MockPack>(`/api/mock-tests/${slug}`).catch(() => null),
   ]);
-  // Paid mock exams for this certification, when a pack is published.
+  // Mock exams for this certification, when a pack is published (Premium, or
+  // sold per pack while Premium is off).
   const mockCard = mockPack && (
     <Link
       href={`/mock-tests/${slug}`}
@@ -152,10 +153,14 @@ export default async function CertificationDetailPage({
       </strong>
       <span className="text-[13px] leading-normal text-muted">
         Timed like the real exam, with explanations and results by domain.{" "}
-        {mockPack.owned ? "You have these." : formatMoney(mockPack.price, mockPack.currency)}
+        {mockPack.owned
+          ? "You have these."
+          : mockPack.premium_enabled
+            ? "Included in Premium. Start with a free 15-question readiness check."
+            : formatMoney(mockPack.price, mockPack.currency)}
       </span>
       <span className="text-sm font-semibold text-accent">
-        {mockPack.owned ? "Open mock tests →" : "See the mock tests →"}
+        {mockPack.owned ? "Open mock tests →" : mockPack.premium_enabled ? "Check your readiness free →" : "See the mock tests →"}
       </span>
     </Link>
   );

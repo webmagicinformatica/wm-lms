@@ -274,8 +274,8 @@ function benefits(packs: HomeMockPack[]): { title: string; text: string; visual:
     visual: <TutorVisual />,
   },
   {
-    title: "Every mock test included",
-    text: "Exam-style practice for the certifications employers ask for.",
+    title: "Every certification mock test",
+    text: "Full timed exams for the certifications employers ask for, with an AI tutor that explains your mistakes.",
     visual: <MockTestsVisual packs={packs} />,
   },
   ];

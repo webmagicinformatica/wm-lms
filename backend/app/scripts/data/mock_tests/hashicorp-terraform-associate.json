@@ -1,0 +1,2799 @@
+{
+  "certification_slug": "hashicorp-terraform-associate",
+  "exam_code": "Terraform Associate (004)",
+  "duration_minutes": 60,
+  "pass_percent": 70,
+  "certification": {
+    "title": "HashiCorp Certified: Terraform Associate (004)",
+    "description": "Validates foundational Terraform skills: infrastructure as code concepts, the core workflow, configuration, modules, state management, maintaining infrastructure and HCP Terraform. Version 004 covers Terraform 1.12.",
+    "official_url": "https://developer.hashicorp.com/certifications/infrastructure-automation",
+    "exam_duration": "60 minutes",
+    "exam_questions": "About 57 questions",
+    "exam_fee": "USD 70.50 (varies by region and taxes)",
+    "exam_delivery": "Online proctored"
+  },
+  "domains": [
+    {
+      "name": "Infrastructure as Code (IaC) with Terraform",
+      "weight": 8
+    },
+    {
+      "name": "Terraform fundamentals",
+      "weight": 12
+    },
+    {
+      "name": "Core Terraform workflow",
+      "weight": 12
+    },
+    {
+      "name": "Terraform configuration",
+      "weight": 28
+    },
+    {
+      "name": "Terraform modules",
+      "weight": 10
+    },
+    {
+      "name": "Terraform state management",
+      "weight": 12
+    },
+    {
+      "name": "Maintain infrastructure with Terraform",
+      "weight": 8
+    },
+    {
+      "name": "HCP Terraform",
+      "weight": 10
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "A team provisions environments by clicking through a cloud console. Environments drift apart and nobody can explain why staging differs from production. Which benefit of Infrastructure as Code most directly addresses this problem?",
+          "options": [
+            "The environment is defined in version-controlled code, so it can be reviewed and reproduced consistently.",
+            "IaC removes the need for any testing of infrastructure changes.",
+            "IaC guarantees that nobody can ever change resources outside the code.",
+            "IaC makes cloud providers charge less for resources."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "With **IaC**, the desired infrastructure lives in code that is versioned and reviewed, so each environment is created the same way and changes are traceable.\n\n- **IaC removes the need for any testing of infrastructure changes.**: Changes still need review and testing; IaC makes that practical.\n- **IaC guarantees that nobody can ever change resources outside the code.**: Manual changes remain possible; IaC helps you detect and correct them.\n- **IaC makes cloud providers charge less for resources.**: IaC does not change provider pricing.",
+          "references": [
+            {
+              "title": "What is Infrastructure as Code with Terraform?",
+              "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code"
+            },
+            {
+              "title": "Terraform introduction",
+              "url": "https://developer.hashicorp.com/terraform/intro"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "Which statement best describes Terraform's configuration language approach?",
+          "options": [
+            "It is imperative: you write each step in the order it must run.",
+            "It is declarative: you describe the desired end state and Terraform works out the actions to reach it.",
+            "It is procedural: you write loops that call each cloud API directly.",
+            "It is event-driven: resources change only when a webhook fires."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Terraform is **declarative**. You state what should exist, and Terraform compares that with real infrastructure to decide what to create, change or destroy.\n\n- **It is imperative: you write each step in the order it must run.**: That describes scripts, not Terraform's model.\n- **It is procedural: you write loops that call each cloud API directly.**: Terraform abstracts the API calls through providers.\n- **It is event-driven: resources change only when a webhook fires.**: Terraform runs on demand when you plan and apply.",
+          "references": [
+            {
+              "title": "What is Infrastructure as Code with Terraform?",
+              "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code"
+            },
+            {
+              "title": "Terraform introduction",
+              "url": "https://developer.hashicorp.com/terraform/intro"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "How can a single Terraform workflow manage resources in AWS, Azure and a DNS provider?",
+          "options": [
+            "Terraform contains built-in code for every cloud API in its core binary.",
+            "You must write a separate Terraform installation for each platform.",
+            "Terraform converts HCL into shell scripts that call each vendor's CLI.",
+            "Each platform is accessed through a provider plugin that translates Terraform resources into that platform's API calls."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Providers** are plugins that expose a platform's resource types and handle its API. One configuration can use many providers.\n\n- **Terraform contains built-in code for every cloud API in its core binary.**: Platform support lives in separately distributed provider plugins.\n- **You must write a separate Terraform installation for each platform.**: One installation can use multiple providers.\n- **Terraform converts HCL into shell scripts that call each vendor's CLI.**: Providers call the APIs directly, not vendor CLIs.",
+          "references": [
+            {
+              "title": "Providers",
+              "url": "https://developer.hashicorp.com/terraform/language/providers"
+            },
+            {
+              "title": "Terraform introduction",
+              "url": "https://developer.hashicorp.com/terraform/intro"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "Which TWO are benefits of managing infrastructure with Terraform configuration files stored in a Git repository? (Choose two.)",
+          "options": [
+            "Terraform no longer needs a state file.",
+            "Changes can be reviewed through pull requests before they are applied.",
+            "Drift can never occur once the code is committed.",
+            "The same configuration can be reused to create consistent copies of an environment.",
+            "Provider plugins no longer need to be downloaded."
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "Code in version control brings **peer review** and **repeatability**: the same configuration plus different variable values produces similar environments.\n\n- **Terraform no longer needs a state file.**: Terraform always tracks resources in state.\n- **Drift can never occur once the code is committed.**: Resources can still be changed outside Terraform.\n- **Provider plugins no longer need to be downloaded.**: Providers are still installed by `terraform init`.",
+          "references": [
+            {
+              "title": "What is Infrastructure as Code with Terraform?",
+              "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code"
+            },
+            {
+              "title": "The core Terraform workflow",
+              "url": "https://developer.hashicorp.com/terraform/intro/core-workflow"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "Which task is Terraform primarily designed for, compared with configuration-management tools such as Ansible?",
+          "options": [
+            "Installing and configuring software packages inside running servers.",
+            "Running application unit tests on every commit.",
+            "Provisioning and managing the lifecycle of infrastructure resources such as networks, VMs and databases.",
+            "Monitoring application performance in production."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Terraform is a **provisioning** tool for creating, updating and destroying infrastructure. Configuration-management tools mostly configure software inside existing servers.\n\n- **Installing and configuring software packages inside running servers.**: That is typical of configuration-management tools.\n- **Running application unit tests on every commit.**: That is a CI task.\n- **Monitoring application performance in production.**: That is observability tooling.",
+          "references": [
+            {
+              "title": "Terraform introduction",
+              "url": "https://developer.hashicorp.com/terraform/intro"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "A configuration contains this block. Which provider versions satisfy the constraint?\n\n```hcl\nterraform {\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n```",
+          "options": [
+            "Any 5.x version, from 5.0 up to but not including 6.0.",
+            "Only version 5.0.0 exactly.",
+            "Any version 5.0 or later, including 6.x and 7.x.",
+            "Any version below 5.0."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The pessimistic constraint operator `~>` allows only the **rightmost version component to increase**. `~> 5.0` means `>= 5.0, < 6.0`.\n\n- **Only version 5.0.0 exactly.**: An exact pin would be `= 5.0.0`.\n- **Any version 5.0 or later, including 6.x and 7.x.**: That would be `>= 5.0`.\n- **Any version below 5.0.**: That would be `< 5.0`.",
+          "references": [
+            {
+              "title": "Version constraints",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/version-constraints"
+            },
+            {
+              "title": "Provider requirements",
+              "url": "https://developer.hashicorp.com/terraform/language/providers/requirements"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "What is the purpose of the `.terraform.lock.hcl` file, and how should it normally be handled?",
+          "options": [
+            "It stores the state of your infrastructure and should be kept out of Git.",
+            "It holds secret variable values and must never be shared.",
+            "It locks the state backend while a plan is running.",
+            "It records the exact provider versions and checksums selected by `terraform init`, and it should be committed to version control."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **dependency lock file** makes later runs select the same provider versions, so teammates and CI behave consistently.\n\n- **It stores the state of your infrastructure and should be kept out of Git.**: That is the state file, not the lock file.\n- **It holds secret variable values and must never be shared.**: It contains provider versions and hashes, not secrets.\n- **It locks the state backend while a plan is running.**: State locking is handled by the backend.",
+          "references": [
+            {
+              "title": "Dependency lock file",
+              "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "You add a new `provider` and a new `module` block to a working configuration. What must you run before `terraform plan` will work?",
+          "options": [
+            "`terraform validate` only.",
+            "`terraform refresh`",
+            "`terraform init`",
+            "`terraform fmt`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`terraform init` installs required provider plugins and downloads modules into the working directory.\n\n- **`terraform validate` only.**: Validate checks configuration but does not install providers or modules.\n- **`terraform refresh`**: It updates state from real resources and doesn't install plugins.\n- **`terraform fmt`**: It only formats files.",
+          "references": [
+            {
+              "title": "terraform init",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/init"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Terraform fundamentals",
+          "prompt": "Which TWO statements about Terraform providers are correct? (Choose two.)",
+          "options": [
+            "All providers are included in the Terraform binary.",
+            "Providers are plugins that are distributed separately from the Terraform CLI.",
+            "Providers must be written in HCL.",
+            "Provider versions cannot be constrained.",
+            "By default, Terraform installs providers from the Terraform Registry."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Providers are **separate plugins**, and by default `terraform init` downloads them from the public **Terraform Registry** (`registry.terraform.io`).\n\n- **All providers are included in the Terraform binary.**: Providers are downloaded during init.\n- **Providers must be written in HCL.**: Providers are written in Go using the plugin framework.\n- **Provider versions cannot be constrained.**: `required_providers` accepts version constraints.",
+          "references": [
+            {
+              "title": "Providers",
+              "url": "https://developer.hashicorp.com/terraform/language/providers"
+            },
+            {
+              "title": "Terraform Registry",
+              "url": "https://developer.hashicorp.com/terraform/registry"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "A configuration needs to create a bucket in a second region. Which resource argument selects the aliased provider shown below?\n\n```hcl\nprovider \"aws\" {\n  region = \"us-east-1\"\n}\n\nprovider \"aws\" {\n  alias  = \"west\"\n  region = \"us-west-2\"\n}\n```",
+          "options": [
+            "`provider = \"west\"`",
+            "`provider = aws.west`",
+            "`region = aws.west`",
+            "`alias = aws`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The **`provider` meta-argument** selects a specific provider configuration using `<provider>.<alias>`.\n\n- **`provider = \"west\"`**: The value is a reference, not a quoted string.\n- **`region = aws.west`**: `region` is an argument of the provider, not of every resource.\n- **`alias = aws`**: `alias` is set in the provider block, not the resource.",
+          "references": [
+            {
+              "title": "Provider configuration",
+              "url": "https://developer.hashicorp.com/terraform/language/providers/configuration"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "A team requires everyone to use Terraform 1.12 or newer. Which setting enforces this in the configuration?",
+          "options": [
+            "`version = \">= 1.12.0\"` inside a `provider` block.",
+            "`required_version = \">= 1.12.0\"` inside the `terraform` block.",
+            "`terraform_version = 1.12` in a `variable` block.",
+            "A `.terraform-version` comment line."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The **`required_version`** setting in the `terraform` block makes Terraform stop if the running CLI version doesn't match.\n\n- **`version = \">= 1.12.0\"` inside a `provider` block.**: That constrains a provider, not the CLI.\n- **`terraform_version = 1.12` in a `variable` block.**: Variables do not enforce the CLI version.\n- **A `.terraform-version` comment line.**: Comments are ignored by Terraform.",
+          "references": [
+            {
+              "title": "Terraform settings block",
+              "url": "https://developer.hashicorp.com/terraform/language/terraform"
+            },
+            {
+              "title": "Version constraints",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/version-constraints"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "In the provider source address `hashicorp/aws`, what does `hashicorp` represent?",
+          "options": [
+            "The namespace, which is the organisation that publishes the provider.",
+            "The hostname of a private registry.",
+            "The version of the provider.",
+            "The name of the cloud region."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A source address is `[hostname/]namespace/type`. The **namespace** identifies the publisher, and `aws` is the provider type. The hostname defaults to the public registry.\n\n- **The hostname of a private registry.**: The hostname, if present, comes first and defaults to registry.terraform.io.\n- **The version of the provider.**: Versions are set with the `version` constraint.\n- **The name of the cloud region.**: Regions are provider arguments.",
+          "references": [
+            {
+              "title": "Provider requirements",
+              "url": "https://developer.hashicorp.com/terraform/language/providers/requirements"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "Which sequence represents the core Terraform workflow?",
+          "options": [
+            "Apply, then write, then validate.",
+            "Destroy, then plan, then init.",
+            "Write, then plan, then apply.",
+            "Import, then format, then destroy."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **core workflow** is *Write* configuration, *Plan* to preview changes, then *Apply* to make them.\n\n- **Apply, then write, then validate.**: Apply requires configuration and should follow a plan.\n- **Destroy, then plan, then init.**: This is not the workflow and init comes first in a new directory.\n- **Import, then format, then destroy.**: These are individual commands, not the standard workflow.",
+          "references": [
+            {
+              "title": "The core Terraform workflow",
+              "url": "https://developer.hashicorp.com/terraform/intro/core-workflow"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "A pipeline must apply exactly the changes that were reviewed earlier in a separate job. Which approach achieves this?",
+          "options": [
+            "Run `terraform apply -auto-approve` in the second job without a plan file.",
+            "Run `terraform fmt` in both jobs.",
+            "Run `terraform validate` before apply.",
+            "Run `terraform plan -out=tfplan` in the first job and `terraform apply tfplan` in the second."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Saving a **plan file** and applying it makes Terraform execute exactly that plan, so the reviewed changes are applied (or Terraform errors if state changed).\n\n- **Run `terraform apply -auto-approve` in the second job without a plan file.**: Terraform would create a new plan that may differ from the reviewed one.\n- **Run `terraform fmt` in both jobs.**: Formatting does not preserve a plan.\n- **Run `terraform validate` before apply.**: Validation checks syntax and not the actual change set.",
+          "references": [
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            },
+            {
+              "title": "terraform apply",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/apply"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "A CI job must fail if any `.tf` file is not in canonical format, without modifying the files. Which command should it run?",
+          "options": [
+            "`terraform fmt -check`",
+            "`terraform fmt` with no flags.",
+            "`terraform validate`",
+            "`terraform plan -check`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`terraform fmt -check` reports files that need formatting and exits with a non-zero status, without rewriting them.\n\n- **`terraform fmt` with no flags.**: It rewrites the files rather than just checking.\n- **`terraform validate`**: It checks configuration validity, not formatting.\n- **`terraform plan -check`**: There is no such flag.",
+          "references": [
+            {
+              "title": "terraform fmt",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/fmt"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "What does `terraform validate` check?",
+          "options": [
+            "Whether the real infrastructure matches the configuration.",
+            "Whether your cloud credentials have enough permissions.",
+            "Whether your state file is stored remotely.",
+            "Whether the configuration is syntactically valid and internally consistent, without accessing remote services or state."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`terraform validate` checks **syntax and internal consistency** (for example references and argument types) and does not contact cloud APIs. Providers must already be installed.\n\n- **Whether the real infrastructure matches the configuration.**: That is what plan does.\n- **Whether your cloud credentials have enough permissions.**: Validate doesn't call the provider API.\n- **Whether your state file is stored remotely.**: Validate doesn't evaluate backends.",
+          "references": [
+            {
+              "title": "terraform validate",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/validate"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "Which command is equivalent to `terraform apply -destroy`?",
+          "options": [
+            "`terraform plan -destroy -out`",
+            "`terraform state rm`",
+            "`terraform destroy`",
+            "`terraform init -reconfigure`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`terraform destroy` creates a plan that destroys all objects managed by the configuration, then asks for confirmation.\n\n- **`terraform plan -destroy -out`**: This only creates a saved destruction plan and does not execute it.\n- **`terraform state rm`**: It removes objects from state without destroying real resources.\n- **`terraform init -reconfigure`**: It reinitialises the backend, and does not delete resources.",
+          "references": [
+            {
+              "title": "terraform destroy",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/destroy"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Core Terraform workflow",
+          "prompt": "Which TWO statements about `terraform plan` are correct? (Choose two.)",
+          "options": [
+            "It creates the resources when run with a valid configuration.",
+            "It permanently deletes the state file after showing the result.",
+            "It always requires a saved plan file as input.",
+            "It does not change real infrastructure.",
+            "It compares the configuration, the state and the real-world resources to propose changes."
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "`terraform plan` is a **read-only preview**: it refreshes, compares and proposes actions, but does not make changes.\n\n- **It creates the resources when run with a valid configuration.**: Only apply makes changes.\n- **It permanently deletes the state file after showing the result.**: Plan never deletes state.\n- **It always requires a saved plan file as input.**: Plan generates plans; apply optionally takes a saved one.",
+          "references": [
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "A teammate runs the command below. What is the effect?\n\n```shell\nterraform apply -target=aws_instance.web\n```",
+          "options": [
+            "Terraform destroys `aws_instance.web`.",
+            "Terraform plans and applies only that resource and the resources it depends on, which is meant for exceptional situations.",
+            "Terraform applies all resources except `aws_instance.web`.",
+            "Terraform imports `aws_instance.web` into state."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Resource targeting** limits the operation to the chosen resource and its dependencies. HashiCorp advises using it only for exceptional cases because it can leave other changes unapplied.\n\n- **Terraform destroys `aws_instance.web`.**: That requires `-destroy` or the destroy command.\n- **Terraform applies all resources except `aws_instance.web`.**: `-target` includes, not excludes.\n- **Terraform imports `aws_instance.web` into state.**: Import uses `import` blocks or `terraform import`.",
+          "references": [
+            {
+              "title": "Resource targeting",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan#resource-targeting"
+            },
+            {
+              "title": "terraform apply",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/apply"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "A variable is declared like this. What happens when someone passes `-var environment=test`?\n\n```hcl\nvariable \"environment\" {\n  type = string\n\n  validation {\n    condition     = contains([\"dev\", \"staging\", \"prod\"], var.environment)\n    error_message = \"Environment must be dev, staging or prod.\"\n  }\n}\n```",
+          "options": [
+            "The value is accepted, and a warning is displayed.",
+            "Terraform changes the value to `dev` automatically.",
+            "The validation is ignored because the variable has no default.",
+            "Terraform stops with the error message, because the value is not in the allowed list."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **validation block** runs a condition on the input value. When it is false, Terraform reports the `error_message` and halts.\n\n- **The value is accepted, and a warning is displayed.**: Failed validation is an error, not a warning.\n- **Terraform changes the value to `dev` automatically.**: Terraform doesn't substitute values.\n- **The validation is ignored because the variable has no default.**: Validation applies to all values, with or without a default.",
+          "references": [
+            {
+              "title": "Input variables",
+              "url": "https://developer.hashicorp.com/terraform/language/values/variables"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "A variable `instance_type` is set in `terraform.tfvars` as `t3.micro`. The same run is started with `-var=\"instance_type=t3.large\"`. Which value does Terraform use?",
+          "options": [
+            "`t3.large`",
+            "`t3.micro`, because `terraform.tfvars` always wins.",
+            "The default value declared in the variable block.",
+            "Terraform raises a conflict error."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Values from `-var` and `-var-file` on the command line have the **highest precedence**, so they override `terraform.tfvars` and environment variables.\n\n- **`t3.micro`, because `terraform.tfvars` always wins.**: `terraform.tfvars` is loaded before command-line options.\n- **The default value declared in the variable block.**: Defaults are used only when no other value is supplied.\n- **Terraform raises a conflict error.**: Precedence resolves the conflict silently.",
+          "references": [
+            {
+              "title": "Input variables",
+              "url": "https://developer.hashicorp.com/terraform/language/values/variables"
+            },
+            {
+              "title": "Variable definition files",
+              "url": "https://developer.hashicorp.com/terraform/language/values/variables#variable-definition-files"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "What does `sensitive = true` on an output or variable do?",
+          "options": [
+            "It encrypts the value in the state file.",
+            "It prevents other modules from reading the value.",
+            "It hides the value in plan and apply output, but the value is still stored in the state file.",
+            "It removes the value from the configuration entirely."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Marking a value **sensitive** only redacts it from CLI output. The value can still appear in state, so state must be protected.\n\n- **It encrypts the value in the state file.**: State is not encrypted by this setting.\n- **It prevents other modules from reading the value.**: Modules can still use it.\n- **It removes the value from the configuration entirely.**: The value still exists and is used by Terraform.",
+          "references": [
+            {
+              "title": "Manage sensitive data",
+              "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data"
+            },
+            {
+              "title": "Output values",
+              "url": "https://developer.hashicorp.com/terraform/language/values/outputs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "Given this resource, how do you reference the ID of the second instance?\n\n```hcl\nresource \"aws_instance\" \"web\" {\n  count         = 3\n  ami           = var.ami_id\n  instance_type = \"t3.micro\"\n}\n```",
+          "options": [
+            "`aws_instance.web[2].id`",
+            "`aws_instance.web[1].id`",
+            "`aws_instance.web.1.id`",
+            "`aws_instance.web.id`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Resources created with `count` are a **list** and are indexed from zero, so the second instance is `[1]`.\n\n- **`aws_instance.web[2].id`**: Index 2 is the third instance.\n- **`aws_instance.web.1.id`**: That is not valid reference syntax in current Terraform.\n- **`aws_instance.web.id`**: Without an index it would refer to a single object, but this resource has three.",
+          "references": [
+            {
+              "title": "The count meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/count"
+            },
+            {
+              "title": "References to values",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "In this configuration, what is the value of `each.key` for the bucket created from `\"logs\"`?\n\n```hcl\nresource \"aws_s3_bucket\" \"b\" {\n  for_each = toset([\"logs\", \"assets\"])\n  bucket   = \"acme-${each.key}\"\n}\n```",
+          "options": [
+            "`\"logs\"`, because for a set of strings `each.key` and `each.value` are the same.",
+            "`0`, because for_each numbers the items.",
+            "`\"acme-logs\"`",
+            "`null`, because sets have no keys."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "When `for_each` is given a **set of strings**, each element is both the key and the value.\n\n- **`0`, because for_each numbers the items.**: Numeric indexes belong to `count`.\n- **`\"acme-logs\"`**: That is the final bucket name, not the key.\n- **`null`, because sets have no keys.**: Sets use their elements as keys in `for_each`.",
+          "references": [
+            {
+              "title": "The for_each meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "Three subnets are created with `count` from a list of names. The middle name is removed from the list. What is the main problem compared with using `for_each` with a map or set?",
+          "options": [
+            "`count` cannot create more than one resource.",
+            "`for_each` always runs slower than `count`.",
+            "`count` forbids references to other resources.",
+            "The later subnets shift to different indexes, so Terraform may plan to destroy and recreate them."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`count` tracks instances by **position**. Removing an item shifts later indexes, which looks like changes to those resources. `for_each` tracks by key, so only the removed key is affected.\n\n- **`count` cannot create more than one resource.**: It can create many.\n- **`for_each` always runs slower than `count`.**: Performance is not the deciding factor.\n- **`count` forbids references to other resources.**: References are allowed.",
+          "references": [
+            {
+              "title": "The count meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/count"
+            },
+            {
+              "title": "The for_each meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "An application needs an IAM policy to exist before it starts, but nothing in the instance block references the policy attributes. Which configuration makes Terraform create the policy first?\n\n```hcl\nresource \"aws_iam_role_policy\" \"app\" { /* ... */ }\nresource \"aws_instance\" \"app\" { /* ... */ }\n```",
+          "options": [
+            "Add `count = 1` to the policy resource.",
+            "Add `depends_on = [aws_iam_role_policy.app]` to the instance resource.",
+            "Put the instance block above the policy block in the file.",
+            "Run `terraform fmt`."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**`depends_on`** declares an explicit dependency when Terraform cannot infer it from references.\n\n- **Add `count = 1` to the policy resource.**: Count does not influence ordering.\n- **Put the instance block above the policy block in the file.**: File order doesn't determine creation order.\n- **Run `terraform fmt`.**: Formatting doesn't affect the dependency graph.",
+          "references": [
+            {
+              "title": "The depends_on meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "An autoscaling system changes the `desired_capacity` of a resource outside of Terraform. You do not want Terraform to revert it. Which configuration should you add?\n\n```hcl\nresource \"aws_autoscaling_group\" \"web\" {\n  desired_capacity = 2\n  # ...\n}\n```",
+          "options": [
+            "```hcl\nlifecycle {\n  prevent_destroy = true\n}\n```",
+            "```hcl\nlifecycle {\n  create_before_destroy = true\n}\n```",
+            "```hcl\nlifecycle {\n  ignore_changes = [desired_capacity]\n}\n```",
+            "```hcl\ndepends_on = [desired_capacity]\n```"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **`ignore_changes`** lifecycle argument tells Terraform not to plan updates when the listed attributes differ from configuration.\n\n- `lifecycle { prevent_destroy = true }`: `prevent_destroy` blocks destruction of the resource and doesn't stop in-place updates.\n- `lifecycle { create_before_destroy = true }`: It only changes the replacement order.\n- `depends_on = [desired_capacity]`: `depends_on` accepts resources or modules, not attributes.",
+          "references": [
+            {
+              "title": "The lifecycle meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "Which expression correctly uses the latest Ubuntu AMI found by this data source?\n\n```hcl\ndata \"aws_ami\" \"ubuntu\" {\n  most_recent = true\n  owners      = [\"099720109477\"]\n  filter {\n    name   = \"name\"\n    values = [\"ubuntu/images/hvm-ssd/ubuntu-*-amd64-server-*\"]\n  }\n}\n```",
+          "options": [
+            "`ami = aws_ami.ubuntu.id`",
+            "`ami = data.ubuntu.aws_ami.id`",
+            "`ami = data.aws_ami.ubuntu.id`",
+            "`ami = var.aws_ami.ubuntu`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Data sources are referenced as **`data.<type>.<name>.<attribute>`**.\n\n- **`ami = aws_ami.ubuntu.id`**: That would reference a managed resource, not a data source.\n- **`ami = data.ubuntu.aws_ami.id`**: The type comes before the name.\n- **`ami = var.aws_ami.ubuntu`**: The value is not an input variable.",
+          "references": [
+            {
+              "title": "Data sources",
+              "url": "https://developer.hashicorp.com/terraform/language/data-sources"
+            },
+            {
+              "title": "References to values",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "A configuration defines this local value. How do you use it elsewhere in the same module?\n\n```hcl\nlocals {\n  name_prefix = \"${var.project}-${var.environment}\"\n}\n```",
+          "options": [
+            "`local.name_prefix`",
+            "`locals.name_prefix`",
+            "`var.name_prefix`",
+            "`output.name_prefix`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Local values are declared in a `locals` block (plural) and referenced as **`local.<name>`** (singular).\n\n- **`locals.name_prefix`**: The reference uses `local`, not `locals`.\n- **`var.name_prefix`**: `var` refers to input variables.\n- **`output.name_prefix`**: Outputs are not referenced with `output.` inside the same module.",
+          "references": [
+            {
+              "title": "Local values",
+              "url": "https://developer.hashicorp.com/terraform/language/values/locals"
+            },
+            {
+              "title": "References to values",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "What does this expression evaluate to when `var.environment` is `\"prod\"`?\n\n```hcl\ninstance_count = var.environment == \"prod\" ? 3 : 1\n```",
+          "options": [
+            "1",
+            "`true`",
+            "An error, because Terraform has no ternary operator.",
+            "3"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **conditional expression** `condition ? true_value : false_value` returns the first value when the condition is true.\n\n- **1**: That would be the result if the environment were not `prod`.\n- **`true`**: The expression returns one of the two numbers, not a boolean.\n- **An error, because Terraform has no ternary operator.**: Terraform supports conditional expressions.",
+          "references": [
+            {
+              "title": "Conditional expressions",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/conditionals"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "Given `var.names = [\"web\", \"db\"]`, what does this expression produce?\n\n```hcl\n[for n in var.names : upper(n)]\n```",
+          "options": [
+            "A map: `{web = \"WEB\", db = \"DB\"}`",
+            "A list: `[\"WEB\", \"DB\"]`",
+            "The unchanged list `[\"web\", \"db\"]`",
+            "A single string `\"WEBDB\"`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A **for expression** wrapped in square brackets produces a list by transforming each element, here with `upper()`.\n\n- **A map: `{web = \"WEB\", db = \"DB\"}`**: Producing a map requires braces and `key => value`.\n- **The unchanged list `[\"web\", \"db\"]`**: The `upper()` function is applied to each element.\n- **A single string `\"WEBDB\"`**: The expression doesn't join the elements.",
+          "references": [
+            {
+              "title": "For expressions",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/for"
+            },
+            {
+              "title": "Functions",
+              "url": "https://developer.hashicorp.com/terraform/language/functions"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "Which feature is being used in this resource, and why?\n\n```hcl\nresource \"aws_security_group\" \"web\" {\n  name = \"web\"\n\n  dynamic \"ingress\" {\n    for_each = var.allowed_ports\n    content {\n      from_port   = ingress.value\n      to_port     = ingress.value\n      protocol    = \"tcp\"\n      cidr_blocks = [\"10.0.0.0/16\"]\n    }\n  }\n}\n```",
+          "options": [
+            "A `for_each` meta-argument that creates several security groups.",
+            "A module call that loads ingress rules.",
+            "A dynamic block, which generates repeated nested blocks from a collection.",
+            "A provisioner that runs on each port."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Dynamic blocks** build repeatable nested blocks (like `ingress`) from a list or map, using the iterator `ingress.value`.\n\n- **A `for_each` meta-argument that creates several security groups.**: The `for_each` here is inside a dynamic block and generates nested blocks, not multiple resources.\n- **A module call that loads ingress rules.**: There is no `module` block.\n- **A provisioner that runs on each port.**: There is no provisioner in this resource.",
+          "references": [
+            {
+              "title": "Dynamic blocks",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "You want Terraform to check an assumption about its input, that the chosen AMI is for the x86_64 architecture, *before* it evaluates the instance resource, and stop with a clear message if the assumption is false.\n\n```hcl\nresource \"aws_instance\" \"app\" {\n  ami           = data.aws_ami.ubuntu.id\n  instance_type = \"t3.micro\"\n\n  lifecycle {\n    ____ {\n      condition     = data.aws_ami.ubuntu.architecture == \"x86_64\"\n      error_message = \"The AMI must be for x86_64.\"\n    }\n  }\n}\n```\nWhat belongs in the blank?",
+          "options": [
+            "`postcondition`",
+            "`precondition`",
+            "`validation`",
+            "`depends_on`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A **precondition** in the `lifecycle` block is checked **before** Terraform evaluates the resource, which is how HashiCorp recommends you validate assumptions about inputs such as a data source result.\n\n- **`postcondition`**: A postcondition is checked **after** the resource is planned or applied and is meant to guarantee properties of the resource's own result (usually via `self`).\n- **`validation`**: `validation` blocks belong inside `variable` blocks, not in `lifecycle`.\n- **`depends_on`**: It declares dependencies and does not take a condition.",
+          "references": [
+            {
+              "title": "Custom conditions",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/custom-conditions"
+            },
+            {
+              "title": "The lifecycle meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "What is the main advantage of a write-only argument (available in Terraform 1.11 and later) for something like a database password?",
+          "options": [
+            "It automatically rotates the password every day.",
+            "It encrypts the value inside the state file.",
+            "It allows the password to be read back with `terraform output`.",
+            "Its value is used during the operation but is never stored in the plan or state file."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Write-only arguments** accept values (often from ephemeral resources) and Terraform does not persist them in plan or state artifacts.\n\n- **It automatically rotates the password every day.**: Rotation isn't provided by write-only arguments.\n- **It encrypts the value inside the state file.**: The point is that the value isn't stored at all.\n- **It allows the password to be read back with `terraform output`.**: Write-only values cannot be read back from state.",
+          "references": [
+            {
+              "title": "Ephemeral resources and write-only arguments",
+              "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data/ephemeral"
+            },
+            {
+              "title": "Manage sensitive data",
+              "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Terraform configuration",
+          "prompt": "Which TWO methods can supply a value for an input variable named `region`? (Choose two.)",
+          "options": [
+            "Set an environment variable named `REGION`.",
+            "Set an environment variable named `TF_VAR_region`.",
+            "Add a comment `# region = \"us-east-1\"` in the `.tf` file.",
+            "Declare it in `.terraform.lock.hcl`.",
+            "Pass the value in a variable definition file with `-var-file`."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Input variables can come from **`TF_VAR_` environment variables**, `terraform.tfvars` or `*.auto.tfvars`, **`-var-file`**, and `-var`.\n\n- **Set an environment variable named `REGION`.**: Only the `TF_VAR_` prefix is recognised.\n- **Add a comment `# region = \"us-east-1\"` in the `.tf` file.**: Comments are ignored.\n- **Declare it in `.terraform.lock.hcl`.**: The lock file records provider versions only.",
+          "references": [
+            {
+              "title": "Input variables",
+              "url": "https://developer.hashicorp.com/terraform/language/values/variables"
+            },
+            {
+              "title": "Variable definition files",
+              "url": "https://developer.hashicorp.com/terraform/language/values/variables#variable-definition-files"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "A root module calls a child module. How does the root module read the child's `vpc_id` output?\n\n```hcl\nmodule \"network\" {\n  source = \"./modules/network\"\n  cidr   = \"10.0.0.0/16\"\n}\n```",
+          "options": [
+            "`module.network.vpc_id`",
+            "`network.vpc_id`",
+            "`module.network.output.vpc_id`",
+            "`var.network.vpc_id`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A child module's outputs are referenced as **`module.<name>.<output>`**.\n\n- **`network.vpc_id`**: The `module.` prefix is required.\n- **`module.network.output.vpc_id`**: There is no `output` segment.\n- **`var.network.vpc_id`**: `var` refers to input variables.",
+          "references": [
+            {
+              "title": "Modules",
+              "url": "https://developer.hashicorp.com/terraform/language/modules"
+            },
+            {
+              "title": "Output values",
+              "url": "https://developer.hashicorp.com/terraform/language/values/outputs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "A child module creates a subnet resource, and the root module needs the subnet's ID to configure another resource. What must the child module contain?",
+          "options": [
+            "A `terraform.tfvars` file with the subnet ID.",
+            "An `output` block that exposes the subnet ID.",
+            "A `provider` block with the subnet ID.",
+            "A `locals` block only."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A child module's internals are encapsulated. Only values declared as **outputs** are visible to the caller.\n\n- **A `terraform.tfvars` file with the subnet ID.**: That supplies input values and doesn't expose attributes.\n- **A `provider` block with the subnet ID.**: Providers don't expose resource attributes.\n- **A `locals` block only.**: Locals are private to the module.",
+          "references": [
+            {
+              "title": "Creating modules",
+              "url": "https://developer.hashicorp.com/terraform/language/modules/develop"
+            },
+            {
+              "title": "Output values",
+              "url": "https://developer.hashicorp.com/terraform/language/values/outputs"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "Why is the `version` argument allowed in this module block?\n\n```hcl\nmodule \"vpc\" {\n  source  = \"terraform-aws-modules/vpc/aws\"\n  version = \"~> 5.0\"\n}\n```",
+          "options": [
+            "Because every module requires a version.",
+            "Because `~>` is only valid in module blocks.",
+            "Because the module comes from a registry, which supports versioned releases.",
+            "Because the `source` has three parts."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **`version`** argument works only for modules from a **module registry**. Local paths and some other sources do not have versions.\n\n- **Because every module requires a version.**: Local modules don't take `version`.\n- **Because `~>` is only valid in module blocks.**: The operator works in several places.\n- **Because the `source` has three parts.**: The `version` argument depends on the source type, not its length.",
+          "references": [
+            {
+              "title": "Module sources",
+              "url": "https://developer.hashicorp.com/terraform/language/modules/sources"
+            },
+            {
+              "title": "Version constraints",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/version-constraints"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "What is the root module?",
+          "options": [
+            "The configuration in the working directory where you run Terraform commands.",
+            "The first module published to the public registry.",
+            "A module that has no variables.",
+            "A module stored in the `.terraform` directory."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Every configuration has a **root module**, which is the set of `.tf` files in the main working directory. Modules that it calls are **child modules**.\n\n- **The first module published to the public registry.**: The term is unrelated to publishing order.\n- **A module that has no variables.**: Root modules can have variables.\n- **A module stored in the `.terraform` directory.**: That directory caches downloaded modules and providers.",
+          "references": [
+            {
+              "title": "Modules",
+              "url": "https://developer.hashicorp.com/terraform/language/modules"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Terraform modules",
+          "prompt": "Which TWO practices are recommended when writing a reusable child module? (Choose two.)",
+          "options": [
+            "Expose configurable values as input variables with descriptions.",
+            "Hard-code the provider credentials inside the module.",
+            "Put all code in a single file named `main.tf` and never use variables.",
+            "Leave provider configuration (such as credentials and regions) to the calling root module.",
+            "Avoid using outputs so users cannot depend on internal details."
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "Reusable modules take **inputs** and publish **outputs**. Provider configuration belongs to the **root** module, which makes the module easier to reuse.\n\n- **Hard-code the provider credentials inside the module.**: This leaks secrets and limits reuse.\n- **Put all code in a single file named `main.tf` and never use variables.**: A module without inputs is not reusable.\n- **Avoid using outputs so users cannot depend on internal details.**: Outputs are how callers get needed values.",
+          "references": [
+            {
+              "title": "Creating modules",
+              "url": "https://developer.hashicorp.com/terraform/language/modules/develop"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "A team wants to share approved modules with versioning and discoverability inside their organisation only. What should they use?",
+          "options": [
+            "The public Terraform Registry only.",
+            "A zip file attached to the wiki.",
+            "Copy the module into each repository.",
+            "A private registry, such as the private registry in HCP Terraform."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **private registry** hosts internal modules and providers with versioning, so approved modules are easy to find and reuse.\n\n- **The public Terraform Registry only.**: Public modules are visible to everyone.\n- **A zip file attached to the wiki.**: It lacks versioning and discoverability.\n- **Copy the module into each repository.**: Copies diverge and are hard to update.",
+          "references": [
+            {
+              "title": "Private registry",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/registry"
+            },
+            {
+              "title": "Terraform Registry",
+              "url": "https://developer.hashicorp.com/terraform/registry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "What is the main purpose of the Terraform state file?",
+          "options": [
+            "To map resources in the configuration to real-world objects and record their attributes and dependencies.",
+            "To store the Terraform CLI's licence information.",
+            "To cache provider binaries for faster downloads.",
+            "To hold the formatted version of your configuration."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "State records the **binding between configuration and real infrastructure**, which lets Terraform plan updates and deletions accurately.\n\n- **To store the Terraform CLI's licence information.**: State isn't used for licensing.\n- **To cache provider binaries for faster downloads.**: That is the `.terraform` directory.\n- **To hold the formatted version of your configuration.**: State is not a formatted copy of the code.",
+          "references": [
+            {
+              "title": "State",
+              "url": "https://developer.hashicorp.com/terraform/language/state"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "A team stores state in S3 with locking enabled, as in this backend configuration. What does state locking protect against?\n\n```hcl\nterraform {\n  backend \"s3\" {\n    bucket       = \"acme-tfstate\"\n    key          = \"prod/network.tfstate\"\n    region       = \"us-east-1\"\n    use_lockfile = true\n  }\n}\n```",
+          "options": [
+            "Anyone reading the bucket without permissions.",
+            "Provider plugins being updated.",
+            "Variable values appearing in logs.",
+            "Two people or pipelines running operations that write state at the same time."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**State locking** blocks concurrent operations that could write to the same state and corrupt it.\n\n- **Anyone reading the bucket without permissions.**: Access control is separate from locking.\n- **Provider plugins being updated.**: Locking doesn't control provider versions.\n- **Variable values appearing in logs.**: That relates to sensitive values.",
+          "references": [
+            {
+              "title": "State locking",
+              "url": "https://developer.hashicorp.com/terraform/language/state/locking"
+            },
+            {
+              "title": "S3 backend",
+              "url": "https://developer.hashicorp.com/terraform/language/backend/s3"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "You renamed a resource from `aws_instance.web` to `aws_instance.app` and don't want Terraform to destroy and recreate it. Which configuration tells Terraform about the rename?\n\n",
+          "options": [
+            "```hcl\nimport {\n  to = aws_instance.app\n  id = \"aws_instance.web\"\n}\n```",
+            "```hcl\nmoved {\n  from = aws_instance.web\n  to   = aws_instance.app\n}\n```",
+            "```hcl\nlifecycle {\n  prevent_destroy = true\n}\n```",
+            "```hcl\nremoved {\n  from = aws_instance.web\n}\n```"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A **`moved` block** records the address change, so Terraform updates state instead of planning to destroy and recreate the resource.\n\n- `import { to = aws_instance.app id = \"aws_instance.web\" }`: `import` brings existing real objects under management and uses a real object ID, not an old address.\n- `lifecycle { prevent_destroy = true }`: It would make the plan fail rather than treat the change as a rename.\n- `removed { from = aws_instance.web }`: It would drop the old address from state rather than rename it.",
+          "references": [
+            {
+              "title": "Refactoring with moved blocks",
+              "url": "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"
+            },
+            {
+              "title": "terraform state",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/state"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "A database was created manually and now must be managed by Terraform. Which configuration brings it under management using the declarative approach?",
+          "options": [
+            "```hcl\ndata \"aws_db_instance\" \"main\" {\n  db_instance_identifier = \"prod-db-1\"\n}\n```",
+            "```hcl\nmoved {\n  from = \"prod-db-1\"\n  to   = aws_db_instance.main\n}\n```",
+            "```hcl\nimport {\n  to = aws_db_instance.main\n  id = \"prod-db-1\"\n}\n```",
+            "```hcl\nlifecycle {\n  ignore_changes = all\n}\n```"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "An **`import` block** (Terraform 1.5 and later) tells Terraform to adopt an existing object with the given ID into state at the target address; you also need a matching resource block.\n\n- `data \"aws_db_instance\" \"main\" { db_instance_identifier = \"prod-db-1\" }`: A data source only reads the object and does not manage it.\n- `moved { from = \"prod-db-1\" to   = aws_db_instance.main }`: `moved` renames addresses already in state.\n- `lifecycle { ignore_changes = all }`: It would ignore changes rather than import the object.",
+          "references": [
+            {
+              "title": "Import existing resources",
+              "url": "https://developer.hashicorp.com/terraform/language/import"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "You want two environments, `dev` and `test`, to use the same configuration with separate state files in the same backend. Which CLI feature supports this?",
+          "options": [
+            "Child modules, which give each environment its own state file automatically.",
+            "CLI workspaces, created with `terraform workspace new`.",
+            "The `terraform fmt` command.",
+            "Provider aliases."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**CLI workspaces** let one configuration keep multiple state instances in the same backend, selected with `terraform workspace select`.\n\n- **Child modules, which give each environment its own state file automatically.**: Modules don't create separate states by themselves.\n- **The `terraform fmt` command.**: It formats code only.\n- **Provider aliases.**: Aliases select provider configurations, not state files.",
+          "references": [
+            {
+              "title": "Workspaces (CLI)",
+              "url": "https://developer.hashicorp.com/terraform/language/state/workspaces"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "Someone changed a security group in the cloud console. You want to see what differs from state and update state to match reality without changing infrastructure. Which command should you run?",
+          "options": [
+            "`terraform plan -refresh-only` (and apply it to accept the changes).",
+            "`terraform destroy`",
+            "`terraform fmt -recursive`",
+            "`terraform init -upgrade`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A **refresh-only** plan reads the real objects and proposes state updates only, without proposing infrastructure changes. Applying it records the drift in state.\n\n- **`terraform destroy`**: It would delete the infrastructure.\n- **`terraform fmt -recursive`**: It formats files.\n- **`terraform init -upgrade`**: It upgrades providers and doesn't compare state to reality.",
+          "references": [
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            },
+            {
+              "title": "State",
+              "url": "https://developer.hashicorp.com/terraform/language/state"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Terraform state management",
+          "prompt": "Which TWO statements about the Terraform state file are correct? (Choose two.)",
+          "options": [
+            "It can contain sensitive values in plain text, so the backend must be protected.",
+            "It is encrypted automatically by the Terraform CLI.",
+            "It is safe to commit to a public repository.",
+            "It should be changed through Terraform commands, not edited by hand.",
+            "It is only created when you run `terraform destroy`."
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "State may hold **secrets**, so use a secure remote backend with restricted access. To change it, use commands such as `terraform state mv` or `rm`, not manual editing.\n\n- **It is encrypted automatically by the Terraform CLI.**: The CLI doesn't encrypt state; the backend may.\n- **It is safe to commit to a public repository.**: State often has sensitive data.\n- **It is only created when you run `terraform destroy`.**: State is created by apply.",
+          "references": [
+            {
+              "title": "State",
+              "url": "https://developer.hashicorp.com/terraform/language/state"
+            },
+            {
+              "title": "Manage sensitive data",
+              "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Maintain infrastructure with Terraform",
+          "prompt": "You need detailed diagnostic output from Terraform and want it written to a file. What should you set?",
+          "options": [
+            "Add `debug = true` to the `terraform` block.",
+            "Run `terraform fmt -debug`.",
+            "The `TF_LOG` environment variable to a level such as `DEBUG`, and `TF_LOG_PATH` to the file.",
+            "Delete the `.terraform` directory."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`TF_LOG` enables logging at a chosen verbosity, and `TF_LOG_PATH` sends it to a file.\n\n- **Add `debug = true` to the `terraform` block.**: No such setting exists.\n- **Run `terraform fmt -debug`.**: `fmt` has no debug option.\n- **Delete the `.terraform` directory.**: That removes cached plugins and doesn't produce logs.",
+          "references": [
+            {
+              "title": "Debugging Terraform",
+              "url": "https://developer.hashicorp.com/terraform/internals/debugging"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Maintain infrastructure with Terraform",
+          "prompt": "An instance is unhealthy and you decide to force Terraform to destroy and recreate just that resource on the next apply. Which command does this?",
+          "options": [
+            "`terraform apply -target=aws_instance.web`",
+            "`terraform state rm aws_instance.web`",
+            "`terraform validate -replace`",
+            "`terraform apply -replace=\"aws_instance.web\"`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **`-replace`** option marks a resource for replacement in the plan. It supersedes the older `terraform taint` command.\n\n- **`terraform apply -target=aws_instance.web`**: It limits the scope but does not force replacement.\n- **`terraform state rm aws_instance.web`**: It stops managing the instance without destroying it.\n- **`terraform validate -replace`**: Validate has no such option.",
+          "references": [
+            {
+              "title": "Replacing resources",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan#replace-address"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Maintain infrastructure with Terraform",
+          "prompt": "The team wants to update providers to the newest versions allowed by the constraints in the configuration. Which command does this?",
+          "options": [
+            "`terraform init -upgrade`",
+            "`terraform apply -upgrade`",
+            "`terraform fmt -upgrade`",
+            "`terraform output -upgrade`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`terraform init -upgrade` ignores selections recorded in the lock file and picks the newest versions that satisfy the constraints, updating the lock file.\n\n- **`terraform apply -upgrade`**: Apply has no upgrade flag.\n- **`terraform fmt -upgrade`**: Fmt has no upgrade flag.\n- **`terraform output -upgrade`**: Output has no upgrade flag.",
+          "references": [
+            {
+              "title": "terraform init",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/init"
+            },
+            {
+              "title": "Dependency lock file",
+              "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Maintain infrastructure with Terraform",
+          "prompt": "Which TWO commands let you inspect information about infrastructure Terraform is managing? (Choose two.)",
+          "options": [
+            "`terraform fmt`",
+            "`terraform show`",
+            "`terraform init`",
+            "`terraform login`",
+            "`terraform state list`"
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "`terraform show` prints state (or a saved plan), and `terraform state list` lists resource addresses in state.\n\n- **`terraform fmt`**: It reformats code.\n- **`terraform init`**: It prepares the working directory.\n- **`terraform login`**: It stores an API token for HCP Terraform.",
+          "references": [
+            {
+              "title": "terraform show",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/show"
+            },
+            {
+              "title": "terraform state",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/state"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "multiple",
+          "domain": "HCP Terraform",
+          "prompt": "Which TWO capabilities does an HCP Terraform workspace provide for a team? (Choose two.)",
+          "options": [
+            "Automatic conversion of HCL to Python.",
+            "A local `terraform.tfstate` file on each engineer's laptop.",
+            "Remote state storage with state locking and version history.",
+            "Run history with plan and apply logs for the workspace.",
+            "Free unlimited cloud resources."
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "An HCP Terraform workspace holds **state (with history and locking)**, variables, and a **history of runs** with their logs.\n\n- **Automatic conversion of HCL to Python.**: No such capability exists.\n- **A local `terraform.tfstate` file on each engineer's laptop.**: State is stored remotely.\n- **Free unlimited cloud resources.**: HCP Terraform manages infrastructure; the resources are billed by your provider.",
+          "references": [
+            {
+              "title": "HCP Terraform workspaces",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces"
+            },
+            {
+              "title": "Runs in HCP Terraform",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/run"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "HCP Terraform",
+          "prompt": "A workspace is connected to a Git repository. What happens when a commit is merged to the tracked branch?",
+          "options": [
+            "Nothing happens until an engineer runs `terraform plan` locally.",
+            "The state file is deleted and recreated.",
+            "HCP Terraform automatically starts a run that plans the change (and applies it if auto-apply is enabled).",
+            "The repository is replaced with the Terraform Registry module."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "In the **VCS-driven workflow**, repository events start runs, and pull requests can trigger speculative plans for review.\n\n- **Nothing happens until an engineer runs `terraform plan` locally.**: VCS-driven workspaces react to repository events.\n- **The state file is deleted and recreated.**: State is retained.\n- **The repository is replaced with the Terraform Registry module.**: Connecting a repository does not change its content.",
+          "references": [
+            {
+              "title": "VCS-driven workflow",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/ui"
+            },
+            {
+              "title": "Runs in HCP Terraform",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/run"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "HCP Terraform",
+          "prompt": "A security team wants every plan checked automatically against rules, such as 'no public S3 buckets', before it can be applied. Which HCP Terraform feature fits?",
+          "options": [
+            "Variable sets.",
+            "Policy enforcement with Sentinel or OPA policy sets.",
+            "The private registry.",
+            "Workspace tags only."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Policy as code** runs after the plan and before the apply and can block runs that violate rules.\n\n- **Variable sets.**: They share variable values.\n- **The private registry.**: It hosts modules and providers.\n- **Workspace tags only.**: Tags organise workspaces and don't evaluate plans.",
+          "references": [
+            {
+              "title": "Policy enforcement",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "HCP Terraform",
+          "prompt": "An organisation has many workspaces that need the same cloud credentials. How can the credentials be defined once and used by all of them?",
+          "options": [
+            "Copy the credentials into every `.tf` file.",
+            "Commit the credentials to the repository.",
+            "Pass the credentials by email to each user.",
+            "Create a variable set and apply it to the workspaces or projects."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **variable set** shares variables (including sensitive ones) across multiple workspaces or projects, so they are managed in one place.\n\n- **Copy the credentials into every `.tf` file.**: This would put secrets in code and duplicate them.\n- **Commit the credentials to the repository.**: Secrets shouldn't be committed.\n- **Pass the credentials by email to each user.**: It is insecure and unmanageable.",
+          "references": [
+            {
+              "title": "Managing variables and variable sets",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/variables/managing-variables"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "HCP Terraform",
+          "prompt": "What is the purpose of projects in HCP Terraform?",
+          "options": [
+            "To store the Terraform state files of the CLI workspaces.",
+            "To group related workspaces so that you can manage access and settings (such as variable sets) for the group.",
+            "To replace the need for a Terraform configuration.",
+            "To schedule cloud billing reports."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Projects** organise workspaces and let you assign team permissions and shared settings at the project level.\n\n- **To store the Terraform state files of the CLI workspaces.**: CLI workspaces use the configured backend.\n- **To replace the need for a Terraform configuration.**: Projects don't contain infrastructure definitions.\n- **To schedule cloud billing reports.**: They are not billing tools.",
+          "references": [
+            {
+              "title": "HCP Terraform projects",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/projects"
+            },
+            {
+              "title": "Teams",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/users-teams-organizations/teams"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "A configuration defines a subnet, a route table associated with the subnet, and an unrelated storage bucket. How does Terraform decide the order of creation and which operations can run at the same time?",
+          "options": [
+            "It builds a dependency graph from references between resources and processes independent resources in parallel.",
+            "It creates resources strictly in the order they appear in the files.",
+            "It creates resources in alphabetical order of their names.",
+            "It always creates everything one at a time to avoid conflicts."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Terraform builds a **resource graph**. Resources that reference each other are ordered, and independent ones are created concurrently (by default up to 10 at a time).\n\n- **It creates resources strictly in the order they appear in the files.**: File order does not define dependencies.\n- **It creates resources in alphabetical order of their names.**: Names do not determine order.\n- **It always creates everything one at a time to avoid conflicts.**: Independent resources run in parallel.",
+          "references": [
+            {
+              "title": "Terraform introduction",
+              "url": "https://developer.hashicorp.com/terraform/intro"
+            },
+            {
+              "title": "The core Terraform workflow",
+              "url": "https://developer.hashicorp.com/terraform/intro/core-workflow"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "You run `terraform apply` twice in a row without changing the configuration or the real infrastructure. What should the second run report?",
+          "options": [
+            "It recreates all resources to be safe.",
+            "It destroys the resources and then recreates them.",
+            "It fails because the state file is locked forever.",
+            "No changes, because the real infrastructure already matches the configuration."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Terraform is **idempotent**: after a successful apply, an identical configuration produces an empty plan.\n\n- **It recreates all resources to be safe.**: Terraform only changes what differs.\n- **It destroys the resources and then recreates them.**: That happens only if a change requires replacement.\n- **It fails because the state file is locked forever.**: Locks are released at the end of an operation.",
+          "references": [
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            },
+            {
+              "title": "terraform apply",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/apply"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "What is configuration drift?",
+          "options": [
+            "A Terraform CLI version that is older than the provider.",
+            "A difference between the real infrastructure and what the configuration and state describe, usually caused by changes made outside of Terraform.",
+            "A module that uses too many variables.",
+            "A variable that has no default value."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Drift** appears when resources are changed manually or by other tools. A plan reveals it and an apply can bring the real objects back to the configuration.\n\n- **A Terraform CLI version that is older than the provider.**: Version mismatch is not drift.\n- **A module that uses too many variables.**: Module design is unrelated.\n- **A variable that has no default value.**: A missing default does not describe infrastructure drift.",
+          "references": [
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            },
+            {
+              "title": "State",
+              "url": "https://developer.hashicorp.com/terraform/language/state"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "Which TWO statements about the Terraform language (HCL) are correct? (Choose two.)",
+          "options": [
+            "Configuration must be written in Python.",
+            "Configuration is written as blocks that contain arguments.",
+            "Files must end in `.hcl` to be loaded.",
+            "Configuration files are compiled into a binary before every plan.",
+            "Configuration can also be written in a JSON-compatible syntax in files ending in `.tf.json`."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "HCL is organised in **blocks and arguments**. Terraform also reads **JSON syntax** (`.tf.json`), which is useful for machine-generated configuration.\n\n- **Configuration must be written in Python.**: Terraform uses HCL or JSON.\n- **Files must end in `.hcl` to be loaded.**: Terraform loads `.tf` and `.tf.json` files.\n- **Configuration files are compiled into a binary before every plan.**: They are parsed directly.",
+          "references": [
+            {
+              "title": "Terraform introduction",
+              "url": "https://developer.hashicorp.com/terraform/intro"
+            },
+            {
+              "title": "What is Infrastructure as Code with Terraform?",
+              "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Infrastructure as Code (IaC) with Terraform",
+          "prompt": "When a new microservice is onboarded, a platform team must create an Azure resource group, a GitHub repository, a Datadog monitor and a PagerDuty escalation policy. The team wants one reviewed change and one workflow for all of it. Which statement about Terraform is correct?",
+          "options": [
+            "Terraform can manage only virtual machines and networks, so the SaaS items need separate scripts.",
+            "Terraform can manage the SaaS items only through `local-exec` provisioners that call each vendor's CLI.",
+            "Terraform can manage any platform that has a provider, including SaaS services, so all four can be in one configuration and one plan.",
+            "Terraform needs one installation per vendor, and each installation must be run separately."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Terraform's workflow is **service-agnostic**: anything with an API and a **provider** (cloud platforms, SaaS tools such as GitHub, Datadog and PagerDuty, Kubernetes and more) can be declared in the same configuration, previewed in one plan and applied together.\n\n- **Terraform can manage only virtual machines and networks, so the SaaS items need separate scripts.**: Providers exist for many SaaS and platform services, not just infrastructure-as-a-service.\n- **Terraform can manage the SaaS items only through `local-exec` provisioners that call each vendor's CLI.**: Provisioners are a last resort; providers model these objects as real resources in plan and state.\n- **Terraform needs one installation per vendor, and each installation must be run separately.**: One Terraform CLI uses many provider plugins in a single run.",
+          "references": [
+            {
+              "title": "What is Terraform?",
+              "url": "https://developer.hashicorp.com/terraform/intro"
+            },
+            {
+              "title": "Providers",
+              "url": "https://developer.hashicorp.com/terraform/language/providers"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "The AWS provider needs credentials. Which approach follows best practice for keeping secrets out of the configuration files?",
+          "options": [
+            "Hard-code `access_key` and `secret_key` in the provider block.",
+            "Supply credentials through environment variables or a credentials mechanism such as an IAM role.",
+            "Put the keys in a `locals` block.",
+            "Commit the keys to a private repository for convenience."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Provider credentials should come from the environment or an assumed role, not hard-coded values, so secrets are not stored in version control.\n\n- **Hard-code `access_key` and `secret_key` in the provider block.**: They would be saved in code and state history.\n- **Put the keys in a `locals` block.**: Locals are still part of the configuration files.\n- **Commit the keys to a private repository for convenience.**: Even private repositories leak secrets over time.",
+          "references": [
+            {
+              "title": "Provider configuration",
+              "url": "https://developer.hashicorp.com/terraform/language/providers/configuration"
+            },
+            {
+              "title": "Manage sensitive data",
+              "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "A configuration declares the AWS provider with `version = \"~> 5.0\"`. `terraform init` selected 5.40.0 last month and recorded it in `.terraform.lock.hcl`. A teammate now runs `terraform init` and version 5.60.0 exists. Which version is installed?",
+          "options": [
+            "5.60.0, because init always installs the newest allowed version.",
+            "6.0.0, because the constraint allows major upgrades.",
+            "5.40.0, because the lock file pins the version that was previously selected.",
+            "No provider, because the lock file blocks installation."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **lock file** makes `terraform init` reuse the recorded version while it still satisfies the constraint. `terraform init -upgrade` is needed to move to a newer version.\n\n- **5.60.0, because init always installs the newest allowed version.**: The lock file prevents that unless `-upgrade` is used.\n- **6.0.0, because the constraint allows major upgrades.**: `~> 5.0` does not allow 6.x.\n- **No provider, because the lock file blocks installation.**: The recorded version is simply reused.",
+          "references": [
+            {
+              "title": "Dependency lock file",
+              "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+            },
+            {
+              "title": "Version constraints",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/version-constraints"
+            },
+            {
+              "title": "terraform init",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/init"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "Where does `terraform init` store the provider plugins and modules it downloads for a configuration?",
+          "options": [
+            "In the hidden `.terraform` directory in the working directory.",
+            "In the `modules` directory of the cloud provider.",
+            "Inside the state file.",
+            "In the `terraform.tfvars` file."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`terraform init` caches providers and modules in **`.terraform`**. This directory is generated and is usually excluded from version control.\n\n- **In the `modules` directory of the cloud provider.**: Terraform doesn't install to the cloud.\n- **Inside the state file.**: State records resources and not plugin binaries.\n- **In the `terraform.tfvars` file.**: That file holds variable values.",
+          "references": [
+            {
+              "title": "terraform init",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/init"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Terraform fundamentals",
+          "prompt": "Which TWO steps are required to use a provider published by a third party, such as `example/widget` in the public registry? (Choose two.)",
+          "options": [
+            "Declare it in `required_providers` with its source address.",
+            "Rewrite the provider in HCL and include it in the module.",
+            "Install the provider into the cloud account first.",
+            "Add the provider to the state file by hand.",
+            "Run `terraform init` so the plugin is downloaded."
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "Non-HashiCorp providers still need a **source address** in `required_providers`, and `terraform init` downloads them.\n\n- **Rewrite the provider in HCL and include it in the module.**: Providers are plugins and are not written in HCL.\n- **Install the provider into the cloud account first.**: Providers run on your machine or runner.\n- **Add the provider to the state file by hand.**: State doesn't install plugins.",
+          "references": [
+            {
+              "title": "Provider requirements",
+              "url": "https://developer.hashicorp.com/terraform/language/providers/requirements"
+            },
+            {
+              "title": "terraform init",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/init"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "A configuration contains `resource \"aws_s3_bucket\" \"logs\" { ... }` and no explicit `provider` argument. How does Terraform know which provider manages the resource?",
+          "options": [
+            "It always uses the provider listed first in alphabetical order.",
+            "It asks the user interactively at plan time.",
+            "It uses the provider defined in the state file.",
+            "By the resource type prefix: `aws_s3_bucket` starts with `aws`, so the `aws` provider is used."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **first word of the resource type** (before the first underscore) maps to the default provider configuration of that name.\n\n- **It always uses the provider listed first in alphabetical order.**: Selection is by type prefix.\n- **It asks the user interactively at plan time.**: Terraform doesn't prompt for this.\n- **It uses the provider defined in the state file.**: State records providers but the config determines the default.",
+          "references": [
+            {
+              "title": "Providers",
+              "url": "https://developer.hashicorp.com/terraform/language/providers"
+            },
+            {
+              "title": "Resource blocks",
+              "url": "https://developer.hashicorp.com/terraform/language/resources/syntax"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "Which files or directories should normally be excluded from version control for a Terraform project?",
+          "options": [
+            "All `.tf` files.",
+            "The `.terraform.lock.hcl` file.",
+            "The `README.md` file.",
+            "The `.terraform` directory and local `*.tfstate` files (and any variable files that contain secrets)."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`.terraform` is generated cache, and state files can hold sensitive data. The **lock file** `.terraform.lock.hcl` should be committed.\n\n- **All `.tf` files.**: They are the source of the infrastructure definition.\n- **The `.terraform.lock.hcl` file.**: It should be committed so provider versions are consistent.\n- **The `README.md` file.**: Documentation is normally committed.",
+          "references": [
+            {
+              "title": "State",
+              "url": "https://developer.hashicorp.com/terraform/language/state"
+            },
+            {
+              "title": "Dependency lock file",
+              "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform fundamentals",
+          "prompt": "A CI job must never wait for interactive input when running Terraform commands. Which option makes Terraform fail instead of prompting for missing input?",
+          "options": [
+            "`-input=false`",
+            "`-lock=false`",
+            "`-refresh=false`",
+            "`-compact-warnings`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`-input=false` disables prompts so missing variables cause an **error** and the pipeline does not hang.\n\n- **`-lock=false`**: This disables state locking and does not affect prompts.\n- **`-refresh=false`**: This skips refreshing state.\n- **`-compact-warnings`**: It shortens warning output only.",
+          "references": [
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            },
+            {
+              "title": "terraform apply",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/apply"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "In a plan, one resource is marked with `-/+`. What does this mean?",
+          "options": [
+            "The resource will be updated in place.",
+            "The resource will only be read.",
+            "The resource will be destroyed and recreated (replaced).",
+            "The resource will be imported into state."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`-/+` indicates **replacement**: Terraform destroys the existing object and creates a new one, often because a changed argument cannot be updated in place. `~` means an in-place update.\n\n- **The resource will be updated in place.**: In-place updates are marked `~`.\n- **The resource will only be read.**: Reads are marked `<=`.\n- **The resource will be imported into state.**: Imports are shown differently.",
+          "references": [
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "You want to format all `.tf` files in the current directory and all its subdirectories. Which command does this?",
+          "options": [
+            "`terraform fmt -deep`",
+            "`terraform fmt -recursive`",
+            "`terraform validate -recursive`",
+            "`terraform init -format`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`terraform fmt` formats only the current directory unless **`-recursive`** is used.\n\n- **`terraform fmt -deep`**: There is no such flag.\n- **`terraform validate -recursive`**: Validate checks, it doesn't format.\n- **`terraform init -format`**: `init` has no format option.",
+          "references": [
+            {
+              "title": "terraform fmt",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/fmt"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "`terraform validate` fails with an error about an undeclared input variable. What is the most likely cause of the failure in this configuration?\n\n```hcl\nresource \"aws_instance\" \"web\" {\n  ami           = var.ami_id\n  instance_type = var.instance_type\n}\n\nvariable \"instance_type\" {\n  type = string\n}\n```",
+          "options": [
+            "The variable `ami_id` is referenced but never declared with a `variable` block.",
+            "The `instance_type` variable has no default value.",
+            "The resource type `aws_instance` is not allowed.",
+            "The configuration needs to be applied first."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Every `var.<name>` reference needs a matching **`variable` block**. Validate catches undeclared references without calling any API.\n\n- **The `instance_type` variable has no default value.**: A variable without a default is valid.\n- **The resource type `aws_instance` is not allowed.**: The resource type is valid.\n- **The configuration needs to be applied first.**: Validate doesn't need applied infrastructure.",
+          "references": [
+            {
+              "title": "terraform validate",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/validate"
+            },
+            {
+              "title": "Input variables",
+              "url": "https://developer.hashicorp.com/terraform/language/values/variables"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "You want to run a plan with settings for production stored in `prod.tfvars`. Which command do you use?",
+          "options": [
+            "`terraform plan -vars=prod.tfvars`",
+            "`terraform plan prod.tfvars`",
+            "`terraform init -var-file=prod.tfvars`",
+            "`terraform plan -var-file=\"prod.tfvars\"`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`-var-file` loads variable values from a file. Files named `terraform.tfvars` or `*.auto.tfvars` are loaded automatically, but other names must be given explicitly.\n\n- **`terraform plan -vars=prod.tfvars`**: The flag is `-var-file`.\n- **`terraform plan prod.tfvars`**: Plan takes options, not a bare file name, for variables.\n- **`terraform init -var-file=prod.tfvars`**: Variable values are used when planning and applying.",
+          "references": [
+            {
+              "title": "Variable definition files",
+              "url": "https://developer.hashicorp.com/terraform/language/values/variables#variable-definition-files"
+            },
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "Which command outputs a visual representation of the dependency graph of the configuration in DOT format?",
+          "options": [
+            "`terraform show -graph`",
+            "`terraform output -dot`",
+            "`terraform graph`",
+            "`terraform fmt -graph`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`terraform graph` generates a **DOT** description of the dependency graph that tools such as Graphviz can render.\n\n- **`terraform show -graph`**: `show` has no graph option.\n- **`terraform output -dot`**: `output` prints output values.\n- **`terraform fmt -graph`**: `fmt` only formats code.",
+          "references": [
+            {
+              "title": "terraform graph command",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/graph"
+            },
+            {
+              "title": "The core Terraform workflow",
+              "url": "https://developer.hashicorp.com/terraform/intro/core-workflow"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Core Terraform workflow",
+          "prompt": "Which command opens an interactive prompt where you can test expressions and functions against the current state and configuration?",
+          "options": [
+            "`terraform shell`",
+            "`terraform console`",
+            "`terraform eval`",
+            "`terraform repl --state`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`terraform console` evaluates expressions interactively, which is useful for trying out functions and checking values.\n\n- **`terraform shell`**: No such command exists.\n- **`terraform eval`**: No such command exists.\n- **`terraform repl --state`**: No such command exists.",
+          "references": [
+            {
+              "title": "terraform console",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/console"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Core Terraform workflow",
+          "prompt": "Which TWO actions does `terraform init` perform in a new working directory? (Choose two.)",
+          "options": [
+            "Initialises the configured backend.",
+            "Creates the infrastructure described in the configuration.",
+            "Formats the files in canonical style.",
+            "Destroys resources that are missing from the configuration.",
+            "Downloads the required providers and child modules."
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "`terraform init` prepares the directory by **configuring the backend** and **installing providers and modules**.\n\n- **Creates the infrastructure described in the configuration.**: Creating resources is done by apply.\n- **Formats the files in canonical style.**: Formatting is done by `terraform fmt`.\n- **Destroys resources that are missing from the configuration.**: Changes to infrastructure happen during apply.",
+          "references": [
+            {
+              "title": "terraform init",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/init"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "What happens to the bucket when `var.create_bucket` is `false`?\n\n```hcl\nresource \"aws_s3_bucket\" \"logs\" {\n  count  = var.create_bucket ? 1 : 0\n  bucket = \"acme-logs\"\n}\n```",
+          "options": [
+            "One bucket is created with a null name.",
+            "No bucket is created, because `count` is 0.",
+            "Terraform raises an error because count cannot be zero.",
+            "The bucket is created and then immediately destroyed."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Using a conditional with **`count = 0`** is the usual way to make a resource optional.\n\n- **One bucket is created with a null name.**: With count 0 there are no instances at all.\n- **Terraform raises an error because count cannot be zero.**: Zero is a valid count.\n- **The bucket is created and then immediately destroyed.**: No instance is created in the first place.",
+          "references": [
+            {
+              "title": "The count meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/count"
+            },
+            {
+              "title": "Conditional expressions",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/conditionals"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "Given the variable below, which expression reads the size for `\"small\"`?\n\n```hcl\nvariable \"sizes\" {\n  type = map(number)\n  default = {\n    small = 10\n    large = 100\n  }\n}\n```",
+          "options": [
+            "`var.sizes(small)`",
+            "`var.sizes->small`",
+            "`var.sizes[\"small\"]`",
+            "`sizes.var[\"small\"]`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Map values are accessed with **square brackets and the key**, for example `var.sizes[\"small\"]` (or `var.sizes.small`).\n\n- **`var.sizes(small)`**: Parentheses are for function calls.\n- **`var.sizes->small`**: Terraform doesn't use this operator.\n- **`sizes.var[\"small\"]`**: References start with `var.` for variables.",
+          "references": [
+            {
+              "title": "Input variables",
+              "url": "https://developer.hashicorp.com/terraform/language/values/variables"
+            },
+            {
+              "title": "References to values",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "A load balancer must keep serving traffic while its certificate is replaced, so the new certificate must exist before the old one is removed. Which setting does that?\n\n```hcl\nresource \"aws_acm_certificate\" \"app\" {\n  domain_name       = \"app.example.com\"\n  validation_method = \"DNS\"\n\n  lifecycle {\n    ____ = true\n  }\n}\n```",
+          "options": [
+            "`prevent_destroy`",
+            "`ignore_changes`",
+            "`replace_triggered_by`",
+            "`create_before_destroy`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**`create_before_destroy`** reverses the default order for replacements so the new object exists before the old one is destroyed.\n\n- **`prevent_destroy`**: It blocks any plan that would destroy the object.\n- **`ignore_changes`**: It takes a list of attributes and not a boolean.\n- **`replace_triggered_by`**: It lists references that force replacement and does not take a boolean.",
+          "references": [
+            {
+              "title": "The lifecycle meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "A production database must never be destroyed by accident. With the resource block still in the configuration, what happens if someone runs `terraform destroy`?\n\n```hcl\nresource \"aws_db_instance\" \"main\" {\n  # ...\n  lifecycle {\n    prevent_destroy = true\n  }\n}\n```",
+          "options": [
+            "Terraform returns an error and does not destroy the database.",
+            "Terraform destroys the database and shows a warning.",
+            "Terraform skips the database silently and destroys everything else.",
+            "Terraform moves the database to another workspace."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "With **`prevent_destroy = true`**, Terraform rejects any plan that would destroy the resource, including `terraform destroy` and changes that force replacement, and reports an error. The protection lives in the configuration: if someone deletes the whole resource block, the setting goes with it, so combine it with code review and access controls.\n\n- **Terraform destroys the database and shows a warning.**: The setting produces an error, not a warning.\n- **Terraform skips the database silently and destroys everything else.**: The plan fails with an error; Terraform does not silently skip the protected resource.\n- **Terraform moves the database to another workspace.**: No such behaviour exists.",
+          "references": [
+            {
+              "title": "The lifecycle meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "The following output is marked sensitive. How can an operator see its value from the command line?\n\n```hcl\noutput \"db_password\" {\n  value     = random_password.db.result\n  sensitive = true\n}\n```",
+          "options": [
+            "It is impossible; sensitive outputs can never be read.",
+            "Run `terraform output db_password` for that single output.",
+            "Delete `sensitive = true` and re-run init.",
+            "Run `terraform fmt` with the `-show` flag."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Sensitive outputs are redacted in plan and apply, and in the list of all outputs, but `terraform output <name>` prints the requested value.\n\n- **It is impossible; sensitive outputs can never be read.**: `terraform output <name>` can display them.\n- **Delete `sensitive = true` and re-run init.**: The value can already be read through the output command.\n- **Run `terraform fmt` with the `-show` flag.**: Fmt has no such flag.",
+          "references": [
+            {
+              "title": "terraform output",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/output"
+            },
+            {
+              "title": "Output values",
+              "url": "https://developer.hashicorp.com/terraform/language/values/outputs"
+            },
+            {
+              "title": "Manage sensitive data",
+              "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "What does `templatefile` do in this configuration?\n\n```hcl\nresource \"aws_instance\" \"web\" {\n  ami           = var.ami_id\n  instance_type = \"t3.micro\"\n  user_data     = templatefile(\"${path.module}/init.tftpl\", { name = var.site_name })\n}\n```",
+          "options": [
+            "It uploads the file to the instance with SSH.",
+            "It validates the file as HCL.",
+            "It copies the file into the state.",
+            "It reads the template file and renders it, replacing placeholders with the supplied values."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`templatefile(path, vars)` renders a template using the given variables, and `path.module` is the directory of the current module.\n\n- **It uploads the file to the instance with SSH.**: It only renders a string; provisioners or user data transport it.\n- **It validates the file as HCL.**: The file can be any text format.\n- **It copies the file into the state.**: The rendered result is used as an argument value.",
+          "references": [
+            {
+              "title": "Functions",
+              "url": "https://developer.hashicorp.com/terraform/language/functions"
+            },
+            {
+              "title": "References to values",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "Which dependency does Terraform infer from this configuration?\n\n```hcl\nresource \"aws_subnet\" \"a\" {\n  vpc_id     = aws_vpc.main.id\n  cidr_block = \"10.0.1.0/24\"\n}\n```",
+          "options": [
+            "The VPC depends on the subnet.",
+            "There is no dependency, because `depends_on` is missing.",
+            "The subnet depends on the VPC, so the VPC is created first.",
+            "Both resources are created in an arbitrary order."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Referencing another resource's attribute creates an **implicit dependency** in the graph, so Terraform creates the VPC first and destroys it last.\n\n- **The VPC depends on the subnet.**: The dependency points the other way.\n- **There is no dependency, because `depends_on` is missing.**: References are enough.\n- **Both resources are created in an arbitrary order.**: The reference fixes the order.",
+          "references": [
+            {
+              "title": "References to values",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+            },
+            {
+              "title": "The depends_on meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "Given `count = 3` on `aws_instance.web`, what does this expression return?\n\n```hcl\naws_instance.web[*].id\n```",
+          "options": [
+            "A list of the IDs of all three instances.",
+            "Only the ID of the first instance.",
+            "A map of instance names to IDs.",
+            "A syntax error, because splats are not supported."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The **splat expression** `[*]` collects an attribute from every element, producing a list.\n\n- **Only the ID of the first instance.**: An index would be needed for one instance.\n- **A map of instance names to IDs.**: Splat returns a list.\n- **A syntax error, because splats are not supported.**: Splat expressions are supported.",
+          "references": [
+            {
+              "title": "Splat expressions",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/splat"
+            },
+            {
+              "title": "The count meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/count"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "What is the difference between `path.module` and `path.root` in Terraform configuration?",
+          "options": [
+            "`path.module` is the filesystem path of the module containing the expression, and `path.root` is the path of the root module.",
+            "Both always return the same value.",
+            "`path.module` is the Terraform binary's directory.",
+            "`path.root` is the cloud provider's API URL."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`path.module` points to the **current module's directory**, while `path.root` points to the **root module's directory**, so a child module can load its own files reliably.\n\n- **Both always return the same value.**: They differ when used inside a child module.\n- **`path.module` is the Terraform binary's directory.**: It refers to the module directory.\n- **`path.root` is the cloud provider's API URL.**: It is a filesystem path.",
+          "references": [
+            {
+              "title": "References to values",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+            },
+            {
+              "title": "Creating modules",
+              "url": "https://developer.hashicorp.com/terraform/language/modules/develop"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "A team wants to run a shell script on the new VM with a `remote-exec` provisioner for post-creation steps. What does HashiCorp recommend about provisioners?",
+          "options": [
+            "Always use provisioners instead of provider arguments.",
+            "Provisioners are required for every compute resource.",
+            "Provisioners record their results in the plan for review.",
+            "Use them as a last resort, when no provider feature or other native option exists."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Provisioners add steps that Terraform can't model in its plan, so they are a **last resort**. Prefer provider features, `user_data` or configuration-management tools.\n\n- **Always use provisioners instead of provider arguments.**: Provider arguments are preferred.\n- **Provisioners are required for every compute resource.**: They are optional.\n- **Provisioners record their results in the plan for review.**: Their actions are not part of the plan.",
+          "references": [
+            {
+              "title": "Provisioners",
+              "url": "https://developer.hashicorp.com/terraform/language/resources/provisioners/syntax"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "What is a key property of an ephemeral resource or ephemeral value in Terraform 1.10 and later?",
+          "options": [
+            "It is stored permanently in state and encrypted.",
+            "It is available only while Terraform runs and is not stored in the plan or state file.",
+            "It persists between runs in the `.terraform` directory.",
+            "It can be used as the `source` of a module."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Ephemeral values** exist only for the current operation, which keeps temporary secrets such as tokens out of state and plan artifacts.\n\n- **It is stored permanently in state and encrypted.**: Ephemeral values aren't stored.\n- **It persists between runs in the `.terraform` directory.**: They are discarded after the run.\n- **It can be used as the `source` of a module.**: That is unrelated to module sources.",
+          "references": [
+            {
+              "title": "Ephemeral resources and write-only arguments",
+              "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data/ephemeral"
+            },
+            {
+              "title": "Manage sensitive data",
+              "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "Which value does `tags` have for the instance in this configuration?\n\n```hcl\nlocals {\n  common_tags = { Team = \"web\", Env = \"dev\" }\n}\n\nresource \"aws_instance\" \"web\" {\n  # ...\n  tags = merge(local.common_tags, { Env = \"prod\", Name = \"web-1\" })\n}\n```",
+          "options": [
+            "`{ Team = \"web\", Env = \"dev\", Name = \"web-1\" }`",
+            "`{ Env = \"prod\", Name = \"web-1\" }`",
+            "`{ Team = \"web\", Env = \"prod\", Name = \"web-1\" }`",
+            "An error, because duplicate keys are not allowed in merge."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`merge()` combines maps, and when keys repeat, the **later map wins**. `Env` is therefore `prod`.\n\n- **`{ Team = \"web\", Env = \"dev\", Name = \"web-1\" }`**: The later map overrides the earlier one.\n- **`{ Env = \"prod\", Name = \"web-1\" }`**: `Team` is kept because merge retains all keys.\n- **An error, because duplicate keys are not allowed in merge.**: Duplicate keys are resolved in favour of the later map.",
+          "references": [
+            {
+              "title": "Functions",
+              "url": "https://developer.hashicorp.com/terraform/language/functions"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "What does this expression return when `var.region` is `\"eu-west-1\"` and the map has no key for that region?\n\n```hcl\nlookup({ \"us-east-1\" = \"ami-111\", \"us-west-2\" = \"ami-222\" }, var.region, \"ami-default\")\n```",
+          "options": [
+            "`null`",
+            "`\"ami-111\"`",
+            "`\"ami-default\"`",
+            "An error, because the key does not exist."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`lookup(map, key, default)` returns the **default** when the key is absent. Without a default, a missing key is an error.\n\n- **`null`**: A default value was supplied, so null is not returned.\n- **`\"ami-111\"`**: The function doesn't fall back to the first element.\n- **An error, because the key does not exist.**: The third argument prevents the error.",
+          "references": [
+            {
+              "title": "Functions",
+              "url": "https://developer.hashicorp.com/terraform/language/functions"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "The plan shows `id = (known after apply)` for a new resource. What does this mean?",
+          "options": [
+            "The configuration has an error in that argument.",
+            "The value is generated by the provider during apply, so it can't be known during planning.",
+            "The value is sensitive and has been hidden.",
+            "The value was lost from state."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Some attributes, such as IDs assigned by the platform, are **only known after the resource exists**. Terraform marks them as unknown in the plan.\n\n- **The configuration has an error in that argument.**: Unknown values are normal.\n- **The value is sensitive and has been hidden.**: Sensitive values show `(sensitive value)`.\n- **The value was lost from state.**: The resource isn't created yet.",
+          "references": [
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            },
+            {
+              "title": "References to values",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform configuration",
+          "prompt": "What does Terraform do if the postcondition in this configuration is false after the instance is created?\n\n```hcl\nresource \"aws_instance\" \"web\" {\n  ami           = var.ami_id\n  instance_type = \"t3.micro\"\n\n  lifecycle {\n    postcondition {\n      condition     = self.public_ip != \"\"\n      error_message = \"The instance must have a public IP.\"\n    }\n  }\n}\n```",
+          "options": [
+            "It reports the error message and fails the operation, because the condition is checked against the resulting object.",
+            "It ignores the failure, because postconditions only produce warnings.",
+            "It checks the condition before the resource is created.",
+            "It destroys all other resources in the configuration."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A **postcondition** is evaluated after the resource is applied (using `self`) and stops dependent resources when it fails.\n\n- **It ignores the failure, because postconditions only produce warnings.**: They produce errors.\n- **It checks the condition before the resource is created.**: That describes a precondition.\n- **It destroys all other resources in the configuration.**: A failed condition does not destroy other resources.",
+          "references": [
+            {
+              "title": "Custom conditions",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/custom-conditions"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Terraform configuration",
+          "prompt": "Which TWO collection types can be passed to a resource's `for_each` meta-argument? (Choose two.)",
+          "options": [
+            "A list of strings, directly",
+            "A map",
+            "A set of strings",
+            "A number",
+            "A single string"
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "`for_each` accepts a **map** or a **set of strings**. To use a list you must convert it, for example with `toset()`.\n\n- **A list of strings, directly**: A list must be converted to a set first.\n- **A number**: Numbers are used with `count`.\n- **A single string**: `for_each` needs a collection.",
+          "references": [
+            {
+              "title": "The for_each meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "What does the `ref` parameter do in this module source?\n\n```hcl\nmodule \"vpc\" {\n  source = \"git::https://example.com/org/vpc.git?ref=v1.2.0\"\n}\n```",
+          "options": [
+            "It refers to another module block named `v1.2.0`.",
+            "It sets the provider version for the module.",
+            "It disables downloading of the module.",
+            "It pins the module to the Git tag `v1.2.0`."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "In a Git source, **`ref`** selects a branch, tag or commit so everyone gets the same module code.\n\n- **It refers to another module block named `v1.2.0`.**: It is a Git query parameter.\n- **It sets the provider version for the module.**: Providers are versioned in `required_providers`.\n- **It disables downloading of the module.**: The module is still downloaded by `terraform init`.",
+          "references": [
+            {
+              "title": "Module sources",
+              "url": "https://developer.hashicorp.com/terraform/language/modules/sources"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "How do you reference the `bucket_arn` output for the module instance created from `\"logs\"`?\n\n```hcl\nmodule \"storage\" {\n  source   = \"./modules/storage\"\n  for_each = toset([\"logs\", \"assets\"])\n  name     = each.key\n}\n```",
+          "options": [
+            "`module.storage[\"logs\"].bucket_arn`",
+            "`module.storage.logs.bucket_arn`",
+            "`module.storage.bucket_arn`",
+            "`module.logs.storage.bucket_arn`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Modules support `for_each`, and each instance is accessed with its **key** in square brackets.\n\n- **`module.storage.logs.bucket_arn`**: The key must be in brackets.\n- **`module.storage.bucket_arn`**: This is ambiguous because there are several instances.\n- **`module.logs.storage.bucket_arn`**: The module name comes first.",
+          "references": [
+            {
+              "title": "Modules",
+              "url": "https://developer.hashicorp.com/terraform/language/modules"
+            },
+            {
+              "title": "The for_each meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "A child module must create resources with a second AWS provider configuration. How does the root module pass it?\n\n```hcl\nprovider \"aws\" {\n  alias  = \"west\"\n  region = \"us-west-2\"\n}\n```",
+          "options": [
+            "Use `provider = aws.west` in the module block.",
+            "Copy the provider block with credentials into the child module.",
+            "Nothing is possible; modules always use the default provider.",
+            "Use `providers = { aws = aws.west }` in the module block."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The **`providers`** meta-argument maps a provider name inside the child module to a configuration in the caller.\n\n- **Use `provider = aws.west` in the module block.**: That is the resource argument; modules use `providers`.\n- **Copy the provider block with credentials into the child module.**: Modules should not define their own credentials.\n- **Nothing is possible; modules always use the default provider.**: Providers can be passed explicitly.",
+          "references": [
+            {
+              "title": "Provider configuration",
+              "url": "https://developer.hashicorp.com/terraform/language/providers/configuration"
+            },
+            {
+              "title": "Creating modules",
+              "url": "https://developer.hashicorp.com/terraform/language/modules/develop"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "Which repository name and tagging convention is required to publish a module to the public Terraform Registry?",
+          "options": [
+            "Any private repository with a `main` branch only.",
+            "A public repository named `terraform-<PROVIDER>-<NAME>` with semantic-version tags such as `v1.0.0`.",
+            "A repository named `registry-module`.",
+            "A zip file uploaded without tags."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The public registry reads modules from repositories named **`terraform-<PROVIDER>-<NAME>`** and uses **semantic version tags** for releases.\n\n- **Any private repository with a `main` branch only.**: The registry needs a public repository with version tags.\n- **A repository named `registry-module`.**: The name must follow the standard.\n- **A zip file uploaded without tags.**: Versions come from tags.",
+          "references": [
+            {
+              "title": "Terraform Registry",
+              "url": "https://developer.hashicorp.com/terraform/registry"
+            },
+            {
+              "title": "Private registry",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/registry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform modules",
+          "prompt": "Which of these is a valid local path module source?",
+          "options": [
+            "`source = \"modules/network\"`",
+            "`source = \"local::modules/network\"`",
+            "`source = \"./modules/network\"`",
+            "`source = \"file://modules/network.tf\"`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Local module paths must begin with **`./`** or **`../`** so Terraform doesn't confuse them with registry addresses.\n\n- **`source = \"modules/network\"`**: Without the prefix Terraform treats it as a registry address.\n- **`source = \"local::modules/network\"`**: There is no such source scheme.\n- **`source = \"file://modules/network.tf\"`**: This isn't the local path syntax for modules.",
+          "references": [
+            {
+              "title": "Module sources",
+              "url": "https://developer.hashicorp.com/terraform/language/modules/sources"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Terraform modules",
+          "prompt": "Which TWO arguments can be used on a `module` block? (Choose two.)",
+          "options": [
+            "`for_each`",
+            "`lifecycle`",
+            "`depends_on`",
+            "`provisioner`",
+            "`ignore_changes`"
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Module blocks support the meta-arguments **`count`, `for_each`, `providers`, `depends_on`** (and `version` for registry sources).\n\n- **`lifecycle`**: The `lifecycle` block is for resources.\n- **`provisioner`**: Provisioners are defined in resources.\n- **`ignore_changes`**: It exists only inside a resource `lifecycle` block.",
+          "references": [
+            {
+              "title": "Modules",
+              "url": "https://developer.hashicorp.com/terraform/language/modules"
+            },
+            {
+              "title": "The for_each meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each"
+            },
+            {
+              "title": "The depends_on meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "You change the backend configuration from local state to an S3 backend. What should you run to move the existing state?",
+          "options": [
+            "`terraform apply -migrate`",
+            "`terraform state mv -backend`",
+            "`terraform init -migrate-state`",
+            "Delete `terraform.tfstate` and run `terraform plan`."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Running **init with `-migrate-state`** copies the existing state to the new backend after confirmation.\n\n- **`terraform apply -migrate`**: Apply has no such option.\n- **`terraform state mv -backend`**: `state mv` moves resources between addresses.\n- **Delete `terraform.tfstate` and run `terraform plan`.**: This would lose the state and cause duplicates.",
+          "references": [
+            {
+              "title": "Backend configuration",
+              "url": "https://developer.hashicorp.com/terraform/language/backend"
+            },
+            {
+              "title": "terraform init",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/init"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "You run `terraform state rm aws_instance.web`. What is the result?",
+          "options": [
+            "The instance is destroyed and removed from state.",
+            "The instance is recreated.",
+            "The configuration block is deleted from the `.tf` file.",
+            "Terraform stops tracking the instance, but the real instance is not destroyed."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`terraform state rm` **removes the binding from state only**. The real object keeps running and could be imported again later.\n\n- **The instance is destroyed and removed from state.**: That is `terraform destroy -target`.\n- **The instance is recreated.**: State removal doesn't create anything.\n- **The configuration block is deleted from the `.tf` file.**: State commands don't edit configuration files.",
+          "references": [
+            {
+              "title": "terraform state",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/state"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "What does this data source do?\n\n```hcl\ndata \"terraform_remote_state\" \"network\" {\n  backend = \"s3\"\n  config = {\n    bucket = \"acme-tfstate\"\n    key    = \"prod/network.tfstate\"\n    region = \"us-east-1\"\n  }\n}\n```",
+          "options": [
+            "It copies all resources from the other state into this one.",
+            "It reads the root-level outputs of another configuration's state so this configuration can use them.",
+            "It locks the other state for writing.",
+            "It migrates local state to S3."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**`terraform_remote_state`** exposes the *output values* of another state, for example `data.terraform_remote_state.network.outputs.vpc_id`.\n\n- **It copies all resources from the other state into this one.**: Only outputs are read, not resources.\n- **It locks the other state for writing.**: Reading doesn't acquire the write lock.\n- **It migrates local state to S3.**: Migration is done by init.",
+          "references": [
+            {
+              "title": "Remote state",
+              "url": "https://developer.hashicorp.com/terraform/language/state/remote"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "Where is state stored when no backend is configured?",
+          "options": [
+            "In a local file named `terraform.tfstate` in the working directory.",
+            "In the Terraform Registry.",
+            "In HCP Terraform automatically.",
+            "Only in memory, and it is discarded after each run."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The default is the **local backend**, which stores state in `terraform.tfstate`. Teams normally move to a remote backend for sharing and locking.\n\n- **In the Terraform Registry.**: The registry hosts modules and providers.\n- **In HCP Terraform automatically.**: That requires the `cloud` block or a remote backend.\n- **Only in memory, and it is discarded after each run.**: Terraform persists state to a file.",
+          "references": [
+            {
+              "title": "State",
+              "url": "https://developer.hashicorp.com/terraform/language/state"
+            },
+            {
+              "title": "Backend configuration",
+              "url": "https://developer.hashicorp.com/terraform/language/backend"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "Which value does the `bucket` argument take when the `staging` workspace is selected?\n\n```hcl\nresource \"aws_s3_bucket\" \"b\" {\n  bucket = \"acme-${terraform.workspace}\"\n}\n```",
+          "options": [
+            "`acme-staging`",
+            "`acme-default`",
+            "`acme-${terraform.workspace}` literally",
+            "An error, because workspaces cannot be used in names."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`terraform.workspace` returns the **name of the current workspace**.\n\n- **`acme-default`**: That applies only in the default workspace.\n- **`acme-${terraform.workspace}` literally**: Interpolation replaces the expression.\n- **An error, because workspaces cannot be used in names.**: The value can be used in expressions.",
+          "references": [
+            {
+              "title": "Workspaces (CLI)",
+              "url": "https://developer.hashicorp.com/terraform/language/state/workspaces"
+            },
+            {
+              "title": "References to values",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Terraform state management",
+          "prompt": "The local `terraform.tfstate` file for a project is accidentally deleted, but the cloud resources still exist. What will `terraform plan` most likely show?",
+          "options": [
+            "No changes, because Terraform reads the cloud account directly.",
+            "A plan to destroy all the resources.",
+            "A plan to create all the resources again, because Terraform no longer knows they exist.",
+            "An automatic recovery of the state from the provider."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Without state, Terraform doesn't know the resources already exist, so it plans to **create duplicates** (or fail on name conflicts). This is why remote state with versioning is recommended.\n\n- **No changes, because Terraform reads the cloud account directly.**: Terraform relies on state to track managed objects.\n- **A plan to destroy all the resources.**: It can't destroy what it isn't tracking.\n- **An automatic recovery of the state from the provider.**: Terraform does not rebuild state automatically.",
+          "references": [
+            {
+              "title": "State",
+              "url": "https://developer.hashicorp.com/terraform/language/state"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Terraform state management",
+          "prompt": "Which TWO are standard backends that Terraform can use to store state remotely? (Choose two.)",
+          "options": [
+            "`s3`",
+            "`ftp`",
+            "`github`",
+            "`dropbox`",
+            "`azurerm`"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "Terraform supports backends such as **`s3`**, **`azurerm`**, `gcs`, `consul`, `pg`, `http` and the HCP Terraform `cloud` integration.\n\n- **`ftp`**: There is no FTP backend.\n- **`github`**: Git hosting is not a state backend.\n- **`dropbox`**: There is no Dropbox backend.",
+          "references": [
+            {
+              "title": "Backend configuration",
+              "url": "https://developer.hashicorp.com/terraform/language/backend"
+            },
+            {
+              "title": "S3 backend",
+              "url": "https://developer.hashicorp.com/terraform/language/backend/s3"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "Maintain infrastructure with Terraform",
+          "prompt": "An `apply` fails halfway through because of an API error. Some resources were created before the error. What is the state of Terraform's records?",
+          "options": [
+            "State is empty, so you must start over manually.",
+            "State records the resources that were successfully created, and you can fix the problem and apply again.",
+            "Terraform automatically destroys what it created.",
+            "The state file is corrupted and must be deleted."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Terraform **saves progress to state** as resources are created. Re-running apply continues with the remaining changes.\n\n- **State is empty, so you must start over manually.**: Partial progress is saved.\n- **Terraform automatically destroys what it created.**: It does not roll back.\n- **The state file is corrupted and must be deleted.**: This is not normally the case.",
+          "references": [
+            {
+              "title": "terraform apply",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/apply"
+            },
+            {
+              "title": "State",
+              "url": "https://developer.hashicorp.com/terraform/language/state"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Maintain infrastructure with Terraform",
+          "prompt": "You need to see all attributes that Terraform has recorded for `aws_instance.web`. Which command do you use?",
+          "options": [
+            "`terraform show aws_instance.web --all`",
+            "`terraform fmt aws_instance.web`",
+            "`terraform validate aws_instance.web`",
+            "`terraform state show aws_instance.web`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`terraform state show <address>` prints the recorded attributes of one resource.\n\n- **`terraform show aws_instance.web --all`**: `show` takes a plan or state file path, not a resource address.\n- **`terraform fmt aws_instance.web`**: `fmt` formats files.\n- **`terraform validate aws_instance.web`**: `validate` checks configuration.",
+          "references": [
+            {
+              "title": "terraform state",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/state"
+            },
+            {
+              "title": "terraform show",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/show"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Maintain infrastructure with Terraform",
+          "prompt": "A teammate manually changed the instance type of a managed server in the console. The configuration still says `t3.micro`. What will `terraform apply` do by default?",
+          "options": [
+            "Update the configuration to match the console.",
+            "Ignore the difference because it was made by a human.",
+            "Destroy the whole configuration.",
+            "Change the instance type back to `t3.micro` so that the real object matches the configuration."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Terraform compares the configuration with real objects and **reverts out-of-band changes** unless you use `ignore_changes` or update the configuration.\n\n- **Update the configuration to match the console.**: Terraform never rewrites your code.\n- **Ignore the difference because it was made by a human.**: It detects and corrects drift.\n- **Destroy the whole configuration.**: A single attribute change doesn't destroy everything.",
+          "references": [
+            {
+              "title": "terraform plan",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+            },
+            {
+              "title": "State",
+              "url": "https://developer.hashicorp.com/terraform/language/state"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "Maintain infrastructure with Terraform",
+          "prompt": "Which TWO actions are appropriate if a run was interrupted and the state remains locked? (Choose two.)",
+          "options": [
+            "Delete the state file.",
+            "Edit the lock file `.terraform.lock.hcl`.",
+            "Confirm that no other Terraform operation is still running.",
+            "Run `terraform destroy`.",
+            "Run `terraform force-unlock <LOCK_ID>`."
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "First verify that **nobody else is running** an operation, then release the lock with **`terraform force-unlock`** and the lock ID.\n\n- **Delete the state file.**: This destroys Terraform's records.\n- **Edit the lock file `.terraform.lock.hcl`.**: That file tracks provider versions, not state locks.\n- **Run `terraform destroy`.**: This would delete the infrastructure.",
+          "references": [
+            {
+              "title": "State locking",
+              "url": "https://developer.hashicorp.com/terraform/language/state/locking"
+            }
+          ],
+          "choose": 2
+        },
+        {
+          "type": "single",
+          "domain": "HCP Terraform",
+          "prompt": "How does this block connect a local Terraform CLI run to HCP Terraform?\n\n```hcl\nterraform {\n  cloud {\n    organization = \"acme\"\n    workspaces {\n      name = \"prod-network\"\n    }\n  }\n}\n```",
+          "options": [
+            "It configures the CLI to use the `prod-network` workspace in the `acme` organisation for state and runs.",
+            "It creates a new cloud provider account named `acme`.",
+            "It sets the AWS region of the resources.",
+            "It installs the Terraform Registry modules."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The **`cloud` block** integrates the CLI workflow with HCP Terraform, storing state in the workspace and optionally running remotely.\n\n- **It creates a new cloud provider account named `acme`.**: The block selects an HCP Terraform organisation and workspace.\n- **It sets the AWS region of the resources.**: Regions are provider settings.\n- **It installs the Terraform Registry modules.**: Modules are installed by init from `module` blocks.",
+          "references": [
+            {
+              "title": "HCP Terraform backend (cloud block)",
+              "url": "https://developer.hashicorp.com/terraform/cli/cloud/settings"
+            },
+            {
+              "title": "HCP Terraform workspaces",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "HCP Terraform",
+          "prompt": "Workspace `app` should run a plan automatically each time workspace `network` finishes applying successfully. Which HCP Terraform feature does this?",
+          "options": [
+            "Variable sets.",
+            "Run triggers.",
+            "The private registry.",
+            "Workspace tags."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A **run trigger** connects workspaces so a successful run in a source workspace queues a run in the dependent workspace.\n\n- **Variable sets.**: They share variable values.\n- **The private registry.**: It stores modules.\n- **Workspace tags.**: Tags organise workspaces only.",
+          "references": [
+            {
+              "title": "Runs in HCP Terraform",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/run"
+            },
+            {
+              "title": "HCP Terraform workspaces",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "HCP Terraform",
+          "prompt": "A workspace is set to local execution mode instead of remote execution. What is the difference?",
+          "options": [
+            "Plans are never executed.",
+            "State is stored on your local disk.",
+            "The plan and apply run on your own machine or runner, while HCP Terraform only stores the state.",
+            "Policies are enforced more strictly in local mode."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "In **local execution mode** Terraform runs locally and HCP Terraform acts as the state backend. In **remote** mode, runs happen on HCP Terraform infrastructure (or agents).\n\n- **Plans are never executed.**: Plans still run locally.\n- **State is stored on your local disk.**: State is still stored in HCP Terraform.\n- **Policies are enforced more strictly in local mode.**: Policy checks need remote runs.",
+          "references": [
+            {
+              "title": "Runs in HCP Terraform",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/run"
+            },
+            {
+              "title": "HCP Terraform agents",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/agents"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "HCP Terraform",
+          "prompt": "An organisation wants the networking team to manage only the workspaces in the project `network`, and the application team to manage only the project `apps`. How can this be achieved?",
+          "options": [
+            "Share a single API token among all engineers.",
+            "Create teams and assign each team permissions on its project.",
+            "Put every workspace in the default project.",
+            "Store each team's state in a different Git branch."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "HCP Terraform uses **teams** with permissions at the organisation, project and workspace level, which allows access to be scoped per group.\n\n- **Share a single API token among all engineers.**: This removes individual accountability.\n- **Put every workspace in the default project.**: This does not separate responsibilities.\n- **Store each team's state in a different Git branch.**: State is not stored in Git.",
+          "references": [
+            {
+              "title": "Teams",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/users-teams-organizations/teams"
+            },
+            {
+              "title": "HCP Terraform projects",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/projects"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "domain": "HCP Terraform",
+          "prompt": "Which TWO actions can start a run in an HCP Terraform workspace? (Choose two.)",
+          "options": [
+            "Pushing a commit to the connected VCS branch.",
+            "Calling the HCP Terraform API to create a run.",
+            "Editing the `.terraform.lock.hcl` file locally without pushing.",
+            "Running `terraform fmt` on a laptop.",
+            "Opening the Terraform Registry page of a module."
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "Runs can start from **VCS events**, the **UI**, the **CLI** or the **API**.\n\n- **Editing the `.terraform.lock.hcl` file locally without pushing.**: Local file edits don't trigger remote runs.\n- **Running `terraform fmt` on a laptop.**: Formatting doesn't start runs.\n- **Opening the Terraform Registry page of a module.**: Browsing the registry doesn't start runs.",
+          "references": [
+            {
+              "title": "Runs in HCP Terraform",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/run"
+            },
+            {
+              "title": "VCS-driven workflow",
+              "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/ui"
+            }
+          ],
+          "choose": 2
+        }
+      ]
+    }
+  ]
+}

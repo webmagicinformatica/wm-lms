@@ -126,6 +126,7 @@ JOB_PUSH_GAP = timedelta(hours=4)  # at most one job-match push per member in th
 RUN_LOCK_KEY = 0x50524D4E  # pg advisory lock for the hourly run ("PRMN")
 
 DEFAULT_FEATURES = [
+    "Every certification mock test: full timed exams with an AI tutor and a study plan after every exam",
     "Job matches: roles picked for your skills and goals, with a weekly email of new ones",
     "CV builder and ATS check: a clean CV, checked against real job posts",
     "AI mock interviews: practice questions for your target role, scored with feedback",

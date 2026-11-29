@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
 import type { CourseOrder } from "@/app/courses/[slug]/order-actions";
-import type { MockAttempt } from "@/lib/mock-tests";
+import type { MockAttempt, MockReadinessAttempt, MockStudyPlan } from "@/lib/mock-tests";
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -76,6 +76,73 @@ export async function submitAttemptAction(attemptId: string, certSlug: string): 
     return { ok: true, data: null };
   } catch (err) {
     return fail(err, "Couldn't submit. Please try again.");
+  }
+}
+
+// ---------- free readiness check ----------
+
+export async function startReadinessAction(packId: string): Promise<Result<{ id: string }>> {
+  try {
+    const attempt = await apiFetch<MockReadinessAttempt>(`/api/mock-tests/${packId}/readiness`, { method: "POST" });
+    return { ok: true, data: { id: attempt.id } };
+  } catch (err) {
+    return fail(err, "Couldn't start the readiness check. Please try again.");
+  }
+}
+
+export async function saveReadinessAnswerAction(
+  attemptId: string,
+  payload: { question_id: string; selected?: number[]; flagged?: boolean },
+): Promise<Result<null>> {
+  // Flags only live on the screen for the short check.
+  if (payload.selected === undefined) return { ok: true, data: null };
+  try {
+    await apiFetch(`/api/mock-readiness/${attemptId}/answer`, {
+      method: "PUT",
+      body: JSON.stringify({ question_id: payload.question_id, selected: payload.selected }),
+    });
+    return { ok: true, data: null };
+  } catch (err) {
+    return fail(err, "Couldn't save your answer. Check your connection.");
+  }
+}
+
+export async function submitReadinessAction(attemptId: string, certSlug: string): Promise<Result<null>> {
+  try {
+    await apiFetch(`/api/mock-readiness/${attemptId}/submit`, { method: "POST" });
+    revalidatePath(`/mock-tests/${certSlug}`);
+    return { ok: true, data: null };
+  } catch (err) {
+    return fail(err, "Couldn't submit. Please try again.");
+  }
+}
+
+// ---------- Premium: AI tutor and study plan ----------
+
+export async function askTutorAction(
+  attemptId: string,
+  questionId: string,
+): Promise<Result<{ answer: string; remaining_today: number }>> {
+  try {
+    const data = await apiFetch<{ answer: string; remaining_today: number }>(`/api/mock-attempts/${attemptId}/tutor`, {
+      method: "POST",
+      body: JSON.stringify({ question_id: questionId }),
+    });
+    return { ok: true, data };
+  } catch (err) {
+    if (err instanceof ApiError && err.status === 503) {
+      const detail = (err.body as { detail?: unknown } | null)?.detail;
+      return { ok: false, error: typeof detail === "string" ? detail : "The AI tutor isn't available right now." };
+    }
+    return fail(err, "The AI tutor couldn't answer just now. Please try again.");
+  }
+}
+
+export async function studyPlanAction(attemptId: string): Promise<Result<MockStudyPlan>> {
+  try {
+    return { ok: true, data: await apiFetch<MockStudyPlan>(`/api/mock-attempts/${attemptId}/study-plan`) };
+  } catch (err) {
+    return fail(err, "Couldn't build your study plan. Refresh to try again.");
   }
 }
 

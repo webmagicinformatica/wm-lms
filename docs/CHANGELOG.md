@@ -4,6 +4,24 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **Seven new mock test packs** (P2-42 to P2-48, #123): AWS Cloud Practitioner (CLF-C02), Azure Fundamentals (AZ-900),
+  Azure Administrator (AZ-104), Azure AI Fundamentals (AI-901), Terraform Associate (004), CKA and CKAD: 684 original
+  practice questions written from the current official exam guides, every one checked by a second agent.
+- **Phase 2e: mock tests sell Premium** (P2-37 to P2-41, #123). Mock tests are now part of Premium Career ("Learn → Get
+  certified → Get hired"): pack pages, the catalog, the Learn menu, certification pages, the homepage tile, `/premium`
+  (new mock test section) and the plan's feature list say **Included in Premium**; the ₹499 buy is gone while
+  Premium is on (new pack orders answer 409; past buyers keep their packs; earned referral credits can still unlock
+  a pack; switching Premium off brings the old paid flow back). New **free 15-question readiness check** per pack (20 minutes, signed-in, every 7
+  days, chosen across domains by weight): readiness ring, domain bars, 3 questions explained, the rest locked, and a
+  results email (`mock_readiness_result`). Premium members get **Ask the AI tutor** on every reviewed question (30 a
+  day) and a **study plan** after every full exam (weakest domains first with matching lessons, AI-matched once per
+  pack, keyword fallback; next exam to take). "Practice for <exam>" cards on course pages and the lesson Jobs tab,
+  an "Are you exam-ready?" card on course completion, a **Get certified** dashboard card, and a readiness link on
+  job pages that ask for a covered certification. `/mock-tests/<slug>` is a public, indexable page with domains,
+  5 sample questions with answers, FAQ, related courses and Course/FAQ structured data, listed in the sitemap.
+  The importer can create a missing certification from an optional `certification` object. Sign-up now returns
+  to `?next=`.
+
 - **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
   certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track
   cards on Paths & tracks and the dashboard; job pages say **Hiring company**; **Email sending** lets admins configure

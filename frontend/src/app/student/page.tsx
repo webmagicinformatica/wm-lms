@@ -12,7 +12,10 @@ import { LiveSessions, SavedLessons } from "@/components/student/dashboard/side-
 import { TodayPanel } from "@/components/student/dashboard/today-panel";
 import { TracksFallback, TracksSection } from "@/components/student/dashboard/tracks-section";
 import { WelcomeCard } from "@/components/student/dashboard/welcome-card";
+import { PracticeCard } from "@/components/mock-tests/practice-card";
+import { apiFetch } from "@/lib/api-client";
 import { requireRole } from "@/lib/dal";
+import type { MockPracticeCard } from "@/lib/mock-tests";
 import { rupees, shouldUpsell } from "@/lib/premium-status";
 import { DEFAULT_TZ, loadDashboard, StaleSessionError, type DashboardData } from "@/lib/student-dashboard";
 
@@ -35,7 +38,11 @@ function untilDate(iso: string | null) {
 
 export default async function StudentDashboard() {
   const session = await requireRole("ADMIN", "STUDENT");
-  const data = await load();
+  const [data, readiness] = await Promise.all([
+    load(),
+    // "Get certified": the latest readiness score, or a pack to start with.
+    apiFetch<{ card: MockPracticeCard | null; has_result: boolean }>("/api/student/mock-readiness").catch(() => null),
+  ]);
   const { me, summaries, activity, leaderboard, recommendations, premium } = data;
 
   const active = (summaries ?? []).filter((s) => s.status === "ACTIVE");
@@ -130,6 +137,8 @@ export default async function StudentDashboard() {
       </div>
 
       {!careerLast && career}
+
+      {readiness?.card && <PracticeCard card={readiness.card} variant="dashboard" signedIn />}
 
       {data.tracks ? <TracksSection tracks={data.tracks} /> : <TracksFallback />}
 

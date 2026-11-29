@@ -1,0 +1,1917 @@
+{
+  "certification_slug": "kubernetes-ckad",
+  "certification": {
+    "title": "Certified Kubernetes Application Developer (CKAD)",
+    "description": "Performance-based exam from The Linux Foundation and CNCF that tests designing, building, configuring and exposing cloud native applications on Kubernetes from the command line.",
+    "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
+    "exam_duration": "2 hours",
+    "exam_questions": "Performance-based tasks solved on a live command line (no multiple choice)",
+    "exam_fee": "$445 USD",
+    "exam_delivery": "Online, remotely proctored"
+  },
+  "exam_code": "CKAD",
+  "duration_minutes": 90,
+  "pass_percent": 66,
+  "domains": [
+    {
+      "name": "Application Design and Build",
+      "weight": 20
+    },
+    {
+      "name": "Application Deployment",
+      "weight": 20
+    },
+    {
+      "name": "Application Observability and Maintenance",
+      "weight": 15
+    },
+    {
+      "name": "Application Environment, Configuration and Security",
+      "weight": 25
+    },
+    {
+      "name": "Services and Networking",
+      "weight": 20
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "Create an internal-only Service named `web-svc` for `deployment/web` that listens on port 80 and forwards to container port 8080. Which command does this?",
+          "options": [
+            "`kubectl expose deployment web --name=web-svc --port=8080 --target-port=80`",
+            "`kubectl expose deployment web --name=web-svc --type=NodePort --port=80 --target-port=8080`",
+            "`kubectl create service clusterip web-svc --port=80:8080`",
+            "`kubectl expose deployment web --name=web-svc --port=80 --target-port=8080`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`expose` creates a ClusterIP Service by default; `--port` is the Service port and `--target-port` is the container port.\n\n- The first alternative reverses the ports.\n- `NodePort` makes it externally reachable.\n- `create service clusterip` takes `--tcp=80:8080`, not `--port`.",
+          "references": [
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            },
+            {
+              "title": "kubectl Quick Reference",
+              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "A Service has `targetPort: http`. The container defines:\n\n```yaml\nports:\n- name: web\n  containerPort: 8080\n```\n\nConnections through the Service fail. What is wrong?",
+          "options": [
+            "Named ports are not allowed in `targetPort`.",
+            "`containerPort` must be 80 for named ports to work.",
+            "The container needs `hostPort: 8080`.",
+            "The Service refers to a named port `http`, but the container's port is named `web`; use `targetPort: web` (or `8080`)."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A named `targetPort` must match the port name defined in the Pod's container. Here the names differ, so no port resolves.\n\n- Named target ports are supported.\n- Any container port number may be named.\n- `hostPort` is not needed for Service routing.",
+          "references": [
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "Two containers in the same Pod must exchange files. The data may be discarded when the Pod is removed. Which volume type is the best fit?",
+          "options": [
+            "`emptyDir`",
+            "`hostPath`",
+            "`persistentVolumeClaim`",
+            "`configMap`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`emptyDir` is created when the Pod is assigned to a node, is shared by all its containers, and is deleted with the Pod.\n\n- `hostPath` ties the Pod to node storage and outlives the Pod.\n- A PVC is for data that should persist.\n- A `configMap` volume is read-only configuration data.",
+          "references": [
+            {
+              "title": "Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/volumes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "A batch workload needs **5 successful completions**, running **2 Pods at a time**. Which Job spec fields do this?",
+          "options": [
+            "`replicas: 5` and `maxSurge: 2`",
+            "`completions: 5` and `parallelism: 2`",
+            "`backoffLimit: 5` and `activeDeadlineSeconds: 2`",
+            "`completions: 2` and `parallelism: 5`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`completions` is the number of successful Pods required; `parallelism` is how many may run at once.\n\n- Jobs have no `replicas` or `maxSurge`.\n- `backoffLimit` limits retries and `activeDeadlineSeconds` limits runtime.\n- The last option swaps the values.",
+          "references": [
+            {
+              "title": "Jobs",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "A database needs a stable network identity per replica (`db-0`, `db-1`) and its own persistent volume that stays with the replica when it is rescheduled. Which workload resource fits?",
+          "options": [
+            "A `StatefulSet` with `volumeClaimTemplates`",
+            "A `Deployment` with a shared PVC",
+            "A `DaemonSet` with a `hostPath` volume",
+            "A `ReplicaSet` with `emptyDir` volumes"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "StatefulSets provide ordered, stable Pod names and create one PVC per replica from `volumeClaimTemplates`.\n\n- Deployment replicas are interchangeable and share one claim.\n- DaemonSets run one Pod per node.\n- `emptyDir` is deleted with the Pod.",
+          "references": [
+            {
+              "title": "StatefulSets",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "You want CPU and memory usage **per container** (not per Pod) for `web-1`. Metrics Server is installed. Which command?",
+          "options": [
+            "`kubectl top container web-1`",
+            "`kubectl top pod web-1 --containers`",
+            "`kubectl describe pod web-1 --stats`",
+            "`kubectl logs web-1 --metrics`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`kubectl top pod --containers` breaks usage down by container.\n\n- `top container`, `describe --stats` and `logs --metrics` do not exist.",
+          "references": [
+            {
+              "title": "Resource metrics pipeline",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/"
+            },
+            {
+              "title": "kubectl Quick Reference",
+              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Services and Networking",
+          "prompt": "Which TWO statements about how Pods discover the Service `cache` in their own namespace are correct? (Choose two.)",
+          "options": [
+            "`CACHE_SERVICE_HOST` is added to running Pods as soon as the Service is created.",
+            "Service names are resolved only through `/etc/hosts` entries managed by the kubelet.",
+            "A Pod can only reach the Service by its ClusterIP address.",
+            "The Pod can connect using the DNS name `cache`, which resolves within the namespace.",
+            "Environment variables such as `CACHE_SERVICE_HOST` are only injected if the Service existed when the Pod was created."
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "DNS is the recommended discovery mechanism. Service environment variables are set at container start, so Services created later are missing in existing Pods until they are restarted.\n\n- Running Pods are not updated with new variables.\n- Names resolve via cluster DNS.\n- `/etc/hosts` entries in Pods are not used for Services.",
+          "references": [
+            {
+              "title": "DNS for Services and Pods",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+            },
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Deployment",
+          "prompt": "A Helm release `web` was upgraded and now misbehaves. Which TWO commands first list the release revisions and then return to revision 1? (Choose two.)",
+          "options": [
+            "`helm undo web 1`",
+            "`helm rollback web 1`",
+            "`helm revert web --to 1`",
+            "`helm uninstall web --revision 1`",
+            "`helm history web`"
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "`helm history` shows each revision with its status, and `helm rollback RELEASE REVISION` restores it (creating a new revision).\n\n- `undo` and `revert` are not Helm commands.\n- `uninstall` removes the whole release and has no `--revision` flag.",
+          "references": [
+            {
+              "title": "Using Helm",
+              "url": "https://helm.sh/docs/intro/using_helm/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "Which object lets a namespace administrator give containers **default** CPU and memory requests and limits when a Pod does not specify any?",
+          "options": [
+            "`LimitRange`",
+            "`ResourceQuota`",
+            "`PodDisruptionBudget`",
+            "`PriorityClass`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A `LimitRange` sets default, minimum and maximum resource values per container or Pod in a namespace.\n\n- `ResourceQuota` caps the total consumption of the namespace.\n- `PodDisruptionBudget` limits voluntary disruptions.\n- `PriorityClass` sets scheduling priority.",
+          "references": [
+            {
+              "title": "Limit Ranges",
+              "url": "https://kubernetes.io/docs/concepts/policy/limit-range/"
+            },
+            {
+              "title": "Resource Quotas",
+              "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "A report must be generated every day at 02:30. Which resource and schedule is correct?",
+          "options": [
+            "A `CronJob` with `schedule: \"2 30 * * *\"`",
+            "A `Job` with `schedule: \"30 2 * * *\"`",
+            "A `CronJob` with `schedule: \"30 2 * * *\"`",
+            "A `Deployment` whose container sleeps for 24 hours between runs"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A CronJob runs Jobs on a cron schedule: `minute hour day-of-month month day-of-week`, so `30 2 * * *` means 02:30 daily.\n\n- `2 30 * * *` means minute 2 of hour 30, which is invalid.\n- A plain Job has no `schedule` field.\n- A sleeping Deployment is fragile and wasteful when CronJob exists.",
+          "references": [
+            {
+              "title": "CronJob",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "A kustomization contains:\n\n```yaml\nresources:\n- deployment.yaml\nnamePrefix: dev-\nimages:\n- name: nginx\n  newTag: \"1.27\"\n```\n\n`deployment.yaml` defines a Deployment named `web` using `nginx:1.25`. What does `kubectl kustomize` output?",
+          "options": [
+            "A Deployment named `web` that uses `nginx:1.27`, because prefixes only apply to Services.",
+            "A Deployment named `dev-web` that still uses `nginx:1.25`.",
+            "An error, because `images` is not a valid field.",
+            "A Deployment named `dev-web` that uses `nginx:1.27`."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`namePrefix` prefixes the names of all resources (and updates references), and `images` transforms image names and tags.\n\n- Prefixes apply to every resource kind.\n- The images transformer replaces the tag.\n- `images` is a standard Kustomize field.",
+          "references": [
+            {
+              "title": "Declarative Management using Kustomize",
+              "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "A namespace enforces the Pod Security Standard `restricted`. As an application developer you must keep the enforcement. Creating your Pod fails with `violates PodSecurity \"restricted:latest\": allowPrivilegeEscalation != false`. What should you do?",
+          "options": [
+            "Relabel the namespace with `pod-security.kubernetes.io/enforce: privileged`.",
+            "Add a toleration for `node.kubernetes.io/unschedulable`.",
+            "Update the container `securityContext` to comply, for example `allowPrivilegeEscalation: false`, `runAsNonRoot: true`, `capabilities.drop: [\"ALL\"]` and a `seccompProfile` of `RuntimeDefault`.",
+            "Increase the Pod's memory limits."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Pod Security admission rejects Pods that do not meet the namespace's level; the workload must be made compliant.\n\n- Lowering the namespace policy is an administrator decision and removes the protection.\n- Tolerations and memory limits have no effect on admission.",
+          "references": [
+            {
+              "title": "Pod Security Admission",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/"
+            },
+            {
+              "title": "Pod Security Standards",
+              "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+            },
+            {
+              "title": "Configure a Security Context for a Pod or Container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Observability and Maintenance",
+          "prompt": "A container exited with an error and was restarted. Which TWO commands help you see **why the previous instance terminated**? (Choose two.)",
+          "options": [
+            "`kubectl describe pod web-1` and look at `Last State` and its reason and exit code",
+            "`kubectl get svc web`",
+            "`kubectl explain pod.status`",
+            "`kubectl top pod web-1`",
+            "`kubectl logs web-1 --previous`"
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "`describe` shows the last terminated state, reason and exit code; `--previous` prints the logs from that instance.\n\n- `top` shows live usage only.\n- `get svc` lists Services.\n- `explain` documents the API fields without showing your Pod's data.",
+          "references": [
+            {
+              "title": "Determine the Reason for Pod Failure",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/determine-reason-pod-failure/"
+            },
+            {
+              "title": "Debug Pods",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "You want to list the custom resource types (CRDs) installed in the cluster. Which command does this?",
+          "options": [
+            "`kubectl get customresources`",
+            "`kubectl get crd`",
+            "`kubectl api-versions --crd`",
+            "`kubectl describe cluster`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "CRDs are API objects of kind `CustomResourceDefinition`; `kubectl get crd` lists them and `kubectl explain` documents their fields.\n\n- `customresources` is not a resource.\n- `api-versions` has no `--crd` flag.\n- `describe cluster` does not exist.",
+          "references": [
+            {
+              "title": "Custom Resources",
+              "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/"
+            },
+            {
+              "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+              "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "An Ingress should send requests that match **no host or path rule** to the Service `fallback` on port 80. Which field is used?",
+          "options": [
+            "`spec.rules[0].fallback: true`",
+            "`spec.tls[0].default: fallback`",
+            "`spec.defaultBackend` with `service.name: fallback` and `service.port.number: 80`",
+            "A path rule `/` with `pathType: Exact`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`defaultBackend` handles requests that do not match any rule.\n\n- There is no `fallback` field in rules.\n- TLS entries only list hosts and certificates.\n- An Exact `/` path would only match that one URL.",
+          "references": [
+            {
+              "title": "Ingress",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Design and Build",
+          "prompt": "Which TWO statements about **regular** init containers (those without a container-level `restartPolicy`) are correct? (Choose two.)",
+          "options": [
+            "If an init container fails, the kubelet retries it according to the Pod's `restartPolicy`, and the app containers do not start.",
+            "Each init container must use the same image as the app containers.",
+            "They share no volumes with the app containers.",
+            "They run in parallel with the app containers.",
+            "They run to completion one after another, in order, before the app containers start."
+          ],
+          "correct": [
+            0,
+            4
+          ],
+          "explanation": "Regular init containers prepare the Pod (wait for a dependency, fetch config) and must each succeed, in order, before the main containers start. (An init container with `restartPolicy: Always` is a native sidecar instead: it keeps running and does not block on completion.)\n\n- They are sequential, not parallel with the app containers.\n- Any image can be used; a common pattern is a small tool image such as busybox.\n- They can mount the same volumes as the other containers, which is how they hand data over.",
+          "references": [
+            {
+              "title": "Init Containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "From your laptop you want to reach port 80 of the Service `web` through local port 8080 for a quick test. Which command does this?",
+          "options": [
+            "`kubectl port-forward service/web 8080:80`",
+            "`kubectl port-forward service/web 80:8080`",
+            "`kubectl proxy 8080:80`",
+            "`kubectl expose service web --port=8080`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`port-forward` uses `LOCAL:REMOTE`, so `8080:80` forwards local port 8080 to port 80 of the Service's backing Pod.\n\n- The reversed form forwards local port 80 to remote 8080.\n- `kubectl proxy` proxies the API server and takes a single `--port`.\n- `expose` creates a new Service.",
+          "references": [
+            {
+              "title": "Use Port Forwarding to Access Applications in a Cluster",
+              "url": "https://kubernetes.io/docs/tasks/access-application-cluster/port-forward-access-application-cluster/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "An application is temporarily overloaded. Its Pod should **stop receiving Service traffic** until it recovers, but must **not** be restarted. Which probe is suited?",
+          "options": [
+            "A `livenessProbe`",
+            "A `startupProbe`",
+            "A `readinessProbe`",
+            "A `preStop` lifecycle hook"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A failing readiness probe removes the Pod from Service endpoints without restarting it.\n\n- A failing liveness probe restarts the container.\n- A startup probe only guards the start-up phase.\n- `preStop` runs at termination.",
+          "references": [
+            {
+              "title": "Configure Liveness, Readiness and Startup Probes",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "The ConfigMap `app-config` has the key `log.level`. Which snippet sets an environment variable `LOG_LEVEL` from it?",
+          "options": [
+            "```yaml\nenv:\n- name: LOG_LEVEL\n  valueFrom:\n    secretKeyRef:\n      name: app-config\n      key: log.level\n```",
+            "```yaml\nenv:\n- name: LOG_LEVEL\n  valueFrom:\n    configMapRef:\n      name: app-config\n      key: log.level\n```",
+            "```yaml\nenvFrom:\n- configMapKeyRef:\n    name: app-config\n    key: log.level\n```",
+            "```yaml\nenv:\n- name: LOG_LEVEL\n  valueFrom:\n    configMapKeyRef:\n      name: app-config\n      key: log.level\n```"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A single key is mapped with `valueFrom.configMapKeyRef` (`name` and `key`).\n\n- `secretKeyRef` reads a Secret.\n- `configMapRef` is the field used inside `envFrom`, not `valueFrom`.\n- `envFrom` takes `configMapRef` or `secretRef` entries for whole objects, not keys.",
+          "references": [
+            {
+              "title": "Configure a Pod to Use a ConfigMap",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/"
+            },
+            {
+              "title": "Define Environment Variables for a Container",
+              "url": "https://kubernetes.io/docs/tasks/inject-data-application/define-environment-variable-container/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "A Pod must run as the ServiceAccount `build-bot` and must **not** receive an automatically mounted API token. Which Pod spec fields do this?",
+          "options": [
+            "```yaml\nserviceAccountName: build-bot\nautomountServiceAccountToken: true\n```",
+            "```yaml\nserviceAccountName: build-bot\nautomountServiceAccountToken: false\n```",
+            "```yaml\nserviceAccountName: default\nautomountServiceAccountToken: false\n```",
+            "```yaml\nrunAsServiceAccount: build-bot\ntokenMount: none\n```"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`serviceAccountName` selects the ServiceAccount and `automountServiceAccountToken: false` disables mounting its token.\n\n- `true` mounts the token.\n- `default` uses a different account.\n- The last two fields are not valid.",
+          "references": [
+            {
+              "title": "Configure Service Accounts for Pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "What are the default `imagePullPolicy` values for a container using the image `nginx:1.27` and for one using `nginx:latest`?",
+          "options": [
+            "`Always` for both.",
+            "`IfNotPresent` for `nginx:1.27`, and `Always` for `nginx:latest`.",
+            "`IfNotPresent` for both.",
+            "`Never` for `nginx:1.27`, and `Always` for `nginx:latest`."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "If a tag other than `:latest` is given, the default is `IfNotPresent`; for `:latest` (or no tag) it is `Always`. Using specific tags or digests also makes deployments reproducible.\n\n- The other options misstate the defaults; `Never` must be set explicitly.",
+          "references": [
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "A log-shipper container must start **before** the main app, keep running for the whole life of the Pod, and be stopped after the app finishes. Which Pod spec uses the native sidecar feature?",
+          "options": [
+            "```yaml\nspec:\n  initContainers:\n  - name: log-shipper\n    image: shipper:1.0\n  containers:\n  - name: app\n    image: app:1.0\n```",
+            "```yaml\nspec:\n  restartPolicy: Always\n  containers:\n  - name: log-shipper\n    image: shipper:1.0\n  - name: app\n    image: app:1.0\n```",
+            "```yaml\nspec:\n  initContainers:\n  - name: log-shipper\n    image: shipper:1.0\n    restartPolicy: Always\n  containers:\n  - name: app\n    image: app:1.0\n```",
+            "```yaml\nspec:\n  containers:\n  - name: log-shipper\n    image: shipper:1.0\n    sidecar: true\n  - name: app\n    image: app:1.0\n```"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "A native sidecar is an init container with `restartPolicy: Always`. It starts in order, stays running, and is terminated after the regular containers.\n\n- A plain init container must finish before the app starts, so a long-running shipper would block the Pod.\n- Pod-level `restartPolicy` does not create startup ordering.\n- `sidecar: true` is not a valid field.",
+          "references": [
+            {
+              "title": "Sidecar Containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/"
+            },
+            {
+              "title": "Init Containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/init-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "A container image is built with `ENTRYPOINT [\"python\", \"app.py\"]` and `CMD [\"--port=80\"]`. In a Pod you want to run the same program but with the argument `--port=9090`. Which container spec does this?",
+          "options": [
+            "```yaml\ncommand: [\"--port=9090\"]\n```",
+            "```yaml\nargs: [\"python\", \"app.py\", \"--port=9090\"]\n```",
+            "```yaml\nenv:\n- name: CMD\n  value: \"--port=9090\"\n```",
+            "```yaml\nargs: [\"--port=9090\"]\n```"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "In a Pod spec, `command` overrides the image's `ENTRYPOINT` and `args` overrides its `CMD`. Setting only `args` keeps the entrypoint `python app.py` and replaces the default argument.\n\n- `command: [\"--port=9090\"]` would try to execute `--port=9090` as the program.\n- Putting the program in `args` passes it to the existing entrypoint as extra arguments.\n- A variable named `CMD` is not read by Kubernetes or the container runtime.",
+          "references": [
+            {
+              "title": "Define a Command and Arguments for a Container",
+              "url": "https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "A `blue` Deployment (labels `app=web, version=blue`) serves production through the Service `web`. A `green` Deployment (`version=green`) is tested and ready. Which command switches all traffic to green instantly?",
+          "options": [
+            "`kubectl patch service web -p '{\"spec\":{\"selector\":{\"app\":\"web\",\"version\":\"green\"}}}'`",
+            "`kubectl delete deployment blue`",
+            "`kubectl patch deployment green -p '{\"spec\":{\"replicas\":0}}'`",
+            "`kubectl rollout undo deployment/blue`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In blue/green deployments the Service selector decides which Pods receive traffic. Changing it to `version=green` moves all traffic at once, and rolling back is a single patch.\n\n- Deleting blue causes an outage if green is not selected yet.\n- Scaling green to zero removes the new version.\n- `rollout undo` moves blue to an older revision.",
+          "references": [
+            {
+              "title": "Managing Workloads",
+              "url": "https://kubernetes.io/docs/concepts/workloads/management/"
+            },
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "A namespace has a ResourceQuota with `pods: \"10\"`. A Deployment is scaled to 12 replicas but only 10 Pods exist. How do you confirm the cause?",
+          "options": [
+            "Run `kubectl describe replicaset` (or check events) for the Deployment and look for a `forbidden: exceeded quota` message.",
+            "Run `kubectl top nodes` and look for CPU pressure.",
+            "Run `kubectl logs deployment/web` for scheduler messages.",
+            "Run `kubectl get pv` for unbound volumes."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "When the quota is reached, the ReplicaSet controller cannot create Pods and records `exceeded quota` events. Raise the quota or reduce replicas (`kubectl describe quota` shows usage).\n\n- Node CPU pressure would produce Pending Pods, not missing Pods.\n- Application logs do not include admission errors.\n- Volumes are unrelated.",
+          "references": [
+            {
+              "title": "Resource Quotas",
+              "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "A Helm release `web` is running. Which command shows the **user-supplied values** that were used for this release?",
+          "options": [
+            "`helm show values bitnami/nginx`",
+            "`helm list`",
+            "`helm get values web`",
+            "`helm status web`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`helm get values RELEASE` prints the user-supplied values (add `--all` to include computed defaults).\n\n- `helm show values` prints the chart's default values.\n- `helm list` lists releases.\n- `helm status` shows release state and notes.",
+          "references": [
+            {
+              "title": "Using Helm",
+              "url": "https://helm.sh/docs/intro/using_helm/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "Which command updates the container named `web` in `deployment/web` to the image `nginx:1.27` and triggers a rolling update?",
+          "options": [
+            "`kubectl set image deployment/web nginx:1.27`",
+            "`kubectl set image deployment/web web=nginx:1.27`",
+            "`kubectl update image deployment/web web=nginx:1.27`",
+            "`kubectl rollout image deployment/web web=nginx:1.27`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The syntax is `kubectl set image <resource> <container>=<image>`.\n\n- The container name is required in the assignment.\n- `update image` and `rollout image` are not kubectl commands.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            },
+            {
+              "title": "kubectl Quick Reference",
+              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "A teammate sets `nodePort: 8080` in a NodePort Service and gets `provided port is not in the valid range. The range of valid ports is 30000-32767`. What is the correct fix?",
+          "options": [
+            "Set `targetPort: 8080` instead.",
+            "Change the Service type to `ExternalName`.",
+            "Choose a node port in the range 30000-32767, or omit `nodePort` to get one allocated automatically.",
+            "Add the annotation `service.kubernetes.io/any-port: \"true\"`."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The default NodePort range is 30000-32767 (configurable on the API server by administrators). Leave `nodePort` empty to let Kubernetes allocate one.\n\n- `targetPort` is the Pod port, not the node port.\n- `ExternalName` does not expose a node port.\n- No such annotation exists.",
+          "references": [
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "A Java application needs up to 150 seconds to start. Its liveness probe (`periodSeconds: 10`, `failureThreshold: 3`) keeps killing the container before it is ready. What is the best solution?",
+          "options": [
+            "Remove all probes from the container.",
+            "Add a `startupProbe` on the same endpoint with `failureThreshold: 30` and `periodSeconds: 10`; liveness and readiness probes begin after it succeeds.",
+            "Change the liveness probe to `exec` with `sleep 150`.",
+            "Increase `terminationGracePeriodSeconds` to 150."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "While a startup probe has not succeeded, the kubelet does not run liveness or readiness probes. 30 failures at 10 seconds allow up to 300 seconds.\n\n- Removing probes loses health checking.\n- A sleeping exec probe does not test the app.\n- The grace period applies at shutdown.",
+          "references": [
+            {
+              "title": "Configure Liveness, Readiness and Startup Probes",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "An application cannot run two versions at the same time (an incompatible database schema). Which Deployment strategy should you configure?",
+          "options": [
+            "```yaml\nstrategy:\n  type: Recreate\n```",
+            "```yaml\nstrategy:\n  type: RollingUpdate\n  rollingUpdate:\n    maxSurge: 100%\n```",
+            "```yaml\nstrategy:\n  type: OnDelete\n```",
+            "```yaml\nspec:\n  paused: true\n```"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`Recreate` terminates all old Pods before creating new ones, so only one version ever runs (at the cost of downtime).\n\n- A rolling update, even with a large surge, runs both versions.\n- `OnDelete` is a StatefulSet/DaemonSet update strategy, not valid for Deployments.\n- `paused` just stops rollouts from progressing.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "A Pod using the namespace's default ServiceAccount logs: `pods is forbidden: User \"system:serviceaccount:app:default\" cannot list resource \"pods\" in API group \"\" in the namespace \"app\"`. Which TWO steps fix this using least privilege? (Choose two.)",
+          "options": [
+            "Bind the `cluster-admin` ClusterRole to the default ServiceAccount.",
+            "Run the container as `privileged: true`.",
+            "Create a Role in namespace `app` that allows `list` on `pods`.",
+            "Create a RoleBinding in `app` that binds the Role to the ServiceAccount.",
+            "Set `automountServiceAccountToken: false` on the Pod."
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "The ServiceAccount has no permission, which RBAC grants with a Role and a RoleBinding. Prefer a dedicated ServiceAccount and the narrowest verbs.\n\n- Privileged containers do not change API authorization.\n- Disabling the token removes the credentials entirely.\n- `cluster-admin` is far too broad.",
+          "references": [
+            {
+              "title": "Using RBAC Authorization",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/"
+            },
+            {
+              "title": "Configure Service Accounts for Pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "You write a Secret manifest and want to supply the password as plain text instead of base64. Which field allows that?",
+          "options": [
+            "`data`",
+            "`stringData`",
+            "`plainData`",
+            "`type: Plain`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`stringData` accepts plain strings; the API server encodes them into `data` when the object is stored. `data` values must already be base64.\n\n- `plainData` and `type: Plain` do not exist.",
+          "references": [
+            {
+              "title": "Secrets",
+              "url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "After a Kubernetes upgrade, `kubectl apply -f ingress.yaml` fails with `no matches for kind \"Ingress\" in version \"extensions/v1beta1\"`. What should you do?",
+          "options": [
+            "Downgrade kubectl to match the old API version.",
+            "Create the CRD `ingresses.extensions` manually.",
+            "Add the annotation `kubernetes.io/ingress.class: legacy`.",
+            "Update the manifest to `apiVersion: networking.k8s.io/v1`, and adapt it to the v1 schema (`pathType` and `backend.service.name` / `port.number`)."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The `extensions/v1beta1` Ingress API was removed. Resources must use the stable `networking.k8s.io/v1` version, which has a different backend format and a required `pathType`.\n\n- Client versions do not bring back removed server APIs.\n- Re-creating built-in removed APIs is not supported.\n- Annotations do not change API versions.",
+          "references": [
+            {
+              "title": "Deprecated API Migration Guide",
+              "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/"
+            },
+            {
+              "title": "Kubernetes Deprecation Policy",
+              "url": "https://kubernetes.io/docs/reference/using-api/deprecation-policy/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "Which TWO statements about container resource `requests` and `limits` are correct? (Choose two.)",
+          "options": [
+            "A container that exceeds its CPU limit is killed immediately.",
+            "The scheduler uses the sum of container `requests` to decide where a Pod fits.",
+            "The scheduler places Pods based on `limits`, ignoring `requests`.",
+            "`requests` are hard caps enforced at runtime.",
+            "A container that uses more memory than its limit can be OOM-killed, while CPU above the limit is throttled."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Requests are what is reserved at scheduling time; limits are runtime ceilings. Memory is incompressible, so overuse leads to an OOM kill; CPU is compressible and gets throttled.\n\n- Placement uses requests.\n- CPU overuse does not kill the container.\n- Limits, not requests, cap usage.",
+          "references": [
+            {
+              "title": "Resource Management for Pods and Containers",
+              "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "Pods labelled `app=api` must only be allowed to send egress traffic to Pods labelled `app=db` on TCP 5432. Which NetworkPolicy spec is correct?",
+          "options": [
+            "```yaml\npodSelector:\n  matchLabels:\n    app: api\npolicyTypes: [\"Ingress\"]\negress:\n- to:\n  - podSelector:\n      matchLabels:\n        app: db\n  ports:\n  - protocol: TCP\n    port: 5432\n```",
+            "```yaml\npodSelector:\n  matchLabels:\n    app: api\npolicyTypes: [\"Egress\"]\negress:\n- to:\n  - podSelector:\n      matchLabels:\n        app: db\n  ports:\n  - protocol: TCP\n    port: 5432\n```",
+            "```yaml\npodSelector:\n  matchLabels:\n    app: db\npolicyTypes: [\"Egress\"]\negress:\n- to:\n  - podSelector:\n      matchLabels:\n        app: api\n  ports:\n  - protocol: TCP\n    port: 5432\n```",
+            "```yaml\npodSelector:\n  matchLabels:\n    app: api\npolicyTypes: [\"Egress\"]\negress:\n- to:\n  - ipBlock:\n      cidr: 0.0.0.0/0\n  ports:\n  - protocol: TCP\n    port: 5432\n```"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The top-level `podSelector` picks the Pods the policy protects (`api`), `policyTypes: [Egress]` makes it an egress policy, and the rule allows only `db` Pods on TCP 5432.\n\n- With only `Ingress` listed in `policyTypes`, the egress rules are not applied.\n- The second option applies to `db` Pods instead.\n- The `ipBlock` allows port 5432 to any IP address.\n\nRemember that restricting egress also blocks DNS unless you allow it.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "A Service selects `app=web`. A stable Deployment `web-stable` runs 9 replicas. How do you send roughly 10% of traffic to a new version using only core Kubernetes objects?",
+          "options": [
+            "Set `weight: 10` on the Service port.",
+            "Annotate the Service with `canary: 10%`.",
+            "Create a second Service with the same name and `type: NodePort`.",
+            "Create a second Deployment `web-canary` with 1 replica whose Pods also carry the label `app=web`, so the Service balances across all 10 Pods."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Services spread traffic across matching ready Pods, so the replica ratio (1 of 10) approximates the percentage. Finer control needs an Ingress controller or Gateway API with weights or a service mesh.\n\n- Services have no weight field.\n- No such annotation exists.\n- Two Services cannot share one name in a namespace.",
+          "references": [
+            {
+              "title": "Managing Workloads",
+              "url": "https://kubernetes.io/docs/concepts/workloads/management/"
+            },
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "You need the log lines of **all** Pods labelled `app=web`, from every container, with each line prefixed by its Pod and container name. Which command does this?",
+          "options": [
+            "`kubectl logs -l app=web --all-containers=true --prefix`",
+            "`kubectl logs app=web --all`",
+            "`kubectl get logs -l app=web`",
+            "`kubectl logs deployment web --prefix-all`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`kubectl logs` accepts a label selector with `-l`, `--all-containers=true` includes every container and `--prefix` adds `[pod/container]` before each line.\n\n- `app=web` alone is not a valid Pod name argument.\n- `get logs` is not a resource.\n- `--prefix-all` does not exist.",
+          "references": [
+            {
+              "title": "Logging Architecture",
+              "url": "https://kubernetes.io/docs/concepts/cluster-administration/logging/"
+            },
+            {
+              "title": "kubectl Quick Reference",
+              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "A chart's `values.yaml` sets `image.tag: 1.0`. `prod-values.yaml` sets `image.tag: 2.0`. You run:\n\n```\nhelm upgrade --install api ./chart -f prod-values.yaml --set image.tag=3.0\n```\n\nWhich tag is deployed?",
+          "options": [
+            "`1.0`",
+            "`2.0`",
+            "`3.0`",
+            "The command fails because the value is set twice."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Helm merges values: chart defaults first, then `-f` files in order, and `--set` has the highest precedence.\n\n- `1.0` is the default and is overridden.\n- `2.0` is overridden by `--set`.\n- Overriding is allowed.",
+          "references": [
+            {
+              "title": "Using Helm",
+              "url": "https://helm.sh/docs/intro/using_helm/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "A container must run as a non-root user, have a read-only root filesystem, and drop all Linux capabilities. Which container `securityContext` is correct?",
+          "options": [
+            "```yaml\nsecurityContext:\n  runAsUser: 0\n  readOnlyRootFilesystem: true\n  capabilities:\n    drop: [\"ALL\"]\n```",
+            "```yaml\nsecurityContext:\n  runAsNonRoot: true\n  readOnlyRootFilesystem: false\n  capabilities:\n    drop: [\"ALL\"]\n```",
+            "```yaml\nsecurityContext:\n  runAsNonRoot: true\n  readOnlyRootFilesystem: true\n  capabilities:\n    add: [\"ALL\"]\n```",
+            "```yaml\nsecurityContext:\n  runAsNonRoot: true\n  runAsUser: 10001\n  readOnlyRootFilesystem: true\n  capabilities:\n    drop: [\"ALL\"]\n```"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`runAsNonRoot` with a non-zero `runAsUser`, `readOnlyRootFilesystem: true` and `capabilities.drop: [\"ALL\"]` meet all three requirements.\n\n- User ID 0 is root.\n- `readOnlyRootFilesystem: false` leaves the filesystem writable.\n- `add: [\"ALL\"]` grants every capability.",
+          "references": [
+            {
+              "title": "Configure a Security Context for a Pod or Container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "Which Ingress rules route `shop.example.com/cart` to the Service `cart-svc` on port 80 using the current API (`networking.k8s.io/v1`)?",
+          "options": [
+            "```yaml\nrules:\n- host: shop.example.com\n  http:\n    paths:\n    - path: /cart\n      pathType: Prefix\n      backend:\n        service:\n          name: cart-svc\n          port:\n            number: 80\n```",
+            "```yaml\nrules:\n- host: shop.example.com\n  http:\n    paths:\n    - path: /cart\n      pathType: Prefix\n      backend:\n        serviceName: cart-svc\n        servicePort: 80\n```",
+            "```yaml\nrules:\n- host: shop.example.com\n  http:\n    paths:\n    - path: /cart\n      backend:\n        service:\n          name: cart-svc\n          port:\n            number: 80\n```",
+            "```yaml\nrules:\n- host: shop.example.com\n  http:\n    paths:\n    - path: /cart\n      pathType: Prefix\n      backend:\n        service:\n          name: cart-svc\n          port: 80\n```"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In `networking.k8s.io/v1`, `pathType` is required and the backend uses `service.name` and `service.port.number` (or `port.name`).\n\n- `serviceName` and `servicePort` are the old v1beta1 fields.\n- Omitting `pathType` fails validation.\n- `port` must be an object with `number` or `name`.",
+          "references": [
+            {
+              "title": "Ingress",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "A NetworkPolicy must allow ingress to the `app=api` Pods only from the namespace `monitoring`. The namespaces have no custom labels. Which `from` entry works?",
+          "options": [
+            "```yaml\nfrom:\n- namespaceSelector:\n    matchLabels:\n      name: monitoring\n```",
+            "```yaml\nfrom:\n- podSelector:\n    matchLabels:\n      namespace: monitoring\n```",
+            "```yaml\nfrom:\n- namespaceSelector:\n    matchLabels:\n      kubernetes.io/metadata.name: monitoring\n```",
+            "```yaml\nfrom:\n- ipBlock:\n    cidr: monitoring\n```"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Every namespace automatically has the label `kubernetes.io/metadata.name` equal to its name, so it can be selected without adding labels.\n\n- A `name` label exists only if someone added it.\n- A podSelector matches Pod labels in the policy's own namespace.\n- `ipBlock` requires a CIDR, not a name.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            },
+            {
+              "title": "Labels and Selectors",
+              "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "`kubectl rollout status deployment/web` ends with `error: deployment \"web\" exceeded its progress deadline`. What does this tell you?",
+          "options": [
+            "The new ReplicaSet's Pods did not become available within `progressDeadlineSeconds` (default 600 s); the Deployment is not automatically rolled back, so investigate the Pods and fix or undo.",
+            "The Deployment was rolled back automatically to the previous revision.",
+            "The Deployment's `revisionHistoryLimit` was exceeded.",
+            "The cluster ran out of free node ports."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The progress deadline reports failure when the rollout stalls, for example due to image pull errors or failing probes. Kubernetes keeps the partial rollout until you act (`kubectl describe`, `kubectl rollout undo`).\n\n- No automatic rollback happens.\n- The history limit only controls stored revisions.\n- Node ports are not involved.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "Finished Jobs should be deleted automatically 100 seconds after they complete. Which Job field does this?",
+          "options": [
+            "`ttlSecondsAfterFinished: 100`",
+            "`activeDeadlineSeconds: 100`",
+            "`backoffLimit: 100`",
+            "`suspend: true`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`ttlSecondsAfterFinished` lets the TTL controller delete a Job (and its Pods) after it completes or fails.\n\n- `activeDeadlineSeconds` limits how long the Job may run.\n- `backoffLimit` limits retries.\n- `suspend` pauses a Job.",
+          "references": [
+            {
+              "title": "Jobs",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Design and Build",
+          "prompt": "Which TWO Dockerfile practices improve build speed and image hygiene? (Choose two.)",
+          "options": [
+            "Run `apt-get update` and `apt-get install` in separate `RUN` instructions so they cache independently.",
+            "Use a `.dockerignore` file to keep files such as `.git` and local build output out of the build context.",
+            "Copy the dependency manifest (for example `package.json`) and install dependencies before copying the rest of the source, so the dependency layer stays cached.",
+            "Use `ADD` with remote URLs for every file to avoid cache invalidation.",
+            "Copy the entire source tree first (`COPY . .`) and install dependencies afterwards."
+          ],
+          "correct": [
+            1,
+            2
+          ],
+          "explanation": "Layers are cached in order, so putting rarely changing steps first avoids reinstalling dependencies at every code change. `.dockerignore` shrinks the build context.\n\n- Copying all source first invalidates the dependency layer on every change.\n- A cached `apt-get update` in a separate layer leads to stale package lists.\n- Remote `ADD` is discouraged and does not fix caching.",
+          "references": [
+            {
+              "title": "Docker build best practices",
+              "url": "https://docs.docker.com/build/building/best-practices/"
+            },
+            {
+              "title": "Docker build cache",
+              "url": "https://docs.docker.com/build/cache/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "You have added a chart repository. Which command searches **your configured repositories** for charts named `nginx`?",
+          "options": [
+            "`helm search hub nginx`",
+            "`helm search repo nginx`",
+            "`helm list nginx`",
+            "`helm show chart nginx`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`helm search repo` searches the repositories added with `helm repo add` (run `helm repo update` to refresh the index).\n\n- `helm search hub` searches Artifact Hub.\n- `helm list` lists installed releases.\n- `helm show chart` needs a specific chart reference.",
+          "references": [
+            {
+              "title": "Using Helm",
+              "url": "https://helm.sh/docs/intro/using_helm/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "Which container snippet defines a liveness probe that runs `cat /tmp/healthy` every 5 seconds, starting 10 seconds after the container starts?",
+          "options": [
+            "```yaml\nlivenessProbe:\n  command: [\"cat\", \"/tmp/healthy\"]\n  initialDelaySeconds: 10\n  periodSeconds: 5\n```",
+            "```yaml\nlivenessProbe:\n  exec:\n    cmd: \"cat /tmp/healthy\"\n  startDelay: 10\n  interval: 5\n```",
+            "```yaml\nlivenessProbe:\n  httpGet:\n    command: [\"cat\", \"/tmp/healthy\"]\n  initialDelaySeconds: 10\n  periodSeconds: 5\n```",
+            "```yaml\nlivenessProbe:\n  exec:\n    command: [\"cat\", \"/tmp/healthy\"]\n  initialDelaySeconds: 10\n  periodSeconds: 5\n```"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "An exec probe nests `command` under `exec`; timing uses `initialDelaySeconds` and `periodSeconds`. The command succeeds with exit code 0.\n\n- `command` cannot sit directly under the probe.\n- `cmd`, `startDelay` and `interval` are not valid fields.\n- `httpGet` takes `path` and `port`, not a command.",
+          "references": [
+            {
+              "title": "Configure Liveness, Readiness and Startup Probes",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "You have a certificate authority file `ca.pem` and want a Secret `ca-bundle` that contains it under the key `ca.crt`. Which command?",
+          "options": [
+            "`kubectl create secret generic ca-bundle --from-file=ca.crt=./ca.pem`",
+            "`kubectl create secret generic ca-bundle --from-file=./ca.pem`",
+            "`kubectl create secret generic ca-bundle --from-literal=ca.crt=./ca.pem`",
+            "`kubectl create secret generic ca-bundle --from-env-file=ca.pem`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`--from-file=<key>=<path>` uses the file content under a chosen key.\n\n- Without a key, the key becomes the file name, `ca.pem`.\n- `--from-literal` stores the literal text `./ca.pem`, not the file content.\n- `--from-env-file` expects `KEY=VALUE` lines.",
+          "references": [
+            {
+              "title": "Secrets",
+              "url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+            },
+            {
+              "title": "Distribute Credentials Securely Using Secrets",
+              "url": "https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "A non-root container needs to **write** to a mounted volume. Which setting makes Kubernetes change the group ownership of the volume for the Pod?",
+          "options": [
+            "`fsGroup: 2000` in the container-level `securityContext`",
+            "`fsGroup: 2000` in the **Pod-level** `securityContext`",
+            "`runAsGroup: 2000` alone",
+            "`readOnlyRootFilesystem: false`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`fsGroup` is a Pod-level field; supported volumes are made group-owned by that GID and group-writable.\n\n- It is not valid at container level.\n- `runAsGroup` sets the process's primary GID but does not change volume ownership.\n- `readOnlyRootFilesystem` concerns the container's root filesystem only.",
+          "references": [
+            {
+              "title": "Configure a Security Context for a Pod or Container",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "Which Deployment strategy setting ensures the number of available Pods **never drops below** the desired replica count during a rolling update (assuming readiness probes are configured)?",
+          "options": [
+            "`maxSurge: 0` with `maxUnavailable: 25%`",
+            "`revisionHistoryLimit: 0`",
+            "`maxUnavailable: 0` together with a `maxSurge` of at least 1",
+            "`minReadySeconds: 0`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "With `maxUnavailable: 0`, an old Pod is only removed once a new one is ready; this needs surge capacity (`maxSurge` ≥ 1 or a positive percentage).\n\n- `maxSurge: 0` with some unavailability reduces capacity during the update.\n- History limits and `minReadySeconds` do not guarantee capacity.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "Which TWO statements about Kubernetes Secrets are correct? (Choose two.)",
+          "options": [
+            "Secrets are encrypted in etcd by default, so RBAC is not needed.",
+            "A Secret is visible only to the user who created it.",
+            "Passing a Secret as an environment variable is always safer than mounting it as a file.",
+            "Restricting access with RBAC and enabling encryption at rest for etcd improves their protection.",
+            "Secret values are only base64-encoded, not encrypted; anyone allowed to read the Secret through the API can decode them."
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "Base64 is an encoding. Protect Secrets with least-privilege RBAC, encryption at rest and careful consumption.\n\n- Encryption at rest is opt-in.\n- Environment variables can leak through logs, crash dumps or child processes, so files are often preferred.\n- Visibility is decided by RBAC, not by the creator.",
+          "references": [
+            {
+              "title": "Secrets",
+              "url": "https://kubernetes.io/docs/concepts/configuration/secret/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "A ConfigMap used through environment variables was edited. You want the Pods of `deployment/web` replaced gracefully **without changing the manifest**. Which command?",
+          "options": [
+            "`kubectl rollout restart deployment/web`",
+            "`kubectl restart deployment/web`",
+            "`kubectl delete deployment/web`",
+            "`kubectl scale deployment/web --replicas=0`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`rollout restart` performs a normal rolling update by adding a restart annotation to the Pod template.\n\n- `kubectl restart` does not exist.\n- Deleting or scaling to zero causes downtime.",
+          "references": [
+            {
+              "title": "kubectl rollout",
+              "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/"
+            },
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "Which TWO statements about ServiceAccount tokens in current Kubernetes versions are correct? (Choose two.)",
+          "options": [
+            "The token is stored in `/etc/kubernetes/pki` inside the container.",
+            "`kubectl create token <serviceaccount>` requests a short-lived token for use outside the cluster.",
+            "A token grants the same permissions to every ServiceAccount in the namespace.",
+            "A permanent Secret holding a never-expiring token is created automatically for every ServiceAccount.",
+            "Pods get a projected token, mounted by default at `/var/run/secrets/kubernetes.io/serviceaccount/token`, that is time-limited and refreshed by the kubelet."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Since Kubernetes 1.24 tokens are short-lived (bound) and projected into Pods; long-lived Secret tokens must be requested explicitly.\n\n- Legacy auto-created token Secrets are no longer generated.\n- `/etc/kubernetes/pki` is a control plane path.\n- Permissions come from the RBAC bindings of each ServiceAccount.",
+          "references": [
+            {
+              "title": "Configure Service Accounts for Pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/"
+            },
+            {
+              "title": "Authenticating",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "A CRD `crontabs.stable.example.com` (kind `CronTab`, plural `crontabs`) is installed. Which command lists the existing CronTab objects in the current namespace?",
+          "options": [
+            "`kubectl get crd crontabs`",
+            "`kubectl list crontab`",
+            "`kubectl get custom crontabs`",
+            "`kubectl get crontabs`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Once the CRD exists, custom resources are served as normal resources by their plural name (or short names).\n\n- `get crd crontabs` fails because the CRD's name is `crontabs.stable.example.com`, and it would return the definition, not instances.\n- `list` and `get custom` are not kubectl syntax.",
+          "references": [
+            {
+              "title": "Custom Resources",
+              "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/"
+            },
+            {
+              "title": "Extend the Kubernetes API with CustomResourceDefinitions",
+              "url": "https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "Two NetworkPolicies select the `app=db` Pods. Policy A allows ingress from `app=api`. Policy B allows ingress from `app=batch`. Which Pods can connect to `db`?",
+          "options": [
+            "Only `app=api` Pods, because the older policy wins.",
+            "No Pod, because the policies conflict.",
+            "Both `app=api` and `app=batch` Pods (the allowed sources are combined).",
+            "Only Pods that match both policies."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "NetworkPolicies are additive; the union of the allowed traffic from all policies selecting a Pod applies.\n\n- There is no precedence or conflict resolution because policies only allow.\n- A source needs to match at least one policy, not all.",
+          "references": [
+            {
+              "title": "Network Policies",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "The main container talks to `localhost:6379`. A second container in the same Pod receives that traffic and forwards it to a sharded Redis cluster, so the application does not need to know the cluster layout. Which multi-container pattern is this?",
+          "options": [
+            "The adapter pattern",
+            "An init container",
+            "The ambassador pattern",
+            "The leader election pattern"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "An **ambassador** container proxies the application's connections to the outside world. An **adapter** transforms the output of the main container (for example logs or metrics) into a standard format, and init containers run before the app.\n\n- Leader election is a coordination pattern, not a proxy.",
+          "references": [
+            {
+              "title": "Communicate Between Containers in the Same Pod Using a Shared Volume",
+              "url": "https://kubernetes.io/docs/tasks/access-application-cluster/communicate-containers-same-pod-shared-volume/"
+            },
+            {
+              "title": "Sidecar Containers",
+              "url": "https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "Which command creates an Ingress `web` (class `nginx`) that sends `shop.example.com/cart` and everything below it to Service `cart-svc` port 80?",
+          "options": [
+            "`kubectl create ingress web --class=nginx --rule=\"cart-svc:80=shop.example.com/cart*\"`",
+            "`kubectl create ingress web --class=nginx --host=shop.example.com --path=/cart --service=cart-svc`",
+            "`kubectl create ingress web --class=nginx --rule=\"shop.example.com/cart*=cart-svc:80\"`",
+            "`kubectl create ingress web --class=nginx --rule=\"shop.example.com/cart=cart-svc\"`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The rule format is `host/path=service:port`; a trailing `*` on the path creates a `Prefix` match (without it the path is `Exact`).\n\n- The first alternative reverses both sides.\n- `--host`, `--path` and `--service` are not flags.\n- The last form lacks the port and would be Exact.",
+          "references": [
+            {
+              "title": "Ingress",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+            },
+            {
+              "title": "kubectl Quick Reference",
+              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "Which `resources` block sets requests of **250 millicores of CPU and 128 MiB of memory**, and limits of **500 millicores and 256 MiB**?",
+          "options": [
+            "```yaml\nresources:\n  requests:\n    cpu: \"250\"\n    memory: 128Mi\n  limits:\n    cpu: \"500\"\n    memory: 256Mi\n```",
+            "```yaml\nresources:\n  requests:\n    cpu: 250m\n    memory: 128m\n  limits:\n    cpu: 500m\n    memory: 256m\n```",
+            "```yaml\nresources:\n  requests:\n    cpu: 500m\n    memory: 256Mi\n  limits:\n    cpu: 250m\n    memory: 128Mi\n```",
+            "```yaml\nresources:\n  requests:\n    cpu: 250m\n    memory: 128Mi\n  limits:\n    cpu: 500m\n    memory: 256Mi\n```"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`250m` is 250 millicores and `128Mi` is 128 mebibytes. Requests must not exceed limits.\n\n- `\"250\"` means 250 whole CPUs.\n- Lowercase `m` for memory means milli-bytes, a tiny value.\n- The last option has limits lower than requests, which is rejected.",
+          "references": [
+            {
+              "title": "Resource Management for Pods and Containers",
+              "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "Which Pod spec mounts the PVC `data-pvc` into the container at `/var/lib/data`?",
+          "options": [
+            "```yaml\ncontainers:\n- name: app\n  image: app:1.0\n  volumeMounts:\n  - name: data\n    mountPath: /var/lib/data\nvolumes:\n- name: data\n  persistentVolumeClaim:\n    claimName: data-pvc\n```",
+            "```yaml\ncontainers:\n- name: app\n  image: app:1.0\n  volumeMounts:\n  - name: storage\n    mountPath: /var/lib/data\nvolumes:\n- name: data\n  persistentVolumeClaim:\n    claimName: data-pvc\n```",
+            "```yaml\ncontainers:\n- name: app\n  image: app:1.0\n  volumeMounts:\n  - name: data\n    mountPath: /var/lib/data\nvolumes:\n- name: data\n  pvc: data-pvc\n```",
+            "```yaml\ncontainers:\n- name: app\n  image: app:1.0\n  volumeMounts:\n  - name: data\n    mountPath: /var/lib/data\nvolumes:\n- name: data\n  persistentVolumeClaim:\n    name: data-pvc\n```"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The volume is defined under `spec.volumes` with `persistentVolumeClaim.claimName`, and the container refers to it by the same `name` in `volumeMounts`.\n\n- The first alternative uses mismatched names (`storage` vs `data`).\n- `pvc:` is not a volume source.\n- The field is `claimName`, not `name`.",
+          "references": [
+            {
+              "title": "Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/volumes/"
+            },
+            {
+              "title": "Persistent Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "A team has ten HTTP applications and wants **one** external IP with routing by host name. Which approach fits best?",
+          "options": [
+            "Ten Services of `type: LoadBalancer`.",
+            "Ten `NodePort` Services on different ports.",
+            "Ten headless Services.",
+            "One Ingress (or Gateway API) with an Ingress controller and host-based rules pointing to ten ClusterIP Services."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "An Ingress controller (or Gateway) can use a single external entry point and route by host and path to many internal Services.\n\n- Ten LoadBalancers means ten external IPs and costs.\n- NodePorts expose different ports on every node.\n- Headless Services have no routing by host.",
+          "references": [
+            {
+              "title": "Ingress",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+            },
+            {
+              "title": "Gateway API",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/gateway/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "In namespace `dev`, create a ResourceQuota named `dev-quota` that limits CPU to 2 and memory to 4Gi and the number of Pods to 10. Which command does it imperatively?",
+          "options": [
+            "`kubectl create quota dev-quota --limits=cpu=2,memory=4Gi,pods=10 -n dev`",
+            "`kubectl create limitrange dev-quota --hard=cpu=2,memory=4Gi,pods=10 -n dev`",
+            "`kubectl set quota dev-quota cpu=2 memory=4Gi pods=10 -n dev`",
+            "`kubectl create quota dev-quota --hard=cpu=2,memory=4Gi,pods=10 -n dev`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`kubectl create quota NAME --hard=resource=value,...` creates a ResourceQuota.\n\n- `--limits` is not a flag of `create quota`.\n- LimitRange is a different object and has no `--hard`.\n- `kubectl set quota` does not exist.",
+          "references": [
+            {
+              "title": "Resource Quotas",
+              "url": "https://kubernetes.io/docs/concepts/policy/resource-quotas/"
+            },
+            {
+              "title": "kubectl Quick Reference",
+              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "A monitoring agent must run exactly one Pod on every node, including nodes added later. Which workload resource should you use?",
+          "options": [
+            "`Deployment` with `replicas` equal to the current node count",
+            "`DaemonSet`",
+            "`StatefulSet` with `podManagementPolicy: Parallel`",
+            "`Job` with `parallelism` set to the node count"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A DaemonSet ensures a copy of the Pod on each (matching) node and automatically covers new nodes.\n\n- A Deployment does not guarantee one per node and needs manual scaling.\n- A StatefulSet is for stable identity, not per-node placement.\n- A Job runs to completion rather than continuously.",
+          "references": [
+            {
+              "title": "DaemonSet",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "In an overlay's `kustomization.yaml` you want the Deployment `web` from the base to run 5 replicas. Which entry does this?",
+          "options": [
+            "```yaml\nreplicas: 5\n```",
+            "```yaml\nreplicaCount:\n  web: 5\n```",
+            "```yaml\nscale:\n  web: 5\n```",
+            "```yaml\nreplicas:\n- name: web\n  count: 5\n```"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Kustomize has a built-in `replicas` transformer that takes a list of `name` and `count`.\n\n- `replicas: 5` is not the expected structure.\n- `replicaCount` and `scale` are not Kustomize fields.",
+          "references": [
+            {
+              "title": "Declarative Management using Kustomize",
+              "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Observability and Maintenance",
+          "prompt": "Which TWO commands show **live** CPU or memory consumption (assuming Metrics Server is installed)? (Choose two.)",
+          "options": [
+            "`kubectl get hpa`",
+            "`kubectl get pods -o wide`",
+            "`kubectl top pods -n prod`",
+            "`kubectl top nodes`",
+            "`kubectl describe pod web-1`"
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "`kubectl top` queries the Metrics API for current usage of Pods and nodes.\n\n- `describe pod` shows configured requests and limits, not usage.\n- `-o wide` lists IPs and nodes.\n- `get hpa` shows scaling targets, which depend on metrics but is not a usage report for Pods.",
+          "references": [
+            {
+              "title": "Resource metrics pipeline",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "You want to get a short-lived API token for the ServiceAccount `app-sa` in the current namespace. Which command?",
+          "options": [
+            "`kubectl create token app-sa`",
+            "`kubectl get secret app-sa-token`",
+            "`kubectl describe serviceaccount app-sa --token`",
+            "`kubectl auth token app-sa`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`kubectl create token SERVICEACCOUNT` calls the TokenRequest API and prints a time-limited token.\n\n- A token Secret is no longer created automatically.\n- `describe` has no `--token` flag, and `kubectl auth` has no `token` subcommand.",
+          "references": [
+            {
+              "title": "Configure Service Accounts for Pods",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "A kustomization uses `configMapGenerator` with a file `app.properties`. After you edit the file and run `kubectl apply -k .`, the Deployment's Pods are replaced automatically. Why?",
+          "options": [
+            "The kubelet watches ConfigMaps and restarts containers when they change.",
+            "ConfigMaps are immutable, so Kubernetes deletes the Pods using them.",
+            "The HorizontalPodAutoscaler restarts Pods on configuration changes.",
+            "The generated ConfigMap name includes a hash of its content, and Kustomize updates the references; the changed name modifies the Pod template and triggers a rollout."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Generated ConfigMaps get a content-hash suffix by default, so a content change means a new name and an updated reference in the Deployment, which is a template change.\n\n- The kubelet refreshes mounted files but does not restart containers.\n- Immutability does not delete Pods.\n- HPAs only change replica counts.",
+          "references": [
+            {
+              "title": "Declarative Management using Kustomize",
+              "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/"
+            },
+            {
+              "title": "ConfigMaps",
+              "url": "https://kubernetes.io/docs/concepts/configuration/configmap/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "In which order does the API server process a request to create a Pod?",
+          "options": [
+            "Admission control, then authentication, then authorization, then persistence.",
+            "Authentication, then authorization, then admission control (mutating, then validating), then the object is persisted.",
+            "Authorization, then authentication, then validating admission, then mutating admission.",
+            "Persistence in etcd, then authentication, then admission control."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "The API server first identifies the caller (authentication), checks permission (authorization), then runs mutating and validating admission before storing the object.\n\n- Each other order is impossible: it cannot authorize before knowing who the caller is, nor persist before validating.",
+          "references": [
+            {
+              "title": "Admission Controllers Reference",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/"
+            },
+            {
+              "title": "Authenticating",
+              "url": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Application Design and Build",
+          "prompt": "Which TWO statements about volumes are correct? (Choose two.)",
+          "options": [
+            "Data in an `emptyDir` survives deletion of the Pod.",
+            "Data in an `emptyDir` survives container restarts but is deleted when the Pod is removed from the node.",
+            "A `hostPath` volume gives the Pod the same files on whichever node it is scheduled.",
+            "A `configMap` volume is writable by the application and updates the ConfigMap.",
+            "Data in a PersistentVolume claimed through a PVC can outlive the Pod that used it."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "`emptyDir` lives as long as the Pod; PVs have a lifecycle independent of Pods.\n\n- `emptyDir` is deleted with the Pod.\n- `hostPath` shows the files of the particular node, which differ between nodes.\n- ConfigMap volumes are read-only.",
+          "references": [
+            {
+              "title": "Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/volumes/"
+            },
+            {
+              "title": "Persistent Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "You want to find out which `apiVersion` the cluster serves for CronJobs. Which command shows it?",
+          "options": [
+            "`kubectl api-versions cronjob`",
+            "`kubectl api-resources | grep -i cronjob`",
+            "`kubectl version --api`",
+            "`kubectl get apiversion cronjob`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`kubectl api-resources` lists resource kinds with their API group and version (for CronJob, `batch/v1`). `kubectl explain cronjob` also prints `GROUP` and `VERSION`.\n\n- The other commands are not valid forms.",
+          "references": [
+            {
+              "title": "kubectl api-resources",
+              "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_api-resources/"
+            },
+            {
+              "title": "Deprecated API Migration Guide",
+              "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "You want to see the Kubernetes manifests that Helm would generate from your local chart and values, **without installing anything**. Which command?",
+          "options": [
+            "`helm lint ./api-chart`",
+            "`helm show chart ./api-chart`",
+            "`helm template my-api ./api-chart -f values.yaml`",
+            "`helm get manifest my-api`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`helm template` renders the chart locally and prints the manifests.\n\n- `helm lint` checks the chart for problems but does not print rendered manifests.\n- `helm show chart` prints chart metadata.\n- `helm get manifest` reads from an installed release.",
+          "references": [
+            {
+              "title": "Using Helm",
+              "url": "https://helm.sh/docs/intro/using_helm/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "For an HTTP probe, which responses are considered **successful**?",
+          "options": [
+            "Any status code greater than or equal to 200 and less than 400.",
+            "Only `200 OK`.",
+            "Any status code below 500.",
+            "Only `200` or `204`."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "The kubelet treats 2xx and 3xx HTTP responses as success; anything else (and connection errors) is a failure.\n\n- 4xx codes such as 404 are failures, so the range is not \"below 500\".\n- Redirects like 301 also count as success.",
+          "references": [
+            {
+              "title": "Configure Liveness, Readiness and Startup Probes",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "Applications call `legacy-db` inside the cluster, but the real database is the external host `db.corp.example.com`. Which Service lets Pods use the short name?",
+          "options": [
+            "A `ClusterIP` Service with a selector for `db.corp.example.com`",
+            "A Service of `type: ExternalName` with `externalName: db.corp.example.com`",
+            "A headless Service (`clusterIP: None`) with `nodePort: 5432`",
+            "A `NodePort` Service with `externalIPs: [db.corp.example.com]`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`ExternalName` Services return a DNS CNAME to the external name, so Pods can use `legacy-db` in the cluster.\n\n- Selectors match Pods, not external hosts.\n- Headless Services do not use node ports.\n- `externalIPs` expects IP addresses, not host names.",
+          "references": [
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            },
+            {
+              "title": "DNS for Services and Pods",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "A Job manifest is rejected with `Unsupported value: \"Always\": supported values: \"OnFailure\", \"Never\"`. What do you change?",
+          "options": [
+            "Set `spec.template.spec.restartPolicy` to `OnFailure` (or `Never`).",
+            "Set `spec.backoffLimit` to `0`.",
+            "Set `spec.completions` to `1`.",
+            "Remove the `containers` list from the Pod template."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Pods of a Job must not restart forever, so only `OnFailure` and `Never` are allowed for `restartPolicy` (`Always` is the default for bare Pods).\n\n- `backoffLimit` and `completions` do not affect this validation.\n- Containers are required.",
+          "references": [
+            {
+              "title": "Jobs",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "Requests from the same client IP should keep reaching the same backend Pod of a Service. Which Service setting does this?",
+          "options": [
+            "`externalTrafficPolicy: Local`",
+            "`sessionAffinity: ClientIP`",
+            "`internalTrafficPolicy: Local`",
+            "`publishNotReadyAddresses: true`"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`sessionAffinity: ClientIP` makes kube-proxy route connections from one client IP to the same Pod (for a configurable timeout).\n\n- The traffic policies control whether traffic stays on the node.\n- `publishNotReadyAddresses` includes unready Pods in DNS and endpoints.",
+          "references": [
+            {
+              "title": "Service",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/service/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Environment, Configuration and Security",
+          "prompt": "A ConfigMap `web-conf` has the key `nginx.conf`. You want to place only that file at `/etc/nginx/nginx.conf` without hiding the other files in `/etc/nginx`. Which container volume mount does this?",
+          "options": [
+            "```yaml\nvolumeMounts:\n- name: conf\n  mountPath: /etc/nginx\n```",
+            "```yaml\nvolumeMounts:\n- name: conf\n  mountPath: /etc/nginx/nginx.conf\n  subPath: nginx.conf\n```",
+            "```yaml\nvolumeMounts:\n- name: conf\n  mountPath: /etc/nginx/nginx.conf\n```",
+            "```yaml\nvolumeMounts:\n- name: conf\n  mountPath: /etc/nginx\n  subPath: nginx.conf\n```"
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "`subPath` mounts a single file from the volume at the exact `mountPath`, leaving the rest of the directory intact. (Files mounted with `subPath` do not receive ConfigMap updates.)\n\n- Mounting the whole volume on `/etc/nginx` hides the existing directory contents.\n- Without `subPath`, `/etc/nginx/nginx.conf` becomes a directory containing the key.\n- The last option mounts the file at the directory path.",
+          "references": [
+            {
+              "title": "Configure a Pod to Use a ConfigMap",
+              "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/"
+            },
+            {
+              "title": "Volumes",
+              "url": "https://kubernetes.io/docs/concepts/storage/volumes/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Design and Build",
+          "prompt": "You want the smallest possible runtime image for a compiled Go service, without the Go toolchain inside it. Which Dockerfile approach achieves this?",
+          "options": [
+            "A single stage based on `golang` that runs the binary with `go run`.",
+            "A single stage that installs the compiler, builds, then runs `RUN apt-get remove` on the compiler.",
+            "A multi-stage build: compile in a `golang` stage (`FROM golang AS build`), then `COPY --from=build` only the binary into a minimal final image such as distroless.",
+            "Building with `docker build --squash` on a `golang` base image."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Each stage in a multi-stage build starts from a fresh image; only what you `COPY --from` reaches the final image, leaving the toolchain behind.\n\n- `go run` keeps the whole toolchain in the image.\n- Removing packages in a later layer does not shrink earlier layers.\n- Squashing merges layers but the compiler content remains in the base image.",
+          "references": [
+            {
+              "title": "Multi-stage builds",
+              "url": "https://docs.docker.com/build/building/multi-stage/"
+            },
+            {
+              "title": "Images",
+              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Services and Networking",
+          "prompt": "You want a quick test of the Service `web-svc` from inside the cluster, using a throwaway Pod that is deleted afterwards. Which command?",
+          "options": [
+            "`kubectl exec tmp --image=busybox:1.36 -- wget -qO- http://web-svc`",
+            "`kubectl curl http://web-svc`",
+            "`kubectl run tmp --rm -it --image=busybox:1.36 --restart=Never -- wget -qO- http://web-svc`",
+            "`kubectl port-forward svc/web-svc 80 --rm`"
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "`kubectl run --rm -it` starts a temporary Pod, attaches to it, runs the command and deletes the Pod on exit.\n\n- `exec` runs in an existing Pod and has no `--image`.\n- `kubectl curl` is not a command.\n- `port-forward` has no `--rm`.",
+          "references": [
+            {
+              "title": "Debug Services",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/"
+            },
+            {
+              "title": "kubectl Quick Reference",
+              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "You want only the events related to the Pod `web-1`. Which command do you use?",
+          "options": [
+            "`kubectl events --for pod/web-1`",
+            "`kubectl get events --pod=web-1`",
+            "`kubectl describe events web-1`",
+            "`kubectl events pod web-1`"
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "`kubectl events --for TYPE/NAME` filters events for an object. (`kubectl get events --field-selector involvedObject.name=web-1` does the same.)\n\n- `get events` has no `--pod` flag.\n- `describe events web-1` looks for an Event object with that name.\n- The last form has the wrong syntax.",
+          "references": [
+            {
+              "title": "Debug Pods",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/"
+            },
+            {
+              "title": "kubectl Quick Reference",
+              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Services and Networking",
+          "prompt": "A Service selects three Pods, but `kubectl get endpoints` lists only two addresses. Which TWO causes are possible? (Choose two.)",
+          "options": [
+            "The third Pod is not Ready because its readiness probe is failing.",
+            "The Pod is running a different container image tag.",
+            "The third Pod's labels do not match the Service selector.",
+            "The Service `port` is different from the container port.",
+            "The Service type is `ClusterIP`."
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "Endpoints contain only Pods that match the selector **and** are Ready.\n\n- ClusterIP Services have endpoints as usual.\n- A port mismatch affects connectivity, not membership.\n- The image tag has no influence on endpoint membership.",
+          "references": [
+            {
+              "title": "Debug Services",
+              "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/"
+            },
+            {
+              "title": "EndpointSlices",
+              "url": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Deployment",
+          "prompt": "You want to change both the image and the resource limits of `deployment/web` but trigger only **one** rollout. Which sequence achieves this?",
+          "options": [
+            "`kubectl scale deployment/web --replicas=0`, apply both changes, then scale back up.",
+            "`kubectl rollout pause deployment/web`, apply both changes, then `kubectl rollout resume deployment/web`.",
+            "Run both changes with `kubectl set` back to back without pausing; Kubernetes always batches them.",
+            "`kubectl rollout undo deployment/web`, then apply both changes."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "While a Deployment is paused, template changes do not trigger rollouts. Resuming rolls out all accumulated changes at once.\n\n- Scaling to zero causes downtime.\n- Without pausing, each template change can start its own rollout.\n- `undo` returns to the previous revision.",
+          "references": [
+            {
+              "title": "Deployments",
+              "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+            },
+            {
+              "title": "kubectl rollout",
+              "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Application Observability and Maintenance",
+          "prompt": "You need to copy the file `/var/log/app.log` from the container `app` of Pod `web-1` to your current local directory. Which command?",
+          "options": [
+            "`kubectl cp ./app.log web-1:/var/log/app.log -c app`",
+            "`kubectl copy web-1/var/log/app.log .`",
+            "`kubectl logs web-1 -c app --file=/var/log/app.log`",
+            "`kubectl cp web-1:/var/log/app.log ./app.log -c app`"
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "`kubectl cp <pod>:<path> <local>` copies from the Pod (the `tar` binary must exist in the image); `-c` selects the container.\n\n- The first alternative copies in the opposite direction.\n- `kubectl copy` does not exist.\n- `logs` has no `--file` option.",
+          "references": [
+            {
+              "title": "kubectl Quick Reference",
+              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

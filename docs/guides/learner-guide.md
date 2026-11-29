@@ -52,8 +52,23 @@ The dashboard itself, top to bottom (the same order on a phone):
 
 ## Mock tests
 
-Timed, full-length practice exams with explanations for AWS, Azure, Google Cloud and more. Buy a pack, or
-get every pack with Premium.
+Timed, full-length practice exams for certifications such as AWS Solutions Architect Associate (SAA-C03).
+Open **Learn → Certifications → Mock tests**, or a certification's page.
+
+- **Free readiness check**: sign up (free) and take 15 questions from every exam domain in 20 minutes. You
+  get a readiness score, a bar per domain, three questions explained (the ones you missed first) and an
+  email with your result. You can start it again 7 days after you last started it; the page shows the date.
+- **Sample questions**: every mock test page has 5 sample questions; tap **Show answer and explanation**.
+- **Full exams are included in Premium**: every full-length, timed exam for every certification, every
+  answer explained, results by domain and unlimited retakes. Packs are no longer sold one by one. If you
+  bought a pack before, you keep it for good.
+- **AI tutor** (Premium): on your result, **Ask the AI tutor** under any question to hear why the right
+  answer is right and what tripped you up. 30 questions a day; asking again about the same question is free.
+- **Study plan** (Premium): after every full exam, your domains from weakest to strongest, each with the
+  lessons from our courses that teach it, and the next exam to take.
+- You'll also see a **Practice for <exam>** card on course pages and in a lesson's **Jobs** tab when the
+  course leads to a certification, a **Get certified** card on your dashboard with your latest readiness
+  score, and a link to the readiness check on job pages that ask for that certification.
 
 ## Premium Career
 
@@ -76,7 +91,8 @@ get every pack with Premium.
   the same page).
 - **Mock interviews**: six questions one at a time for any role or a specific job; each answer is scored
   out of 10 with feedback and a model answer, then you get an overall score and what to work on.
-- **AI course assistant** and **every mock test**.
+- **AI course assistant** and **every certification mock test**, with an AI tutor and a study plan after
+  every exam.
 
 After buying Premium, a short onboarding asks about your situation, target roles and CV, so matching and
 the AI tools fit you.

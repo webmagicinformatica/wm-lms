@@ -53,7 +53,7 @@ export async function SiteHeader() {
   // catalog (mapping documented in lib/site-menu.ts).
   const { topLinks, jobsLabel, moved } = splitSiteMenu(items);
   const learn: LearnMenu = {
-    columns: learnColumns(catalog),
+    columns: learnColumns(catalog, { premiumEnabled: features.premium_enabled }),
     panel: upsell
       ? {
           kind: "upsell",

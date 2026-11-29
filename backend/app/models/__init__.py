@@ -129,7 +129,15 @@ from app.models.assistant_message import AssistantMessage
 from app.models.cv_profile import CvProfile
 from app.models.career_profile import CareerProfile
 from app.models.job_assessment import JobAssessment, JobAssessmentAttempt
-from app.models.mock_test import MockAttempt, MockExam, MockQuestion, MockTestPack
+from app.models.mock_test import (
+    MockAttempt,
+    MockExam,
+    MockQuestion,
+    MockReadinessAttempt,
+    MockStudyMatch,
+    MockTestPack,
+    MockTutorMessage,
+)
 from app.models.site_visit import SitePageView, SiteVisitor
 from app.models.youtube_click import YouTubeClick
 from app.models.user import Role, User

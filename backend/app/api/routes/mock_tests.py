@@ -1,8 +1,15 @@
 """Mock exams (see app/models/mock_test.py).
 
 Public:   GET  /api/mock-tests                     published packs
-          GET  /api/mock-tests/{cert_slug}          one pack (+ owned / attempts when signed in)
-Learner:  POST /api/mock-tests/{pack_id}/order      buy (Razorpay; verify via /api/orders/{id}/verify)
+          GET  /api/mock-tests/{cert_slug}          one pack: overview, domains, 5 sample questions with
+                                                    answers, FAQ, related courses (+ access, attempts and
+                                                    readiness check status when signed in)
+Learner:  POST /api/mock-tests/{pack_id}/order      buy (Razorpay; verify via /api/orders/{id}/verify).
+                                                    Only while Premium is switched off: with Premium on,
+                                                    mock tests are part of Premium and this answers 409.
+                                                    Past buyers keep access.
+          POST /api/mock-tests/{pack_id}/redeem-credit  unlock with a referral credit (not a sale, so it
+                                                    works with Premium on too)
           POST /api/mock-exams/{exam_id}/attempts   start (or resume the running attempt)
           GET  /api/mock-attempts/{id}              questions + saved answers, or the graded result
           PUT  /api/mock-attempts/{id}/answer       save one answer / flag
@@ -30,7 +37,8 @@ from sqlalchemy.orm import selectinload
 from app.config import get_settings
 from app.core.deps import get_current_user_optional, require_role
 from app.database import get_db
-from app.models.certification import Certification
+from app.models.certification import Certification, CertificationCourse
+from app.models.course import Course, CourseStatus
 from app.models.mock_test import MockAttempt, MockExam, MockQuestion, MockTestPack
 from app.models.order import Order, OrderStatus, PaymentMethod
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
@@ -38,6 +46,13 @@ from app.models.user import Role, User
 from app.schemas.order import OrderCreateResponse
 from app.services.razorpay_client import create_order as create_razorpay_order
 from app.services.premium import has_premium
+from app.services.mock_readiness import (
+    READINESS_MINUTES,
+    READINESS_QUESTIONS,
+    next_check_at,
+    readiness_label,
+    sample_questions,
+)
 from app.services.referrals import referral_stats
 from app.services.site_features import get_site_features
 
@@ -73,6 +88,46 @@ class AttemptSummary(BaseModel):
     passed: bool | None
 
 
+class ReadinessSummary(BaseModel):
+    id: UUID
+    started_at: datetime
+    submitted_at: datetime | None
+    score: int | None
+    total: int | None
+    percent: int | None
+    label: str | None
+
+
+class ReadinessStatus(BaseModel):
+    """The free readiness check for one pack, for the signed-in learner."""
+
+    question_count: int = READINESS_QUESTIONS
+    duration_minutes: int = READINESS_MINUTES
+    latest: ReadinessSummary | None = None
+    running_attempt_id: UUID | None = None
+    next_available_at: datetime | None = None
+    can_start: bool = True
+
+
+class SampleQuestion(BaseModel):
+    id: UUID
+    type: str
+    choose: int
+    domain: str | None
+    prompt: str
+    options: list[str]
+    correct: list[int]
+    explanation: str | None
+    references: list[dict]
+
+
+class RelatedCourse(BaseModel):
+    slug: str
+    title: str
+    thumbnail_url: str | None = None
+    stage: str | None = None
+
+
 class PackRead(BaseModel):
     id: UUID
     certification_slug: str
@@ -85,9 +140,27 @@ class PackRead(BaseModel):
     domains: list[dict]
     exams: list[ExamSummary]
     owned: bool = False
-    # Free packs this learner can unlock from referrals (signed-in only).
+    # How a signed-in learner has the full exams: "admin", "premium" or
+    # "purchased" (a pack bought before mock tests joined Premium); None = no access.
+    access: str | None = None
+    # Premium switched on for the site: mock tests are part of Premium and
+    # aren't sold one by one (sales_open False). Off: the old paid pack flow.
+    premium_enabled: bool = False
+    sales_open: bool = False
+    # Free packs this learner can unlock from referrals (signed-in only,
+    # and only while packs are sold).
     referral_credits: int = 0
     recent_attempts: list[AttemptSummary] = []
+    readiness: ReadinessStatus | None = None
+    # Public detail page (GET /api/mock-tests/{slug} only).
+    certification_description: str | None = None
+    exam_facts: dict[str, str] = {}
+    faqs: list[dict] = []
+    samples: list[SampleQuestion] = []
+    related_courses: list[RelatedCourse] = []
+    # Exam code, certification title and official names: job pages use these
+    # to spot a job that asks for this certification.
+    match_terms: list[str] = []
 
 
 class QuestionPublic(BaseModel):
@@ -129,6 +202,11 @@ class AttemptRead(BaseModel):
     passed: bool | None = None
     domain_results: list[dict] | None = None
     results: list[QuestionResult] | None = None
+    # Premium extras on the review screen (graded only): the AI tutor and the
+    # study plan. "available" = a member can use it; "locked" = a learner
+    # without Premium (shown a locked button); None = switched off.
+    tutor: dict | None = None
+    study_plan: str | None = None
 
 
 class AnswerSave(BaseModel):
@@ -147,6 +225,7 @@ class PackAdminRead(BaseModel):
     exam_count: int
     question_count: int
     buyers: int
+    premium_enabled: bool = False
 
 
 class PackAdminUpdate(BaseModel):
@@ -159,28 +238,44 @@ class PackAdminUpdate(BaseModel):
 # ---------- helpers ----------
 
 PACK_OPTIONS = (
-    selectinload(MockTestPack.certification),
+    selectinload(MockTestPack.certification).selectinload(Certification.tools),
     selectinload(MockTestPack.exams).selectinload(MockExam.questions),
 )
 
 
-async def user_owns_pack(db: AsyncSession, user: User | None, pack_id: UUID) -> bool:
+async def pack_access(db: AsyncSession, user: User | None, pack_id: UUID) -> str | None:
+    """How this user has the pack's full exams: "admin", "premium",
+    "purchased" (a PAID order: kept for good), or None."""
     if user is None:
-        return False
+        return None
     if user.role == Role.ADMIN:
-        return True
+        return "admin"
     # Premium Career includes every mock-test pack.
     if (await get_site_features(db)).premium_enabled and await has_premium(db, user):
-        return True
-    return (
-        await db.scalar(
-            select(Order.id).where(
-                Order.user_id == user.id,
-                Order.mock_test_pack_id == pack_id,
-                Order.status == OrderStatus.PAID,
-            ).limit(1)
-        )
-    ) is not None
+        return "premium"
+    bought = await db.scalar(
+        select(Order.id).where(
+            Order.user_id == user.id,
+            Order.mock_test_pack_id == pack_id,
+            Order.status == OrderStatus.PAID,
+        ).limit(1)
+    )
+    return "purchased" if bought is not None else None
+
+
+async def user_owns_pack(db: AsyncSession, user: User | None, pack_id: UUID) -> bool:
+    return await pack_access(db, user, pack_id) is not None
+
+
+PREMIUM_ONLY = (
+    "Mock tests are now included in Premium Career and are no longer sold one by one. "
+    "Get Premium to unlock every mock test."
+)
+
+
+async def _refuse_sale_if_premium(db: AsyncSession) -> None:
+    if (await get_site_features(db)).premium_enabled:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=PREMIUM_ONLY)
 
 
 def _is_correct(question: MockQuestion, selected: list[int]) -> bool:
@@ -226,7 +321,7 @@ async def _grade_if_expired(db: AsyncSession, attempt: MockAttempt) -> None:
         await db.commit()
 
 
-def _attempt_read(attempt: MockAttempt) -> AttemptRead:
+def _attempt_read(attempt: MockAttempt, extras: dict | None = None) -> AttemptRead:
     exam = attempt.exam
     pack = exam.pack
     base = AttemptRead(
@@ -268,11 +363,64 @@ def _attempt_read(attempt: MockAttempt) -> AttemptRead:
         )
         for p, q in zip(public, exam.questions)
     ]
+    if extras:
+        base.tutor = extras.get("tutor")
+        base.study_plan = extras.get("study_plan")
     return base
 
 
-async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None) -> PackRead:
-    owned = await user_owns_pack(db, user, pack.id)
+async def readiness_status(db: AsyncSession, pack: MockTestPack, user: User) -> ReadinessStatus:
+    from app.models.mock_test import MockReadinessAttempt
+
+    rows = list(
+        await db.scalars(
+            select(MockReadinessAttempt)
+            .where(MockReadinessAttempt.user_id == user.id, MockReadinessAttempt.pack_id == pack.id)
+            .order_by(MockReadinessAttempt.started_at.desc())
+            .limit(10)
+        )
+    )
+    now = _now()
+    running = next((r for r in rows if r.submitted_at is None and now <= r.deadline_at + GRACE), None)
+    done = sorted((r for r in rows if r.submitted_at is not None), key=lambda r: r.submitted_at, reverse=True)
+    latest = done[0] if done else None
+    # The 7-day wait counts from the latest start of any check (rows are newest first).
+    next_at = next_check_at(rows[0].started_at) if rows else None
+    if user.role == Role.ADMIN:
+        next_at = None  # admins can always try it
+    waiting = bool(next_at and next_at > now)
+    return ReadinessStatus(
+        latest=ReadinessSummary(
+            id=latest.id,
+            started_at=latest.started_at,
+            submitted_at=latest.submitted_at,
+            score=latest.score,
+            total=latest.total,
+            percent=latest.percent,
+            label=readiness_label(latest.percent or 0, pack.pass_percent),
+        )
+        if latest
+        else None,
+        running_attempt_id=running.id if running else None,
+        next_available_at=next_at if waiting else None,
+        can_start=running is not None or not waiting,
+    )
+
+
+def _match_terms(pack: MockTestPack) -> list[str]:
+    terms = [pack.exam_code, pack.certification.title, *[t.name for t in pack.certification.cert_items]]
+    out: list[str] = []
+    for t in terms:
+        t = (t or "").strip()
+        if len(t) >= 4 and t.lower() not in {o.lower() for o in out}:
+            out.append(t)
+    return out
+
+
+async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None, *, detail: bool = False) -> PackRead:
+    premium_enabled = bool((await get_site_features(db)).premium_enabled)
+    access = await pack_access(db, user, pack.id)
+    owned = access is not None
     attempts: list[MockAttempt] = []
     if user is not None:
         attempts = list(
@@ -283,7 +431,7 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None) ->
             )
         )
     credits = 0
-    if user is not None and not owned:
+    if user is not None and not owned:  # credits stay usable while Premium is on
         credits = (await referral_stats(db, user))["credits_available"]
     titles = {e.id: e.title for e in pack.exams}
     exams = []
@@ -303,7 +451,7 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None) ->
                 in_progress_attempt_id=running.id if running else None,
             )
         )
-    return PackRead(
+    out = PackRead(
         id=pack.id,
         certification_slug=pack.certification.slug,
         certification_title=pack.certification.title,
@@ -315,7 +463,11 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None) ->
         domains=pack.domains or [],
         exams=exams,
         owned=owned,
+        access=access,
+        premium_enabled=premium_enabled,
+        sales_open=not premium_enabled,
         referral_credits=credits,
+        match_terms=_match_terms(pack),
         recent_attempts=[
             AttemptSummary(
                 id=a.id,
@@ -329,6 +481,43 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None) ->
             for a in attempts[:10]
         ],
     )
+    if user is not None:
+        out.readiness = await readiness_status(db, pack, user)
+    if detail:
+        cert = pack.certification
+        out.certification_description = cert.description
+        out.exam_facts = {
+            k: v
+            for k, v in {
+                "duration": cert.exam_duration,
+                "questions": cert.exam_questions,
+                "fee": cert.exam_fee,
+                "delivery": cert.exam_delivery,
+                "official_url": cert.official_url,
+            }.items()
+            if v
+        }
+        out.faqs = [f for f in cert.faqs or [] if isinstance(f, dict) and f.get("question") and f.get("answer")]
+        out.samples = [
+            SampleQuestion(
+                id=q.id, type=q.type, choose=q.choose, domain=q.domain, prompt=q.prompt, options=q.options,
+                correct=q.correct, explanation=q.explanation, references=q.references or [],
+            )
+            for q in sample_questions(pack)
+        ]
+        rows = (
+            await db.execute(
+                select(Course, CertificationCourse.stage)
+                .join(CertificationCourse, CertificationCourse.course_id == Course.id)
+                .where(CertificationCourse.certification_id == cert.id, Course.status == CourseStatus.PUBLISHED)
+                .order_by(CertificationCourse.order)
+                .limit(6)
+            )
+        ).all()
+        out.related_courses = [
+            RelatedCourse(slug=c.slug, title=c.title, thumbnail_url=c.thumbnail_url, stage=stage) for c, stage in rows
+        ]
+    return out
 
 
 # ---------- public ----------
@@ -355,7 +544,7 @@ async def get_pack(
     )
     if pack is None or (not pack.is_published and (user is None or user.role != Role.ADMIN)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")
-    return await _pack_read(db, pack, user)
+    return await _pack_read(db, pack, user, detail=True)
 
 
 # ---------- buying ----------
@@ -370,6 +559,7 @@ async def order_pack(
     pack = await db.get(MockTestPack, pack_id)
     if pack is None or not pack.is_published:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")
+    await _refuse_sale_if_premium(db)
     if await user_owns_pack(db, user, pack.id):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="You already have these mock tests")
 
@@ -414,7 +604,10 @@ async def redeem_referral_credit(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> OrderCreateResponse:
-    """Unlocks a pack with a free mock-test credit earned from referrals."""
+    """Unlocks a pack for good with a free mock-test credit earned from
+    referrals. Not a sale, so it stays open while Premium is on (credits
+    already earned must stay usable); the AI tutor and study plan still
+    need Premium."""
     pack = await db.get(MockTestPack, pack_id)
     if pack is None or not pack.is_published:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")
@@ -444,7 +637,12 @@ async def start_attempt(
     if exam is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Exam not found")
     if not await user_owns_pack(db, user, exam.pack_id):
-        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="Buy the mock tests to start this exam")
+        detail = (
+            "Full mock exams are part of Premium Career. Get Premium to start this exam."
+            if (await get_site_features(db)).premium_enabled
+            else "Buy the mock tests to start this exam"
+        )
+        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail=detail)
 
     running = await db.scalar(
         select(MockAttempt).where(
@@ -473,7 +671,7 @@ async def get_attempt(
 ) -> AttemptRead:
     attempt = await _load_attempt(db, attempt_id, user)
     await _grade_if_expired(db, attempt)
-    return _attempt_read(attempt)
+    return _attempt_read(attempt, await review_extras(db, attempt, user))
 
 
 @router.put("/mock-attempts/{attempt_id}/answer", status_code=204)
@@ -517,7 +715,21 @@ async def submit_attempt(
     if attempt.submitted_at is None:
         grade(attempt, attempt.exam.questions, attempt.exam.pack.pass_percent)
         await db.commit()
-    return _attempt_read(attempt)
+    return _attempt_read(attempt, await review_extras(db, attempt, user))
+
+
+async def review_extras(db: AsyncSession, attempt: MockAttempt, user: User) -> dict | None:
+    """AI tutor and study plan state for a graded attempt (endpoints in
+    routes/mock_readiness.py)."""
+    if attempt.submitted_at is None:
+        return None
+    from app.api.routes.mock_readiness import tutor_state
+
+    tutor = await tutor_state(db, attempt, user)
+    plan = None
+    if (await get_site_features(db)).premium_enabled:
+        plan = "available" if await has_premium(db, user) else "locked"
+    return {"tutor": tutor, "study_plan": plan}
 
 
 # ---------- admin ----------
@@ -529,6 +741,7 @@ async def admin_list_packs(
     db: AsyncSession = Depends(get_db),
 ) -> list[PackAdminRead]:
     packs = list(await db.scalars(select(MockTestPack).options(*PACK_OPTIONS)))
+    premium_enabled = bool((await get_site_features(db)).premium_enabled)
     buyers = dict(
         (
             await db.execute(
@@ -550,6 +763,7 @@ async def admin_list_packs(
                 exam_count=len(p.exams),
                 question_count=sum(len(e.questions) for e in p.exams),
                 buyers=buyers.get(p.id, 0),
+                premium_enabled=premium_enabled,
             )
             for p in packs
         ],
@@ -636,6 +850,17 @@ async def admin_pack_detail(
             .order_by(Order.created_at.desc())
         )
     ).all()
+    from app.models.mock_test import MockReadinessAttempt
+
+    checks, check_learners, check_avg = (
+        await db.execute(
+            select(
+                func.count(MockReadinessAttempt.id),
+                func.count(func.distinct(MockReadinessAttempt.user_id)),
+                func.avg(MockReadinessAttempt.percent),
+            ).where(MockReadinessAttempt.pack_id == pack_id, MockReadinessAttempt.submitted_at.is_not(None))
+        )
+    ).one()
     exam_titles = {e.id: e.title for e in pack.exams}
     domain_counts: dict[str, int] = {}
     for e in pack.exams:
@@ -647,6 +872,7 @@ async def admin_pack_detail(
         "certification_slug": pack.certification.slug,
         "exam_code": pack.exam_code,
         "price": pack.price,
+        "premium_enabled": bool((await get_site_features(db)).premium_enabled),
         "duration_minutes": pack.duration_minutes,
         "pass_percent": pack.pass_percent,
         "is_published": pack.is_published,
@@ -680,6 +906,11 @@ async def admin_pack_detail(
             for o, u in orders[:200]
         ],
         "graded_count": len(graded),
+        "readiness": {
+            "checks": checks or 0,
+            "learners": check_learners or 0,
+            "avg_percent": round(float(check_avg)) if check_avg is not None else None,
+        },
     }
 
 

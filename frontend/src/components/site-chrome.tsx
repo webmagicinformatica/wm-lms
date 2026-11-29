@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 /** Lesson, lab and quiz pages are a focused study screen with their own slim
  * StudyBar, so the site-wide header and footer are left out there. */
-const STUDY_ROUTE = /^\/(courses\/[^/]+\/(lessons|labs|quizzes)|mock-tests\/attempt)\//;
+const STUDY_ROUTE = /^\/(courses\/[^/]+\/(lessons|labs|quizzes)|mock-tests\/(attempt|check))\//;
 
 export function isStudyRoute(pathname: string | null) {
   return pathname !== null && STUDY_ROUTE.test(pathname);

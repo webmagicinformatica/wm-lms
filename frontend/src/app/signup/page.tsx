@@ -10,6 +10,7 @@ import { AuthTrustBadges } from "@/components/auth/auth-trust-badges";
 import { AuthInput } from "@/components/auth/auth-input";
 import { PhoneNumberInput } from "@/components/auth/phone-number-input";
 import { LockIcon, MailIcon, UserIcon } from "@/components/ui/icons";
+import { loginHref, nextPathFromLocation } from "@/lib/next-path";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -42,7 +43,7 @@ export default function SignupPage() {
       return;
     }
 
-    router.push("/student");
+    router.push(nextPathFromLocation() ?? "/student");
     router.refresh();
   }
 
@@ -115,7 +116,18 @@ export default function SignupPage() {
 
             <p className="text-center text-sm text-muted">
               Already have an account?{" "}
-              <Link href="/login" className="font-medium text-accent hover:underline">
+              <Link
+                href="/login"
+                onClick={(e) => {
+                  // Keep "?next=" (e.g. a mock test readiness check) when switching to log in.
+                  const next = nextPathFromLocation();
+                  if (next) {
+                    e.preventDefault();
+                    router.push(loginHref(next));
+                  }
+                }}
+                className="font-medium text-accent hover:underline"
+              >
                 Log In
               </Link>
             </p>

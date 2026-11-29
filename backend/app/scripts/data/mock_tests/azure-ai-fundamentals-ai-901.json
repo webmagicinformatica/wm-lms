@@ -1,0 +1,2138 @@
+{
+  "certification_slug": "azure-ai-fundamentals-ai-901",
+  "exam_code": "AI-901",
+  "duration_minutes": 45,
+  "pass_percent": 70,
+  "domains": [
+    {
+      "name": "Identify AI concepts and capabilities",
+      "weight": 42
+    },
+    {
+      "name": "Implement AI solutions by using Microsoft Foundry",
+      "weight": 58
+    }
+  ],
+  "exams": [
+    {
+      "title": "Practice Exam 1",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A bank trains a loan-approval model and finds it approves applications from one demographic group at a much lower rate than equally qualified applicants from other groups. Which responsible AI principle is MOST directly affected?",
+          "options": [
+            "Privacy and security.",
+            "Transparency.",
+            "Fairness.",
+            "Accountability."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Fairness** means AI systems should treat all people equitably and not disadvantage groups; unequal outcomes for equally qualified applicants is a fairness problem. Transparency is about explaining how the system works, accountability about who answers for it, and privacy and security about protecting data.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A hospital deploys a chatbot that gives general health information. The team tests it against unusual inputs, adds fallbacks for when the model is unsure, and monitors for harmful outputs. Which principle does this work address?",
+          "options": [
+            "Reliability and safety.",
+            "Fairness.",
+            "Transparency.",
+            "Inclusiveness."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Testing edge cases, handling failure gracefully and monitoring for harm supports **reliability and safety**, which means AI should operate consistently and as intended. Inclusiveness is about designing for everyone, fairness about equitable treatment, and transparency about explainability.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A company builds a voice assistant and adds support for multiple accents, captions for users who are deaf and a screen-reader friendly interface. Which responsible AI principle is this?",
+          "options": [
+            "Accountability.",
+            "Inclusiveness.",
+            "Privacy and security.",
+            "Reliability and safety."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Inclusiveness** means AI should empower and engage everyone, including people with disabilities and diverse backgrounds. The other principles cover answerability, data protection and consistent safe operation.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "Users of a credit-scoring app want to know which factors influenced their score and that they are interacting with an AI system. Which principle does this represent?",
+          "options": [
+            "Inclusiveness.",
+            "Transparency.",
+            "Reliability and safety.",
+            "Fairness."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Transparency** means people should understand how an AI system works, its limits and what influences its output. Fairness concerns equitable treatment, reliability and safety concern dependable operation, and inclusiveness concerns accessibility.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "Which TWO actions support the responsible AI principle of privacy and security? (Choose two.)",
+          "options": [
+            "Collecting as much personal data as possible in case it is useful later.",
+            "Encrypting customer data used for training and inference.",
+            "Publishing the training data publicly so anyone can audit it.",
+            "Disabling access logging to improve performance.",
+            "Restricting access to training data to authorised staff."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "**Privacy and security** means protecting personal data through controls such as encryption and least-privilege access. Publishing personal data, collecting excessive data and removing logs would all weaken protection.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            },
+            {
+              "title": "Responsible AI in Microsoft Foundry",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A company's AI review board is assigned to sign off on high-risk models before release and to answer for the system's impact. Which principle does this support?",
+          "options": [
+            "Fairness.",
+            "Inclusiveness.",
+            "Accountability.",
+            "Transparency."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Accountability** means people are responsible for AI systems and their outcomes, with governance and oversight in place. Fairness, transparency and inclusiveness address other aspects of responsible design.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "Which statement BEST describes how a large language model (LLM) generates text?",
+          "options": [
+            "It predicts the next token in a sequence, based on the tokens that came before it and patterns learned during training.",
+            "It searches the internet in real time for every word it outputs.",
+            "It runs a fixed set of if/then rules written by the developers.",
+            "It looks up the exact answer in a table of stored question and answer pairs."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "LLMs are trained to **predict the next token**, repeating the process to build a response. They do not store a table of exact answers, follow hand-written rules, or search the internet for each word (although they can be connected to tools that do retrieval).",
+          "references": [
+            {
+              "title": "Azure OpenAI models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "An application needs to compare the meaning of a user's search phrase with a library of documents, even when the words are different. Which kind of model output is MOST appropriate?",
+          "options": [
+            "Image captions.",
+            "Speech waveforms.",
+            "Bounding boxes.",
+            "Embeddings (vector representations of text)."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Embeddings** convert text into numeric vectors so that semantically similar text is close together and can be compared. Speech waveforms, bounding boxes and image captions are outputs for audio and vision tasks.",
+          "references": [
+            {
+              "title": "Understand embeddings",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/understand-embeddings"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A developer sets the temperature of a chat model to a very low value (near 0) for a customer-support bot. What is the expected effect?",
+          "options": [
+            "The model stops using its system message.",
+            "The model is trained further on each conversation.",
+            "Responses become longer and more creative on every run.",
+            "Responses become more focused and deterministic, with less variety between runs."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **low temperature** makes the model choose the most likely tokens, so responses are consistent and focused. High temperature increases randomness. Temperature does not change message handling or retrain the model.",
+          "references": [
+            {
+              "title": "Azure OpenAI models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            },
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A field-service app must classify short technician notes into five categories. It has to run on a modest laptop with no internet connection, respond quickly and cost as little as possible. Which kind of model is the BEST fit?",
+          "options": [
+            "The largest available frontier reasoning model, called through a cloud API.",
+            "A small language model (SLM), such as a model from the Phi family.",
+            "An image-generation model.",
+            "A text-to-speech model."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Small language models** such as **Phi** are compact enough to run on local or edge hardware, are fast and inexpensive, and handle focused tasks like short-text classification well. A **large frontier reasoning model** is overkill, slower and costlier, and a cloud API is unusable without an internet connection. **Image-generation** and **text-to-speech** models produce images and audio, not text classifications.",
+          "references": [
+            {
+              "title": "Foundry Models overview",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview"
+            },
+            {
+              "title": "Foundry Models sold directly by Azure",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "Which TWO of the following are text analysis capabilities offered by Azure Language? (Choose two.)",
+          "options": [
+            "Sentiment analysis.",
+            "Key phrase extraction.",
+            "Image generation.",
+            "Optical character recognition.",
+            "Speech synthesis."
+          ],
+          "correct": [
+            0,
+            1
+          ],
+          "explanation": "**Key phrase extraction** and **sentiment analysis** are text analysis features of Azure Language. OCR belongs to vision, speech synthesis to Speech, and image generation to generative image models.",
+          "references": [
+            {
+              "title": "What is Azure Language service?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview"
+            },
+            {
+              "title": "Key phrase extraction",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/key-phrase-extraction/overview"
+            },
+            {
+              "title": "Sentiment analysis and opinion mining",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A company wants an application that can take a goal such as 'book the cheapest flight for next Tuesday', plan the steps, call booking tools and report back. Which kind of AI workload is this?",
+          "options": [
+            "Speech synthesis.",
+            "Sentiment analysis.",
+            "Optical character recognition.",
+            "Agentic AI."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Agentic AI** uses a model that can plan, use tools and take multiple steps toward a goal. Sentiment analysis classifies opinion, OCR extracts printed text from images, and speech synthesis turns text into audio.",
+          "references": [
+            {
+              "title": "What is Foundry Agent Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A retailer wants to automatically determine whether thousands of product reviews are positive, negative or neutral. Which text analysis technique should it use?",
+          "options": [
+            "Sentiment analysis.",
+            "Entity detection.",
+            "Summarisation.",
+            "Key phrase extraction."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Sentiment analysis** labels text as positive, negative, neutral or mixed. Entity detection finds people, places and organisations, key phrase extraction lists main talking points, and summarisation shortens text.",
+          "references": [
+            {
+              "title": "Sentiment analysis and opinion mining",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/overview"
+            },
+            {
+              "title": "What is Azure Language service?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A news organisation wants to identify the people, organisations and locations mentioned in articles. Which technique is designed for this?",
+          "options": [
+            "Speech recognition.",
+            "Image generation.",
+            "Sentiment analysis.",
+            "Entity detection (named entity recognition)."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Named entity recognition** finds and categorises entities such as people, places and organisations. Sentiment analysis measures opinion, speech recognition converts audio to text and image generation creates pictures.",
+          "references": [
+            {
+              "title": "Named entity recognition",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/named-entity-recognition/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A call centre wants a long support transcript shortened to a few sentences that capture the main points. Which capability should it use?",
+          "options": [
+            "Image classification.",
+            "Summarisation.",
+            "Speech synthesis.",
+            "Entity detection."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Summarisation** condenses long content into the key points. The other capabilities extract entities, create audio, or label images.",
+          "references": [
+            {
+              "title": "Summarization overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A mobile app must read out text messages to users who are driving. Which AI capability is being used?",
+          "options": [
+            "Key phrase extraction.",
+            "Speech recognition (speech to text).",
+            "Speech synthesis (text to speech).",
+            "Optical character recognition."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Speech synthesis** converts written text into spoken audio. Speech recognition does the reverse, OCR reads text from images, and key phrase extraction pulls main points from text.",
+          "references": [
+            {
+              "title": "Text to speech overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech"
+            },
+            {
+              "title": "What is the Azure Speech service?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A museum app lets visitors point their phone at a painting and receive a spoken description of what is in the image. Which TWO AI capabilities are combined? (Choose two.)",
+          "options": [
+            "Entity detection on a printed catalogue.",
+            "Sentiment analysis of visitor reviews.",
+            "Computer vision to describe the image.",
+            "Speech synthesis to speak the description.",
+            "Speech recognition of the visitor's voice only."
+          ],
+          "correct": [
+            2,
+            3
+          ],
+          "explanation": "The app uses **computer vision** to understand the image and **speech synthesis** to voice the result. Entity detection, speech recognition alone and sentiment analysis are not needed for describing a painting aloud.",
+          "references": [
+            {
+              "title": "What is Azure Vision?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"
+            },
+            {
+              "title": "Text to speech overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "An insurance company needs to pull structured fields such as claim number, dates and amounts from scanned forms and photos. Which AI workload is this?",
+          "options": [
+            "Speech synthesis.",
+            "Image generation.",
+            "Conversational agent.",
+            "Information extraction."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Information extraction** turns unstructured content (documents, images, audio, video) into structured data. Image generation creates pictures, speech synthesis creates audio and a conversational agent chats with users.",
+          "references": [
+            {
+              "title": "Azure Content Understanding overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+            },
+            {
+              "title": "Azure Document Intelligence overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A designer wants to produce original marketing illustrations from a written description such as 'a watercolour lighthouse at sunrise'. Which capability should be used?",
+          "options": [
+            "Image generation by using a generative model.",
+            "Sentiment analysis.",
+            "Optical character recognition.",
+            "Speech recognition."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Image generation** models create new images from text prompts. OCR reads text from existing images, sentiment analysis classifies text, and speech recognition transcribes audio.",
+          "references": [
+            {
+              "title": "Image generation with Azure OpenAI",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer wants a customer-service chat model to always answer politely, only about the company's products, and in at most three sentences. Where should these standing instructions be placed?",
+          "options": [
+            "In the API key.",
+            "In the temperature parameter.",
+            "In the system message.",
+            "In the deployment name."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **system message** sets the model's role, tone and rules for the whole conversation. Temperature controls randomness, the deployment name selects the model, and the key authenticates requests; none of them carry instructions.",
+          "references": [
+            {
+              "title": "System message design",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/system-message"
+            },
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "Which prompt is MOST likely to produce a useful, consistent result from a generative model?",
+          "options": [
+            "Tell me everything about this email in any way you like.",
+            "Summarise the email below in exactly three bullet points for a busy executive, in a neutral tone.",
+            "Do something with this email.",
+            "Email summary."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Effective prompts are **specific about task, format, audience and tone**. Vague prompts such as the others leave the model to guess and give inconsistent results.",
+          "references": [
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer adds two example question-and-answer pairs to a prompt to show the model the exact output format desired. Which technique is this?",
+          "options": [
+            "Few-shot prompting.",
+            "Changing the deployment region.",
+            "Increasing temperature.",
+            "Fine-tuning the model."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Providing examples inside the prompt is **few-shot prompting** and requires no training. Fine-tuning changes model weights with a training job, and temperature and region do not teach a format.",
+          "references": [
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A model keeps inventing details that are not in the policy document a user pasted into the prompt. Which prompt change is MOST likely to reduce this?",
+          "options": [
+            "Instruct the model to answer only from the provided document and to say when the answer is not there.",
+            "Increase the temperature to 1.5.",
+            "Ask the model to be as creative as possible.",
+            "Remove the document from the prompt."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Grounding** the model in provided content and telling it to say 'I don't know' when the answer is missing reduces fabricated details. Higher temperature or creativity increases invention, and removing the document removes the source of truth.",
+          "references": [
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer has selected a model in the Microsoft Foundry model catalogue and wants to call it from code. What must be done first?",
+          "options": [
+            "Create a virtual machine to host it.",
+            "Convert the model to ONNX.",
+            "Train the model on the company's data.",
+            "Deploy the model to create an endpoint with a deployment name."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Models must be **deployed** before use; the deployment gives you an endpoint and a deployment name that client code references. No training, conversion or VM is required for catalogue models.",
+          "references": [
+            {
+              "title": "Deployment types for Foundry Models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+            },
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A team wants to try different system messages and temperature values with a deployed model and see the responses immediately without writing code. Which Foundry feature should they use?",
+          "options": [
+            "Azure Resource Manager templates.",
+            "Azure Migrate.",
+            "The chat playground in the Foundry portal.",
+            "Azure Policy."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **playground** in the Foundry portal lets you chat with a deployed model and adjust parameters interactively. Policy, ARM templates and Migrate are unrelated to prompt experimentation.",
+          "references": [
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "Several teams will call a deployed model from different applications. Which TWO practices keep access secure? (Choose two.)",
+          "options": [
+            "Email the API key to each developer.",
+            "Store the key in a public repository.",
+            "Give each team only the role permissions it needs on the Foundry resource.",
+            "Paste the API key into application source code.",
+            "Use Microsoft Entra ID authentication, such as a managed identity, instead of hard-coded keys."
+          ],
+          "correct": [
+            2,
+            4
+          ],
+          "explanation": "**Entra ID / managed identity** removes secrets from code, and **least-privilege role assignments** limit what each team can do. Keys in source code, email or public repositories are easily leaked.",
+          "references": [
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer is building a lightweight chat client in Python with a Foundry SDK. Which value should be passed as the `model` argument when creating a chat completion?",
+          "options": [
+            "The name of the model deployment.",
+            "The developer's email address.",
+            "The name of the Azure subscription.",
+            "The name of the resource group only."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "In Foundry/Azure OpenAI-style clients the `model` argument is the **deployment name** you chose when deploying. A subscription, email or resource group name does not identify a deployment.",
+          "references": [
+            {
+              "title": "Deployment types for Foundry Models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+            },
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A chat client sends this list of messages to a model: a system message, then a user message. For the model to remember earlier turns in a multi-turn conversation, what must the client do?",
+          "options": [
+            "Increase the temperature.",
+            "Nothing; the model stores conversations automatically between requests.",
+            "Restart the deployment after each reply.",
+            "Include the previous user and assistant messages in each new request."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Chat completion calls are **stateless**: the client must resend the conversation history (user and assistant messages) with each request. The model does not keep its own memory between calls.",
+          "references": [
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            },
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A Python chat client sometimes returns responses that are cut off in the middle of a sentence. Which setting should the developer check FIRST?",
+          "options": [
+            "The maximum output tokens limit.",
+            "The top_p (nucleus sampling) value.",
+            "The presence penalty value.",
+            "The Azure region of the resource group."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A low **max output tokens** value stops generation when the limit is reached, so the reply is cut off (the response's finish reason reports `length`). **top_p** and **presence penalty** change which tokens are chosen, not how many can be produced, and the **region** does not affect output length.",
+          "references": [
+            {
+              "title": "Azure OpenAI models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "To show the reply progressively as it is generated, like a typing effect, which option should a chat client use?",
+          "options": [
+            "Lower the temperature to 0.",
+            "Use a larger system message.",
+            "Enable streaming in the request.",
+            "Switch to an embedding model."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Streaming** returns tokens as they are generated, enabling progressive display. Temperature, embedding models and longer system messages do not change delivery.",
+          "references": [
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A support team wants an assistant that can answer questions about internal PDFs and also call a tool to look up order status. Which Foundry capability is designed to combine a model, instructions and tools?",
+          "options": [
+            "Creating a storage lifecycle rule.",
+            "Creating an agent in Foundry Agent Service.",
+            "Creating a cost budget.",
+            "Creating an Azure virtual network."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "An **agent** combines a model, **instructions** and **tools** (such as file search or function calls) so it can complete tasks. A virtual network, lifecycle rule and budget are not AI components.",
+          "references": [
+            {
+              "title": "What is Foundry Agent Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+            },
+            {
+              "title": "Foundry Agent Service quickstart",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/agents/quickstart"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "After creating a single-agent solution in the Foundry portal, a developer wants to verify that it follows its instructions and uses its tool correctly. What is the appropriate next step?",
+          "options": [
+            "Test the agent in the agent playground with sample conversations.",
+            "Disable all tools.",
+            "Delete the agent and create another without instructions.",
+            "Deploy the agent without testing."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Agents should be **tested interactively** (and later evaluated) to confirm instructions and tool use. Removing instructions or tools, or shipping untested, defeats the purpose.",
+          "references": [
+            {
+              "title": "Foundry Agent Service quickstart",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/agents/quickstart"
+            },
+            {
+              "title": "What is Foundry Agent Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "When you create a single agent in Foundry, which TWO things do you typically configure so that it behaves as intended? (Choose two.)",
+          "options": [
+            "The model deployment the agent uses.",
+            "A resource lock.",
+            "Instructions that define its role and behaviour, plus any tools.",
+            "An Azure Policy assignment.",
+            "A virtual machine scale set."
+          ],
+          "correct": [
+            0,
+            2
+          ],
+          "explanation": "An agent is defined by its **model**, **instructions** and **tools**. Scale sets, policy assignments and locks are infrastructure and governance features, not agent configuration.",
+          "references": [
+            {
+              "title": "Foundry Agent Service quickstart",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/agents/quickstart"
+            },
+            {
+              "title": "What is Foundry Agent Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "An agent must be able to call a company's inventory API when users ask about stock levels. Which agent feature enables this?",
+          "options": [
+            "A higher temperature.",
+            "A function (tool) definition that describes the API call.",
+            "A longer deployment name.",
+            "A larger image resolution."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Function calling / tools** lets the model request that your code call an API and use the result. Temperature, resolution and name length do not give the agent new abilities.",
+          "references": [
+            {
+              "title": "Function calling",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/function-calling"
+            },
+            {
+              "title": "What is Foundry Agent Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer wants a lightweight app that detects the language of customer messages and extracts key phrases. Which Foundry Tools service should the app call?",
+          "options": [
+            "Azure Translator only.",
+            "Azure Content Safety only.",
+            "Azure Language.",
+            "Azure Speech."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Azure Language** provides language detection, key phrase extraction, sentiment analysis and more. Speech handles audio, Content Safety detects harmful content, and Translator translates text.",
+          "references": [
+            {
+              "title": "What is Azure Language service?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview"
+            },
+            {
+              "title": "Key phrase extraction",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/key-phrase-extraction/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A company wants to hide names, phone numbers and email addresses before sharing support tickets with analysts. Which text-analysis capability helps?",
+          "options": [
+            "Video indexing.",
+            "Text to speech.",
+            "Image generation.",
+            "Personally identifiable information (PII) detection and redaction."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**PII detection** finds and can mask sensitive details in text. Text to speech, image generation and video indexing do not process identifiers in text.",
+          "references": [
+            {
+              "title": "PII detection",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer is building an app that transcribes a meeting recording into text. Which Foundry Tools capability should it use?",
+          "options": [
+            "Key phrase extraction.",
+            "Image generation.",
+            "Azure Speech speech-to-text.",
+            "Azure Speech text-to-speech."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Speech-to-text** (speech recognition) converts spoken audio into text. Text-to-speech does the opposite, and image generation and key phrase extraction do not transcribe audio.",
+          "references": [
+            {
+              "title": "Speech to text overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A tour-guide app must listen to a guide speaking English and play the words aloud in French to visitors in near real time. Which Azure Speech capability is designed for this?",
+          "options": [
+            "Key phrase extraction in Azure Language.",
+            "Speech translation in Azure Speech.",
+            "Content Understanding document analysis.",
+            "An image-generation model."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Speech translation** in Azure Speech recognises speech in one language and returns translated text, and can also synthesise the translation as audio, in near real time. **Key phrase extraction** only pulls main topics from text, **document analysis** works on files such as forms, and **image generation** creates pictures.",
+          "references": [
+            {
+              "title": "What is speech translation?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-translation"
+            },
+            {
+              "title": "What is the Speech service?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "An app should let users speak a question and get a spoken answer from a generative model with low latency, in the same session. Which capability describes the approach?",
+          "options": [
+            "Using a key phrase extraction call.",
+            "Using an image classification model.",
+            "Using Azure Translator text translation on the user's typed input.",
+            "Using a deployed multimodal model that accepts audio input and can respond with audio."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "A **multimodal, audio-capable model** (for example a realtime audio deployment) can accept spoken input and reply with speech in the same low-latency session. **Text translation** needs typed text and does not produce an answer, **image classification** works on pictures, and **key phrase extraction** only lists topics from text.",
+          "references": [
+            {
+              "title": "Realtime audio",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/realtime-audio"
+            },
+            {
+              "title": "Azure OpenAI models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer sends a photo of a bike with the prompt 'What is wrong with this chain?' to a deployed model. Which kind of model must be deployed?",
+          "options": [
+            "A text-only embedding model.",
+            "A multimodal chat model that supports image input.",
+            "A speech-to-text model.",
+            "A key phrase extraction model."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Interpreting an image together with a text question requires a model with **vision (image input) support**. The other models do not understand image content.",
+          "references": [
+            {
+              "title": "Use vision-enabled chat models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A lightweight app must read the text printed on photographed shop receipts. Which vision capability is designed for this?",
+          "options": [
+            "Sentiment analysis.",
+            "Speech synthesis.",
+            "Optical character recognition (OCR).",
+            "Image generation."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**OCR** extracts printed and handwritten text from images. Image generation creates images, speech synthesis creates audio, and sentiment analysis classifies text opinions.",
+          "references": [
+            {
+              "title": "OCR in Azure Vision",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-ocr"
+            },
+            {
+              "title": "What is Azure Vision?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer's app sends a text prompt to a deployed image-generation model. What does the app receive back?",
+          "options": [
+            "A list of bounding boxes for objects found in an existing image.",
+            "A transcript of the prompt read aloud.",
+            "The generated image, returned as base64-encoded data or a URL depending on the model.",
+            "A sentiment score for the prompt text."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "An image-generation request takes a **text prompt** plus options such as size and quality, and the response contains the **generated image** (as base64 data or, for some models, a URL). **Bounding boxes** come from object detection on an existing image, a **transcript** comes from speech to text, and a **sentiment score** comes from text analysis.",
+          "references": [
+            {
+              "title": "How to use image generation models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A finance team wants to extract invoice numbers, dates and totals from PDFs and scanned forms into a structured JSON format. Which Foundry Tools service is designed for this?",
+          "options": [
+            "Azure Content Safety.",
+            "Azure Content Understanding.",
+            "Azure Speech.",
+            "Azure Translator."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Azure Content Understanding** analyses documents and forms and returns structured fields. Speech works on audio, Translator on text translation, and Content Safety on harmful content.",
+          "references": [
+            {
+              "title": "Azure Content Understanding overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+            },
+            {
+              "title": "Content Understanding for documents",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A call-centre team wants structured results (summary, topics and sentiment) from thousands of recorded calls. Which approach fits best?",
+          "options": [
+            "Use image generation on the audio files.",
+            "Use Azure Speech text to speech on the recordings.",
+            "Use Azure Translator to translate the audio files.",
+            "Use Content Understanding to analyse the audio and return defined fields."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Content Understanding** can process **audio** (and video), transcribe it and extract structured fields you define, such as summaries, topics and sentiment. **Image generation** creates pictures, **text to speech** turns text into audio (the opposite direction), and **Translator** translates text rather than analysing recordings.",
+          "references": [
+            {
+              "title": "Content Understanding for audio",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/audio/overview"
+            },
+            {
+              "title": "Azure Content Understanding overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A media company wants to identify scenes and summarise key moments from training videos. Which capability should it use?",
+          "options": [
+            "Content Understanding for video.",
+            "An embedding model on thumbnails only.",
+            "Text to speech.",
+            "Key phrase extraction on filenames."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Content Understanding for video** segments footage and extracts descriptions and fields per scene. Text to speech, filenames and thumbnails alone cannot analyse video content.",
+          "references": [
+            {
+              "title": "Content Understanding for video",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practice Exam 2",
+      "questions": [
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A facial-analysis system performs well on light-skinned users but frequently fails on dark-skinned users because the training data under-represented them. Which responsible AI principle is MOST at risk?",
+          "options": [
+            "Transparency.",
+            "Fairness.",
+            "Accountability.",
+            "Privacy and security."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Unequal performance across groups caused by unrepresentative data is a **fairness** issue. The other principles address answerability, explainability and data protection.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "An autonomous warehouse robot must stop safely if its sensors give unexpected readings. Which principle does this behaviour demonstrate?",
+          "options": [
+            "Transparency.",
+            "Reliability and safety.",
+            "Fairness.",
+            "Inclusiveness."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "Designing for safe behaviour under abnormal conditions is **reliability and safety**. Inclusiveness, transparency and fairness cover different concerns.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A healthcare company documents which data was used to train its model, publishes the model's limitations and tells patients when AI is assisting with their care. It also names a clinical lead who is answerable for the system's outcomes and can override its recommendations. Which TWO principles does this MOST directly support? (Choose two.)",
+          "options": [
+            "Reliability and safety.",
+            "Accountability.",
+            "Fairness.",
+            "Inclusiveness.",
+            "Transparency."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Documenting data and limitations and **disclosing AI use** supports **transparency**, and naming a person who **answers for the outcomes and can override the system** supports **accountability**. The scenario does not mainly target inclusiveness (designing for everyone), reliability and safety testing, or fairness of outcomes across groups.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            },
+            {
+              "title": "Responsible AI in Microsoft Foundry",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A chatbot sometimes generates harmful or hateful text. Which Foundry capability can be configured on a model deployment to detect and block such content in prompts and responses?",
+          "options": [
+            "A provisioned throughput deployment.",
+            "A higher temperature.",
+            "Content filters (guardrails) for harm categories.",
+            "A larger context window."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Content filters** analyse prompts and completions for harm categories such as hate, violence and self-harm and can block them. Temperature, throughput and context window do not moderate content.",
+          "references": [
+            {
+              "title": "Content filtering",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter"
+            },
+            {
+              "title": "Azure Content Safety overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A job-application chatbot is redesigned to work with screen readers, offer a plain-language mode and be tested with people who have cognitive disabilities. Which responsible AI principle does this MOST directly support?",
+          "options": [
+            "Privacy and security.",
+            "Transparency.",
+            "Accountability.",
+            "Inclusiveness."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Inclusiveness** means designing AI so it empowers and engages everyone, including people with disabilities, which is what accessibility features and testing with diverse users achieve. **Privacy and security** protects data, **transparency** explains how the system works, and **accountability** assigns responsibility for outcomes.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A model must run for customers who want predictable, low latency and guaranteed capacity even at peak times. Which deployment option fits BEST?",
+          "options": [
+            "Provisioned throughput deployment.",
+            "Running the model in the portal playground.",
+            "A shared pay-per-token standard deployment with no reserved capacity.",
+            "A batch deployment that runs overnight."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Provisioned throughput** reserves model processing capacity for predictable latency. Standard shared capacity can vary, batch runs are asynchronous, and the playground is for experimentation, not production traffic.",
+          "references": [
+            {
+              "title": "Deployment types for Foundry Models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "What is a token in the context of a generative language model?",
+          "options": [
+            "A single decimal digit of the temperature.",
+            "A pixel in an image.",
+            "A unit of text, such as a word or part of a word, that the model processes.",
+            "A security credential that signs requests."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Language models process text as **tokens** (words or word pieces). Authentication tokens are a different concept, pixels belong to images, and temperature is a numeric setting.",
+          "references": [
+            {
+              "title": "Azure OpenAI models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A developer wants a model to reason through a complex multi-step maths problem and is willing to accept higher latency. Which type of model is MOST appropriate?",
+          "options": [
+            "An embedding model.",
+            "A reasoning model.",
+            "An OCR model.",
+            "A text-to-speech voice."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Reasoning models** spend extra effort thinking through multi-step problems. Text-to-speech, embeddings and OCR have different jobs.",
+          "references": [
+            {
+              "title": "Reasoning models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning"
+            },
+            {
+              "title": "Azure OpenAI models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "Which TWO statements about generative AI models are true? (Choose two.)",
+          "options": [
+            "They never need human review for high-stakes decisions.",
+            "The quality of their output depends heavily on the prompt provided.",
+            "They always cite the correct source for every statement.",
+            "They store each user's conversations permanently inside the model.",
+            "They can produce text that sounds confident but is factually wrong."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Models can **hallucinate**, and output quality **depends on prompt clarity and context**. They do not guarantee citations, high-stakes outputs still need human oversight, and conversations are not stored in the model weights.",
+          "references": [
+            {
+              "title": "Azure OpenAI models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            },
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "An e-commerce site wants to automatically sort customer feedback emails into topics such as delivery, quality and pricing, and highlight the main talking points. Which text analysis technique helps surface the main talking points?",
+          "options": [
+            "Speech synthesis.",
+            "Key phrase extraction.",
+            "Image classification.",
+            "Face detection."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Key phrase extraction** identifies the main concepts in text. Speech synthesis creates audio and image classification and face detection operate on images.",
+          "references": [
+            {
+              "title": "Key phrase extraction",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/key-phrase-extraction/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A company wants to build an app that identifies objects in photos taken on a factory floor and can read serial numbers printed on parts. Which AI workload category is this?",
+          "options": [
+            "Computer vision.",
+            "Natural language processing only.",
+            "Speech recognition.",
+            "Time-series forecasting."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Detecting objects and reading text in photos is **computer vision**, including OCR. NLP works on language, speech recognition on audio, and forecasting on numeric series.",
+          "references": [
+            {
+              "title": "What is Azure Vision?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"
+            },
+            {
+              "title": "OCR in Azure Vision",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-ocr"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A language-learning app listens to a student's pronunciation and converts the speech to text for scoring. Which capability does the first step require?",
+          "options": [
+            "Speech recognition (speech to text).",
+            "Image generation.",
+            "Speech synthesis.",
+            "Entity detection."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Speech recognition** converts spoken audio into text. Synthesis generates audio and the other options operate on different inputs.",
+          "references": [
+            {
+              "title": "Speech to text overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text"
+            },
+            {
+              "title": "What is the Azure Speech service?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A team wants a system that answers questions about its own HR handbook by retrieving the relevant passages and giving them to the model along with the question. Which pattern is this?",
+          "options": [
+            "Training a model from scratch.",
+            "Optical character recognition.",
+            "Retrieval-augmented generation (RAG).",
+            "Speech synthesis."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**RAG** retrieves relevant content (often via embeddings and search) and supplies it to the model so answers are grounded in the company's data. Training from scratch is costly and unnecessary, and OCR and speech synthesis are different tasks.",
+          "references": [
+            {
+              "title": "Understand embeddings",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/concepts/understand-embeddings"
+            },
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "Which TWO inputs can Azure Content Understanding turn into structured data? (Choose two.)",
+          "options": [
+            "Network firewall logs only.",
+            "Recorded video files.",
+            "Virtual machine disk images.",
+            "Scanned forms and documents.",
+            "Compiled executable files."
+          ],
+          "correct": [
+            1,
+            3
+          ],
+          "explanation": "**Content Understanding** analyses multimodal content such as **documents, images, audio and video** and returns structured fields. Executables, firewall logs and disk images are not supported content types.",
+          "references": [
+            {
+              "title": "Azure Content Understanding overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+            },
+            {
+              "title": "Content Understanding for documents",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview"
+            },
+            {
+              "title": "Content Understanding for video",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/video/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A company wants to translate its support articles from English into several languages while preserving meaning. Which Foundry Tools service is purpose-built for this?",
+          "options": [
+            "Azure Content Understanding for video.",
+            "Azure Translator.",
+            "Azure Speech text-to-speech.",
+            "Azure Content Safety."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Azure Translator** performs text translation across many languages. Content Safety moderates, text-to-speech produces audio, and Content Understanding for video analyses footage.",
+          "references": [
+            {
+              "title": "Azure Translator overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/translator/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A designer asks a model to create an image of a 'red bicycle in a snowy forest'. This is an example of which kind of AI?",
+          "options": [
+            "Generative AI.",
+            "Anomaly detection.",
+            "Regression.",
+            "Speech recognition."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Creating new content from a prompt is **generative AI**. Anomaly detection, speech recognition and regression analyse or predict from data rather than create new images.",
+          "references": [
+            {
+              "title": "Image generation with Azure OpenAI",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "Which capability allows an AI system to describe the contents of an image in a natural-language sentence?",
+          "options": [
+            "Speech synthesis.",
+            "Text translation.",
+            "Language detection.",
+            "Image captioning."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Image captioning** generates a text description of an image. Translation, speech synthesis and language detection do not analyse pictures.",
+          "references": [
+            {
+              "title": "What is Azure Vision?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A company wants to detect when users submit prompts that try to make the model ignore its rules or reveal hidden instructions. Which concept describes this risk?",
+          "options": [
+            "Data labelling.",
+            "Overfitting.",
+            "Prompt injection (jailbreak) attempts.",
+            "Model quantisation."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Attempts to override instructions are **prompt injection or jailbreak** attacks, mitigated with safety filters and careful system design. Overfitting, labelling and quantisation are unrelated.",
+          "references": [
+            {
+              "title": "Azure Content Safety overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview"
+            },
+            {
+              "title": "Content filtering",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Identify AI concepts and capabilities",
+          "prompt": "A company removes personal identifiers from customer chat logs before using them to improve its assistant, and lets customers opt out of data use. Which principle does this MOST directly support?",
+          "options": [
+            "Fairness.",
+            "Reliability and safety.",
+            "Privacy and security.",
+            "Inclusiveness."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "Protecting personal data and respecting user consent is **privacy and security**. The other principles address accessibility, dependable operation and equitable outcomes.",
+          "references": [
+            {
+              "title": "Responsible AI at Microsoft",
+              "url": "https://www.microsoft.com/en-us/ai/responsible-ai"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer wants consistent JSON output from a model, such as {\"sentiment\": \"positive\"}. Which prompt technique helps MOST?",
+          "options": [
+            "Ask for 'something structured' without details.",
+            "Remove the system message.",
+            "Increase temperature to the maximum.",
+            "Describe the exact JSON structure in the prompt and show an example."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Explicit **format instructions and examples** make output predictable. Vague requests and high temperature increase variation, and removing the system message removes guidance.",
+          "references": [
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "Which approach in a prompt helps a model solve a multi-step problem more reliably?",
+          "options": [
+            "Ask it to work through the problem step by step before giving the final answer.",
+            "Remove all context.",
+            "Increase the number of images attached.",
+            "Tell it to answer in as few words as possible."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Asking for **step-by-step reasoning** improves multi-step accuracy for many models. Forcing brevity or removing context makes errors more likely.",
+          "references": [
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A prompt contains instructions followed by a long customer email to summarise. The model sometimes treats sentences in the email as if they were instructions. Which prompt-engineering technique BEST reduces this?",
+          "options": [
+            "Increase the temperature so the model explores more options.",
+            "Remove the instructions and send only the email.",
+            "Put the email before the instructions with no separation.",
+            "Clearly separate the email from the instructions with delimiters, such as triple quotes or section headings."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Using **clear syntax and delimiters** (for example `\"\"\"`, `---` or headings) tells the model where the instructions end and the input data begins, so content inside the email is treated as data. Higher **temperature** adds randomness, **removing instructions** leaves the model guessing what to do, and **mixing** the email and instructions without separation causes the very confusion described.",
+          "references": [
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer wants to compare two models for a task before choosing one. Which Foundry feature helps by browsing available models and their capabilities?",
+          "options": [
+            "A resource lock.",
+            "Azure Cost Management only.",
+            "The model catalogue.",
+            "Azure Bastion."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **model catalogue** in Foundry lets you explore models, their capabilities and deployment options. Cost Management, Bastion and locks do not help compare models.",
+          "references": [
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            },
+            {
+              "title": "Azure OpenAI models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "After deploying a model, the developer needs two values to call it from a client app. Which TWO are required? (Choose two.)",
+          "options": [
+            "The subscription's billing address.",
+            "The name of the Azure region pair.",
+            "The connection string of a storage account.",
+            "The deployment name (and credentials to authenticate).",
+            "The endpoint URL of the Foundry resource or project."
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "A client needs the **endpoint** of the Foundry resource or project and the **deployment name**, plus a way to authenticate (Microsoft Entra ID or a key). A **storage account connection string**, the subscription's **billing address** and the **region pair** are not used to call a model deployment.",
+          "references": [
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            },
+            {
+              "title": "Deployment types for Foundry Models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer creates a chat client and the application starts to be used by many users at once. Which Foundry deployment setting should be adjusted if requests are being throttled because of rate limits?",
+          "options": [
+            "Rewrite the system message in capital letters.",
+            "Rename the deployment.",
+            "Increase the deployment's tokens-per-minute capacity (quota), or use a deployment type with more capacity.",
+            "Switch the client code from Python to JavaScript."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "HTTP 429 throttling means the deployment's **rate limits** (tokens or requests per minute) are being hit; raise the deployment's capacity within your quota, request more quota, or choose a deployment type with more capacity. Changing the **programming language**, **renaming** the deployment or rewording the **system message** does not change the limits.",
+          "references": [
+            {
+              "title": "Deployment types for Foundry Models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A chat client must pass a conversation to the model. Which message roles are used in a typical chat completion request?",
+          "options": [
+            "client, server and proxy.",
+            "admin, guest and visitor.",
+            "input, output and error.",
+            "system, user and assistant."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Chat requests use the roles **system** (instructions), **user** (prompts) and **assistant** (model replies). The others are not message roles.",
+          "references": [
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            },
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer is writing a Python app and wants to count how many tokens a response used for cost tracking. Where can this be found?",
+          "options": [
+            "In the Azure Activity log entry for the resource.",
+            "In the subscription's tag list.",
+            "In the deployment's model version number.",
+            "In the usage information returned with the response."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Each chat completion response includes a **usage** object with prompt, completion and total token counts, which the app can log for cost tracking. The **Activity log** records management operations such as creating a deployment, not per-request token counts; **tags** are resource metadata; and the **model version** identifies the model, not usage.",
+          "references": [
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer wants to avoid unexpected costs from a chat client. Which TWO actions help? (Choose two.)",
+          "options": [
+            "Disable all usage reporting.",
+            "Send the full document library in every prompt.",
+            "Maximise temperature.",
+            "Set a maximum output tokens limit.",
+            "Monitor token usage and set budget alerts."
+          ],
+          "correct": [
+            3,
+            4
+          ],
+          "explanation": "Capping **output tokens** and **monitoring usage with budgets** controls cost. Temperature does not reduce cost, huge prompts increase it, and disabling reporting removes visibility.",
+          "references": [
+            {
+              "title": "Microsoft Cost Management overview",
+              "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/overview-cost-management"
+            },
+            {
+              "title": "What is Microsoft Foundry?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A company needs an agent that answers questions using the contents of uploaded policy documents. Which agent tool is intended for searching uploaded files?",
+          "options": [
+            "Speech synthesis.",
+            "Image generation.",
+            "File search.",
+            "A network security group."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "The **file search** tool lets an agent retrieve passages from uploaded documents. The other options do not search files.",
+          "references": [
+            {
+              "title": "What is Foundry Agent Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "An agent should perform a calculation by running Python code rather than guessing. Which agent capability supports this?",
+          "options": [
+            "A resource lock.",
+            "A code interpreter tool.",
+            "A text-to-speech voice.",
+            "A deployment region."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "A **code interpreter** tool lets the agent run code in a sandbox to compute results. Voices, regions and locks do not execute code.",
+          "references": [
+            {
+              "title": "What is Foundry Agent Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer defines an agent with instructions 'You help employees with IT questions' and attaches tools. Which part of the agent definition holds that sentence?",
+          "options": [
+            "The agent's instructions.",
+            "The agent's endpoint URL.",
+            "The conversation identifier.",
+            "The subscription ID."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "**Instructions** define an agent's role and behaviour. Endpoint, conversation ID and subscription ID identify resources.",
+          "references": [
+            {
+              "title": "What is Foundry Agent Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "Which TWO are benefits of using a managed agent service instead of writing all orchestration logic yourself? (Choose two.)",
+          "options": [
+            "Built-in management of conversation state.",
+            "No need to define instructions.",
+            "Unlimited free usage.",
+            "Built-in tools such as file search and code interpreter.",
+            "Guaranteed removal of all model errors."
+          ],
+          "correct": [
+            0,
+            3
+          ],
+          "explanation": "Agent services manage **conversation state** and provide **built-in tools**. They do not remove model errors, still need instructions, and are billed for usage.",
+          "references": [
+            {
+              "title": "What is Foundry Agent Service?",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A lightweight app must determine whether each customer review is positive or negative by calling a service from Python. What should the app send, and what does it get back?",
+          "options": [
+            "A product photo; it gets a price.",
+            "The review audio; it gets a transcript only.",
+            "The review text; it gets a generated image.",
+            "The review text; it gets a sentiment label with confidence scores."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Azure Language **sentiment analysis** takes text and returns sentiment labels with confidence scores. The others describe different inputs or outputs.",
+          "references": [
+            {
+              "title": "Sentiment analysis and opinion mining",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/sentiment-opinion-mining/overview"
+            },
+            {
+              "title": "What is Azure Language service?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A legal team's app must summarise long contracts by returning only the most important sentences, copied word for word from the original text. Which Azure Language option should the app call?",
+          "options": [
+            "Abstractive summarisation.",
+            "Extractive summarisation.",
+            "Named entity recognition.",
+            "Language detection."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Extractive summarisation** selects and returns the most important **original sentences** (with rank scores). **Abstractive summarisation** writes **new sentences** that paraphrase the content, which the team does not want. **Named entity recognition** lists people, places and organisations, and **language detection** identifies the language; neither produces a summary.",
+          "references": [
+            {
+              "title": "What is summarization in Azure Language?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer must build an app that listens to a user and responds with text from a model, using Azure Speech to transcribe. In which order do the steps occur?",
+          "options": [
+            "Send the audio to an image model, then to a translator.",
+            "Synthesise speech first, then capture audio.",
+            "Display the reply, capture audio, transcribe.",
+            "Capture audio, transcribe with speech-to-text, send the text to the model, display the reply."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "The natural flow is **speech to text, then model, then output**. The other orders make no sense for a voice-to-text workflow.",
+          "references": [
+            {
+              "title": "Speech to text overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text"
+            },
+            {
+              "title": "What is the Azure Speech service?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A call-centre app must speak model replies using a chosen voice and speed. Which Azure Speech feature allows fine control of voice, rate and pitch?",
+          "options": [
+            "Key phrase extraction.",
+            "Speech Synthesis Markup Language (SSML).",
+            "Resource tags.",
+            "Image captioning."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**SSML** lets you control voice, speaking rate, pitch and pauses in synthesised speech. The others are unrelated.",
+          "references": [
+            {
+              "title": "Text to speech overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/text-to-speech"
+            }
+          ]
+        },
+        {
+          "type": "multiple",
+          "choose": 2,
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A company wants real-time captions in several languages for a live event. Which TWO capabilities are combined? (Choose two.)",
+          "options": [
+            "Video indexing of past recordings only.",
+            "Speech recognition.",
+            "Entity detection.",
+            "Image generation.",
+            "Translation of the recognised text."
+          ],
+          "correct": [
+            1,
+            4
+          ],
+          "explanation": "Live captions require **speech-to-text** and **translation**. Image generation and entity detection are not needed, and post-event video indexing is not real-time.",
+          "references": [
+            {
+              "title": "What is the Azure Speech service?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview"
+            },
+            {
+              "title": "Azure Translator overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/translator/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer sends an image of a handwritten whiteboard and asks a multimodal model to turn it into a task list. What should be included in the request?",
+          "options": [
+            "The image as part of the user message, plus a text instruction.",
+            "The image URL in the temperature field.",
+            "The image as the deployment name.",
+            "No image, only the file name."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Image input is included **as content in the user message** alongside the text instruction. The other options misuse unrelated fields.",
+          "references": [
+            {
+              "title": "Use vision-enabled chat models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A developer wants an app to return an AI-generated image at a specific size. Which parameter of the image generation request controls this?",
+          "options": [
+            "The image size parameter.",
+            "The speech voice name.",
+            "The system message.",
+            "The temperature for text."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Image generation requests include parameters such as **size** and count. Temperature, system messages and voice names belong to other model types.",
+          "references": [
+            {
+              "title": "Image generation with Azure OpenAI",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A brand wants to review generated images before publishing them, to check for harmful or off-brand content. Which responsible approach is MOST appropriate?",
+          "options": [
+            "Rely on the model never producing an error.",
+            "Publish every generated image automatically.",
+            "Apply content filters and keep a human review step before publishing.",
+            "Disable all safety filters to speed up generation."
+          ],
+          "correct": [
+            2
+          ],
+          "explanation": "**Filters plus human review** reduce the risk of harmful or off-brand output. Automatic publishing and disabling filters remove safeguards.",
+          "references": [
+            {
+              "title": "Content filtering",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/foundry-models/concepts/content-filter"
+            },
+            {
+              "title": "Responsible AI in Microsoft Foundry",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-use-of-ai-overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A lightweight parking app uses Azure Vision on photos of a car park. It must find each car and return where it is in the image. Which vision capability should it call?",
+          "options": [
+            "Image captioning, which returns one sentence describing the whole image.",
+            "Object detection, which returns each object with a bounding box.",
+            "Optical character recognition (OCR).",
+            "Image tagging, which returns content tags for the whole image."
+          ],
+          "correct": [
+            1
+          ],
+          "explanation": "**Object detection** identifies individual objects and returns a **bounding box** (coordinates) for each one, so the app can count and locate cars. **Captioning** and **tagging** describe the image as a whole without positions, and **OCR** extracts text rather than finding objects.",
+          "references": [
+            {
+              "title": "Object detection (Image Analysis 4.0)",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-object-detection-40"
+            },
+            {
+              "title": "What is Azure Vision?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A team creates a Content Understanding analyzer to extract 'VendorName' and 'TotalAmount' from invoices. What is the analyzer's schema used for?",
+          "options": [
+            "To define the fields to be extracted and their data types.",
+            "To set the temperature of the voice.",
+            "To define the pricing tier of the subscription.",
+            "To choose the Azure region pair."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "A Content Understanding **analyzer schema** defines the fields to extract and their types. Region pairs, voice temperature and subscription pricing are not part of it.",
+          "references": [
+            {
+              "title": "Azure Content Understanding overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+            },
+            {
+              "title": "Content Understanding for documents",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/document/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "An application must extract text and key fields from photographs of business cards and return JSON. Which service is the BEST fit?",
+          "options": [
+            "Azure Translator.",
+            "Azure Speech text-to-speech.",
+            "An embedding model.",
+            "Azure Content Understanding for images and documents."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "**Content Understanding** extracts structured fields from images and documents. Text-to-speech and Translator do not analyse photos, and embeddings only produce vectors.",
+          "references": [
+            {
+              "title": "Content Understanding for images",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/image/overview"
+            },
+            {
+              "title": "Azure Content Understanding overview",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "A long-running chat app starts to fail with an error saying the request exceeds the model's context window. What should the client do?",
+          "options": [
+            "Trim or summarise older messages so that the conversation fits within the context window.",
+            "Rename the deployment.",
+            "Increase the temperature.",
+            "Switch the response to streaming."
+          ],
+          "correct": [
+            0
+          ],
+          "explanation": "Every request carries the history, so a long conversation can exceed the **context window**; trimming or **summarising old turns** fixes that. Temperature, renaming and streaming do not change the input size.",
+          "references": [
+            {
+              "title": "Azure OpenAI models",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+            },
+            {
+              "title": "Prompt engineering techniques",
+              "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering"
+            }
+          ]
+        },
+        {
+          "type": "single",
+          "domain": "Implement AI solutions by using Microsoft Foundry",
+          "prompt": "An expense app must extract the merchant name, date and total from photographed retail receipts by using Content Understanding. The team wants to start immediately without designing its own field schema. What should it do?",
+          "options": [
+            "Train a new language model from scratch on receipt images.",
+            "Create a custom neural voice for each merchant.",
+            "Send the receipt images to an image-generation model.",
+            "Call a prebuilt analyzer for receipts, such as prebuilt-receipt."
+          ],
+          "correct": [
+            3
+          ],
+          "explanation": "Content Understanding provides **prebuilt, domain-specific analyzers** (for example `prebuilt-receipt` and `prebuilt-invoice`) that already define the common fields, so no schema design or training is required; they can later be copied and customised. **Training a model from scratch** is unnecessary and costly, a **custom neural voice** is for speech output, and **image generation** creates pictures rather than reading them.",
+          "references": [
+            {
+              "title": "Content Understanding prebuilt analyzers",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/prebuilt-analyzers"
+            },
+            {
+              "title": "What is Azure Content Understanding?",
+              "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
