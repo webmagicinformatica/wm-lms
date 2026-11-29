@@ -15,8 +15,6 @@ import {
   LayersIcon,
   NewspaperIcon,
   SparkleIcon,
-  TrophyIcon,
-  UsersIcon,
 } from "@/components/ui/icons";
 
 type IconComponent = (props: { className?: string }) => React.ReactElement;
