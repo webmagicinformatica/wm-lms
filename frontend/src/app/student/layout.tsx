@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetchOrNull } from "@/lib/api-client";
+import { getPremiumStatus } from "@/lib/premium-status";
 import { getSiteFeatures } from "@/lib/site-features";
 import { getMySubscription, isSubscriptionActive, PLAN_LABELS } from "@/lib/subscription";
 import { getEnrollmentSummaries, getMe, getMyBookmarkCount } from "@/lib/student";
@@ -32,6 +33,16 @@ function planDetail(subscription: Subscription): string | null {
   return subscription.cancelled_at ? `ends ${date}` : `renews ${date}`;
 }
 
+function passDetail(activeUntil: string | null): string | null {
+  if (!activeUntil) return null;
+  const date = new Date(activeUntil).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    timeZone: "Asia/Kolkata",
+  });
+  return `until ${date}`;
+}
+
 export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   // The phone-number gate itself is enforced site-wide in proxy.ts (redirects
   // to /complete-profile before any page renders), so this layout only needs
@@ -42,24 +53,34 @@ export default async function StudentLayout({ children }: { children: React.Reac
   // leaves its bit out rather than breaking every student page. The summary
   // read is per-request cached and reused by the dashboard; bookmarks use the
   // count-only endpoint.
-  const [me, subscription, features, summaries, bookmarks, profile] = await Promise.allSettled([
+  const [me, subscription, features, summaries, bookmarks, profile, premium] = await Promise.allSettled([
     getMe(),
     getMySubscription(),
     getSiteFeatures(),
     getEnrollmentSummaries(),
     getMyBookmarkCount(),
     apiFetchOrNull<StudentProfile>("/api/student/profile"),
+    getPremiumStatus(),
   ]);
 
   const meValue = value(me);
   const sub = value(subscription) ?? null;
   const activeSub = sub && isSubscriptionActive(sub) ? sub : null;
+  const isAdmin = meValue?.role === "ADMIN";
+  // A Premium pass counts as a plan even if the subscription read missed it.
+  const premiumStatus = value(premium) ?? null;
+  const premiumPass = !activeSub && !isAdmin && premiumStatus?.active ? premiumStatus : null;
   const user: StudentSidebarUser | null = meValue
     ? {
         name: meValue.name,
         avatarUrl: value(profile)?.avatar_url ?? null,
-        planLabel: activeSub ? `${PLAN_LABELS[activeSub.plan] ?? activeSub.plan} plan` : null,
-        planDetail: activeSub ? planDetail(activeSub) : null,
+        planLabel: activeSub
+          ? `${PLAN_LABELS[activeSub.plan] ?? activeSub.plan} plan`
+          : premiumPass
+            ? "Premium plan"
+            : null,
+        planDetail: activeSub ? planDetail(activeSub) : premiumPass ? passDetail(premiumPass.active_until) : null,
+        isAdmin,
       }
     : null;
 

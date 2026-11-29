@@ -41,6 +41,8 @@ export type StudentSidebarUser = {
   planLabel: string | null;
   /** e.g. "renews 12 Dec" / "ends 12 Dec" -- null when unknown. */
   planDetail: string | null;
+  /** Admins browsing the student area never see plan upsells. */
+  isAdmin?: boolean;
 };
 
 export type StudentSidebarCounts = {
@@ -108,6 +110,9 @@ export function StudentSidebar({
   // ResponsiveSidebar mounts this nav twice (desktop column + phone menu),
   // so group-label ids must be unique per instance.
   const idPrefix = useId();
+  // Premium is on for the site and this learner has no plan: say so, and
+  // offer the upgrade as its own link under the card (never nested in it).
+  const freePlan = Boolean(premium && user && !user.planLabel && !user.isAdmin);
 
   // Kept short on purpose: related pages live behind one entry and switch
   // with tabs on the page (components/student/hub-tabs.tsx).
@@ -170,7 +175,7 @@ export function StudentSidebar({
       {user && (
         <Link
           href="/student/profile"
-          className="mb-2 flex items-center gap-3 rounded-xl border border-border bg-background p-3 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          className={`${freePlan ? "mb-1.5" : "mb-2"} flex items-center gap-3 rounded-xl border border-border bg-background p-3 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground`}
         >
           {user.avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -196,11 +201,22 @@ export function StudentSidebar({
                   <span className="font-medium text-foreground">{user.planLabel}</span>
                   {user.planDetail && <> &middot; {user.planDetail}</>}
                 </>
+              ) : freePlan ? (
+                "Free plan"
               ) : (
                 "View profile"
               )}
             </span>
           </span>
+        </Link>
+      )}
+      {freePlan && (
+        <Link
+          href="/premium?from=sidebar"
+          className="mb-2 flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-accent/40 bg-accent/10 px-3 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:bg-accent/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        >
+          <SparkleIcon className="h-3.5 w-3.5 text-accent" />
+          Upgrade to Premium
         </Link>
       )}
 
