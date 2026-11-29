@@ -40,7 +40,11 @@ export async function SiteHeader() {
         }
       : null;
   // "Go Premium" in the site menu: logged-out visitors, and learners without Premium.
-  const showGoPremium = (!me || isStudent) && shouldUpsell(premium);
+  // Logged-out visitors get the "Go Premium" menu link; signed-in learners
+  // already see the Free pill and the profile-menu upgrade, so the desktop
+  // header doesn't overflow and there's one prompt, not two.
+  const showGoPremium = !me && shouldUpsell(premium);
+  const showGoPremiumMobile = (!me || isStudent) && shouldUpsell(premium);
   // Drop links into switched-off areas (Admin > Site features), and any
   // dropdown left with nothing in it.
   const hidden = hiddenPathPrefixes(features);
@@ -136,7 +140,7 @@ export async function SiteHeader() {
               </Link>
             </>
           )}
-          <MobileNav items={menu.items} loggedIn={!!me} isStudent={isStudent} showGoPremium={showGoPremium} />
+          <MobileNav items={menu.items} loggedIn={!!me} isStudent={isStudent} showGoPremium={showGoPremiumMobile} />
         </div>
       </div>
     </header>

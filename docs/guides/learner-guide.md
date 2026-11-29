@@ -72,7 +72,7 @@ the AI tools fit you.
   and an **Unlock with Premium** button. Premium members can ask questions (up to 20 a day).
 - **Skills and jobs on course pages**: each course page lists the **Skills you'll earn** and the jobs
   that use them. Without Premium the jobs are blurred.
-- **Add this course's skills to my CV**: on the lesson **Careers** tab, Premium members can add the
+- **Add this course's skills to my CV**: on the lesson **Jobs** tab, Premium members can add the
   course's skills to their CV and profile in one click, and get a suggested CV bullet to paste in.
 - **Upgrade prompts**: after a mock test score, and when you finish a course, you'll see one short
   Premium prompt. There is never more than one prompt on a page.

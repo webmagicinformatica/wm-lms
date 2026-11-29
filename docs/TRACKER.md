@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 18 | 7 | 10 | 7 |
+| 18 | 9 | 10 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -44,6 +44,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-11 | todo | CV Builder: each column must scroll on its own | Frontend | Claude |
 | P2-12 | todo | Better CV templates (current ones look poor) | Frontend | Claude |
 | P2-13 | todo | CV creator reworked into a proper editor (layout, live preview, flow) | Frontend | Claude |
+| P2-15 | in_progress | Lessons: make Ask AI prominent (not just a tab) so learners are tempted to use it | Frontend | Claude |
+| P2-16 | in_progress | Lessons: rename the "Careers" tab to "Jobs" and lead with "this course makes you eligible for these jobs" | Frontend | Claude |
 | P2-14 | todo | Job "Am I eligible?" page: too much white space; use the desktop width properly | Frontend | Claude |
 
 ## Phase 3 · Admin clarity

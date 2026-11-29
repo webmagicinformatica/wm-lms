@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { askAssistantAction, type AssistantAnswer } from "@/app/courses/[slug]/assistant-actions";
 import { miniMarkdown } from "@/lib/mini-markdown";
 
 type Turn = { question: string; answer?: AssistantAnswer; error?: string };
+
+/** Window event that asks the assistant a question: `new CustomEvent(ASK_AI_EVENT, { detail: { question } })`. */
+export const ASK_AI_EVENT = "lesson:ask-ai";
 
 /** "Ask AI" tab on lesson pages: questions answered from this course's own
  * material, with links to the lessons, labs or quizzes used. */
@@ -24,10 +27,12 @@ export function CourseAssistant({
   const [busy, setBusy] = useState(false);
   const [remaining, setRemaining] = useState(initialRemaining);
 
-  async function ask(e: React.FormEvent) {
-    e.preventDefault();
-    const q = question.trim();
-    if (q.length < 3 || busy) return;
+  const busyRef = useRef(false);
+
+  async function send(raw: string) {
+    const q = raw.trim();
+    if (q.length < 3 || busyRef.current) return;
+    busyRef.current = true;
     setBusy(true);
     setQuestion("");
     setTurns((t) => [...t, { question: q }]);
@@ -39,7 +44,24 @@ export function CourseAssistant({
     });
     if (result.ok) setRemaining(result.data.remaining_today);
     setBusy(false);
+    busyRef.current = false;
   }
+
+  function ask(e: React.FormEvent) {
+    e.preventDefault();
+    void send(question);
+  }
+
+  // Starter questions from the Ask AI card above the tabs (ASK_AI_EVENT).
+  useEffect(() => {
+    function onAsk(e: Event) {
+      const q = (e as CustomEvent<{ question?: string }>).detail?.question;
+      if (q) void send(q);
+    }
+    window.addEventListener(ASK_AI_EVENT, onAsk);
+    return () => window.removeEventListener(ASK_AI_EVENT, onAsk);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="flex flex-col gap-4">

@@ -26,7 +26,8 @@ import { CourseAssistant } from "@/components/lesson-viewer/course-assistant";
 import { LockedAssistant } from "@/components/lesson-viewer/locked-assistant";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 import { CourseCareerPanel } from "@/components/career/course-career-panel";
-import type { CourseCareer } from "@/lib/career";
+import { AskAiPrompt } from "@/components/lesson-viewer/ask-ai-prompt";
+import type { CourseCareer, PublicCourseCareer } from "@/lib/career";
 import type { AssistantStatus } from "@/app/courses/[slug]/assistant-actions";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
@@ -124,6 +125,8 @@ export default async function LessonPage({
   const hasVideo = unlocked && Boolean(lesson?.video_url);
 
   const tabs: LessonTab[] = [];
+  let assistantOpen = false;
+  let assistantLocked = false;
   if (unlocked && lesson) {
     tabs.push({
       id: "overview",
@@ -175,6 +178,8 @@ export default async function LessonPage({
             getPremiumStatus(),
           ])
         : [null, null];
+    assistantOpen = Boolean(assistant?.available);
+    assistantLocked = Boolean(assistant?.locked && shouldUpsell(premium));
     if (assistant?.available) {
       tabs.push({
         id: "assistant",
@@ -204,16 +209,19 @@ export default async function LessonPage({
     }
     // Premium Career: jobs that use this course's skills, and adding those
     // skills to the CV (so the tab shows even before any job matches).
-    const career =
+    const [career, careerOverview] =
       signedInWithAccess && siteFeatures.premium_enabled
-        ? await apiFetch<CourseCareer>(`/api/courses/${course.id}/career`).catch(() => null)
-        : null;
+        ? await Promise.all([
+            apiFetch<CourseCareer>(`/api/courses/${course.id}/career`).catch(() => null),
+            apiFetch<PublicCourseCareer>(`/api/catalog/courses/${slug}/career`).catch(() => null),
+          ])
+        : [null, null];
     if (career && (career.job_count > 0 || career.skill_count > 0)) {
       tabs.push({
-        id: "careers",
-        label: "Careers",
+        id: "jobs",
+        label: "Jobs",
         count: career.job_count || null,
-        content: <CourseCareerPanel career={career} />,
+        content: <CourseCareerPanel career={career} overview={careerOverview} courseTitle={course.title} />,
       });
     }
     if (signedInWithAccess && note !== null) {
@@ -286,7 +294,12 @@ export default async function LessonPage({
                 </Link>
               </div>
             ) : (
-              <LessonTabs tabs={tabs} />
+              <>
+                {(assistantOpen || assistantLocked) && (
+                  <AskAiPrompt lessonTitle={lessonMeta?.title ?? "this lesson"} locked={!assistantOpen} />
+                )}
+                <LessonTabs tabs={tabs} />
+              </>
             )}
 
             <ItemNav slug={slug} prev={prevItem} next={nextItem} completeHint={signedInWithAccess} />

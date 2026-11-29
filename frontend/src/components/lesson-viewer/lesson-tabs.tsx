@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
 const TAB_KEY = "lesson-tab";
 
@@ -29,11 +29,28 @@ function readStoredTab() {
  * mounted (only hidden), so a half-written note or an open discussion
  * thread survives switching tabs. The last chosen tab is remembered across
  * lessons when that tab exists on the next page too. */
+/** Window event that opens a lesson tab: `new CustomEvent(OPEN_TAB_EVENT, { detail: { id } })`. */
+export const OPEN_TAB_EVENT = "lesson:open-tab";
+
 export function LessonTabs({ tabs, label = "Lesson details" }: { tabs: LessonTab[]; label?: string }) {
   const baseId = useId();
   const stored = useSyncExternalStore(subscribe, readStoredTab, () => null);
   const [picked, setPicked] = useState<string | null>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Other parts of the page (the Ask AI card, the floating Ask AI button)
+  // open a tab by dispatching OPEN_TAB_EVENT with {id}.
+  useEffect(() => {
+    function onOpen(e: Event) {
+      const id = (e as CustomEvent<{ id: string }>).detail?.id;
+      if (!id || !tabs.some((t) => t.id === id)) return;
+      setPicked(id);
+      rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    window.addEventListener(OPEN_TAB_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_TAB_EVENT, onOpen);
+  }, [tabs]);
 
   if (tabs.length === 0) return null;
   const wanted = picked ?? stored;
@@ -63,7 +80,7 @@ export function LessonTabs({ tabs, label = "Lesson details" }: { tabs: LessonTab
   }
 
   return (
-    <div className="flex flex-col gap-[18px]">
+    <div ref={rootRef} className="flex scroll-mt-20 flex-col gap-[18px]">
       <div
         role="tablist"
         aria-label={label}
