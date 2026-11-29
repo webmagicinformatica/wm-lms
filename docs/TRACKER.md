@@ -13,7 +13,8 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Starting |
+| D | **Check the Azure AI connection on the live site and generate assessments for existing jobs** (run `generate_job_assessments`, read the results) | In progress |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until D is done |
 
 ## Next (in this order)
 
