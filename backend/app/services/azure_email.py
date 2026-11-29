@@ -108,7 +108,8 @@ def is_valid_sender(value: str) -> bool:
 
 
 def key_hint(access_key: str) -> str:
-    return access_key[-4:] if access_key else ""
+    # Azure keys end in "=" padding; show real characters.
+    return access_key.rstrip("=")[-4:] if access_key else ""
 
 
 # --- Where the settings come from -----------------------------------------
@@ -151,10 +152,14 @@ def row_config(row) -> AcsConfig | None:
     return None
 
 
-async def get_admin_row(db):
+async def get_admin_row(db, for_update: bool = False):
+    """The single admin row (enforced by the unique `singleton` column)."""
     from app.models.email import AcsEmailSettings
 
-    return await db.scalar(select(AcsEmailSettings).limit(1))
+    stmt = select(AcsEmailSettings).where(AcsEmailSettings.singleton.is_(True))
+    if for_update:
+        stmt = stmt.with_for_update()
+    return await db.scalar(stmt)
 
 
 async def resolve_config(db) -> AcsConfig | None:
@@ -282,8 +287,16 @@ def _send(config: AcsConfig, to_email: str, subject: str, html_body: str, reply_
             headers = sign_request("GET", operation, b"", config.access_key)
         else:
             headers = {"Authorization": f"Bearer {token}"}
-        status = requests.get(operation, headers=headers, timeout=10).json()
-        state = status.get("status")
+        r = requests.get(operation, headers=headers, timeout=10)
+        if r.status_code in (401, 403):
+            raise RuntimeError(f"Azure refused the status check ({r.status_code})")
+        if r.status_code != 200:
+            return  # Azure already accepted it (202); don't fail on the status check.
+        try:
+            status = r.json()
+        except ValueError:
+            return  # Same: accepted, status unreadable.
+        state = status.get("status") if isinstance(status, dict) else None
         if state == "Succeeded":
             return
         if state in ("Failed", "Canceled"):

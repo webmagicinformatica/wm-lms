@@ -43,7 +43,12 @@ function SourceBadge({ source }: { source: AcsSettings["source"] }) {
   );
 }
 
-function AcsForm({ settings, onDone }: { settings: AcsSettings; onDone: () => void }) {
+function formatWhen(iso: string) {
+  // Fixed locale and zone so the server render and the browser match (no hydration mismatch).
+  return new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
+}
+
+function AcsForm({ settings, onDone }: { settings: AcsSettings; onDone: (saved?: { tested: boolean }) => void }) {
   const router = useRouter();
   const saved = settings.admin;
   // Start from the admin values, else what the server uses, else blank.
@@ -56,7 +61,12 @@ function AcsForm({ settings, onDone }: { settings: AcsSettings; onDone: () => vo
   const [error, setError] = useState<string | null>(null);
   const [test, setTest] = useState<{ ok: boolean; message: string } | null>(null);
 
-  const hasSavedKey = Boolean(saved?.has_key && saved.auth_mode === "access_key");
+  // A saved key can only be kept for the same resource, and only if it can still be read.
+  const savedKeyUsable = Boolean(saved?.has_key && saved.auth_mode === "access_key" && saved.complete);
+  const sameResource = Boolean(saved && endpoint.trim().replace(/\/+$/, "").toLowerCase() === saved.endpoint);
+  const canKeepKey = savedKeyUsable && sameResource;
+  // Values of the last test Azure accepted, to warn before saving untested ones.
+  const [testedKey, setTestedKey] = useState<string | null>(null);
 
   function values(): AcsInput {
     return {
@@ -67,16 +77,29 @@ function AcsForm({ settings, onDone }: { settings: AcsSettings; onDone: () => vo
     };
   }
 
+  function fingerprint(v: AcsInput) {
+    return JSON.stringify([v.endpoint.toLowerCase(), v.sender.toLowerCase(), v.auth_mode, v.access_key ?? ""]);
+  }
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    const v = values();
+    const tested = testedKey === fingerprint(v);
+    if (
+      !tested &&
+      !window.confirm(
+        "These settings haven't passed a test yet. Saving switches all site email to them right away, and a wrong endpoint, key or sender stops every email. Save anyway?",
+      )
+    )
+      return;
     setBusy("save");
     setError(null);
-    const r = await saveAcsAction(values());
+    const r = await saveAcsAction(v);
     setBusy(null);
     if (!r.ok) return setError(r.error);
     setAccessKey("");
     router.refresh();
-    onDone();
+    onDone({ tested });
   }
 
   async function runTest() {
@@ -84,9 +107,11 @@ function AcsForm({ settings, onDone }: { settings: AcsSettings; onDone: () => vo
     setBusy("test");
     setTest(null);
     setError(null);
-    const r = await testAcsAction({ ...values(), to_email: testTo.trim() });
+    const v = values();
+    const r = await testAcsAction({ ...v, to_email: testTo.trim() });
     setBusy(null);
     setTest(r.ok ? r.data : { ok: false, message: r.error });
+    setTestedKey(r.ok && r.data.ok ? fingerprint(v) : null);
   }
 
   return (
@@ -164,13 +189,22 @@ function AcsForm({ settings, onDone }: { settings: AcsSettings; onDone: () => vo
             autoComplete="off"
             value={accessKey}
             onChange={(e) => setAccessKey(e.target.value)}
-            required={!hasSavedKey}
-            placeholder={hasSavedKey ? `Saved (…${saved?.key_hint}). Leave blank to keep it.` : "Paste Key 1 from the Azure portal"}
+            required={!canKeepKey}
+            placeholder={canKeepKey ? `Saved …${saved?.key_hint} (blank keeps it)` : "Paste Key 1 from the Azure portal"}
           />
-          <span className="text-xs text-muted">Stored encrypted. It&apos;s never shown again, only its last 4 characters.</span>
+          <span className="text-xs text-muted">
+            {canKeepKey
+              ? "Leave blank to keep the saved key. "
+              : savedKeyUsable && !sameResource
+                ? "Keys belong to one resource: paste the key for this endpoint. "
+                : saved?.has_key && saved.auth_mode === "access_key" && !saved.complete
+                  ? "The saved key can't be read any more: paste it again. "
+                  : ""}
+            Stored encrypted and never shown again, only its last 4 characters.
+          </span>
         </label>
       )}
-      {mode === "managed_identity" && hasSavedKey && (
+      {mode === "managed_identity" && saved?.has_key && saved.auth_mode === "access_key" && (
         <p className="text-xs text-muted">Saving with managed identity removes the saved access key.</p>
       )}
 
@@ -214,7 +248,7 @@ function AcsForm({ settings, onDone }: { settings: AcsSettings; onDone: () => vo
         <button type="submit" disabled={busy !== null} className={`${btn} bg-accent text-accent-foreground hover:bg-accent-hover`}>
           {busy === "save" ? "Saving…" : "Save and use these settings"}
         </button>
-        <button type="button" onClick={onDone} className={`${btn} border border-border`}>
+        <button type="button" onClick={() => onDone()} className={`${btn} border border-border`}>
           Cancel
         </button>
       </div>
@@ -236,7 +270,9 @@ export function AcsSettingsCard({
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [switching, setSwitching] = useState(false);
+  const [untestedSave, setUntestedSave] = useState(false);
   const { source, active, admin, server } = settings;
+  const adminUnusable = Boolean(admin && admin.is_enabled && !admin.complete);
 
   async function useServer() {
     const msg = server
@@ -273,7 +309,7 @@ export function AcsSettingsCard({
             >
               {source === "none" && !admin ? "Set up Azure" : "Edit settings"}
             </button>
-            {source === "admin" && (
+            {(source === "admin" || adminUnusable) && (
               <button
                 type="button"
                 onClick={useServer}
@@ -312,7 +348,7 @@ export function AcsSettingsCard({
 
       <p className="text-muted">
         {source === "admin" &&
-          `Set in admin${admin?.updated_by ? ` by ${admin.updated_by}` : ""}${admin?.updated_at ? ` on ${new Date(admin.updated_at).toLocaleString()}` : ""}. These override the server's settings${server ? ` (${server.sender})` : ""} until you choose "Use server settings".`}
+          `Set in admin${admin?.updated_by ? ` by ${admin.updated_by}` : ""}${admin?.updated_at ? ` on ${formatWhen(admin.updated_at)}` : ""}. These override the server's settings${server ? ` (${server.sender})` : ""} until you choose "Use server settings".`}
         {source === "server" &&
           "Set on the server (ACS_EMAIL_ENDPOINT / ACS_EMAIL_SENDER), signing in with the VM's managed identity. To use a different endpoint or sender, choose Edit settings: what you save here takes over."}
         {source === "none" && admin && !admin.is_enabled && "Saved admin settings are switched off. Edit and save them to use them again."}
@@ -324,13 +360,38 @@ export function AcsSettingsCard({
         </p>
       )}
 
+      {adminUnusable && (
+        <p role="alert" data-acs-unusable className="rounded-md bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-300">
+          Your saved admin settings can&apos;t be used
+          {admin?.auth_mode === "access_key" ? " (the access key can't be read; paste it again and save)" : ""}, so email is
+          going through {source === "server" ? "the server's Azure settings" : "Gmail or SMTP"}. Choose Edit settings to fix them.
+        </p>
+      )}
+
+      {untestedSave && source === "admin" && !editing && (
+        <p role="status" data-acs-untested className="rounded-md bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-300">
+          Saved without a test, and all site email now goes through these settings.{" "}
+          <button type="button" onClick={() => setEditing(true)} className="font-semibold underline">
+            Send a test now
+          </button>
+        </p>
+      )}
+
       {error && (
         <p role="alert" className="text-sm text-red-600">
           {error}
         </p>
       )}
 
-      {editing && <AcsForm settings={settings} onDone={() => setEditing(false)} />}
+      {editing && (
+        <AcsForm
+          settings={settings}
+          onDone={(saved) => {
+            setEditing(false);
+            if (saved) setUntestedSave(!saved.tested);
+          }}
+        />
+      )}
 
       {children}
     </section>

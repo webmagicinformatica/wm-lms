@@ -6,12 +6,14 @@ The access key is write-only: stored encrypted, shown back only as its last
 4 characters, never logged and never echoed in an error."""
 
 import asyncio
+import uuid
 import binascii
 import base64
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, EmailStr, Field, ValidationError, field_validator
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.crypto import decrypt_secret, encrypt_secret
@@ -171,7 +173,16 @@ def _saved_key(row: AcsEmailSettings | None) -> str:
 
 def _config_from_payload(payload: AcsWrite, row: AcsEmailSettings | None, source: str) -> azure_email.AcsConfig:
     if payload.auth_mode == azure_email.ACCESS_KEY:
-        key = payload.access_key or _saved_key(row)
+        key = payload.access_key
+        if not key and row is not None and row.encrypted_access_key:
+            # Keys belong to one resource: never pair the saved key with a
+            # different endpoint (every email would then fail with 401).
+            if row.auth_mode != azure_email.ACCESS_KEY or row.endpoint != payload.endpoint:
+                raise HTTPException(
+                    status_code=422,
+                    detail="Paste the access key for this resource (keys are per resource, so the saved one can't be reused).",
+                )
+            key = _saved_key(row)
         if not key:
             raise HTTPException(status_code=422, detail="Paste the access key (Azure portal > Communication Services > Keys).")
         return azure_email.AcsConfig(payload.endpoint, payload.sender, azure_email.ACCESS_KEY, key, source)
@@ -191,11 +202,11 @@ async def save_acs_settings(
 ) -> AcsRead:
     """Saves and switches on the admin settings (they then send all email)."""
     payload: AcsWrite = await _parse(request, AcsWrite)
-    row = await azure_email.get_admin_row(db)
+    # One row only (unique `singleton` column): create it if missing without
+    # racing a second save, then lock it for this update.
+    await db.execute(pg_insert(AcsEmailSettings).values(id=uuid.uuid4(), singleton=True).on_conflict_do_nothing(index_elements=["singleton"]))
+    row = await azure_email.get_admin_row(db, for_update=True)
     config = _config_from_payload(payload, row, "admin")
-    if row is None:
-        row = AcsEmailSettings()
-        db.add(row)
     row.endpoint = config.endpoint
     row.sender = config.sender
     row.auth_mode = config.auth_mode

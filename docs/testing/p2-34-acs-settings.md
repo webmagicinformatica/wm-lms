@@ -37,3 +37,15 @@ settings open, access-key mode, Test run) on desktop 1280 px and phone 390 px).
 
 The dev overlay's "1 Issue" in screenshots is a pre-existing hydration warning from the root layout's theme and
 ads scripts, unrelated to this page.
+
+## Review fixes (round 2)
+
+- Blank key + changed endpoint (or row not in access-key mode): `PUT` and `POST /test` return 422 "Paste the
+  access key for this resource"; same endpoint keeps the saved key (checked with curl on :8601).
+- Three concurrent first `PUT`s: all 200, one row (`singleton` unique column, insert-on-conflict + `FOR UPDATE`).
+- `key_hint` skips `=` padding (saved hint matched the key's last 4 real characters).
+- `verify_acs_signing.py` now also covers the status poll (401/403 raise; 500 and bad JSON count as accepted,
+  one poll each) and the key hint: ALL PASSED. Pasted key never in the API log.
+- Card: warning when saved admin settings are on but unusable (with "Use server settings" shown), confirm
+  before saving untested values plus a "Send a test now" prompt, date formatted with a fixed locale and zone.
+- tsc, eslint (changed files), backend import, alembic upgrade → downgrade → upgrade: all clean.

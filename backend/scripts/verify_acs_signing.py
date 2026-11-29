@@ -11,6 +11,8 @@ Run from backend/:  PYTHONPATH=. .venv/bin/python scripts/verify_acs_signing.py
 3. The managed-identity path is unchanged: Bearer token from IMDS, same URL,
    params and JSON body as before, no HMAC headers.
 4. Endpoint validation, and the key never shows in repr or error messages.
+5. The status poll: 401/403 raise; other answers count as accepted (202 already
+   happened); the key hint skips base64 padding.
 """
 
 import base64
@@ -163,6 +165,35 @@ try:
     check("error raised", False)
 except RuntimeError as exc:
     check("error message never contains the key", KEY not in str(exc))
+
+# 5. Status poll: refused / odd answers (send already accepted with 202) ------
+az.requests.post = fake_post
+az.time.sleep = lambda *_: None
+for code, payload, expect_raise, name in [
+    (401, {}, True, "poll 401 raises 'refused the status check'"),
+    (403, {}, True, "poll 403 raises"),
+    (500, {}, False, "poll 500 counts as accepted"),
+    (200, "BADJSON", False, "poll bad JSON counts as accepted"),
+]:
+    polls = []
+
+    def odd_get(url, headers=None, timeout=None, _c=code, _p=payload, **kw):
+        polls.append(1)
+        r = Resp(_c, payload=_p)
+        if _p == "BADJSON":
+            def bad():
+                raise ValueError("not json")
+            r.json = bad
+        return r
+
+    az.requests.get = odd_get
+    try:
+        az.send_sync("a@example.com", "s", "b", config=cfg)
+        check(name, not expect_raise and len(polls) == 1)
+    except RuntimeError as exc:
+        check(name, expect_raise and "refused the status check" in str(exc) and len(polls) == 1)
+
+check("key hint skips '=' padding", az.key_hint("abcdWXYZ==") == "WXYZ" and az.key_hint("") == "")
 
 print(f"\n{'ALL PASSED' if failures == 0 else f'{failures} FAILED'}")
 sys.exit(1 if failures else 0)

@@ -128,13 +128,18 @@ To use a different endpoint or sender (for example a new Communication Services 
    - **Managed identity (recommended, no key)**: nothing secret is stored. Works only on the Azure server,
      and the server's identity needs the "Communication and Email Service Owner" role on the resource.
    - **Access key**: paste Key 1 (or Key 2) from the same **Keys** page. It is stored encrypted and never
-     shown again, only its last 4 characters. Leave it blank later to keep the saved key.
+     shown again, only its last 4 characters. Leave it blank later to keep the saved key, but only for the
+     same endpoint: keys belong to one resource, so a new endpoint always needs that resource's key.
 5. Type your address under **Test these settings before saving** and click **Test**. It sends a real test
    email with the values on the form (not yet saved) and shows Azure's answer.
-6. Click **Save and use these settings**. All site email now uses them.
+6. Click **Save and use these settings**. All site email now uses them straight away, so if you skip the
+   test you're asked to confirm, and the card shows **Send a test now** until you've checked them.
 
 **Use server settings** switches your admin settings off (they stay saved) and goes back to the server's
 setup. If you rotate the access key in Azure, paste the new key here and save, or email will fail.
+If the card warns that your saved admin settings can't be used (for example the saved key can no longer be
+read after a server secret change), email is going through the server settings or Gmail/SMTP: paste the key
+again and save, or choose **Use server settings**.
 
 
 Weekly job alerts and other emails appear in **Settings → Email & notifications → Send logs** (job alerts

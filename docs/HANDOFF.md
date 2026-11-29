@@ -148,10 +148,21 @@ To add a script: put it in `backend/app/scripts/`, add its name to the `options`
 - **Managed identity** (recommended): token from IMDS for `https://communication.azure.com`; request shape
   unchanged from before P2-34. Only works on the Azure VM.
 - **Access key**: Key 1/2 from the Azure portal, stored Fernet-encrypted (`core/crypto.py`), write-only (API
-  returns only `key_hint`, the last 4 characters). Every request (send + status poll) is signed with ACS
+  returns only `key_hint`, the last 4 non-`=` characters). Every request (send + status poll) is signed with ACS
   HMAC-SHA256: string-to-sign `VERB\npath_and_query\n<x-ms-date>;<host>;<x-ms-content-sha256>`, key =
   base64-decoded access key, header `Authorization: HMAC-SHA256 SignedHeaders=x-ms-date;host;x-ms-content-sha256&Signature=…`.
   The body is sent as the exact bytes that were hashed. Saving in managed-identity mode deletes a saved key.
+  A blank key in `PUT`/`test` reuses the saved key only when the saved row is in access-key mode with the
+  same endpoint; otherwise 422 "Paste the access key for this resource" (keys are per resource). The
+  key is Fernet-derived from `JWT_SECRET_KEY`, so rotating that secret makes the row incomplete: mail
+  falls back and the admin card shows a warning (API field `complete`).
+- **Status poll**: 401/403 on the signed GET raises "Azure refused the status check"; any other non-200 or
+  unreadable JSON stops polling and counts as accepted (the 202 already happened).
+- **One row**: column `singleton` (always TRUE, unique + check constraint); `PUT` creates it with
+  `INSERT … ON CONFLICT DO NOTHING` and then locks it (`SELECT … FOR UPDATE`), so concurrent first saves
+  can't create two rows.
+- **Unverified saves**: the server saves without a test (spec unchanged); the form asks to confirm when the
+  values haven't passed a Test, and the card then offers "Send a test now".
 - **Admin API** (admin only, `routes/admin_acs.py`): `GET /api/admin/mail/acs` (source `admin`|`server`|`none`,
   active, admin row with key hint, server values), `PUT` (save + switch on), `POST /test` (sends a test with the
   form's unsaved values; blank key = saved key; logged as `acs_test`), `POST /disable` ("Use server
@@ -166,7 +177,7 @@ To add a script: put it in `backend/app/scripts/`, add its name to the `options`
   role on it first.
 - **Check**: `cd backend && PYTHONPATH=. .venv/bin/python scripts/verify_acs_signing.py` (offline: signer vs
   an openssl-derived vector, access-key and managed-identity request shapes, endpoint validation, key never
-  in repr/errors).
+  in repr/errors, status-poll handling, key hint).
 
 ## 7. Azure (owner's "Visual Studio 1" subscription, MSDN offer, spending limit ON)
 

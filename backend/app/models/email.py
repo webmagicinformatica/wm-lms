@@ -110,11 +110,13 @@ class AcsEmailSettings(Base):
     the ACS_EMAIL_* environment variables (see
     app.services.azure_email.resolve_config). The access key is
     Fernet-encrypted (app.core.crypto) and write-only: the API only ever
-    returns `key_hint` (its last 4 characters)."""
+    returns `key_hint` (its last 4 non-padding characters)."""
 
     __tablename__ = "acs_email_settings"
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    # Always True; unique + check constraint so there can only ever be one row.
+    singleton: Mapped[bool] = mapped_column(Boolean, default=True, unique=True)
     endpoint: Mapped[str] = mapped_column(String(255), default="")
     sender: Mapped[str] = mapped_column(String(255), default="")
     auth_mode: Mapped[str] = mapped_column(String(32), default=AcsAuthMode.MANAGED_IDENTITY.value)

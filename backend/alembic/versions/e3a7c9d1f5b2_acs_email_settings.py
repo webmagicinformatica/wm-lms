@@ -19,6 +19,8 @@ def upgrade() -> None:
     op.create_table(
         "acs_email_settings",
         sa.Column("id", sa.Uuid(), primary_key=True),
+        # One row only: always TRUE, unique, and checked.
+        sa.Column("singleton", sa.Boolean(), nullable=False, server_default=sa.true()),
         sa.Column("endpoint", sa.String(255), nullable=False, server_default=""),
         sa.Column("sender", sa.String(255), nullable=False, server_default=""),
         sa.Column("auth_mode", sa.String(32), nullable=False, server_default="managed_identity"),
@@ -27,6 +29,8 @@ def upgrade() -> None:
         sa.Column("is_enabled", sa.Boolean(), nullable=False, server_default=sa.false()),
         sa.Column("updated_by_id", sa.Uuid(), sa.ForeignKey("users.id", ondelete="SET NULL"), nullable=True),
         sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
+        sa.UniqueConstraint("singleton", name="uq_acs_email_settings_singleton"),
+        sa.CheckConstraint("singleton", name="ck_acs_email_settings_singleton"),
     )
 
 
