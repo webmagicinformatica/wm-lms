@@ -37,6 +37,11 @@ class Order(Base):
     # classroom (bundle) purchase so revenue reporting stays unified.
     course_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("courses.id"), nullable=True)
     classroom_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("classrooms.id"), nullable=True)
+    # Set instead of course/classroom for a mock-test pack purchase
+    # (app/models/mock_test.py); a PAID one unlocks the pack.
+    mock_test_pack_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("mock_test_packs.id"), nullable=True, index=True
+    )
     amount: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     currency: Mapped[str] = mapped_column(String(3), default="INR")
     status: Mapped[OrderStatus] = mapped_column(

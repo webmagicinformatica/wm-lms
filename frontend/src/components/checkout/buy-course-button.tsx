@@ -14,7 +14,7 @@ declare global {
 
 const SLOW_MS = 30_000;
 
-function loadRazorpayScript(): Promise<void> {
+export function loadRazorpayScript(): Promise<void> {
   return new Promise((resolve, reject) => {
     if (window.Razorpay) {
       resolve();
@@ -29,7 +29,7 @@ function loadRazorpayScript(): Promise<void> {
 }
 
 /** Rejects if `promise` takes longer than `ms`, so the button never spins forever. */
-function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+export function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error("timeout")), ms);
     promise.then(

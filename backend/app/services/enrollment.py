@@ -24,7 +24,12 @@ async def send_purchase_confirmation(db: AsyncSession, order: Order) -> None:
     checkout paths -- see fulfill_order below and the free-order branches in
     api/routes/payments.py, the only three places an Order reaches PAID."""
     user = await db.get(User, order.user_id)
-    if order.classroom_id is not None:
+    if order.mock_test_pack_id is not None:
+        from app.models.mock_test import MockTestPack
+
+        pack = await db.get(MockTestPack, order.mock_test_pack_id)
+        item_title = f"{pack.exam_code} mock tests" if pack else "your mock tests"
+    elif order.classroom_id is not None:
         classroom = await db.get(Classroom, order.classroom_id)
         item_title = classroom.title if classroom else "your purchase"
     else:
@@ -158,7 +163,10 @@ async def fulfill_order(db: AsyncSession, order: Order) -> None:
     bundled into a classroom. Shared by the direct "Buy now" flow
     (payments.py) and multi-item cart checkout (cart.py) so both stay on
     one enrollment path."""
-    if order.classroom_id is not None:
+    if order.mock_test_pack_id is not None:
+        # Nothing to enroll: a PAID order with the pack id is the access grant.
+        pass
+    elif order.classroom_id is not None:
         classroom = await db.get(Classroom, order.classroom_id, options=(CLASSROOM_ITEMS_OPTION,))
         await enroll_user_in_classroom(
             db,
