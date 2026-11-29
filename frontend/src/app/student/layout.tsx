@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { requireRole } from "@/lib/dal";
 import { apiFetchOrNull } from "@/lib/api-client";
-import { getPremiumStatus } from "@/lib/premium-status";
+import { getPremiumStatus, shouldUpsell } from "@/lib/premium-status";
 import { getSiteFeatures } from "@/lib/site-features";
 import { getMySubscription, isSubscriptionActive, PLAN_LABELS } from "@/lib/subscription";
 import { getEnrollmentSummaries, getMe, getMyBookmarkCount } from "@/lib/student";
@@ -67,20 +67,30 @@ export default async function StudentLayout({ children }: { children: React.Reac
   const sub = value(subscription) ?? null;
   const activeSub = sub && isSubscriptionActive(sub) ? sub : null;
   const isAdmin = meValue?.role === "ADMIN";
-  // A Premium pass counts as a plan even if the subscription read missed it.
+  // Premium status is the source of truth for the plan line. A Premium pass is
+  // a one-off 30/365-day purchase stored as an ACTIVE subscription, so it is
+  // shown as "until <date>" (never "renews"). Learners who lack Premium while
+  // it is on are on the free plan, whatever legacy subscription they hold, so
+  // the sidebar agrees with the header pill, profile menu and dashboard banner.
   const premiumStatus = value(premium) ?? null;
-  const premiumPass = !activeSub && !isAdmin && premiumStatus?.active ? premiumStatus : null;
+  const premiumPass = !isAdmin && premiumStatus?.active ? premiumStatus : null;
+  const freePlan = !isAdmin && shouldUpsell(premiumStatus);
+  const legacySub = !premiumPass && !freePlan ? activeSub : null;
   const user: StudentSidebarUser | null = meValue
     ? {
         name: meValue.name,
         avatarUrl: value(profile)?.avatar_url ?? null,
-        planLabel: activeSub
-          ? `${PLAN_LABELS[activeSub.plan] ?? activeSub.plan} plan`
-          : premiumPass
-            ? "Premium plan"
+        planLabel: premiumPass
+          ? "Premium plan"
+          : legacySub
+            ? `${PLAN_LABELS[legacySub.plan] ?? legacySub.plan} plan`
             : null,
-        planDetail: activeSub ? planDetail(activeSub) : premiumPass ? passDetail(premiumPass.active_until) : null,
-        isAdmin,
+        planDetail: premiumPass
+          ? passDetail(premiumPass.active_until)
+          : legacySub
+            ? planDetail(legacySub)
+            : null,
+        freePlan,
       }
     : null;
 

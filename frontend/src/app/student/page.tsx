@@ -569,7 +569,7 @@ function BookmarksCard({ bookmarks }: { bookmarks: BookmarkedLesson[] }) {
 
 // --- Page -------------------------------------------------------------------
 
-function JobsCard({ matches }: { matches: CareerMatches }) {
+function JobsCard({ matches, upsell }: { matches: CareerMatches; upsell: boolean }) {
   return (
     <section aria-labelledby="jobs-heading" className={`${CARD} flex flex-col gap-3 p-4 sm:p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -599,9 +599,12 @@ function JobsCard({ matches }: { matches: CareerMatches }) {
             {matches.good_matches > 0 ? "jobs match your skills" : "open jobs to explore"}
             {matches.best_score > 0 && <span className="text-muted"> (best {matches.best_score}%)</span>}
           </p>
-          <Link href="/premium" className={TEXT_LINK}>
-            See your matches with Premium →
-          </Link>
+          {/* The free-plan banner above is this page's one upgrade prompt. */}
+          {!upsell && (
+            <Link href="/premium?from=dashboard-jobs" className={TEXT_LINK}>
+              See your matches with Premium →
+            </Link>
+          )}
         </div>
       )}
     </section>
@@ -662,6 +665,10 @@ export default async function StudentDashboard() {
   // (admins always count as active, so they never see it).
   const premium = settled(premiumResult);
   const showUpgradeBanner = shouldUpsell(premium);
+  const jobsPerk =
+    jobMatches && !jobMatches.premium && jobMatches.good_matches > 0
+      ? `${jobMatches.good_matches} ${jobMatches.good_matches === 1 ? "job matches" : "jobs match"} your skills: see them with your match score`
+      : "Jobs matched to your skills, with your match score";
 
   const active = (summaries ?? []).filter((s) => s.status === "ACTIVE");
   // Summaries come most-recently-studied first, so the first unfinished one
@@ -695,7 +702,7 @@ export default async function StudentDashboard() {
             title="You're on the free plan"
             text="Premium turns your learning into job offers."
             perks={[
-              "Jobs matched to your skills, with your match score",
+              jobsPerk,
               "CV check and an AI cover letter for every job",
               "AI mock interviews and every certification mock test",
             ]}
@@ -818,7 +825,7 @@ export default async function StudentDashboard() {
           {features.live_training_enabled && events && (
             <LiveSessionsCard events={events.slice(0, 3)} timeZone={timeZone} />
           )}
-          {jobMatches && <JobsCard matches={jobMatches} />}
+          {jobMatches && <JobsCard matches={jobMatches} upsell={showUpgradeBanner} />}
           <MilestoneCard activity={activity} milestones={milestones} closest={closestToDone} />
           <BadgesCard milestones={milestones} achievements={achievements} />
           {bookmarks && <BookmarksCard bookmarks={bookmarks} />}
