@@ -89,6 +89,7 @@ from app.models.reference_document import CourseReferenceDocAttachment, Referenc
 from app.models.saved_job import SavedJob
 from app.models.job_feed import JobCandidate, JobFeedSettings, JobSource
 from app.models.career_tools import JobAlertPref, JobApplication, JobApplyKit, MockInterview
+from app.models.track_enrollment import TrackEnrollment
 from app.models.seo_settings import SeoSettings
 from app.models.site_content import FooterColumn, FooterLink, FooterSettings, MenuItem
 from app.models.student_profile import StudentProfile
@@ -288,4 +289,5 @@ __all__ = [
     "JobApplication",
     "JobAlertPref",
     "MockInterview",
+    "TrackEnrollment",
 ]

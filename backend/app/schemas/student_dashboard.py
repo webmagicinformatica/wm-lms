@@ -117,10 +117,17 @@ class StudentTrack(BaseModel):
     percent: float
     courses: list[TrackCourse]
     next_course: TrackCourse | None
-    reason: str | None = None  # recommendations only
+    reason: str | None = None  # suggestions only
+    started: bool = False  # the learner pressed "Start track"
 
 
 class StudentTracks(BaseModel):
-    following: list[StudentTrack]
+    following: list[StudentTrack]  # tracks the learner started
+    touched: list[StudentTrack] = []  # not started, but the learner takes some of their courses
     recommended: list[StudentTrack]
     counts: dict[str, int]  # published learning paths / career tracks / certifications
+
+
+class TrackState(BaseModel):
+    started: bool
+    started_at: datetime | None = None

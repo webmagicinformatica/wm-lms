@@ -11,6 +11,7 @@ export const LEARNING_TABS: Tab[] = [
   { label: "Courses", href: "/student/my-courses" },
   { label: "Paths & tracks", href: "/student/my-courses/tracks" },
   { label: "Bookmarks", href: "/student/bookmarks" },
+  { label: "Certificates", href: "/student/certificates" },
 ];
 
 export const CAREER_TABS: Tab[] = [
@@ -21,9 +22,11 @@ export const CAREER_TABS: Tab[] = [
 ];
 
 export const REWARDS_TABS: Tab[] = [
+  { label: "Dashboard", href: "/student" },
   { label: "Milestones", href: "/student/milestones" },
   { label: "Achievements", href: "/student/achievements" },
   { label: "Leaderboard", href: "/student/leaderboard" },
+  { label: "Refer friends", href: "/student/referrals" },
 ];
 
 export function HubTabs({ tabs, label }: { tabs: Tab[]; label: string }) {

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 3** · 29 Nov 2026
+**Version 4** · 29 Nov 2026
 
 ## 1. What we're building
 
@@ -79,6 +79,29 @@ screenshots in `docs/screenshots/phase-2/`, independent review before merge.
 C: 2c backend + frontend), each reviewed by a different agent, then integrated, tested and shipped as one
 release.
 
+### P2-17 Student dashboard redesign · improved before building (v4)
+
+Today `/student` is ~10 equal-weight cards (resume, 4 stat tiles, in progress, recommendations, live
+sessions, milestone, badges, bookmarks, jobs): no clear next step, career value buried at the bottom.
+The redesign gives one obvious action, shows progress at a glance, and puts the career payoff (what
+Premium sells) in the first screen.
+
+1. **Hero**: greeting + plan state; a large **Continue learning** card (course art, current lesson,
+   progress ring, Resume button, the next 2 lessons) beside a **Today** panel (streak with week dots,
+   "1 lesson today keeps your streak", lessons this week vs last, points).
+2. **Your tracks** (from `GET /api/student/tracks`): the top 2 tracks with progress bars and Continue,
+   link to My Learning → Paths & tracks; recommended track when the learner has none.
+3. **Career snapshot**: Premium → jobs matched (count + best match), applications by status, latest
+   mock interview score, links to each tool; free (Premium on) → the same card with blurred sample
+   numbers and one Get Premium button. This card **replaces** the separate free-plan banner, so the page
+   keeps one upgrade prompt.
+4. **Keep learning**: in-progress courses (compact cards) and Recommended courses side by side.
+5. **Rewards strip**: next milestone with progress, latest badges, leaderboard rank, linking to the
+   Rewards hub, plus a **Refer a friend** card (owner, 29 Nov: both belong on the dashboard). Bookmarks move to a small "Saved lessons" list. Live sessions only while live training
+   is on.
+6. Phone: Continue card first, then Today, Career snapshot, tracks, courses, rewards. No horizontal
+   scroll; dark and light themes.
+
 ### Phase 3 plan (draft)
 
 - One **Admin → Premium** page: Members (passes, onboarding status, grant/extend/cancel), Plan & prices,
@@ -102,12 +125,14 @@ release.
 | 29 Nov | AI runs on Azure OpenAI `gpt-4.1-mini` on the owner's credits; daily caps keep spend predictable. |
 | 29 Nov | Premium Career is the only paid plan sold (plus mock-test packs). |
 | 29 Nov | Claude may open PRs, merge and deploy without asking each time. |
-| 29 Nov | The student sidebar stays short; related pages are hubs with tabs. Being on a track = enrolled in any of its courses. |
+| 29 Nov | The student sidebar stays short; related pages are hubs with tabs. |
+| 29 Nov | (Replaces the earlier rule) A learning path, career track or certification track is the learner's only after they **start it** (explicit Start track). Tracks they've touched through courses are shown separately as suggestions with their progress. |
 | 29 Nov | Process: this blueprint + tracker + changelog + guides as .md files in GitHub (not Claude artifacts). |
 | 29 Nov | Phase 2 order: 2a plan visibility → 2b locked AI assistant → 2c jobs and CV inside learning → 2d upgrade moments. |
 | 29 Nov | Free learners see the AI assistant as a locked tab with one sample question and answer and an Upgrade button (no AI cost for free users). |
 | 29 Nov | Builds use multiple agents with model routing; a different agent reviews finished work. |
 | 29 Nov | `CLAUDE.md` updated with this process. |
+| 29 Nov | Student sidebar: Rewards and Refer a friend live on the dashboard (not in the sidebar); Certificates sit under Learn and in the My Learning tabs. |
 
 ## 4. How we work
 

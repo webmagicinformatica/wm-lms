@@ -30,17 +30,38 @@ export default async function MyTracksPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">My paths &amp; tracks</h1>
         <p className="mt-1 text-sm text-muted">
-          {following.length > 0
-            ? `You're on ${following.length} ${following.length === 1 ? "track" : "tracks"}. Your progress counts every course you take in them.`
-            : "Learning paths, career tracks and certification tracks put courses in the right order for a goal. Enrol in any course of a track and it appears here with your progress."}
+          Learning paths, career tracks and certification tracks put courses in the right order for a goal. A track
+          becomes yours when you press <strong className="text-foreground">Start this track</strong>.
         </p>
       </div>
 
-      {active.length > 0 && (
-        <section aria-labelledby="following-h" className="flex flex-col gap-4">
-          <h2 id="following-h" className="text-lg font-semibold">Continue your tracks</h2>
+      <section aria-labelledby="mine-h" className="flex flex-col gap-4">
+        <h2 id="mine-h" className="text-lg font-semibold">
+          Your tracks <span className="text-sm font-normal text-muted">({following.length})</span>
+        </h2>
+        {active.length > 0 ? (
           <div className="grid gap-4 xl:grid-cols-2">
             {active.map((t) => <FollowingTrackCard key={`${t.kind}-${t.slug}`} track={t} />)}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-border p-6 text-sm text-muted">
+            {finished.length > 0
+              ? "You've completed every track you started. Pick a new one below."
+              : "You haven't started a track yet. Start one below and it will appear here with your progress and the next course to take."}
+          </div>
+        )}
+      </section>
+
+      {data.touched.length > 0 && (
+        <section aria-labelledby="touched-h" className="flex flex-col gap-4">
+          <div>
+            <h2 id="touched-h" className="text-lg font-semibold">You&apos;re already part-way into these</h2>
+            <p className="text-sm text-muted">
+              You take some of their courses, so you have a head start. Start one to follow it here.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {data.touched.map((t) => <RecommendedTrackCard key={`${t.kind}-${t.slug}`} track={t} />)}
           </div>
         </section>
       )}
@@ -49,7 +70,7 @@ export default async function MyTracksPage() {
         <section aria-labelledby="rec-h" className="flex flex-col gap-4">
           <div>
             <h2 id="rec-h" className="text-lg font-semibold">Recommended for you</h2>
-            <p className="text-sm text-muted">Chosen from what you&apos;re already learning.</p>
+            <p className="text-sm text-muted">New tracks chosen from what you&apos;re learning.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {data.recommended.map((t) => <RecommendedTrackCard key={`${t.kind}-${t.slug}`} track={t} />)}

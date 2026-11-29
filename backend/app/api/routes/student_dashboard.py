@@ -3,11 +3,12 @@
 
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
-from uuid import UUID
+from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import Date, and_, cast, func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -20,6 +21,7 @@ from app.models.certification import Certification, CertificationCourse, Certifi
 from app.models.lab import CourseLabAttachment, Lab
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
 from app.models.lesson_progress import LessonProgress
+from app.models.track_enrollment import TrackEnrollment
 from app.models.milestone import Milestone, MilestoneAward, MilestoneTriggerType
 from app.models.taxonomy import Category
 from app.models.user import Role, User
@@ -32,6 +34,7 @@ from app.schemas.student_dashboard import (
     StudentEnrollmentSummary,
     StudentTrack,
     StudentTracks,
+    TrackState,
     TrackCourse,
     UpNextLesson,
 )
@@ -528,7 +531,15 @@ async def list_my_tracks(
             if i.course_id in my_course_ids:
                 my_tags |= {t.id for t in i.course.tags}
 
+    started = {
+        (k, tid)
+        for k, tid in (
+            await db.execute(select(TrackEnrollment.kind, TrackEnrollment.track_id).where(TrackEnrollment.user_id == user.id))
+        ).all()
+    }
+
     following: list[StudentTrack] = []
+    touched: list[StudentTrack] = []
     candidates: list[tuple[int, StudentTrack]] = []
     for kind, t, items in tracks:
         rows = [course_row(i) for i in items if i.course.status == CourseStatus.PUBLISHED]
@@ -545,8 +556,14 @@ async def list_my_tracks(
             completed_courses=done_n, percent=round(sum(r.percent for r in rows) / len(rows), 1),
             courses=rows, next_course=nxt,
         )
-        if enrolled_n:
+        track.started = (TRACK_TABLE[kind], t.id) in started
+        if track.started:
             following.append(track)
+            continue
+        if enrolled_n:
+            # Shares courses the learner is taking, but they haven't started it.
+            track.reason = f"You're already taking {enrolled_n} of its {len(rows)} courses"
+            touched.append(track)
             continue
         track_tags = {tg.id for tg in t.tags} | {tg.id for i in items for tg in i.course.tags}
         overlap = len(track_tags & my_tags)
@@ -561,10 +578,83 @@ async def list_my_tracks(
         candidates.append((overlap * 10 + (3 if kind == "career_track" else 0) + min(len(rows), 5), track))
 
     following.sort(key=lambda tr: (tr.percent >= 100, -tr.percent))
+    touched.sort(key=lambda tr: (-tr.enrolled_courses / tr.total_courses, -tr.percent))
     candidates.sort(key=lambda x: (-x[0], x[1].title))
     counts = {
         "learning_path": sum(1 for k, _, _ in tracks if k == "learning_path"),
         "career_track": sum(1 for k, _, _ in tracks if k == "career_track"),
         "certification": sum(1 for k, _, _ in tracks if k == "certification"),
     }
-    return StudentTracks(following=following, recommended=[t for _, t in candidates[:6]], counts=counts)
+    return StudentTracks(
+        following=following, touched=touched[:6], recommended=[t for _, t in candidates[:6]], counts=counts
+    )
+
+
+TRACK_TABLE = {"learning_path": "learning_path", "career_track": "learning_path", "certification": "certification"}
+
+
+async def _find_track(db: AsyncSession, kind: str, slug: str):
+    if kind in ("learning_path", "career_track"):
+        row = await db.scalar(select(LearningPath).where(LearningPath.slug == slug, LearningPath.status == LearningPathStatus.PUBLISHED))
+        return ("learning_path", row) if row else (None, None)
+    if kind == "certification":
+        row = await db.scalar(select(Certification).where(Certification.slug == slug, Certification.status == CertificationStatus.PUBLISHED))
+        return ("certification", row) if row else (None, None)
+    raise HTTPException(status_code=400, detail="Unknown track type")
+
+
+@router.get("/tracks/{kind}/{slug}", response_model=TrackState)
+async def track_state(
+    kind: str, slug: str, user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)), db: AsyncSession = Depends(get_db)
+) -> TrackState:
+    table, track = await _find_track(db, kind, slug)
+    if track is None:
+        raise HTTPException(status_code=404, detail="Track not found")
+    row = await db.scalar(
+        select(TrackEnrollment).where(TrackEnrollment.user_id == user.id, TrackEnrollment.kind == table, TrackEnrollment.track_id == track.id)
+    )
+    return TrackState(started=row is not None, started_at=row.started_at if row else None)
+
+
+@router.put("/tracks/{kind}/{slug}", response_model=TrackState)
+async def start_track(
+    kind: str, slug: str, user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)), db: AsyncSession = Depends(get_db)
+) -> TrackState:
+    """Start a learning path, career track or certification track."""
+    table, track = await _find_track(db, kind, slug)
+    if track is None:
+        raise HTTPException(status_code=404, detail="Track not found")
+    row = await db.scalar(
+        select(TrackEnrollment).where(TrackEnrollment.user_id == user.id, TrackEnrollment.kind == table, TrackEnrollment.track_id == track.id)
+    )
+    if row is None:
+        # ON CONFLICT DO NOTHING: two quick clicks must not 500 on the unique key.
+        await db.execute(
+            pg_insert(TrackEnrollment)
+            .values(id=uuid4(), user_id=user.id, kind=table, track_id=track.id)
+            .on_conflict_do_nothing(constraint="uq_track_enrollment")
+        )
+        await db.commit()
+        row = await db.scalar(
+            select(TrackEnrollment).where(
+                TrackEnrollment.user_id == user.id, TrackEnrollment.kind == table, TrackEnrollment.track_id == track.id
+            )
+        )
+    return TrackState(started=True, started_at=row.started_at if row else None)
+
+
+@router.delete("/tracks/{kind}/{slug}", response_model=TrackState)
+async def leave_track(
+    kind: str, slug: str, user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)), db: AsyncSession = Depends(get_db)
+) -> TrackState:
+    """Stop following a track (course enrollments and progress are kept)."""
+    table, track = await _find_track(db, kind, slug)
+    if track is None:
+        raise HTTPException(status_code=404, detail="Track not found")
+    row = await db.scalar(
+        select(TrackEnrollment).where(TrackEnrollment.user_id == user.id, TrackEnrollment.kind == table, TrackEnrollment.track_id == track.id)
+    )
+    if row is not None:
+        await db.delete(row)
+        await db.commit()
+    return TrackState(started=False, started_at=None)
