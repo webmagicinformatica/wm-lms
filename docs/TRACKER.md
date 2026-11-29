@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 46 | 5 | 12 | 7 |
+| 51 | 3 | 12 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -58,16 +58,17 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-20 | done | Header: drop the "Free" pill; show the plan as small text under the name ("Free" in red, "Premium" in gold); Upgrade to Premium stays in the profile menu (#116) | Frontend | Claude |
 | P2-24 | done | Profile menu: Rewards and Refer a friend links for learners (owner: Rewards as a profile-menu item) (#116) | Frontend | Claude |
 | P2-25 | done | Student sidebar: Career shows Jobs for you, CV Builder, Applications, Mock Interviews as separate items; the Premium link is hidden for Premium members (#116) | Frontend | Claude |
-| P2-26 | in_progress | Paths & tracks (and dashboard track cards): use the track and course images; less plain | Frontend | Claude |
+| P2-26 | done | Paths & tracks (and dashboard track cards): use the track and course images; less plain (#PR_REL) | Frontend | Claude |
 | P2-27 | done | Student sidebar: Certificates (now a My Learning tab) and Browse Catalog removed; My Tracks and Mock Tests added (#116) | Frontend | Claude |
 | P2-28 | done | Error log fixes: daily come-back reminders sent ~530 emails at once and exhausted the DB connections (all failed, plus that day's daily report) → background emails now send at most 4 at a time; deleting a course with discussion posts crashed → clear 409 message (#116) | Backend | Claude |
 | P2-21 | in_progress | Homepage sells Premium Career (what it adds, price, CTA) | Frontend | Claude |
 | P2-23 | in_progress | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note | Full stack | Claude |
 | P2-30 | done | Admin email pages (Email sending + Gmail): says plainly that Azure Communication Services sends all email; old Gmail SMTP record folded away as "backup, not used" (owner: why does it show Google SMTP?) (#119) | Frontend | Claude |
 | P2-29 | in_progress | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts) | Ops | Claude |
-| P2-22 | in_progress | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in | Frontend | Claude |
-| P2-33 | done | Job pages: say the company that's hiring (by name) instead of "Hiring partner" | Frontend | Claude |
-| P2-34 | in_progress | Admin form to configure Azure Communication Services (endpoint, sender, access key or managed identity, test) like AI Models, instead of server-only settings; switch endpoints without code changes | Full stack | Claude |
+| P2-22 | done | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in (#PR_REL) | Frontend | Claude |
+| P2-33 | done | Job pages: say the company that's hiring (by name) instead of "Hiring partner" (#PR_REL) | Frontend | Claude |
+| P2-34 | done | Admin form to configure Azure Communication Services (endpoint, sender, access key or managed identity, test) like AI Models, instead of server-only settings; switch endpoints without code changes (#PR_REL) | Full stack | Claude |
+| P2-35 | done | Remove "Designed and reviewed by Dabeer, produced with AI, every lab tested" and every mention of Dabeer from the site (code and stored content) (#PR_REL) | Full stack | Claude |
 | P2-31 | done | Decision: build all five parts of the Premium notification plan; re-send the failed reminders; unpublish the 4 sample jobs; web search stays parked | Decision | You |
 | P2-32 | done | Y-03 resolved: Premium is switched on for the live site (checked 29 Nov) | Ops | You |
 
