@@ -3,6 +3,7 @@
 GET /api/career/skills                  the caller's verified + self-declared skills (free)
 GET /api/career/matches                 jobs ranked by match score; a count-only teaser without Premium
 GET /api/courses/{course_id}/career     jobs that use this course's skills (count free, list Premium)
+GET /api/catalog/courses/{slug}/career  public: skills a course teaches + a teaser of jobs using them
 
 Everything returns 404 while Premium Career is switched off.
 """
@@ -11,17 +12,26 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import require_role
 from app.database import get_db
-from app.models.course import Course
+from app.models.course import Course, CourseStatus
 from app.models.user import Role, User
 from app.services.career_profile import get_career_profile, preference_fit
 from app.services.premium import has_premium
 from app.services.site_features import get_site_features
-from app.services.skills import course_skill_keys, courses_teaching, match_job, norm, published_jobs, user_skills
+from app.services.skills import (
+    course_skill_keys,
+    course_skill_names,
+    courses_teaching,
+    match_job,
+    norm,
+    published_jobs,
+    user_skills,
+)
 
 router = APIRouter(prefix="/api", tags=["career"])
 
@@ -58,8 +68,10 @@ class MatchesRead(BaseModel):
 
 
 class CourseCareerRead(BaseModel):
+    course_id: UUID
     premium: bool
     job_count: int
+    skill_count: int  # skills the course teaches; the lesson Careers tab shows when this or job_count > 0
     jobs: list[MatchRead]
 
 
@@ -148,7 +160,52 @@ async def course_career(
     related.sort(key=lambda m: -m.score)
     premium = await has_premium(db, user)
     return CourseCareerRead(
+        course_id=course.id,
         premium=premium,
         job_count=len(related),
+        skill_count=len(course_skill_names(course)),
         jobs=await _to_reads(db, related[:3]) if premium else [],
+    )
+
+
+class PublicJobRead(BaseModel):
+    title: str
+    company_name: str
+    location: str | None
+    work_mode: str
+
+
+class PublicCourseCareerRead(BaseModel):
+    skills: list[str]
+    job_count: int
+    jobs: list[PublicJobRead]  # up to 3, best skill overlap first
+
+
+@router.get("/catalog/courses/{slug}/career", response_model=PublicCourseCareerRead)
+async def public_course_career(slug: str, db: AsyncSession = Depends(get_db)) -> PublicCourseCareerRead:
+    """Course page teaser: no auth, no slugs or apply links (job titles are public on the Jobs teaser)."""
+    await _require_enabled(db)
+    course = await db.scalar(
+        select(Course)
+        .where(Course.slug == slug, Course.status.in_((CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)))
+        .options(selectinload(Course.tools), selectinload(Course.tags))
+    )
+    if course is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
+    keys = course_skill_keys(course)
+    related = []
+    for job in await published_jobs(db):
+        overlap = len(keys & {norm(t.name) for t in job.tags})
+        if overlap:
+            related.append((overlap, job))
+    related.sort(key=lambda x: -x[0])  # stable: newest first among equal overlap
+    return PublicCourseCareerRead(
+        skills=course_skill_names(course),
+        job_count=len(related),
+        jobs=[
+            PublicJobRead(
+                title=job.title, company_name=job.company_name, location=job.location, work_mode=job.work_mode.value
+            )
+            for _, job in related[:3]
+        ],
     )

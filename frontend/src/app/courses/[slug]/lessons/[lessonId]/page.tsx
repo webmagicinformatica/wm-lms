@@ -202,16 +202,17 @@ export default async function LessonPage({
         ),
       });
     }
-    // Premium Career: jobs that use this course's skills.
+    // Premium Career: jobs that use this course's skills, and adding those
+    // skills to the CV (so the tab shows even before any job matches).
     const career =
       signedInWithAccess && siteFeatures.premium_enabled
         ? await apiFetch<CourseCareer>(`/api/courses/${course.id}/career`).catch(() => null)
         : null;
-    if (career && career.job_count > 0) {
+    if (career && (career.job_count > 0 || career.skill_count > 0)) {
       tabs.push({
         id: "careers",
         label: "Careers",
-        count: career.job_count,
+        count: career.job_count || null,
         content: <CourseCareerPanel career={career} />,
       });
     }

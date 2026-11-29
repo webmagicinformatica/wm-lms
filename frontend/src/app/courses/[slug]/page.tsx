@@ -41,6 +41,10 @@ import { NotifyMeForm } from "@/components/course/notify-me-form";
 import { ExpandableHtml } from "@/components/expandable-html";
 import { EnrolledCourseView } from "@/components/course/enrolled-course-view";
 import { isPracticeLab, LabKindIcon, PracticeBadge } from "@/components/lab-kind";
+import { CourseCareerTeaser } from "@/components/career/course-career-teaser";
+import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
+import type { PublicCourseCareer } from "@/lib/career";
+import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -93,6 +97,42 @@ export default async function CourseDetailPage({
   const unlockedBySubscription =
     course.included_in_subscription && subscription?.status === "ACTIVE";
   const firstLessonId = course.sections[0]?.lessons[0]?.id;
+
+  // Phase 2c/2d (Premium Career): skills + jobs teaser, and the course
+  // completion upgrade moment. Hidden entirely while Premium is off.
+  const [courseCareer, premium] = features.premium_enabled
+    ? await Promise.all([
+        apiFetch<PublicCourseCareer>(`/api/catalog/courses/${slug}/career`).catch(() => null),
+        getPremiumStatus(),
+      ])
+    : [null, null];
+  // shouldUpsell() is the rule; a logged-out visitor counts too if the
+  // status call failed (nobody logged out has Premium). Only learners and
+  // logged-out visitors can buy Premium, so instructors never see a prompt.
+  const upsell =
+    features.premium_enabled &&
+    (!session || session.role === "STUDENT") &&
+    (shouldUpsell(premium) || (!session && !premium?.active));
+  const courseLessons = course.sections.flatMap((s) => s.lessons);
+  const courseComplete = isEnrolled && courseLessons.length > 0 && courseLessons.every((l) => l.completed);
+  // At most one upgrade prompt per page: the completion nudge wins over the
+  // jobs overlay's button (the cards stay blurred).
+  const completionNudge =
+    courseComplete && upsell ? (
+      <UpgradeNudge
+        title="You finished this course: put it to work"
+        perks={[
+          "Add its skills to your CV in one click",
+          "See the jobs it qualifies you for",
+          "Practise the interview with an AI interviewer",
+        ]}
+        price={premium ? `${rupees(premium.monthly_price)} / 30 days` : undefined}
+        from="course-complete"
+      />
+    ) : null;
+  const careerTeaser = courseCareer ? (
+    <CourseCareerTeaser career={courseCareer} locked={!premium?.active} showCta={upsell && !completionNudge} />
+  ) : null;
 
   // Cheapest plan's price is shown on the "or subscribe" card so students can
   // compare it against the one-time price without leaving the page.
@@ -333,7 +373,21 @@ export default async function CourseDetailPage({
   );
 
   if (session?.role === "STUDENT" && (isEnrolled || unlockedBySubscription) && !comingSoon) {
-    return <EnrolledCourseView course={course} slug={slug} sidebar={sidebar} />;
+    return (
+      <EnrolledCourseView
+        course={course}
+        slug={slug}
+        sidebar={sidebar}
+        extra={
+          completionNudge || careerTeaser ? (
+            <>
+              {completionNudge}
+              {careerTeaser}
+            </>
+          ) : null
+        }
+      />
+    );
   }
 
   return (
@@ -399,6 +453,9 @@ export default async function CourseDetailPage({
                 Designed and reviewed by Dabeer, produced with AI, every lab tested.
               </p>
             </div>
+
+            {completionNudge}
+            {careerTeaser}
 
             {course.highlights.length > 0 && (
               <section className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-sm">
