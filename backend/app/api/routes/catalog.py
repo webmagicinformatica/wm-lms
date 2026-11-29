@@ -64,6 +64,7 @@ from app.services.certificate import check_and_issue_for_course
 from app.services.rewards import award_progress_rewards
 from app.services.enrollment_stats import course_enrollment_counts
 from app.services.notifications import touch_activity
+from app.services.premium_notifications import course_progress_saved
 from app.services.review_quality import review_problem
 from app.services.quiz import (
     PASS_THRESHOLD,
@@ -401,6 +402,9 @@ async def set_lesson_progress(
         awarded_milestones = (
             await award_progress_rewards(db, user, achievements=False)
         ).milestones
+        # A Premium member who just finished the course gets a push to add
+        # its skills to their CV (checked in the background, once per course).
+        course_progress_saved(user.id, course_id)
 
     return LessonProgressRead(
         completed=payload.completed,

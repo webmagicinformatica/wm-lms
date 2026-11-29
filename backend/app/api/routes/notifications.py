@@ -79,6 +79,9 @@ _PREFERENCE_COLUMNS = {
     "reminders_email": "notify_reminders_email",
     "new_courses_push": "notify_new_courses_push",
     "announcements_push": "notify_announcements_push",
+    "premium_tips_email": "premium_tips_email",
+    "premium_value_alerts": "premium_value_alerts",
+    "premium_expiry_reminders": "premium_expiry_reminders",
 }
 
 

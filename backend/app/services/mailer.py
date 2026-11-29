@@ -1,4 +1,5 @@
 import asyncio
+import html
 import logging
 import re
 import smtplib
@@ -160,7 +161,19 @@ async def send_email(to_email: str, subject: str, html_body: str, *, trigger_key
             raise
 
 
-async def _send_triggered_email(trigger_key: str, to_email: str, context: dict[str, str]) -> None:
+def _html_context(context: dict[str, str], html_keys: frozenset[str] | None) -> dict[str, str]:
+    """For the body: when `html_keys` is given, every other value is
+    HTML-escaped (quotes too), so free text such as a learner's name or a
+    job title from a company feed is safe even inside an attribute of an
+    admin-edited template. `html_keys` lists the values that are markup."""
+    if html_keys is None:
+        return context
+    return {k: (str(v) if k in html_keys else html.escape(str(v), quote=True)) for k, v in context.items()}
+
+
+async def _send_triggered_email(
+    trigger_key: str, to_email: str, context: dict[str, str], html_keys: frozenset[str] | None = None
+) -> None:
     """Everything from trigger lookup through the actual send is wrapped in
     one try/except: this whole coroutine runs unawaited via
     asyncio.create_task (see trigger_email below), so any exception that
@@ -172,10 +185,12 @@ async def _send_triggered_email(trigger_key: str, to_email: str, context: dict[s
     gmail_oauth_settings table raised here, uncaught, and every trigger
     (including password reset) silently no-opped."""
     async with _slots():
-        await _send_triggered_email_now(trigger_key, to_email, context)
+        await _send_triggered_email_now(trigger_key, to_email, context, html_keys)
 
 
-async def _send_triggered_email_now(trigger_key: str, to_email: str, context: dict[str, str]) -> None:
+async def _send_triggered_email_now(
+    trigger_key: str, to_email: str, context: dict[str, str], html_keys: frozenset[str] | None = None
+) -> None:
     subject = trigger_key
     async with AsyncSessionLocal() as db:
         try:
@@ -190,7 +205,7 @@ async def _send_triggered_email_now(trigger_key: str, to_email: str, context: di
             # Variables every template can use, on top of the trigger's own.
             context = {"site_url": get_settings().frontend_base_url.rstrip("/"), **context}
             subject = render_template(trigger.subject, context)
-            body = render_template(trigger.body_html, context)
+            body = render_template(trigger.body_html, _html_context(context, html_keys))
 
             await asyncio.to_thread(_send_sync, channel, settings, to_email, subject, body)
             db.add(
@@ -232,12 +247,17 @@ async def get_notify_email(db) -> str | None:
     return None
 
 
-def trigger_email(trigger_key: str, to_email: str, context: dict[str, str]) -> None:
+def trigger_email(
+    trigger_key: str, to_email: str, context: dict[str, str], *, html_keys: frozenset[str] | None = None
+) -> None:
     """Fire-and-forget: schedules the send on a fresh DB session so it never
     blocks or fails the caller's request. Never raises -- an unconfigured or
     disabled trigger, or a broken SMTP connection, just results in an
-    EmailLog(FAILED) row or no-op, not a 500 for the underlying action."""
-    _fire_and_forget(_send_triggered_email(trigger_key, to_email, context))
+    EmailLog(FAILED) row or no-op, not a 500 for the underlying action.
+
+    `html_keys`: when given, the subject gets the values as plain text and
+    the body gets every value HTML-escaped except these keys (markup)."""
+    _fire_and_forget(_send_triggered_email(trigger_key, to_email, context, html_keys))
 
 
 async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
@@ -276,6 +296,56 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         "meeting_url": "https://meet.google.com/abc-defg-hij",
         "slot_time": "Sat, 21 Nov 2026, 7:00 PM IST",
         "meet_link": "https://meet.google.com/abc-defg-hij",
+        # Premium Career triggers (app/services/premium_notifications.py)
+        "plan_period": "30 days",
+        "amount_paid": "₹399",
+        "paid_on": "29 Nov 2026",
+        "valid_until": "29 Dec 2026",
+        "order_ref": "Order WM-3F2A9C4E",
+        "receipt_lines": "<strong>Plan:</strong> Premium Career, 30 days<br><strong>Amount paid:</strong> ₹399<br>"
+        "<strong>Paid on:</strong> 29 Nov 2026<br><strong>Valid until:</strong> 29 Dec 2026",
+        "closing_note": "Order WM-3F2A9C4E. Your pass does not renew by itself, so nothing more will be charged; "
+        "we'll remind you before it ends. Questions? Just reply to this email.",
+        "welcome_heading": "Welcome to Premium Career",
+        "welcome_line": "thank you for joining. Your pass is active and everything is ready for you.",
+        "first_steps": "<h2>3 first steps</h2><p><strong>1. Finish your setup.</strong> About 3 minutes. Tell us the "
+        f'role you want, so job matches, CV tailoring and the AI coach fit you.</p><a class="btn" href="{site}/student/onboarding">'
+        "Finish setup</a><p><strong>2. Upload your CV.</strong> We read it into the CV builder, and you can check it "
+        f'against any job on the site. <a href="{site}/student/cv">Upload your CV</a></p><p><strong>3. Run your first '
+        "ATS check.</strong> Check your CV against a job you like and see which keywords are missing. "
+        f'<a href="{site}/student/career">Run an ATS check</a></p>',
+        "renewed_heading": "Thank you for renewing",
+        "renewed_line": "thank you. Your Premium Career pass has been extended. The new time starts where your old "
+        "pass ended, so you lose nothing.",
+        "match_reason": "86% match with your skills",
+        "published_on": "28 Nov 2026",
+        "expired_subject": "Your Premium Career pass has ended",
+        "expired_heading": "Your Premium pass has ended",
+        "expired_intro": "your Premium Career pass ended on 2 Dec 2026. Your CV, applications and interview history "
+        "are saved, and your courses carry on as before. Renew any time to pick up where you left off.",
+        "features_list": "<li><strong>Job matches</strong>: roles picked for your skills and goals</li>"
+        "<li><strong>CV builder and ATS check</strong>: a clean CV, checked against real job posts</li>"
+        "<li><strong>AI mock interviews</strong>: scored with feedback on every answer</li>",
+        "setup_url": f"{site}/student/onboarding",
+        "cv_url": f"{site}/student/cv",
+        "interview_url": f"{site}/student/interviews",
+        "applications_url": f"{site}/student/applications",
+        "dashboard_url": f"{site}/student",
+        "renew_url": f"{site}/premium?from=expiry-email",
+        "preferences_url": f"{site}/student/profile?tab=notifications",
+        "job_title": "DevOps Engineer",
+        "company_name": "Acme Cloud",
+        "job_location": "Bengaluru",
+        "match_score": "86",
+        "job_url": f"{site}/jobs/devops-engineer-acme-cloud",
+        "applied_on": "22 Nov 2026",
+        "days_left_text": "3 days",
+        "end_date": "2 Dec 2026",
+        "monthly_price": "₹399",
+        "yearly_price": "₹1,999",
+        "yearly_saving": "₹2,789",
+        "yearly_offer": "<p>Planning a longer job search? The 1-year pass is <strong>₹1,999</strong>, "
+        "which saves you ₹2,789 compared with twelve 30-day passes.</p>",
     }
     subject = render_template(trigger.subject, sample_context)
     body = render_template(trigger.body_html, sample_context)

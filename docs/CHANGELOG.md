@@ -14,6 +14,20 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   sender, sign in with managed identity (recommended, no key) or an access key (stored encrypted, shown only as its
   last 4 characters), **Test** with unsaved values, **Save**, and **Use server settings**. The card shows whether
   the settings are set in admin or on the server. Existing server setup keeps working unchanged.
+- **Homepage sells Premium Career** (P2-21, #121). Below Popular courses, visitors and free learners see a Premium
+  section: "Turn your learning into a job offer", six benefit tiles with small product visuals (matched jobs, CV
+  ATS check, AI cover letters, AI mock interviews, AI tutor, every mock test — real packs only), both prices
+  (one-time, no auto-renewal) and one Get Premium button. Swipeable on phones, ending at the price. Premium members
+  see a "Your Premium tools" strip instead; hidden for admins and when Premium is off.
+- **Premium notifications** (P2-23, #121). Welcome email with receipt on purchase or grant (renewal receipt when
+  extending), a push, and a **Getting started** checklist on the dashboard; day 1/3/7 tips for steps not done;
+  instant job-match alerts (push, or email), application follow-ups and "add these skills to your CV" after a
+  course; expiry reminders 7/3/1 days before and on/after the end, with the 1-year saving for 30-day buyers.
+  One Premium email a day at most, never 21:00-08:00 IST, every send recorded so nothing repeats; three new
+  switches in My Profile → Notifications; nine editable email triggers; "Premium passes" (New / Renewal / Granted)
+  in the daily report. Job alerts are for strong matches (80% or more of your skills, or one of your target roles);
+  several at once arrive as one notification, at most one every 4 hours. Admin grants read as a gift (no amount),
+  returning members get "Welcome back", and the second "pass ended" email has its own subject.
 
 - **Phase 3: Admin clarity** (#117). One **Premium** area (Revenue → Premium): Members (status, dates, days left,
   paid/granted, onboarding; grant, extend +30/+365, cancel; filters, search, CSV), Plan & prices, Revenue (pass sales,

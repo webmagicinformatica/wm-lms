@@ -41,6 +41,7 @@ from app.models.subscription import Subscription, SubscriptionPlan, Subscription
 from app.models.user import Role, User
 from app.services.career_profile import describe
 from app.services.premium import premium_subscription
+from app.services.premium_notifications import on_premium_granted
 
 router = APIRouter(prefix="/api/admin/premium", tags=["admin-premium"])
 
@@ -442,6 +443,7 @@ async def grant_premium(
     db.add(sub)
     await db.commit()
     await db.refresh(sub, attribute_names=["user"])
+    await on_premium_granted(db, target, sub, renewed=False, days=payload.days, stamp=now.strftime("%Y%m%d%H%M%S"))
     return (await _to_members(db, [sub], now))[0]
 
 
@@ -491,6 +493,9 @@ async def extend_premium(
         db.add(sub)
     await db.commit()
     assert sub.current_period_end is not None
+    await on_premium_granted(
+        db, target, sub, renewed=current is not None, days=payload.days, stamp=now.strftime("%Y%m%d%H%M%S")
+    )
     return ExtendResponse(user_id=str(user_id), ends=sub.current_period_end)
 
 

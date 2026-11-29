@@ -79,6 +79,16 @@ Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`)
 
 The old addresses (`/admin/subscriptions`, `/admin/subscription-plans`) redirect here.
 
+**What members hear from us** (automatic): a welcome email with the receipt the moment they pay (or when you
+give or extend Premium: it then says the pass is a gift from the WebMagic team, with no amount), tips on day 1,
+3 and 7 for steps they haven't done, job-match alerts for strong matches (80% or more of their skills, or one of
+their target roles; several at once arrive as one notification, at most one every 4 hours), a follow-up reminder a week after applying, and reminders 7, 3 and 1 days before their pass
+ends, on the day and 3 days after. At most one Premium email a day per learner, none between 9 pm and 8 am, and
+never to admins. Edit the wording in **Settings → Email & notifications → Email triggers** (the eight
+`premium_…` triggers and `application_followup`; each lists the variables you can use, and **Send test** shows
+a realistic example) or switch one off there. Learners choose which groups they get in their profile. The daily
+report email lists **Premium purchases**, each tagged New, Renewal or Granted, with plan and amount.
+
 **Who counts as Premium**: one rule everywhere. A person is Premium if they are an admin, or they hold an
 active pass that hasn't run out (no end date, or an end date still ahead). Instructors are not Premium
 unless they hold a pass. A pass stops counting the moment its end date passes. The **Premium** tile and

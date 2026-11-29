@@ -12,3 +12,11 @@ Date: 29 Nov 2026 (night). Items: P2-22, P2-26, P2-33, P2-34, P2-35.
 
 Automated: `npx tsc --noEmit -p .`, eslint on changed files, backend import, `alembic upgrade head` all pass.
 Not in this release (still building): P2-21 homepage Premium section, P2-23 Premium notifications.
+
+## Second release: P2-21 homepage + P2-23 Premium notifications
+
+Integrated on the release branch on 29 Nov (night). Notifications migration `e4b8c2d6f1a9` now follows the ACS
+migration `e3a7c9d1f5b2` (single head); `alembic upgrade head` → `downgrade -1` → `upgrade head` pass on the
+local DB. `tsc`, eslint on the changed files and the backend import pass. Homepage at 390 and 1280 px: Premium
+section renders, no horizontal scroll. Per-item reports: [`p2-21-home-premium.md`](p2-21-home-premium.md);
+P2-23 was reviewed (17 findings, all fixed) and checked with a 39-assertion script on a copy of local data.

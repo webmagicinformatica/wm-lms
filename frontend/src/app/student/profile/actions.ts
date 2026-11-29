@@ -169,12 +169,19 @@ export async function changePasswordAction(formData: FormData) {
 export async function updateNotificationPreferencesAction(formData: FormData) {
   // Unchecked checkboxes aren't submitted, so every preference is sent
   // explicitly: present = on, absent = off.
-  const payload: NotificationPreferences = {
+  const payload: Partial<NotificationPreferences> = {
     reminders_push: formData.has("reminders_push"),
     reminders_email: formData.has("reminders_email"),
     new_courses_push: formData.has("new_courses_push"),
     announcements_push: formData.has("announcements_push"),
   };
+  // The Premium rows are only on the form for Premium members; leave the
+  // saved choices alone for everyone else.
+  if (formData.has("premium_section")) {
+    payload.premium_tips_email = formData.has("premium_tips_email");
+    payload.premium_value_alerts = formData.has("premium_value_alerts");
+    payload.premium_expiry_reminders = formData.has("premium_expiry_reminders");
+  }
 
   try {
     await apiFetch<NotificationPreferences>("/api/me/notification-preferences", {

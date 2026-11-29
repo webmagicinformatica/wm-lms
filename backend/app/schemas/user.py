@@ -125,6 +125,10 @@ class NotificationPreferences(BaseModel):
     reminders_email: bool
     new_courses_push: bool
     announcements_push: bool
+    # Premium Career (app/services/premium_notifications.py)
+    premium_tips_email: bool = True
+    premium_value_alerts: bool = True
+    premium_expiry_reminders: bool = True
 
 
 class NotificationPreferencesUpdate(BaseModel):
@@ -132,3 +136,6 @@ class NotificationPreferencesUpdate(BaseModel):
     reminders_email: bool | None = None
     new_courses_push: bool | None = None
     announcements_push: bool | None = None
+    premium_tips_email: bool | None = None
+    premium_value_alerts: bool | None = None
+    premium_expiry_reminders: bool | None = None

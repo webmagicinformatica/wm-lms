@@ -59,3 +59,12 @@ class User(Base):
     notify_reminders_email: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     notify_new_courses_push: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     notify_announcements_push: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    # Premium Career notifications (app/services/premium_notifications.py):
+    # first-week tips, value alerts (job matches, application follow-ups,
+    # "add these skills to your CV") and pass expiry reminders. The welcome /
+    # renewal receipt always goes.
+    premium_tips_email: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    premium_value_alerts: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    premium_expiry_reminders: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    # The dashboard's Premium "Getting started" checklist, hidden for good.
+    premium_checklist_dismissed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

@@ -2143,6 +2143,10 @@ export type NotificationPreferences = {
   reminders_email: boolean;
   new_courses_push: boolean;
   announcements_push: boolean;
+  /** Premium Career members (backend services/premium_notifications.py). */
+  premium_tips_email: boolean;
+  premium_value_alerts: boolean;
+  premium_expiry_reminders: boolean;
 };
 
 // --- Admin dashboard (GET /api/admin/dashboard) + command-palette search ---
