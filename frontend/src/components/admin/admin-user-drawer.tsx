@@ -308,7 +308,7 @@ export function AdminUserDrawer({
                       {sub.current_period_end && ` · until ${formatDate(sub.current_period_end)}`}
                     </span>
                     <Link
-                      href="/admin/subscriptions"
+                      href={`/admin/premium?q=${encodeURIComponent(user.email)}`}
                       className="ml-auto font-medium underline underline-offset-2 hover:text-accent"
                     >
                       Manage

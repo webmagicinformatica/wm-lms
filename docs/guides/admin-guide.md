@@ -30,11 +30,23 @@ with that word); locations; include remote roles; AI reviews per day (keeps AI s
 
 ## Premium
 
-- **Careers & Sales → Premium & Subscriptions → Plan & prices**: sell Premium on/off, 30-day and 1-year
-  prices, the feature list shown on `/premium`.
-- **Members' passes**: who has Premium and until when; grant Premium manually (or run the
-  `grant_premium` script).
-- **Learners → Premium Members**: members and their onboarding status.
+Everything about Premium Career is in **Premium** (`/admin/premium`), on three tabs:
+
+- **Members**: one row per learner who has or had a pass: status (active, expiring within 7 days,
+  expired, cancelled), period (30-day, 1-year or custom), start and end dates, days left, source (paid or
+  granted) and onboarding (done, started, skipped, not started). Filter by Active / Expiring in 7 days /
+  Expired, search by name or email, **Export CSV**. **Give someone Premium** grants a free pass of 30 days,
+  1 year or no end date (or run the `grant_premium` script). **Manage** on a row: **+30 days** / **+1 year**
+  (added to the current end date, or a fresh pass from today if theirs has ended), **Set end date or note**,
+  **Cancel pass** (access ends at once; refunds are done in Razorpay).
+- **Plan & prices**: sell Premium on/off, the 30-day and 1-year prices, the feature list shown on
+  `/premium`. The older Trial/Standard monthly plans appear here under **Legacy plans** only while
+  Subscriptions is switched on in **Site Features**.
+- **Revenue**: Premium pass sales from paid orders (this month, last month, last 12 months by month,
+  30-day vs 1-year mix), active members, expiring in the next 7 days, repeat buyers. Passes don't renew, so
+  this is sales, not recurring revenue. Mock-test pack and course sales are in **Orders**.
+
+The old addresses (`/admin/subscriptions`, `/admin/subscription-plans`) redirect here.
 - **Upgrade prompts**: the Free/Premium badge, profile menu plan row, **Go Premium** menu link, dashboard
   banner, skills and jobs on course pages, **Add this course's skills to my CV**, and the prompts after
   a mock test and on course completion only appear while Premium is switched on in **Site Features**.

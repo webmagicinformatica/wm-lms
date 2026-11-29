@@ -123,7 +123,7 @@ export default async function AdminSiteFeaturesPage({
 
         <p className="text-xs text-muted">
           Premium Career&apos;s prices and feature list are in{" "}
-          <Link href="/admin/subscriptions?tab=plans" className="text-accent underline">Subscriptions &amp; Plans → Plans</Link>.
+          <Link href="/admin/premium/plan" className="text-accent underline">Premium → Plan &amp; prices</Link>.
         </p>
 
         <SubmitButton className="self-start rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover">

@@ -132,8 +132,11 @@ export default async function AdminUserDetailPage({
             ) : (
               <p className="text-sm text-muted">No live subscription.</p>
             )}
-            <Link href="/admin/subscriptions" className="w-fit text-sm font-medium underline underline-offset-2 hover:text-accent">
-              Manage subscriptions
+            <Link
+              href={`/admin/premium?q=${encodeURIComponent(user.email)}`}
+              className="w-fit text-sm font-medium underline underline-offset-2 hover:text-accent"
+            >
+              Manage Premium
             </Link>
           </SectionCard>
 

@@ -70,6 +70,7 @@ from app.api.routes import job_feed
 from app.api.routes import career_tools
 from app.api.routes import cv
 from app.api.routes import onboarding
+from app.api.routes import admin_premium
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -140,3 +141,4 @@ api_router.include_router(job_feed.router)
 api_router.include_router(career_tools.router)
 api_router.include_router(cv.router)
 api_router.include_router(onboarding.router)
+api_router.include_router(admin_premium.router)
