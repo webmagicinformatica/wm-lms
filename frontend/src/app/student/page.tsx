@@ -57,7 +57,7 @@ export default async function StudentDashboard() {
         ? activity.studied_today
           ? `You're on a ${activity.streak_days}-day streak. Nice work today.`
           : `You're on a ${activity.streak_days}-day streak. One more lesson today keeps it going.`
-        : "Complete a lesson today to start a streak.";
+        : "Here's where you left off.";
 
   // Plan state and the one upgrade prompt. Admins count as active, so they
   // never see a prompt; neither do Premium learners.
@@ -70,13 +70,28 @@ export default async function StudentDashboard() {
         : null;
   const careerMode = data.premiumEnabled && premium?.active ? "premium" : data.premiumEnabled && upsell ? "locked" : null;
 
+  const career = careerMode ? (
+    <CareerSnapshot
+      mode={careerMode}
+      matches={data.jobMatches}
+      applications={data.applications}
+      interviews={data.interviews}
+      price={premium ? rupees(premium.monthly_price) : null}
+    />
+  ) : null;
+  // Seconds after sign-up, courses and tracks come first; the locked career
+  // card waits until after them.
+  const careerLast = isNewLearner && careerMode === "locked";
+  // The Welcome card already shows the top 2 recommendations.
+  const laterRecs = (recommendations ?? []).slice(2);
+
   const hero =
     summaries === null ? (
       <CoursesUnavailableCard />
     ) : resume ? (
       <ContinueCard course={resume} upNext={data.upNext} otherInProgress={inProgress.length - 1} />
     ) : isNewLearner ? (
-      <WelcomeCard firstName={firstName} />
+      <WelcomeCard firstName={firstName} recommendations={recommendations ?? []} />
     ) : (
       <AllDoneCard recommendation={recommendations?.[0]} />
     );
@@ -97,36 +112,32 @@ export default async function StudentDashboard() {
       {data.premiumEnabled && <OnboardingNudge />}
       <DashboardHeader firstName={firstName} timeZone={timeZone} subtitle={subtitle} plan={plan} />
 
-      {/* Phone order: Continue, Today, Career snapshot, tracks, courses, rewards. */}
-      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-6">
+      {/* Phone order: Continue, Today, Career snapshot, tracks, courses, rewards.
+          The Today column keeps 19rem so the week dots never overlap near 1024px. */}
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(19rem,1fr)] lg:gap-6">
         {hero}
         <TodayPanel
           activity={activity}
           points={myRank ? myRank.points : leaderboard ? 0 : null}
           inProgress={summaries ? inProgress.length : null}
           completed={completedCount}
+          isNewLearner={isNewLearner}
         />
       </div>
 
-      {careerMode && (
-        <CareerSnapshot
-          mode={careerMode}
-          matches={data.jobMatches}
-          applications={data.applications}
-          interviews={data.interviews}
-          price={premium ? rupees(premium.monthly_price) : null}
-        />
-      )}
+      {!careerLast && career}
 
       {data.tracks ? <TracksSection tracks={data.tracks} /> : <TracksFallback />}
 
-      {summaries && (
+      {summaries && (!isNewLearner || laterRecs.length > 0) && (
         <KeepLearning
           inProgress={inProgress.slice(1)}
-          recommendations={recommendations}
+          recommendations={isNewLearner ? laterRecs : recommendations}
           allCompleted={active.length > 0}
         />
       )}
+
+      {careerLast && career}
 
       <RewardsStrip
         activity={activity}
@@ -135,6 +146,7 @@ export default async function StudentDashboard() {
         leaderboard={leaderboard}
         userId={session.userId}
         closest={closestToDone}
+        referrals={data.referrals}
       />
 
       <div className={`grid min-w-0 gap-4 md:grid-cols-2 ${bottomCards.length >= 3 ? "xl:grid-cols-3" : ""}`}>

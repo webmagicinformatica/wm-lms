@@ -16,24 +16,28 @@ top of the page.
 | **Career & Jobs** (Premium) | **Jobs for you** · **CV Builder** · **Applications** · **Mock interviews** |
 | **Premium** | What Premium includes and how to buy it |
 | **Certificates** | Certificates you've earned, with LinkedIn sharing |
-| **Rewards** | **Milestones** · **Achievements** · **Leaderboard** |
-| **Refer Friends** | Two friends who sign up and learn = one free mock test |
 | **Community**, **Saved Articles** | Discussions and articles you saved |
 
-Your profile opens from your name card at the top of the sidebar.
+Your profile opens from your name card at the top of the sidebar. **Rewards** (Milestones · Achievements ·
+Leaderboard) and **Refer Friends** open from their cards on the dashboard.
 
 The dashboard itself, top to bottom (the same order on a phone):
 
 - **Continue learning**: the course you studied last, your current lesson, a progress ring, **Resume** and
-  the next two lessons. New learners see a welcome card with three first steps instead.
+  the next two lessons. New learners see a welcome card instead: three first steps (pick a course, start a
+  career track, try a mock test) and two suggested first courses.
 - **Today**: your streak with this week's days, lessons this week vs last week, points and course counts.
+  Until you finish your first lesson it shows just the week and one line on how to start a streak.
 - **Career snapshot** (while Premium is on): Premium members see jobs matched, applications by status and
   their latest mock interview score. On the free plan the same card is blurred with one **Get Premium**
-  button.
-- **Your tracks**: your top two paths or tracks with progress (or suggested tracks), then courses in
-  progress and **Recommended for you**.
-- **Rewards**: next milestone, latest badges and leaderboard rank; then **Saved lessons** (bookmarks) and,
-  while live training is on, upcoming live sessions.
+  button underneath (for a brand-new account it sits lower, after tracks and courses).
+- **Your tracks** / **Tracks for you**: two track cards. Tracks you started come first, then tracks you're
+  part-way into through their courses (marked "Suggested · you've started its courses", with **Start this
+  track**), then recommended tracks ("Suggested for you"). Then courses in progress and **Recommended for
+  you**.
+- **Rewards**: next milestone, latest badges, leaderboard rank and **Refer a friend** (how many more
+  sign-ups until your next free mock-test pack, and a **Share your link** button that opens Refer Friends);
+  then **Saved lessons** (bookmarks) and, while live training is on, upcoming live sessions.
 
 ## Courses, paths and tracks
 

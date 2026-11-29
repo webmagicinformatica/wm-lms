@@ -20,6 +20,14 @@ import type {
   User,
 } from "@/lib/types";
 
+/** The referral numbers the dashboard's Refer a friend cell uses. */
+export type DashboardReferrals = {
+  signups: number;
+  credits_available: number;
+  next_credit_in: number;
+  per_credit: number;
+};
+
 // Fallback when the activity call fails; matches the backend's default.
 export const DEFAULT_TZ = "Asia/Kolkata";
 
@@ -42,6 +50,7 @@ export type DashboardData = {
   /** Premium learners only (the endpoints answer 402 otherwise). */
   applications: Applications | null;
   interviews: InterviewListItem[] | null;
+  referrals: DashboardReferrals | null;
   /** The lesson Resume opens, then what follows it. */
   upNext: UpNextLesson[] | null;
 };
@@ -78,6 +87,7 @@ export async function loadDashboard(): Promise<DashboardData> {
     jobsResult,
     applicationsResult,
     interviewsResult,
+    referralsResult,
   ] = await Promise.allSettled([
     getMe(),
     getEnrollmentSummaries(),
@@ -89,11 +99,12 @@ export async function loadDashboard(): Promise<DashboardData> {
     apiFetch<MilestoneStudent[]>("/api/student/milestones"),
     apiFetch<AchievementStudent[]>("/api/student/achievements"),
     apiFetch<StudentTracks>("/api/student/tracks"),
-    premiumEnabled ? apiFetch<CareerMatches>("/api/career/matches?limit=3") : Promise.resolve(null),
+    premiumEnabled ? apiFetch<CareerMatches>("/api/career/matches?limit=1") : Promise.resolve(null),
     careerTools ? apiFetch<Applications>("/api/applications") : Promise.resolve(null),
     careerTools
       ? apiFetch<{ items: InterviewListItem[] }>("/api/interviews").then((r) => r.items)
       : Promise.resolve(null),
+    apiFetch<DashboardReferrals>("/api/student/referrals"),
   ]);
 
   // requireRole only verifies the access_token cookie's signature/expiry
@@ -130,6 +141,7 @@ export async function loadDashboard(): Promise<DashboardData> {
     jobMatches: settled(jobsResult),
     applications: settled(applicationsResult),
     interviews: settled(interviewsResult),
+    referrals: settled(referralsResult),
     upNext,
   };
 }

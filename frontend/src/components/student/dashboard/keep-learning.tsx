@@ -1,14 +1,15 @@
 import Link from "next/link";
 
 import { CourseBanner } from "@/components/course-banner";
-import { BookOpenIcon, ChevronRightIcon } from "@/components/ui/icons";
+import { BookOpenIcon, ChevronRightIcon, LayersIcon } from "@/components/ui/icons";
 import { continueHref } from "@/lib/student";
 import type { CourseRecommendation, StudentEnrollmentSummary } from "@/lib/types";
 
 import { CARD, FOCUS, ProgressBar, SectionHeader, plural } from "./ui";
 
-// Fill the row whatever the count (the API returns up to 4).
-const REC_COLS: Record<number, string> = { 1: "lg:grid-cols-2", 2: "lg:grid-cols-2", 3: "xl:grid-cols-3", 4: "xl:grid-cols-4" };
+// Fill the row whatever the count (the API returns up to 4). A single
+// suggestion gets a "Browse the catalog" tile beside it.
+const REC_COLS: Record<number, string> = { 1: "md:grid-cols-2", 2: "lg:grid-cols-2", 3: "xl:grid-cols-3", 4: "xl:grid-cols-4" };
 
 const ROW = `group flex min-h-16 items-center gap-3 rounded-xl p-2 transition-colors hover:bg-background ${FOCUS}`;
 
@@ -95,6 +96,26 @@ function RecommendationCard({ rec, wide }: { rec: CourseRecommendation; wide: bo
   );
 }
 
+function BrowseTile() {
+  return (
+    <li className="min-w-0">
+      <Link
+        href="/courses"
+        className={`group flex h-full min-h-28 items-center gap-3 rounded-2xl border border-dashed border-border p-4 text-sm transition-colors hover:border-accent/70 ${FOCUS}`}
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-background text-muted ring-1 ring-border">
+          <LayersIcon className="h-5 w-5" />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="font-semibold text-foreground">Browse the catalog</span>
+          <span className="text-xs text-muted">Self-paced courses with hands-on labs and certificates.</span>
+        </span>
+        <ChevronRightIcon className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
+      </Link>
+    </li>
+  );
+}
+
 /**
  * In-progress courses (other than the one in the hero) beside recommended
  * courses. With nothing else in progress, recommendations get the full width.
@@ -130,6 +151,7 @@ export function KeepLearning({
           {recs.map((rec) => (
             <RecommendationCard key={rec.course_id} rec={rec} wide={recs.length <= 2} />
           ))}
+          {recs.length === 1 && <BrowseTile />}
         </ul>
       </section>
     );

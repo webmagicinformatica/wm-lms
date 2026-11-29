@@ -40,7 +40,7 @@ export function ContinueCard({
   return (
     <section aria-labelledby="continue-heading" className={`${CARD} relative flex flex-col overflow-hidden`}>
       <Glow />
-      <div className="relative flex flex-col gap-5 p-5 sm:p-6">
+      <div className="relative flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -102,10 +102,11 @@ export function ContinueCard({
         </div>
       </div>
 
-      <div className="relative mt-auto border-t border-border bg-background/50 px-5 py-4 sm:px-6">
+      <div className="relative border-t border-border bg-background/50 px-5 py-4 sm:px-6">
         <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-muted">Up next</h3>
+        {/* Beside the Today panel (lg+) the hero is narrow: one lesson per row. */}
         {following.length > 0 ? (
-          <ol className="grid gap-2 sm:grid-cols-2">
+          <ol className={`grid gap-2 ${following.length === 2 ? "sm:grid-cols-2 lg:grid-cols-1" : ""}`}>
             {following.map((lesson) => (
               <li key={lesson.lesson_id} className="min-w-0">
                 <Link
