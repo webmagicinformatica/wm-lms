@@ -4,6 +4,10 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **Paths & tracks** (#113): a track is yours only after **Start this track**; Your tracks / You're already
+  part-way into these / Recommended are separate. **Certificates** moved under Learn; **Rewards** and
+  **Refer Friends** moved to the dashboard.
+
 - **Phase 2: Premium awareness** (#112). While Premium is on: Free/Premium badge in the header and a plan
   row with **Upgrade to Premium** in the profile menu; **Go Premium** in the site menu for visitors;
   "Free plan" in the student sidebar; dismissible free-plan banner on the dashboard; **Ask AI** made
