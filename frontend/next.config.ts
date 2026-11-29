@@ -96,6 +96,8 @@ const cspHeader = Object.entries(csp)
 const nextConfig: NextConfig = {
   output: "standalone",
   devIndicators: false,
+  // CV uploads (app/student/cv/actions.ts) are up to 5 MB.
+  experimental: { serverActions: { bodySizeLimit: "6mb" } },
   images: {
     remotePatterns: [
       {

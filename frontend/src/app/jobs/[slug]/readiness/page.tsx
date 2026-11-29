@@ -73,6 +73,21 @@ export default async function JobReadinessPage({ params }: { params: Promise<{ s
           </div>
         </section>
 
+        {r.premium && (
+          <div className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm">
+              <span className="font-semibold">Applying?</span>{" "}
+              <span className="text-muted">Get a version of your CV tailored to this role, ready to download.</span>
+            </p>
+            <Link
+              href={`/student/cv?job=${slug}`}
+              className="shrink-0 rounded-lg bg-accent px-4 py-2 text-center text-sm font-semibold text-accent-foreground hover:bg-accent-hover"
+            >
+              Tailor my CV
+            </Link>
+          </div>
+        )}
+
         {!r.premium ? (
           <section className="flex flex-col items-start gap-3 rounded-2xl border border-accent/40 bg-accent/5 p-5">
             <p className="font-semibold text-foreground">
