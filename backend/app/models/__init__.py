@@ -87,6 +87,7 @@ from app.models.quiz_attempt import QuizAttempt
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.reference_document import CourseReferenceDocAttachment, ReferenceDocument
 from app.models.saved_job import SavedJob
+from app.models.job_feed import JobCandidate, JobFeedSettings, JobSource
 from app.models.seo_settings import SeoSettings
 from app.models.site_content import FooterColumn, FooterLink, FooterSettings, MenuItem
 from app.models.student_profile import StudentProfile
@@ -279,4 +280,7 @@ __all__ = [
     "SeoSettings",
     "WorkMode",
     "SavedJob",
+    "JobSource",
+    "JobCandidate",
+    "JobFeedSettings",
 ]

@@ -89,6 +89,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     label: "Careers & Sales",
     items: [
       { label: "Jobs & Candidates", href: "/admin/jobs", activePrefixes: ["/admin/jobs", "/admin/candidates"] },
+      { label: "Job Feed & Approvals", href: "/admin/job-feed", activePrefixes: ["/admin/job-feed"] },
       { label: "Orders & Revenue", href: "/admin/orders" },
       {
         label: "Premium & Subscriptions",

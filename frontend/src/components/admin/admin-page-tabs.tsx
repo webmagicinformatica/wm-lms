@@ -64,6 +64,9 @@ export const MAIL_TABS = [
 
 export const CAREERS_TABS = [
   { label: "Jobs", href: "/admin/jobs" },
+  { label: "Job feed", href: "/admin/job-feed" },
+  { label: "Companies", href: "/admin/job-feed/companies" },
+  { label: "Feed settings", href: "/admin/job-feed/settings" },
   { label: "Candidates", href: "/admin/candidates" },
 ];
 

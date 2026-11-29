@@ -77,6 +77,7 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 | Premium onboarding (situation, target roles, CV, profile) | `models/career_profile.py`, `routes/onboarding.py`, `app/student/onboarding` | Premium Members |
 | Verified skills + job matching | `services/skills.py`, `routes/career.py`, `app/student/career` | Careers & Sales → Jobs & Candidates |
 | AI job assessments, "Am I eligible?", AI career coach | `services/job_assessments.py`, `routes/job_readiness.py`, `app/jobs/[slug]/readiness` | job page in admin shows assessment + Regenerate |
+| **Job feed from company career pages** (Greenhouse, Lever, Ashby, SmartRecruiters, Workable public boards → title/location filter → dedupe → AI review → approval queue; daily after 06:00 IST from the hourly loop in `main.py`; roles that leave a board are unpublished) | `models/job_feed.py`, `services/job_feed.py`, `routes/job_feed.py`, `app/admin/job-feed` | Careers & Sales → Job Feed & Approvals (queue, Companies, Feed settings); script `fetch_jobs` |
 | CV upload (AI parse) + CV builder (4 themes, PDF, AI improve, tailor to job) | `services/cv.py`, `routes/cv.py`, `app/student/cv`, `components/cv` | n/a |
 | AI course assistant ("Ask AI" in lessons) | `services/course_assistant.py`, `docs/course-assistant.md` | Site Features switch (currently OFF) |
 | AI Models (Anthropic, Azure OpenAI, OpenAI-compatible) | `services/ai_providers.py`, `routes/ai_providers.py` | Settings → AI Models |
@@ -116,8 +117,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 
 - **Done:** test user `dab8106` has Premium Career until 29 Nov 2027.
 - **Next, in order:**
-  1. Jobs from company career pages (Greenhouse/Lever/Ashby/SmartRecruiters/Workable public boards) + AI agent +
-     admin approval queue. No LinkedIn scraping. No Adzuna.
+  1. ~~Jobs from company career pages~~ shipped (see TRACKER).
   2. ATS check + AI cover letter.
   3. Application tracker + weekly job alerts.
   4. AI mock interview per role.
@@ -130,6 +130,9 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   the Microsoft/Azure account if it uses the same password).
 
 ## 9. Known gotchas
+
+- The job feed uses `httpx2` (bundled with the anthropic SDK), like `ai_providers.py`; plain `httpx` isn't installed.
+- Job descriptions imported by the feed are sanitised with `nh3` before storage, because job pages render description HTML directly.
 
 - Cloudflare blocks non-browser requests to the site (error 1010). Use server scripts via Actions instead.
 - The Next.js dev overlay shows "1 issue" (a hydration warning from the root layout's head scripts). It predates this
