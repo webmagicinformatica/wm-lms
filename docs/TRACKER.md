@@ -61,8 +61,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-26 | done | Paths & tracks (and dashboard track cards): use the track and course images; less plain (#120) | Frontend | Claude |
 | P2-27 | done | Student sidebar: Certificates (now a My Learning tab) and Browse Catalog removed; My Tracks and Mock Tests added (#116) | Frontend | Claude |
 | P2-28 | done | Error log fixes: daily come-back reminders sent ~530 emails at once and exhausted the DB connections (all failed, plus that day's daily report) → background emails now send at most 4 at a time; deleting a course with discussion posts crashed → clear 409 message (#116) | Backend | Claude |
-| P2-21 | done | Homepage sells Premium Career (what it adds, price, CTA) (#PR_REL2) | Frontend | Claude |
-| P2-23 | done | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note (#PR_REL2) | Full stack | Claude |
+| P2-21 | done | Homepage sells Premium Career (what it adds, price, CTA) (#121) | Frontend | Claude |
+| P2-23 | done | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note (#121) | Full stack | Claude |
 | P2-30 | done | Admin email pages (Email sending + Gmail): says plainly that Azure Communication Services sends all email; old Gmail SMTP record folded away as "backup, not used" (owner: why does it show Google SMTP?) (#119) | Frontend | Claude |
 | P2-29 | in_progress | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts) | Ops | Claude |
 | P2-22 | done | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in (#120) | Frontend | Claude |
