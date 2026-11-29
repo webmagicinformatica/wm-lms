@@ -66,6 +66,7 @@ from app.api.routes import premium
 from app.api.routes import career
 from app.api.routes import youtube
 from app.api.routes import job_readiness
+from app.api.routes import cv
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -132,3 +133,4 @@ api_router.include_router(premium.router)
 api_router.include_router(career.router)
 api_router.include_router(youtube.router)
 api_router.include_router(job_readiness.router)
+api_router.include_router(cv.router)

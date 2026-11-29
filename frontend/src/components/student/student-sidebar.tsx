@@ -132,6 +132,7 @@ export function StudentSidebar({
         ...(premium
           ? [
               { label: "Career & Jobs", href: "/student/career", icon: BriefcaseIcon },
+              { label: "CV Builder", href: "/student/cv", icon: NewspaperIcon },
               { label: "Premium", href: "/premium", icon: SparkleIcon },
             ]
           : []),

@@ -31,7 +31,7 @@ const FEATURES: { title: string; text: string; soon?: boolean }[] = [
   { title: "Every certification mock test", text: "Full-length, timed practice exams with explanations for AWS, Azure, Google Cloud and more." },
   { title: "AI course assistant", text: "Ask questions inside any course and get answers from its own lessons, with links to the source." },
   { title: "Jobs matched to your skills", text: "See roles that fit what you've completed, your match score, and the course that closes each gap." },
-  { title: "CV builder and AI tailoring", text: "A CV built from your verified skills, tailored to each job, with an ATS keyword check.", soon: true },
+  { title: "CV builder and AI tailoring", text: "Upload your CV or build one from your verified skills, pick a theme, download it as PDF and tailor it to each job with AI." },
   { title: "Interview prep per role", text: "AI mock interviews with feedback for the exact role you're applying to.", soon: true },
   { title: "Application tracker and job alerts", text: "Track every application and get new matching jobs every week.", soon: true },
 ];
