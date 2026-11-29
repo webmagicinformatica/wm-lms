@@ -14,9 +14,9 @@ function tone(score: number, max: number) {
   return "text-red-700 dark:text-red-400";
 }
 
-export function StartRoleInterview({ suggestions }: { suggestions: string[] }) {
+export function StartRoleInterview({ suggestions, initialRole }: { suggestions: string[]; initialRole?: string }) {
   const router = useRouter();
-  const [role, setRole] = useState(suggestions[0] ?? "");
+  const [role, setRole] = useState(initialRole || suggestions[0] || "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 

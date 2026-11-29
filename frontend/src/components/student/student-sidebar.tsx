@@ -12,6 +12,7 @@ import {
   RouteIcon,
   BriefcaseIcon,
   CalendarIcon,
+  CompassIcon,
   ExternalLinkIcon,
   HomeIcon,
   NewspaperIcon,
@@ -144,7 +145,10 @@ export function StudentSidebar({
       label: "Career",
       items: premium
         ? [
-            { label: "Jobs for you", href: "/student/career", icon: BriefcaseIcon },
+            // Career home (P4-02) is the Career landing page; free learners see its locked preview.
+            { label: "Career home", href: "/student/career/home", icon: CompassIcon },
+            // Exact, so it doesn't light up on Career home (/student/career/home).
+            { label: "Jobs for you", href: "/student/career", icon: BriefcaseIcon, exact: true },
             { label: "CV Builder", href: "/student/cv", icon: NewspaperIcon },
             { label: "Applications", href: "/student/applications", icon: CheckCircleIcon },
             { label: "Mock Interviews", href: "/student/interviews", icon: ChatIcon },

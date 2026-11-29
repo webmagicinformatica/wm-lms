@@ -4,6 +4,18 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **Richer Premium onboarding and Career home** (P4-01, P4-02). Onboarding now has one topic per step with a
+  progress bar, **Skip this step** on optional steps and resume where you left off. New questions: current and
+  expected CTC (lakhs per year), 1-5 self-rating for your target roles' skills plus weak areas, education and
+  graduation year, how you want job alerts (instant / weekly / off, the same setting as Profile →
+  Notifications), and an optional WhatsApp number (stored only; nothing is sent). Members who finished
+  onboarding earlier get a one-time **Complete your profile** card; everything is editable in My Profile →
+  Career profile. Jobs whose listed pay is below your expected CTC, or that ask for far more experience, move
+  down your matches; mock interviews and the AI coach focus on your weak areas; education fills an empty CV.
+  New **Career home** (first item under Career, and where you land after onboarding and from the welcome
+  email): top 3 matches, CV score with the next fix, the next mock interview to practise, applications by stage
+  with follow-ups due, and your latest mock-test result. Free learners see a locked preview.
+
 - **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
   certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track
   cards on Paths & tracks and the dashboard; job pages say **Hiring company**; **Email sending** lets admins configure

@@ -63,7 +63,10 @@ Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`)
 
 - **Members**: one row per learner who has or had a pass: status (active, expiring within 7 days,
   expired, cancelled), period (30-day, 1-year or custom), start and end dates, days left, source (paid or
-  granted) and onboarding (done, started, skipped, not started). Filter by Active / Expiring in 7 days /
+  granted) and onboarding (done, started, skipped, not started). A member's onboarding summary (under
+  **Manage**) now also lists current/expected CTC, self-rated skills, weak areas and education when they gave
+  them; the optional WhatsApp number is stored but never shown in summaries or sent to the AI, and no WhatsApp
+  messages are sent. Filter by Active / Expiring in 7 days /
   Expired, search by name or email, **Export CSV**.
   - **Give someone Premium** grants a free pass of 30 days, 1 year or no end date (or run the
     `grant_premium` script).

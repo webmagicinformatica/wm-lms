@@ -11,8 +11,10 @@ import { StartRoleInterview } from "@/components/career/mock-interview";
 
 export const metadata: Metadata = { title: "Mock interviews", robots: { index: false } };
 
-export default async function InterviewsPage() {
+export default async function InterviewsPage({ searchParams }: { searchParams: Promise<{ role?: string }> }) {
   await requireRole("ADMIN", "STUDENT");
+  // Career home's "Practise now" passes the suggested role.
+  const role = ((await searchParams).role ?? "").slice(0, 200);
   if (!(await getSiteFeatures()).premium_enabled) notFound();
 
   let data: { items: InterviewListItem[]; target_roles: string[] } | null = null;
@@ -41,7 +43,7 @@ export default async function InterviewsPage() {
         <>
           <section className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5">
             <h2 className="text-lg font-semibold">Start a new interview</h2>
-            <StartRoleInterview suggestions={data.target_roles} />
+            <StartRoleInterview suggestions={data.target_roles} initialRole={role} />
           </section>
           <section className="flex flex-col gap-3">
             <h2 className="text-lg font-semibold">Your interviews</h2>

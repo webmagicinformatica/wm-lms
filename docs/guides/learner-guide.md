@@ -14,7 +14,7 @@ top of the page.
 | **My Learning** | **Courses** (in progress / completed / all) · **Paths & tracks** · **Bookmarks** · **Certificates** |
 | **My Tracks** | The learning paths, career tracks and certification tracks you started |
 | **Mock Tests** | Certification practice exams |
-| **Career** (Premium) | **Jobs for you**, **CV Builder**, **Applications**, **Mock Interviews**, each its own item |
+| **Career** (Premium) | **Career home** first, then **Jobs for you**, **CV Builder**, **Applications**, **Mock Interviews**, each its own item |
 | **Premium** | What Premium includes and how to buy it (hidden once you have Premium) |
 | **Community**, **Saved Articles** | Discussions and articles you saved |
 
@@ -59,6 +59,14 @@ get every pack with Premium.
 
 ₹399 for 30 days or ₹1,999 for a year (prepaid; it doesn't renew by itself). It adds:
 
+- **Career home** (first item under Career): your job search on one page. Your top 3 matched jobs (with
+  "Your target role", and a note when a job's listed pay is below your expected CTC or it asks for much more
+  experience), your **CV score** with the single next fix, the **next mock interview** to practise (a weak
+  area you picked, or a skill your best match asks for; **Practise now** opens it with the role filled in),
+  **applications by stage** with **follow-ups due** (applied a week ago or more and still waiting), and your
+  latest **mock-test result** with the pass mark and your weakest area. You land here after onboarding. On
+  the free plan the page shows a blurred preview with one **Get Premium** button.
+
 - **Jobs for you**: jobs matched to your verified skills, from companies' own career pages, with your
   match score and the course that closes each gap.
 - **"Am I eligible?"** on every job: a skills test for the role, likely interview questions with what a
@@ -78,8 +86,28 @@ get every pack with Premium.
   out of 10 with feedback and a model answer, then you get an overall score and what to work on.
 - **AI course assistant** and **every mock test**.
 
-After buying Premium, a short onboarding asks about your situation, target roles and CV, so matching and
-the AI tools fit you.
+After buying Premium, a short onboarding (one topic per step, with a progress bar) asks about:
+
+1. **About you**: your situation and years of experience.
+2. **Your goal**: target roles, when you want to start, work mode and cities.
+3. **Pay** (optional): current and expected CTC in lakhs per year, and notice period. Only you and the AI
+   coach see it; jobs that list lower pay than you expect move down your matches.
+4. **Skills** (optional): rate yourself 1 to 5 in the skills your target roles ask for (your verified course
+   skills come first) and pick up to 5 **weak areas**. Mock interviews and the AI coach focus on these first.
+5. **Education** (optional): degree, field, college and graduation year. It goes into your CV when the CV has
+   no education yet, and the year helps skip jobs that ask for far more experience.
+6. **Your CV** and 7. **Profile** (headline, links, skills, study hours).
+8. **Job alerts** (optional): **As soon as there's a strong match** (push or email, plus the Monday email),
+   **Weekly email only**, or **Off**. This is the same setting as "Job matches and follow-ups" in My Profile →
+   Notifications and the weekly switch on Applications. You can also add a **WhatsApp number**: it is only
+   stored for now, no WhatsApp messages are sent.
+
+Optional steps have **Skip this step**. If you leave half-way, you pick up at the step you stopped. When you
+finish you land on **Career home**. Change any answer later in **My Profile → Career profile → Job search
+details**.
+
+Members who finished onboarding before these questions were added see a one-time **Complete your profile**
+card (on Career home and the dashboard) that opens just the four new steps. **×** hides it for good.
 
 ### Emails and reminders for Premium members
 
