@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.access import has_premium_access
+from app.core.access import has_old_plan_premium_perks
 from app.core.deps import get_current_user
 from app.database import get_db
 from app.models.user import Role, User
@@ -22,7 +22,9 @@ async def presign_upload(
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN, detail="Only students can upload a CV"
             )
-        if not await has_premium_access(db, user):
+        # Old-plan perk (open to everyone while old subscriptions are off),
+        # not the Premium Career rule.
+        if not await has_old_plan_premium_perks(db, user):
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="CV upload is a Premium subscription feature",

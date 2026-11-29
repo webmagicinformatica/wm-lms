@@ -3,12 +3,23 @@ Razorpay orders (orders.premium_days). A paid pass creates or extends a
 PREMIUM Subscription row, so admins can also grant Premium manually from
 Admin > Subscriptions. Everything is hidden while
 SiteFeatures.premium_enabled is off. Name, prices and the feature list
-are the PREMIUM plan definition."""
+are the PREMIUM plan definition.
+
+WHO IS PREMIUM -- this module is the only place that decides it:
+an admin, or a user with an ACTIVE, unexpired PREMIUM subscription (a pass;
+current_period_end NULL means open-ended, e.g. granted with no end date).
+  - has_premium(db, user)     one user (route gates, status endpoints)
+  - premium_user_ids(db, ids) a page of users at once (admin tables)
+  - is_premium_clause()       a WHERE clause on User for list filters/counts
+  - premium_pass_clauses()    the pass-holder conditions on Subscription
+Instructors are not Premium by role. Other checks that look similar but mean
+something else (course access, old-plan perks, the job_board plan feature)
+live in core/access.py; docs/HANDOFF.md "Who is Premium" lists them."""
 
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.access import not_expired_clause
@@ -35,26 +46,56 @@ def pass_price(plan: SubscriptionPlanDefinition | None, period: str) -> Decimal:
     return plan.price or DEFAULT_PRICES["monthly"]
 
 
+def premium_pass_clauses() -> tuple:
+    """WHERE conditions on Subscription for a live Premium pass: PREMIUM plan,
+    ACTIVE, not past current_period_end."""
+    return (
+        Subscription.plan == SubscriptionPlan.PREMIUM,
+        Subscription.status == SubscriptionStatus.ACTIVE,
+        not_expired_clause(),
+    )
+
+
+def premium_pass_holder_ids():
+    """SELECT of user ids holding a live Premium pass (no admins: they have no
+    pass). Use is_premium_clause() when the answer should include admins."""
+    return select(Subscription.user_id).where(*premium_pass_clauses())
+
+
+def is_premium_clause():
+    """WHERE clause on User: the SQL form of has_premium(), for lists and
+    counts (admin users, candidates)."""
+    return or_(User.role == Role.ADMIN, User.id.in_(premium_pass_holder_ids()))
+
+
 async def premium_subscription(db: AsyncSession, user_id) -> Subscription | None:
+    """The user's live Premium pass (the latest-ending one), if any."""
     return await db.scalar(
         select(Subscription)
-        .where(
-            Subscription.user_id == user_id,
-            Subscription.plan == SubscriptionPlan.PREMIUM,
-            Subscription.status == SubscriptionStatus.ACTIVE,
-            not_expired_clause(),
-        )
+        .where(Subscription.user_id == user_id, *premium_pass_clauses())
         .order_by(Subscription.current_period_end.desc().nulls_first())
         .limit(1)
     )
 
 
 async def has_premium(db: AsyncSession, user: User | None) -> bool:
+    """Is this user Premium: an admin, or a live Premium pass."""
     if user is None:
         return False
     if user.role == Role.ADMIN:
         return True
     return await premium_subscription(db, user.id) is not None
+
+
+async def premium_user_ids(db: AsyncSession, user_ids) -> set:
+    """Which of these users are Premium (has_premium for many, one query)."""
+    user_ids = list(user_ids)
+    found: set = set()
+    # Chunked: asyncpg caps a statement at 32767 bind parameters (CSV exports).
+    for start in range(0, len(user_ids), 5000):
+        chunk = user_ids[start : start + 5000]
+        found.update(await db.scalars(select(User.id).where(User.id.in_(chunk), is_premium_clause())))
+    return found
 
 
 async def grant_premium_days(db: AsyncSession, order: Order) -> Subscription:

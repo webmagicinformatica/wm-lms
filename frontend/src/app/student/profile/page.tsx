@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { requireRole } from "@/lib/dal";
-import { hasPremiumAccess } from "@/lib/access";
+import { hasOldPlanPremiumPerks } from "@/lib/access";
 import { apiFetch, apiFetchOrNull } from "@/lib/api-client";
 import { getMySubscription, isSubscriptionActive, isSubscriptionPending, PLAN_LABELS } from "@/lib/subscription";
 import { Certificate, NotificationPreferences, StudentProfile, User } from "@/lib/types";
@@ -47,7 +47,7 @@ function buildStrengthItems(
   profile: StudentProfile | null,
   me: User,
   certificateCount: number,
-  isPremium: boolean,
+  canAddCv: boolean,
 ): StrengthItem[] {
   const items: StrengthItem[] = [
     { label: "Profile photo", done: Boolean(profile?.avatar_url), href: "/student/profile" },
@@ -57,8 +57,9 @@ function buildStrengthItems(
     { label: "LinkedIn profile", done: Boolean(profile?.linkedin_url), href: "/student/profile?tab=career" },
     { label: "Portfolio link", done: Boolean(profile?.portfolio_url), href: "/student/profile?tab=career" },
   ];
-  // CV upload is a Premium perk -- only count it for students who can add one.
-  if (isPremium) {
+  // CV upload is an old-plan perk (open to all while old plans are off) -- only
+  // count it for students who can add one.
+  if (canAddCv) {
     items.push({ label: "CV uploaded", done: Boolean(profile?.resume_url), href: "/student/profile?tab=career" });
   }
   items.push({ label: "First certificate", done: certificateCount > 0, href: "/student/my-courses" });
@@ -67,9 +68,9 @@ function buildStrengthItems(
 
 export default async function StudentProfilePage() {
   await requireRole("ADMIN", "STUDENT");
-  const [profile, isPremium, me, subscription, preferences, certificates] = await Promise.all([
+  const [profile, canAddCv, me, subscription, preferences, certificates] = await Promise.all([
     apiFetchOrNull<StudentProfile>("/api/student/profile"),
-    hasPremiumAccess(),
+    hasOldPlanPremiumPerks(),
     apiFetch<User>("/api/auth/me"),
     getMySubscription(),
     apiFetch<NotificationPreferences>("/api/me/notification-preferences").catch(() => DEFAULT_PREFERENCES),
@@ -81,7 +82,7 @@ export default async function StudentProfilePage() {
   const memberSince = me.created_at
     ? new Date(me.created_at).toLocaleDateString(undefined, { month: "short", year: "numeric" })
     : null;
-  const strengthItems = buildStrengthItems(profile, me, issuedCertificates, isPremium);
+  const strengthItems = buildStrengthItems(profile, me, issuedCertificates, canAddCv);
 
   const avatar = (size: string) =>
     profile?.avatar_url ? (
@@ -214,7 +215,7 @@ export default async function StudentProfilePage() {
       <div className="flex flex-col gap-2 rounded-xl border border-border bg-background p-4">
         <label htmlFor="profile-resume-url" className="flex items-center gap-2 text-sm font-medium">
           CV / résumé URL
-          {!isPremium && (
+          {!canAddCv && (
             <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-foreground">Premium</span>
           )}
         </label>
@@ -225,7 +226,7 @@ export default async function StudentProfilePage() {
           inputMode="url"
           defaultValue={profile?.resume_url ?? ""}
           placeholder="https://..."
-          disabled={!isPremium}
+          disabled={!canAddCv}
           className={`${fieldClass} disabled:cursor-not-allowed disabled:opacity-60`}
         />
         <input
@@ -233,9 +234,9 @@ export default async function StudentProfilePage() {
           type="hidden"
           name="resume_file_name"
           defaultValue={profile?.resume_file_name ?? ""}
-          disabled={!isPremium}
+          disabled={!canAddCv}
         />
-        {isPremium ? (
+        {canAddCv ? (
           <>
             <FileUploadField
               targetInputId="profile-resume-url"

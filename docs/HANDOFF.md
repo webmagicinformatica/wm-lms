@@ -89,6 +89,30 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 | YouTube subscribe prompts with click tracking (`/yt?from=…`) | `routes/youtube.py`, `components/youtube-prompt.tsx` | dashboard tile |
 | Push notifications, daily report email, visitor counter, blog, SEO | various | Engagement, Settings |
 
+### Who is Premium
+
+One rule, decided only in `backend/app/services/premium.py`: **a user is Premium if they are an admin, or hold an
+ACTIVE PREMIUM subscription (a pass) whose `current_period_end` is empty or in the future.** Instructors are not
+Premium by role. Expired passes stop counting at once (no cron; `core.access.not_expired_clause`).
+
+| Need | Use | Who gets `True` |
+|---|---|---|
+| Is this user Premium (route gates: CV, career tools, onboarding, AI coach, every mock-test pack, jobs once Premium is on) | `has_premium(db, user)` | admin; live pass |
+| Same, for a page of users (admin tables, CSV) | `premium_user_ids(db, ids)` | admin; live pass |
+| Same, in SQL (list filters/counts) | `is_premium_clause()` on `User` | admin; live pass |
+| Pass holders only (weekly job alerts) | `premium_pass_holder_ids()` | live pass (no admins) |
+| API: the visitor's own status | `GET /api/premium` → `active` (frontend `getPremiumStatus()`) | admin; live pass |
+| API: admin users / candidates | `is_premium` field | admin; live pass |
+
+Separate checks that are **not** "is Premium" (kept as they were, named for what they are):
+
+| Check | Where | Who gets `True` |
+|---|---|---|
+| Course content | `has_course_access` (core/access.py) | admin; the course's instructor; active enrollment; any live old subscription for courses marked "included in subscription" |
+| Old-plan perks: CV upload on the profile, "Ask instructor" prompt | `has_old_plan_premium_perks` (core/access.py), `GET /api/me/old-plan-perks`, frontend `hasOldPlanPremiumPerks()` | admin, instructor; **everyone while old subscriptions are switched off**; otherwise a live old PREMIUM subscription |
+| Per-plan features (`job_board`, `instructor_connect`) | `has_plan_feature` / `require_plan_feature`, `GET /api/me/plan-features` | admin, instructor; `job_board` follows `has_premium` while Premium is on; everyone while old subscriptions are off; otherwise the plan's feature flag |
+| Mock-test packs | `user_owns_pack` (routes/mock_tests.py) | admin; a paid order for the pack; `has_premium` while Premium is on |
+
 Student dashboard: the sidebar is kept short (Dashboard; Learn: My Learning, Certificates, Browse Catalog; Career: Career & Jobs, Premium; Community). Rewards and Refer Friends have no sidebar entry; they open from the dashboard's Rewards strip (P2-18). Related pages are hubs with tabs (`components/student/hub-tabs.tsx`): **My Learning** = Courses / Paths & tracks / Bookmarks, **Career & Jobs** = Jobs for you / CV Builder / Applications / Mock interviews, **Rewards** = Milestones / Achievements / Leaderboard. "Paths & tracks" (`/student/my-courses/tracks`, API `GET /api/student/tracks`) returns `following` (tracks the learner started with **Start this track**, stored in `track_enrollments`), `touched` (not started, but the learner takes some of their courses) and `recommended` (ranked by shared tags), each with per-course progress (P2-19). The dashboard home (`app/student/page.tsx`, P2-17) has no hub tabs: it is built from `components/student/dashboard/*` (Continue card or new-learner welcome, Today panel, Career snapshot, two track slots filled from following then touched then recommended, keep learning, rewards strip with Refer a friend, saved lessons/live sessions), with every read done in parallel by `lib/student-dashboard.ts` so one failing endpoint only hides its own card. Its Career snapshot's locked state is the page's only upgrade prompt.
 
 Admin menu groups: Overview, Content, Learners, Careers & Sales, Engagement, Settings (incl. **All Settings** hub page),

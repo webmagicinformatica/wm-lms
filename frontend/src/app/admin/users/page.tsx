@@ -186,7 +186,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatTile label="Total users" value={summary.total_users.toLocaleString("en-IN")} />
-        <StatTile label="Premium / active subs" value={summary.premium_count.toLocaleString("en-IN")} />
+        <StatTile label="Premium" value={summary.premium_count.toLocaleString("en-IN")} />
         <StatTile label="Signed up via Google" value={summary.google_count.toLocaleString("en-IN")} />
         <StatTile label="Total revenue" value={`₹${Number(summary.total_revenue).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`} />
       </div>

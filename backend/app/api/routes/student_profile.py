@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.access import has_premium_access
+from app.core.access import has_old_plan_premium_perks
 from app.core.deps import require_role
 from app.database import get_db
 from app.models.student_profile import StudentProfile
@@ -44,13 +44,13 @@ async def update_my_profile(
     updates = payload.model_dump(exclude_unset=True)
     skill_names = updates.pop("skill_names", None)
 
-    # Resume upload is a Premium perk (see FileUploadField kind="CV" gate in
-    # uploads.py). The frontend disables the field for non-Premium students,
+    # Resume upload is an old-plan perk (has_old_plan_premium_perks; see the
+    # kind="CV" gate in uploads.py), not the Premium Career rule. The frontend disables the field for non-Premium students,
     # but this is the authoritative check -- without it, a non-Premium user
     # could PATCH resume_url directly, and since the frontend always submits
     # every field, a disabled input would serialize as null and silently wipe
     # out a resume saved during a since-lapsed Premium period.
-    if not await has_premium_access(db, user):
+    if not await has_old_plan_premium_perks(db, user):
         updates.pop("resume_url", None)
         updates.pop("resume_file_name", None)
     # Resolve tags before touching profile.skills: get_or_create_tags flushes

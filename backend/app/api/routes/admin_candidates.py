@@ -9,18 +9,17 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.core.access import premium_user_ids_subquery
 from app.core.csv_export import csv_cell
 from app.core.deps import require_role
 from app.core.like import LIKE_ESCAPE, contains_pattern, escape_like
 from app.core.pagination import PageParams, count_rows
 from app.database import get_db
 from app.models.student_profile import StudentProfile
-from app.models.subscription import Subscription
 from app.models.taxonomy import Tag
 from app.models.user import Role, User
 from app.schemas.student_profile import StudentProfileAdminRead
 from app.schemas.taxonomy import TagRead
+from app.services.premium import is_premium_clause, premium_user_ids
 
 router = APIRouter(prefix="/api/admin", tags=["admin-candidates"])
 
@@ -68,7 +67,7 @@ def _candidates_query(skill: str | None, q: str | None, ids: list[UUID] | None =
 PROFILE_OPTIONS = (selectinload(StudentProfile.skills), selectinload(StudentProfile.user))
 
 
-def _to_admin_read(profile: StudentProfile, premium_user_ids: set[UUID]) -> StudentProfileAdminRead:
+def _to_admin_read(profile: StudentProfile, premium_ids: set[UUID]) -> StudentProfileAdminRead:
     return StudentProfileAdminRead(
         id=profile.id,
         avatar_url=profile.avatar_url,
@@ -82,7 +81,7 @@ def _to_admin_read(profile: StudentProfile, premium_user_ids: set[UUID]) -> Stud
         user_id=profile.user_id,
         student_name=profile.user.name,
         student_email=profile.user.email,
-        has_premium_access=profile.user_id in premium_user_ids,
+        is_premium=profile.user_id in premium_ids,
     )
 
 
@@ -97,8 +96,8 @@ async def list_candidates(
     Candidates table uses /candidates/paged."""
     query = _candidates_query(skill, q).options(*PROFILE_OPTIONS).order_by(StudentProfile.updated_at.desc())
     profiles = list(await db.scalars(query))
-    premium_user_ids = set(await db.scalars(premium_user_ids_subquery()))
-    return [_to_admin_read(profile, premium_user_ids) for profile in profiles]
+    premium_ids = await premium_user_ids(db, {profile.user_id for profile in profiles})
+    return [_to_admin_read(profile, premium_ids) for profile in profiles]
 
 
 @router.get("/candidates/paged", response_model=CandidateListResponse)
@@ -124,29 +123,25 @@ async def list_candidates_paged(
     )
 
     # Both summary counts in one conditional-aggregate query over the
-    # filtered profiles (premium membership as an IN subquery, not a loaded
-    # id set).
-    premium_subquery = premium_user_ids_subquery()
+    # filtered profiles ("is Premium" as SQL, services/premium.py).
     filtered_ids = base.with_only_columns(StudentProfile.id).subquery()
     with_cv, premium = (
         await db.execute(
             select(
                 func.count().filter(StudentProfile.resume_url.is_not(None)),
-                func.count().filter(StudentProfile.user_id.in_(premium_subquery)),
-            ).where(StudentProfile.id.in_(select(filtered_ids.c.id)))
+                func.count().filter(is_premium_clause()),
+            )
+            .select_from(StudentProfile)
+            .join(User, User.id == StudentProfile.user_id)
+            .where(StudentProfile.id.in_(select(filtered_ids.c.id)))
         )
     ).one()
 
     # Premium flags for this page's rows only.
-    page_user_ids = [profile.user_id for profile in profiles]
-    premium_user_ids = (
-        set(await db.scalars(premium_subquery.where(Subscription.user_id.in_(page_user_ids))))
-        if profiles
-        else set()
-    )
+    premium_ids = await premium_user_ids(db, {profile.user_id for profile in profiles})
 
     return CandidateListResponse(
-        items=[_to_admin_read(profile, premium_user_ids) for profile in profiles],
+        items=[_to_admin_read(profile, premium_ids) for profile in profiles],
         total=total,
         page=page_params.page,
         page_size=page_params.page_size,
@@ -164,7 +159,7 @@ async def export_candidates_csv(
 ) -> Response:
     query = _candidates_query(skill, q, ids).options(*PROFILE_OPTIONS).order_by(StudentProfile.updated_at.desc()).limit(EXPORT_ROW_LIMIT)
     profiles = list(await db.scalars(query))
-    premium_user_ids = set(await db.scalars(premium_user_ids_subquery()))
+    premium_ids = await premium_user_ids(db, {profile.user_id for profile in profiles})
 
     buffer = io.StringIO()
     writer = csv.writer(buffer)
@@ -179,7 +174,7 @@ async def export_candidates_csv(
                 csv_cell(profile.resume_url),
                 csv_cell(profile.linkedin_url),
                 csv_cell(profile.portfolio_url),
-                "Yes" if profile.user_id in premium_user_ids else "No",
+                "Yes" if profile.user_id in premium_ids else "No",
                 profile.updated_at.strftime("%Y-%m-%d %H:%M"),
             ]
         )
