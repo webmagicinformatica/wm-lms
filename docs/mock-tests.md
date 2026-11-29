@@ -1,6 +1,6 @@
 # Mock tests
 
-Paid, timed practice exams per certification (e.g. AWS SAA-C03). Models: `backend/app/models/mock_test.py`; API: `backend/app/api/routes/mock_tests.py`; pages: `/mock-tests`, `/mock-tests/<certification-slug>`, `/mock-tests/attempt/<id>` (the exam), `/mock-tests/result/<id>`; admin: **Admin → Content → Mock Tests**: price, time, pass mark and show/hide; each pack's exams, buyers, attempts and scores; browse, edit, add and delete questions; and import a question bank.
+Paid, timed practice exams per certification (e.g. AWS SAA-C03). Models: `backend/app/models/mock_test.py`; API: `backend/app/api/routes/mock_tests.py`; pages: `/mock-tests`, `/mock-tests/<certification-slug>`, `/mock-tests/attempt/<id>` (the exam), `/mock-tests/result/<id>`; admin: **Admin → Learning → Mock Tests**: price, time, pass mark and show/hide; each pack's exams, buyers, attempts and scores; browse, edit, add and delete questions; and import a question bank.
 
 ## Adding or updating a question bank
 

@@ -6,7 +6,7 @@ in [`../HANDOFF.md`](../HANDOFF.md); scripts you can run from GitHub Actions are
 
 ## Daily: the job feed
 
-**Careers & Sales → Job Feed & Approvals**
+**Careers → Job Feed & Approvals**
 
 1. Every morning after 6 am (India time) the site reads the public job boards of the companies in
    **Companies**, keeps Cloud, DevOps, AI and Python roles in India or remote, and the AI reviews each
@@ -30,7 +30,7 @@ with that word); locations; include remote roles; AI reviews per day (keeps AI s
 
 ## Premium
 
-Everything about Premium Career is in **Premium** (`/admin/premium`), on three tabs:
+Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`), on three tabs:
 
 - **Members**: one row per learner who has or had a pass: status (active, expiring within 7 days,
   expired, cancelled), period (30-day, 1-year or custom), start and end dates, days left, source (paid or
@@ -41,32 +41,33 @@ Everything about Premium Career is in **Premium** (`/admin/premium`), on three t
   **Cancel pass** (access ends at once; refunds are done in Razorpay).
 - **Plan & prices**: sell Premium on/off, the 30-day and 1-year prices, the feature list shown on
   `/premium`. The older Trial/Standard monthly plans appear here under **Legacy plans** only while
-  Subscriptions is switched on in **Site Features**.
+  Subscriptions is switched on in **Settings → Site features**.
 - **Revenue**: Premium pass sales from paid orders (this month, last month, last 12 months by month,
   30-day vs 1-year mix), active members, expiring in the next 7 days, repeat buyers. Passes don't renew, so
   this is sales, not recurring revenue. Mock-test pack and course sales are in **Orders**.
 
 The old addresses (`/admin/subscriptions`, `/admin/subscription-plans`) redirect here.
+
 - **Upgrade prompts**: the Free/Premium badge, profile menu plan row, **Go Premium** menu link, dashboard
   banner, skills and jobs on course pages, **Add this course's skills to my CV**, and the prompts after
-  a mock test and on course completion only appear while Premium is switched on in **Site Features**.
+  a mock test and on course completion only appear while Premium is switched on in **Settings → Site features**.
   Admins never see them. Learners who already have Premium see their plan instead.
 
 ## AI
 
-**Settings → AI Models**: the active connection (currently Azure OpenAI `gpt-4.1-mini`) runs every AI
+**Settings → AI models**: the active connection (currently Azure OpenAI `gpt-4.1-mini`) runs every AI
 feature: job feed reviews, job assessments, CV tools, ATS check, cover letters, mock interviews, the coach
-and the course assistant. **Settings → Site Features** switches the course assistant on or off.
+and the course assistant. **Settings → Site features** switches the course assistant on or off.
 While Premium is on, learners without it see a locked **Ask AI** tab (a sample answer and an Unlock with
 Premium button; no AI cost). That locked tab needs **both** the AI course assistant switch and Premium on;
 with the assistant switch off, nobody sees an Ask AI tab.
 
 ## Content
 
-**Content → Courses**, **Mock Tests** (question editor, JSON import, prices), **Learning Paths & Certs**,
-**Blog**, **Certificates & Records**.
+**Learning → Courses**, **Mock Tests** (question editor, JSON import, prices), **Paths & Certifications**,
+**Blog**, **Ratings & Reviews**, **Certificates & Records**, **Gamification**.
 
 ## Email
 
-Weekly job alerts and other emails appear in **Settings → Email → Send Logs** (job alerts are logged as
+Weekly job alerts and other emails appear in **Settings → Email & notifications → Send logs** (job alerts are logged as
 `job_alert`).

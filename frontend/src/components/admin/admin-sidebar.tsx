@@ -4,20 +4,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import {
-  ADMIN_NAV_GROUPS,
+  activeBadgeKeys,
   isNavItemActive,
   navBadgeText,
+  visibleNavGroups,
   type AdminNavItem,
 } from "@/components/admin/admin-nav";
 import type { AdminNavBadges } from "@/lib/types";
 
-const BADGE_LABELS: Record<keyof AdminNavBadges, (text: string) => string> = {
+const BADGE_LABELS: Record<keyof AdminNavBadges, (value: number | boolean) => string> = {
   community_reports: (n) => `${n} reported posts to review`,
   advisor_enquiries: (n) => `${n} pending enquiries`,
   lead_submissions_7d: (n) => `${n} new submissions`,
   errors_24h: (n) => `${n} errors in the last 24 hours`,
   backup_failed: () => "last backup failed",
 };
+
+/** Screen-reader wording for everything an item's badge stands for. */
+function badgeDescription(item: AdminNavItem, badges: AdminNavBadges | null): string {
+  if (!badges) return "";
+  return activeBadgeKeys(item, badges)
+    .map((key) => BADGE_LABELS[key](badges[key]))
+    .join(", ");
+}
 
 function NavLink({
   item,
@@ -41,10 +50,10 @@ function NavLink({
       }`}
     >
       <span className="min-w-0 flex-1 truncate">{item.label}</span>
-      {badge && item.badge && (
+      {badge && (
         <span className="shrink-0 rounded-full bg-accent px-1.5 py-px text-[11px] font-bold leading-4 text-accent-foreground">
           <span aria-hidden="true">{badge}</span>
-          <span className="sr-only">, {BADGE_LABELS[item.badge](badge)}</span>
+          <span className="sr-only">, {badgeDescription(item, badges)}</span>
         </span>
       )}
     </Link>
@@ -60,10 +69,7 @@ export function AdminSidebar({
   liveTraining?: boolean;
 }) {
   const pathname = usePathname();
-  const groups = ADMIN_NAV_GROUPS.map((group) => ({
-    ...group,
-    items: group.items.filter((item) => item.requires !== "live_training" || liveTraining),
-  })).filter((group) => group.items.length > 0);
+  const groups = visibleNavGroups(liveTraining);
 
   return (
     <nav aria-label="Admin" className="flex w-60 shrink-0 flex-col overflow-y-auto border-r border-border bg-surface p-3">

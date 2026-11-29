@@ -1,103 +1,119 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AdminPage } from "@/components/admin/admin-page";
+import { SETTINGS_HUB, type SettingsHubCard, type SettingsHubLink } from "@/components/admin/admin-settings-hub";
+import {
+  ChevronRightIcon,
+  GlobeIcon,
+  GoogleIcon,
+  LayersIcon,
+  MailIcon,
+  ShieldCheckIcon,
+  SparkleIcon,
+} from "@/components/ui/icons";
+import { apiFetch } from "@/lib/api-client";
 import { requireRole } from "@/lib/dal";
+import type { AdminNavBadges } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Settings" };
 
-/** One place to find every setting in admin, grouped by what it controls. */
-const SECTIONS: { title: string; note: string; links: { label: string; href: string; text: string }[] }[] = [
-  {
-    title: "What the site offers",
-    note: "Turn whole areas of the site on or off.",
-    links: [
-      { label: "Site Features", href: "/admin/site-features", text: "Live training, subscriptions, free courses, lesson discussions, AI assistant and Premium Career on/off." },
-      { label: "Catalog settings", href: "/admin/courses/settings", text: "How courses are listed and sold." },
-    ],
-  },
-  {
-    title: "AI",
-    note: "The model behind the course assistant, CV builder, job assessments and career coach.",
-    links: [{ label: "AI Models", href: "/admin/ai-models", text: "Connect Anthropic, OpenAI, Gemini, Groq and others; pick the active model." }],
-  },
-  {
-    title: "Prices and plans",
-    note: "What learners pay.",
-    links: [
-      { label: "Premium Career plan", href: "/admin/subscriptions?tab=plans", text: "On/off, 30-day and 1-year pass prices, and what's included." },
-      { label: "Mock test prices", href: "/admin/mock-tests", text: "Price and visibility of each certification's mock-test pack." },
-    ],
-  },
-  {
-    title: "Website",
-    note: "How the public site looks and is found.",
-    links: [
-      { label: "Homepage", href: "/admin/homepage", text: "Hero, sections and highlights." },
-      { label: "Site menu", href: "/admin/site-menu", text: "Top navigation links." },
-      { label: "Site footer", href: "/admin/site-footer", text: "Footer links, social links (YouTube) and stats." },
-      { label: "SEO & Marketing", href: "/admin/seo", text: "Titles, descriptions, analytics and AdSense snippets." },
-    ],
-  },
-  {
-    title: "Email and notifications",
-    note: "How we reach learners.",
-    links: [
-      { label: "Email (SMTP)", href: "/admin/mail/smtp", text: "Sending account for all emails." },
-      { label: "Email triggers", href: "/admin/mail/triggers", text: "Which emails go out and when." },
-      { label: "Push notifications", href: "/admin/notifications", text: "Browser notifications and broadcasts." },
-    ],
-  },
-  {
-    title: "Integrations",
-    note: "Connected Google services.",
-    links: [
-      { label: "Google Contacts", href: "/admin/google-contacts", text: "Sync learners to contacts." },
-      { label: "Google Calendar", href: "/admin/google-calendar", text: "Events and bookings." },
-      { label: "Google Reviews", href: "/admin/google-reviews", text: "Show reviews on the site." },
-      { label: "Gmail", href: "/admin/gmail", text: "Send through Gmail." },
-    ],
-  },
-  {
-    title: "Data and system",
-    note: "Keep the site healthy.",
-    links: [
-      { label: "Backups", href: "/admin/backups", text: "Database backups and restores." },
-      { label: "Error log", href: "/admin/errors", text: "Recent server errors." },
-    ],
-  },
-];
+const CARD_ICONS: Record<SettingsHubCard["id"], (props: { className?: string }) => React.ReactNode> = {
+  site: LayersIcon,
+  ai: SparkleIcon,
+  website: GlobeIcon,
+  messaging: MailIcon,
+  integrations: GoogleIcon,
+  system: ShieldCheckIcon,
+};
 
+async function getBadges(): Promise<AdminNavBadges | null> {
+  try {
+    return await apiFetch<AdminNavBadges>("/api/admin/dashboard/badges");
+  } catch {
+    return null;
+  }
+}
+
+/** "Last backup failed" / "3 errors in 24h" next to a link, or null when all is well. */
+function attention(link: SettingsHubLink, badges: AdminNavBadges | null): string | null {
+  if (!link.badge || !badges) return null;
+  const value = badges[link.badge];
+  if (!value) return null;
+  if (link.badge === "backup_failed") return "Last backup failed";
+  if (link.badge === "errors_24h") return `${value} error${value === 1 ? "" : "s"} in 24h`;
+  return String(value);
+}
+
+/** The one home of every admin setting, grouped by what it controls (see admin-settings-hub.ts). */
 export default async function AdminSettingsPage() {
   await requireRole("ADMIN");
+  const badges = await getBadges();
+
   return (
-    <main className="flex flex-1 flex-col gap-6 p-4 sm:p-8">
-      <div>
-        <h1 className="text-xl font-semibold">Settings</h1>
-        <p className="text-sm text-muted">Every setting in one place. Tip: press Ctrl K (⌘K on Mac) to jump to any admin page by name.</p>
+    <AdminPage
+      title="Settings"
+      description={
+        <>
+          Every setting has one home here.
+          <span className="hidden sm:inline">
+            {" "}Tip: press <kbd className="rounded border border-border px-1 font-sans text-xs">Ctrl K</kbd>{" "}
+            (<kbd className="rounded border border-border px-1 font-sans text-xs">⌘K</kbd> on Mac) to jump to any admin page by name.
+          </span>
+        </>
+      }
+    >
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
+        {SETTINGS_HUB.map((card) => {
+          const Icon = CARD_ICONS[card.id] ?? LayersIcon;
+          const headingId = `settings-card-${card.id}`;
+          return (
+            <section
+              key={card.id}
+              aria-labelledby={headingId}
+              className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-surface p-4 sm:p-5"
+            >
+              <div className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <h2 id={headingId} className="font-semibold text-foreground">
+                    {card.title}
+                  </h2>
+                  <p className="text-sm text-muted">{card.note}</p>
+                </div>
+              </div>
+              <ul className="-mx-2 flex flex-col">
+                {card.links.map((link) => {
+                  const flag = attention(link, badges);
+                  return (
+                    <li key={link.href} className="border-t border-border first:border-t-0">
+                      <Link
+                        href={link.href}
+                        className="group flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span className="text-sm font-medium text-foreground group-hover:text-accent">{link.label}</span>
+                            {flag && (
+                              <span className="rounded-full bg-danger/10 px-2 py-px text-[11px] font-semibold text-danger">
+                                {flag}
+                              </span>
+                            )}
+                          </span>
+                          <span className="block text-xs text-muted">{link.text}</span>
+                        </span>
+                        <ChevronRightIcon className="h-4 w-4 shrink-0 text-muted group-hover:text-accent" />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
       </div>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {SECTIONS.map((section) => (
-          <section key={section.title} className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-5">
-            <div>
-              <h2 className="font-semibold">{section.title}</h2>
-              <p className="text-xs text-muted">{section.note}</p>
-            </div>
-            <ul className="flex flex-col divide-y divide-border">
-              {section.links.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="group flex items-center justify-between gap-3 py-2.5">
-                    <span className="min-w-0">
-                      <span className="block text-sm font-medium text-foreground group-hover:text-accent">{link.label}</span>
-                      <span className="block text-xs text-muted">{link.text}</span>
-                    </span>
-                    <span aria-hidden="true" className="text-muted group-hover:text-accent">→</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </main>
+    </AdminPage>
   );
 }
