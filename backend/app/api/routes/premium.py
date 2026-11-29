@@ -19,7 +19,7 @@ from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.user import Role, User
 from app.schemas.order import OrderCreateResponse
 from app.services.career_profile import get_career_profile
-from app.services.premium import PERIODS, premium_subscription
+from app.services.premium import PERIODS, pass_price, premium_plan, premium_subscription
 from app.services.razorpay_client import create_order as create_razorpay_order
 from app.services.site_features import get_site_features
 
@@ -28,6 +28,9 @@ router = APIRouter(prefix="/api/premium", tags=["premium"])
 
 class PremiumStatus(BaseModel):
     enabled: bool
+    name: str = "Premium Career"
+    # "Title: description", optionally ending in "(coming soon)".
+    features: list[str] = []
     monthly_price: Decimal
     yearly_price: Decimal
     currency: str = "INR"
@@ -48,6 +51,7 @@ async def premium_status(
     user: User | None = Depends(get_current_user_optional), db: AsyncSession = Depends(get_db)
 ) -> PremiumStatus:
     features = await get_site_features(db)
+    plan = await premium_plan(db)
     sub = await premium_subscription(db, user.id) if user else None
     is_admin = bool(user and user.role == Role.ADMIN)
     career = await get_career_profile(db, user.id) if user else None
@@ -55,8 +59,10 @@ async def premium_status(
         onboarding_done=bool(career and (career.completed_at or career.skipped_at)),
         onboarding_completed=bool(career and career.completed_at),
         enabled=features.premium_enabled,
-        monthly_price=features.premium_monthly_price,
-        yearly_price=features.premium_yearly_price,
+        name=plan.name if plan else "Premium Career",
+        features=list(plan.features or []) if plan else [],
+        monthly_price=pass_price(plan, "monthly"),
+        yearly_price=pass_price(plan, "yearly"),
         active=is_admin or sub is not None,
         active_until=sub.current_period_end if sub else None,
         is_admin=is_admin,
@@ -74,7 +80,7 @@ async def order_premium(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Premium isn't available yet.")
     if payload.period not in PERIODS:
         raise HTTPException(status_code=422, detail="period must be 'monthly' or 'yearly'")
-    price = features.premium_yearly_price if payload.period == "yearly" else features.premium_monthly_price
+    price = pass_price(await premium_plan(db), payload.period)
     order = Order(
         user_id=user.id,
         amount=price,

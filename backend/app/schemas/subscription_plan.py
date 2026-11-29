@@ -10,6 +10,7 @@ class SubscriptionPlanDefinitionRead(BaseModel):
     plan: SubscriptionPlan
     name: str
     price: Decimal
+    yearly_price: Decimal | None = None
     currency: str
     features: list[str]
 
@@ -25,5 +26,6 @@ class SubscriptionPlanDefinitionAdminRead(SubscriptionPlanDefinitionRead):
 class SubscriptionPlanDefinitionUpdate(BaseModel):
     name: str | None = None
     price: Decimal | None = None
+    yearly_price: Decimal | None = None
     features: list[str] | None = None
     feature_flags: dict[str, bool] | None = None

@@ -40,7 +40,9 @@ function SubscriptionsTab({
   status,
   plan,
   q,
+  legacyPlans,
 }: {
+  legacyPlans: boolean;
   summary: SubscriptionSummary;
   subscriptions: SubscriptionAdminRead[];
   total: number;
@@ -94,9 +96,13 @@ function SubscriptionsTab({
           <label className="flex flex-col gap-1 text-sm">
             Plan
             <select name="plan" className="rounded-md border border-border bg-surface px-3 py-2">
-              <option value="TRIAL">Trial</option>
-              <option value="STANDARD">Standard</option>
-              <option value="PREMIUM">Premium</option>
+              <option value="PREMIUM">Premium Career</option>
+              {legacyPlans && (
+                <>
+                  <option value="TRIAL">Trial (monthly plans)</option>
+                  <option value="STANDARD">Standard (monthly plans)</option>
+                </>
+              )}
             </select>
           </label>
           <label className="flex flex-1 flex-col gap-1 text-sm">
@@ -201,26 +207,25 @@ function SubscriptionsTab({
   );
 }
 
-const PREMIUM_INCLUDES = [
-  "Every certification mock test",
-  "AI course assistant",
-  "Job matches from verified skills",
-  "\"Am I eligible?\" job assessments and AI career coach",
-  "CV upload, CV builder (4 themes, PDF) and AI tailoring",
-  "Onboarding: target roles, CV and goals",
-];
-
-function PremiumCareerCard({ features, saved }: { features: SiteFeatures; saved: boolean }) {
+function PremiumCareerCard({
+  plan,
+  features,
+  saved,
+}: {
+  plan: SubscriptionPlanDefinitionAdmin;
+  features: SiteFeatures;
+  saved: boolean;
+}) {
   const on = features.premium_enabled;
+  const field = "rounded-md border border-border bg-surface px-3 py-2";
   return (
-    <section className="flex flex-col gap-4 rounded-lg border-2 border-accent/60 bg-surface p-5 shadow-sm">
+    <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">Current plan</p>
-          <h2 className="text-lg font-semibold">Premium Career</h2>
+          <h2 className="text-lg font-semibold">{plan.name}</h2>
           <p className="text-sm text-muted">
-            Prepaid passes bought on <span className="font-mono text-xs">/premium</span>{" "}(30 days or 1 year, no auto-renew).
-            Each paid pass appears under the Subscriptions tab as plan &quot;Premium&quot;.
+            The plan learners buy on <span className="font-mono text-xs">/premium</span>: a 30-day or 1-year pass (one-time
+            payment, no auto-renew). Every pass bought shows on the Subscriptions tab as plan &quot;Premium&quot;.
           </p>
         </div>
         <span
@@ -231,39 +236,47 @@ function PremiumCareerCard({ features, saved }: { features: SiteFeatures; saved:
           {on ? "On sale" : "Off: hidden from learners"}
         </span>
       </div>
-      {saved && <p className="rounded bg-emerald-500/10 p-2 text-sm text-emerald-700 dark:text-emerald-400">Premium Career saved. Changes are live now.</p>}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <form action={updatePremiumCareerAction} className="flex flex-col gap-3">
-          <label className="flex items-center gap-2 text-sm font-medium">
-            <input type="checkbox" name="premium_enabled" defaultChecked={on} className="h-4 w-4" />
-            Sell Premium Career on the site
+      {saved && (
+        <p className="rounded bg-emerald-500/10 p-2 text-sm text-emerald-700 dark:text-emerald-400">Saved. Changes are live now.</p>
+      )}
+      <form action={updatePremiumCareerAction} className="flex flex-col gap-4">
+        <label className="flex items-center gap-2 text-sm font-medium">
+          <input type="checkbox" name="premium_enabled" defaultChecked={on} className="h-4 w-4" />
+          Sell this plan on the site
+        </label>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <label className="flex flex-col gap-1 text-sm">
+            Plan name
+            <input name="name" defaultValue={plan.name} required maxLength={100} className={field} />
           </label>
-          <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col gap-1 text-sm">
-              Monthly pass (₹, 30 days)
-              <input name="premium_monthly_price" type="number" min="1" step="1" defaultValue={Number(features.premium_monthly_price)} required className="rounded-md border border-border bg-surface px-3 py-2" />
-            </label>
-            <label className="flex flex-col gap-1 text-sm">
-              Yearly pass (₹, 365 days)
-              <input name="premium_yearly_price" type="number" min="1" step="1" defaultValue={Number(features.premium_yearly_price)} required className="rounded-md border border-border bg-surface px-3 py-2" />
-            </label>
-          </div>
-          <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
-            Save Premium Career
-          </SubmitButton>
-          <p className="text-xs text-muted">
-            Price changes apply to new purchases; passes already bought keep their end date.{" "}
-            <Link href="/admin/premium" className="text-accent underline">See Premium members</Link> ·{" "}
-            <Link href="/premium" target="_blank" className="text-accent underline">View the Premium page ↗</Link>
-          </p>
-        </form>
-        <div className="text-sm">
-          <p className="font-medium">What it includes</p>
-          <ul className="mt-1 list-disc pl-5 text-muted">
-            {PREMIUM_INCLUDES.map((f) => <li key={f}>{f}</li>)}
-          </ul>
+          <label className="flex flex-col gap-1 text-sm">
+            30-day pass (₹)
+            <input name="price" type="number" min="1" step="1" defaultValue={Number(plan.price)} required className={field} />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            1-year pass (₹)
+            <input name="yearly_price" type="number" min="1" step="1" defaultValue={Number(plan.yearly_price ?? 1999)} required className={field} />
+          </label>
         </div>
-      </div>
+        <label className="flex flex-col gap-1 text-sm">
+          What&apos;s included (shown on the Premium page)
+          <textarea name="features" rows={8} defaultValue={plan.features.join("\n")} className={`${field} font-mono text-xs`} />
+          <span className="text-xs text-muted">
+            One per line as <span className="font-mono">Title: description</span>. End a line with{" "}
+            <span className="font-mono">(coming soon)</span> to show it with a Coming soon tag.
+          </span>
+        </label>
+        <div className="flex flex-wrap items-center gap-3">
+          <SubmitButton className="rounded-md bg-accent px-4 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
+            Save plan
+          </SubmitButton>
+          <span className="text-xs text-muted">
+            New prices apply to new purchases; passes already bought keep their end date.{" "}
+            <Link href="/admin/premium" className="text-accent underline">Premium members</Link> ·{" "}
+            <Link href="/premium" target="_blank" className="text-accent underline">View the Premium page ↗</Link>
+          </span>
+        </div>
+      </form>
     </section>
   );
 }
@@ -279,32 +292,29 @@ function PlansTab({
   features: SiteFeatures;
   saved: boolean;
 }) {
+  const premium = plans.find((p) => p.plan === "PREMIUM");
+  // Trial/Standard are the older auto-renewing monthly plans (Pricing page);
+  // they're only shown while the Subscriptions switch is on.
+  const legacy = features.subscriptions_enabled ? plans.filter((p) => p.plan !== "PREMIUM") : [];
   return (
     <div className="flex flex-col gap-6">
       {error && (
         <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
       )}
 
-      <PremiumCareerCard features={features} saved={saved} />
+      {premium && <PremiumCareerCard plan={premium} features={features} saved={saved} />}
 
-      <div>
-        <h2 className="text-base font-semibold">Older monthly subscription plans</h2>
-        <p className="text-sm text-muted">
-          Auto-renewing Trial, Standard and Premium tiers on <span className="font-mono text-xs">/pricing</span>, from before
-          Premium Career.{" "}
-          {features.subscriptions_enabled ? (
-            <>They are <strong>on sale</strong> (Subscriptions switch is on in Site Features).</>
-          ) : (
-            <>
-              They are <strong>not on sale</strong>: the Subscriptions switch is off in{" "}
-              <Link href="/admin/site-features" className="text-accent underline">Site Features</Link>. You can leave these as they are.
-            </>
-          )}
-        </p>
-      </div>
-
+      {legacy.length > 0 && (
+        <>
+          <div>
+            <h2 className="text-base font-semibold">Monthly subscription plans (Pricing page)</h2>
+            <p className="text-sm text-muted">
+              Auto-renewing plans on <span className="font-mono text-xs">/pricing</span>, shown because the Subscriptions switch is on
+              in <Link href="/admin/site-features" className="text-accent underline">Site Features</Link>.
+            </p>
+          </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl">
-        {plans.map((plan) => {
+        {legacy.map((plan) => {
           const updateWithPlan = updatePlanDefinitionAction.bind(null, plan.plan);
           return (
             <section
@@ -384,6 +394,8 @@ function PlansTab({
           );
         })}
       </div>
+        </>
+      )}
     </div>
   );
 }
@@ -421,8 +433,8 @@ export default async function AdminSubscriptionsPage({
 
   return (
     <AdminPage
-      title="Subscriptions"
-      description="Active and past member subscriptions, and the plans members can subscribe to."
+      title="Premium & Subscriptions"
+      description="The Premium Career plan (prices, what's included, on/off) and every member's pass."
       tabs={<AdminPageTabs tabs={COMMERCE_TABS} />}
     >
 
@@ -431,7 +443,7 @@ export default async function AdminSubscriptionsPage({
         tabs={[
           {
             id: "subscriptions",
-            label: "Subscriptions",
+            label: "Members' passes",
             content: (
               <SubscriptionsTab
                 summary={summary}
@@ -443,12 +455,13 @@ export default async function AdminSubscriptionsPage({
                 status={status}
                 plan={plan}
                 q={q}
+                legacyPlans={features.subscriptions_enabled}
               />
             ),
           },
           {
             id: "plans",
-            label: "Plans",
+            label: "Plan & prices",
             content: <PlansTab plans={plans} error={error} features={features} saved={saved === "premium"} />,
           },
         ]}

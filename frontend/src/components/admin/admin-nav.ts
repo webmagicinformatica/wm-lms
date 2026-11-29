@@ -24,6 +24,8 @@ export type AdminNavItem = {
   exact?: boolean;
   /** Which AdminNavBadges field drives this item's attention badge. */
   badge?: keyof AdminNavBadges;
+  /** Hidden while this area is switched off in Site Features (not being sold). */
+  requires?: "live_training";
 };
 
 export type AdminNavGroup = { label: string; items: AdminNavItem[] };
@@ -55,6 +57,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         label: "Classrooms & Events",
         href: "/admin/classrooms",
         activePrefixes: ["/admin/classrooms", "/admin/events"],
+        requires: "live_training",
       },
       { label: "Blog", href: "/admin/blog" },
       { label: "Ratings & Reviews", href: "/admin/ratings" },
@@ -77,6 +80,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         href: "/admin/advisor/enquiries",
         activePrefixes: ["/admin/advisor", "/admin/lead-forms", "/admin/office-hours"],
         badge: "advisor_enquiries",
+        requires: "live_training",
       },
       { label: "Course Waitlist", href: "/admin/course-waitlist" },
     ],
@@ -87,7 +91,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       { label: "Jobs & Candidates", href: "/admin/jobs", activePrefixes: ["/admin/jobs", "/admin/candidates"] },
       { label: "Orders & Revenue", href: "/admin/orders" },
       {
-        label: "Subscriptions & Plans",
+        label: "Premium & Subscriptions",
         href: "/admin/subscriptions",
         activePrefixes: ["/admin/subscriptions", "/admin/subscription-plans"],
       },
@@ -174,7 +178,7 @@ export const ADMIN_PAGE_INDEX: AdminPageEntry[] = [
   ...LEARNING_PATHS_TABS.map((tab) => ({ ...tab, section: "Learning Paths & Certs" })),
   ...SYSTEM_TABS.map((tab) => ({ ...tab, section: "System" })),
   { label: "Subscription Plans", href: "/admin/subscriptions?tab=plans", section: "Commerce" },
-  { label: "Premium prices", href: "/admin/site-features", section: "Settings" },
+  { label: "Premium Career plan & prices", href: "/admin/subscriptions?tab=plans", section: "Premium & Subscriptions" },
   { label: "Import mock test questions", href: "/admin/mock-tests#import", section: "Mock Tests" },
   { label: "New course", href: "/instructor/courses/new", section: "Create" },
   { label: "New blog post", href: "/admin/blog/new", section: "Create" },

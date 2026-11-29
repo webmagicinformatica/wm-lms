@@ -1,8 +1,7 @@
 import uuid
 
-from decimal import Decimal
 
-from sqlalchemy import Boolean, Numeric
+from sqlalchemy import Boolean
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -37,5 +36,3 @@ class SiteFeatures(Base):
     # unlock jobs matching, CV tools, interview prep, every mock-test pack and
     # the AI assistant. Off until launch; prices are admin-editable.
     premium_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
-    premium_monthly_price: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=399, server_default="399")
-    premium_yearly_price: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=1999, server_default="1999")

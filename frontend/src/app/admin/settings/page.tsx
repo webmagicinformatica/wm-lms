@@ -11,7 +11,7 @@ const SECTIONS: { title: string; note: string; links: { label: string; href: str
     title: "What the site offers",
     note: "Turn whole areas of the site on or off.",
     links: [
-      { label: "Site Features", href: "/admin/site-features", text: "Live training, subscriptions, free courses, lesson discussions, AI assistant, Premium Career and its prices." },
+      { label: "Site Features", href: "/admin/site-features", text: "Live training, subscriptions, free courses, lesson discussions, AI assistant and Premium Career on/off." },
       { label: "Catalog settings", href: "/admin/courses/settings", text: "How courses are listed and sold." },
     ],
   },
@@ -24,9 +24,8 @@ const SECTIONS: { title: string; note: string; links: { label: string; href: str
     title: "Prices and plans",
     note: "What learners pay.",
     links: [
-      { label: "Premium prices", href: "/admin/site-features", text: "Monthly and yearly Premium Career passes." },
+      { label: "Premium Career plan", href: "/admin/subscriptions?tab=plans", text: "On/off, 30-day and 1-year pass prices, and what's included." },
       { label: "Mock test prices", href: "/admin/mock-tests", text: "Price and visibility of each certification's mock-test pack." },
-      { label: "Subscription plans", href: "/admin/subscriptions?tab=plans", text: "Plans on the Pricing page (when subscriptions are on)." },
     ],
   },
   {

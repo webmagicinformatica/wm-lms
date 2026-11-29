@@ -51,12 +51,23 @@ function NavLink({
   );
 }
 
-export function AdminSidebar({ badges = null }: { badges?: AdminNavBadges | null }) {
+export function AdminSidebar({
+  badges = null,
+  liveTraining = true,
+}: {
+  badges?: AdminNavBadges | null;
+  /** Live classes/classrooms/advisors are hidden from the menu while not sold. */
+  liveTraining?: boolean;
+}) {
   const pathname = usePathname();
+  const groups = ADMIN_NAV_GROUPS.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => item.requires !== "live_training" || liveTraining),
+  })).filter((group) => group.items.length > 0);
 
   return (
     <nav aria-label="Admin" className="flex w-60 shrink-0 flex-col overflow-y-auto border-r border-border bg-surface p-3">
-      {ADMIN_NAV_GROUPS.map((group, index) => (
+      {groups.map((group, index) => (
         <div key={group.label} className="flex flex-col gap-px">
           <h2
             className={`px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted ${

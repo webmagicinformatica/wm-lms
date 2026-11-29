@@ -26,8 +26,6 @@ export const getSiteFeatures = cache(async (): Promise<SiteFeatures> => {
       lesson_discussions_enabled: true,
       ai_assistant_enabled: false,
       premium_enabled: false,
-      premium_monthly_price: "399",
-      premium_yearly_price: "1999",
     };
   }
 });

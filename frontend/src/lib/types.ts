@@ -1507,6 +1507,8 @@ export type SubscriptionPlanDefinition = {
   plan: SubscriptionPlan;
   name: string;
   price: string;
+  /** Premium Career's 365-day pass (PREMIUM only). */
+  yearly_price: string | null;
   currency: string;
   features: string[];
 };
@@ -2039,8 +2041,6 @@ export type SiteFeatures = {
   lesson_discussions_enabled: boolean;
   ai_assistant_enabled: boolean;
   premium_enabled: boolean;
-  premium_monthly_price: string;
-  premium_yearly_price: string;
 };
 
 export type CourseWaitlistEntry = {
