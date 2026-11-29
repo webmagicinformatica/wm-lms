@@ -13,9 +13,9 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| E | **Give test user `dab8106` Premium Career**: `grant_premium` script built (PR #102); next: deploy, then run it for `dab8106` (1 year) | In progress |
-| F | **Tidy GitHub branches**: merge the one branch with unmerged work (`claude/ai-builder-course-image`: newer AI Builder course picture), then delete the 19 fully-merged branches | In progress |
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until E and F are done |
+| E | **Give test user `dab8106` Premium Career**: script deployed (#102); run it for `dab8106` (1 year) once the #104 deploy finishes | In progress |
+| G | **Handoff file `docs/HANDOFF.md`** so work can continue from another account: setup, deploy, architecture, features, admin scripts, Azure, secrets (names only), rules, open items | In progress |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until E and G are done |
 
 ## Next (in this order)
 
@@ -42,6 +42,8 @@ Last updated: 29 Nov 2026.
 
 | When | What | PR |
 |------|------|----|
+| 29 Nov | Branch clean-up: merged `claude/ai-builder-course-image` (new text-free AI Builder picture; apply with the course-images workflow), owner deleted the 20 merged branches and turned on auto-delete of merged branches | #104 |
+| 29 Nov | `grant_premium` admin script + `args` input on "Run a course setup script"; docs/admin-scripts.md | #102 |
 | 29 Nov | Live site connected to Azure OpenAI (owner added the key); verified by generating AI assessments for all 4 published jobs (10 questions each). Note: those 4 jobs look like sample postings (Acme Corp, CloudNine, PixelForge, NeuralWorks) | (run #10) |
 | 29 Nov | Azure budgets on the Visual Studio subscription (which also runs the live site; spend 1–29 Nov ≈ ₹4,317, ~₹150/day; spending limit ON, so running out of credit stops the site): **₹8,000/month for the whole subscription** and **₹1,500/month for AI (`wm-lms-ai`)**, each emailing subscription Owners/Contributors at 50%, 80%, 100% actual and 100% forecast. Claude signed out of Azure | (Azure, no code) |
 | 29 Nov | Azure OpenAI created on your Visual Studio subscription: resource `webmagic-ai` (South India, group `wm-lms-ai`), model **gpt-4.1-mini** (Global Standard, 50K tokens/min), tested OK; Claude signed out of Azure | (Azure, no code) |
