@@ -9,6 +9,7 @@ import { Certificate, MilestoneStudent } from "@/lib/types";
 import { CheckCircleIcon, TrophyIcon } from "@/components/ui/icons";
 import { VIDEO_ENDED_EVENT } from "@/components/lesson-viewer/video-embed";
 import { LinkedInButtons, SHARE_NUDGE } from "@/components/certificate/linkedin-buttons";
+import { YouTubePrompt } from "@/components/youtube-prompt";
 
 /** The lesson's completion button, in the row under the video (primary):
  * - not done yet: "Complete & continue" marks the lesson done and moves on
@@ -37,6 +38,9 @@ export function CompleteAndContinue({
   const [saving, setSaving] = useState(false);
   const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [milestones, setMilestones] = useState<MilestoneStudent[]>([]);
+  // One-time "subscribe on YouTube" nudge after the learner's first ever
+  // completed lesson (remembered in this browser).
+  const [ytNudge, setYtNudge] = useState(false);
   const completedRef = useRef(initialCompleted);
 
   async function save(next: boolean): Promise<boolean> {
@@ -47,7 +51,21 @@ export function CompleteAndContinue({
       const result = await setLessonProgressAction(lessonId, courseId, next);
       setCertificates(result.certificates_issued);
       setMilestones(result.milestones_awarded);
-      return result.certificates_issued.length + result.milestones_awarded.length > 0;
+      const celebrated = result.certificates_issued.length + result.milestones_awarded.length > 0;
+      if (next && !celebrated) {
+        let seen = true;
+        try {
+          seen = window.localStorage.getItem("wm_yt_nudge") === "1";
+          if (!seen) window.localStorage.setItem("wm_yt_nudge", "1");
+        } catch {
+          /* storage blocked: skip the nudge */
+        }
+        if (!seen) {
+          setYtNudge(true);
+          return true; // stay on this lesson so the nudge is seen
+        }
+      }
+      return celebrated;
     } catch {
       setCompleted(!next);
       completedRef.current = !next;
@@ -124,6 +142,18 @@ export function CompleteAndContinue({
         </button>
       )}
 
+      {ytNudge && certificates.length === 0 && milestones.length === 0 && (
+        <div role="status" className="flex basis-full flex-col gap-2 rounded-[14px] border border-border bg-surface p-3">
+          <p className="text-sm font-semibold text-foreground">First lesson done. Nice start!</p>
+          <YouTubePrompt from="lesson" text="Enjoying it? Get free weekly videos on Cloud, DevOps and AI." />
+          {nextHref && (
+            <Link href={nextHref} className="w-fit text-sm font-semibold text-accent hover:text-accent-hover">
+              Continue to the next lesson →
+            </Link>
+          )}
+        </div>
+      )}
+
       {(certificates.length > 0 || milestones.length > 0) && (
         <div role="status" className="flex basis-full flex-col gap-2 rounded-[14px] border border-accent/30 bg-accent/5 p-3 text-sm">
           {certificates.map((certificate) => (
@@ -136,6 +166,7 @@ export function CompleteAndContinue({
               </div>
               <p className="text-muted">{SHARE_NUDGE}</p>
               <LinkedInButtons origin={window.location.origin} certificate={certificate} size="sm" />
+              <YouTubePrompt from="certificate" text="Celebrate with more free videos on YouTube." />
             </div>
           ))}
           {milestones.map((milestone) => (

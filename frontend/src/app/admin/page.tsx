@@ -129,6 +129,7 @@ type DayNumbers = {
   errors: number;
   reminders_sent: number;
   reminders_worked: number;
+  youtube_clicks: number;
 };
 type DailyReport = { day: string; current: DayNumbers; previous: DayNumbers };
 
@@ -143,6 +144,7 @@ const DAY_TILES: { key: keyof DayNumbers; label: string; href?: string; badWhenU
   { key: "quiz_attempts", label: "Quiz attempts", href: "/admin/quiz-attempts" },
   { key: "reminders_sent", label: "Come-back reminders", href: "/admin/notifications#reminders" },
   { key: "reminders_worked", label: "Came back after one", href: "/admin/notifications#reminders" },
+  { key: "youtube_clicks", label: "YouTube subscribe clicks" },
   { key: "contact_messages", label: "Contact messages", badWhenUp: true },
   { key: "emails_failed", label: "Emails failed", href: "/admin/mail/logs", badWhenUp: true },
   { key: "errors", label: "Site errors", href: "/admin/errors", badWhenUp: true },

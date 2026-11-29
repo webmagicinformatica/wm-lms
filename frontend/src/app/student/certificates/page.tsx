@@ -7,6 +7,7 @@ import { DownloadIcon, ExternalLinkIcon, TrophyIcon } from "@/components/ui/icon
 import { EmptyState } from "@/components/ui/empty-state";
 import { LinkedInButtons, SHARE_NUDGE } from "@/components/certificate/linkedin-buttons";
 import { getSiteUrl } from "@/lib/site-url";
+import { YouTubePrompt } from "@/components/youtube-prompt";
 
 export default async function MyCertificatesPage() {
   await requireRole("ADMIN", "STUDENT");
@@ -23,6 +24,11 @@ export default async function MyCertificatesPage() {
           Awarded automatically once you complete every lesson in a course, or every course in a program.
           {issued.length > 0 && <> {SHARE_NUDGE}</>}
         </p>
+        {issued.length > 0 && (
+          <div className="mt-3">
+            <YouTubePrompt from="certificate" text="Keep the momentum: free weekly videos on YouTube." />
+          </div>
+        )}
       </div>
 
       {issued.length === 0 ? (

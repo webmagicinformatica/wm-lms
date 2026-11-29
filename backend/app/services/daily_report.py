@@ -29,6 +29,7 @@ from app.models.lesson_progress import LessonProgress
 from app.models.notifications import NotificationDelivery, PushSubscription
 from app.models.quiz_attempt import QuizAttempt
 from app.models.site_visit import SitePageView, SiteVisitor
+from app.models.youtube_click import YouTubeClick
 from app.models.user import Role, User
 from app.services.email_layout import AMBER, FONT, INK, LINE, MUTED, TEXT, button
 from app.services.ratings import ReviewRow, reviews_between
@@ -68,6 +69,7 @@ class DayStats:
     errors: int
     reminders_sent: int
     reminders_worked: int
+    youtube_clicks: int = 0
 
 
 async def collect(db: AsyncSession, day: date) -> DayStats:
@@ -130,6 +132,9 @@ async def collect(db: AsyncSession, day: date) -> DayStats:
         ),
         reminders_worked=await _count(
             db, select(func.count(NotificationDelivery.id)).where(*between(NotificationDelivery.returned_at))
+        ),
+        youtube_clicks=await _count(
+            db, select(func.coalesce(func.sum(YouTubeClick.count), 0)).where(YouTubeClick.day == day)
         ),
     )
 

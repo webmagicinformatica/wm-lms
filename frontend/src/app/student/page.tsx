@@ -7,6 +7,7 @@ import { formatCompactDuration } from "@/lib/format";
 import { getSiteFeatures } from "@/lib/site-features";
 import type { CareerMatches } from "@/lib/career";
 import { JobMatchCard } from "@/components/career/job-match-card";
+import { YouTubePrompt } from "@/components/youtube-prompt";
 import { continueHref, getEnrollmentSummaries, getMe, getMyBookmarks, lessonHref } from "@/lib/student";
 import {
   AchievementStudent,
@@ -795,6 +796,11 @@ export default async function StudentDashboard() {
           <MilestoneCard activity={activity} milestones={milestones} closest={closestToDone} />
           <BadgesCard milestones={milestones} achievements={achievements} />
           {bookmarks && <BookmarksCard bookmarks={bookmarks} />}
+          <YouTubePrompt
+            from="dashboard"
+            variant="card"
+            text="New lessons, labs and exam tips every week on the free WebMagic YouTube channel."
+          />
         </aside>
       </div>
     </main>
