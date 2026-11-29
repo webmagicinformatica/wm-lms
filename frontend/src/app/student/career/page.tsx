@@ -7,10 +7,12 @@ import { getSiteFeatures } from "@/lib/site-features";
 import type { CareerMatches, CareerSkill } from "@/lib/career";
 import { JobMatchCard, MatchesTeaser } from "@/components/career/job-match-card";
 import { CheckCircleIcon } from "@/components/ui/icons";
+import { OnboardingNudge } from "@/components/onboarding/onboarding-nudge";
 
-export default async function CareerPage() {
+export default async function CareerPage({ searchParams }: { searchParams: Promise<{ welcome?: string }> }) {
   await requireRole("ADMIN", "STUDENT");
   if (!(await getSiteFeatures()).premium_enabled) notFound();
+  const { welcome } = await searchParams;
   const [skills, matches] = await Promise.all([
     apiFetch<CareerSkill[]>("/api/career/skills"),
     apiFetch<CareerMatches>("/api/career/matches"),
@@ -20,6 +22,14 @@ export default async function CareerPage() {
 
   return (
     <main className="flex w-full flex-1 flex-col gap-8 p-4 sm:p-6 lg:p-8">
+      {welcome ? (
+        <p className="flex items-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-800 dark:text-emerald-300">
+          <CheckCircleIcon className="h-5 w-5 shrink-0" />
+          You&apos;re all set. Jobs for your target roles are marked below; open one to check if you&apos;re ready and tailor your CV.
+        </p>
+      ) : (
+        <OnboardingNudge />
+      )}
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Career</h1>
         <p className="mt-1 text-sm text-muted">

@@ -49,8 +49,8 @@ export function PremiumCheckout({
           setBusy("Confirming payment…");
           const verified = await verifyPremiumOrderAction(order.order_id, response);
           if (verified.ok) {
-            setBusy("You're Premium! Loading…");
-            router.refresh();
+            setBusy("You're Premium! Setting up…");
+            router.push("/student/onboarding");
           } else {
             setError(verified.error);
             setBusy(null);

@@ -18,6 +18,8 @@ export type JobMatch = {
   matched: string[];
   missing: string[];
   gap_courses: Record<string, { title: string; url: string }>;
+  /** Looks like one of the learner's target roles (Premium onboarding). */
+  target_fit?: boolean;
 };
 
 export type CareerMatches = {

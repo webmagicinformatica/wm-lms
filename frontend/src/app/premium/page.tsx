@@ -16,6 +16,7 @@ type PremiumStatus = {
   active: boolean;
   active_until: string | null;
   is_admin: boolean;
+  onboarding_completed: boolean;
 };
 
 export const metadata: Metadata = pageMetadata({
@@ -92,6 +93,14 @@ export default async function PremiumPage() {
               className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-foreground hover:bg-accent-hover"
             >
               Log in to get Premium
+            </Link>
+          )}
+          {status.active && !status.is_admin && !status.onboarding_completed && (
+            <Link
+              href="/student/onboarding"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-accent px-5 text-sm font-semibold text-accent hover:bg-accent/10"
+            >
+              Finish setting up Premium →
             </Link>
           )}
           {status.active && (

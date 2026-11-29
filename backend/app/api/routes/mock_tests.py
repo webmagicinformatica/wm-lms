@@ -8,6 +8,9 @@ Learner:  POST /api/mock-tests/{pack_id}/order      buy (Razorpay; verify via /a
           PUT  /api/mock-attempts/{id}/answer       save one answer / flag
           POST /api/mock-attempts/{id}/submit       grade
 Admin:    GET  /api/admin/mock-tests, PATCH /api/admin/mock-tests/{pack_id}
+          GET  /api/admin/mock-tests/{pack_id}      detail: exams, stats, attempts, buyers
+          GET  /api/admin/mock-exams/{id}/questions; POST to add; PUT/DELETE /api/admin/mock-questions/{id}
+          POST /api/admin/mock-tests/import         upload a pack JSON
 
 Correct answers and explanations never leave the server before an attempt
 is graded. An attempt past its deadline is graded on the next read, with
@@ -18,7 +21,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -568,3 +571,221 @@ async def admin_update_pack(
         setattr(pack, field, value)
     await db.commit()
     return next(p for p in await admin_list_packs(admin, db) if p.id == pack_id)
+
+
+# ---------- admin: pack detail, questions, attempts, import ----------
+
+
+class QuestionAdmin(BaseModel):
+    id: UUID | None = None
+    type: str = Field(default="single", pattern="^(single|multiple)$")
+    choose: int = Field(default=1, ge=1)
+    domain: str | None = None
+    prompt: str = Field(min_length=3)
+    options: list[str] = Field(min_length=2, max_length=8)
+    correct: list[int] = Field(min_length=1)
+    explanation: str | None = None
+    references: list[dict] = []
+
+
+def _check_question(q: QuestionAdmin) -> None:
+    from app.services.mock_import import validate
+
+    problems = validate("question", {"certification_slug": "-", "exam_code": "-", "duration_minutes": 1, "exams": [
+        {"title": "-", "questions": [q.model_dump() | {"choose": len(set(q.correct)) if q.type == "multiple" else None}]}
+    ]})
+    problems = [p.split("› Q1: ", 1)[-1] for p in problems]
+    if any(not o.strip() for o in q.options):
+        problems.append("options can't be empty")
+    if problems:
+        raise HTTPException(status_code=422, detail="; ".join(problems))
+
+
+@router.get("/admin/mock-tests/{pack_id}")
+async def admin_pack_detail(
+    pack_id: UUID, _: User = Depends(require_role(Role.ADMIN)), db: AsyncSession = Depends(get_db)
+) -> dict:
+    pack = await db.scalar(select(MockTestPack).where(MockTestPack.id == pack_id).options(*PACK_OPTIONS))
+    if pack is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pack not found")
+    exam_ids = [e.id for e in pack.exams]
+    attempts = list(
+        await db.scalars(
+            select(MockAttempt)
+            .where(MockAttempt.exam_id.in_(exam_ids))
+            .options(selectinload(MockAttempt.user))
+            .order_by(MockAttempt.started_at.desc())
+        )
+    ) if exam_ids else []
+    graded = [a for a in attempts if a.percent is not None]
+
+    def stats(items: list[MockAttempt]) -> dict:
+        done = [a for a in items if a.percent is not None]
+        return {
+            "attempts": len(items),
+            "completed": len(done),
+            "avg_percent": round(sum(a.percent for a in done) / len(done)) if done else None,
+            "pass_rate": round(100 * sum(1 for a in done if a.passed) / len(done)) if done else None,
+        }
+
+    orders = (
+        await db.execute(
+            select(Order, User)
+            .join(User, User.id == Order.user_id)
+            .where(Order.mock_test_pack_id == pack_id, Order.status == OrderStatus.PAID)
+            .order_by(Order.created_at.desc())
+        )
+    ).all()
+    exam_titles = {e.id: e.title for e in pack.exams}
+    domain_counts: dict[str, int] = {}
+    for e in pack.exams:
+        for q in e.questions:
+            domain_counts[q.domain or "(none)"] = domain_counts.get(q.domain or "(none)", 0) + 1
+    return {
+        "id": pack.id,
+        "certification_title": pack.certification.title,
+        "certification_slug": pack.certification.slug,
+        "exam_code": pack.exam_code,
+        "price": pack.price,
+        "duration_minutes": pack.duration_minutes,
+        "pass_percent": pack.pass_percent,
+        "is_published": pack.is_published,
+        "domains": [{**d, "questions": domain_counts.get(d.get("name"), 0)} for d in pack.domains or []],
+        "exams": [
+            {"id": e.id, "title": e.title, "question_count": len(e.questions), **stats([a for a in attempts if a.exam_id == e.id])}
+            for e in pack.exams
+        ],
+        "stats": {**stats(attempts), "buyers": len({o.user_id for o, _u in orders}), "learners": len({a.user_id for a in attempts})},
+        "recent_attempts": [
+            {
+                "id": a.id,
+                "user_name": a.user.name,
+                "user_email": a.user.email,
+                "exam_title": exam_titles.get(a.exam_id, ""),
+                "started_at": a.started_at,
+                "submitted_at": a.submitted_at,
+                "percent": a.percent,
+                "passed": a.passed,
+            }
+            for a in attempts[:100]
+        ],
+        "buyers": [
+            {
+                "user_name": u.name,
+                "user_email": u.email,
+                "amount": o.amount,
+                "via": "referral credit" if o.referral_credit else "paid",
+                "date": o.created_at,
+            }
+            for o, u in orders[:200]
+        ],
+        "graded_count": len(graded),
+    }
+
+
+@router.get("/admin/mock-exams/{exam_id}/questions")
+async def admin_exam_questions(
+    exam_id: UUID, _: User = Depends(require_role(Role.ADMIN)), db: AsyncSession = Depends(get_db)
+) -> dict:
+    exam = await db.scalar(
+        select(MockExam).where(MockExam.id == exam_id).options(selectinload(MockExam.questions), selectinload(MockExam.pack))
+    )
+    if exam is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Exam not found")
+    return {
+        "exam": {"id": exam.id, "title": exam.title, "pack_id": exam.pack_id},
+        "domains": [d.get("name") for d in exam.pack.domains or []],
+        "questions": [
+            {
+                "id": q.id, "order": q.order, "type": q.type, "choose": q.choose, "domain": q.domain, "prompt": q.prompt,
+                "options": q.options, "correct": q.correct, "explanation": q.explanation, "references": q.references,
+            }
+            for q in exam.questions
+        ],
+    }
+
+
+@router.put("/admin/mock-questions/{question_id}")
+async def admin_update_question(
+    question_id: UUID,
+    payload: QuestionAdmin,
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    q = await db.get(MockQuestion, question_id)
+    if q is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Question not found")
+    _check_question(payload)
+    q.type, q.domain, q.prompt = payload.type, payload.domain or None, payload.prompt.strip()
+    q.options = [o.strip() for o in payload.options]
+    q.correct = sorted(set(payload.correct))
+    q.choose = len(q.correct) if payload.type == "multiple" else 1
+    q.explanation = (payload.explanation or "").strip() or None
+    q.references = payload.references
+    await db.commit()
+    return {"id": q.id}
+
+
+@router.post("/admin/mock-exams/{exam_id}/questions", status_code=201)
+async def admin_add_question(
+    exam_id: UUID,
+    payload: QuestionAdmin,
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    exam = await db.get(MockExam, exam_id)
+    if exam is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Exam not found")
+    _check_question(payload)
+    last = await db.scalar(select(func.max(MockQuestion.order)).where(MockQuestion.exam_id == exam_id))
+    correct = sorted(set(payload.correct))
+    q = MockQuestion(
+        exam_id=exam_id, order=(last or 0) + 1, type=payload.type,
+        choose=len(correct) if payload.type == "multiple" else 1, domain=payload.domain or None,
+        prompt=payload.prompt.strip(), options=[o.strip() for o in payload.options], correct=correct,
+        explanation=(payload.explanation or "").strip() or None, references=payload.references,
+    )
+    db.add(q)
+    await db.commit()
+    return {"id": q.id}
+
+
+@router.delete("/admin/mock-questions/{question_id}", status_code=204)
+async def admin_delete_question(
+    question_id: UUID, _: User = Depends(require_role(Role.ADMIN)), db: AsyncSession = Depends(get_db)
+) -> None:
+    q = await db.get(MockQuestion, question_id)
+    if q is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Question not found")
+    await db.delete(q)
+    await db.commit()
+
+
+@router.post("/admin/mock-tests/import")
+async def admin_import(
+    file: UploadFile = File(...),
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Upload one pack JSON (docs/mock-tests.md). Validates everything first;
+    nothing is written if any question is invalid."""
+    import json
+
+    from app.services.mock_import import import_pack, validate
+
+    raw = await file.read()
+    if len(raw) > 10 * 1024 * 1024:
+        raise HTTPException(status_code=422, detail="The file is larger than 10 MB.")
+    try:
+        data = json.loads(raw)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise HTTPException(status_code=422, detail=f"Not valid JSON: {exc}") from exc
+    if not isinstance(data, dict):
+        raise HTTPException(status_code=422, detail="The file must contain one pack (a JSON object).")
+    name = file.filename or "upload.json"
+    problems = validate(name, data)
+    if problems:
+        return {"ok": False, "problems": problems[:200], "log": []}
+    log = await import_pack(db, name, data)
+    await db.commit()
+    return {"ok": not any(line.startswith("SKIP") for line in log), "problems": [], "log": log}

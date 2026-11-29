@@ -18,6 +18,7 @@ from app.models.order import Order, OrderStatus, PaymentMethod
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.user import Role, User
 from app.schemas.order import OrderCreateResponse
+from app.services.career_profile import get_career_profile
 from app.services.premium import PERIODS, premium_subscription
 from app.services.razorpay_client import create_order as create_razorpay_order
 from app.services.site_features import get_site_features
@@ -33,6 +34,9 @@ class PremiumStatus(BaseModel):
     active: bool
     active_until: datetime | None = None
     is_admin: bool = False
+    # Premium learners are walked through onboarding once (app/api/routes/onboarding.py).
+    onboarding_done: bool = False
+    onboarding_completed: bool = False
 
 
 class PremiumOrderRequest(BaseModel):
@@ -46,7 +50,10 @@ async def premium_status(
     features = await get_site_features(db)
     sub = await premium_subscription(db, user.id) if user else None
     is_admin = bool(user and user.role == Role.ADMIN)
+    career = await get_career_profile(db, user.id) if user else None
     return PremiumStatus(
+        onboarding_done=bool(career and (career.completed_at or career.skipped_at)),
+        onboarding_completed=bool(career and career.completed_at),
         enabled=features.premium_enabled,
         monthly_price=features.premium_monthly_price,
         yearly_price=features.premium_yearly_price,

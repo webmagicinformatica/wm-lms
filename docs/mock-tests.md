@@ -1,8 +1,12 @@
 # Mock tests
 
-Paid, timed practice exams per certification (e.g. AWS SAA-C03). Models: `backend/app/models/mock_test.py`; API: `backend/app/api/routes/mock_tests.py`; pages: `/mock-tests`, `/mock-tests/<certification-slug>`, `/mock-tests/attempt/<id>` (the exam), `/mock-tests/result/<id>`; admin: **Admin → Learning Paths → Mock Tests** (price, show/hide).
+Paid, timed practice exams per certification (e.g. AWS SAA-C03). Models: `backend/app/models/mock_test.py`; API: `backend/app/api/routes/mock_tests.py`; pages: `/mock-tests`, `/mock-tests/<certification-slug>`, `/mock-tests/attempt/<id>` (the exam), `/mock-tests/result/<id>`; admin: **Admin → Content → Mock Tests**: price, time, pass mark and show/hide; each pack's exams, buyers, attempts and scores; browse, edit, add and delete questions; and import a question bank.
 
 ## Adding or updating a question bank
+
+**From admin (simplest):** Admin → Mock Tests → *Import a question bank*, upload the JSON file. Same checks and behaviour as below.
+
+**From the repository:**
 
 1. Put one JSON file per certification in `backend/app/scripts/data/mock_tests/<certification-slug>.json`.
 2. Merge to `main` (it deploys).
