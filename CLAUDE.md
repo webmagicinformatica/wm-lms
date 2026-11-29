@@ -1,5 +1,7 @@
 # Working rules for this repository (from the owner)
 
+Start with `docs/HANDOFF.md` (setup, deploy, architecture, Azure, open items), then `docs/TRACKER.md`.
+
 - `docs/TRACKER.md` is the project tracker. **Before starting any task, update the tracker first**
   (put the task under "In progress now"), then do the work.
 - **When making changes, update the necessary files in the same change**: docs, the tracker,
