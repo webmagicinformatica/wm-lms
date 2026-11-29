@@ -66,7 +66,7 @@ export default async function JobDetailPage({
 
   return (
     <main className="flex-1 bg-background">
-      <div className="mx-auto w-full max-w-5xl px-6 py-10">
+      <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <nav className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
           <Link href="/" className="hover:text-foreground">
             Home
@@ -79,9 +79,9 @@ export default async function JobDetailPage({
           <span className="truncate text-foreground">{job.title}</span>
         </nav>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 p-8 text-white shadow-sm">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="flex min-w-0 flex-col gap-5">
+            <div className="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 p-5 text-white sm:p-7 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <CategoryBadge category={job.category} variant="on-color" />
@@ -138,7 +138,7 @@ export default async function JobDetailPage({
             <RelatedCourses categoryId={job.category?.id} />
           </div>
 
-          <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20">
+          <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
             <div className="flex items-center gap-3">
               {job.logo_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
