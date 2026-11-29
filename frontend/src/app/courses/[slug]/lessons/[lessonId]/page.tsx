@@ -23,6 +23,8 @@ import { CommunitySection } from "@/components/community/community-section";
 import { LockIcon } from "@/components/ui/icons";
 import { getSiteFeatures } from "@/lib/site-features";
 import { CourseAssistant } from "@/components/lesson-viewer/course-assistant";
+import { LockedAssistant } from "@/components/lesson-viewer/locked-assistant";
+import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 import { CourseCareerPanel } from "@/components/career/course-career-panel";
 import type { CourseCareer } from "@/lib/career";
 import type { AssistantStatus } from "@/app/courses/[slug]/assistant-actions";
@@ -164,11 +166,15 @@ export default async function LessonPage({
       });
     }
     // AI course assistant: only when switched on (Admin > Site features),
-    // configured on the server and the learner can open this course.
-    const assistant =
+    // configured on the server and the learner can open this course. With
+    // Premium on, learners without it get a locked tab with a sample answer.
+    const [assistant, premium] =
       signedInWithAccess && siteFeatures.ai_assistant_enabled
-        ? await apiFetch<AssistantStatus>(`/api/courses/${course.id}/assistant`).catch(() => null)
-        : null;
+        ? await Promise.all([
+            apiFetch<AssistantStatus>(`/api/courses/${course.id}/assistant`).catch(() => null),
+            getPremiumStatus(),
+          ])
+        : [null, null];
     if (assistant?.available) {
       tabs.push({
         id: "assistant",
@@ -179,6 +185,19 @@ export default async function LessonPage({
             courseId={course.id}
             currentItemId={lessonId}
             initialRemaining={assistant.remaining_today}
+          />
+        ),
+      });
+    } else if (assistant?.locked && shouldUpsell(premium)) {
+      tabs.push({
+        id: "assistant",
+        label: "Ask AI 🔒",
+        content: (
+          <LockedAssistant
+            courseTitle={course.title}
+            lessonTitle={lessonMeta?.title ?? "this lesson"}
+            dailyLimit={assistant.daily_limit}
+            price={premium ? `${rupees(premium.monthly_price)} / 30 days` : undefined}
           />
         ),
       });
