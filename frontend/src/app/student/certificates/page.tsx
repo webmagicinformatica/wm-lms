@@ -5,12 +5,15 @@ import { apiFetch } from "@/lib/api-client";
 import { Certificate } from "@/lib/types";
 import { DownloadIcon, ExternalLinkIcon, TrophyIcon } from "@/components/ui/icons";
 import { EmptyState } from "@/components/ui/empty-state";
+import { LinkedInButtons, SHARE_NUDGE } from "@/components/certificate/linkedin-buttons";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default async function MyCertificatesPage() {
   await requireRole("ADMIN", "STUDENT");
 
   const certificates = await apiFetch<Certificate[]>("/api/student/certificates");
   const issued = certificates.filter((c) => c.status === "ISSUED");
+  const origin = getSiteUrl();
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
@@ -18,6 +21,7 @@ export default async function MyCertificatesPage() {
         <h1 className="text-2xl font-bold tracking-tight">My Certificates</h1>
         <p className="mt-1 text-sm text-muted">
           Awarded automatically once you complete every lesson in a course, or every course in a program.
+          {issued.length > 0 && <> {SHARE_NUDGE}</>}
         </p>
       </div>
 
@@ -48,6 +52,8 @@ export default async function MyCertificatesPage() {
                 </div>
                 <TrophyIcon className="h-8 w-8 shrink-0 text-accent" />
               </div>
+
+              <LinkedInButtons origin={origin} certificate={certificate} size="sm" />
 
               <div className="mt-auto flex flex-wrap items-center gap-2 text-sm">
                 <a

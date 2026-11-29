@@ -1160,6 +1160,7 @@ export type CertificateVerification = {
   kind: CertificateKind;
   issued_at: string;
   download_url: string;
+  slug: string | null;
 };
 
 // --- Milestones / Achievements / Leaderboard ---

@@ -8,6 +8,7 @@ import { setLessonProgressAction } from "@/app/courses/[slug]/lessons/[lessonId]
 import { Certificate, MilestoneStudent } from "@/lib/types";
 import { CheckCircleIcon, TrophyIcon } from "@/components/ui/icons";
 import { VIDEO_ENDED_EVENT } from "@/components/lesson-viewer/video-embed";
+import { LinkedInButtons, SHARE_NUDGE } from "@/components/certificate/linkedin-buttons";
 
 /** The lesson's completion button, in the row under the video (primary):
  * - not done yet: "Complete & continue" marks the lesson done and moves on
@@ -126,11 +127,15 @@ export function CompleteAndContinue({
       {(certificates.length > 0 || milestones.length > 0) && (
         <div role="status" className="flex basis-full flex-col gap-2 rounded-[14px] border border-accent/30 bg-accent/5 p-3 text-sm">
           {certificates.map((certificate) => (
-            <div key={certificate.id} className="flex items-center gap-2">
-              <TrophyIcon className="h-5 w-5 shrink-0 text-accent" />
-              <span>
-                Congratulations! You earned a certificate for <span className="font-semibold">{certificate.title}</span>.
-              </span>
+            <div key={certificate.id} className="flex flex-col gap-2">
+              <div className="flex items-center gap-2">
+                <TrophyIcon className="h-5 w-5 shrink-0 text-accent" />
+                <span>
+                  Congratulations! You earned a certificate for <span className="font-semibold">{certificate.title}</span>.
+                </span>
+              </div>
+              <p className="text-muted">{SHARE_NUDGE}</p>
+              <LinkedInButtons origin={window.location.origin} certificate={certificate} size="sm" />
             </div>
           ))}
           {milestones.map((milestone) => (
