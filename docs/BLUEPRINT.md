@@ -4,14 +4,14 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 8** · 29 Nov 2026
+**Version 9** · 29 Nov 2026
 
 ## 1. What we're building
 
-webmagicinformatica.com: self-paced Cloud, DevOps and AI courses (free), certification mock tests (paid),
-and **Premium Career** (₹399 / 30 days, ₹1,999 / year): everything that turns a learner into a hire —
+webmagicinformatica.com: self-paced Cloud, DevOps and AI courses (free), and **Premium Career** (₹399 / 30 days, ₹1,999 / year): everything that turns a learner into a hire —
 jobs matched to their skills, readiness checks, CV builder and ATS check, cover letters, application
-tracker with weekly job alerts, mock interviews and the AI course assistant.
+tracker with weekly job alerts, mock interviews, the AI course assistant and **every certification mock
+test** (Premium-only since v9).
 
 **The business goal right now: more learners buy Premium.** Free courses bring people in; Premium has to
 be visible, understood and wanted at the moments learners feel its value.
@@ -25,6 +25,7 @@ monthly plans.
 |---|---|---|
 | 1 | **Career engine**: jobs feed from company career pages with AI review and approval queue; ATS check, cover letter, application tracker, weekly alerts, mock interviews; student area regrouped | Done (PRs #108–#110) |
 | 2 | **Premium awareness and conversion**: learners always know their plan, see what Premium adds at the right moments, and meet locked Premium value inside courses and lessons | Next |
+| 2e | **Mock tests sell Premium**: mock tests become a Premium feature with a free readiness check, AI tutor and study plan, placed where learners think about certification; seven new packs | Next |
 | 3 | **Admin clarity**: one Premium area instead of old/new subscriptions; one "is Premium" rule; admin menu regrouped so every setting has one home | Planned |
 | 4 | **Onboarding and Career home**: Premium onboarding collects everything the career tools need; members land on a Career home | Planned |
 | 5 | **Trust and growth fixes** from [`growth-plan.md`](growth-plan.md): homepage honesty (one learner count, verified logos/reviews), instructor profile, empty paths hidden, WhatsApp share, old-URL redirects, page caching | Planned |
@@ -167,6 +168,51 @@ with the VM's managed identity (no key). The owner wants to see and change it fr
   `*.communication.azure.com`, sender looks like an email.
 - Docs: HANDOFF and admin guide explain both modes and how to switch endpoints.
 
+### Phase 2e · Mock tests sell Premium · improved before building (v9)
+
+**Where we are.** One pack is live: AWS SAA-C03 (3 exams, 195 questions with explanations, 130 min each),
+sold at ₹499. Premium already unlocks every pack in code, but no page says so, so a buyer can pay ₹499 for
+one pack when ₹399 buys it plus everything else. Mock tests are the "get certified" step between learning
+and getting hired, and certification is the moment learners are most willing to pay.
+
+**Positioning.** Premium Career = *Learn → Get certified → Get hired*. Mock tests are the middle pillar:
+"Every certification mock test, with an AI tutor that explains your mistakes." Message by audience:
+course learners ("You finished the AWS course. Are you exam-ready? Free 15-question check"), visitors from
+Google ("Free SAA-C03 readiness check"), Premium members ("Your mock tests are included").
+
+- **P2-37 Premium-only.** Pack pages and the catalog show **Included in Premium** with one Get Premium
+  button (`/premium?from=mock-<slug>`); the ₹499 buy, referral-credit redeem and pack cart flow are
+  removed from the UI. Anyone who already bought a pack keeps it for good (ownership rule unchanged).
+  Admin Mock Tests hides price ("Included in Premium"). Premium page, homepage tile, Learn menu and plan
+  feature list say "Every certification mock test". Mock tests count toward Premium in the admin Revenue
+  copy.
+- **P2-38 Free readiness check.** Each pack gets a free 15-question, 20-minute check drawn across the
+  exam's domains (from that pack's questions, fixed set so it's fair to compare). Signed-in learners only
+  (visitors are asked to sign up first, which captures the lead). Result page: overall readiness, a bar
+  per domain, 3 questions reviewed with explanations, the rest locked → "Unlock 3 full exams, every
+  explanation and your AI tutor with Premium". Retake once every 7 days. A results email goes out (trigger
+  `mock_readiness_result`, editable).
+- **P2-39 Premium perks.** On the review screen, **Ask the AI tutor** on any question (why the right
+  answer is right, why mine was wrong; uses the existing AI provider; 30 a day per member). After every
+  full exam, a **study plan**: weakest domains first, each linked to the matching lessons from our
+  courses (lessons matched by the AI once per pack and cached) and the next exam to take. Pack buyers who
+  aren't Premium get the static explanations only.
+- **P2-40 Placement.** Course pages and the lesson Jobs tab for a course tied to a certification show a
+  "Practice for <exam>" card (readiness check / included in Premium); course completion offers the
+  readiness check; the student dashboard shows a **Get certified** card with the latest readiness score;
+  job pages that ask for a certification we cover link its readiness check; Mock Tests stays in the
+  student sidebar and the Learn menu; the Premium page gets a mock test section.
+- **P2-41 Search pages.** Each `/mock-tests/<slug>` page is public and indexable: what the exam covers
+  (domains and weights), 5 sample questions with answers, FAQ, and course links; Course/FAQ structured data.
+- **P2-42 to P2-48 New packs**: AWS Cloud Practitioner (CLF-C02), Azure Fundamentals (AZ-900), Azure
+  Administrator (AZ-104), Kubernetes CKA, Kubernetes CKAD, Terraform Associate (004), Azure AI
+  Fundamentals (AI-900). Each: 2–3 full exams at the real exam's length and domain weights, written from
+  the official exam guide (original questions, labelled practice questions, never real exam content),
+  every question checked by a second agent for correctness and explanation quality before import. CKA/CKAD
+  are hands-on exams, so their packs use scenario questions (commands, YAML, troubleshooting) and say
+  plainly they prepare for, but don't simulate, the live terminal. Imported with `import_mock_tests`;
+  published after the check.
+
 ### Phase 3 plan · improved before building (v5)
 
 What's wrong today (audit, 29 Nov): Premium lives in three admin places (Members' passes and Plan & prices
@@ -237,6 +283,7 @@ reviewed independently, then integrated, tested and shipped together. Admin guid
 | 29 Nov | `CLAUDE.md` updated with this process. |
 | 29 Nov | Premium notifications: build all five parts (welcome + checklist, first-week nudges, value alerts, pass-expiry reminders with renew link and yearly upsell, rules/preferences + admin note). |
 | 29 Nov | Re-send the come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (kept as drafts); web search for jobs stays parked. |
+| 29 Nov | Mock tests are **Premium-only** (no more ₹499 packs; existing buyers keep access); free 15-question readiness check per certification; Premium adds an AI tutor and study plan; build packs for CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900. |
 | 29 Nov | Student sidebar: Rewards and Refer a friend live on the dashboard (not in the sidebar); Certificates sit under Learn and in the My Learning tabs. |
 
 ## 4. How we work

@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 2c · Upsell and navigation** (building) · Phase 3 shipped · Updated 29 Nov 2026
+**Current: Phase 2e · Mock tests sell Premium** (planned) · Phase 2c shipping · Phase 3 shipped · Updated 29 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 51 | 3 | 12 | 7 |
+| 54 | 1 | 24 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -61,8 +61,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-26 | done | Paths & tracks (and dashboard track cards): use the track and course images; less plain (#120) | Frontend | Claude |
 | P2-27 | done | Student sidebar: Certificates (now a My Learning tab) and Browse Catalog removed; My Tracks and Mock Tests added (#116) | Frontend | Claude |
 | P2-28 | done | Error log fixes: daily come-back reminders sent ~530 emails at once and exhausted the DB connections (all failed, plus that day's daily report) → background emails now send at most 4 at a time; deleting a course with discussion posts crashed → clear 409 message (#116) | Backend | Claude |
-| P2-21 | in_progress | Homepage sells Premium Career (what it adds, price, CTA) | Frontend | Claude |
-| P2-23 | in_progress | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note | Full stack | Claude |
+| P2-21 | done | Homepage sells Premium Career (what it adds, price, CTA) (#PR_REL2) | Frontend | Claude |
+| P2-23 | done | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note (#PR_REL2) | Full stack | Claude |
 | P2-30 | done | Admin email pages (Email sending + Gmail): says plainly that Azure Communication Services sends all email; old Gmail SMTP record folded away as "backup, not used" (owner: why does it show Google SMTP?) (#119) | Frontend | Claude |
 | P2-29 | in_progress | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts) | Ops | Claude |
 | P2-22 | done | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in (#120) | Frontend | Claude |
@@ -71,6 +71,24 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-35 | done | Remove "Designed and reviewed by Dabeer, produced with AI, every lab tested" and every mention of Dabeer from the site (code and stored content) (#120) | Full stack | Claude |
 | P2-31 | done | Decision: build all five parts of the Premium notification plan; re-send the failed reminders; unpublish the 4 sample jobs; web search stays parked | Decision | You |
 | P2-32 | done | Y-03 resolved: Premium is switched on for the live site (checked 29 Nov) | Ops | You |
+
+## Phase 2e · Mock tests sell Premium (owner: "mock tests are another Premium feature we forgot")
+
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P2-36 | done | Decision: mock tests Premium-only (existing buyers keep access); free 15-question readiness check; Premium-only AI tutor + study plan; new packs CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900 | Decision | You |
+| P2-37 | todo | Mock tests become Premium-only: "Included in Premium" + Get Premium on pack pages and catalog; ₹499 buy removed from the UI; past buyers keep access; Premium page/menu/homepage say "every certification mock test" | Full stack | Claude |
+| P2-38 | todo | Free 15-question, 20-min readiness check per pack (signed-in), domain readiness bars, 3 reviewed questions, unlock prompt, retake every 7 days, results email | Full stack | Claude |
+| P2-39 | todo | Premium perks: Ask the AI tutor on any reviewed question (30/day); study plan after each exam linking weak domains to our lessons | Full stack | Claude |
+| P2-40 | todo | Placement: "Practice for <exam>" on related course pages and the lesson Jobs tab, readiness check on course completion, dashboard Get certified card, job pages that mention a covered certification, Premium page section | Frontend | Claude |
+| P2-41 | todo | Public, indexable mock test pages: exam domains and weights, 5 sample questions, FAQ, course links, structured data | Frontend | Claude |
+| P2-42 | todo | New pack: AWS Certified Cloud Practitioner (CLF-C02) | Content | Claude |
+| P2-43 | todo | New pack: Microsoft Azure Fundamentals (AZ-900) | Content | Claude |
+| P2-44 | todo | New pack: Microsoft Azure Administrator (AZ-104) | Content | Claude |
+| P2-45 | todo | New pack: Certified Kubernetes Administrator (CKA), scenario questions | Content | Claude |
+| P2-46 | todo | New pack: Certified Kubernetes Application Developer (CKAD), scenario questions | Content | Claude |
+| P2-47 | todo | New pack: HashiCorp Terraform Associate (004) | Content | Claude |
+| P2-48 | todo | New pack: Microsoft Azure AI Fundamentals (AI-900) | Content | Claude |
 
 ## Phase 3 · Admin clarity
 
