@@ -145,6 +145,8 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 
 ## 9. Known gotchas
 
+- Background emails (`trigger_email`) send at most 4 at a time (`MAX_CONCURRENT_BACKGROUND_EMAILS` in `services/mailer.py`); bulk sends queue rather than exhausting the DB pool (10 + 20).
+
 - The job feed uses `httpx2` (bundled with the anthropic SDK), like `ai_providers.py`; plain `httpx` isn't installed.
 - Job descriptions imported by the feed are sanitised with `nh3` before storage, because job pages render description HTML directly.
 

@@ -4,6 +4,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **Fixes from the error log** (#PR_HOT): the daily come-back reminders no longer fail in bulk (emails queue, 4 at a
+  time, instead of exhausting the database); deleting a course that has discussion posts explains why instead of
+  crashing. **Header**: plan shown as small text under your name. **Student menu**: Jobs for you, CV Builder,
+  Applications and Mock Interviews as separate items; My Tracks and Mock Tests added; Premium link hidden for
+  members; Rewards and Refer a friend in the profile menu.
+
 - **CV Builder reworked** and **wider "Am I eligible?" page** (#115). CV Builder: editor and live A4 preview
   scroll independently on desktop (Edit / Preview toggle on phones); collapsible sections with a navigator,
   reorderable entries, bullet and skill-chip editors, autosave and a CV strength meter. Six redesigned

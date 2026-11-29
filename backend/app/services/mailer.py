@@ -22,6 +22,21 @@ logger = logging.getLogger("app.mailer")
 # only holds a weak reference to tasks nobody else is awaiting).
 _background_tasks: set[asyncio.Task] = set()
 
+# Background (fire-and-forget) emails each open a DB session and hold it for
+# the whole send. On 29 Nov the daily come-back reminders queued ~530 at once,
+# took every pooled connection (10 + 20 overflow) and all of them, plus the
+# daily report, failed with a pool TimeoutError. At most this many send at a
+# time; the rest wait their turn instead of failing.
+MAX_CONCURRENT_BACKGROUND_EMAILS = 4
+_send_slots: asyncio.Semaphore | None = None
+
+
+def _slots() -> asyncio.Semaphore:
+    global _send_slots
+    if _send_slots is None:
+        _send_slots = asyncio.Semaphore(MAX_CONCURRENT_BACKGROUND_EMAILS)
+    return _send_slots
+
 
 def _fire_and_forget(coro) -> None:
     task = asyncio.create_task(coro)
@@ -154,6 +169,11 @@ async def _send_triggered_email(trigger_key: str, to_email: str, context: dict[s
     applied, _resolve_channel's query against the not-yet-existing
     gmail_oauth_settings table raised here, uncaught, and every trigger
     (including password reset) silently no-opped."""
+    async with _slots():
+        await _send_triggered_email_now(trigger_key, to_email, context)
+
+
+async def _send_triggered_email_now(trigger_key: str, to_email: str, context: dict[str, str]) -> None:
     subject = trigger_key
     async with AsyncSessionLocal() as db:
         try:
