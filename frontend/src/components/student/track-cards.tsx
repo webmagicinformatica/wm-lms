@@ -50,23 +50,38 @@ function courses(n: number) {
 }
 
 /** A track the learner is on: cover, progress ring, every course as a step
- * with its image, and the next course to continue with. */
-export function FollowingTrackCard({ track }: { track: StudentTrack }) {
+ * with its image, and the next course to continue with. `wide` spans both
+ * columns of a two-column grid on xl screens, with the cover on the left. */
+export function FollowingTrackCard({ track, wide = false }: { track: StudentTrack; wide?: boolean }) {
   const meta = KIND_META[track.kind];
   const done = track.total_courses > 0 && track.completed_courses === track.total_courses;
   return (
-    <article className={CARD_SHELL}>
+    <article className={`${CARD_SHELL} ${wide ? "xl:col-span-2 xl:flex-row" : ""}`}>
       <Link
         href={track.url}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]"
+        className={`relative block aspect-[16/9] w-full shrink-0 sm:aspect-[21/9] ${
+          wide ? "xl:aspect-auto xl:min-h-72 xl:w-2/5" : ""
+        }`}
       >
-        <TrackCover track={track} sizes="(min-width: 1280px) 40vw, (min-width: 768px) 70vw, 100vw" corner={courses(track.total_courses)} />
+        <TrackCover
+          track={track}
+          sizes={
+            wide
+              ? "(min-width: 1280px) 30vw, (min-width: 768px) 70vw, 100vw"
+              : "(min-width: 1280px) 40vw, (min-width: 768px) 70vw, 100vw"
+          }
+          corner={courses(track.total_courses)}
+        />
       </Link>
 
-      <div className="relative flex flex-1 flex-col gap-4 p-5">
-        <div className="absolute -top-10 right-4 rounded-full bg-surface p-1 shadow-lg shadow-black/10 ring-1 ring-border">
+      <div className="relative flex min-w-0 flex-1 flex-col gap-4 p-5">
+        <div
+          className={`absolute -top-10 right-4 rounded-full bg-surface p-1 shadow-lg shadow-black/10 ring-1 ring-border ${
+            wide ? "xl:top-4 xl:shadow-none" : ""
+          }`}
+        >
           <Ring percent={track.percent} className={KIND_STROKE[track.kind]} />
         </div>
         <div className="min-w-0 pr-20">
@@ -82,7 +97,7 @@ export function FollowingTrackCard({ track }: { track: StudentTrack }) {
           </p>
         </div>
 
-        <ol className="relative flex flex-col gap-1" aria-label={`Courses in ${track.title}`}>
+        <ol className={`relative flex flex-col gap-1 ${wide ? "xl:max-w-xl" : ""}`} aria-label={`Courses in ${track.title}`}>
           {track.courses.map((c, i) => (
             <li key={c.course_id} className="relative">
               {i < track.courses.length - 1 && (
@@ -140,7 +155,13 @@ export function FollowingTrackCard({ track }: { track: StudentTrack }) {
 /** A track the learner hasn't started: cover, what it is, why it's
  * suggested, their progress so far (if they take some of its courses) and
  * Start this track. */
-export function RecommendedTrackCard({ track }: { track: StudentTrack }) {
+export function RecommendedTrackCard({
+  track,
+  sizes = "(min-width: 1280px) 30vw, (min-width: 640px) 50vw, 100vw",
+}: {
+  track: StudentTrack;
+  sizes?: string;
+}) {
   const meta = KIND_META[track.kind];
   const apiKind: TrackApiKind = track.kind;
   return (
@@ -149,7 +170,7 @@ export function RecommendedTrackCard({ track }: { track: StudentTrack }) {
         <TrackCover
           track={track}
           compact
-          sizes="(min-width: 1280px) 30vw, (min-width: 640px) 50vw, 100vw"
+          sizes={sizes}
           corner={courses(track.total_courses)}
         />
       </Link>

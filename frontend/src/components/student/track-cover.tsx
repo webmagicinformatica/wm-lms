@@ -93,17 +93,34 @@ function courseImages(track: StudentTrack) {
   return out;
 }
 
+const ZOOM = "motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]";
+
+/** The cover's `sizes` with every width halved, for collage tiles that are
+ * half (or a third) of the cover wide, so each tile fetches a smaller file. */
+export function halveSizes(sizes: string) {
+  // Only the width at the end of each entry; media conditions stay as they are.
+  return sizes
+    .split(",")
+    .map((part) => part.replace(/(\d+(?:\.\d+)?)(vw|px)\s*$/, (_, n: string, unit: string) => `${Math.ceil(Number(n) / 2)}${unit}`))
+    .join(",");
+}
+
 function Collage({ images, sizes }: { images: string[]; sizes: string }) {
   const tile = "relative overflow-hidden bg-black/20";
+  const tileSizes = halveSizes(sizes);
   if (images.length === 1) {
-    return <Picture src={images[0]} sizes={sizes} className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]" />;
+    return (
+      <div className={`absolute inset-0 ${ZOOM}`}>
+        <Picture src={images[0]} sizes={sizes} />
+      </div>
+    );
   }
   if (images.length === 2) {
     return (
-      <div className="absolute inset-0 grid grid-cols-2 gap-0.5">
+      <div className={`absolute inset-0 grid grid-cols-2 gap-0.5 ${ZOOM}`}>
         {images.map((src) => (
           <div key={src} className={tile}>
-            <Picture src={src} sizes={sizes} />
+            <Picture src={src} sizes={tileSizes} />
           </div>
         ))}
       </div>
@@ -111,34 +128,34 @@ function Collage({ images, sizes }: { images: string[]; sizes: string }) {
   }
   if (images.length === 3) {
     return (
-      <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-0.5">
+      <div className={`absolute inset-0 grid grid-cols-3 grid-rows-2 gap-0.5 ${ZOOM}`}>
         <div className={`${tile} col-span-2 row-span-2`}>
           <Picture src={images[0]} sizes={sizes} />
         </div>
         {images.slice(1).map((src) => (
           <div key={src} className={tile}>
-            <Picture src={src} sizes={sizes} />
+            <Picture src={src} sizes={tileSizes} />
           </div>
         ))}
       </div>
     );
   }
   return (
-    <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-0.5">
+    <div className={`absolute inset-0 grid grid-cols-2 grid-rows-2 gap-0.5 ${ZOOM}`}>
       {images.slice(0, 4).map((src) => (
         <div key={src} className={tile}>
-          <Picture src={src} sizes={sizes} />
+          <Picture src={src} sizes={tileSizes} />
         </div>
       ))}
     </div>
   );
 }
 
-function GeneratedCover({ track, compact }: { track: StudentTrack; compact: boolean }) {
+function GeneratedCover({ track, compact, bare }: { track: StudentTrack; compact: boolean; bare: boolean }) {
   const palette = KIND_GRADIENTS[track.kind];
   const Icon = KIND_ICON[track.kind];
   return (
-    <div className={`absolute inset-0 overflow-hidden bg-gradient-to-br ${palette[hash(track.slug) % palette.length]}`}>
+    <div className={`absolute inset-0 overflow-hidden bg-gradient-to-br ${palette[hash(track.slug) % palette.length]} ${ZOOM}`}>
       {/* soft light from the top left and a fine grid, for depth */}
       <div className="absolute -left-1/4 -top-1/2 h-[140%] w-3/4 rounded-full bg-white/20 blur-3xl" />
       <div
@@ -156,15 +173,17 @@ function GeneratedCover({ track, compact }: { track: StudentTrack; compact: bool
           compact ? "h-28 w-28" : "h-40 w-40"
         }`}
       />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span
+      {!bare && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span
           className={`flex items-center justify-center rounded-2xl border border-white/30 bg-white/15 font-bold tracking-tight text-white shadow-lg shadow-black/10 backdrop-blur-sm ${
             compact ? "h-14 w-14 text-xl" : "h-16 w-16 text-2xl sm:h-20 sm:w-20 sm:text-3xl"
           }`}
         >
-          {initials(track.title)}
-        </span>
-      </div>
+            {initials(track.title)}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -172,19 +191,22 @@ function GeneratedCover({ track, compact }: { track: StudentTrack; compact: bool
 /**
  * Cover for a track card. Fills its parent (give the parent `relative` and a
  * fixed aspect ratio). Shows the kind badge top left and an optional label
- * top right; `children` render over the bottom of the cover.
+ * top right; `children` render over the bottom of the cover. `bare` drops
+ * the initials tile and the badges, for purely decorative stacks of covers.
  */
 export function TrackCover({
   track,
   sizes,
   corner,
   compact = false,
+  bare = false,
   children,
 }: {
   track: StudentTrack;
   sizes: string;
   corner?: React.ReactNode;
   compact?: boolean;
+  bare?: boolean;
   children?: React.ReactNode;
 }) {
   const meta = KIND_META[track.kind];
@@ -194,32 +216,32 @@ export function TrackCover({
   return (
     <div className="absolute inset-0 overflow-hidden bg-border">
       {track.thumbnail_url ? (
-        <Picture
-          src={track.thumbnail_url}
-          sizes={sizes}
-          className="motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
-        />
+        <Picture src={track.thumbnail_url} sizes={sizes} className={ZOOM} />
       ) : images.length > 0 ? (
         <Collage images={images} sizes={sizes} />
       ) : (
-        <GeneratedCover track={track} compact={compact} />
+        <GeneratedCover track={track} compact={compact} bare={bare} />
       )}
       {/* scrims keep the badges and overlays legible on any image */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/45 to-transparent" />
+      {!bare && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/45 to-transparent" />
+      )}
       {(children || hasImage) && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
       )}
-      <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur-md">
-          <Icon className="h-3.5 w-3.5" />
-          {meta.label}
-        </span>
-        {corner && (
-          <span className="rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
-            {corner}
+      {!bare && (
+        <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white backdrop-blur-md">
+            <Icon className="h-3.5 w-3.5" />
+            {meta.label}
           </span>
-        )}
-      </div>
+          {corner && (
+            <span className="rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+              {corner}
+            </span>
+          )}
+        </div>
+      )}
       {children && <div className="absolute inset-x-3 bottom-3">{children}</div>}
     </div>
   );

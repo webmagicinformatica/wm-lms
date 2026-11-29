@@ -35,24 +35,58 @@ function SectionTitle({ id, title, count, subtitle }: { id: string; title: strin
   );
 }
 
-/** Three overlapping track covers for the hero (wide screens only). */
+const trackKey = (t: StudentTrack) => `${t.kind}-${t.slug}`;
+const hasImage = (t: StudentTrack) => Boolean(t.thumbnail_url) || t.courses.some((c) => c.thumbnail_url);
+
+/** Up to three tracks for the hero: ones with images first, and ones not
+ * already in the first row of cards below, so the hero doesn't repeat it. */
+function pickHeroTracks(candidates: StudentTrack[], firstRow: StudentTrack[]) {
+  const seen = new Set<string>();
+  const unique = candidates.filter((t) => !seen.has(trackKey(t)) && seen.add(trackKey(t)));
+  const below = new Set(firstRow.map(trackKey));
+  const rank = (t: StudentTrack) => (below.has(trackKey(t)) ? 2 : 0) + (hasImage(t) ? 0 : 1);
+  return unique
+    .map((t, i) => ({ t, i }))
+    .sort((a, b) => rank(a.t) - rank(b.t) || a.i - b.i)
+    .slice(0, 3)
+    .map(({ t }) => t);
+}
+
+/** Three overlapping track covers for the hero (wide screens only). Only the
+ * front cover keeps its badge; the two behind are plain images. */
 function HeroCovers({ tracks }: { tracks: StudentTrack[] }) {
-  const shown = tracks.slice(0, 3);
-  if (shown.length === 0) return null;
+  if (tracks.length === 0) return null;
   const place = [
     "right-6 top-8 z-30 rotate-[4deg]",
     "right-36 top-20 z-20 -rotate-[6deg]",
-    "right-[15rem] top-7 z-10 rotate-[-12deg] opacity-80",
+    "right-[13rem] top-7 z-10 rotate-[-12deg] opacity-80",
   ];
   return (
-    <div aria-hidden="true" className="pointer-events-none relative hidden w-[26rem] shrink-0 xl:block">
-      {shown.map((t, i) => (
+    <div aria-hidden="true" className="pointer-events-none relative hidden w-[28rem] shrink-0 xl:block">
+      {tracks.map((t, i) => (
         <div
-          key={`${t.kind}-${t.slug}`}
+          key={trackKey(t)}
           className={`absolute aspect-[16/10] w-52 overflow-hidden rounded-xl border border-white/20 shadow-2xl shadow-black/40 ${place[i]}`}
         >
-          <TrackCover track={t} compact sizes="208px" />
+          <TrackCover track={t} compact bare={i > 0} sizes="208px" />
         </div>
+      ))}
+    </div>
+  );
+}
+
+/** Three columns on wide screens, or two when there are only one or two
+ * cards, so a short section doesn't leave an empty column. */
+function RecommendedGrid({ tracks }: { tracks: StudentTrack[] }) {
+  const few = tracks.length <= 2;
+  return (
+    <div className={`grid gap-5 sm:grid-cols-2 ${few ? "" : "xl:grid-cols-3"}`}>
+      {tracks.map((t) => (
+        <RecommendedTrackCard
+          key={trackKey(t)}
+          track={t}
+          sizes={few ? "(min-width: 640px) 45vw, 100vw" : "(min-width: 1280px) 30vw, (min-width: 640px) 45vw, 100vw"}
+        />
       ))}
     </div>
   );
@@ -67,19 +101,32 @@ export default async function MyTracksPage() {
   const coursesDone = following.reduce((n, t) => n + t.completed_courses, 0);
   const coursesTotal = following.reduce((n, t) => n + t.total_courses, 0);
   const overall = coursesTotal ? Math.round((coursesDone / coursesTotal) * 100) : 0;
-  const heroTracks = [...active, ...data.touched, ...data.recommended, ...finished];
+  // The first row of cards on the page (xl shows 2 started tracks or 3 others).
+  const firstRow = active.length ? active.slice(0, 2) : (data.touched.length ? data.touched : data.recommended).slice(0, 3);
+  const heroTracks = pickHeroTracks([...active, ...data.touched, ...data.recommended, ...finished], firstRow);
   const available = KINDS.reduce((n, k) => n + (data.counts[k] ?? 0), 0);
+  const picked = data.touched.length + data.recommended.length;
+  const myCoursesInTracks = new Set(
+    data.touched.flatMap((t) => t.courses.filter((c) => c.state !== "not_enrolled").map((c) => c.course_id)),
+  ).size;
 
-  const stats = following.length
+  const stats: { value: string | number; label: string }[] = following.length
     ? [
         { value: following.length, label: following.length === 1 ? "track started" : "tracks started" },
-        { value: `${coursesDone}/${coursesTotal}`, label: "courses completed" },
+        { value: `${coursesDone}/${coursesTotal}`, label: "courses done" },
         { value: `${overall}%`, label: "overall progress" },
       ]
-    : [
-        { value: available, label: "tracks to choose from" },
-        { value: data.touched.length + data.recommended.length, label: "picked for you" },
-      ];
+    : [{ value: available, label: available === 1 ? "track to choose from" : "tracks to choose from" }];
+  if (!following.length && picked > 0 && picked < available) {
+    stats.push({ value: picked, label: "picked for you" });
+  }
+  if (!following.length && myCoursesInTracks > 0) {
+    stats.push({
+      value: myCoursesInTracks,
+      label: myCoursesInTracks === 1 ? "course already counts" : "courses already count",
+    });
+  }
+  const statCols = ["grid-cols-1", "grid-cols-2", "grid-cols-3"][stats.length - 1];
 
   return (
     <main className="flex w-full flex-1 flex-col gap-10 p-4 sm:p-6 lg:p-8">
@@ -99,7 +146,7 @@ export default async function MyTracksPage() {
                 becomes yours when you press <strong className="text-white">Start this track</strong>.
               </p>
             </div>
-            <dl className="grid grid-cols-3 gap-4 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-3">
+            <dl className={`grid ${statCols} gap-4 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-3`}>
               {stats.map((s) => (
                 <div key={s.label} className="flex flex-col-reverse">
                   <dt className="text-xs text-slate-400">{s.label}</dt>
@@ -116,7 +163,9 @@ export default async function MyTracksPage() {
         <SectionTitle id="mine-h" title="Your tracks" count={following.length} />
         {active.length > 0 ? (
           <div className="grid gap-5 xl:grid-cols-2">
-            {active.map((t) => <FollowingTrackCard key={`${t.kind}-${t.slug}`} track={t} />)}
+            {active.map((t) => (
+              <FollowingTrackCard key={trackKey(t)} track={t} wide={active.length === 1} />
+            ))}
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-border bg-surface/50 p-6 text-sm text-muted">
@@ -134,18 +183,14 @@ export default async function MyTracksPage() {
             title="You're already part-way into these"
             subtitle="You take some of their courses, so you have a head start. Start one to follow it here."
           />
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {data.touched.map((t) => <RecommendedTrackCard key={`${t.kind}-${t.slug}`} track={t} />)}
-          </div>
+          <RecommendedGrid tracks={data.touched} />
         </section>
       )}
 
       {data.recommended.length > 0 && (
         <section aria-labelledby="rec-h" className="flex flex-col gap-4">
           <SectionTitle id="rec-h" title="Recommended for you" subtitle="New tracks chosen from what you're learning." />
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {data.recommended.map((t) => <RecommendedTrackCard key={`${t.kind}-${t.slug}`} track={t} />)}
-          </div>
+          <RecommendedGrid tracks={data.recommended} />
         </section>
       )}
 
@@ -153,7 +198,9 @@ export default async function MyTracksPage() {
         <section aria-labelledby="done-h" className="flex flex-col gap-4">
           <SectionTitle id="done-h" title="Completed tracks" count={finished.length} />
           <div className="grid gap-5 xl:grid-cols-2">
-            {finished.map((t) => <FollowingTrackCard key={`${t.kind}-${t.slug}`} track={t} />)}
+            {finished.map((t) => (
+              <FollowingTrackCard key={trackKey(t)} track={t} wide={finished.length === 1} />
+            ))}
           </div>
         </section>
       )}
