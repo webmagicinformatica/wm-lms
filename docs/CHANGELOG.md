@@ -4,7 +4,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
-- **New student dashboard** (#PR_DASH): one Continue card beside a Today panel (streak, this week, points),
+- **New student dashboard** (#114): one Continue card beside a Today panel (streak, this week, points),
   Career snapshot (jobs, applications, mock interview score; blurred with one Get Premium for free learners,
   replacing the banner), your tracks, keep learning, Rewards with Refer a friend, saved lessons; a welcome
   card for new learners. Header no longer overflows at 1536 px.
