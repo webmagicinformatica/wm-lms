@@ -62,7 +62,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-28 | done | Error log fixes: daily come-back reminders sent ~530 emails at once and exhausted the DB connections (all failed, plus that day's daily report) → background emails now send at most 4 at a time; deleting a course with discussion posts crashed → clear 409 message (#116) | Backend | Claude |
 | P2-21 | in_progress | Homepage sells Premium Career (what it adds, price, CTA) | Frontend | Claude |
 | P2-23 | in_progress | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note | Full stack | Claude |
-| P2-30 | done | Admin email pages (Email sending + Gmail): says plainly that Azure Communication Services sends all email; old Gmail SMTP record folded away as "backup, not used" (owner: why does it show Google SMTP?) (#PR_MAIL) | Frontend | Claude |
+| P2-30 | done | Admin email pages (Email sending + Gmail): says plainly that Azure Communication Services sends all email; old Gmail SMTP record folded away as "backup, not used" (owner: why does it show Google SMTP?) (#119) | Frontend | Claude |
 | P2-29 | in_progress | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts) | Ops | Claude |
 | P2-22 | in_progress | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in | Frontend | Claude |
 
