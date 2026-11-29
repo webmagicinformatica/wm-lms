@@ -67,7 +67,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-29 | in_progress | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts) | Ops | Claude |
 | P2-22 | in_progress | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in | Frontend | Claude |
 | P2-33 | done | Job pages: say the company that's hiring (by name) instead of "Hiring partner" | Frontend | Claude |
-| P2-34 | todo | Admin form to configure Azure Communication Services (endpoint, sender, access key or managed identity, test) like AI Models, instead of server-only settings; switch endpoints without code changes | Full stack | Claude |
+| P2-34 | in_progress | Admin form to configure Azure Communication Services (endpoint, sender, access key or managed identity, test) like AI Models, instead of server-only settings; switch endpoints without code changes | Full stack | Claude |
 | P2-31 | done | Decision: build all five parts of the Premium notification plan; re-send the failed reminders; unpublish the 4 sample jobs; web search stays parked | Decision | You |
 | P2-32 | done | Y-03 resolved: Premium is switched on for the live site (checked 29 Nov) | Ops | You |
 
