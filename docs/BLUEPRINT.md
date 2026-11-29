@@ -125,7 +125,8 @@ Premium sells) in the first screen.
 | 29 Nov | AI runs on Azure OpenAI `gpt-4.1-mini` on the owner's credits; daily caps keep spend predictable. |
 | 29 Nov | Premium Career is the only paid plan sold (plus mock-test packs). |
 | 29 Nov | Claude may open PRs, merge and deploy without asking each time. |
-| 29 Nov | The student sidebar stays short; related pages are hubs with tabs. Being on a track = enrolled in any of its courses. |
+| 29 Nov | The student sidebar stays short; related pages are hubs with tabs. |
+| 29 Nov | (Replaces the earlier rule) A learning path, career track or certification track is the learner's only after they **start it** (explicit Start track). Tracks they've touched through courses are shown separately as suggestions with their progress. |
 | 29 Nov | Process: this blueprint + tracker + changelog + guides as .md files in GitHub (not Claude artifacts). |
 | 29 Nov | Phase 2 order: 2a plan visibility → 2b locked AI assistant → 2c jobs and CV inside learning → 2d upgrade moments. |
 | 29 Nov | Free learners see the AI assistant as a locked tab with one sample question and answer and an Upgrade button (no AI cost for free users). |
