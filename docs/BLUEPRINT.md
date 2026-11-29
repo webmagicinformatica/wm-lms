@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 2** · 29 Nov 2026
+**Version 3** · 29 Nov 2026
 
 ## 1. What we're building
 
@@ -30,18 +30,54 @@ monthly plans.
 | 5 | **Trust and growth fixes** from [`growth-plan.md`](growth-plan.md): homepage honesty (one learner count, verified logos/reviews), instructor profile, empty paths hidden, WhatsApp share, old-URL redirects, page caching | Planned |
 | – | Web search for jobs beyond the company list (Azure "Grounding with Bing") | Parked: needs owner's Azure setup |
 
-### Phase 2 plan (draft, to be improved before building)
+### Phase 2 plan · improved before building (v3)
 
-- **2a Plan visibility** (proposal D): "Free plan" / "Premium · until …" badge in the header and profile
-  menu; "Upgrade to Premium" in the profile menu; dashboard banner for free learners listing what they're
-  missing; "Upgrade" in the site menu for signed-in free learners.
-- **2b Locked AI assistant** (proposal A): every course lesson shows "Ask AI 🔒" to free learners with a
-  sample question and answer and an upgrade button; Premium learners get the real assistant.
-- **2c Jobs and CV inside learning** (proposal E): course pages show "Jobs this course prepares you for"
-  (blurred for free learners) and "Skills you'll earn"; lessons get "Add these skills to my CV" after
-  completion (AI for Premium, upgrade prompt for free).
-- **2d Upgrade moments**: prompts after finishing a lesson/course, on mock-test results and on job pages,
-  each saying the specific thing Premium adds there; never more than one prompt per page.
+Everything in Phase 2 appears only while **Premium is switched on** (Admin → Plan & prices → "Sell this
+plan on the site"); with it off the site looks exactly as today. Premium status comes from one place on
+the frontend: `GET /api/premium` (`active`, `active_until`, `enabled`, prices). One shared
+`UpgradeNudge` component carries every prompt so wording, look and tracking stay consistent; at most one
+prompt per page.
+
+**2a Plan visibility (P2-03, P2-04)**
+- Header (signed-in learners): a small pill next to the profile button: **Free** (links to `/premium`) or
+  **Premium** (gold). Profile menu gets a plan row ("Free plan" + **Upgrade to Premium** button, or
+  "Premium · until 29 Nov 2027") above Dashboard; plus **My Learning** and **Profile** links.
+- Site menu: **Go Premium** link for signed-in free learners (and logged-out visitors), styled as a
+  subtle accent link, not a second primary button.
+- Student sidebar name card: free learners see "Free plan · Upgrade" instead of "View profile".
+- Dashboard (`/student`): a dismissible banner for free learners: "You're on the free plan" + the three
+  perks most relevant to them (jobs matched to your skills with count, CV check, mock interviews) + price
+  and **Get Premium**. Dismissal remembered for 7 days (localStorage, guarded).
+
+**2b Locked AI assistant (P2-05)**
+- Backend: `GET /api/courses/{id}/assistant` returns `{available: false, locked: true}` (not 402) for
+  free learners when the assistant is on, so the page can tell "locked" from "off".
+- Lesson page: free learners get an **Ask AI 🔒** tab: one realistic sample question and answer about
+  *this* course (static, no AI call), what the assistant does, and **Unlock with Premium**. Premium
+  learners keep the real assistant. Needs the assistant switch on (new owner item).
+
+**2c Jobs and CV inside learning (P2-06, P2-07)**
+- Backend: public `GET /api/catalog/courses/{slug}/career` → skills the course teaches, number of open
+  jobs using them, and up to 3 job titles/companies (titles are public on the Jobs page teaser anyway).
+- Course page: **Skills you'll earn** (chips) and **Jobs this course prepares you for** (count + 3 job
+  cards; free/logged-out learners see the cards blurred with "See these jobs and your match with
+  Premium").
+- Lesson **Careers** tab gains **Add this course's skills to my CV**: Premium → adds the course's skills
+  to the CV builder's skill list and profile skills, and asks the AI for one CV bullet/summary line about
+  what was learned (shown for the learner to accept); free → upgrade prompt.
+  Backend: `POST /api/cv/add-course-skills {course_id}`.
+
+**2d Upgrade moments (P2-08)**
+- Mock-test result page: free learners see "Premium includes every mock test + AI explanations".
+- Course completion (100%): "Put this on your CV and see the jobs it qualifies you for".
+- Job pages are already gated; `/jobs/locked` reuses `UpgradeNudge`.
+
+**Quality (P2-09)**: learner and admin guides, changelog, test report in `docs/testing/phase-2.md`,
+screenshots in `docs/screenshots/phase-2/`, independent review before merge.
+
+**Build plan**: three parallel streams in separate worktrees (A: 2a + `UpgradeNudge`; B: 2b + 2d;
+C: 2c backend + frontend), each reviewed by a different agent, then integrated, tested and shipped as one
+release.
 
 ### Phase 3 plan (draft)
 

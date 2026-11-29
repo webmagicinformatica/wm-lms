@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 2 · Premium awareness and conversion** (improving the plan) · Updated 29 Nov 2026
+**Current: Phase 2 · Premium awareness and conversion** (building) · Updated 29 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 17 | 1 | 12 | 6 |
+| 18 | 6 | 6 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -14,6 +14,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-08 | Switch on the AI course assistant (needed for the locked "Ask AI" tab and for Premium learners to use it) | Admin → Settings → Site Features |
 | Y-01 | **Change the admin password** (it was shared in chat) | Your profile |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers & Sales → Job Feed & Approvals |
 | Y-03 | Turn on Premium Career when ready to sell (Phase 2 upgrade prompts only show while it's on) | Admin → Premium & Subscriptions → Plan & prices |
@@ -26,13 +27,13 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
 | P2-01 | done | Decisions: order 2a→2b→2c→2d; free learners get a locked AI tab with a sample answer; multi-agent builds with model routing; `CLAUDE.md` updated | Decision | You |
-| P2-02 | in_progress | Improve the Phase 2 plan before building (BLUEPRINT "Improved before building") | Planning | Claude |
-| P2-03 | todo | 2a Plan badge in header and profile menu; "Upgrade to Premium" in profile menu; Upgrade in site menu | Frontend | Claude |
-| P2-04 | todo | 2a Dashboard banner for free learners: what Premium adds for them | Frontend | Claude |
-| P2-05 | todo | 2b Locked "Ask AI" in lessons for free learners (sample Q&A + upgrade) | Full stack | Claude |
-| P2-06 | todo | 2c "Jobs this course prepares you for" + "Skills you'll earn" on course pages | Full stack | Claude |
-| P2-07 | todo | 2c Lesson "Add these skills to my CV" (AI for Premium, upgrade for free) | Full stack | Claude |
-| P2-08 | todo | 2d Upgrade moments: lesson/course completion, mock-test results, job pages | Frontend | Claude |
+| P2-02 | done | Phase 2 plan improved (BLUEPRINT v3) | Planning | Claude |
+| P2-03 | in_progress | 2a Plan badge in header and profile menu; "Upgrade to Premium" in profile menu; Upgrade in site menu | Frontend | Claude |
+| P2-04 | in_progress | 2a Dashboard banner for free learners: what Premium adds for them | Frontend | Claude |
+| P2-05 | in_progress | 2b Locked "Ask AI" in lessons for free learners (sample Q&A + upgrade) | Full stack | Claude |
+| P2-06 | in_progress | 2c "Jobs this course prepares you for" + "Skills you'll earn" on course pages | Full stack | Claude |
+| P2-07 | in_progress | 2c Lesson "Add these skills to my CV" (AI for Premium, upgrade for free) | Full stack | Claude |
+| P2-08 | in_progress | 2d Upgrade moments: lesson/course completion, mock-test results, job pages | Frontend | Claude |
 | P2-09 | todo | Learner and admin guides, changelog, test report, screenshots | Docs / Quality | Claude |
 
 ## Phase 3 · Admin clarity
