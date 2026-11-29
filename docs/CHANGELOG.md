@@ -4,6 +4,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **Homepage sells Premium Career** (P2-21). Below Popular courses, visitors and free learners see a Premium
+  section: "Turn your learning into a job offer", six benefit tiles with small product visuals (matched jobs, CV
+  ATS check, AI cover letters, AI mock interviews, AI tutor, every mock test — real packs only), both prices
+  (one-time, no auto-renewal) and one Get Premium button. Swipeable on phones, ending at the price. Premium members
+  see a "Your Premium tools" strip instead; hidden for admins and when Premium is off.
+
 - **Phase 3: Admin clarity** (#117). One **Premium** area (Revenue → Premium): Members (status, dates, days left,
   paid/granted, onboarding; grant, extend +30/+365, cancel; filters, search, CSV), Plan & prices, Revenue (pass sales,
   no MRR). Old subscription pages redirect; old Trial/Standard plans show only while switched on. One rule for "is

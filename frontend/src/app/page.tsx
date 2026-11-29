@@ -37,6 +37,7 @@ import { HeroCoursePlayer } from "@/components/home/hero-course-player";
 import { PushOptIn } from "@/components/push-opt-in";
 import { PremiumSection, PremiumToolsStrip } from "@/components/home/premium-section";
 import { getPremiumStatus, shouldUpsell } from "@/lib/premium-status";
+import type { MockPack } from "@/lib/mock-tests";
 
 // Short proof points under the hero buttons.
 const HERO_POINTS_LIVE = ["Live classes", "Small batches", "Hands-on labs", "Career support"];
@@ -97,7 +98,8 @@ export default async function HomePage() {
   const live = features.live_training_enabled;
   const session = await getOptionalSession();
   const isStudent = session?.role === "STUDENT";
-  const [learningPaths, events, curatedCourses, classrooms, latestCourses, enrollments, premium] = await Promise.all([
+  const premiumAudience = !session || isStudent;
+  const [learningPaths, events, curatedCourses, classrooms, latestCourses, enrollments, premium, mockPacks] = await Promise.all([
     apiFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
     live ? apiFetch<Event[]>("/api/events") : Promise.resolve([] as Event[]),
     apiFetch<CourseCatalogItem[]>("/api/catalog/featured-courses"),
@@ -111,16 +113,22 @@ export default async function HomePage() {
       ? getEnrollmentSummaries().catch(() => [] as StudentEnrollmentSummary[])
       : Promise.resolve([] as StudentEnrollmentSummary[]),
     getPremiumStatus(),
+    // Mock-test packs for the Premium section's visual: only packs that exist.
+    premiumAudience
+      ? apiFetch<MockPack[]>("/api/mock-tests").catch(() => [] as MockPack[])
+      : Promise.resolve([] as MockPack[]),
   ]);
 
   // Premium Career (P2-21): the full pitch for visitors and free learners,
   // a tools strip for members, nothing for admins/instructors or when
   // Premium is switched off.
-  const premiumAudience = !session || isStudent;
   const showPremiumPitch = premiumAudience && !!premium && !premium.is_admin && shouldUpsell(premium);
   const showPremiumTools = isStudent && !!premium?.enabled && premium.active && !premium.is_admin;
   const premiumBlock = showPremiumPitch && premium ? (
-    <PremiumSection status={premium} />
+    <PremiumSection
+      status={premium}
+      packs={mockPacks.map((p) => ({ code: p.exam_code, title: p.certification_title }))}
+    />
   ) : showPremiumTools && premium ? (
     <PremiumToolsStrip name={premium.name} />
   ) : null;
