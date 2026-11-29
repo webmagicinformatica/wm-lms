@@ -1,0 +1,44 @@
+/** Small, safe Markdown → HTML for mock-exam prompts and explanations
+ * (authored by us, but never trusted as raw HTML): everything is escaped
+ * first, then a handful of constructs are turned back on -- fenced code,
+ * `inline code`, **bold**, *italic*, [links](https://...), bullet and
+ * numbered lists, and paragraphs. */
+
+function escapeHtml(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function inline(s: string) {
+  return s
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+    .replace(
+      /\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
+    );
+}
+
+export function miniMarkdown(src: string): string {
+  const out: string[] = [];
+  const pushText = (t: string) => {
+    for (const para of t.split(/\n{2,}/)) {
+      const lines = para.split("\n").filter((l) => l.trim() !== "");
+      if (lines.length === 0) continue;
+      if (lines.every((l) => /^\s*[-*] /.test(l))) {
+        out.push(`<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-*] /, ""))}</li>`).join("")}</ul>`);
+      } else if (lines.every((l) => /^\s*\d+[.)] /.test(l))) {
+        out.push(`<ol>${lines.map((l) => `<li>${inline(l.replace(/^\s*\d+[.)] /, ""))}</li>`).join("")}</ol>`);
+      } else {
+        out.push(`<p>${lines.map(inline).join("<br>")}</p>`);
+      }
+    }
+  };
+  // Split on fence lines: even pieces are text, odd pieces are code.
+  const pieces = escapeHtml(src.replace(/\r\n/g, "\n")).split(/^```[^\n]*$/m);
+  pieces.forEach((piece, i) => {
+    if (i % 2 === 0) pushText(piece);
+    else out.push(`<pre><code>${piece.replace(/^\n/, "").replace(/\n$/, "")}</code></pre>`);
+  });
+  return out.join("");
+}

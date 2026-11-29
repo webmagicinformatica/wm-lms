@@ -53,7 +53,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       {
         label: "Learning Paths",
         href: "/admin/learning-paths",
-        activePrefixes: ["/admin/learning-paths", "/admin/certifications"],
+        activePrefixes: ["/admin/learning-paths", "/admin/certifications", "/admin/mock-tests"],
       },
       { label: "Ratings & Reviews", href: "/admin/ratings" },
       { label: "Blog", href: "/admin/blog" },

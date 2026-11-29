@@ -14,6 +14,7 @@ import { pageMetadata, stripHtml } from "@/lib/seo";
 import { formatDuration } from "@/lib/format";
 import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
+import type { MockPack } from "@/lib/mock-tests";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 import { ProgressRing } from "@/components/ui/progress-ring";
 import { ChevronRightIcon } from "@/components/ui/icons";
@@ -132,10 +133,30 @@ export default async function CertificationDetailPage({
 }) {
   const features = await getSiteFeatures();
   const { slug } = await params;
-  const [cert, session] = await Promise.all([
+  const [cert, session, mockPack] = await Promise.all([
     apiFetchOrNotFound<CertificationCatalogDetail>(`/api/catalog/certifications/${slug}`),
     getOptionalSession(),
+    apiFetch<MockPack>(`/api/mock-tests/${slug}`).catch(() => null),
   ]);
+  // Paid mock exams for this certification, when a pack is published.
+  const mockCard = mockPack && (
+    <Link
+      href={`/mock-tests/${slug}`}
+      className={`${CARD} flex flex-col gap-1.5 p-[18px] hover:border-accent/60`}
+    >
+      <span className="text-xs font-semibold uppercase tracking-wide text-accent">Mock tests</span>
+      <strong className="text-sm text-foreground">
+        {mockPack.exams.length} full-length {mockPack.exam_code} practice exams
+      </strong>
+      <span className="text-[13px] leading-normal text-muted">
+        Timed like the real exam, with explanations and results by domain.{" "}
+        {mockPack.owned ? "You have these." : formatMoney(mockPack.price, mockPack.currency)}
+      </span>
+      <span className="text-sm font-semibold text-accent">
+        {mockPack.owned ? "Open mock tests →" : "See the mock tests →"}
+      </span>
+    </Link>
+  );
   const loggedIn = session !== null;
   const isFree = (c: CertificationCourseCatalogItem) => effectivePrice(c.price, features) === 0;
 
@@ -869,6 +890,8 @@ export default async function CertificationDetailPage({
             );
           })}
 
+          {mockCard && <div className="order-5 sm:hidden">{mockCard}</div>}
+
           {hasFaq && (
             <section id="faq" aria-labelledby="faq-h" className={`${SECTION} order-6 gap-2.5`}>
               <h2 id="faq-h" className="mb-1.5 text-xl font-bold text-foreground sm:text-2xl">
@@ -882,6 +905,7 @@ export default async function CertificationDetailPage({
 
         <aside className="hidden min-w-0 flex-col gap-4 sm:flex lg:sticky lg:top-32">
           {hasProgressCard ? progressCard : priceCard}
+          {mockCard}
           {features.live_training_enabled && (
             <div className={`${CARD} flex flex-col gap-2.5 p-[18px]`}>
               <strong className="text-sm text-foreground">Not sure where to start?</strong>

@@ -19,6 +19,7 @@ from app.models.manual_payment import ManualPayment
 from app.models.order import Order, OrderStatus, PaymentMethod
 from app.models.razorpay_payment import RazorpayPayment
 from app.models.classroom import Classroom
+from app.models.mock_test import MockTestPack
 from app.models.user import Role, User
 from app.schemas.manual_payment import ManualPaymentCreate
 from app.schemas.order import (
@@ -40,7 +41,7 @@ EXPORT_ROW_LIMIT = 50_000
 
 
 def _item_title_expr():
-    return func.coalesce(Course.title, Classroom.title)
+    return func.coalesce(Course.title, Classroom.title, MockTestPack.exam_code + " mock tests")
 
 
 def _orders_query(
@@ -59,6 +60,7 @@ def _orders_query(
         .join(User, User.id == Order.user_id)
         .outerjoin(Course, Course.id == Order.course_id)
         .outerjoin(Classroom, Classroom.id == Order.classroom_id)
+        .outerjoin(MockTestPack, MockTestPack.id == Order.mock_test_pack_id)
     )
     if order_status is not None:
         query = query.where(Order.status == order_status)
