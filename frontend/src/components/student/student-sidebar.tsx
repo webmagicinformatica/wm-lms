@@ -130,6 +130,7 @@ export function StudentSidebar({
           count: counts.courses,
           activePrefixes: ["/student/bookmarks"],
         },
+        { label: "Certificates", href: "/student/certificates", icon: DownloadIcon },
         { label: "Browse Catalog", href: "/courses", icon: LayersIcon },
         ...(liveTraining ? [{ label: "Live Sessions", href: "/events", icon: CalendarIcon }] : []),
       ],
@@ -147,19 +148,6 @@ export function StudentSidebar({
             { label: "Premium", href: "/premium", icon: SparkleIcon },
           ]
         : [{ label: "Job Opportunities", href: "/jobs", icon: BriefcaseIcon }],
-    },
-    {
-      label: "Progress",
-      items: [
-        { label: "Certificates", href: "/student/certificates", icon: DownloadIcon },
-        {
-          label: "Rewards",
-          href: "/student/milestones",
-          icon: TrophyIcon,
-          activePrefixes: ["/student/achievements", "/student/leaderboard"],
-        },
-        { label: "Refer Friends", href: "/student/referrals", icon: UsersIcon },
-      ],
     },
     {
       label: "Community",
@@ -223,7 +211,18 @@ export function StudentSidebar({
         </Link>
       )}
 
-      <NavLink item={{ label: "Dashboard", href: "/student", icon: HomeIcon, exact: true }} pathname={pathname} />
+      {/* Rewards (milestones, achievements, leaderboard) and Refer Friends live
+          on the dashboard itself, so "Dashboard" stays active on those pages. */}
+      <NavLink
+        item={{
+          label: "Dashboard",
+          href: "/student",
+          icon: HomeIcon,
+          exact: true,
+          activePrefixes: ["/student/milestones", "/student/achievements", "/student/leaderboard", "/student/referrals"],
+        }}
+        pathname={pathname}
+      />
 
       {groups.map((group) => (
         <div

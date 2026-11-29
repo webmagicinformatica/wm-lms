@@ -97,7 +97,7 @@ Premium sells) in the first screen.
    keeps one upgrade prompt.
 4. **Keep learning**: in-progress courses (compact cards) and Recommended courses side by side.
 5. **Rewards strip**: next milestone with progress, latest badges, leaderboard rank, linking to the
-   Rewards hub. Bookmarks move to a small "Saved lessons" list. Live sessions only while live training
+   Rewards hub, plus a **Refer a friend** card (owner, 29 Nov: both belong on the dashboard). Bookmarks move to a small "Saved lessons" list. Live sessions only while live training
    is on.
 6. Phone: Continue card first, then Today, Career snapshot, tracks, courses, rewards. No horizontal
    scroll; dark and light themes.
@@ -131,6 +131,7 @@ Premium sells) in the first screen.
 | 29 Nov | Free learners see the AI assistant as a locked tab with one sample question and answer and an Upgrade button (no AI cost for free users). |
 | 29 Nov | Builds use multiple agents with model routing; a different agent reviews finished work. |
 | 29 Nov | `CLAUDE.md` updated with this process. |
+| 29 Nov | Student sidebar: Rewards and Refer a friend live on the dashboard (not in the sidebar); Certificates sit under Learn and in the My Learning tabs. |
 
 ## 4. How we work
 

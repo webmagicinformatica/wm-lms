@@ -2,6 +2,7 @@ import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { getSiteUrl } from "@/lib/site-url";
 import { ReferralShare } from "@/components/student/referral-share";
+import { HubTabs, REWARDS_TABS } from "@/components/student/hub-tabs";
 
 type Referrals = {
   code: string;
@@ -22,6 +23,7 @@ export default async function ReferralsPage() {
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <HubTabs tabs={REWARDS_TABS} label="Rewards" />
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Refer friends</h1>
         <p className="mt-1 text-sm text-muted">

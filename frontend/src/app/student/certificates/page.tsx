@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { LinkedInButtons, SHARE_NUDGE } from "@/components/certificate/linkedin-buttons";
 import { getSiteUrl } from "@/lib/site-url";
 import { YouTubePrompt } from "@/components/youtube-prompt";
+import { HubTabs, LEARNING_TABS } from "@/components/student/hub-tabs";
 
 export default async function MyCertificatesPage() {
   await requireRole("ADMIN", "STUDENT");
@@ -18,6 +19,7 @@ export default async function MyCertificatesPage() {
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <HubTabs tabs={LEARNING_TABS} label="My learning" />
       <div>
         <h1 className="text-2xl font-bold tracking-tight">My Certificates</h1>
         <p className="mt-1 text-sm text-muted">
