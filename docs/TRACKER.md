@@ -13,8 +13,7 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| D | **Check the Azure AI connection on the live site and generate assessments for existing jobs** (run `generate_job_assessments`, read the results) | In progress |
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until D is done |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Starting |
 
 ## Next (in this order)
 
@@ -31,16 +30,17 @@ Last updated: 29 Nov 2026.
 | What | Where |
 |------|-------|
 | Tell Claude your monthly Visual Studio credit (Azure portal → Subscriptions → Visual Studio 1 shows "credit remaining"), so the ₹8,000 budget can be matched to it | Azure portal |
-| **Connect Azure OpenAI (resource is ready; Claude can't do this step: Cloudflare blocks scripted admin logins):** Azure portal → resource `webmagic-ai` (group `wm-lms-ai`) → Keys and Endpoint → copy **KEY 1**. Then Admin → AI Models → Add connection → "Azure OpenAI (your Azure credits)": endpoint `https://webmagic-ai.openai.azure.com/`, paste Key 1, deployment name `gpt-4.1-mini` → Save → **Test** → **Make active**. Never paste keys in chat. | Admin → Settings → AI Models |
 | Turn on Premium Career when ready to sell | Admin → Premium & Subscriptions → Plan & prices → "Sell this plan on the site" |
-| After AI is connected: generate assessments for existing jobs | Actions → Run a course setup script → `generate_job_assessments` |
 | **Change the admin password now** (it was shared in chat again on 29 Nov) | Your profile |
+| Optional: switch on the AI course assistant for learners | Admin → Site Features → AI assistant |
+| Decide whether to unpublish the 4 sample jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI) | Admin → Jobs & Candidates |
 | Tell Claude when AdSense is approved (to add ad placements) | |
 
 ## Shipped (live on webmagicinformatica.com)
 
 | When | What | PR |
 |------|------|----|
+| 29 Nov | Live site connected to Azure OpenAI (owner added the key); verified by generating AI assessments for all 4 published jobs (10 questions each). Note: those 4 jobs look like sample postings (Acme Corp, CloudNine, PixelForge, NeuralWorks) | (run #10) |
 | 29 Nov | Azure budgets on the Visual Studio subscription (which also runs the live site; spend 1–29 Nov ≈ ₹4,317, ~₹150/day; spending limit ON, so running out of credit stops the site): **₹8,000/month for the whole subscription** and **₹1,500/month for AI (`wm-lms-ai`)**, each emailing subscription Owners/Contributors at 50%, 80%, 100% actual and 100% forecast. Claude signed out of Azure | (Azure, no code) |
 | 29 Nov | Azure OpenAI created on your Visual Studio subscription: resource `webmagic-ai` (South India, group `wm-lms-ai`), model **gpt-4.1-mini** (Global Standard, 50K tokens/min), tested OK; Claude signed out of Azure | (Azure, no code) |
 | 29 Nov | Working rules added (tracker first, update files with every change), `CLAUDE.md` | #93 |
