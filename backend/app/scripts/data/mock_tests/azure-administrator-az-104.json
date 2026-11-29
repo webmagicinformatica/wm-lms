@@ -680,25 +680,25 @@
         {
           "type": "single",
           "domain": "Deploy and manage Azure compute resources",
-          "prompt": "You must encrypt the OS and data disks of a Windows VM with BitLocker and keep the keys in Azure Key Vault. Which feature should you use?",
+          "prompt": "Security requires that the temporary disk and the OS and data disk caches of a new Azure VM are encrypted at rest, and that data is encrypted from the VM host to Azure Storage. The team does not want any in-guest encryption agent or BitLocker/DM-Crypt configuration inside the operating system. What should you do?",
           "options": [
-            "Azure Backup.",
-            "Azure Disk Encryption.",
-            "A network security group.",
-            "Azure Policy with the Audit effect."
+            "Rely on the default server-side encryption of managed disks with platform-managed keys.",
+            "Register the EncryptionAtHost feature for the subscription and enable encryption at host on the VM.",
+            "Enable Azure Disk Encryption with the keys stored in Azure Key Vault.",
+            "Assign an Azure Policy definition with the Audit effect that checks for disk encryption."
           ],
           "correct": [
             1
           ],
-          "explanation": "**Azure Disk Encryption** uses BitLocker (Windows) or DM-Crypt (Linux) and stores the keys in Key Vault.\n\n- **Azure Backup.**: It protects data by copying it, but does not encrypt the guest disks with BitLocker.\n- **A network security group.**: NSGs filter network traffic, not disk contents.\n- **Azure Policy with the Audit effect.**: Audit reports on configuration but does not encrypt anything.",
+          "explanation": "**Encryption at host** encrypts data stored on the VM host (including the **temporary disk** and **OS/data disk caches**) at rest, and the data flows encrypted to Azure Storage. It works at the host level, so nothing is configured inside the guest OS. The `EncryptionAtHost` feature must be registered for the subscription first, and an existing VM must be deallocated to enable it.\n\n- **Rely on the default server-side encryption of managed disks with platform-managed keys.**: Server-side encryption protects the managed disks in Azure Storage, but not the temporary disk or the disk caches on the host.\n- **Enable Azure Disk Encryption with the keys stored in Azure Key Vault.**: Azure Disk Encryption uses BitLocker or DM-Crypt inside the guest OS, which the requirement rules out. Microsoft recommends encryption at host instead, and Azure Disk Encryption is scheduled for retirement.\n- **Assign an Azure Policy definition with the Audit effect that checks for disk encryption.**: Audit only reports compliance; it does not encrypt anything.",
           "references": [
             {
-              "title": "Azure Disk Encryption overview",
-              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview"
+              "title": "Enable end-to-end encryption using encryption at host",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-enable-host-based-encryption-portal"
             },
             {
-              "title": "About Azure Key Vault",
-              "url": "https://learn.microsoft.com/en-us/azure/key-vault/general/overview"
+              "title": "Overview of managed disk encryption options",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview"
             }
           ]
         },
@@ -1052,7 +1052,7 @@
         {
           "type": "multiple",
           "domain": "Implement and manage virtual networking",
-          "prompt": "Which TWO requirements must be met to deploy Azure Bastion in a virtual network? (Choose two.)",
+          "prompt": "You plan to deploy Azure Bastion with the Standard SKU so that administrators can connect to VMs from the internet through the Azure portal. Which TWO requirements must be met? (Choose two.)",
           "options": [
             "A dedicated subnet named AzureBastionSubnet with a /26 or larger prefix.",
             "A public IP address on every VM you want to reach.",
@@ -1064,8 +1064,12 @@
             0,
             3
           ],
-          "explanation": "Bastion needs its own subnet called **AzureBastionSubnet** (at least /26) and a **Standard public IP** for the Bastion resource itself.\n\n- **A public IP address on every VM you want to reach.**: Bastion connects to VMs over their private IPs.\n- **An inbound NSG rule opening RDP/SSH to the internet on every VM.**: Bastion removes the need to expose those ports.\n- **An agent installed on each target VM.**: Bastion is agentless.",
+          "explanation": "Every Bastion SKU except the Developer offering needs a dedicated subnet named **AzureBastionSubnet** of **/26 or larger**, and a public (non private-only) deployment needs a **Standard SKU, static public IP address** on the Bastion resource itself.\n\n- **A public IP address on every VM you want to reach.**: Bastion connects to VMs over their private IP addresses.\n- **An inbound NSG rule opening RDP/SSH to the internet on every VM.**: Bastion removes the need to expose those ports to the internet.\n- **An agent installed on each target VM.**: Bastion is agentless; it uses standard RDP and SSH.",
           "references": [
+            {
+              "title": "About Azure Bastion configuration settings",
+              "url": "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"
+            },
             {
               "title": "What is Azure Bastion?",
               "url": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview"
@@ -1176,21 +1180,21 @@
           "options": [
             "Packet capture.",
             "Traffic Analytics.",
-            "Connection troubleshoot with a public DNS name.",
+            "Next hop.",
             "IP flow verify."
           ],
           "correct": [
             3
           ],
-          "explanation": "**IP flow verify** tests whether a packet to or from a VM is allowed or denied and names the NSG rule responsible.\n\n- **Packet capture.**: It captures packets on a VM, which does not identify the rule.\n- **Traffic Analytics.**: It summarises historical flow data and is not a point-in-time test.\n- **Connection troubleshoot with a public DNS name.**: DNS is not the question here.",
+          "explanation": "**IP flow verify** tests whether a packet with a given 5-tuple to or from a VM is allowed or denied, and names the **NSG rule** that made the decision.\n\n- **Packet capture.**: It records packets on the VM for analysis, but does not tell you which NSG rule dropped them.\n- **Traffic Analytics.**: It summarises historical flow-log data and is not a point-in-time test of a specific flow.\n- **Next hop.**: It shows the routing next hop and route table for a destination, which diagnoses routing problems, not NSG rules.",
           "references": [
+            {
+              "title": "IP flow verify overview",
+              "url": "https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview"
+            },
             {
               "title": "Azure Network Watcher",
               "url": "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview"
-            },
-            {
-              "title": "Network security groups",
-              "url": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
             }
           ]
         },

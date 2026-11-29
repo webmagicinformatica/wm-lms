@@ -798,7 +798,7 @@
         {
           "type": "single",
           "domain": "Terraform configuration",
-          "prompt": "You want Terraform to fail the plan if the chosen AMI is not for the x86_64 architecture. Which configuration does this?\n\n```hcl\nresource \"aws_instance\" \"app\" {\n  ami           = data.aws_ami.ubuntu.id\n  instance_type = \"t3.micro\"\n\n  lifecycle {\n    ____ {\n      condition     = data.aws_ami.ubuntu.architecture == \"x86_64\"\n      error_message = \"The AMI must be for x86_64.\"\n    }\n  }\n}\n```\nWhat belongs in the blank?",
+          "prompt": "You want Terraform to check an assumption about its input, that the chosen AMI is for the x86_64 architecture, *before* it evaluates the instance resource, and stop with a clear message if the assumption is false.\n\n```hcl\nresource \"aws_instance\" \"app\" {\n  ami           = data.aws_ami.ubuntu.id\n  instance_type = \"t3.micro\"\n\n  lifecycle {\n    ____ {\n      condition     = data.aws_ami.ubuntu.architecture == \"x86_64\"\n      error_message = \"The AMI must be for x86_64.\"\n    }\n  }\n}\n```\nWhat belongs in the blank?",
           "options": [
             "`postcondition`",
             "`precondition`",
@@ -808,7 +808,7 @@
           "correct": [
             1
           ],
-          "explanation": "A **precondition** inside `lifecycle` is a custom condition checked before the resource is evaluated, so the plan fails with your message.\n\n- **`postcondition`**: A postcondition runs after the resource is applied and is meant to check results.\n- **`validation`**: `validation` belongs inside a variable block.\n- **`depends_on`**: It declares dependencies and doesn't take a condition.",
+          "explanation": "A **precondition** in the `lifecycle` block is checked **before** Terraform evaluates the resource, which is how HashiCorp recommends you validate assumptions about inputs such as a data source result.\n\n- **`postcondition`**: A postcondition is checked **after** the resource is planned or applied and is meant to guarantee properties of the resource's own result (usually via `self`).\n- **`validation`**: `validation` blocks belong inside `variable` blocks, not in `lifecycle`.\n- **`depends_on`**: It declares dependencies and does not take a condition.",
           "references": [
             {
               "title": "Custom conditions",
@@ -1510,25 +1510,25 @@
         {
           "type": "single",
           "domain": "Infrastructure as Code (IaC) with Terraform",
-          "prompt": "A company already uses AWS CloudFormation but is adding Azure and GCP. What is a reason to use Terraform for the new platforms?",
+          "prompt": "When a new microservice is onboarded, a platform team must create an Azure resource group, a GitHub repository, a Datadog monitor and a PagerDuty escalation policy. The team wants one reviewed change and one workflow for all of it. Which statement about Terraform is correct?",
           "options": [
-            "Terraform can only manage AWS resources, but more quickly.",
-            "CloudFormation templates can be applied unmodified by Terraform.",
-            "Terraform has providers for many platforms, so one workflow and language can manage resources across clouds.",
-            "Terraform removes the need to authenticate to each cloud."
+            "Terraform can manage only virtual machines and networks, so the SaaS items need separate scripts.",
+            "Terraform can manage the SaaS items only through `local-exec` provisioners that call each vendor's CLI.",
+            "Terraform can manage any platform that has a provider, including SaaS services, so all four can be in one configuration and one plan.",
+            "Terraform needs one installation per vendor, and each installation must be run separately."
           ],
           "correct": [
             2
           ],
-          "explanation": "Terraform is **cloud-agnostic**: providers for AWS, Azure, GCP and many SaaS services share a single workflow.\n\n- **Terraform can only manage AWS resources, but more quickly.**: Terraform has many providers.\n- **CloudFormation templates can be applied unmodified by Terraform.**: The formats are different.\n- **Terraform removes the need to authenticate to each cloud.**: Each provider still needs credentials.",
+          "explanation": "Terraform's workflow is **service-agnostic**: anything with an API and a **provider** (cloud platforms, SaaS tools such as GitHub, Datadog and PagerDuty, Kubernetes and more) can be declared in the same configuration, previewed in one plan and applied together.\n\n- **Terraform can manage only virtual machines and networks, so the SaaS items need separate scripts.**: Providers exist for many SaaS and platform services, not just infrastructure-as-a-service.\n- **Terraform can manage the SaaS items only through `local-exec` provisioners that call each vendor's CLI.**: Provisioners are a last resort; providers model these objects as real resources in plan and state.\n- **Terraform needs one installation per vendor, and each installation must be run separately.**: One Terraform CLI uses many provider plugins in a single run.",
           "references": [
+            {
+              "title": "What is Terraform?",
+              "url": "https://developer.hashicorp.com/terraform/intro"
+            },
             {
               "title": "Providers",
               "url": "https://developer.hashicorp.com/terraform/language/providers"
-            },
-            {
-              "title": "Terraform introduction",
-              "url": "https://developer.hashicorp.com/terraform/intro"
             }
           ]
         },
@@ -1818,8 +1818,8 @@
           "explanation": "`terraform graph` generates a **DOT** description of the dependency graph that tools such as Graphviz can render.\n\n- **`terraform show -graph`**: `show` has no graph option.\n- **`terraform output -dot`**: `output` prints output values.\n- **`terraform fmt -graph`**: `fmt` only formats code.",
           "references": [
             {
-              "title": "terraform show",
-              "url": "https://developer.hashicorp.com/terraform/cli/commands/show"
+              "title": "terraform graph command",
+              "url": "https://developer.hashicorp.com/terraform/cli/commands/graph"
             },
             {
               "title": "The core Terraform workflow",
@@ -1946,17 +1946,17 @@
         {
           "type": "single",
           "domain": "Terraform configuration",
-          "prompt": "A production database must never be destroyed by accident. What happens if someone removes the resource from the configuration and runs `terraform apply`?\n\n```hcl\nresource \"aws_db_instance\" \"main\" {\n  # ...\n  lifecycle {\n    prevent_destroy = true\n  }\n}\n```",
+          "prompt": "A production database must never be destroyed by accident. With the resource block still in the configuration, what happens if someone runs `terraform destroy`?\n\n```hcl\nresource \"aws_db_instance\" \"main\" {\n  # ...\n  lifecycle {\n    prevent_destroy = true\n  }\n}\n```",
           "options": [
             "Terraform returns an error and does not destroy the database.",
             "Terraform destroys the database and shows a warning.",
-            "Terraform silently ignores the removal of the block.",
+            "Terraform skips the database silently and destroys everything else.",
             "Terraform moves the database to another workspace."
           ],
           "correct": [
             0
           ],
-          "explanation": "With **`prevent_destroy = true`**, any plan that would destroy the resource fails. Note that removing the whole resource block also removes the setting, so use it together with access controls and code review.\n\n- **Terraform destroys the database and shows a warning.**: The setting causes an error instead.\n- **Terraform silently ignores the removal of the block.**: Terraform plans according to the current configuration.\n- **Terraform moves the database to another workspace.**: No such behaviour exists.",
+          "explanation": "With **`prevent_destroy = true`**, Terraform rejects any plan that would destroy the resource, including `terraform destroy` and changes that force replacement, and reports an error. The protection lives in the configuration: if someone deletes the whole resource block, the setting goes with it, so combine it with code review and access controls.\n\n- **Terraform destroys the database and shows a warning.**: The setting produces an error, not a warning.\n- **Terraform skips the database silently and destroys everything else.**: The plan fails with an error; Terraform does not silently skip the protected resource.\n- **Terraform moves the database to another workspace.**: No such behaviour exists.",
           "references": [
             {
               "title": "The lifecycle meta-argument",
@@ -2059,12 +2059,12 @@
           "explanation": "The **splat expression** `[*]` collects an attribute from every element, producing a list.\n\n- **Only the ID of the first instance.**: An index would be needed for one instance.\n- **A map of instance names to IDs.**: Splat returns a list.\n- **A syntax error, because splats are not supported.**: Splat expressions are supported.",
           "references": [
             {
-              "title": "For expressions",
-              "url": "https://developer.hashicorp.com/terraform/language/expressions/for"
+              "title": "Splat expressions",
+              "url": "https://developer.hashicorp.com/terraform/language/expressions/splat"
             },
             {
-              "title": "References to values",
-              "url": "https://developer.hashicorp.com/terraform/language/expressions/references"
+              "title": "The count meta-argument",
+              "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/count"
             }
           ]
         },
@@ -2096,7 +2096,7 @@
         {
           "type": "single",
           "domain": "Terraform configuration",
-          "prompt": "A team wants to run a shell script on the new VM with a `local-exec` provisioner for post-creation steps. What does HashiCorp recommend about provisioners?",
+          "prompt": "A team wants to run a shell script on the new VM with a `remote-exec` provisioner for post-creation steps. What does HashiCorp recommend about provisioners?",
           "options": [
             "Always use provisioners instead of provider arguments.",
             "Provisioners are required for every compute resource.",
@@ -2109,8 +2109,8 @@
           "explanation": "Provisioners add steps that Terraform can't model in its plan, so they are a **last resort**. Prefer provider features, `user_data` or configuration-management tools.\n\n- **Always use provisioners instead of provider arguments.**: Provider arguments are preferred.\n- **Provisioners are required for every compute resource.**: They are optional.\n- **Provisioners record their results in the plan for review.**: Their actions are not part of the plan.",
           "references": [
             {
-              "title": "Resource blocks",
-              "url": "https://developer.hashicorp.com/terraform/language/resources/syntax"
+              "title": "Provisioners",
+              "url": "https://developer.hashicorp.com/terraform/language/resources/provisioners/syntax"
             }
           ]
         },
@@ -2495,7 +2495,7 @@
         {
           "type": "single",
           "domain": "Terraform state management",
-          "prompt": "Which value does `name` take when the `staging` workspace is selected?\n\n```hcl\nresource \"aws_s3_bucket\" \"b\" {\n  bucket = \"acme-${terraform.workspace}\"\n}\n```",
+          "prompt": "Which value does the `bucket` argument take when the `staging` workspace is selected?\n\n```hcl\nresource \"aws_s3_bucket\" \"b\" {\n  bucket = \"acme-${terraform.workspace}\"\n}\n```",
           "options": [
             "`acme-staging`",
             "`acme-default`",
