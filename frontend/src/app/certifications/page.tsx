@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { apiFetch } from "@/lib/api-client";
+import { CERT_VENDORS, OTHER_VENDOR, certVendorOf } from "@/lib/cert-vendors";
 import { CertificationCatalogItem } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import type { MockPack } from "@/lib/mock-tests";
@@ -14,19 +15,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/certifications",
 });
 
-const VENDORS = [
-  { id: "aws", name: "AWS", match: /\b(aws|amazon)\b/i },
-  { id: "azure", name: "Microsoft Azure", match: /\b(azure|microsoft)\b/i },
-  { id: "google-cloud", name: "Google Cloud", match: /\b(google|gcp)\b/i },
-  { id: "kubernetes", name: "Kubernetes (CNCF)", match: /\b(kubernetes|cka|ckad|cks|kcna|cncf)\b/i },
-  { id: "hashicorp", name: "HashiCorp", match: /\b(hashicorp|terraform|vault|consul)\b/i },
-] as const;
-
-/** Vendor of a certification track, from its title (titles start with the
- * vendor name). Anything unmatched goes under "Other". */
+/** Vendor of a certification track (lib/cert-vendors.ts, shared with the site menu). */
 function vendorOf(c: CertificationCatalogItem): string {
-  const text = `${c.title} ${c.certs.map((t) => t.name).join(" ")}`;
-  return VENDORS.find((v) => v.match.test(c.title))?.id ?? VENDORS.find((v) => v.match.test(text))?.id ?? "other";
+  return certVendorOf(c.title, c.certs.map((t) => t.name));
 }
 
 export default async function CertificationsPage() {
@@ -38,8 +29,8 @@ export default async function CertificationsPage() {
   ]);
   const withMocks = new Set(packs.map((p) => p.certification_slug));
   const certifications = all.filter((c) => c.course_count > 0 || withMocks.has(c.slug));
-  const groups = [...VENDORS, { id: "other", name: "Other certifications" }]
-    .map((v) => ({ id: v.id, name: v.name, items: certifications.filter((c) => vendorOf(c) === v.id) }))
+  const groups = [...CERT_VENDORS, OTHER_VENDOR]
+    .map((v) => ({ id: v.id, name: v.longName, items: certifications.filter((c) => vendorOf(c) === v.id) }))
     .filter((g) => g.items.length > 0);
 
   return (

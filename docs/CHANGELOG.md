@@ -4,6 +4,17 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
+  certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track
+  cards on Paths & tracks and the dashboard; job pages say **Hiring company**; **Email sending** lets admins configure
+  Azure Communication Services (endpoint, sender, managed identity or encrypted access key, test); the "Designed and
+  reviewed by Dabeer…" line is removed from course pages.
+
+- **Azure email settings in admin** (P2-34). Email sending's Azure card is now a form like AI Models: endpoint,
+  sender, sign in with managed identity (recommended, no key) or an access key (stored encrypted, shown only as its
+  last 4 characters), **Test** with unsaved values, **Save**, and **Use server settings**. The card shows whether
+  the settings are set in admin or on the server. Existing server setup keeps working unchanged.
+
 - **Phase 3: Admin clarity** (#117). One **Premium** area (Revenue → Premium): Members (status, dates, days left,
   paid/granted, onboarding; grant, extend +30/+365, cancel; filters, search, CSV), Plan & prices, Revenue (pass sales,
   no MRR). Old subscription pages redirect; old Trial/Standard plans show only while switched on. One rule for "is

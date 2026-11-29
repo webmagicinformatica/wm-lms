@@ -37,11 +37,11 @@ export default async function AdminGmailPage({
             Settings → Email & notifications → Email sending
           </Link>
           . Triggers, logs, and the send-test button all live there and work with either channel. If Azure
-          Communication Services is configured on the server, it takes priority over both.
+          Communication Services is set up (on the Email sending page or on the server), it takes priority over both.
         </p>
       </div>
 
-      {/* Show what actually sends mail: with Azure configured on the server,
+      {/* Show what actually sends mail: with Azure set up (admin or server),
           a Gmail connection here is never used. */}
       {provider.provider === "azure" && (
         <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-foreground">

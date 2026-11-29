@@ -449,9 +449,6 @@ export default async function CourseDetailPage({
                   </span>
                 ))}
               </div>
-              <p className="text-xs text-white/75">
-                Designed and reviewed by Dabeer, produced with AI, every lab tested.
-              </p>
             </div>
 
             {completionNudge}

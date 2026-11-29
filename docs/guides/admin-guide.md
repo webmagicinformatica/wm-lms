@@ -21,9 +21,10 @@ The left menu has six groups:
   - **AI models**: connect providers and pick the active model.
   - **Website & SEO**: Homepage, Site menu, Footer, SEO & marketing.
   - **Email & notifications**: Email sending, Email triggers, Send logs, Push notifications. **Email sending**
-    shows the channel that actually sends mail: Azure Communication Services (set on the server; from address and
-    reply-to shown at the top). Notify email, the reply-to and internal-notification address, is saved from that
-    Azure card on its own. The SMTP form underneath is a backup that is not used while Azure is on. If the page
+    shows the channel that actually sends mail: Azure Communication Services at the top (set in admin or on the
+    server; from address, endpoint, sign-in method and reply-to shown), with **Edit settings** to change it (see
+    Email below). Notify email, the reply-to and internal-notification address, is saved from that Azure card on
+    its own. The SMTP form underneath is a backup that is not used while Azure is on. If the page
     cannot check the channel it shows a warning and keeps the SMTP form folded.
   - **Integrations**: Google Contacts, Google Calendar, Google Reviews, Gmail.
   - **System**: Backups, Error log.
@@ -89,6 +90,14 @@ banner, skills and jobs on course pages, **Add this course's skills to my CV**, 
 a mock test and on course completion only appear while Premium is switched on in **Settings → Site features**.
 Admins never see them. Learners who already have Premium see their plan instead.
 
+## Site menu
+
+The **Learn ▾** menu at the top of the site is built automatically from your catalog: course categories,
+career tracks, certifications and mock tests, and learning paths (new items appear within about 5
+minutes). **Jobs** and **Premium** (hidden for members) are always in the top bar. The links you edit in
+**Settings → Website & SEO → Site menu** fill the rest of the top bar and the footer; that page shows where
+each link appears.
+
 ## AI
 
 **Settings → AI models**: the active connection (currently Azure OpenAI `gpt-4.1-mini`) runs every AI
@@ -105,7 +114,40 @@ with the assistant switch off, nobody sees an Ask AI tab.
 
 ## Email
 
-All site email is sent through **Azure Communication Services** (set up on the server). **Settings → Email & notifications → Email sending** shows it as Active; the SMTP and Gmail settings there are only a backup and aren't used while Azure is set up.
+All site email is sent through **Azure Communication Services** (ACS). **Settings → Email & notifications → Email sending** shows it as Active; the SMTP and Gmail settings there are only a backup and aren't used while Azure is set up.
+
+### Azure settings (endpoint, sender, sign-in)
+
+The Azure card at the top of **Email sending** shows where the settings come from:
+
+- **Active · Set on the server**: the original setup from the server's configuration. It signs in with the
+  server's managed identity, so there is no key.
+- **Active · Set in admin**: values you saved here. They override the server's settings.
+- **Not set up**: email goes through Gmail or SMTP.
+
+To use a different endpoint or sender (for example a new Communication Services resource):
+
+1. Click **Edit settings**.
+2. **Endpoint**: Azure portal → your Communication Services resource → **Keys** → Endpoint, e.g.
+   `https://your-resource.india.communication.azure.com`.
+3. **Sender address**: a MailFrom address on a domain connected to that resource, e.g.
+   `DoNotReply@your-domain.com`.
+4. **Sign in to Azure with**:
+   - **Managed identity (recommended, no key)**: nothing secret is stored. Works only on the Azure server,
+     and the server's identity needs the "Communication and Email Service Owner" role on the resource.
+   - **Access key**: paste Key 1 (or Key 2) from the same **Keys** page. It is stored encrypted and never
+     shown again, only its last 4 characters. Leave it blank later to keep the saved key, but only for the
+     same endpoint: keys belong to one resource, so a new endpoint always needs that resource's key.
+5. Type your address under **Test these settings before saving** and click **Test**. It sends a real test
+   email with the values on the form (not yet saved) and shows Azure's answer.
+6. Click **Save and use these settings**. All site email now uses them straight away, so if you skip the
+   test you're asked to confirm, and the card shows **Send a test now** until you've checked them.
+
+**Use server settings** switches your admin settings off (they stay saved) and goes back to the server's
+setup. If you rotate the access key in Azure, paste the new key here and save, or email will fail.
+If the card warns that your saved admin settings can't be used (for example the saved key can no longer be
+read after a server secret change), email is going through the server settings or Gmail/SMTP: paste the key
+again and save, or choose **Use server settings**.
 
 
 Weekly job alerts and other emails appear in **Settings → Email & notifications → Send logs** (job alerts

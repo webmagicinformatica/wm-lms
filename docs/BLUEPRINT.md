@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 7** · 29 Nov 2026
+**Version 8** · 29 Nov 2026
 
 ## 1. What we're building
 
@@ -146,6 +146,26 @@ rows: key, subject, body with {{variables}}, on/off; `trigger_email` queues, max
    expiry reminders included); a "New Premium members"
    line in the daily admin report. All emails are seeded as editable email triggers (Admin → Settings →
    Email triggers) with good default copy.
+
+### P2-34 Azure Communication Services settings in admin · improved before building (v8)
+
+Today ACS is configured only by server environment (`ACS_EMAIL_ENDPOINT`, `ACS_EMAIL_SENDER`) and signs in
+with the VM's managed identity (no key). The owner wants to see and change it from admin, like AI Models.
+
+- New single-row `acs_email_settings` table: endpoint, sender address, auth mode (`managed_identity` |
+  `access_key`), access key encrypted with the same crypto as AI keys (never returned to the browser; a
+  hint like "…f3a9" only), enabled flag, updated by/at.
+- Resolution: the admin row when enabled and complete → otherwise the environment variables (today's
+  setup keeps working with no action) → Gmail → SMTP. The Email sending page shows which source is in
+  use ("Set in admin" / "Set on the server").
+- Access-key mode signs requests with ACS's HMAC-SHA256 scheme (x-ms-date, x-ms-content-sha256,
+  Authorization: HMAC-SHA256 SignedHeaders=x-ms-date;host;x-ms-content-sha256&Signature=...), for the send
+  call and the status poll.
+- Admin form on Email sending (top card, like AI Models): endpoint, sender, auth mode, access key (only
+  when access-key mode), **Test** (sends a test email with the unsaved values and reports Azure's answer),
+  **Save**, and "Use server settings" (turn the admin row off). Validation: https endpoint on
+  `*.communication.azure.com`, sender looks like an email.
+- Docs: HANDOFF and admin guide explain both modes and how to switch endpoints.
 
 ### Phase 3 plan · improved before building (v5)
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 import { requirePlanFeature } from "@/lib/access";
@@ -74,7 +75,7 @@ export default async function JobsPage({
             Job Opportunities
           </h1>
           <p className="max-w-2xl text-muted">
-            Curated openings from our hiring partners. Keep your{" "}
+            Openings from companies&apos; own career pages, checked by our team. Keep your{" "}
             <a href="/student/profile" className="font-medium text-accent hover:text-accent-hover">
               profile
             </a>{" "}
@@ -153,9 +154,9 @@ export default async function JobsPage({
                 Apply filters
               </button>
               {hasFilters && (
-                <a href="/jobs" className="text-xs font-medium text-accent hover:underline">
+                <Link href="/jobs" className="text-xs font-medium text-accent hover:underline">
                   Clear all
-                </a>
+                </Link>
               )}
             </div>
           </form>

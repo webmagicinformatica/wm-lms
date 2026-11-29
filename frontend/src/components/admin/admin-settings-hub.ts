@@ -52,7 +52,7 @@ export const SETTINGS_HUB: SettingsHubCard[] = [
     note: "How the public site looks and how search engines find it.",
     links: [
       { label: "Homepage", href: "/admin/homepage", text: "Hero, sections and highlights." },
-      { label: "Site menu", href: "/admin/site-menu", text: "Top navigation links." },
+      { label: "Site menu", href: "/admin/site-menu", text: "Header links (the Learn menu is built from the catalog)." },
       { label: "Footer", href: "/admin/site-footer", text: "Footer links, social links, legal links and stats." },
       { label: "SEO & marketing", href: "/admin/seo", text: "Page titles, descriptions, analytics and ad snippets." },
     ],

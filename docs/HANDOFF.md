@@ -29,7 +29,7 @@ Last updated: 29 Nov 2026.
 | Hosting | One Azure VM running Docker Compose (Postgres, backend, frontend, Caddy) at `/opt/wm-lms` | `docker-compose.prod.yml`, `Caddyfile` |
 | Images | GitHub Container Registry `ghcr.io/webmagicinformatica/wm-lms-{backend,frontend}` | built by `deploy.yml` |
 | Files | Azure Blob Storage (`webmagicprodobject`, container `lms-files`) | |
-| Email | Azure Communication Services (ACS), set by `ACS_EMAIL_ENDPOINT`/`ACS_EMAIL_SENDER`; takes priority over Gmail OAuth and the SMTP row (`services/mailer.py` `_resolve_channel`). Admin → Email sending shows it; the SMTP form there is only a backup, its Notify email (saved from the Azure card) is the reply-to | |
+| Email | Azure Communication Services (ACS). Resolution (`services/azure_email.py` `resolve_config`, used by `services/mailer.py` `_resolve_channel` for every send): the admin row `acs_email_settings` when switched on and complete → env `ACS_EMAIL_ENDPOINT`/`ACS_EMAIL_SENDER` (managed identity) → Gmail OAuth → SMTP row. Admin → Email sending top card edits it (endpoint, sender, managed identity or access key; Test with unsaved values; "Use server settings" switches the admin row off). The SMTP form there is only a backup; its Notify email (saved from the Azure card) is the reply-to. See "Azure email settings" below | env: managed identity, no key |
 | Payments | Razorpay (one-time orders; Premium passes; mock-test packs) | |
 | AI | Admin → AI Models: Anthropic, Azure OpenAI, or any OpenAI-compatible provider (`app/services/ai_providers.py`) | currently **Azure OpenAI `webmagic-ai` / `gpt-4.1-mini`** |
 | CDN / protection | Cloudflare in front of the site. **Scripted (non-browser) logins to the site are blocked (error 1010)**, so admin changes from automation must go through server scripts (section 6), not the admin API. | |
@@ -85,6 +85,7 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 | Jobs and CV inside learning (Phase 2c): course page "Skills you'll earn" + jobs teaser (blurred without Premium; public `GET /api/catalog/courses/{slug}/career`, also on coming-soon pages), course-complete upgrade prompt, lesson Careers tab (shows when the course lists skills or has matching jobs) "Add this course's skills to my CV" (published or coming-soon courses only) with an AI CV line (`POST /api/cv/add-course-skills`) | `routes/career.py`, `routes/cv.py`, `components/career/course-career-teaser.tsx`, `components/career/add-skills-to-cv.tsx` | n/a (shows only while Premium is on) |
 | AI course assistant ("Ask AI" in lessons) | `services/course_assistant.py`, `docs/course-assistant.md` | Site Features switch (currently OFF) |
 | AI Models (Anthropic, Azure OpenAI, OpenAI-compatible) | `services/ai_providers.py`, `routes/ai_providers.py` | Settings → AI Models |
+| Azure email settings in admin (P2-34): endpoint, sender, managed identity or access key (HMAC-signed requests), Test before saving, back to server settings | `models/email.py` `AcsEmailSettings`, `services/azure_email.py`, `routes/admin_acs.py`, `components/admin/acs-settings-card.tsx`; check `backend/scripts/verify_acs_signing.py` | Settings → Email & notifications → Email sending |
 | Referrals (2 qualified sign-ups = 1 free mock test) | `services/referrals.py` | |
 | YouTube subscribe prompts with click tracking (`/yt?from=…`) | `routes/youtube.py`, `components/youtube-prompt.tsx` | dashboard tile |
 | Push notifications, daily report email, visitor counter, blog, SEO | various | Settings → Email & notifications / Website & SEO; Learning → Blog |
@@ -116,6 +117,13 @@ Separate checks that are **not** "is Premium" (kept as they were, named for what
 
 Student dashboard: the sidebar is kept short (Dashboard; Learn: My Learning, Certificates, Browse Catalog; Career: Career & Jobs, Premium; Community). Rewards and Refer Friends have no sidebar entry; they open from the dashboard's Rewards strip (P2-18). Related pages are hubs with tabs (`components/student/hub-tabs.tsx`): **My Learning** = Courses / Paths & tracks / Bookmarks, **Career & Jobs** = Jobs for you / CV Builder / Applications / Mock interviews, **Rewards** = Milestones / Achievements / Leaderboard. "Paths & tracks" (`/student/my-courses/tracks`, API `GET /api/student/tracks`) returns `following` (tracks the learner started with **Start this track**, stored in `track_enrollments`), `touched` (not started, but the learner takes some of their courses) and `recommended` (ranked by shared tags), each with per-course progress (P2-19). The dashboard home (`app/student/page.tsx`, P2-17) has no hub tabs: it is built from `components/student/dashboard/*` (Continue card or new-learner welcome, Today panel, Career snapshot, two track slots filled from following then touched then recommended, keep learning, rewards strip with Refer a friend, saved lessons/live sessions), with every read done in parallel by `lib/student-dashboard.ts` so one failing endpoint only hides its own card. Its Career snapshot's locked state is the page's only upgrade prompt.
 
+Site header (P2-22): `components/site-nav.tsx` renders **Learn ▾** as a mega menu (disclosure button, hover
+intent, Escape closes) fed by `GET /api/public/nav-catalog` (`routes/nav_catalog.py`, cached 120 s in the API
+and 300 s in Next's data cache via `lib/nav-catalog.ts`), then Jobs, Premium (visitors/free only) and the admin
+Site Menu's top links. How admin items map to the top bar or the footer is in `lib/site-menu.ts`
+(`splitSiteMenu`, also used by the footer and the admin Site Menu page). Phones get the same groups as an
+accordion. Certification vendors are shared with `/certifications` via `lib/cert-vendors.ts`.
+
 Admin menu groups (P3-03, `components/admin/admin-nav.ts`): Overview (Dashboard, Analytics) · Learning (Courses,
 Mock Tests, Paths & Certifications, Blog, Ratings & Reviews, Certificates & Records, Gamification) · Learners (Users,
 Enrollments, Community, Newsletter, Course Waitlist) · Revenue (Premium, Orders) · Careers (Jobs, Job Feed & Approvals)
@@ -137,6 +145,46 @@ Full list and arguments: `docs/admin-scripts.md`. Most useful:
 
 To add a script: put it in `backend/app/scripts/`, add its name to the `options` list **and** the `case` line in
 `.github/workflows/run-course-script.yml`, document it in `docs/admin-scripts.md`.
+
+### Azure email settings (P2-34)
+
+- **Where settings come from**: `azure_email.resolve_config(db)`: the single `acs_email_settings` row if
+  `is_enabled` and complete (endpoint, sender, and in access-key mode a key that decrypts) → the
+  `ACS_EMAIL_ENDPOINT`/`ACS_EMAIL_SENDER` env vars (always managed identity) → none (Gmail, then SMTP).
+  An admin row that is incomplete never breaks mail: sending falls back to the env settings.
+- **Managed identity** (recommended): token from IMDS for `https://communication.azure.com`; request shape
+  unchanged from before P2-34. Only works on the Azure VM.
+- **Access key**: Key 1/2 from the Azure portal, stored Fernet-encrypted (`core/crypto.py`), write-only (API
+  returns only `key_hint`, the last 4 non-`=` characters). Every request (send + status poll) is signed with ACS
+  HMAC-SHA256: string-to-sign `VERB\npath_and_query\n<x-ms-date>;<host>;<x-ms-content-sha256>`, key =
+  base64-decoded access key, header `Authorization: HMAC-SHA256 SignedHeaders=x-ms-date;host;x-ms-content-sha256&Signature=…`.
+  The body is sent as the exact bytes that were hashed. Saving in managed-identity mode deletes a saved key.
+  A blank key in `PUT`/`test` reuses the saved key only when the saved row is in access-key mode with the
+  same endpoint; otherwise 422 "Paste the access key for this resource" (keys are per resource). The
+  key is Fernet-derived from `JWT_SECRET_KEY`, so rotating that secret makes the row incomplete: mail
+  falls back and the admin card shows a warning (API field `complete`).
+- **Status poll**: 401/403 on the signed GET raises "Azure refused the status check"; any other non-200 or
+  unreadable JSON stops polling and counts as accepted (the 202 already happened).
+- **One row**: column `singleton` (always TRUE, unique + check constraint); `PUT` creates it with
+  `INSERT … ON CONFLICT DO NOTHING` and then locks it (`SELECT … FOR UPDATE`), so concurrent first saves
+  can't create two rows.
+- **Unverified saves**: the server saves without a test (spec unchanged); the form asks to confirm when the
+  values haven't passed a Test, and the card then offers "Send a test now".
+- **Admin API** (admin only, `routes/admin_acs.py`): `GET /api/admin/mail/acs` (source `admin`|`server`|`none`,
+  active, admin row with key hint, server values), `PUT` (save + switch on), `POST /test` (sends a test with the
+  form's unsaved values; blank key = saved key; logged as `acs_test`), `POST /disable` ("Use server
+  settings"). These routes validate the JSON themselves so a 422 never echoes the pasted key.
+  `GET /api/admin/mail/provider` now also returns `source`.
+- **Validation**: endpoint must be `https://<name>.<…>.communication.azure.com` (no path, port, query or
+  credentials; normalised to `https://host`); sender must be an email. The status poll only follows an
+  `operation-location` on the same host.
+- **Switching endpoint**: Admin → Email sending → Edit settings → new endpoint/sender (and key, if using a
+  key on another resource) → Test → Save. To go back to the env settings: "Use server settings". With
+  managed identity on a new resource, give the VM's identity the "Communication and Email Service Owner"
+  role on it first.
+- **Check**: `cd backend && PYTHONPATH=. .venv/bin/python scripts/verify_acs_signing.py` (offline: signer vs
+  an openssl-derived vector, access-key and managed-identity request shapes, endpoint validation, key never
+  in repr/errors, status-poll handling, key hint).
 
 ## 7. Azure (owner's "Visual Studio 1" subscription, MSDN offer, spending limit ON)
 
