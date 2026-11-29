@@ -1,4 +1,5 @@
 import { requireRole } from "@/lib/dal";
+import { JobAssessmentPanel } from "@/components/admin/job-assessment-panel";
 import { apiFetch } from "@/lib/api-client";
 import { Category, Job } from "@/lib/types";
 import { JobMetaForm } from "@/components/admin/job-meta-form";
@@ -22,9 +23,12 @@ export default async function EditJobPage({
   const { id } = await params;
   const { error } = await searchParams;
 
-  const [job, categories] = await Promise.all([
+  const [job, categories, assessment] = await Promise.all([
     apiFetch<Job>(`/api/admin/jobs/${id}`),
     apiFetch<Category[]>("/api/catalog/categories"),
+    apiFetch<Parameters<typeof JobAssessmentPanel>[0]["assessment"]>(`/api/admin/jobs/${id}/assessment`).catch(() => ({
+      status: "none" as const,
+    })),
   ]);
 
   return (
@@ -75,6 +79,7 @@ export default async function EditJobPage({
 
         <JobMetaForm job={job} categories={categories} action={updateJobAction.bind(null, job.id)} />
       </section>
+      <JobAssessmentPanel jobId={job.id} assessment={assessment} />
     </main>
   );
 }

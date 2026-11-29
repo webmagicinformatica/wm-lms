@@ -1,12 +1,13 @@
 import uuid
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.access import require_plan_feature
+from app.services.job_assessments import generate_for_job
 from app.core.deps import get_current_user, require_role
 from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.core.slugify import slugify
@@ -85,6 +86,7 @@ def _stamp_saved(jobs: list[JobOpportunity], saved_ids: set[UUID]) -> list[JobOp
 @router.post("/admin/jobs", response_model=JobRead, status_code=status.HTTP_201_CREATED)
 async def create_job(
     payload: JobCreate,
+    background_tasks: BackgroundTasks,
     admin: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> JobOpportunity:
@@ -114,6 +116,8 @@ async def create_job(
     db.add(job)
     await db.commit()
     await db.refresh(job, attribute_names=["category", "tags"])
+    if job.status == JobStatus.PUBLISHED:
+        background_tasks.add_task(generate_for_job, job.id)
     return job
 
 
@@ -163,11 +167,15 @@ async def get_job_admin(
 async def update_job(
     job_id: UUID,
     payload: JobUpdate,
+    background_tasks: BackgroundTasks,
     _: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> JobOpportunity:
     job = await _get_or_404(db, job_id)
+    was_published = job.status == JobStatus.PUBLISHED
     updates = payload.model_dump(exclude_unset=True)
+    # Regenerate the AI assessment when the job goes live or its content changes.
+    content_changed = bool({"title", "description", "tag_names"} & updates.keys())
     tag_names = updates.pop("tag_names", None)
     for field, value in updates.items():
         setattr(job, field, value)
@@ -176,6 +184,8 @@ async def update_job(
     _validate_apply_target(job)
     await db.commit()
     await db.refresh(job, attribute_names=["category", "tags"])
+    if job.status == JobStatus.PUBLISHED and (not was_published or content_changed):
+        background_tasks.add_task(generate_for_job, job.id)
     return job
 
 

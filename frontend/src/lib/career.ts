@@ -29,3 +29,32 @@ export type CareerMatches = {
 };
 
 export type CourseCareer = { premium: boolean; job_count: number; jobs: JobMatch[] };
+
+export type Verdict = { readiness: number; label: "ready" | "almost" | "not_yet"; text: string };
+
+export type JobReadiness = {
+  premium: boolean;
+  job_title: string;
+  match_score: number;
+  matched: string[];
+  missing: string[];
+  gap_courses: Record<string, { title: string; url: string }>;
+  assessment_status: "none" | "pending" | "ready" | "failed";
+  question_count: number;
+  last_percent: number | null;
+  attempts: number;
+  verdict: Verdict;
+  interview_questions: { skill: string; question: string; good_answer: string }[];
+  prep_tips: string[];
+};
+
+export type AssessmentQuestion = { skill: string; prompt: string; options: string[] };
+
+export type AssessmentResult = {
+  score: number;
+  total: number;
+  percent: number;
+  verdict: Verdict;
+  weak_skills: string[];
+  results: (AssessmentQuestion & { correct: number; selected: number | null; is_correct: boolean; explanation: string })[];
+};

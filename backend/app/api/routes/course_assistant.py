@@ -137,12 +137,15 @@ async def admin_assistant_messages(
         await db.execute(
             select(AssistantMessage, User.name, Course.title)
             .join(User, User.id == AssistantMessage.user_id)
-            .join(Course, Course.id == AssistantMessage.course_id)
+            .outerjoin(Course, Course.id == AssistantMessage.course_id)
             .order_by(AssistantMessage.created_at.desc())
             .limit(200)
         )
     ).all()
     return [
-        AdminMessage(id=m.id, user_name=name, course_title=title, question=m.question, answer=m.answer, created_at=m.created_at)
+        AdminMessage(
+            id=m.id, user_name=name, course_title=title or "Job coach", question=m.question, answer=m.answer,
+            created_at=m.created_at,
+        )
         for m, name, title in rows
     ]
