@@ -91,6 +91,13 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 
 Student dashboard: the sidebar is kept short (Dashboard; Learn: My Learning, Certificates, Browse Catalog; Career: Career & Jobs, Premium; Community). Rewards and Refer Friends have no sidebar entry; they open from the dashboard's Rewards strip (P2-18). Related pages are hubs with tabs (`components/student/hub-tabs.tsx`): **My Learning** = Courses / Paths & tracks / Bookmarks, **Career & Jobs** = Jobs for you / CV Builder / Applications / Mock interviews, **Rewards** = Milestones / Achievements / Leaderboard. "Paths & tracks" (`/student/my-courses/tracks`, API `GET /api/student/tracks`) returns `following` (tracks the learner started with **Start this track**, stored in `track_enrollments`), `touched` (not started, but the learner takes some of their courses) and `recommended` (ranked by shared tags), each with per-course progress (P2-19). The dashboard home (`app/student/page.tsx`, P2-17) has no hub tabs: it is built from `components/student/dashboard/*` (Continue card or new-learner welcome, Today panel, Career snapshot, two track slots filled from following then touched then recommended, keep learning, rewards strip with Refer a friend, saved lessons/live sessions), with every read done in parallel by `lib/student-dashboard.ts` so one failing endpoint only hides its own card. Its Career snapshot's locked state is the page's only upgrade prompt.
 
+Site header (P2-22): `components/site-nav.tsx` renders **Learn ▾** as a mega menu (disclosure button, hover
+intent, Escape closes) fed by `GET /api/public/nav-catalog` (`routes/nav_catalog.py`, cached 120 s in the API
+and 300 s in Next's data cache via `lib/nav-catalog.ts`), then Jobs, Premium (visitors/free only) and the admin
+Site Menu's top links. How admin items map to the top bar or the footer is in `lib/site-menu.ts`
+(`splitSiteMenu`, also used by the footer and the admin Site Menu page). Phones get the same groups as an
+accordion. Certification vendors are shared with `/certifications` via `lib/cert-vendors.ts`.
+
 Admin menu groups: Overview, Content, Learners, Careers & Sales, Engagement, Settings (incl. **All Settings** hub page),
 System. Items for switched-off areas are hidden.
 

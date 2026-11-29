@@ -1,7 +1,8 @@
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
-import { FooterSettings } from "@/lib/types";
+import { FooterSettings, SiteMenu } from "@/lib/types";
+import { splitSiteMenu } from "@/lib/site-menu";
 import { HIGHLIGHT_STAT_ICON_MAP, SOCIAL_ICON_MAP } from "@/lib/footer-icons";
 import { ChevronDownIcon, CloudIcon } from "@/components/ui/icons";
 import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
@@ -22,9 +23,10 @@ const ONLINE_HIGHLIGHTS = [
 const LIVE_ONLY = /\b(instructor|live|sessions?|batch(es)?|mentors?|workshops?|bootcamps?)\b/i;
 
 export async function SiteFooter() {
-  const [rawFooter, features] = await Promise.all([
+  const [rawFooter, features, menu] = await Promise.all([
     apiFetch<FooterSettings>("/api/public/site-footer"),
     getSiteFeatures(),
+    apiFetch<SiteMenu>("/api/public/site-menu").catch(() => ({ items: [] }) as SiteMenu),
   ]);
   // Drop links into switched-off areas (Admin > Site features).
   const hidden = hiddenPathPrefixes(features);
@@ -45,6 +47,18 @@ export async function SiteFooter() {
       ? rawFooter.stats
       : rawFooter.stats.filter((stat) => !LIVE_ONLY.test(stat.label)),
   };
+
+  // Admin Site Menu items that no longer sit in the header's top bar (About,
+  // Contact, Pricing...; see lib/site-menu.ts) are listed in the bottom bar,
+  // unless a footer link already goes to the same page.
+  const pathOf = (href: string) => href.split(/[?#]/)[0];
+  const footerPaths = new Set(
+    [...footer.columns.flatMap((c) => c.links), ...footer.legal_links].map((l) => pathOf(l.href)),
+  );
+  const movedLinks = splitSiteMenu(menu.items)
+    .moved.flatMap((item) => (item.href ? [{ label: item.label, href: item.href }] : []))
+    .filter((link) => !isHiddenHref(link.href, hidden) && !footerPaths.has(pathOf(link.href)));
+  const bottomLinks = [...movedLinks, ...footer.legal_links];
 
   return (
     <footer className="border-t border-border bg-surface">
@@ -144,7 +158,7 @@ export async function SiteFooter() {
           </span>
 
           <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            {footer.legal_links.map((link, i) => (
+            {bottomLinks.map((link, i) => (
               <span key={link.href} className="flex items-center gap-2">
                 {i > 0 && <span className="text-border">|</span>}
                 <Link href={link.href} className="transition-colors hover:text-foreground">

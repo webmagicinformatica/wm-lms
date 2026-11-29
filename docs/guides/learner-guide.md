@@ -86,7 +86,9 @@ the AI tools fit you.
 - **Plan badge and menu**: the header shows a small **Free** or **Premium** badge. Open your profile menu
   for your plan (a Premium pass shows "until" its end date), **Upgrade to Premium** on the free plan, and
   quick links to Dashboard, My Learning and Profile. The side menu also says "Free plan" with an upgrade link.
-- **Go Premium**: a link in the site menu for visitors and learners who don't have Premium yet.
+- **Premium in the site menu**: visitors and learners without Premium see a **Premium** link in the top
+  bar and a Premium panel in the **Learn** menu. Members see **Your career tools** there instead (Jobs for
+  you, CV Builder, Applications, Mock interviews).
 - **Dashboard Career snapshot**: free-plan learners see the dashboard's Career snapshot card blurred with
   one **Get Premium** button (the dashboard's only upgrade prompt).
 - **Ask AI tab**: on lesson pages, free-plan learners see a locked **Ask AI** tab with an example answer

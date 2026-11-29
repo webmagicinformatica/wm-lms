@@ -10,6 +10,8 @@ import { ProfileMenu } from "@/components/profile-menu";
 import { CloudIcon, CartIcon } from "@/components/ui/icons";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
+import { getNavCatalog, learnColumns } from "@/lib/nav-catalog";
+import { LearnMenu, splitSiteMenu } from "@/lib/site-menu";
 
 const ROLE_HOME: Record<string, string> = {
   ADMIN: "/admin",
@@ -25,10 +27,11 @@ export async function SiteHeader() {
   // Premium status only matters to learners and logged-out visitors; admins
   // and instructors never see plan pills or upgrade links.
   const isStudent = me?.role === "STUDENT";
-  const [rawMenu, features, premium] = await Promise.all([
+  const [rawMenu, features, premium, catalog] = await Promise.all([
     apiFetch<SiteMenu>("/api/public/site-menu"),
     getSiteFeatures(),
     !me || isStudent ? getPremiumStatus() : Promise.resolve(null),
+    getNavCatalog(),
   ]);
   const plan =
     isStudent && premium?.enabled
@@ -39,21 +42,34 @@ export async function SiteHeader() {
           price: `${rupees(premium.monthly_price)} / 30 days`,
         }
       : null;
-  // "Go Premium" in the site menu: logged-out visitors, and learners without Premium.
-  // Logged-out visitors get the "Go Premium" menu link; signed-in learners
-  // already see their plan under their name and the profile-menu upgrade, so the desktop
-  // header doesn't overflow and there's one prompt, not two.
-  const showGoPremium = !me && shouldUpsell(premium);
-  const showGoPremiumMobile = (!me || isStudent) && shouldUpsell(premium);
+  // Upgrade prompts in the menu only when Premium is on and the visitor is
+  // logged out or a learner without it; members get their career tools
+  // instead; admins and instructors get neither.
+  const upsell = (!me || isStudent) && shouldUpsell(premium);
+  const member = isStudent && Boolean(premium?.enabled && premium.active);
   // Drop links into switched-off areas (Admin > Site features), and any
   // dropdown left with nothing in it.
   const hidden = hiddenPathPrefixes(features);
-  const menu: SiteMenu = {
-    items: rawMenu.items
-      .filter((item) => !isHiddenHref(item.href, hidden))
-      .map((item) => ({ ...item, children: item.children.filter((c) => !isHiddenHref(c.href, hidden)) }))
-      .filter((item) => item.href || item.children.length > 0),
+  const items = rawMenu.items
+    .filter((item) => !isHiddenHref(item.href, hidden))
+    .map((item) => ({ ...item, children: item.children.filter((c) => !isHiddenHref(c.href, hidden)) }))
+    .filter((item) => item.href || item.children.length > 0);
+  // The admin Site Menu supplies the top links; Learn is generated from the
+  // catalog (mapping documented in lib/site-menu.ts).
+  const { topLinks, jobsLabel, moved } = splitSiteMenu(items);
+  const learn: LearnMenu = {
+    columns: learnColumns(catalog),
+    panel: upsell
+      ? {
+          kind: "upsell",
+          price: premium ? `${rupees(premium.monthly_price)} / 30 days` : null,
+          href: "/premium?from=nav-mega",
+        }
+      : member
+        ? { kind: "member" }
+        : null,
   };
+  const nav = { learn, topLinks, jobsLabel: jobsLabel ?? "Jobs", premiumHref: upsell ? "/premium?from=nav" : null };
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
@@ -68,7 +84,7 @@ export async function SiteHeader() {
           </span>
         </Link>
 
-        <SiteNav items={menu.items} showGoPremium={showGoPremium} />
+        <SiteNav {...nav} />
 
         <div className="flex items-center gap-1 sm:gap-1.5">
           <SearchBox />
@@ -121,7 +137,7 @@ export async function SiteHeader() {
               </Link>
             </>
           )}
-          <MobileNav items={menu.items} loggedIn={!!me} isStudent={isStudent} showGoPremium={showGoPremiumMobile} />
+          <MobileNav {...nav} moved={moved} loggedIn={!!me} isStudent={isStudent} />
         </div>
       </div>
     </header>

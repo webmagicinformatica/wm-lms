@@ -35,7 +35,8 @@ with that word); locations; include remote roles; AI reviews per day (keeps AI s
 - **Members' passes**: who has Premium and until when; grant Premium manually (or run the
   `grant_premium` script).
 - **Learners → Premium Members**: members and their onboarding status.
-- **Upgrade prompts**: the Free/Premium badge, profile menu plan row, **Go Premium** menu link, dashboard
+- **Upgrade prompts**: the Free/Premium badge, profile menu plan row, the **Premium** link and Premium panel
+  in the site menu, dashboard
   banner, skills and jobs on course pages, **Add this course's skills to my CV**, and the prompts after
   a mock test and on course completion only appear while Premium is switched on in **Site Features**.
   Admins never see them. Learners who already have Premium see their plan instead.
@@ -53,6 +54,23 @@ with the assistant switch off, nobody sees an Ask AI tab.
 
 **Content → Courses**, **Mock Tests** (question editor, JSON import, prices), **Learning Paths & Certs**,
 **Blog**, **Certificates & Records**.
+
+## Site menu (header)
+
+**Homepage → Site Menu** tab (`/admin/site-menu`). Since P2-22 the header is: **Learn ▾**, **Jobs**,
+**Premium** (visitors and free learners only), then your own top links.
+
+- **Learn** is a mega menu built from the catalog, not from this list: top course categories with counts
+  (popular courses while there are fewer than 3 categories), the top career tracks with their image and
+  one line, certifications by vendor (AWS, Azure, Google Cloud...) with a Mock tests link, and learning
+  paths. Visitors and free learners see a Premium panel in it; members see their career tools. New
+  catalog items appear within about 5 minutes.
+- **Your items**: a "Learn" dropdown (or links to courses, learning paths, certifications or mock tests)
+  is replaced by the mega menu. An item pointing at `/jobs` renames the Jobs link. Other items (Blog,
+  Community...) stay in the top bar in your order, up to 4 links plus any other dropdowns.
+- **Moved to the footer**: About, Contact, Pricing (and similar company/legal pages) and links past the 4
+  are listed in the footer's bottom row (unless a footer column already links there) and under the phone
+  menu. Home isn't shown; the logo links home. Nothing is deleted: the page shows where each item appears.
 
 ## Email
 

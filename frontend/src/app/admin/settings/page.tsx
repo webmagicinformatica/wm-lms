@@ -33,7 +33,7 @@ const SECTIONS: { title: string; note: string; links: { label: string; href: str
     note: "How the public site looks and is found.",
     links: [
       { label: "Homepage", href: "/admin/homepage", text: "Hero, sections and highlights." },
-      { label: "Site menu", href: "/admin/site-menu", text: "Top navigation links." },
+      { label: "Site menu", href: "/admin/site-menu", text: "Header links (the Learn menu is built from the catalog)." },
       { label: "Site footer", href: "/admin/site-footer", text: "Footer links, social links (YouTube) and stats." },
       { label: "SEO & Marketing", href: "/admin/seo", text: "Titles, descriptions, analytics and AdSense snippets." },
     ],

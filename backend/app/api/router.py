@@ -70,6 +70,7 @@ from app.api.routes import job_feed
 from app.api.routes import career_tools
 from app.api.routes import cv
 from app.api.routes import onboarding
+from app.api.routes import nav_catalog
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -120,6 +121,7 @@ api_router.include_router(community.router)
 api_router.include_router(blog.router)
 api_router.include_router(newsletter.router)
 api_router.include_router(site_content.router)
+api_router.include_router(nav_catalog.router)
 api_router.include_router(homepage.router)
 api_router.include_router(seo_settings.router)
 api_router.include_router(site_features.router)

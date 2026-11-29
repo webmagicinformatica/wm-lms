@@ -1,6 +1,7 @@
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { SiteMenu } from "@/lib/types";
+import { MAX_TOP_LINKS, splitSiteMenu } from "@/lib/site-menu";
 import { MenuItemEditor } from "@/components/admin/menu-item-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { updateSiteMenuAction } from "./actions";
@@ -14,6 +15,7 @@ export default async function AdminSiteMenuPage({
   await requireRole("ADMIN");
   const { error, success } = await searchParams;
   const menu = await apiFetch<SiteMenu>("/api/admin/site-menu");
+  const split = splitSiteMenu(menu.items);
 
   return (
     <main className="flex w-full flex-1 flex-col gap-4 p-8">
@@ -21,10 +23,40 @@ export default async function AdminSiteMenuPage({
       <div>
         <h1 className="text-xl font-semibold">Site Menu</h1>
         <p className="mt-1 text-sm text-muted">
-          Controls the header navigation shown on every page. Give an item sub-items to turn it
-          into a dropdown, like &ldquo;Learn&rdquo;.
+          Controls the links in the header shown on every page. Give an item sub-items to turn it
+          into a dropdown.
         </p>
       </div>
+
+      <section aria-labelledby="menu-map" className="rounded-lg border border-border bg-surface p-4 text-sm">
+        <h2 id="menu-map" className="font-semibold text-foreground">
+          Where these items appear
+        </h2>
+        <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-muted">
+          <li>
+            <span className="font-medium text-foreground">Learn</span> is built automatically from the
+            catalog: course categories, career tracks, certifications by vendor, mock tests and learning
+            paths, plus a Premium offer (or career tools for members).
+            {split.learnReplaced && " Your “Learn” dropdown below is replaced by it; its catalog links are covered there."}
+          </li>
+          <li>
+            <span className="font-medium text-foreground">Jobs</span> and{" "}
+            <span className="font-medium text-foreground">Premium</span> are always in the top bar (Premium only
+            for visitors and free learners). An item pointing at /jobs sets the Jobs label.
+          </li>
+          <li>
+            <span className="font-medium text-foreground">Top bar now:</span>{" "}
+            {split.topLinks.length > 0 ? split.topLinks.map((i) => i.label).join(", ") : "no extra links"}
+            {` (up to ${MAX_TOP_LINKS} links, in the order below).`}
+          </li>
+          <li>
+            <span className="font-medium text-foreground">Footer and phone menu:</span>{" "}
+            {split.moved.length > 0 ? split.moved.map((i) => i.label).join(", ") : "nothing"}. Company and pricing
+            pages (About, Contact, Pricing) and links past the limit are listed there instead (the footer skips
+            any it already links to). Home isn&rsquo;t shown: the logo links home.
+          </li>
+        </ul>
+      </section>
 
       {error && (
         <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>
