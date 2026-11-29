@@ -107,23 +107,23 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P4-01 | done | Onboarding: CTC, skill self-rating, weak areas, alert preference, WhatsApp, education (#PR4) | Full stack | Claude |
-| P4-02 | done | Career home for Premium members (#PR4) | Frontend | Claude |
+| P4-01 | done | Onboarding: CTC, skill self-rating, weak areas, alert preference, WhatsApp, education (#124) | Full stack | Claude |
+| P4-02 | done | Career home for Premium members (#124) | Frontend | Claude |
 
 ## Phase 5 · Trust and growth fixes (from growth-plan.md)
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P5-01 | done | One learner count everywhere from one admin setting, default 10K+ (owner: keep the claims, make them consistent; hero said 5,000+, footer 10K+) (#PR4) | Full stack | Claude |
-| P5-02 | done | Verify or remove alumni logos, "4.8 from 230+ Google reviews" and generic testimonials (#PR4) | Content | Claude |
-| P5-03 | done | "WebMagic Informatica team" instructor profile (logo, bio, YouTube link) on every course instead of "Admin"; no personal names (#PR4) | Full stack | Claude |
-| P5-04 | done | Hide empty learning paths, empty footer categories and the cart icon (#PR4) | Frontend | Claude |
-| P5-05 | done | New homepage title/description (still says "Live Online Training"); replace the homepage mock-up and sample certificate with a real course (#PR4) | Content | Claude |
-| P5-06 | done | 301-redirect old WordPress `/location/...` URLs (#PR4) | Backend | Claude |
-| P5-07 | done | "Share on WhatsApp" on course pages and the Notify-me screen (#PR4) | Frontend | Claude |
-| P5-08 | done | Cache public pages (time to first byte 0.65–1.7 s) (#PR4) | Infra | Claude |
-| P5-09 | done | Ask learners who finish a course for a review; show each course's own reviews on its page (#PR4) | Full stack | Claude |
-| P5-10 | done | Small leftovers from reviews: the dev-only "1 Issue" hydration warning (AdSense/theme scripts in the root layout); Enrollments page heading says "Manual Enrollment"; remove the leftover COMMERCE_TABS (#PR4) | Frontend | Claude |
+| P5-01 | done | One learner count everywhere from one admin setting, default 10K+ (owner: keep the claims, make them consistent; hero said 5,000+, footer 10K+) (#124) | Full stack | Claude |
+| P5-02 | done | Verify or remove alumni logos, "4.8 from 230+ Google reviews" and generic testimonials (#124) | Content | Claude |
+| P5-03 | done | "WebMagic Informatica team" instructor profile (logo, bio, YouTube link) on every course instead of "Admin"; no personal names (#124) | Full stack | Claude |
+| P5-04 | done | Hide empty learning paths, empty footer categories and the cart icon (#124) | Frontend | Claude |
+| P5-05 | done | New homepage title/description (still says "Live Online Training"); replace the homepage mock-up and sample certificate with a real course (#124) | Content | Claude |
+| P5-06 | done | 301-redirect old WordPress `/location/...` URLs (#124) | Backend | Claude |
+| P5-07 | done | "Share on WhatsApp" on course pages and the Notify-me screen (#124) | Frontend | Claude |
+| P5-08 | done | Cache public pages (time to first byte 0.65–1.7 s) (#124) | Infra | Claude |
+| P5-09 | done | Ask learners who finish a course for a review; show each course's own reviews on its page (#124) | Full stack | Claude |
+| P5-10 | done | Small leftovers from reviews: the dev-only "1 Issue" hydration warning (AdSense/theme scripts in the root layout); Enrollments page heading says "Manual Enrollment"; remove the leftover COMMERCE_TABS (#124) | Frontend | Claude |
 
 ## Parked
 
