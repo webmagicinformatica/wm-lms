@@ -9,6 +9,7 @@ and JobAlertPref); see app/api/routes/onboarding.py.
 
 import re
 from datetime import datetime, timezone
+from typing import Literal
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -129,8 +130,10 @@ def _ratings(value, limit: int) -> dict[str, int]:
             r = int(rating)
         except (TypeError, ValueError):
             continue
-        if key and 1 <= r <= 5 and len(out) < limit:
+        if key and 1 <= r <= 5:
             out[key] = r
+    if len(out) > limit:
+        raise AnswerError(f"Rate up to {limit} skills.")
     return out
 CHOICES = {"status": STATUSES, "experience_years": {e: e for e in EXPERIENCE}, "timeline": TIMELINES}
 
@@ -233,9 +236,17 @@ async def get_career_profile(db: AsyncSession, user_id) -> CareerProfile | None:
     return await db.scalar(select(CareerProfile).where(CareerProfile.user_id == user_id))
 
 
-def describe(answers: dict) -> str:
-    """One compact paragraph for AI prompts (data, not instructions)."""
+# Who reads what the AI writes from the context. "employer": cover letters and
+# tailored CVs go to employers, so pay, self-ratings and weak areas stay out.
+Audience = Literal["coach", "employer"]
+
+
+def describe(answers: dict, audience: Audience = "coach") -> str:
+    """One compact paragraph for AI prompts (data, not instructions).
+    audience="employer" leaves out current/expected pay, skill self-ratings
+    and weak areas (for text the learner sends to employers)."""
     a = answers or {}
+    private = audience == "coach"
     parts = []
     if a.get("status"):
         parts.append(f"Situation: {STATUSES.get(a['status'], a['status'])}")
@@ -251,19 +262,19 @@ def describe(answers: dict) -> str:
         parts.append(f"Work mode: {', '.join(WORK_MODES.get(m, m) for m in a['work_modes'])}")
     if a.get("timeline"):
         parts.append(f"Job search: {TIMELINES.get(a['timeline'], a['timeline'])}")
-    if isinstance(a.get("current_ctc_lpa"), (int, float)):
+    if private and isinstance(a.get("current_ctc_lpa"), (int, float)):
         parts.append(f"Current CTC: {a['current_ctc_lpa']} LPA")
-    if a.get("expected_ctc_lpa"):
+    if private and a.get("expected_ctc_lpa"):
         parts.append(f"Expected CTC: {a['expected_ctc_lpa']} LPA")
-    elif a.get("expected_salary_lpa"):
+    elif private and a.get("expected_salary_lpa"):
         parts.append(f"Expected salary: {a['expected_salary_lpa']} LPA")
     if a.get("notice_period"):
         parts.append(f"Notice period: {a['notice_period']}")
     if a.get("weekly_hours"):
         parts.append(f"Can study {a['weekly_hours']} hours/week")
-    if a.get("skill_ratings"):
+    if private and a.get("skill_ratings"):
         parts.append("Self-rated skills (1-5): " + ", ".join(f"{k} {v}" for k, v in a["skill_ratings"].items()))
-    weak = weak_area_list(a)
+    weak = weak_area_list(a) if private else []
     if weak:
         parts.append(f"Weak areas to practise first: {', '.join(weak)}")
     edu = " in ".join(x for x in (a.get("education_degree"), a.get("education_field")) if x)
@@ -280,9 +291,11 @@ def describe(answers: dict) -> str:
     return "; ".join(parts)
 
 
-async def career_context(db: AsyncSession, user_id) -> str:
+async def career_context(db: AsyncSession, user_id, audience: Audience = "coach") -> str:
+    """The learner's answers for an AI prompt. Pass audience="employer" for
+    anything the learner sends to employers (cover letter, tailored CV)."""
     profile = await get_career_profile(db, user_id)
-    text = describe(profile.answers) if profile else ""
+    text = describe(profile.answers, audience) if profile else ""
     return f"<learner_goals>{text}</learner_goals>\n" if text else ""
 
 

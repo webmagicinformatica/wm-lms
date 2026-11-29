@@ -377,7 +377,7 @@ export default async function CareerHomePage({ searchParams }: { searchParams: P
                 {r}
               </span>
             ))}
-            <Link href="/student/onboarding" className={`rounded-md px-1 font-medium text-muted underline-offset-2 hover:text-foreground hover:underline ${FOCUS}`}>
+            <Link href="/student/onboarding?edit=1" className={`rounded-md px-1 font-medium text-muted underline-offset-2 hover:text-foreground hover:underline ${FOCUS}`}>
               Edit
             </Link>
           </div>
@@ -391,7 +391,13 @@ export default async function CareerHomePage({ searchParams }: { searchParams: P
             <CardHead
               id="home-jobs"
               icon={BriefcaseIcon}
-              title="Top matches for you"
+              title={
+                home.top_jobs.length > 0 && home.top_jobs.every((j) => j.score === 0)
+                  ? home.target_roles.length > 0
+                    ? "Jobs for your target roles"
+                    : "Latest jobs"
+                  : "Top matches for you"
+              }
               tone="bg-sky-500/15 text-sky-700 dark:text-sky-300"
               action={<SeeAllLink href="/student/career">All {home.total_jobs}</SeeAllLink>}
             />

@@ -249,7 +249,7 @@ async def tailor(
         f"Description: {_plain(job.description)}"
     )
     try:
-        result = await tailor_cv(await _provider(db), current.data, job_text, await career_context(db, user.id))
+        result = await tailor_cv(await _provider(db), current.data, job_text, await career_context(db, user.id, "employer"))
     except CvError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {**result, "job_title": job.title, "company_name": job.company_name, "theme": current.theme}

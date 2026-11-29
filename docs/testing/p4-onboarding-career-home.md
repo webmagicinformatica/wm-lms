@@ -72,3 +72,26 @@ may have 3 years, now the middle of the band; applications stage tiles left an o
 duplicate copy in the Pay section of the profile form. Suggested for the merge reviewer: confirm the
 `job_alerts = "weekly"` mapping (it turns off `premium_value_alerts`, which also pauses follow-up nudges and
 course-skill tips; the UI says so via "Same setting as Job matches and follow-ups").
+
+### Independent review (29 Nov) and fixes
+
+A separate reviewer agent checked the branch and reported 4 important and 4 minor findings. All fixed and
+re-checked on a fresh scratch DB (`pg_dump` of `lms`, dropped afterwards), backend :8411, frontend :4411.
+
+| Finding | Fix | Re-check |
+|---|---|---|
+| **Skip this step** kept what was typed (CTC 7.5 typed, skipped, then Continue stored it) | `STEP_FIELDS` map in `premium-onboarding.tsx`; Skip resets that step's fields to the saved values (and the alert choice) before moving on | Playwright repro on `?extras=1`: type 7.5, Skip, Continue on Skills → DB `current_ctc_lpa` absent. Pass |
+| New members who finished the wizard saw "Complete your profile" | `POST /onboarding/complete` writes `extras_card_dismissed: true`; pre-P4 profiles (no flag) still get the card | complete → `/api/premium` and `/api/career/home` `extras_needed: false`; same profile with the flag removed → `true`. Pass |
+| CTC, self-ratings and weak areas could reach cover letters / tailored CVs | `describe()` / `career_context()` take `audience="coach" \| "employer"`; cover letter and CV tailoring use `"employer"` (target roles, notice period, education only); `COVER_SYSTEM` and `TAILOR_SYSTEM` say never mention salary, CTC or self-assessed weaknesses. Interviews, readiness and admin summary keep the full context | `describe(a, "employer")` → `Target roles…; Notice period…; Education…` only. Pass |
+| "Only you and the AI coach see this" was untrue (admins, other AI tools) | Copy now "Only you, our support team and our AI tools see this; it's never shown to employers." in `career-fields.tsx`, `career-details-form.tsx`, learner guide; admin guide notes the employer-facing exclusion | Visual. Pass |
+| Career home **Edit** re-ran all 8 steps and "You're all set" | `?edit=1` → mode `edit` (about + goal, Cancel link); Finish saves and goes to `?updated=1` without calling complete; a completed member in the full wizard also skips the second complete | Playwright: Finish → `/student/career/home?updated=1`, `completed_at` unchanged. Pass |
+| All-0% jobs titled "Top matches for you" | Title becomes "Jobs for your target roles" (or "Latest jobs") when every shown job is 0% | Screenshot `review-home-extras-*`. Pass |
+| Extras card on Jobs for you; shown to admins on Career home; "Four new questions" copy | `OnboardingNudge showExtras={false}` on `/student/career`; `career_home` returns `extras_needed=false` for admins; copy "Four short, optional steps … pay and notice period, … job alerts" | Card count on Jobs for you = 0 (4 viewports); admin `extras_needed: false` with an eligible profile. Pass |
+| Ratings beyond 12 silently dropped; no un-rate | Backend 422 "Rate up to 12 skills."; UI disables rating new skills and hides "Another skill?" at 12, with a hint; **×** clears a rating | `PUT` 13 ratings → 422; 12 → saved. Pass |
+| TRACKER/BLUEPRINT not updated | **Not done in this stream**: this stream was told not to edit `docs/TRACKER.md` / `docs/BLUEPRINT.md`. P4-01/P4-02 status, the PR number and a decision row confirming the `weekly` alert mapping are left for the merge step | n/a |
+
+Checks after the fixes: `npx tsc --noEmit -p .` pass; eslint on changed files pass; `python -c "import app.main"`
+pass; alembic downgrade -1 / upgrade head / current on the scratch DB (head still `e4b8c2d6f1a9`, no new
+migration) pass. Screenshots `review-*` (Career home with the card, edit mode, skills step with **×**, updated
+banner) at 1280 and 390, light and dark: no horizontal scroll (0 px). Console: only the existing site-wide
+dev hydration warning (`data-theme`, P5-10), also on `/login`.

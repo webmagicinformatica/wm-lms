@@ -193,7 +193,8 @@ async def career_home(
     return CareerHome(
         target_roles=roles,
         onboarding_completed=bool(career and career.completed_at),
-        extras_needed=extras_needed(career),
+        # The one-time card is for learners; OnboardingNudge leaves admins out too.
+        extras_needed=user.role != Role.ADMIN and extras_needed(career),
         top_jobs=await _to_reads(db, top, answers),
         good_matches=sum(1 for m in ranked if m.score >= 50),
         total_jobs=len(ranked),

@@ -152,11 +152,12 @@ export function PayFields({ a, set, idPrefix }: { a: OnboardingAnswers; set: Set
         Notice period (optional)
         <input className={input} value={a.notice_period ?? ""} onChange={(e) => set({ notice_period: e.target.value })} placeholder="e.g. 30 days, immediate" />
       </label>
-      <p className="text-xs text-muted">Lakhs per year (LPA). Only you and the AI coach see this; it is never shown to employers.</p>
+      <p className="text-xs text-muted">Lakhs per year (LPA). Only you, our support team and our AI tools see this; it&apos;s never shown to employers.</p>
     </div>
   );
 }
 
+const MAX_RATED = 12;
 const LEVELS = ["Just starting", "Basics", "Comfortable", "Strong", "Could teach it"];
 
 /** A 1-5 self-rating per skill, then weak areas picked from those skills. */
@@ -166,6 +167,13 @@ export function SkillFields({ a, set, options, verified }: { a: OnboardingAnswer
   const verifiedSet = new Set(verified.map((v) => v.toLowerCase()));
   const skills = Array.from(new Set([...options, ...Object.keys(ratings), ...weak]));
   const [extra, setExtra] = useState("");
+  // The backend keeps up to MAX_RATED ratings (career_profile.FIELDS).
+  const rated = Object.keys(ratings).length;
+  const unrate = (skill: string) => {
+    const rest = { ...ratings };
+    delete rest[skill];
+    set({ skill_ratings: rest });
+  };
 
   if (skills.length === 0) {
     return (
@@ -200,19 +208,33 @@ export function SkillFields({ a, set, options, verified }: { a: OnboardingAnswer
                       aria-checked={value === n}
                       aria-label={`${n} of 5, ${LEVELS[n - 1]}`}
                       title={LEVELS[n - 1]}
+                      disabled={!value && rated >= MAX_RATED}
                       onClick={() => set({ skill_ratings: { ...ratings, [skill]: n } })}
                       className={`h-9 w-9 rounded-lg border text-sm font-semibold tabular-nums transition-colors ${
                         value >= n ? "border-accent bg-accent text-accent-foreground" : "border-border text-muted hover:border-accent hover:text-foreground"
-                      }`}
+                      } disabled:cursor-not-allowed disabled:opacity-40`}
                     >
                       {n}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => unrate(skill)}
+                    disabled={!value}
+                    aria-label={`Clear ${skill} rating`}
+                    title="Clear rating"
+                    className="h-9 w-9 rounded-lg text-base text-muted hover:text-foreground disabled:invisible"
+                  >
+                    &times;
+                  </button>
                 </span>
               </li>
             );
           })}
         </ul>
+        {rated >= MAX_RATED ? (
+          <p className={hint}>You&apos;ve rated {MAX_RATED} skills, the most we keep. Clear one (&times;) to rate another.</p>
+        ) : (
         <div className="flex flex-col gap-2 sm:flex-row">
           <input
             className={input}
@@ -231,6 +253,7 @@ export function SkillFields({ a, set, options, verified }: { a: OnboardingAnswer
             maxLength={80}
           />
         </div>
+        )}
       </fieldset>
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 text-sm font-medium">Your weak areas (up to 5)</legend>

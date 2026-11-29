@@ -203,6 +203,9 @@ async def complete_onboarding(
     await _gate(db, user)
     career = await _career(db, user)
     career.completed_at = datetime.now(timezone.utc)
+    # Finishing this wizard means they've seen the P4-01 steps (even if they
+    # skipped them), so the one-time "Complete your profile" card is not for them.
+    career.answers = {**(career.answers or {}), EXTRAS_DISMISSED: True}
     await db.commit()
     return await _read(db, user)
 

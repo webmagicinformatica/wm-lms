@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 
@@ -30,6 +31,17 @@ const STEPS: { key: StepKey; label: string; optional?: boolean }[] = [
 ];
 /** "Complete your profile" (members who finished onboarding before these fields existed). */
 const EXTRA_STEPS: StepKey[] = ["pay", "skills", "education", "alerts"];
+/** "Edit" from Career home (completed members): just the situation and goal. */
+const EDIT_STEPS: StepKey[] = ["about", "goal"];
+
+/** Answers each optional step owns. "Skip this step" puts them back to what was
+ * saved, so values typed and then skipped are never stored. */
+const STEP_FIELDS: Partial<Record<StepKey, (keyof OnboardingAnswers)[]>> = {
+  pay: ["current_ctc_lpa", "expected_ctc_lpa", "notice_period"],
+  skills: ["skill_ratings", "weak_areas"],
+  education: ["education_degree", "education_field", "education_institution", "graduation_year"],
+  alerts: ["whatsapp"],
+};
 
 const HEADINGS: Partial<Record<StepKey, [string, string]>> = {
   pay: ["Your pay", "So we can put jobs that pay what you want first. Skip if you'd rather not say."],
@@ -43,9 +55,10 @@ const HEADINGS: Partial<Record<StepKey, [string, string]>> = {
  * skills, education, alerts) for members who finished onboarding before they
  * existed. The full wizard resumes at the step they left (answers.last_step).
  */
-export function PremiumOnboarding({ initial, mode = "full" }: { initial: OnboardingState; mode?: "full" | "extras" }) {
+export function PremiumOnboarding({ initial, mode = "full" }: { initial: OnboardingState; mode?: "full" | "extras" | "edit" }) {
   const router = useRouter();
-  const steps = mode === "extras" ? STEPS.filter((x) => EXTRA_STEPS.includes(x.key)) : STEPS;
+  const steps =
+    mode === "extras" ? STEPS.filter((x) => EXTRA_STEPS.includes(x.key)) : mode === "edit" ? STEPS.filter((x) => EDIT_STEPS.includes(x.key)) : STEPS;
   const [step, setStep] = useState(() =>
     mode === "full" && !initial.completed ? Math.min(Math.max(initial.answers.last_step ?? 0, 0), steps.length - 1) : 0,
   );
@@ -84,6 +97,9 @@ export function PremiumOnboarding({ initial, mode = "full" }: { initial: Onboard
         // Done with the one-time card, even if every step was skipped.
         await dismissExtrasAction();
         router.push("/student/career/home?updated=1");
+      } else if (mode === "edit" || initial.completed) {
+        // Already set up: no second "You're all set".
+        router.push("/student/career/home?updated=1");
       } else {
         const done = await finishOnboardingAction(false);
         if (done.ok) router.push("/student/career/home?welcome=1");
@@ -96,7 +112,7 @@ export function PremiumOnboarding({ initial, mode = "full" }: { initial: Onboard
   const resume = (): OnboardingAnswers => (mode === "full" && !last ? { last_step: step + 1 } : {});
 
   const saveAnswers = async (patch?: OnboardingAnswers) => {
-    const r = await saveAnswersAction(patch ?? { ...a, ...resume() }, key === "alerts" && !patch ? alerts : undefined, mode === "extras" && last);
+    const r = await saveAnswersAction(patch ?? { ...a, ...resume() }, key === "alerts" && !patch ? alerts : undefined, mode !== "full" && last);
     return r.ok ? { ok: true } : { ok: false, error: r.error };
   };
 
@@ -391,6 +407,10 @@ export function PremiumOnboarding({ initial, mode = "full" }: { initial: Onboard
             >
               Skip for now
             </button>
+          ) : mode === "edit" ? (
+            <Link href="/student/career/home" className="inline-flex min-h-11 items-center justify-center text-sm text-muted hover:text-foreground">
+              Cancel
+            </Link>
           ) : (
             <span />
           )}
@@ -400,7 +420,13 @@ export function PremiumOnboarding({ initial, mode = "full" }: { initial: Onboard
                 type="button"
                 className="min-h-11 px-3 text-sm font-medium text-muted hover:text-foreground disabled:opacity-50"
                 disabled={pending}
-                onClick={() => next(() => (mode === "full" || last ? saveAnswers({ ...resume() }) : Promise.resolve({ ok: true })))}
+                onClick={() => {
+                  // Throw away what was typed on this step: back to the saved values.
+                  const fields = STEP_FIELDS[key] ?? [];
+                  set(Object.fromEntries(fields.map((f) => [f, initial.answers[f] ?? null])) as OnboardingAnswers);
+                  if (key === "alerts") setAlerts(initial.job_alerts);
+                  next(() => (mode === "full" || last ? saveAnswers({ ...resume() }) : Promise.resolve({ ok: true })));
+                }}
               >
                 Skip this step
               </button>

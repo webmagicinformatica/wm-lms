@@ -63,7 +63,7 @@ export function CareerDetailsForm({ initial }: { initial: OnboardingState }) {
           Job search details
         </h2>
         <p className="mt-1 text-sm text-muted">
-          From your Premium setup. Used to rank your jobs, pick mock-interview topics and fill your CV. Never shown to employers.
+          From your Premium setup. Used to rank your jobs, pick mock-interview topics and fill your CV. Only you, our support team and our AI tools see it; never shown to employers.
         </p>
       </div>
       <Section title="Pay" text="Current and expected CTC, and your notice period.">

@@ -15,6 +15,9 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   New **Career home** (first item under Career, and where you land after onboarding and from the welcome
   email): top 3 matches, CV score with the next fix, the next mock interview to practise, applications by stage
   with follow-ups due, and your latest mock-test result. Free learners see a locked preview.
+  Review fixes: **Skip this step** now throws away what you typed on that step; pay, self-ratings and weak areas
+  never go into AI cover letters or tailored CVs; new members no longer see the "Complete your profile" card;
+  **Edit** on Career home opens just the situation and goal steps; up to 12 skill ratings, each clearable.
 
 - **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
   certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track

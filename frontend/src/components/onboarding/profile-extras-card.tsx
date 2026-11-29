@@ -27,7 +27,8 @@ export function ProfileExtrasCard() {
             Complete your profile
           </h2>
           <p className="text-sm text-muted">
-            Four new, optional questions (about 2 minutes): expected pay, how strong you are in each skill, education and job alerts.
+            Four short, optional steps (about 2 minutes): pay and notice period, how strong you are in each skill, education, and job
+            alerts.
             We use them to rank your jobs and pick what to practise.
           </p>
         </div>

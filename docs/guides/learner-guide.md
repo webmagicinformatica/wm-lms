@@ -90,10 +90,12 @@ After buying Premium, a short onboarding (one topic per step, with a progress ba
 
 1. **About you**: your situation and years of experience.
 2. **Your goal**: target roles, when you want to start, work mode and cities.
-3. **Pay** (optional): current and expected CTC in lakhs per year, and notice period. Only you and the AI
-   coach see it; jobs that list lower pay than you expect move down your matches.
+3. **Pay** (optional): current and expected CTC in lakhs per year, and notice period. Only you, our support
+   team and our AI tools see it; it never goes into cover letters or tailored CVs and is never shown to
+   employers. Jobs that list lower pay than you expect move down your matches.
 4. **Skills** (optional): rate yourself 1 to 5 in the skills your target roles ask for (your verified course
-   skills come first) and pick up to 5 **weak areas**. Mock interviews and the AI coach focus on these first.
+   skills come first) and pick up to 5 **weak areas**. You can rate up to 12 skills; **×** clears a rating. Mock interviews and
+   the AI coach focus on these first (they are never written into cover letters or tailored CVs).
 5. **Education** (optional): degree, field, college and graduation year. It goes into your CV when the CV has
    no education yet, and the year helps skip jobs that ask for far more experience.
 6. **Your CV** and 7. **Profile** (headline, links, skills, study hours).
@@ -102,12 +104,14 @@ After buying Premium, a short onboarding (one topic per step, with a progress ba
    Notifications and the weekly switch on Applications. You can also add a **WhatsApp number**: it is only
    stored for now, no WhatsApp messages are sent.
 
-Optional steps have **Skip this step**. If you leave half-way, you pick up at the step you stopped. When you
-finish you land on **Career home**. Change any answer later in **My Profile → Career profile → Job search
-details**.
+Optional steps have **Skip this step**: anything you typed on that step is thrown away, not saved. If you
+leave half-way, you pick up at the step you stopped. When you finish you land on **Career home**. To change
+your target roles later, press **Edit** next to "Aiming for" on Career home (just the situation and goal
+steps); change any other answer in **My Profile → Career profile → Job search details**.
 
 Members who finished onboarding before these questions were added see a one-time **Complete your profile**
-card (on Career home and the dashboard) that opens just the four new steps. **×** hides it for good.
+card (on Career home and the dashboard) that opens just those four short steps. **×** hides it for good.
+Members who join now answer (or skip) them in the main setup, so they don't see the card.
 
 ### Emails and reminders for Premium members
 

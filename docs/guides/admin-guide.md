@@ -66,7 +66,8 @@ Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`)
   granted) and onboarding (done, started, skipped, not started). A member's onboarding summary (under
   **Manage**) now also lists current/expected CTC, self-rated skills, weak areas and education when they gave
   them; the optional WhatsApp number is stored but never shown in summaries or sent to the AI, and no WhatsApp
-  messages are sent. Filter by Active / Expiring in 7 days /
+  messages are sent. Pay, self-ratings and weak areas go to the AI coach and mock interviews but are left out of
+  AI cover letters and CV tailoring, so they never reach employers. Filter by Active / Expiring in 7 days /
   Expired, search by name or email, **Export CSV**.
   - **Give someone Premium** grants a free pass of 30 days, 1 year or no end date (or run the
     `grant_premium` script).
