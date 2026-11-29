@@ -7,14 +7,16 @@ course, an expiry stage), when, and on which channel. The unique key
 the rows sent by email on one India day enforce "one Premium email a day".
 
 A row with sent_at NULL is queued: a job-match alert held back by quiet
-hours (21:00-08:00 IST) or by that day's email already being used. The
-hourly run delivers it later, or drops it after a few days.
+hours (21:00-08:00 IST), by the 4-hour gap between job-match pushes, or by
+that day's email already being used. The hourly run delivers it later, or
+drops it after a few days. A push is written with sent_at set before it
+goes (and removed if no browser got it), so NULL never means "in flight".
 """
 
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, ForeignKey, Index, String, UniqueConstraint
+from sqlalchemy import DateTime, ForeignKey, Index, String, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -29,6 +31,8 @@ class PremiumNotice(Base):
     __table_args__ = (
         UniqueConstraint("user_id", "kind", "ref", "channel", name="uq_premium_notice"),
         Index("ix_premium_notices_user_sent", "user_id", "sent_at"),
+        # The hourly run's scan of queued rows.
+        Index("ix_premium_notices_queued", "created_at", postgresql_where=text("sent_at IS NULL")),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)

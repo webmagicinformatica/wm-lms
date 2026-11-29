@@ -352,12 +352,16 @@ async def send_weekly_alerts() -> int:
             return 0
         prefs = {p.user_id: p for p in await db.scalars(select(JobAlertPref).where(JobAlertPref.user_id.in_(user_ids)))}
         users = list(await db.scalars(select(User).where(User.id.in_(user_ids))))
+        # Jobs a member already heard about as an instant Premium job alert (P2-23).
+        from app.services.premium_notifications import job_match_refs_sent
+
+        alerted = await job_match_refs_sent(db, user_ids, [j.id for j in jobs])
         for user in users:
             pref = prefs.get(user.id)
             if pref is not None and not pref.enabled:
                 continue
             since = pref.last_sent_at if pref and pref.last_sent_at else now - timedelta(days=7)
-            fresh = [j for j in jobs if j.created_at >= since]
+            fresh = [j for j in jobs if j.created_at >= since and (user.id, str(j.id)) not in alerted]
             picked = await matches_for(db, user.id, fresh)
             if not picked:
                 continue

@@ -120,6 +120,79 @@ async def user_skills(db: AsyncSession, user_id) -> dict[str, Skill]:
     return skills
 
 
+async def skills_for_users(db: AsyncSession, user_ids, keys: set[str] | None = None) -> dict:
+    """user_skills for many learners in a few set-based queries (job-match
+    alerts, P2-23): {user_id: {normalised key: verified}}. With `keys`, only
+    those skills are kept (the tags of the jobs being matched). Same sources
+    and rules as user_skills, without the per-skill source list."""
+    out: dict = {}
+    ids = list(dict.fromkeys(user_ids))
+    if not ids:
+        return out
+
+    def add(user_id, name: str, verified: bool) -> None:
+        key = norm(name)
+        if not key or (keys is not None and key not in keys):
+            return
+        mine = out.setdefault(user_id, {})
+        mine[key] = mine.get(key, False) or verified
+
+    for start in range(0, len(ids), 5000):
+        chunk = ids[start : start + 5000]
+        cert_rows = (
+            await db.execute(
+                select(Certificate.user_id, Certificate.course_id)
+                .where(
+                    Certificate.user_id.in_(chunk),
+                    Certificate.status == CertificateStatus.ISSUED,
+                    Certificate.course_id.is_not(None),
+                )
+                .distinct()
+            )
+        ).all()
+        course_ids = {cid for _, cid in cert_rows}
+        course_names: dict = {}
+        if course_ids:
+            for course in await db.scalars(
+                select(Course).where(Course.id.in_(course_ids)).options(selectinload(Course.tools), selectinload(Course.tags))
+            ):
+                course_names[course.id] = _course_skill_names(course)
+        for uid, cid in cert_rows:
+            for n in course_names.get(cid, []):
+                add(uid, n, True)
+
+        passed_rows = (
+            await db.execute(
+                select(MockAttempt.user_id, MockTestPack.certification_id)
+                .join(MockExam, MockExam.id == MockAttempt.exam_id)
+                .join(MockTestPack, MockTestPack.id == MockExam.pack_id)
+                .where(MockAttempt.user_id.in_(chunk), MockAttempt.passed.is_(True), MockTestPack.certification_id.is_not(None))
+                .distinct()
+            )
+        ).all()
+        cert_ids = {cid for _, cid in passed_rows}
+        certification_names: dict = {}
+        if cert_ids:
+            for certification in await db.scalars(
+                select(Certification)
+                .where(Certification.id.in_(cert_ids))
+                .options(selectinload(Certification.tools), selectinload(Certification.tags))
+            ):
+                certification_names[certification.id] = [t.name for t in certification.tools] + [
+                    t.name for t in certification.tags
+                ]
+        for uid, cid in passed_rows:
+            for n in certification_names.get(cid, []):
+                add(uid, n, True)
+
+        for profile in await db.scalars(
+            select(StudentProfile).where(StudentProfile.user_id.in_(chunk)).options(selectinload(StudentProfile.skills))
+        ):
+            for t in profile.skills:
+                add(profile.user_id, t.name, False)
+    return out
+
+
 @dataclass
 class JobMatch:
     job: JobOpportunity

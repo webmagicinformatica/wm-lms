@@ -53,3 +53,31 @@ The dev-overlay "1 Issue" badge on phone screenshots is the existing hydration w
 
 - The hourly run takes a Postgres advisory lock so two app instances can't each pick a different "today's email".
 - Scheduled sends stop while Premium is switched off in Site features; receipts always go.
+
+## Review fixes (second pass)
+
+Re-checked after the independent review. Static checks: `tsc` pass, `eslint` on the changed frontend files pass with no
+warnings, `import app.main` pass. Migrations: the shared local database had moved to a sibling head
+(`e3a7c9d1f5b2`, ACS email settings, also off `d1e5f8a2b3c4`), so `upgrade head` → `downgrade -1` → `upgrade head`
+was run on a scratch database (`d1e5f8a2b3c4` → `e4b8c2d6f1a9`, with the new partial index
+`ix_premium_notices_queued`); the shared database was left untouched. The two heads need a merge revision when both
+branches land.
+
+Verification script on a copy of the local data, mail and push monkeypatched: 39 of 39 assertions passed.
+
+- **Receipts**: new buyer gets "Welcome to Premium Career" with amount, paid-on date and `Order WM-XXXXXXXX`, and the
+  push opens setup; a returning member gets "Welcome back", only the steps they haven't done, and the push opens the
+  first of those; an admin grant says "A gift from the WebMagic team" with no amount and no "nothing more will be
+  charged"; an admin extension says "Your pass has been extended" and "Good news…" in the push.
+- **Escaping**: a name with `<b>`, quotes and `&` is HTML-escaped (quotes too) in the body and plain in the subject.
+- **Job alerts**: two matches in one approval → one push "2 new jobs match you" to `/student/career`; an email member
+  gets one email for the best match and the rest queued; a target-role match says "Matches your target role" (no 50%)
+  and "published on {date}"; push rows are written as sent, never NULL while in flight; a second batch within 4 hours
+  is queued, and after the gap the hourly run sends the four queued jobs as one push; one member's failure doesn't
+  stop the others; the statement count grows by about 3 per extra matching member (lock, claim, commit), not by the
+  skills lookups.
+- **Hourly run**: a queued push that fails becomes a queued email, and an expiry reminder still wins that day's email;
+  the second `premium_expired` has its own subject and counts the new matching jobs since the pass ended.
+- **Daily limit**: three concurrent claims for one learner → exactly one sends.
+- **Daily report**: rows tagged New, Renewal and Granted correctly. Jobs already alerted are left out of the weekly
+  job-alert email.

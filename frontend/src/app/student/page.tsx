@@ -110,7 +110,8 @@ export default async function StudentDashboard() {
 
   return (
     <main className="flex w-full min-w-0 flex-1 flex-col gap-6 p-4 sm:p-6 lg:gap-8 lg:p-8">
-      {data.premiumEnabled && <OnboardingNudge />}
+      {/* The Getting started card already asks a new member to finish setup. */}
+      {data.premiumEnabled && !(careerMode === "premium" && data.gettingStarted?.show) && <OnboardingNudge />}
       <DashboardHeader firstName={firstName} timeZone={timeZone} subtitle={subtitle} plan={plan} />
 
       {careerMode === "premium" && data.gettingStarted?.show && <GettingStartedCard data={data.gettingStarted} />}

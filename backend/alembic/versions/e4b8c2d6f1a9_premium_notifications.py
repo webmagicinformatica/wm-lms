@@ -2,7 +2,8 @@
 
 - premium_notices: one row per Premium message sent or queued (user, kind,
   ref, channel, sent_at), so nothing repeats and the one-email-a-day rule
-  can be checked (app/services/premium_notifications.py).
+  can be checked (app/services/premium_notifications.py); a partial index
+  on created_at WHERE sent_at IS NULL serves the hourly queue scan.
 - users.premium_tips_email / premium_value_alerts / premium_expiry_reminders
   (default on) and users.premium_checklist_dismissed_at.
 - Nine editable email triggers with default copy: premium_welcome,
@@ -37,29 +38,25 @@ TRIGGERS = [
         "label": "Premium: welcome and receipt",
         "description": (
             "Sent straight away when someone buys Premium Career (or an admin grants it), with the receipt. "
-            "Always sent, whatever the learner's preferences. Variables: {{user_name}}, {{plan_period}} "
-            "(e.g. 30 days, 1 year), {{amount_paid}} (e.g. ₹399, or 'Nil (granted by the WebMagic team)'), "
-            "{{valid_until}} (India date), {{order_ref}}, {{features_list}} (the plan's features as <li> items), "
-            "{{setup_url}}, {{cv_url}}, {{interview_url}}, {{dashboard_url}}."
+            "Always sent, whatever the learner's preferences. Variables: {{user_name}}, {{welcome_heading}} "
+            "('Welcome to Premium Career', or 'Welcome back to Premium Career' for a returning member), "
+            "{{welcome_line}} (thanks for joining / welcome back / a gift from the WebMagic team), "
+            "{{receipt_lines}} (Plan, Amount paid, Paid on, Valid until for a paid pass; Plan, Valid until and "
+            "'A gift from the WebMagic team' for a grant), {{first_steps}} (up to three steps they haven't done "
+            "yet, with links), {{closing_note}} (order reference and 'nothing more will be charged' for a paid "
+            "pass), {{features_list}} (the plan's features as <li> items), {{plan_period}} (e.g. 30 days, "
+            "1 year), {{amount_paid}}, {{paid_on}}, {{valid_until}} (India dates), {{order_ref}} "
+            "(e.g. Order WM-3F2A9C4E; empty for a grant), {{setup_url}}, {{cv_url}}, {{interview_url}}, "
+            "{{dashboard_url}}."
         ),
-        "subject": "Welcome to Premium Career, {{user_name}}",
+        "subject": "{{welcome_heading}}, {{user_name}}",
         "body_html": (
-            "<h1>Welcome to Premium Career</h1>"
-            "<p>Hi {{user_name}}, thank you for joining. Your pass is active and everything is ready for you.</p>"
-            "<blockquote><strong>Plan:</strong> Premium Career, {{plan_period}}<br>"
-            "<strong>Amount paid:</strong> {{amount_paid}}<br>"
-            "<strong>Valid until:</strong> {{valid_until}}</blockquote>"
+            "<h1>{{welcome_heading}}</h1>"
+            "<p>Hi {{user_name}}, {{welcome_line}}</p>"
+            "<blockquote>{{receipt_lines}}</blockquote>"
             "<h2>What's included</h2><ul>{{features_list}}</ul>"
-            "<h2>Three first steps</h2>"
-            "<p><strong>1. Finish your setup</strong> (about 3 minutes). Tell us the role you want, so job matches, "
-            "CV tailoring and the AI coach fit you.</p>"
-            '<a class="btn" href="{{setup_url}}">Finish setup</a>'
-            "<p><strong>2. Upload your CV.</strong> We read it into the CV builder, and you can check it against any "
-            'job on the site. <a href="{{cv_url}}">Upload your CV</a></p>'
-            "<p><strong>3. Try a mock interview.</strong> About 15 minutes, with a score and feedback on every answer. "
-            '<a href="{{interview_url}}">Start a mock interview</a></p>'
-            '<p class="small">{{order_ref}}. Your pass does not renew by itself, so nothing more will be charged; '
-            "we'll remind you before it ends. Questions? Just reply to this email.</p>"
+            "{{first_steps}}"
+            '<p class="small">{{closing_note}}</p>'
         ),
     },
     {
@@ -67,19 +64,19 @@ TRIGGERS = [
         "label": "Premium: renewed or extended",
         "description": (
             "Sent straight away when a learner who still has Premium buys another pass (or an admin extends it). "
-            "Always sent. Variables: {{user_name}}, {{plan_period}} (time added), {{amount_paid}}, "
-            "{{valid_until}} (new end, India date), {{order_ref}}, {{dashboard_url}}."
+            "Always sent. Variables: {{user_name}}, {{renewed_heading}} ('Thank you for renewing', or 'Your "
+            "pass has been extended' when an admin extended it), {{renewed_line}}, {{receipt_lines}} (Added, "
+            "Amount paid, Paid on, Now valid until; no amount for an admin extension), {{closing_note}}, "
+            "{{plan_period}} (time added), {{amount_paid}}, {{paid_on}}, {{valid_until}} (new end, India date), "
+            "{{order_ref}}, {{dashboard_url}}."
         ),
         "subject": "Your Premium Career pass now runs until {{valid_until}}",
         "body_html": (
-            "<h1>Thank you for renewing</h1>"
-            "<p>Hi {{user_name}}, your Premium Career pass has been extended. The new time starts where your "
-            "old pass ended, so you lose nothing.</p>"
-            "<blockquote><strong>Added:</strong> {{plan_period}}<br>"
-            "<strong>Amount paid:</strong> {{amount_paid}}<br>"
-            "<strong>Now valid until:</strong> {{valid_until}}</blockquote>"
+            "<h1>{{renewed_heading}}</h1>"
+            "<p>Hi {{user_name}}, {{renewed_line}}</p>"
+            "<blockquote>{{receipt_lines}}</blockquote>"
             '<a class="btn" href="{{dashboard_url}}">Go to your dashboard</a>'
-            '<p class="small">{{order_ref}}. Passes never renew by themselves. Questions? Just reply to this email.</p>'
+            '<p class="small">{{closing_note}}</p>'
         ),
     },
     {
@@ -132,18 +129,21 @@ TRIGGERS = [
         "key": "premium_job_match",
         "label": "Premium: new job matches you",
         "description": (
-            "Sent when a newly published job matches a Premium member at 80% or more and they have no push "
-            "notifications on (otherwise they get a push instead). Part of 'Job matches and follow-ups'. "
-            "Variables: {{user_name}}, {{job_title}}, {{company_name}}, {{job_location}}, {{match_score}}, "
-            "{{job_url}}, {{preferences_url}}."
+            "Sent when a newly published job is a strong match for a Premium member (80% or more of their skills, "
+            "or one of their target roles) and they have no push notifications on (otherwise they get a push "
+            "instead). At most one Premium email a day, so a held-back one can go a day or two later. Part of "
+            "'Job matches and follow-ups'. Variables: {{user_name}}, {{job_title}}, {{company_name}}, "
+            "{{job_location}}, {{match_reason}} (e.g. '86% match with your skills', or 'Matches your target "
+            "role'), {{match_score}} (the skills match, 0-100), {{published_on}} (India date), {{job_url}}, "
+            "{{preferences_url}}."
         ),
         "subject": "New job for you: {{job_title}} at {{company_name}}",
         "body_html": (
             "<h1>A new job that fits you</h1>"
-            "<p>Hi {{user_name}}, this role was just published and matches your skills and goals.</p>"
+            "<p>Hi {{user_name}}, this role was published on {{published_on}} and matches your skills and goals.</p>"
             "<blockquote><strong>{{job_title}}</strong><br>{{company_name}} · {{job_location}}<br>"
-            "Match: {{match_score}}%</blockquote>"
-            "<p>Open it to see how ready you are, check your CV against it and apply while it's fresh.</p>"
+            "{{match_reason}}</blockquote>"
+            "<p>Open it to see how ready you are, check your CV against it and apply.</p>"
             '<a class="btn" href="{{job_url}}">View the job</a>' + _TURN_OFF
         ),
     },
@@ -189,15 +189,16 @@ TRIGGERS = [
         "label": "Premium: pass has ended",
         "description": (
             "Sent on the day a Premium pass ends and once more 3 days later (not if they've renewed). Part of "
-            "'Pass expiry reminders'. Variables: {{user_name}}, {{end_date}} (India date), {{renew_url}}, "
-            "{{monthly_price}}, {{yearly_price}}, {{yearly_saving}}, {{yearly_offer}}, {{preferences_url}}."
+            "'Pass expiry reminders'. Variables: {{user_name}}, {{expired_subject}}, {{expired_heading}} and "
+            "{{expired_intro}} (different for each send: on the day, 'Your Premium Career pass has ended'; 3 days "
+            "later, 'Your CV and job matches are waiting for you', with how many new matching jobs were "
+            "published since), {{end_date}} (India date), {{renew_url}}, {{monthly_price}}, {{yearly_price}}, "
+            "{{yearly_saving}}, {{yearly_offer}}, {{preferences_url}}."
         ),
-        "subject": "Your Premium Career pass has ended",
+        "subject": "{{expired_subject}}",
         "body_html": (
-            "<h1>Your Premium pass has ended</h1>"
-            "<p>Hi {{user_name}}, your Premium Career pass ended on {{end_date}}. Your CV, applications and "
-            "interview history are saved, and your courses carry on as before. Renew any time to pick up where "
-            "you left off.</p>"
+            "<h1>{{expired_heading}}</h1>"
+            "<p>Hi {{user_name}}, {{expired_intro}}</p>"
             "{{yearly_offer}}"
             '<a class="btn" href="{{renew_url}}">Renew Premium</a>'
             '<p class="small">You get this because your Premium Career pass ended. '
@@ -222,6 +223,10 @@ def upgrade() -> None:
         sa.UniqueConstraint("user_id", "kind", "ref", "channel", name="uq_premium_notice"),
     )
     op.create_index("ix_premium_notices_user_sent", "premium_notices", ["user_id", "sent_at"])
+    # The hourly run's queue scan (rows waiting to be sent), kept small.
+    op.create_index(
+        "ix_premium_notices_queued", "premium_notices", ["created_at"], postgresql_where=sa.text("sent_at IS NULL")
+    )
 
     for column in ("premium_tips_email", "premium_value_alerts", "premium_expiry_reminders"):
         op.add_column("users", sa.Column(column, sa.Boolean(), nullable=False, server_default=sa.true()))
@@ -253,5 +258,6 @@ def downgrade() -> None:
     op.drop_column("users", "premium_checklist_dismissed_at")
     for column in ("premium_expiry_reminders", "premium_value_alerts", "premium_tips_email"):
         op.drop_column("users", column)
+    op.drop_index("ix_premium_notices_queued", "premium_notices")
     op.drop_index("ix_premium_notices_user_sent", "premium_notices")
     op.drop_table("premium_notices")

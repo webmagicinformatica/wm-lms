@@ -5,7 +5,7 @@ Visitors, page views, top pages and referrers (app.services.site_visits),
 new sign-ups, enrollments and top courses, active learners, lessons
 completed, certificates issued, quiz attempts and pass rate, new push
 subscribers, contact messages, "Notify me" sign-ups, new lesson ratings with
-their written reviews, new Premium members (name, plan, amount), emails sent/failed and site errors.
+their written reviews, Premium passes (name, plan, amount, New / Renewal / Granted), emails sent/failed and site errors.
 """
 
 import logging
@@ -205,14 +205,19 @@ def _reviews_section(reviews: list[ReviewRow], site: str) -> str:
 
 
 def _premium_section(members: list[dict], site: str) -> str:
-    head = f"<h2>New Premium members ({len(members)})</h2>"
+    counts = {tag: sum(1 for m in members if m["tag"] == tag) for tag in ("New", "Renewal", "Granted")}
+    split = ", ".join(
+        f"{n} {label}" for n, label in ((counts["New"], "new"), (counts["Renewal"], "renewals" if counts["Renewal"] != 1 else "renewal"), (counts["Granted"], "granted")) if n
+    )
+    head = f"<h2>Premium passes ({len(members)})</h2>" + (f'<p class="small">{split}</p>' if split else "")
     if not members:
         return head + '<p class="small">No new Premium passes.</p>'
     cell = f"padding:8px 0;border-bottom:1px solid {LINE};font-family:{FONT};font-size:14px;color:{TEXT}"
     rows = "".join(
         f'<tr><td style="{cell}"><strong style="color:{INK}">{escape(m["name"] or m["email"])}</strong><br>'
         f'<span style="font-size:12px;color:{MUTED}">{escape(m["email"])}</span></td>'
-        f'<td style="{cell};white-space:nowrap;padding-left:8px">{escape(m["plan"])}</td>'
+        f'<td style="{cell};white-space:nowrap;padding-left:8px">{escape(m["plan"])}<br>'
+        f'<span style="font-size:12px;color:{MUTED}">{escape(m["tag"])}</span></td>'
         f'<td align="right" style="{cell};font-weight:700;color:{INK};white-space:nowrap;padding-left:8px">{escape(m["amount"])}</td></tr>'
         for m in members[:30]
     )

@@ -451,7 +451,7 @@ export default async function StudentProfilePage() {
     {
       title: "Job matches and follow-ups",
       description:
-        "A new job that matches you at 80% or more (push, or email if push is off), a nudge a week after you apply, and skills to add to your CV when you finish a course.",
+        "A new job that's a strong match: 80% or more of your skills, or one of your target roles (push, or email if push is off), a nudge a week after you apply, and skills to add to your CV when you finish a course.",
       options: [{ name: "premium_value_alerts", label: "On" }],
     },
     {

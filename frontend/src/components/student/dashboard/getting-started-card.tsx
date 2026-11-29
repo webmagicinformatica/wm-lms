@@ -35,7 +35,7 @@ export function GettingStartedCard({ data }: { data: GettingStarted }) {
           <p className="text-sm text-muted">
             {done === 0
               ? "Five quick steps to get the most from your pass."
-              : `${done} of ${total} done. ${next ? `Next: ${next.label.toLowerCase()}.` : ""}`}
+              : `${done} of ${total} done. ${next ? `Next: ${next.label.charAt(0).toLowerCase() + next.label.slice(1)}.` : ""}`}
           </p>
         </div>
         <form action={dismissGettingStartedAction} className="-mt-1 -mr-1 shrink-0">
