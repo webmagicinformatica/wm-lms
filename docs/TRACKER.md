@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 54 | 1 | 24 | 7 |
+| 55 | 13 | 12 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -89,6 +89,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-46 | todo | New pack: Certified Kubernetes Application Developer (CKAD), scenario questions | Content | Claude |
 | P2-47 | todo | New pack: HashiCorp Terraform Associate (004) | Content | Claude |
 | P2-48 | todo | New pack: Microsoft Azure AI Fundamentals (AI-900) | Content | Claude |
+| P2-49 | done | Decision: brand instructor profile; keep trust claims but one consistent source (default 10K+); onboarding gets all four field groups | Decision | You |
 
 ## Phase 3 · Admin clarity
 
@@ -102,23 +103,23 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P4-01 | todo | Onboarding: CTC, skill self-rating, weak areas, alert preference, WhatsApp, education | Full stack | Claude |
-| P4-02 | todo | Career home for Premium members | Frontend | Claude |
+| P4-01 | in_progress | Onboarding: CTC, skill self-rating, weak areas, alert preference, WhatsApp, education | Full stack | Claude |
+| P4-02 | in_progress | Career home for Premium members | Frontend | Claude |
 
 ## Phase 5 · Trust and growth fixes (from growth-plan.md)
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P5-01 | todo | One true learner count from the database (hero says 5,000+, footer says 10K+) | Full stack | Claude |
-| P5-02 | todo | Verify or remove alumni logos, "4.8 from 230+ Google reviews" and generic testimonials | Content | Claude |
-| P5-03 | todo | Real instructor profile (name, photo, bio, YouTube link) on every course instead of "Admin" | Full stack | Claude |
-| P5-04 | todo | Hide empty learning paths, empty footer categories and the cart icon | Frontend | Claude |
-| P5-05 | todo | New homepage title/description (still says "Live Online Training"); replace the homepage mock-up and sample certificate with a real course | Content | Claude |
-| P5-06 | todo | 301-redirect old WordPress `/location/...` URLs | Backend | Claude |
-| P5-07 | todo | "Share on WhatsApp" on course pages and the Notify-me screen | Frontend | Claude |
-| P5-08 | todo | Cache public pages (time to first byte 0.65–1.7 s) | Infra | Claude |
-| P5-09 | todo | Ask learners who finish a course for a review; show each course's own reviews on its page | Full stack | Claude |
-| P5-10 | todo | Small leftovers from reviews: the dev-only "1 Issue" hydration warning (AdSense/theme scripts in the root layout); Enrollments page heading says "Manual Enrollment"; remove the leftover COMMERCE_TABS | Frontend | Claude |
+| P5-01 | in_progress | One learner count everywhere from one admin setting, default 10K+ (owner: keep the claims, make them consistent; hero said 5,000+, footer 10K+) | Full stack | Claude |
+| P5-02 | in_progress | Verify or remove alumni logos, "4.8 from 230+ Google reviews" and generic testimonials | Content | Claude |
+| P5-03 | in_progress | "WebMagic Informatica team" instructor profile (logo, bio, YouTube link) on every course instead of "Admin"; no personal names | Full stack | Claude |
+| P5-04 | in_progress | Hide empty learning paths, empty footer categories and the cart icon | Frontend | Claude |
+| P5-05 | in_progress | New homepage title/description (still says "Live Online Training"); replace the homepage mock-up and sample certificate with a real course | Content | Claude |
+| P5-06 | in_progress | 301-redirect old WordPress `/location/...` URLs | Backend | Claude |
+| P5-07 | in_progress | "Share on WhatsApp" on course pages and the Notify-me screen | Frontend | Claude |
+| P5-08 | in_progress | Cache public pages (time to first byte 0.65–1.7 s) | Infra | Claude |
+| P5-09 | in_progress | Ask learners who finish a course for a review; show each course's own reviews on its page | Full stack | Claude |
+| P5-10 | in_progress | Small leftovers from reviews: the dev-only "1 Issue" hydration warning (AdSense/theme scripts in the root layout); Enrollments page heading says "Manual Enrollment"; remove the leftover COMMERCE_TABS | Frontend | Claude |
 
 ## Parked
 

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 9** · 29 Nov 2026
+**Version 10** · 29 Nov 2026
 
 ## 1. What we're building
 
@@ -27,7 +27,7 @@ monthly plans.
 | 2 | **Premium awareness and conversion**: learners always know their plan, see what Premium adds at the right moments, and meet locked Premium value inside courses and lessons | Next |
 | 2e | **Mock tests sell Premium**: mock tests become a Premium feature with a free readiness check, AI tutor and study plan, placed where learners think about certification; seven new packs | Next |
 | 3 | **Admin clarity**: one Premium area instead of old/new subscriptions; one "is Premium" rule; admin menu regrouped so every setting has one home | Planned |
-| 4 | **Onboarding and Career home**: Premium onboarding collects everything the career tools need; members land on a Career home | Planned |
+| 4 | **Onboarding and Career home**: Premium onboarding collects everything the career tools need; members land on a Career home | Building |
 | 5 | **Trust and growth fixes** from [`growth-plan.md`](growth-plan.md): homepage honesty (one learner count, verified logos/reviews), instructor profile, empty paths hidden, WhatsApp share, old-URL redirects, page caching | Planned |
 | – | Web search for jobs beyond the company list (Azure "Grounding with Bing") | Parked: needs owner's Azure setup |
 
@@ -259,12 +259,50 @@ Build: three parallel streams (P3-01 owns `/admin/premium` and its backend; P3-0
 rule; P3-03 owns the sidebar, tabs, palette and Settings hub and links Premium to `/admin/premium`), each
 reviewed independently, then integrated, tested and shipped together. Admin guide updated.
 
-### Phase 4 plan (draft)
+### Phase 4 plan · improved before building (v10)
 
-- Onboarding adds: current and expected CTC (numbers), skill self-rating, weak areas, job-alert
-  preference, optional WhatsApp, education and graduation year.
-- After onboarding, Premium members land on a **Career home**: matched jobs, CV score, next mock
-  interview, applications.
+- **P4-01 Onboarding** (owner chose all four): Premium onboarding gains current and expected CTC (lakhs
+  per year, numbers, optional), a 1–5 self-rating for the skills of the learner's target role (prefilled
+  from verified course skills), weak areas (pick from those skills), job-alert preference (weekly email /
+  push on new matches / off, writing the same setting P2-23 uses), optional WhatsApp number (E.164,
+  stored only; no WhatsApp sending yet, said plainly), education (degree, field, institution) and
+  graduation year. Steps stay short (one topic per step, progress bar, Skip on optional steps, resume
+  where left). Existing members who finished onboarding see a one-time "Complete your profile" card for
+  the new fields. Data feeds: jobs (expected CTC filter where a job lists pay; experience filter from
+  graduation year), mock interviews and the study plan (weak areas first), CV builder (education).
+  Editable later in Profile → Career.
+- **P4-02 Career home** (`/student/career/home`, linked as the first Career item): for Premium members a
+  single page with top matched jobs (3), CV score with the next fix, next mock interview suggestion
+  (weak area), applications by stage with follow-ups due, latest mock-test readiness. Members land there
+  after onboarding and from the Premium welcome email. Free learners hitting it see the existing locked
+  Career snapshot preview.
+
+### Phase 5 plan · improved before building (v10)
+
+- **P5-01 One learner count** (owner: keep the claims, make them consistent): a single "Learner count
+  shown" admin setting (Website & SEO → Homepage), default **10K+**, used everywhere a learner count
+  appears (hero, footer, stats rows, meta text). Same for the rating line.
+- **P5-02 Trust items**: alumni logos, "4.8 from 230+ Google reviews" and testimonials are kept, but come
+  from one place (the same Homepage settings) so they never disagree; no code-only hardcoded copies.
+- **P5-03 Instructor** (owner: brand, no personal name): every course shows a **WebMagic Informatica team**
+  profile instead of "Admin": logo, a short bio, YouTube link (configurable in Homepage settings), on the
+  course page and lesson sidebar. No personal names anywhere.
+- **P5-04 Only show what exists**: hide learning paths with no published courses, footer categories with
+  no courses, and the cart icon (no paid catalog items remain once mock tests are Premium-only).
+- **P5-05 Homepage meta and mock-ups**: title/description about self-paced courses, mock tests and
+  Premium Career (no "Live Online Training"); the hero mock-up and the sample certificate use a real
+  published course.
+- **P5-06 Old URLs**: 301-redirect old WordPress paths (`/location/...`, and other known old patterns
+  seen in the 404 log) to the closest live page (courses or home) in `proxy.ts`.
+- **P5-07 WhatsApp share** on course pages and the Notify-me success screen (wa.me link with the
+  course title and URL; no tracking scripts).
+- **P5-08 Faster public pages**: cache public catalog data (revalidate 5 minutes for course lists,
+  certifications, nav catalog; per-user parts stay dynamic). Measure time to first byte before/after.
+- **P5-09 Course reviews**: on course completion ask for a 1–5 rating and a short written review (reusing
+  lesson ratings/review models where they exist); show that course's approved reviews on its page with
+  average; admin moderates in Ratings & Reviews.
+- **P5-10 Leftovers**: fix the dev-only hydration warning in the root layout, "Manual Enrollment" heading
+  → "Enrollments", remove leftover COMMERCE_TABS.
 
 ## 3. Decisions agreed
 
@@ -283,6 +321,7 @@ reviewed independently, then integrated, tested and shipped together. Admin guid
 | 29 Nov | `CLAUDE.md` updated with this process. |
 | 29 Nov | Premium notifications: build all five parts (welcome + checklist, first-week nudges, value alerts, pass-expiry reminders with renew link and yearly upsell, rules/preferences + admin note). |
 | 29 Nov | Re-send the come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (kept as drafts); web search for jobs stays parked. |
+| 29 Nov | Courses show the **WebMagic Informatica team** as instructor (no personal name). Learner count and trust claims are kept but come from one admin setting (default 10K+) so they match everywhere. Onboarding adds CTC, skill self-rating and weak areas, optional WhatsApp, education. |
 | 29 Nov | Mock tests are **Premium-only** (no more ₹499 packs; existing buyers keep access); free 15-question readiness check per certification; Premium adds an AI tutor and study plan; build packs for CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900. |
 | 29 Nov | Student sidebar: Rewards and Refer a friend live on the dashboard (not in the sidebar); Certificates sit under Learn and in the My Learning tabs. |
 
