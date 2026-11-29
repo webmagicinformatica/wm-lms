@@ -23,6 +23,8 @@ import { CommunitySection } from "@/components/community/community-section";
 import { LockIcon } from "@/components/ui/icons";
 import { getSiteFeatures } from "@/lib/site-features";
 import { CourseAssistant } from "@/components/lesson-viewer/course-assistant";
+import { CourseCareerPanel } from "@/components/career/course-career-panel";
+import type { CourseCareer } from "@/lib/career";
 import type { AssistantStatus } from "@/app/courses/[slug]/assistant-actions";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
@@ -179,6 +181,19 @@ export default async function LessonPage({
             initialRemaining={assistant.remaining_today}
           />
         ),
+      });
+    }
+    // Premium Career: jobs that use this course's skills.
+    const career =
+      signedInWithAccess && siteFeatures.premium_enabled
+        ? await apiFetch<CourseCareer>(`/api/courses/${course.id}/career`).catch(() => null)
+        : null;
+    if (career && career.job_count > 0) {
+      tabs.push({
+        id: "careers",
+        label: "Careers",
+        count: career.job_count,
+        content: <CourseCareerPanel career={career} />,
       });
     }
     if (signedInWithAccess && note !== null) {

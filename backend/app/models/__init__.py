@@ -122,6 +122,7 @@ from app.models.ai_provider import AIProvider
 from app.models.assistant_message import AssistantMessage
 from app.models.mock_test import MockAttempt, MockExam, MockQuestion, MockTestPack
 from app.models.site_visit import SitePageView, SiteVisitor
+from app.models.youtube_click import YouTubeClick
 from app.models.user import Role, User
 
 __all__ = [

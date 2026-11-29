@@ -84,6 +84,13 @@ async def has_plan_feature(db: AsyncSession, user: User, feature_key: str) -> bo
     pass."""
     if user.role in (Role.ADMIN, Role.INSTRUCTOR):
         return True
+    if feature_key == "job_board":
+        # Once Premium Career is launched, jobs are a Premium feature.
+        from app.services.premium import has_premium
+        from app.services.site_features import get_site_features
+
+        if (await get_site_features(db)).premium_enabled:
+            return await has_premium(db, user)
     if await _subscriptions_switched_off(db):
         return True
     subscription = await db.scalar(
