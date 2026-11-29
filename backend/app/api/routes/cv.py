@@ -3,7 +3,7 @@
 GET  /api/cv              the learner's CV (or a starter built from their profile), theme, platform-verified extras
 POST /api/cv/parse        upload a PDF/DOCX -> AI-extracted sections to review (nothing is saved)
 POST /api/cv/apply        save reviewed sections as the CV, optionally update profile headline and skills
-PUT  /api/cv              save edits / theme
+PUT  /api/cv              save edits / theme (the accent colour travels in data.style)
 POST /api/cv/improve      AI rewrite of one section's text
 POST /api/cv/tailor       AI-tailored copy of the CV for a job (not saved)
 POST /api/cv/add-course-skills  add a course's skills to the CV + profile skills; suggest one AI CV bullet
@@ -39,7 +39,8 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/cv", tags=["cv"])
 
-THEMES = {"modern", "classic", "minimal", "two-column"}
+# Keys of the CV builder templates (frontend/src/lib/cv.ts THEMES).
+THEMES = {"modern", "classic", "minimal", "two-column", "executive", "compact"}
 
 
 class CvRead(BaseModel):
@@ -167,6 +168,10 @@ async def apply_parsed(
 ) -> CvRead:
     await _gate(db, user)
     data = normalise(payload.data)
+    # A re-upload replaces the content but keeps the accent colour already chosen.
+    current = await db.scalar(select(CvProfile).where(CvProfile.user_id == user.id))
+    if current is not None and not data["style"]["accent"]:
+        data["style"] = normalise(current.data or {})["style"]
     auto = await auto_sections(db, user.id)
     # Keep WebMagic certificates and verified skills on the CV too.
     names = {c["name"] for c in data["certifications"]}

@@ -1,164 +1,88 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 
-import { CvDocument } from "@/components/cv/cv-document";
+import { saveCvAction, tailorCvAction } from "@/app/student/cv/actions";
+import { CvDocument, PRINT_MARGINS } from "@/components/cv/cv-document";
+import { AccentPicker, TemplateDialog } from "@/components/cv/cv-design";
+import { CvEditor, SECTIONS, sectionCount, sectionDomId } from "@/components/cv/cv-editor";
+import { CvPreview } from "@/components/cv/cv-preview";
+import { CvStrength } from "@/components/cv/cv-strength";
+import { ReviewUpload, UploadHero, useCvUpload } from "@/components/cv/cv-upload";
 import {
-  applyCvAction,
-  improveTextAction,
-  parseCvAction,
-  saveCvAction,
-  tailorCvAction,
-} from "@/app/student/cv/actions";
-import { THEMES, type CvData, type CvResponse, type CvTheme } from "@/lib/cv";
-import { CheckCircleIcon, DownloadIcon, PlusIcon, SparkleIcon, TrashIcon, UploadIcon } from "@/components/ui/icons";
+  CheckCircleIcon,
+  ChevronRightIcon,
+  DownloadIcon,
+  EyeIcon,
+  LayersIcon,
+  PencilIcon,
+  SparkleIcon,
+  UploadIcon,
+} from "@/components/ui/icons";
+import {
+  accentFor,
+  cvChecks,
+  looksEmpty,
+  themeInfo,
+  type CvData,
+  type CvResponse,
+  type CvSectionId,
+  type CvTheme,
+} from "@/lib/cv";
 
-const input =
-  "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none";
-const label = "flex flex-col gap-1 text-xs font-medium text-muted";
-const card = "rounded-2xl border border-border bg-surface p-4 sm:p-5";
 const btn =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground hover:border-accent disabled:opacity-50";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-foreground transition hover:border-accent disabled:opacity-50";
 const primary =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground hover:bg-accent-hover disabled:opacity-50";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground shadow-sm transition hover:bg-accent-hover disabled:opacity-50";
 
-const blank = {
-  links: { label: "", url: "" },
-  experience: { title: "", company: "", location: "", start: "", end: "", bullets: [] as string[] },
-  education: { degree: "", school: "", start: "", end: "", details: "" },
-  certifications: { name: "", issuer: "", date: "", url: "" },
-  projects: { name: "", description: "", url: "" },
-};
-type ListKey = keyof typeof blank;
+const AUTOSAVE_MS = 1200;
 
-function ImproveButton({ text, kind, onDone }: { text: string; kind: string; onDone: (t: string) => void }) {
-  const [pending, start] = useTransition();
-  const [error, setError] = useState<string | null>(null);
+const PRINT_CSS = `@page { size: A4; margin: ${PRINT_MARGINS.top}mm 0 ${PRINT_MARGINS.bottom}mm }
+@page :first { margin-top: 0 }
+@media print {
+  body > *:not(#cv-print-root) { display: none !important }
+  #cv-print-root { display: block !important }
+  html, body { background: #fff !important; margin: 0 !important }
+}
+@media screen { #cv-print-root { display: none } }`;
+
+function initialOpen(cv: CvData): Record<CvSectionId, boolean> {
+  const empty = looksEmpty(cv);
+  return {
+    personal: true,
+    summary: true,
+    skills: true,
+    experience: true,
+    projects: empty,
+    education: empty,
+    certifications: false,
+    links: false,
+  };
+}
+
+function SaveStatus({ state, onRetry }: { state: "saved" | "saving" | "dirty" | "new" | "error"; onRetry: () => void }) {
+  const text = { saved: "All changes saved", saving: "Saving…", dirty: "Unsaved changes", new: "Not saved yet", error: "Couldn't save" }[state];
   return (
-    <span className="inline-flex items-center gap-2">
-      <button
-        type="button"
-        disabled={pending || text.trim().length < 3}
-        onClick={() =>
-          start(async () => {
-            setError(null);
-            const r = await improveTextAction(text, kind);
-            if (r.ok) onDone(r.data);
-            else setError(r.error);
-          })
-        }
-        className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:text-accent-hover disabled:opacity-50"
-      >
-        <SparkleIcon className="h-3.5 w-3.5" />
-        {pending ? "Improving…" : "Improve with AI"}
-      </button>
-      {error && <span className="text-xs text-red-600">{error}</span>}
+    <span role="status" className="inline-flex items-center gap-1.5 text-xs text-muted">
+      {state === "saved" ? (
+        <CheckCircleIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+      ) : (
+        <span
+          aria-hidden
+          className={`h-2 w-2 rounded-full ${
+            state === "saving" ? "animate-pulse bg-accent" : state === "error" ? "bg-danger" : "bg-amber-500"
+          }`}
+        />
+      )}
+      {text}
+      {state === "error" && (
+        <button type="button" onClick={onRetry} className="font-semibold text-accent hover:text-accent-hover">
+          Retry
+        </button>
+      )}
     </span>
-  );
-}
-
-function Preview({ cv, theme }: { cv: CvData; theme: CvTheme }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [zoom, setZoom] = useState(0.5);
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setZoom(Math.min(1, entry.contentRect.width / 794)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return (
-    <div ref={box} className="w-full overflow-hidden rounded-lg border border-border bg-white shadow-sm">
-      <div style={{ zoom }}>
-        <CvDocument cv={cv} theme={theme} />
-      </div>
-    </div>
-  );
-}
-
-function ReviewUpload({
-  parsed,
-  fileName,
-  currentSkills,
-  onApplied,
-  onCancel,
-}: {
-  parsed: CvData;
-  fileName: string;
-  currentSkills: string[];
-  onApplied: (r: CvResponse) => void;
-  onCancel: () => void;
-}) {
-  const known = new Set(currentSkills.map((s) => s.toLowerCase()));
-  const newSkills = parsed.skills.filter((s) => !known.has(s.toLowerCase()));
-  const [picked, setPicked] = useState<string[]>(newSkills);
-  const [headline, setHeadline] = useState(Boolean(parsed.headline));
-  const [pending, start] = useTransition();
-  const [error, setError] = useState<string | null>(null);
-
-  return (
-    <div className={`${card} flex flex-col gap-4 border-accent/50`}>
-      <div>
-        <h2 className="text-lg font-semibold">Review what we found in {fileName}</h2>
-        <p className="mt-1 text-sm text-muted">
-          {parsed.full_name || "Your CV"}: {parsed.experience.length} job{parsed.experience.length === 1 ? "" : "s"},{" "}
-          {parsed.education.length} education entr{parsed.education.length === 1 ? "y" : "ies"}, {parsed.skills.length} skills,{" "}
-          {parsed.certifications.length} certification{parsed.certifications.length === 1 ? "" : "s"}. You can edit everything afterwards.
-        </p>
-      </div>
-      {parsed.headline && (
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" checked={headline} onChange={(e) => setHeadline(e.target.checked)} className="mt-1" />
-          <span>
-            Update my profile headline to <strong>{parsed.headline}</strong>
-          </span>
-        </label>
-      )}
-      {newSkills.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <p className="text-sm">Add these skills to my profile (they count half in job matches until a course verifies them):</p>
-          <div className="flex flex-wrap gap-2">
-            {newSkills.map((s) => {
-              const on = picked.includes(s);
-              return (
-                <button
-                  key={s}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setPicked(on ? picked.filter((x) => x !== s) : [...picked, s])}
-                  className={`rounded-full border px-3 py-1 text-sm ${on ? "border-accent bg-accent/10 text-accent" : "border-border text-muted line-through"}`}
-                >
-                  {s}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-      <p className="text-xs text-muted">Using this CV replaces the one in the editor. Your WebMagic certificates and verified skills stay on it.</p>
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          disabled={pending}
-          className={primary}
-          onClick={() =>
-            start(async () => {
-              const r = await applyCvAction({ data: parsed, source_file_name: fileName, update_headline: headline, add_skills: picked });
-              if (r.ok) onApplied(r.data);
-              else setError(r.error);
-            })
-          }
-        >
-          {pending ? "Saving…" : "Use this CV and update my profile"}
-        </button>
-        <button type="button" className={btn} onClick={onCancel} disabled={pending}>
-          Discard
-        </button>
-      </div>
-    </div>
   );
 }
 
@@ -166,50 +90,82 @@ export function CvMaker({ initial, jobSlug }: { initial: CvResponse; jobSlug: st
   const [cv, setCv] = useState<CvData>(initial.data);
   const [theme, setTheme] = useState<CvTheme>(initial.theme);
   const [auto, setAuto] = useState(initial.auto);
-  const [dirty, setDirty] = useState(!initial.saved);
-  const [status, setStatus] = useState<string | null>(null);
-  const [saving, startSave] = useTransition();
-  const [uploading, startUpload] = useTransition();
-  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [sourceFile, setSourceFile] = useState(initial.source_file_name);
+
+  // Autosave: every edit bumps `version`; a debounced save marks it saved.
+  const [version, setVersion] = useState(0);
+  const [savedVersion, setSavedVersion] = useState(initial.saved ? 0 : -1);
+  const [saving, setSaving] = useState(0);
+  const [saveError, setSaveError] = useState(false);
+
+  const [open, setOpen] = useState(() => initialOpen(initial.data));
+  const [active, setActive] = useState<CvSectionId>("personal");
+  const [view, setView] = useState<"edit" | "preview">("edit");
+  const [templatesOpen, setTemplatesOpen] = useState(false);
   const [review, setReview] = useState<{ parsed: CvData; fileName: string } | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [tailoring, startTailor] = useTransition();
   const [tailored, setTailored] = useState<{ cv: CvData; notes: string[]; job: string } | null>(null);
   const [tailorError, setTailorError] = useState<string | null>(null);
   const [printing, setPrinting] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
 
-  const shown = tailored?.cv ?? cv;
+  const upload = useCvUpload((parsed, fileName) => {
+    setReview({ parsed, fileName });
+    setView("edit");
+    setOpen(initialOpen(parsed));
+    scroller.current?.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
-  function update(patch: Partial<CvData>) {
+  const accent = accentFor(cv, theme);
+  const shown = useMemo(() => (tailored ? { ...tailored.cv, style: cv.style } : cv), [tailored, cv]);
+  const checks = useMemo(() => cvChecks(cv), [cv]);
+  const empty = looksEmpty(cv);
+
+  const edit = useCallback((patch: Partial<CvData>) => {
     setCv((c) => ({ ...c, ...patch }));
-    setDirty(true);
-    setStatus(null);
-  }
-  function updateRow<K extends ListKey>(key: K, i: number, patch: Partial<CvData[K][number]>) {
-    setCv((c) => ({ ...c, [key]: (c[key] as object[]).map((row, j) => (j === i ? { ...row, ...patch } : row)) }));
-    setDirty(true);
-  }
-  function addRow(key: ListKey) {
-    setCv((c) => ({ ...c, [key]: [...(c[key] as object[]), { ...blank[key] }] }));
-    setDirty(true);
-  }
-  function removeRow(key: ListKey, i: number) {
-    setCv((c) => ({ ...c, [key]: (c[key] as object[]).filter((_, j) => j !== i) }));
-    setDirty(true);
-  }
+    setVersion((v) => v + 1);
+    setNotice(null);
+  }, []);
 
-  function save(data = cv, t = theme) {
-    startSave(async () => {
-      const r = await saveCvAction(data, t);
-      if (r.ok) {
-        setCv(r.data.data);
+  const save = useCallback(
+    async (data: CvData, t: CvTheme, v: number) => {
+      setSaving((n) => n + 1);
+      let r: Awaited<ReturnType<typeof saveCvAction>> | null = null;
+      try {
+        r = await saveCvAction(data, t);
+      } catch {
+        // Offline or the request failed: shown as "Couldn't save" with Retry.
+      } finally {
+        setSaving((n) => n - 1);
+      }
+      if (r?.ok) {
+        // Keep the editor's own text (normalise() trims while you type); take the platform extras.
         setAuto(r.data.auto);
-        setDirty(false);
-        setStatus("Saved");
-      } else setStatus(r.error);
-    });
-  }
+        setSavedVersion((s) => Math.max(s, v));
+        setSaveError(false);
+      } else setSaveError(true);
+    },
+    [],
+  );
 
+  useEffect(() => {
+    if (version === 0 || version <= savedVersion) return;
+    const id = window.setTimeout(() => void save(cv, theme, version), AUTOSAVE_MS);
+    return () => window.clearTimeout(id);
+  }, [version, savedVersion, cv, theme, save]);
+
+  const dirty = version > savedVersion;
+  useEffect(() => {
+    if (!dirty || version === 0) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty, version]);
+
+  const status = saveError ? "error" : saving ? "saving" : savedVersion === -1 && version === 0 ? "new" : dirty ? "dirty" : "saved";
+
+  // Print-to-PDF with the chosen template.
   useEffect(() => {
     if (!printing) return;
     const prevTitle = document.title;
@@ -227,95 +183,130 @@ export function CvMaker({ initial, jobSlug }: { initial: CvResponse; jobSlug: st
     };
   }, [printing, shown.full_name]);
 
+  // Section navigator highlight: the first section near the top of the editor.
+  useEffect(() => {
+    const root = scroller.current;
+    if (!root) return;
+    const wide = window.matchMedia("(min-width: 1024px)").matches;
+    const els = SECTIONS.map((s) => document.getElementById(sectionDomId(s.id))).filter((e): e is HTMLElement => Boolean(e));
+    const io = new IntersectionObserver(
+      (entries) => {
+        const top = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (top) setActive(top.target.id.replace("cv-section-", "") as CvSectionId);
+      },
+      { root: wide ? root : null, rootMargin: wide ? "0px 0px -70% 0px" : "-130px 0px -60% 0px" },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, [view, review]);
+
+  const jump = (id: CvSectionId) => {
+    setOpen((o) => ({ ...o, [id]: true }));
+    setView("edit");
+    setActive(id);
+    // Scroll only the editor column on desktop (scrollIntoView would also move the page); the page on phones.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const el = document.getElementById(sectionDomId(id));
+        const sc = scroller.current;
+        if (!el || !sc) return;
+        const top = el.getBoundingClientRect().top;
+        if (getComputedStyle(sc).overflowY === "auto") {
+          sc.scrollTo({ top: sc.scrollTop + top - sc.getBoundingClientRect().top - 4, behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: window.scrollY + top - 132, behavior: "smooth" });
+        }
+      }),
+    );
+  };
+
+  const allOpen = SECTIONS.every((s) => open[s.id]);
+  const setAll = (value: boolean) =>
+    setOpen(Object.fromEntries(SECTIONS.map((s) => [s.id, value])) as Record<CvSectionId, boolean>);
+
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
       {printing &&
         createPortal(
           <div id="cv-print-root">
-            <style>{`@page { size: A4; margin: 0 } @media print { body > *:not(#cv-print-root) { display: none !important } #cv-print-root { display: block !important } html, body { background: #fff !important } } @media screen { #cv-print-root { display: none } }`}</style>
+            <style>{PRINT_CSS}</style>
             <CvDocument cv={shown} theme={theme} />
           </div>,
           document.body,
         )}
+      {upload.input}
+      <TemplateDialog
+        open={templatesOpen}
+        onClose={() => setTemplatesOpen(false)}
+        cv={cv}
+        theme={theme}
+        accent={accent}
+        onTheme={(t) => {
+          setTheme(t);
+          setVersion((v) => v + 1);
+        }}
+        onAccent={(hex) => edit({ style: { accent: hex } })}
+      />
 
-      {/* Upload */}
-      {review ? (
-        <ReviewUpload
-          parsed={review.parsed}
-          fileName={review.fileName}
-          currentSkills={cv.skills}
-          onCancel={() => setReview(null)}
-          onApplied={(r) => {
-            setCv(r.data);
-            setAuto(r.auto);
-            setDirty(false);
-            setReview(null);
-            setTailored(null);
-            setStatus("CV imported and profile updated");
-          }}
-        />
-      ) : (
-        <div className={`${card} flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}>
-          <div>
-            <h2 className="font-semibold">Upload your current CV</h2>
-            <p className="text-sm text-muted">
-              PDF or Word (.docx), up to 5 MB. AI reads it, you review it, then it fills the editor and updates your profile.
-              {initial.source_file_name && <> Last upload: {initial.source_file_name}.</>}
-            </p>
-            {uploadError && <p className="mt-1 text-sm text-red-600">{uploadError}</p>}
+      {/* Title + actions */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold tracking-tight">CV Builder</h1>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <SaveStatus state={status} onRetry={() => void save(cv, theme, version)} />
+            {sourceFile && <span className="truncate text-xs text-muted">Imported from {sourceFile}</span>}
           </div>
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            className="hidden"
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              e.target.value = "";
-              if (!file) return;
-              const fd = new FormData();
-              fd.append("file", file);
-              setUploadError(null);
-              startUpload(async () => {
-                const r = await parseCvAction(fd);
-                if (r.ok) setReview({ parsed: r.data.parsed, fileName: r.data.file_name || file.name });
-                else setUploadError(r.error);
-              });
-            }}
-          />
-          <button type="button" className={`${primary} shrink-0`} disabled={uploading} onClick={() => fileRef.current?.click()}>
+        </div>
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <button type="button" className={btn} disabled={upload.pending} onClick={upload.pick}>
             <UploadIcon className="h-4 w-4" />
-            {uploading ? "Reading your CV…" : "Upload CV"}
+            <span>{upload.pending ? "Reading…" : <><span className="sm:hidden">Upload</span><span className="hidden sm:inline">{sourceFile ? "Re-upload CV" : "Upload CV"}</span></>}</span>
+          </button>
+          {(dirty || status === "new") && (
+            <button type="button" className={`${btn} hidden sm:inline-flex`} disabled={saving > 0} onClick={() => void save(cv, theme, version)}>
+              Save now
+            </button>
+          )}
+          <button type="button" className={`${btn} lg:hidden`} onClick={() => setTemplatesOpen(true)}>
+            <LayersIcon className="h-4 w-4" /> Template
+          </button>
+          <button type="button" className={primary} onClick={() => setPrinting(true)}>
+            <DownloadIcon className="h-4 w-4" />
+            <span className="sm:hidden">PDF</span>
+            <span className="hidden sm:inline">Download PDF</span>
           </button>
         </div>
-      )}
+      </div>
+      {upload.error && !empty && <p className="-mt-2 text-sm text-danger" role="alert">{upload.error}</p>}
+      {notice && <p className="-mt-2 text-sm text-emerald-700 dark:text-emerald-400" role="status">{notice}</p>}
 
       {/* Tailor to a job */}
       {jobSlug && (
-        <div className={`${card} flex flex-col gap-3`}>
+        <section className="flex flex-col gap-3 rounded-2xl border border-accent/40 bg-gradient-to-r from-accent/10 via-surface to-surface p-4">
           {tailored ? (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-semibold">Tailored for {tailored.job}</h2>
+                <div>
+                  <h2 className="font-semibold">Previewing your CV tailored for {tailored.job}</h2>
+                  <p className="text-sm text-muted">Download PDF downloads this version. Your saved CV is unchanged.</p>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     className={primary}
                     onClick={() => {
-                      setCv(tailored.cv);
+                      edit({ ...tailored.cv, style: cv.style });
                       setTailored(null);
-                      setDirty(true);
-                      setStatus("Tailored version moved into the editor. Save to keep it.");
+                      setNotice("The tailored version is now in the editor and saves automatically.");
                     }}
                   >
-                    Edit this version
+                    Use this version
                   </button>
                   <button type="button" className={btn} onClick={() => setTailored(null)}>
                     Back to my CV
                   </button>
                 </div>
               </div>
-              <p className="text-sm text-muted">The preview shows the tailored version; Download PDF downloads it. Your saved CV is unchanged.</p>
               {tailored.notes.length > 0 && (
                 <ul className="list-disc pl-5 text-sm">
                   {tailored.notes.map((n) => <li key={n}>{n}</li>)}
@@ -323,11 +314,14 @@ export function CvMaker({ initial, jobSlug }: { initial: CvResponse; jobSlug: st
               )}
             </>
           ) : (
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-semibold">Tailor your CV to this job</h2>
-                <p className="text-sm text-muted">AI rewrites your headline, summary and bullets for the role and orders skills by what it asks for. Nothing is invented.</p>
-                {tailorError && <p className="mt-1 text-sm text-red-600">{tailorError}</p>}
+                <p className="text-sm text-muted">AI rewrites your headline, summary and bullets for the role and puts the skills it asks for first. Nothing is invented.</p>
+                {tailorError && <p className="mt-1 text-sm text-danger" role="alert">{tailorError}</p>}
+                <Link href={`/jobs/${jobSlug}/readiness`} className="mt-1 inline-block text-sm font-semibold text-accent hover:text-accent-hover">
+                  ← Back to job readiness
+                </Link>
               </div>
               <button
                 type="button"
@@ -337,8 +331,10 @@ export function CvMaker({ initial, jobSlug }: { initial: CvResponse; jobSlug: st
                   startTailor(async () => {
                     setTailorError(null);
                     const r = await tailorCvAction(jobSlug);
-                    if (r.ok) setTailored({ cv: r.data.cv, notes: r.data.notes, job: `${r.data.job_title} at ${r.data.company_name}` });
-                    else setTailorError(r.error);
+                    if (r.ok) {
+                      setTailored({ cv: r.data.cv, notes: r.data.notes, job: `${r.data.job_title} at ${r.data.company_name}` });
+                      setView("preview");
+                    } else setTailorError(r.error);
                   })
                 }
               >
@@ -347,213 +343,132 @@ export function CvMaker({ initial, jobSlug }: { initial: CvResponse; jobSlug: st
               </button>
             </div>
           )}
-          <Link href={`/jobs/${jobSlug}/readiness`} className="text-sm text-accent underline">
-            Back to job readiness
-          </Link>
-        </div>
+        </section>
       )}
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        {/* Editor */}
-        <div className="flex min-w-0 flex-col gap-4">
-          <section className={`${card} grid grid-cols-1 gap-3 sm:grid-cols-2`}>
-            <h2 className="font-semibold sm:col-span-2">Basics</h2>
-            {(
-              [
-                ["full_name", "Full name"],
-                ["headline", "Headline (e.g. DevOps Engineer)"],
-                ["email", "Email"],
-                ["phone", "Phone"],
-                ["location", "Location"],
-              ] as const
-            ).map(([k, l]) => (
-              <label key={k} className={label}>
-                {l}
-                <input className={input} value={cv[k]} onChange={(e) => update({ [k]: e.target.value })} />
-              </label>
-            ))}
-          </section>
+      {/* Phone: Edit / Preview */}
+      <div className="sticky top-[calc(4rem+1px)] z-20 -mx-4 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
+        <div role="group" aria-label="View" className="grid grid-cols-2 rounded-xl bg-surface p-1 ring-1 ring-border">
+          {(
+            [
+              ["edit", "Edit", PencilIcon],
+              ["preview", "Preview", EyeIcon],
+            ] as const
+          ).map(([v, label, Icon]) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={view === v}
+              onClick={() => {
+                setView(v);
+                window.scrollTo({ top: 0 });
+              }}
+              className={`inline-flex items-center justify-center gap-2 rounded-lg py-2 text-sm font-semibold transition ${
+                view === v ? "bg-foreground text-background shadow-sm" : "text-muted hover:text-foreground"
+              }`}
+            >
+              <Icon className="h-4 w-4" /> {label}
+            </button>
+          ))}
+        </div>
+      </div>
 
-          <section className={`${card} flex flex-col gap-3`}>
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold">Summary</h2>
-              <ImproveButton text={cv.summary} kind="summary" onDone={(t) => update({ summary: t })} />
-            </div>
-            <textarea className={`${input} min-h-24`} value={cv.summary} onChange={(e) => update({ summary: e.target.value })} placeholder="2-3 lines on who you are and what you do best." />
-          </section>
-
-          <section className={`${card} flex flex-col gap-3`}>
-            <h2 className="font-semibold">Skills</h2>
-            <textarea
-              className={`${input} min-h-16`}
-              value={cv.skills.join(", ")}
-              onChange={(e) => update({ skills: e.target.value.split(",").map((s) => s.trimStart()) })}
-              onBlur={() => update({ skills: cv.skills.map((s) => s.trim()).filter(Boolean) })}
-              placeholder="Comma separated, e.g. Docker, Kubernetes, AWS"
-            />
-            {auto.verified_skills.length > 0 && (
-              <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
-                <CheckCircleIcon className="h-3.5 w-3.5 text-emerald-600" /> Verified on WebMagic:
-                {auto.verified_skills.map((s) => {
-                  const has = cv.skills.some((x) => x.toLowerCase() === s.toLowerCase());
-                  return has ? (
-                    <span key={s} className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-700 dark:text-emerald-400">{s}</span>
-                  ) : (
-                    <button key={s} type="button" onClick={() => update({ skills: [...cv.skills, s] })} className="rounded-full border border-dashed border-border px-2 py-0.5 hover:border-accent">
-                      + {s}
+      {/* Workspace */}
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        {/* Editor column */}
+        <div className={`min-h-0 min-w-0 flex-col gap-3 ${view === "edit" ? "flex" : "hidden"} lg:flex`}>
+          <nav aria-label="CV sections" className="flex items-center gap-2">
+            <ul className="-mx-4 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-4 pb-1 [mask-image:linear-gradient(to_right,black_88%,transparent)] [scrollbar-width:none] sm:mx-0 sm:px-0">
+              {SECTIONS.map((s) => {
+                const on = active === s.id;
+                const n = sectionCount(cv, s.id);
+                return (
+                  <li key={s.id} className="shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => jump(s.id)}
+                      aria-current={on ? "true" : undefined}
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                        on ? "bg-accent text-accent-foreground" : "bg-surface text-muted ring-1 ring-border hover:text-foreground"
+                      }`}
+                    >
+                      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${n ? (on ? "bg-accent-foreground" : "bg-emerald-500") : on ? "bg-accent-foreground/50" : "bg-border"}`} />
+                      {s.id === "personal" ? "Personal" : s.label}
                     </button>
-                  );
-                })}
-              </p>
+                  </li>
+                );
+              })}
+            </ul>
+            <button
+              type="button"
+              onClick={() => setAll(!allOpen)}
+              className="hidden shrink-0 rounded-full px-2 py-1.5 text-xs font-semibold text-muted hover:text-foreground xl:inline"
+            >
+              {allOpen ? "Collapse all" : "Expand all"}
+            </button>
+          </nav>
+
+          <div ref={scroller} className="relative flex min-h-0 flex-1 flex-col gap-3 lg:-mr-2 lg:overflow-y-auto lg:overscroll-contain lg:pb-8 lg:pr-2">
+            {review ? (
+              <ReviewUpload
+                parsed={review.parsed}
+                fileName={review.fileName}
+                currentSkills={cv.skills}
+                onCancel={() => setReview(null)}
+                onApplied={(r) => {
+                  setCv(r.data);
+                  setAuto(r.auto);
+                  setSourceFile(r.source_file_name);
+                  setSavedVersion(version);
+                  setSaveError(false);
+                  setReview(null);
+                  setTailored(null);
+                  setNotice("CV imported and your profile updated. Check each section, then download.");
+                }}
+              />
+            ) : (
+              empty && <UploadHero onPick={upload.pick} pending={upload.pending} error={upload.error} />
             )}
-          </section>
-
-          <section className={`${card} flex flex-col gap-4`}>
-            <h2 className="font-semibold">Experience</h2>
-            {cv.experience.map((e, i) => (
-              <div key={i} className="flex flex-col gap-2 rounded-xl border border-border p-3">
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <label className={label}>Job title<input className={input} value={e.title} onChange={(ev) => updateRow("experience", i, { title: ev.target.value })} /></label>
-                  <label className={label}>Company<input className={input} value={e.company} onChange={(ev) => updateRow("experience", i, { company: ev.target.value })} /></label>
-                  <label className={label}>Start<input className={input} value={e.start} placeholder="Jan 2022" onChange={(ev) => updateRow("experience", i, { start: ev.target.value })} /></label>
-                  <label className={label}>End<input className={input} value={e.end} placeholder="Present" onChange={(ev) => updateRow("experience", i, { end: ev.target.value })} /></label>
-                  <label className={`${label} sm:col-span-2`}>Location<input className={input} value={e.location} onChange={(ev) => updateRow("experience", i, { location: ev.target.value })} /></label>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-muted">What you did (one point per line)</span>
-                  <ImproveButton
-                    text={e.bullets.join("\n")}
-                    kind="experience bullets"
-                    onDone={(t) => updateRow("experience", i, { bullets: t.split("\n").map((b) => b.replace(/^[-•*]\s*/, "").trim()).filter(Boolean) })}
-                  />
-                </div>
-                <textarea
-                  className={`${input} min-h-28`}
-                  value={e.bullets.join("\n")}
-                  onChange={(ev) => updateRow("experience", i, { bullets: ev.target.value.split("\n") })}
-                />
-                <button type="button" onClick={() => removeRow("experience", i)} className="inline-flex items-center gap-1 self-start text-xs text-red-600">
-                  <TrashIcon className="h-3.5 w-3.5" /> Remove
-                </button>
-              </div>
-            ))}
-            <button type="button" className={`${btn} self-start`} onClick={() => addRow("experience")}>
-              <PlusIcon className="h-4 w-4" /> Add experience
-            </button>
-          </section>
-
-          <section className={`${card} flex flex-col gap-4`}>
-            <h2 className="font-semibold">Projects</h2>
-            {cv.projects.map((p, i) => (
-              <div key={i} className="flex flex-col gap-2 rounded-xl border border-border p-3">
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <label className={label}>Name<input className={input} value={p.name} onChange={(ev) => updateRow("projects", i, { name: ev.target.value })} /></label>
-                  <label className={label}>Link<input className={input} value={p.url} placeholder="github.com/you/project" onChange={(ev) => updateRow("projects", i, { url: ev.target.value })} /></label>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-muted">Description</span>
-                  <ImproveButton text={p.description} kind="project description" onDone={(t) => updateRow("projects", i, { description: t })} />
-                </div>
-                <textarea className={`${input} min-h-16`} value={p.description} onChange={(ev) => updateRow("projects", i, { description: ev.target.value })} />
-                <button type="button" onClick={() => removeRow("projects", i)} className="inline-flex items-center gap-1 self-start text-xs text-red-600">
-                  <TrashIcon className="h-3.5 w-3.5" /> Remove
-                </button>
-              </div>
-            ))}
-            <button type="button" className={`${btn} self-start`} onClick={() => addRow("projects")}>
-              <PlusIcon className="h-4 w-4" /> Add project
-            </button>
-          </section>
-
-          <section className={`${card} flex flex-col gap-4`}>
-            <h2 className="font-semibold">Education</h2>
-            {cv.education.map((e, i) => (
-              <div key={i} className="grid grid-cols-1 gap-2 rounded-xl border border-border p-3 sm:grid-cols-2">
-                <label className={label}>Degree<input className={input} value={e.degree} onChange={(ev) => updateRow("education", i, { degree: ev.target.value })} /></label>
-                <label className={label}>School<input className={input} value={e.school} onChange={(ev) => updateRow("education", i, { school: ev.target.value })} /></label>
-                <label className={label}>Start<input className={input} value={e.start} onChange={(ev) => updateRow("education", i, { start: ev.target.value })} /></label>
-                <label className={label}>End<input className={input} value={e.end} onChange={(ev) => updateRow("education", i, { end: ev.target.value })} /></label>
-                <label className={`${label} sm:col-span-2`}>Details<input className={input} value={e.details} placeholder="Grade, focus, honours" onChange={(ev) => updateRow("education", i, { details: ev.target.value })} /></label>
-                <button type="button" onClick={() => removeRow("education", i)} className="inline-flex items-center gap-1 self-start text-xs text-red-600">
-                  <TrashIcon className="h-3.5 w-3.5" /> Remove
-                </button>
-              </div>
-            ))}
-            <button type="button" className={`${btn} self-start`} onClick={() => addRow("education")}>
-              <PlusIcon className="h-4 w-4" /> Add education
-            </button>
-          </section>
-
-          <section className={`${card} flex flex-col gap-4`}>
-            <h2 className="font-semibold">Certifications</h2>
-            {cv.certifications.map((c, i) => (
-              <div key={i} className="grid grid-cols-1 gap-2 rounded-xl border border-border p-3 sm:grid-cols-2">
-                <label className={label}>Name<input className={input} value={c.name} onChange={(ev) => updateRow("certifications", i, { name: ev.target.value })} /></label>
-                <label className={label}>Issuer<input className={input} value={c.issuer} onChange={(ev) => updateRow("certifications", i, { issuer: ev.target.value })} /></label>
-                <label className={label}>Date<input className={input} value={c.date} onChange={(ev) => updateRow("certifications", i, { date: ev.target.value })} /></label>
-                <label className={label}>Verify link<input className={input} value={c.url} onChange={(ev) => updateRow("certifications", i, { url: ev.target.value })} /></label>
-                <button type="button" onClick={() => removeRow("certifications", i)} className="inline-flex items-center gap-1 self-start text-xs text-red-600">
-                  <TrashIcon className="h-3.5 w-3.5" /> Remove
-                </button>
-              </div>
-            ))}
-            <button type="button" className={`${btn} self-start`} onClick={() => addRow("certifications")}>
-              <PlusIcon className="h-4 w-4" /> Add certification
-            </button>
-          </section>
-
-          <section className={`${card} flex flex-col gap-4`}>
-            <h2 className="font-semibold">Links</h2>
-            {cv.links.map((l, i) => (
-              <div key={i} className="flex flex-col gap-2 sm:flex-row sm:items-end">
-                <label className={`${label} sm:w-36`}>Label<input className={input} value={l.label} placeholder="GitHub" onChange={(ev) => updateRow("links", i, { label: ev.target.value })} /></label>
-                <label className={`${label} flex-1`}>URL<input className={input} value={l.url} onChange={(ev) => updateRow("links", i, { url: ev.target.value })} /></label>
-                <button type="button" aria-label="Remove link" onClick={() => removeRow("links", i)} className="self-start p-2 text-red-600 sm:self-auto">
-                  <TrashIcon className="h-4 w-4" />
-                </button>
-              </div>
-            ))}
-            <button type="button" className={`${btn} self-start`} onClick={() => addRow("links")}>
-              <PlusIcon className="h-4 w-4" /> Add link
-            </button>
-          </section>
+            <CvStrength checks={checks} onJump={jump} />
+            <CvEditor cv={cv} onChange={edit} open={open} onToggle={(id) => setOpen((o) => ({ ...o, [id]: !o[id] }))} checks={checks} verifiedSkills={auto.verified_skills} />
+            {!jobSlug && (
+              <Link
+                href="/student/career"
+                className="group flex items-center gap-3 rounded-2xl border border-dashed border-border px-4 py-3 text-sm text-muted hover:border-accent hover:text-foreground"
+              >
+                <SparkleIcon className="h-4 w-4 shrink-0 text-accent" />
+                <span className="flex-1">Applying for a specific job? Open it from Jobs for you and choose “Tailor my CV”.</span>
+                <ChevronRightIcon className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" />
+              </Link>
+            )}
+          </div>
         </div>
 
-        {/* Preview */}
-        <div className="flex min-w-0 flex-col gap-3 xl:sticky xl:top-4 xl:self-start">
-          <div className={`${card} flex flex-col gap-3`}>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {THEMES.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  title={t.note}
-                  aria-pressed={theme === t.id}
-                  onClick={() => {
-                    setTheme(t.id);
-                    setDirty(true);
-                  }}
-                  className={`rounded-lg border px-2 py-2 text-left text-sm ${theme === t.id ? "border-accent bg-accent/10 font-semibold text-accent" : "border-border hover:border-accent"}`}
-                >
-                  {t.name}
-                  <span className="block text-[11px] font-normal text-muted">{t.note}</span>
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button type="button" className={primary} disabled={saving || !dirty} onClick={() => save()}>
-                {saving ? "Saving…" : "Save CV"}
-              </button>
-              <button type="button" className={btn} onClick={() => setPrinting(true)}>
-                <DownloadIcon className="h-4 w-4" /> Download PDF
-              </button>
-              <span className="text-xs text-muted" role="status">
-                {status ?? (dirty ? "Unsaved changes" : "All changes saved")}
+        {/* Preview column */}
+        <div
+          className={`min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-[color-mix(in_oklab,var(--background)_70%,#94a3b8_30%)] ${
+            view === "preview" ? "flex" : "hidden"
+          } lg:flex`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface px-3 py-2">
+            <button
+              type="button"
+              onClick={() => setTemplatesOpen(true)}
+              className="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold hover:bg-background"
+              aria-haspopup="dialog"
+            >
+              <LayersIcon className="h-4 w-4 text-accent" />
+              <span>
+                <span className="font-normal text-muted">Template: </span>
+                {themeInfo(theme).name}
               </span>
-            </div>
-            <p className="text-xs text-muted">Download opens your browser&apos;s print dialog: choose &quot;Save as PDF&quot;.</p>
+              <ChevronRightIcon className="h-4 w-4 text-muted" />
+            </button>
+            <AccentPicker size="sm" value={accent} onChange={(hex) => edit({ style: { accent: hex } })} />
           </div>
-          <Preview cv={shown} theme={theme} />
+          <div className="relative min-h-0 flex-1 p-3 sm:p-5 lg:overflow-y-auto lg:overscroll-contain">
+            <CvPreview cv={shown} theme={theme} />
+          </div>
         </div>
       </div>
     </div>

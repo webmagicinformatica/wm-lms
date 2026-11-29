@@ -48,8 +48,10 @@ get every pack with Premium.
     formatting problems, and the edits to make.
   - **Cover letter**: written from your CV for that job in the tone you pick; edit it, copy it, send it.
   - **Track this application** and **Start a mock interview** for that job.
-- **CV Builder**: upload your CV or start from your verified skills, pick a theme, download as PDF, and
-  tailor it to a job with AI.
+- **CV Builder**: upload your CV or start from your verified skills, then edit it section by section
+  (changes save automatically) with a live A4 preview beside it (on a phone, switch between Edit and
+  Preview). The CV strength meter lists the top fixes; **Improve** rewrites a summary, bullets or project
+  with AI. Pick one of six templates and an accent colour, download as PDF, and tailor it to a job with AI.
 - **Applications**: every job you save or apply for, from Saved → Applied → Interview → Offer / Rejected,
   with notes. **Weekly job alerts** email you new matching jobs every Monday morning (switch them off on
   the same page).

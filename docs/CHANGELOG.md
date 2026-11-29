@@ -4,6 +4,10 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **CV Builder reworked**. Editor and live A4 preview scroll independently on desktop (Edit / Preview
+  toggle on phones); collapsible sections with a navigator, reorderable entries, bullet and skill-chip
+  editors, autosave and a CV strength meter. Six redesigned ATS-friendly templates (Modern, Classic,
+  Executive, Minimal, Two-column, Compact) with a gallery and accent colours; page breaks shown in the preview.
 - **Student area regrouped** (#110). Sidebar cut from ~19 to 10 items. Hubs with tabs: My Learning
   (Courses / Paths & tracks / Bookmarks), Career & Jobs (Jobs for you / CV Builder / Applications / Mock
   interviews), Rewards (Milestones / Achievements / Leaderboard). New Paths & tracks page with progress
