@@ -65,3 +65,8 @@ export const KIND_META: Record<TrackKind, { label: string; plural: string; href:
 
 /** API kind for a track ("career_track" is stored as a learning path). */
 export type TrackApiKind = "learning_path" | "career_track" | "certification";
+
+/** Track descriptions are admin-authored HTML; cards show them as plain text. */
+export function plainText(html: string) {
+  return html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+}

@@ -1,8 +1,13 @@
 import Link from "next/link";
 
-import { KIND_META, type StudentTrack, type TrackApiKind, type TrackCourse } from "@/lib/student-tracks";
+import { KIND_META, plainText, type StudentTrack, type TrackApiKind, type TrackCourse } from "@/lib/student-tracks";
 import { StartTrackButton } from "@/components/student/start-track-button";
+import { CourseStack, CourseThumb, TrackCover } from "@/components/student/track-cover";
 import { CheckCircleIcon, ChevronRightIcon } from "@/components/ui/icons";
+
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
+const CARD_SHELL =
+  "group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm shadow-black/[0.03] transition-[border-color,box-shadow,transform] duration-300 hover:border-accent/50 hover:shadow-xl hover:shadow-black/[0.06] motion-safe:hover:-translate-y-0.5 dark:shadow-none dark:hover:shadow-black/40";
 
 function Ring({ percent, className }: { percent: number; className: string }) {
   const r = 26;
@@ -24,30 +29,14 @@ function Ring({ percent, className }: { percent: number; className: string }) {
           className={className}
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-sm font-bold tabular-nums text-foreground">
+      <span aria-hidden className="absolute inset-0 flex items-center justify-center text-sm font-bold tabular-nums text-foreground">
         {Math.round(pct)}%
       </span>
     </div>
   );
 }
 
-const STROKE = { learning_path: "stroke-sky-500", career_track: "stroke-violet-500", certification: "stroke-emerald-500" };
-
-function StepDot({ course, index }: { course: TrackCourse; index: number }) {
-  if (course.state === "done") {
-    return <CheckCircleIcon className="h-6 w-6 shrink-0 text-emerald-600 dark:text-emerald-400" />;
-  }
-  const active = course.state === "in_progress" || course.state === "enrolled";
-  return (
-    <span
-      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-        active ? "bg-accent text-accent-foreground" : "border border-border text-muted"
-      }`}
-    >
-      {index + 1}
-    </span>
-  );
-}
+export const KIND_STROKE = { learning_path: "stroke-sky-500", career_track: "stroke-violet-500", certification: "stroke-emerald-500" };
 
 function stateLabel(c: TrackCourse) {
   if (c.state === "done") return "Completed";
@@ -56,106 +45,145 @@ function stateLabel(c: TrackCourse) {
   return "Not started";
 }
 
-/** A track the learner is on: progress ring, every course as a step, and
- * the next course to continue with. */
+function courses(n: number) {
+  return `${n} ${n === 1 ? "course" : "courses"}`;
+}
+
+/** A track the learner is on: cover, progress ring, every course as a step
+ * with its image, and the next course to continue with. */
 export function FollowingTrackCard({ track }: { track: StudentTrack }) {
   const meta = KIND_META[track.kind];
-  const done = track.completed_courses === track.total_courses;
+  const done = track.total_courses > 0 && track.completed_courses === track.total_courses;
   return (
-    <article className={`flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-gradient-to-br ${meta.glow} via-surface to-surface p-5`}>
-      <div className="flex items-start gap-4">
-        <Ring percent={track.percent} className={STROKE[track.kind]} />
-        <div className="min-w-0 flex-1">
-          <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${meta.badge}`}>
-            {meta.label}
-          </span>
-          <h3 className="mt-1 text-lg font-semibold leading-snug text-foreground">
-            <Link href={track.url} className="hover:text-accent">{track.title}</Link>
+    <article className={CARD_SHELL}>
+      <Link
+        href={track.url}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="relative block aspect-[16/9] w-full shrink-0 sm:aspect-[21/9]"
+      >
+        <TrackCover track={track} sizes="(min-width: 1280px) 40vw, (min-width: 768px) 70vw, 100vw" corner={courses(track.total_courses)} />
+      </Link>
+
+      <div className="relative flex flex-1 flex-col gap-4 p-5">
+        <div className="absolute -top-10 right-4 rounded-full bg-surface p-1 shadow-lg shadow-black/10 ring-1 ring-border">
+          <Ring percent={track.percent} className={KIND_STROKE[track.kind]} />
+        </div>
+        <div className="min-w-0 pr-20">
+          <h3 className="text-lg font-semibold leading-snug text-foreground">
+            <Link href={track.url} className={`rounded-sm hover:text-accent ${FOCUS}`}>
+              {track.title}
+            </Link>
           </h3>
-          <p className="text-sm text-muted">
+          <p className="mt-0.5 text-sm text-muted">
             {track.completed_courses} of {track.total_courses} courses completed
             {track.enrolled_courses > track.completed_courses &&
               ` · ${track.enrolled_courses - track.completed_courses} in progress`}
           </p>
         </div>
-      </div>
 
-      <ol className="flex flex-col gap-2">
-        {track.courses.map((c, i) => (
-          <li key={c.course_id} className="flex items-center gap-3">
-            <StepDot course={c} index={i} />
-            <Link href={`/courses/${c.slug}`} className="min-w-0 flex-1 rounded-lg px-2 py-1 hover:bg-background">
-              <span className="block truncate text-sm font-medium text-foreground">
-                {c.stage && <span className="text-muted">{c.stage} · </span>}
-                {c.title}
+        <ol className="relative flex flex-col gap-1" aria-label={`Courses in ${track.title}`}>
+          {track.courses.map((c, i) => (
+            <li key={c.course_id} className="relative">
+              {i < track.courses.length - 1 && (
+                <span aria-hidden className="absolute left-[2.375rem] top-[2.875rem] h-4 w-px bg-border" />
+              )}
+              <Link
+                href={`/courses/${c.slug}`}
+                className={`flex items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-background ${FOCUS}`}
+              >
+                <CourseThumb course={c} index={i} className="h-10 w-16" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium text-foreground">
+                    {c.stage && <span className="text-muted">{c.stage} · </span>}
+                    {c.title}
+                  </span>
+                  <span className={`text-xs ${c.state === "done" ? "text-emerald-700 dark:text-emerald-400" : "text-muted"}`}>
+                    {stateLabel(c)}
+                  </span>
+                </span>
+                {c.state === "in_progress" && (
+                  <span className="hidden h-1.5 w-20 shrink-0 overflow-hidden rounded-full bg-border sm:block" aria-hidden>
+                    <span className={`block h-full rounded-full ${meta.bar}`} style={{ width: `${c.percent}%` }} />
+                  </span>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-border pt-4">
+          {done ? (
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+              <CheckCircleIcon className="h-4 w-4" /> Track complete. Well done!
+            </p>
+          ) : track.next_course ? (
+            <Link
+              href={`/courses/${track.next_course.slug}`}
+              className={`inline-flex min-h-11 max-w-full items-center gap-1 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-foreground shadow-sm shadow-accent/20 transition-colors hover:bg-accent-hover ${FOCUS}`}
+            >
+              <span className="truncate">
+                {track.next_course.state === "not_enrolled" ? "Start next" : "Continue"}: {track.next_course.title}
               </span>
-              <span className="text-xs text-muted">{stateLabel(c)}</span>
+              <ChevronRightIcon className="h-4 w-4 shrink-0" />
             </Link>
-            {c.state === "in_progress" && (
-              <span className="hidden h-1.5 w-20 overflow-hidden rounded-full bg-border sm:block" aria-hidden>
-                <span className={`block h-full ${meta.bar}`} style={{ width: `${c.percent}%` }} />
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-
-      <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-4">
-        {done ? (
-          <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">Track complete. Well done!</p>
-        ) : track.next_course ? (
-          <Link
-            href={`/courses/${track.next_course.slug}`}
-            className="inline-flex min-h-10 items-center gap-1 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent-hover"
-          >
-            {track.next_course.state === "not_enrolled" ? "Start next" : "Continue"}: {track.next_course.title}
-            <ChevronRightIcon className="h-4 w-4" />
+          ) : null}
+          <Link href={track.url} className={`inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-medium text-accent hover:text-accent-hover ${FOCUS}`}>
+            View track <ChevronRightIcon className="h-4 w-4" />
           </Link>
-        ) : null}
-        <Link href={track.url} className="text-sm font-medium text-accent hover:text-accent-hover">
-          View track
-        </Link>
+        </div>
       </div>
     </article>
   );
 }
 
-/** A track the learner hasn't started: what it is, why it's suggested,
- * their progress so far (if they take some of its courses) and Start track. */
+/** A track the learner hasn't started: cover, what it is, why it's
+ * suggested, their progress so far (if they take some of its courses) and
+ * Start this track. */
 export function RecommendedTrackCard({ track }: { track: StudentTrack }) {
   const meta = KIND_META[track.kind];
   const apiKind: TrackApiKind = track.kind;
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-accent/60">
-      <div className="flex items-center justify-between gap-2">
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${meta.badge}`}>{meta.label}</span>
-        <span className="text-xs text-muted">{track.total_courses} {track.total_courses === 1 ? "course" : "courses"}</span>
-      </div>
-      <h3 className="font-semibold leading-snug text-foreground">
-        <Link href={track.url} className="hover:text-accent">{track.title}</Link>
-      </h3>
-      {track.description && <p className="line-clamp-2 text-sm text-muted">{track.description.replace(/<[^>]+>/g, " ")}</p>}
-      {track.enrolled_courses > 0 ? (
-        <div className="flex flex-col gap-1">
-          <span className="h-1.5 overflow-hidden rounded-full bg-border" aria-hidden>
-            <span className={`block h-full ${meta.bar}`} style={{ width: `${track.percent}%` }} />
-          </span>
-          <span className="text-xs text-muted">
-            {Math.round(track.percent)}% done through your courses · {track.completed_courses}/{track.total_courses} completed
+    <article className={CARD_SHELL}>
+      <Link href={track.url} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/9] w-full shrink-0">
+        <TrackCover
+          track={track}
+          compact
+          sizes="(min-width: 1280px) 30vw, (min-width: 640px) 50vw, 100vw"
+          corner={courses(track.total_courses)}
+        />
+      </Link>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <h3 className="font-semibold leading-snug text-foreground">
+          <Link href={track.url} className={`rounded-sm hover:text-accent ${FOCUS}`}>
+            {track.title}
+          </Link>
+        </h3>
+        {track.description && <p className="line-clamp-2 text-sm text-muted">{plainText(track.description)}</p>}
+        {track.enrolled_courses > 0 ? (
+          <div className="flex flex-col gap-1.5">
+            <span className="h-1.5 overflow-hidden rounded-full bg-border" aria-hidden>
+              <span className={`block h-full rounded-full ${meta.bar}`} style={{ width: `${track.percent}%` }} />
+            </span>
+            <span className="text-xs text-muted">
+              {Math.round(track.percent)}% done through your courses · {track.completed_courses}/{track.total_courses} completed
+            </span>
+          </div>
+        ) : null}
+        <div className="flex items-center gap-3">
+          <CourseStack courses={track.courses} />
+          <span className="line-clamp-2 min-w-0 flex-1 text-xs text-muted">
+            {track.courses.slice(0, 2).map((c) => c.title).join(", ")}
+            {track.courses.length > 2 && ` +${track.courses.length - 2} more`}
           </span>
         </div>
-      ) : (
-        <div className="flex flex-wrap gap-1.5">
-          {track.courses.slice(0, 4).map((c) => (
-            <span key={c.course_id} className="rounded-full bg-background px-2 py-0.5 text-xs text-foreground">{c.title}</span>
-          ))}
-          {track.courses.length > 4 && <span className="text-xs text-muted">+{track.courses.length - 4} more</span>}
+        {track.reason && <p className="text-xs font-medium text-accent">{track.reason}</p>}
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+          <StartTrackButton kind={apiKind} slug={track.slug} started={false} size="sm" />
+          <Link href={track.url} className={`inline-flex min-h-9 items-center gap-1 rounded-sm text-sm font-medium text-accent hover:text-accent-hover ${FOCUS}`}>
+            View track <ChevronRightIcon className="h-4 w-4" />
+          </Link>
         </div>
-      )}
-      {track.reason && <p className="text-xs font-medium text-accent">{track.reason}</p>}
-      <div className="mt-auto flex flex-wrap items-center gap-3 pt-1">
-        <StartTrackButton kind={apiKind} slug={track.slug} started={false} size="sm" />
-        <Link href={track.url} className="text-sm font-medium text-accent hover:text-accent-hover">View track</Link>
       </div>
     </article>
   );
