@@ -114,7 +114,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 
 ## 8. Open items (also in TRACKER.md)
 
-- **In progress:** grant Premium Career to test user `dab8106` (run `grant_premium` with args `dab8106`).
+- **Done:** test user `dab8106` has Premium Career until 29 Nov 2027.
 - **Next, in order:**
   1. Jobs from company career pages (Greenhouse/Lever/Ashby/SmartRecruiters/Workable public boards) + AI agent +
      admin approval queue. No LinkedIn scraping. No Adzuna.
