@@ -80,10 +80,13 @@ class CertificateVerifyRead(BaseModel):
     kind: CertificateKind
     issued_at: datetime
     download_url: str
+    # Course/program slug, for the "Take this course free" link on the
+    # public verify page that LinkedIn shares point at.
+    slug: str | None = None
 
     @classmethod
     def from_certificate(cls, certificate: Certificate) -> "CertificateVerifyRead":
-        kind, _ = _kind_and_slug(certificate)
+        kind, slug = _kind_and_slug(certificate)
         return cls(
             valid=certificate.status == CertificateStatus.ISSUED,
             certificate_number=certificate.certificate_number,
@@ -92,6 +95,7 @@ class CertificateVerifyRead(BaseModel):
             kind=kind,
             issued_at=certificate.issued_at,
             download_url=f"/api/certificates/verify/{certificate.certificate_number}/download",
+            slug=slug,
         )
 
 
