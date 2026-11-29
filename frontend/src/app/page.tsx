@@ -29,7 +29,7 @@ import {
   TrophyIcon,
   UsersIcon,
 } from "@/components/ui/icons";
-import { ReviewGrid } from "@/components/reviews/review-grid";
+import { ReviewGrid, getReviewGridData } from "@/components/reviews/review-grid";
 import { CourseRail, RailCourse } from "@/components/home/course-rail";
 import { WhyPanels } from "@/components/home/why-panels";
 import { TalkToAdvisorButton } from "@/components/talk-to-advisor-card";
@@ -178,17 +178,24 @@ export default async function HomePage() {
   // filled with the first real course of the row (P5-05), which also names
   // the sample certificate. Falls back to generic copy with no courses.
   const heroImage = live ? findStaticImage("hero") : null;
-  // Of the first three courses, the one with the fullest curriculum (a
-  // one-lesson course makes a thin mock-up); the admin's order breaks ties.
-  const heroCourse = (
-    await Promise.all(
-      railCourses.slice(0, 3).map((c) =>
-        apiFetch<CourseCatalogDetail>(`/api/catalog/courses/${c.slug}`)
+  // Of the first three courses, the one with the most lessons (a one-lesson
+  // course makes a thin mock-up; the admin's order breaks ties), picked from
+  // the list data so only that one course's curriculum is fetched, and only
+  // when the mock-up is shown (not in live mode, where the photo is). The
+  // reviews load alongside it, so the chip below knows whether #reviews
+  // will render.
+  const heroPick = heroImage
+    ? undefined
+    : railCourses.slice(0, 3).reduce<RailCourse | undefined>((best, c) => (!best || c.lessonCount > best.lessonCount ? c : best), undefined);
+  const [heroCourse, reviewData] = await Promise.all([
+    heroPick
+      ? apiFetch<CourseCatalogDetail>(`/api/catalog/courses/${heroPick.slug}`)
           .then(heroCourseFrom)
-          .catch(() => null),
-      ),
-    )
-  ).reduce<HeroCourse | null>((best, c) => (c && (!best || c.rows.length > best.rows.length) ? c : best), null);
+          .catch((): HeroCourse | null => null)
+      : Promise.resolve<HeroCourse | null>(null),
+    getReviewGridData(trust),
+  ]);
+  const hasReviews = reviewData.items.length > 0;
   const ratingLine = hasRating(trust);
   const alumni = trust.show_alumni ? alumniLogos(trust.alumni_logos) : [];
   const heroPoints = live ? HERO_POINTS_LIVE : HERO_POINTS_ONLINE;
@@ -219,7 +226,7 @@ export default async function HomePage() {
         <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-12 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:items-center lg:pb-16">
           <div className="flex max-w-xl flex-col gap-6">
             <a
-              href={ratingLine && trust.show_testimonials ? "#reviews" : "#courses"}
+              href={ratingLine && hasReviews ? "#reviews" : "#courses"}
               className="flex w-fit items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:text-foreground"
             >
               {ratingLine ? (
@@ -421,7 +428,7 @@ export default async function HomePage() {
 
       {/* Reviews (+ upcoming live sessions in live-training mode) */}
       <section id="reviews" className="mx-auto w-full max-w-7xl scroll-mt-20 px-6 pt-20">
-        <ReviewGrid settings={trust} />
+        <ReviewGrid settings={trust} data={reviewData} />
         {events.length > 0 && (
           <div className="mt-10">
             <UpcomingEventsPanel events={events} />

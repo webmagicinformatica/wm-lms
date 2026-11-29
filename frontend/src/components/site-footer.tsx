@@ -24,6 +24,50 @@ const ONLINE_HIGHLIGHTS = [
 ];
 const LIVE_ONLY = /\b(instructor|live|sessions?|batch(es)?|mentors?|workshops?|bootcamps?)\b/i;
 
+/**
+ * P5-04, no dead links. Top-level routes that exist in src/app. A stored
+ * footer link to a site page ("/...") whose first segment isn't here is a
+ * 404 (the old seeded /tutorials, /guides, /cheat-sheets, /ebooks,
+ * /tools-templates, /faq, /instructors, /testimonials, /partner links), so
+ * it's dropped. Keep this in step when a new top-level page is added.
+ * External links (https://, mailto:, tel:) are never filtered here.
+ */
+const KNOWN_ROUTES = new Set([
+  "",
+  "about",
+  "blog",
+  "career-tracks",
+  "cart",
+  "certificates",
+  "certifications",
+  "classrooms",
+  "community",
+  "contact",
+  "courses",
+  "events",
+  "jobs",
+  "learning-paths",
+  "login",
+  "mock-tests",
+  "practice",
+  "premium",
+  "pricing",
+  "privacy-policy",
+  "r",
+  "refund-policy",
+  "signup",
+  "student",
+  "talk-to-advisor",
+  "terms-of-service",
+  "yt",
+]);
+
+export function isKnownSiteHref(href: string): boolean {
+  if (!href.startsWith("/") || href.startsWith("//")) return true;
+  const first = href.slice(1).split(/[/?#]/)[0];
+  return KNOWN_ROUTES.has(first);
+}
+
 type CategoryCount = { id: string; name: string; slug: string; course_count: number };
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -77,14 +121,14 @@ export async function SiteFooter() {
       .map((column) => ({
         ...column,
         links: column.links.flatMap((link) => {
-          if (isHiddenHref(link.href, hidden)) return [];
+          if (isHiddenHref(link.href, hidden) || !isKnownSiteHref(link.href)) return [];
           if (!features.live_training_enabled && LIVE_ONLY.test(link.label)) return [];
           const href = catalogLinkHref(link, categories, catalog);
           return href ? [{ ...link, href }] : [];
         }),
       }))
       .filter((column) => column.links.length > 0),
-    legal_links: rawFooter.legal_links.filter((link) => !isHiddenHref(link.href, hidden)),
+    legal_links: rawFooter.legal_links.filter((link) => !isHiddenHref(link.href, hidden) && isKnownSiteHref(link.href)),
     highlights: features.live_training_enabled ? rawFooter.highlights : ONLINE_HIGHLIGHTS,
     // {learners} / {rating} come from Admin > Website & SEO > Homepage (P5-01),
     // so the footer always matches the homepage; the rating stat goes when

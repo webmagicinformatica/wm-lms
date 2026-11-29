@@ -12,7 +12,17 @@ type Review = {
   relative_time_description: string | null;
 };
 
-type ReviewList = { items: Review[]; profile_url: string | null };
+export type ReviewList = { items: Review[]; profile_url: string | null };
+
+/** Reviews for the grid (4+ stars, with text). Empty when testimonials are
+ * off or none are synced, so callers can tell whether the block renders. */
+export async function getReviewGridData(settings: HomepageSettings): Promise<ReviewList> {
+  if (!settings.show_testimonials) return { items: [], profile_url: null };
+  const data = await apiFetch<ReviewList>("/api/reviews?min_rating=4&limit=3").catch(
+    () => ({ items: [], profile_url: null }) as ReviewList,
+  );
+  return { ...data, items: data.items.filter((r) => r.text) };
+}
 
 function Stars({ value, className = "h-4 w-4" }: { value: number; className?: string }) {
   return (
@@ -29,13 +39,10 @@ function Stars({ value, className = "h-4 w-4" }: { value: number; className?: st
  * nothing when no reviews are synced yet, or when testimonials are switched
  * off. Heading and rating line come from Admin > Website & SEO > Homepage.
  */
-export async function ReviewGrid({ settings }: { settings: HomepageSettings }) {
-  if (!settings.show_testimonials) return null;
-  const data = await apiFetch<ReviewList>("/api/reviews?min_rating=4&limit=3").catch(
-    () => ({ items: [], profile_url: null }) as ReviewList,
-  );
-  const reviews = data.items.filter((r) => r.text);
-  if (reviews.length === 0) return null;
+export async function ReviewGrid({ settings, data: prefetched }: { settings: HomepageSettings; data?: ReviewList }) {
+  const data = prefetched ?? (await getReviewGridData(settings));
+  const reviews = data.items;
+  if (!settings.show_testimonials || reviews.length === 0) return null;
 
   return (
     <div className="flex flex-col gap-8">

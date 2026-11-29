@@ -12,7 +12,10 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   sidebar, instead of "Admin"; the API no longer exposes personal names on courses. Learning paths with no
   courses, footer topic links with no courses and the cart icon (unless a cart holds something) are hidden.
   New homepage title and description about self-paced courses, certification mock tests and Premium Career; the
-  hero course mock-up and the sample certificate show a real published course.
+  hero course mock-up and the sample certificate show a real published course. The About page now uses the same
+  learner count and rating (it said 5,000+), staff replies in lesson discussions show the brand instead of a
+  personal name, and footer links to pages that don't exist (Tutorials, Guides, FAQ, Our Instructors and others)
+  are no longer shown.
 
 - **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
   certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track

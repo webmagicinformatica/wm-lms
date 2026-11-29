@@ -7,8 +7,8 @@
   Seeded with the defaults.
 - footer_settings.stats: a stored learner-count or rating stat (e.g.
   "10K+ Learners", "4.8 / 5") is rewritten to the {learners} / {rating}
-  placeholders, so the footer reads the same setting. Downgrade puts the
-  default values back.
+  placeholders, so the footer reads the same setting. Downgrade writes back
+  the values saved in homepage_settings (or the defaults if it's empty).
 
 Revision ID: f1c3a5e7b9d2
 Revises: e4b8c2d6f1a9
@@ -39,7 +39,9 @@ _LEARNERS = re.compile(r"^\s*[\d.,]+\s*[kKmM]?\+?\s+(learners|students)\s*$", re
 _RATING = re.compile(r"^\s*[0-5](\.\d)?\s*(/\s*5)?\s*$")
 
 
-def _rewrite_stats(stats: list[dict], to_tokens: bool) -> tuple[list[dict], bool]:
+def _rewrite_stats(
+    stats: list[dict], to_tokens: bool, learners: str = "10K+", rating: str = "4.8"
+) -> tuple[list[dict], bool]:
     changed = False
     out = []
     for stat in stats:
@@ -55,16 +57,16 @@ def _rewrite_stats(stats: list[dict], to_tokens: bool) -> tuple[list[dict], bool
                 changed = True
         else:
             if "{learners}" in value:
-                stat["value"] = value.replace("{learners}", "10K+")
+                stat["value"] = value.replace("{learners}", learners)
                 changed = True
             if "{rating}" in stat["value"]:
-                stat["value"] = stat["value"].replace("{rating}", "4.8")
+                stat["value"] = stat["value"].replace("{rating}", rating)
                 changed = True
         out.append(stat)
     return out, changed
 
 
-def _migrate_footer(to_tokens: bool) -> None:
+def _migrate_footer(to_tokens: bool, learners: str = "10K+", rating: str = "4.8") -> None:
     bind = op.get_bind()
     rows = bind.execute(sa.text("SELECT id, stats FROM footer_settings")).fetchall()
     for row_id, stats in rows:
@@ -72,7 +74,7 @@ def _migrate_footer(to_tokens: bool) -> None:
             stats = json.loads(stats)
         if not isinstance(stats, list):
             continue
-        new_stats, changed = _rewrite_stats(stats, to_tokens)
+        new_stats, changed = _rewrite_stats(stats, to_tokens, learners, rating)
         if changed:
             bind.execute(
                 sa.text("UPDATE footer_settings SET stats = CAST(:stats AS JSON) WHERE id = :id"),
@@ -103,5 +105,11 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    _migrate_footer(to_tokens=False)
+    # Put back what the admin saved, not the seed defaults.
+    saved = op.get_bind().execute(
+        sa.text("SELECT learner_count, rating_value FROM homepage_settings ORDER BY id LIMIT 1")
+    ).first()
+    learners = (saved[0] if saved else "") or "10K+"
+    rating = (saved[1] if saved else "") or "4.8"
+    _migrate_footer(to_tokens=False, learners=learners, rating=rating)
     op.drop_table("homepage_settings")

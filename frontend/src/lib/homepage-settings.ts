@@ -69,15 +69,15 @@ export function hasRating(s: HomepageSettings): boolean {
 
 /**
  * Fill the {learners} and {rating} placeholders an admin can use in free
- * text (footer stats). Older stored values such as "10K+ Learners" are
- * rewritten to the placeholder by the P5 migration; this also catches a
- * plain "<number> learners" typed later, so the count can't drift.
+ * text (footer stats). Older stored values such as "10K+ Learners" were
+ * rewritten to the placeholder by the P5 migration. Only the explicit
+ * placeholders are replaced, so an unrelated figure such as
+ * "2,000+ Students" is never silently changed.
  */
 export function fillTrustTokens(text: string, s: HomepageSettings): string {
   return text
     .replace(/\{learners\}/g, s.learner_count)
-    .replace(/\{rating\}/g, s.rating_value)
-    .replace(/^\s*[\d.,]+\s*[kKmM]?\+?(?=\s+(learners|students)\b)/i, s.learner_count);
+    .replace(/\{rating\}/g, s.rating_value);
 }
 
 /** Where the instructor card's YouTube link goes: the admin's link, or the
