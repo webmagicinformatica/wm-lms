@@ -7,9 +7,7 @@ import { apiFetch, ApiError } from "@/lib/api-client";
 import { SiteFeatures, SubscriptionPlan, SubscriptionPlanDefinitionAdmin } from "@/lib/types";
 import { PLAN_FEATURE_KEYS } from "@/lib/plan-features";
 
-function editPath() {
-  return "/admin/subscriptions?tab=plans";
-}
+const PLAN_PATH = "/admin/premium/plan";
 
 function handleActionError(err: unknown): never {
   let message = "Something went wrong. Please try again.";
@@ -17,7 +15,7 @@ function handleActionError(err: unknown): never {
     const body = err.body as { detail?: unknown } | null;
     if (body && typeof body.detail === "string") message = body.detail;
   }
-  redirect(`${editPath()}&error=${encodeURIComponent(message)}`);
+  redirect(`${PLAN_PATH}?error=${encodeURIComponent(message)}`);
 }
 
 export async function updatePlanDefinitionAction(plan: SubscriptionPlan, formData: FormData) {
@@ -40,9 +38,9 @@ export async function updatePlanDefinitionAction(plan: SubscriptionPlan, formDat
     handleActionError(err);
   }
 
-  revalidatePath("/admin/subscriptions");
+  revalidatePath(PLAN_PATH);
   revalidatePath("/pricing");
-  redirect(editPath());
+  redirect(`${PLAN_PATH}?saved=legacy`);
 }
 
 /** Premium Career = the PREMIUM plan (name, 30-day and 1-year pass prices,
@@ -71,5 +69,5 @@ export async function updatePremiumCareerAction(formData: FormData) {
     handleActionError(err);
   }
   revalidatePath("/", "layout");
-  redirect(`${editPath()}&saved=premium`);
+  redirect(`${PLAN_PATH}?saved=premium`);
 }

@@ -2,19 +2,35 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 export function AdminPageTabs({ tabs }: { tabs: { label: string; href: string }[] }) {
   const pathname = usePathname();
   const activeHref = tabs
     .filter((tab) => pathname.startsWith(tab.href))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const stripRef = useRef<HTMLDivElement>(null);
+
+  // On a narrow screen the active tab can sit past the strip's right edge.
+  // Scroll the strip itself (never the page) so the current tab is in view.
+  useEffect(() => {
+    const strip = stripRef.current;
+    const active = strip?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!strip || !active) return;
+    const stripBox = strip.getBoundingClientRect();
+    const tabBox = active.getBoundingClientRect();
+    const left = tabBox.left - stripBox.left + strip.scrollLeft;
+    const right = left + tabBox.width;
+    if (left < strip.scrollLeft) strip.scrollLeft = Math.max(0, left - 16);
+    else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth + 16;
+  }, [activeHref]);
 
   return (
     // At phone width the row scrolls inside its own box (never the page):
     // min-w-0 lets it shrink inside flex/grid parents, tabs don't wrap. The
     // divider is an inset shadow rather than border-b + -mb-px on the tabs,
     // which would overflow the scroll box by 1px and add a vertical scrollbar.
-    <div className="flex min-w-0 max-w-full gap-6 overflow-x-auto overscroll-x-contain shadow-[inset_0_-1px_0_var(--border-color)] [scrollbar-width:thin]">
+    <div ref={stripRef} className="flex min-w-0 max-w-full gap-6 overflow-x-auto overscroll-x-contain shadow-[inset_0_-1px_0_var(--border-color)] [scrollbar-width:thin]">
       {tabs.map((tab) => {
         const isActive = tab.href === activeHref;
         return (
@@ -36,32 +52,41 @@ export function AdminPageTabs({ tabs }: { tabs: { label: string; href: string }[
   );
 }
 
+// Tab sets: each one only groups pages of the same sidebar area (see
+// admin-nav.ts). Settings pages share tabs inside their Settings-hub card.
+
+/** Learning → Certificates & Records. */
 export const REFERENCE_DATA_TABS = [
   { label: "Certificates", href: "/admin/certificates" },
-  { label: "Quiz Attempts", href: "/admin/quiz-attempts" },
-  { label: "Tools, Certs & Companies", href: "/admin/tools" },
+  { label: "Quiz attempts", href: "/admin/quiz-attempts" },
+  { label: "Tools, certs & companies", href: "/admin/tools" },
   { label: "Categories", href: "/admin/categories" },
 ];
 
+/** Learning → Gamification. */
 export const GAMIFICATION_TABS = [
   { label: "Milestones", href: "/admin/milestones" },
   { label: "Achievements", href: "/admin/achievements" },
   { label: "Leaderboard", href: "/admin/leaderboard" },
 ];
 
+/** Settings → Website & SEO. */
 export const SITE_CONTENT_TABS = [
   { label: "Homepage", href: "/admin/homepage" },
-  { label: "Site Menu", href: "/admin/site-menu" },
-  { label: "Site Footer", href: "/admin/site-footer" },
-  { label: "SEO & Marketing", href: "/admin/seo" },
+  { label: "Site menu", href: "/admin/site-menu" },
+  { label: "Footer", href: "/admin/site-footer" },
+  { label: "SEO & marketing", href: "/admin/seo" },
 ];
 
+/** Settings → Email & notifications. */
 export const MAIL_TABS = [
-  { label: "SMTP Settings", href: "/admin/mail/smtp" },
-  { label: "Email Triggers", href: "/admin/mail/triggers" },
-  { label: "Send Logs", href: "/admin/mail/logs" },
+  { label: "Email (SMTP)", href: "/admin/mail/smtp" },
+  { label: "Email triggers", href: "/admin/mail/triggers" },
+  { label: "Send logs", href: "/admin/mail/logs" },
+  { label: "Push notifications", href: "/admin/notifications" },
 ];
 
+/** Careers → Jobs and Job Feed & Approvals. */
 export const CAREERS_TABS = [
   { label: "Jobs", href: "/admin/jobs" },
   { label: "Job feed", href: "/admin/job-feed" },
@@ -70,20 +95,22 @@ export const CAREERS_TABS = [
   { label: "Candidates", href: "/admin/candidates" },
 ];
 
+/** Learners → Community. */
 export const COMMUNITY_TABS = [
   { label: "Reports", href: "/admin/community" },
-  { label: "All Posts", href: "/admin/community/posts" },
+  { label: "All posts", href: "/admin/community/posts" },
 ];
 
+/** Live training → Enquiries & Leads (hidden while live training is off). */
 export const BOOKINGS_TABS = [
-  { label: "Lead Forms", href: "/admin/lead-forms" },
+  { label: "Lead forms", href: "/admin/lead-forms" },
   { label: "Submissions", href: "/admin/lead-forms/submissions" },
-  { label: "Office Hours", href: "/admin/office-hours" },
-  { label: "Advisor Slots", href: "/admin/advisor/slots" },
-  { label: "Advisor Enquiries", href: "/admin/advisor/enquiries" },
+  { label: "Office hours", href: "/admin/office-hours" },
+  { label: "Advisor slots", href: "/admin/advisor/slots" },
+  { label: "Advisor enquiries", href: "/admin/advisor/enquiries" },
 ];
 
-
+/** Settings → Integrations. */
 export const INTEGRATIONS_TABS = [
   { label: "Google Contacts", href: "/admin/google-contacts" },
   { label: "Google Calendar", href: "/admin/google-calendar" },
@@ -91,29 +118,26 @@ export const INTEGRATIONS_TABS = [
   { label: "Gmail", href: "/admin/gmail" },
 ];
 
-export const COMMERCE_TABS = [
-  { label: "Enrollments", href: "/admin/enrollments" },
-  { label: "Orders & Revenue", href: "/admin/orders" },
-  { label: "Premium & Subscriptions", href: "/admin/subscriptions" },
-];
-
+/** Learning → Courses. "Courses per page" lives in the Settings hub. */
 export const COURSES_TABS = [
-  { label: "All Courses", href: "/admin/courses" },
-  { label: "Content Library", href: "/instructor/content" },
-  { label: "Catalog Settings", href: "/admin/courses/settings" },
+  { label: "All courses", href: "/admin/courses" },
+  { label: "Content library", href: "/instructor/content" },
 ];
 
+/** Live training → Classrooms & Events (hidden while live training is off). */
 export const CLASSROOMS_TABS = [
   { label: "Classrooms", href: "/admin/classrooms" },
   { label: "Events", href: "/admin/events" },
 ];
 
+/** Learning → Paths & Certifications. */
 export const LEARNING_PATHS_TABS = [
-  { label: "Learning Paths", href: "/admin/learning-paths" },
+  { label: "Learning paths", href: "/admin/learning-paths" },
   { label: "Certifications", href: "/admin/certifications" },
 ];
 
+/** Settings → System. */
 export const SYSTEM_TABS = [
   { label: "Backups", href: "/admin/backups" },
-  { label: "Error Log", href: "/admin/errors" },
+  { label: "Error log", href: "/admin/errors" },
 ];

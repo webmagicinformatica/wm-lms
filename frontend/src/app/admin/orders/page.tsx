@@ -13,7 +13,6 @@ import { AdminOrdersFilters } from "@/components/admin/admin-orders-filters";
 import { ORDER_STATUS_FILTERS } from "@/lib/order-filters";
 import { Pagination } from "@/components/admin/pagination";
 import { PageSizeSelect } from "@/components/admin/page-size-select";
-import { AdminPageTabs, COMMERCE_TABS } from "@/components/admin/admin-page-tabs";
 
 const BASE_PATH = "/admin/orders";
 const SORT_KEYS = ["date", "amount"] as const;
@@ -88,11 +87,9 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-4 sm:p-8">
-      <AdminPageTabs tabs={COMMERCE_TABS} />
-
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex gap-1.5">
-          <li>Commerce</li>
+          <li>Revenue</li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-foreground">
             Orders

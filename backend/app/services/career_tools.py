@@ -25,18 +25,17 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.config import get_settings
-from app.core.access import not_expired_clause
 from app.database import AsyncSessionLocal
 from app.models.career_tools import JobAlertPref, MockInterview
 from app.models.job import JobOpportunity, JobStatus
 from app.models.job_assessment import JobAssessment
-from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionStatus
 from app.models.user import User
 from app.services.ai_providers import AIProviderError, ProviderConfig, complete
 from app.services.career_profile import get_career_profile, preference_fit
 from app.services.email_layout import button, wrap_email
 from app.services.job_assessments import _extract_json, _plain
 from app.services.job_feed import get_feed_settings
+from app.services.premium import premium_pass_holder_ids
 from app.services.site_visits import IST
 from app.services.skills import match_job, user_skills
 
@@ -291,17 +290,9 @@ def iso_week(now: datetime) -> str:
 
 
 async def premium_member_ids(db: AsyncSession) -> list:
-    return list(
-        set(
-            await db.scalars(
-                select(Subscription.user_id).where(
-                    Subscription.plan == SubscriptionPlan.PREMIUM,
-                    Subscription.status == SubscriptionStatus.ACTIVE,
-                    not_expired_clause(),
-                )
-            )
-        )
-    )
+    """Learners with a live Premium pass (admins are Premium too but don't get
+    job alerts)."""
+    return list(set(await db.scalars(premium_pass_holder_ids())))
 
 
 async def matches_for(db: AsyncSession, user_id, jobs: list[JobOpportunity]) -> list[tuple[JobOpportunity, int]]:

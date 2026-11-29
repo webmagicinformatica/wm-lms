@@ -28,7 +28,7 @@ export async function AdminShell({ children }: { children: React.ReactNode }) {
     <ToastProvider>
       <DashboardShell label="Admin menu" sidebar={<AdminSidebar badges={badges} liveTraining={features.live_training_enabled} />}>
         <div className="z-20 flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface px-4 sm:px-8 lg:sticky lg:top-0">
-          <AdminCommandPalette />
+          <AdminCommandPalette liveTraining={features.live_training_enabled} />
         </div>
         {children}
       </DashboardShell>

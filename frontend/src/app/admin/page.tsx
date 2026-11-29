@@ -305,7 +305,7 @@ export default async function AdminDashboardPage({
         <KpiCard label="Active learners" value={String(kpis.active_learners.current)} href="/admin/analytics">
           <Delta changePercent={kpis.active_learners.change_percent} suffix={previousLabel} />
         </KpiCard>
-        <KpiCard label="Active subscriptions" value={String(kpis.active_subscriptions.current)} href="/admin/subscriptions">
+        <KpiCard label="Active subscriptions" value={String(kpis.active_subscriptions.current)} href="/admin/premium">
           <span
             className={`text-sm font-medium ${
               subsNet > 0

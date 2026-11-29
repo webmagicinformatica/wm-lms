@@ -63,7 +63,7 @@ export default async function AdminUserDetailPage({
           <span className="min-w-0 break-words">{user.name}</span>
           <span className="flex flex-wrap items-center gap-2 text-sm font-normal tracking-normal">
             <RoleBadge role={user.role} />
-            {user.has_premium_access && (
+            {user.is_premium && (
               <Badge tone="green">
                 <ShieldCheckIcon className="h-3 w-3" />
                 Premium
@@ -132,8 +132,11 @@ export default async function AdminUserDetailPage({
             ) : (
               <p className="text-sm text-muted">No live subscription.</p>
             )}
-            <Link href="/admin/subscriptions" className="w-fit text-sm font-medium underline underline-offset-2 hover:text-accent">
-              Manage subscriptions
+            <Link
+              href={`/admin/premium?q=${encodeURIComponent(user.email)}`}
+              className="w-fit text-sm font-medium underline underline-offset-2 hover:text-accent"
+            >
+              Manage Premium
             </Link>
           </SectionCard>
 

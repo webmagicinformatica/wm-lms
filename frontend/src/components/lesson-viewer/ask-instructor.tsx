@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { hasOldPlanPremiumPerks } from "@/lib/access";
 import { apiFetch } from "@/lib/api-client";
 import { CourseCatalogDetail, InstructorSlot, InstructorSlotPublic } from "@/lib/types";
 import type { Role } from "@/lib/session";
@@ -14,13 +15,14 @@ export function showAskInstructor(liveTrainingEnabled: boolean, role: Role | nul
   return liveTrainingEnabled && (role === "STUDENT" || role === "ADMIN");
 }
 
-/** Contents of the "Ask instructor" dialog: the booking panel on the
- * Premium plan, otherwise an upgrade prompt. */
+/** Contents of the "Ask instructor" dialog: the booking panel when the old
+ * Premium plan's perks are open to this user, otherwise an upgrade prompt. */
 export async function AskInstructorContent({ course }: { course: CourseCatalogDetail }) {
-  const hasPremiumAccess = await apiFetch<{ has_premium_access: boolean }>("/api/me/premium-access").then(
-    (r) => r.has_premium_access,
-  );
-  if (!hasPremiumAccess) {
+  // Old-plan perk (open to all while old subscriptions are off; otherwise a
+  // live PREMIUM subscription, which a Premium Career pass also is), not the
+  // Premium Career rule; booking itself is gated by the instructor_connect
+  // plan feature on the backend.
+  if (!(await hasOldPlanPremiumPerks())) {
     return (
       <div className="flex flex-col gap-3 text-sm text-muted">
         <p>

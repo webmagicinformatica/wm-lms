@@ -3,7 +3,7 @@ import { apiFetch } from "@/lib/api-client";
 import { CatalogSettings } from "@/lib/types";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { updateCatalogSettingsAction } from "./actions";
-import { AdminPageTabs, COURSES_TABS } from "@/components/admin/admin-page-tabs";
+import Link from "next/link";
 
 export default async function AdminCourseCatalogSettingsPage({
   searchParams,
@@ -15,12 +15,24 @@ export default async function AdminCourseCatalogSettingsPage({
   const settings = await apiFetch<CatalogSettings>("/api/admin/catalog-settings");
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-4 p-8">
-      <AdminPageTabs tabs={COURSES_TABS} />
+    <main className="flex w-full flex-1 flex-col gap-4 p-4 sm:p-8">
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
+        <ol className="flex gap-1.5">
+          <li>
+            <Link href="/admin/settings" className="hover:text-foreground">
+              Settings
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="text-foreground">
+            Courses per page
+          </li>
+        </ol>
+      </nav>
       <div>
-        <h1 className="text-xl font-semibold">Catalog Settings</h1>
+        <h1 className="text-xl font-semibold">Courses per page</h1>
         <p className="mt-1 text-sm text-muted">
-          Controls how the public course catalog at /courses is paginated.
+          How many courses each page of the public course catalog at /courses shows.
         </p>
       </div>
 

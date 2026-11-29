@@ -326,7 +326,7 @@ export function AdminUsersTable({
                             </span>
                           )}
                         </span>
-                      ) : user.has_premium_access ? (
+                      ) : user.role !== "STUDENT" ? (
                         <span className="text-muted">Staff</span>
                       ) : (
                         <span className="text-muted">—</span>

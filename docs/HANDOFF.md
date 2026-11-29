@@ -70,14 +70,14 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 
 | Area | Where (code) | Admin |
 |---|---|---|
-| Self-paced courses, labs, quizzes, certificates (LinkedIn share) | `routes/courses*`, `app/courses`, `components/lesson-viewer` | Content → Courses |
-| **Site switches** (live training OFF, subscriptions OFF, all courses free ON, lesson discussions, AI assistant, Premium on/off) | `models/site_features.py`, `services/site_features.py` | Settings → Site Features |
-| **Mock tests** (exam mode, Razorpay, per-certification packs) | `models/mock_test.py`, `routes/mock_tests.py`, `services/mock_import.py`, `app/mock-tests` | Content → Mock Tests (stats, question editor, JSON import). Format: `docs/mock-tests.md` |
-| **Premium Career** (₹399/30 days, ₹1,999/year; prices + feature list = the PREMIUM plan definition) | `services/premium.py`, `routes/premium.py`, `app/premium` | Careers & Sales → Premium & Subscriptions → *Plan & prices* / *Members' passes*; Learners → Premium Members |
-| Premium onboarding (situation, target roles, CV, profile) | `models/career_profile.py`, `routes/onboarding.py`, `app/student/onboarding` | Premium Members |
-| Verified skills + job matching | `services/skills.py`, `routes/career.py`, `app/student/career` | Careers & Sales → Jobs & Candidates |
+| Self-paced courses, labs, quizzes, certificates (LinkedIn share) | `routes/courses*`, `app/courses`, `components/lesson-viewer` | Learning → Courses |
+| **Site switches** (live training OFF, subscriptions OFF, all courses free ON, lesson discussions, AI assistant, Premium on/off) | `models/site_features.py`, `services/site_features.py` | Settings → Site features |
+| **Mock tests** (exam mode, Razorpay, per-certification packs) | `models/mock_test.py`, `routes/mock_tests.py`, `services/mock_import.py`, `app/mock-tests` | Learning → Mock Tests (stats, question editor, JSON import). Format: `docs/mock-tests.md` |
+| **Premium Career** (₹399/30 days, ₹1,999/year; prices + feature list = the PREMIUM plan definition) | `services/premium.py`, `routes/premium.py`, `app/premium` | Revenue → Premium (Members, Plan & prices, Revenue; backend `routes/admin_premium.py`) |
+| Premium onboarding (situation, target roles, CV, profile) | `models/career_profile.py`, `routes/onboarding.py`, `app/student/onboarding` | Revenue → Premium → Members (onboarding column) |
+| Verified skills + job matching | `services/skills.py`, `routes/career.py`, `app/student/career` | Careers → Jobs (Candidates tab) |
 | AI job assessments, "Am I eligible?", AI career coach | `services/job_assessments.py`, `routes/job_readiness.py`, `app/jobs/[slug]/readiness` | job page in admin shows assessment + Regenerate |
-| **Job feed from company career pages** (Greenhouse, Lever, Ashby, SmartRecruiters, Workable public boards → title/location filter → dedupe → AI review → approval queue; daily after 06:00 IST from the hourly loop in `main.py`; roles that leave a board are unpublished) | `models/job_feed.py`, `services/job_feed.py`, `routes/job_feed.py`, `app/admin/job-feed` | Careers & Sales → Job Feed & Approvals (queue, Companies, Feed settings); script `fetch_jobs` |
+| **Job feed from company career pages** (Greenhouse, Lever, Ashby, SmartRecruiters, Workable public boards → title/location filter → dedupe → AI review → approval queue; daily after 06:00 IST from the hourly loop in `main.py`; roles that leave a board are unpublished) | `models/job_feed.py`, `services/job_feed.py`, `routes/job_feed.py`, `app/admin/job-feed` | Careers → Job Feed & Approvals (queue, Companies, Feed settings); script `fetch_jobs` |
 | **Apply tools per job** (ATS score of the CV vs the job: matched/missing keywords, rule-based formatting checks, edits; AI cover letter in 4 tones, editable) on the job's "Am I eligible?" page | `models/career_tools.py`, `services/career_tools.py`, `routes/career_tools.py`, `components/career/apply-kit.tsx` | n/a |
 | **Application tracker + weekly job alerts** (Saved → Applied → Interview → Offer/Rejected with notes; saving a job adds it as Saved; Monday 09:00 IST email of last week's jobs matching skills/target roles, per-learner on/off) | same files, `app/student/applications` | n/a (alert emails appear in Email → Send Logs as `job_alert`) |
 | **AI mock interviews** (6 questions one at a time, each answer scored 0–10 with feedback and a model answer, overall score and summary; uses the job's ready-made interview questions when available) | same files, `app/student/interviews`, `components/career/mock-interview.tsx` | n/a |
@@ -87,12 +87,44 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 | AI Models (Anthropic, Azure OpenAI, OpenAI-compatible) | `services/ai_providers.py`, `routes/ai_providers.py` | Settings → AI Models |
 | Referrals (2 qualified sign-ups = 1 free mock test) | `services/referrals.py` | |
 | YouTube subscribe prompts with click tracking (`/yt?from=…`) | `routes/youtube.py`, `components/youtube-prompt.tsx` | dashboard tile |
-| Push notifications, daily report email, visitor counter, blog, SEO | various | Engagement, Settings |
+| Push notifications, daily report email, visitor counter, blog, SEO | various | Settings → Email & notifications / Website & SEO; Learning → Blog |
+
+### Who is Premium
+
+One rule, decided only in `backend/app/services/premium.py`: **a user is Premium if they are an admin, or hold an
+ACTIVE PREMIUM subscription (a pass) whose `current_period_end` is empty or in the future.** Instructors are not
+Premium by role. Expired passes stop counting at once (no cron; `core.access.not_expired_clause`). Code that needs
+the pass conditions in SQL uses `and_(*premium_pass_clauses())`; never write ACTIVE + end date inline again.
+
+| Need | Use | Who gets `True` |
+|---|---|---|
+| Is this user Premium (route gates: CV, career tools, onboarding, AI coach, every mock-test pack, jobs once Premium is on) | `has_premium(db, user)` | admin; live pass |
+| Same, for a page of users (admin tables, CSV) | `premium_user_ids(db, ids)` | admin; live pass |
+| Same, in SQL (list filters/counts) | `is_premium_clause()` on `User` | admin; live pass |
+| Pass holders only (weekly job alerts) | `premium_pass_holder_ids()` | live pass (no admins) |
+| API: the visitor's own status | `GET /api/premium` → `active` (frontend `getPremiumStatus()`) | admin; live pass |
+| API: admin users / candidates | `is_premium` field | admin; live pass |
+
+Separate checks that are **not** "is Premium" (kept as they were, named for what they are):
+
+| Check | Where | Who gets `True` |
+|---|---|---|
+| Course content | `has_course_access` (core/access.py) | admin; the course's instructor; active enrollment; any live subscription, including a Premium pass, for courses marked "included in subscription" |
+| Old-plan perks: CV upload on the profile, "Ask instructor" prompt | `has_old_plan_premium_perks` (core/access.py), `GET /api/me/old-plan-perks`, frontend `hasOldPlanPremiumPerks()` | admin, instructor; **everyone while old subscriptions are switched off**; otherwise a live PREMIUM subscription (old plan or a live Premium pass) |
+| Per-plan features (`job_board`, `instructor_connect`) | `has_plan_feature` / `require_plan_feature`, `GET /api/me/plan-features` | admin, instructor; `job_board` follows `has_premium` while Premium is on; everyone while old subscriptions are off; otherwise the flag of the live subscription's plan (a live Premium pass gets the PREMIUM plan's flags) |
+| Mock-test packs | `user_owns_pack` (routes/mock_tests.py) | admin; a paid order for the pack; `has_premium` while Premium is on |
 
 Student dashboard: the sidebar is kept short (Dashboard; Learn: My Learning, Certificates, Browse Catalog; Career: Career & Jobs, Premium; Community). Rewards and Refer Friends have no sidebar entry; they open from the dashboard's Rewards strip (P2-18). Related pages are hubs with tabs (`components/student/hub-tabs.tsx`): **My Learning** = Courses / Paths & tracks / Bookmarks, **Career & Jobs** = Jobs for you / CV Builder / Applications / Mock interviews, **Rewards** = Milestones / Achievements / Leaderboard. "Paths & tracks" (`/student/my-courses/tracks`, API `GET /api/student/tracks`) returns `following` (tracks the learner started with **Start this track**, stored in `track_enrollments`), `touched` (not started, but the learner takes some of their courses) and `recommended` (ranked by shared tags), each with per-course progress (P2-19). The dashboard home (`app/student/page.tsx`, P2-17) has no hub tabs: it is built from `components/student/dashboard/*` (Continue card or new-learner welcome, Today panel, Career snapshot, two track slots filled from following then touched then recommended, keep learning, rewards strip with Refer a friend, saved lessons/live sessions), with every read done in parallel by `lib/student-dashboard.ts` so one failing endpoint only hides its own card. Its Career snapshot's locked state is the page's only upgrade prompt.
 
-Admin menu groups: Overview, Content, Learners, Careers & Sales, Engagement, Settings (incl. **All Settings** hub page),
-System. Items for switched-off areas are hidden.
+Admin menu groups (P3-03, `components/admin/admin-nav.ts`): Overview (Dashboard, Analytics) · Learning (Courses,
+Mock Tests, Paths & Certifications, Blog, Ratings & Reviews, Certificates & Records, Gamification) · Learners (Users,
+Enrollments, Community, Newsletter, Course Waitlist) · Revenue (Premium, Orders) · Careers (Jobs, Job Feed & Approvals)
+· Settings (one item opening the **Settings hub** at `/admin/settings`). The hub's cards and links are defined once in
+`components/admin/admin-settings-hub.ts` (Site & features incl. Courses per page, AI models, Website & SEO, Email &
+notifications incl. Push notifications, Integrations, System: Backups, Error log); the sidebar's Settings item lights up
+for every one of those pages and the command palette lists each page once. Tab sets in `admin-page-tabs.tsx` only
+group pages of one area. Items for switched-off areas (live training: Classrooms & Events, Enquiries & Leads) are hidden
+from the sidebar and palette.
 
 ## 6. Admin scripts (no admin login needed)
 

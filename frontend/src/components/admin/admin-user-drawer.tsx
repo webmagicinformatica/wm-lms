@@ -252,8 +252,8 @@ export function AdminUserDrawer({
                       "—"
                     )}
                   </dd>
-                  <dt className="text-muted">Premium access</dt>
-                  <dd>{user.has_premium_access ? "Yes" : "No"}</dd>
+                  <dt className="text-muted">Premium</dt>
+                  <dd>{user.is_premium ? "Yes" : "No"}</dd>
                   <dt className="text-muted">Last active</dt>
                   <dd>{user.last_active_at ? formatDate(user.last_active_at) : "Never"}</dd>
                   <dt className="text-muted">Community</dt>
@@ -308,7 +308,7 @@ export function AdminUserDrawer({
                       {sub.current_period_end && ` · until ${formatDate(sub.current_period_end)}`}
                     </span>
                     <Link
-                      href="/admin/subscriptions"
+                      href={`/admin/premium?q=${encodeURIComponent(user.email)}`}
                       className="ml-auto font-medium underline underline-offset-2 hover:text-accent"
                     >
                       Manage

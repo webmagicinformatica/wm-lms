@@ -29,7 +29,7 @@ export default async function AdminSmtpSettingsPage({
     <main className="flex w-full flex-1 flex-col gap-6 p-8">
       <AdminPageTabs tabs={MAIL_TABS} />
       <div>
-        <h1 className="text-xl font-semibold">SMTP Settings</h1>
+        <h1 className="text-xl font-semibold">Email (SMTP)</h1>
         <p className="text-sm text-muted">
           Configure the outbound mail server used for every email the app sends. Works with Gmail,
           SendGrid, and AWS SES via their SMTP relay endpoints, or any custom SMTP server. If a Gmail

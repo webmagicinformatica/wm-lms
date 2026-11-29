@@ -4,6 +4,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **Phase 3: Admin clarity** (#117). One **Premium** area (Revenue → Premium): Members (status, dates, days left,
+  paid/granted, onboarding; grant, extend +30/+365, cancel; filters, search, CSV), Plan & prices, Revenue (pass sales,
+  no MRR). Old subscription pages redirect; old Trial/Standard plans show only while switched on. One rule for "is
+  Premium" (active, unexpired pass, or admin) everywhere. Admin menu regrouped: Overview, Learning, Learners, Revenue,
+  Careers, Settings (one hub with cards).
+
 - **Fixes from the error log** (#116): the daily come-back reminders no longer fail in bulk (emails queue, 4 at a
   time, instead of exhausting the database); deleting a course that has discussion posts explains why instead of
   crashing. **Header**: plan shown as small text under your name. **Student menu**: Jobs for you, CV Builder,

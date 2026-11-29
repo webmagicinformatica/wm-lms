@@ -1,6 +1,6 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 3 · Admin clarity** (building; plan: BLUEPRINT v5) · Phases 2 and 2b shipped · Updated 29 Nov 2026
+**Current: Phase 2c · Upsell and navigation** (building) · Phase 3 shipped · Updated 29 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
@@ -69,9 +69,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P3-01 | in_progress | One Admin → Premium page (Members / Plan & prices / Revenue); old plans hidden | Full stack | Claude |
-| P3-02 | in_progress | One "is Premium" rule in code (replaces the three current definitions) | Backend | Claude |
-| P3-03 | in_progress | Admin menu regrouped; one settings hub; one home per setting | Frontend | Claude |
+| P3-01 | done | One Admin → Premium page (Members / Plan & prices / Revenue); old plans hidden (#117) | Full stack | Claude |
+| P3-02 | done | One "is Premium" rule in code (replaces the three current definitions) (#117) | Backend | Claude |
+| P3-03 | done | Admin menu regrouped; one settings hub; one home per setting (#117) | Frontend | Claude |
 
 ## Phase 4 · Onboarding and Career home
 

@@ -1581,7 +1581,8 @@ export type CandidateProfile = StudentProfile & {
   user_id: string;
   student_name: string;
   student_email: string;
-  has_premium_access: boolean;
+  /** Admin, or a live Premium pass (backend services/premium.py). */
+  is_premium: boolean;
 };
 
 // --- Admin user directory ---
@@ -1612,7 +1613,8 @@ export type AdminUser = {
   certificates_count: number;
   orders_count: number;
   total_spent: string;
-  has_premium_access: boolean;
+  /** Admin, or a live Premium pass (backend services/premium.py). */
+  is_premium: boolean;
   active_subscription: AdminSubscriptionSummary | null;
   student_profile: AdminStudentProfileSummary | null;
   community_banned: boolean;
