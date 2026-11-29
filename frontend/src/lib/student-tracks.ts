@@ -1,0 +1,60 @@
+export type TrackKind = "learning_path" | "career_track" | "certification";
+
+export type TrackCourse = {
+  course_id: string;
+  slug: string;
+  title: string;
+  thumbnail_url: string | null;
+  stage: string | null;
+  percent: number;
+  state: "done" | "in_progress" | "enrolled" | "not_enrolled";
+};
+
+export type StudentTrack = {
+  kind: TrackKind;
+  slug: string;
+  title: string;
+  description: string | null;
+  thumbnail_url: string | null;
+  url: string;
+  total_courses: number;
+  enrolled_courses: number;
+  completed_courses: number;
+  percent: number;
+  courses: TrackCourse[];
+  next_course: TrackCourse | null;
+  reason: string | null;
+};
+
+export type StudentTracks = {
+  following: StudentTrack[];
+  recommended: StudentTrack[];
+  counts: Record<TrackKind, number>;
+};
+
+export const KIND_META: Record<TrackKind, { label: string; plural: string; href: string; badge: string; bar: string; glow: string }> = {
+  learning_path: {
+    label: "Learning path",
+    plural: "Learning paths",
+    href: "/learning-paths",
+    badge: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
+    bar: "bg-sky-500",
+    glow: "from-sky-500/15",
+  },
+  career_track: {
+    label: "Career track",
+    plural: "Career tracks",
+    href: "/career-tracks",
+    badge: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
+    bar: "bg-violet-500",
+    glow: "from-violet-500/15",
+  },
+  certification: {
+    label: "Certification track",
+    plural: "Certification tracks",
+    href: "/certifications",
+    badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
+    bar: "bg-emerald-500",
+    glow: "from-emerald-500/15",
+  },
+};

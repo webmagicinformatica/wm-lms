@@ -6,6 +6,7 @@ import { Leaderboard, LeaderboardWindow } from "@/lib/types";
 import { LeaderboardList } from "@/components/leaderboard/leaderboard-list";
 import { EmptyState } from "@/components/ui/empty-state";
 import { TrophyIcon } from "@/components/ui/icons";
+import { HubTabs, REWARDS_TABS } from "@/components/student/hub-tabs";
 
 const WINDOWS: { key: LeaderboardWindow; label: string }[] = [
   { key: "all_time", label: "All-time" },
@@ -25,6 +26,7 @@ export default async function LeaderboardPage({
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <HubTabs tabs={REWARDS_TABS} label="Rewards" />
       <div className="flex max-w-3xl flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Leaderboard</h1>

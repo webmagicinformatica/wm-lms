@@ -6,6 +6,7 @@ import { BookmarkedLesson } from "@/lib/types";
 import { formatDuration, formatRelativeDate } from "@/lib/format";
 import { EmptyState } from "@/components/ui/empty-state";
 import { BookmarkIcon, ClockIcon } from "@/components/ui/icons";
+import { HubTabs, LEARNING_TABS } from "@/components/student/hub-tabs";
 
 export default async function BookmarksPage() {
   await requireRole("ADMIN", "STUDENT");
@@ -14,6 +15,7 @@ export default async function BookmarksPage() {
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <HubTabs tabs={LEARNING_TABS} label="My learning" />
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Bookmarks</h1>
         <p className="mt-1 text-sm text-muted">

@@ -12,6 +12,8 @@ import { PushOptIn } from "@/components/push-opt-in";
 
 import { MyCoursesToolbar } from "./my-courses-toolbar";
 import { COURSE_TABS, CourseSort, PANEL_ID, parseSort, parseTab, tabId } from "./filters";
+import { HubTabs, LEARNING_TABS } from "@/components/student/hub-tabs";
+import { KIND_META, type StudentTracks } from "@/lib/student-tracks";
 
 function sortEnrollments(list: StudentEnrollmentSummary[], sort: CourseSort): StudentEnrollmentSummary[] {
   const sorted = [...list];
@@ -39,12 +41,14 @@ export default async function MyCoursesPage({
   const sort = parseSort(params.sort);
   const q = (params.q ?? "").trim();
 
-  const [enrollments, certificates] = await Promise.all([
+  const [enrollments, certificates, tracks] = await Promise.all([
     // Slim SQL-aggregate rows; the full /api/student/enrollments payload
     // (nested course tree per enrollment) isn't needed for the cards.
     getEnrollmentSummaries(),
     apiFetch<Certificate[]>("/api/student/certificates").catch(() => [] as Certificate[]),
+    apiFetch<StudentTracks>("/api/student/tracks").catch(() => null),
   ]);
+  const myTracks = (tracks?.following ?? []).filter((t) => t.completed_courses < t.total_courses).slice(0, 3);
   const active = enrollments.filter((e) => e.status === "ACTIVE");
   const certificateByCourse = new Map(
     certificates.filter((c) => c.status === "ISSUED" && c.course_id).map((c) => [c.course_id as string, c]),
@@ -64,9 +68,10 @@ export default async function MyCoursesPage({
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <HubTabs tabs={LEARNING_TABS} label="My learning" />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">My Courses</h1>
+          <h1 className="text-2xl font-bold tracking-tight">My Learning</h1>
           <p className="mt-1 text-sm text-muted">
             {active.length} enrolled · {inProgress.length} in progress · {completed.length} completed
           </p>
@@ -78,6 +83,37 @@ export default async function MyCoursesPage({
           Explore catalog
         </Link>
       </div>
+
+      {myTracks.length > 0 && (
+        <section aria-label="Your tracks" className="flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Your tracks</h2>
+            <Link href="/student/my-courses/tracks" className="text-sm font-medium text-accent hover:text-accent-hover">
+              All paths &amp; tracks →
+            </Link>
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {myTracks.map((t) => (
+              <Link
+                key={`${t.kind}-${t.slug}`}
+                href="/student/my-courses/tracks"
+                className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4 hover:border-accent/60"
+              >
+                <span className={`w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${KIND_META[t.kind].badge}`}>
+                  {KIND_META[t.kind].label}
+                </span>
+                <span className="truncate font-medium text-foreground">{t.title}</span>
+                <span className="h-1.5 overflow-hidden rounded-full bg-border" aria-hidden>
+                  <span className={`block h-full ${KIND_META[t.kind].bar}`} style={{ width: `${t.percent}%` }} />
+                </span>
+                <span className="text-xs text-muted">
+                  {Math.round(t.percent)}% · {t.completed_courses}/{t.total_courses} courses
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <PushOptIn audience="student" />
 
