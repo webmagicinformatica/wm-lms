@@ -15,7 +15,7 @@ from app.core.deps import require_role
 from app.database import get_db
 from app.models.ai_provider import AIProvider
 from app.models.user import Role, User
-from app.services.ai_providers import KINDS, PRESETS, AIProviderError, complete, config_from_row
+from app.services.ai_providers import KINDS, PRESETS, AIProviderError, complete, config_from_row, list_models
 
 router = APIRouter(prefix="/api/admin/ai-providers", tags=["ai-providers"])
 
@@ -56,6 +56,19 @@ class ProviderWrite(BaseModel):
         return v
 
 
+class ModelsRequest(BaseModel):
+    kind: str
+    base_url: str | None = None
+    api_key: str | None = None
+    # When editing without re-typing the key, use the saved one.
+    provider_id: UUID | None = None
+
+
+class ModelsResult(BaseModel):
+    models: list[dict]
+    error: str | None = None
+
+
 class TestResult(BaseModel):
     ok: bool
     message: str
@@ -91,6 +104,22 @@ async def _get(db: AsyncSession, provider_id: UUID) -> AIProvider:
 @router.get("/presets")
 async def presets(_: User = Depends(require_role(Role.ADMIN))) -> list[dict]:
     return PRESETS
+
+
+@router.post("/models", response_model=ModelsResult)
+async def provider_models(
+    payload: ModelsRequest, _: User = Depends(require_role(Role.ADMIN)), db: AsyncSession = Depends(get_db)
+) -> ModelsResult:
+    """The model names a key can use, for the admin form's dropdown."""
+    key = (payload.api_key or "").strip()
+    if not key and payload.provider_id:
+        saved = await db.get(AIProvider, payload.provider_id)
+        if saved is not None:
+            key = config_from_row(saved).api_key
+    try:
+        return ModelsResult(models=await list_models(payload.kind, (payload.base_url or "").strip() or None, key))
+    except AIProviderError as exc:
+        return ModelsResult(models=[], error=str(exc))
 
 
 @router.get("", response_model=list[ProviderRead])

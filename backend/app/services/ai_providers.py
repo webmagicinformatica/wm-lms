@@ -11,6 +11,7 @@ working.
 """
 
 import logging
+import re
 from dataclasses import dataclass
 
 import anthropic
@@ -26,10 +27,24 @@ log = logging.getLogger(__name__)
 
 KINDS = ("anthropic", "openai_compatible")
 
-# Shown in the admin form to pre-fill a new connection. Model names are
-# examples; the admin types whichever model their account offers.
+# Claude models offered before a key is pasted (the live list replaces
+# these once the key is loaded). First one is the recommended default.
+ANTHROPIC_SUGGESTED = [
+    {"id": "claude-haiku-5-5", "label": "Claude Haiku 5.5 (fast, lowest cost, recommended)"},
+    {"id": "claude-sonnet-5-5", "label": "Claude Sonnet 5.5 (balanced)"},
+    {"id": "claude-opus-5-5", "label": "Claude Opus 5.5 (most capable Opus)"},
+]
+
+# Shown in the admin form to pre-fill a new connection. The model list for
+# each comes live from the provider (list_models) once a key is entered.
 PRESETS = [
-    {"label": "Anthropic (Claude)", "kind": "anthropic", "base_url": None, "model": "claude-haiku-5-5"},
+    {
+        "label": "Anthropic (Claude)",
+        "kind": "anthropic",
+        "base_url": None,
+        "model": "claude-haiku-5-5",
+        "suggested_models": ANTHROPIC_SUGGESTED,
+    },
     {"label": "OpenAI", "kind": "openai_compatible", "base_url": "https://api.openai.com/v1", "model": ""},
     {
         "label": "Google Gemini",
@@ -88,6 +103,50 @@ async def active_provider(db: AsyncSession) -> ProviderConfig | None:
     if settings.anthropic_api_key:
         return ProviderConfig("Anthropic (server setting)", "anthropic", None, settings.ai_assistant_model, settings.anthropic_api_key)
     return None
+
+
+# Models that can't hold a chat (OpenAI-style /models lists everything).
+NON_CHAT = re.compile(
+    r"embed|tts|whisper|dall-e|davinci|babbage|moderation|transcribe|audio|realtime|image|search|"
+    r"rerank|guard|vision-preview|speech|aqa|imagen|veo",
+    re.I,
+)
+
+
+async def list_models(kind: str, base_url: str | None, api_key: str) -> list[dict]:
+    """The models this key can use, newest/most relevant first, as
+    [{"id", "label"}]. Raises AIProviderError with a readable reason."""
+    if kind == "anthropic":
+        if not api_key:
+            return ANTHROPIC_SUGGESTED
+        client = anthropic.AsyncAnthropic(api_key=api_key, timeout=30, max_retries=1)
+        try:
+            models = [m async for m in client.models.list(limit=100)]
+        except anthropic.AuthenticationError as exc:
+            raise AIProviderError("The Anthropic API key was rejected.") from exc
+        except anthropic.APIError as exc:
+            raise AIProviderError("Couldn't load the model list from Anthropic.") from exc
+        return [{"id": m.id, "label": f"{m.display_name} ({m.id})"} for m in models]
+    if not base_url:
+        raise AIProviderError("Enter the API address first.")
+    headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
+    try:
+        async with httpx.AsyncClient(timeout=30) as client:
+            res = await client.get(base_url.rstrip("/") + "/models", headers=headers)
+    except httpx.HTTPError as exc:
+        raise AIProviderError(f"Couldn't reach {base_url}.") from exc
+    if res.status_code in (401, 403):
+        raise AIProviderError("The API key was rejected by the provider.")
+    if res.status_code >= 400:
+        raise AIProviderError(f"The provider didn't return a model list ({res.status_code}). Type the model name instead.")
+    try:
+        data = res.json()
+        items = data.get("data") if isinstance(data, dict) else data
+        ids = [str(m.get("id") or m.get("name")) for m in items if isinstance(m, dict)]
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise AIProviderError("The provider sent an unexpected model list. Type the model name instead.") from exc
+    ids = sorted({i.removeprefix("models/") for i in ids if i and not NON_CHAT.search(i)})
+    return [{"id": i, "label": i} for i in ids]
 
 
 async def complete(cfg: ProviderConfig, system: str, user_text: str, max_tokens: int = 4096) -> Completion:

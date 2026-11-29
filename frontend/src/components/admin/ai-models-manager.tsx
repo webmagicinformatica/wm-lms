@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   activateProviderAction,
   deleteProviderAction,
+  listModelsAction,
   saveProviderAction,
   testProviderAction,
 } from "@/app/admin/ai-models/actions";
@@ -21,7 +22,15 @@ export type AIProviderRow = {
   is_active: boolean;
 };
 
-export type Preset = { label: string; kind: "anthropic" | "openai_compatible"; base_url: string | null; model: string };
+export type ModelOption = { id: string; label: string };
+
+export type Preset = {
+  label: string;
+  kind: "anthropic" | "openai_compatible";
+  base_url: string | null;
+  model: string;
+  suggested_models?: ModelOption[];
+};
 
 const input =
   "w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none";
@@ -48,6 +57,41 @@ function ProviderForm({
   const [apiKey, setApiKey] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // New connection: Claude's suggestions straight away. Editing: the saved
+  // model, until "Refresh list" loads everything the key can use.
+  const [models, setModels] = useState<ModelOption[]>(() =>
+    initial
+      ? [{ id: initial.model, label: initial.model }]
+      : (presets.find((p) => p.kind === "anthropic")?.suggested_models ?? []),
+  );
+  const [modelsState, setModelsState] = useState<"idle" | "loading" | "loaded">("idle");
+  const [modelsError, setModelsError] = useState<string | null>(null);
+  const [typing, setTyping] = useState(false);
+
+  async function loadModels(over?: { kind?: Preset["kind"]; baseUrl?: string; apiKey?: string }) {
+    const k = over?.kind ?? kind;
+    const url = over?.baseUrl ?? baseUrl;
+    const key = over?.apiKey ?? apiKey;
+    if (k === "openai_compatible" && !url) return;
+    setModelsState("loading");
+    setModelsError(null);
+    const r = await listModelsAction({
+      kind: k,
+      base_url: k === "openai_compatible" ? url : null,
+      api_key: key || null,
+      provider_id: key ? null : (initial?.id ?? null),
+    });
+    setModels(r.models);
+    setModelsError(r.error);
+    setModelsState("loaded");
+    // Keep the chosen model if it's in the list; otherwise pick the first.
+    if (r.models.length > 0) {
+      setModel((m) => (r.models.some((x) => x.id === m) ? m : r.models[0].id));
+      setTyping(false);
+    } else {
+      setTyping(true);
+    }
+  }
 
   function applyPreset(label: string) {
     const p = presets.find((x) => x.label === label);
@@ -56,6 +100,11 @@ function ProviderForm({
     setName(p.label.replace(" (OpenAI-compatible)", ""));
     setBaseUrl(p.base_url ?? "");
     setModel(p.model);
+    setModels(p.suggested_models ?? []);
+    setModelsState("idle");
+    setModelsError(null);
+    setTyping(false);
+    if (apiKey) void loadModels({ kind: p.kind, baseUrl: p.base_url ?? "" });
   }
 
   async function save(e: React.FormEvent) {
@@ -89,20 +138,10 @@ function ProviderForm({
           </select>
         </label>
       )}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3">
         <label className="flex flex-col gap-1 text-sm">
           Name
           <input className={input} value={name} onChange={(e) => setName(e.target.value)} required maxLength={100} />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          Model
-          <input
-            className={input}
-            value={model}
-            onChange={(e) => setModel(e.target.value)}
-            required
-            placeholder={kind === "anthropic" ? "claude-haiku-5-5" : "model name from your provider"}
-          />
         </label>
       </div>
       {kind === "openai_compatible" && (
@@ -126,10 +165,57 @@ function ProviderForm({
           autoComplete="off"
           value={apiKey}
           onChange={(e) => setApiKey(e.target.value)}
+          onBlur={() => apiKey && void loadModels()}
           placeholder={initial?.has_key ? `Saved (…${initial.key_hint}). Leave blank to keep it.` : "Paste the key from your provider"}
         />
         <span className="text-xs text-muted">Stored encrypted. It&apos;s never shown again, only its last 4 characters.</span>
       </label>
+      <div className="flex flex-col gap-1 text-sm">
+        <span>Model</span>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          {models.length > 0 && !typing ? (
+            <select
+              className={input}
+              value={model}
+              onChange={(e) => {
+                if (e.target.value === "__other") {
+                  setTyping(true);
+                  setModel("");
+                } else setModel(e.target.value);
+              }}
+              aria-label="Model"
+            >
+              {models.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))}
+              <option value="__other">Other (type a model name)…</option>
+            </select>
+          ) : (
+            <input
+              className={input}
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+              required
+              aria-label="Model"
+              placeholder={modelsState === "loading" ? "Loading models…" : "Paste the key, then load the models (or type a name)"}
+            />
+          )}
+          <button
+            type="button"
+            onClick={() => loadModels()}
+            disabled={modelsState === "loading" || (kind === "openai_compatible" && !baseUrl)}
+            className={`${btn} shrink-0 justify-center border border-border`}
+          >
+            {modelsState === "loading" ? "Loading…" : models.length > 0 ? "Refresh list" : "Load models"}
+          </button>
+        </div>
+        {modelsError && <span className="text-xs text-red-600">{modelsError}</span>}
+        {modelsState === "loaded" && !modelsError && models.length > 0 && (
+          <span className="text-xs text-muted">{models.length} models available with this key.</span>
+        )}
+      </div>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
       <div className="flex gap-2">
         <button type="submit" disabled={busy} className={`${btn} bg-accent text-accent-foreground hover:bg-accent-hover`}>

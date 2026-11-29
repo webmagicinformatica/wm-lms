@@ -63,3 +63,16 @@ export async function testProviderAction(id: string): Promise<Result<{ ok: boole
     return fail(err, "Couldn't run the test.");
   }
 }
+
+export async function listModelsAction(input: {
+  kind: string;
+  base_url: string | null;
+  api_key: string | null;
+  provider_id: string | null;
+}): Promise<{ models: { id: string; label: string }[]; error: string | null }> {
+  try {
+    return await apiFetch("/api/admin/ai-providers/models", { method: "POST", body: JSON.stringify(input) });
+  } catch {
+    return { models: [], error: "Couldn't load the model list." };
+  }
+}
