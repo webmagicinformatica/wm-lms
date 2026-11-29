@@ -166,9 +166,15 @@ async def fulfill_order(db: AsyncSession, order: Order) -> None:
     (payments.py) and multi-item cart checkout (cart.py) so both stay on
     one enrollment path."""
     if order.premium_days:
-        from app.services.premium import grant_premium_days
+        from app.services.premium import grant_premium_days, premium_subscription
+        from app.services.premium_notifications import on_premium_purchase
 
-        await grant_premium_days(db, order)
+        had_pass = await premium_subscription(db, order.user_id) is not None
+        sub = await grant_premium_days(db, order)
+        # premium_welcome (or premium_renewed if they still had time left)
+        # carries the receipt, so the generic confirmation is only the fallback.
+        if await on_premium_purchase(db, order, sub, renewed=had_pass):
+            return
     elif order.mock_test_pack_id is not None:
         # Nothing to enroll: a PAID order with the pack id is the access grant.
         pass

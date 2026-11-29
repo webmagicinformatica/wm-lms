@@ -5,7 +5,7 @@ Visitors, page views, top pages and referrers (app.services.site_visits),
 new sign-ups, enrollments and top courses, active learners, lessons
 completed, certificates issued, quiz attempts and pass rate, new push
 subscribers, contact messages, "Notify me" sign-ups, new lesson ratings with
-their written reviews, emails sent/failed and site errors.
+their written reviews, Premium passes (name, plan, amount, New / Renewal / Granted), emails sent/failed and site errors.
 """
 
 import logging
@@ -32,6 +32,7 @@ from app.models.site_visit import SitePageView, SiteVisitor
 from app.models.youtube_click import YouTubeClick
 from app.models.user import Role, User
 from app.services.email_layout import AMBER, FONT, INK, LINE, MUTED, TEXT, button
+from app.services.premium_notifications import new_members_between
 from app.services.ratings import ReviewRow, reviews_between
 from app.services.site_visits import IST, today_ist
 
@@ -203,6 +204,32 @@ def _reviews_section(reviews: list[ReviewRow], site: str) -> str:
     return head + "".join(cards) + more + f'<p class="small"><a href="{site}/admin/ratings">See all ratings</a></p>'
 
 
+def _premium_section(members: list[dict], site: str) -> str:
+    counts = {tag: sum(1 for m in members if m["tag"] == tag) for tag in ("New", "Renewal", "Granted")}
+    split = ", ".join(
+        f"{n} {label}" for n, label in ((counts["New"], "new"), (counts["Renewal"], "renewals" if counts["Renewal"] != 1 else "renewal"), (counts["Granted"], "granted")) if n
+    )
+    head = f"<h2>Premium passes ({len(members)})</h2>" + (f'<p class="small">{split}</p>' if split else "")
+    if not members:
+        return head + '<p class="small">No new Premium passes.</p>'
+    cell = f"padding:8px 0;border-bottom:1px solid {LINE};font-family:{FONT};font-size:14px;color:{TEXT}"
+    rows = "".join(
+        f'<tr><td style="{cell}"><strong style="color:{INK}">{escape(m["name"] or m["email"])}</strong><br>'
+        f'<span style="font-size:12px;color:{MUTED}">{escape(m["email"])}</span></td>'
+        f'<td style="{cell};white-space:nowrap;padding-left:8px">{escape(m["plan"])}<br>'
+        f'<span style="font-size:12px;color:{MUTED}">{escape(m["tag"])}</span></td>'
+        f'<td align="right" style="{cell};font-weight:700;color:{INK};white-space:nowrap;padding-left:8px">{escape(m["amount"])}</td></tr>'
+        for m in members[:30]
+    )
+    more = f'<p class="small">…and {len(members) - 30} more.</p>' if len(members) > 30 else ""
+    return (
+        head
+        + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px">{rows}</table>'
+        + more
+        + f'<p class="small"><a href="{site}/admin/premium">Open Premium members</a></p>'
+    )
+
+
 async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
     """(subject, html body) for `day`."""
     now, before = await collect(db, day), await collect(db, day - timedelta(days=1))
@@ -246,6 +273,7 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
     ).one()
 
     reviews = await reviews_between(db, start, end)
+    premium_members = await new_members_between(db, start, end)
     low_reviews = sum(1 for r in reviews if r.rating <= 2)
 
     site = get_settings().frontend_base_url.rstrip("/")
@@ -284,6 +312,7 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
 {_tiles([("Active learners", now.active_learners, before.active_learners, "opened and finished a lesson"), ("Lessons completed", now.lessons_completed, before.lessons_completed),
          ("Quiz attempts", now.quiz_attempts, before.quiz_attempts, pass_rate), ("Certificates issued", now.certificates, before.certificates),
          ("Come-back reminders sent", now.reminders_sent, before.reminders_sent, "to students away a week or more"), ("Came back after a reminder", now.reminders_worked, before.reminders_worked, "opened a lesson again")])}
+{_premium_section(premium_members, site)}
 {_reviews_section(reviews, site)}
 {_list_table("Most enrolled courses", [(t, c) for t, c in top_courses], "No new enrollments.")}
 {_list_table("Top pages", [(p, v) for p, v in top_pages], "No visits recorded yet.")}

@@ -18,6 +18,7 @@ from app.models.job_feed import ATS_KINDS, CANDIDATE_STATUSES, JobCandidate, Job
 from app.models.user import Role, User
 from app.services import job_feed
 from app.services.job_assessments import generate_for_job
+from app.services.premium_notifications import notify_jobs_published
 
 router = APIRouter(prefix="/api/admin/job-feed", tags=["job-feed"])
 Admin = Depends(require_role(Role.ADMIN))
@@ -312,6 +313,7 @@ async def decide(
     if payload.action not in ("approve", "reject", "requeue"):
         raise HTTPException(400, "Unknown action")
     done = 0
+    approved: list[UUID] = []
     for cid in payload.ids:
         cand = await db.get(JobCandidate, cid, options=(selectinload(JobCandidate.source),))
         if cand is None:
@@ -321,6 +323,7 @@ async def decide(
                 continue
             job = await job_feed.approve(db, cand, admin)
             background_tasks.add_task(generate_for_job, job.id)
+            approved.append(job.id)
         elif payload.action == "reject":
             if cand.status == "approved" and cand.job_id:
                 job = await db.get(JobOpportunity, cand.job_id)
@@ -334,4 +337,8 @@ async def decide(
             cand.decided_at = None
             await db.commit()
         done += 1
+    if approved:
+        # One pass for the whole batch: member skills are worked out once, and
+        # a member matching several of these jobs gets one push, not several.
+        background_tasks.add_task(notify_jobs_published, approved)
     return {"done": done}

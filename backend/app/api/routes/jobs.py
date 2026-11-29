@@ -20,6 +20,7 @@ from app.models.career_tools import JobApplication
 from app.models.user import Role, User
 from app.schemas.job import JobCreate, JobListResponse, JobRead, JobUpdate
 from app.schemas.saved_job import SavedJobRead, SavedJobUpdate
+from app.services.premium_notifications import notify_job_published
 from app.services.taxonomy import get_or_create_tags
 
 router = APIRouter(prefix="/api", tags=["jobs"])
@@ -119,6 +120,7 @@ async def create_job(
     await db.refresh(job, attribute_names=["category", "tags"])
     if job.status == JobStatus.PUBLISHED:
         background_tasks.add_task(generate_for_job, job.id)
+        background_tasks.add_task(notify_job_published, job.id)
     return job
 
 
@@ -187,6 +189,9 @@ async def update_job(
     await db.refresh(job, attribute_names=["category", "tags"])
     if job.status == JobStatus.PUBLISHED and (not was_published or content_changed):
         background_tasks.add_task(generate_for_job, job.id)
+    if job.status == JobStatus.PUBLISHED and not was_published:
+        # Premium members it matches hear about it (once per job, see the ledger).
+        background_tasks.add_task(notify_job_published, job.id)
     return job
 
 

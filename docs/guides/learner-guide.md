@@ -81,6 +81,25 @@ get every pack with Premium.
 After buying Premium, a short onboarding asks about your situation, target roles and CV, so matching and
 the AI tools fit you.
 
+### Emails and reminders for Premium members
+
+- **Straight after you buy**: a welcome email with your receipt (plan, amount paid, payment date, valid until)
+  and your first steps (only the ones you haven't done yet). If you renew while your pass is still running, you get a short renewal receipt instead; the new
+  time starts where your old pass ends.
+- **Getting started** card on your dashboard: five first steps (finish setup, upload your CV, run an ATS
+  check, finish a mock interview, track an application). Each ticks itself off as you do it; the card
+  disappears when all are done, or hide it with the **×**.
+- **First week tips**: on day 1, 3 and 7, a short email, only for a step you haven't done yet.
+- **Job matches**: when a new job is a strong match (80% or more of your skills, or one of your target roles), a
+  notification, or an email if notifications are off in your browser. Several new matches at once arrive as one
+  notification, and at most one every 4 hours. A week after you mark a job **Applied** with no change, a reminder to follow up.
+  When you finish a course, a notification to add its skills to your CV.
+- **Before your pass ends**: reminders 7, 3 and 1 days before, on the day it ends and 3 days after, each with
+  a renew link. Passes never renew or charge by themselves. They stop as soon as you renew.
+
+We send at most one Premium email a day and nothing between 9 pm and 8 am. Turn **Premium tips**, **Job matches
+and follow-ups** and **Pass expiry reminders** on or off in **My Profile → Notifications**. Receipts always arrive.
+
 ### Where you'll see Premium (while it's on)
 
 - **Plan badge and menu**: the header shows a small **Free** or **Premium** badge. Open your profile menu
