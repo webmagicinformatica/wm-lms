@@ -20,6 +20,48 @@ export type JobMatch = {
   gap_courses: Record<string, { title: string; url: string }>;
   /** Looks like one of the learner's target roles (Premium onboarding). */
   target_fit?: boolean;
+  /** Listed pay below their expected CTC / asks for more experience (P4-01). */
+  fit_notes?: string[];
+};
+
+/** GET /api/career/home (backend app/api/routes/career_home.py), Premium only. */
+export type CareerHome = {
+  target_roles: string[];
+  onboarding_completed: boolean;
+  extras_needed: boolean;
+  top_jobs: JobMatch[];
+  good_matches: number;
+  total_jobs: number;
+  has_cv: boolean;
+  interview: {
+    role: string | null;
+    focus: string | null;
+    focus_reason: "weak_area" | "missing" | null;
+    in_progress_id: string | null;
+    in_progress_role: string | null;
+    answered: number;
+    total: number;
+    latest_id: string | null;
+    latest_role: string | null;
+    latest_score: number | null;
+    completed: number;
+  };
+  applications: {
+    counts: Record<"SAVED" | "APPLIED" | "INTERVIEW" | "OFFER" | "REJECTED", number>;
+    total: number;
+    follow_ups: { job_id: string; job_slug: string; job_title: string; company_name: string; applied_at: string; days: number }[];
+  };
+  readiness: {
+    attempt_id: string;
+    certification: string;
+    certification_slug: string;
+    exam_title: string;
+    percent: number;
+    pass_percent: number;
+    passed: boolean;
+    weakest_domain: string | null;
+    submitted_at: string;
+  } | null;
 };
 
 export type CareerMatches = {

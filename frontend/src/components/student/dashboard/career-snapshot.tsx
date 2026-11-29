@@ -200,7 +200,7 @@ export function CareerSnapshot({
         </div>
         {mode === "premium" && (
           <span className="max-sm:hidden">
-            <SeeAllLink href="/student/career">Career hub</SeeAllLink>
+            <SeeAllLink href="/student/career/home">Career home</SeeAllLink>
           </span>
         )}
       </div>
@@ -221,7 +221,7 @@ export function CareerSnapshot({
               Update your CV to sharpen your matches
             </Link>
             <span className="sm:hidden">
-              <SeeAllLink href="/student/career">Career hub</SeeAllLink>
+              <SeeAllLink href="/student/career/home">Career home</SeeAllLink>
             </span>
           </div>
         </>

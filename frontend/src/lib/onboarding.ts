@@ -14,7 +14,25 @@ export type OnboardingAnswers = {
   notice_period?: string;
   weekly_hours?: number | null;
   goals?: string;
+  // P4-01
+  current_ctc_lpa?: number | null;
+  expected_ctc_lpa?: number | null;
+  skill_ratings?: Record<string, number>;
+  weak_areas?: string[];
+  /** E.164; stored only (no WhatsApp messages are sent). */
+  whatsapp?: string;
+  education_degree?: string;
+  education_field?: string;
+  education_institution?: string;
+  graduation_year?: number | null;
+  /** Wizard step to resume at. */
+  last_step?: number | null;
 };
+
+/** Writes the P2-23 settings: instant = value alerts + weekly email, weekly = weekly email only, off = job alerts off. */
+export type JobAlertChoice = "instant" | "weekly" | "off";
+
+export const DEGREE_SUGGESTIONS = ["B.Tech / B.E.", "B.Sc", "BCA", "B.Com", "M.Tech / M.E.", "MCA", "M.Sc", "MBA", "Diploma"];
 
 export type OnboardingState = {
   answers: OnboardingAnswers;
@@ -27,11 +45,17 @@ export type OnboardingState = {
   portfolio_url: string;
   profile_skills: string[];
   verified_skills: string[];
+  /** Skills to self-rate: verified first, then what jobs for their target roles ask for. */
+  skill_options: string[];
+  job_alerts: JobAlertChoice;
+  /** Finished onboarding before the P4-01 fields: show the one-time "Complete your profile" card. */
+  extras_needed: boolean;
   choices: {
     status: Record<string, string>;
     experience_years: string[];
     timeline: Record<string, string>;
     work_modes: Record<string, string>;
+    job_alerts: Record<JobAlertChoice, string>;
   };
 };
 

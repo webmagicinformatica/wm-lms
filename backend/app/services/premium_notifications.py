@@ -406,8 +406,9 @@ def _fire_and_forget(coro) -> None:
 def _first_steps_html(steps: list[dict], returning: bool) -> str:
     """The first three unfinished steps, as numbered paragraphs (the first
     with a button); a dashboard button when everything is done."""
+    home = html.escape(site_url("/student/career/home"))
     if not steps:
-        return f'<a class="btn" href="{html.escape(site_url("/student"))}">Go to your dashboard</a>'
+        return f'<a class="btn" href="{home}">Open your Career home</a>'
     heading = "Pick up where you left off" if returning else (
         "Your first step" if len(steps) == 1 else f"{min(len(steps), 3)} first steps"
     )
@@ -420,6 +421,10 @@ def _first_steps_html(steps: list[dict], returning: bool) -> str:
             parts.append(f'</p><a class="btn" href="{url}">{html.escape(link)}</a>')
         else:
             parts.append(f' <a href="{url}">{html.escape(link)}</a></p>')
+    parts.append(
+        f'<p>Your <a href="{home}">Career home</a> keeps it all on one page: your best job matches, CV score, '
+        "next mock interview and applications.</p>"
+    )
     return "".join(parts)
 
 

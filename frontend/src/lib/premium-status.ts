@@ -14,6 +14,8 @@ export type PremiumStatus = {
   is_admin: boolean;
   onboarding_done: boolean;
   onboarding_completed: boolean;
+  /** Finished onboarding before the P4-01 fields: the one-time "Complete your profile" card. */
+  onboarding_extras_needed?: boolean;
   name: string;
   features: string[];
 };

@@ -22,6 +22,8 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { PushOptIn } from "@/components/push-opt-in";
 import { GoogleIcon, InfoIcon, MailIcon } from "@/components/ui/icons";
 import { ProfileFlash, ProfileTabs } from "@/app/student/profile/profile-tabs";
+import { CareerDetailsForm } from "@/components/onboarding/career-details-form";
+import type { OnboardingState } from "@/lib/onboarding";
 import { ProfileStrengthCard, StrengthItem } from "@/app/student/profile/profile-strength-card";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
@@ -85,6 +87,11 @@ export default async function StudentProfilePage() {
   // Premium email choices are shown to members (and to anyone whose pass
   // ended, so they can stop the "renew" reminders); never to admins.
   const showPremiumPrefs = Boolean(premium?.enabled && !premium.is_admin && (premium.active || subscription?.plan === "PREMIUM"));
+  // Premium members edit their onboarding answers (P4-01) under Career profile.
+  const onboarding =
+    premium?.enabled && premium.active
+      ? await apiFetch<OnboardingState>("/api/premium/onboarding").catch(() => null)
+      : null;
   const issuedCertificates = certificates.filter((c) => c.status === "ISSUED").length;
   const planLabel = subscription ? (PLAN_LABELS[subscription.plan] ?? subscription.plan) : null;
   const activeSubscription = subscription && isSubscriptionActive(subscription) ? subscription : null;
@@ -167,125 +174,128 @@ export default async function StudentProfilePage() {
   );
 
   const careerPanel = (
-    <form action={updateProfileAction} className={cardClass}>
-      <div>
-        <h2 className="text-lg font-semibold">Career profile</h2>
-        <p className="mt-1 text-sm text-muted">
-          This is what we share with recruiters who reach out looking for candidates.
-        </p>
-      </div>
-      <label className={labelClass}>
-        Headline
-        <input
-          name="headline"
-          maxLength={255}
-          defaultValue={profile?.headline ?? ""}
-          placeholder="e.g. Aspiring Backend Engineer"
-          className={fieldClass}
-        />
-        <span className={hintClass}>One line about what you do or want to do.</span>
-      </label>
-      <label className={labelClass}>
-        Skills
-        <input
-          name="skills"
-          placeholder="AWS, Kubernetes, Python"
-          defaultValue={profile ? formatTagNames(profile.skills) : ""}
-          className={fieldClass}
-        />
-        <span className={hintClass}>Separate skills with commas.</span>
-      </label>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <label className={labelClass}>
-          LinkedIn URL
-          <input
-            type="url"
-            name="linkedin_url"
-            inputMode="url"
-            autoComplete="url"
-            defaultValue={profile?.linkedin_url ?? ""}
-            placeholder="https://linkedin.com/in/..."
-            className={fieldClass}
-          />
-        </label>
-        <label className={labelClass}>
-          Portfolio / GitHub URL
-          <input
-            type="url"
-            name="portfolio_url"
-            inputMode="url"
-            defaultValue={profile?.portfolio_url ?? ""}
-            placeholder="https://..."
-            className={fieldClass}
-          />
-        </label>
-      </div>
-
-      <div className="flex flex-col gap-2 rounded-xl border border-border bg-background p-4">
-        <label htmlFor="profile-resume-url" className="flex items-center gap-2 text-sm font-medium">
-          CV / résumé URL
-          {!canAddCv && (
-            <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-foreground">Premium</span>
-          )}
-        </label>
-        <input
-          id="profile-resume-url"
-          type="url"
-          name="resume_url"
-          inputMode="url"
-          defaultValue={profile?.resume_url ?? ""}
-          placeholder="https://..."
-          disabled={!canAddCv}
-          className={`${fieldClass} disabled:cursor-not-allowed disabled:opacity-60`}
-        />
-        <input
-          id="profile-resume-file-name"
-          type="hidden"
-          name="resume_file_name"
-          defaultValue={profile?.resume_file_name ?? ""}
-          disabled={!canAddCv}
-        />
-        {canAddCv ? (
-          <>
-            <FileUploadField
-              targetInputId="profile-resume-url"
-              fileNameInputId="profile-resume-file-name"
-              kind="CV"
-              uploadAction={getStudentUploadUrlAction}
-            />
-            {profile?.resume_file_name && (
-              <p className={hintClass}>
-                Current file:{" "}
-                {profile.resume_url ? (
-                  <a
-                    href={profile.resume_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-foreground underline underline-offset-2"
-                  >
-                    {profile.resume_file_name}
-                  </a>
-                ) : (
-                  profile.resume_file_name
-                )}
-              </p>
-            )}
-          </>
-        ) : (
-          <p className={hintClass}>
-            Resume upload is a Premium perk.{" "}
-            <Link href="/pricing" className="font-medium text-foreground underline underline-offset-2">
-              Upgrade to Premium
-            </Link>{" "}
-            to add your resume and get discovered by recruiters.
+    <div className="flex flex-col gap-6">
+      <form action={updateProfileAction} className={cardClass}>
+        <div>
+          <h2 className="text-lg font-semibold">Career profile</h2>
+          <p className="mt-1 text-sm text-muted">
+            This is what we share with recruiters who reach out looking for candidates.
           </p>
-        )}
-      </div>
+        </div>
+        <label className={labelClass}>
+          Headline
+          <input
+            name="headline"
+            maxLength={255}
+            defaultValue={profile?.headline ?? ""}
+            placeholder="e.g. Aspiring Backend Engineer"
+            className={fieldClass}
+          />
+          <span className={hintClass}>One line about what you do or want to do.</span>
+        </label>
+        <label className={labelClass}>
+          Skills
+          <input
+            name="skills"
+            placeholder="AWS, Kubernetes, Python"
+            defaultValue={profile ? formatTagNames(profile.skills) : ""}
+            className={fieldClass}
+          />
+          <span className={hintClass}>Separate skills with commas.</span>
+        </label>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <label className={labelClass}>
+            LinkedIn URL
+            <input
+              type="url"
+              name="linkedin_url"
+              inputMode="url"
+              autoComplete="url"
+              defaultValue={profile?.linkedin_url ?? ""}
+              placeholder="https://linkedin.com/in/..."
+              className={fieldClass}
+            />
+          </label>
+          <label className={labelClass}>
+            Portfolio / GitHub URL
+            <input
+              type="url"
+              name="portfolio_url"
+              inputMode="url"
+              defaultValue={profile?.portfolio_url ?? ""}
+              placeholder="https://..."
+              className={fieldClass}
+            />
+          </label>
+        </div>
 
-      <div className="flex justify-end">
-        <SubmitButton className={primaryButton}>Save career profile</SubmitButton>
-      </div>
-    </form>
+        <div className="flex flex-col gap-2 rounded-xl border border-border bg-background p-4">
+          <label htmlFor="profile-resume-url" className="flex items-center gap-2 text-sm font-medium">
+            CV / résumé URL
+            {!canAddCv && (
+              <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-foreground">Premium</span>
+            )}
+          </label>
+          <input
+            id="profile-resume-url"
+            type="url"
+            name="resume_url"
+            inputMode="url"
+            defaultValue={profile?.resume_url ?? ""}
+            placeholder="https://..."
+            disabled={!canAddCv}
+            className={`${fieldClass} disabled:cursor-not-allowed disabled:opacity-60`}
+          />
+          <input
+            id="profile-resume-file-name"
+            type="hidden"
+            name="resume_file_name"
+            defaultValue={profile?.resume_file_name ?? ""}
+            disabled={!canAddCv}
+          />
+          {canAddCv ? (
+            <>
+              <FileUploadField
+                targetInputId="profile-resume-url"
+                fileNameInputId="profile-resume-file-name"
+                kind="CV"
+                uploadAction={getStudentUploadUrlAction}
+              />
+              {profile?.resume_file_name && (
+                <p className={hintClass}>
+                  Current file:{" "}
+                  {profile.resume_url ? (
+                    <a
+                      href={profile.resume_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-foreground underline underline-offset-2"
+                    >
+                      {profile.resume_file_name}
+                    </a>
+                  ) : (
+                    profile.resume_file_name
+                  )}
+                </p>
+              )}
+            </>
+          ) : (
+            <p className={hintClass}>
+              Resume upload is a Premium perk.{" "}
+              <Link href="/pricing" className="font-medium text-foreground underline underline-offset-2">
+                Upgrade to Premium
+              </Link>{" "}
+              to add your resume and get discovered by recruiters.
+            </p>
+          )}
+        </div>
+
+        <div className="flex justify-end">
+          <SubmitButton className={primaryButton}>Save career profile</SubmitButton>
+        </div>
+      </form>
+      {onboarding && <CareerDetailsForm initial={onboarding} />}
+    </div>
   );
 
   const securityPanel = (

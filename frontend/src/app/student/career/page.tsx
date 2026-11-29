@@ -28,7 +28,7 @@ export default async function CareerPage({ searchParams }: { searchParams: Promi
           You&apos;re all set. Jobs for your target roles are marked below; open one to check if you&apos;re ready and tailor your CV.
         </p>
       ) : (
-        <OnboardingNudge />
+        <OnboardingNudge showExtras={false} />
       )}
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Career</h1>

@@ -21,6 +21,20 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   5 sample questions with answers, FAQ, related courses and Course/FAQ structured data, listed in the sitemap.
   The importer can create a missing certification from an optional `certification` object. Sign-up now returns
   to `?next=`.
+- **Richer Premium onboarding and Career home** (P4-01, P4-02). Onboarding now has one topic per step with a
+  progress bar, **Skip this step** on optional steps and resume where you left off. New questions: current and
+  expected CTC (lakhs per year), 1-5 self-rating for your target roles' skills plus weak areas, education and
+  graduation year, how you want job alerts (instant / weekly / off, the same setting as Profile →
+  Notifications), and an optional WhatsApp number (stored only; nothing is sent). Members who finished
+  onboarding earlier get a one-time **Complete your profile** card; everything is editable in My Profile →
+  Career profile. Jobs whose listed pay is below your expected CTC, or that ask for far more experience, move
+  down your matches; mock interviews and the AI coach focus on your weak areas; education fills an empty CV.
+  New **Career home** (first item under Career, and where you land after onboarding and from the welcome
+  email): top 3 matches, CV score with the next fix, the next mock interview to practise, applications by stage
+  with follow-ups due, and your latest mock-test result. Free learners see a locked preview.
+  Review fixes: **Skip this step** now throws away what you typed on that step; pay, self-ratings and weak areas
+  never go into AI cover letters or tailored CVs; new members no longer see the "Complete your profile" card;
+  **Edit** on Career home opens just the situation and goal steps; up to 12 skill ratings, each clearable.
 
 - **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
   certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track
