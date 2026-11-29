@@ -1,7 +1,7 @@
 /**
  * Certification vendors, used to group certification tracks on
  * /certifications (anchored sections `#aws`, `#azure`...) and in the site
- * menu's "Certifications & mock tests" column. Tracks are matched by title
+ * menu's "Certifications" column. Tracks are matched by title
  * first (titles start with the vendor name), then by their linked cert names.
  */
 export const CERT_VENDORS = [

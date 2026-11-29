@@ -7,7 +7,7 @@ import type { LearnColumn, LearnLink } from "@/lib/site-menu";
 export type NavCatalog = {
   course_count: number;
   practice_lab_course_count: number;
-  popular_courses: { title: string; slug: string; image_url: string | null; lesson_count: number }[];
+  popular_courses: { id: string; title: string; slug: string; image_url: string | null; lesson_count: number }[];
   categories: { id: string; name: string; slug: string; course_count: number }[];
   career_track_count: number;
   career_tracks: NavTrack[];
@@ -66,7 +66,8 @@ export function learnColumns(catalog: NavCatalog | null): LearnColumn[] {
   columns.push({
     id: "courses",
     title: "Courses",
-    blurb: "Self-paced, with hands-on labs",
+    // Only promise labs when the catalog has some.
+    blurb: c && c.practice_lab_course_count > 0 ? "Self-paced, with hands-on labs" : "Self-paced, at your own pace",
     links: [
       // Browse by topic once there are a few; until then show the most
       // popular courses themselves, with their images.
@@ -81,6 +82,7 @@ export function learnColumns(catalog: NavCatalog | null): LearnColumn[] {
             href: `/courses/${course.slug}`,
             summary: plural(course.lesson_count, "lesson"),
             image: course.image_url,
+            seed: course.id, // same seed as its card on /courses
           }))),
       ...(c && c.practice_lab_course_count > 0
         ? [{ label: "Practice labs", href: "/courses?practice_labs=1", count: c.practice_lab_course_count }]
@@ -99,6 +101,7 @@ export function learnColumns(catalog: NavCatalog | null): LearnColumn[] {
         href: `/learning-paths/${t.slug}`,
         summary: t.summary,
         image: t.image_url,
+        seed: t.title, // same seed as its card on /learning-paths
       })),
       all: {
         label: c.career_track_count > c.career_tracks.length ? `All ${c.career_track_count} career tracks` : "All career tracks",
@@ -128,8 +131,10 @@ export function learnColumns(catalog: NavCatalog | null): LearnColumn[] {
     }
     columns.push({
       id: "certifications",
-      title: "Certifications & mock tests",
-      blurb: "Exam prep by vendor",
+      // Short title so the column header stays on one line at 1280px; the
+      // blurb and the highlighted row cover mock tests.
+      title: "Certifications",
+      blurb: c.mock_test_count > 0 ? "Exam prep and mock tests" : "Exam prep by vendor",
       links,
       feature:
         c.mock_test_count > 0
@@ -147,7 +152,7 @@ export function learnColumns(catalog: NavCatalog | null): LearnColumn[] {
     columns.push({
       id: "learning-paths",
       title: "Learning paths",
-      blurb: "One technology, end to end",
+      blurb: "One stack, in depth",
       links: c.learning_paths.map((p) => ({
         label: p.title,
         href: `/learning-paths/${p.slug}`,

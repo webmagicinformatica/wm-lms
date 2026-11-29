@@ -64,9 +64,10 @@ with the assistant switch off, nobody sees an Ask AI tab.
   (popular courses while there are fewer than 3 categories), the top career tracks with their image and
   one line, certifications by vendor (AWS, Azure, Google Cloud...) with a Mock tests link, and learning
   paths. Visitors and free learners see a Premium panel in it; members see their career tools. New
-  catalog items appear within about 5 minutes.
+  catalog items, and changes such as unpublishing, show in the menu within about 7 minutes (it is cached).
 - **Your items**: a "Learn" dropdown (or links to courses, learning paths, certifications or mock tests)
-  is replaced by the mega menu. An item pointing at `/jobs` renames the Jobs link. Other items (Blog,
+  is replaced by the mega menu. **Jobs** takes logged-out visitors to the public page about the Premium
+  jobs feed (`/jobs/locked`) and signed-in learners to their jobs; an item pointing at `/jobs` renames it. Other items (Blog,
   Community...) stay in the top bar in your order, up to 4 links plus any other dropdowns.
 - **Moved to the footer**: About, Contact, Pricing (and similar company/legal pages) and links past the 4
   are listed in the footer's bottom row (unless a footer column already links there) and under the phone

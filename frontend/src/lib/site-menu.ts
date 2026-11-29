@@ -1,3 +1,4 @@
+import { isHiddenHref } from "@/lib/site-features";
 import type { MenuItem } from "@/lib/types";
 
 /**
@@ -28,7 +29,10 @@ export type LearnLink = {
   /** Small trailing count ("12"), or a one-line description under the label. */
   count?: number;
   summary?: string | null;
+  /** Set (even to null) for rows shown with a cover tile; null falls back to a colour cover. */
   image?: string | null;
+  /** Seeds the colour cover when there's no image (same seed as the item's card). */
+  seed?: string;
 };
 
 export type LearnColumn = {
@@ -74,6 +78,31 @@ function under(href: string | null, prefixes: string[]): boolean {
 
 export function isCatalogHref(href: string | null): boolean {
   return under(href, CATALOG_PREFIXES);
+}
+
+/**
+ * Admin items minus links into switched-off areas (Admin > Site features),
+ * and any dropdown left with nothing in it. The header, the footer and the
+ * admin Site Menu page all split the menu after this, so they agree.
+ */
+export function visibleMenuItems(items: MenuItem[], hidden: string[]): MenuItem[] {
+  return items
+    .filter((item) => !isHiddenHref(item.href, hidden))
+    .map((item) => ({ ...item, children: item.children.filter((c) => !isHiddenHref(c.href, hidden)) }))
+    .filter((item) => item.href || item.children.length > 0);
+}
+
+/** Labels of admin items (or sub-items) that visibleMenuItems drops. */
+export function hiddenMenuLabels(items: MenuItem[], hidden: string[]): string[] {
+  const labels: string[] = [];
+  for (const item of items) {
+    if (isHiddenHref(item.href, hidden)) {
+      labels.push(item.label);
+      continue;
+    }
+    for (const child of item.children) if (isHiddenHref(child.href, hidden)) labels.push(child.label);
+  }
+  return labels;
 }
 
 export type SplitSiteMenu = {

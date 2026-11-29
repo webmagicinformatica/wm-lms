@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { FooterSettings, SiteMenu } from "@/lib/types";
-import { splitSiteMenu } from "@/lib/site-menu";
+import { splitSiteMenu, visibleMenuItems } from "@/lib/site-menu";
 import { HIGHLIGHT_STAT_ICON_MAP, SOCIAL_ICON_MAP } from "@/lib/footer-icons";
 import { ChevronDownIcon, CloudIcon } from "@/components/ui/icons";
 import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
@@ -55,9 +55,10 @@ export async function SiteFooter() {
   const footerPaths = new Set(
     [...footer.columns.flatMap((c) => c.links), ...footer.legal_links].map((l) => pathOf(l.href)),
   );
-  const movedLinks = splitSiteMenu(menu.items)
+  // Split the same visible items as the header, so hidden links never take a top-bar slot.
+  const movedLinks = splitSiteMenu(visibleMenuItems(menu.items, hidden))
     .moved.flatMap((item) => (item.href ? [{ label: item.label, href: item.href }] : []))
-    .filter((link) => !isHiddenHref(link.href, hidden) && !footerPaths.has(pathOf(link.href)));
+    .filter((link) => !footerPaths.has(pathOf(link.href)));
   const bottomLinks = [...movedLinks, ...footer.legal_links];
 
   return (

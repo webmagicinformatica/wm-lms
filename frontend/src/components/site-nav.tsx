@@ -31,6 +31,7 @@ import {
 import type { LearnColumn, LearnLink, LearnMenu, LearnPanel } from "@/lib/site-menu";
 import { MenuItem } from "@/lib/types";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { CourseBanner } from "@/components/course-banner";
 
 const ICON_MAP: Record<string, typeof HomeIcon> = {
   home: HomeIcon,
@@ -118,49 +119,45 @@ function useDismiss(open: boolean, close: () => void, root: React.RefObject<HTML
   }, [open, close, root, button]);
 }
 
-/** Image for a career track row: its picture, or a monogram tile when it has none. */
-function TrackThumb({ src, title, className }: { src?: string | null; title: string; className: string }) {
-  if (src) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt="" loading="lazy" className={`${className} object-cover ring-1 ring-border`} />
-    );
-  }
-  const initials = title
-    .split(/\s+/)
-    .filter((w) => /^[A-Za-z0-9]/.test(w))
-    .slice(0, 2)
-    .map((w) => w[0].toUpperCase())
-    .join("");
+/**
+ * Cover tile for a course or track row: its picture through next/image (a
+ * ~96px file, not the full cover), else the same seeded colour cover its
+ * card uses on /courses and /learning-paths. `load` false renders an empty
+ * tile of the same size, so the closed desktop panel downloads nothing.
+ */
+function NavThumb({ link, size, load = true }: { link: LearnLink; size: "md" | "sm"; load?: boolean }) {
+  const box = `${size === "md" ? "h-11 w-11" : "h-9 w-9"} relative shrink-0 overflow-hidden rounded-lg ring-1 ring-border`;
+  if (!load) return <span aria-hidden="true" className={`${box} block bg-background`} />;
   return (
-    <span
-      aria-hidden="true"
-      className={`${className} flex items-center justify-center bg-gradient-to-br from-accent/35 via-accent/15 to-accent/5 text-xs font-bold text-foreground ring-1 ring-accent/25`}
-    >
-      {initials}
-    </span>
+    <CourseBanner
+      thumbnailUrl={link.image ?? null}
+      seed={link.seed ?? link.label}
+      sizes={size === "md" ? "44px" : "36px"}
+      alt=""
+      className={box}
+    />
   );
 }
 
-function MegaLink({ link, onNavigate }: { link: LearnLink; onNavigate: () => void }) {
+function MegaLink({ link, onNavigate, loadImages }: { link: LearnLink; onNavigate: () => void; loadImages: boolean }) {
   const base =
     "group flex rounded-lg outline-none transition-colors hover:bg-background focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-accent";
   if (link.image !== undefined) {
     return (
-      <Link href={link.href} onClick={onNavigate} className={`${base} items-start gap-3 px-2 py-2`}>
-        <TrackThumb src={link.image} title={link.label} className="h-11 w-11 shrink-0 rounded-lg" />
+      <Link href={link.href} onClick={onNavigate} title={link.label} className={`${base} items-start gap-3 px-2 py-2`}>
+        <NavThumb link={link} size="md" load={loadImages} />
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="line-clamp-1 text-sm font-medium leading-snug text-foreground">{link.label}</span>
+          <span className="line-clamp-2 text-sm font-medium leading-snug text-foreground">{link.label}</span>
           {link.summary && <span className="line-clamp-2 text-xs leading-snug text-muted">{link.summary}</span>}
         </span>
       </Link>
     );
   }
   return (
-    <Link href={link.href} onClick={onNavigate} className={`${base} items-center justify-between gap-3 px-2.5 py-1.5`}>
+    <Link href={link.href} onClick={onNavigate} title={link.label} className={`${base} items-center justify-between gap-3 px-2.5 py-1.5`}>
       <span className="flex min-w-0 flex-col">
-        <span className="truncate text-sm text-foreground">{link.label}</span>
-        {link.summary && <span className="truncate text-xs text-muted">{link.summary}</span>}
+        <span className="line-clamp-2 text-sm leading-snug text-foreground">{link.label}</span>
+        {link.summary && <span className="line-clamp-1 text-xs text-muted">{link.summary}</span>}
       </span>
       {link.count !== undefined && (
         <span className="shrink-0 rounded-full bg-background px-2 py-0.5 text-xs tabular-nums text-muted transition-colors group-hover:bg-surface">
@@ -171,29 +168,30 @@ function MegaLink({ link, onNavigate }: { link: LearnLink; onNavigate: () => voi
   );
 }
 
-function MegaColumn({ column, onNavigate }: { column: LearnColumn; onNavigate: () => void }) {
+function MegaColumn({ column, onNavigate, loadImages }: { column: LearnColumn; onNavigate: () => void; loadImages: boolean }) {
   const Icon = COLUMN_ICON[column.id];
   const headingId = `learn-col-${column.id}`;
+  // Columns with cover tiles (career tracks, popular courses) get more room for their titles.
+  const wide = column.links.some((l) => l.image !== undefined);
   return (
-    <section
-      aria-labelledby={headingId}
-      className={`flex min-w-0 flex-col ${column.id === "career-tracks" ? "flex-[1.4]" : "flex-1"}`}
-    >
+    <section aria-labelledby={headingId} className={`flex min-w-0 flex-col ${wide ? "flex-[1.4]" : "flex-1"}`}>
       <div className="flex items-center gap-2.5 px-2.5">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-foreground">
+        {/* Icon tile only where the columns have room for it next to the title. */}
+        <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-foreground min-[1400px]:flex">
           <Icon className="h-4 w-4" />
         </span>
         <div className="min-w-0">
-          <h2 id={headingId} className="text-sm font-semibold text-foreground">
+          {/* Not a heading: the panel is in every page's HTML, before its <h1>. */}
+          <p id={headingId} className="text-sm font-semibold text-foreground">
             {column.title}
-          </h2>
+          </p>
           <p className="text-xs text-muted">{column.blurb}</p>
         </div>
       </div>
       <ul className="mt-3 flex flex-col gap-0.5">
         {column.links.map((link) => (
           <li key={link.href}>
-            <MegaLink link={link} onNavigate={onNavigate} />
+            <MegaLink link={link} onNavigate={onNavigate} loadImages={loadImages} />
           </li>
         ))}
       </ul>
@@ -213,7 +211,7 @@ function MegaColumn({ column, onNavigate }: { column: LearnColumn; onNavigate: (
       <Link
         href={column.all.href}
         onClick={onNavigate}
-        className="mt-auto inline-flex items-center gap-1 self-start rounded-md px-2.5 pt-3 text-sm font-semibold text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent"
+        className="mt-2 inline-flex items-center gap-1 self-start rounded-md px-2.5 py-1 text-sm font-semibold text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent"
       >
         {column.all.label}
         <span aria-hidden="true" className="text-accent">
@@ -290,6 +288,10 @@ function PremiumPanel({ panel, onNavigate, compact = false }: { panel: Exclude<L
  */
 function LearnMegaMenu({ menu, pathname }: { menu: LearnMenu; pathname: string }) {
   const [open, setOpen] = useState(false);
+  // Cover images only mount once the menu is first opened or hovered, so
+  // the closed (laid-out but invisible) panel doesn't download them on
+  // every page view. Links and text stay in the DOM for crawlers.
+  const [hasOpened, setHasOpened] = useState(false);
   const [openPath, setOpenPath] = useState(pathname);
   const openedByHover = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -301,6 +303,7 @@ function LearnMegaMenu({ menu, pathname }: { menu: LearnMenu; pathname: string }
     setOpenPath(pathname);
     setOpen(false);
   }
+  if (open && !hasOpened) setHasOpened(true);
 
   const clearTimer = () => {
     if (timer.current) clearTimeout(timer.current);
@@ -318,6 +321,8 @@ function LearnMegaMenu({ menu, pathname }: { menu: LearnMenu; pathname: string }
   function onPointerEnter(event: React.PointerEvent) {
     if (event.pointerType !== "mouse") return;
     clearTimer();
+    // Start fetching covers during the hover-intent delay.
+    setHasOpened(true);
     if (!open) {
       timer.current = setTimeout(() => {
         openedByHover.current = true;
@@ -390,7 +395,7 @@ function LearnMegaMenu({ menu, pathname }: { menu: LearnMenu; pathname: string }
         <div className={`mx-auto grid w-full max-w-7xl gap-6 px-6 py-6 ${menu.panel ? "grid-cols-[minmax(0,1fr)_17rem]" : "grid-cols-1"}`}>
           <div className="flex gap-5">
             {columns.map((column) => (
-              <MegaColumn key={column.id} column={column} onNavigate={close} />
+              <MegaColumn key={column.id} column={column} onNavigate={close} loadImages={hasOpened} />
             ))}
           </div>
           {menu.panel && <PremiumPanel panel={menu.panel} onNavigate={close} />}
@@ -465,6 +470,8 @@ export type SiteNavProps = {
   /** Admin Site Menu items kept in the top bar (lib/site-menu.ts). */
   topLinks: MenuItem[];
   jobsLabel: string;
+  /** /jobs for signed-in users, /jobs/locked (public Premium teaser) for visitors. */
+  jobsHref: string;
   /** Premium link: visitors and free learners only, while Premium is on. */
   premiumHref: string | null;
 };
@@ -474,13 +481,13 @@ export type SiteNavProps = {
  * admin's top links (Blog, Community...). How the admin Site Menu maps onto
  * this is documented in lib/site-menu.ts.
  */
-export function SiteNav({ learn, topLinks, jobsLabel, premiumHref }: SiteNavProps) {
+export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref }: SiteNavProps) {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
       <LearnMegaMenu menu={learn} pathname={pathname} />
-      <Link href="/jobs" className={linkClass(isActive(pathname, "/jobs"))} aria-current={isActive(pathname, "/jobs") ? "page" : undefined}>
+      <Link href={jobsHref} className={linkClass(isActive(pathname, "/jobs"))} aria-current={isActive(pathname, "/jobs") ? "page" : undefined}>
         <BriefcaseIcon className="hidden h-4 w-4 min-[1400px]:block" />
         {jobsLabel}
       </Link>
@@ -565,6 +572,7 @@ export function MobileNav({
   learn,
   topLinks,
   jobsLabel,
+  jobsHref,
   premiumHref,
   moved,
   loggedIn,
@@ -680,11 +688,9 @@ export function MobileNav({
                   <ul className="flex flex-col gap-0.5">
                     {column.links.map((link) => (
                       <li key={link.href}>
-                        <Link href={link.href} onClick={done} className={subLinkClass}>
-                          {link.image !== undefined && (
-                            <TrackThumb src={link.image} title={link.label} className="h-9 w-9 shrink-0 rounded-lg" />
-                          )}
-                          <span className="min-w-0 flex-1 truncate">{link.label}</span>
+                        <Link href={link.href} onClick={done} title={link.label} className={subLinkClass}>
+                          {link.image !== undefined && <NavThumb link={link} size="sm" />}
+                          <span className="line-clamp-2 min-w-0 flex-1 leading-snug">{link.label}</span>
                           {link.count !== undefined && (
                             <span className="rounded-full bg-background px-2 py-0.5 text-xs tabular-nums text-muted">
                               {link.count}
@@ -733,7 +739,7 @@ export function MobileNav({
               <div className="my-2 border-t border-border" />
 
               <Link
-                href="/jobs"
+                href={jobsHref}
                 onClick={done}
                 aria-current={isActive(pathname, "/jobs") ? "page" : undefined}
                 className={rowClass(isActive(pathname, "/jobs"))}

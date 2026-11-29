@@ -11,6 +11,8 @@ class NavCategory(BaseModel):
 
 
 class NavCourse(BaseModel):
+    # Seeds the colour cover when the course has no image (same as its card).
+    id: UUID
     title: str
     slug: str
     image_url: str | None

@@ -1,7 +1,8 @@
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { SiteMenu } from "@/lib/types";
-import { MAX_TOP_LINKS, splitSiteMenu } from "@/lib/site-menu";
+import { MAX_TOP_LINKS, hiddenMenuLabels, splitSiteMenu, visibleMenuItems } from "@/lib/site-menu";
+import { getSiteFeatures, hiddenPathPrefixes } from "@/lib/site-features";
 import { MenuItemEditor } from "@/components/admin/menu-item-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { updateSiteMenuAction } from "./actions";
@@ -14,8 +15,11 @@ export default async function AdminSiteMenuPage({
 }) {
   await requireRole("ADMIN");
   const { error, success } = await searchParams;
-  const menu = await apiFetch<SiteMenu>("/api/admin/site-menu");
-  const split = splitSiteMenu(menu.items);
+  const [menu, features] = await Promise.all([apiFetch<SiteMenu>("/api/admin/site-menu"), getSiteFeatures()]);
+  // Same filtering as the header and footer, so this box shows what visitors see.
+  const hidden = hiddenPathPrefixes(features);
+  const split = splitSiteMenu(visibleMenuItems(menu.items, hidden));
+  const hiddenLabels = hiddenMenuLabels(menu.items, hidden);
 
   return (
     <main className="flex w-full flex-1 flex-col gap-4 p-8">
@@ -42,7 +46,9 @@ export default async function AdminSiteMenuPage({
           <li>
             <span className="font-medium text-foreground">Jobs</span> and{" "}
             <span className="font-medium text-foreground">Premium</span> are always in the top bar (Premium only
-            for visitors and free learners). An item pointing at /jobs sets the Jobs label.
+            for visitors and free learners). Jobs takes logged-out visitors to the public page that explains
+            the Premium jobs feed, and signed-in learners to their jobs. An item pointing at /jobs sets the
+            Jobs label.
           </li>
           <li>
             <span className="font-medium text-foreground">Top bar now:</span>{" "}
@@ -55,6 +61,12 @@ export default async function AdminSiteMenuPage({
             pages (About, Contact, Pricing) and links past the limit are listed there instead (the footer skips
             any it already links to). Home isn&rsquo;t shown: the logo links home.
           </li>
+          {hiddenLabels.length > 0 && (
+            <li>
+              <span className="font-medium text-foreground">Not shown:</span> {hiddenLabels.join(", ")} (hidden
+              while that area is switched off in Site features).
+            </li>
+          )}
         </ul>
       </section>
 

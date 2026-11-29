@@ -177,6 +177,7 @@ async def _load(db: AsyncSession) -> NavCatalogRead:
         practice_lab_course_count=practice_lab_course_count,
         popular_courses=[
             NavCourse(
+                id=c.id,
                 title=c.title,
                 slug=c.slug,
                 image_url=c.thumbnail_url,

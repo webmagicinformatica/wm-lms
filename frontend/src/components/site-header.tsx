@@ -9,9 +9,9 @@ import { SearchBox } from "@/components/search-box";
 import { ProfileMenu } from "@/components/profile-menu";
 import { CloudIcon, CartIcon } from "@/components/ui/icons";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
-import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
+import { getSiteFeatures, hiddenPathPrefixes } from "@/lib/site-features";
 import { getNavCatalog, learnColumns } from "@/lib/nav-catalog";
-import { LearnMenu, splitSiteMenu } from "@/lib/site-menu";
+import { LearnMenu, splitSiteMenu, visibleMenuItems } from "@/lib/site-menu";
 
 const ROLE_HOME: Record<string, string> = {
   ADMIN: "/admin",
@@ -47,13 +47,8 @@ export async function SiteHeader() {
   // instead; admins and instructors get neither.
   const upsell = (!me || isStudent) && shouldUpsell(premium);
   const member = isStudent && Boolean(premium?.enabled && premium.active);
-  // Drop links into switched-off areas (Admin > Site features), and any
-  // dropdown left with nothing in it.
-  const hidden = hiddenPathPrefixes(features);
-  const items = rawMenu.items
-    .filter((item) => !isHiddenHref(item.href, hidden))
-    .map((item) => ({ ...item, children: item.children.filter((c) => !isHiddenHref(c.href, hidden)) }))
-    .filter((item) => item.href || item.children.length > 0);
+  // Drop links into switched-off areas (Admin > Site features).
+  const items = visibleMenuItems(rawMenu.items, hiddenPathPrefixes(features));
   // The admin Site Menu supplies the top links; Learn is generated from the
   // catalog (mapping documented in lib/site-menu.ts).
   const { topLinks, jobsLabel, moved } = splitSiteMenu(items);
@@ -69,7 +64,10 @@ export async function SiteHeader() {
         ? { kind: "member" }
         : null,
   };
-  const nav = { learn, topLinks, jobsLabel: jobsLabel ?? "Jobs", premiumHref: upsell ? "/premium?from=nav" : null };
+  // /jobs needs an account; visitors go to the public page that explains the
+  // Premium jobs feed (free learners are redirected there by /jobs itself).
+  const jobsHref = me ? "/jobs" : "/jobs/locked";
+  const nav = { learn, topLinks, jobsLabel: jobsLabel ?? "Jobs", jobsHref, premiumHref: upsell ? "/premium?from=nav" : null };
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
