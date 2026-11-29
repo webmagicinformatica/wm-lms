@@ -62,7 +62,7 @@ export const SETTINGS_HUB: SettingsHubCard[] = [
     title: "Email & notifications",
     note: "How the site reaches learners by email and browser push.",
     links: [
-      { label: "Email sending", href: "/admin/mail/smtp", text: "Which service sends the site's email (Azure Communication Services), plus backup SMTP." },
+      { label: "Email sending", href: "/admin/mail/smtp", text: "How every email is sent (Azure Communication Services), with a backup SMTP server." },
       { label: "Email triggers", href: "/admin/mail/triggers", text: "Which emails go out, when, and their wording." },
       { label: "Send logs", href: "/admin/mail/logs", text: "Every email send attempt, with its status." },
       { label: "Push notifications", href: "/admin/notifications", text: "Browser push, come-back reminders and the daily report email." },

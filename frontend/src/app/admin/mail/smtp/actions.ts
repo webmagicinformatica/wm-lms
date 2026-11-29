@@ -28,10 +28,12 @@ export async function updateSmtpSettingsAction(formData: FormData) {
     encryption: formData.get("encryption"),
     from_email: String(formData.get("from_email") ?? "").trim(),
     from_name: String(formData.get("from_name") ?? "").trim(),
-    notify_email: String(formData.get("notify_email") ?? "").trim(),
     is_active: formData.get("is_active") === "on",
   };
   if (password) payload.password = password;
+  // In Azure mode Notify email has its own form, so the backup form omits it;
+  // only send it when the field was on the submitted form.
+  if (formData.has("notify_email")) payload.notify_email = String(formData.get("notify_email") ?? "").trim();
 
   try {
     await apiFetch<SmtpSettings>("/api/admin/mail/smtp", {
@@ -43,7 +45,23 @@ export async function updateSmtpSettingsAction(formData: FormData) {
   }
 
   revalidatePath(PATH);
-  redirect(`${PATH}?success=${encodeURIComponent("SMTP settings saved.")}`);
+  redirect(`${PATH}?success=${encodeURIComponent("Email settings saved.")}`);
+}
+
+/** Saves only Notify email (the reply-to); the backend PUT is a partial
+ * update, so every other SMTP field stays as it is. */
+export async function updateNotifyEmailAction(formData: FormData) {
+  try {
+    await apiFetch<SmtpSettings>("/api/admin/mail/smtp", {
+      method: "PUT",
+      body: JSON.stringify({ notify_email: String(formData.get("notify_email") ?? "").trim() }),
+    });
+  } catch (err) {
+    handleActionError(err);
+  }
+
+  revalidatePath(PATH);
+  redirect(`${PATH}?success=${encodeURIComponent("Email settings saved.")}`);
 }
 
 export async function testSmtpAction(formData: FormData) {
