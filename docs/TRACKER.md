@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 2 · Premium awareness and conversion** (planning) · Updated 29 Nov 2026
+**Current: Phase 2 · Premium awareness and conversion** (improving the plan) · Updated 29 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 16 | 0 | 13 | 8 |
+| 17 | 1 | 12 | 6 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -14,8 +14,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| P2-01 | Answer the Phase 2 decision questions (asked in chat) | Chat |
-| Y-07 | Approve the proposed `CLAUDE.md` update (the new working rules; Claude may not edit that file itself) | Chat |
 | Y-01 | **Change the admin password** (it was shared in chat) | Your profile |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers & Sales → Job Feed & Approvals |
 | Y-03 | Turn on Premium Career when ready to sell (Phase 2 upgrade prompts only show while it's on) | Admin → Premium & Subscriptions → Plan & prices |
@@ -27,8 +25,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P2-01 | blocked | Decisions: scope and order, free-user AI assistant, multi-agent builds | Decision | You |
-| P2-02 | todo | Improve the Phase 2 plan before building (BLUEPRINT "Improved before building") | Planning | Claude |
+| P2-01 | done | Decisions: order 2a→2b→2c→2d; free learners get a locked AI tab with a sample answer; multi-agent builds with model routing; `CLAUDE.md` updated | Decision | You |
+| P2-02 | in_progress | Improve the Phase 2 plan before building (BLUEPRINT "Improved before building") | Planning | Claude |
 | P2-03 | todo | 2a Plan badge in header and profile menu; "Upgrade to Premium" in profile menu; Upgrade in site menu | Frontend | Claude |
 | P2-04 | todo | 2a Dashboard banner for free learners: what Premium adds for them | Frontend | Claude |
 | P2-05 | todo | 2b Locked "Ask AI" in lessons for free learners (sample Q&A + upgrade) | Full stack | Claude |

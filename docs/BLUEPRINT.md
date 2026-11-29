@@ -68,6 +68,10 @@ monthly plans.
 | 29 Nov | Claude may open PRs, merge and deploy without asking each time. |
 | 29 Nov | The student sidebar stays short; related pages are hubs with tabs. Being on a track = enrolled in any of its courses. |
 | 29 Nov | Process: this blueprint + tracker + changelog + guides as .md files in GitHub (not Claude artifacts). |
+| 29 Nov | Phase 2 order: 2a plan visibility → 2b locked AI assistant → 2c jobs and CV inside learning → 2d upgrade moments. |
+| 29 Nov | Free learners see the AI assistant as a locked tab with one sample question and answer and an Upgrade button (no AI cost for free users). |
+| 29 Nov | Builds use multiple agents with model routing; a different agent reviews finished work. |
+| 29 Nov | `CLAUDE.md` updated with this process. |
 
 ## 4. How we work
 
