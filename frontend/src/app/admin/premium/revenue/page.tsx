@@ -77,7 +77,8 @@ export default async function AdminPremiumRevenuePage() {
       description={
         <>
           Premium Career pass sales from paid orders. Passes are one-time payments that don&apos;t renew, so this is sales, not
-          recurring revenue. Mock-test pack and course sales are in{" "}
+          recurring revenue. Mock tests are part of Premium, so they count here; pack sales from before (or while Premium is
+          switched off) and course sales are in{" "}
           <Link href="/admin/orders" className="text-accent underline">Orders</Link>.
         </>
       }

@@ -72,7 +72,7 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 |---|---|---|
 | Self-paced courses, labs, quizzes, certificates (LinkedIn share) | `routes/courses*`, `app/courses`, `components/lesson-viewer` | Learning → Courses |
 | **Site switches** (live training OFF, subscriptions OFF, all courses free ON, lesson discussions, AI assistant, Premium on/off) | `models/site_features.py`, `services/site_features.py` | Settings → Site features |
-| **Mock tests** (exam mode, Razorpay, per-certification packs) | `models/mock_test.py`, `routes/mock_tests.py`, `services/mock_import.py`, `app/mock-tests` | Learning → Mock Tests (stats, question editor, JSON import). Format: `docs/mock-tests.md` |
+| **Mock tests** (exam mode; included in Premium, sold per pack only while Premium is off; free 15-question readiness check; AI tutor + study plan for members; placement cards on course/lesson/dashboard/job pages) | `models/mock_test.py`, `routes/mock_tests.py`, `routes/mock_readiness.py`, `services/mock_readiness.py`, `services/mock_import.py`, `app/mock-tests`, `components/mock-tests` | Learning → Mock Tests (stats, readiness checks, question editor, JSON import). Everything: `docs/mock-tests.md` |
 | **Premium Career** (₹399/30 days, ₹1,999/year; prices + feature list = the PREMIUM plan definition) | `services/premium.py`, `routes/premium.py`, `app/premium` | Revenue → Premium (Members, Plan & prices, Revenue; backend `routes/admin_premium.py`) |
 | Premium onboarding (situation, target roles, CV, profile) | `models/career_profile.py`, `routes/onboarding.py`, `app/student/onboarding` | Revenue → Premium → Members (onboarding column) |
 | Verified skills + job matching | `services/skills.py`, `routes/career.py`, `app/student/career` | Careers → Jobs (Candidates tab) |
@@ -113,7 +113,8 @@ Separate checks that are **not** "is Premium" (kept as they were, named for what
 | Course content | `has_course_access` (core/access.py) | admin; the course's instructor; active enrollment; any live subscription, including a Premium pass, for courses marked "included in subscription" |
 | Old-plan perks: CV upload on the profile, "Ask instructor" prompt | `has_old_plan_premium_perks` (core/access.py), `GET /api/me/old-plan-perks`, frontend `hasOldPlanPremiumPerks()` | admin, instructor; **everyone while old subscriptions are switched off**; otherwise a live PREMIUM subscription (old plan or a live Premium pass) |
 | Per-plan features (`job_board`, `instructor_connect`) | `has_plan_feature` / `require_plan_feature`, `GET /api/me/plan-features` | admin, instructor; `job_board` follows `has_premium` while Premium is on; everyone while old subscriptions are off; otherwise the flag of the live subscription's plan (a live Premium pass gets the PREMIUM plan's flags) |
-| Mock-test packs | `user_owns_pack` (routes/mock_tests.py) | admin; a paid order for the pack; `has_premium` while Premium is on |
+| Mock-test packs (full exams) | `pack_access` / `user_owns_pack` (routes/mock_tests.py) | admin; a paid order for the pack (kept for good); `has_premium` while Premium is on. New pack orders answer 409 while Premium is on |
+| Mock AI tutor, study plan | `_is_member` (routes/mock_readiness.py) | Premium on **and** `has_premium` (pack buyers get static explanations only) |
 
 ### Premium notifications (P2-23)
 

@@ -19,6 +19,38 @@ export type MockAttemptSummary = {
   passed: boolean | null;
 };
 
+export type MockReadinessStatus = {
+  question_count: number;
+  duration_minutes: number;
+  latest: {
+    id: string;
+    started_at: string;
+    submitted_at: string | null;
+    score: number | null;
+    total: number | null;
+    percent: number | null;
+    label: string | null;
+  } | null;
+  running_attempt_id: string | null;
+  next_available_at: string | null;
+  can_start: boolean;
+};
+
+export type MockSampleQuestion = {
+  id: string;
+  type: "single" | "multiple";
+  choose: number;
+  domain: string | null;
+  prompt: string;
+  options: string[];
+  correct: number[];
+  explanation: string | null;
+  references: { title: string; url: string }[];
+};
+
+/** How a learner has the full exams; null = no access. */
+export type MockAccess = "admin" | "premium" | "purchased" | null;
+
 export type MockPack = {
   id: string;
   certification_slug: string;
@@ -31,8 +63,20 @@ export type MockPack = {
   domains: { name: string; weight: number }[];
   exams: MockExamSummary[];
   owned: boolean;
+  access: MockAccess;
+  /** Premium is on for the site: mock tests are part of Premium, not sold. */
+  premium_enabled: boolean;
+  /** Packs are sold one by one (only while Premium is switched off). */
+  sales_open: boolean;
   referral_credits: number;
   recent_attempts: MockAttemptSummary[];
+  readiness: MockReadinessStatus | null;
+  certification_description: string | null;
+  exam_facts: Partial<Record<"duration" | "questions" | "fee" | "delivery" | "official_url", string>>;
+  faqs: { question: string; answer: string }[];
+  samples: MockSampleQuestion[];
+  related_courses: { slug: string; title: string; thumbnail_url: string | null; stage: string | null }[];
+  match_terms: string[];
 };
 
 export type MockQuestion = {
@@ -73,6 +117,82 @@ export type MockAttempt = {
   passed: boolean | null;
   domain_results: { domain: string; correct: number; total: number }[] | null;
   results: MockQuestionResult[] | null;
+  /** AI tutor on the review screen (Premium); null while Premium is off. */
+  tutor: MockTutorState | null;
+  /** Study plan: "available" (member), "locked" (no Premium), null (off). */
+  study_plan: "available" | "locked" | null;
+};
+
+export type MockTutorState =
+  | { status: "available"; daily_limit: number; remaining_today: number; answers: Record<string, string> }
+  | { status: "locked" | "unavailable"; daily_limit: number };
+
+export type MockStudyPlan = {
+  pass_percent: number;
+  domains: {
+    domain: string;
+    correct: number;
+    total: number;
+    percent: number;
+    weight: number | null;
+    lessons: { lesson_id: string; lesson_title: string; course_slug: string; course_title: string }[];
+  }[];
+  next_exam: { id: string; title: string; reason: string; in_progress_attempt_id: string | null } | null;
+  matched_by: "ai" | "keywords";
+};
+
+export type ReadinessQuestionResult = MockQuestion & {
+  number: number;
+  correct: number[];
+  selected: number[];
+  is_correct: boolean;
+  explanation: string | null;
+  references: { title: string; url: string }[];
+};
+
+export type MockReadinessAttempt = {
+  id: string;
+  pack_id: string;
+  exam_code: string;
+  certification_slug: string;
+  certification_title: string;
+  pass_percent: number;
+  started_at: string;
+  deadline_at: string;
+  server_now: string;
+  submitted_at: string | null;
+  answers: Record<string, number[]>;
+  questions: MockQuestion[] | null;
+  score: number | null;
+  total: number | null;
+  percent: number | null;
+  label: string | null;
+  weakest_domain: string | null;
+  domain_results: { domain: string; correct: number; total: number }[] | null;
+  reviewed: ReadinessQuestionResult[] | null;
+  locked: { id: string; number: number; domain: string | null; prompt: string; outcome: "correct" | "incorrect" | "unanswered" }[] | null;
+  next_available_at: string | null;
+  access: MockAccess;
+  premium_enabled: boolean;
+  full_exam_count: number;
+  first_exam_id: string | null;
+};
+
+/** The "Practice for <exam>" card (course page, lesson Jobs tab, dashboard). */
+export type MockPracticeCard = {
+  pack_id: string;
+  certification_slug: string;
+  certification_title: string;
+  exam_code: string;
+  exam_count: number;
+  question_count: number;
+  pass_percent: number;
+  premium_enabled: boolean;
+  access: MockAccess;
+  latest_percent: number | null;
+  latest_label: string | null;
+  latest_attempt_id: string | null;
+  next_available_at: string | null;
 };
 
 export type MockPackAdmin = {
@@ -85,4 +205,50 @@ export type MockPackAdmin = {
   exam_count: number;
   question_count: number;
   buyers: number;
+  premium_enabled: boolean;
 };
+
+/** "7 Dec 2026" (India time), for retake dates. */
+export function indiaDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  });
+}
+
+/** Colour family for a readiness / exam score against the pass mark. */
+export function scoreTone(percent: number, passPercent: number): "good" | "close" | "low" {
+  if (percent >= passPercent) return "good";
+  if (percent >= passPercent - 15) return "close";
+  return "low";
+}
+
+export const TONE_TEXT = {
+  good: "text-emerald-700 dark:text-emerald-400",
+  close: "text-amber-700 dark:text-amber-300",
+  low: "text-red-700 dark:text-red-400",
+} as const;
+
+function normalise(text: string): string {
+  return ` ${text.toLowerCase().replace(/<[^>]+>/g, " ").replace(/[^a-z0-9]+/g, " ").trim()} `;
+}
+
+/** The first pack whose exam code or certification name appears in `text`
+ * (a job's title, tags and description). Names also match without
+ * "Certified" ("AWS Solutions Architect Associate"). */
+export function coveredCertification(text: string, packs: MockPack[]): MockPack | null {
+  const hay = normalise(text);
+  for (const pack of packs) {
+    const terms = pack.match_terms.flatMap((t) => [t, t.replace(/\bcertified\b/i, "")]);
+    if (terms.some((t) => normalise(t).trim().length >= 4 && hay.includes(normalise(t)))) return pack;
+  }
+  return null;
+}
+
+export const TONE_STROKE = {
+  good: "stroke-emerald-500",
+  close: "stroke-amber-500",
+  low: "stroke-red-500",
+} as const;

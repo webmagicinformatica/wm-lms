@@ -23,8 +23,8 @@ const STEPS = [
   },
   {
     icon: QuizIcon,
-    title: "Try a mock test",
-    text: "See where you stand before a certification exam.",
+    title: "Check your exam readiness",
+    text: "A free 15-question check before a certification exam.",
     href: "/mock-tests",
     tone: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
   },

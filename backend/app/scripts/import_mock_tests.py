@@ -3,10 +3,12 @@ docs/mock-tests.md) into the Certification each file names.
 
 - Every file is validated first; if any question is invalid, nothing is
   written and the problems are listed.
-- A pack is created on first import (published, at the default test price,
-  which the admin changes under Admin > Mock tests). Re-imports update the
-  exam settings and replace the questions of each exam with the same title.
-  Price and the published switch are never overwritten.
+- A pack is created on first import, published (mock tests are part of
+  Premium; the stored price only applies while Premium is switched off).
+  A missing certification is created from the file's optional
+  "certification" object; an existing one is never changed. Re-imports
+  update the exam settings and replace the questions of each exam with the
+  same title. Price and the published switch are never overwritten.
 
 Usage: docker compose exec backend python -m app.scripts.import_mock_tests
 """

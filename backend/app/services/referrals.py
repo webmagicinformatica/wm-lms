@@ -1,7 +1,10 @@
 """Referrals: every student gets a share link (/?ref=CODE). Sign-ups that
 arrive with a code record who referred them; every REFERRALS_PER_CREDIT
 referred sign-ups (with a mobile number on file, i.e. real accounts past
-the phone gate) earn one free mock-test pack."""
+the phone gate) earn one credit. A credit unlocks one certification's
+full mock exams for good (POST /api/mock-tests/{pack_id}/redeem-credit),
+also while Premium is on; the AI tutor and study plan stay Premium-only.
+What a credit should earn under Premium is an open owner question."""
 
 import secrets
 

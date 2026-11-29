@@ -22,7 +22,8 @@ export function PackSettingsForm({ pack }: { pack: MockPackDetail }) {
         e.preventDefault();
         start(async () => {
           const r = await updatePackSettingsAction(pack.id, {
-            price: Number(price),
+            // While Premium is on the price is legacy (only used if Premium is switched off).
+            ...(pack.premium_enabled ? {} : { price: Number(price) }),
             duration_minutes: Number(duration),
             pass_percent: Number(pass),
             is_published: live,
@@ -31,10 +32,19 @@ export function PackSettingsForm({ pack }: { pack: MockPackDetail }) {
         });
       }}
     >
-      <label className="flex flex-col gap-1 text-xs font-medium text-muted">
-        Price (₹)
-        <input className={field} type="number" min={0} value={price} onChange={(e) => setPrice(e.target.value)} />
-      </label>
+      {pack.premium_enabled ? (
+        <div className="flex flex-col gap-1 text-xs font-medium text-muted">
+          Access
+          <span className="rounded-md border border-accent/40 bg-accent/10 px-3 py-2 text-sm font-semibold text-foreground">
+            Included in Premium
+          </span>
+        </div>
+      ) : (
+        <label className="flex flex-col gap-1 text-xs font-medium text-muted">
+          Price (₹)
+          <input className={field} type="number" min={0} value={price} onChange={(e) => setPrice(e.target.value)} />
+        </label>
+      )}
       <label className="flex flex-col gap-1 text-xs font-medium text-muted">
         Time per exam (min)
         <input className={field} type="number" min={1} value={duration} onChange={(e) => setDuration(e.target.value)} />
@@ -53,6 +63,13 @@ export function PackSettingsForm({ pack }: { pack: MockPackDetail }) {
         </button>
         {status && <span className="text-xs text-muted" role="status">{status}</span>}
       </div>
+      {pack.premium_enabled && (
+        <p className="col-span-2 text-xs text-muted sm:col-span-4">
+          Mock tests are part of Premium Career, so they aren&apos;t sold one by one. Everyone signed in gets the free
+          15-question readiness check. If Premium is switched off in Site features, the pack is sold again at its old
+          price.
+        </p>
+      )}
     </form>
   );
 }

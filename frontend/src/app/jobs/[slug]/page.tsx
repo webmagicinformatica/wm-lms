@@ -5,6 +5,7 @@ import { requirePlanFeature } from "@/lib/access";
 import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
 import { getSiteFeatures } from "@/lib/site-features";
 import type { JobReadiness } from "@/lib/career";
+import { coveredCertification, type MockPack } from "@/lib/mock-tests";
 import { getOptionalSession } from "@/lib/dal";
 import { Job } from "@/lib/types";
 import { formatEmploymentType, formatExperienceRange, formatRelativeDate, formatSalaryRange } from "@/lib/format";
@@ -20,6 +21,7 @@ import {
   ExternalLinkIcon,
   MailIcon,
   MapPinIcon,
+  TrophyIcon,
 } from "@/components/ui/icons";
 
 // Gated behind requirePlanFeature(), which hard-redirects anonymous
@@ -44,6 +46,13 @@ export default async function JobDetailPage({
     session && (await getSiteFeatures()).premium_enabled
       ? await apiFetch<JobReadiness>(`/api/jobs/${slug}/readiness`).catch(() => null)
       : null;
+  // Phase 2e: a job that asks for a certification we have mock tests for
+  // links to its free readiness check.
+  const packs = await apiFetch<MockPack[]>("/api/mock-tests").catch(() => [] as MockPack[]);
+  const certPack = coveredCertification(
+    [job.title, ...job.tags.map((t) => t.name), job.description ?? ""].join(" "),
+    packs,
+  );
   const initial = job.company_name.trim().charAt(0).toUpperCase() || "?";
   const salary = formatSalaryRange(job.salary_min, job.salary_max, job.salary_currency);
   const experience = formatExperienceRange(job.experience_min_years, job.experience_max_years);
@@ -171,6 +180,19 @@ export default async function JobDetailPage({
                   {readiness.premium
                     ? "Take the role's assessment, see your gaps and practise interview questions →"
                     : "See what to learn and practise for this role with Premium →"}
+                </span>
+              </Link>
+            )}
+
+            {certPack && (
+              <Link
+                href={`/mock-tests/${certPack.certification_slug}`}
+                className="flex items-start gap-2 rounded-xl border border-border bg-background p-3 text-sm hover:border-accent/60"
+              >
+                <TrophyIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <span className="min-w-0">
+                  <span className="block font-medium text-foreground">This role asks for {certPack.exam_code}</span>
+                  <span className="block text-xs text-muted">Check your readiness with a free 15-question test →</span>
                 </span>
               </Link>
             )}

@@ -4,7 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { saveAnswerAction, submitAttemptAction } from "@/app/mock-tests/actions";
+import {
+  saveAnswerAction,
+  saveReadinessAnswerAction,
+  submitAttemptAction,
+  submitReadinessAction,
+} from "@/app/mock-tests/actions";
 import { miniMarkdown } from "@/lib/mini-markdown";
 import type { MockAttempt } from "@/lib/mock-tests";
 
@@ -26,7 +31,19 @@ function fmt(ms: number) {
  * nothing); the clock is the server's deadline, corrected for this
  * device's clock skew. At zero the exam is submitted automatically.
  */
-export function ExamRunner({ attempt }: { attempt: MockAttempt }) {
+/** What the exam screen needs; a readiness check passes the same shape. */
+export type RunnerAttempt = Pick<
+  MockAttempt,
+  "id" | "exam_title" | "exam_code" | "certification_slug" | "deadline_at" | "server_now" | "answers" | "flagged" | "questions"
+>;
+
+/** `kind="readiness"`: the free 15-question check (its own save/submit and
+ * result page; no "flag for review", since the check doesn't store flags). */
+export function ExamRunner({ attempt, kind = "exam" }: { attempt: RunnerAttempt; kind?: "exam" | "readiness" }) {
+  const save = kind === "readiness" ? saveReadinessAnswerAction : saveAnswerAction;
+  const finish = kind === "readiness" ? submitReadinessAction : submitAttemptAction;
+  const resultPath = kind === "readiness" ? `/mock-tests/readiness/${attempt.id}` : `/mock-tests/result/${attempt.id}`;
+  const canFlag = kind !== "readiness";
   const router = useRouter();
   const questions = attempt.questions ?? [];
   const [index, setIndex] = useState(0);
@@ -51,7 +68,7 @@ export function ExamRunner({ attempt }: { attempt: MockAttempt }) {
     unsaved.current.clear();
     for (const [questionId, payload] of batch) {
       setPending((n) => n + 1);
-      const result = await saveAnswerAction(attempt.id, { question_id: questionId, ...payload });
+      const result = await save(attempt.id, { question_id: questionId, ...payload });
       setPending((n) => n - 1);
       if (!result.ok) {
         // Keep it for the next retry (merged with anything newer).
@@ -61,7 +78,7 @@ export function ExamRunner({ attempt }: { attempt: MockAttempt }) {
         setSaveError(null);
       }
     }
-  }, [attempt.id]);
+  }, [attempt.id, save]);
 
   function queue(questionId: string, payload: { selected?: number[]; flagged?: boolean }) {
     unsaved.current.set(questionId, { ...unsaved.current.get(questionId), ...payload });
@@ -73,14 +90,14 @@ export function ExamRunner({ attempt }: { attempt: MockAttempt }) {
     setSubmitting(true);
     setSubmitError(null);
     await flush();
-    const result = await submitAttemptAction(attempt.id, attempt.certification_slug);
+    const result = await finish(attempt.id, attempt.certification_slug);
     if (result.ok) {
-      router.replace(`/mock-tests/result/${attempt.id}`);
+      router.replace(resultPath);
     } else {
       setSubmitError(result.error);
       setSubmitting(false);
     }
-  }, [attempt.certification_slug, attempt.id, flush, router, submitting]);
+  }, [attempt.certification_slug, attempt.id, finish, flush, resultPath, router, submitting]);
 
   // Clock, plus a retry for anything that failed to save.
   const autoSubmitted = useRef(false);
@@ -237,6 +254,7 @@ export function ExamRunner({ attempt }: { attempt: MockAttempt }) {
                 <p className="text-sm font-semibold text-muted">
                   Question {index + 1} of {questions.length}
                 </p>
+                {canFlag && (
                 <button
                   type="button"
                   onClick={() => toggleFlag(question.id)}
@@ -252,6 +270,7 @@ export function ExamRunner({ attempt }: { attempt: MockAttempt }) {
                   </svg>
                   {flagged.has(question.id) ? "Flagged" : "Flag for review"}
                 </button>
+                )}
               </div>
 
               <div
@@ -345,7 +364,7 @@ export function ExamRunner({ attempt }: { attempt: MockAttempt }) {
           {view === "review" && (
             <div className="flex flex-col gap-5">
               <h1 className="text-xl font-bold text-foreground">Review your answers</h1>
-              <div className="grid grid-cols-3 gap-3 text-center">
+              <div className={`grid ${canFlag ? "grid-cols-3" : "grid-cols-2"} gap-3 text-center`}>
                 <div className="rounded-xl border border-border bg-surface p-3">
                   <p className="text-2xl font-bold text-foreground">{answeredCount}</p>
                   <p className="text-xs text-muted">Answered</p>
@@ -354,10 +373,12 @@ export function ExamRunner({ attempt }: { attempt: MockAttempt }) {
                   <p className="text-2xl font-bold text-foreground">{questions.length - answeredCount}</p>
                   <p className="text-xs text-muted">Not answered</p>
                 </div>
-                <div className="rounded-xl border border-border bg-surface p-3">
-                  <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{flagged.size}</p>
-                  <p className="text-xs text-muted">Flagged</p>
-                </div>
+                {canFlag && (
+                  <div className="rounded-xl border border-border bg-surface p-3">
+                    <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{flagged.size}</p>
+                    <p className="text-xs text-muted">Flagged</p>
+                  </div>
+                )}
               </div>
 
               <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
@@ -426,7 +447,7 @@ export function ExamRunner({ attempt }: { attempt: MockAttempt }) {
             {navigator}
             <div className="flex flex-col gap-1 text-xs text-muted">
               <span className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-accent/30" /> Answered</span>
-              <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-amber-500" /> Flagged</span>
+              {canFlag && <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-amber-500" /> Flagged</span>}
             </div>
             <button
               type="button"

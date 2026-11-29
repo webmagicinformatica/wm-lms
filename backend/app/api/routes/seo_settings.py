@@ -9,6 +9,7 @@ from app.models.certification import Certification, CertificationStatus
 from app.models.classroom import Classroom, ClassroomStatus
 from app.models.course import Course, CourseStatus
 from app.models.learning_path import LearningPath, LearningPathStatus
+from app.models.mock_test import MockTestPack
 from app.models.seo_settings import SeoSettings
 from app.models.user import Role, User
 from app.core.public_cache import cached, invalidate
@@ -105,6 +106,13 @@ async def get_public_sitemap_urls(db: AsyncSession = Depends(get_db)) -> Sitemap
         entries += [
             SitemapEntry(loc=f"/certifications/{slug}", lastmod=updated_at) for slug, updated_at in rows
         ]
+        # Public mock test pages (exam overview, sample questions, FAQ).
+        rows = await db.execute(
+            select(Certification.slug, MockTestPack.created_at)
+            .join(MockTestPack, MockTestPack.certification_id == Certification.id)
+            .where(MockTestPack.is_published.is_(True))
+        )
+        entries += [SitemapEntry(loc=f"/mock-tests/{slug}", lastmod=created_at) for slug, created_at in rows]
 
     if settings.sitemap_include_blog:
         rows = await db.execute(

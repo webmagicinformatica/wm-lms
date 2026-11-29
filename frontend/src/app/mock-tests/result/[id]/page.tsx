@@ -28,14 +28,14 @@ export default async function MockResultPage({
   const upsell =
     premium && shouldUpsell(premium) ? (
       <UpgradeNudge
-        title="Practise every exam with Premium"
+        title="Turn this score into a pass with Premium"
         perks={[
-          "Every certification mock test pack included",
-          "AI assistant in every course you take",
-          "Jobs matched to your skills",
+          "Ask the AI tutor about any question you got wrong",
+          "A study plan after every exam, weakest domains first",
+          "Every certification mock test included",
         ]}
         price={`${rupees(premium.monthly_price)} / 30 days`}
-        from="mock-result"
+        from={`mock-result-${attempt.certification_slug}`}
       />
     ) : null;
   return <ExamResult attempt={attempt} filter={show === "wrong" ? "wrong" : "all"} upsell={upsell} />;

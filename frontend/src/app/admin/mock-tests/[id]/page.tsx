@@ -27,8 +27,9 @@ export default async function AdminMockPackPage({ params }: { params: Promise<{ 
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <StatTile label="Buyers" value={String(pack.stats.buyers)} />
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
+        <StatTile label="Readiness checks" value={String(pack.readiness.checks)} />
+        <StatTile label={pack.premium_enabled ? "Past buyers" : "Buyers"} value={String(pack.stats.buyers)} />
         <StatTile label="Learners who tried" value={String(pack.stats.learners)} />
         <StatTile label="Exams finished" value={String(pack.stats.completed)} />
         <StatTile label="Average score" value={pct(pack.stats.avg_percent)} />
@@ -136,8 +137,12 @@ export default async function AdminMockPackPage({ params }: { params: Promise<{ 
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="font-semibold">Buyers</h2>
-        <p className="-mt-2 text-xs text-muted">Premium members can take every pack without buying, so they appear under attempts only.</p>
+        <h2 className="font-semibold">{pack.premium_enabled ? "Past buyers" : "Buyers"}</h2>
+        <p className="-mt-2 text-xs text-muted">
+          {pack.premium_enabled
+            ? "Mock tests are included in Premium and no longer sold one by one. Learners who bought this pack earlier keep it for good."
+            : "Premium members can take every pack without buying, so they appear under attempts only."}
+        </p>
         {pack.buyers.length === 0 ? (
           <p className="rounded-lg border border-border bg-surface p-4 text-sm text-muted">No purchases yet.</p>
         ) : (
