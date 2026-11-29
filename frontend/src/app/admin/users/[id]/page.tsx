@@ -63,7 +63,7 @@ export default async function AdminUserDetailPage({
           <span className="min-w-0 break-words">{user.name}</span>
           <span className="flex flex-wrap items-center gap-2 text-sm font-normal tracking-normal">
             <RoleBadge role={user.role} />
-            {user.has_premium_access && (
+            {user.is_premium && (
               <Badge tone="green">
                 <ShieldCheckIcon className="h-3 w-3" />
                 Premium

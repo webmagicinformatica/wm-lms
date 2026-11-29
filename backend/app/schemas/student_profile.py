@@ -34,4 +34,5 @@ class StudentProfileAdminRead(StudentProfileRead):
     user_id: UUID
     student_name: str
     student_email: str
-    has_premium_access: bool
+    # services/premium.has_premium: admin, or a live Premium pass.
+    is_premium: bool

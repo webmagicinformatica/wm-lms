@@ -19,8 +19,8 @@ class InstructorSlotStatus(str, enum.Enum):
 
 class InstructorSlot(Base):
     """A bookable time window an instructor has opened up for 1:1
-    doubt-solving with students (Premium subscribers only -- see
-    require_premium_access, checked at booking time). Each slot is
+    doubt-solving with students (gated at booking time by the
+    "instructor_connect" plan feature, require_plan_feature in core/access.py). Each slot is
     single-use: OPEN -> BOOKED by one student, or back to OPEN if that
     student cancels."""
 

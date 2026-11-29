@@ -50,6 +50,7 @@ from app.schemas.admin_user import (
     AdminUserRead,
 )
 from app.services.mailer import trigger_email
+from app.services.premium import has_premium, is_premium_clause, premium_pass_holder_ids, premium_user_ids
 
 router = APIRouter(prefix="/api/admin", tags=["admin-users"])
 
@@ -103,6 +104,8 @@ UserSortKey = Literal["name", "email", "role", "created_at", "last_active_at"]
 
 
 def _active_plan_user_ids(plan: SubscriptionPlan | None = None):
+    """Any live subscription (plan=None, for the NONE filter) or an old
+    TRIAL/STANDARD plan. Premium uses services/premium.premium_pass_holder_ids."""
     query = select(Subscription.user_id).where(
         Subscription.status == SubscriptionStatus.ACTIVE,
         not_expired_clause(),
@@ -130,6 +133,9 @@ def _filter_users(
         )
     if plan == "NONE":
         query = query.where(User.id.not_in(_active_plan_user_ids()))
+    elif plan == "PREMIUM":
+        # The one pass rule (services/premium.py), not a second copy of it.
+        query = query.where(User.id.in_(premium_pass_holder_ids()))
     elif plan:
         query = query.where(User.id.in_(_active_plan_user_ids(SubscriptionPlan(plan))))
     if user_status == "banned":
@@ -199,6 +205,7 @@ async def _build_user_reads(db: AsyncSession, users: list[User]) -> list[AdminUs
         )
     )
     subscription_by_user: dict[UUID, Subscription] = {sub.user_id: sub for sub in live_subscriptions}
+    premium_ids = await premium_user_ids(db, user_ids)
 
     profiles = await db.scalars(select(StudentProfile).where(StudentProfile.user_id.in_(user_ids)))
     profile_by_user = {profile.user_id: profile for profile in profiles}
@@ -208,12 +215,6 @@ async def _build_user_reads(db: AsyncSession, users: list[User]) -> list[AdminUs
         subscription = subscription_by_user.get(user.id)
         profile = profile_by_user.get(user.id)
         orders_count, total_spent = orders_by_user.get(user.id, (0, Decimal("0")))
-        is_premium = (
-            user.role in (Role.ADMIN, Role.INSTRUCTOR)
-            or (subscription is not None
-                and subscription.status == SubscriptionStatus.ACTIVE
-                and subscription.plan == SubscriptionPlan.PREMIUM)
-        )
         reads.append(
             AdminUserRead(
                 id=user.id,
@@ -227,7 +228,7 @@ async def _build_user_reads(db: AsyncSession, users: list[User]) -> list[AdminUs
                 certificates_count=certificate_counts.get(user.id, 0),
                 orders_count=orders_count,
                 total_spent=total_spent,
-                has_premium_access=is_premium,
+                is_premium=user.id in premium_ids,
                 active_subscription=(
                     AdminSubscriptionSummary(
                         plan=subscription.plan.value,
@@ -283,17 +284,7 @@ async def list_users(
         or 0
     )
 
-    premium_subscriber_ids = _active_plan_user_ids(SubscriptionPlan.PREMIUM)
-    premium_count = (
-        await db.scalar(
-            filtered(
-                select(func.count(User.id)).where(
-                    User.role.in_((Role.ADMIN, Role.INSTRUCTOR)) | User.id.in_(premium_subscriber_ids)
-                )
-            )
-        )
-        or 0
-    )
+    premium_count = await db.scalar(filtered(select(func.count(User.id)).where(is_premium_clause()))) or 0
 
     total_revenue = (
         await db.scalar(
@@ -364,6 +355,7 @@ async def export_users_csv(
             "Sign-in",
             "Plan",
             "Subscription status",
+            "Premium",
             "Active enrollments",
             "Certificates",
             "Paid orders",
@@ -384,6 +376,7 @@ async def export_users_csv(
                 row.auth_provider,
                 sub.plan if sub else "",
                 sub.status if sub else "",
+                "yes" if row.is_premium else "no",
                 row.enrollments_count,
                 row.certificates_count,
                 row.orders_count,
@@ -699,11 +692,7 @@ async def get_user_detail(
         ),
         None,
     )
-    is_premium = user.role in (Role.ADMIN, Role.INSTRUCTOR) or (
-        live_subscription is not None
-        and live_subscription.status == SubscriptionStatus.ACTIVE
-        and live_subscription.plan == SubscriptionPlan.PREMIUM
-    )
+    is_premium = await has_premium(db, user)
     paid_orders = [o for o in orders if o.status == OrderStatus.PAID]
 
     return AdminUserDetail(
@@ -718,7 +707,7 @@ async def get_user_detail(
         certificates_count=sum(1 for c in certificates if c.status == CertificateStatus.ISSUED),
         orders_count=len(paid_orders),
         total_spent=sum((o.amount for o in paid_orders), Decimal("0")),
-        has_premium_access=is_premium,
+        is_premium=is_premium,
         active_subscription=(
             AdminSubscriptionSummary(
                 plan=live_subscription.plan.value,
@@ -785,7 +774,7 @@ async def create_user(
         certificates_count=0,
         orders_count=0,
         total_spent=Decimal("0"),
-        has_premium_access=user.role in (Role.ADMIN, Role.INSTRUCTOR),
+        is_premium=user.role == Role.ADMIN,  # a new user has no pass yet
         active_subscription=None,
         student_profile=None,
     )

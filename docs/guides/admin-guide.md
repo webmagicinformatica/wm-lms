@@ -52,6 +52,9 @@ The old addresses (`/admin/subscriptions`, `/admin/subscription-plans`) redirect
   banner, skills and jobs on course pages, **Add this course's skills to my CV**, and the prompts after
   a mock test and on course completion only appear while Premium is switched on in **Settings → Site features**.
   Admins never see them. Learners who already have Premium see their plan instead.
+- **Who counts as Premium**: admins, and anyone with an active pass that hasn't run out. Instructors are
+  not Premium unless they hold a pass. The **Premium** tile and badges on **Users** and **Candidates**, and
+  the CSV exports' Premium column, all use this rule; a pass stops counting the moment its end date passes.
 
 ## AI
 

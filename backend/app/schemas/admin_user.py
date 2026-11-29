@@ -34,7 +34,8 @@ class AdminUserRead(BaseModel):
     certificates_count: int
     orders_count: int
     total_spent: Decimal
-    has_premium_access: bool
+    # services/premium.has_premium: admin, or a live Premium pass.
+    is_premium: bool
     active_subscription: AdminSubscriptionSummary | None
     student_profile: AdminStudentProfileSummary | None
     community_banned: bool = False

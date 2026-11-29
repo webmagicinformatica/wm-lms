@@ -96,12 +96,12 @@ export function AdminCandidatesTable({
                 <td className="py-2 pr-3">
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
-                      candidate.has_premium_access
+                      candidate.is_premium
                         ? "bg-success/15 text-success"
                         : "bg-background text-muted"
                     }`}
                   >
-                    {candidate.has_premium_access ? "Active" : "Lapsed"}
+                    {candidate.is_premium ? "Yes" : "No"}
                   </span>
                 </td>
                 <td className="py-2 pr-3 text-xs whitespace-nowrap text-muted">
