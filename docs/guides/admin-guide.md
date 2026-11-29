@@ -101,5 +101,8 @@ with the assistant switch off, nobody sees an Ask AI tab.
 
 ## Email
 
+All site email is sent through **Azure Communication Services** (set up on the server). **Settings → Email & notifications → Email sending** shows it as Active; the SMTP and Gmail settings there are only a backup and aren't used while Azure is set up.
+
+
 Weekly job alerts and other emails appear in **Settings → Email & notifications → Send logs** (job alerts
 are logged as `job_alert`).

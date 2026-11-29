@@ -80,7 +80,7 @@ export const SITE_CONTENT_TABS = [
 
 /** Settings → Email & notifications. */
 export const MAIL_TABS = [
-  { label: "Email (SMTP)", href: "/admin/mail/smtp" },
+  { label: "Email sending", href: "/admin/mail/smtp" },
   { label: "Email triggers", href: "/admin/mail/triggers" },
   { label: "Send logs", href: "/admin/mail/logs" },
   { label: "Push notifications", href: "/admin/notifications" },
