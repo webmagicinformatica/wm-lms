@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 2b · CV builder and job page** (building) · Phase 2 shipping · Updated 29 Nov 2026
+**Current: Phase 3 · Admin clarity** (next) · Phases 2 and 2b shipped · Updated 29 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 31 | 4 | 5 | 7 |
+| 35 | 0 | 5 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -41,15 +41,15 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
 | P2-10 | done | CV upload doesn't extract experience at different companies properly (seen on account dab8106) (#112) | Backend / AI | Claude |
-| P2-11 | in_progress | CV Builder: each column must scroll on its own | Frontend | Claude |
-| P2-12 | in_progress | Better CV templates (current ones look poor) | Frontend | Claude |
-| P2-13 | in_progress | CV creator reworked into a proper editor (layout, live preview, flow) | Frontend | Claude |
+| P2-11 | done | CV Builder: each column must scroll on its own (#115) | Frontend | Claude |
+| P2-12 | done | Better CV templates (current ones look poor) (#115) | Frontend | Claude |
+| P2-13 | done | CV creator reworked into a proper editor (layout, live preview, flow) (#115) | Frontend | Claude |
 | P2-15 | done | Lessons: make Ask AI prominent (not just a tab) so learners are tempted to use it (#112) | Frontend | Claude |
 | P2-16 | done | Lessons: rename the "Careers" tab to "Jobs" and lead with "this course makes you eligible for these jobs" (#112) | Frontend | Claude |
 | P2-17 | done | Student dashboard (`/student`) redesigned (owner: "needs to be redesigned") (#114) | Frontend | Claude |
 | P2-19 | done | Paths & tracks: a track is "yours" only after you start it (Start track button); separate sections for started tracks, tracks you've touched via courses, and recommendations (#113) | Full stack | Claude |
 | P2-18 | done | Rewards and Refer a friend shown on the dashboard (out of the sidebar); Certificates moved under Learn (sidebar + My Learning tab) (#113) | Frontend | Claude |
-| P2-14 | in_progress | Job "Am I eligible?" page: too much white space; use the desktop width properly | Frontend | Claude |
+| P2-14 | done | Job "Am I eligible?" page: too much white space; use the desktop width properly (#115) | Frontend | Claude |
 
 ## Phase 3 · Admin clarity
 

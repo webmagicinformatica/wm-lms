@@ -4,16 +4,17 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **CV Builder reworked** and **wider "Am I eligible?" page** (#115). CV Builder: editor and live A4 preview
+  scroll independently on desktop (Edit / Preview toggle on phones); collapsible sections with a navigator,
+  reorderable entries, bullet and skill-chip editors, autosave and a CV strength meter. Six redesigned
+  ATS-friendly templates (Modern, Classic, Executive, Minimal, Two-column, Compact) with a gallery and accent
+  colours. Job readiness page: two columns with an at-a-glance sidebar (verdict, scores, track application,
+  ATS summary, quick actions); job detail page tightened.
+
 - **New student dashboard** (#114): one Continue card beside a Today panel (streak, this week, points),
   Career snapshot (jobs, applications, mock interview score; blurred with one Get Premium for free learners,
   replacing the banner), your tracks, keep learning, Rewards with Refer a friend, saved lessons; a welcome
   card for new learners. Header no longer overflows at 1536 px.
-
-- **Student dashboard redesign** (P2-17, PR pending): Continue card with the next lessons, Today panel
-  (streak, week, points), Career snapshot (Premium numbers, or a blurred preview with one Get Premium
-  button that **replaces the dismissible free-plan banner**), two track cards (started, then part-way,
-  then suggested, with Start this track), recommendations, and a Rewards strip with a **Refer a friend**
-  card. New learners get a welcome card with two suggested first courses and no wall of zeros.
 
 - **Paths & tracks** (#113): a track is yours only after **Start this track**; Your tracks / You're already
   part-way into these / Recommended are separate. **Certificates** moved under Learn; **Rewards** and

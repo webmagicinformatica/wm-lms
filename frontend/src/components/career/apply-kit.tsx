@@ -30,6 +30,7 @@ function Chips({ items, tone }: { items: string[]; tone: string }) {
 }
 
 export function AtsPanel({ slug, hasCv, initial }: { slug: string; hasCv: boolean; initial: AtsResult | null }) {
+  const router = useRouter();
   const [ats, setAts] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -39,8 +40,11 @@ export function AtsPanel({ slug, hasCv, initial }: { slug: string; hasCv: boolea
     setError("");
     const r = await atsCheckAction(slug);
     setBusy(false);
-    if (r.ok) setAts(r.data.ats);
-    else setError(r.error);
+    if (r.ok) {
+      setAts(r.data.ats);
+      // Re-render server components (e.g. the readiness sidebar's ATS summary) with the new result.
+      router.refresh();
+    } else setError(r.error);
   }
 
   if (!hasCv) {
@@ -206,12 +210,29 @@ export function CoverLetterPanel({ slug, hasCv, kit }: { slug: string; hasCv: bo
   );
 }
 
-export function TrackApplication({ jobId, initial }: { jobId: string; initial: AppStatus | null }) {
+export function TrackApplication({
+  jobId,
+  initial,
+  layout = "inline",
+}: {
+  jobId: string;
+  initial: AppStatus | null;
+  /** stacked: label above a full-width select, for narrow sidebars. */
+  layout?: "inline" | "stacked";
+}) {
   const [status, setStatus] = useState<AppStatus | "">(initial ?? "");
   const [msg, setMsg] = useState("");
+  const stacked = layout === "stacked";
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <label htmlFor="track-status" className="text-sm font-semibold">Track this application</label>
+    <div className={stacked ? "flex flex-col gap-2" : "flex flex-wrap items-center gap-2"}>
+      <div className={stacked ? "flex items-center justify-between gap-2" : "contents"}>
+        <label htmlFor="track-status" className="text-sm font-semibold">Track this application</label>
+        {stacked && (
+          <Link href="/student/applications" className="text-xs font-medium text-accent hover:text-accent-hover">
+            My applications →
+          </Link>
+        )}
+      </div>
       <select
         id="track-status"
         value={status}
@@ -221,23 +242,40 @@ export function TrackApplication({ jobId, initial }: { jobId: string; initial: A
           const r = await setApplicationAction(jobId, next);
           setMsg(r.ok ? "Saved to your tracker." : r.error);
         }}
-        className="min-h-10 rounded-lg border border-border bg-background px-3 text-sm"
+        className={`min-h-10 rounded-lg border border-border bg-background px-3 text-sm ${stacked ? "w-full" : ""}`}
       >
         <option value="" disabled>Not tracked</option>
         {APP_STATUS.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
       </select>
-      <Link href="/student/applications" className="text-sm text-accent hover:text-accent-hover">My applications →</Link>
+      {!stacked && <Link href="/student/applications" className="text-sm text-accent hover:text-accent-hover">My applications →</Link>}
       {msg && <span role="status" className="text-xs text-muted">{msg}</span>}
     </div>
   );
 }
 
-export function StartInterviewButton({ slug, label = "Start a mock interview for this job" }: { slug?: string; label?: string }) {
+const START_BUTTON =
+  "rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground hover:bg-accent-hover disabled:opacity-60";
+
+export function StartInterviewButton({
+  slug,
+  label = "Start a mock interview for this job",
+  className = START_BUTTON,
+  icon,
+  block = false,
+}: {
+  slug?: string;
+  label?: string;
+  /** Replaces the default accent button classes. */
+  className?: string;
+  icon?: React.ReactNode;
+  /** Stretch the button to the container's width. */
+  block?: boolean;
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   return (
-    <div className="flex flex-col items-start gap-1">
+    <div className={`flex flex-col gap-1 ${block ? "items-stretch" : "items-start"}`}>
       <button
         type="button"
         disabled={busy}
@@ -251,8 +289,9 @@ export function StartInterviewButton({ slug, label = "Start a mock interview for
             setError(r.error);
           }
         }}
-        className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground hover:bg-accent-hover disabled:opacity-60"
+        className={className}
       >
+        {icon}
         {busy ? "Preparing questions…" : label}
       </button>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
