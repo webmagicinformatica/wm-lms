@@ -141,6 +141,7 @@ export default async function AdminCourseReviewsPage({
                     </Link>
                     <span> · {r.user_name}</span>
                     <span className="break-all"> · {r.user_email}</span>
+                    <span> · shown publicly as <span className="font-medium text-foreground">{r.public_author}</span></span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {r.status !== "APPROVED" && (

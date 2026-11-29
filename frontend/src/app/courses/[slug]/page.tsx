@@ -265,7 +265,12 @@ export default async function CourseDetailPage({
             Coming soon
           </p>
           <p className="text-sm text-foreground">This course isn&apos;t available yet. Get notified when it launches.</p>
-          <NotifyMeForm slug={slug} loggedIn={!!session} title={course.title} />
+          <NotifyMeForm
+            slug={slug}
+            loggedIn={!!session}
+            title={course.title}
+            shareUrl={`${getSiteUrl()}/courses/${slug}`}
+          />
         </div>
       ) : isEnrolled ? (
         <>

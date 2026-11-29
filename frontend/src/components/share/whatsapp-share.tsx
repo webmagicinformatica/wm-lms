@@ -19,7 +19,7 @@ export function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) 
 export function courseShareText(title: string, comingSoon = false): string {
   return comingSoon
     ? `"${title}" is coming soon on WebMagic Informatica. Get notified when it launches:`
-    : `Check out "${title}" on WebMagic Informatica: a self-paced course with hands-on labs and a certificate.`;
+    : `Check out "${title}" on WebMagic Informatica, a self-paced online course:`;
 }
 
 /** Adds utm_source=whatsapp&utm_medium=share to an absolute URL. */

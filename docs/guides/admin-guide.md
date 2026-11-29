@@ -130,9 +130,11 @@ Two tabs:
 - **Lesson ratings**: the stars and comments learners leave on single lessons. The stars on course cards are
   their average. **Remove** deletes one given by mistake.
 - **Course reviews**: when a learner finishes every lesson of a course they're asked for a 1–5 star rating and
-  an optional short review of the whole course. Each one waits under **Pending** (the menu item shows how many,
-  and the dashboard lists them) until you **Approve** it; then it appears on that course's page with the
-  course's average and a per-star breakdown, under the learner's first name and last initial. **Hide** takes a
+  an optional short review of the whole course. Each one waits under **Pending** (the menu item shows how many
+  and, while any are waiting, opens straight on the pending queue; the dashboard lists them too) until you **Approve** it; then it appears on that course's page with the
+  course's average and a per-star breakdown, under the learner's first name and last initial (each review in
+  the list says "shown publicly as ..."; a name that is an email or username shows as its first word, titles
+  like Dr or Mr are dropped). **Hide** takes a
   review off the page but keeps it; **Delete** removes it for good (the learner can write a new one). If a
   learner edits an approved review it comes back to Pending.
 

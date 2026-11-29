@@ -134,3 +134,48 @@ step.
   on this machine). Progress was saved; this happens on any local setup without storage and isn't from this work.
 - No production 404 data was available locally; check the site_stats top pages after deploy for old addresses the
   rules don't cover yet.
+
+## Review fixes (second pass)
+
+An independent review found 3 important and 7 minor issues. All were fixed or handled as below. Screenshots for this
+pass are the `fix-*` files in [`../screenshots/p5-growth/`](../screenshots/p5-growth/).
+
+| Finding | What changed |
+|---|---|
+| Important: migration `f1c5a7d3e9b2` shares `down_revision = e4b8c2d6f1a9` with `wip/p5-trust-home` and `wip/p2e-mock-premium` | Can't be fixed on this branch alone, because it depends on which branch merges first. **Merge checklist:** whichever branch lands second rebases and points its migration's `down_revision` at the revision already on `main` (or adds an `alembic merge` revision). Then `alembic heads` must show exactly one head, and `alembic upgrade head` must pass on a scratch copy of the database before the merge deploys. If p5-trust-home lands first, switch any new public catalog reads it added in the shared files (layout, home page, header, footer, review grid, course page) from `apiFetch` to `publicFetch`. |
+| Important: `public_name()` published emails and usernames | Rewritten. An email becomes its first word before the `@` ("fiona.free@gmail.com" → "Fiona"). Titles (Dr, Mr, Mrs, Ms, Prof, ...) are dropped. Anything other than letters, spaces, apostrophes and hyphens is removed. A single word is capped at 20 characters. Nothing usable left → "Learner". 21 unit cases in `backend/tests/test_public_name.py` cover an email, a single token, a title prefix, empty/None and junk, plus a check that no `@` ever leaks. The admin list now shows "shown publicly as ..." next to the real name and email (`public_author` in the admin API). |
+| Important: old LearnPress lesson/quiz URLs reached the lesson page and hit the error boundary with HTTP 200 | New rule ahead of the others: `/courses/<slug>/(lessons\|quizzes\|lesson\|quiz)/<non-UUID>` → 301 `/courses/<slug>`. The lesson, quiz and lab pages (and their metadata) call `notFoundUnlessUuid()` (in `lib/curriculum-metadata.ts`), so any other non-UUID ID is "Page not found" instead of an API 422. |
+| Minor: share text promised labs and a certificate | Neutral text: `Check out "<title>" on WebMagic Informatica, a self-paced online course:` |
+| Minor: odd `/course/...` paths 404'd; `?ref=` dropped by redirects | Catch-all `/course(/…)` → `/courses` after the slug rule. `ref` is copied along with `utm_*`, so the referral cookie is set on the landing page. |
+| Minor: a 4.5 average showed 5 stars | `StarRow` draws each star filled to the exact fraction (4.5 → four and a half). The aria label gives the value to one decimal. |
+| Minor: the badge on Ratings & Reviews opened the Lesson ratings tab | `AdminNavItem.badgeHref`: while course reviews are pending, the item links to `/admin/ratings/courses?status=PENDING`. |
+| Minor: pasted head scripts in `<head>` could bring back the hydration warning | **Reproduced** in `next dev` with a GA snippet (gtag.js + inline config + a verification `<meta>`) saved in SEO settings: "whitespace text nodes cannot be a child of `<head>`. This will cause a hydration error." Fix: `splitHeadSnippets()` in `layout.tsx` keeps only elements (whitespace and comments dropped). `<meta>`/`<link>` stay in `<head>`, and `<script>` tags open `<body>` after the theme script and JSON-LD. Re-checked on `/`, `/courses` and `/courses/intro-to-python`: no hydration messages, `gtag` is defined, the verification meta is in `<head>`, and React hoists the async gtag.js loader into `<head>` itself. |
+| Minor: "Review course" (study again) next to "Your review" | The hero button belongs to another stream, so it is unchanged. The new card is now titled **Rate this course** ("You finished every lesson. How was it? ..."). Once saved it reads **Your rating** with an **Edit rating** button. Renaming the hero CTA to "Revisit course" at 100% is left for the stream that owns the hero. |
+| Minor: Notify-me share link used `window.location.origin` | The course page passes `shareUrl={`${getSiteUrl()}/courses/${slug}`}` into `NotifyMeForm`, the same as the review prompt. |
+
+### Checks (second pass)
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit -p .` | Pass |
+| eslint on the 16 changed frontend files | Pass |
+| Backend import | Pass |
+| `python -m tests.test_public_name` | Pass (21 cases + leak check) |
+| Alembic stamp `e4b8c2d6f1a9` → upgrade → downgrade -1 → upgrade on a scratch copy (`p5g_fix`, dropped afterwards); `alembic heads` | Pass; a single head `f1c5a7d3e9b2` on this branch |
+| `GET /api/catalog/courses/intro-to-python/reviews` with a reviewer named `fiona.free@gmail.com` | average `4.5`, authors `Nina N.`, `Fiona` |
+| `GET /api/admin/course-reviews` | `Dr. Priya Sharma` → `public_author: "Priya S."` |
+| Screenshots 1280 and 390 px (course reviews light/dark, Rate this course, admin list, admin sidebar) | Horizontal overflow 0 px, no page errors; sidebar link is `/admin/ratings/courses?status=PENDING` |
+
+### Old URLs (second pass)
+
+| Old address | Result |
+|---|---|
+| `/courses/intro-to-python/lessons/some-old-lesson/` | 308 (trailing slash) → 301 `/courses/intro-to-python` |
+| `/courses/intro-to-python/quizzes/final-quiz`, `/courses/intro-to-python/lesson/x` | 301 `/courses/intro-to-python` |
+| `/course/Intro_to_Python/` | 308 → 301 `/courses` |
+| `/course/x/lessons/y`, `/course` | 301 `/courses` |
+| `/location/aws-in-pune?ref=abc123` | 301 `/courses?ref=abc123` |
+| `/course/intro-to-python/?ref=abc123&utm_source=fb&foo=1` | → `/courses/intro-to-python?ref=abc123&utm_source=fb` |
+| `/courses/intro-to-python/quizzes/not-a-uuid/extra` | 404 |
+| `/courses/intro-to-python/labs/old-lab` | "Page not found" with `noindex`. The status is 200 because `app/courses/loading.tsx` starts streaming before the page runs (standard Next behaviour; the `noindex` keeps it out of search) |
+| `/courses/intro-to-python/lessons/00000000-0000-0000-0000-000000000000` (valid UUID, not in the course) | 200, the existing "not found in this course" handling, unchanged |

@@ -38,6 +38,8 @@ export type AdminCourseReviewPage = {
     user_id: string;
     user_name: string;
     user_email: string;
+    /** What the course page shows: first name + last initial. */
+    public_author: string;
   }[];
   total: number;
   page: number;

@@ -49,8 +49,17 @@ const EXACT: Record<string, string> = {
 const RULES: Rule[] = [
   // City training pages: /location/aws-training-in-pune/ and the like.
   { pattern: /^\/location(\/|$)/, to: "/courses" },
+  // LearnPress lessons and quizzes lived under the course: /courses/<slug>/lessons/<lesson-slug>/.
+  // Our lesson/quiz pages use UUIDs, so an old (non-UUID) item goes to the course page.
+  {
+    pattern:
+      /^\/courses\/([a-z0-9-]+)\/(lessons|quizzes|lesson|quiz)\/(?![0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/?$)[^/]+\/?$/,
+    to: (m) => `/courses/${m[1]}`,
+  },
   // LearnPress single course (singular) -> our course page with the same slug.
   { pattern: /^\/course\/([a-z0-9-]+)\/?$/, to: (m) => `/courses/${m[1]}` },
+  // Anything else under /course/ (odd slugs, nested items) -> the catalogue.
+  { pattern: /^\/course(\/|$)/, to: "/courses" },
   // LearnPress / WooCommerce listings and items.
   { pattern: /^\/(course-category|course-tag|lp-courses|product|product-category|training)(\/|$)/, to: "/courses" },
   { pattern: /^\/(lp-profile|profile|my-account)\//, to: "/student" },

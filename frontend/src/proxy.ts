@@ -175,12 +175,14 @@ async function handle(request: NextRequest) {
  * first referrer wins; a code is never overwritten. */
 export async function proxy(request: NextRequest) {
   // Old WordPress URLs: 301 to the closest live page (lib/legacy-redirects.ts).
-  // Campaign tags (utm_*) are kept; WordPress query strings are dropped.
+  // Campaign tags (utm_*) and referral codes (ref) are kept, so the referral
+  // cookie below is still set on the page they land on; WordPress query
+  // strings are dropped.
   const legacyTarget = legacyRedirectTarget(request.nextUrl.pathname);
   if (legacyTarget) {
     const target = new URL(legacyTarget, request.url);
     for (const [key, value] of request.nextUrl.searchParams) {
-      if (key.startsWith("utm_")) target.searchParams.set(key, value);
+      if (key.startsWith("utm_") || key === "ref") target.searchParams.set(key, value);
     }
     return NextResponse.redirect(target, 301);
   }

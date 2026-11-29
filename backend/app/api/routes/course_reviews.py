@@ -6,6 +6,7 @@
 - Admin: moderate them in Admin > Ratings & Reviews (approve / hide / delete).
 """
 
+import re
 from datetime import datetime, timezone
 from uuid import UUID
 
@@ -27,14 +28,46 @@ router = APIRouter(prefix="/api", tags=["course-reviews"])
 REVIEW_MAX_CHARS = 1000
 
 
+_TITLES = {"dr", "mr", "mrs", "ms", "miss", "mx", "prof", "sir", "er", "adv", "shri", "smt"}
+_SINGLE_NAME_MAX = 20
+
+
+def _name_from_email(value: str) -> str:
+    """'fiona.free@gmail.com' -> 'fiona'; the domain is never shown."""
+    local = value.split("@", 1)[0]
+    pieces = [p for p in re.split(r"[._\-+\d]+", local) if p]
+    return pieces[0] if pieces else ""
+
+
 def public_name(full_name: str | None) -> str:
-    """'Priya Sharma' -> 'Priya S.'; the full name and email never leave the admin."""
-    parts = (full_name or "").split()
+    """First name and last initial: 'Priya Sharma' -> 'Priya S.'.
+
+    The full name and email never leave the admin. Names imported from
+    WordPress are often an email or a username, so: an email becomes the
+    first word before the '@', titles (Dr, Mr, Prof...) are dropped, anything
+    that isn't a letter, space, apostrophe or hyphen is removed, and a single
+    word is capped. Nothing usable left -> 'Learner'.
+    """
+    raw = (full_name or "").strip()
+    if "@" in raw:
+        # 'Fiona Free <fiona@x.com>' keeps the name part; a bare email becomes its first word.
+        before = raw.split("<", 1)[0].strip() if "<" in raw else ""
+        raw = before if before and "@" not in before else _name_from_email(raw.split()[-1].strip("<>"))
+    # Letters (any script), spaces, apostrophes and hyphens only.
+    cleaned = "".join(ch if (ch.isalpha() or ch in " '-") else " " for ch in raw)
+    parts = [p.strip("'-") for p in cleaned.split()]
+    parts = [p for p in parts if p and p.lower() not in _TITLES]
     if not parts:
         return "Learner"
+
+    def tidy(word: str) -> str:
+        # Title-case all-lower or all-upper words ('fiona' -> 'Fiona'); keep 'McDonald'.
+        return word.capitalize() if word.islower() or word.isupper() else word
+
+    first = tidy(parts[0])[:_SINGLE_NAME_MAX]
     if len(parts) == 1:
-        return parts[0][:40]
-    return f"{parts[0][:40]} {parts[-1][0].upper()}."
+        return first
+    return f"{first} {parts[-1][0].upper()}."
 
 
 # --- public -------------------------------------------------------------------------------
@@ -213,6 +246,8 @@ class AdminCourseReview(BaseModel):
     user_id: UUID
     user_name: str
     user_email: str
+    # What the course page shows for this reviewer (first name + last initial).
+    public_author: str
 
 
 class AdminCourseReviewPage(BaseModel):
@@ -270,6 +305,7 @@ async def admin_list_course_reviews(
                 user_id=r.user_id,
                 user_name=name,
                 user_email=email,
+                public_author=public_name(name),
             )
             for r, title, slug, name, email in rows
         ],

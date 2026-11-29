@@ -2,12 +2,24 @@ import { publicFetch } from "@/lib/public-fetch";
 import type { PublicCourseReviews } from "@/lib/course-reviews";
 import { StarIcon } from "@/components/ui/icons";
 
+/** Five stars filled to match `value` exactly (4.5 shows four and a half). */
 export function StarRow({ value, className = "h-4 w-4" }: { value: number; className?: string }) {
+  const rounded = Math.round(value * 10) / 10;
   return (
-    <span className="flex shrink-0 gap-0.5 text-amber-500" aria-label={`${value} out of 5 stars`} role="img">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <StarIcon key={i} className={`${className} ${i < Math.round(value) ? "" : "opacity-20"}`} />
-      ))}
+    <span className="flex shrink-0 gap-0.5 text-amber-500" aria-label={`${rounded} out of 5 stars`} role="img">
+      {Array.from({ length: 5 }).map((_, i) => {
+        const fill = Math.min(Math.max(value - i, 0), 1);
+        return (
+          <span key={i} className="relative inline-flex">
+            <StarIcon className={`${className} opacity-20`} />
+            {fill > 0 && (
+              <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+                <StarIcon className={`${className} max-w-none shrink-0`} />
+              </span>
+            )}
+          </span>
+        );
+      })}
     </span>
   );
 }

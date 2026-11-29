@@ -4,6 +4,15 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **Course reviews and old links: review fixes** (P5-06, P5-09). Reviewer names on course pages are always first
+  name and last initial, even when the account name is an email or username ("fiona.free@gmail.com" shows as
+  "Fiona"); admins see the public name next to each review. Half stars show (4.5 is four and a half stars). The
+  Ratings & Reviews menu item opens the pending queue while reviews are waiting. Old LearnPress lesson and quiz
+  links (`/courses/<course>/lessons/<old-slug>/`) forward to the course page, and a mistyped lesson, quiz or lab
+  address is a proper "Page not found". Referral codes (`?ref=`) survive old-link redirects. GA/GTM snippets
+  pasted into SEO settings no longer cause a hydration warning (their scripts now load at the start of the page
+  body). The course card for rating reads "Rate this course", and course share text no longer promises labs.
+
 - **Course reviews, WhatsApp sharing, faster public pages, old links fixed** (P5-06 to P5-10). Learners who finish
   every lesson are asked to rate the course 1–5 with a short review; once an admin approves it (**Ratings &
   Reviews → Course reviews**, pending count on the menu and dashboard) it shows on the course page with the

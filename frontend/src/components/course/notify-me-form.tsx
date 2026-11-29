@@ -21,7 +21,18 @@ type PushOutcome = "pending" | "subscribed" | "denied" | "unsupported" | "failed
  * is requested in the submit handler itself, because browsers only show it
  * in response to a click.
  */
-export function NotifyMeForm({ slug, loggedIn, title }: { slug: string; loggedIn: boolean; title?: string }) {
+export function NotifyMeForm({
+  slug,
+  loggedIn,
+  title,
+  shareUrl,
+}: {
+  slug: string;
+  loggedIn: boolean;
+  title?: string;
+  /** Absolute course URL on the canonical site (getSiteUrl()), as the other share buttons use. */
+  shareUrl: string;
+}) {
   const [state, formAction, pending] = useActionState<WaitlistState, FormData>(
     joinWaitlistAction.bind(null, slug),
     { status: "idle" },
@@ -54,13 +65,12 @@ export function NotifyMeForm({ slug, loggedIn, title }: { slug: string; loggedIn
             <li>Notifications are off in this browser, so we&apos;ll keep you posted by email.</li>
           )}
         </ul>
-        {/* Rendered only after the sign-up (client side), so window is defined. */}
         <div className="mt-1 flex flex-col gap-2 border-t border-border pt-3">
           <p className="text-xs font-medium text-foreground">Learning with friends? Let them know too.</p>
           <WhatsAppShareButton
             size="sm"
             text={courseShareText(title ?? "This course", true)}
-            url={`${window.location.origin}/courses/${slug}`}
+            url={shareUrl}
             className="w-full"
           />
         </div>

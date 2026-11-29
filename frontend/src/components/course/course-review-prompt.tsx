@@ -119,11 +119,11 @@ export function CourseReviewPrompt({
     return (
       <section
         id="rate-course"
-        aria-label="Your review of this course"
+        aria-label="Your rating of this course"
         className="flex scroll-mt-20 flex-col gap-3 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-semibold text-foreground">Your review</h2>
+          <h2 className="text-base font-semibold text-foreground">Your rating</h2>
           <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${copy.tone}`}>{copy.label}</span>
         </div>
         <div className="flex flex-col gap-2">
@@ -150,7 +150,7 @@ export function CourseReviewPrompt({
               }}
               className="inline-flex min-h-9 flex-1 items-center justify-center whitespace-nowrap rounded-[10px] border border-border px-3 text-[13px] font-semibold text-foreground transition-colors hover:bg-background sm:flex-none"
             >
-              Edit review
+              Edit rating
             </button>
           </div>
         </div>
@@ -170,10 +170,12 @@ export function CourseReviewPrompt({
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
           <h2 id="rate-course-heading" className="text-base font-semibold text-foreground">
-            {saved ? "Edit your review" : "You finished the course! How was it?"}
+            {saved ? "Edit your rating" : "Rate this course"}
           </h2>
           <p className="text-sm text-muted">
-            Your rating helps other learners choose, and tells us what to improve.
+            {saved
+              ? "Your rating helps other learners choose, and tells us what to improve."
+              : "You finished every lesson. How was it? Your rating helps other learners choose."}
           </p>
         </div>
       </div>
