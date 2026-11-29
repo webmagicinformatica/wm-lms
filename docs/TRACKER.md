@@ -13,8 +13,7 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| E | **Give test user `dab8106` Premium Career**: script deployed (#102); run it for `dab8106` (1 year) once the #104 deploy finishes | In progress |
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until E is done |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Next |
 
 ## Next (in this order)
 
@@ -41,6 +40,7 @@ Last updated: 29 Nov 2026.
 
 | When | What | PR |
 |------|------|----|
+| 29 Nov | Test user `dab8106` (Dabeer Shaikh) given Premium Career until 29 Nov 2027 via `grant_premium` | (run #11) |
 | 29 Nov | `docs/HANDOFF.md`: everything needed to continue from another account (rules, stack, deploy, secrets by name, local setup, feature map, admin scripts, Azure, open items, gotchas); linked from `CLAUDE.md` | #106 |
 | 29 Nov | Branch clean-up: merged `claude/ai-builder-course-image` (new text-free AI Builder picture; apply with the course-images workflow), owner deleted the 20 merged branches and turned on auto-delete of merged branches | #104 |
 | 29 Nov | `grant_premium` admin script + `args` input on "Run a course setup script"; docs/admin-scripts.md | #102 |
