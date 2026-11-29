@@ -78,18 +78,18 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
 | P2-36 | done | Decision: mock tests Premium-only (existing buyers keep access); free 15-question readiness check; Premium-only AI tutor + study plan; new packs CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900 | Decision | You |
-| P2-37 | done | Mock tests become Premium-only: "Included in Premium" + Get Premium on pack pages and catalog; ₹499 buy removed from the UI; past buyers keep access; Premium page/menu/homepage say "every certification mock test" (#PR3) | Full stack | Claude |
-| P2-38 | done | Free 15-question, 20-min readiness check per pack (signed-in), domain readiness bars, 3 reviewed questions, unlock prompt, retake every 7 days, results email (#PR3) | Full stack | Claude |
-| P2-39 | done | Premium perks: Ask the AI tutor on any reviewed question (30/day); study plan after each exam linking weak domains to our lessons (#PR3) | Full stack | Claude |
-| P2-40 | done | Placement: "Practice for <exam>" on related course pages and the lesson Jobs tab, readiness check on course completion, dashboard Get certified card, job pages that mention a covered certification, Premium page section (#PR3) | Frontend | Claude |
-| P2-41 | done | Public, indexable mock test pages: exam domains and weights, 5 sample questions, FAQ, course links, structured data (#PR3) | Frontend | Claude |
-| P2-42 | done | New pack: AWS Certified Cloud Practitioner (CLF-C02) (#PR3) | Content | Claude |
-| P2-43 | done | New pack: Microsoft Azure Fundamentals (AZ-900) (#PR3) | Content | Claude |
-| P2-44 | done | New pack: Microsoft Azure Administrator (AZ-104) (#PR3) | Content | Claude |
-| P2-45 | done | New pack: Certified Kubernetes Administrator (CKA), scenario questions (#PR3) | Content | Claude |
-| P2-46 | done | New pack: Certified Kubernetes Application Developer (CKAD), scenario questions (#PR3) | Content | Claude |
-| P2-47 | done | New pack: HashiCorp Terraform Associate (004) (#PR3) | Content | Claude |
-| P2-48 | done | New pack: Microsoft Azure AI Fundamentals (AI-900) (#PR3) | Content | Claude |
+| P2-37 | done | Mock tests become Premium-only: "Included in Premium" + Get Premium on pack pages and catalog; ₹499 buy removed from the UI; past buyers keep access; Premium page/menu/homepage say "every certification mock test" (#123) | Full stack | Claude |
+| P2-38 | done | Free 15-question, 20-min readiness check per pack (signed-in), domain readiness bars, 3 reviewed questions, unlock prompt, retake every 7 days, results email (#123) | Full stack | Claude |
+| P2-39 | done | Premium perks: Ask the AI tutor on any reviewed question (30/day); study plan after each exam linking weak domains to our lessons (#123) | Full stack | Claude |
+| P2-40 | done | Placement: "Practice for <exam>" on related course pages and the lesson Jobs tab, readiness check on course completion, dashboard Get certified card, job pages that mention a covered certification, Premium page section (#123) | Frontend | Claude |
+| P2-41 | done | Public, indexable mock test pages: exam domains and weights, 5 sample questions, FAQ, course links, structured data (#123) | Frontend | Claude |
+| P2-42 | done | New pack: AWS Certified Cloud Practitioner (CLF-C02) (#123) | Content | Claude |
+| P2-43 | done | New pack: Microsoft Azure Fundamentals (AZ-900) (#123) | Content | Claude |
+| P2-44 | done | New pack: Microsoft Azure Administrator (AZ-104) (#123) | Content | Claude |
+| P2-45 | done | New pack: Certified Kubernetes Administrator (CKA), scenario questions (#123) | Content | Claude |
+| P2-46 | done | New pack: Certified Kubernetes Application Developer (CKAD), scenario questions (#123) | Content | Claude |
+| P2-47 | done | New pack: HashiCorp Terraform Associate (004) (#123) | Content | Claude |
+| P2-48 | done | New pack: Microsoft Azure AI Fundamentals (AI-900) (#123) | Content | Claude |
 | P2-50 | done | Decision: keep the YouTube subscribe link to the @dabeerai channel (exception to P2-35) | Decision | You |
 | P2-49 | done | Decision: brand instructor profile; keep trust claims but one consistent source (default 10K+); onboarding gets all four field groups | Decision | You |
 

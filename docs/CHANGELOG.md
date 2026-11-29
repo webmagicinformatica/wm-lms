@@ -4,10 +4,10 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
-- **Seven new mock test packs** (P2-42 to P2-48): AWS Cloud Practitioner (CLF-C02), Azure Fundamentals (AZ-900),
+- **Seven new mock test packs** (P2-42 to P2-48, #123): AWS Cloud Practitioner (CLF-C02), Azure Fundamentals (AZ-900),
   Azure Administrator (AZ-104), Azure AI Fundamentals (AI-901), Terraform Associate (004), CKA and CKAD: 684 original
   practice questions written from the current official exam guides, every one checked by a second agent.
-- **Phase 2e: mock tests sell Premium** (P2-37 to P2-41). Mock tests are now part of Premium Career ("Learn → Get
+- **Phase 2e: mock tests sell Premium** (P2-37 to P2-41, #123). Mock tests are now part of Premium Career ("Learn → Get
   certified → Get hired"): pack pages, the catalog, the Learn menu, certification pages, the homepage tile, `/premium`
   (new mock test section) and the plan's feature list say **Included in Premium**; the ₹499 buy is gone while
   Premium is on (new pack orders answer 409; past buyers keep their packs; earned referral credits can still unlock
