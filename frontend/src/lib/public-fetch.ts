@@ -30,6 +30,8 @@ export const PUBLIC_REVALIDATE_SECONDS = 300;
 export async function publicFetch<T>(path: string): Promise<T> {
   const response = await fetch(`${process.env.API_URL}${path}`, {
     headers: { Accept: "application/json" },
+    // Never let a slow or unreachable API hang a page render.
+    signal: AbortSignal.timeout(10_000),
     next: { revalidate: PUBLIC_REVALIDATE_SECONDS, tags: [PUBLIC_DATA_TAG] },
   });
   if (!response.ok) {
