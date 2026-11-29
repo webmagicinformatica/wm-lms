@@ -65,3 +65,24 @@ export const KIND_META: Record<TrackKind, { label: string; plural: string; href:
 
 /** API kind for a track ("career_track" is stored as a learning path). */
 export type TrackApiKind = "learning_path" | "career_track" | "certification";
+
+function codePoint(n: number, fallback: string) {
+  return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : fallback;
+}
+
+/** Track descriptions are admin-authored HTML; cards show them as one line
+ * of plain text, with common entities decoded. */
+export function plainText(html: string) {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#x([0-9a-f]{1,6});/gi, (m, n: string) => codePoint(parseInt(n, 16), m))
+    .replace(/&#(\d{1,7});/g, (m, n: string) => codePoint(Number(n), m))
+    .replace(/&amp;/g, "&") // last, so "&amp;lt;" stays "&lt;"
+    .replace(/\s+/g, " ")
+    .trim();
+}
