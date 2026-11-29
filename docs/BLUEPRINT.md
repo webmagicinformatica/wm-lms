@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 3** · 29 Nov 2026
+**Version 4** · 29 Nov 2026
 
 ## 1. What we're building
 
@@ -78,6 +78,29 @@ screenshots in `docs/screenshots/phase-2/`, independent review before merge.
 **Build plan**: three parallel streams in separate worktrees (A: 2a + `UpgradeNudge`; B: 2b + 2d;
 C: 2c backend + frontend), each reviewed by a different agent, then integrated, tested and shipped as one
 release.
+
+### P2-17 Student dashboard redesign · improved before building (v4)
+
+Today `/student` is ~10 equal-weight cards (resume, 4 stat tiles, in progress, recommendations, live
+sessions, milestone, badges, bookmarks, jobs): no clear next step, career value buried at the bottom.
+The redesign gives one obvious action, shows progress at a glance, and puts the career payoff (what
+Premium sells) in the first screen.
+
+1. **Hero**: greeting + plan state; a large **Continue learning** card (course art, current lesson,
+   progress ring, Resume button, the next 2 lessons) beside a **Today** panel (streak with week dots,
+   "1 lesson today keeps your streak", lessons this week vs last, points).
+2. **Your tracks** (from `GET /api/student/tracks`): the top 2 tracks with progress bars and Continue,
+   link to My Learning → Paths & tracks; recommended track when the learner has none.
+3. **Career snapshot**: Premium → jobs matched (count + best match), applications by status, latest
+   mock interview score, links to each tool; free (Premium on) → the same card with blurred sample
+   numbers and one Get Premium button. This card **replaces** the separate free-plan banner, so the page
+   keeps one upgrade prompt.
+4. **Keep learning**: in-progress courses (compact cards) and Recommended courses side by side.
+5. **Rewards strip**: next milestone with progress, latest badges, leaderboard rank, linking to the
+   Rewards hub. Bookmarks move to a small "Saved lessons" list. Live sessions only while live training
+   is on.
+6. Phone: Continue card first, then Today, Career snapshot, tracks, courses, rewards. No horizontal
+   scroll; dark and light themes.
 
 ### Phase 3 plan (draft)
 
