@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 6** · 29 Nov 2026
+**Version 7** · 29 Nov 2026
 
 ## 1. What we're building
 
@@ -118,6 +118,34 @@ Premium sells) in the first screen.
   gets the same grouping as an accordion.
 - **P2-26 Tracks with images**: track cards (Paths & tracks page, dashboard) lead with the track's image
   (or a collage of its course images when it has none) and show course thumbnails in the steps.
+
+### P2-23 Premium notifications · improved before building (v7)
+
+Today nothing is sent when someone buys Premium, and nothing warns them before a pass ends (passes never
+renew by themselves). Channels that exist: email via admin-editable **email triggers** (`EmailTrigger`
+rows: key, subject, body with {{variables}}, on/off; `trigger_email` queues, max 4 at a time), web push
+(`services/notifications.send_push`), the hourly loop in `main.py`, and per-learner switches on `User`
+(`notify_reminders_email`, `notify_reminders_push`, ...).
+
+1. **On purchase** (from `fulfill_order` when `order.premium_days`): email `premium_welcome` (receipt line:
+   plan, amount, valid until; what's included; three first steps with links: finish setup, upload CV,
+   try a mock interview), a push, and a **Getting started** checklist card on the dashboard (setup done,
+   CV uploaded, first ATS check, first mock interview, first application tracked) that disappears when
+   complete or dismissed. Extending/renewing sends `premium_renewed` instead.
+2. **First week** (only if the step isn't done yet): day 1 `premium_nudge_setup`, day 3
+   `premium_nudge_cv`, day 7 `premium_nudge_interview`.
+3. **Ongoing value**: weekly job alerts (exists); an instant push (or email if no push) when a new job
+   matches a member at 80%+; a reminder 7 days after an application is marked Applied with no change
+   (`application_followup`); after finishing a course, "add these skills to your CV" (push).
+4. **Pass expiry**: `premium_expiring` at 7, 3 and 1 days before the end, `premium_expired` on the day it
+   ends and once more 3 days later, each with a renew link; 30-day buyers are shown the 1-year price and
+   saving. Stops if they renew.
+5. **Rules**: at most one Premium email per learner per day (the most important wins: expiry > welcome >
+   value > nudges); no sends 21:00-08:00 India time (queued to the morning); every send recorded so it
+   never repeats; learners turn groups on/off in their profile (Premium tips, job alerts, expiry reminders
+   expiry reminders included); a "New Premium members"
+   line in the daily admin report. All emails are seeded as editable email triggers (Admin → Settings →
+   Email triggers) with good default copy.
 
 ### Phase 3 plan · improved before building (v5)
 
