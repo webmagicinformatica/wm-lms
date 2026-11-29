@@ -31,5 +31,5 @@ export async function updateCatalogSettingsAction(formData: FormData) {
 
   revalidatePath(PATH);
   revalidatePath("/courses");
-  redirect(`${PATH}?success=${encodeURIComponent("Catalog settings saved.")}`);
+  redirect(`${PATH}?success=${encodeURIComponent("Courses per page saved.")}`);
 }

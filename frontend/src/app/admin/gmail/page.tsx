@@ -28,7 +28,7 @@ export default async function AdminGmailPage({
           API — no app password to generate or store. When connected and active, this takes priority
           over the raw SMTP credentials at{" "}
           <Link href="/admin/mail/smtp" className="underline">
-            Mail → SMTP Settings
+            Settings → Email & notifications → Email (SMTP)
           </Link>
           . Triggers, logs, and the send-test button all live there and work with either channel.
         </p>

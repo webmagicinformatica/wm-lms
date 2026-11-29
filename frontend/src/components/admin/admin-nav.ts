@@ -1,39 +1,47 @@
 import {
   REFERENCE_DATA_TABS,
   GAMIFICATION_TABS,
-  SITE_CONTENT_TABS,
-  MAIL_TABS,
   CAREERS_TABS,
   COMMUNITY_TABS,
   BOOKINGS_TABS,
-  INTEGRATIONS_TABS,
-  COMMERCE_TABS,
   COURSES_TABS,
   CLASSROOMS_TABS,
   LEARNING_PATHS_TABS,
-  SYSTEM_TABS,
 } from "@/components/admin/admin-page-tabs";
+import { PREMIUM_TABS } from "@/app/admin/premium/premium-shared";
+import { SETTINGS_HUB, SETTINGS_ROUTE_PREFIXES } from "@/components/admin/admin-settings-hub";
 import type { AdminNavBadges } from "@/lib/types";
+
+/** A switchable area (Site features) whose admin surface is hidden while it's off. */
+export type AdminArea = "live_training";
 
 export type AdminNavItem = {
   label: string;
   href: string;
   /** Routes that light this item up: exact match or prefix + "/". Defaults to [href]. */
   activePrefixes?: string[];
+  /** Routes under activePrefixes that belong to another item (Courses per page → Settings). */
+  excludePrefixes?: string[];
   /** Match only the exact href (the Dashboard at /admin). */
   exact?: boolean;
-  /** Which AdminNavBadges field drives this item's attention badge. */
-  badge?: keyof AdminNavBadges;
-  /** Hidden while this area is switched off in Site Features (not being sold). */
-  requires?: "live_training";
+  /** AdminNavBadges field(s) that drive this item's attention badge. */
+  badge?: keyof AdminNavBadges | (keyof AdminNavBadges)[];
+  /** Hidden while this area is switched off in Site features (not being sold). */
+  requires?: AdminArea;
 };
 
 export type AdminNavGroup = { label: string; items: AdminNavItem[] };
 
+function matchesPrefix(pathname: string, prefix: string): boolean {
+  return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
 /**
- * Admin information architecture. Every route under app/admin must be
- * reachable from here, either directly or via the in-page tab bar of the
- * item whose activePrefixes cover it (see admin-page-tabs.tsx).
+ * Admin information architecture (Blueprint P3-03). Every route under
+ * app/admin must light up exactly one item here, either directly or via the
+ * in-page tab bar of the item whose activePrefixes cover it (see
+ * admin-page-tabs.tsx). Every settings page lives in the Settings hub
+ * (admin-settings-hub.ts) behind the single "Settings" item.
  */
 export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   {
@@ -44,15 +52,20 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     ],
   },
   {
-    label: "Content",
+    label: "Learning",
     items: [
-      { label: "Courses", href: "/admin/courses", activePrefixes: ["/admin/courses", "/instructor/content"] },
       {
-        label: "Learning Paths & Certs",
+        label: "Courses",
+        href: "/admin/courses",
+        activePrefixes: ["/admin/courses", "/instructor/content"],
+        excludePrefixes: ["/admin/courses/settings"],
+      },
+      { label: "Mock Tests", href: "/admin/mock-tests" },
+      {
+        label: "Paths & Certifications",
         href: "/admin/learning-paths",
         activePrefixes: ["/admin/learning-paths", "/admin/certifications"],
       },
-      { label: "Mock Tests", href: "/admin/mock-tests" },
       {
         label: "Classrooms & Events",
         href: "/admin/classrooms",
@@ -66,43 +79,6 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         href: "/admin/certificates",
         activePrefixes: ["/admin/certificates", "/admin/quiz-attempts", "/admin/tools", "/admin/categories"],
       },
-    ],
-  },
-  {
-    label: "Learners",
-    items: [
-      { label: "Users", href: "/admin/users" },
-      { label: "Enrollments", href: "/admin/enrollments" },
-      { label: "Premium Members", href: "/admin/premium" },
-      { label: "Community", href: "/admin/community", badge: "community_reports" },
-      {
-        label: "Enquiries & Leads",
-        href: "/admin/advisor/enquiries",
-        activePrefixes: ["/admin/advisor", "/admin/lead-forms", "/admin/office-hours"],
-        badge: "advisor_enquiries",
-        requires: "live_training",
-      },
-      { label: "Course Waitlist", href: "/admin/course-waitlist" },
-    ],
-  },
-  {
-    label: "Careers & Sales",
-    items: [
-      { label: "Jobs & Candidates", href: "/admin/jobs", activePrefixes: ["/admin/jobs", "/admin/candidates"] },
-      { label: "Job Feed & Approvals", href: "/admin/job-feed", activePrefixes: ["/admin/job-feed"] },
-      { label: "Orders & Revenue", href: "/admin/orders" },
-      {
-        label: "Premium & Subscriptions",
-        href: "/admin/subscriptions",
-        activePrefixes: ["/admin/subscriptions", "/admin/subscription-plans"],
-      },
-    ],
-  },
-  {
-    label: "Engagement",
-    items: [
-      { label: "Notifications", href: "/admin/notifications" },
-      { label: "Newsletter", href: "/admin/newsletter" },
       {
         label: "Gamification",
         href: "/admin/milestones",
@@ -111,76 +87,113 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     ],
   },
   {
-    label: "Settings",
+    label: "Learners",
     items: [
-      { label: "All Settings", href: "/admin/settings" },
-      { label: "Site Features", href: "/admin/site-features" },
-      { label: "AI Models", href: "/admin/ai-models" },
+      { label: "Users", href: "/admin/users" },
+      { label: "Enrollments", href: "/admin/enrollments" },
+      { label: "Community", href: "/admin/community", badge: "community_reports" },
+      { label: "Newsletter", href: "/admin/newsletter" },
+      { label: "Course Waitlist", href: "/admin/course-waitlist" },
       {
-        label: "Website & SEO",
-        href: "/admin/homepage",
-        activePrefixes: ["/admin/homepage", "/admin/site-menu", "/admin/site-footer", "/admin/seo"],
-      },
-      { label: "Email", href: "/admin/mail/smtp", activePrefixes: ["/admin/mail"] },
-      {
-        label: "Integrations",
-        href: "/admin/google-contacts",
-        activePrefixes: ["/admin/google-contacts", "/admin/google-calendar", "/admin/google-reviews", "/admin/gmail"],
+        label: "Enquiries & Leads",
+        href: "/admin/advisor/enquiries",
+        activePrefixes: ["/admin/advisor", "/admin/lead-forms", "/admin/office-hours"],
+        badge: "advisor_enquiries",
+        requires: "live_training",
       },
     ],
   },
   {
-    label: "System",
+    label: "Revenue",
     items: [
-      { label: "Backups", href: "/admin/backups", badge: "backup_failed" },
-      { label: "Error log", href: "/admin/errors", badge: "errors_24h" },
+      {
+        label: "Premium",
+        href: "/admin/premium",
+        activePrefixes: ["/admin/premium", "/admin/subscriptions", "/admin/subscription-plans"],
+      },
+      { label: "Orders", href: "/admin/orders" },
+    ],
+  },
+  {
+    label: "Careers",
+    items: [
+      { label: "Jobs", href: "/admin/jobs", activePrefixes: ["/admin/jobs", "/admin/candidates"] },
+      { label: "Job Feed & Approvals", href: "/admin/job-feed" },
+    ],
+  },
+  {
+    label: "Settings",
+    items: [
+      {
+        label: "Settings",
+        href: "/admin/settings",
+        activePrefixes: SETTINGS_ROUTE_PREFIXES,
+        badge: ["backup_failed", "errors_24h"],
+      },
     ],
   },
 ];
 
 export function isNavItemActive(item: AdminNavItem, pathname: string): boolean {
   if (item.exact) return pathname === item.href;
-  return (item.activePrefixes ?? [item.href]).some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  );
+  if (item.excludePrefixes?.some((prefix) => matchesPrefix(pathname, prefix))) return false;
+  return (item.activePrefixes ?? [item.href]).some((prefix) => matchesPrefix(pathname, prefix));
 }
 
-/** Badge text for an item ("3", "99+", "!") or null when there's nothing to flag. */
-export function navBadgeText(item: AdminNavItem, badges: AdminNavBadges | null): string | null {
-  if (!item.badge || !badges) return null;
-  const value = badges[item.badge];
-  if (typeof value === "boolean") return value ? "!" : null;
-  if (!value) return null;
-  return value > 99 ? "99+" : String(value);
+/** Nav groups without the items of switched-off areas (and without groups left empty). */
+export function visibleNavGroups(liveTraining: boolean): AdminNavGroup[] {
+  return ADMIN_NAV_GROUPS.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => item.requires !== "live_training" || liveTraining),
+  })).filter((group) => group.items.length > 0);
 }
 
-export type AdminPageEntry = { label: string; href: string; section: string };
+/** The badge fields on this item that currently flag something. */
+export function activeBadgeKeys(item: AdminNavItem, badges: AdminNavBadges | null): (keyof AdminNavBadges)[] {
+  if (!item.badge || !badges) return [];
+  const keys = Array.isArray(item.badge) ? item.badge : [item.badge];
+  return keys.filter((key) => Boolean(badges[key]));
+}
 
 /**
- * Every admin destination the command palette can jump to: the nav items
- * plus the pages that only sit behind an in-page tab bar (e.g. "SMTP
- * Settings" under Mail), so settings nested a level down are findable too.
+ * Badge text for an item ("3", "99+", "!") or null when there's nothing to
+ * flag. A failed check (boolean field) shows "!"; counts are added up.
+ */
+export function navBadgeText(item: AdminNavItem, badges: AdminNavBadges | null): string | null {
+  const keys = activeBadgeKeys(item, badges);
+  if (!badges || keys.length === 0) return null;
+  if (keys.some((key) => typeof badges[key] === "boolean")) return "!";
+  const total = keys.reduce((sum, key) => sum + Number(badges[key]), 0);
+  return total > 99 ? "99+" : String(total);
+}
+
+export type AdminPageEntry = { label: string; href: string; section: string; requires?: AdminArea };
+
+const LIVE = { requires: "live_training" as const };
+
+/**
+ * Every admin destination the command palette can jump to, each page once:
+ * the sidebar items, every Settings-hub link, the pages that only sit behind
+ * an area's in-page tab bar, and a few shortcuts. The first entry for a URL
+ * wins, so a page keeps its sidebar or hub name.
  */
 export const ADMIN_PAGE_INDEX: AdminPageEntry[] = [
   ...ADMIN_NAV_GROUPS.flatMap((group) =>
-    group.items.map((item) => ({ label: item.label, href: item.href, section: group.label })),
+    group.items.map((item) => ({ label: item.label, href: item.href, section: group.label, requires: item.requires })),
   ),
-  ...REFERENCE_DATA_TABS.map((tab) => ({ ...tab, section: "Certificates & Records" })),
-  ...GAMIFICATION_TABS.map((tab) => ({ ...tab, section: "Gamification" })),
-  ...SITE_CONTENT_TABS.map((tab) => ({ ...tab, section: "Website & SEO" })),
-  ...MAIL_TABS.map((tab) => ({ ...tab, section: "Email" })),
-  ...CAREERS_TABS.map((tab) => ({ ...tab, section: "Jobs & Candidates" })),
-  ...COMMUNITY_TABS.map((tab) => ({ ...tab, section: "Community" })),
-  ...BOOKINGS_TABS.map((tab) => ({ ...tab, section: "Enquiries & Leads" })),
-  ...INTEGRATIONS_TABS.map((tab) => ({ ...tab, section: "Integrations" })),
-  ...COMMERCE_TABS.map((tab) => ({ ...tab, section: "Commerce" })),
-  ...COURSES_TABS.map((tab) => ({ ...tab, section: "Courses" })),
-  ...CLASSROOMS_TABS.map((tab) => ({ ...tab, section: "Classrooms & Events" })),
-  ...LEARNING_PATHS_TABS.map((tab) => ({ ...tab, section: "Learning Paths & Certs" })),
-  ...SYSTEM_TABS.map((tab) => ({ ...tab, section: "System" })),
-  { label: "Subscription Plans", href: "/admin/subscriptions?tab=plans", section: "Commerce" },
-  { label: "Premium Career plan & prices", href: "/admin/subscriptions?tab=plans", section: "Premium & Subscriptions" },
-  { label: "Import mock test questions", href: "/admin/mock-tests#import", section: "Mock Tests" },
+  ...SETTINGS_HUB.flatMap((card) =>
+    card.links.map((link) => ({ label: link.label, href: link.href, section: `Settings · ${card.title}` })),
+  ),
+  ...COURSES_TABS.map((tab) => ({ ...tab, section: "Learning · Courses" })),
+  ...LEARNING_PATHS_TABS.map((tab) => ({ ...tab, section: "Learning · Paths & Certifications" })),
+  ...CLASSROOMS_TABS.map((tab) => ({ ...tab, ...LIVE, section: "Learning · Classrooms & Events" })),
+  ...REFERENCE_DATA_TABS.map((tab) => ({ ...tab, section: "Learning · Certificates & Records" })),
+  ...GAMIFICATION_TABS.map((tab) => ({ ...tab, section: "Learning · Gamification" })),
+  ...COMMUNITY_TABS.map((tab) => ({ ...tab, section: "Learners · Community" })),
+  ...BOOKINGS_TABS.map((tab) => ({ ...tab, ...LIVE, section: "Learners · Enquiries & Leads" })),
+  ...CAREERS_TABS.map((tab) => ({ ...tab, section: "Careers" })),
+  ...PREMIUM_TABS.map((tab) => ({ ...tab, section: "Revenue · Premium" })),
+  { label: "Import mock test questions", href: "/admin/mock-tests#import", section: "Learning · Mock Tests" },
   { label: "New course", href: "/instructor/courses/new", section: "Create" },
   { label: "New blog post", href: "/admin/blog/new", section: "Create" },
   { label: "New user", href: "/admin/users/new", section: "Create" },

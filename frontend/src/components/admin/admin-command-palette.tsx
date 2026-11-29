@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
-import { ADMIN_NAV_GROUPS, ADMIN_PAGE_INDEX, type AdminPageEntry } from "@/components/admin/admin-nav";
+import { ADMIN_PAGE_INDEX, visibleNavGroups, type AdminPageEntry } from "@/components/admin/admin-nav";
 import { BookOpenIcon, CartIcon, LayersIcon, SearchIcon, UserIcon } from "@/components/ui/icons";
 import type { AdminSearchResult } from "@/lib/types";
 
@@ -34,9 +34,16 @@ function pageOption(entry: AdminPageEntry): Option {
   return { kind: "page", key: `page:${entry.href}`, title: entry.label, subtitle: entry.section, href: entry.href };
 }
 
-const DEFAULT_PAGES: AdminPageEntry[] = ADMIN_NAV_GROUPS.flatMap((group) =>
-  group.items.map((item) => ({ label: item.label, href: item.href, section: group.label })),
-);
+/** Pages for the switched-on areas: the sidebar items when nothing is typed, every page otherwise. */
+function pagesFor(liveTraining: boolean) {
+  const visible = (entry: AdminPageEntry) => entry.requires !== "live_training" || liveTraining;
+  return {
+    defaults: visibleNavGroups(liveTraining).flatMap((group) =>
+      group.items.map((item) => ({ label: item.label, href: item.href, section: group.label })),
+    ),
+    all: ADMIN_PAGE_INDEX.filter(visible),
+  };
+}
 
 const subscribeNoop = () => () => {};
 
@@ -56,8 +63,9 @@ type RemoteState = { query: string; results: AdminSearchResult[]; failed: boolea
  * user, order or course via /api/admin/search. Opens from the header button
  * or Cmd/Ctrl+K; a modal <dialog> with an ARIA combobox + listbox inside.
  */
-export function AdminCommandPalette() {
+export function AdminCommandPalette({ liveTraining = true }: { liveTraining?: boolean }) {
   const router = useRouter();
+  const pages = useMemo(() => pagesFor(liveTraining), [liveTraining]);
   const pathname = usePathname();
   const shortcut = useShortcutLabel();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -131,16 +139,16 @@ export function AdminCommandPalette() {
 
   const options = useMemo<Option[]>(() => {
     const q = trimmed.toLowerCase();
-    const pages = q
-      ? ADMIN_PAGE_INDEX.filter(
-          (entry) => entry.label.toLowerCase().includes(q) || entry.section.toLowerCase().includes(q),
-        ).slice(0, MAX_PAGE_MATCHES)
-      : DEFAULT_PAGES;
+    const matches = q
+      ? pages.all
+          .filter((entry) => entry.label.toLowerCase().includes(q) || entry.section.toLowerCase().includes(q))
+          .slice(0, MAX_PAGE_MATCHES)
+      : pages.defaults;
     const records: Option[] = remoteIsCurrent
       ? remote.results.map((r) => ({ kind: r.kind, key: `${r.kind}:${r.id}`, title: r.title, subtitle: r.subtitle, href: r.href }))
       : [];
-    return [...pages.map(pageOption), ...records];
-  }, [trimmed, remoteIsCurrent, remote.results]);
+    return [...matches.map(pageOption), ...records];
+  }, [trimmed, remoteIsCurrent, remote.results, pages]);
 
   const clampedActive = options.length === 0 ? -1 : Math.min(activeIndex, options.length - 1);
   const activeOption = clampedActive >= 0 ? options[clampedActive] : undefined;

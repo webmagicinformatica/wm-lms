@@ -4,7 +4,7 @@ An "Ask AI" tab on lesson pages answers enrolled learners' questions from that c
 
 - Code: `backend/app/services/course_assistant.py` (retrieval + prompt), `backend/app/api/routes/course_assistant.py`, `frontend/src/components/lesson-viewer/course-assistant.tsx`.
 - Off by default. To turn it on:
-  1. **Admin → System → AI Models → Add connection.** Pick a provider: Anthropic (Claude), OpenAI, Google Gemini, Groq, OpenRouter, DeepSeek, Mistral, or a custom OpenAI-compatible address (for example a self-hosted Ollama). Paste the API key and the model name, then press **Test**. Keys are stored encrypted and only their last 4 characters are ever shown.
+  1. **Admin → Settings → AI models → Add connection.** Pick a provider: Anthropic (Claude), OpenAI, Google Gemini, Groq, OpenRouter, DeepSeek, Mistral, or a custom OpenAI-compatible address (for example a self-hosted Ollama). Paste the API key and the model name, then press **Test**. Keys are stored encrypted and only their last 4 characters are ever shown.
   2. Mark the connection you want as **Active**. The first one you add is active automatically, and you can switch at any time.
   3. Switch on **Admin → Site features → AI course assistant**.
   4. Set a monthly spending limit in the provider's own dashboard.

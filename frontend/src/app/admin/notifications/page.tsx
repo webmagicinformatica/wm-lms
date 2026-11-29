@@ -8,6 +8,7 @@ import { AdminListFooter } from "@/components/admin/list-footer";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { PushOptIn } from "@/components/push-opt-in";
+import { AdminPageTabs, MAIL_TABS } from "@/components/admin/admin-page-tabs";
 import {
   removeSubscriberAction,
   runRemindersNowAction,
@@ -134,9 +135,10 @@ export default async function AdminNotificationsPage({
   ]);
 
   return (
-    <main className="flex w-full flex-1 flex-col gap-6 p-8">
+    <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-8">
+      <AdminPageTabs tabs={MAIL_TABS} />
       <div>
-        <h1 className="text-xl font-semibold">Notifications</h1>
+        <h1 className="text-xl font-semibold">Push notifications</h1>
         <p className="mt-1 max-w-2xl text-sm text-muted">
           Browser push notifications for new courses and come-back reminders, plus one-off announcements.
           Visitors and students opt in with the bell card on the homepage and My Learning.
