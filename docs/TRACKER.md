@@ -55,8 +55,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P2-20 | in_progress | Header: drop the "Free" pill; show the plan as small text under the name ("Free" in red, "Premium" in gold); Upgrade to Premium stays in the profile menu | Frontend | Claude |
+| P2-20 | done | Header: drop the "Free" pill; show the plan as small text under the name ("Free" in red, "Premium" in gold); Upgrade to Premium stays in the profile menu | Frontend | Claude |
 | P2-21 | todo | Homepage sells Premium Career (what it adds, price, CTA) | Frontend | Claude |
+| P2-23 | todo | Strategy for notifying learners who upgraded to Premium (welcome, onboarding nudges, value alerts, pass-expiry reminders) | Planning | Claude |
 | P2-22 | todo | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in | Frontend | Claude |
 
 ## Phase 3 · Admin clarity
