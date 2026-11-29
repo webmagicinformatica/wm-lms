@@ -3,11 +3,12 @@
 
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
-from uuid import UUID
+from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import Date, and_, cast, func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -627,11 +628,19 @@ async def start_track(
         select(TrackEnrollment).where(TrackEnrollment.user_id == user.id, TrackEnrollment.kind == table, TrackEnrollment.track_id == track.id)
     )
     if row is None:
-        row = TrackEnrollment(user_id=user.id, kind=table, track_id=track.id)
-        db.add(row)
+        # ON CONFLICT DO NOTHING: two quick clicks must not 500 on the unique key.
+        await db.execute(
+            pg_insert(TrackEnrollment)
+            .values(id=uuid4(), user_id=user.id, kind=table, track_id=track.id)
+            .on_conflict_do_nothing(constraint="uq_track_enrollment")
+        )
         await db.commit()
-        await db.refresh(row)
-    return TrackState(started=True, started_at=row.started_at)
+        row = await db.scalar(
+            select(TrackEnrollment).where(
+                TrackEnrollment.user_id == user.id, TrackEnrollment.kind == table, TrackEnrollment.track_id == track.id
+            )
+        )
+    return TrackState(started=True, started_at=row.started_at if row else None)
 
 
 @router.delete("/tracks/{kind}/{slug}", response_model=TrackState)

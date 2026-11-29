@@ -11,9 +11,8 @@ function refresh(kind: TrackApiKind, slug: string) {
   revalidatePath("/student/my-courses/tracks");
   revalidatePath("/student/my-courses");
   revalidatePath("/student");
-  const base = kind === "certification" ? "/certifications" : kind === "career_track" ? "/career-tracks" : "/learning-paths";
-  revalidatePath(`${base}/${slug}`);
-  if (kind === "career_track") revalidatePath(`/learning-paths/${slug}`);
+  // Career tracks are served by /learning-paths/<slug> (/career-tracks only redirects).
+  revalidatePath(`${kind === "certification" ? "/certifications" : "/learning-paths"}/${slug}`);
 }
 
 export async function setTrackStartedAction(kind: TrackApiKind, slug: string, start: boolean): Promise<Result> {

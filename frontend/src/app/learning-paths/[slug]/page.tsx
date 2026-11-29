@@ -140,8 +140,12 @@ export default async function LearningPathDetailPage({
     session && (session.role === "STUDENT" || session.role === "ADMIN")
       ? await apiFetch<{ started: boolean }>(`/api/student/tracks/${trackKind}/${encodeURIComponent(slug)}`).catch(() => null)
       : null;
-  const startTrack = (
+  // Instructors can't follow tracks (the API is for learners), so no button for them.
+  const canStartTrack = !session || session.role === "STUDENT" || session.role === "ADMIN";
+  // Keyed on the server value: the phone and desktop copies both reset after a refresh.
+  const startTrack = canStartTrack && (
     <StartTrackButton
+      key={String(Boolean(trackState?.started))}
       kind={trackKind}
       slug={slug}
       started={Boolean(trackState?.started)}
