@@ -18,6 +18,7 @@ export function UpgradeNudge({
   cta = "Get Premium",
   from,
   variant = "card",
+  headingLevel = "h2",
 }: {
   title: string;
   text?: string;
@@ -29,7 +30,10 @@ export function UpgradeNudge({
   from: string;
   /** card: boxed block; inline: one line for tight spots. */
   variant?: "card" | "inline";
+  /** Use "h3" when the nudge sits inside a section that has its own h2. */
+  headingLevel?: "h2" | "h3";
 }) {
+  const Heading = headingLevel;
   const href = `/premium?from=${encodeURIComponent(from)}`;
 
   if (variant === "inline") {
@@ -51,7 +55,7 @@ export function UpgradeNudge({
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
             <SparkleIcon className="h-4 w-4" /> Premium Career
           </p>
-          <h2 className="text-lg font-semibold leading-snug text-foreground">{title}</h2>
+          <Heading className="text-lg font-semibold leading-snug text-foreground">{title}</Heading>
           {text && <p className="text-sm text-muted">{text}</p>}
           {perks && perks.length > 0 && (
             <ul className="flex flex-col gap-1 text-sm text-foreground">

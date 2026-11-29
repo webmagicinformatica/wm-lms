@@ -119,13 +119,13 @@ export function ProfileMenu({
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-accent">
           <UserIcon className="h-4 w-4" />
         </span>
-        <span className="hidden max-w-[10rem] truncate font-medium lg:inline">{name}</span>
+        <span className="hidden max-w-[9rem] truncate font-medium min-[1700px]:inline">{name}</span>
         <ChevronDownIcon className={`hidden h-3.5 w-3.5 text-muted transition-transform sm:block ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
         <div className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface p-1.5 shadow-lg">
-          <span className="block truncate px-3 py-1.5 text-sm font-semibold text-foreground lg:hidden">{name}</span>
+          <span className="block truncate px-3 py-1.5 text-sm font-semibold text-foreground min-[1700px]:hidden">{name}</span>
           {plan?.enabled && <PlanRow plan={plan} onNavigate={close} />}
           <Link href={dashboardHref} onClick={close} className={ROW}>
             Dashboard
