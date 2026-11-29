@@ -129,7 +129,12 @@ export function StudentSidebar({
       items: [
         { label: "My Certificates", href: "/student/certificates", icon: DownloadIcon },
         { label: "Refer Friends", href: "/student/referrals", icon: UsersIcon },
-        ...(premium ? [{ label: "Premium Career", href: "/premium", icon: SparkleIcon }] : []),
+        ...(premium
+          ? [
+              { label: "Career & Jobs", href: "/student/career", icon: BriefcaseIcon },
+              { label: "Premium", href: "/premium", icon: SparkleIcon },
+            ]
+          : []),
         { label: "Milestones", href: "/student/milestones", icon: TrophyIcon },
         { label: "Achievements", href: "/student/achievements", icon: SparkleIcon },
         { label: "Leaderboard", href: "/student/leaderboard", icon: StarIcon },

@@ -5,6 +5,8 @@ import { requireRole } from "@/lib/dal";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { formatCompactDuration } from "@/lib/format";
 import { getSiteFeatures } from "@/lib/site-features";
+import type { CareerMatches } from "@/lib/career";
+import { JobMatchCard } from "@/components/career/job-match-card";
 import { continueHref, getEnrollmentSummaries, getMe, getMyBookmarks, lessonHref } from "@/lib/student";
 import {
   AchievementStudent,
@@ -562,6 +564,45 @@ function BookmarksCard({ bookmarks }: { bookmarks: BookmarkedLesson[] }) {
 
 // --- Page -------------------------------------------------------------------
 
+function JobsCard({ matches }: { matches: CareerMatches }) {
+  return (
+    <section aria-labelledby="jobs-heading" className={`${CARD} flex flex-col gap-3 p-4 sm:p-5`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="jobs-heading" className="text-base font-semibold text-foreground">
+          Jobs matched to you
+        </h2>
+        <Link href="/student/career" className={TEXT_LINK}>
+          View all
+        </Link>
+      </div>
+      {matches.premium ? (
+        matches.matches.length === 0 ? (
+          <p className="text-sm text-muted">No open jobs right now.</p>
+        ) : (
+          <ul className="flex flex-col gap-2">
+            {matches.matches.slice(0, 3).map((m) => (
+              <li key={m.job_id}>
+                <JobMatchCard match={m} compact />
+              </li>
+            ))}
+          </ul>
+        )
+      ) : (
+        <div className="flex flex-col gap-2 text-sm">
+          <p className="text-foreground">
+            <strong>{matches.good_matches > 0 ? matches.good_matches : matches.total_jobs}</strong>{" "}
+            {matches.good_matches > 0 ? "jobs match your skills" : "open jobs to explore"}
+            {matches.best_score > 0 && <span className="text-muted"> (best {matches.best_score}%)</span>}
+          </p>
+          <Link href="/premium" className={TEXT_LINK}>
+            See your matches with Premium →
+          </Link>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default async function StudentDashboard() {
   const session = await requireRole("ADMIN", "STUDENT");
   const features = await getSiteFeatures();
@@ -577,6 +618,7 @@ export default async function StudentDashboard() {
     bookmarksResult,
     milestonesResult,
     achievementsResult,
+    jobsResult,
   ] = await Promise.allSettled([
     getMe(),
     getEnrollmentSummaries(),
@@ -587,7 +629,9 @@ export default async function StudentDashboard() {
     getMyBookmarks(),
     apiFetch<MilestoneStudent[]>("/api/student/milestones"),
     apiFetch<AchievementStudent[]>("/api/student/achievements"),
+    features.premium_enabled ? apiFetch<CareerMatches>("/api/career/matches?limit=3") : Promise.resolve(null),
   ]);
+  const jobMatches = jobsResult.status === "fulfilled" ? jobsResult.value : null;
 
   // requireRole only verifies the access_token cookie's signature/expiry
   // locally -- it can't know if the user it names still exists. A 401 here
@@ -747,6 +791,7 @@ export default async function StudentDashboard() {
           {features.live_training_enabled && events && (
             <LiveSessionsCard events={events.slice(0, 3)} timeZone={timeZone} />
           )}
+          {jobMatches && <JobsCard matches={jobMatches} />}
           <MilestoneCard activity={activity} milestones={milestones} closest={closestToDone} />
           <BadgesCard milestones={milestones} achievements={achievements} />
           {bookmarks && <BookmarksCard bookmarks={bookmarks} />}
