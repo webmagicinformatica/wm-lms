@@ -15,7 +15,13 @@ export default async function AdminGmailPage({
   await requireRole("ADMIN");
   const { error, success } = await searchParams;
 
-  const status = await apiFetch<GmailOAuthStatus>("/api/admin/gmail");
+  const [status, provider] = await Promise.all([
+    apiFetch<GmailOAuthStatus>("/api/admin/gmail"),
+    apiFetch<{ provider: "azure" | null; sender: string | null }>("/api/admin/mail/provider").catch(() => ({
+      provider: null,
+      sender: null,
+    })),
+  ]);
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-8">
@@ -33,6 +39,21 @@ export default async function AdminGmailPage({
           . Triggers, logs, and the send-test button all live there and work with either channel.
         </p>
       </div>
+
+      {/* Show what actually sends mail: with Azure configured on the server,
+          a Gmail connection here is never used. */}
+      {provider.provider === "azure" && (
+        <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-foreground">
+          <p className="flex items-center gap-2 text-base font-semibold">
+            <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            Email is sent by Azure Communication Services, not Gmail
+          </p>
+          <p className="mt-1 text-muted">
+            All site email goes from <strong className="text-foreground">{provider.sender}</strong> via Azure. Any Gmail
+            account connected below is not used while Azure is set up.
+          </p>
+        </div>
+      )}
 
       {error && (
         <div className="rounded border border-danger/40 bg-danger/10 p-3 text-sm text-danger">{error}</div>

@@ -76,7 +76,7 @@ export const SETTINGS_HUB: SettingsHubCard[] = [
       { label: "Google Contacts", href: "/admin/google-contacts", text: "Sync learners to your contacts." },
       { label: "Google Calendar", href: "/admin/google-calendar", text: "Meet links and calendar invites for bookings." },
       { label: "Google Reviews", href: "/admin/google-reviews", text: "Show your Google reviews on the site." },
-      { label: "Gmail", href: "/admin/gmail", text: "Send email through a Gmail account." },
+      { label: "Gmail", href: "/admin/gmail", text: "Optional Gmail sender (not used while Azure Communication Services is set up)." },
     ],
   },
   {
