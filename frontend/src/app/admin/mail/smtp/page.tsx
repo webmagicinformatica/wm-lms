@@ -25,31 +25,122 @@ export default async function AdminSmtpSettingsPage({
     })),
   ]);
 
+  const usingAzure = provider.provider === "azure";
+  const replyTo = settings.notify_email || settings.from_email;
+
+  const smtpForm = (
+    <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 shadow-sm">
+      <form action={updateSmtpSettingsAction} className="flex flex-col gap-6">
+        <FieldGroup title="Server">
+          <SmtpProviderFields settings={settings} />
+        </FieldGroup>
+
+        <FieldGroup title="Authentication">
+          <label className="flex flex-col gap-1 text-sm">
+            Username
+            <input
+              name="username"
+              defaultValue={settings.username}
+              className="rounded-md border border-border bg-surface px-3 py-2"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            Password {settings.has_password && <span className="text-xs text-muted">(currently set — leave blank to keep it)</span>}
+            <input
+              name="password"
+              type="password"
+              placeholder={settings.has_password ? "••••••••" : ""}
+              className="rounded-md border border-border bg-surface px-3 py-2"
+            />
+          </label>
+        </FieldGroup>
+
+        <FieldGroup title="Sender identity">
+          <label className="flex flex-col gap-1 text-sm">
+            From name
+            <input
+              name="from_name"
+              defaultValue={settings.from_name}
+              className="rounded-md border border-border bg-surface px-3 py-2"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            From email
+            <input
+              name="from_email"
+              type="email"
+              defaultValue={settings.from_email}
+              required
+              className="rounded-md border border-border bg-surface px-3 py-2"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            Notify email (optional)
+            <input
+              name="notify_email"
+              type="email"
+              defaultValue={settings.notify_email}
+              placeholder={settings.from_email || "defaults to from email"}
+              className="rounded-md border border-border bg-surface px-3 py-2"
+            />
+            <span className="text-xs text-muted">
+              Where internal notifications (e.g. contact form submissions) are sent.
+            </span>
+          </label>
+        </FieldGroup>
+
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" name="is_active" defaultChecked={settings.is_active} />
+          Active — send trigger emails using these settings
+        </label>
+
+        <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
+          Save
+        </SubmitButton>
+      </form>
+
+      <div className="border-t border-border pt-4 text-xs text-muted">
+        Last updated {new Date(settings.updated_at).toLocaleString()}
+      </div>
+    </section>
+  );
+
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-8">
       <AdminPageTabs tabs={MAIL_TABS} />
       <div>
-        <h1 className="text-xl font-semibold">Email (SMTP)</h1>
+        <h1 className="text-xl font-semibold">Email sending</h1>
         <p className="text-sm text-muted">
-          Configure the outbound mail server used for every email the app sends. Works with Gmail,
-          SendGrid, and AWS SES via their SMTP relay endpoints, or any custom SMTP server. If a Gmail
-          account is connected and active under{" "}
+          How the site sends every email (trigger emails, receipts, reminders, the daily report). Azure
+          Communication Services is used whenever the server is configured for it; otherwise a Gmail account
+          connected under{" "}
           <Link href="/admin/gmail" className="underline">
             Integrations → Gmail
           </Link>
-          , that OAuth connection takes priority over these settings.
+          , and otherwise the SMTP server below.
         </p>
       </div>
 
-      {provider.provider === "azure" && (
-        <div className="rounded-lg border border-accent/40 bg-accent/5 p-4 text-sm text-foreground">
-          <p className="font-semibold">Emails are sent through Azure Communication Services</p>
-          <p className="mt-1 text-muted">
-            Every email the site sends goes from <strong className="text-foreground">{provider.sender}</strong> via
-            Azure, which takes priority over the SMTP settings below and the Gmail connection. Replies go to your
-            notification address. Use “Send test email” below to check it.
+      {usingAzure ? (
+        <section className="rounded-lg border border-accent/40 bg-accent/5 p-4 text-sm text-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Sending now through</p>
+          <p className="mt-1 text-base font-semibold">Azure Communication Services</p>
+          <dl className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
+            <dt className="text-muted">From</dt>
+            <dd className="font-medium">{provider.sender}</dd>
+            <dt className="text-muted">Replies go to</dt>
+            <dd className="font-medium">{replyTo || "not set (add a Notify email below)"}</dd>
+          </dl>
+          <p className="mt-3 text-muted">
+            Set on the server, so there is nothing to configure here. The SMTP settings and Gmail connection are
+            not used while Azure is on. Use &ldquo;Send a test email&rdquo; below to check delivery.
           </p>
-        </div>
+        </section>
+      ) : (
+        <p className="text-sm text-muted">
+          Works with Gmail, SendGrid, and AWS SES via their SMTP relay endpoints, or any custom SMTP server. If a
+          Gmail account is connected and active, that connection takes priority over these settings.
+        </p>
       )}
 
       {error && (
@@ -61,86 +152,30 @@ export default async function AdminSmtpSettingsPage({
         </div>
       )}
 
-      <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 shadow-sm">
-        <form action={updateSmtpSettingsAction} className="flex flex-col gap-6">
-          <FieldGroup title="Server">
-            <SmtpProviderFields settings={settings} />
-          </FieldGroup>
-
-          <FieldGroup title="Authentication">
-            <label className="flex flex-col gap-1 text-sm">
-              Username
-              <input
-                name="username"
-                defaultValue={settings.username}
-                className="rounded-md border border-border bg-surface px-3 py-2"
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm">
-              Password {settings.has_password && <span className="text-xs text-muted">(currently set — leave blank to keep it)</span>}
-              <input
-                name="password"
-                type="password"
-                placeholder={settings.has_password ? "••••••••" : ""}
-                className="rounded-md border border-border bg-surface px-3 py-2"
-              />
-            </label>
-          </FieldGroup>
-
-          <FieldGroup title="Sender identity">
-            <label className="flex flex-col gap-1 text-sm">
-              From name
-              <input
-                name="from_name"
-                defaultValue={settings.from_name}
-                className="rounded-md border border-border bg-surface px-3 py-2"
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm">
-              From email
-              <input
-                name="from_email"
-                type="email"
-                defaultValue={settings.from_email}
-                required
-                className="rounded-md border border-border bg-surface px-3 py-2"
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm">
-              Notify email (optional)
-              <input
-                name="notify_email"
-                type="email"
-                defaultValue={settings.notify_email}
-                placeholder={settings.from_email || "defaults to from email"}
-                className="rounded-md border border-border bg-surface px-3 py-2"
-              />
-              <span className="text-xs text-muted">
-                Where internal notifications (e.g. contact form submissions) are sent.
-              </span>
-            </label>
-          </FieldGroup>
-
-          <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="is_active" defaultChecked={settings.is_active} />
-            Active — send trigger emails using these settings
-          </label>
-
-          <SubmitButton className="self-start rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
-            Save
-          </SubmitButton>
-        </form>
-
-        <div className="border-t border-border pt-4 text-xs text-muted">
-          Last updated {new Date(settings.updated_at).toLocaleString()}
-        </div>
-      </section>
+      {usingAzure ? (
+        <details className="rounded-lg border border-border bg-surface shadow-sm">
+          <summary className="cursor-pointer p-4 text-sm font-medium">
+            Backup SMTP settings <span className="font-normal text-muted">(not used while Azure is on)</span>
+          </summary>
+          <div className="border-t border-border p-4">
+            <p className="mb-4 text-sm text-muted">
+              Kept only as a fallback if Azure is ever switched off on the server. The one field that still
+              matters is <strong className="text-foreground">Notify email</strong>: it is where replies to site
+              emails and internal notifications (such as contact form submissions) go.
+            </p>
+            {smtpForm}
+          </div>
+        </details>
+      ) : (
+        smtpForm
+      )}
 
       <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">Send a test email</h2>
         <p className="text-sm text-muted">
-          Uses whatever is currently saved above, even if &ldquo;Active&rdquo; is off — save your
-          settings first, then test them here before turning triggers on.
+          {usingAzure
+            ? "Sends a test message through Azure Communication Services, exactly like site emails go out."
+            : "Uses whatever is currently saved above, even if “Active” is off — save your settings first, then test them here before turning triggers on."}
         </p>
         <form action={testSmtpAction} className="flex items-end gap-3">
           <label className="flex flex-1 flex-col gap-1 text-sm">

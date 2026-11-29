@@ -29,7 +29,7 @@ Last updated: 29 Nov 2026.
 | Hosting | One Azure VM running Docker Compose (Postgres, backend, frontend, Caddy) at `/opt/wm-lms` | `docker-compose.prod.yml`, `Caddyfile` |
 | Images | GitHub Container Registry `ghcr.io/webmagicinformatica/wm-lms-{backend,frontend}` | built by `deploy.yml` |
 | Files | Azure Blob Storage (`webmagicprodobject`, container `lms-files`) | |
-| Email | Azure Communication Services (ACS) | |
+| Email | Azure Communication Services (ACS), set by `ACS_EMAIL_ENDPOINT`/`ACS_EMAIL_SENDER`; takes priority over Gmail OAuth and the SMTP row (`services/mailer.py` `_resolve_channel`). Admin → Email sending shows it; the SMTP form there is only a backup, its Notify email is the reply-to | |
 | Payments | Razorpay (one-time orders; Premium passes; mock-test packs) | |
 | AI | Admin → AI Models: Anthropic, Azure OpenAI, or any OpenAI-compatible provider (`app/services/ai_providers.py`) | currently **Azure OpenAI `webmagic-ai` / `gpt-4.1-mini`** |
 | CDN / protection | Cloudflare in front of the site. **Scripted (non-browser) logins to the site are blocked (error 1010)**, so admin changes from automation must go through server scripts (section 6), not the admin API. | |
