@@ -21,7 +21,7 @@ from sqlalchemy.orm import selectinload
 from app.core.deps import require_role
 from app.core.rate_limit import rate_limit
 from app.database import get_db
-from app.models.course import Course
+from app.models.course import Course, CourseStatus
 from app.models.cv_profile import CvProfile
 from app.models.job import JobOpportunity, JobStatus
 from app.models.student_profile import StudentProfile
@@ -78,6 +78,7 @@ class AddCourseSkillsIn(BaseModel):
 class AddCourseSkillsOut(BaseModel):
     added: list[str]
     already: list[str]
+    skipped: list[str]  # not saved: the CV is at its 60-skill limit
     suggestion: str | None
 
 
@@ -272,7 +273,8 @@ async def add_course_skills(
 ) -> AddCourseSkillsOut:
     await _gate(db, user)
     course = await db.get(Course, payload.course_id, options=(selectinload(Course.tools), selectinload(Course.tags)))
-    if course is None:
+    # Only courses the public can see (draft and archived skills stay private).
+    if course is None or course.status not in (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
     skills = course_skill_names(course)
 
@@ -291,9 +293,14 @@ async def add_course_skills(
         else:
             added.append(name)
             have.add(name.lower())
+    skipped: list[str] = []
     if added:
         data["skills"] = data["skills"] + added
         cv.data = normalise(data)
+        # normalise() keeps at most 60 skills of 60 characters: report only what was saved.
+        saved = {s.lower() for s in cv.data["skills"]}
+        skipped = [s for s in added if s[:60].lower() not in saved]
+        added = [s for s in added if s[:60].lower() in saved]
 
     # Profile skills too, the same way /apply's add_skills does.
     if skills:
@@ -307,4 +314,4 @@ async def add_course_skills(
     await db.commit()
 
     suggestion = await _course_bullet(db, course, skills) if skills else None
-    return AddCourseSkillsOut(added=added, already=already, suggestion=suggestion)
+    return AddCourseSkillsOut(added=added, already=already, skipped=skipped, suggestion=suggestion)

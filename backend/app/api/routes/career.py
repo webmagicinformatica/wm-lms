@@ -71,6 +71,7 @@ class CourseCareerRead(BaseModel):
     course_id: UUID
     premium: bool
     job_count: int
+    skill_count: int  # skills the course teaches; the lesson Careers tab shows when this or job_count > 0
     jobs: list[MatchRead]
 
 
@@ -162,6 +163,7 @@ async def course_career(
         course_id=course.id,
         premium=premium,
         job_count=len(related),
+        skill_count=len(course_skill_names(course)),
         jobs=await _to_reads(db, related[:3]) if premium else [],
     )
 
@@ -185,7 +187,7 @@ async def public_course_career(slug: str, db: AsyncSession = Depends(get_db)) ->
     await _require_enabled(db)
     course = await db.scalar(
         select(Course)
-        .where(Course.slug == slug, Course.status == CourseStatus.PUBLISHED)
+        .where(Course.slug == slug, Course.status.in_((CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)))
         .options(selectinload(Course.tools), selectinload(Course.tags))
     )
     if course is None:

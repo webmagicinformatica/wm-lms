@@ -53,7 +53,7 @@ export function AddSkillsToCv({ courseId }: { courseId: string }) {
         </div>
       ) : (
         <div className="flex flex-col gap-3" aria-live="polite">
-          {result.added.length === 0 && result.already.length === 0 && (
+          {result.added.length === 0 && result.already.length === 0 && result.skipped.length === 0 && (
             <p className="text-sm text-muted">This course doesn&apos;t list any skills yet.</p>
           )}
           {result.added.length > 0 && (
@@ -85,6 +85,13 @@ export function AddSkillsToCv({ courseId }: { courseId: string }) {
                 ))}
               </ul>
             </div>
+          )}
+          {result.skipped.length > 0 && (
+            <p className="text-sm text-muted">
+              Your CV already lists 60 skills, the most it holds, so {result.skipped.length} skill
+              {result.skipped.length === 1 ? " wasn't" : "s weren't"} added to it: {result.skipped.join(", ")}. Remove
+              some in the CV Builder to make room.
+            </p>
           )}
           {result.suggestion && (
             <div className="flex flex-col gap-2 rounded-lg border border-accent/30 bg-accent/5 p-3">

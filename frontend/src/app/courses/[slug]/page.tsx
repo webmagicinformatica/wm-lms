@@ -107,8 +107,12 @@ export default async function CourseDetailPage({
       ])
     : [null, null];
   // shouldUpsell() is the rule; a logged-out visitor counts too if the
-  // status call failed (nobody logged out has Premium).
-  const upsell = features.premium_enabled && (shouldUpsell(premium) || (!session && !premium?.active));
+  // status call failed (nobody logged out has Premium). Only learners and
+  // logged-out visitors can buy Premium, so instructors never see a prompt.
+  const upsell =
+    features.premium_enabled &&
+    (!session || session.role === "STUDENT") &&
+    (shouldUpsell(premium) || (!session && !premium?.active));
   const courseLessons = course.sections.flatMap((s) => s.lessons);
   const courseComplete = isEnrolled && courseLessons.length > 0 && courseLessons.every((l) => l.completed);
   // At most one upgrade prompt per page: the completion nudge wins over the
