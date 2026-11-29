@@ -8,7 +8,8 @@ Claude with instructions to answer only from them and cite them as [n].
 Questions the material doesn't cover get a short "not covered" answer that
 points to the closest lesson, never an answer from general knowledge.
 
-Needs Settings.anthropic_api_key and SiteFeatures.ai_assistant_enabled.
+Uses the active connection from Admin > AI Models (app/services/ai_providers.py)
+and needs SiteFeatures.ai_assistant_enabled.
 """
 
 import html
@@ -18,12 +19,11 @@ import re
 from dataclasses import dataclass
 from uuid import UUID
 
-import anthropic
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.config import get_settings
+from app.services.ai_providers import AIProviderError, active_provider, complete
 from app.models.course import Course, Quiz, Section, SectionLesson, SectionQuiz
 from app.models.lab import CourseLabAttachment
 
@@ -169,6 +169,7 @@ class AssistantAnswer:
     sources: list[dict]
     input_tokens: int | None
     output_tokens: int | None
+    provider_name: str | None = None
 
 
 class AssistantUnavailable(Exception):
@@ -178,8 +179,8 @@ class AssistantUnavailable(Exception):
 async def answer_question(
     db: AsyncSession, course: Course, question: str, current_item_id: str | None
 ) -> AssistantAnswer:
-    settings = get_settings()
-    if not settings.anthropic_api_key:
+    provider = await active_provider(db)
+    if provider is None:
         raise AssistantUnavailable("The course assistant isn't set up yet.")
     chosen = rank(await course_passages(db, course), question, current_item_id)
     if not chosen:
@@ -189,40 +190,27 @@ async def answer_question(
             [],
             None,
             None,
+            provider.label,
         )
     sources_xml = "\n".join(
         f'<source n="{i}" title="{html.escape(p.title)}" type="{p.kind}">\n{p.text}\n</source>'
         for i, p in enumerate(chosen, 1)
     )
-    client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key, timeout=60, max_retries=2)
     try:
-        response = await client.messages.create(
-            model=settings.ai_assistant_model,
-            max_tokens=4096,
-            output_config={"effort": "low"},
-            system=SYSTEM.format(course=course.title),
-            messages=[
-                {
-                    "role": "user",
-                    "content": f"<sources>\n{sources_xml}\n</sources>\n\nLearner's question: {question}",
-                }
-            ],
+        result = await complete(
+            provider,
+            SYSTEM.format(course=course.title),
+            f"<sources>\n{sources_xml}\n</sources>\n\nLearner's question: {question}",
         )
-    except anthropic.RateLimitError as exc:
-        log.warning("course assistant rate limited: %s", exc)
-        raise AssistantUnavailable("The assistant is busy right now. Please try again in a minute.") from exc
-    except anthropic.APIStatusError as exc:
-        log.error("course assistant API error %s: %s", exc.status_code, exc)
+    except AIProviderError as exc:
+        log.warning("course assistant provider error (%s): %s", provider.label, exc)
         raise AssistantUnavailable("The assistant couldn't answer just now. Please try again.") from exc
-    except anthropic.APIConnectionError as exc:
-        log.error("course assistant connection error: %s", exc)
-        raise AssistantUnavailable("The assistant couldn't be reached. Please try again.") from exc
 
-    if response.stop_reason == "refusal":
+    if result.stop == "refusal":
         text = "I can't help with that one. Try asking about the course material."
     else:
-        text = "".join(block.text for block in response.content if block.type == "text").strip()
-        if response.stop_reason == "max_tokens":
+        text = result.text.strip()
+        if result.stop == "max_tokens":
             text += "\n\n_(Answer cut short. Try a more specific question.)_"
     cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 0 < int(n) <= len(chosen)})
     used = [chosen[n - 1] for n in cited] or chosen[:1]
@@ -240,7 +228,7 @@ async def answer_question(
         else "",
         text,
     )
-    return AssistantAnswer(text, sources, response.usage.input_tokens, response.usage.output_tokens)
+    return AssistantAnswer(text, sources, result.input_tokens, result.output_tokens, provider.label)
 
 
 def parse_item_id(value: str | None) -> str | None:

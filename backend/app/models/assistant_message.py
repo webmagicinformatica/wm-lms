@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Integer, Text
+from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -20,6 +20,8 @@ class AssistantMessage(Base):
     answer: Mapped[str | None] = mapped_column(Text, nullable=True)
     # [{"title", "url"}] -- the lessons/labs/quizzes the answer cites.
     sources: Mapped[list[dict]] = mapped_column(JSON, default=list)
+    # "<connection name> · <model>" that answered.
+    provider_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     input_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
     output_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))

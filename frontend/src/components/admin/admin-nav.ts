@@ -114,6 +114,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       },
       { label: "SEO", href: "/admin/seo" },
       { label: "Site Features", href: "/admin/site-features" },
+      { label: "AI Models", href: "/admin/ai-models" },
     ],
   },
   {
