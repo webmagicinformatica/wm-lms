@@ -1,6 +1,8 @@
 import uuid
 
-from sqlalchemy import Boolean
+from decimal import Decimal
+
+from sqlalchemy import Boolean, Numeric
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -31,3 +33,9 @@ class SiteFeatures(Base):
     # AI course assistant on lesson pages (app/services/course_assistant.py).
     # Off until the owner turns it on; it also needs ANTHROPIC_API_KEY.
     ai_assistant_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # Premium Career (app/services/premium.py): prepaid 30/365-day passes that
+    # unlock jobs matching, CV tools, interview prep, every mock-test pack and
+    # the AI assistant. Off until launch; prices are admin-editable.
+    premium_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    premium_monthly_price: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=399, server_default="399")
+    premium_yearly_price: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=1999, server_default="1999")

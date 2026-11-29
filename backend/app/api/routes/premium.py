@@ -1,0 +1,98 @@
+"""Premium Career passes (app/services/premium.py).
+
+GET  /api/premium          plan, prices and the caller's status
+POST /api/premium/order    buy a 30- or 365-day pass (verify via /api/orders/{id}/verify)
+"""
+
+from datetime import datetime, timezone
+from decimal import Decimal
+
+from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.config import get_settings
+from app.core.deps import get_current_user_optional, require_role
+from app.database import get_db
+from app.models.order import Order, OrderStatus, PaymentMethod
+from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
+from app.models.user import Role, User
+from app.schemas.order import OrderCreateResponse
+from app.services.premium import PERIODS, premium_subscription
+from app.services.razorpay_client import create_order as create_razorpay_order
+from app.services.site_features import get_site_features
+
+router = APIRouter(prefix="/api/premium", tags=["premium"])
+
+
+class PremiumStatus(BaseModel):
+    enabled: bool
+    monthly_price: Decimal
+    yearly_price: Decimal
+    currency: str = "INR"
+    active: bool
+    active_until: datetime | None = None
+    is_admin: bool = False
+
+
+class PremiumOrderRequest(BaseModel):
+    period: str
+
+
+@router.get("", response_model=PremiumStatus)
+async def premium_status(
+    user: User | None = Depends(get_current_user_optional), db: AsyncSession = Depends(get_db)
+) -> PremiumStatus:
+    features = await get_site_features(db)
+    sub = await premium_subscription(db, user.id) if user else None
+    is_admin = bool(user and user.role == Role.ADMIN)
+    return PremiumStatus(
+        enabled=features.premium_enabled,
+        monthly_price=features.premium_monthly_price,
+        yearly_price=features.premium_yearly_price,
+        active=is_admin or sub is not None,
+        active_until=sub.current_period_end if sub else None,
+        is_admin=is_admin,
+    )
+
+
+@router.post("/order", response_model=OrderCreateResponse, status_code=201)
+async def order_premium(
+    payload: PremiumOrderRequest,
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> OrderCreateResponse:
+    features = await get_site_features(db)
+    if not features.premium_enabled:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Premium isn't available yet.")
+    if payload.period not in PERIODS:
+        raise HTTPException(status_code=422, detail="period must be 'monthly' or 'yearly'")
+    price = features.premium_yearly_price if payload.period == "yearly" else features.premium_monthly_price
+    order = Order(
+        user_id=user.id,
+        amount=price,
+        currency="INR",
+        status=OrderStatus.CREATED,
+        payment_method=PaymentMethod.RAZORPAY,
+        premium_days=PERIODS[payload.period],
+    )
+    db.add(order)
+    await db.flush()
+    razorpay_order = create_razorpay_order(int(price * 100), "INR", receipt=str(order.id))
+    db.add(
+        RazorpayPayment(
+            order_id=order.id,
+            razorpay_order_id=razorpay_order["id"],
+            status=RazorpayPaymentStatus.CREATED,
+            raw_payload=razorpay_order,
+        )
+    )
+    await db.commit()
+    return OrderCreateResponse(
+        status="pending",
+        order_id=order.id,
+        amount=order.amount,
+        currency=order.currency,
+        razorpay_order_id=razorpay_order["id"],
+        razorpay_key_id=get_settings().razorpay_key_id,
+    )

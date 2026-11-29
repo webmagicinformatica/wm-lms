@@ -99,10 +99,12 @@ export function StudentSidebar({
   user,
   counts = {},
   liveTraining = true,
+  premium = false,
 }: {
   user?: StudentSidebarUser | null;
   counts?: StudentSidebarCounts;
   liveTraining?: boolean;
+  premium?: boolean;
 }) {
   const pathname = usePathname();
   // ResponsiveSidebar mounts this nav twice (desktop column + phone menu),
@@ -127,6 +129,7 @@ export function StudentSidebar({
       items: [
         { label: "My Certificates", href: "/student/certificates", icon: DownloadIcon },
         { label: "Refer Friends", href: "/student/referrals", icon: UsersIcon },
+        ...(premium ? [{ label: "Premium Career", href: "/premium", icon: SparkleIcon }] : []),
         { label: "Milestones", href: "/student/milestones", icon: TrophyIcon },
         { label: "Achievements", href: "/student/achievements", icon: SparkleIcon },
         { label: "Leaderboard", href: "/student/leaderboard", icon: StarIcon },

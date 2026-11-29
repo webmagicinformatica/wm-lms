@@ -62,6 +62,7 @@ from app.api.routes import mock_tests
 from app.api.routes import referrals
 from app.api.routes import course_assistant
 from app.api.routes import ai_providers
+from app.api.routes import premium
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -124,3 +125,4 @@ api_router.include_router(mock_tests.router)
 api_router.include_router(referrals.router)
 api_router.include_router(course_assistant.router)
 api_router.include_router(ai_providers.router)
+api_router.include_router(premium.router)

@@ -6,6 +6,7 @@ import { getOptionalSession } from "@/lib/dal";
 import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
 import { pageMetadata } from "@/lib/seo";
+import { getSiteFeatures } from "@/lib/site-features";
 import type { MockPack } from "@/lib/mock-tests";
 import { BuyPackButton } from "@/components/mock-tests/buy-pack-button";
 import { StartExamButton } from "@/components/mock-tests/start-exam-button";
@@ -25,7 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function MockPackPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [pack, session] = await Promise.all([apiFetchOrNotFound<MockPack>(`/api/mock-tests/${slug}`), getOptionalSession()]);
+  const [pack, session, features] = await Promise.all([
+    apiFetchOrNotFound<MockPack>(`/api/mock-tests/${slug}`),
+    getOptionalSession(),
+    getSiteFeatures(),
+  ]);
   const questions = pack.exams.reduce((n, e) => n + e.question_count, 0);
   const price = formatMoney(pack.price, pack.currency);
   const perExam = pack.exams[0]?.question_count ?? 0;
@@ -146,6 +151,15 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
                   <p className="text-3xl font-bold text-foreground">{price}</p>
                   <p className="text-xs text-muted">All {pack.exams.length} exams · lifetime access</p>
                 </div>
+                {features.premium_enabled && (
+                  <Link
+                    href="/premium"
+                    className="rounded-xl border border-accent/40 bg-accent/5 p-3 text-sm text-foreground hover:bg-accent/10"
+                  >
+                    <strong>Included in Premium</strong>, along with every other mock test, the AI course assistant and
+                    career tools. <span className="font-semibold text-accent">See Premium →</span>
+                  </Link>
+                )}
                 {session && pack.referral_credits > 0 && (
                   <RedeemCreditButton packId={pack.id} credits={pack.referral_credits} />
                 )}

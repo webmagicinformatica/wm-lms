@@ -5,7 +5,7 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
-from sqlalchemy import String, cast, delete, func, select, update
+from sqlalchemy import case, String, cast, delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.csv_export import csv_cell
@@ -41,7 +41,12 @@ EXPORT_ROW_LIMIT = 50_000
 
 
 def _item_title_expr():
-    return func.coalesce(Course.title, Classroom.title, MockTestPack.exam_code + " mock tests")
+    return func.coalesce(
+        Course.title,
+        Classroom.title,
+        MockTestPack.exam_code + " mock tests",
+        case((Order.premium_days.is_not(None), "Premium Career pass"), else_=None),
+    )
 
 
 def _orders_query(

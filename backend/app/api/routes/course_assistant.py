@@ -22,6 +22,7 @@ from app.models.user import Role, User
 from app.core.access import has_course_access
 from app.services.ai_providers import active_provider
 from app.services.course_assistant import AssistantUnavailable, answer_question, parse_item_id
+from app.services.premium import has_premium
 from app.services.site_features import get_site_features
 
 router = APIRouter(prefix="/api", tags=["course-assistant"])
@@ -69,6 +70,9 @@ async def _check(db: AsyncSession, course_id: UUID, user: User) -> Course:
     features = await get_site_features(db)
     if not features.ai_assistant_enabled or await active_provider(db) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="The course assistant is not available.")
+    # Once Premium Career is launched, the assistant is a Premium feature.
+    if features.premium_enabled and not await has_premium(db, user):
+        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="The AI assistant is part of Premium.")
     course = await db.get(Course, course_id)
     if course is None or not await has_course_access(db, user, course):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Enroll in this course to use its assistant.")

@@ -31,6 +31,11 @@ async def update_site_features(
     features.all_courses_free = payload.all_courses_free
     features.lesson_discussions_enabled = payload.lesson_discussions_enabled
     features.ai_assistant_enabled = payload.ai_assistant_enabled
+    features.premium_enabled = payload.premium_enabled
+    if payload.premium_monthly_price and payload.premium_monthly_price > 0:
+        features.premium_monthly_price = payload.premium_monthly_price
+    if payload.premium_yearly_price and payload.premium_yearly_price > 0:
+        features.premium_yearly_price = payload.premium_yearly_price
     await db.commit()
     invalidate("site-features")
     return features

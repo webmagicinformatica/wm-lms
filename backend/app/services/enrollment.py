@@ -24,7 +24,9 @@ async def send_purchase_confirmation(db: AsyncSession, order: Order) -> None:
     checkout paths -- see fulfill_order below and the free-order branches in
     api/routes/payments.py, the only three places an Order reaches PAID."""
     user = await db.get(User, order.user_id)
-    if order.mock_test_pack_id is not None:
+    if order.premium_days:
+        item_title = f"Premium Career ({'1 year' if order.premium_days >= 365 else f'{order.premium_days} days'})"
+    elif order.mock_test_pack_id is not None:
         from app.models.mock_test import MockTestPack
 
         pack = await db.get(MockTestPack, order.mock_test_pack_id)
@@ -163,7 +165,11 @@ async def fulfill_order(db: AsyncSession, order: Order) -> None:
     bundled into a classroom. Shared by the direct "Buy now" flow
     (payments.py) and multi-item cart checkout (cart.py) so both stay on
     one enrollment path."""
-    if order.mock_test_pack_id is not None:
+    if order.premium_days:
+        from app.services.premium import grant_premium_days
+
+        await grant_premium_days(db, order)
+    elif order.mock_test_pack_id is not None:
         # Nothing to enroll: a PAID order with the pack id is the access grant.
         pass
     elif order.classroom_id is not None:

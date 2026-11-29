@@ -5,7 +5,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { updateSiteFeaturesAction } from "./actions";
 
 type Switch = {
-  name: keyof Omit<SiteFeatures, "id">;
+  name: keyof Omit<SiteFeatures, "id" | "premium_monthly_price" | "premium_yearly_price">;
   title: string;
   whenOn: string;
   whenOff: string;
@@ -48,6 +48,13 @@ const SWITCHES: Switch[] = [
     whenOn:
       "Enrolled learners get an \"Ask AI\" tab on lesson pages that answers questions from the course's own lessons, labs and quizzes, with links to the source lesson (20 questions per learner per day). Uses the active connection in Admin > AI Models (Claude, OpenAI, Gemini and others); each answer is billed by that provider.",
     whenOff: "No AI assistant anywhere on the site.",
+  },
+  {
+    name: "premium_enabled",
+    title: "Premium Career",
+    whenOn:
+      "Learners can buy Premium (30-day or 1-year pass, prices below). Premium unlocks every mock-test pack and the AI assistant, plus the career features (job matching, CV tools, interview prep) as they launch.",
+    whenOff: "Premium is hidden and can't be bought. Mock tests are sold per exam and the AI assistant follows its own switch.",
   },
 ];
 
@@ -112,6 +119,32 @@ export default async function AdminSiteFeaturesPage({
             </label>
           );
         })}
+
+        <fieldset className="flex flex-wrap items-end gap-4 rounded-lg border border-border bg-surface p-4">
+          <legend className="px-1 text-sm font-semibold text-foreground">Premium prices (INR)</legend>
+          <label className="flex flex-col gap-1 text-xs text-muted">
+            30-day pass
+            <input
+              type="number"
+              name="premium_monthly_price"
+              min={1}
+              step={1}
+              defaultValue={Number(features.premium_monthly_price)}
+              className="w-32 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-xs text-muted">
+            1-year pass
+            <input
+              type="number"
+              name="premium_yearly_price"
+              min={1}
+              step={1}
+              defaultValue={Number(features.premium_yearly_price)}
+              className="w-32 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground"
+            />
+          </label>
+        </fieldset>
 
         <SubmitButton className="self-start rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover">
           Save changes
