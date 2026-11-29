@@ -92,12 +92,14 @@ async def _resolve_channel(db, *, require_active: bool):
     the OAuth connect flow clearly wants that account used, and mixing the
     two silently would be confusing. Falls back to SmtpSettings otherwise.
 
-    Azure Communication Services (configured by environment, see
-    app.services.azure_email) takes precedence over both. Its "settings" is
-    the reply-to address: the admin's notify/from address, so replies to
-    site emails still reach the team's inbox."""
-    if azure_email.is_configured():
-        return "azure", azure_email.AzureChannel(reply_to=await get_notify_email(db))
+    Azure Communication Services takes precedence over both: the admin row
+    (Email sending page) when on and complete, else the server environment
+    (see app.services.azure_email.resolve_config). Its "settings" carry the
+    resolved Azure config plus the reply-to address: the admin's notify/from
+    address, so replies to site emails still reach the team's inbox."""
+    acs_config = await azure_email.resolve_config(db)
+    if acs_config is not None:
+        return "azure", azure_email.AzureChannel(config=acs_config, reply_to=await get_notify_email(db))
 
     gmail_settings = await (
         gmail_oauth.get_active_settings(db) if require_active else gmail_oauth.get_connected_settings(db)
@@ -116,7 +118,7 @@ def _send_sync(channel: str, settings, to_email: str, subject: str, html_body: s
     # Every email goes out in the branded frame (no-op if already wrapped).
     html_body = wrap_email(html_body)
     if channel == "azure":
-        azure_email.send_sync(to_email, subject, html_body, reply_to=settings.reply_to)
+        azure_email.send_sync(to_email, subject, html_body, reply_to=settings.reply_to, config=settings.config)
     elif channel == "gmail":
         gmail_oauth.send_sync(settings, to_email, subject, html_body)
     else:
@@ -131,7 +133,7 @@ async def send_email(to_email: str, subject: str, html_body: str, *, trigger_key
     async with AsyncSessionLocal() as db:
         channel, settings = await _resolve_channel(db, require_active=False)
         if settings is None:
-            raise RuntimeError("No mail channel is configured yet (connect Gmail or set SMTP host/from address)")
+            raise RuntimeError("No mail channel is configured yet (set up Azure, connect Gmail or set SMTP host/from address)")
 
         try:
             await asyncio.to_thread(_send_sync, channel, settings, to_email, subject, html_body)

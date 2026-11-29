@@ -78,3 +78,59 @@ export async function testSmtpAction(formData: FormData) {
 
   redirect(`${PATH}?success=${encodeURIComponent(`Test email sent to ${toEmail}.`)}`);
 }
+
+// --- Azure Communication Services (top card) -------------------------------
+// These return results instead of redirecting, so the client form keeps the
+// unsaved values (and the access key never goes through a URL).
+
+export type AcsInput = {
+  endpoint: string;
+  sender: string;
+  auth_mode: "managed_identity" | "access_key";
+  /** Access-key mode only; blank keeps the saved key. */
+  access_key?: string | null;
+};
+
+type AcsResult<T = null> = { ok: true; data: T } | { ok: false; error: string };
+
+function acsFail(err: unknown, fallback: string): { ok: false; error: string } {
+  if (err instanceof ApiError) {
+    const detail = (err.body as { detail?: unknown } | null)?.detail;
+    if (typeof detail === "string") return { ok: false, error: detail };
+  }
+  return { ok: false, error: fallback };
+}
+
+export async function saveAcsAction(input: AcsInput): Promise<AcsResult> {
+  try {
+    await apiFetch("/api/admin/mail/acs", { method: "PUT", body: JSON.stringify(input) });
+  } catch (err) {
+    return acsFail(err, "Couldn't save the Azure settings.");
+  }
+  revalidatePath(PATH);
+  return { ok: true, data: null };
+}
+
+export async function testAcsAction(
+  input: AcsInput & { to_email: string },
+): Promise<AcsResult<{ ok: boolean; message: string }>> {
+  try {
+    const data = await apiFetch<{ ok: boolean; message: string }>("/api/admin/mail/acs/test", {
+      method: "POST",
+      body: JSON.stringify(input),
+    });
+    return { ok: true, data };
+  } catch (err) {
+    return acsFail(err, "Couldn't run the test.");
+  }
+}
+
+export async function disableAcsAction(): Promise<AcsResult> {
+  try {
+    await apiFetch("/api/admin/mail/acs/disable", { method: "POST" });
+  } catch (err) {
+    return acsFail(err, "Couldn't switch back to the server settings.");
+  }
+  revalidatePath(PATH);
+  return { ok: true, data: null };
+}

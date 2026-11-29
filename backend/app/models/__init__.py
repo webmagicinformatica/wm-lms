@@ -20,6 +20,8 @@ from app.models.contact_message import ContactMessage
 from app.models.db_backup import BackupFrequency, BackupSettings, BackupStatus, BackupTrigger, DbBackup
 from app.models.error_log import AppErrorLog
 from app.models.email import (
+    AcsAuthMode,
+    AcsEmailSettings,
     EmailLog,
     EmailLogStatus,
     EmailTrigger,
