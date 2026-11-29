@@ -4,6 +4,30 @@ How to run webmagicinformatica.com from the admin panel (`/admin`). Technical se
 in [`../HANDOFF.md`](../HANDOFF.md); scripts you can run from GitHub Actions are in
 [`../admin-scripts.md`](../admin-scripts.md).
 
+## Finding your way around
+
+The left menu has six groups:
+
+- **Overview**: Dashboard, Analytics.
+- **Learning**: Courses, Mock Tests, Paths & Certifications, Blog, Ratings & Reviews, Certificates &
+  Records, Gamification.
+- **Learners**: Users, Enrollments, Community, Newsletter, Course Waitlist.
+- **Revenue**: Premium (Members, Plan & prices, Revenue) and Orders.
+- **Careers**: Jobs (with Candidates) and Job Feed & Approvals.
+- **Settings**: one item that opens the **Settings hub** (`/admin/settings`), a page of cards. Every
+  setting lives in one of them, and the menu item stays highlighted on all of those pages:
+  - **Site & features**: Site features (Premium on/off, AI assistant, free courses, lesson discussions) and
+    Courses per page.
+  - **AI models**: connect providers and pick the active model.
+  - **Website & SEO**: Homepage, Site menu, Footer, SEO & marketing.
+  - **Email & notifications**: Email (SMTP), Email triggers, Send logs, Push notifications.
+  - **Integrations**: Google Contacts, Google Calendar, Google Reviews, Gmail.
+  - **System**: Backups, Error log.
+
+A red badge on Settings means a backup failed or there are new server errors. Press the search shortcut to
+jump to any page by name. Areas that are switched off (live classes, events, enquiries) are hidden from the
+menu.
+
 ## Daily: the job feed
 
 **Careers → Job Feed & Approvals**
@@ -35,26 +59,31 @@ Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`)
 - **Members**: one row per learner who has or had a pass: status (active, expiring within 7 days,
   expired, cancelled), period (30-day, 1-year or custom), start and end dates, days left, source (paid or
   granted) and onboarding (done, started, skipped, not started). Filter by Active / Expiring in 7 days /
-  Expired, search by name or email, **Export CSV**. **Give someone Premium** grants a free pass of 30 days,
-  1 year or no end date (or run the `grant_premium` script). **Manage** on a row: **+30 days** / **+1 year**
-  (added to the current end date, or a fresh pass from today if theirs has ended), **Set end date or note**,
-  **Cancel pass** (access ends at once; refunds are done in Razorpay).
+  Expired, search by name or email, **Export CSV**.
+  - **Give someone Premium** grants a free pass of 30 days, 1 year or no end date (or run the
+    `grant_premium` script).
+  - **Manage** on a row: **+30 days** / **+1 year** (added to the current end date, or a fresh pass from
+    today if theirs has ended), **Set end date or note**, **Cancel pass** (access ends at once; refunds
+    are done in Razorpay).
 - **Plan & prices**: sell Premium on/off, the 30-day and 1-year prices, the feature list shown on
   `/premium`. The older Trial/Standard monthly plans appear here under **Legacy plans** only while
   Subscriptions is switched on in **Settings → Site features**.
 - **Revenue**: Premium pass sales from paid orders (this month, last month, last 12 months by month,
   30-day vs 1-year mix), active members, expiring in the next 7 days, repeat buyers. Passes don't renew, so
-  this is sales, not recurring revenue. Mock-test pack and course sales are in **Orders**.
+  this is sales, not monthly recurring revenue (no MRR). Mock-test pack and course sales are in **Orders**.
 
 The old addresses (`/admin/subscriptions`, `/admin/subscription-plans`) redirect here.
 
-- **Upgrade prompts**: the Free/Premium badge, profile menu plan row, **Go Premium** menu link, dashboard
-  banner, skills and jobs on course pages, **Add this course's skills to my CV**, and the prompts after
-  a mock test and on course completion only appear while Premium is switched on in **Settings → Site features**.
-  Admins never see them. Learners who already have Premium see their plan instead.
-- **Who counts as Premium**: admins, and anyone with an active pass that hasn't run out. Instructors are
-  not Premium unless they hold a pass. The **Premium** tile and badges on **Users** and **Candidates**, and
-  the CSV exports' Premium column, all use this rule; a pass stops counting the moment its end date passes.
+**Who counts as Premium**: one rule everywhere. A person is Premium if they are an admin, or they hold an
+active pass that hasn't run out (no end date, or an end date still ahead). Instructors are not Premium
+unless they hold a pass. A pass stops counting the moment its end date passes. The **Premium** tile and
+badges on **Users** and **Candidates**, the Premium column in CSV exports, and the locks on CV tools, career
+tools, the AI coach and mock-test packs all use this rule.
+
+**Upgrade prompts**: the Free/Premium badge, profile menu plan row, **Go Premium** menu link, dashboard
+banner, skills and jobs on course pages, **Add this course's skills to my CV**, and the prompts after
+a mock test and on course completion only appear while Premium is switched on in **Settings → Site features**.
+Admins never see them. Learners who already have Premium see their plan instead.
 
 ## AI
 
@@ -72,5 +101,5 @@ with the assistant switch off, nobody sees an Ask AI tab.
 
 ## Email
 
-Weekly job alerts and other emails appear in **Settings → Email & notifications → Send logs** (job alerts are logged as
-`job_alert`).
+Weekly job alerts and other emails appear in **Settings → Email & notifications → Send logs** (job alerts
+are logged as `job_alert`).
