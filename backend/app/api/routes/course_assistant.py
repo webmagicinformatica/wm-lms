@@ -20,6 +20,7 @@ from app.models.assistant_message import AssistantMessage
 from app.models.course import Course
 from app.models.user import Role, User
 from app.core.access import has_course_access
+from app.services.ai_providers import active_provider
 from app.services.course_assistant import AssistantUnavailable, answer_question, parse_item_id
 from app.services.site_features import get_site_features
 
@@ -66,7 +67,7 @@ async def _used_today(db: AsyncSession, user: User) -> int:
 
 async def _check(db: AsyncSession, course_id: UUID, user: User) -> Course:
     features = await get_site_features(db)
-    if not features.ai_assistant_enabled or not get_settings().anthropic_api_key:
+    if not features.ai_assistant_enabled or await active_provider(db) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="The course assistant is not available.")
     course = await db.get(Course, course_id)
     if course is None or not await has_course_access(db, user, course):
@@ -114,6 +115,7 @@ async def ask_assistant(
             question=payload.question.strip(),
             answer=result.answer,
             sources=result.sources,
+            provider_name=result.provider_name,
             input_tokens=result.input_tokens,
             output_tokens=result.output_tokens,
         )

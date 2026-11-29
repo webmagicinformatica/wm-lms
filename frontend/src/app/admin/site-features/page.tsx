@@ -46,7 +46,7 @@ const SWITCHES: Switch[] = [
     name: "ai_assistant_enabled",
     title: "AI course assistant",
     whenOn:
-      "Enrolled learners get an \"Ask AI\" tab on lesson pages that answers questions from the course's own lessons, labs and quizzes, with links to the source lesson (20 questions per learner per day). Needs the ANTHROPIC_API_KEY server setting; each answer is billed by Anthropic.",
+      "Enrolled learners get an \"Ask AI\" tab on lesson pages that answers questions from the course's own lessons, labs and quizzes, with links to the source lesson (20 questions per learner per day). Uses the active connection in Admin > AI Models (Claude, OpenAI, Gemini and others); each answer is billed by that provider.",
     whenOff: "No AI assistant anywhere on the site.",
   },
 ];
