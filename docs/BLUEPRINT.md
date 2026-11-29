@@ -187,6 +187,8 @@ reviewed independently, then integrated, tested and shipped together. Admin guid
 | 29 Nov | Free learners see the AI assistant as a locked tab with one sample question and answer and an Upgrade button (no AI cost for free users). |
 | 29 Nov | Builds use multiple agents with model routing; a different agent reviews finished work. |
 | 29 Nov | `CLAUDE.md` updated with this process. |
+| 29 Nov | Premium notifications: build all five parts (welcome + checklist, first-week nudges, value alerts, pass-expiry reminders with renew link and yearly upsell, rules/preferences + admin note). |
+| 29 Nov | Re-send the come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (kept as drafts); web search for jobs stays parked. |
 | 29 Nov | Student sidebar: Rewards and Refer a friend live on the dashboard (not in the sidebar); Certificates sit under Learn and in the My Learning tabs. |
 
 ## 4. How we work

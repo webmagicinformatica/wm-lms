@@ -19,7 +19,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers & Sales → Job Feed & Approvals |
 | Y-03 | Turn on Premium Career when ready to sell (Phase 2 upgrade prompts only show while it's on) | Admin → Premium & Subscriptions → Plan & prices |
 | Y-04 | Your monthly Visual Studio credit, to match the ₹8,000 Azure budget | Azure portal → Subscriptions |
-| Y-05 | Unpublish the 4 sample jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI)? | Admin → Jobs & Candidates |
 | Y-06 | Tell Claude when AdSense is approved (to add ad placements) | – |
 
 ## Phase 2 · Premium awareness and conversion
@@ -62,7 +61,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-27 | done | Student sidebar: Certificates (now a My Learning tab) and Browse Catalog removed; My Tracks and Mock Tests added | Frontend | Claude |
 | P2-28 | done | Error log fixes: daily come-back reminders sent ~530 emails at once and exhausted the DB connections (all failed, plus that day's daily report) → background emails now send at most 4 at a time; deleting a course with discussion posts crashed → clear 409 message (#116) | Backend | Claude |
 | P2-21 | in_progress | Homepage sells Premium Career (what it adds, price, CTA) | Frontend | Claude |
-| P2-23 | todo | Strategy for notifying learners who upgraded to Premium (welcome, onboarding nudges, value alerts, pass-expiry reminders) | Planning | Claude |
+| P2-23 | in_progress | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note | Full stack | Claude |
+| P2-29 | in_progress | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts) | Ops | Claude |
 | P2-22 | in_progress | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in | Frontend | Claude |
 
 ## Phase 3 · Admin clarity
