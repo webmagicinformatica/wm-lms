@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 30 | 5 | 5 | 7 |
+| 31 | 4 | 5 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -46,7 +46,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-13 | in_progress | CV creator reworked into a proper editor (layout, live preview, flow) | Frontend | Claude |
 | P2-15 | done | Lessons: make Ask AI prominent (not just a tab) so learners are tempted to use it (#112) | Frontend | Claude |
 | P2-16 | done | Lessons: rename the "Careers" tab to "Jobs" and lead with "this course makes you eligible for these jobs" (#112) | Frontend | Claude |
-| P2-17 | in_progress | Student dashboard (`/student`) redesigned (owner: "needs to be redesigned") | Frontend | Claude |
+| P2-17 | done | Student dashboard (`/student`) redesigned (owner: "needs to be redesigned") (#PR_DASH) | Frontend | Claude |
 | P2-19 | done | Paths & tracks: a track is "yours" only after you start it (Start track button); separate sections for started tracks, tracks you've touched via courses, and recommendations (#113) | Full stack | Claude |
 | P2-18 | done | Rewards and Refer a friend shown on the dashboard (out of the sidebar); Certificates moved under Learn (sidebar + My Learning tab) (#113) | Frontend | Claude |
 | P2-14 | in_progress | Job "Am I eligible?" page: too much white space; use the desktop width properly | Frontend | Claude |
