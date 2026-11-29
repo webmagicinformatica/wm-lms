@@ -13,7 +13,7 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| – | Nothing in progress. Waiting for your go-ahead on the proposals below. | |
+| 7 | **Student area regrouped**: shorter sidebar; "My Learning" hub with courses, bookmarks, the learning paths / career tracks / certification tracks you follow with progress, and recommended next tracks | Building (branch `claude/ecstatic-mendel-e2mmkl`) |
 
 ## Next (in this order)
 
