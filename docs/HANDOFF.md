@@ -114,6 +114,39 @@ Separate checks that are **not** "is Premium" (kept as they were, named for what
 | Per-plan features (`job_board`, `instructor_connect`) | `has_plan_feature` / `require_plan_feature`, `GET /api/me/plan-features` | admin, instructor; `job_board` follows `has_premium` while Premium is on; everyone while old subscriptions are off; otherwise the flag of the live subscription's plan (a live Premium pass gets the PREMIUM plan's flags) |
 | Mock-test packs | `user_owns_pack` (routes/mock_tests.py) | admin; a paid order for the pack; `has_premium` while Premium is on |
 
+### Premium notifications (P2-23)
+
+Everything lives in `backend/app/services/premium_notifications.py` (its docstring is the spec). Every message is a
+row in **`premium_notices`** (user, kind, ref, channel `email`/`push`, `created_at`, `sent_at`; unique on user + kind
++ ref + channel), written *before* the send, so nothing ever goes twice. `sent_at` NULL = a job alert queued for later.
+
+| When | What | Trigger key / channel | Notes |
+|---|---|---|---|
+| Paid pass (`enrollment.fulfill_order`) or admin grant (`admin_premium` grant / extend) | Welcome + receipt | `premium_welcome` + push | Immediate, ignores quiet hours, preferences and the daily limit; replaces the generic `purchase_confirmation` (which stays as the fallback if the trigger is off). Grants say "Nil (granted by the WebMagic team)". |
+| Same, but the learner still had a live pass | Renewal receipt | `premium_renewed` + push | |
+| Day 1 / 3 / 7 after the pass starts (`subscriptions.created_at`) | Tips | `premium_nudge_setup` (onboarding not completed), `premium_nudge_cv` (no `cv_profiles` row), `premium_nudge_interview` (no completed mock interview) | Each stays due 3 days, so one held back by the daily limit goes the next day. |
+| Job goes live (job-feed approve, admin create/publish via `routes/jobs.py`) | New match | push, or `premium_job_match` email if no push | Members with skills match >= 80% (or target-role fit with >= 50%). Respects weekly job-alert "off". At night it is queued and the hourly run sends it after 08:00 (dropped after 3 days). |
+| Application at APPLIED, `updated_at` unchanged 7 days | Follow-up | `application_followup` | Once per application; only looked at for 7 more days. |
+| Member finishes a course (lesson progress route) | "Add these skills to your CV" | push only | Once per course, links to `/student/cv`. |
+| 7, 3, 1 days before `current_period_end` | Ending soon | `premium_expiring` | 30-day buyers get `{{yearly_offer}}` (1-year price and saving from `pass_price`). Ref includes the end date, so a renewal restarts the cycle. Skipped if another live pass runs longer. |
+| The day it ends, and 3 days later | Ended | `premium_expired` | Skipped once any live pass exists. Renew link `/premium?from=expiry-email`. |
+
+Rules: at most **one Premium email per learner per India day** (priority expiry > welcome/renewed > job match /
+follow-up > tips; the rest roll to a later day); the hourly run (`run_premium_notifications`, called from the
+`main.py` loop, guarded by a Postgres advisory lock) does nothing **21:00-08:00 IST**; nothing goes to admins; member
+messages need a live pass; everything stops while Premium is switched off in Site features. Learner switches on
+`users`: `premium_tips_email`, `premium_value_alerts`, `premium_expiry_reminders` (default on; My Profile →
+Notifications, shown to members and past members; `GET/PUT /api/me/notification-preferences`). The nine triggers are
+seeded by migration `e4b8c2d6f1a9` (only where missing) and are editable in Settings → Email & notifications → Email
+triggers; each trigger's description lists its variables, and "Send test" fills realistic samples.
+
+Dashboard **Getting started** card (`components/student/dashboard/getting-started-card.tsx`): `GET
+/api/premium/getting-started` returns five steps computed from real data (onboarding completed, CV saved, an ATS check
+run, a mock interview completed, an application past Saved) and `show` false for non-members, admins, when all done, or
+after `POST /api/premium/getting-started/dismiss` (stored in `users.premium_checklist_dismissed_at`). The daily admin
+report has a **New Premium members (N)** section (`new_members_between`: paid passes and admin grants, with name, plan
+and amount).
+
 Student dashboard: the sidebar is kept short (Dashboard; Learn: My Learning, Certificates, Browse Catalog; Career: Career & Jobs, Premium; Community). Rewards and Refer Friends have no sidebar entry; they open from the dashboard's Rewards strip (P2-18). Related pages are hubs with tabs (`components/student/hub-tabs.tsx`): **My Learning** = Courses / Paths & tracks / Bookmarks, **Career & Jobs** = Jobs for you / CV Builder / Applications / Mock interviews, **Rewards** = Milestones / Achievements / Leaderboard. "Paths & tracks" (`/student/my-courses/tracks`, API `GET /api/student/tracks`) returns `following` (tracks the learner started with **Start this track**, stored in `track_enrollments`), `touched` (not started, but the learner takes some of their courses) and `recommended` (ranked by shared tags), each with per-course progress (P2-19). The dashboard home (`app/student/page.tsx`, P2-17) has no hub tabs: it is built from `components/student/dashboard/*` (Continue card or new-learner welcome, Today panel, Career snapshot, two track slots filled from following then touched then recommended, keep learning, rewards strip with Refer a friend, saved lessons/live sessions), with every read done in parallel by `lib/student-dashboard.ts` so one failing endpoint only hides its own card. Its Career snapshot's locked state is the page's only upgrade prompt.
 
 Admin menu groups (P3-03, `components/admin/admin-nav.ts`): Overview (Dashboard, Analytics) · Learning (Courses,

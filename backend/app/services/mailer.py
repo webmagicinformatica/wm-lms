@@ -274,6 +274,34 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         "meeting_url": "https://meet.google.com/abc-defg-hij",
         "slot_time": "Sat, 21 Nov 2026, 7:00 PM IST",
         "meet_link": "https://meet.google.com/abc-defg-hij",
+        # Premium Career triggers (app/services/premium_notifications.py)
+        "plan_period": "30 days",
+        "amount_paid": "₹399",
+        "valid_until": "29 Dec 2026",
+        "order_ref": "Order ORD-SAMPLE-1",
+        "features_list": "<li><strong>Job matches</strong>: roles picked for your skills and goals</li>"
+        "<li><strong>CV builder and ATS check</strong>: a clean CV, checked against real job posts</li>"
+        "<li><strong>AI mock interviews</strong>: scored with feedback on every answer</li>",
+        "setup_url": f"{site}/student/onboarding",
+        "cv_url": f"{site}/student/cv",
+        "interview_url": f"{site}/student/interviews",
+        "applications_url": f"{site}/student/applications",
+        "dashboard_url": f"{site}/student",
+        "renew_url": f"{site}/premium?from=expiry-email",
+        "preferences_url": f"{site}/student/profile?tab=notifications",
+        "job_title": "DevOps Engineer",
+        "company_name": "Acme Cloud",
+        "job_location": "Bengaluru",
+        "match_score": "86",
+        "job_url": f"{site}/jobs/devops-engineer-acme-cloud",
+        "applied_on": "22 Nov 2026",
+        "days_left_text": "3 days",
+        "end_date": "2 Dec 2026",
+        "monthly_price": "₹399",
+        "yearly_price": "₹1,999",
+        "yearly_saving": "₹2,789",
+        "yearly_offer": "<p>Planning a longer job search? The 1-year pass is <strong>₹1,999</strong>, "
+        "which saves you ₹2,789 compared with twelve 30-day passes.</p>",
     }
     subject = render_template(trigger.subject, sample_context)
     body = render_template(trigger.body_html, sample_context)

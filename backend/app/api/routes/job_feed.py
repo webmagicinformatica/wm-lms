@@ -18,6 +18,7 @@ from app.models.job_feed import ATS_KINDS, CANDIDATE_STATUSES, JobCandidate, Job
 from app.models.user import Role, User
 from app.services import job_feed
 from app.services.job_assessments import generate_for_job
+from app.services.premium_notifications import notify_job_published
 
 router = APIRouter(prefix="/api/admin/job-feed", tags=["job-feed"])
 Admin = Depends(require_role(Role.ADMIN))
@@ -321,6 +322,7 @@ async def decide(
                 continue
             job = await job_feed.approve(db, cand, admin)
             background_tasks.add_task(generate_for_job, job.id)
+            background_tasks.add_task(notify_job_published, job.id)
         elif payload.action == "reject":
             if cand.status == "approved" and cand.job_id:
                 job = await db.get(JobOpportunity, cand.job_id)

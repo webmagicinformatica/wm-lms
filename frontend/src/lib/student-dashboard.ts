@@ -31,6 +31,10 @@ export type DashboardReferrals = {
 // Fallback when the activity call fails; matches the backend's default.
 export const DEFAULT_TZ = "Asia/Kolkata";
 
+/** `GET /api/premium/getting-started` (backend routes/premium.py). */
+export type GettingStartedStep = { key: string; label: string; hint: string; href: string; done: boolean };
+export type GettingStarted = { show: boolean; steps: GettingStartedStep[] };
+
 export type DashboardData = {
   me: User;
   liveTraining: boolean;
@@ -51,6 +55,8 @@ export type DashboardData = {
   applications: Applications | null;
   interviews: InterviewListItem[] | null;
   referrals: DashboardReferrals | null;
+  /** Premium members' first-steps checklist (null when hidden or failed). */
+  gettingStarted: GettingStarted | null;
   /** The lesson Resume opens, then what follows it. */
   upNext: UpNextLesson[] | null;
 };
@@ -88,6 +94,7 @@ export async function loadDashboard(): Promise<DashboardData> {
     applicationsResult,
     interviewsResult,
     referralsResult,
+    gettingStartedResult,
   ] = await Promise.allSettled([
     getMe(),
     getEnrollmentSummaries(),
@@ -105,6 +112,9 @@ export async function loadDashboard(): Promise<DashboardData> {
       ? apiFetch<{ items: InterviewListItem[] }>("/api/interviews").then((r) => r.items)
       : Promise.resolve(null),
     apiFetch<DashboardReferrals>("/api/student/referrals"),
+    careerTools && !premium?.is_admin
+      ? apiFetch<GettingStarted>("/api/premium/getting-started")
+      : Promise.resolve(null),
   ]);
 
   // requireRole only verifies the access_token cookie's signature/expiry
@@ -142,6 +152,7 @@ export async function loadDashboard(): Promise<DashboardData> {
     applications: settled(applicationsResult),
     interviews: settled(interviewsResult),
     referrals: settled(referralsResult),
+    gettingStarted: settled(gettingStartedResult),
     upNext,
   };
 }

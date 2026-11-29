@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { requireRole } from "@/lib/dal";
 import { hasOldPlanPremiumPerks } from "@/lib/access";
 import { apiFetch, apiFetchOrNull } from "@/lib/api-client";
+import { getPremiumStatus } from "@/lib/premium-status";
 import { getMySubscription, isSubscriptionActive, isSubscriptionPending, PLAN_LABELS } from "@/lib/subscription";
 import { Certificate, NotificationPreferences, StudentProfile, User } from "@/lib/types";
 import { formatTagNames } from "@/lib/tags";
@@ -36,6 +37,9 @@ const DEFAULT_PREFERENCES: NotificationPreferences = {
   reminders_email: true,
   new_courses_push: true,
   announcements_push: true,
+  premium_tips_email: true,
+  premium_value_alerts: true,
+  premium_expiry_reminders: true,
 };
 
 function initials(name: string): string {
@@ -69,14 +73,18 @@ function buildStrengthItems(
 
 export default async function StudentProfilePage() {
   await requireRole("ADMIN", "STUDENT");
-  const [profile, canAddCv, me, subscription, preferences, certificates] = await Promise.all([
+  const [profile, canAddCv, me, subscription, preferences, certificates, premium] = await Promise.all([
     apiFetchOrNull<StudentProfile>("/api/student/profile"),
     hasOldPlanPremiumPerks(),
     apiFetch<User>("/api/auth/me"),
     getMySubscription(),
     apiFetch<NotificationPreferences>("/api/me/notification-preferences").catch(() => DEFAULT_PREFERENCES),
     apiFetch<Certificate[]>("/api/student/certificates").catch(() => [] as Certificate[]),
+    getPremiumStatus(),
   ]);
+  // Premium email choices are shown to members (and to anyone whose pass
+  // ended, so they can stop the "renew" reminders); never to admins.
+  const showPremiumPrefs = Boolean(premium?.enabled && !premium.is_admin && (premium.active || subscription?.plan === "PREMIUM"));
   const issuedCertificates = certificates.filter((c) => c.status === "ISSUED").length;
   const planLabel = subscription ? (PLAN_LABELS[subscription.plan] ?? subscription.plan) : null;
   const activeSubscription = subscription && isSubscriptionActive(subscription) ? subscription : null;
@@ -434,6 +442,54 @@ export default async function StudentProfilePage() {
       options: [{ name: "announcements_push", label: "Push" }],
     },
   ];
+  const premiumRows: typeof notificationRows = [
+    {
+      title: "Premium tips",
+      description: "Three short emails in your first week: finish setup, add your CV, try a mock interview. Only for steps you haven't done.",
+      options: [{ name: "premium_tips_email", label: "Email" }],
+    },
+    {
+      title: "Job matches and follow-ups",
+      description:
+        "A new job that matches you at 80% or more (push, or email if push is off), a nudge a week after you apply, and skills to add to your CV when you finish a course.",
+      options: [{ name: "premium_value_alerts", label: "On" }],
+    },
+    {
+      title: "Pass expiry reminders",
+      description: "7, 3 and 1 days before your pass ends, and when it has ended. Passes never renew by themselves.",
+      options: [{ name: "premium_expiry_reminders", label: "Email" }],
+    },
+  ];
+  const renderRows = (rows: typeof notificationRows) => (
+    <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
+      {rows.map((row) => (
+        <li key={row.title}>
+          <fieldset className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <legend className="sr-only">{row.title}</legend>
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <span className="text-sm font-semibold" aria-hidden="true">
+                {row.title}
+              </span>
+              <span className="text-sm text-muted">{row.description}</span>
+            </div>
+            <div className="flex shrink-0 gap-4">
+              {row.options.map((option) => (
+                <label key={option.name} className="flex min-h-11 items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    name={option.name}
+                    defaultChecked={preferences[option.name] ?? true}
+                    className={`h-4 w-4 accent-[var(--accent)] ${focusRing}`}
+                  />
+                  {option.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </li>
+      ))}
+    </ul>
+  );
 
   const notificationsPanel = (
     <div className="flex flex-col gap-6">
@@ -442,34 +498,20 @@ export default async function StudentProfilePage() {
           <h2 className="text-lg font-semibold">What we notify you about</h2>
           <p className="mt-1 text-sm text-muted">Choose which notifications reach you, and how.</p>
         </div>
-        <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
-          {notificationRows.map((row) => (
-            <li key={row.title}>
-              <fieldset className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <legend className="sr-only">{row.title}</legend>
-                <div className="flex min-w-0 flex-col gap-0.5">
-                  <span className="text-sm font-semibold" aria-hidden="true">
-                    {row.title}
-                  </span>
-                  <span className="text-sm text-muted">{row.description}</span>
-                </div>
-                <div className="flex shrink-0 gap-4">
-                  {row.options.map((option) => (
-                    <label key={option.name} className="flex min-h-11 items-center gap-2 text-sm">
-                      <input
-                        type="checkbox"
-                        name={option.name}
-                        defaultChecked={preferences[option.name]}
-                        className={`h-4 w-4 accent-[var(--accent)] ${focusRing}`}
-                      />
-                      {option.label}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            </li>
-          ))}
-        </ul>
+        {renderRows(notificationRows)}
+        {showPremiumPrefs && (
+          <div className="flex flex-col gap-3">
+            <input type="hidden" name="premium_section" value="1" />
+            <div>
+              <h3 className="text-base font-semibold">Premium Career</h3>
+              <p className="mt-0.5 text-sm text-muted">
+                Your welcome email and receipts always arrive. We never send more than one Premium email a day, and
+                never between 9 pm and 8 am.
+              </p>
+            </div>
+            {renderRows(premiumRows)}
+          </div>
+        )}
         <div className="flex justify-end">
           <SubmitButton className={primaryButton}>Save preferences</SubmitButton>
         </div>

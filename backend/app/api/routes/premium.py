@@ -2,6 +2,8 @@
 
 GET  /api/premium          plan, prices and the caller's status
 POST /api/premium/order    buy a 30- or 365-day pass (verify via /api/orders/{id}/verify)
+GET  /api/premium/getting-started          the dashboard's first-steps checklist
+POST /api/premium/getting-started/dismiss  hide it for good
 """
 
 from datetime import datetime, timezone
@@ -20,6 +22,7 @@ from app.models.user import Role, User
 from app.schemas.order import OrderCreateResponse
 from app.services.career_profile import get_career_profile
 from app.services.premium import PERIODS, pass_price, premium_plan, premium_subscription
+from app.services.premium_notifications import getting_started
 from app.services.razorpay_client import create_order as create_razorpay_order
 from app.services.site_features import get_site_features
 
@@ -109,3 +112,45 @@ async def order_premium(
         razorpay_order_id=razorpay_order["id"],
         razorpay_key_id=get_settings().razorpay_key_id,
     )
+
+
+# --- Getting started checklist (student dashboard) --------------------------------------
+
+
+class GettingStartedStep(BaseModel):
+    key: str
+    label: str
+    hint: str
+    href: str
+    done: bool
+
+
+class GettingStarted(BaseModel):
+    # False when the card should not show: not a member, dismissed, or all done.
+    show: bool
+    steps: list[GettingStartedStep] = []
+
+
+@router.get("/getting-started", response_model=GettingStarted)
+async def getting_started_checklist(
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> GettingStarted:
+    """The five first steps for a Premium member, from their real data.
+    Hidden for admins, non-members, once dismissed, and once every step is done."""
+    if user.role == Role.ADMIN or user.premium_checklist_dismissed_at is not None:
+        return GettingStarted(show=False)
+    if not (await get_site_features(db)).premium_enabled or await premium_subscription(db, user.id) is None:
+        return GettingStarted(show=False)
+    steps = [GettingStartedStep(**s) for s in await getting_started(db, user)]
+    return GettingStarted(show=not all(s.done for s in steps), steps=steps)
+
+
+@router.post("/getting-started/dismiss", status_code=status.HTTP_204_NO_CONTENT)
+async def dismiss_getting_started(
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    if user.premium_checklist_dismissed_at is None:
+        user.premium_checklist_dismissed_at = datetime.now(timezone.utc)
+        await db.commit()

@@ -15,6 +15,7 @@ from app.services.error_log import record_error
 from app.services.career_tools import maybe_send_weekly_alerts
 from app.services.job_feed import maybe_run_daily as maybe_run_job_feed
 from app.services.notifications import run_inactivity_reminders
+from app.services.premium_notifications import run_premium_notifications
 
 settings = get_settings()
 logger = logging.getLogger(__name__)
@@ -86,6 +87,13 @@ async def _inactivity_reminder_loop() -> None:
         except Exception as exc:
             logger.exception("weekly job alerts failed, will retry next cycle")
             await record_error(exc, source="job_alerts_loop")
+        try:
+            # Premium expiry reminders, first-week tips, application follow-ups
+            # and held-back job alerts (one Premium email a day, never 21:00-08:00 IST).
+            await run_premium_notifications()
+        except Exception as exc:
+            logger.exception("premium notifications failed, will retry next cycle")
+            await record_error(exc, source="premium_notifications_loop")
         await asyncio.sleep(NOTIFICATION_CHECK_INTERVAL_SECONDS)
 
 

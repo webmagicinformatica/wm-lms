@@ -5,6 +5,7 @@ import { YouTubePrompt } from "@/components/youtube-prompt";
 import { CareerSnapshot } from "@/components/student/dashboard/career-snapshot";
 import { AllDoneCard, ContinueCard, CoursesUnavailableCard } from "@/components/student/dashboard/continue-card";
 import { DashboardHeader, type PlanBadge } from "@/components/student/dashboard/dashboard-header";
+import { GettingStartedCard } from "@/components/student/dashboard/getting-started-card";
 import { KeepLearning } from "@/components/student/dashboard/keep-learning";
 import { RewardsStrip } from "@/components/student/dashboard/rewards-strip";
 import { LiveSessions, SavedLessons } from "@/components/student/dashboard/side-cards";
@@ -111,6 +112,8 @@ export default async function StudentDashboard() {
     <main className="flex w-full min-w-0 flex-1 flex-col gap-6 p-4 sm:p-6 lg:gap-8 lg:p-8">
       {data.premiumEnabled && <OnboardingNudge />}
       <DashboardHeader firstName={firstName} timeZone={timeZone} subtitle={subtitle} plan={plan} />
+
+      {careerMode === "premium" && data.gettingStarted?.show && <GettingStartedCard data={data.gettingStarted} />}
 
       {/* Phone order: Continue, Today, Career snapshot, tracks, courses, rewards.
           The Today column keeps 19rem so the week dots never overlap near 1024px. */}
