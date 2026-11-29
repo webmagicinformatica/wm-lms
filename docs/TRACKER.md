@@ -15,7 +15,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | What's needed | Where |
 |---|---|---|
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
-| T-01 | **Joint testing session** (owner: "we will do all the testing together"): Claude sends a click-through checklist once Phase 2c (homepage, site menu, track images) and the Premium notifications are live; you test on the live site and report findings | Live site |
+| T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
 | Y-11 | Confirm the homepage claims "2,000+ Certified Students" and "8+ Years Teaching" and the footer's "Learners from 50+ Countries" (kept as they are; editable in Settings → Website & SEO → Homepage / Footer) | Admin |
