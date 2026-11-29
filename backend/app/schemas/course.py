@@ -14,7 +14,7 @@ from app.models.course import (
     SectionLesson,
     VideoProvider,
 )
-from app.models.user import Role, User
+from app.models.homepage_settings import BRAND_INSTRUCTOR_NAME
 from app.schemas.lab import AttachedLabRead, LabPublicRead
 from app.schemas.lesson_resource import LessonResourcePublicRead
 from app.schemas.quiz import AttachedQuizRead, QuizSummaryPublicRead
@@ -341,22 +341,6 @@ class SectionPublicRead(BaseModel):
         )
 
 
-_PLACEHOLDER_ADMIN_NAMES = {"admin", "administrator", "site admin", "super admin", "superadmin"}
-
-
-def instructor_display_name(user: User) -> str | None:
-    """Courses created from the admin panel default to the admin's own user
-    as instructor; that account is usually named "Admin", which is not a
-    byline to show learners. Real instructor accounts (and admins who set a
-    real name) are shown as-is."""
-    name = (user.name or "").strip()
-    if not name:
-        return None
-    if user.role == Role.ADMIN and name.lower() in _PLACEHOLDER_ADMIN_NAMES:
-        return None
-    return name
-
-
 class CourseCatalogItem(BaseModel):
     id: UUID
     title: str
@@ -366,10 +350,9 @@ class CourseCatalogItem(BaseModel):
     price: Decimal
     currency: str
     instructor_id: UUID
+    # Always the brand ("WebMagic Informatica team"), see from_course().
     instructor_name: str
-    # Name to show in a "by ..." byline, or null when the course is owned by a
-    # site admin account with a placeholder name ("Admin") rather than a real
-    # instructor -- see instructor_display_name().
+    # Byline name; the same brand name (kept for older clients).
     instructor_display_name: str | None = None
     category: CategoryRead | None
     tags: list[TagRead]
@@ -417,8 +400,10 @@ class CourseCatalogItem(BaseModel):
             price=course.price,
             currency=course.currency,
             instructor_id=course.instructor_id,
-            instructor_name=course.instructor.name,
-            instructor_display_name=instructor_display_name(course.instructor),
+            # Owner decision (29 Nov, P5-03): learners see the brand, never
+            # the owning account's personal name ("Admin" or a real name).
+            instructor_name=BRAND_INSTRUCTOR_NAME,
+            instructor_display_name=BRAND_INSTRUCTOR_NAME,
             category=CategoryRead.model_validate(course.category) if course.category else None,
             tags=[TagRead.model_validate(tag) for tag in course.tags],
             tools=[ToolRead.model_validate(t) for t in course.tool_items],

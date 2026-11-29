@@ -4,6 +4,16 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **One source for trust claims, brand instructor, tidier public site** (P5-01..P5-05). The learner count
+  (now **10K+** everywhere: the hero said 5,000+, the footer 10K+), the "4.8 from 230+ Google reviews" line,
+  the alumni logos and the testimonials block all come from **Settings → Website & SEO → Homepage**; footer stats
+  use `{learners}` / `{rating}`, and the contact page follows too. Every course now shows the **WebMagic
+  Informatica team** as instructor (logo, short bio, YouTube link) on the course page, course cards and the lesson
+  sidebar, instead of "Admin"; the API no longer exposes personal names on courses. Learning paths with no
+  courses, footer topic links with no courses and the cart icon (unless a cart holds something) are hidden.
+  New homepage title and description about self-paced courses, certification mock tests and Premium Career; the
+  hero course mock-up and the sample certificate show a real published course.
+
 - **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
   certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track
   cards on Paths & tracks and the dashboard; job pages say **Hiring company**; **Email sending** lets admins configure

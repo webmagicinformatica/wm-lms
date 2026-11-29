@@ -1,11 +1,15 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
+import { getHomepageSettings, hasRating } from "@/lib/homepage-settings";
 import { findStaticImage } from "@/lib/static-image";
 import { clampPercent } from "@/lib/format";
 import {
   ClassroomCatalogItem,
+  CourseCatalogDetail,
   CourseCatalogItem,
   CourseCatalogListResponse,
   Event,
@@ -30,10 +34,10 @@ import { CourseRail, RailCourse } from "@/components/home/course-rail";
 import { WhyPanels } from "@/components/home/why-panels";
 import { TalkToAdvisorButton } from "@/components/talk-to-advisor-card";
 import { UpcomingEventsPanel } from "@/components/events/upcoming-events-panel";
-import { ALUMNI_COMPANY_LOGOS } from "@/components/ui/company-logos";
+import { alumniLogos } from "@/components/ui/company-logos";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 import { getOptionalSession } from "@/lib/dal";
-import { HeroCoursePlayer } from "@/components/home/hero-course-player";
+import { HeroCourse, HeroCoursePlayer, heroCourseFrom } from "@/components/home/hero-course-player";
 import { PushOptIn } from "@/components/push-opt-in";
 import { PremiumSection, PremiumToolsStrip } from "@/components/home/premium-section";
 import { getPremiumStatus, shouldUpsell } from "@/lib/premium-status";
@@ -43,10 +47,14 @@ import type { MockPack } from "@/lib/mock-tests";
 const HERO_POINTS_LIVE = ["Live classes", "Small batches", "Hands-on labs", "Career support"];
 const HERO_POINTS_ONLINE = ["Hands-on labs", "Learn at your own pace", "Certificate on completion"];
 
-// Real WebMagic Informatica numbers (webmagicinformatica.com, Jul 2026).
-const GOOGLE_RATING = "4.8";
-const GOOGLE_REVIEW_COUNT = "230+";
-const LEARNER_COUNT = "5,000+";
+// The learner count, rating line, alumni logos and testimonials all come
+// from Admin > Website & SEO > Homepage (lib/homepage-settings.ts), P5-01/02.
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" }),
+  // The layout's "%s | WebMagic Informatica" template would repeat the name.
+  title: { absolute: HOME_TITLE },
+};
 
 function stripHtml(html: string | null): string {
   return (html ?? "")
@@ -99,7 +107,7 @@ export default async function HomePage() {
   const session = await getOptionalSession();
   const isStudent = session?.role === "STUDENT";
   const premiumAudience = !session || isStudent;
-  const [learningPaths, events, curatedCourses, classrooms, latestCourses, enrollments, premium, mockPacks] = await Promise.all([
+  const [learningPaths, events, curatedCourses, classrooms, latestCourses, enrollments, premium, mockPacks, trust] = await Promise.all([
     apiFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
     live ? apiFetch<Event[]>("/api/events") : Promise.resolve([] as Event[]),
     apiFetch<CourseCatalogItem[]>("/api/catalog/featured-courses"),
@@ -117,6 +125,7 @@ export default async function HomePage() {
     premiumAudience
       ? apiFetch<MockPack[]>("/api/mock-tests").catch(() => [] as MockPack[])
       : Promise.resolve([] as MockPack[]),
+    getHomepageSettings(),
   ]);
 
   // Premium Career (P2-21): the full pitch for visitors and free learners,
@@ -159,13 +168,29 @@ export default async function HomePage() {
     .filter((e) => e.status === "ACTIVE" && e.percent < 100)
     .sort((a, b) => b.percent - a.percent)[0];
 
+  // Only paths a visitor can start now (P5-04): no "Coming soon" tiles.
   const homeTracks = HOME_TRACK_SLUGS.flatMap((t) => {
     const path = learningPaths.find((p) => p.slug === t.slug);
-    return path ? [{ ...t, path }] : [];
+    return path && path.course_count > 0 ? [{ ...t, path }] : [];
   });
   // The hero photo shows a live class, so it's only used in live-training
-  // mode; self-paced mode shows the course-player illustration instead.
+  // mode; self-paced mode shows the course-player illustration instead,
+  // filled with the first real course of the row (P5-05), which also names
+  // the sample certificate. Falls back to generic copy with no courses.
   const heroImage = live ? findStaticImage("hero") : null;
+  // Of the first three courses, the one with the fullest curriculum (a
+  // one-lesson course makes a thin mock-up); the admin's order breaks ties.
+  const heroCourse = (
+    await Promise.all(
+      railCourses.slice(0, 3).map((c) =>
+        apiFetch<CourseCatalogDetail>(`/api/catalog/courses/${c.slug}`)
+          .then(heroCourseFrom)
+          .catch(() => null),
+      ),
+    )
+  ).reduce<HeroCourse | null>((best, c) => (c && (!best || c.rows.length > best.rows.length) ? c : best), null);
+  const ratingLine = hasRating(trust);
+  const alumni = trust.show_alumni ? alumniLogos(trust.alumni_logos) : [];
   const heroPoints = live ? HERO_POINTS_LIVE : HERO_POINTS_ONLINE;
   const freeSignup = features.all_courses_free && !session;
 
@@ -194,18 +219,29 @@ export default async function HomePage() {
         <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 pb-12 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)] lg:items-center lg:pb-16">
           <div className="flex max-w-xl flex-col gap-6">
             <a
-              href="#reviews"
+              href={ratingLine && trust.show_testimonials ? "#reviews" : "#courses"}
               className="flex w-fit items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:text-foreground"
             >
-              <span className="flex text-amber-500">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <StarIcon key={i} className="h-3.5 w-3.5" />
-                ))}
-              </span>
-              <span>
-                <span className="font-semibold text-foreground">{GOOGLE_RATING}</span>
-                {` from ${GOOGLE_REVIEW_COUNT} Google reviews · ${LEARNER_COUNT} learners`}
-              </span>
+              {ratingLine ? (
+                <>
+                  <span className="flex text-amber-500">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <StarIcon key={i} className="h-3.5 w-3.5" />
+                    ))}
+                  </span>
+                  <span>
+                    <span className="font-semibold text-foreground">{trust.rating_value}</span>
+                    {` from ${trust.rating_count} ${trust.rating_source} · ${trust.learner_count} learners`}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <UsersIcon className="h-3.5 w-3.5 text-accent" />
+                  <span>
+                    Trusted by <span className="font-semibold text-foreground">{trust.learner_count}</span> learners
+                  </span>
+                </>
+              )}
             </a>
             <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Learn Cloud, DevOps and AI by <span className="text-accent">doing it</span>.
@@ -244,24 +280,28 @@ export default async function HomePage() {
 
           {!heroImage && (
             <div className="hidden lg:block">
-              <HeroCoursePlayer />
+              <HeroCoursePlayer course={heroCourse} />
             </div>
           )}
         </div>
 
         {/* Alumni logos -- instant credibility, right under the hero. */}
-        <div className="relative z-10 border-y border-border bg-surface/50">
-          <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-3 px-6 py-6 lg:flex-row lg:gap-10">
-            <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-muted">Our alumni work at</span>
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 opacity-70 grayscale lg:flex-1 lg:justify-between">
-              {ALUMNI_COMPANY_LOGOS.map(({ name, Logo }) => (
-                <div key={name} className="flex h-10 w-28 items-center justify-center">
-                  <Logo className="h-7 shrink-0" />
-                </div>
-              ))}
+        {alumni.length > 0 && (
+          <div className="relative z-10 border-y border-border bg-surface/50">
+            <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-3 px-6 py-6 lg:flex-row lg:gap-10">
+              {trust.alumni_heading && (
+                <span className="shrink-0 text-xs font-semibold uppercase tracking-wider text-muted">{trust.alumni_heading}</span>
+              )}
+              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 opacity-70 grayscale lg:flex-1 lg:justify-between">
+                {alumni.map(({ name, Logo }) => (
+                  <div key={name} className="flex h-10 w-28 items-center justify-center">
+                    <Logo className="h-7 shrink-0" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </section>
 
       {/* Logged-in students: jump straight back into their current course. */}
@@ -352,9 +392,7 @@ export default async function HomePage() {
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium text-foreground group-hover:underline">{title}</span>
                       <span className="block text-xs text-muted">
-                        {path.course_count > 0
-                          ? `${path.course_count} ${path.course_count === 1 ? "course" : "courses"}`
-                          : "Coming soon"}
+                        {`${path.course_count} ${path.course_count === 1 ? "course" : "courses"}`}
                       </span>
                     </span>
                   </Link>
@@ -378,12 +416,12 @@ export default async function HomePage() {
           <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Why learners pick us</h2>
           <p className="mt-2 text-muted">You don&apos;t just watch. You build.</p>
         </div>
-        <WhyPanels />
+        <WhyPanels certificateCourse={heroCourse?.title} />
       </section>
 
       {/* Reviews (+ upcoming live sessions in live-training mode) */}
       <section id="reviews" className="mx-auto w-full max-w-7xl scroll-mt-20 px-6 pt-20">
-        <ReviewGrid rating={GOOGLE_RATING} count={GOOGLE_REVIEW_COUNT} />
+        <ReviewGrid settings={trust} />
         {events.length > 0 && (
           <div className="mt-10">
             <UpcomingEventsPanel events={events} />

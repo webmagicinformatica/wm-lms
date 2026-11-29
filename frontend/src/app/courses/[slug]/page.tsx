@@ -14,6 +14,8 @@ import { ToolBadges } from "@/components/ui/tool-badges";
 import { ExpandAllButton } from "@/components/course-detail/expand-all-button";
 import { ReviewStack } from "@/components/reviews/review-stack";
 import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
+import { InstructorCard } from "@/components/brand/instructor-card";
+import { getHomepageSettings } from "@/lib/homepage-settings";
 import { formatDuration } from "@/lib/format";
 import {
   BeakerIcon,
@@ -78,7 +80,11 @@ export default async function CourseDetailPage({
 }) {
   const { slug } = await params;
   const course = await apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
-  const [session, features] = await Promise.all([getOptionalSession(), getSiteFeatures()]);
+  const [session, features, trust] = await Promise.all([
+    getOptionalSession(),
+    getSiteFeatures(),
+    getHomepageSettings(),
+  ]);
   const live = features.live_training_enabled;
 
   let isEnrolled = false;
@@ -358,15 +364,7 @@ export default async function CourseDetailPage({
         ))}
       </div>
 
-      <div className="flex items-center gap-3 border-t border-border pt-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
-          {course.instructor_name.charAt(0).toUpperCase()}
-        </span>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-foreground">{course.instructor_name}</p>
-          <p className="text-xs text-muted">Instructor</p>
-        </div>
-      </div>
+      <InstructorCard settings={trust} variant="card" placement="course" />
 
       <TalkToAdvisorCard variant="inline" />
     </aside>
@@ -432,14 +430,8 @@ export default async function CourseDetailPage({
                   buttonClassName="text-white"
                 />
               )}
-              <div className="flex items-center gap-3 sm:mt-2">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-semibold">
-                  {course.instructor_name.charAt(0).toUpperCase()}
-                </span>
-                <div>
-                  <p className="text-sm font-medium">{course.instructor_name}</p>
-                  <p className="text-xs text-white/70">Instructor</p>
-                </div>
+              <div className="sm:mt-2">
+                <InstructorCard settings={trust} variant="byline" />
               </div>
               <div className="grid grid-cols-2 gap-x-3 gap-y-2 border-t border-white/20 pt-3 text-xs sm:mt-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3 sm:pt-4 sm:text-sm">
                 {heroFeatures.map((f) => (
@@ -728,7 +720,7 @@ export default async function CourseDetailPage({
               </section>
             )}
 
-            <ReviewStack limit={3} minRating={4} title="What Students Say" />
+            {trust.show_testimonials && <ReviewStack limit={3} minRating={4} title={trust.testimonials_heading} />}
           </div>
 
           {sidebar}

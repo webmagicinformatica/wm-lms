@@ -51,7 +51,11 @@ export const SETTINGS_HUB: SettingsHubCard[] = [
     title: "Website & SEO",
     note: "How the public site looks and how search engines find it.",
     links: [
-      { label: "Homepage", href: "/admin/homepage", text: "Hero, sections and highlights." },
+      {
+        label: "Homepage",
+        href: "/admin/homepage",
+        text: "Learner count, rating line, alumni logos, testimonials, instructor profile and featured courses.",
+      },
       { label: "Site menu", href: "/admin/site-menu", text: "Header links (the Learn menu is built from the catalog)." },
       { label: "Footer", href: "/admin/site-footer", text: "Footer links, social links, legal links and stats." },
       { label: "SEO & marketing", href: "/admin/seo", text: "Page titles, descriptions, analytics and ad snippets." },

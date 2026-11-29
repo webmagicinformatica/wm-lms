@@ -50,6 +50,9 @@ The dashboard itself, top to bottom (the same order on a phone):
   into (you take some of their courses) and recommended tracks are shown separately, each with **Start
   this track**. **Leave track** on the track's page stops following it (your course progress is kept).
 
+- Every course is taught by the **WebMagic Informatica team**. Its profile (a short bio and a link to our free
+  YouTube videos) is on the course page and under the course content in every lesson.
+
 ## Mock tests
 
 Timed, full-length practice exams with explanations for AWS, Azure, Google Cloud and more. Buy a pack, or

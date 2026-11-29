@@ -53,10 +53,18 @@ export function AlumniLogoSlot({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Every logo file we have, by key. Which ones show, and in what order, is
+ * chosen in Admin > Website & SEO > Homepage (homepage_settings.alumni_logos;
+ * keys must match backend models/homepage_settings.py ALUMNI_LOGO_KEYS). */
 export const ALUMNI_COMPANY_LOGOS = [
-  { name: "AWS", Logo: AwsLogo },
-  { name: "Microsoft", Logo: MicrosoftLogo },
-  { name: "IBM", Logo: IbmLogo },
-  { name: "Accenture", Logo: AccentureLogo },
-  { name: "JP Morgan", Logo: JpMorganLogo },
+  { key: "aws", name: "AWS", Logo: AwsLogo },
+  { key: "microsoft", name: "Microsoft", Logo: MicrosoftLogo },
+  { key: "ibm", name: "IBM", Logo: IbmLogo },
+  { key: "accenture", name: "Accenture", Logo: AccentureLogo },
+  { key: "jpmorgan", name: "JP Morgan", Logo: JpMorganLogo },
 ];
+
+/** The chosen logos, in the admin's order (unknown keys skipped). */
+export function alumniLogos(keys: string[]) {
+  return keys.flatMap((key) => ALUMNI_COMPANY_LOGOS.filter((l) => l.key === key));
+}

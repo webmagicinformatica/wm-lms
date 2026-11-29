@@ -10,10 +10,12 @@ from app.core.deps import require_role
 from app.database import get_db
 from app.models.course import Course, CourseStatus, Section, SectionLesson, SectionQuiz
 from app.models.homepage import FeaturedCourse
+from app.models.homepage_settings import HomepageSettings
 from app.models.lab import CourseLabAttachment
 from app.models.user import Role, User
 from app.schemas.course import CourseCatalogItem, ReorderItem
 from app.schemas.homepage import FeaturedCourseAdd, FeaturedCourseRead
+from app.schemas.homepage_settings import HomepageSettingsRead, HomepageSettingsUpdate
 
 router = APIRouter(prefix="/api", tags=["homepage"])
 
@@ -110,3 +112,43 @@ async def list_featured_courses_catalog(db: AsyncSession = Depends(get_db)) -> l
     courses = [item.course for item in items]
     rating_map = await _course_rating_map(db, [c.id for c in courses])
     return [CourseCatalogItem.from_course(c, *rating_map.get(c.id, (None, 0))) for c in courses]
+
+
+# --- Trust claims + brand instructor profile (P5-01..P5-03) ---
+
+
+async def get_homepage_settings(db: AsyncSession) -> HomepageSettings:
+    """The singleton row, created with the defaults the first time it's read."""
+    settings = await db.scalar(select(HomepageSettings).limit(1))
+    if settings is None:
+        settings = HomepageSettings()
+        db.add(settings)
+        await db.commit()
+        settings = await db.scalar(select(HomepageSettings).limit(1))
+    return settings
+
+
+@router.get("/public/homepage-settings", response_model=HomepageSettingsRead)
+async def get_public_homepage_settings(db: AsyncSession = Depends(get_db)) -> HomepageSettings:
+    return await get_homepage_settings(db)
+
+
+@router.get("/admin/homepage-settings", response_model=HomepageSettingsRead)
+async def get_admin_homepage_settings(
+    _: User = Depends(require_role(Role.ADMIN)), db: AsyncSession = Depends(get_db)
+) -> HomepageSettings:
+    return await get_homepage_settings(db)
+
+
+@router.put("/admin/homepage-settings", response_model=HomepageSettingsRead)
+async def update_homepage_settings(
+    payload: HomepageSettingsUpdate,
+    _: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> HomepageSettings:
+    settings = await get_homepage_settings(db)
+    for field, value in payload.model_dump().items():
+        setattr(settings, field, value)
+    await db.commit()
+    await db.refresh(settings)
+    return settings

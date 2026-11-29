@@ -200,3 +200,23 @@ async def _load(db: AsyncSession) -> NavCatalogRead:
 @router.get("/public/nav-catalog", response_model=NavCatalogRead)
 async def get_nav_catalog(db: AsyncSession = Depends(get_db)) -> NavCatalogRead:
     return await cached("nav-catalog", lambda: _load(db), ttl=TTL_SECONDS)
+
+
+async def _load_category_counts(db: AsyncSession) -> list[NavCategory]:
+    course_n = func.count(Course.id)
+    rows = (
+        await db.execute(
+            select(Category, course_n)
+            .outerjoin(Course, (Course.category_id == Category.id) & PUBLISHED_COURSE)
+            .group_by(Category.id)
+            .order_by(Category.name)
+        )
+    ).all()
+    return [NavCategory(id=cat.id, name=cat.name, slug=cat.slug, course_count=n) for cat, n in rows]
+
+
+@router.get("/public/category-course-counts", response_model=list[NavCategory])
+async def get_category_course_counts(db: AsyncSession = Depends(get_db)) -> list[NavCategory]:
+    """Every category with its published-course count (0 included), so the
+    footer can drop topic links that would open an empty catalog (P5-04)."""
+    return await cached("category-course-counts", lambda: _load_category_counts(db), ttl=TTL_SECONDS)
