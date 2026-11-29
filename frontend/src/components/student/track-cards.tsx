@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { KIND_META, type StudentTrack, type TrackCourse } from "@/lib/student-tracks";
+import { KIND_META, type StudentTrack, type TrackApiKind, type TrackCourse } from "@/lib/student-tracks";
+import { StartTrackButton } from "@/components/student/start-track-button";
 import { CheckCircleIcon, ChevronRightIcon } from "@/components/ui/icons";
 
 function Ring({ percent, className }: { percent: number; className: string }) {
@@ -119,27 +120,43 @@ export function FollowingTrackCard({ track }: { track: StudentTrack }) {
   );
 }
 
-/** A recommended track: what it is, why it's suggested, how big it is. */
+/** A track the learner hasn't started: what it is, why it's suggested,
+ * their progress so far (if they take some of its courses) and Start track. */
 export function RecommendedTrackCard({ track }: { track: StudentTrack }) {
   const meta = KIND_META[track.kind];
+  const apiKind: TrackApiKind = track.kind;
   return (
-    <Link
-      href={track.url}
-      className="group flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-accent/60"
-    >
+    <article className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-accent/60">
       <div className="flex items-center justify-between gap-2">
         <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${meta.badge}`}>{meta.label}</span>
         <span className="text-xs text-muted">{track.total_courses} {track.total_courses === 1 ? "course" : "courses"}</span>
       </div>
-      <h3 className="font-semibold leading-snug text-foreground group-hover:text-accent">{track.title}</h3>
+      <h3 className="font-semibold leading-snug text-foreground">
+        <Link href={track.url} className="hover:text-accent">{track.title}</Link>
+      </h3>
       {track.description && <p className="line-clamp-2 text-sm text-muted">{track.description.replace(/<[^>]+>/g, " ")}</p>}
-      <div className="flex flex-wrap gap-1.5">
-        {track.courses.slice(0, 4).map((c) => (
-          <span key={c.course_id} className="rounded-full bg-background px-2 py-0.5 text-xs text-foreground">{c.title}</span>
-        ))}
-        {track.courses.length > 4 && <span className="text-xs text-muted">+{track.courses.length - 4} more</span>}
+      {track.enrolled_courses > 0 ? (
+        <div className="flex flex-col gap-1">
+          <span className="h-1.5 overflow-hidden rounded-full bg-border" aria-hidden>
+            <span className={`block h-full ${meta.bar}`} style={{ width: `${track.percent}%` }} />
+          </span>
+          <span className="text-xs text-muted">
+            {Math.round(track.percent)}% done through your courses · {track.completed_courses}/{track.total_courses} completed
+          </span>
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-1.5">
+          {track.courses.slice(0, 4).map((c) => (
+            <span key={c.course_id} className="rounded-full bg-background px-2 py-0.5 text-xs text-foreground">{c.title}</span>
+          ))}
+          {track.courses.length > 4 && <span className="text-xs text-muted">+{track.courses.length - 4} more</span>}
+        </div>
+      )}
+      {track.reason && <p className="text-xs font-medium text-accent">{track.reason}</p>}
+      <div className="mt-auto flex flex-wrap items-center gap-3 pt-1">
+        <StartTrackButton kind={apiKind} slug={track.slug} started={false} size="sm" />
+        <Link href={track.url} className="text-sm font-medium text-accent hover:text-accent-hover">View track</Link>
       </div>
-      {track.reason && <p className="mt-auto text-xs font-medium text-accent">{track.reason}</p>}
-    </Link>
+    </article>
   );
 }

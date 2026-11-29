@@ -24,10 +24,14 @@ export type StudentTrack = {
   courses: TrackCourse[];
   next_course: TrackCourse | null;
   reason: string | null;
+  started: boolean;
 };
 
 export type StudentTracks = {
+  /** Tracks the learner started (Start track). */
   following: StudentTrack[];
+  /** Not started, but the learner takes some of their courses. */
+  touched: StudentTrack[];
   recommended: StudentTrack[];
   counts: Record<TrackKind, number>;
 };
@@ -58,3 +62,6 @@ export const KIND_META: Record<TrackKind, { label: string; plural: string; href:
     glow: "from-emerald-500/15",
   },
 };
+
+/** API kind for a track ("career_track" is stored as a learning path). */
+export type TrackApiKind = "learning_path" | "career_track" | "certification";

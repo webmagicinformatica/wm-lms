@@ -11,7 +11,7 @@ top of the page.
 | Sidebar | Tabs inside |
 |---|---|
 | **Dashboard** | Your next lesson, streak, recommendations |
-| **My Learning** | **Courses** (in progress / completed / all) · **Paths & tracks** · **Bookmarks** |
+| **My Learning** | **Courses** (in progress / completed / all) · **Paths & tracks** · **Bookmarks** · **Certificates** |
 | **Browse Catalog** | All courses (opens the main site) |
 | **Career & Jobs** (Premium) | **Jobs for you** · **CV Builder** · **Applications** · **Mock interviews** |
 | **Premium** | What Premium includes and how to buy it |
@@ -27,9 +27,11 @@ Your profile opens from your name card at the top of the sidebar.
 - Every self-paced course is free. Enrol, then work through lessons, labs and quizzes; finishing a course
   earns a certificate.
 - **Learning paths** (one technology, in order), **career tracks** (a route to a job title) and
-  **certification tracks** (exam prep plans) group courses for a goal. Enrol in any course of a track and
-  it appears under **My Learning → Paths & tracks** with a progress ring, each course as a step and a
-  **Continue** button. Recommended tracks are picked from what you already study.
+  **certification tracks** (exam prep plans) group courses for a goal. Press **Start this track** (on the
+  track's page or on a suggestion card) and it appears under **My Learning → Paths & tracks → Your tracks**
+  with a progress ring, each course as a step and a **Continue** button. Tracks you're already part-way
+  into (you take some of their courses) and recommended tracks are shown separately, each with **Start
+  this track**. **Leave track** on the track's page stops following it (your course progress is kept).
 
 ## Mock tests
 

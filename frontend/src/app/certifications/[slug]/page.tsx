@@ -4,6 +4,8 @@ import Link from "next/link";
 
 import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
+import type { TrackApiKind } from "@/lib/student-tracks";
+import { StartTrackButton } from "@/components/student/start-track-button";
 import {
   CertificationCatalogDetail,
   CertificationCourseCatalogItem,
@@ -158,6 +160,21 @@ export default async function CertificationDetailPage({
     </Link>
   );
   const loggedIn = session !== null;
+  // "Start this track": a track is the learner's only after they start it.
+  const trackKind: TrackApiKind = "certification";
+  const trackState =
+    session && (session.role === "STUDENT" || session.role === "ADMIN")
+      ? await apiFetch<{ started: boolean }>(`/api/student/tracks/${trackKind}/${encodeURIComponent(slug)}`).catch(() => null)
+      : null;
+  const startTrack = (
+    <StartTrackButton
+      kind={trackKind}
+      slug={slug}
+      started={Boolean(trackState?.started)}
+      signInHref={session ? undefined : `/login?next=${encodeURIComponent(`/certifications/${slug}`)}`}
+    />
+  );
+
   const isFree = (c: CertificationCourseCatalogItem) => effectivePrice(c.price, features) === 0;
 
   // --- Exam facts (exam code / level live on the linked certification tool) ---
@@ -602,8 +619,11 @@ export default async function CertificationDetailPage({
                 </div>
               )}
 
+              {/* Phones: the main actions sit in the bottom bar; Start track goes here. */}
+              <div className="mt-1 sm:hidden">{startTrack}</div>
               {(primaryCta || hasPlan) && (
-                <div className="mt-1 hidden flex-wrap gap-2.5 sm:flex">
+                <div className="mt-1 hidden flex-wrap items-center gap-2.5 sm:flex">
+                  {startTrack}
                   {primaryCta && (
                     <Link href={primaryCta.href} className={`${BTN_PRIMARY} min-h-12 px-[22px] text-[15px]`}>
                       {primaryCta.label}

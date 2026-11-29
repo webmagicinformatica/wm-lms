@@ -4,6 +4,8 @@ import Link from "next/link";
 
 import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
+import type { TrackApiKind } from "@/lib/student-tracks";
+import { StartTrackButton } from "@/components/student/start-track-button";
 import {
   Leaderboard,
   LearningPathCatalogDetail,
@@ -132,6 +134,21 @@ export default async function LearningPathDetailPage({
   const inProgressCourses = progressValues.filter((p) => p?.status === "in_progress").length;
   const notStartedCourses = available.length - completedCourses - inProgressCourses;
   const isCareerTrack = path.kind === "CAREER_TRACK";
+  // "Start this track": a track is the learner's only after they start it.
+  const trackKind: TrackApiKind = path.kind === "CAREER_TRACK" ? "career_track" : "learning_path";
+  const trackState =
+    session && (session.role === "STUDENT" || session.role === "ADMIN")
+      ? await apiFetch<{ started: boolean }>(`/api/student/tracks/${trackKind}/${encodeURIComponent(slug)}`).catch(() => null)
+      : null;
+  const startTrack = (
+    <StartTrackButton
+      kind={trackKind}
+      slug={slug}
+      started={Boolean(trackState?.started)}
+      signInHref={session ? undefined : `/login?next=${encodeURIComponent(`/${path.kind === "CAREER_TRACK" ? "career-tracks" : "learning-paths"}/${slug}`)}`}
+    />
+  );
+
   const noun = isCareerTrack ? "track" : "path";
 
   // --- Primary call to action ---
@@ -621,8 +638,11 @@ export default async function LearningPathDetailPage({
                 </div>
               )}
 
+              {/* Phones: the main actions sit in the bottom bar; Start track goes here. */}
+              <div className="mt-1 sm:hidden">{startTrack}</div>
               {(primaryCta || previewHref) && (
-                <div className="mt-1 hidden flex-wrap gap-2.5 sm:flex">
+                <div className="mt-1 hidden flex-wrap items-center gap-2.5 sm:flex">
+                  {startTrack}
                   {primaryCta && (
                     <Link href={primaryCta.href} className={`${BTN_PRIMARY} min-h-12 px-[22px] text-[15px]`}>
                       {primaryCta.label}
