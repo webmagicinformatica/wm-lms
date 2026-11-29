@@ -19,6 +19,7 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str
     phone_number: str
+    referral_code: str | None = None
 
     @field_validator("phone_number")
     @classmethod
@@ -59,6 +60,7 @@ class RefreshRequest(BaseModel):
 
 class GoogleAuthRequest(BaseModel):
     id_token: str
+    referral_code: str | None = None
 
 
 class PhoneNumberUpdate(BaseModel):

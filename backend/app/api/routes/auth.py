@@ -36,6 +36,7 @@ from app.schemas.user import (
     UserSelfUpdate,
 )
 from app.services.google_contacts import sync_google_contact
+from app.services.referrals import referrer_for
 from app.services.mailer import trigger_email
 
 RESET_TOKEN_TTL = timedelta(minutes=30)
@@ -63,12 +64,14 @@ async def register(payload: UserCreate, db: AsyncSession = Depends(get_db)) -> T
     if existing is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email already registered")
 
+    referrer = await referrer_for(db, payload.referral_code, payload.email)
     user = User(
         name=payload.name,
         email=payload.email,
         password_hash=hash_password(payload.password),
         phone_number=payload.phone_number,
         role=Role.STUDENT,
+        referred_by_id=referrer.id if referrer else None,
     )
     db.add(user)
     await db.commit()
@@ -123,6 +126,7 @@ async def google_auth(payload: GoogleAuthRequest, db: AsyncSession = Depends(get
         if user is not None:
             user.google_sub = google_sub
         else:
+            referrer = await referrer_for(db, payload.referral_code, email)
             user = User(
                 name=name,
                 email=email,
@@ -130,6 +134,7 @@ async def google_auth(payload: GoogleAuthRequest, db: AsyncSession = Depends(get
                 phone_number=None,
                 google_sub=google_sub,
                 role=Role.STUDENT,
+                referred_by_id=referrer.id if referrer else None,
             )
             db.add(user)
         await db.commit()

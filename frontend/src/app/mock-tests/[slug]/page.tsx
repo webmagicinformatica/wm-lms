@@ -9,6 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { MockPack } from "@/lib/mock-tests";
 import { BuyPackButton } from "@/components/mock-tests/buy-pack-button";
 import { StartExamButton } from "@/components/mock-tests/start-exam-button";
+import { RedeemCreditButton } from "@/components/mock-tests/redeem-credit-button";
 import { CheckCircleIcon, ChevronRightIcon } from "@/components/ui/icons";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -145,6 +146,9 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
                   <p className="text-3xl font-bold text-foreground">{price}</p>
                   <p className="text-xs text-muted">All {pack.exams.length} exams · lifetime access</p>
                 </div>
+                {session && pack.referral_credits > 0 && (
+                  <RedeemCreditButton packId={pack.id} credits={pack.referral_credits} />
+                )}
                 {session ? (
                   <BuyPackButton packId={pack.id} label={`Unlock ${pack.exams.length} mock exams`} description={`${pack.exam_code} mock tests`} />
                 ) : (

@@ -126,6 +126,7 @@ export function StudentSidebar({
       label: "Progress",
       items: [
         { label: "My Certificates", href: "/student/certificates", icon: DownloadIcon },
+        { label: "Refer Friends", href: "/student/referrals", icon: UsersIcon },
         { label: "Milestones", href: "/student/milestones", icon: TrophyIcon },
         { label: "Achievements", href: "/student/achievements", icon: SparkleIcon },
         { label: "Leaderboard", href: "/student/leaderboard", icon: StarIcon },
