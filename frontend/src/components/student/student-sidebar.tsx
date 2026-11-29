@@ -6,6 +6,7 @@ import { useId } from "react";
 
 import {
   ChatIcon,
+  CheckCircleIcon,
   BookOpenIcon,
   BriefcaseIcon,
   CalendarIcon,
@@ -99,11 +100,14 @@ export function StudentSidebar({
   counts = {},
   liveTraining = true,
   premium = false,
+  isPremiumMember = false,
 }: {
   user?: StudentSidebarUser | null;
   counts?: StudentSidebarCounts;
   liveTraining?: boolean;
   premium?: boolean;
+  /** Has Premium (or is an admin): the "Premium" sales link is hidden. */
+  isPremiumMember?: boolean;
 }) {
   const pathname = usePathname();
   // ResponsiveSidebar mounts this nav twice (desktop column + phone menu),
@@ -137,13 +141,11 @@ export function StudentSidebar({
       label: "Career",
       items: premium
         ? [
-            {
-              label: "Career & Jobs",
-              href: "/student/career",
-              icon: BriefcaseIcon,
-              activePrefixes: ["/student/cv", "/student/applications", "/student/interviews"],
-            },
-            { label: "Premium", href: "/premium", icon: SparkleIcon },
+            { label: "Jobs for you", href: "/student/career", icon: BriefcaseIcon },
+            { label: "CV Builder", href: "/student/cv", icon: NewspaperIcon },
+            { label: "Applications", href: "/student/applications", icon: CheckCircleIcon },
+            { label: "Mock Interviews", href: "/student/interviews", icon: ChatIcon },
+            ...(isPremiumMember ? [] : [{ label: "Premium", href: "/premium", icon: SparkleIcon }]),
           ]
         : [{ label: "Job Opportunities", href: "/jobs", icon: BriefcaseIcon }],
     },
