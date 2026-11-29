@@ -14,7 +14,7 @@ import {
 export type AIProviderRow = {
   id: string;
   name: string;
-  kind: "anthropic" | "openai_compatible";
+  kind: "anthropic" | "openai_compatible" | "azure_openai";
   base_url: string | null;
   model: string;
   has_key: boolean;
@@ -26,7 +26,7 @@ export type ModelOption = { id: string; label: string };
 
 export type Preset = {
   label: string;
-  kind: "anthropic" | "openai_compatible";
+  kind: "anthropic" | "openai_compatible" | "azure_openai";
   base_url: string | null;
   model: string;
   suggested_models?: ModelOption[];
@@ -37,7 +37,7 @@ const input =
 const btn = "inline-flex min-h-9 items-center rounded-md px-3 text-sm font-medium disabled:opacity-60";
 
 function kindLabel(kind: string) {
-  return kind === "anthropic" ? "Anthropic (Claude)" : "OpenAI-compatible";
+  return kind === "anthropic" ? "Anthropic (Claude)" : kind === "azure_openai" ? "Azure OpenAI" : "OpenAI-compatible";
 }
 
 function ProviderForm({
@@ -66,13 +66,18 @@ function ProviderForm({
   );
   const [modelsState, setModelsState] = useState<"idle" | "loading" | "loaded">("idle");
   const [modelsError, setModelsError] = useState<string | null>(null);
-  const [typing, setTyping] = useState(false);
+  const [typing, setTyping] = useState(initial?.kind === "azure_openai");
 
   async function loadModels(over?: { kind?: Preset["kind"]; baseUrl?: string; apiKey?: string }) {
     const k = over?.kind ?? kind;
     const url = over?.baseUrl ?? baseUrl;
     const key = over?.apiKey ?? apiKey;
     if (k === "openai_compatible" && !url) return;
+    if (k === "azure_openai") {
+      // Azure doesn't list deployments to API keys: the admin types the name.
+      setTyping(true);
+      return;
+    }
     setModelsState("loading");
     setModelsError(null);
     const r = await listModelsAction({
@@ -103,7 +108,7 @@ function ProviderForm({
     setModels(p.suggested_models ?? []);
     setModelsState("idle");
     setModelsError(null);
-    setTyping(false);
+    setTyping(p.kind === "azure_openai");
     if (apiKey) void loadModels({ kind: p.kind, baseUrl: p.base_url ?? "" });
   }
 
@@ -114,7 +119,7 @@ function ProviderForm({
     const result = await saveProviderAction(initial?.id ?? null, {
       name,
       kind,
-      base_url: kind === "openai_compatible" ? baseUrl : null,
+      base_url: kind === "openai_compatible" || kind === "azure_openai" ? baseUrl : null,
       model,
       // Editing: leave blank to keep the saved key.
       ...(apiKey || !initial ? { api_key: apiKey } : {}),
@@ -157,6 +162,21 @@ function ProviderForm({
           <span className="text-xs text-muted">The address before /chat/completions.</span>
         </label>
       )}
+      {kind === "azure_openai" && (
+        <label className="flex flex-col gap-1 text-sm">
+          Azure endpoint
+          <input
+            className={input}
+            value={baseUrl}
+            onChange={(e) => setBaseUrl(e.target.value)}
+            required
+            placeholder="https://your-resource.openai.azure.com"
+          />
+          <span className="text-xs text-muted">
+            In the Azure portal: your Azure OpenAI (or AI Foundry) resource → Keys and Endpoint. Copy the endpoint and Key 1.
+          </span>
+        </label>
+      )}
       <label className="flex flex-col gap-1 text-sm">
         API key
         <input
@@ -171,7 +191,13 @@ function ProviderForm({
         <span className="text-xs text-muted">Stored encrypted. It&apos;s never shown again, only its last 4 characters.</span>
       </label>
       <div className="flex flex-col gap-1 text-sm">
-        <span>Model</span>
+        <span>{kind === "azure_openai" ? "Deployment name" : "Model"}</span>
+        {kind === "azure_openai" && (
+          <span className="text-xs text-muted">
+            The name you gave the model when you deployed it (Azure AI Foundry → Deployments), e.g. gpt-4o-mini. A small model
+            like GPT-4.1-mini or GPT-4o-mini is enough and makes your credits last.
+          </span>
+        )}
         <div className="flex flex-col gap-2 sm:flex-row">
           {models.length > 0 && !typing ? (
             <select
@@ -199,17 +225,25 @@ function ProviderForm({
               onChange={(e) => setModel(e.target.value)}
               required
               aria-label="Model"
-              placeholder={modelsState === "loading" ? "Loading models…" : "Paste the key, then load the models (or type a name)"}
+              placeholder={
+                kind === "azure_openai"
+                  ? "e.g. gpt-4o-mini"
+                  : modelsState === "loading"
+                    ? "Loading models…"
+                    : "Paste the key, then load the models (or type a name)"
+              }
             />
           )}
-          <button
-            type="button"
-            onClick={() => loadModels()}
-            disabled={modelsState === "loading" || (kind === "openai_compatible" && !baseUrl)}
-            className={`${btn} shrink-0 justify-center border border-border`}
-          >
-            {modelsState === "loading" ? "Loading…" : models.length > 0 ? "Refresh list" : "Load models"}
-          </button>
+          {kind !== "azure_openai" && (
+            <button
+              type="button"
+              onClick={() => loadModels()}
+              disabled={modelsState === "loading" || (kind === "openai_compatible" && !baseUrl)}
+              className={`${btn} shrink-0 justify-center border border-border`}
+            >
+              {modelsState === "loading" ? "Loading…" : models.length > 0 ? "Refresh list" : "Load models"}
+            </button>
+          )}
         </div>
         {modelsError && <span className="text-xs text-red-600">{modelsError}</span>}
         {modelsState === "loaded" && !modelsError && models.length > 0 && (

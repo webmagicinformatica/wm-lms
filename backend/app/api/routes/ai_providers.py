@@ -15,7 +15,15 @@ from app.core.deps import require_role
 from app.database import get_db
 from app.models.ai_provider import AIProvider
 from app.models.user import Role, User
-from app.services.ai_providers import KINDS, PRESETS, AIProviderError, complete, config_from_row, list_models
+from app.services.ai_providers import (
+    KINDS,
+    PRESETS,
+    AIProviderError,
+    azure_endpoint,
+    complete,
+    config_from_row,
+    list_models,
+)
 
 router = APIRouter(prefix="/api/admin/ai-providers", tags=["ai-providers"])
 
@@ -84,9 +92,13 @@ def _read(p: AIProvider) -> ProviderRead:
 def _apply(p: AIProvider, payload: ProviderWrite) -> None:
     if payload.kind == "openai_compatible" and not payload.base_url:
         raise HTTPException(status_code=422, detail="OpenAI-compatible connections need an API address.")
+    if payload.kind == "azure_openai":
+        if not payload.base_url:
+            raise HTTPException(status_code=422, detail="Azure connections need your resource endpoint.")
+        payload.base_url = azure_endpoint(payload.base_url)
     p.name = payload.name.strip()
     p.kind = payload.kind
-    p.base_url = payload.base_url if payload.kind == "openai_compatible" else None
+    p.base_url = payload.base_url if payload.kind in ("openai_compatible", "azure_openai") else None
     p.model = payload.model.strip()
     if payload.api_key is not None:
         key = payload.api_key.strip()

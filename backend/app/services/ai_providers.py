@@ -4,6 +4,9 @@
 - kind "openai_compatible": any provider that speaks the OpenAI
   chat-completions format at `base_url` (OpenAI, Google Gemini's OpenAI
   endpoint, Groq, OpenRouter, DeepSeek, Mistral, a self-hosted Ollama...).
+- kind "azure_openai": a model deployed in your Azure OpenAI / Azure AI
+  Foundry resource (billed to your Azure subscription and credits).
+  `base_url` is the resource endpoint, `model` is the deployment name.
 
 `active_provider()` picks the connection marked active; without one it
 falls back to the ANTHROPIC_API_KEY server setting, so existing setups keep
@@ -25,7 +28,7 @@ from app.models.ai_provider import AIProvider
 
 log = logging.getLogger(__name__)
 
-KINDS = ("anthropic", "openai_compatible")
+KINDS = ("anthropic", "openai_compatible", "azure_openai")
 
 # Claude models offered before a key is pasted (the live list replaces
 # these once the key is loaded). First one is the recommended default.
@@ -44,6 +47,12 @@ PRESETS = [
         "base_url": None,
         "model": "claude-haiku-5-5",
         "suggested_models": ANTHROPIC_SUGGESTED,
+    },
+    {
+        "label": "Azure OpenAI (your Azure credits)",
+        "kind": "azure_openai",
+        "base_url": "",
+        "model": "",
     },
     {"label": "OpenAI", "kind": "openai_compatible", "base_url": "https://api.openai.com/v1", "model": ""},
     {
@@ -127,6 +136,11 @@ async def list_models(kind: str, base_url: str | None, api_key: str) -> list[dic
         except anthropic.APIError as exc:
             raise AIProviderError("Couldn't load the model list from Anthropic.") from exc
         return [{"id": m.id, "label": f"{m.display_name} ({m.id})"} for m in models]
+    if kind == "azure_openai":
+        raise AIProviderError(
+            "Azure doesn't share its deployment list with this page: type the deployment name "
+            "(Azure AI Foundry → Deployments), then press Test."
+        )
     if not base_url:
         raise AIProviderError("Enter the API address first.")
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
@@ -154,6 +168,8 @@ async def complete(cfg: ProviderConfig, system: str, user_text: str, max_tokens:
         return await _anthropic(cfg, system, user_text, max_tokens)
     if cfg.kind == "openai_compatible":
         return await _openai_compatible(cfg, system, user_text, max_tokens)
+    if cfg.kind == "azure_openai":
+        return await _azure_openai(cfg, system, user_text, max_tokens)
     raise AIProviderError(f"Unknown provider type {cfg.kind!r}.")
 
 
@@ -188,6 +204,43 @@ async def _anthropic(cfg: ProviderConfig, system: str, user_text: str, max_token
     return Completion(text, stop, response.usage.input_tokens, response.usage.output_tokens)
 
 
+def azure_endpoint(raw: str) -> str:
+    """The resource root from whatever the admin pasted (with or without
+    /openai, /openai/v1 or a full chat-completions URL)."""
+    url = raw.strip().rstrip("/")
+    cut = url.find("/openai")
+    return url[:cut] if cut != -1 else url
+
+
+async def _azure_openai(cfg: ProviderConfig, system: str, user_text: str, max_tokens: int) -> Completion:
+    """Azure OpenAI: the v1 API (no api-version), falling back to the classic
+    per-deployment URL for older resources. Auth is the `api-key` header."""
+    if not cfg.base_url:
+        raise AIProviderError("This connection has no Azure endpoint.")
+    if not cfg.api_key:
+        raise AIProviderError("This connection has no API key.")
+    root = azure_endpoint(cfg.base_url)
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": user_text}]
+    headers = {"Content-Type": "application/json", "api-key": cfg.api_key}
+    v1 = (f"{root}/openai/v1/chat/completions", {"model": cfg.model, "messages": messages, "max_completion_tokens": max_tokens})
+    classic = (
+        f"{root}/openai/deployments/{cfg.model}/chat/completions?api-version=2024-10-21",
+        {"messages": messages, "max_completion_tokens": max_tokens},
+    )
+    res = None
+    try:
+        async with httpx.AsyncClient(timeout=90) as client:
+            for url, body in (v1, classic):
+                res = await client.post(url, json=body, headers=headers)
+                if res.status_code != 404:
+                    break
+    except httpx.HTTPError as exc:
+        raise AIProviderError(f"Couldn't reach {root}.") from exc
+    if res is not None and res.status_code == 404:
+        raise AIProviderError(f"Azure couldn't find the deployment {cfg.model!r} at {root}. Check the endpoint and deployment name.")
+    return _parse_chat(cfg, res)
+
+
 async def _openai_compatible(cfg: ProviderConfig, system: str, user_text: str, max_tokens: int) -> Completion:
     if not cfg.base_url:
         raise AIProviderError("This connection has no API address (base URL).")
@@ -206,6 +259,11 @@ async def _openai_compatible(cfg: ProviderConfig, system: str, user_text: str, m
             res = await client.post(url, json=body, headers=headers)
     except httpx.HTTPError as exc:
         raise AIProviderError(f"Couldn't reach {cfg.base_url}.") from exc
+    return _parse_chat(cfg, res)
+
+
+def _parse_chat(cfg: ProviderConfig, res) -> Completion:
+    """Shared error handling + parsing for chat-completions responses."""
     if res.status_code in (401, 403):
         raise AIProviderError("The API key was rejected by the provider.")
     if res.status_code == 404:
