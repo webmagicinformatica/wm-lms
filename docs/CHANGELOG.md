@@ -4,7 +4,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
-- **Phase 2: Premium awareness** (#PR_P2). While Premium is on: Free/Premium badge in the header and a plan
+- **Phase 2: Premium awareness** (#112). While Premium is on: Free/Premium badge in the header and a plan
   row with **Upgrade to Premium** in the profile menu; **Go Premium** in the site menu for visitors;
   "Free plan" in the student sidebar; dismissible free-plan banner on the dashboard; **Ask AI** made
   prominent in lessons (card with starter questions + floating button; locked preview with a sample
@@ -12,7 +12,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   jobs", skills you'll earn, Add this course's skills to my CV); skills and jobs teaser on course pages;
   upgrade prompts after mock tests and on course completion; one shared upgrade component, at most one
   prompt per page.
-- **CV upload reads every role** (#PR_P2): long CVs no longer cut off, two-column PDFs reassembled, a
+- **CV upload reads every role** (#112): long CVs no longer cut off, two-column PDFs reassembled, a
   second pass when roles look missing.
 - **Student area regrouped** (#110). Sidebar cut from ~19 to 10 items. Hubs with tabs: My Learning
   (Courses / Paths & tracks / Bookmarks), Career & Jobs (Jobs for you / CV Builder / Applications / Mock

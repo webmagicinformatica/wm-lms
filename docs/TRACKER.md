@@ -28,24 +28,24 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 |---|---|---|---|---|
 | P2-01 | done | Decisions: order 2a→2b→2c→2d; free learners get a locked AI tab with a sample answer; multi-agent builds with model routing; `CLAUDE.md` updated | Decision | You |
 | P2-02 | done | Phase 2 plan improved (BLUEPRINT v3) | Planning | Claude |
-| P2-03 | done | 2a Plan badge in header and profile menu; "Upgrade to Premium" in profile menu; Upgrade in site menu | Frontend | Claude |
-| P2-04 | done | 2a Dashboard banner for free learners: what Premium adds for them | Frontend | Claude |
-| P2-05 | done | 2b Locked "Ask AI" in lessons for free learners (sample Q&A + upgrade) | Full stack | Claude |
-| P2-06 | done | 2c "Jobs this course prepares you for" + "Skills you'll earn" on course pages | Full stack | Claude |
-| P2-07 | done | 2c Lesson "Add these skills to my CV" (AI for Premium, upgrade for free) | Full stack | Claude |
-| P2-08 | done | 2d Upgrade moments: lesson/course completion, mock-test results, job pages | Frontend | Claude |
-| P2-09 | done | Learner and admin guides, changelog, test report, screenshots | Docs / Quality | Claude |
+| P2-03 | done | 2a Plan badge in header and profile menu; "Upgrade to Premium" in profile menu; Upgrade in site menu (#112) | Frontend | Claude |
+| P2-04 | done | 2a Dashboard banner for free learners: what Premium adds for them (#112) | Frontend | Claude |
+| P2-05 | done | 2b Locked "Ask AI" in lessons for free learners (sample Q&A + upgrade) (#112) | Full stack | Claude |
+| P2-06 | done | 2c "Jobs this course prepares you for" + "Skills you'll earn" on course pages (#112) | Full stack | Claude |
+| P2-07 | done | 2c Lesson "Add these skills to my CV" (AI for Premium, upgrade for free) (#112) | Full stack | Claude |
+| P2-08 | done | 2d Upgrade moments: lesson/course completion, mock-test results, job pages (#112) | Frontend | Claude |
+| P2-09 | done | Learner and admin guides, changelog, test report, screenshots (#112) | Docs / Quality | Claude |
 
 ## Phase 2b · CV builder and job page fixes (owner feedback 29 Nov)
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P2-10 | done | CV upload doesn't extract experience at different companies properly (seen on account dab8106) | Backend / AI | Claude |
+| P2-10 | done | CV upload doesn't extract experience at different companies properly (seen on account dab8106) (#112) | Backend / AI | Claude |
 | P2-11 | in_progress | CV Builder: each column must scroll on its own | Frontend | Claude |
 | P2-12 | in_progress | Better CV templates (current ones look poor) | Frontend | Claude |
 | P2-13 | in_progress | CV creator reworked into a proper editor (layout, live preview, flow) | Frontend | Claude |
-| P2-15 | done | Lessons: make Ask AI prominent (not just a tab) so learners are tempted to use it | Frontend | Claude |
-| P2-16 | done | Lessons: rename the "Careers" tab to "Jobs" and lead with "this course makes you eligible for these jobs" | Frontend | Claude |
+| P2-15 | done | Lessons: make Ask AI prominent (not just a tab) so learners are tempted to use it (#112) | Frontend | Claude |
+| P2-16 | done | Lessons: rename the "Careers" tab to "Jobs" and lead with "this course makes you eligible for these jobs" (#112) | Frontend | Claude |
 | P2-14 | in_progress | Job "Am I eligible?" page: too much white space; use the desktop width properly | Frontend | Claude |
 
 ## Phase 3 · Admin clarity

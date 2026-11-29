@@ -26,7 +26,6 @@ reviewed separately.
 | 2a | 2 important (three upgrade prompts on the dashboard; a Premium pass shown as "renews"), 3 minor | All fixed: one prompt per page (job card link and sidebar link step back while the banner shows); passes show "until <date>" |
 | 2b | 4 minor (perks promising things the product doesn't do, button wording, sample copy, heading order) | All fixed |
 | 2c | 1 important (lesson tab hidden when no job matched, so "Add skills to CV" was unreachable), 5 minor (inactive courses reachable, role checks, overlap with the locked AI prompt) | All fixed |
-
 | P2-10/15/16 (late changes, reviewed separately) | 3 important (date-range regex could stall the server on a crafted CV: 30 s → 0.4 ms after fix; layout copy of two-column PDFs lost its column gaps; floating Ask AI button covered the Ask button and Next link on phones), 5 minor (false columnar detection, scroll offset under the phone bar, lock emoji not announced, starter question dropped while busy, Premium saw the same jobs twice) | All fixed; floating button verified hidden on the Ask AI tab and shown elsewhere (phone) |
 
 ## Manual walk-through (local stack, Playwright, desktop 1280 px and phone 390 px)
