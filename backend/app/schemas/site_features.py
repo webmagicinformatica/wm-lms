@@ -8,6 +8,7 @@ class SiteFeaturesUpdate(BaseModel):
     subscriptions_enabled: bool
     all_courses_free: bool
     lesson_discussions_enabled: bool = True
+    ai_assistant_enabled: bool = False
 
 
 class SiteFeaturesRead(SiteFeaturesUpdate):

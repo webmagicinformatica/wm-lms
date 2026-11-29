@@ -28,3 +28,6 @@ class SiteFeatures(Base):
     # lesson posts; existing posts are kept. The main Community forum is
     # unaffected.
     lesson_discussions_enabled: Mapped[bool] = mapped_column(Boolean, default=True)
+    # AI course assistant on lesson pages (app/services/course_assistant.py).
+    # Off until the owner turns it on; it also needs ANTHROPIC_API_KEY.
+    ai_assistant_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")

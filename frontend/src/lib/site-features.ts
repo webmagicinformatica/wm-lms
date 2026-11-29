@@ -24,6 +24,7 @@ export const getSiteFeatures = cache(async (): Promise<SiteFeatures> => {
       subscriptions_enabled: true,
       all_courses_free: false,
       lesson_discussions_enabled: true,
+      ai_assistant_enabled: false,
     };
   }
 });

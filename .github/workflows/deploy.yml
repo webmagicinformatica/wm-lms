@@ -81,7 +81,7 @@ jobs:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
-          envs: GHCR_ACTOR,GHCR_TOKEN,GOOGLE_CONTACTS_CLIENT_ID,GOOGLE_CONTACTS_CLIENT_SECRET,GOOGLE_CALENDAR_CLIENT_ID,GOOGLE_CALENDAR_CLIENT_SECRET,GOOGLE_GMAIL_CLIENT_ID,GOOGLE_GMAIL_CLIENT_SECRET
+          envs: GHCR_ACTOR,GHCR_TOKEN,GOOGLE_CONTACTS_CLIENT_ID,GOOGLE_CONTACTS_CLIENT_SECRET,GOOGLE_CALENDAR_CLIENT_ID,GOOGLE_CALENDAR_CLIENT_SECRET,GOOGLE_GMAIL_CLIENT_ID,GOOGLE_GMAIL_CLIENT_SECRET,ANTHROPIC_API_KEY
           script: |
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
             cd /opt/wm-lms
@@ -102,6 +102,9 @@ jobs:
             upsert GOOGLE_CALENDAR_CLIENT_SECRET "$GOOGLE_CALENDAR_CLIENT_SECRET"
             upsert GOOGLE_GMAIL_CLIENT_ID "$GOOGLE_GMAIL_CLIENT_ID"
             upsert GOOGLE_GMAIL_CLIENT_SECRET "$GOOGLE_GMAIL_CLIENT_SECRET"
+            # AI course assistant key: only written when the secret is set,
+            # so a missing secret never wipes a key added by hand.
+            if [ -n "$ANTHROPIC_API_KEY" ]; then upsert ANTHROPIC_API_KEY "$ANTHROPIC_API_KEY"; fi
 
             # Make sure the VM has a 2 GB swap file (idempotent). Without swap a
             # traffic spike freezes the whole 1.9 GB VM instead of slowing it
@@ -137,3 +140,4 @@ jobs:
           GOOGLE_CALENDAR_CLIENT_SECRET: ${{ secrets.GOOGLE_CALENDAR_CLIENT_SECRET }}
           GOOGLE_GMAIL_CLIENT_ID: ${{ secrets.GOOGLE_GMAIL_CLIENT_ID }}
           GOOGLE_GMAIL_CLIENT_SECRET: ${{ secrets.GOOGLE_GMAIL_CLIENT_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -22,6 +22,8 @@ import { AskInstructorContent, showAskInstructor } from "@/components/lesson-vie
 import { CommunitySection } from "@/components/community/community-section";
 import { LockIcon } from "@/components/ui/icons";
 import { getSiteFeatures } from "@/lib/site-features";
+import { CourseAssistant } from "@/components/lesson-viewer/course-assistant";
+import type { AssistantStatus } from "@/app/courses/[slug]/assistant-actions";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
 import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
@@ -156,6 +158,26 @@ export default async function LessonPage({
         count: discussionPosts?.length ?? null,
         content: (
           <CommunitySection scope="LESSON" courseId={course.id} lessonId={lessonId} canModerate={canModerate} title="" />
+        ),
+      });
+    }
+    // AI course assistant: only when switched on (Admin > Site features),
+    // configured on the server and the learner can open this course.
+    const assistant =
+      signedInWithAccess && siteFeatures.ai_assistant_enabled
+        ? await apiFetch<AssistantStatus>(`/api/courses/${course.id}/assistant`).catch(() => null)
+        : null;
+    if (assistant?.available) {
+      tabs.push({
+        id: "assistant",
+        label: "Ask AI",
+        content: (
+          <CourseAssistant
+            key={lessonId}
+            courseId={course.id}
+            currentItemId={lessonId}
+            initialRemaining={assistant.remaining_today}
+          />
         ),
       });
     }

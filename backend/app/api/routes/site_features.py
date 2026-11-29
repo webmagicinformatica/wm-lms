@@ -30,6 +30,7 @@ async def update_site_features(
     features.subscriptions_enabled = payload.subscriptions_enabled
     features.all_courses_free = payload.all_courses_free
     features.lesson_discussions_enabled = payload.lesson_discussions_enabled
+    features.ai_assistant_enabled = payload.ai_assistant_enabled
     await db.commit()
     invalidate("site-features")
     return features

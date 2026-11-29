@@ -42,6 +42,13 @@ const SWITCHES: Switch[] = [
     whenOff:
       "The Discussion box is hidden on lesson pages and new lesson posts are blocked. Existing posts are kept, and the main Community forum stays on.",
   },
+  {
+    name: "ai_assistant_enabled",
+    title: "AI course assistant",
+    whenOn:
+      "Enrolled learners get an \"Ask AI\" tab on lesson pages that answers questions from the course's own lessons, labs and quizzes, with links to the source lesson (20 questions per learner per day). Needs the ANTHROPIC_API_KEY server setting; each answer is billed by Anthropic.",
+    whenOff: "No AI assistant anywhere on the site.",
+  },
 ];
 
 export default async function AdminSiteFeaturesPage({

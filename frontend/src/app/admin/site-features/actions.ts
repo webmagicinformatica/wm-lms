@@ -17,6 +17,7 @@ export async function updateSiteFeaturesAction(formData: FormData) {
         subscriptions_enabled: formData.get("subscriptions_enabled") === "on",
         all_courses_free: formData.get("all_courses_free") === "on",
         lesson_discussions_enabled: formData.get("lesson_discussions_enabled") === "on",
+        ai_assistant_enabled: formData.get("ai_assistant_enabled") === "on",
       }),
     });
   } catch (err) {
