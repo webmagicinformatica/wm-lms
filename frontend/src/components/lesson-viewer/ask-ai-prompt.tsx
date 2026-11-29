@@ -61,11 +61,16 @@ export function AskAiPrompt({ lessonTitle, locked }: { lessonTitle: string; lock
       <button
         type="button"
         onClick={() => openAssistant()}
-        className="fixed bottom-5 right-5 z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-foreground shadow-lg shadow-black/20 transition-transform hover:scale-105 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        className="fixed bottom-5 right-5 z-40 inline-flex [body[data-lesson-tab=assistant]_&]:hidden min-h-12 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-foreground shadow-lg shadow-black/20 transition-transform hover:scale-105 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
       >
         <SparkleIcon className="h-4 w-4" />
         Ask AI
-        {locked && <span aria-label="Premium" className="text-xs">🔒</span>}
+        {locked && (
+          <>
+            <span aria-hidden="true" className="text-xs">🔒</span>
+            <span className="sr-only">(Premium)</span>
+          </>
+        )}
       </button>
     </>
   );

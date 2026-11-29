@@ -46,15 +46,28 @@ export function LessonTabs({ tabs, label = "Lesson details" }: { tabs: LessonTab
       const id = (e as CustomEvent<{ id: string }>).detail?.id;
       if (!id || !tabs.some((t) => t.id === id)) return;
       setPicked(id);
-      rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      rootRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      tabRefs.current[id]?.focus({ preventScroll: true });
     }
     window.addEventListener(OPEN_TAB_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_TAB_EVENT, onOpen);
   }, [tabs]);
 
-  if (tabs.length === 0) return null;
   const wanted = picked ?? stored;
-  const selected = tabs.some((t) => t.id === wanted) ? wanted! : tabs[0].id;
+  const selected = tabs.length === 0 ? null : tabs.some((t) => t.id === wanted) ? wanted! : tabs[0].id;
+
+  // The floating Ask AI button hides itself while the assistant tab is open
+  // (body[data-lesson-tab="assistant"]), so it never covers the Ask button.
+  useEffect(() => {
+    if (!selected) return;
+    document.body.dataset.lessonTab = selected;
+    return () => {
+      delete document.body.dataset.lessonTab;
+    };
+  }, [selected]);
+
+  if (tabs.length === 0 || !selected) return null;
 
   function select(id: string, focus = false) {
     setPicked(id);
@@ -80,7 +93,7 @@ export function LessonTabs({ tabs, label = "Lesson details" }: { tabs: LessonTab
   }
 
   return (
-    <div ref={rootRef} className="flex scroll-mt-20 flex-col gap-[18px]">
+    <div ref={rootRef} className="flex scroll-mt-36 flex-col gap-[18px] lg:scroll-mt-20">
       <div
         role="tablist"
         aria-label={label}

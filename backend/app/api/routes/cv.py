@@ -10,6 +10,7 @@ POST /api/cv/add-course-skills  add a course's skills to the CV + profile skills
 """
 
 import logging
+import asyncio
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
@@ -141,7 +142,7 @@ async def parse_upload(
     provider = await _provider(db)
     content = await file.read()
     try:
-        text = extract_text(file.filename or "", content)
+        text = await asyncio.to_thread(extract_text, file.filename or "", content)
         parsed = await parse_cv(provider, text)
     except CvError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

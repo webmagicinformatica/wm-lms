@@ -28,10 +28,20 @@ export function CourseAssistant({
   const [remaining, setRemaining] = useState(initialRemaining);
 
   const busyRef = useRef(false);
+  const pendingRef = useRef<string | null>(null);
+  const remainingRef = useRef(initialRemaining);
 
   async function send(raw: string) {
     const q = raw.trim();
-    if (q.length < 3 || busyRef.current) return;
+    if (q.length < 3) return;
+    if (busyRef.current) {
+      pendingRef.current = q; // asked while an answer is on its way: send it next
+      return;
+    }
+    if (remainingRef.current <= 0) {
+      setTurns((t) => [...t, { question: q, error: "You've used today's AI questions. They reset at midnight." }]);
+      return;
+    }
     busyRef.current = true;
     setBusy(true);
     setQuestion("");
@@ -42,9 +52,15 @@ export function CourseAssistant({
       next[next.length - 1] = result.ok ? { question: q, answer: result.data } : { question: q, error: result.error };
       return next;
     });
-    if (result.ok) setRemaining(result.data.remaining_today);
+    if (result.ok) {
+      setRemaining(result.data.remaining_today);
+      remainingRef.current = result.data.remaining_today;
+    }
     setBusy(false);
     busyRef.current = false;
+    const next = pendingRef.current;
+    pendingRef.current = null;
+    if (next) void send(next);
   }
 
   function ask(e: React.FormEvent) {

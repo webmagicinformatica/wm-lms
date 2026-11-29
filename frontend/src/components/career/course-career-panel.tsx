@@ -30,7 +30,9 @@ export function CourseCareerPanel({
   showCta?: boolean;
 }) {
   const jobCount = overview?.job_count ?? career.job_count;
-  const roles = overview?.jobs ?? [];
+  // Premium members get the same jobs with their match score below, so the
+  // plain role list is only for learners without Premium.
+  const roles = career.premium && career.jobs.length > 0 ? [] : overview?.jobs ?? [];
   const skills = overview?.skills ?? [];
 
   return (
