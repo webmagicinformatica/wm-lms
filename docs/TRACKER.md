@@ -1,78 +1,85 @@
-# WebMagic LMS: work tracker
+# WebMagic LMS: tracker
 
-Updated by Claude as work starts, ships or needs you. Newest first in each section.
-Last updated: 29 Nov 2026.
+**Current: Phase 2 · Premium awareness and conversion** (planning) · Updated 29 Nov 2026
+Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
-## Working rules (owner's instructions)
+| Done | In progress | To do | Waiting on you |
+|---:|---:|---:|---:|
+| 16 | 0 | 13 | 8 |
 
-1. **Before starting any task, update this tracker** (move it to "In progress now"), then work on it.
-2. **When making changes, update the necessary files** (docs, this tracker, admin help text) as part of the same change.
-3. When a task ships, move it to "Shipped" with its PR number; anything that needs the owner goes to "Needs you".
+Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
+Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
 
-## In progress now
+## Waiting on you
 
-| # | What | Status |
-|---|------|--------|
-| – | Nothing in progress. Waiting for your go-ahead on the proposals below. | |
+| ID | What's needed | Where |
+|---|---|---|
+| P2-01 | Answer the Phase 2 decision questions (asked in chat) | Chat |
+| Y-07 | Approve the proposed `CLAUDE.md` update (the new working rules; Claude may not edit that file itself) | Chat |
+| Y-01 | **Change the admin password** (it was shared in chat) | Your profile |
+| Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers & Sales → Job Feed & Approvals |
+| Y-03 | Turn on Premium Career when ready to sell (Phase 2 upgrade prompts only show while it's on) | Admin → Premium & Subscriptions → Plan & prices |
+| Y-04 | Your monthly Visual Studio credit, to match the ₹8,000 Azure budget | Azure portal → Subscriptions |
+| Y-05 | Unpublish the 4 sample jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI)? | Admin → Jobs & Candidates |
+| Y-06 | Tell Claude when AdSense is approved (to add ad placements) | – |
 
-## Next (in this order)
+## Phase 2 · Premium awareness and conversion
 
-| # | What | Notes |
-|---|------|-------|
-| 6 | Web search for jobs beyond your company list | **Parked, needs you.** Bing Search API was retired; Azure's replacement ("Grounding with Bing" in Azure AI Foundry Agents) needs an AI Foundry project, a Bing grounding resource and an Entra ID service principal for the server (it doesn't take API keys), billed per search. Meanwhile, **Companies → Find board** adds any company's job board in a few clicks. |
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P2-01 | blocked | Decisions: scope and order, free-user AI assistant, multi-agent builds | Decision | You |
+| P2-02 | todo | Improve the Phase 2 plan before building (BLUEPRINT "Improved before building") | Planning | Claude |
+| P2-03 | todo | 2a Plan badge in header and profile menu; "Upgrade to Premium" in profile menu; Upgrade in site menu | Frontend | Claude |
+| P2-04 | todo | 2a Dashboard banner for free learners: what Premium adds for them | Frontend | Claude |
+| P2-05 | todo | 2b Locked "Ask AI" in lessons for free learners (sample Q&A + upgrade) | Full stack | Claude |
+| P2-06 | todo | 2c "Jobs this course prepares you for" + "Skills you'll earn" on course pages | Full stack | Claude |
+| P2-07 | todo | 2c Lesson "Add these skills to my CV" (AI for Premium, upgrade for free) | Full stack | Claude |
+| P2-08 | todo | 2d Upgrade moments: lesson/course completion, mock-test results, job pages | Frontend | Claude |
+| P2-09 | todo | Learner and admin guides, changelog, test report, screenshots | Docs / Quality | Claude |
 
-## Proposed (waiting for your go-ahead)
+## Phase 3 · Admin clarity
 
-| # | What | Notes |
-|---|------|-------|
-| D | Free-plan badge + "Upgrade to Premium" in header/profile menu, dashboard banner, upgrade prompts at value moments | Recommended first |
-| A | AI assistant visible but locked ("Ask AI 🔒" with sample answer) for free users in every course | Needs the assistant switched on |
-| E | "Jobs this course prepares you for" on course pages; lesson Career tab with "Add these skills to my CV" (AI for Premium, upgrade prompt for free) | |
-| B | One Premium admin page (Members / Plan & prices / Revenue); old Trial/Standard UI hidden; one "is Premium" rule in code | |
-| C | Admin menu regrouped into Overview, Learning, Learners, Revenue, Careers, Settings (one hub, one home per setting) | |
-| F | Onboarding adds CTC, skill self-rating, weak areas, job-alert preference, WhatsApp, education; lands on a Career home | |
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P3-01 | todo | One Admin → Premium page (Members / Plan & prices / Revenue); old plans hidden | Full stack | Claude |
+| P3-02 | todo | One "is Premium" rule in code (replaces the three current definitions) | Backend | Claude |
+| P3-03 | todo | Admin menu regrouped; one settings hub; one home per setting | Frontend | Claude |
 
-## Needs you
+## Phase 4 · Onboarding and Career home
 
-| What | Where |
-|------|-------|
-| **Review the first jobs from the feed**: approve the good ones (bulk approve works), reject the rest. Add or pause companies as you like | Admin → Careers & Sales → Job Feed & Approvals |
-| Tell Claude your monthly Visual Studio credit (Azure portal → Subscriptions → Visual Studio 1 shows "credit remaining"), so the ₹8,000 budget can be matched to it | Azure portal |
-| Turn on Premium Career when ready to sell | Admin → Premium & Subscriptions → Plan & prices → "Sell this plan on the site" |
-| **Change the admin password now** (it was shared in chat again on 29 Nov) | Your profile |
-| Optional: switch on the AI course assistant for learners | Admin → Site Features → AI assistant |
-| Decide whether to unpublish the 4 sample jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI) | Admin → Jobs & Candidates |
-| Tell Claude when AdSense is approved (to add ad placements) | |
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P4-01 | todo | Onboarding: CTC, skill self-rating, weak areas, alert preference, WhatsApp, education | Full stack | Claude |
+| P4-02 | todo | Career home for Premium members | Frontend | Claude |
 
-## Shipped (live on webmagicinformatica.com)
+## Parked
 
-| When | What | PR |
-|------|------|----|
-| 29 Nov | **Student area regrouped**: sidebar cut from ~19 to 10 items; hubs with tabs: **My Learning** (Courses / Paths & tracks / Bookmarks), **Career & Jobs** (Jobs for you / CV / Applications / Mock interviews), **Rewards** (Milestones / Achievements / Leaderboard). New **Paths & tracks** page: the paths, career tracks and certification tracks you're on with a progress ring, each course as a step and a Continue button; recommended tracks; explore all. "Your tracks" strip on My Learning | #110 |
-| 29 Nov | **Apply tools for Premium**: ATS check of your CV against each job (score, matched/missing keywords, formatting checks, edits) and AI cover letter (4 tones, editable) on the job's "Am I eligible?" page; **application tracker** (Saved → Applied → Interview → Offer/Rejected, notes; saving a job adds it) with **weekly job-alert email** (Mondays 09:00 IST, matched to skills/target roles, on/off per learner); **AI mock interviews** (6 questions one at a time, each scored with feedback, overall verdict) for any role or a specific job. "(coming soon)" removed from the Premium feature list | #109 |
-| 29 Nov | **Job feed from company career pages**: 26 starter companies (Greenhouse, Lever, Ashby, SmartRecruiters), read every morning; Cloud/DevOps/AI/Python roles in India or remote; duplicates dropped; closed roles unpublished; AI review (fit score, skills, experience, summary) with a daily cap; **Admin → Job Feed & Approvals** queue to approve/reject (Apply goes to the company page); Companies page with "Find board"; Feed settings; `fetch_jobs` script | #108 |
-| 29 Nov | Test user `dab8106` (Dabeer Shaikh) given Premium Career until 29 Nov 2027 via `grant_premium` | (run #11) |
-| 29 Nov | `docs/HANDOFF.md`: everything needed to continue from another account (rules, stack, deploy, secrets by name, local setup, feature map, admin scripts, Azure, open items, gotchas); linked from `CLAUDE.md` | #106 |
-| 29 Nov | Branch clean-up: merged `claude/ai-builder-course-image` (new text-free AI Builder picture; apply with the course-images workflow), owner deleted the 20 merged branches and turned on auto-delete of merged branches | #104 |
-| 29 Nov | `grant_premium` admin script + `args` input on "Run a course setup script"; docs/admin-scripts.md | #102 |
-| 29 Nov | Live site connected to Azure OpenAI (owner added the key); verified by generating AI assessments for all 4 published jobs (10 questions each). Note: those 4 jobs look like sample postings (Acme Corp, CloudNine, PixelForge, NeuralWorks) | (run #10) |
-| 29 Nov | Azure budgets on the Visual Studio subscription (which also runs the live site; spend 1–29 Nov ≈ ₹4,317, ~₹150/day; spending limit ON, so running out of credit stops the site): **₹8,000/month for the whole subscription** and **₹1,500/month for AI (`wm-lms-ai`)**, each emailing subscription Owners/Contributors at 50%, 80%, 100% actual and 100% forecast. Claude signed out of Azure | (Azure, no code) |
-| 29 Nov | Azure OpenAI created on your Visual Studio subscription: resource `webmagic-ai` (South India, group `wm-lms-ai`), model **gpt-4.1-mini** (Global Standard, 50K tokens/min), tested OK; Claude signed out of Azure | (Azure, no code) |
-| 29 Nov | Working rules added (tracker first, update files with every change), `CLAUDE.md` | #93 |
-| 29 Nov | Premium Career is now *the* Premium plan: one place for on/off, 30-day and 1-year prices and the feature list shown on /premium (Admin → Premium & Subscriptions → Plan & prices). Old Trial/Standard plans and live classes/classrooms/enquiries hidden from admin while not sold | #92 |
-| 29 Nov | Premium Career shown in Plans tab (first attempt, replaced by #92) | #91 |
-| 29 Nov | Azure OpenAI connection in AI Models (runs all AI features on your Azure credits) | #90 |
-| 29 Nov | Premium onboarding (4 steps, CV), Mock Tests admin (stats, question editor, import), admin menu regrouped + Settings page, Premium Members page | #89 |
-| 29 Nov | CV upload + CV builder (4 themes, PDF, AI improve, tailor to job) | #88 |
-| 29 Nov | AI job assessments, "Am I eligible?" readiness, AI job coach | #87 |
-| 29 Nov | Verified skills, job matching on dashboard/courses, YouTube subscribe prompts | #86 |
-| 29 Nov | Premium Career plan (₹399/mo, ₹1,999/yr), includes all mock tests + AI assistant | #85 |
-| 29 Nov | AWS SAA-C03 mock-test bank (195 questions) | #84 |
-| 29 Nov | Certifications grouped by vendor | #83 |
-| 29 Nov | AI Models admin (Anthropic, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Mistral) | #82 |
-| 29 Nov | AI course assistant (off until you switch it on) | #81 |
-| 29 Nov | Referrals (2 sign-ups = 1 free mock test) | #80 |
-| 29 Nov | Mock tests with exam mode, sold via Razorpay | #79 |
-| 29 Nov | LinkedIn sharing for certificates | #78 |
-| 29 Nov | Self-paced mode (live training off), "Designed and reviewed by Dabeer" | #77 |
-| Earlier | 12 AI blog posts, homepage revamp, focused study screen, push notifications, visitor counter, daily report email, SEO, mobile fixes | |
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| X-01 | blocked | Web search for jobs beyond the company list. Bing Search API is retired; Azure "Grounding with Bing" needs an AI Foundry project, a Bing grounding resource and an Entra ID service principal (no API keys), billed per search. Meanwhile Companies → Find board adds any company in a few clicks | Backend | You |
+
+## Phase 1 · Career engine (done)
+
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P1-01 | done | Job feed from company career pages, AI review, approval queue, Companies, Feed settings, `fetch_jobs` (#108) | Full stack | Claude |
+| P1-02 | done | ATS check + AI cover letter on the job readiness page (#109) | Full stack | Claude |
+| P1-03 | done | Application tracker + weekly job alerts (#109) | Full stack | Claude |
+| P1-04 | done | AI mock interviews (#109) | Full stack | Claude |
+| P1-05 | done | Student area regrouped: 10-item sidebar, hub tabs, Paths & tracks with progress and recommendations (#110) | Frontend | Claude |
+| P1-06 | done | Decision: jobs only from official company boards, admin approves each (no LinkedIn, no Adzuna) | Decision | You |
+| P1-07 | done | Decision: process = blueprint + tracker + changelog + guides as .md files in GitHub | Decision | You |
+
+## Phase 0 · Foundations (done, before 29 Nov)
+
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P0-01 | done | Self-paced mode, mock tests with Razorpay, referrals, LinkedIn certificate sharing (#77–#80) | Full stack | Claude |
+| P0-02 | done | AI course assistant, AI Models admin, Azure OpenAI connection (#81, #82, #90) | Full stack | Claude |
+| P0-03 | done | Premium Career plan, verified skills, job matching, AI assessments, coach (#85–#87) | Full stack | Claude |
+| P0-04 | done | CV upload + CV builder, Premium onboarding, Mock Tests admin, admin regroup v1 (#88, #89) | Full stack | Claude |
+| P0-05 | done | Premium Career as the single PREMIUM plan definition (#92) | Full stack | Claude |
+| P0-06 | done | Azure OpenAI resource and budgets; live AI verified | Azure | Claude |
+| P0-07 | done | `grant_premium` script; test user `dab8106` has Premium until 29 Nov 2027 (#102) | Backend | Claude |
+| P0-08 | done | `HANDOFF.md`; branch clean-up (#104, #106) | Docs | Claude |
+| P0-09 | done | AWS SAA-C03 mock bank, certifications by vendor, 12 AI blog posts, homepage revamp, SEO, push notifications | Content | Claude |
