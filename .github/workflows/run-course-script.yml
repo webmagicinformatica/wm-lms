@@ -10,8 +10,13 @@ on:
       script:
         description: "Script to run"
         type: choice
-        options: [create_docker_zero_to_pro, backfill_newsletter_from_enrollments, site_stats, tidy_footer_links, create_ai_blog_posts, self_paced_mode, import_mock_tests, setup_youtube_links, generate_job_assessments]
+        options: [create_docker_zero_to_pro, backfill_newsletter_from_enrollments, site_stats, tidy_footer_links, create_ai_blog_posts, self_paced_mode, import_mock_tests, setup_youtube_links, generate_job_assessments, grant_premium]
         required: true
+      args:
+        description: "Arguments for the script, if it takes any (grant_premium: email or name before @, then optional days)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -25,18 +30,24 @@ jobs:
         uses: appleboy/ssh-action@v1.2.0
         env:
           SCRIPT: ${{ inputs.script }}
+          ARGS: ${{ inputs.args }}
         with:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
-          envs: SCRIPT
+          envs: SCRIPT,ARGS
           command_timeout: 5m
           script: |
             set -e
             case "$SCRIPT" in
-              create_docker_zero_to_pro|backfill_newsletter_from_enrollments|site_stats|tidy_footer_links|create_ai_blog_posts|self_paced_mode|import_mock_tests|setup_youtube_links|generate_job_assessments) ;;
+              create_docker_zero_to_pro|backfill_newsletter_from_enrollments|site_stats|tidy_footer_links|create_ai_blog_posts|self_paced_mode|import_mock_tests|setup_youtube_links|generate_job_assessments|grant_premium) ;;
               *) echo "unknown script: $SCRIPT"; exit 1 ;;
+            esac
+            # Only plain words (emails, names, numbers) may be passed as arguments.
+            case "$ARGS" in
+              *[!A-Za-z0-9@._+\ -]*) echo "args may only contain letters, digits, spaces and @ . _ + -"; exit 1 ;;
             esac
             cd /opt/wm-lms
             CID=$(docker compose -f docker-compose.prod.yml ps -q backend)
-            docker exec "$CID" python -m "app.scripts.$SCRIPT"
+            # $ARGS is deliberately unquoted so "user 30" becomes two arguments.
+            docker exec "$CID" python -m "app.scripts.$SCRIPT" $ARGS
