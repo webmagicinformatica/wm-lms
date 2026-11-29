@@ -127,3 +127,11 @@ export async function deleteJobAction(id: string) {
   }
   redirect("/admin/jobs");
 }
+
+export async function regenerateAssessmentAction(jobId: string): Promise<void> {
+  try {
+    await apiFetch(`/api/admin/jobs/${jobId}/assessment/regenerate`, { method: "POST" });
+  } catch {
+    // The panel shows the status on refresh.
+  }
+}

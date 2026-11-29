@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { requirePlanFeature } from "@/lib/access";
-import { apiFetchOrNotFound } from "@/lib/api-client";
+import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
+import { getSiteFeatures } from "@/lib/site-features";
+import type { JobReadiness } from "@/lib/career";
 import { getOptionalSession } from "@/lib/dal";
 import { Job } from "@/lib/types";
 import { formatEmploymentType, formatExperienceRange, formatRelativeDate, formatSalaryRange } from "@/lib/format";
@@ -37,6 +39,11 @@ export default async function JobDetailPage({
   const session = await getOptionalSession();
   const { slug } = await params;
   const job = await apiFetchOrNotFound<Job>(`/api/jobs/${slug}`);
+  // Premium Career: "Am I eligible?" readiness for signed-in learners.
+  const readiness =
+    session && (await getSiteFeatures()).premium_enabled
+      ? await apiFetch<JobReadiness>(`/api/jobs/${slug}/readiness`).catch(() => null)
+      : null;
   const initial = job.company_name.trim().charAt(0).toUpperCase() || "?";
   const salary = formatSalaryRange(job.salary_min, job.salary_max, job.salary_currency);
   const experience = formatExperienceRange(job.experience_min_years, job.experience_max_years);
@@ -150,6 +157,23 @@ export default async function JobDetailPage({
                 <p className="text-xs text-muted">Hiring partner</p>
               </div>
             </div>
+
+            {readiness && (
+              <Link
+                href={`/jobs/${job.slug}/readiness`}
+                className="flex flex-col gap-1 rounded-xl border border-accent/40 bg-accent/5 p-3 hover:bg-accent/10"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wide text-accent">Am I eligible?</span>
+                <span className="text-sm text-foreground">
+                  Your readiness: <strong>{readiness.verdict.readiness}%</strong> ({readiness.match_score}% skill match)
+                </span>
+                <span className="text-xs text-muted">
+                  {readiness.premium
+                    ? "Take the role's assessment, see your gaps and practise interview questions →"
+                    : "See what to learn and practise for this role with Premium →"}
+                </span>
+              </Link>
+            )}
 
             {job.apply_method === "EXTERNAL_LINK" && job.apply_url ? (
               <a

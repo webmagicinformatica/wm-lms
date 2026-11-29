@@ -15,7 +15,11 @@ class AssistantMessage(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
-    course_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("courses.id", ondelete="CASCADE"))
+    # A course assistant question, or a job-prep coach question (job_id).
+    course_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("courses.id", ondelete="CASCADE"), nullable=True)
+    job_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("job_opportunities.id", ondelete="CASCADE"), nullable=True
+    )
     question: Mapped[str] = mapped_column(Text)
     answer: Mapped[str | None] = mapped_column(Text, nullable=True)
     # [{"title", "url"}] -- the lessons/labs/quizzes the answer cites.
