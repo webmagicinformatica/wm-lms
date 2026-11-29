@@ -12,6 +12,7 @@ from app.services.availability import generate_all_slots
 from app.services.db_backup import fail_orphaned_backups_on_startup, maybe_run_scheduled_backup
 from app.services.daily_report import maybe_send_daily_report
 from app.services.error_log import record_error
+from app.services.job_feed import maybe_run_daily as maybe_run_job_feed
 from app.services.notifications import run_inactivity_reminders
 
 settings = get_settings()
@@ -72,6 +73,12 @@ async def _inactivity_reminder_loop() -> None:
         except Exception as exc:
             logger.exception("daily report check failed, will retry next cycle")
             await record_error(exc, source="daily_report_loop")
+        try:
+            # Company career pages -> AI review -> admin approval queue, daily after 06:00 IST.
+            await maybe_run_job_feed()
+        except Exception as exc:
+            logger.exception("job feed failed, will retry next cycle")
+            await record_error(exc, source="job_feed_loop")
         await asyncio.sleep(NOTIFICATION_CHECK_INTERVAL_SECONDS)
 
 

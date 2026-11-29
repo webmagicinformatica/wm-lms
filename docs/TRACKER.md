@@ -13,7 +13,11 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Next |
+| 2 | **Jobs from company career pages + AI agent + approval queue** | Building (branch `claude/ecstatic-mendel-e2mmkl`) |
+| 3 | **ATS check + AI cover letter** | Queued in this session, after #2 |
+| 4 | **Application tracker + weekly job alerts** | Queued in this session |
+| 5 | **AI mock interview per role** | Queued in this session |
+| 6 | **Web search for jobs beyond the company list** (Azure Bing) | Queued in this session, after #2 |
 
 ## Next (in this order)
 
@@ -24,6 +28,17 @@ Last updated: 29 Nov 2026.
 | 4 | **Application tracker + weekly job alerts** | Saved → Applied → Interview → Offer / Rejected; weekly email with new matching jobs |
 | 5 | **AI mock interview per role** | Questions one by one, each answer scored with feedback |
 | 6 | Web search for jobs beyond your company list | Azure "Grounding with Bing" (may run on your credits); after #2 works well |
+
+## Proposed (waiting for your go-ahead)
+
+| # | What | Notes |
+|---|------|-------|
+| D | Free-plan badge + "Upgrade to Premium" in header/profile menu, dashboard banner, upgrade prompts at value moments | Recommended first |
+| A | AI assistant visible but locked ("Ask AI 🔒" with sample answer) for free users in every course | Needs the assistant switched on |
+| E | "Jobs this course prepares you for" on course pages; lesson Career tab with "Add these skills to my CV" (AI for Premium, upgrade prompt for free) | |
+| B | One Premium admin page (Members / Plan & prices / Revenue); old Trial/Standard UI hidden; one "is Premium" rule in code | |
+| C | Admin menu regrouped into Overview, Learning, Learners, Revenue, Careers, Settings (one hub, one home per setting) | |
+| F | Onboarding adds CTC, skill self-rating, weak areas, job-alert preference, WhatsApp, education; lands on a Career home | |
 
 ## Needs you
 
