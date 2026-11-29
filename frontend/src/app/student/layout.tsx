@@ -71,7 +71,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
   // a one-off 30/365-day purchase stored as an ACTIVE subscription, so it is
   // shown as "until <date>" (never "renews"). Learners who lack Premium while
   // it is on are on the free plan, whatever legacy subscription they hold, so
-  // the sidebar agrees with the header pill, profile menu and dashboard banner.
+  // the sidebar agrees with the header pill, profile menu and dashboard Career snapshot.
   const premiumStatus = value(premium) ?? null;
   const premiumPass = !isAdmin && premiumStatus?.active ? premiumStatus : null;
   const freePlan = !isAdmin && shouldUpsell(premiumStatus);

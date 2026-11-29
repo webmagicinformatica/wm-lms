@@ -10,7 +10,7 @@ top of the page.
 
 | Sidebar | Tabs inside |
 |---|---|
-| **Dashboard** | Your next lesson, streak, recommendations |
+| **Dashboard** | Your next lesson, streak, career snapshot, tracks, recommendations, rewards, refer a friend |
 | **My Learning** | **Courses** (in progress / completed / all) · **Paths & tracks** · **Bookmarks** · **Certificates** |
 | **Browse Catalog** | All courses (opens the main site) |
 | **Career & Jobs** (Premium) | **Jobs for you** · **CV Builder** · **Applications** · **Mock interviews** |
@@ -21,6 +21,19 @@ top of the page.
 | **Community**, **Saved Articles** | Discussions and articles you saved |
 
 Your profile opens from your name card at the top of the sidebar.
+
+The dashboard itself, top to bottom (the same order on a phone):
+
+- **Continue learning**: the course you studied last, your current lesson, a progress ring, **Resume** and
+  the next two lessons. New learners see a welcome card with three first steps instead.
+- **Today**: your streak with this week's days, lessons this week vs last week, points and course counts.
+- **Career snapshot** (while Premium is on): Premium members see jobs matched, applications by status and
+  their latest mock interview score. On the free plan the same card is blurred with one **Get Premium**
+  button.
+- **Your tracks**: your top two paths or tracks with progress (or suggested tracks), then courses in
+  progress and **Recommended for you**.
+- **Rewards**: next milestone, latest badges and leaderboard rank; then **Saved lessons** (bookmarks) and,
+  while live training is on, upcoming live sessions.
 
 ## Courses, paths and tracks
 
@@ -68,8 +81,8 @@ the AI tools fit you.
   for your plan (a Premium pass shows "until" its end date), **Upgrade to Premium** on the free plan, and
   quick links to Dashboard, My Learning and Profile. The side menu also says "Free plan" with an upgrade link.
 - **Go Premium**: a link in the site menu for visitors and learners who don't have Premium yet.
-- **Dashboard banner**: free-plan learners see a short "You're on the free plan" banner. Close it and it
-  stays hidden for 7 days.
+- **Dashboard Career snapshot**: free-plan learners see the dashboard's Career snapshot card blurred with
+  one **Get Premium** button (the dashboard's only upgrade prompt).
 - **Ask AI tab**: on lesson pages, free-plan learners see a locked **Ask AI** tab with an example answer
   and an **Unlock with Premium** button. Premium members can ask questions (up to 20 a day).
 - **Skills and jobs on course pages**: each course page lists the **Skills you'll earn** and the jobs
