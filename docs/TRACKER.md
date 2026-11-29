@@ -1,0 +1,50 @@
+# WebMagic LMS: work tracker
+
+Updated by Claude as work starts, ships or needs you. Newest first in each section.
+Last updated: 29 Nov 2026.
+
+## In progress now
+
+| # | What | Status |
+|---|------|--------|
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Starting |
+
+## Next (in this order)
+
+| # | What | Notes |
+|---|------|-------|
+| 2 | **Jobs from company career pages + AI agent** (now in progress) | You keep a list of companies in admin (starter list provided). Daily, open roles are read from their official public job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workable), filtered to Cloud/DevOps/AI/Python roles in India or remote. The AI reads each posting (skills, experience, relevance), drops duplicates and closed roles, and puts them in an **approval queue** for you. "Apply" goes to the company's own page. No LinkedIn scraping (against its terms). Adzuna dropped. |
+| 3 | **ATS check + AI cover letter** | CV vs job fit score, missing keywords, formatting issues; one-click cover letter per job |
+| 4 | **Application tracker + weekly job alerts** | Saved → Applied → Interview → Offer / Rejected; weekly email with new matching jobs |
+| 5 | **AI mock interview per role** | Questions one by one, each answer scored with feedback |
+| 6 | Web search for jobs beyond your company list | Azure "Grounding with Bing" (may run on your credits); after #2 works well |
+
+## Needs you
+
+| What | Where |
+|------|-------|
+| Connect Azure OpenAI: in Azure AI Foundry deploy a small model (e.g. gpt-4o-mini or gpt-4.1-mini), then in Admin → AI Models → Add connection → "Azure OpenAI", paste the endpoint, Key 1 and the deployment name, press **Test**, then **Make active**. Never paste keys in chat. | Admin → Settings → AI Models |
+| Turn on Premium Career when ready to sell | Admin → Site Features |
+| After AI is connected: generate assessments for existing jobs | Actions → Run a course setup script → `generate_job_assessments` |
+| Change the admin password (it was shared in chat earlier) | Your profile |
+| Tell Claude when AdSense is approved (to add ad placements) | |
+
+## Shipped (live on webmagicinformatica.com)
+
+| When | What | PR |
+|------|------|----|
+| 29 Nov | Azure OpenAI connection in AI Models (runs all AI features on your Azure credits) | #90 |
+| 29 Nov | Premium onboarding (4 steps, CV), Mock Tests admin (stats, question editor, import), admin menu regrouped + Settings page, Premium Members page | #89 |
+| 29 Nov | CV upload + CV builder (4 themes, PDF, AI improve, tailor to job) | #88 |
+| 29 Nov | AI job assessments, "Am I eligible?" readiness, AI job coach | #87 |
+| 29 Nov | Verified skills, job matching on dashboard/courses, YouTube subscribe prompts | #86 |
+| 29 Nov | Premium Career plan (₹399/mo, ₹1,999/yr), includes all mock tests + AI assistant | #85 |
+| 29 Nov | AWS SAA-C03 mock-test bank (195 questions) | #84 |
+| 29 Nov | Certifications grouped by vendor | #83 |
+| 29 Nov | AI Models admin (Anthropic, OpenAI, Gemini, Groq, OpenRouter, DeepSeek, Mistral) | #82 |
+| 29 Nov | AI course assistant (off until you switch it on) | #81 |
+| 29 Nov | Referrals (2 sign-ups = 1 free mock test) | #80 |
+| 29 Nov | Mock tests with exam mode, sold via Razorpay | #79 |
+| 29 Nov | LinkedIn sharing for certificates | #78 |
+| 29 Nov | Self-paced mode (live training off), "Designed and reviewed by Dabeer" | #77 |
+| Earlier | 12 AI blog posts, homepage revamp, focused study screen, push notifications, visitor counter, daily report email, SEO, mobile fixes | |

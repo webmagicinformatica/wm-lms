@@ -18,7 +18,7 @@ export default async function AdminAIModelsPage() {
       <div className="max-w-3xl">
         <h1 className="text-xl font-semibold">AI Models</h1>
         <p className="mt-1 text-sm text-muted">
-          Connect AI providers: Anthropic (Claude), or any OpenAI-compatible provider such as OpenAI, Google Gemini,
+          Connect AI providers: Anthropic (Claude), Azure OpenAI (billed to your Azure credits), or any OpenAI-compatible provider such as OpenAI, Google Gemini,
           Groq, OpenRouter, DeepSeek, Mistral or a self-hosted model. The <strong>active</strong> connection answers
           learners in the course assistant. Use <strong>Test</strong>{" "}to check a key and model before making it active.
           Each answer is billed by the provider, so set a spending limit in your provider&apos;s dashboard.
