@@ -8,6 +8,8 @@ import { getSiteFeatures } from "@/lib/site-features";
 import type { JobReadiness } from "@/lib/career";
 import { JobAssessment } from "@/components/career/job-assessment";
 import { JobCoach } from "@/components/career/job-coach";
+import { AtsPanel, CoverLetterPanel, StartInterviewButton, TrackApplication } from "@/components/career/apply-kit";
+import type { ApplyKit } from "@/lib/career-tools";
 import { ChevronRightIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = { title: "Job readiness", robots: { index: false, follow: false } };
@@ -39,6 +41,7 @@ export default async function JobReadinessPage({ params }: { params: Promise<{ s
     if (err instanceof ApiError && err.status === 404) notFound();
     throw err;
   }
+  const kit = r.premium ? await apiFetch<ApplyKit>(`/api/jobs/${slug}/apply-kit`).catch(() => null) : null;
 
   return (
     <main className="flex-1 bg-background">
@@ -73,17 +76,11 @@ export default async function JobReadinessPage({ params }: { params: Promise<{ s
           </div>
         </section>
 
-        {r.premium && (
-          <div className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm">
-              <span className="font-semibold">Applying?</span>{" "}
-              <span className="text-muted">Get a version of your CV tailored to this role, ready to download.</span>
-            </p>
-            <Link
-              href={`/student/cv?job=${slug}`}
-              className="shrink-0 rounded-lg bg-accent px-4 py-2 text-center text-sm font-semibold text-accent-foreground hover:bg-accent-hover"
-            >
-              Tailor my CV
+        {r.premium && kit && (
+          <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+            <TrackApplication jobId={kit.job_id} initial={kit.application_status} />
+            <Link href={`/student/cv?job=${slug}`} className="shrink-0 text-sm font-semibold text-accent hover:text-accent-hover">
+              Tailor my CV to this job →
             </Link>
           </div>
         )}
@@ -134,6 +131,12 @@ export default async function JobReadinessPage({ params }: { params: Promise<{ s
               </div>
             </Section>
 
+            {kit && (
+              <Section title="CV check (ATS score)">
+                <AtsPanel slug={slug} hasCv={kit.has_cv} initial={kit.ats} />
+              </Section>
+            )}
+
             <Section title="Skills assessment">
               {r.assessment_status === "ready" ? (
                 <JobAssessment slug={slug} count={r.question_count} lastPercent={r.last_percent} />
@@ -172,6 +175,20 @@ export default async function JobReadinessPage({ params }: { params: Promise<{ s
                 <ul className="list-disc pl-5 text-sm text-foreground">
                   {r.prep_tips.map((t) => <li key={t}>{t}</li>)}
                 </ul>
+              </Section>
+            )}
+
+            <Section title="Mock interview">
+              <p className="text-sm text-muted">
+                Practise a real interview for this role: the AI asks one question at a time, scores each answer out of 10 and
+                tells you what a strong answer covers.
+              </p>
+              <StartInterviewButton slug={slug} />
+            </Section>
+
+            {kit && (
+              <Section title="Cover letter">
+                <CoverLetterPanel slug={slug} hasCv={kit.has_cv} kit={kit} />
               </Section>
             )}
 

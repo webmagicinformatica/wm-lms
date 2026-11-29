@@ -78,6 +78,9 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 | Verified skills + job matching | `services/skills.py`, `routes/career.py`, `app/student/career` | Careers & Sales → Jobs & Candidates |
 | AI job assessments, "Am I eligible?", AI career coach | `services/job_assessments.py`, `routes/job_readiness.py`, `app/jobs/[slug]/readiness` | job page in admin shows assessment + Regenerate |
 | **Job feed from company career pages** (Greenhouse, Lever, Ashby, SmartRecruiters, Workable public boards → title/location filter → dedupe → AI review → approval queue; daily after 06:00 IST from the hourly loop in `main.py`; roles that leave a board are unpublished) | `models/job_feed.py`, `services/job_feed.py`, `routes/job_feed.py`, `app/admin/job-feed` | Careers & Sales → Job Feed & Approvals (queue, Companies, Feed settings); script `fetch_jobs` |
+| **Apply tools per job** (ATS score of the CV vs the job: matched/missing keywords, rule-based formatting checks, edits; AI cover letter in 4 tones, editable) on the job's "Am I eligible?" page | `models/career_tools.py`, `services/career_tools.py`, `routes/career_tools.py`, `components/career/apply-kit.tsx` | n/a |
+| **Application tracker + weekly job alerts** (Saved → Applied → Interview → Offer/Rejected with notes; saving a job adds it as Saved; Monday 09:00 IST email of last week's jobs matching skills/target roles, per-learner on/off) | same files, `app/student/applications` | n/a (alert emails appear in Email → Send Logs as `job_alert`) |
+| **AI mock interviews** (6 questions one at a time, each answer scored 0–10 with feedback and a model answer, overall score and summary; uses the job's ready-made interview questions when available) | same files, `app/student/interviews`, `components/career/mock-interview.tsx` | n/a |
 | CV upload (AI parse) + CV builder (4 themes, PDF, AI improve, tailor to job) | `services/cv.py`, `routes/cv.py`, `app/student/cv`, `components/cv` | n/a |
 | AI course assistant ("Ask AI" in lessons) | `services/course_assistant.py`, `docs/course-assistant.md` | Site Features switch (currently OFF) |
 | AI Models (Anthropic, Azure OpenAI, OpenAI-compatible) | `services/ai_providers.py`, `routes/ai_providers.py` | Settings → AI Models |
@@ -118,10 +121,8 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 - **Done:** test user `dab8106` has Premium Career until 29 Nov 2027.
 - **Next, in order:**
   1. ~~Jobs from company career pages~~ shipped (see TRACKER).
-  2. ATS check + AI cover letter.
-  3. Application tracker + weekly job alerts.
-  4. AI mock interview per role.
-  5. Web search for jobs beyond the company list (Azure "Grounding with Bing").
+  2. ~~ATS check + AI cover letter~~, ~~application tracker + weekly alerts~~, ~~AI mock interview~~ shipped (see TRACKER).
+  3. Web search for jobs beyond the company list (Azure "Grounding with Bing").
 - **Needs the owner:** confirm the monthly Visual Studio credit (to tune the ₹8,000 budget); decide on the 4 sample
   jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI); optionally switch on the AI course assistant;
   turn Premium on when ready to sell; tell Claude when AdSense is approved (ad placements: Auto ads, excluding

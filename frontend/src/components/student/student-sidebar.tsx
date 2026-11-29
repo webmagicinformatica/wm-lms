@@ -6,6 +6,8 @@ import { useId } from "react";
 
 import {
   BookmarkIcon,
+  ChatIcon,
+  CheckCircleIcon,
   BookOpenIcon,
   BriefcaseIcon,
   CalendarIcon,
@@ -133,6 +135,8 @@ export function StudentSidebar({
           ? [
               { label: "Career & Jobs", href: "/student/career", icon: BriefcaseIcon },
               { label: "CV Builder", href: "/student/cv", icon: NewspaperIcon },
+              { label: "Applications", href: "/student/applications", icon: CheckCircleIcon },
+              { label: "Mock Interviews", href: "/student/interviews", icon: ChatIcon },
               { label: "Premium", href: "/premium", icon: SparkleIcon },
             ]
           : []),
