@@ -89,6 +89,14 @@ banner, skills and jobs on course pages, **Add this course's skills to my CV**, 
 a mock test and on course completion only appear while Premium is switched on in **Settings → Site features**.
 Admins never see them. Learners who already have Premium see their plan instead.
 
+## Site menu
+
+The **Learn ▾** menu at the top of the site is built automatically from your catalog: course categories,
+career tracks, certifications and mock tests, and learning paths (new items appear within about 5
+minutes). **Jobs** and **Premium** (hidden for members) are always in the top bar. The links you edit in
+**Settings → Website & SEO → Site menu** fill the rest of the top bar and the footer; that page shows where
+each link appears.
+
 ## AI
 
 **Settings → AI models**: the active connection (currently Azure OpenAI `gpt-4.1-mini`) runs every AI
