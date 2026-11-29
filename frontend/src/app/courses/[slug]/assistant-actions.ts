@@ -8,7 +8,13 @@ export type AssistantAnswer = {
   remaining_today: number;
 };
 
-export type AssistantStatus = { available: boolean; remaining_today: number; daily_limit: number };
+export type AssistantStatus = {
+  available: boolean;
+  remaining_today: number;
+  daily_limit: number;
+  /** On for the site but Premium-only for this learner (lesson page shows a locked tab). */
+  locked?: boolean;
+};
 
 export async function askAssistantAction(
   courseId: string,

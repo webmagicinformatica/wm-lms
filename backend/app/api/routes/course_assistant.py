@@ -1,6 +1,6 @@
 """AI course assistant (app/services/course_assistant.py).
 
-GET  /api/courses/{course_id}/assistant   whether it's available + questions left today
+GET  /api/courses/{course_id}/assistant   whether it's available (or locked behind Premium) + questions left today
 POST /api/courses/{course_id}/assistant   ask a question
 GET  /api/admin/assistant-messages        recent questions and answers (admin)
 """
@@ -32,6 +32,9 @@ class AssistantStatus(BaseModel):
     available: bool
     remaining_today: int
     daily_limit: int
+    # True when the assistant is on but this learner needs Premium for it, so
+    # the lesson page can show the locked "Ask AI" tab instead of nothing.
+    locked: bool = False
 
 
 class AskRequest(BaseModel):
@@ -66,13 +69,20 @@ async def _used_today(db: AsyncSession, user: User) -> int:
     )
 
 
+class _PremiumRequired(HTTPException):
+    """402 from `_check`: the assistant is on, but this learner lacks Premium."""
+
+    def __init__(self) -> None:
+        super().__init__(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="The AI assistant is part of Premium.")
+
+
 async def _check(db: AsyncSession, course_id: UUID, user: User) -> Course:
     features = await get_site_features(db)
     if not features.ai_assistant_enabled or await active_provider(db) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="The course assistant is not available.")
     # Once Premium Career is launched, the assistant is a Premium feature.
     if features.premium_enabled and not await has_premium(db, user):
-        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="The AI assistant is part of Premium.")
+        raise _PremiumRequired()
     course = await db.get(Course, course_id)
     if course is None or not await has_course_access(db, user, course):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Enroll in this course to use its assistant.")
@@ -88,6 +98,12 @@ async def assistant_status(
     limit = get_settings().ai_assistant_daily_limit
     try:
         await _check(db, course_id, user)
+    except _PremiumRequired:
+        # On for the site, but Premium-only: the page shows a locked tab
+        # (still only to learners who have access to the course).
+        course = await db.get(Course, course_id)
+        locked = course is not None and await has_course_access(db, user, course)
+        return AssistantStatus(available=False, locked=locked, remaining_today=0, daily_limit=limit)
     except HTTPException:
         return AssistantStatus(available=False, remaining_today=0, daily_limit=limit)
     return AssistantStatus(available=True, remaining_today=max(0, limit - await _used_today(db, user)), daily_limit=limit)
