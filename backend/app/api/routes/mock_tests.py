@@ -34,7 +34,9 @@ from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.user import Role, User
 from app.schemas.order import OrderCreateResponse
 from app.services.razorpay_client import create_order as create_razorpay_order
+from app.services.premium import has_premium
 from app.services.referrals import referral_stats
+from app.services.site_features import get_site_features
 
 router = APIRouter(prefix="/api", tags=["mock-tests"])
 
@@ -163,6 +165,9 @@ async def user_owns_pack(db: AsyncSession, user: User | None, pack_id: UUID) -> 
     if user is None:
         return False
     if user.role == Role.ADMIN:
+        return True
+    # Premium Career includes every mock-test pack.
+    if (await get_site_features(db)).premium_enabled and await has_premium(db, user):
         return True
     return (
         await db.scalar(

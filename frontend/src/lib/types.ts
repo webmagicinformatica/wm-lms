@@ -2038,6 +2038,9 @@ export type SiteFeatures = {
   all_courses_free: boolean;
   lesson_discussions_enabled: boolean;
   ai_assistant_enabled: boolean;
+  premium_enabled: boolean;
+  premium_monthly_price: string;
+  premium_yearly_price: string;
 };
 
 export type CourseWaitlistEntry = {

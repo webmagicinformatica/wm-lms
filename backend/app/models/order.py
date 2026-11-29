@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Numeric, String
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -42,6 +42,8 @@ class Order(Base):
     mock_test_pack_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("mock_test_packs.id"), nullable=True, index=True
     )
+    # Premium Career pass: days of Premium this order buys (30 or 365).
+    premium_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     # A mock-test pack unlocked with a referral reward credit (free order).
     referral_credit: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     amount: Mapped[Decimal] = mapped_column(Numeric(10, 2))
