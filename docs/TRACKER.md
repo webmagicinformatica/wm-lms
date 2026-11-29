@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 2e · Mock tests sell Premium** (planned) · Phase 2c shipping · Phase 3 shipped · Updated 29 Nov 2026
+**Current: Phase 4 + 5** (building) · Phase 2e shipping · Phase 3 shipped · Updated 29 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 56 | 13 | 12 | 7 |
+| 68 | 13 | 0 | 8 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -18,6 +18,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | T-01 | **Joint testing session** (owner: "we will do all the testing together"): Claude sends a click-through checklist once Phase 2c (homepage, site menu, track images) and the Premium notifications are live; you test on the live site and report findings | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
+| Y-10 | Decide what a referral credit earns now that mock tests are Premium-only: today a credit still unlocks one certification's full exams for good (no purchase involved). Alternative: Premium days | – |
 | Y-09 | Check **Replies go to** on the Email sending page and set a Notify email if it says "not set" | Admin → Settings → Email & notifications → Email sending |
 | Y-04 | Your monthly Visual Studio credit, to match the ₹8,000 Azure budget | Azure portal → Subscriptions |
 | Y-06 | Tell Claude when AdSense is approved (to add ad placements) | – |
@@ -77,18 +78,18 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
 | P2-36 | done | Decision: mock tests Premium-only (existing buyers keep access); free 15-question readiness check; Premium-only AI tutor + study plan; new packs CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900 | Decision | You |
-| P2-37 | todo | Mock tests become Premium-only: "Included in Premium" + Get Premium on pack pages and catalog; ₹499 buy removed from the UI; past buyers keep access; Premium page/menu/homepage say "every certification mock test" | Full stack | Claude |
-| P2-38 | todo | Free 15-question, 20-min readiness check per pack (signed-in), domain readiness bars, 3 reviewed questions, unlock prompt, retake every 7 days, results email | Full stack | Claude |
-| P2-39 | todo | Premium perks: Ask the AI tutor on any reviewed question (30/day); study plan after each exam linking weak domains to our lessons | Full stack | Claude |
-| P2-40 | todo | Placement: "Practice for <exam>" on related course pages and the lesson Jobs tab, readiness check on course completion, dashboard Get certified card, job pages that mention a covered certification, Premium page section | Frontend | Claude |
-| P2-41 | todo | Public, indexable mock test pages: exam domains and weights, 5 sample questions, FAQ, course links, structured data | Frontend | Claude |
-| P2-42 | todo | New pack: AWS Certified Cloud Practitioner (CLF-C02) | Content | Claude |
-| P2-43 | todo | New pack: Microsoft Azure Fundamentals (AZ-900) | Content | Claude |
-| P2-44 | todo | New pack: Microsoft Azure Administrator (AZ-104) | Content | Claude |
-| P2-45 | todo | New pack: Certified Kubernetes Administrator (CKA), scenario questions | Content | Claude |
-| P2-46 | todo | New pack: Certified Kubernetes Application Developer (CKAD), scenario questions | Content | Claude |
-| P2-47 | todo | New pack: HashiCorp Terraform Associate (004) | Content | Claude |
-| P2-48 | todo | New pack: Microsoft Azure AI Fundamentals (AI-900) | Content | Claude |
+| P2-37 | done | Mock tests become Premium-only: "Included in Premium" + Get Premium on pack pages and catalog; ₹499 buy removed from the UI; past buyers keep access; Premium page/menu/homepage say "every certification mock test" (#PR3) | Full stack | Claude |
+| P2-38 | done | Free 15-question, 20-min readiness check per pack (signed-in), domain readiness bars, 3 reviewed questions, unlock prompt, retake every 7 days, results email (#PR3) | Full stack | Claude |
+| P2-39 | done | Premium perks: Ask the AI tutor on any reviewed question (30/day); study plan after each exam linking weak domains to our lessons (#PR3) | Full stack | Claude |
+| P2-40 | done | Placement: "Practice for <exam>" on related course pages and the lesson Jobs tab, readiness check on course completion, dashboard Get certified card, job pages that mention a covered certification, Premium page section (#PR3) | Frontend | Claude |
+| P2-41 | done | Public, indexable mock test pages: exam domains and weights, 5 sample questions, FAQ, course links, structured data (#PR3) | Frontend | Claude |
+| P2-42 | done | New pack: AWS Certified Cloud Practitioner (CLF-C02) (#PR3) | Content | Claude |
+| P2-43 | done | New pack: Microsoft Azure Fundamentals (AZ-900) (#PR3) | Content | Claude |
+| P2-44 | done | New pack: Microsoft Azure Administrator (AZ-104) (#PR3) | Content | Claude |
+| P2-45 | done | New pack: Certified Kubernetes Administrator (CKA), scenario questions (#PR3) | Content | Claude |
+| P2-46 | done | New pack: Certified Kubernetes Application Developer (CKAD), scenario questions (#PR3) | Content | Claude |
+| P2-47 | done | New pack: HashiCorp Terraform Associate (004) (#PR3) | Content | Claude |
+| P2-48 | done | New pack: Microsoft Azure AI Fundamentals (AI-900) (#PR3) | Content | Claude |
 | P2-50 | done | Decision: keep the YouTube subscribe link to the @dabeerai channel (exception to P2-35) | Decision | You |
 | P2-49 | done | Decision: brand instructor profile; keep trust claims but one consistent source (default 10K+); onboarding gets all four field groups | Decision | You |
 

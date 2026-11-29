@@ -96,3 +96,9 @@ horizontal overflow, no page errors (the dev overlay's "1 issue" is the pre-exis
   says "we'll link lessons here as our courses cover it". Linking a prep course to the certification (Paths &
   Certifications) also turns on the Practice cards on that course.
 - An independent review by a different agent is still to run on this branch before it ships.
+
+## Integration (release branch)
+
+- Merged feature + four content branches with no conflicts; single alembic head `f5c9d3a7b1e2`; upgrade → downgrade → upgrade pass.
+- All 8 pack files validate (879 questions); local import creates the missing certifications (CLF-C02, AZ-900, AZ-104, Terraform, CKAD here) — CKA and AI-901 attach to the certifications that already exist on the live site.
+- Free learner at 390 px: `/mock-tests` and the SAA-C03 page show "Included in Premium" and the free readiness check, no ₹499, no horizontal scroll.
