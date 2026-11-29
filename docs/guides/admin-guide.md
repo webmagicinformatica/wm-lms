@@ -22,8 +22,9 @@ The left menu has six groups:
   - **Website & SEO**: Homepage, Site menu, Footer, SEO & marketing.
   - **Email & notifications**: Email sending, Email triggers, Send logs, Push notifications. **Email sending**
     shows the channel that actually sends mail: Azure Communication Services (set on the server; from address and
-    reply-to shown at the top). The SMTP form underneath is a backup that is not used while Azure is on; only its
-    Notify email matters, as the reply-to and internal-notification address.
+    reply-to shown at the top). Notify email, the reply-to and internal-notification address, is saved from that
+    Azure card on its own. The SMTP form underneath is a backup that is not used while Azure is on. If the page
+    cannot check the channel it shows a warning and keeps the SMTP form folded.
   - **Integrations**: Google Contacts, Google Calendar, Google Reviews, Gmail.
   - **System**: Backups, Error log.
 

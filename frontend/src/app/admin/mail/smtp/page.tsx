@@ -6,8 +6,14 @@ import { SmtpSettings } from "@/lib/types";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { FieldGroup } from "@/components/ui/field-group";
 import { SmtpProviderFields } from "@/components/admin/smtp-provider-fields";
-import { updateSmtpSettingsAction, testSmtpAction } from "./actions";
+import { updateSmtpSettingsAction, updateNotifyEmailAction, testSmtpAction } from "./actions";
 import { AdminPageTabs, MAIL_TABS } from "@/components/admin/admin-page-tabs";
+
+type MailProvider = {
+  provider: "azure" | "unknown" | null;
+  sender: string | null;
+  reply_to: string | null;
+};
 
 export default async function AdminSmtpSettingsPage({
   searchParams,
@@ -19,14 +25,16 @@ export default async function AdminSmtpSettingsPage({
 
   const [settings, provider] = await Promise.all([
     apiFetch<SmtpSettings>("/api/admin/mail/smtp"),
-    apiFetch<{ provider: "azure" | null; sender: string | null }>("/api/admin/mail/provider").catch(() => ({
-      provider: null,
-      sender: null,
-    })),
+    apiFetch<MailProvider>("/api/admin/mail/provider").catch(
+      // A failed check is "unknown", not "no Azure": falling back to the full
+      // SMTP layout here would claim the old SMTP row is live when it may not be.
+      (): MailProvider => ({ provider: "unknown", sender: null, reply_to: null }),
+    ),
   ]);
 
   const usingAzure = provider.provider === "azure";
-  const replyTo = settings.notify_email || settings.from_email;
+  const unknown = provider.provider === "unknown";
+  const replyTo = provider.reply_to;
 
   const smtpForm = (
     <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 shadow-sm">
@@ -74,6 +82,7 @@ export default async function AdminSmtpSettingsPage({
               className="rounded-md border border-border bg-surface px-3 py-2"
             />
           </label>
+          {!usingAzure && (
           <label className="flex flex-col gap-1 text-sm">
             Notify email (optional)
             <input
@@ -84,9 +93,10 @@ export default async function AdminSmtpSettingsPage({
               className="rounded-md border border-border bg-surface px-3 py-2"
             />
             <span className="text-xs text-muted">
-              Where internal notifications (e.g. contact form submissions) are sent.
+              Reply-to for all site emails, and where internal notifications (e.g. contact form submissions) go.
             </span>
           </label>
+          )}
         </FieldGroup>
 
         <label className="flex items-center gap-2 text-sm">
@@ -132,10 +142,34 @@ export default async function AdminSmtpSettingsPage({
             <dd className="font-medium">{replyTo || "not set (add a Notify email below)"}</dd>
           </dl>
           <p className="mt-3 text-muted">
-            Set on the server, so there is nothing to configure here. The SMTP settings and Gmail connection are
-            not used while Azure is on. Use &ldquo;Send a test email&rdquo; below to check delivery.
+            The sender is set on the server. The SMTP settings and Gmail connection are not used while Azure is
+            on. Use &ldquo;Send a test email&rdquo; below to check delivery.
           </p>
+          <form action={updateNotifyEmailAction} className="mt-4 flex flex-wrap items-end gap-3">
+            <label className="flex min-w-60 flex-1 flex-col gap-1">
+              Notify email
+              <input
+                name="notify_email"
+                type="email"
+                defaultValue={settings.notify_email}
+                placeholder={replyTo || "you@example.com"}
+                className="rounded-md border border-border bg-surface px-3 py-2"
+              />
+              <span className="text-xs text-muted">
+                Reply-to for all site emails, and where internal notifications go. Leave blank to use the
+                from email of the backup settings.
+              </span>
+            </label>
+            <SubmitButton className="rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover">
+              Save
+            </SubmitButton>
+          </form>
         </section>
+      ) : unknown ? (
+        <div className="rounded border border-warning/40 bg-warning/10 p-3 text-sm text-foreground">
+          Couldn&rsquo;t check which sending channel is active; Azure may be in use. Reload the page to try
+          again. The SMTP settings below are a backup and may not be what is sending mail.
+        </div>
       ) : (
         <p className="text-sm text-muted">
           Works with Gmail, SendGrid, and AWS SES via their SMTP relay endpoints, or any custom SMTP server. If a
@@ -152,16 +186,19 @@ export default async function AdminSmtpSettingsPage({
         </div>
       )}
 
-      {usingAzure ? (
+      {usingAzure || unknown ? (
         <details className="rounded-lg border border-border bg-surface shadow-sm">
           <summary className="cursor-pointer p-4 text-sm font-medium">
-            Backup SMTP settings <span className="font-normal text-muted">(not used while Azure is on)</span>
+            Backup SMTP settings{" "}
+            <span className="font-normal text-muted">
+              {usingAzure ? "(not used while Azure is on)" : "(may not be in use)"}
+            </span>
           </summary>
           <div className="border-t border-border p-4">
             <p className="mb-4 text-sm text-muted">
-              Kept only as a fallback if Azure is ever switched off on the server. The one field that still
-              matters is <strong className="text-foreground">Notify email</strong>: it is where replies to site
-              emails and internal notifications (such as contact form submissions) go.
+              {usingAzure
+                ? "Kept only as a fallback if Azure is ever switched off on the server. Notify email (the reply-to) is set in the Azure card above."
+                : "Used only when neither Azure nor a connected Gmail account is configured."}
             </p>
             {smtpForm}
           </div>
@@ -175,6 +212,8 @@ export default async function AdminSmtpSettingsPage({
         <p className="text-sm text-muted">
           {usingAzure
             ? "Sends a test message through Azure Communication Services, exactly like site emails go out."
+            : unknown
+            ? "Sends a test message through whichever channel is active, exactly like site emails go out."
             : "Uses whatever is currently saved above, even if “Active” is off — save your settings first, then test them here before turning triggers on."}
         </p>
         <form action={testSmtpAction} className="flex items-end gap-3">

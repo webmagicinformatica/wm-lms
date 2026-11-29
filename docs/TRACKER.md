@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 36 | 4 | 4 | 7 |
+| 35 | 5 | 4 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -72,7 +72,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P3-01 | done | One Admin → Premium page (Members / Plan & prices / Revenue); old plans hidden (#117) | Full stack | Claude |
 | P3-02 | done | One "is Premium" rule in code (replaces the three current definitions) (#117) | Backend | Claude |
 | P3-03 | done | Admin menu regrouped; one settings hub; one home per setting (#117) | Frontend | Claude |
-| P3-04 | done | Admin → Email page showed the old Gmail SMTP form although mail goes through Azure Communication Services: page now leads with the channel actually in use; SMTP form is marked as a backup not in use (branch `fix/mail-page-shows-azure`, PR not opened yet) | Frontend | Claude |
+| P3-04 | in_progress | Admin → Email page showed the old Gmail SMTP form although mail goes through Azure Communication Services: page now leads with the channel actually in use; SMTP form is marked as a backup not in use (branch `fix/mail-page-shows-azure`, PR not opened yet) | Frontend | Claude |
 
 ## Phase 4 · Onboarding and Career home
 
