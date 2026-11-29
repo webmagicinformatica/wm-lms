@@ -35,12 +35,19 @@ with that word); locations; include remote roles; AI reviews per day (keeps AI s
 - **Members' passes**: who has Premium and until when; grant Premium manually (or run the
   `grant_premium` script).
 - **Learners → Premium Members**: members and their onboarding status.
+- **Upgrade prompts**: the Free/Premium badge, profile menu plan row, **Go Premium** menu link, dashboard
+  banner, skills and jobs on course pages, **Add this course's skills to my CV**, and the prompts after
+  a mock test and on course completion only appear while Premium is switched on in **Site Features**.
+  Admins never see them. Learners who already have Premium see their plan instead.
 
 ## AI
 
 **Settings → AI Models**: the active connection (currently Azure OpenAI `gpt-4.1-mini`) runs every AI
 feature: job feed reviews, job assessments, CV tools, ATS check, cover letters, mock interviews, the coach
 and the course assistant. **Settings → Site Features** switches the course assistant on or off.
+While Premium is on, learners without it see a locked **Ask AI** tab (a sample answer and an Unlock with
+Premium button; no AI cost). That locked tab needs **both** the AI course assistant switch and Premium on;
+with the assistant switch off, nobody sees an Ask AI tab.
 
 ## Content
 
