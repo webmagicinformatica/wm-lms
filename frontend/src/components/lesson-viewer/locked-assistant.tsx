@@ -39,15 +39,16 @@ export function LockedAssistant({
           </p>
           <ol className="flex list-decimal flex-col gap-1 pl-5">
             <li>
-              <span className="font-medium">The big idea:</span> what the lesson is solving and why it matters, in one
-              or two sentences.
+              <span className="font-medium">The big idea:</span> this lesson tackles one problem. I&apos;ll name it
+              first and show why it matters before any detail.
             </li>
             <li>
-              <span className="font-medium">A small example:</span> the same steps the lesson walks through, with each
-              step explained.
+              <span className="font-medium">A small example:</span> let&apos;s walk through the same steps the lesson
+              uses, one at a time, and I&apos;ll say what each step does.
             </li>
             <li>
-              <span className="font-medium">Common mistake:</span> the one most learners hit here, and how to spot it.
+              <span className="font-medium">Common mistake:</span> most learners slip up at the same step here.
+              I&apos;ll point it out and show you how to check your own work.
             </li>
           </ol>
           <p className="text-muted">Want me to quiz you on it next?</p>
@@ -61,7 +62,7 @@ export function LockedAssistant({
       </figure>
 
       <div className="flex flex-col gap-2">
-        <h3 className="text-sm font-semibold text-foreground">With Premium, the AI assistant:</h3>
+        <p className="text-sm font-semibold text-foreground">With Premium, the AI assistant:</p>
         <ul className="flex flex-col gap-1.5 text-sm text-foreground">
           <li className="flex items-start gap-2">
             <span aria-hidden className="mt-0.5 text-accent">•</span>
@@ -73,7 +74,11 @@ export function LockedAssistant({
           </li>
           <li className="flex items-start gap-2">
             <span aria-hidden className="mt-0.5 text-accent">•</span>
-            <span>Quizzes you before exams, up to {dailyLimit} questions a day</span>
+            <span>Quizzes you before exams</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <span aria-hidden className="mt-0.5 text-accent">•</span>
+            <span>Ask up to {dailyLimit} questions a day</span>
           </li>
         </ul>
       </div>
@@ -82,6 +87,7 @@ export function LockedAssistant({
         title="Unlock the AI assistant for every course"
         text="Get unstuck in seconds, in any course you're taking."
         price={price}
+        cta="Unlock with Premium"
         from="lesson-ai"
       />
     </div>

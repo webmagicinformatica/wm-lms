@@ -47,7 +47,7 @@ const SWITCHES: Switch[] = [
     name: "ai_assistant_enabled",
     title: "AI course assistant",
     whenOn:
-      "Enrolled learners get an \"Ask AI\" tab on lesson pages that answers questions from the course's own lessons, labs and quizzes, with links to the source lesson (20 questions per learner per day). Uses the active connection in Admin > AI Models (Claude, OpenAI, Gemini and others); each answer is billed by that provider. While Premium Career is on, only Premium members can ask; other learners see a locked \"Ask AI 🔒\" tab with a sample answer and an Upgrade button (no AI cost).",
+      "Enrolled learners get an \"Ask AI\" tab on lesson pages that answers questions from the course's own lessons, labs and quizzes, with links to the source lesson (20 questions per learner per day). Uses the active connection in Admin > AI Models (Claude, OpenAI, Gemini and others); each answer is billed by that provider. While Premium Career is on, only Premium members can ask; other learners see a locked \"Ask AI 🔒\" tab with a sample answer and an Unlock with Premium button (no AI cost).",
     whenOff: "No AI assistant anywhere on the site, and no locked Ask AI tab either.",
   },
   {

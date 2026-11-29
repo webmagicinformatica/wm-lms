@@ -31,8 +31,8 @@ export default async function MockResultPage({
         title="Practise every exam with Premium"
         perks={[
           "Every certification mock test pack included",
-          "AI assistant to explain what you got wrong",
-          "Jobs that match the certification you're preparing for",
+          "AI assistant in every course you take",
+          "Jobs matched to your skills",
         ]}
         price={`${rupees(premium.monthly_price)} / 30 days`}
         from="mock-result"
