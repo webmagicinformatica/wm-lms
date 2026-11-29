@@ -7,7 +7,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileNav, SiteNav } from "@/components/site-nav";
 import { SearchBox } from "@/components/search-box";
 import { ProfileMenu } from "@/components/profile-menu";
-import { CloudIcon, CartIcon } from "@/components/ui/icons";
+import { CloudIcon, CartIcon, SparkleIcon } from "@/components/ui/icons";
+import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
 
 const ROLE_HOME: Record<string, string> = {
@@ -21,10 +22,25 @@ export async function SiteHeader() {
   const me = session ? await apiFetchOrNullOn401<User>("/api/auth/me") : null;
   const cart =
     me && (me.role === "STUDENT" || me.role === "ADMIN") ? await apiFetch<Cart>("/api/cart") : null;
-  const [rawMenu, features] = await Promise.all([
+  // Premium status only matters to learners and logged-out visitors; admins
+  // and instructors never see plan pills or upgrade links.
+  const isStudent = me?.role === "STUDENT";
+  const [rawMenu, features, premium] = await Promise.all([
     apiFetch<SiteMenu>("/api/public/site-menu"),
     getSiteFeatures(),
+    !me || isStudent ? getPremiumStatus() : Promise.resolve(null),
   ]);
+  const plan =
+    isStudent && premium?.enabled
+      ? {
+          enabled: true,
+          active: premium.active,
+          activeUntil: premium.active_until,
+          price: `${rupees(premium.monthly_price)} / 30 days`,
+        }
+      : null;
+  // "Go Premium" in the site menu: logged-out visitors, and learners without Premium.
+  const showGoPremium = (!me || isStudent) && shouldUpsell(premium);
   // Drop links into switched-off areas (Admin > Site features), and any
   // dropdown left with nothing in it.
   const hidden = hiddenPathPrefixes(features);
@@ -48,7 +64,7 @@ export async function SiteHeader() {
           </span>
         </Link>
 
-        <SiteNav items={menu.items} />
+        <SiteNav items={menu.items} showGoPremium={showGoPremium} />
 
         <div className="flex items-center gap-1 sm:gap-1.5">
           <SearchBox />
@@ -70,7 +86,26 @@ export async function SiteHeader() {
           </div>
           {me ? (
             <>
-              {me.role === "STUDENT" && (
+              {plan &&
+                (plan.active ? (
+                  <Link
+                    href="/student/career"
+                    aria-label="Premium plan: open Career and Jobs"
+                    className="hidden items-center gap-1 whitespace-nowrap rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover sm:inline-flex"
+                  >
+                    <SparkleIcon className="h-3.5 w-3.5" />
+                    Premium
+                  </Link>
+                ) : (
+                  <Link
+                    href="/premium?from=header-pill"
+                    aria-label="Free plan: see Premium"
+                    className="hidden whitespace-nowrap rounded-full border border-accent/60 px-2.5 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-accent/10 sm:inline-flex"
+                  >
+                    Free
+                  </Link>
+                ))}
+              {isStudent && (
                 <Link
                   href="/student/my-courses"
                   className="hidden whitespace-nowrap rounded-md border border-accent/50 px-3 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/10 sm:block"
@@ -78,7 +113,12 @@ export async function SiteHeader() {
                   My Learning
                 </Link>
               )}
-              <ProfileMenu name={me.name} dashboardHref={ROLE_HOME[me.role] ?? "/courses"} />
+              <ProfileMenu
+                name={me.name}
+                dashboardHref={ROLE_HOME[me.role] ?? "/courses"}
+                isStudent={isStudent}
+                plan={plan}
+              />
             </>
           ) : (
             <>
@@ -96,7 +136,7 @@ export async function SiteHeader() {
               </Link>
             </>
           )}
-          <MobileNav items={menu.items} loggedIn={!!me} isStudent={me?.role === "STUDENT"} />
+          <MobileNav items={menu.items} loggedIn={!!me} isStudent={isStudent} showGoPremium={showGoPremium} />
         </div>
       </div>
     </header>

@@ -17,6 +17,7 @@ import {
   MenuIcon,
   NewspaperIcon,
   RouteIcon,
+  SparkleIcon,
   TagIcon,
   TrophyIcon,
   UsersIcon,
@@ -53,6 +54,8 @@ function isActive(pathname: string, href: string) {
 function isExternalHref(href: string | null) {
   return /^https?:\/\//.test(href ?? "");
 }
+
+const GO_PREMIUM_HREF = "/premium?from=nav";
 
 function ItemIcon({ iconKey, className }: { iconKey: string | null; className: string }) {
   const Icon = iconKey ? ICON_MAP[iconKey] : undefined;
@@ -114,7 +117,12 @@ function DropdownItem({ item, pathname }: { item: MenuItem; pathname: string }) 
   );
 }
 
-export function SiteNav({ items }: { items: MenuItem[] }) {
+/**
+ * "Go Premium" in the site menu: a quiet accent link (not a second primary
+ * button), shown by the header only while Premium is on for the site and the
+ * visitor is logged out or a learner without it.
+ */
+export function SiteNav({ items, showGoPremium = false }: { items: MenuItem[]; showGoPremium?: boolean }) {
   const pathname = usePathname();
 
   return (
@@ -137,6 +145,19 @@ export function SiteNav({ items }: { items: MenuItem[] }) {
           </Link>
         );
       })}
+      {showGoPremium && (
+        <Link
+          href={GO_PREMIUM_HREF}
+          aria-current={pathname === "/premium" ? "page" : undefined}
+          className="ml-1 flex items-center gap-1.5 whitespace-nowrap rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-base font-medium text-foreground transition-colors hover:border-accent hover:bg-accent/20"
+        >
+          <SparkleIcon className="h-4 w-4 text-accent" />
+          {/* Shortened where the inline nav is tight (xl up to 1400px). */}
+          <span>
+            <span className="hidden min-[1400px]:inline">Go </span>Premium
+          </span>
+        </Link>
+      )}
     </nav>
   );
 }
@@ -151,10 +172,12 @@ export function MobileNav({
   items,
   loggedIn,
   isStudent = false,
+  showGoPremium = false,
 }: {
   items: MenuItem[];
   loggedIn: boolean;
   isStudent?: boolean;
+  showGoPremium?: boolean;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -229,6 +252,18 @@ export function MobileNav({
               className="mb-2 block rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
             >
               My Learning
+            </Link>
+          )}
+          {showGoPremium && (
+            <Link
+              href={GO_PREMIUM_HREF}
+              onClick={() => setOpen(false)}
+              aria-current={pathname === "/premium" ? "page" : undefined}
+              className="mb-2 flex items-center gap-3 rounded-lg border border-accent/40 bg-accent/10 px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-accent/20"
+            >
+              <SparkleIcon className="h-5 w-5 shrink-0 text-accent" />
+              <span className="flex-1">Go Premium</span>
+              <span aria-hidden="true" className="text-muted">→</span>
             </Link>
           )}
           <nav className="flex flex-col gap-0.5">
