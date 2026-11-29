@@ -1,0 +1,375 @@
+import Link from "next/link";
+
+import {
+  BriefcaseIcon,
+  ChatIcon,
+  CheckCircleIcon,
+  NewspaperIcon,
+  QuizIcon,
+  SendIcon,
+  SparkleIcon,
+} from "@/components/ui/icons";
+import { rupees, type PremiumStatus } from "@/lib/premium-status";
+
+/**
+ * P2-21: the homepage sells Premium Career.
+ *
+ * - Visitors and free learners get the full section: payoff headline, six
+ *   benefit tiles (each with a small product visual drawn in markup, so it
+ *   follows the theme and needs no images), the two prices and one
+ *   "Get Premium" button. This is the page's only upgrade prompt.
+ * - Premium members get a compact "Your Premium tools" strip instead.
+ * - The caller hides it for admins and when Premium is switched off.
+ *
+ * The visuals are illustrations of the real screens, not live data, and are
+ * hidden from screen readers (each tile's heading and text carry the meaning).
+ */
+
+const CARD_VISUAL = "rounded-xl border border-border bg-background/80 p-3 shadow-sm";
+
+/* ---------- Product visuals ---------- */
+
+function MatchRing({ value }: { value: number }) {
+  return (
+    <span
+      className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+      style={{ background: `conic-gradient(var(--accent) ${value * 3.6}deg, var(--border-color) 0deg)` }}
+    >
+      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-surface text-[11px] font-bold tabular-nums text-foreground">
+        {value}%
+      </span>
+    </span>
+  );
+}
+
+function JobsVisual() {
+  const jobs = [
+    { title: "DevOps Engineer", meta: "Product startup · Bengaluru", score: 92, skills: ["Docker", "Kubernetes"] },
+    { title: "Cloud Engineer", meta: "IT services · Remote", score: 78, skills: ["AWS", "Terraform"] },
+  ];
+  return (
+    <div className="flex flex-col gap-2">
+      {jobs.map((j, i) => (
+        <div key={j.title} className={`${CARD_VISUAL} flex items-center gap-3 ${i === 1 ? "opacity-70" : ""}`}>
+          <MatchRing value={j.score} />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[13px] font-semibold text-foreground">{j.title}</p>
+            <p className="truncate text-[11px] text-muted">{j.meta}</p>
+            <div className="mt-1 flex gap-1">
+              {j.skills.map((s) => (
+                <span
+                  key={s}
+                  className="flex items-center gap-0.5 rounded-full bg-emerald-500/12 px-1.5 py-px text-[10px] font-medium text-emerald-700 dark:text-emerald-300"
+                >
+                  <CheckCircleIcon className="h-2.5 w-2.5" />
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function AtsVisual() {
+  const checks = [
+    { label: "Keywords match the job", ok: true },
+    { label: "Verified course skills listed", ok: true },
+    { label: "Add 1 measurable result", ok: false },
+  ];
+  return (
+    <div className={`${CARD_VISUAL} flex items-center gap-4`}>
+      <div className="relative h-[72px] w-[72px] shrink-0">
+        <svg viewBox="0 0 36 36" className="h-full w-full -rotate-90">
+          <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--border-color)" strokeWidth="3.5" />
+          <circle
+            cx="18"
+            cy="18"
+            r="15.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeDasharray="97.4"
+            strokeDashoffset={97.4 * (1 - 0.86)}
+            className="text-emerald-500"
+          />
+        </svg>
+        <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
+          <span className="text-lg font-bold tabular-nums text-foreground">86</span>
+          <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted">ATS</span>
+        </span>
+      </div>
+      <ul className="flex min-w-0 flex-col gap-1.5">
+        {checks.map((c) => (
+          <li key={c.label} className="flex items-center gap-1.5 text-[11px] text-foreground">
+            <span
+              className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold ${
+                c.ok ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" : "bg-amber-500/20 text-amber-700 dark:text-amber-300"
+              }`}
+            >
+              {c.ok ? "✓" : "!"}
+            </span>
+            <span className="truncate">{c.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function CoverLetterVisual() {
+  return (
+    <div className={`${CARD_VISUAL} flex flex-col gap-2`}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="truncate text-[11px] font-semibold text-foreground">Cover letter · DevOps Engineer</span>
+        <span className="flex shrink-0 items-center gap-1 rounded-full bg-accent/15 px-1.5 py-px text-[10px] font-semibold text-accent">
+          <SparkleIcon className="h-2.5 w-2.5" /> AI
+        </span>
+      </div>
+      <p className="text-[11px] leading-relaxed text-muted">
+        Dear Hiring Team, I recently deployed a three-tier app on Kubernetes with a Terraform-built AWS network
+        <span className="ml-0.5 inline-block h-3 w-[2px] translate-y-0.5 animate-pulse bg-accent motion-reduce:animate-none" />
+      </p>
+      <div className="flex flex-col gap-1">
+        <span className="h-1.5 w-full rounded-full bg-foreground/10" />
+        <span className="h-1.5 w-4/5 rounded-full bg-foreground/10" />
+      </div>
+    </div>
+  );
+}
+
+function InterviewVisual() {
+  const bars = [
+    { label: "Technical", value: 84 },
+    { label: "Clarity", value: 78 },
+    { label: "Structure", value: 70 },
+  ];
+  return (
+    <div className={`${CARD_VISUAL} flex flex-col gap-2.5`}>
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="truncate text-[11px] font-semibold text-foreground">Mock interview · Kubernetes</span>
+        <span className="shrink-0 text-[11px] text-muted">
+          <span className="text-lg font-bold tabular-nums text-foreground">8.1</span>/10
+        </span>
+      </div>
+      {bars.map((b) => (
+        <div key={b.label} className="flex items-center gap-2">
+          <span className="w-16 shrink-0 text-[10px] text-muted">{b.label}</span>
+          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-foreground/10">
+            <span className="block h-full rounded-full bg-violet-500" style={{ width: `${b.value}%` }} />
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function TutorVisual() {
+  return (
+    <div className={`${CARD_VISUAL} flex flex-col gap-2`}>
+      <span className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-foreground/10 px-2.5 py-1.5 text-[11px] text-foreground">
+        Why is my pod stuck in CrashLoopBackOff?
+      </span>
+      <span className="flex max-w-[92%] items-start gap-1.5">
+        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+          <SparkleIcon className="h-3 w-3" />
+        </span>
+        <span className="rounded-2xl rounded-tl-sm border border-border bg-surface px-2.5 py-1.5 text-[11px] text-foreground">
+          Run <code className="rounded bg-foreground/10 px-1 font-mono text-[10px]">kubectl logs</code> first. In this
+          lesson the container exits because…
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function MockTestsVisual() {
+  const exams = ["AWS Solutions Architect", "Certified Kubernetes Admin", "Azure Administrator"];
+  return (
+    <div className={`${CARD_VISUAL} flex flex-col divide-y divide-border py-1`}>
+      {exams.map((e) => (
+        <div key={e} className="flex items-center justify-between gap-2 py-1.5">
+          <span className="flex min-w-0 items-center gap-2">
+            <QuizIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+            <span className="truncate text-[11px] font-medium text-foreground">{e}</span>
+          </span>
+          <span className="shrink-0 rounded-full bg-emerald-500/12 px-1.5 py-px text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+            Included
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const BENEFITS: { title: string; text: string; visual: React.ReactNode }[] = [
+  {
+    title: "Jobs matched to your skills",
+    text: "Openings ranked by how well they fit the skills you've proven in your courses.",
+    visual: <JobsVisual />,
+  },
+  {
+    title: "CV check with an ATS score",
+    text: "See how your CV reads to hiring software and exactly what to fix.",
+    visual: <AtsVisual />,
+  },
+  {
+    title: "AI cover letters",
+    text: "A tailored letter for each job, written from your real projects.",
+    visual: <CoverLetterVisual />,
+  },
+  {
+    title: "AI mock interviews",
+    text: "Practise out loud and get a score with feedback on every answer.",
+    visual: <InterviewVisual />,
+  },
+  {
+    title: "An AI tutor in every course",
+    text: "Stuck on a lesson? Ask, and get an answer about that exact lesson.",
+    visual: <TutorVisual />,
+  },
+  {
+    title: "Every mock test included",
+    text: "Exam-style practice for the certifications employers ask for.",
+    visual: <MockTestsVisual />,
+  },
+];
+
+/* ---------- Upsell section (visitors and free learners) ---------- */
+
+function savingPercent(monthly: number, yearly: number): number {
+  if (!(monthly > 0) || !(yearly > 0)) return 0;
+  const pct = Math.round((1 - yearly / (monthly * 12)) * 100);
+  return pct > 0 ? pct : 0;
+}
+
+export function PremiumSection({ status }: { status: PremiumStatus }) {
+  const monthly = Number(status.monthly_price);
+  const yearly = Number(status.yearly_price);
+  const save = savingPercent(monthly, yearly);
+  const perMonth = yearly > 0 ? Math.round(yearly / 12) : 0;
+
+  return (
+    <section id="premium" aria-labelledby="home-premium-title" className="mx-auto w-full max-w-7xl scroll-mt-20 px-6 pt-16 sm:pt-20">
+      <div className="relative overflow-hidden rounded-3xl border border-accent/30 bg-surface">
+        {/* Soft gold glow, top corner -- the site's accent, nothing new. */}
+        <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-accent/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-40 -left-24 h-72 w-72 rounded-full bg-accent/5 blur-3xl" />
+
+        <div className="relative flex flex-col gap-8 p-5 sm:p-8 lg:p-10">
+          {/* Header: payoff on the left, price + CTA on the right. */}
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-end lg:gap-10">
+            <div className="flex flex-col gap-3">
+              <p className="flex w-fit items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent">
+                <SparkleIcon className="h-3.5 w-3.5" /> {status.name || "Premium Career"}
+              </p>
+              <h2 id="home-premium-title" className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
+                Turn your learning into a <span className="text-accent">job offer</span>.
+              </h2>
+              <p className="max-w-xl text-muted">
+                Premium adds the tools that get you hired, built around the skills you prove in your courses: matched
+                jobs, a stronger CV, interview practice and exam prep.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3 rounded-2xl border border-border bg-background/70 p-4 backdrop-blur-sm">
+              <div className="grid grid-cols-2 gap-2">
+                <div className="rounded-xl border border-border bg-surface px-3 py-2.5">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-muted">30 days</p>
+                  <p className="text-xl font-bold tabular-nums text-foreground">{rupees(status.monthly_price)}</p>
+                </div>
+                <div className="relative rounded-xl border border-accent/60 bg-accent/10 px-3 py-2.5">
+                  {save > 0 && (
+                    <span className="absolute -top-2.5 right-2 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground">
+                      Save {save}%
+                    </span>
+                  )}
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-muted">1 year</p>
+                  <p className="text-xl font-bold tabular-nums text-foreground">{rupees(status.yearly_price)}</p>
+                </div>
+              </div>
+              {perMonth > 0 && (
+                <p className="text-center text-xs text-muted">
+                  The yearly plan works out to about {rupees(perMonth)} a month.
+                </p>
+              )}
+              <Link
+                href="/premium?from=home"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-base font-semibold text-accent-foreground shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Get Premium <span aria-hidden>&rarr;</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Benefit tiles: a swipeable row on phones, a grid from tablet up. */}
+          <ul className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden">
+            {BENEFITS.map((b) => (
+              <li
+                key={b.title}
+                className="flex w-[80%] shrink-0 snap-start flex-col gap-4 rounded-2xl border border-border bg-surface/80 p-4 sm:w-auto"
+              >
+                <div aria-hidden className="pointer-events-none select-none">
+                  {b.visual}
+                </div>
+                <div className="mt-auto">
+                  <h3 className="font-semibold text-foreground">{b.title}</h3>
+                  <p className="mt-1 text-sm text-muted">{b.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="-mt-4 text-center text-xs text-muted sm:hidden" aria-hidden>
+            Swipe to see all six &rarr;
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Members strip ---------- */
+
+const MEMBER_TOOLS = [
+  { label: "Jobs for you", href: "/student/career", icon: BriefcaseIcon, tone: "bg-sky-500/15 text-sky-700 dark:text-sky-300" },
+  { label: "CV Builder", href: "/student/cv", icon: NewspaperIcon, tone: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" },
+  { label: "Applications", href: "/student/applications", icon: SendIcon, tone: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
+  { label: "Mock interviews", href: "/student/interviews", icon: ChatIcon, tone: "bg-violet-500/15 text-violet-700 dark:text-violet-300" },
+];
+
+export function PremiumToolsStrip({ name }: { name: string }) {
+  return (
+    <section aria-labelledby="home-premium-tools" className="mx-auto w-full max-w-7xl px-6 pt-12">
+      <div className="flex flex-col gap-4 rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/10 via-surface to-surface p-4 sm:p-5 lg:flex-row lg:items-center lg:gap-6">
+        <div className="flex shrink-0 items-center gap-3 lg:w-56">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent">
+            <SparkleIcon className="h-5 w-5" />
+          </span>
+          <div>
+            <h2 id="home-premium-tools" className="font-semibold text-foreground">Your Premium tools</h2>
+            <p className="text-xs text-muted">{name || "Premium Career"} is active</p>
+          </div>
+        </div>
+        <ul className="grid flex-1 grid-cols-2 gap-2 lg:grid-cols-4">
+          {MEMBER_TOOLS.map(({ label, href, icon: Icon, tone }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="group flex h-full min-h-12 items-center gap-2.5 rounded-xl border border-border bg-background/70 px-3 py-2.5 max-sm:gap-2 max-sm:px-2.5 transition-colors hover:border-accent/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tone}`}>
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span className="min-w-0 text-sm font-medium leading-tight text-foreground group-hover:underline">{label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+

@@ -87,6 +87,10 @@ the AI tools fit you.
   for your plan (a Premium pass shows "until" its end date), **Upgrade to Premium** on the free plan, and
   quick links to Dashboard, My Learning and Profile. The side menu also says "Free plan" with an upgrade link.
 - **Go Premium**: a link in the site menu for visitors and learners who don't have Premium yet.
+- **Homepage**: below **Popular courses**, visitors and free-plan learners see a **Premium Career** section
+  showing what Premium does (matched jobs, CV ATS check, AI cover letters, AI mock interviews, the AI tutor and
+  every mock test), both prices and one **Get Premium** button. Premium members see a short **Your Premium
+  tools** row instead, with links to Jobs for you, CV Builder, Applications and Mock interviews.
 - **Dashboard Career snapshot**: free-plan learners see the dashboard's Career snapshot card blurred with
   one **Get Premium** button (the dashboard's only upgrade prompt).
 - **Ask AI tab**: on lesson pages, free-plan learners see a locked **Ask AI** tab with an example answer

@@ -35,6 +35,8 @@ import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 import { getOptionalSession } from "@/lib/dal";
 import { HeroCoursePlayer } from "@/components/home/hero-course-player";
 import { PushOptIn } from "@/components/push-opt-in";
+import { PremiumSection, PremiumToolsStrip } from "@/components/home/premium-section";
+import { getPremiumStatus, shouldUpsell } from "@/lib/premium-status";
 
 // Short proof points under the hero buttons.
 const HERO_POINTS_LIVE = ["Live classes", "Small batches", "Hands-on labs", "Career support"];
@@ -95,7 +97,7 @@ export default async function HomePage() {
   const live = features.live_training_enabled;
   const session = await getOptionalSession();
   const isStudent = session?.role === "STUDENT";
-  const [learningPaths, events, curatedCourses, classrooms, latestCourses, enrollments] = await Promise.all([
+  const [learningPaths, events, curatedCourses, classrooms, latestCourses, enrollments, premium] = await Promise.all([
     apiFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
     live ? apiFetch<Event[]>("/api/events") : Promise.resolve([] as Event[]),
     apiFetch<CourseCatalogItem[]>("/api/catalog/featured-courses"),
@@ -108,7 +110,20 @@ export default async function HomePage() {
     isStudent
       ? getEnrollmentSummaries().catch(() => [] as StudentEnrollmentSummary[])
       : Promise.resolve([] as StudentEnrollmentSummary[]),
+    getPremiumStatus(),
   ]);
+
+  // Premium Career (P2-21): the full pitch for visitors and free learners,
+  // a tools strip for members, nothing for admins/instructors or when
+  // Premium is switched off.
+  const premiumAudience = !session || isStudent;
+  const showPremiumPitch = premiumAudience && !!premium && !premium.is_admin && shouldUpsell(premium);
+  const showPremiumTools = isStudent && !!premium?.enabled && premium.active && !premium.is_admin;
+  const premiumBlock = showPremiumPitch && premium ? (
+    <PremiumSection status={premium} />
+  ) : showPremiumTools && premium ? (
+    <PremiumToolsStrip name={premium.name} />
+  ) : null;
 
   // Course row: the admin-curated picks first (Admin > Homepage), then the
   // newest published courses.
@@ -341,6 +356,10 @@ export default async function HomePage() {
           )}
         </section>
       )}
+
+      {/* Premium Career: after the first course rail, where it gets seen.
+          (Falls back to here even if the rail is empty.) */}
+      {premiumBlock}
 
       {/* Opt in to push notifications (asks only on click). */}
       <PushOptIn audience={isStudent ? "student" : "visitor"} className="mx-auto w-full max-w-7xl px-6 pt-12" />
