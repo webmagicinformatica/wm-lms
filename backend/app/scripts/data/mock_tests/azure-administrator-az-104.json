@@ -1272,8 +1272,8 @@
               "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
             },
             {
-              "title": "Microsoft Entra roles",
-              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/concept-roles"
+              "title": "Microsoft Entra built-in roles",
+              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
             }
           ]
         },
@@ -1431,8 +1431,8 @@
               "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/administrative-units"
             },
             {
-              "title": "Microsoft Entra roles",
-              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/concept-roles"
+              "title": "Microsoft Entra built-in roles",
+              "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference"
             }
           ]
         },
