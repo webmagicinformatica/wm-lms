@@ -73,7 +73,7 @@ export function ProfileMenu({
 }: {
   name: string;
   dashboardHref: string;
-  /** Adds the learner links (My Learning, Profile). */
+  /** Adds the learner links (My Learning, Rewards, Refer a friend, Profile). */
   isStudent?: boolean;
   /** Plan row at the top of the menu; shown only when `plan.enabled`. Omit for admins. */
   plan?: ProfileMenuPlan | null;
@@ -119,13 +119,23 @@ export function ProfileMenu({
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-accent">
           <UserIcon className="h-4 w-4" />
         </span>
-        <span className="hidden max-w-[9rem] truncate font-medium min-[1700px]:inline">{name}</span>
+        {/* Name with the plan in small text under it (owner: no separate Free pill). */}
+        <span className="hidden min-w-0 flex-col items-start text-left leading-tight xl:flex">
+          <span className="max-w-[8rem] truncate font-medium">{name}</span>
+          {plan?.enabled && (
+            <span
+              className={`text-[11px] font-semibold ${plan.active ? "text-amber-600 dark:text-amber-400" : "text-red-600 dark:text-red-400"}`}
+            >
+              {plan.active ? "Premium" : "Free"}
+            </span>
+          )}
+        </span>
         <ChevronDownIcon className={`hidden h-3.5 w-3.5 text-muted transition-transform sm:block ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (
         <div className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-surface p-1.5 shadow-lg">
-          <span className="block truncate px-3 py-1.5 text-sm font-semibold text-foreground min-[1700px]:hidden">{name}</span>
+          <span className="block truncate px-3 py-1.5 text-sm font-semibold text-foreground xl:hidden">{name}</span>
           {plan?.enabled && <PlanRow plan={plan} onNavigate={close} />}
           <Link href={dashboardHref} onClick={close} className={ROW}>
             Dashboard
@@ -134,6 +144,12 @@ export function ProfileMenu({
             <>
               <Link href="/student/my-courses" onClick={close} className={ROW}>
                 My Learning
+              </Link>
+              <Link href="/student/milestones" onClick={close} className={ROW}>
+                Rewards
+              </Link>
+              <Link href="/student/referrals" onClick={close} className={ROW}>
+                Refer a friend
               </Link>
               <Link href="/student/profile" onClick={close} className={ROW}>
                 Profile

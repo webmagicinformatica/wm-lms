@@ -4,6 +4,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -31,6 +32,7 @@ from app.models.learning_path import LearningPath, LearningPathCourse
 from app.models.lesson_progress import LessonProgress
 from app.models.order import Order
 from app.models.classroom import Classroom, ClassroomCourse
+from app.models.community import CommunityPost
 from app.models.reference_document import CourseReferenceDocAttachment, ReferenceDocument
 from app.models.user import Role, User
 from app.api.routes.content import _autofill_lab_duration, _autofill_lesson_duration
@@ -453,6 +455,12 @@ async def _ensure_course_deletable(db: AsyncSession, course_id: UUID) -> None:
     if cart_item_count:
         blockers.append(f"{cart_item_count} cart item(s)")
 
+    post_count = await db.scalar(
+        select(func.count(CommunityPost.id)).where(CommunityPost.course_id == course_id)
+    )
+    if post_count:
+        blockers.append(f"{post_count} discussion post(s) (remove them in Admin > Community)")
+
     if blockers:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -474,7 +482,17 @@ async def delete_course(
         )
     await _ensure_course_deletable(db, course_id)
     await db.delete(course)
-    await db.commit()
+    try:
+        await db.commit()
+    except IntegrityError as exc:
+        # Safety net for references the check above doesn't know about yet:
+        # a clear 409 instead of a 500 (seen 28 Nov with discussion posts).
+        await db.rollback()
+        table = getattr(getattr(exc.orig, "__cause__", None), "table_name", None) or "another record"
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Cannot delete: this course is still used by {table}. Remove those references first.",
+        ) from exc
 
 
 # --- Sections ---

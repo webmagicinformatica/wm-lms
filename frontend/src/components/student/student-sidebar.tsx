@@ -6,13 +6,14 @@ import { useId } from "react";
 
 import {
   ChatIcon,
+  CheckCircleIcon,
   BookOpenIcon,
+  ShieldCheckIcon,
+  RouteIcon,
   BriefcaseIcon,
   CalendarIcon,
-  DownloadIcon,
   ExternalLinkIcon,
   HomeIcon,
-  LayersIcon,
   NewspaperIcon,
   SparkleIcon,
 } from "@/components/ui/icons";
@@ -99,11 +100,14 @@ export function StudentSidebar({
   counts = {},
   liveTraining = true,
   premium = false,
+  isPremiumMember = false,
 }: {
   user?: StudentSidebarUser | null;
   counts?: StudentSidebarCounts;
   liveTraining?: boolean;
   premium?: boolean;
+  /** Has Premium (or is an admin): the "Premium" sales link is hidden. */
+  isPremiumMember?: boolean;
 }) {
   const pathname = usePathname();
   // ResponsiveSidebar mounts this nav twice (desktop column + phone menu),
@@ -126,10 +130,13 @@ export function StudentSidebar({
           href: "/student/my-courses",
           icon: BookOpenIcon,
           count: counts.courses,
-          activePrefixes: ["/student/bookmarks"],
+          // Exact, so "My Tracks" lights up on its own page; bookmarks and
+          // certificates are tabs of My Learning.
+          exact: true,
+          activePrefixes: ["/student/bookmarks", "/student/certificates"],
         },
-        { label: "Certificates", href: "/student/certificates", icon: DownloadIcon },
-        { label: "Browse Catalog", href: "/courses", icon: LayersIcon },
+        { label: "My Tracks", href: "/student/my-courses/tracks", icon: RouteIcon },
+        { label: "Mock Tests", href: "/mock-tests", icon: ShieldCheckIcon },
         ...(liveTraining ? [{ label: "Live Sessions", href: "/events", icon: CalendarIcon }] : []),
       ],
     },
@@ -137,13 +144,11 @@ export function StudentSidebar({
       label: "Career",
       items: premium
         ? [
-            {
-              label: "Career & Jobs",
-              href: "/student/career",
-              icon: BriefcaseIcon,
-              activePrefixes: ["/student/cv", "/student/applications", "/student/interviews"],
-            },
-            { label: "Premium", href: "/premium", icon: SparkleIcon },
+            { label: "Jobs for you", href: "/student/career", icon: BriefcaseIcon },
+            { label: "CV Builder", href: "/student/cv", icon: NewspaperIcon },
+            { label: "Applications", href: "/student/applications", icon: CheckCircleIcon },
+            { label: "Mock Interviews", href: "/student/interviews", icon: ChatIcon },
+            ...(isPremiumMember ? [] : [{ label: "Premium", href: "/premium", icon: SparkleIcon }]),
           ]
         : [{ label: "Job Opportunities", href: "/jobs", icon: BriefcaseIcon }],
     },

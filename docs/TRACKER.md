@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 3 · Admin clarity** (next) · Phases 2 and 2b shipped · Updated 29 Nov 2026
+**Current: Phase 3 · Admin clarity** (building; plan: BLUEPRINT v5) · Phases 2 and 2b shipped · Updated 29 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 35 | 0 | 5 | 7 |
+| 35 | 4 | 4 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -15,7 +15,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | What's needed | Where |
 |---|---|---|
 | Y-08 | Switch on the AI course assistant (needed for the locked "Ask AI" tab and for Premium learners to use it) | Admin → Settings → Site Features |
-| Y-01 | **Change the admin password** (it was shared in chat) | Your profile |
+| Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers & Sales → Job Feed & Approvals |
 | Y-03 | Turn on Premium Career when ready to sell (Phase 2 upgrade prompts only show while it's on) | Admin → Premium & Subscriptions → Plan & prices |
 | Y-04 | Your monthly Visual Studio credit, to match the ₹8,000 Azure budget | Azure portal → Subscriptions |
@@ -51,13 +51,27 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-18 | done | Rewards and Refer a friend shown on the dashboard (out of the sidebar); Certificates moved under Learn (sidebar + My Learning tab) (#113) | Frontend | Claude |
 | P2-14 | done | Job "Am I eligible?" page: too much white space; use the desktop width properly (#115) | Frontend | Claude |
 
+## Phase 2c · Upsell and site navigation (owner feedback 29 Nov)
+
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P2-20 | done | Header: drop the "Free" pill; show the plan as small text under the name ("Free" in red, "Premium" in gold); Upgrade to Premium stays in the profile menu | Frontend | Claude |
+| P2-24 | done | Profile menu: Rewards and Refer a friend links for learners (owner: Rewards as a profile-menu item) | Frontend | Claude |
+| P2-25 | done | Student sidebar: Career shows Jobs for you, CV Builder, Applications, Mock Interviews as separate items; the Premium link is hidden for Premium members | Frontend | Claude |
+| P2-26 | in_progress | Paths & tracks (and dashboard track cards): use the track and course images; less plain | Frontend | Claude |
+| P2-27 | done | Student sidebar: Certificates (now a My Learning tab) and Browse Catalog removed; My Tracks and Mock Tests added | Frontend | Claude |
+| P2-28 | done | Error log fixes: daily come-back reminders sent ~530 emails at once and exhausted the DB connections (all failed, plus that day's daily report) → background emails now send at most 4 at a time; deleting a course with discussion posts crashed → clear 409 message (#116) | Backend | Claude |
+| P2-21 | in_progress | Homepage sells Premium Career (what it adds, price, CTA) | Frontend | Claude |
+| P2-23 | todo | Strategy for notifying learners who upgraded to Premium (welcome, onboarding nudges, value alerts, pass-expiry reminders) | Planning | Claude |
+| P2-22 | in_progress | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in | Frontend | Claude |
+
 ## Phase 3 · Admin clarity
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P3-01 | todo | One Admin → Premium page (Members / Plan & prices / Revenue); old plans hidden | Full stack | Claude |
-| P3-02 | todo | One "is Premium" rule in code (replaces the three current definitions) | Backend | Claude |
-| P3-03 | todo | Admin menu regrouped; one settings hub; one home per setting | Frontend | Claude |
+| P3-01 | in_progress | One Admin → Premium page (Members / Plan & prices / Revenue); old plans hidden | Full stack | Claude |
+| P3-02 | in_progress | One "is Premium" rule in code (replaces the three current definitions) | Backend | Claude |
+| P3-03 | in_progress | Admin menu regrouped; one settings hub; one home per setting | Frontend | Claude |
 
 ## Phase 4 · Onboarding and Career home
 

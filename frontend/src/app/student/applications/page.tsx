@@ -7,7 +7,6 @@ import { requireRole } from "@/lib/dal";
 import { getSiteFeatures } from "@/lib/site-features";
 import { ApplicationTracker } from "@/components/career/application-tracker";
 import { PremiumLocked } from "@/components/career/premium-locked";
-import { HubTabs, CAREER_TABS } from "@/components/student/hub-tabs";
 
 export const metadata: Metadata = { title: "My applications", robots: { index: false } };
 
@@ -24,7 +23,6 @@ export default async function ApplicationsPage() {
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
-      <HubTabs tabs={CAREER_TABS} label="Career" />
       <div>
         <h1 className="text-2xl font-bold tracking-tight">My applications</h1>
         <p className="mt-1 text-sm text-muted">

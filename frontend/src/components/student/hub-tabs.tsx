@@ -14,13 +14,6 @@ export const LEARNING_TABS: Tab[] = [
   { label: "Certificates", href: "/student/certificates" },
 ];
 
-export const CAREER_TABS: Tab[] = [
-  { label: "Jobs for you", href: "/student/career" },
-  { label: "CV Builder", href: "/student/cv" },
-  { label: "Applications", href: "/student/applications" },
-  { label: "Mock interviews", href: "/student/interviews" },
-];
-
 export const REWARDS_TABS: Tab[] = [
   { label: "Dashboard", href: "/student" },
   { label: "Milestones", href: "/student/milestones" },

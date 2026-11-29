@@ -7,7 +7,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileNav, SiteNav } from "@/components/site-nav";
 import { SearchBox } from "@/components/search-box";
 import { ProfileMenu } from "@/components/profile-menu";
-import { CloudIcon, CartIcon, SparkleIcon } from "@/components/ui/icons";
+import { CloudIcon, CartIcon } from "@/components/ui/icons";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
 
@@ -41,7 +41,7 @@ export async function SiteHeader() {
       : null;
   // "Go Premium" in the site menu: logged-out visitors, and learners without Premium.
   // Logged-out visitors get the "Go Premium" menu link; signed-in learners
-  // already see the Free pill and the profile-menu upgrade, so the desktop
+  // already see their plan under their name and the profile-menu upgrade, so the desktop
   // header doesn't overflow and there's one prompt, not two.
   const showGoPremium = !me && shouldUpsell(premium);
   const showGoPremiumMobile = (!me || isStudent) && shouldUpsell(premium);
@@ -90,25 +90,6 @@ export async function SiteHeader() {
           </div>
           {me ? (
             <>
-              {plan &&
-                (plan.active ? (
-                  <Link
-                    href="/student/career"
-                    aria-label="Premium plan: open Career and Jobs"
-                    className="hidden items-center gap-1 whitespace-nowrap rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground transition-colors hover:bg-accent-hover sm:inline-flex"
-                  >
-                    <SparkleIcon className="h-3.5 w-3.5" />
-                    Premium
-                  </Link>
-                ) : (
-                  <Link
-                    href="/premium?from=header-pill"
-                    aria-label="Free plan: see Premium"
-                    className="hidden whitespace-nowrap rounded-full border border-accent/60 px-2.5 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-accent/10 sm:inline-flex"
-                  >
-                    Free
-                  </Link>
-                ))}
               {isStudent && (
                 <Link
                   href="/student/my-courses"
