@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import parse from "html-react-parser";
 import { isValidElement, type ReactElement } from "react";
+import { connection } from "next/server";
 import "./globals.css";
 
 import { SiteHeader } from "@/components/site-header";
@@ -82,6 +83,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Every page renders per request (as before P5-08): pages show per-visitor
+  // chrome, and build containers have no API to prerender against. Public
+  // data is still served from Next's data cache via publicFetch.
+  await connection();
   const snippets = splitHeadSnippets(await getHeadScripts());
 
   return (
