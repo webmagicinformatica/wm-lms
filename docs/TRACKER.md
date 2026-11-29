@@ -13,7 +13,11 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Next |
+| 2 | **Jobs from company career pages + AI agent + approval queue** | Building (branch `claude/ecstatic-mendel-e2mmkl`) |
+| 3 | **ATS check + AI cover letter** | Queued in this session, after #2 |
+| 4 | **Application tracker + weekly job alerts** | Queued in this session |
+| 5 | **AI mock interview per role** | Queued in this session |
+| 6 | **Web search for jobs beyond the company list** (Azure Bing) | Queued in this session, after #2 |
 
 ## Next (in this order)
 
