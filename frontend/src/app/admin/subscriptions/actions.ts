@@ -19,21 +19,6 @@ function handleActionError(subscriptionId: string, err: unknown): never {
   redirect(`${editPath(subscriptionId)}?error=${encodeURIComponent(message)}`);
 }
 
-export async function grantManualSubscriptionAction(formData: FormData) {
-  const email = String(formData.get("email") ?? "").trim();
-  const plan = String(formData.get("plan") ?? "STANDARD") as SubscriptionPlan;
-  const note = String(formData.get("note") ?? "").trim() || null;
-
-  if (!email) return;
-
-  await apiFetch<SubscriptionAdminRead>("/api/admin/subscriptions/manual", {
-    method: "POST",
-    body: JSON.stringify({ email, plan, note }),
-  });
-
-  revalidatePath("/admin/subscriptions");
-}
-
 export async function updateSubscriptionAction(subscriptionId: string, formData: FormData) {
   const plan = String(formData.get("plan") ?? "") as SubscriptionPlan;
   const newStatus = String(formData.get("status") ?? "") as SubscriptionStatus;
@@ -54,8 +39,8 @@ export async function updateSubscriptionAction(subscriptionId: string, formData:
     handleActionError(subscriptionId, err);
   }
 
-  revalidatePath("/admin/subscriptions");
-  redirect("/admin/subscriptions");
+  revalidatePath("/admin/premium", "layout");
+  redirect("/admin/premium");
 }
 
 export async function cancelSubscriptionAdminAction(subscriptionId: string) {
@@ -67,6 +52,6 @@ export async function cancelSubscriptionAdminAction(subscriptionId: string) {
     handleActionError(subscriptionId, err);
   }
 
-  revalidatePath("/admin/subscriptions");
-  redirect("/admin/subscriptions");
+  revalidatePath("/admin/premium", "layout");
+  redirect("/admin/premium");
 }

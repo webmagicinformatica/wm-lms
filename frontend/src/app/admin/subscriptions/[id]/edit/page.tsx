@@ -47,8 +47,8 @@ export default async function EditSubscriptionPage({
         </>
       }
       actions={
-        <Link href="/admin/subscriptions" className="text-sm text-accent hover:underline">
-          &larr; Back to subscriptions
+        <Link href="/admin/premium" className="text-sm text-accent hover:underline">
+          &larr; Back to Premium members
         </Link>
       }
     >
@@ -106,7 +106,7 @@ export default async function EditSubscriptionPage({
             className="rounded-md border border-border bg-surface px-3 py-2"
           />
           <span className="text-xs text-muted">
-            Informational only -- access is gated on status, not this date.
+            Access ends after this date. Leave it empty for no end date.
           </span>
         </label>
 

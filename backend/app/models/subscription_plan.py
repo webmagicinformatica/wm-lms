@@ -34,7 +34,7 @@ class SubscriptionPlanDefinition(Base):
     features: Mapped[list[str]] = mapped_column(JSON, default=list)
     # Named on/off switches for gated app features (see
     # app.core.access.PLAN_FEATURES for the known keys, e.g. "job_board",
-    # "instructor_connect") -- admin-editable per plan on /admin/subscription-plans.
+    # "instructor_connect") -- admin-editable per plan on /admin/premium/plan (legacy plans, shown while subscriptions are on).
     # A key missing from this dict is treated as disabled.
     feature_flags: Mapped[dict[str, bool]] = mapped_column(JSON, default=dict)
     razorpay_plan_id: Mapped[str | None] = mapped_column(String(64), nullable=True)

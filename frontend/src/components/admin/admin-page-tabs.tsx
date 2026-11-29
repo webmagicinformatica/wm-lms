@@ -94,7 +94,7 @@ export const INTEGRATIONS_TABS = [
 export const COMMERCE_TABS = [
   { label: "Enrollments", href: "/admin/enrollments" },
   { label: "Orders & Revenue", href: "/admin/orders" },
-  { label: "Premium & Subscriptions", href: "/admin/subscriptions" },
+  { label: "Premium", href: "/admin/premium" },
 ];
 
 export const COURSES_TABS = [
