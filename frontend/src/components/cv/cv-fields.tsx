@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, useTransition, type ReactNode } from "react";
 
 import { improveTextAction } from "@/app/student/cv/actions";
 import {
@@ -154,7 +154,16 @@ export function IconBtn({
 export function BulletsEditor({ bullets, onChange, label }: { bullets: string[]; onChange: (b: string[]) => void; label: string }) {
   const list = bullets.length ? bullets : [""];
   const refs = useRef<(HTMLTextAreaElement | null)[]>([]);
-  const focus = (i: number) => requestAnimationFrame(() => refs.current[i]?.focus());
+  // Focus the new/previous point in the same commit, so keys typed right after Enter land there.
+  const pendingFocus = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (pendingFocus.current === null) return;
+    refs.current[pendingFocus.current]?.focus();
+    pendingFocus.current = null;
+  });
+  const focus = (i: number) => {
+    pendingFocus.current = i;
+  };
   const set = (i: number, v: string) => onChange(list.map((b, j) => (j === i ? v : b)));
   const insert = (i: number) => {
     onChange([...list.slice(0, i + 1), "", ...list.slice(i + 1)]);
@@ -268,7 +277,8 @@ export function SkillsEditor({
             if (e.key === "Enter") {
               e.preventDefault();
               add(draft);
-            } else if (e.key === "Backspace" && !draft && skills.length) {
+            } else if (e.key === "Backspace" && !e.repeat && !draft && skills.length) {
+              // Not on auto-repeat: holding Backspace to clear the input must not eat saved skills.
               onChange(skills.slice(0, -1));
             }
           }}
@@ -304,8 +314,21 @@ export function SkillsEditor({
   );
 }
 
-let seq = 0;
-const newId = () => `e${++seq}`;
+function EntryBody<T>({
+  item,
+  id,
+  isNew,
+  render,
+  onPatch,
+}: {
+  item: T;
+  id: string;
+  isNew: boolean;
+  render: (item: T, update: (patch: Partial<T>) => void, isNew: boolean) => ReactNode;
+  onPatch: (id: string, patch: Partial<T>) => void;
+}) {
+  return <>{render(item, (patch) => onPatch(id, patch), isNew)}</>;
+}
 
 /**
  * A list of entries (jobs, schools, ...) shown as collapsible rows with
@@ -331,14 +354,34 @@ export function EntryList<T>({
   render: (item: T, update: (patch: Partial<T>) => void, isNew: boolean) => ReactNode;
   empty: string;
 }) {
-  const [ids, setIds] = useState<string[]>(() => items.map(newId));
+  // Ids are deterministic (useId prefix + position/generation) so server and client HTML match.
+  const uid = useId();
+  const [gen, setGen] = useState(0);
+  const [ids, setIds] = useState<string[]>(() => items.map((_, i) => `${uid}-0-${i}`));
   const [open, setOpen] = useState<Set<string>>(() => new Set(items.length === 1 ? [ids[0]] : []));
   const [fresh, setFresh] = useState<string | null>(null);
+  const added = useRef(0);
+  // Latest list for patches that land late (AI Improve resolves seconds after the click).
+  const latest = useRef({ items, ids, onChange });
+  useEffect(() => {
+    latest.current = { items, ids, onChange };
+  });
   // Content replaced from outside (upload, tailored version): new ids.
   if (ids.length !== items.length) {
-    setIds(items.map(newId));
+    setIds(items.map((_, i) => `${uid}-${gen + 1}-${i}`));
+    setGen(gen + 1);
     return null;
   }
+
+  /** Patch one entry by its stable id against the latest list; dropped if the entry is gone. */
+  const updateEntry = (id: string, patch: Partial<T>) => {
+    const cur = latest.current;
+    const at = cur.ids.indexOf(id);
+    if (at === -1 || cur.items.length !== cur.ids.length) return;
+    const next = cur.items.map((x, j) => (j === at ? { ...x, ...patch } : x));
+    latest.current = { ...cur, items: next };
+    cur.onChange(next);
+  };
 
   const toggle = (id: string) =>
     setOpen((s) => {
@@ -361,7 +404,7 @@ export function EntryList<T>({
     onChange(items.filter((_, j) => j !== i));
   };
   const add = () => {
-    const id = newId();
+    const id = `${uid}-n${++added.current}`;
     setIds([...ids, id]);
     setOpen((s) => new Set(s).add(id));
     setFresh(id);
@@ -403,7 +446,7 @@ export function EntryList<T>({
             </div>
             {isOpen && (
               <div id={`${id}-body`} className="border-t border-border px-3 pb-4 pt-3 sm:px-4">
-                {render(item, (patch) => onChange(items.map((x, j) => (j === i ? { ...x, ...patch } : x))), fresh === id)}
+                <EntryBody item={item} id={id} isNew={fresh === id} render={render} onPatch={updateEntry} />
               </div>
             )}
           </div>

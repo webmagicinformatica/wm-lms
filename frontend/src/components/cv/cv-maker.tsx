@@ -155,6 +155,25 @@ export function CvMaker({ initial, jobSlug }: { initial: CvResponse; jobSlug: st
     return () => window.clearTimeout(id);
   }, [version, savedVersion, cv, theme, save]);
 
+  // Flush unsaved edits when the tab is hidden or the builder unmounts (in-app navigation
+  // skips beforeunload). The server action still completes after unmount.
+  const latest = useRef({ cv, theme, version, savedVersion });
+  useEffect(() => {
+    latest.current = { cv, theme, version, savedVersion };
+  });
+  useEffect(() => {
+    const flush = () => {
+      const l = latest.current;
+      if (document.visibilityState === "hidden" && l.version > 0 && l.version > l.savedVersion) void save(l.cv, l.theme, l.version);
+    };
+    document.addEventListener("visibilitychange", flush);
+    return () => {
+      document.removeEventListener("visibilitychange", flush);
+      const l = latest.current;
+      if (l.version > 0 && l.version > l.savedVersion) void saveCvAction(l.cv, l.theme).catch(() => {});
+    };
+  }, [save]);
+
   const dirty = version > savedVersion;
   useEffect(() => {
     if (!dirty || version === 0) return;

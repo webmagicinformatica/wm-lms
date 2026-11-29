@@ -1,10 +1,34 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { CvThumbnail } from "@/components/cv/cv-preview";
 import { CheckCircleIcon, CloseIcon } from "@/components/ui/icons";
 import { ACCENTS, THEMES, type CvData, type CvTheme } from "@/lib/cv";
+
+const THUMB_MAX = 150;
+
+/** A template thumbnail that shrinks to fit its card (two narrow columns on phones). */
+function FitThumbnail({ cv, theme }: { cv: CvData; theme: CvTheme }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(THUMB_MAX);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => setWidth(Math.max(80, Math.min(THUMB_MAX, Math.floor(el.clientWidth))));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="flex w-full min-w-0 justify-center">
+      <div className="h-36 overflow-hidden rounded-t-md shadow-md ring-1 ring-black/5 transition group-hover:-translate-y-0.5 sm:h-44">
+        <CvThumbnail cv={cv} theme={theme} width={width} />
+      </div>
+    </div>
+  );
+}
 
 /** Accent colour swatches (radio group). */
 export function AccentPicker({
@@ -108,10 +132,8 @@ export function TemplateDialog({
                       on ? "border-accent ring-2 ring-accent" : "border-border hover:border-accent/60"
                     }`}
                   >
-                    <div className="relative flex justify-center overflow-hidden bg-background/60 px-3 pt-3">
-                      <div className="h-36 overflow-hidden rounded-t-md shadow-md ring-1 ring-black/5 transition group-hover:-translate-y-0.5 sm:h-44">
-                        <CvThumbnail cv={sample} theme={t.id} width={150} />
-                      </div>
+                    <div className="relative flex justify-center overflow-hidden bg-background/60 px-2.5 pt-3 sm:px-3">
+                      <FitThumbnail cv={sample} theme={t.id} />
                       {on && (
                         <span className="absolute right-2 top-2 rounded-full bg-accent p-0.5 text-accent-foreground">
                           <CheckCircleIcon className="h-4 w-4" />
