@@ -13,21 +13,13 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| 2 | **Jobs from company career pages + AI agent + approval queue** | Building (branch `claude/ecstatic-mendel-e2mmkl`) |
-| 3 | **ATS check + AI cover letter** | Queued in this session, after #2 |
-| 4 | **Application tracker + weekly job alerts** | Queued in this session |
-| 5 | **AI mock interview per role** | Queued in this session |
-| 6 | **Web search for jobs beyond the company list** (Azure Bing) | Queued in this session, after #2 |
+| – | Nothing in progress. Waiting for your go-ahead on the proposals below. | |
 
 ## Next (in this order)
 
 | # | What | Notes |
 |---|------|-------|
-| 2 | **Jobs from company career pages + AI agent** (now in progress) | You keep a list of companies in admin (starter list provided). Daily, open roles are read from their official public job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workable), filtered to Cloud/DevOps/AI/Python roles in India or remote. The AI reads each posting (skills, experience, relevance), drops duplicates and closed roles, and puts them in an **approval queue** for you. "Apply" goes to the company's own page. No LinkedIn scraping (against its terms). Adzuna dropped. |
-| 3 | **ATS check + AI cover letter** | CV vs job fit score, missing keywords, formatting issues; one-click cover letter per job |
-| 4 | **Application tracker + weekly job alerts** | Saved → Applied → Interview → Offer / Rejected; weekly email with new matching jobs |
-| 5 | **AI mock interview per role** | Questions one by one, each answer scored with feedback |
-| 6 | Web search for jobs beyond your company list | Azure "Grounding with Bing" (may run on your credits); after #2 works well |
+| 6 | Web search for jobs beyond your company list | **Parked, needs you.** Bing Search API was retired; Azure's replacement ("Grounding with Bing" in Azure AI Foundry Agents) needs an AI Foundry project, a Bing grounding resource and an Entra ID service principal for the server (it doesn't take API keys), billed per search. Meanwhile, **Companies → Find board** adds any company's job board in a few clicks. |
 
 ## Proposed (waiting for your go-ahead)
 
@@ -44,6 +36,7 @@ Last updated: 29 Nov 2026.
 
 | What | Where |
 |------|-------|
+| **Review the first jobs from the feed**: approve the good ones (bulk approve works), reject the rest. Add or pause companies as you like | Admin → Careers & Sales → Job Feed & Approvals |
 | Tell Claude your monthly Visual Studio credit (Azure portal → Subscriptions → Visual Studio 1 shows "credit remaining"), so the ₹8,000 budget can be matched to it | Azure portal |
 | Turn on Premium Career when ready to sell | Admin → Premium & Subscriptions → Plan & prices → "Sell this plan on the site" |
 | **Change the admin password now** (it was shared in chat again on 29 Nov) | Your profile |
@@ -55,6 +48,8 @@ Last updated: 29 Nov 2026.
 
 | When | What | PR |
 |------|------|----|
+| 29 Nov | **Apply tools for Premium**: ATS check of your CV against each job (score, matched/missing keywords, formatting checks, edits) and AI cover letter (4 tones, editable) on the job's "Am I eligible?" page; **application tracker** (Saved → Applied → Interview → Offer/Rejected, notes; saving a job adds it) with **weekly job-alert email** (Mondays 09:00 IST, matched to skills/target roles, on/off per learner); **AI mock interviews** (6 questions one at a time, each scored with feedback, overall verdict) for any role or a specific job. "(coming soon)" removed from the Premium feature list | #PR_CAREER |
+| 29 Nov | **Job feed from company career pages**: 26 starter companies (Greenhouse, Lever, Ashby, SmartRecruiters), read every morning; Cloud/DevOps/AI/Python roles in India or remote; duplicates dropped; closed roles unpublished; AI review (fit score, skills, experience, summary) with a daily cap; **Admin → Job Feed & Approvals** queue to approve/reject (Apply goes to the company page); Companies page with "Find board"; Feed settings; `fetch_jobs` script | #108 |
 | 29 Nov | Test user `dab8106` (Dabeer Shaikh) given Premium Career until 29 Nov 2027 via `grant_premium` | (run #11) |
 | 29 Nov | `docs/HANDOFF.md`: everything needed to continue from another account (rules, stack, deploy, secrets by name, local setup, feature map, admin scripts, Azure, open items, gotchas); linked from `CLAUDE.md` | #106 |
 | 29 Nov | Branch clean-up: merged `claude/ai-builder-course-image` (new text-free AI Builder picture; apply with the course-images workflow), owner deleted the 20 merged branches and turned on auto-delete of merged branches | #104 |

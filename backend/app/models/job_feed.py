@@ -106,3 +106,5 @@ class JobFeedSettings(Base):
     last_run_on: Mapped[str | None] = mapped_column(String(10), nullable=True)  # IST date, YYYY-MM-DD
     last_run_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
     last_run_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # ISO week ("2026-W48") the weekly job-alert email last went out (app/services/career_tools.py).
+    alerts_last_week: Mapped[str | None] = mapped_column(String(10), nullable=True)

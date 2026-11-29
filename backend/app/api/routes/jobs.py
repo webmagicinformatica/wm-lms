@@ -16,6 +16,7 @@ from app.database import get_db
 from app.schemas.pagination import Page
 from app.models.job import ApplyMethod, EmploymentType, JobOpportunity, JobStatus, WorkMode
 from app.models.saved_job import SavedJob
+from app.models.career_tools import JobApplication
 from app.models.user import Role, User
 from app.schemas.job import JobCreate, JobListResponse, JobRead, JobUpdate
 from app.schemas.saved_job import SavedJobRead, SavedJobUpdate
@@ -282,11 +283,21 @@ async def set_job_saved(
     existing = await db.scalar(
         select(SavedJob).where(SavedJob.job_id == job_id, SavedJob.user_id == user.id)
     )
+    # The application tracker (app/api/routes/career_tools.py) lists saved
+    # jobs as "Saved"; un-saving removes the job only while it is still Saved.
+    tracked = await db.scalar(
+        select(JobApplication).where(JobApplication.job_id == job_id, JobApplication.user_id == user.id)
+    )
     if payload.saved:
         if existing is None:
             db.add(SavedJob(user_id=user.id, job_id=job_id))
-    elif existing is not None:
-        await db.delete(existing)
+        if tracked is None:
+            db.add(JobApplication(user_id=user.id, job_id=job_id, status="SAVED"))
+    else:
+        if existing is not None:
+            await db.delete(existing)
+        if tracked is not None and tracked.status == "SAVED":
+            await db.delete(tracked)
     await db.commit()
     return SavedJobRead(saved=payload.saved)
 
