@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 35 | 3 | 2 | 7 |
+| 35 | 4 | 4 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -50,6 +50,14 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-19 | done | Paths & tracks: a track is "yours" only after you start it (Start track button); separate sections for started tracks, tracks you've touched via courses, and recommendations (#113) | Full stack | Claude |
 | P2-18 | done | Rewards and Refer a friend shown on the dashboard (out of the sidebar); Certificates moved under Learn (sidebar + My Learning tab) (#113) | Frontend | Claude |
 | P2-14 | done | Job "Am I eligible?" page: too much white space; use the desktop width properly (#115) | Frontend | Claude |
+
+## Phase 2c · Upsell and site navigation (owner feedback 29 Nov)
+
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P2-20 | in_progress | Header: drop the "Free" pill; show the plan as small text under the name ("Free" in red, "Premium" in gold); Upgrade to Premium stays in the profile menu | Frontend | Claude |
+| P2-21 | todo | Homepage sells Premium Career (what it adds, price, CTA) | Frontend | Claude |
+| P2-22 | todo | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in | Frontend | Claude |
 
 ## Phase 3 · Admin clarity
 
