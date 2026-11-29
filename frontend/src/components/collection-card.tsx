@@ -84,7 +84,7 @@ export function CollectionCard({
         <div className="flex items-center justify-between gap-2 border-t border-border pt-4">
           <span className="flex w-fit items-center gap-1.5 rounded-full bg-background px-2.5 py-1 text-xs font-medium text-muted">
             <LayersIcon className="h-3.5 w-3.5" />
-            {courseCount} {courseCount === 1 ? "course" : "courses"}
+            {courseCount > 0 ? `${courseCount} ${courseCount === 1 ? "course" : "courses"}` : "Mock tests available"}
           </span>
 
           <span className="flex shrink-0 items-center gap-1 rounded-full bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground transition-colors group-hover:bg-accent-hover">
