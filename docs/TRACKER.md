@@ -24,7 +24,7 @@ Last updated: 29 Nov 2026.
 | What | Where |
 |------|-------|
 | Connect Azure OpenAI: in Azure AI Foundry deploy a small model (e.g. gpt-4o-mini or gpt-4.1-mini), then in Admin → AI Models → Add connection → "Azure OpenAI", paste the endpoint, Key 1 and the deployment name, press **Test**, then **Make active**. Never paste keys in chat. | Admin → Settings → AI Models |
-| Turn on Premium Career when ready to sell | Admin → Site Features |
+| Turn on Premium Career when ready to sell | Admin → Premium & Subscriptions → Plan & prices → "Sell this plan on the site" |
 | After AI is connected: generate assessments for existing jobs | Actions → Run a course setup script → `generate_job_assessments` |
 | Change the admin password (it was shared in chat earlier) | Your profile |
 | Tell Claude when AdSense is approved (to add ad placements) | |
@@ -33,7 +33,8 @@ Last updated: 29 Nov 2026.
 
 | When | What | PR |
 |------|------|----|
-| 29 Nov | Premium Career plan shown (and editable) in Admin → Subscriptions & Plans → Plans | #91 |
+| 29 Nov | Premium Career is now *the* Premium plan: one place for on/off, 30-day and 1-year prices and the feature list shown on /premium (Admin → Premium & Subscriptions → Plan & prices). Old Trial/Standard plans and live classes/classrooms/enquiries hidden from admin while not sold | #92 |
+| 29 Nov | Premium Career shown in Plans tab (first attempt, replaced by #92) | #91 |
 | 29 Nov | Azure OpenAI connection in AI Models (runs all AI features on your Azure credits) | #90 |
 | 29 Nov | Premium onboarding (4 steps, CV), Mock Tests admin (stats, question editor, import), admin menu regrouped + Settings page, Premium Members page | #89 |
 | 29 Nov | CV upload + CV builder (4 themes, PDF, AI improve, tailor to job) | #88 |

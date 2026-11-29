@@ -2,9 +2,11 @@
 Razorpay orders (orders.premium_days). A paid pass creates or extends a
 PREMIUM Subscription row, so admins can also grant Premium manually from
 Admin > Subscriptions. Everything is hidden while
-SiteFeatures.premium_enabled is off."""
+SiteFeatures.premium_enabled is off. Name, prices and the feature list
+are the PREMIUM plan definition."""
 
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,9 +14,25 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.access import not_expired_clause
 from app.models.order import Order
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionSource, SubscriptionStatus
+from app.models.subscription_plan import SubscriptionPlanDefinition
 from app.models.user import Role, User
 
 PERIODS = {"monthly": 30, "yearly": 365}
+DEFAULT_PRICES = {"monthly": Decimal("399"), "yearly": Decimal("1999")}
+
+
+async def premium_plan(db: AsyncSession) -> SubscriptionPlanDefinition | None:
+    """Premium Career's name, prices and feature list: the PREMIUM plan
+    (Admin > Subscriptions & Plans > Plans)."""
+    return await db.scalar(select(SubscriptionPlanDefinition).where(SubscriptionPlanDefinition.plan == SubscriptionPlan.PREMIUM))
+
+
+def pass_price(plan: SubscriptionPlanDefinition | None, period: str) -> Decimal:
+    if plan is None:
+        return DEFAULT_PRICES[period]
+    if period == "yearly":
+        return plan.yearly_price or DEFAULT_PRICES["yearly"]
+    return plan.price or DEFAULT_PRICES["monthly"]
 
 
 async def premium_subscription(db: AsyncSession, user_id) -> Subscription | None:

@@ -17,6 +17,8 @@ type PremiumStatus = {
   active_until: string | null;
   is_admin: boolean;
   onboarding_completed: boolean;
+  name: string;
+  features: string[];
 };
 
 export const metadata: Metadata = pageMetadata({
@@ -26,16 +28,16 @@ export const metadata: Metadata = pageMetadata({
   path: "/premium",
 });
 
-// What Premium includes. "soon" items are shown honestly as coming soon
-// until each launches.
-const FEATURES: { title: string; text: string; soon?: boolean }[] = [
-  { title: "Every certification mock test", text: "Full-length, timed practice exams with explanations for AWS, Azure, Google Cloud and more." },
-  { title: "AI course assistant", text: "Ask questions inside any course and get answers from its own lessons, with links to the source." },
-  { title: "Jobs matched to your skills", text: "See roles that fit what you've completed, your match score, and the course that closes each gap." },
-  { title: "CV builder and AI tailoring", text: "Upload your CV or build one from your verified skills, pick a theme, download it as PDF and tailor it to each job with AI." },
-  { title: "Interview prep per role", text: "AI mock interviews with feedback for the exact role you're applying to.", soon: true },
-  { title: "Application tracker and job alerts", text: "Track every application and get new matching jobs every week.", soon: true },
-];
+/** Plan features come from Admin > Subscriptions & Plans > Plans, one per
+ * line as "Title: description", optionally ending in "(coming soon)". */
+function parseFeature(line: string) {
+  const soon = /\(coming soon\)\s*$/i.test(line);
+  const clean = line.replace(/\(coming soon\)\s*$/i, "").trim();
+  const cut = clean.indexOf(": ");
+  return cut > 0
+    ? { title: clean.slice(0, cut), text: clean.slice(cut + 2), soon }
+    : { title: clean, text: "", soon };
+}
 
 export default async function PremiumPage() {
   const [status, session] = await Promise.all([apiFetch<PremiumStatus>("/api/premium"), getOptionalSession()]);
@@ -47,7 +49,7 @@ export default async function PremiumPage() {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1fr_380px] lg:py-14">
         <div className="flex flex-col gap-6">
           <span className="w-fit rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
-            Premium Career
+            {status.name}
           </span>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">From course to job, in one place.</h1>
           <p className="max-w-2xl text-lg text-muted">
@@ -60,7 +62,7 @@ export default async function PremiumPage() {
             </p>
           )}
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {FEATURES.map((f) => (
+            {status.features.map(parseFeature).map((f) => (
               <li key={f.title} className="flex gap-3 rounded-2xl border border-border bg-surface p-4">
                 <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                 <div>
@@ -70,7 +72,7 @@ export default async function PremiumPage() {
                       <span className="rounded-full bg-background px-2 py-0.5 text-[11px] font-medium text-muted">Coming soon</span>
                     )}
                   </p>
-                  <p className="text-sm text-muted">{f.text}</p>
+                  {f.text && <p className="text-sm text-muted">{f.text}</p>}
                 </div>
               </li>
             ))}
