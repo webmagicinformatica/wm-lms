@@ -13,7 +13,8 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Starting |
+| B | **Azure budget alerts** on the Visual Studio subscription: check its monthly credit and current spend, set a monthly budget with email alerts (actual 50/80/100%, forecast 100%), report the amount, sign Claude out of Azure | In progress |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until B is done |
 
 ## Next (in this order)
 
@@ -30,7 +31,6 @@ Last updated: 29 Nov 2026.
 | What | Where |
 |------|-------|
 | **Connect Azure OpenAI (resource is ready):** Azure portal → resource `webmagic-ai` (group `wm-lms-ai`) → Keys and Endpoint → copy **KEY 1**. Then Admin → AI Models → Add connection → "Azure OpenAI (your Azure credits)": endpoint `https://webmagic-ai.openai.azure.com/`, paste Key 1, deployment name `gpt-4.1-mini` → Save → **Test** → **Make active**. Never paste keys in chat. | Admin → Settings → AI Models |
-| Optional: set a monthly budget alert on the Visual Studio subscription | Azure portal → Cost Management → Budgets |
 | Turn on Premium Career when ready to sell | Admin → Premium & Subscriptions → Plan & prices → "Sell this plan on the site" |
 | After AI is connected: generate assessments for existing jobs | Actions → Run a course setup script → `generate_job_assessments` |
 | Change the admin password (it was shared in chat earlier) | Your profile |
