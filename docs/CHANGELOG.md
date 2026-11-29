@@ -4,7 +4,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
-- **CV Builder reworked** and **wider "Am I eligible?" page** (#PR_CV). CV Builder: editor and live A4 preview
+- **CV Builder reworked** and **wider "Am I eligible?" page** (#115). CV Builder: editor and live A4 preview
   scroll independently on desktop (Edit / Preview toggle on phones); collapsible sections with a navigator,
   reorderable entries, bullet and skill-chip editors, autosave and a CV strength meter. Six redesigned
   ATS-friendly templates (Modern, Classic, Executive, Minimal, Two-column, Compact) with a gallery and accent
