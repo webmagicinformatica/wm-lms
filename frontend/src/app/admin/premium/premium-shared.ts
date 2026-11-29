@@ -73,10 +73,48 @@ export const PERIOD_LABELS: Record<MemberPeriod, string> = {
   custom: "Custom",
 };
 
-/** Only paths inside this area are accepted as a post-action return target. */
+/** Members dates are shown in India time (like the Revenue tab and the
+ * backend's SITE_TIMEZONE), so the server-rendered table and the Manage
+ * dialog in the browser always agree. */
+export const SITE_TIME_ZONE = "Asia/Kolkata";
+
+/** "31 Jan 2027" in India time. */
+export function formatDay(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: SITE_TIME_ZONE,
+  });
+}
+
+/** The onboarding summary ("Situation: …; Target roles: …") as label/value
+ * pairs. A part without a label (a "; " inside free text) joins the previous one. */
+export function summaryItems(summary: string): { label: string; value: string }[] {
+  const items: { label: string; value: string }[] = [];
+  for (const part of summary.split("; ")) {
+    const at = part.indexOf(": ");
+    if (at > 0 && at < 40) items.push({ label: part.slice(0, at), value: part.slice(at + 2) });
+    else if (items.length) items[items.length - 1].value += `; ${part}`;
+    else if (part.trim()) items.push({ label: "Answers", value: part });
+  }
+  return items;
+}
+
+/** Only paths inside this area are accepted as a post-action return target.
+ * Checked after normalising, so "/admin/premium/../..//evil.com" is refused. */
 export function safeReturnTo(value: FormDataEntryValue | null): string {
   const path = typeof value === "string" ? value : "";
-  return path.startsWith("/admin/premium") && !path.startsWith("//") ? path : "/admin/premium";
+  const fallback = "/admin/premium";
+  if (!path.startsWith("/")) return fallback;
+  let url: URL;
+  try {
+    url = new URL(path, "http://local");
+  } catch {
+    return fallback;
+  }
+  const inArea = url.pathname === "/admin/premium" || url.pathname.startsWith("/admin/premium/");
+  return url.origin === "http://local" && inArea ? `${url.pathname}${url.search}` : fallback;
 }
 
 /** `path` with a fresh ?notice= or ?error= flash (any old one removed). */

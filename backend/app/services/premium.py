@@ -1,7 +1,7 @@
 """Premium Career: prepaid passes (30 or 365 days) bought as one-time
 Razorpay orders (orders.premium_days). A paid pass creates or extends a
 PREMIUM Subscription row, so admins can also grant Premium manually from
-Admin > Subscriptions. Everything is hidden while
+Admin > Premium > Members. Everything is hidden while
 SiteFeatures.premium_enabled is off. Name, prices and the feature list
 are the PREMIUM plan definition."""
 
@@ -23,7 +23,7 @@ DEFAULT_PRICES = {"monthly": Decimal("399"), "yearly": Decimal("1999")}
 
 async def premium_plan(db: AsyncSession) -> SubscriptionPlanDefinition | None:
     """Premium Career's name, prices and feature list: the PREMIUM plan
-    (Admin > Subscriptions & Plans > Plans)."""
+    (Admin > Premium > Plan & prices)."""
     return await db.scalar(select(SubscriptionPlanDefinition).where(SubscriptionPlanDefinition.plan == SubscriptionPlan.PREMIUM))
 
 

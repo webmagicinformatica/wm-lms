@@ -10,7 +10,7 @@ import { requireRole } from "@/lib/dal";
 import { PLAN_FEATURE_KEYS } from "@/lib/plan-features";
 import { getSiteFeatures } from "@/lib/site-features";
 import type { SiteFeatures, SubscriptionPlanDefinitionAdmin } from "@/lib/types";
-import { PREMIUM_TABS } from "../premium-shared";
+import { PREMIUM_TABS, SITE_TIME_ZONE } from "../premium-shared";
 import { updatePlanDefinitionAction, updatePremiumCareerAction } from "./actions";
 
 export const metadata: Metadata = { title: "Premium plan & prices" };
@@ -193,7 +193,7 @@ function PlansTab({
                 <p>
                   Razorpay plan: <span className="font-mono">{plan.razorpay_plan_id ?? "not configured"}</span>
                 </p>
-                <p>Last updated {new Date(plan.updated_at).toLocaleString()}</p>
+                <p>Last updated {new Date(plan.updated_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: SITE_TIME_ZONE })}</p>
               </div>
             </section>
           );

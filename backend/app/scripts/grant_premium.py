@@ -7,7 +7,7 @@ Usage (Actions → Run a course setup script → grant_premium, "args" = user):
   the "@". Refuses if there's no match or more than one.
 - If the user already has Premium, the days are added to it; otherwise a new
   admin-granted (MANUAL) Premium pass is created. It shows in Admin →
-  Premium & Subscriptions → Members' passes and Learners → Premium Members.
+  Premium → Members.
 """
 
 import asyncio

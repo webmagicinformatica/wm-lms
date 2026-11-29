@@ -168,8 +168,14 @@ def _current_rows(now: datetime):
             .over(
                 partition_by=Subscription.user_id,
                 order_by=(
+                    # A live pass first (an open-ended one before a dated one,
+                    # like premium_subscription()); otherwise the pass that
+                    # actually ended last: when it was cancelled, else its end.
                     case((_live(now), 0), else_=1),
-                    Subscription.current_period_end.desc().nulls_first(),
+                    case((_live(now), Subscription.current_period_end), else_=None).desc().nulls_first(),
+                    func.coalesce(
+                        Subscription.cancelled_at, Subscription.current_period_end, Subscription.created_at
+                    ).desc(),
                     Subscription.created_at.desc(),
                 ),
             )
@@ -179,6 +185,14 @@ def _current_rows(now: datetime):
         .subquery()
     )
     return select(ranked.c.id).where(ranked.c.rn == 1)
+
+
+def _search(query, q: str | None):
+    """Narrows a query that joins User to learners whose name or email matches `q`."""
+    if q and q.strip():
+        pattern = contains_pattern(q.strip())
+        query = query.where(User.email.ilike(pattern, escape=LIKE_ESCAPE) | User.name.ilike(pattern, escape=LIKE_ESCAPE))
+    return query
 
 
 def _members_query(now: datetime, show: MemberFilter, q: str | None):
@@ -194,22 +208,21 @@ def _members_query(now: datetime, show: MemberFilter, q: str | None):
         query = query.where(_expiring(now))
     elif show == "expired":
         query = query.where(~_live(now))
-    if q:
-        pattern = contains_pattern(q.strip())
-        query = query.where(User.email.ilike(pattern, escape=LIKE_ESCAPE) | User.name.ilike(pattern, escape=LIKE_ESCAPE))
-    return query
+    return _search(query, q)
 
 
-async def _counts(db: AsyncSession, now: datetime) -> MemberCounts:
-    row = (
-        await db.execute(
-            select(
-                func.count(Subscription.id),
-                func.count(Subscription.id).filter(_live(now)),
-                func.count(Subscription.id).filter(_expiring(now)),
-            ).where(Subscription.id.in_(_current_rows(now)))
+async def _counts(db: AsyncSession, now: datetime, q: str | None = None) -> MemberCounts:
+    """Filter-chip counts, narrowed by the same search as the list."""
+    query = (
+        select(
+            func.count(Subscription.id),
+            func.count(Subscription.id).filter(_live(now)),
+            func.count(Subscription.id).filter(_expiring(now)),
         )
-    ).one()
+        .join(User, User.id == Subscription.user_id)
+        .where(Subscription.id.in_(_current_rows(now)))
+    )
+    row = (await db.execute(_search(query, q))).one()
     total, active, expiring = row
     return MemberCounts(all=total, active=active, expiring=expiring, expired=total - active)
 
@@ -251,17 +264,24 @@ async def _to_members(db: AsyncSession, subs: list[Subscription], now: datetime)
         else:
             state = "active"
         user_orders = orders.get(s.user_id, [])
-        # Orders paid while this pass existed (a purchase extends the live pass).
-        row_orders = [o for o in user_orders if (o.paid_at or o.created_at) >= s.created_at - timedelta(minutes=5)]
+        # Orders paid while this pass existed (a purchase extends the live pass);
+        # a pass that has ended doesn't claim orders paid after it ended.
+        ended_at = None if live else (s.cancelled_at or end)
+        row_orders = [
+            o
+            for o in user_orders
+            if (o.paid_at or o.created_at) >= s.created_at - timedelta(minutes=5)
+            and (ended_at is None or (o.paid_at or o.created_at) <= ended_at + timedelta(minutes=5))
+        ]
         total_days = round((end - s.created_at).total_seconds() / 86400) if end else None
         # The latest pass bought names the period; otherwise the pass's own length.
         period = _period_label(row_orders[0].premium_days if row_orders else total_days)
-        if end is None:
-            days_left = None
-        elif live:
-            days_left = max(0, (end - now).days + (1 if (end - now).seconds else 0))
-        else:
+        if not live:
             days_left = 0
+        elif end is None:
+            days_left = None
+        else:
+            days_left = max(0, (end - now).days + (1 if (end - now).seconds else 0))
         career = careers.get(s.user_id)
         onboarding: Onboarding = (
             "done"
@@ -328,7 +348,7 @@ async def list_members(
         total=total,
         page=page_params.page,
         page_size=page_params.page_size,
-        counts=await _counts(db, now),
+        counts=await _counts(db, now, q),
     )
 
 

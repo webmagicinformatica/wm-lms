@@ -6,14 +6,10 @@ import { useId, useRef } from "react";
 import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { cancelPremiumAction, extendPremiumAction } from "./actions";
-import type { PremiumMember } from "./premium-shared";
+import { formatDay as day, summaryItems, type PremiumMember } from "./premium-shared";
 
 const BUTTON =
   "inline-flex min-h-10 w-full items-center justify-center whitespace-nowrap rounded-md border border-border px-3 text-sm font-medium hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-50";
-
-function day(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-}
 
 /** "Manage" opens a small modal with the member's actions: extend by 30 days
  * or 1 year (renew if the pass has ended), edit the end date or note, cancel.
@@ -25,6 +21,7 @@ export function MemberActions({ m, returnTo }: { m: PremiumMember; returnTo: str
   const id = useId();
   const live = m.status === "active" || m.status === "expiring";
   const openEnded = live && m.ends === null;
+  const answers = summaryItems(m.summary);
   const hidden = (
     <>
       <input type="hidden" name="return_to" value={returnTo} />
@@ -69,6 +66,46 @@ export function MemberActions({ m, returnTo }: { m: PremiumMember; returnTo: str
               {state}
             </p>
           </div>
+
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 rounded-md bg-background px-3 py-2.5 text-sm">
+            <dt className="text-muted">Phone</dt>
+            <dd className="min-w-0 break-words">
+              {m.phone ? (
+                <a href={`tel:${m.phone}`} className="hover:text-accent hover:underline">
+                  {m.phone}
+                </a>
+              ) : (
+                <span className="text-muted">Not given</span>
+              )}
+            </dd>
+            <dt className="text-muted">CV</dt>
+            <dd>{m.has_cv ? "Has a CV" : <span className="text-muted">No CV yet</span>}</dd>
+            {answers.length === 0 && (
+              <>
+                <dt className="text-muted">Onboarding</dt>
+                <dd className="text-muted">No answers yet</dd>
+              </>
+            )}
+          </dl>
+
+          {answers.length > 0 && (
+            <details className="group rounded-md border border-border">
+              <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+                Onboarding answers
+                <span aria-hidden className="text-muted transition-transform group-open:rotate-180">
+                  ▾
+                </span>
+              </summary>
+              <dl className="flex max-h-56 flex-col gap-2 overflow-y-auto border-t border-border px-3 py-2.5 text-sm">
+                {answers.map((a, i) => (
+                  <div key={i}>
+                    <dt className="text-xs text-muted">{a.label}</dt>
+                    <dd className="break-words">{a.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          )}
 
           {!openEnded && (
             <div className="flex flex-col gap-2">

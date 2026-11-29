@@ -5,12 +5,14 @@ import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { requireRole } from "@/lib/dal";
-import { safeReturnTo, withNotice } from "./premium-shared";
+import { formatDay, safeReturnTo, withNotice } from "./premium-shared";
 
-function errorMessage(err: unknown): string {
+function errorMessage(err: unknown, invalidInput = "Please check the details and try again."): string {
   if (err instanceof ApiError) {
     const body = err.body as { detail?: unknown } | null;
     if (body && typeof body.detail === "string") return body.detail;
+    // FastAPI validation errors (422) carry a list of problems, not a sentence.
+    if (err.status === 422 || (body && Array.isArray(body.detail))) return invalidInput;
   }
   return "Something went wrong. Please try again.";
 }
@@ -48,7 +50,7 @@ export async function grantPremiumAction(formData: FormData) {
     }
     target = withNotice(returnTo, "notice", `Gave ${email} ${GRANT_LABELS[grant] ?? "Premium"}.`);
   } catch (err) {
-    target = withNotice(returnTo, "error", errorMessage(err));
+    target = withNotice(returnTo, "error", errorMessage(err, "Enter a valid email address."));
   }
   revalidatePath("/admin/premium", "layout");
   redirect(target);
@@ -64,7 +66,7 @@ export async function extendPremiumAction(userId: string, days: 30 | 365, formDa
       method: "POST",
       body: JSON.stringify({ days }),
     });
-    const ends = new Date(result.ends).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    const ends = formatDay(result.ends);
     target = withNotice(returnTo, "notice", `Added ${days === 365 ? "1 year" : "30 days"} for ${who}. Premium now ends ${ends}.`);
   } catch (err) {
     target = withNotice(returnTo, "error", errorMessage(err));

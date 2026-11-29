@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SortableHeader } from "@/components/admin/sortable-header";
 import type { SortDirection } from "@/lib/admin-list-params";
 import { MemberActions } from "./member-actions";
-import { PERIOD_LABELS, type MemberOnboarding, type MemberStatus, type PremiumMember } from "./premium-shared";
+import { formatDay, PERIOD_LABELS, type MemberOnboarding, type MemberStatus, type PremiumMember } from "./premium-shared";
 
 const STATUS: Record<MemberStatus, { label: string; tone: string }> = {
   active: { label: "Active", tone: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" },
@@ -22,7 +22,7 @@ const ONBOARDING: Record<MemberOnboarding, { label: string; tone: string }> = {
 const PILL = "inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium";
 
 function day(iso: string | null): string {
-  return iso ? new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "No end date";
+  return iso ? formatDay(iso) : "No end date";
 }
 
 /** A cancelled pass ended when it was cancelled, not on its old end date. */
@@ -31,8 +31,8 @@ function endDay(m: PremiumMember): string {
 }
 
 function daysLeft(m: PremiumMember): string {
-  if (m.days_left === null) return "No end";
   if (m.status === "expired" || m.status === "cancelled") return "–";
+  if (m.days_left === null) return "No end";
   return m.days_left === 1 ? "1 day" : `${m.days_left} days`;
 }
 
@@ -61,7 +61,7 @@ function Learner({ m }: { m: PremiumMember }) {
       </Link>
       <span className="block truncate text-xs text-muted">{m.email}</span>
       {m.target_roles.length > 0 && (
-        <span className="block truncate text-xs text-muted" title={m.summary}>
+        <span className="block truncate text-xs text-muted">
           Goal: {m.target_roles.join(", ")}
         </span>
       )}
