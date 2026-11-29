@@ -65,7 +65,7 @@ export default function LoginPage() {
       <div className="relative mx-auto flex w-full max-w-7xl">
         <AuthHeroPanel
           title="Learn. Build. Advance Your Career."
-          subtitle="Sign in to pick up where you left off — courses, hands-on labs, and career support."
+          subtitle="Sign in to pick up where you left off — courses, hands-on labs, and certificates."
         />
 
         <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6 sm:p-10">

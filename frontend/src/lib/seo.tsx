@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const SITE_NAME = "WebMagic Informatica";
 export const DEFAULT_DESCRIPTION =
-  "Live online training in Cloud, DevOps, and AI with real-world projects and career support.";
+  "Self-paced courses in Cloud, DevOps, and AI with hands-on labs, quizzes and certificates.";
 const DEFAULT_OG_IMAGE = "/marketing/hero.png";
 const MAX_DESCRIPTION_LENGTH = 160;
 

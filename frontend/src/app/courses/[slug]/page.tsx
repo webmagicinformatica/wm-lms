@@ -119,7 +119,12 @@ export default async function CourseDetailPage({
   const comingSoon = course.coming_soon === true;
   const heroFeatures = live
     ? FEATURES
-    : [{ icon: <PlayCircleIcon />, label: "Self-paced Video Lessons" }, ...FEATURES.slice(1)];
+    : [
+        { icon: <BeakerIcon />, label: "Hands-on labs in Codespaces" },
+        { icon: <QuizIcon />, label: "Quizzes" },
+        { icon: <TrophyIcon />, label: "Certificate of completion" },
+        { icon: <LockIcon />, label: "Lifetime access" },
+      ];
   const totalLessons = course.sections.reduce((sum, s) => sum + s.lessons.length, 0);
   // Backend-computed sum of lesson + quiz + lab durations (see
   // CourseCatalogItem.from_course in backend/app/schemas/course.py).
@@ -390,6 +395,9 @@ export default async function CourseDetailPage({
                   </span>
                 ))}
               </div>
+              <p className="text-xs text-white/75">
+                Designed and reviewed by Dabeer, produced with AI, every lab tested.
+              </p>
             </div>
 
             {course.highlights.length > 0 && (

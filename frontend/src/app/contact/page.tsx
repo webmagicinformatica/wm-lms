@@ -4,7 +4,6 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
 import {
-  BuildingIcon,
   ChatIcon,
   ChevronDownIcon,
   GraduationCapIcon,
@@ -44,13 +43,6 @@ const CHANNELS: {
     href: "https://wa.me/917021479126",
     external: true,
   },
-  {
-    icon: <BuildingIcon className="h-5 w-5" />,
-    iconBox: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-    title: "Corporate / Enterprise",
-    lines: ["info@webmagicinformatica.com", "For bulk training and business inquiries"],
-    href: "mailto:info@webmagicinformatica.com",
-  },
 ];
 
 const HIGHLIGHTS = [
@@ -81,11 +73,6 @@ const FAQS = [
     question: "What payment methods do you accept?",
     answer:
       "We accept all major cards, UPI, and net banking via Razorpay, along with monthly subscription plans for full-catalog access.",
-  },
-  {
-    question: "Do you offer corporate training?",
-    answer:
-      "Yes -- reach out through the Corporate/Enterprise channel below and our team will put together a custom training plan for your organization.",
   },
   {
     question: "Can I get a certificate after completing a course?",

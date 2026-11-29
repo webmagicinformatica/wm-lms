@@ -2,10 +2,10 @@ import { BeakerIcon, BriefcaseIcon, BroadcastIcon, TrophyIcon } from "@/componen
 import { AuthIllustration } from "@/components/auth/auth-illustration";
 
 const FEATURES = [
-  { icon: <BroadcastIcon className="h-5 w-5" />, title: "Expert-led Courses", description: "Learn from industry practitioners" },
-  { icon: <BeakerIcon className="h-5 w-5" />, title: "Hands-on Labs", description: "Practice in real environments" },
-  { icon: <BriefcaseIcon className="h-5 w-5" />, title: "Career Guidance", description: "Resume, LinkedIn, interview prep" },
-  { icon: <TrophyIcon className="h-5 w-5" />, title: "Career Support", description: "Get guidance and support to grow faster" },
+  { icon: <BroadcastIcon className="h-5 w-5" />, title: "Self-paced Courses", description: "Learn anytime, at your own speed" },
+  { icon: <BeakerIcon className="h-5 w-5" />, title: "Hands-on Labs", description: "Practice in real cloud environments" },
+  { icon: <BriefcaseIcon className="h-5 w-5" />, title: "Exam Prep", description: "Certification tracks for AWS, Azure, GCP and more" },
+  { icon: <TrophyIcon className="h-5 w-5" />, title: "Certificates", description: "Share your achievements on LinkedIn" },
 ];
 
 export function AuthHeroPanel({ title, subtitle }: { title: string; subtitle: string }) {
