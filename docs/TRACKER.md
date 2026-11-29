@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 18 | 6 | 6 | 7 |
+| 18 | 7 | 10 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -35,6 +35,16 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-07 | in_progress | 2c Lesson "Add these skills to my CV" (AI for Premium, upgrade for free) | Full stack | Claude |
 | P2-08 | in_progress | 2d Upgrade moments: lesson/course completion, mock-test results, job pages | Frontend | Claude |
 | P2-09 | todo | Learner and admin guides, changelog, test report, screenshots | Docs / Quality | Claude |
+
+## Phase 2b · CV builder and job page fixes (owner feedback 29 Nov)
+
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P2-10 | in_progress | CV upload doesn't extract experience at different companies properly (seen on account dab8106) | Backend / AI | Claude |
+| P2-11 | todo | CV Builder: each column must scroll on its own | Frontend | Claude |
+| P2-12 | todo | Better CV templates (current ones look poor) | Frontend | Claude |
+| P2-13 | todo | CV creator reworked into a proper editor (layout, live preview, flow) | Frontend | Claude |
+| P2-14 | todo | Job "Am I eligible?" page: too much white space; use the desktop width properly | Frontend | Claude |
 
 ## Phase 3 · Admin clarity
 
