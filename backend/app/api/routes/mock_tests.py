@@ -6,8 +6,10 @@ Public:   GET  /api/mock-tests                     published packs
                                                     readiness check status when signed in)
 Learner:  POST /api/mock-tests/{pack_id}/order      buy (Razorpay; verify via /api/orders/{id}/verify).
                                                     Only while Premium is switched off: with Premium on,
-                                                    mock tests are part of Premium and this (and
-                                                    redeem-credit) answers 409. Past buyers keep access.
+                                                    mock tests are part of Premium and this answers 409.
+                                                    Past buyers keep access.
+          POST /api/mock-tests/{pack_id}/redeem-credit  unlock with a referral credit (not a sale, so it
+                                                    works with Premium on too)
           POST /api/mock-exams/{exam_id}/attempts   start (or resume the running attempt)
           GET  /api/mock-attempts/{id}              questions + saved answers, or the graded result
           PUT  /api/mock-attempts/{id}/answer       save one answer / flag
@@ -382,7 +384,8 @@ async def readiness_status(db: AsyncSession, pack: MockTestPack, user: User) -> 
     running = next((r for r in rows if r.submitted_at is None and now <= r.deadline_at + GRACE), None)
     done = sorted((r for r in rows if r.submitted_at is not None), key=lambda r: r.submitted_at, reverse=True)
     latest = done[0] if done else None
-    next_at = next_check_at(latest.submitted_at) if latest else None
+    # The 7-day wait counts from the latest start of any check (rows are newest first).
+    next_at = next_check_at(rows[0].started_at) if rows else None
     if user.role == Role.ADMIN:
         next_at = None  # admins can always try it
     waiting = bool(next_at and next_at > now)
@@ -428,7 +431,7 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None, *,
             )
         )
     credits = 0
-    if user is not None and not owned and not premium_enabled:
+    if user is not None and not owned:  # credits stay usable while Premium is on
         credits = (await referral_stats(db, user))["credits_available"]
     titles = {e.id: e.title for e in pack.exams}
     exams = []
@@ -601,11 +604,13 @@ async def redeem_referral_credit(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> OrderCreateResponse:
-    """Unlocks a pack with a free mock-test credit earned from referrals."""
+    """Unlocks a pack for good with a free mock-test credit earned from
+    referrals. Not a sale, so it stays open while Premium is on (credits
+    already earned must stay usable); the AI tutor and study plan still
+    need Premium."""
     pack = await db.get(MockTestPack, pack_id)
     if pack is None or not pack.is_published:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")
-    await _refuse_sale_if_premium(db)
     if await user_owns_pack(db, user, pack.id):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="You already have these mock tests")
     if (await referral_stats(db, user))["credits_available"] < 1:

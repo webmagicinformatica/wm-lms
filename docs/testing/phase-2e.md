@@ -31,7 +31,8 @@ OpenAI-compatible endpoint stood in for the AI model. Accounts: `student@` (Prem
 | Request | Visitor | Free learner | Premium learner | Admin |
 |---|---|---|---|---|
 | `GET /api/mock-tests/{slug}` | 200, `access` null, samples/FAQ/facts present | 200, `access` null, `readiness.can_start` true | 200, `access` "premium" | 200, `access` "admin" |
-| `POST /api/mock-tests/{id}/order`, `/redeem-credit` | 401 | **409** "Mock tests are now included in Premium Career…" | 409 | 409 |
+| `POST /api/mock-tests/{id}/order` | 401 | **409** "Mock tests are now included in Premium Career…" | 409 | 409 |
+| `POST /api/mock-tests/{id}/redeem-credit` (after review) | 401 | 400 without a credit; 201 with one (pack unlocked as "purchased") | 409 (already has access) | 409 |
 | `POST /api/mock-exams/{id}/attempts` | 401 | 402 "Full mock exams are part of Premium Career…" | 201 | 201 |
 | `POST /api/mock-tests/{id}/readiness` | 401 | 201 (15 questions, 20 min); again → 409 "…again on 7 Dec 2026" | 201 | 201 (any time) |
 | Readiness submit | – | 200: percent, label, domain results, 3 reviewed (wrong first), 12 locked without answers/explanations; `emailed_at` set once | 200 | 200 |
@@ -62,10 +63,35 @@ added to the stop words so "high availability" no longer matches the High-Perfor
 | Admin list ("Included in Premium", Past buyers) and pack page (Readiness checks tile, Access) | `admin-mock-tests-*`, `admin-mock-pack-*` |
 | Sign-up returning to the pack page | `signup-return-*` |
 
+## Review fixes (second pass)
+
+Same set-up (fresh `lms_p2e_scratch` copy of the local DB, SAA-C03 imported, fake OpenAI-compatible model on a local
+port that counts calls, sleeps 1.5 s on tutor calls and answers prose to the study-plan prompt). Scratch DB dropped
+afterwards.
+
+| Finding | Fix | Check |
+|---|---|---|
+| 7-day rule bypass via abandoned, ungraded checks | `start_readiness` takes the per-learner advisory lock, grades every expired unsubmitted check first (emails after commit), and counts the 7 days from the latest `started_at` of any check; partial unique index `uq_mock_readiness_open (user_id, pack_id) WHERE submitted_at IS NULL`; IntegrityError → resume the winner. Pack status, result page and dashboard card use the same start-based date. | 6 concurrent starts → 6 × 201, **1** attempt. Deadline pushed into the past, start again → **409** "…again on 7 Dec 2026", the abandoned check graded (3 reviewed), still 1 row. |
+| Tutor daily cap race | Slot taken before the AI call: under `lock_member`, count today's rows (placeholders included), insert a placeholder (`answer=''`) on the attempt/question key, commit; fill it after the call, delete it on failure; a pending row → 409; placeholders older than 3 min are cleared; `tutor_state` hides placeholders. | 40 concurrent questions → **30 × 200, 10 × 429, 30 AI calls, 30 rows, 0 placeholders left**. Same question × 3 at once → 200, 409, 409 and **1** AI call; asking again → 200 (saved answer). |
+| Study plan re-calls the AI on every view after a failure | `mock_study_matches.matched_by` ('ai'/'keywords'); keyword fallback stored too; matched again at most once per 24 h; first match per pack under `pg_advisory_xact_lock(ns, pack)` with a re-read after the lock; upsert. | 4 concurrent + 3 sequential views with a prose-answering model → 7 × 200, **1** AI call, 4 rows `keywords`; rows aged 25 h → 1 more AI call. |
+| Referral credits stranded | `redeem-credit` no longer refuses while Premium is on; pack API returns `referral_credits` for any learner without access; pack page shows **Unlock free with a referral credit** above Get Premium; referrals page and `referrals.py` say what a credit earns (one certification's full exams for good; AI tutor and study plan come with Premium). | Free learner with 2 referred sign-ups: button shown (desktop/phone), click → pack "You have these mock tests for good". |
+| Results email one per day across all packs, unlocked | `sent_today` filtered by pack; check and claim under `lock_member`. Trigger description and docs say "one a day per exam", no queue. | Abandoned-then-graded check: `emailed_at` set. |
+| Copy names exams that aren't live | Plan feature line and `/mock-tests` meta description say "in-demand cloud certifications". | Migration re-run. |
+| Past buyers told they get the tutor and study plan | Those lines only when `premium_enabled && access in (null, premium, admin)`; past buyers see "The AI tutor and study plan come with Premium. See Premium". | Purchased view: lines absent, note shown. |
+| `educationalCredentialAwarded` in Course JSON-LD | Removed; `about: {"@type": "Thing", name: <certification>}` instead. | tsc/eslint. |
+| Re-import changes question ids | Questions updated in place by position (extras appended, ones past the new end deleted, count in the log); docs say not to reorder live files. | Re-import: md5 of all question ids unchanged, tutor rows kept (1 → 1). |
+| Flags on the readiness check vanish | Flag button, "Flagged" stat and legend hidden when `kind="readiness"`. | Running check: no "Flag for review" (desktop/phone). |
+
+Checks re-run: `npx tsc --noEmit` pass; eslint on changed files pass; `import app.main` pass; Alembic single head
+`f5c9d3a7b1e2`, upgrade → downgrade → upgrade on a scratch DB pass (index and `matched_by` present). Playwright at
+1280 and 390: `fix-pack-free-credit-*`, `fix-pack-purchased-*`, `fix-referrals-*`, `fix-readiness-no-flag-*`, 0 px
+horizontal overflow, no page errors (the dev overlay's "1 issue" is the pre-existing AdSense hydration warning).
+
 ## Notes and follow-ups
 
-- Referral rewards still promise "free mock-test packs", but redeeming is refused while Premium is on (P2-37 removed
-  pack sales and the redeem flow). The owner needs to decide what a referral credit earns now (e.g. Premium days).
+- Referral credits: fixed after review so earned credits still unlock a pack while Premium is on. The owner still
+  needs to decide what a credit should earn under Premium (keep packs, convert to Premium days, or stop new credits);
+  this needs a "Waiting on you" item in the tracker.
 - The study plan's lesson links are only as good as our catalogue: when no published lesson fits a domain the plan
   says "we'll link lessons here as our courses cover it". Linking a prep course to the certification (Paths &
   Certifications) also turns on the Practice cards on that course.

@@ -38,11 +38,12 @@ export type RunnerAttempt = Pick<
 >;
 
 /** `kind="readiness"`: the free 15-question check (its own save/submit and
- * result page; flags stay on screen only). */
+ * result page; no "flag for review", since the check doesn't store flags). */
 export function ExamRunner({ attempt, kind = "exam" }: { attempt: RunnerAttempt; kind?: "exam" | "readiness" }) {
   const save = kind === "readiness" ? saveReadinessAnswerAction : saveAnswerAction;
   const finish = kind === "readiness" ? submitReadinessAction : submitAttemptAction;
   const resultPath = kind === "readiness" ? `/mock-tests/readiness/${attempt.id}` : `/mock-tests/result/${attempt.id}`;
+  const canFlag = kind !== "readiness";
   const router = useRouter();
   const questions = attempt.questions ?? [];
   const [index, setIndex] = useState(0);
@@ -253,6 +254,7 @@ export function ExamRunner({ attempt, kind = "exam" }: { attempt: RunnerAttempt;
                 <p className="text-sm font-semibold text-muted">
                   Question {index + 1} of {questions.length}
                 </p>
+                {canFlag && (
                 <button
                   type="button"
                   onClick={() => toggleFlag(question.id)}
@@ -268,6 +270,7 @@ export function ExamRunner({ attempt, kind = "exam" }: { attempt: RunnerAttempt;
                   </svg>
                   {flagged.has(question.id) ? "Flagged" : "Flag for review"}
                 </button>
+                )}
               </div>
 
               <div
@@ -361,7 +364,7 @@ export function ExamRunner({ attempt, kind = "exam" }: { attempt: RunnerAttempt;
           {view === "review" && (
             <div className="flex flex-col gap-5">
               <h1 className="text-xl font-bold text-foreground">Review your answers</h1>
-              <div className="grid grid-cols-3 gap-3 text-center">
+              <div className={`grid ${canFlag ? "grid-cols-3" : "grid-cols-2"} gap-3 text-center`}>
                 <div className="rounded-xl border border-border bg-surface p-3">
                   <p className="text-2xl font-bold text-foreground">{answeredCount}</p>
                   <p className="text-xs text-muted">Answered</p>
@@ -370,10 +373,12 @@ export function ExamRunner({ attempt, kind = "exam" }: { attempt: RunnerAttempt;
                   <p className="text-2xl font-bold text-foreground">{questions.length - answeredCount}</p>
                   <p className="text-xs text-muted">Not answered</p>
                 </div>
-                <div className="rounded-xl border border-border bg-surface p-3">
-                  <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{flagged.size}</p>
-                  <p className="text-xs text-muted">Flagged</p>
-                </div>
+                {canFlag && (
+                  <div className="rounded-xl border border-border bg-surface p-3">
+                    <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{flagged.size}</p>
+                    <p className="text-xs text-muted">Flagged</p>
+                  </div>
+                )}
               </div>
 
               <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
@@ -442,7 +447,7 @@ export function ExamRunner({ attempt, kind = "exam" }: { attempt: RunnerAttempt;
             {navigator}
             <div className="flex flex-col gap-1 text-xs text-muted">
               <span className="flex items-center gap-2"><span className="h-3 w-3 rounded bg-accent/30" /> Answered</span>
-              <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-amber-500" /> Flagged</span>
+              {canFlag && <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full bg-amber-500" /> Flagged</span>}
             </div>
             <button
               type="button"

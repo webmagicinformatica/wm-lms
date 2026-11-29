@@ -11,7 +11,7 @@ import { ClockIcon, SparkleIcon } from "@/components/ui/icons";
 export const metadata: Metadata = pageMetadata({
   title: "Certification Mock Tests",
   description:
-    "Free readiness checks and full-length, timed practice exams for AWS, Azure, Google Cloud, Kubernetes and HashiCorp certifications, with explanations and results by domain.",
+    "Free readiness checks and full-length, timed practice exams for in-demand cloud certifications, with explanations and results by domain.",
   path: "/mock-tests",
 });
 

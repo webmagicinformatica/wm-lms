@@ -57,7 +57,7 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
 
 - **Free readiness check**: sign up (free) and take 15 questions from every exam domain in 20 minutes. You
   get a readiness score, a bar per domain, three questions explained (the ones you missed first) and an
-  email with your result. You can take it again every 7 days; the page shows the date.
+  email with your result. You can start it again 7 days after you last started it; the page shows the date.
 - **Sample questions**: every mock test page has 5 sample questions; tap **Show answer and explanation**.
 - **Full exams are included in Premium**: every full-length, timed exam for every certification, every
   answer explained, results by domain and unlimited retakes. Packs are no longer sold one by one. If you

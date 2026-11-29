@@ -1,11 +1,13 @@
 """Mock tests sell Premium (Phase 2e, P2-37 to P2-41)
 
 - mock_readiness_attempts: the free 15-question readiness check per pack
-  (question set stored per attempt; emailed_at marks the results email).
+  (question set stored per attempt; emailed_at marks the results email;
+  at most one ungraded attempt per learner and pack).
 - mock_tutor_messages: AI tutor explanations on the full-exam review screen
-  (Premium; one per attempt and question, today's rows count toward 30/day).
+  (Premium; one per attempt and question, today's rows count toward 30/day;
+  an empty answer is a placeholder while the AI answers).
 - mock_study_matches: lessons matched to each exam domain, once per pack
-  (the study plan after every full exam).
+  (the study plan after every full exam); matched_by is 'ai' or 'keywords'.
 - Email trigger mock_readiness_result (editable; added only if missing).
 - The Premium plan's mock test feature line mentions the AI tutor and study
   plan, only if the admin hasn't changed it from the original wording.
@@ -32,7 +34,7 @@ OLD_FEATURE = (
     "Google Cloud and more."
 )
 NEW_FEATURE = (
-    "Every certification mock test: Full-length, timed practice exams for AWS, Azure, Kubernetes and more, with "
+    "Every certification mock test: Full-length, timed practice exams for in-demand cloud certifications, with "
     "an AI tutor that explains your mistakes and a study plan after every exam."
 )
 
@@ -40,8 +42,8 @@ TRIGGER = {
     "key": "mock_readiness_result",
     "label": "Mock tests: readiness check result",
     "description": (
-        "Sent straight after a learner finishes a free 15-question readiness check (at most one a day; not sent "
-        "if they turned off email reminders under Profile > Notifications). Variables: {{user_name}}, "
+        "Sent straight after a learner finishes a free 15-question readiness check (at most one a day per exam; "
+        "not sent if they turned off email reminders under Profile > Notifications). Variables: {{user_name}}, "
         "{{exam_code}} (e.g. SAA-C03), {{certification_title}}, {{readiness_percent}} (e.g. 67%), "
         "{{readiness_label}} (e.g. 'Almost exam-ready'), {{score_line}} (e.g. '10 of 15 correct'), "
         "{{domain_lines}} (one <li> per exam domain with its score), {{weakest_domain}}, {{next_step}} "
@@ -82,6 +84,13 @@ def upgrade() -> None:
     )
     op.create_index("ix_mock_readiness_user_pack", "mock_readiness_attempts", ["user_id", "pack_id", "started_at"])
     op.create_index("ix_mock_readiness_attempts_pack_id", "mock_readiness_attempts", ["pack_id"])
+    op.create_index(
+        "uq_mock_readiness_open",
+        "mock_readiness_attempts",
+        ["user_id", "pack_id"],
+        unique=True,
+        postgresql_where=sa.text("submitted_at IS NULL"),
+    )
 
     op.create_table(
         "mock_tutor_messages",
@@ -104,6 +113,7 @@ def upgrade() -> None:
         sa.Column("pack_id", sa.Uuid(), sa.ForeignKey("mock_test_packs.id", ondelete="CASCADE"), nullable=False),
         sa.Column("domain", sa.String(255), nullable=False),
         sa.Column("lessons", sa.JSON(), nullable=False, server_default="[]"),
+        sa.Column("matched_by", sa.String(16), nullable=False, server_default="ai"),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.func.now()),
         sa.UniqueConstraint("pack_id", "domain", name="uq_mock_study_match"),
     )
@@ -151,6 +161,7 @@ def downgrade() -> None:
     op.drop_table("mock_study_matches")
     op.drop_index("ix_mock_tutor_user_created", "mock_tutor_messages")
     op.drop_table("mock_tutor_messages")
+    op.drop_index("uq_mock_readiness_open", "mock_readiness_attempts")
     op.drop_index("ix_mock_readiness_attempts_pack_id", "mock_readiness_attempts")
     op.drop_index("ix_mock_readiness_user_pack", "mock_readiness_attempts")
     op.drop_table("mock_readiness_attempts")

@@ -120,19 +120,26 @@ async def import_pack(db: AsyncSession, name: str, data: dict) -> list[str]:
             exam = MockExam(title=exam_data["title"], questions=[])
             pack.exams.append(exam)
         exam.order = order
-        exam.questions = [
-            MockQuestion(
-                order=i,
-                type=q.get("type", "single"),
-                choose=q.get("choose", 1) if q.get("type") == "multiple" else 1,
-                domain=q.get("domain"),
-                prompt=q["prompt"],
-                options=q["options"],
-                correct=sorted(q["correct"]),
-                explanation=q.get("explanation"),
-                references=q.get("references", []),
-            )
-            for i, q in enumerate(exam_data["questions"])
-        ]
-        log.append(f"     {data['exam_code']} › {exam.title}: {len(exam.questions)} questions")
+        # Update questions in place by position, so their ids survive a
+        # re-import: readiness checks store question ids, and saved AI tutor
+        # answers and attempts' answers are keyed by them. Only questions
+        # past the new end are deleted (and their tutor answers with them).
+        current = sorted(exam.questions, key=lambda q: q.order)
+        kept: list[MockQuestion] = []
+        for i, q in enumerate(exam_data["questions"]):
+            question = current[i] if i < len(current) else MockQuestion()
+            question.order = i
+            question.type = q.get("type", "single")
+            question.choose = q.get("choose", 1) if q.get("type") == "multiple" else 1
+            question.domain = q.get("domain")
+            question.prompt = q["prompt"]
+            question.options = q["options"]
+            question.correct = sorted(q["correct"])
+            question.explanation = q.get("explanation")
+            question.references = q.get("references", [])
+            kept.append(question)
+        removed = len(current) - len(kept)
+        exam.questions = kept
+        note = f" ({removed} removed from the end)" if removed > 0 else ""
+        log.append(f"     {data['exam_code']} › {exam.title}: {len(exam.questions)} questions{note}")
     return log

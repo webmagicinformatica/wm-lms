@@ -1,13 +1,15 @@
 """Mock tests sell Premium (Phase 2e; logic in app/services/mock_readiness.py).
 
 Free readiness check (signed-in learners, every pack):
-  POST /api/mock-tests/{pack_id}/readiness     start (or resume); 409 within 7 days of the last one
+  POST /api/mock-tests/{pack_id}/readiness     start (or resume); 409 within 7 days of the last start
+                                               (abandoned, expired checks are graded first)
   GET  /api/mock-readiness/{id}                questions + saved answers, or the result (3 questions
                                                reviewed, the rest locked)
   PUT  /api/mock-readiness/{id}/answer         save one answer
   POST /api/mock-readiness/{id}/submit         grade (+ the mock_readiness_result email)
 Premium extras on a graded full exam:
-  POST /api/mock-attempts/{id}/tutor           AI tutor on one question (30 a day)
+  POST /api/mock-attempts/{id}/tutor           AI tutor on one question (30 a day; the slot is taken
+                                               before the AI call, 409 while one is being answered)
   GET  /api/mock-attempts/{id}/study-plan      weakest domains first, matching lessons, next exam
 Placement:
   GET  /api/mock-tests/for-course/{course_id}  the "Practice for <exam>" card (null when none)
@@ -19,8 +21,9 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -55,11 +58,15 @@ from app.services.mock_readiness import (
     weakest_domain,
 )
 from app.services.premium import has_premium
+from app.services.premium_notifications import lock_member
 from app.services.site_features import get_site_features
 
 router = APIRouter(prefix="/api", tags=["mock-readiness"])
 
 GRACE = timedelta(seconds=30)
+# A tutor placeholder older than this is a request that died mid-call: it
+# is cleared and the question can be asked again.
+TUTOR_PENDING_STALE = timedelta(minutes=3)
 
 
 def _now() -> datetime:
@@ -129,7 +136,7 @@ class ReadinessAttemptRead(BaseModel):
 class ReadinessAnswer(BaseModel):
     question_id: UUID
     selected: list[int] | None = None
-    flagged: bool | None = None  # accepted for the shared exam screen; not stored
+    flagged: bool | None = None  # accepted but not stored (the check has no "flag for review")
 
 
 class TutorAsk(BaseModel):
@@ -244,6 +251,27 @@ async def _grade_if_expired(db: AsyncSession, attempt: MockReadinessAttempt, use
         await _finish(db, attempt, user)
 
 
+async def _grade_abandoned(db: AsyncSession, user_id: UUID, pack: MockTestPack) -> list[MockReadinessAttempt]:
+    """Grade (no commit, no email) every check of this learner and pack whose
+    time ran out without a submit. Returns them so the caller can email
+    after committing."""
+    expired = list(
+        await db.scalars(
+            select(MockReadinessAttempt)
+            .where(
+                MockReadinessAttempt.user_id == user_id,
+                MockReadinessAttempt.pack_id == pack.id,
+                MockReadinessAttempt.submitted_at.is_(None),
+                MockReadinessAttempt.deadline_at + GRACE < _now(),
+            )
+            .options(selectinload(MockReadinessAttempt.pack).options(*PACK_LOAD))
+        )
+    )
+    for attempt in expired:
+        grade_readiness(attempt, _questions_of(attempt), _domain_order(attempt.pack))
+    return expired
+
+
 async def _readiness_read(db: AsyncSession, attempt: MockReadinessAttempt, user: User) -> ReadinessAttemptRead:
     from app.api.routes.mock_tests import pack_access
 
@@ -307,15 +335,16 @@ async def _readiness_read(db: AsyncSession, attempt: MockReadinessAttempt, user:
     base.premium_enabled = bool((await get_site_features(db)).premium_enabled)
     base.full_exam_count = len(pack.exams)
     base.first_exam_id = pack.exams[0].id if pack.exams else None
-    later = await _last_submitted(db, attempt.user_id, pack.id)
-    nxt = next_check_at(later)
+    nxt = next_check_at(await _last_started(db, attempt.user_id, pack.id))
     base.next_available_at = nxt if nxt and nxt > _now() and user.role != Role.ADMIN else None
     return base
 
 
-async def _last_submitted(db: AsyncSession, user_id: UUID, pack_id: UUID) -> datetime | None:
+async def _last_started(db: AsyncSession, user_id: UUID, pack_id: UUID) -> datetime | None:
+    """The 7-day wait counts from the latest start of any check (graded,
+    abandoned or running), so an unsubmitted check can't skip it."""
     return await db.scalar(
-        select(func.max(MockReadinessAttempt.submitted_at)).where(
+        select(func.max(MockReadinessAttempt.started_at)).where(
             MockReadinessAttempt.user_id == user_id, MockReadinessAttempt.pack_id == pack_id
         )
     )
@@ -333,32 +362,55 @@ async def start_readiness(
     pack = await db.scalar(select(MockTestPack).where(MockTestPack.id == pack_id).options(*PACK_LOAD))
     if pack is None or (not pack.is_published and user.role != Role.ADMIN):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")
+    # One start at a time per learner (held until the commit below), and the
+    # partial unique index uq_mock_readiness_open backs it up.
+    await lock_member(db, user.id)
     now = _now()
+    graded = await _grade_abandoned(db, user.id, pack)
     running = await db.scalar(
         select(MockReadinessAttempt).where(
             MockReadinessAttempt.user_id == user.id,
             MockReadinessAttempt.pack_id == pack.id,
             MockReadinessAttempt.submitted_at.is_(None),
-            MockReadinessAttempt.deadline_at + GRACE >= now,
         )
     )
+    refused: str | None = None
     if running is None:
-        last = await _last_submitted(db, user.id, pack.id)
-        nxt = next_check_at(last)
-        if nxt and nxt > now and user.role != Role.ADMIN:
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
-                detail=f"You took this readiness check recently. You can take it again on {india_date(nxt)}.",
-            )
+        nxt = next_check_at(await _last_started(db, user.id, pack.id))
         ids = readiness_question_ids(pack)
-        if not ids:
+        if nxt and nxt > now and user.role != Role.ADMIN:
+            refused = f"You took this readiness check recently. You can take it again on {india_date(nxt)}."
+        elif not ids:
+            await db.commit()
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="This pack has no questions yet")
-        running = MockReadinessAttempt(
-            user_id=user.id, pack_id=pack.id, started_at=now, deadline_at=now + timedelta(minutes=READINESS_MINUTES),
-            question_ids=ids, answers={},
-        )
-        db.add(running)
+        else:
+            running = MockReadinessAttempt(
+                user_id=user.id, pack_id=pack.id, started_at=now,
+                deadline_at=now + timedelta(minutes=READINESS_MINUTES), question_ids=ids, answers={},
+            )
+            db.add(running)
+    try:
         await db.commit()
+    except IntegrityError:
+        # Another start won the race (another app instance): resume theirs.
+        await db.rollback()
+        running = await db.scalar(
+            select(MockReadinessAttempt).where(
+                MockReadinessAttempt.user_id == user.id,
+                MockReadinessAttempt.pack_id == pack.id,
+                MockReadinessAttempt.submitted_at.is_(None),
+            )
+        )
+        graded = []
+        if running is None:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Please try again.") from None
+    # Results emails for checks that were abandoned and only graded now.
+    for attempt in graded:
+        owner = user if attempt.user_id == user.id else await db.get(User, attempt.user_id)
+        if owner is not None:
+            await send_readiness_email(db, attempt, owner, attempt.pack, member=await _is_member(db, owner))
+    if refused:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=refused)
     return await _readiness_read(db, await _load_readiness(db, running.id, user), user)
 
 
@@ -438,6 +490,7 @@ async def tutor_state(db: AsyncSession, attempt: MockAttempt, user: User) -> dic
     answers = {
         str(m.question_id): m.answer
         for m in await db.scalars(select(MockTutorMessage).where(MockTutorMessage.attempt_id == attempt.id))
+        if m.answer  # an empty answer is a placeholder (being answered now)
     }
     used = await _tutor_used_today(db, user)
     remaining = TUTOR_DAILY_LIMIT if user.role == Role.ADMIN else max(0, TUTOR_DAILY_LIMIT - used)
@@ -469,20 +522,39 @@ async def ask_tutor(
     question = next((q for q in attempt.exam.questions if q.id == payload.question_id), None)
     if question is None:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Unknown question")
-    used = await _tutor_used_today(db, user)
     unlimited = user.role == Role.ADMIN
+    exam_code = attempt.exam.pack.exam_code
+    selected = (attempt.answers or {}).get(str(question.id), [])
 
     def remaining(n: int) -> int:
         return TUTOR_DAILY_LIMIT if unlimited else max(0, TUTOR_DAILY_LIMIT - n)
 
+    cfg = await active_provider(db)
+    # Take today's slot before calling the AI: under the per-learner lock,
+    # count today's rows (placeholders included) and insert a placeholder on
+    # the (attempt, question) key, then commit (which releases the lock).
+    await lock_member(db, user.id)
+    now = _now()
     saved = await db.scalar(
-        select(MockTutorMessage).where(
-            MockTutorMessage.attempt_id == attempt.id, MockTutorMessage.question_id == question.id
-        )
+        select(MockTutorMessage)
+        .where(MockTutorMessage.attempt_id == attempt.id, MockTutorMessage.question_id == question.id)
+        .execution_options(populate_existing=True)
     )
+    if saved is not None and not saved.answer and saved.created_at + TUTOR_PENDING_STALE < now:
+        await db.delete(saved)  # a request that died mid-call
+        await db.flush()
+        saved = None
+    used = await _tutor_used_today(db, user)
     if saved is not None:
+        await db.commit()
+        if not saved.answer:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="The AI tutor is already answering this question. Give it a few seconds.",
+            )
         return TutorAnswer(question_id=question.id, answer=saved.answer, remaining_today=remaining(used), daily_limit=TUTOR_DAILY_LIMIT)
     if used >= TUTOR_DAILY_LIMIT and not unlimited:
+        await db.commit()
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail=(
@@ -490,34 +562,55 @@ async def ask_tutor(
                 "It resets at midnight (India time). The written explanation is always there."
             ),
         )
-    cfg = await active_provider(db)
     if cfg is None:
+        await db.commit()
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="The AI tutor isn't available right now. The written explanation is below.",
         )
-    system, user_text = tutor_prompt(attempt.exam.pack.exam_code, question, (attempt.answers or {}).get(str(question.id), []))
+    slot = await db.scalar(
+        insert(MockTutorMessage)
+        .values(user_id=user.id, attempt_id=attempt.id, question_id=question.id, answer="", created_at=now)
+        .on_conflict_do_nothing(constraint="uq_mock_tutor_attempt_question")
+        .returning(MockTutorMessage.id)
+    )
+    await db.commit()
+    if slot is None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="The AI tutor is already answering this question. Give it a few seconds.",
+        )
+
+    async def give_back() -> None:
+        await db.rollback()
+        await db.execute(delete(MockTutorMessage).where(MockTutorMessage.id == slot, MockTutorMessage.answer == ""))
+        await db.commit()
+
+    system, user_text = tutor_prompt(exam_code, question, selected)
     try:
         result = await complete(cfg, system, user_text, max_tokens=700)
     except AIProviderError as exc:
+        await give_back()
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="The AI tutor couldn't answer just now. Please try again in a minute.",
         ) from exc
+    except BaseException:
+        await give_back()
+        raise
     text = (result.text or "").strip()
     if not text:
+        await give_back()
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="The AI tutor couldn't answer just now. Please try again in a minute.",
         )
     await db.execute(
-        insert(MockTutorMessage)
+        update(MockTutorMessage)
+        .where(MockTutorMessage.id == slot)
         .values(
-            user_id=user.id, attempt_id=attempt.id, question_id=question.id, answer=text,
-            provider_name=cfg.name, input_tokens=result.input_tokens, output_tokens=result.output_tokens,
-            created_at=_now(),
+            answer=text, provider_name=cfg.name, input_tokens=result.input_tokens, output_tokens=result.output_tokens
         )
-        .on_conflict_do_nothing(constraint="uq_mock_tutor_attempt_question")
     )
     await db.commit()
     return TutorAnswer(question_id=question.id, answer=text, remaining_today=remaining(used + 1), daily_limit=TUTOR_DAILY_LIMIT)
@@ -619,7 +712,7 @@ async def _practice_card(db: AsyncSession, pack: MockTestPack, user: User | None
         card.latest_percent = latest.percent
         card.latest_label = readiness_label(latest.percent or 0, pack.pass_percent)
         card.latest_attempt_id = latest.id
-        nxt = next_check_at(latest.submitted_at)
+        nxt = next_check_at(await _last_started(db, user.id, pack.id))
         if nxt and nxt > _now() and user.role != Role.ADMIN:
             card.next_available_at = nxt
     return card

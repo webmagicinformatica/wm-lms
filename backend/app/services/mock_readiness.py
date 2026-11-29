@@ -17,12 +17,17 @@ Study plan (P2-39)
   published courses. The AI matches lessons to every domain of a pack in one
   call; the result is cached in mock_study_matches. Without an AI model (or
   if the call fails) lessons are matched by keywords on lesson and course
-  titles, not cached, so the AI match is used once it's available.
+  titles, and that is cached too (matched_by = "keywords"); the AI is tried
+  again at most once every 24 hours per pack. The first match of a pack runs
+  under a per-pack advisory lock, so views at the same moment wait for one
+  AI call instead of each making their own.
 
 AI tutor (P2-39)
   One explanation per question of a graded full exam (question, options,
   correct answer, the learner's answer and our explanation go to the model).
-  Premium members only, TUTOR_DAILY_LIMIT a day (India day).
+  Premium members only, TUTOR_DAILY_LIMIT a day (India day). The day's slot
+  is taken (a placeholder row, under the per-learner advisory lock) before
+  the AI is called, so parallel requests can't go over the limit.
 """
 
 import html
@@ -31,7 +36,7 @@ import logging
 import re
 from datetime import datetime, time, timedelta, timezone
 
-from sqlalchemy import exists, select, update
+from sqlalchemy import exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -42,6 +47,7 @@ from app.models.mock_test import MockQuestion, MockReadinessAttempt, MockStudyMa
 from app.models.user import User
 from app.services.ai_providers import AIProviderError, active_provider, complete
 from app.services.mailer import trigger_email
+from app.services.premium_notifications import lock_member
 from app.services.site_visits import IST
 
 log = logging.getLogger(__name__)
@@ -52,6 +58,8 @@ READINESS_COOLDOWN = timedelta(days=7)
 READINESS_REVIEWED = 3
 SAMPLE_COUNT = 5
 TUTOR_DAILY_LIMIT = 30
+STUDY_MATCH_RETRY = timedelta(hours=24)  # retry the AI after a keyword fallback
+STUDY_LOCK_NS = 0x4D4B5354  # pg advisory lock namespace for study matching ("MKST")
 LETTERS = "ABCDEFGHIJ"
 
 
@@ -198,8 +206,9 @@ def weakest_domain(domain_results: list[dict] | None) -> str | None:
     return min(rows, key=lambda d: (d["correct"] / d["total"], -d["total"]))["domain"]
 
 
-def next_check_at(last_submitted: datetime | None) -> datetime | None:
-    return last_submitted + READINESS_COOLDOWN if last_submitted else None
+def next_check_at(last_started: datetime | None) -> datetime | None:
+    """When the next check can start: 7 days after the last one started."""
+    return last_started + READINESS_COOLDOWN if last_started else None
 
 
 # ---------- results email -----------------------------------------------------------
@@ -209,20 +218,25 @@ async def send_readiness_email(
     db: AsyncSession, attempt: MockReadinessAttempt, user: User, pack: MockTestPack, *, member: bool
 ) -> bool:
     """The `mock_readiness_result` email, once per attempt and at most one a
-    day per learner (India day); skipped if they turned off email reminders.
-    Returns whether it was queued."""
+    day per learner and pack (India day); skipped if they turned off email
+    reminders. The sent-today check and the claim run under the per-learner
+    advisory lock (premium_notifications.lock_member). Returns whether it
+    was queued."""
     if not user.notify_reminders_email or attempt.submitted_at is None:
         return False
     now = _now()
+    await lock_member(db, user.id)
     sent_today = await db.scalar(
         select(
             exists().where(
                 MockReadinessAttempt.user_id == user.id,
+                MockReadinessAttempt.pack_id == attempt.pack_id,
                 MockReadinessAttempt.emailed_at >= ist_day_start(now),
             )
         )
     )
     if sent_today:
+        await db.commit()  # releases the lock
         return False
     claimed = await db.scalar(
         update(MockReadinessAttempt)
@@ -267,7 +281,7 @@ async def send_readiness_email(
         "domain_lines": "".join(lines),
         "weakest_domain": weakest_domain(attempt.domain_results) or "the domains you missed",
         "next_step": next_step,
-        "next_check_on": india_date(attempt.submitted_at + READINESS_COOLDOWN),
+        "next_check_on": india_date(attempt.started_at + READINESS_COOLDOWN),
         "result_url": f"{site}/mock-tests/readiness/{attempt.id}",
         "exam_url": f"{site}/mock-tests/{slug}",
         "premium_url": f"{site}/premium?from=mock-email-{slug}",
@@ -396,28 +410,67 @@ async def _ai_matches(db: AsyncSession, pack: MockTestPack, domains: list[str], 
     return out
 
 
+def _study_lock_key(pack_id) -> int:
+    return int.from_bytes(pack_id.bytes[:4], "big", signed=True)
+
+
+async def _cached_matches(db: AsyncSession, pack: MockTestPack, domains: list[str]) -> tuple[dict[str, list[dict]], str] | None:
+    """The stored match when it covers every domain and is still good: an AI
+    match always, a keyword match for 24 hours (then the AI is tried again)."""
+    rows = {
+        m.domain: m
+        for m in await db.scalars(
+            select(MockStudyMatch)
+            .where(MockStudyMatch.pack_id == pack.id)
+            .execution_options(populate_existing=True)
+        )
+    }
+    if not all(d in rows for d in domains):
+        return None
+    by = "ai" if all(rows[d].matched_by == "ai" for d in domains) else "keywords"
+    if by == "keywords":
+        oldest = min(rows[d].created_at for d in domains)
+        if oldest + STUDY_MATCH_RETRY <= _now():
+            return None  # match again (cheap without an AI model; one AI try a day with one)
+    return {d: rows[d].lessons for d in domains}, by
+
+
 async def domain_lessons(db: AsyncSession, pack: MockTestPack) -> tuple[dict[str, list[dict]], str]:
-    """Lessons per domain and how they were matched ('ai' or 'keywords')."""
+    """Lessons per domain and how they were matched ('ai' or 'keywords').
+    Both outcomes are stored; the matching itself runs under a per-pack
+    advisory lock, so concurrent first views make one AI call between them."""
     domains = [str(d.get("name")) for d in pack.domains or [] if d.get("name")]
     if not domains:
         return {}, "keywords"
-    cached = {
-        m.domain: m.lessons
-        for m in await db.scalars(select(MockStudyMatch).where(MockStudyMatch.pack_id == pack.id))
-    }
-    if all(d in cached for d in domains):
-        return {d: cached[d] for d in domains}, "ai"
+    cached = await _cached_matches(db, pack, domains)
+    if cached is not None:
+        return cached
+    # Held until the commit below; a second view waits here, then reads the
+    # row the first one stored.
+    await db.execute(select(func.pg_advisory_xact_lock(STUDY_LOCK_NS, _study_lock_key(pack.id))))
+    cached = await _cached_matches(db, pack, domains)
+    if cached is not None:
+        await db.commit()
+        return cached
     lessons = await candidate_lessons(db, pack)
     matched = await _ai_matches(db, pack, domains, lessons)
-    if matched is not None:
-        await db.execute(
-            insert(MockStudyMatch)
-            .values([{"pack_id": pack.id, "domain": d, "lessons": matched.get(d, []), "created_at": _now()} for d in domains])
-            .on_conflict_do_nothing(constraint="uq_mock_study_match")
+    by = "ai"
+    if matched is None:
+        matched, by = {d: keyword_matches(d, lessons) for d in domains}, "keywords"
+    stmt = insert(MockStudyMatch).values(
+        [
+            {"pack_id": pack.id, "domain": d, "lessons": matched.get(d, []), "matched_by": by, "created_at": _now()}
+            for d in domains
+        ]
+    )
+    await db.execute(
+        stmt.on_conflict_do_update(
+            constraint="uq_mock_study_match",
+            set_={"lessons": stmt.excluded.lessons, "matched_by": stmt.excluded.matched_by, "created_at": stmt.excluded.created_at},
         )
-        await db.commit()
-        return matched, "ai"
-    return {d: keyword_matches(d, lessons) for d in domains}, "keywords"
+    )
+    await db.commit()
+    return matched, by
 
 
 # ---------- AI tutor -----------------------------------------------------------------

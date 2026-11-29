@@ -19,9 +19,13 @@ Mock tests are part of **Premium Career** ("Learn → Get certified → Get hire
 | Bought a pack before (PAID order) | Free | That pack, for good | All | Locked (static explanations only) |
 | Premium member, admin | Free (admins any time) | Every pack | All | Yes (30 tutor questions a day) |
 
-- Packs are **not sold** while Premium is switched on: `POST /api/mock-tests/{id}/order` and `/redeem-credit` answer
-  409 ("Mock tests are now included in Premium Career…"). Old orders stay in **Orders**, and `pack_access` /
-  `user_owns_pack` still honour them.
+- Packs are **not sold** while Premium is switched on: `POST /api/mock-tests/{id}/order` answers 409 ("Mock tests are
+  now included in Premium Career…"). Old orders stay in **Orders**, and `pack_access` / `user_owns_pack` still honour
+  them.
+- **Referral credits** stay usable while Premium is on (a redeem isn't a sale): a learner without access who has a
+  credit sees **Unlock free with a referral credit** on the pack page, and `/redeem-credit` unlocks that pack for good
+  (like a past purchase: full exams and explanations, no AI tutor or study plan). What a credit should earn under
+  Premium (keep packs, convert to Premium days, or stop new credits) is an open owner question.
 - **Premium switched off** (Settings → Site features): the site falls back to the old behaviour so mock tests are never
   stranded: the pack page shows the price with Buy (and referral credits), the admin sees the price field again.
 - Every page shows at most one upgrade prompt; the Get Premium links carry `?from=mock-<slug>` (pack page and readiness
@@ -34,26 +38,36 @@ Mock tests are part of **Premium Career** ("Learn → Get certified → Get hire
   across domains by weight (Sainte-Laguë, capped by how many questions a domain has; equal shares by question count
   when a pack has no weights), questions picked evenly through each domain's list. The 5 public sample questions are
   left out when the pack has at least 35 questions. Each attempt stores the ids it used.
-- Signed-in learners only; retake **7 days** after the last one (the page says when). Same exam screen as a full exam
-  (flags stay on screen only).
+- Signed-in learners only; a new check can start **7 days** after the last one *started* (the page says when). A check
+  that ran out of time without a submit is graded when it's opened again or when the learner tries to start another,
+  and it still counts toward the 7 days, so abandoning a check never gives an extra result. At most one ungraded check
+  per learner and pack (partial unique index `uq_mock_readiness_open`; starts are serialised by the per-learner advisory
+  lock). Same exam screen as a full exam, without "Flag for review" (the check doesn't store flags).
 - Result: overall readiness (ring against the pass mark, label "Exam-ready" / "Almost exam-ready" / "Getting there" /
   "Not ready yet"), a bar per domain, **3 questions reviewed** with explanations (wrong answers first, then skipped,
   then right), the rest listed with their outcome but locked. Below the score: the Premium prompt for learners
   without access, or **Start full exam** for members and past buyers.
 - **Results email**: editable trigger `mock_readiness_result` (Settings → Email & notifications → Email triggers).
-  Sent once per check, at most one a day per learner (India day), and not if they turned off email reminders
-  (Profile → Notifications). Variables are listed on the trigger.
+  Sent once per check, at most one a day per learner **and pack** (India day), and not if they turned off email
+  reminders (Profile → Notifications). The sent-today check and the claim run under the per-learner advisory lock. A
+  second result for the same pack on the same day (e.g. an abandoned check graded later) gets no email; there's no
+  queue. Variables are listed on the trigger.
 
 ## Premium extras on a full exam
 
 - **Ask the AI tutor** under every reviewed question: the question, options, correct answer, the learner's answer and
   our explanation go to the active AI model (Admin → AI Models). Saved per attempt and question (asking again is free);
-  30 new questions a day per member (India day), with a friendly message at the limit. Non-members see a locked button
-  and no AI call is made (the endpoint answers 402 before anything else).
+  30 new questions a day per member (India day), with a friendly message at the limit. The day's slot is taken before
+  the AI is called (a placeholder row with an empty answer, inserted under the per-learner advisory lock), so parallel
+  requests can't go over the limit; a second request for a question that's being answered gets 409, and a failed AI
+  call gives the slot back. Non-members see a locked button and no AI call is made (the endpoint answers 402 before
+  anything else).
 - **Study plan** after every full exam: domains weakest first (ties: the heavier domain), each linked to up to 3 lessons
   from our published courses (the certification's own courses first), then the **next exam to take** (one not taken
   yet, else the lowest score). Lessons are matched by the AI once per pack for all domains and cached in
-  `mock_study_matches`; without an AI model they're matched by keywords on lesson and course titles (not cached).
+  `mock_study_matches` (`matched_by = 'ai'`). Without an AI model, or if the AI call fails, they're matched by keywords
+  on lesson and course titles and that is cached too (`matched_by = 'keywords'`); it's matched again (AI first) at most
+  once every 24 hours. Matching runs under a per-pack advisory lock, so several first views make one AI call.
   Re-importing a pack clears its cache.
 
 ## Where mock tests are placed
@@ -86,8 +100,12 @@ behaviour as below.
 The importer validates every file first and imports nothing if any question is invalid (the log lists each problem).
 A new pack is created **published**. If no certification has `certification_slug` yet, the optional `certification`
 object creates it (published); without that object the file is skipped. An existing certification is never changed.
-Re-importing updates the duration, pass mark and domains, and replaces the questions of each exam with the same
-title. It never touches price or visibility.
+Re-importing updates the duration, pass mark and domains, and updates the questions of each exam with the same
+title **in place by position** (question 1 of the file updates question 1 of the exam, and so on), so question ids
+stay the same: past readiness results, checks in progress, attempts' answers and saved AI tutor answers keep working.
+Extra questions are added at the end; if the file has fewer questions, the ones past its end are deleted (the import
+log says how many) along with their saved tutor answers. Because matching is by position, **don't reorder questions**
+in a file once it's live: edit them where they are and add new ones at the end. It never touches price or visibility.
 
 ## File format
 

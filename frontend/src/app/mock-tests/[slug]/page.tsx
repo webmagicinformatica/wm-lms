@@ -85,13 +85,20 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
   const faqs = [...pack.faqs, ...defaultFaqs(pack, perExam)];
   const siteUrl = getSiteUrl();
 
+  // The AI tutor and study plan are Premium-only: list them for members (and
+  // admins) who get them, and for visitors being sold Premium, but not for
+  // past buyers, who keep the exams without them.
+  const getsPremiumExtras =
+    pack.premium_enabled && (pack.access === null || pack.access === "premium" || pack.access === "admin");
   const included = [
     `${pack.exams.length} full-length exams, ${perExam} questions each`,
     `${pack.duration_minutes} minutes per exam, timed like the real thing`,
     "Every answer explained, with official documentation links",
-    ...(pack.premium_enabled ? ["AI tutor on every question you get wrong", "A study plan after every exam"] : []),
+    ...(getsPremiumExtras ? ["AI tutor on every question you get wrong", "A study plan after every exam"] : []),
     `Score by domain against the ${pack.pass_percent}% pass mark`,
   ];
+  const extrasNote =
+    pack.premium_enabled && pack.access === "purchased" ? "The AI tutor and study plan come with Premium." : null;
 
   /* ---------- the action panel ---------- */
   const readinessBlock = learner && (
@@ -166,6 +173,7 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
           </p>
           <p className="text-xs text-muted">Plus every other certification mock test and the career tools.</p>
         </div>
+        {session && pack.referral_credits > 0 && <RedeemCreditButton packId={pack.id} credits={pack.referral_credits} />}
         {learner && (
           <Link
             href={premiumHref}
@@ -214,6 +222,14 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
           </li>
         ))}
       </ul>
+      {extrasNote && (
+        <p className="text-xs text-muted">
+          {extrasNote}{" "}
+          <Link href={premiumHref} className="font-semibold text-accent hover:text-accent-hover">
+            See Premium
+          </Link>
+        </p>
+      )}
     </>
   );
 
@@ -224,7 +240,8 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
     description: `${pack.exams.length} full-length timed practice exams (${questions} questions) and a free 15-question readiness check for ${pack.certification_title}, covering every exam domain with explanations.`,
     provider: { "@type": "Organization", name: "WebMagic Informatica", sameAs: siteUrl },
     url: `${siteUrl}/mock-tests/${slug}`,
-    educationalCredentialAwarded: pack.certification_title,
+    // The exam this practice course prepares for; it does not award the vendor certification.
+    about: { "@type": "Thing", name: pack.certification_title },
     teaches: pack.domains.map((d) => d.name),
   };
   const faqLd = {

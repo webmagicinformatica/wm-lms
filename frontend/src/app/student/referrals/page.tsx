@@ -27,7 +27,8 @@ export default async function ReferralsPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Refer friends</h1>
         <p className="mt-1 text-sm text-muted">
-          Every {r.per_credit} friends who sign up with your link earn you a free mock-test pack for any certification.
+          Every {r.per_credit} friends who sign up with your link earn you a free credit. Each credit unlocks every
+          full-length mock exam for one certification, for good.
           Your friends get every course free.
         </p>
       </div>
@@ -62,8 +63,8 @@ export default async function ReferralsPage() {
       </section>
 
       <p className="text-xs text-muted">
-        A sign-up counts once your friend has finished creating their account (with a mobile number). Use credits on
-        any certification&apos;s mock-test page.
+        A sign-up counts once your friend has finished creating their account (with a mobile number). Use a credit
+        on any certification&apos;s mock-test page. The AI tutor and study plan come with Premium.
       </p>
     </main>
   );

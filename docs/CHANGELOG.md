@@ -6,9 +6,9 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 - **Phase 2e: mock tests sell Premium** (P2-37 to P2-41). Mock tests are now part of Premium Career ("Learn → Get
   certified → Get hired"): pack pages, the catalog, the Learn menu, certification pages, the homepage tile, `/premium`
-  (new mock test section) and the plan's feature list say **Included in Premium**; the ₹499 buy and referral redeem
-  are gone while Premium is on (new pack orders answer 409; past buyers keep their packs; switching Premium off
-  brings the old paid flow back). New **free 15-question readiness check** per pack (20 minutes, signed-in, every 7
+  (new mock test section) and the plan's feature list say **Included in Premium**; the ₹499 buy is gone while
+  Premium is on (new pack orders answer 409; past buyers keep their packs; earned referral credits can still unlock
+  a pack; switching Premium off brings the old paid flow back). New **free 15-question readiness check** per pack (20 minutes, signed-in, every 7
   days, chosen across domains by weight): readiness ring, domain bars, 3 questions explained, the rest locked, and a
   results email (`mock_readiness_result`). Premium members get **Ask the AI tutor** on every reviewed question (30 a
   day) and a **study plan** after every full exam (weakest domains first with matching lessons, AI-matched once per

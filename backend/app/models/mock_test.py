@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Index, Integer, Numeric, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, DateTime, ForeignKey, Index, Integer, Numeric, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -122,11 +122,22 @@ class MockAttempt(Base):
 class MockReadinessAttempt(Base):
     """The free readiness check: a fixed set of questions from the pack
     (question_ids, chosen by services/mock_readiness.readiness_question_ids),
-    20 minutes, once every 7 days per pack. emailed_at marks the results
-    email (sent once, at most one a day)."""
+    20 minutes, one start every 7 days per pack (counted from started_at).
+    At most one ungraded attempt per learner and pack (partial unique index).
+    emailed_at marks the results email (sent once, at most one a day per
+    pack)."""
 
     __tablename__ = "mock_readiness_attempts"
-    __table_args__ = (Index("ix_mock_readiness_user_pack", "user_id", "pack_id", "started_at"),)
+    __table_args__ = (
+        Index("ix_mock_readiness_user_pack", "user_id", "pack_id", "started_at"),
+        Index(
+            "uq_mock_readiness_open",
+            "user_id",
+            "pack_id",
+            unique=True,
+            postgresql_where=text("submitted_at IS NULL"),
+        ),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
@@ -149,7 +160,9 @@ class MockReadinessAttempt(Base):
 class MockTutorMessage(Base):
     """One AI tutor explanation of one question of a graded full-exam
     attempt (Premium). Asking about the same question again returns the
-    saved answer; rows from today count toward the daily limit."""
+    saved answer; rows from today count toward the daily limit. An empty
+    `answer` is a placeholder: the AI is answering it right now (the slot
+    is taken before the AI call so the daily limit can't be raced)."""
 
     __tablename__ = "mock_tutor_messages"
     __table_args__ = (
@@ -170,8 +183,10 @@ class MockTutorMessage(Base):
 
 class MockStudyMatch(Base):
     """Lessons from our published courses that teach one exam domain, as
-    matched by the AI once per pack and domain (the study plan). `lessons`
-    is [{"lesson_id", "lesson_title", "course_slug", "course_title"}].
+    matched once per pack and domain (the study plan). `lessons` is
+    [{"lesson_id", "lesson_title", "course_slug", "course_title"}].
+    matched_by is "ai", or "keywords" when no AI model was set up or the AI
+    call failed; a keyword match is retried with the AI after 24 hours.
     Cleared when the pack is re-imported."""
 
     __tablename__ = "mock_study_matches"
@@ -181,4 +196,5 @@ class MockStudyMatch(Base):
     pack_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("mock_test_packs.id", ondelete="CASCADE"))
     domain: Mapped[str] = mapped_column(String(255))
     lessons: Mapped[list[dict]] = mapped_column(JSON, default=list)
+    matched_by: Mapped[str] = mapped_column(String(16), default="ai")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
