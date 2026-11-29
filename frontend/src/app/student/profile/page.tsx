@@ -57,7 +57,8 @@ function buildStrengthItems(
     { label: "LinkedIn profile", done: Boolean(profile?.linkedin_url), href: "/student/profile?tab=career" },
     { label: "Portfolio link", done: Boolean(profile?.portfolio_url), href: "/student/profile?tab=career" },
   ];
-  // CV upload is an old-plan perk (open to all while old plans are off) -- only
+  // CV upload is an old-plan perk (open to all while old plans are off; else a
+  // live PREMIUM subscription, Premium Career pass included) -- only
   // count it for students who can add one.
   if (canAddCv) {
     items.push({ label: "CV uploaded", done: Boolean(profile?.resume_url), href: "/student/profile?tab=career" });

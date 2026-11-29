@@ -81,7 +81,9 @@ async def has_active_subscription(
 async def has_plan_feature(db: AsyncSession, user: User, feature_key: str) -> bool:
     """Generic per-plan feature gate (see PLAN_FEATURES) -- toggled per plan
     by admins on /admin/subscription-plans. Staff (admin/instructor) always
-    pass."""
+    pass. Otherwise the flags of the user's live ACTIVE subscription's plan
+    apply; a Premium Career pass is a PREMIUM row, so pass holders get the
+    PREMIUM plan's flags."""
     if user.role in (Role.ADMIN, Role.INSTRUCTOR):
         return True
     if feature_key == "job_board":
@@ -132,8 +134,9 @@ async def has_old_plan_premium_perks(db: AsyncSession, user: User) -> bool:
     old monthly PREMIUM plan: CV upload on the profile and the 1:1 "Ask
     instructor" booking prompt. Staff always pass; while old subscriptions are
     switched off (Admin > Site features) every user passes, so nothing is
-    permanently locked; with them on, a live old-style PREMIUM subscription is
-    needed."""
+    permanently locked; with them on, a live ACTIVE PREMIUM subscription is
+    needed -- a Premium Career pass is exactly such a row, so pass holders
+    qualify too."""
     if user.role in (Role.ADMIN, Role.INSTRUCTOR):
         return True
     if await _subscriptions_switched_off(db):
@@ -153,9 +156,11 @@ async def _has_active_enrollment(db: AsyncSession, user_id: UUID, course_id: UUI
 
 
 async def has_course_access(db: AsyncSession, user: User, course: Course) -> bool:
-    """Course content access. Not "is Premium": a Premium pass doesn't unlock
-    courses by itself; the last clause is the old catalog subscription (any
-    live plan) for courses marked included_in_subscription."""
+    """Course content access. Not "is Premium" (admins aside, it ignores the
+    rule in services/premium.py). The last clause is any live ACTIVE
+    subscription -- old plans and the Premium Career pass alike -- for courses
+    marked included_in_subscription (the column default), so pass holders
+    open those courses too."""
     return (
         user.role == Role.ADMIN
         or (user.role == Role.INSTRUCTOR and user.id == course.instructor_id)

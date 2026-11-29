@@ -15,7 +15,8 @@ async def get_my_old_plan_perks(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, bool]:
     """Old monthly PREMIUM plan perks (CV upload, 1:1 booking prompt): see
-    has_old_plan_premium_perks. Not "is Premium" -- that is GET /api/premium
+    has_old_plan_premium_perks (a live Premium Career pass also counts).
+    Not "is Premium" -- that is GET /api/premium
     (`active`)."""
     return {"old_plan_premium_perks": await has_old_plan_premium_perks(db, user)}
 

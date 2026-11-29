@@ -45,7 +45,8 @@ async def update_my_profile(
     skill_names = updates.pop("skill_names", None)
 
     # Resume upload is an old-plan perk (has_old_plan_premium_perks; see the
-    # kind="CV" gate in uploads.py), not the Premium Career rule. The frontend disables the field for non-Premium students,
+    # kind="CV" gate in uploads.py; a live Premium Career pass also counts),
+    # not the Premium Career rule. The frontend disables the field for non-Premium students,
     # but this is the authoritative check -- without it, a non-Premium user
     # could PATCH resume_url directly, and since the frontend always submits
     # every field, a disabled input would serialize as null and silently wipe

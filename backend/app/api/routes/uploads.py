@@ -22,8 +22,9 @@ async def presign_upload(
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN, detail="Only students can upload a CV"
             )
-        # Old-plan perk (open to everyone while old subscriptions are off),
-        # not the Premium Career rule.
+        # Old-plan perk (open to everyone while old subscriptions are off;
+        # otherwise a live PREMIUM subscription, which a Premium Career pass
+        # also is), not the Premium Career rule.
         if not await has_old_plan_premium_perks(db, user):
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,

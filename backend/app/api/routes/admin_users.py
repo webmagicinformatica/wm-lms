@@ -50,7 +50,7 @@ from app.schemas.admin_user import (
     AdminUserRead,
 )
 from app.services.mailer import trigger_email
-from app.services.premium import has_premium, is_premium_clause, premium_user_ids
+from app.services.premium import has_premium, is_premium_clause, premium_pass_holder_ids, premium_user_ids
 
 router = APIRouter(prefix="/api/admin", tags=["admin-users"])
 
@@ -104,6 +104,8 @@ UserSortKey = Literal["name", "email", "role", "created_at", "last_active_at"]
 
 
 def _active_plan_user_ids(plan: SubscriptionPlan | None = None):
+    """Any live subscription (plan=None, for the NONE filter) or an old
+    TRIAL/STANDARD plan. Premium uses services/premium.premium_pass_holder_ids."""
     query = select(Subscription.user_id).where(
         Subscription.status == SubscriptionStatus.ACTIVE,
         not_expired_clause(),
@@ -131,6 +133,9 @@ def _filter_users(
         )
     if plan == "NONE":
         query = query.where(User.id.not_in(_active_plan_user_ids()))
+    elif plan == "PREMIUM":
+        # The one pass rule (services/premium.py), not a second copy of it.
+        query = query.where(User.id.in_(premium_pass_holder_ids()))
     elif plan:
         query = query.where(User.id.in_(_active_plan_user_ids(SubscriptionPlan(plan))))
     if user_status == "banned":
