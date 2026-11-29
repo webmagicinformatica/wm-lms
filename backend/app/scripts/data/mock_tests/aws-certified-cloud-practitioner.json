@@ -164,7 +164,7 @@
           "type": "multiple",
           "choose": 2,
           "domain": "Cloud Concepts",
-          "prompt": "Which TWO design principles are described by the AWS Cloud for reliable, well-architected workloads? (Choose two.)",
+          "prompt": "Which TWO are design principles of the Reliability pillar of the AWS Well-Architected Framework? (Choose two.)",
           "options": [
             "Scale horizontally to increase aggregate workload availability",
             "Manually test recovery only once a year",
@@ -260,11 +260,11 @@
           "correct": [
             2
           ],
-          "explanation": "**Rehost** moves applications as they are to the cloud.\n\n- Refactor re-architects the application to be cloud-native.\n- Repurchase replaces it with a different product, often SaaS.\n- Retire decommissions applications that are no longer needed.",
+          "explanation": "**Rehost** (lift and shift) moves applications to the cloud as they are, without code changes.\n\n- Refactor re-architects the application to be cloud-native.\n- Repurchase replaces it with a different product, often SaaS.\n- Retire decommissions applications that are no longer needed.",
           "references": [
             {
-              "title": "AWS Cloud Adoption Framework",
-              "url": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html"
+              "title": "Migration strategies (7 Rs)",
+              "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
             }
           ]
         },
@@ -358,21 +358,21 @@
         {
           "type": "single",
           "domain": "Cloud Concepts",
-          "prompt": "A company wants to increase the use of automation and measure its workloads against architectural best practices through a guided questionnaire. Which tool should it use?",
+          "prompt": "A company wants to review its workloads against AWS architectural best practices through a guided questionnaire and get an improvement plan. Which tool should it use?",
           "options": [
             "AWS Cost Explorer",
             "AWS Well-Architected Tool",
-            "AWS Snowball",
+            "Amazon CloudFront",
             "AWS Pricing Calculator"
           ],
           "correct": [
             1
           ],
-          "explanation": "The **AWS Well-Architected Tool** guides you through review questions per pillar and gives improvement plans.\n\n- Pricing Calculator estimates costs.\n- Cost Explorer visualises past spending.\n- Snowball transfers data physically.",
+          "explanation": "The **AWS Well-Architected Tool** guides you through review questions per pillar and gives improvement plans.\n\n- Pricing Calculator estimates costs.\n- Cost Explorer visualises past spending.\n- CloudFront is a content delivery network.",
           "references": [
             {
-              "title": "AWS Well-Architected Framework",
-              "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+              "title": "What is AWS Well-Architected Tool?",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/intro.html"
             }
           ]
         },
@@ -508,17 +508,17 @@
           "domain": "Billing, Pricing, and Support",
           "prompt": "Which of the following are included in the AWS Free Tier? (Choose two.)",
           "options": [
-            "Some services with monthly usage allowances that do not expire",
+            "Always-free monthly usage allowances for selected services",
             "Unlimited use of every service for the first year",
             "Free AWS Enterprise Support",
             "Free data transfer for all outbound traffic",
-            "Some services free for a limited time after sign-up for new customers"
+            "Credits for new customers that can be spent on eligible services for a limited period"
           ],
           "correct": [
             0,
             4
           ],
-          "explanation": "The Free Tier offers **short-term trials** and **always-free** monthly allowances for selected services; both have usage limits.\n\n- Not every service is free and none is unlimited.\n- Support plans beyond Basic are paid.\n- Data transfer out is free only up to a monthly allowance.",
+          "explanation": "The AWS Free Tier includes **always-free offers** (monthly allowances on selected services that do not expire) and, for new customers, **credits** (up to USD 200) that cover eligible usage for the first months, plus short-term trials on some services.\n\n- No service is unlimited, and the free plan does not include every service.\n- Paid support plans are not part of the Free Tier; every account gets Basic Support.\n- Data transfer out is free only up to a monthly allowance.\n\nAccounts created before 15 July 2025 had the older 12-month free-trial model; check the Free Tier page for the current details.",
           "references": [
             {
               "title": "AWS Free Tier",
@@ -762,7 +762,7 @@
           "domain": "Security and Compliance",
           "prompt": "A healthcare company stores files in Amazon S3 and needs to automatically discover and protect personally identifiable information (PII) in the buckets. Which service helps?",
           "options": [
-            "AWS Snowcone",
+            "AWS Backup",
             "Amazon CloudFront",
             "AWS Shield Standard",
             "Amazon Macie"
@@ -770,7 +770,7 @@
           "correct": [
             3
           ],
-          "explanation": "**Macie** uses machine learning and pattern matching to discover and report sensitive data such as PII in S3.\n\n- Shield defends against DDoS.\n- CloudFront delivers content.\n- Snowcone is an edge computing and data transfer device.",
+          "explanation": "**Macie** uses machine learning and pattern matching to discover and report sensitive data such as PII in S3.\n\n- Shield defends against DDoS.\n- CloudFront delivers content.\n- AWS Backup centralises backups but does not classify the data.",
           "references": [
             {
               "title": "What is Amazon Macie",
@@ -845,23 +845,27 @@
           "type": "multiple",
           "choose": 2,
           "domain": "Security and Compliance",
-          "prompt": "Which TWO actions help protect data at rest in Amazon S3? (Choose two.)",
+          "prompt": "A company stores confidential documents in an Amazon S3 bucket. Which TWO actions help protect the data from unauthorized access? (Choose two.)",
           "options": [
             "Place the bucket in a public subnet",
-            "Disable all IAM policies",
-            "Use security groups on the bucket",
-            "Enable server-side encryption on the bucket",
-            "Use AWS KMS keys to control encryption keys"
+            "Remove all IAM policies from the account",
+            "Attach a security group to the bucket",
+            "Turn on S3 Block Public Access for the bucket",
+            "Encrypt objects with SSE-KMS so reading them also requires permission to use the AWS KMS key"
           ],
           "correct": [
             3,
             4
           ],
-          "explanation": "**Server-side encryption** encrypts objects at rest, and **KMS keys** give you control and auditing over the keys.\n\n- Disabling IAM policies removes access control.\n- S3 buckets are not placed in subnets.\n- Security groups apply to network interfaces, not S3 buckets.",
+          "explanation": "**S3 Block Public Access** stops the bucket and its objects from being made public through bucket policies or ACLs. **SSE-KMS** encrypts objects with an AWS KMS key, so a principal also needs permission on the key to read them, and key use is logged in CloudTrail. (S3 already encrypts new objects with SSE-S3 by default; SSE-KMS adds that separate key-level control.)\n\n- S3 buckets are not placed in subnets; S3 is a Regional service outside your VPC subnets.\n- Security groups attach to network interfaces such as EC2 instances, not to S3 buckets.\n- Removing IAM policies removes access control rather than adding protection.",
           "references": [
             {
-              "title": "What is AWS Key Management Service",
-              "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+              "title": "Blocking public access to your Amazon S3 storage",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+            },
+            {
+              "title": "Using server-side encryption with AWS KMS keys (SSE-KMS)",
+              "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
             }
           ]
         },
@@ -872,13 +876,13 @@
           "options": [
             "AWS Artifact",
             "AWS Secrets Manager",
-            "AWS Snowball",
+            "Amazon CloudFront",
             "Amazon Route 53"
           ],
           "correct": [
             1
           ],
-          "explanation": "**Secrets Manager** stores credentials and can rotate them automatically.\n\n- Artifact provides reports.\n- Route 53 is DNS.\n- Snowball is for physical data transfer.",
+          "explanation": "**Secrets Manager** stores credentials and can rotate them automatically.\n\n- Artifact provides reports.\n- Route 53 is DNS.\n- CloudFront is a content delivery network.",
           "references": [
             {
               "title": "What is AWS Secrets Manager",
@@ -999,7 +1003,7 @@
           "domain": "Cloud Technology and Services",
           "prompt": "A team wants to run containerised applications on AWS without managing the underlying servers or clusters of EC2 instances. Which option provides this?",
           "options": [
-            "AWS Snowball Edge",
+            "AWS Backup",
             "AWS Fargate",
             "Amazon Athena",
             "Amazon EC2 Spot Instances"
@@ -1007,7 +1011,7 @@
           "correct": [
             1
           ],
-          "explanation": "**Fargate** is a serverless compute engine for containers used with Amazon ECS and EKS.\n\n- Spot Instances are still servers you manage.\n- Snowball Edge is a physical edge device.\n- Athena queries data with SQL.",
+          "explanation": "**Fargate** is a serverless compute engine for containers used with Amazon ECS and EKS.\n\n- Spot Instances are still servers you manage.\n- AWS Backup centralises backups and does not run containers.\n- Athena queries data with SQL.",
           "references": [
             {
               "title": "AWS Fargate for Amazon ECS",
@@ -1147,14 +1151,14 @@
           "prompt": "A gaming company needs a NoSQL database that delivers single-digit millisecond performance at any scale with no servers to manage. Which service should it use?",
           "options": [
             "Amazon DynamoDB",
-            "Amazon QuickSight",
+            "Amazon Quick Sight",
             "Amazon Redshift",
             "Amazon RDS for Oracle"
           ],
           "correct": [
             0
           ],
-          "explanation": "**DynamoDB** is a serverless NoSQL database with consistent single-digit millisecond latency at scale.\n\n- Redshift is a data warehouse for analytics.\n- RDS for Oracle is relational.\n- QuickSight is a business intelligence tool.",
+          "explanation": "**DynamoDB** is a serverless NoSQL database with consistent single-digit millisecond latency at scale.\n\n- Redshift is a data warehouse for analytics.\n- RDS for Oracle is relational.\n- Quick Sight (formerly QuickSight) is a business intelligence and dashboard tool.",
           "references": [
             {
               "title": "What is Amazon DynamoDB",
@@ -1235,13 +1239,13 @@
           "options": [
             "Amazon EBS",
             "AWS Outposts",
-            "AWS Snowmobile",
+            "AWS Transit Gateway",
             "Amazon CloudFront"
           ],
           "correct": [
             3
           ],
-          "explanation": "**CloudFront** is a content delivery network that caches content at edge locations close to users.\n\n- Outposts extends AWS infrastructure on-premises.\n- EBS is block storage in a single AZ.\n- Snowmobile is a truck-sized data transfer device.",
+          "explanation": "**CloudFront** is a content delivery network that caches content at edge locations close to users.\n\n- Outposts extends AWS infrastructure on-premises.\n- EBS is block storage in a single AZ.\n- Transit Gateway connects VPCs and on-premises networks through a central hub; it does not cache content.",
           "references": [
             {
               "title": "What is Amazon CloudFront",
@@ -1343,22 +1347,26 @@
           "type": "multiple",
           "choose": 2,
           "domain": "Cloud Technology and Services",
-          "prompt": "Which TWO services can send notifications to many subscribers, such as email, SMS or HTTP endpoints, when an event occurs? (Choose two.)",
+          "prompt": "An online shop wants its application to send order confirmation messages to customers' email addresses. Which TWO AWS services can deliver messages to email recipients? (Choose two.)",
           "options": [
-            "AWS Snowball",
-            "Amazon EBS",
-            "Amazon SNS",
+            "Amazon SQS",
+            "Amazon Kinesis Data Streams",
+            "Amazon Simple Notification Service (Amazon SNS)",
             "Amazon Athena",
-            "Amazon EventBridge"
+            "Amazon Simple Email Service (Amazon SES)"
           ],
           "correct": [
             2,
             4
           ],
-          "explanation": "**SNS** is a pub/sub service that fans out messages to many subscribers, and **EventBridge** routes events to targets including SNS topics, Lambda and more.\n\n- EBS is storage, Snowball moves data, and Athena runs queries.",
+          "explanation": "**Amazon SES** is an email sending service for transactional and marketing email, and **Amazon SNS** can deliver notifications to email subscribers (as well as SMS, mobile push, HTTP endpoints, SQS and Lambda).\n\n- SQS stores messages in a queue for other application components to poll; it does not deliver to email inboxes.\n- Kinesis Data Streams ingests real-time streaming data.\n- Athena runs SQL queries on data in Amazon S3.",
           "references": [
             {
-              "title": "What is Amazon SNS",
+              "title": "What is Amazon SES?",
+              "url": "https://docs.aws.amazon.com/ses/latest/dg/Welcome.html"
+            },
+            {
+              "title": "What is Amazon SNS?",
               "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
             }
           ]
@@ -1370,13 +1378,13 @@
           "options": [
             "Amazon CloudWatch Logs",
             "AWS Service Catalog",
-            "AWS Snowcone only",
+            "Amazon Kinesis Data Streams",
             "AWS Database Migration Service (AWS DMS)"
           ],
           "correct": [
             3
           ],
-          "explanation": "**AWS DMS** migrates databases to AWS with minimal downtime, supporting continuous replication.\n\n- Snowcone is a small physical device for edge computing and data transfer, not a database migration tool.\n- CloudWatch Logs stores logs.\n- Service Catalog manages approved products.",
+          "explanation": "**AWS DMS** migrates databases to AWS with minimal downtime, supporting continuous replication.\n\n- Kinesis Data Streams ingests streaming data and is not a database migration tool.\n- CloudWatch Logs stores logs.\n- Service Catalog manages approved products.",
           "references": [
             {
               "title": "What is AWS DMS",
@@ -1618,8 +1626,8 @@
           "explanation": "**Refactor** (re-architect) changes the application to be cloud-native.\n\n- Rehost is lift and shift with no changes.\n- Retain keeps applications where they are.\n- Relocate moves workloads to the cloud without buying new hardware or changing operations.",
           "references": [
             {
-              "title": "AWS Cloud Adoption Framework",
-              "url": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html"
+              "title": "Migration strategies (7 Rs)",
+              "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
             }
           ]
         },
@@ -1936,7 +1944,7 @@
           "correct": [
             2
           ],
-          "explanation": "**Cost and Usage Reports** contain the most comprehensive cost and usage data, delivered to S3.\n\n- Budgets tracks against thresholds.\n- Trusted Advisor gives recommendations.\n- Health reports events.",
+          "explanation": "**Cost and Usage Reports** contain the most comprehensive cost and usage data, delivered to S3.\n\n- Budgets tracks against thresholds.\n- Trusted Advisor gives recommendations.\n- Health reports events.\n\nAWS now delivers this data through **AWS Data Exports** (including CUR 2.0); the exam guide still names it AWS Cost and Usage Reports.",
           "references": [
             {
               "title": "What are AWS Cost and Usage Reports",
@@ -2052,7 +2060,7 @@
         {
           "type": "single",
           "domain": "Security and Compliance",
-          "prompt": "Which type of IAM identity should be used for programmatic access by a third-party application running outside AWS only if there is no alternative, and should have its keys rotated regularly?",
+          "prompt": "A third-party application runs outside AWS and cannot use federation, IAM Roles Anywhere or any other source of temporary credentials. It needs programmatic access to one S3 bucket. Which identity should it use, with its keys rotated regularly?",
           "options": [
             "A VPC endpoint",
             "An IAM user with access keys",
@@ -2162,16 +2170,16 @@
             "AWS Firewall Manager",
             "AWS CloudTrail Lake only",
             "Amazon Cognito",
-            "AWS Snow Family"
+            "AWS DataSync"
           ],
           "correct": [
             0
           ],
-          "explanation": "**AWS Firewall Manager** centrally configures and manages firewall rules across accounts and applications in AWS Organizations.\n\n- Cognito handles app user identity, CloudTrail Lake queries events, and Snow Family moves data.",
+          "explanation": "**AWS Firewall Manager** centrally configures and manages firewall rules across accounts and applications in AWS Organizations.\n\n- Cognito handles app user identity, CloudTrail Lake queries events, and DataSync transfers data.",
           "references": [
             {
-              "title": "What is AWS WAF",
-              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+              "title": "AWS Firewall Manager",
+              "url": "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
             }
           ]
         },
@@ -2236,8 +2244,8 @@
           "explanation": "**Amazon Detective** collects log data and uses graph analysis to help investigate the cause of security findings.\n\n- The others are application deployment, simple VPS and data integration services.",
           "references": [
             {
-              "title": "What is Amazon GuardDuty",
-              "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+              "title": "What is Amazon Detective?",
+              "url": "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
             }
           ]
         },
@@ -2254,11 +2262,11 @@
           "correct": [
             1
           ],
-          "explanation": "**CloudHSM** provides dedicated HSM instances in your VPC where you manage the keys.\n\n- The others are unrelated to key hardware.",
+          "explanation": "**CloudHSM** provides dedicated, single-tenant HSMs in your VPC where you manage the keys and users.\n\n- SNS sends notifications.\n- Rekognition analyses images and video.\n- Artifact provides compliance reports.\n\nAWS KMS also uses HSMs, but they are multi-tenant and managed by AWS.",
           "references": [
             {
-              "title": "What is AWS Key Management Service",
-              "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+              "title": "What is AWS CloudHSM?",
+              "url": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
             }
           ]
         },
@@ -2311,24 +2319,24 @@
           "type": "multiple",
           "choose": 3,
           "domain": "Security and Compliance",
-          "prompt": "Which of the following should a company do to secure the AWS account root user? (Choose THREE.)",
+          "prompt": "A small company has a single standalone AWS account that is not part of AWS Organizations. Most tasks should be done with IAM or IAM Identity Center identities, but a few require the root user. Which THREE tasks can ONLY be performed by the root user in this account? (Choose THREE.)",
           "options": [
-            "Remove or avoid creating root access keys",
-            "Share the password with the operations team",
-            "Use it only for tasks that require root",
-            "Use it for daily administration",
-            "Enable MFA"
+            "Close the AWS account",
+            "Launch an Amazon EC2 instance",
+            "Change the root user email address and password",
+            "Create an Amazon S3 bucket",
+            "Restore permissions for an IAM administrator who accidentally removed their own access"
           ],
           "correct": [
             0,
             2,
             4
           ],
-          "explanation": "Secure the root user with **MFA**, avoid **access keys**, and limit it to **tasks that only root can perform**.\n\n- Daily administration should use IAM or Identity Center identities, and shared passwords break accountability.",
+          "explanation": "AWS documents a short list of **tasks that require root user credentials**. For a standalone account these include **closing the account**, **changing the root user email address, password and access keys**, and **restoring IAM user permissions** when the only administrator has accidentally revoked their own access.\n\n- Launching EC2 instances and creating S3 buckets can be done by any identity with the right IAM permissions, and should be.\n\nIn AWS Organizations, the management account or a delegated administrator can close member accounts and update their root email addresses centrally, which is why the question specifies a standalone account.",
           "references": [
             {
-              "title": "AWS account root user",
-              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+              "title": "Tasks that require root user credentials",
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html#root-user-tasks"
             }
           ]
         },
@@ -2337,7 +2345,7 @@
           "domain": "Security and Compliance",
           "prompt": "A company wants evidence that someone did NOT alter the log files delivered by AWS CloudTrail. Which feature helps?",
           "options": [
-            "Security group flow rules",
+            "VPC Flow Logs",
             "CloudTrail log file integrity validation",
             "Amazon Macie classification",
             "Elastic Load Balancing access logs"
@@ -2345,11 +2353,11 @@
           "correct": [
             1
           ],
-          "explanation": "**Log file integrity validation** uses hashing and digital signatures to determine if a log was modified, deleted or unchanged after delivery.\n\n- Macie classifies S3 data, and the others do not validate CloudTrail logs.",
+          "explanation": "**CloudTrail log file integrity validation** uses SHA-256 hashing and digital signatures in digest files, so you can tell whether a log file was modified, deleted or unchanged after CloudTrail delivered it.\n\n- VPC Flow Logs capture IP traffic information for network interfaces; they do not verify CloudTrail logs.\n- Macie discovers sensitive data in S3.\n- ELB access logs record requests sent to a load balancer.",
           "references": [
             {
-              "title": "What is AWS CloudTrail",
-              "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+              "title": "Validating CloudTrail log file integrity",
+              "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html"
             }
           ]
         },
@@ -2358,7 +2366,7 @@
           "domain": "Cloud Technology and Services",
           "prompt": "A small business owner with limited cloud experience wants to launch a simple WordPress site with a predictable monthly price on virtual private servers. Which service is the BEST fit?",
           "options": [
-            "AWS Snowmobile",
+            "AWS Batch",
             "Amazon Redshift",
             "AWS Outposts",
             "Amazon Lightsail"
@@ -2366,7 +2374,7 @@
           "correct": [
             3
           ],
-          "explanation": "**Lightsail** offers simple virtual servers, storage and networking with predictable pricing, aimed at simple web apps and sites.\n\n- Outposts is on-premises AWS infrastructure.\n- Redshift is a data warehouse.\n- Snowmobile moves exabytes of data.",
+          "explanation": "**Lightsail** offers simple virtual servers, storage and networking with predictable pricing, aimed at simple web apps and sites.\n\n- Outposts is on-premises AWS infrastructure.\n- Redshift is a data warehouse.\n- Batch runs large-scale batch computing jobs.",
           "references": [
             {
               "title": "What is Amazon Lightsail",
@@ -2377,21 +2385,21 @@
         {
           "type": "single",
           "domain": "Cloud Technology and Services",
-          "prompt": "A company must move 500 TB of data from its data center to AWS and has slow internet links. Which service is designed for this offline transfer?",
+          "prompt": "A company wants to move 300 on-premises physical and virtual servers to Amazon EC2 as they are (rehost), using continuous block-level replication so the cutover causes minimal downtime. Which service should it use?",
           "options": [
-            "AWS Snowball Edge",
-            "AWS Direct Connect Gateway only",
+            "AWS Application Migration Service",
+            "AWS Schema Conversion Tool (AWS SCT)",
             "Amazon CloudFront",
             "Amazon Route 53"
           ],
           "correct": [
             0
           ],
-          "explanation": "The **AWS Snow Family** (such as Snowball Edge) physically transports large amounts of data to AWS.\n\n- CloudFront delivers content, Route 53 resolves DNS, and a Direct Connect gateway doesn't create bandwidth by itself.",
+          "explanation": "**AWS Application Migration Service** replicates source servers continuously to AWS and launches them as EC2 instances, making it the recommended service for lift-and-shift migrations with short cutover windows.\n\n- AWS SCT converts database schemas from one engine to another; it does not move servers.\n- CloudFront is a content delivery network.\n- Route 53 is a DNS service.",
           "references": [
             {
-              "title": "AWS Snow Family",
-              "url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+              "title": "What is AWS Application Migration Service?",
+              "url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
             }
           ]
         },
@@ -2484,15 +2492,15 @@
           "domain": "Cloud Technology and Services",
           "prompt": "An e-commerce site's product database is read heavily and the same queries repeat. Which service can reduce latency by caching results in memory?",
           "options": [
-            "AWS Snowball",
+            "AWS Backup",
             "Amazon ElastiCache",
-            "Amazon Glacier",
+            "Amazon S3 Glacier",
             "AWS Artifact"
           ],
           "correct": [
             1
           ],
-          "explanation": "**ElastiCache** provides in-memory caching (Valkey, Redis OSS, Memcached) to speed up repeated reads.\n\n- Snowball moves data physically, Glacier archives, and Artifact is compliance docs.",
+          "explanation": "**ElastiCache** provides in-memory caching (Valkey, Redis OSS, Memcached) to speed up repeated reads.\n\n- AWS Backup centralises backups, S3 Glacier archives, and Artifact is compliance docs.",
           "references": [
             {
               "title": "What is Amazon ElastiCache",
@@ -2547,7 +2555,7 @@
           "domain": "Cloud Technology and Services",
           "prompt": "A company wants to create interactive dashboards and business intelligence reports from its data and share them with business users. Which service should it use?",
           "options": [
-            "Amazon QuickSight",
+            "Amazon Quick Sight",
             "Amazon Inspector",
             "AWS DataSync",
             "AWS CodeBuild"
@@ -2555,10 +2563,10 @@
           "correct": [
             0
           ],
-          "explanation": "**QuickSight** is a cloud BI service for dashboards and visualisations.\n\n- CodeBuild compiles code, Inspector scans for vulnerabilities, and DataSync transfers data.",
+          "explanation": "**Amazon Quick Sight** (formerly Amazon QuickSight, now part of Amazon Quick) is a cloud BI service for interactive dashboards and visualisations that can be shared with business users.\n\n- CodeBuild compiles code, Inspector scans for vulnerabilities, and DataSync transfers data.",
           "references": [
             {
-              "title": "What is Amazon QuickSight",
+              "title": "What is Amazon Quick Sight?",
               "url": "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"
             }
           ]
@@ -2614,14 +2622,14 @@
           "prompt": "A company wants to build a serverless workflow that coordinates several Lambda functions with retries and branching logic. Which service is BEST?",
           "options": [
             "AWS Step Functions",
-            "AWS Snowball",
+            "Amazon CloudFront",
             "Amazon Lightsail",
             "AWS Shield"
           ],
           "correct": [
             0
           ],
-          "explanation": "**Step Functions** orchestrates multiple AWS services into visual serverless workflows with built-in error handling.\n\n- The others are data transfer, simple servers and DDoS protection.",
+          "explanation": "**Step Functions** orchestrates multiple AWS services into visual serverless workflows with built-in error handling.\n\n- The others are content delivery, simple virtual servers and DDoS protection.",
           "references": [
             {
               "title": "What is AWS Step Functions",
@@ -2742,12 +2750,12 @@
             "S3 Event Notifications",
             "S3 Versioning",
             "S3 Transfer Acceleration",
-            "S3 Select"
+            "S3 Storage Lens"
           ],
           "correct": [
             1
           ],
-          "explanation": "**Versioning** preserves, retrieves and restores every version of objects in a bucket.\n\n- S3 Select retrieves a subset of data with SQL.\n- Transfer Acceleration speeds up transfers.\n- Event Notifications trigger actions on events.",
+          "explanation": "**Versioning** preserves, retrieves and restores every version of objects in a bucket.\n\n- S3 Storage Lens reports storage usage and activity metrics.\n- Transfer Acceleration speeds up transfers.\n- Event Notifications trigger actions on events.",
           "references": [
             {
               "title": "Using versioning in S3 buckets",
@@ -2787,12 +2795,12 @@
             "Amazon Macie",
             "AWS Shield",
             "AWS Cloud Development Kit (AWS CDK)",
-            "AWS Snowcone"
+            "AWS Artifact"
           ],
           "correct": [
             2
           ],
-          "explanation": "The **AWS CDK** lets you define cloud infrastructure in programming languages and provisions it through CloudFormation.\n\n- The others are data transfer, data discovery and DDoS tools.",
+          "explanation": "The **AWS CDK** lets you define cloud infrastructure in programming languages and provisions it through CloudFormation.\n\n- The others are compliance reports, sensitive data discovery and DDoS protection.",
           "references": [
             {
               "title": "What is the AWS CDK",
