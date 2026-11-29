@@ -22,6 +22,7 @@ from app.models.job import JobOpportunity, JobStatus
 from app.models.student_profile import StudentProfile
 from app.models.user import Role, User
 from app.services.ai_providers import active_provider
+from app.services.career_profile import career_context
 from app.services.cv import CvError, auto_sections, extract_text, improve_text, normalise, parse_cv, tailor_cv
 from app.services.job_assessments import _plain
 from app.services.premium import has_premium
@@ -208,7 +209,7 @@ async def tailor(
         f"Description: {_plain(job.description)}"
     )
     try:
-        result = await tailor_cv(await _provider(db), current.data, job_text)
+        result = await tailor_cv(await _provider(db), current.data, job_text, await career_context(db, user.id))
     except CvError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {**result, "job_title": job.title, "company_name": job.company_name, "theme": current.theme}

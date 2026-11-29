@@ -18,6 +18,7 @@ from app.core.deps import require_role
 from app.database import get_db
 from app.models.course import Course
 from app.models.user import Role, User
+from app.services.career_profile import get_career_profile, preference_fit
 from app.services.premium import has_premium
 from app.services.site_features import get_site_features
 from app.services.skills import course_skill_keys, courses_teaching, match_job, norm, published_jobs, user_skills
@@ -44,6 +45,8 @@ class MatchRead(BaseModel):
     missing: list[str]
     # {"skill": {"title", "url"}} -- a course that teaches each missing skill.
     gap_courses: dict[str, dict]
+    # Looks like one of the learner's target roles (Premium onboarding).
+    target_fit: bool = False
 
 
 class MatchesRead(BaseModel):
@@ -77,7 +80,7 @@ async def my_skills(
     )
 
 
-async def _to_reads(db: AsyncSession, matches) -> list[MatchRead]:
+async def _to_reads(db: AsyncSession, matches, answers: dict | None = None) -> list[MatchRead]:
     gaps = await courses_teaching(db, sorted({m for x in matches for m in x.missing}))
     return [
         MatchRead(
@@ -92,6 +95,7 @@ async def _to_reads(db: AsyncSession, matches) -> list[MatchRead]:
             matched=x.matched,
             missing=x.missing,
             gap_courses={m: gaps[m] for m in x.missing if m in gaps},
+            target_fit=preference_fit(answers, x.job.title, x.job.location, x.job.work_mode.value),
         )
         for x in matches
     ]
@@ -105,17 +109,22 @@ async def my_matches(
 ) -> MatchesRead:
     await _require_enabled(db)
     skills = await user_skills(db, user.id)
-    matches = sorted(
-        (match_job(job, skills) for job in await published_jobs(db)),
-        key=lambda m: (-m.score, -len(m.matched)),
-    )
+    career = await get_career_profile(db, user.id)
+    answers = career.answers if career else None
+
+    def rank(m):
+        # Target-role jobs float up, without burying much better skill matches.
+        fit = preference_fit(answers, m.job.title, m.job.location, m.job.work_mode.value)
+        return (-(m.score + (20 if fit else 0)), -len(m.matched))
+
+    matches = sorted((match_job(job, skills) for job in await published_jobs(db)), key=rank)
     premium = await has_premium(db, user)
     return MatchesRead(
         premium=premium,
         total_jobs=len(matches),
         good_matches=sum(1 for m in matches if m.score >= 50),
         best_score=matches[0].score if matches else 0,
-        matches=await _to_reads(db, matches[:limit]) if premium else [],
+        matches=await _to_reads(db, matches[:limit], answers) if premium else [],
     )
 
 

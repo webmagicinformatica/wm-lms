@@ -124,3 +124,21 @@ export function settledOrNull<T>(result: PromiseSettledResult<T>, label: string)
   console.error(`Dashboard fetch failed: ${label}`, result.reason);
   return null;
 }
+
+/**
+ * POSTs multipart form data (file uploads) to the backend with the caller's
+ * session, like apiFetch (which always sends JSON). Throws ApiError on a
+ * non-2xx response.
+ */
+export async function apiUpload<T>(path: string, body: FormData): Promise<T> {
+  const token = (await cookies()).get("access_token")?.value;
+  const headers = new Headers();
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+  for (const [name, value] of Object.entries(forwardedIpHeaders(await requestHeaders()))) {
+    headers.set(name, value);
+  }
+  const response = await fetch(`${process.env.API_URL}${path}`, { method: "POST", body, headers, cache: "no-store" });
+  const json = await response.json().catch(() => null);
+  if (!response.ok) throw new ApiError(response.status, json);
+  return json as T;
+}

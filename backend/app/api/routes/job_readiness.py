@@ -26,6 +26,7 @@ from app.models.job import JobOpportunity, JobStatus
 from app.models.job_assessment import JobAssessment, JobAssessmentAttempt
 from app.models.user import Role, User
 from app.services.ai_providers import AIProviderError, active_provider, complete
+from app.services.career_profile import career_context
 from app.services.job_assessments import _plain, generate_for_job, verdict
 from app.services.premium import has_premium
 from app.services.site_features import get_site_features
@@ -177,7 +178,7 @@ async def submit_assessment(
 
 
 COACH_SYSTEM = """You are a career coach on WebMagic Informatica helping a learner prepare for one specific job.
-Use the job posting, the learner's skills and the role's interview questions below. Be concrete and encouraging.
+Use the job posting, the learner's skills, their goals and situation (if given) and the role's interview questions below. Be concrete and encouraging.
 - If they ask how to prepare, give a short prioritised plan.
 - If they share an answer to an interview question, score it out of 10, say what was strong, what was missing, and show a better answer.
 - Keep replies under 250 words; use Markdown lists where helpful.
@@ -210,7 +211,8 @@ async def coach(
         f"<job_posting>\nTitle: {job.title} at {job.company_name}\n"
         f"Required skills: {', '.join(t.name for t in job.tags)}\nDescription: {_plain(job.description, 3000)}\n</job_posting>\n"
         f"<learner_skills>{', '.join(s.name + (' (verified)' if s.verified else '') for s in skills.values()) or 'none yet'}</learner_skills>\n"
-        f"<interview_questions>\n{iq}\n</interview_questions>\n\nLearner: {payload.question.strip()}"
+        f"<interview_questions>\n{iq}\n</interview_questions>\n{await career_context(db, user.id)}\n"
+        f"Learner: {payload.question.strip()}"
     )
     try:
         result = await complete(provider, COACH_SYSTEM, context, max_tokens=4096)

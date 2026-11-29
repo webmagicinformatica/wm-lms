@@ -1,9 +1,6 @@
 "use server";
 
-import { cookies, headers as requestHeaders } from "next/headers";
-
-import { apiFetch, ApiError } from "@/lib/api-client";
-import { forwardedIpHeaders } from "@/lib/client-ip";
+import { apiFetch, ApiError, apiUpload } from "@/lib/api-client";
 import type { CvData, CvResponse, CvTheme } from "@/lib/cv";
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -18,24 +15,16 @@ function fail(err: unknown, fallback: string): { ok: false; error: string } {
   return { ok: false, error: fallback };
 }
 
-/** Multipart upload; apiFetch always sends JSON, so this calls the API directly. */
 export async function parseCvAction(form: FormData): Promise<Result<{ parsed: CvData; file_name: string }>> {
   const file = form.get("file");
   if (!(file instanceof File) || file.size === 0) return { ok: false, error: "Choose a PDF or Word file first." };
   if (file.size > 5 * 1024 * 1024) return { ok: false, error: "The file is larger than 5 MB." };
   const body = new FormData();
   body.append("file", file, file.name);
-  const headers = new Headers();
-  const token = (await cookies()).get("access_token")?.value;
-  if (token) headers.set("Authorization", `Bearer ${token}`);
-  for (const [name, value] of Object.entries(forwardedIpHeaders(await requestHeaders()))) headers.set(name, value);
   try {
-    const res = await fetch(`${process.env.API_URL}/api/cv/parse`, { method: "POST", body, headers, cache: "no-store" });
-    const json = await res.json().catch(() => null);
-    if (!res.ok) return { ok: false, error: detailOf(json) ?? "Couldn't read your CV. Please try again." };
-    return { ok: true, data: json };
-  } catch {
-    return { ok: false, error: "Couldn't read your CV. Please try again." };
+    return { ok: true, data: await apiUpload<{ parsed: CvData; file_name: string }>("/api/cv/parse", body) };
+  } catch (err) {
+    return fail(err, "Couldn't read your CV. Please try again.");
   }
 }
 

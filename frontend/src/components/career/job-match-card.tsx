@@ -30,6 +30,9 @@ export function JobMatchCard({ match, compact = false }: { match: JobMatch; comp
           <Link href={`/jobs/${match.slug}`} className="font-semibold text-foreground hover:text-accent">
             {match.title}
           </Link>
+          {match.target_fit && (
+            <span className="ml-2 rounded-full bg-accent/10 px-2 py-0.5 align-middle text-[11px] font-semibold text-accent">Your target role</span>
+          )}
           <p className="text-sm text-muted">
             {match.company_name}
             {match.location && ` · ${match.location}`} · {LABEL[match.work_mode] ?? match.work_mode} ·{" "}

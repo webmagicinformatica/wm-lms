@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { requireRole } from "@/lib/dal";
+import { OnboardingNudge } from "@/components/onboarding/onboarding-nudge";
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { formatCompactDuration } from "@/lib/format";
 import { getSiteFeatures } from "@/lib/site-features";
@@ -678,6 +679,7 @@ export default async function StudentDashboard() {
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      {features.premium_enabled && <OnboardingNudge />}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
           <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-[28px]">

@@ -108,7 +108,6 @@ export const CLASSROOMS_TABS = [
 export const LEARNING_PATHS_TABS = [
   { label: "Learning Paths", href: "/admin/learning-paths" },
   { label: "Certifications", href: "/admin/certifications" },
-  { label: "Mock Tests", href: "/admin/mock-tests" },
 ];
 
 export const SYSTEM_TABS = [

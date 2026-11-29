@@ -42,32 +42,35 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     ],
   },
   {
-    label: "Catalog",
+    label: "Content",
     items: [
       { label: "Courses", href: "/admin/courses", activePrefixes: ["/admin/courses", "/instructor/content"] },
+      {
+        label: "Learning Paths & Certs",
+        href: "/admin/learning-paths",
+        activePrefixes: ["/admin/learning-paths", "/admin/certifications"],
+      },
+      { label: "Mock Tests", href: "/admin/mock-tests" },
       {
         label: "Classrooms & Events",
         href: "/admin/classrooms",
         activePrefixes: ["/admin/classrooms", "/admin/events"],
       },
-      {
-        label: "Learning Paths",
-        href: "/admin/learning-paths",
-        activePrefixes: ["/admin/learning-paths", "/admin/certifications", "/admin/mock-tests"],
-      },
-      { label: "Ratings & Reviews", href: "/admin/ratings" },
       { label: "Blog", href: "/admin/blog" },
+      { label: "Ratings & Reviews", href: "/admin/ratings" },
       {
-        label: "Reference & Records",
+        label: "Certificates & Records",
         href: "/admin/certificates",
         activePrefixes: ["/admin/certificates", "/admin/quiz-attempts", "/admin/tools", "/admin/categories"],
       },
     ],
   },
   {
-    label: "People",
+    label: "Learners",
     items: [
       { label: "Users", href: "/admin/users" },
+      { label: "Enrollments", href: "/admin/enrollments" },
+      { label: "Premium Members", href: "/admin/premium" },
       { label: "Community", href: "/admin/community", badge: "community_reports" },
       {
         label: "Enquiries & Leads",
@@ -76,55 +79,54 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         badge: "advisor_enquiries",
       },
       { label: "Course Waitlist", href: "/admin/course-waitlist" },
-      { label: "Jobs & Candidates", href: "/admin/jobs", activePrefixes: ["/admin/jobs", "/admin/candidates"] },
     ],
   },
   {
-    label: "Commerce",
+    label: "Careers & Sales",
     items: [
-      { label: "Orders", href: "/admin/orders" },
+      { label: "Jobs & Candidates", href: "/admin/jobs", activePrefixes: ["/admin/jobs", "/admin/candidates"] },
+      { label: "Orders & Revenue", href: "/admin/orders" },
       {
         label: "Subscriptions & Plans",
         href: "/admin/subscriptions",
         activePrefixes: ["/admin/subscriptions", "/admin/subscription-plans"],
       },
-      { label: "Enrollments", href: "/admin/enrollments" },
     ],
   },
   {
     label: "Engagement",
     items: [
+      { label: "Notifications", href: "/admin/notifications" },
+      { label: "Newsletter", href: "/admin/newsletter" },
       {
         label: "Gamification",
         href: "/admin/milestones",
         activePrefixes: ["/admin/milestones", "/admin/achievements", "/admin/leaderboard"],
       },
-      { label: "Notifications", href: "/admin/notifications" },
-      { label: "Mail", href: "/admin/mail/smtp", activePrefixes: ["/admin/mail"] },
-      { label: "Newsletter", href: "/admin/newsletter" },
     ],
   },
   {
-    label: "Site",
+    label: "Settings",
     items: [
-      {
-        label: "Homepage & Menu",
-        href: "/admin/homepage",
-        activePrefixes: ["/admin/homepage", "/admin/site-menu", "/admin/site-footer"],
-      },
-      { label: "SEO", href: "/admin/seo" },
+      { label: "All Settings", href: "/admin/settings" },
       { label: "Site Features", href: "/admin/site-features" },
       { label: "AI Models", href: "/admin/ai-models" },
-    ],
-  },
-  {
-    label: "System",
-    items: [
+      {
+        label: "Website & SEO",
+        href: "/admin/homepage",
+        activePrefixes: ["/admin/homepage", "/admin/site-menu", "/admin/site-footer", "/admin/seo"],
+      },
+      { label: "Email", href: "/admin/mail/smtp", activePrefixes: ["/admin/mail"] },
       {
         label: "Integrations",
         href: "/admin/google-contacts",
         activePrefixes: ["/admin/google-contacts", "/admin/google-calendar", "/admin/google-reviews", "/admin/gmail"],
       },
+    ],
+  },
+  {
+    label: "System",
+    items: [
       { label: "Backups", href: "/admin/backups", badge: "backup_failed" },
       { label: "Error log", href: "/admin/errors", badge: "errors_24h" },
     ],
@@ -158,10 +160,10 @@ export const ADMIN_PAGE_INDEX: AdminPageEntry[] = [
   ...ADMIN_NAV_GROUPS.flatMap((group) =>
     group.items.map((item) => ({ label: item.label, href: item.href, section: group.label })),
   ),
-  ...REFERENCE_DATA_TABS.map((tab) => ({ ...tab, section: "Reference & Records" })),
+  ...REFERENCE_DATA_TABS.map((tab) => ({ ...tab, section: "Certificates & Records" })),
   ...GAMIFICATION_TABS.map((tab) => ({ ...tab, section: "Gamification" })),
-  ...SITE_CONTENT_TABS.map((tab) => ({ ...tab, section: "Site" })),
-  ...MAIL_TABS.map((tab) => ({ ...tab, section: "Mail" })),
+  ...SITE_CONTENT_TABS.map((tab) => ({ ...tab, section: "Website & SEO" })),
+  ...MAIL_TABS.map((tab) => ({ ...tab, section: "Email" })),
   ...CAREERS_TABS.map((tab) => ({ ...tab, section: "Jobs & Candidates" })),
   ...COMMUNITY_TABS.map((tab) => ({ ...tab, section: "Community" })),
   ...BOOKINGS_TABS.map((tab) => ({ ...tab, section: "Enquiries & Leads" })),
@@ -169,9 +171,11 @@ export const ADMIN_PAGE_INDEX: AdminPageEntry[] = [
   ...COMMERCE_TABS.map((tab) => ({ ...tab, section: "Commerce" })),
   ...COURSES_TABS.map((tab) => ({ ...tab, section: "Courses" })),
   ...CLASSROOMS_TABS.map((tab) => ({ ...tab, section: "Classrooms & Events" })),
-  ...LEARNING_PATHS_TABS.map((tab) => ({ ...tab, section: "Learning Paths" })),
+  ...LEARNING_PATHS_TABS.map((tab) => ({ ...tab, section: "Learning Paths & Certs" })),
   ...SYSTEM_TABS.map((tab) => ({ ...tab, section: "System" })),
   { label: "Subscription Plans", href: "/admin/subscriptions?tab=plans", section: "Commerce" },
+  { label: "Premium prices", href: "/admin/site-features", section: "Settings" },
+  { label: "Import mock test questions", href: "/admin/mock-tests#import", section: "Mock Tests" },
   { label: "New course", href: "/instructor/courses/new", section: "Create" },
   { label: "New blog post", href: "/admin/blog/new", section: "Create" },
   { label: "New user", href: "/admin/users/new", section: "Create" },
