@@ -68,7 +68,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-22 | done | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in (#120) | Frontend | Claude |
 | P2-33 | done | Job pages: say the company that's hiring (by name) instead of "Hiring partner" (#120) | Frontend | Claude |
 | P2-34 | done | Admin form to configure Azure Communication Services (endpoint, sender, access key or managed identity, test) like AI Models, instead of server-only settings; switch endpoints without code changes (#120) | Full stack | Claude |
-| P2-35 | done | Remove "Designed and reviewed by Dabeer, produced with AI, every lab tested" and every mention of Dabeer from the site (code and stored content) (#120) | Full stack | Claude |
+| P2-35 | done | Remove "Designed and reviewed by Dabeer, produced with AI, every lab tested" and every mention of Dabeer from the site (code and stored content): course-page line (#120); 2 course descriptions + 1 lab step scrubbed on live with `remove_dabeer_mentions` (#122). Private records left; YouTube link kept (P2-50) | Full stack | Claude |
 | P2-31 | done | Decision: build all five parts of the Premium notification plan; re-send the failed reminders; unpublish the 4 sample jobs; web search stays parked | Decision | You |
 | P2-32 | done | Y-03 resolved: Premium is switched on for the live site (checked 29 Nov) | Ops | You |
 
