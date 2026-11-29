@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Enum, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -96,4 +96,36 @@ class EmailLog(Base):
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), index=True
+    )
+
+
+class AcsAuthMode(str, enum.Enum):
+    MANAGED_IDENTITY = "managed_identity"
+    ACCESS_KEY = "access_key"
+
+
+class AcsEmailSettings(Base):
+    """Single global row: Azure Communication Services Email settings made in
+    admin (Email sending page). When `is_enabled` and complete it wins over
+    the ACS_EMAIL_* environment variables (see
+    app.services.azure_email.resolve_config). The access key is
+    Fernet-encrypted (app.core.crypto) and write-only: the API only ever
+    returns `key_hint` (its last 4 characters)."""
+
+    __tablename__ = "acs_email_settings"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    endpoint: Mapped[str] = mapped_column(String(255), default="")
+    sender: Mapped[str] = mapped_column(String(255), default="")
+    auth_mode: Mapped[str] = mapped_column(String(32), default=AcsAuthMode.MANAGED_IDENTITY.value)
+    encrypted_access_key: Mapped[str | None] = mapped_column(Text, nullable=True)
+    key_hint: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    is_enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    updated_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
     )
