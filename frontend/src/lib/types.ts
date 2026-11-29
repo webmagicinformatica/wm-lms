@@ -2037,6 +2037,7 @@ export type SiteFeatures = {
   subscriptions_enabled: boolean;
   all_courses_free: boolean;
   lesson_discussions_enabled: boolean;
+  ai_assistant_enabled: boolean;
 };
 
 export type CourseWaitlistEntry = {

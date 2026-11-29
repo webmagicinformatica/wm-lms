@@ -21,6 +21,10 @@ class Settings(BaseSettings):
 
     razorpay_key_id: str = ""
     razorpay_key_secret: str = ""
+    # AI course assistant (app/services/course_assistant.py).
+    anthropic_api_key: str = ""
+    ai_assistant_model: str = "claude-haiku-5-5"
+    ai_assistant_daily_limit: int = 20
     razorpay_webhook_secret: str = ""
 
     azure_storage_connection_string: str = ""

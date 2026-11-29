@@ -118,6 +118,7 @@ from app.models.notifications import (
     NotificationSettings,
     PushSubscription,
 )
+from app.models.assistant_message import AssistantMessage
 from app.models.mock_test import MockAttempt, MockExam, MockQuestion, MockTestPack
 from app.models.site_visit import SitePageView, SiteVisitor
 from app.models.user import Role, User
