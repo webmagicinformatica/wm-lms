@@ -580,7 +580,7 @@
           "references": [
             {
               "title": "What is Microsoft Entra ID?",
-              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whatis"
+              "url": "https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra"
             },
             {
               "title": "What is single sign-on?",
@@ -1011,7 +1011,7 @@
             },
             {
               "title": "Azure Monitor overview",
-              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview"
             }
           ]
         },
@@ -1094,17 +1094,17 @@
         {
           "type": "single",
           "domain": "Describe cloud concepts",
-          "prompt": "A government agency has strict requirements to control all aspects of its infrastructure and its data must stay inside its own facilities, but it still wants cloud-style self-service and automation. Which model fits BEST?",
+          "prompt": "A newly founded online business has no datacenter and no IT hardware. It expects unpredictable traffic, wants to launch within weeks and does not want to buy or maintain servers. Which cloud deployment model fits BEST?",
           "options": [
-            "Software as a service.",
-            "Public cloud.",
-            "Serverless computing.",
-            "Private cloud."
+            "A private cloud built in a datacenter the company would lease and equip.",
+            "A hybrid cloud that connects its on-premises servers to Azure.",
+            "On-premises hosting on servers bought for peak demand.",
+            "A public cloud such as Azure."
           ],
           "correct": [
             3
           ],
-          "explanation": "A **private cloud** is dedicated to one organisation and can sit in its own datacenter while providing self-service and automation. Public cloud shares provider infrastructure; SaaS and serverless are service types, not deployment models that keep data on site.",
+          "explanation": "The **public cloud** lets the company rent shared, provider-owned infrastructure on demand, with no hardware to buy, fast provisioning and elastic capacity for unpredictable traffic. A **hybrid** cloud needs existing on-premises resources to connect, which the company does not have. A **private cloud** or **on-premises hosting** both require buying and running hardware up front, which is exactly what the company wants to avoid.",
           "references": [
             {
               "title": "Describe cloud computing (Microsoft Learn)",
@@ -1519,7 +1519,7 @@
           "type": "multiple",
           "choose": 2,
           "domain": "Describe Azure architecture and services",
-          "prompt": "Which TWO are valid options for keeping an on-premises Windows file server synchronised with an Azure file share while caching frequently used files locally? (Choose two.)",
+          "prompt": "An administrator wants an on-premises Windows file server to stay synchronised with an Azure file share while caching frequently used files locally. Which TWO actions are required? (Choose two.)",
           "options": [
             "Create a Storage Sync Service and register the server with it.",
             "Create an Azure Bastion host.",
@@ -1542,25 +1542,25 @@
         {
           "type": "single",
           "domain": "Describe Azure architecture and services",
-          "prompt": "A company has an application that requires a database with a standard SQL engine on a virtual machine it fully controls. Which of the following is the correct description of this choice?",
+          "prompt": "An administrator creates a new Azure virtual machine in the Azure portal. Which resource must the VM's network interface be connected to so that the VM can communicate with other Azure resources?",
           "options": [
-            "It is an IaaS deployment, because the company manages the OS and database software.",
-            "It is a SaaS deployment, because Microsoft manages everything.",
-            "It is serverless, because no servers are involved.",
-            "It is a PaaS deployment, because the VM is in Azure."
+            "A virtual network and subnet.",
+            "A Log Analytics workspace.",
+            "A Recovery Services vault.",
+            "An Azure Policy assignment."
           ],
           "correct": [
             0
           ],
-          "explanation": "SQL Server on a **VM** is **IaaS**: you manage OS and database patching. SaaS and PaaS shift those duties to the provider, and a VM obviously involves a server.",
+          "explanation": "Every Azure VM needs supporting resources: at minimum a **disk**, a **network interface** and a **virtual network with a subnet** for the NIC to attach to (the portal creates them if you don't pick existing ones). A **Log Analytics workspace** is optional, used for monitoring; a **Recovery Services vault** is optional, used for backup; an **Azure Policy assignment** governs resources but is not needed for a VM to run or communicate.",
           "references": [
-            {
-              "title": "Describe cloud service types",
-              "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/"
-            },
             {
               "title": "Virtual machines in Azure",
               "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview"
+            },
+            {
+              "title": "What is Azure Virtual Network?",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview"
             }
           ]
         },
@@ -1725,24 +1725,24 @@
         {
           "type": "single",
           "domain": "Describe Azure management and governance",
-          "prompt": "A company wants to compare the cost of running its workloads on-premises versus in Azure. Which tool should it use?",
+          "prompt": "A test virtual machine is only needed during office hours. An administrator wants to stop paying for its compute outside those hours while keeping its disks. What should the administrator do each evening?",
           "options": [
-            "Azure Advisor.",
-            "Azure Service Health.",
-            "Microsoft Purview.",
-            "Total Cost of Ownership (TCO) calculator."
+            "Shut down the operating system from inside the VM.",
+            "Apply a CanNotDelete lock to the VM.",
+            "Add a tag named Schedule=OfficeHours to the VM.",
+            "Stop the VM from Azure (portal, CLI or auto-shutdown) so it is deallocated."
           ],
           "correct": [
             3
           ],
-          "explanation": "The **TCO calculator** compares on-premises costs with Azure. Service Health reports incidents, Advisor makes recommendations on existing resources, and Purview governs data.",
+          "explanation": "Compute charges stop when a VM is **stopped (deallocated)** through Azure, for example in the portal, with `az vm deallocate` or with auto-shutdown; disk storage continues to be billed. Shutting down **from inside the guest OS** leaves the VM in the *Stopped* state with its hardware still allocated, so compute is **still billed**. A **lock** only prevents deletion, and a **tag** is metadata with no effect on billing.",
           "references": [
             {
-              "title": "Azure pricing calculator",
-              "url": "https://azure.microsoft.com/en-us/pricing/calculator/"
+              "title": "States and billing status of Azure Virtual Machines",
+              "url": "https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing"
             },
             {
-              "title": "Describe cost management in Azure",
+              "title": "Describe cost management in Azure (Microsoft Learn)",
               "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/"
             }
           ]
@@ -1798,15 +1798,19 @@
           "prompt": "A policy requires all resources to have a CostCenter tag. An administrator wants non-compliant resources to be flagged for review without blocking deployments. Which Azure Policy effect should be used?",
           "options": [
             "Disabled.",
-            "DeployIfNotExists with no remediation.",
+            "Modify.",
             "Deny.",
             "Audit."
           ],
           "correct": [
             3
           ],
-          "explanation": "The **Audit** effect records non-compliance in the compliance report without blocking creation. **Deny** blocks the deployment, and Disabled switches the rule off.",
+          "explanation": "The **Audit** effect records a non-compliant resource in the compliance report and lets the deployment continue, which is exactly 'flag for review'. **Deny** blocks the deployment, **Modify** changes the resource (for example by adding the tag) rather than just flagging it, and **Disabled** switches the policy off so nothing is evaluated.",
           "references": [
+            {
+              "title": "Azure Policy definitions effect basics",
+              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics"
+            },
             {
               "title": "What is Azure Policy?",
               "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
@@ -1897,7 +1901,7 @@
           "references": [
             {
               "title": "Azure Monitor overview",
-              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+              "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/overview"
             },
             {
               "title": "Describe monitoring tools in Azure",
@@ -1974,21 +1978,25 @@
         {
           "type": "single",
           "domain": "Describe Azure management and governance",
-          "prompt": "A company uses an on-premises Linux server and an Azure virtual machine. It wants to apply the same Azure Policy definitions to both. What must it do for the on-premises server?",
+          "prompt": "An administrator already automates Windows tasks with PowerShell scripts and wants to manage Azure resources using cmdlets such as `New-AzResourceGroup` and `Get-AzVM`. Which tool should the administrator use?",
           "options": [
-            "Onboard it to Azure Arc so that it appears as an Azure resource.",
-            "Install Azure Bastion on it.",
-            "Move it to an availability set.",
-            "Create a lock on the Azure subscription."
+            "Azure PowerShell (the Az module).",
+            "Azure Advisor.",
+            "Azure Storage Explorer.",
+            "The Azure pricing calculator."
           ],
           "correct": [
             0
           ],
-          "explanation": "**Azure Arc-enabled servers** project non-Azure machines into Azure Resource Manager so policy, tags and RBAC can apply. Availability sets, Bastion and locks do not extend governance to external servers.",
+          "explanation": "**Azure PowerShell** provides verb-noun cmdlets (`New-Az...`, `Get-Az...`) from the Az module; it runs on Windows, macOS and Linux and is also available in Cloud Shell. **Azure Advisor** gives recommendations, **Storage Explorer** is a graphical tool for storage data, and the **pricing calculator** estimates costs; none of them run management cmdlets.",
           "references": [
             {
-              "title": "Azure Arc overview",
-              "url": "https://learn.microsoft.com/en-us/azure/azure-arc/overview"
+              "title": "What is Azure PowerShell?",
+              "url": "https://learn.microsoft.com/en-us/powershell/azure/what-is-azure-powershell"
+            },
+            {
+              "title": "Describe features and tools for managing and deploying Azure resources (Microsoft Learn)",
+              "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/"
             }
           ]
         },
@@ -2020,25 +2028,25 @@
         {
           "type": "single",
           "domain": "Describe Azure management and governance",
-          "prompt": "A company wants to ensure that data in Azure and on-premises is classified, and that sensitive information such as credit card numbers is discovered. Which Microsoft solution helps with data discovery and classification at scale?",
+          "prompt": "A company must meet a regulatory standard that maps to 20 separate Azure Policy definitions. It wants to assign them together and track compliance against the standard as a single unit. What should it use?",
           "options": [
-            "Azure DNS.",
-            "Azure Container Instances.",
-            "Microsoft Purview.",
-            "Azure Load Balancer."
+            "A resource group for each policy definition.",
+            "A CanNotDelete lock on the subscription.",
+            "An Azure Policy initiative (policy set definition).",
+            "A tag on every resource listing the standard's name."
           ],
           "correct": [
             2
           ],
-          "explanation": "**Microsoft Purview** scans data sources to discover and classify sensitive data. The others are networking and compute services.",
+          "explanation": "An **initiative** groups related policy definitions so they can be assigned once and reported as one compliance score (built-in initiatives exist for many regulatory standards). **Resource groups** organise resources, not policies; a **lock** only prevents deletion; and a **tag** is metadata that enforces nothing.",
           "references": [
             {
-              "title": "Microsoft Purview",
-              "url": "https://learn.microsoft.com/en-us/purview/purview"
+              "title": "Azure Policy initiative definition structure",
+              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/initiative-definition-structure"
             },
             {
-              "title": "Describe features and tools in Azure for governance and compliance",
-              "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/"
+              "title": "What is Azure Policy?",
+              "url": "https://learn.microsoft.com/en-us/azure/governance/policy/overview"
             }
           ]
         },
