@@ -13,7 +13,8 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Starting |
+| C | **Connect Azure OpenAI to the live site** (owner asked Claude to do it with the admin login): add the `webmagic-ai` / `gpt-4.1-mini` connection in Admin → AI Models, Test, Make active, then check an AI feature works. Key fetched from Azure in memory only | In progress |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until C is done |
 
 ## Next (in this order)
 
