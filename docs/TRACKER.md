@@ -13,8 +13,7 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| B | **Azure budget alerts** on the Visual Studio subscription: check its monthly credit and current spend, set a monthly budget with email alerts (actual 50/80/100%, forecast 100%), report the amount, sign Claude out of Azure | In progress |
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until B is done |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Starting |
 
 ## Next (in this order)
 
@@ -30,6 +29,7 @@ Last updated: 29 Nov 2026.
 
 | What | Where |
 |------|-------|
+| Tell Claude your monthly Visual Studio credit (Azure portal → Subscriptions → Visual Studio 1 shows "credit remaining"), so the ₹8,000 budget can be matched to it | Azure portal |
 | **Connect Azure OpenAI (resource is ready):** Azure portal → resource `webmagic-ai` (group `wm-lms-ai`) → Keys and Endpoint → copy **KEY 1**. Then Admin → AI Models → Add connection → "Azure OpenAI (your Azure credits)": endpoint `https://webmagic-ai.openai.azure.com/`, paste Key 1, deployment name `gpt-4.1-mini` → Save → **Test** → **Make active**. Never paste keys in chat. | Admin → Settings → AI Models |
 | Turn on Premium Career when ready to sell | Admin → Premium & Subscriptions → Plan & prices → "Sell this plan on the site" |
 | After AI is connected: generate assessments for existing jobs | Actions → Run a course setup script → `generate_job_assessments` |
@@ -40,6 +40,7 @@ Last updated: 29 Nov 2026.
 
 | When | What | PR |
 |------|------|----|
+| 29 Nov | Azure budgets on the Visual Studio subscription (which also runs the live site; spend 1–29 Nov ≈ ₹4,317, ~₹150/day; spending limit ON, so running out of credit stops the site): **₹8,000/month for the whole subscription** and **₹1,500/month for AI (`wm-lms-ai`)**, each emailing subscription Owners/Contributors at 50%, 80%, 100% actual and 100% forecast. Claude signed out of Azure | (Azure, no code) |
 | 29 Nov | Azure OpenAI created on your Visual Studio subscription: resource `webmagic-ai` (South India, group `wm-lms-ai`), model **gpt-4.1-mini** (Global Standard, 50K tokens/min), tested OK; Claude signed out of Azure | (Azure, no code) |
 | 29 Nov | Working rules added (tracker first, update files with every change), `CLAUDE.md` | #93 |
 | 29 Nov | Premium Career is now *the* Premium plan: one place for on/off, 30-day and 1-year prices and the feature list shown on /premium (Admin → Premium & Subscriptions → Plan & prices). Old Trial/Standard plans and live classes/classrooms/enquiries hidden from admin while not sold | #92 |
