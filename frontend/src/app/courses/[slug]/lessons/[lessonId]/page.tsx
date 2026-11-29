@@ -25,6 +25,8 @@ import { getSiteFeatures } from "@/lib/site-features";
 import { CourseAssistant } from "@/components/lesson-viewer/course-assistant";
 import { LockedAssistant } from "@/components/lesson-viewer/locked-assistant";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import type { MockPracticeCard } from "@/lib/mock-tests";
+import { PracticeCard } from "@/components/mock-tests/practice-card";
 import { CourseCareerPanel } from "@/components/career/course-career-panel";
 import { AskAiPrompt } from "@/components/lesson-viewer/ask-ai-prompt";
 import type { CourseCareer, PublicCourseCareer } from "@/lib/career";
@@ -209,19 +211,28 @@ export default async function LessonPage({
     }
     // Premium Career: jobs that use this course's skills, and adding those
     // skills to the CV (so the tab shows even before any job matches).
-    const [career, careerOverview] =
+    const [career, careerOverview, practice] =
       signedInWithAccess && siteFeatures.premium_enabled
         ? await Promise.all([
             apiFetch<CourseCareer>(`/api/courses/${course.id}/career`).catch(() => null),
             apiFetch<PublicCourseCareer>(`/api/catalog/courses/${slug}/career`).catch(() => null),
+            // Phase 2e: "Practice for <exam>" when the course leads to a certification with mock tests.
+            apiFetch<MockPracticeCard | null>(`/api/mock-tests/for-course/${course.id}`).catch(() => null),
           ])
-        : [null, null];
-    if (career && (career.job_count > 0 || career.skill_count > 0)) {
+        : [null, null, null];
+    if ((career && (career.job_count > 0 || career.skill_count > 0)) || practice) {
       tabs.push({
         id: "jobs",
         label: "Jobs",
-        count: career.job_count || null,
-        content: <CourseCareerPanel career={career} overview={careerOverview} courseTitle={course.title} />,
+        count: career?.job_count || null,
+        content: (
+          <div className="flex flex-col gap-4">
+            {practice && <PracticeCard card={practice} variant="tab" signedIn />}
+            {career && (career.job_count > 0 || career.skill_count > 0) && (
+              <CourseCareerPanel career={career} overview={careerOverview} courseTitle={course.title} />
+            )}
+          </div>
+        ),
       });
     }
     if (signedInWithAccess && note !== null) {

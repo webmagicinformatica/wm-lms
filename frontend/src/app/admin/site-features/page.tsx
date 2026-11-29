@@ -54,8 +54,8 @@ const SWITCHES: Switch[] = [
     name: "premium_enabled",
     title: "Premium Career",
     whenOn:
-      "Learners can buy Premium Career (30-day or 1-year pass; prices in Revenue → Premium → Plan & prices). Premium unlocks every mock-test pack and the AI assistant, plus the career tools: job matching, CV builder, ATS check and cover letters, application tracker with weekly job alerts, and AI mock interviews.",
-    whenOff: "Premium is hidden and can't be bought. Mock tests are sold per exam and the AI assistant follows its own switch.",
+      "Learners can buy Premium Career (30-day or 1-year pass; prices in Revenue → Premium → Plan & prices). Premium unlocks every mock-test pack (full exams, AI tutor and a study plan; packs aren't sold one by one) and the AI assistant, plus the career tools: job matching, CV builder, ATS check and cover letters, application tracker with weekly job alerts, and AI mock interviews.",
+    whenOff: "Premium is hidden and can't be bought. Mock tests are sold per exam again (at each pack's price) and the AI assistant follows its own switch.",
   },
 ];
 

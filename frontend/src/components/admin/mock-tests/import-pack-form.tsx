@@ -16,7 +16,7 @@ export function ImportPackForm() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <input ref={ref} type="file" accept=".json,application/json" className="text-sm" aria-label="Question bank JSON file" />
+        <input ref={ref} type="file" accept=".json,application/json" className="min-w-0 max-w-full text-sm" aria-label="Question bank JSON file" />
         <button
           type="button"
           disabled={pending}

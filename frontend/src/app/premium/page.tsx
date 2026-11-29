@@ -7,7 +7,8 @@ import { getOptionalSession } from "@/lib/dal";
 import { loginHref } from "@/lib/next-path";
 import { pageMetadata } from "@/lib/seo";
 import { PremiumCheckout } from "@/components/premium/premium-checkout";
-import { CheckCircleIcon } from "@/components/ui/icons";
+import { CheckCircleIcon, ClockIcon, QuizIcon, SparkleIcon } from "@/components/ui/icons";
+import type { MockPack } from "@/lib/mock-tests";
 
 type PremiumStatus = {
   enabled: boolean;
@@ -40,7 +41,11 @@ function parseFeature(line: string) {
 }
 
 export default async function PremiumPage() {
-  const [status, session] = await Promise.all([apiFetch<PremiumStatus>("/api/premium"), getOptionalSession()]);
+  const [status, session, packs] = await Promise.all([
+    apiFetch<PremiumStatus>("/api/premium"),
+    getOptionalSession(),
+    apiFetch<MockPack[]>("/api/mock-tests").catch(() => [] as MockPack[]),
+  ]);
   // Hidden until launch (admins can preview).
   if (!status.enabled && !status.is_admin) notFound();
 
@@ -77,6 +82,57 @@ export default async function PremiumPage() {
               </li>
             ))}
           </ul>
+
+          {packs.length > 0 && (
+            <section aria-labelledby="premium-mock-tests" className="flex flex-col gap-4 rounded-2xl border border-accent/30 bg-gradient-to-br from-accent/10 via-surface to-surface p-5 sm:p-6">
+              <div className="flex flex-col gap-1">
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+                  <QuizIcon className="h-4 w-4" /> Get certified
+                </p>
+                <h2 id="premium-mock-tests" className="text-xl font-bold text-foreground sm:text-2xl">
+                  Every certification mock test, with an AI tutor
+                </h2>
+                <p className="text-sm text-muted">
+                  Full-length, timed exams at the real exam&apos;s length and domain weights. After each one, the AI tutor
+                  explains your mistakes and a study plan points you to the lessons that fix them.
+                </p>
+              </div>
+              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {[
+                  { icon: <ClockIcon className="h-4 w-4" />, text: "Timed like the real exam, with results by domain" },
+                  { icon: <SparkleIcon className="h-4 w-4" />, text: "Ask the AI tutor about any question" },
+                  { icon: <CheckCircleIcon className="h-4 w-4" />, text: "A study plan after every exam" },
+                ].map((p) => (
+                  <li key={p.text} className="flex items-start gap-2 rounded-xl bg-background/70 p-3 text-sm text-foreground">
+                    <span className="mt-0.5 text-accent">{p.icon}</span>
+                    {p.text}
+                  </li>
+                ))}
+              </ul>
+              <ul className="flex flex-wrap gap-2">
+                {packs.map((p) => (
+                  <li key={p.id}>
+                    <Link
+                      href={`/mock-tests/${p.certification_slug}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-sm hover:border-accent/60"
+                    >
+                      <span className="font-semibold text-accent">{p.exam_code}</span>
+                      <span className="text-foreground">{p.certification_title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {!status.active && (
+                <p className="text-sm text-muted">
+                  Not sure yet?{" "}
+                  <Link href="/mock-tests" className="font-semibold text-accent hover:text-accent-hover">
+                    Take a free 15-question readiness check
+                  </Link>{" "}
+                  for any exam first.
+                </p>
+              )}
+            </section>
+          )}
         </div>
 
         <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-border bg-surface p-5 lg:sticky lg:top-20">

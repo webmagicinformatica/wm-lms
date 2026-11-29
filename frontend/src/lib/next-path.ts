@@ -19,3 +19,8 @@ export function nextPathFromLocation(): string | null {
 export function loginHref(returnTo: string): string {
   return `/login?next=${encodeURIComponent(returnTo)}`;
 }
+
+/** "/signup?next=<path>": sign up, then come back (e.g. a readiness check). */
+export function signupHref(returnTo: string): string {
+  return `/signup?next=${encodeURIComponent(returnTo)}`;
+}

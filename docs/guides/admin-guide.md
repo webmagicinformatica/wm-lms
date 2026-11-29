@@ -75,7 +75,8 @@ Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`)
   Subscriptions is switched on in **Settings → Site features**.
 - **Revenue**: Premium pass sales from paid orders (this month, last month, last 12 months by month,
   30-day vs 1-year mix), active members, expiring in the next 7 days, repeat buyers. Passes don't renew, so
-  this is sales, not monthly recurring revenue (no MRR). Mock-test pack and course sales are in **Orders**.
+  this is sales, not monthly recurring revenue (no MRR). Mock tests are part of Premium, so they count here;
+  older mock-test pack sales and course sales are in **Orders**.
 
 The old addresses (`/admin/subscriptions`, `/admin/subscription-plans`) redirect here.
 
@@ -119,8 +120,27 @@ with the assistant switch off, nobody sees an Ask AI tab.
 
 ## Content
 
-**Learning → Courses**, **Mock Tests** (question editor, JSON import, prices), **Paths & Certifications**,
+**Learning → Courses**, **Mock Tests** (question editor, JSON import), **Paths & Certifications**,
 **Blog**, **Ratings & Reviews**, **Certificates & Records**, **Gamification**.
+
+### Mock tests
+
+- Mock tests are **included in Premium** while Premium is switched on: the list shows "Included in Premium"
+  instead of a price, and packs aren't sold one by one. Learners who bought a pack before keep it (they're listed
+  as **Past buyers**). If you switch Premium off, packs are sold again at their old price and the price field
+  comes back.
+- Every signed-in learner gets a **free 15-question readiness check** per pack (20 minutes, once every 7 days),
+  chosen automatically from the pack's questions across its domains. A pack's page shows how many checks were
+  taken. The results email is the editable trigger **Mock tests: readiness check result**
+  (`mock_readiness_result`) under Settings → Email & notifications → Email triggers.
+- Premium members get the **AI tutor** (30 questions a day) and a **study plan** after every full exam; both use
+  the active connection in **AI Models**. The study plan links lessons from published courses; link a course to
+  the certification (Paths & Certifications) so its lessons are suggested first.
+- **Import a question bank**: a new pack goes live straight away. If the certification doesn't exist yet, add a
+  `certification` object to the file (title, description, official URL, exam facts) and it's created and
+  published; an existing certification is never changed. Format: `docs/mock-tests.md`.
+- Course pages, the lesson Jobs tab, the student dashboard and job pages link to a pack's readiness check
+  automatically once the course is linked to the certification (or the job mentions the exam).
 
 ## Email
 

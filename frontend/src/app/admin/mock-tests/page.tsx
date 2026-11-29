@@ -10,14 +10,18 @@ export default async function AdminMockTestsPage() {
   await requireRole("ADMIN");
   const packs = await apiFetch<MockPackAdmin[]>("/api/admin/mock-tests");
   const questions = packs.reduce((n, p) => n + p.question_count, 0);
+  const premium = packs[0]?.premium_enabled ?? false;
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-4 sm:p-8">
       <div>
         <h1 className="text-xl font-semibold">Mock Tests</h1>
         <p className="text-sm text-muted">
-          Timed practice exams sold per certification: {packs.length} pack{packs.length === 1 ? "" : "s"}, {questions} questions.
-          Open a pack to see and edit its questions, attempts and buyers. Premium members get every pack.
+          Timed practice exams per certification: {packs.length} pack{packs.length === 1 ? "" : "s"}, {questions} questions.
+          {premium
+            ? " Every pack is included in Premium Career; signed-in learners also get a free 15-question readiness check per pack. Learners who bought a pack before keep it."
+            : " Sold per certification while Premium is switched off; Premium members get every pack."}{" "}
+          Open a pack to see and edit its questions, attempts and buyers.
         </p>
       </div>
       {packs.length === 0 ? (
@@ -30,8 +34,8 @@ export default async function AdminMockTestsPage() {
                 <th className="px-4 py-3">Certification</th>
                 <th className="px-4 py-3">Exams</th>
                 <th className="px-4 py-3">Questions</th>
-                <th className="px-4 py-3">Buyers</th>
-                <th className="px-4 py-3">Price (₹)</th>
+                <th className="px-4 py-3">{premium ? "Past buyers" : "Buyers"}</th>
+                <th className="px-4 py-3">{premium ? "Access" : "Price (₹)"}</th>
                 <th className="px-4 py-3">Live</th>
               </tr>
             </thead>
@@ -58,8 +62,9 @@ export default async function AdminMockTestsPage() {
           <h2 className="font-semibold">Import a question bank</h2>
           <p className="text-sm text-muted">
             Upload one pack as JSON (format in <code>docs/mock-tests.md</code>). Every question is checked first; nothing is saved if
-            any has a problem. Importing again replaces the questions of exams with the same title and keeps the price and Live switch.
-            The certification must already exist under Learning Paths &amp; Certs.
+            any has a problem. A new pack goes live straight away. Importing again replaces the questions of exams with the same title
+            and keeps the Live switch. If the certification doesn&apos;t exist yet, the file&apos;s <code>certification</code> object
+            creates it (an existing certification is never changed).
           </p>
         </div>
         <ImportPackForm />

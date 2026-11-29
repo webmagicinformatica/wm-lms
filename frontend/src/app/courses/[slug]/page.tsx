@@ -45,6 +45,8 @@ import { CourseCareerTeaser } from "@/components/career/course-career-teaser";
 import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
 import type { PublicCourseCareer } from "@/lib/career";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
+import type { MockPracticeCard } from "@/lib/mock-tests";
+import { PracticeCard } from "@/components/mock-tests/practice-card";
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -128,6 +130,18 @@ export default async function CourseDetailPage({
         ]}
         price={premium ? `${rupees(premium.monthly_price)} / 30 days` : undefined}
         from="course-complete"
+      />
+    ) : null;
+  // Phase 2e: "Practice for <exam>" when the course is tied to a certification
+  // with published mock tests; on completion it offers the readiness check.
+  const practice = await apiFetch<MockPracticeCard | null>(`/api/mock-tests/for-course/${course.id}`).catch(() => null);
+  const practiceCard =
+    practice && (!session || session.role === "STUDENT" || session.role === "ADMIN") ? (
+      <PracticeCard
+        card={practice}
+        variant={courseComplete && practice.latest_percent === null ? "complete" : "course"}
+        signedIn={!!session}
+        returnTo={`/courses/${slug}`}
       />
     ) : null;
   const careerTeaser = courseCareer ? (
@@ -379,10 +393,12 @@ export default async function CourseDetailPage({
         slug={slug}
         sidebar={sidebar}
         extra={
-          completionNudge || careerTeaser ? (
+          completionNudge || careerTeaser || practiceCard ? (
             <>
+              {courseComplete && practiceCard}
               {completionNudge}
               {careerTeaser}
+              {!courseComplete && practiceCard}
             </>
           ) : null
         }
@@ -453,6 +469,7 @@ export default async function CourseDetailPage({
 
             {completionNudge}
             {careerTeaser}
+            {practiceCard}
 
             {course.highlights.length > 0 && (
               <section className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 shadow-sm">

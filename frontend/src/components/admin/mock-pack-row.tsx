@@ -5,8 +5,9 @@ import { useState } from "react";
 import { updatePackAction } from "@/app/mock-tests/actions";
 import type { MockPackAdmin } from "@/lib/mock-tests";
 
-/** One mock-test pack in Admin > Mock Tests: price saved on blur/Enter,
- * published switch saved on click. */
+/** One mock-test pack in Admin > Mock Tests: published switch saved on
+ * click; price saved on blur/Enter, shown only while Premium is switched off
+ * (with Premium on, every pack is "Included in Premium"). */
 export function MockPackRow({ pack, children }: { pack: MockPackAdmin; children: React.ReactNode }) {
   const [price, setPrice] = useState(String(Number(pack.price)));
   const [live, setLive] = useState(pack.is_published);
@@ -25,17 +26,23 @@ export function MockPackRow({ pack, children }: { pack: MockPackAdmin; children:
       <td className="px-4 py-3 tabular-nums">{pack.question_count}</td>
       <td className="px-4 py-3 tabular-nums">{pack.buyers}</td>
       <td className="px-4 py-3">
-        <input
-          type="number"
-          min={0}
-          step={1}
-          value={price}
-          aria-label={`Price for ${pack.exam_code}`}
-          onChange={(e) => setPrice(e.target.value)}
-          onBlur={() => Number(price) !== Number(pack.price) && save({ price: Number(price) })}
-          onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
-          className="w-24 rounded-md border border-border bg-background px-2 py-1.5"
-        />
+        {pack.premium_enabled ? (
+          <span className="whitespace-nowrap rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent">
+            Included in Premium
+          </span>
+        ) : (
+          <input
+            type="number"
+            min={0}
+            step={1}
+            value={price}
+            aria-label={`Price for ${pack.exam_code}`}
+            onChange={(e) => setPrice(e.target.value)}
+            onBlur={() => Number(price) !== Number(pack.price) && save({ price: Number(price) })}
+            onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+            className="w-24 rounded-md border border-border bg-background px-2 py-1.5"
+          />
+        )}
         {status && <span className="ml-2 text-xs text-muted">{status}</span>}
       </td>
       <td className="px-4 py-3">

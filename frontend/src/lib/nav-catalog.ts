@@ -59,7 +59,9 @@ const MIN_CATEGORIES = 3;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** The four goal-based columns of the Learn mega menu. Empty ones are left out (Courses always shows). */
-export function learnColumns(catalog: NavCatalog | null): LearnColumn[] {
+/** `premiumEnabled`: mock tests are part of Premium (Phase 2e), so their row
+ * leads with the free readiness check instead of "timed practice exams". */
+export function learnColumns(catalog: NavCatalog | null, { premiumEnabled = false }: { premiumEnabled?: boolean } = {}): LearnColumn[] {
   const columns: LearnColumn[] = [];
   const c = catalog;
 
@@ -141,7 +143,9 @@ export function learnColumns(catalog: NavCatalog | null): LearnColumn[] {
           ? {
               label: "Mock tests",
               href: "/mock-tests",
-              summary: `Timed practice exams for ${plural(c.mock_test_count, "certification")}`,
+              summary: premiumEnabled
+                ? "Free readiness check, full exams in Premium"
+                : `Timed practice exams for ${plural(c.mock_test_count, "certification")}`,
             }
           : undefined,
       all: { label: "All certifications", href: "/certifications" },
