@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { HideOnDashboardRoutes, HideOnStudyRoutes } from "@/components/site-chrome";
 import { VisitBeacon } from "@/components/visit-beacon";
 import { PushOptIn } from "@/components/push-opt-in";
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { SeoSettings } from "@/lib/types";
 import { getSiteUrl } from "@/lib/site-url";
 import { DEFAULT_DESCRIPTION, JsonLd, organizationJsonLd } from "@/lib/seo";
@@ -50,7 +50,7 @@ const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(
 
 async function getHeadScripts(): Promise<string> {
   try {
-    const seo = await apiFetch<SeoSettings>("/api/public/seo-settings");
+    const seo = await publicFetch<SeoSettings>("/api/public/seo-settings");
     return seo.head_scripts;
   } catch {
     return "";
@@ -72,15 +72,18 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Google AdSense (lib/adsense.ts). Plain <script> so it is in the
-            server-rendered <head>, where AdSense verification looks for it. */}
+            server-rendered <head>, where AdSense verification looks for it.
+            It inserts its own (non-async) <script> before the first script
+            in the document while the page loads, so no inline script of
+            ours may sit in <head>: React would try to hydrate our script
+            against the injected one (the dev "hydration mismatch" warning).
+            The theme script and JSON-LD therefore open <body> instead. */}
         <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           crossOrigin="anonymous"
         />
-        <JsonLd data={organizationJsonLd(getSiteUrl())} />
         {/* Admin-pasted snippets (GA/GTM <script> tags, SEMrush/Search Console
             <meta> verification tags, ...) are parsed into real elements
             rather than dumped into one dangerouslySetInnerHTML <script> --
@@ -90,6 +93,9 @@ export default async function RootLayout({
         {headScripts && parse(headScripts)}
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {/* First in <body>, so it runs before anything paints (no theme flash). */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <JsonLd data={organizationJsonLd(getSiteUrl())} />
         <HideOnStudyRoutes>
           <SiteHeader />
         </HideOnStudyRoutes>

@@ -4,6 +4,16 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
+- **Course reviews, WhatsApp sharing, faster public pages, old links fixed** (P5-06 to P5-10). Learners who finish
+  every lesson are asked to rate the course 1–5 with a short review; once an admin approves it (**Ratings &
+  Reviews → Course reviews**, pending count on the menu and dashboard) it shows on the course page with the
+  course's average and a per-star breakdown. **Share on WhatsApp** on course pages, on the Notify-me success box
+  and after reviewing (plain wa.me link, no tracking script). Public catalog data is cached for 5 minutes and
+  cleared on any admin change: logged-out course and catalog pages go from about 280 ms to under 20 ms to first
+  byte locally with production-like API delay. Old WordPress addresses (`/location/...`, `/course/...`,
+  `/category/...`, `/about-us/`...) forward permanently to the closest live page. Also: the dev-only hydration
+  warning is gone (AdSense was inserting a script into `<head>`), and the Enrollments page is titled "Enrollments".
+
 - **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
   certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track
   cards on Paths & tracks and the dashboard; job pages say **Hiring company**; **Email sending** lets admins configure

@@ -130,6 +130,12 @@ export const CLASSROOMS_TABS = [
   { label: "Events", href: "/admin/events" },
 ];
 
+/** Learning → Ratings & Reviews. */
+export const RATINGS_TABS = [
+  { label: "Lesson ratings", href: "/admin/ratings" },
+  { label: "Course reviews", href: "/admin/ratings/courses" },
+];
+
 /** Learning → Paths & Certifications. */
 export const LEARNING_PATHS_TABS = [
   { label: "Learning paths", href: "/admin/learning-paths" },

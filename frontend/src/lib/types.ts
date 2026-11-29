@@ -2158,6 +2158,7 @@ export type AdminDecimalTrend = { current: string; previous: string; change_perc
 
 export type AdminNavBadges = {
   community_reports: number;
+  course_reviews_pending: number;
   advisor_enquiries: number;
   lead_submissions_7d: number;
   errors_24h: number;

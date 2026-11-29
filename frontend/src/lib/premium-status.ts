@@ -2,7 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 
-import { apiFetch } from "@/lib/api-client";
+import { visitorFetch } from "@/lib/public-fetch";
 
 /** `GET /api/premium` (backend routes/premium.py). Works signed in or out. */
 export type PremiumStatus = {
@@ -25,7 +25,7 @@ export type PremiumStatus = {
  */
 export const getPremiumStatus = cache(async (): Promise<PremiumStatus | null> => {
   try {
-    return await apiFetch<PremiumStatus>("/api/premium");
+    return await visitorFetch<PremiumStatus>("/api/premium");
   } catch {
     return null;
   }

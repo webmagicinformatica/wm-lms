@@ -84,6 +84,7 @@ class AdminNavBadges(BaseModel):
     on every admin page cheaply."""
 
     community_reports: int
+    course_reviews_pending: int
     advisor_enquiries: int
     lead_submissions_7d: int
     errors_24h: int

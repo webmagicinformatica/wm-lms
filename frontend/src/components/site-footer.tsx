@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { FooterSettings, SiteMenu } from "@/lib/types";
 import { splitSiteMenu, visibleMenuItems } from "@/lib/site-menu";
 import { HIGHLIGHT_STAT_ICON_MAP, SOCIAL_ICON_MAP } from "@/lib/footer-icons";
@@ -24,9 +24,9 @@ const LIVE_ONLY = /\b(instructor|live|sessions?|batch(es)?|mentors?|workshops?|b
 
 export async function SiteFooter() {
   const [rawFooter, features, menu] = await Promise.all([
-    apiFetch<FooterSettings>("/api/public/site-footer"),
+    publicFetch<FooterSettings>("/api/public/site-footer"),
     getSiteFeatures(),
-    apiFetch<SiteMenu>("/api/public/site-menu").catch(() => ({ items: [] }) as SiteMenu),
+    publicFetch<SiteMenu>("/api/public/site-menu").catch(() => ({ items: [] }) as SiteMenu),
   ]);
   // Drop links into switched-off areas (Admin > Site features).
   const hidden = hiddenPathPrefixes(features);

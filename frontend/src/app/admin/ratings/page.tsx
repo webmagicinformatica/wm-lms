@@ -5,6 +5,7 @@ import { apiFetch } from "@/lib/api-client";
 import { parsePageParams } from "@/lib/admin-list-params";
 import { AdminListFooter } from "@/components/admin/list-footer";
 import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
+import { AdminPageTabs, RATINGS_TABS } from "@/components/admin/admin-page-tabs";
 
 import { deleteRatingAction } from "./actions";
 
@@ -91,13 +92,19 @@ export default async function AdminRatingsPage({
 
   return (
     <main className="flex w-full flex-1 flex-col gap-4 p-4 sm:p-8">
+      <AdminPageTabs tabs={RATINGS_TABS} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold">Ratings &amp; Reviews</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted">
             Every lesson rating with the student&apos;s written review, newest
-            first. Course stars on the site are the average of these. New
-            reviews are also in your daily report email.
+            first. The stars on course cards are the average of these. New
+            reviews are also in your daily report email. Whole-course reviews
+            from learners who finished a course are under{" "}
+            <Link href="/admin/ratings/courses" className="text-accent hover:underline">
+              Course reviews
+            </Link>
+            .
           </p>
         </div>
         {data.total > 0 && (

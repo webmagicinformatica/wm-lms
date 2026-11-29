@@ -14,6 +14,7 @@ import type { AdminNavBadges } from "@/lib/types";
 
 const BADGE_LABELS: Record<keyof AdminNavBadges, (value: number | boolean) => string> = {
   community_reports: (n) => `${n} reported posts to review`,
+  course_reviews_pending: (n) => `${n} course reviews to approve`,
   advisor_enquiries: (n) => `${n} pending enquiries`,
   lead_submissions_7d: (n) => `${n} new submissions`,
   errors_24h: (n) => `${n} errors in the last 24 hours`,

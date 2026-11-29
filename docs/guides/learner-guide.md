@@ -50,6 +50,14 @@ The dashboard itself, top to bottom (the same order on a phone):
   into (you take some of their courses) and recommended tracks are shown separately, each with **Start
   this track**. **Leave track** on the track's page stops following it (your course progress is kept).
 
+- **Review a course you finished.** Once every lesson is done, the course page asks how it was: pick 1 to 5
+  stars and, if you like, write a few words. (The certificate message after your last lesson has a **Rate this
+  course** link too.) We check each review before it appears on the course page, shown with your first name and
+  last initial. You can **Edit review** any time; an edited review is checked again.
+- **Share a course on WhatsApp.** Course pages have a **Share on WhatsApp** button (and **Copy link**) under the
+  reviews; so does the "You're on the list" box after **Notify me** on a coming-soon course. It opens WhatsApp
+  with the course name and link filled in; nothing is sent until you press send.
+
 ## Mock tests
 
 Timed, full-length practice exams with explanations for AWS, Azure, Google Cloud and more. Buy a pack, or

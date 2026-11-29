@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { CourseCatalogListResponse } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
@@ -37,7 +37,7 @@ export default async function CourseCatalogPage({
     total,
     page_size: pageSize,
     practice_lab_course_count: practiceCourses = 0,
-  } = await apiFetch<CourseCatalogListResponse>(
+  } = await publicFetch<CourseCatalogListResponse>(
     `/api/catalog/courses${query}`,
   );
 

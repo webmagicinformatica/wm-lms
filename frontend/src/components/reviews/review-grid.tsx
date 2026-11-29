@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { GoogleIcon, StarIcon } from "@/components/ui/icons";
 
 type Review = {
@@ -28,7 +28,7 @@ function Stars({ value, className = "h-4 w-4" }: { value: number; className?: st
  * nothing when no reviews are synced yet.
  */
 export async function ReviewGrid({ rating, count }: { rating: string; count: string }) {
-  const data = await apiFetch<ReviewList>("/api/reviews?min_rating=4&limit=3").catch(
+  const data = await publicFetch<ReviewList>("/api/reviews?min_rating=4&limit=3").catch(
     () => ({ items: [], profile_url: null }) as ReviewList,
   );
   const reviews = data.items.filter((r) => r.text);

@@ -2,7 +2,8 @@ import { UsersIcon } from "@/components/ui/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
+import { apiFetch } from "@/lib/api-client";
+import { publicFetch, visitorFetchOrNotFound } from "@/lib/public-fetch";
 import { getOptionalSession } from "@/lib/dal";
 import type { TrackApiKind } from "@/lib/student-tracks";
 import { StartTrackButton } from "@/components/student/start-track-button";
@@ -117,7 +118,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const certification = await apiFetchOrNotFound<CertificationCatalogDetail>(
+  const certification = await visitorFetchOrNotFound<CertificationCatalogDetail>(
     `/api/catalog/certifications/${slug}`,
   );
   return pageMetadata({
@@ -136,7 +137,7 @@ export default async function CertificationDetailPage({
   const features = await getSiteFeatures();
   const { slug } = await params;
   const [cert, session, mockPack] = await Promise.all([
-    apiFetchOrNotFound<CertificationCatalogDetail>(`/api/catalog/certifications/${slug}`),
+    visitorFetchOrNotFound<CertificationCatalogDetail>(`/api/catalog/certifications/${slug}`),
     getOptionalSession(),
     apiFetch<MockPack>(`/api/mock-tests/${slug}`).catch(() => null),
   ]);
@@ -243,7 +244,7 @@ export default async function CertificationDetailPage({
   const paidAvailable = available.filter((c) => !isFree(c));
   let plan: SubscriptionPlanDefinition | null = null;
   if (features.subscriptions_enabled && courses.some((c) => !isFree(c) && c.included_in_subscription)) {
-    const plans = await apiFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
+    const plans = await publicFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
       () => [] as SubscriptionPlanDefinition[],
     );
     plan = plans.filter((p) => Number(p.price) > 0).sort((a, b) => Number(a.price) - Number(b.price))[0] ?? null;

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { findStaticImage } from "@/lib/static-image";
 import { clampPercent } from "@/lib/format";
 import {
@@ -100,13 +101,13 @@ export default async function HomePage() {
   const isStudent = session?.role === "STUDENT";
   const premiumAudience = !session || isStudent;
   const [learningPaths, events, curatedCourses, classrooms, latestCourses, enrollments, premium, mockPacks] = await Promise.all([
-    apiFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
+    publicFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
     live ? apiFetch<Event[]>("/api/events") : Promise.resolve([] as Event[]),
-    apiFetch<CourseCatalogItem[]>("/api/catalog/featured-courses"),
+    publicFetch<CourseCatalogItem[]>("/api/catalog/featured-courses"),
     live
-      ? apiFetch<ClassroomCatalogItem[]>("/api/catalog/classrooms")
+      ? publicFetch<ClassroomCatalogItem[]>("/api/catalog/classrooms")
       : Promise.resolve([] as ClassroomCatalogItem[]),
-    apiFetch<CourseCatalogListResponse>("/api/catalog/courses?page=1&page_size=24").catch(
+    publicFetch<CourseCatalogListResponse>("/api/catalog/courses?page=1&page_size=24").catch(
       () => ({ items: [] as CourseCatalogItem[] }) as CourseCatalogListResponse,
     ),
     isStudent

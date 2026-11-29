@@ -86,6 +86,9 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 | AI course assistant ("Ask AI" in lessons) | `services/course_assistant.py`, `docs/course-assistant.md` | Site Features switch (currently OFF) |
 | AI Models (Anthropic, Azure OpenAI, OpenAI-compatible) | `services/ai_providers.py`, `routes/ai_providers.py` | Settings → AI Models |
 | Azure email settings in admin (P2-34): endpoint, sender, managed identity or access key (HMAC-signed requests), Test before saving, back to server settings | `models/email.py` `AcsEmailSettings`, `services/azure_email.py`, `routes/admin_acs.py`, `components/admin/acs-settings-card.tsx`; check `backend/scripts/verify_acs_signing.py` | Settings → Email & notifications → Email sending |
+| **Course reviews** (P5-09): learners who finish every lesson rate the course 1–5 with an optional short review (course page, "Rate this course" in the certificate celebration); PENDING until an admin approves; approved reviews + average + per-star bars on the course page (first name + last initial). Editing sends a review back to pending. Lesson ratings (`lesson_ratings`) still drive the catalog-card stars | `models/course_review.py`, `routes/course_reviews.py`, `components/course/course-reviews.tsx`, `components/course/course-review-prompt.tsx` | Learning → Ratings & Reviews → Course reviews (Approve / Hide / Delete; pending count in the sidebar badge and dashboard attention list) |
+| **Share on WhatsApp** (P5-07): plain `wa.me` links (no WhatsApp script), course URL tagged `utm_source=whatsapp&utm_medium=share`, on the course page (Share card under the reviews), the Notify-me success box and after a learner reviews a course | `components/share/whatsapp-share.tsx`, `components/course/course-share-card.tsx` | n/a |
+| **Old WordPress URLs** (P5-06): 301 to the closest live page (`/location/...` → `/courses`, `/course/<slug>` → `/courses/<slug>`, WordPress archives → `/blog`, `/about-us` → `/about`, ...); `utm_*` kept | `lib/legacy-redirects.ts`, called first in `proxy.ts` | n/a (add rules in code) |
 | Referrals (2 qualified sign-ups = 1 free mock test) | `services/referrals.py` | |
 | YouTube subscribe prompts with click tracking (`/yt?from=…`) | `routes/youtube.py`, `components/youtube-prompt.tsx` | dashboard tile |
 | Push notifications, daily report email, visitor counter, blog, SEO | various | Settings → Email & notifications / Website & SEO; Learning → Blog |
@@ -270,8 +273,19 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 - Job descriptions imported by the feed are sanitised with `nh3` before storage, because job pages render description HTML directly.
 
 - Cloudflare blocks non-browser requests to the site (error 1010). Use server scripts via Actions instead.
-- The Next.js dev overlay shows "1 issue" (a hydration warning from the root layout's head scripts). It predates this
-  work and doesn't affect production.
+- AdSense's loader inserts its own (non-async) `<script>` before the first script in the document. Never put an
+  inline React `<script>` in the root layout's `<head>`: React would hydrate it against AdSense's script (the old dev
+  "1 issue" hydration warning, fixed in P5-10). The theme script and the Organization JSON-LD open `<body>` instead.
+- **Public data cache (P5-08).** Catalog data that's the same for every visitor is fetched with `publicFetch`
+  (`lib/public-fetch.ts`): cached in Next's data cache for 5 minutes under the tag `public-data`. Header menu, footer,
+  site switches, SEO head scripts, nav catalog, course/path/certification lists, Google reviews, subscription plans,
+  course reviews and the course career teaser always use it; course/path/certification detail pages and
+  `/api/premium` use `visitorFetch` (cached copy for logged-out visitors, live for signed-in users). Per-user calls
+  (enrollment, progress, cart, `/api/auth/me`, mock tests) stay on `apiFetch`, uncached. Any successful `apiFetch`
+  write to `/api/admin/*`, `/api/courses*`, `/api/sections*` or `/api/content*` expires the tag
+  (`lib/public-cache.ts`), so admin edits show at once; everything else (enrollment counts, new reviews' order) can
+  be up to 5 minutes old. When adding a public page, use `publicFetch` only for responses that don't depend on who
+  is asking.
 - `frontend/src/app/jobs/page.tsx` has a pre-existing lint error (an `<a>` to `/jobs/`).
 - Server Actions body limit is 11 MB (`next.config.ts`) for CV and question-bank uploads.
 - Premium prices are on the PREMIUM row of `subscription_plan_definitions` (`price` = 30 days, `yearly_price` = 1 year),

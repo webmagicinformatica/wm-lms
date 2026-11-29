@@ -277,6 +277,7 @@ export default async function LessonPage({
                   courseId={course.id}
                   initialCompleted={lesson.completed}
                   nextHref={nextItem ? curriculumItemHref(slug, nextItem) : null}
+                  reviewHref={`/courses/${slug}#rate-course`}
                 />
               )}
             </div>
