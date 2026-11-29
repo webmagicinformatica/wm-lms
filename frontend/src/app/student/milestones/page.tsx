@@ -6,6 +6,7 @@ import { LearningPathCatalogItem, MilestoneStudent } from "@/lib/types";
 import { TrophyIcon } from "@/components/ui/icons";
 import { EmptyState } from "@/components/ui/empty-state";
 import { BadgeCard } from "@/components/student/badge-card";
+import { HubTabs, REWARDS_TABS } from "@/components/student/hub-tabs";
 
 function targetLabel(milestone: MilestoneStudent, pathTitle: string | undefined): string {
   switch (milestone.trigger_type) {
@@ -30,6 +31,7 @@ export default async function MyMilestonesPage() {
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <HubTabs tabs={REWARDS_TABS} label="Rewards" />
       <div>
         <h1 className="text-2xl font-bold tracking-tight">My Milestones</h1>
         <p className="mt-1 text-sm text-muted">

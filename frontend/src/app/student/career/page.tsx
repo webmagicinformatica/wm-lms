@@ -8,6 +8,7 @@ import type { CareerMatches, CareerSkill } from "@/lib/career";
 import { JobMatchCard, MatchesTeaser } from "@/components/career/job-match-card";
 import { CheckCircleIcon } from "@/components/ui/icons";
 import { OnboardingNudge } from "@/components/onboarding/onboarding-nudge";
+import { HubTabs, CAREER_TABS } from "@/components/student/hub-tabs";
 
 export default async function CareerPage({ searchParams }: { searchParams: Promise<{ welcome?: string }> }) {
   await requireRole("ADMIN", "STUDENT");
@@ -22,6 +23,7 @@ export default async function CareerPage({ searchParams }: { searchParams: Promi
 
   return (
     <main className="flex w-full flex-1 flex-col gap-8 p-4 sm:p-6 lg:p-8">
+      <HubTabs tabs={CAREER_TABS} label="Career" />
       {welcome ? (
         <p className="flex items-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-800 dark:text-emerald-300">
           <CheckCircleIcon className="h-5 w-5 shrink-0" />

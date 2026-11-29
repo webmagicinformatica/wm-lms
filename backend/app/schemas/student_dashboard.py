@@ -91,3 +91,36 @@ class CourseRecommendation(BaseModel):
     category_name: str | None
     lesson_count: int
     reason: str
+
+
+class TrackCourse(BaseModel):
+    course_id: UUID
+    slug: str
+    title: str
+    thumbnail_url: str | None
+    stage: str | None
+    percent: float
+    # done | in_progress | enrolled (not started) | not_enrolled
+    state: str
+
+
+class StudentTrack(BaseModel):
+    kind: str  # learning_path | career_track | certification
+    slug: str
+    title: str
+    description: str | None
+    thumbnail_url: str | None
+    url: str
+    total_courses: int
+    enrolled_courses: int
+    completed_courses: int
+    percent: float
+    courses: list[TrackCourse]
+    next_course: TrackCourse | None
+    reason: str | None = None  # recommendations only
+
+
+class StudentTracks(BaseModel):
+    following: list[StudentTrack]
+    recommended: list[StudentTrack]
+    counts: dict[str, int]  # published learning paths / career tracks / certifications

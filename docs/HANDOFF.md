@@ -88,6 +88,8 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 | YouTube subscribe prompts with click tracking (`/yt?from=…`) | `routes/youtube.py`, `components/youtube-prompt.tsx` | dashboard tile |
 | Push notifications, daily report email, visitor counter, blog, SEO | various | Engagement, Settings |
 
+Student dashboard: the sidebar is kept short (Dashboard; Learn: My Learning, Browse Catalog; Career: Career & Jobs, Premium; Progress: Certificates, Rewards, Refer Friends; Community). Related pages are hubs with tabs (`components/student/hub-tabs.tsx`): **My Learning** = Courses / Paths & tracks / Bookmarks, **Career & Jobs** = Jobs for you / CV Builder / Applications / Mock interviews, **Rewards** = Milestones / Achievements / Leaderboard. "Paths & tracks" (`/student/my-courses/tracks`, API `GET /api/student/tracks`) shows the learning paths, career tracks and certification tracks a learner is on (enrolled in any of their courses; there is no separate follow record) with per-course progress, plus recommendations ranked by shared tags.
+
 Admin menu groups: Overview, Content, Learners, Careers & Sales, Engagement, Settings (incl. **All Settings** hub page),
 System. Items for switched-off areas are hidden.
 

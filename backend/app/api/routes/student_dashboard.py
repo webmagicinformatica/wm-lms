@@ -15,7 +15,10 @@ from app.core.deps import require_role
 from app.database import get_db
 from app.models.course import Course, CourseStatus, Lesson, Quiz, Section, SectionLesson, SectionQuiz
 from app.models.enrollment import Enrollment, EnrollmentStatus
+from app.models.certificate import Certificate, CertificateStatus
+from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.lab import CourseLabAttachment, Lab
+from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
 from app.models.lesson_progress import LessonProgress
 from app.models.milestone import Milestone, MilestoneAward, MilestoneTriggerType
 from app.models.taxonomy import Category
@@ -27,6 +30,9 @@ from app.schemas.student_dashboard import (
     NextMilestone,
     StudentDashboardActivity,
     StudentEnrollmentSummary,
+    StudentTrack,
+    StudentTracks,
+    TrackCourse,
     UpNextLesson,
 )
 from app.services.milestone import count_completed_courses, count_earned_certificates
@@ -440,3 +446,125 @@ async def list_my_recommendations(
         )
         for course, reason in picked
     ]
+
+
+TRACK_URLS = {"learning_path": "/learning-paths", "career_track": "/career-tracks", "certification": "/certifications"}
+
+
+@router.get("/tracks", response_model=StudentTracks)
+async def list_my_tracks(
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> StudentTracks:
+    """Learning paths, career tracks and certification tracks the student is
+    following (enrolled in at least one of their courses) with progress, plus
+    recommended ones. There is no separate "follow" record: taking a course of
+    a track is what puts you on it."""
+    paths = list(
+        await db.scalars(
+            select(LearningPath)
+            .where(LearningPath.status == LearningPathStatus.PUBLISHED)
+            .options(
+                selectinload(LearningPath.items).selectinload(LearningPathCourse.course).selectinload(Course.tags),
+                selectinload(LearningPath.tags),
+            )
+        )
+    )
+    certs = list(
+        await db.scalars(
+            select(Certification)
+            .where(Certification.status == CertificationStatus.PUBLISHED)
+            .options(
+                selectinload(Certification.items).selectinload(CertificationCourse.course).selectinload(Course.tags),
+                selectinload(Certification.tags),
+            )
+        )
+    )
+    tracks: list[tuple[str, object, list]] = [
+        ("career_track" if p.kind == LearningPathKind.CAREER_TRACK else "learning_path", p, sorted(p.items, key=lambda i: i.order))
+        for p in paths
+    ] + [("certification", c, sorted(c.items, key=lambda i: i.order)) for c in certs]
+
+    enrolled = dict(
+        (
+            await db.execute(
+                select(Enrollment.course_id, Enrollment.status).where(
+                    Enrollment.user_id == user.id, Enrollment.status == EnrollmentStatus.ACTIVE
+                )
+            )
+        ).all()
+    )
+    certified = set(
+        await db.scalars(
+            select(Certificate.course_id).where(
+                Certificate.user_id == user.id, Certificate.status == CertificateStatus.ISSUED
+            )
+        )
+    )
+    course_ids = list({i.course_id for _, _, items in tracks for i in items})
+    totals = await _lesson_totals(db, course_ids) if course_ids else {}
+    done_counts = await _completed_totals(db, user.id, list(enrolled)) if enrolled else {}
+
+    def course_row(item) -> TrackCourse:
+        c = item.course
+        total = totals.get(c.id, 0)
+        done = done_counts.get(c.id, (0, None))[0]
+        pct = 100.0 if c.id in certified else (min(100.0, round(done / total * 100, 1)) if total else 0.0)
+        if pct >= 100:
+            state = "done"
+        elif c.id in enrolled:
+            state = "in_progress" if done else "enrolled"
+        else:
+            state = "not_enrolled"
+        return TrackCourse(
+            course_id=c.id, slug=c.slug, title=c.title, thumbnail_url=c.thumbnail_url,
+            stage=getattr(item, "stage", None), percent=pct, state=state,
+        )
+
+    my_tags = set()
+    my_course_ids = set(enrolled)
+    for _, _, items in tracks:
+        for i in items:
+            if i.course_id in my_course_ids:
+                my_tags |= {t.id for t in i.course.tags}
+
+    following: list[StudentTrack] = []
+    candidates: list[tuple[int, StudentTrack]] = []
+    for kind, t, items in tracks:
+        rows = [course_row(i) for i in items if i.course.status == CourseStatus.PUBLISHED]
+        if not rows:
+            continue
+        enrolled_n = sum(1 for r in rows if r.state != "not_enrolled")
+        done_n = sum(1 for r in rows if r.state == "done")
+        nxt = next((r for r in rows if r.state in ("in_progress", "enrolled")), None) or next(
+            (r for r in rows if r.state != "done"), None
+        )
+        track = StudentTrack(
+            kind=kind, slug=t.slug, title=t.title, description=t.description, thumbnail_url=t.thumbnail_url,
+            url=f"{TRACK_URLS[kind]}/{t.slug}", total_courses=len(rows), enrolled_courses=enrolled_n,
+            completed_courses=done_n, percent=round(sum(r.percent for r in rows) / len(rows), 1),
+            courses=rows, next_course=nxt,
+        )
+        if enrolled_n:
+            following.append(track)
+            continue
+        track_tags = {tg.id for tg in t.tags} | {tg.id for i in items for tg in i.course.tags}
+        overlap = len(track_tags & my_tags)
+        if overlap:
+            track.reason = "Builds on skills from your courses"
+        elif kind == "career_track":
+            track.reason = "A job-focused route from beginner to hire-ready"
+        elif kind == "certification":
+            track.reason = "Prepare for an industry certification"
+        else:
+            track.reason = "A guided route through one technology"
+        candidates.append((overlap * 10 + (3 if kind == "career_track" else 0) + min(len(rows), 5), track))
+
+    following.sort(key=lambda tr: (tr.percent >= 100, -tr.percent))
+    candidates.sort(key=lambda x: (-x[0], x[1].title))
+    counts = {
+        "learning_path": sum(1 for k, _, _ in tracks if k == "learning_path"),
+        "career_track": sum(1 for k, _, _ in tracks if k == "career_track"),
+        "certification": sum(1 for k, _, _ in tracks if k == "certification"),
+    }
+    return StudentTracks(following=following, recommended=[t for _, t in candidates[:6]], counts=counts)

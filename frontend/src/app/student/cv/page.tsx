@@ -7,6 +7,7 @@ import { apiFetch, ApiError } from "@/lib/api-client";
 import type { CvResponse } from "@/lib/cv";
 import { requireRole } from "@/lib/dal";
 import { getSiteFeatures } from "@/lib/site-features";
+import { HubTabs, CAREER_TABS } from "@/components/student/hub-tabs";
 
 export const metadata: Metadata = { title: "CV Builder", robots: { index: false } };
 
@@ -24,6 +25,7 @@ export default async function CvPage({ searchParams }: { searchParams: Promise<{
 
   return (
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <HubTabs tabs={CAREER_TABS} label="Career" />
       <div>
         <h1 className="text-2xl font-bold tracking-tight">CV Builder</h1>
         <p className="mt-1 text-sm text-muted">

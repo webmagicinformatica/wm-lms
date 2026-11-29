@@ -5,9 +5,7 @@ import { usePathname } from "next/navigation";
 import { useId } from "react";
 
 import {
-  BookmarkIcon,
   ChatIcon,
-  CheckCircleIcon,
   BookOpenIcon,
   BriefcaseIcon,
   CalendarIcon,
@@ -16,12 +14,8 @@ import {
   HomeIcon,
   LayersIcon,
   NewspaperIcon,
-  RouteIcon,
-  ShieldCheckIcon,
   SparkleIcon,
-  StarIcon,
   TrophyIcon,
-  UserIcon,
   UsersIcon,
 } from "@/components/ui/icons";
 
@@ -36,6 +30,8 @@ type NavItem = {
   /** Only active on this exact path (the dashboard home, which every other
    * /student/* route would otherwise also match). */
   exact?: boolean;
+  /** Other paths that belong to this item (a hub with tabs). */
+  activePrefixes?: string[];
 };
 
 export type StudentSidebarUser = {
@@ -69,8 +65,8 @@ function isActive(pathname: string, href: string, exact = false) {
 }
 
 function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
-  const { href, label, icon: Icon, count, exact } = item;
-  const active = isActive(pathname, href, exact);
+  const { href, label, icon: Icon, count, exact, activePrefixes = [] } = item;
+  const active = isActive(pathname, href, exact) || activePrefixes.some((p) => isActive(pathname, p));
   const external = leavesDashboard(href);
   // Spelled out for screen readers; visually it's a bare count and an icon.
   const accessibleName = [
@@ -113,45 +109,55 @@ export function StudentSidebar({
   // so group-label ids must be unique per instance.
   const idPrefix = useId();
 
+  // Kept short on purpose: related pages live behind one entry and switch
+  // with tabs on the page (components/student/hub-tabs.tsx).
   const groups: { label: string; items: NavItem[] }[] = [
     {
       label: "Learn",
       items: [
-        { label: "My Courses", href: "/student/my-courses", icon: BookOpenIcon, count: counts.courses },
-        { label: "Bookmarks", href: "/student/bookmarks", icon: BookmarkIcon, count: counts.bookmarks },
+        {
+          label: "My Learning",
+          href: "/student/my-courses",
+          icon: BookOpenIcon,
+          count: counts.courses,
+          activePrefixes: ["/student/bookmarks"],
+        },
+        { label: "Browse Catalog", href: "/courses", icon: LayersIcon },
         ...(liveTraining ? [{ label: "Live Sessions", href: "/events", icon: CalendarIcon }] : []),
-        { label: "Browse Courses", href: "/courses", icon: LayersIcon },
-        { label: "Learning Paths", href: "/learning-paths", icon: RouteIcon },
-        { label: "Career Tracks", href: "/career-tracks", icon: BriefcaseIcon },
-        { label: "Certification Tracks", href: "/certifications", icon: ShieldCheckIcon },
       ],
+    },
+    {
+      label: "Career",
+      items: premium
+        ? [
+            {
+              label: "Career & Jobs",
+              href: "/student/career",
+              icon: BriefcaseIcon,
+              activePrefixes: ["/student/cv", "/student/applications", "/student/interviews"],
+            },
+            { label: "Premium", href: "/premium", icon: SparkleIcon },
+          ]
+        : [{ label: "Job Opportunities", href: "/jobs", icon: BriefcaseIcon }],
     },
     {
       label: "Progress",
       items: [
-        { label: "My Certificates", href: "/student/certificates", icon: DownloadIcon },
+        { label: "Certificates", href: "/student/certificates", icon: DownloadIcon },
+        {
+          label: "Rewards",
+          href: "/student/milestones",
+          icon: TrophyIcon,
+          activePrefixes: ["/student/achievements", "/student/leaderboard"],
+        },
         { label: "Refer Friends", href: "/student/referrals", icon: UsersIcon },
-        ...(premium
-          ? [
-              { label: "Career & Jobs", href: "/student/career", icon: BriefcaseIcon },
-              { label: "CV Builder", href: "/student/cv", icon: NewspaperIcon },
-              { label: "Applications", href: "/student/applications", icon: CheckCircleIcon },
-              { label: "Mock Interviews", href: "/student/interviews", icon: ChatIcon },
-              { label: "Premium", href: "/premium", icon: SparkleIcon },
-            ]
-          : []),
-        { label: "Milestones", href: "/student/milestones", icon: TrophyIcon },
-        { label: "Achievements", href: "/student/achievements", icon: SparkleIcon },
-        { label: "Leaderboard", href: "/student/leaderboard", icon: StarIcon },
       ],
     },
     {
       label: "Community",
       items: [
-        { label: "Community", href: "/community", icon: UsersIcon },
-        { label: "Job Opportunities", href: "/jobs", icon: BriefcaseIcon },
+        { label: "Community", href: "/community", icon: ChatIcon },
         { label: "Saved Articles", href: "/student/saved-posts", icon: NewspaperIcon },
-        { label: "My Profile", href: "/student/profile", icon: UserIcon },
       ],
     },
   ];
