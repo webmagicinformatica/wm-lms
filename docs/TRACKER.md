@@ -14,7 +14,8 @@ Last updated: 29 Nov 2026.
 | # | What | Status |
 |---|------|--------|
 | E | **Give test user `dab8106` Premium Career**: `grant_premium` script built (PR #102); next: deploy, then run it for `dab8106` (1 year) | In progress |
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until E is done |
+| F | **Tidy GitHub branches**: merge the one branch with unmerged work (`claude/ai-builder-course-image`: newer AI Builder course picture), then delete the 19 fully-merged branches | In progress |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until E and F are done |
 
 ## Next (in this order)
 
