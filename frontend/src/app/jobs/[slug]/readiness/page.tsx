@@ -174,14 +174,15 @@ export default async function JobReadinessPage({ params }: { params: Promise<{ s
           {/* Page header: job identity + section jump links. */}
           <header className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-start-1">
             <div className="flex min-w-0 items-center gap-3">
-              {job?.logo_url ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={job.logo_url} alt="" className="h-11 w-11 shrink-0 rounded-xl border border-border bg-white object-contain p-1" />
-              ) : (
-                <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-base font-bold text-accent">
-                  {(job?.company_name ?? r.job_title).trim().charAt(0).toUpperCase() || "?"}
-                </span>
-              )}
+              {job &&
+                (job.logo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={job.logo_url} alt="" className="h-11 w-11 shrink-0 rounded-xl border border-border bg-white object-contain p-1" />
+                ) : (
+                  <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-base font-bold text-accent">
+                    {job.company_name.trim().charAt(0).toUpperCase() || "?"}
+                  </span>
+                ))}
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-accent">Am I eligible?</p>
                 <h1 className="text-xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">{r.job_title}</h1>
@@ -220,7 +221,7 @@ export default async function JobReadinessPage({ params }: { params: Promise<{ s
           {/* At-a-glance sidebar: first on phones, sticky on the right from lg. */}
           <aside
             aria-label="Your readiness at a glance"
-            className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:p-0.5 lg:pr-1.5"
+            className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:p-0.5 lg:pr-1.5"
           >
             <section aria-labelledby="verdict-title" className={`flex flex-col gap-3 rounded-2xl border p-4 shadow-sm ${tone.card}`}>
               <div className="flex items-start gap-3">

@@ -138,7 +138,7 @@ export default async function JobDetailPage({
             <RelatedCourses categoryId={job.category?.id} />
           </div>
 
-          <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:overscroll-contain">
+          <aside className="flex h-fit flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
             <div className="flex items-center gap-3">
               {job.logo_url ? (
                 // eslint-disable-next-line @next/next/no-img-element

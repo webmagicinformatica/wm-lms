@@ -30,6 +30,7 @@ function Chips({ items, tone }: { items: string[]; tone: string }) {
 }
 
 export function AtsPanel({ slug, hasCv, initial }: { slug: string; hasCv: boolean; initial: AtsResult | null }) {
+  const router = useRouter();
   const [ats, setAts] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -39,8 +40,11 @@ export function AtsPanel({ slug, hasCv, initial }: { slug: string; hasCv: boolea
     setError("");
     const r = await atsCheckAction(slug);
     setBusy(false);
-    if (r.ok) setAts(r.data.ats);
-    else setError(r.error);
+    if (r.ok) {
+      setAts(r.data.ats);
+      // Re-render server components (e.g. the readiness sidebar's ATS summary) with the new result.
+      router.refresh();
+    } else setError(r.error);
   }
 
   if (!hasCv) {
