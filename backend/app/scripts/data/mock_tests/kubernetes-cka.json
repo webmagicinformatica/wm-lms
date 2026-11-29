@@ -209,12 +209,12 @@
             "```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-ingress\n  namespace: shop\nspec:\n  podSelector: {}\n  ingress:\n  - {}\n```",
             "```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-ingress\n  namespace: shop\nspec:\n  podSelector: {}\n  policyTypes:\n  - Ingress\n```",
             "```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-ingress\n  namespace: shop\nspec:\n  podSelector: {}\n  policyTypes:\n  - Egress\n```",
-            "```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-ingress\n  namespace: shop\nspec:\n  podSelector:\n    matchLabels: {}\n  policyTypes: []\n```"
+            "```yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: default-deny-ingress\n  namespace: shop\nspec:\n  podSelector:\n    matchLabels:\n      app: shop\n  policyTypes:\n  - Ingress\n```"
           ],
           "correct": [
             1
           ],
-          "explanation": "An empty `podSelector` selects every Pod in the namespace, and listing `Ingress` under `policyTypes` with no `ingress` rules means nothing is allowed in.\n\n- `ingress: [{}]` is an allow-all rule.\n- `policyTypes: [Egress]` restricts outbound traffic, not inbound.\n- An empty `policyTypes` list is not what is requested here and defaults based on the rules present, so no deny is created.",
+          "explanation": "An empty `podSelector` selects every Pod in the namespace, and listing `Ingress` under `policyTypes` with no `ingress` rules means nothing is allowed in.\n\n- `ingress: [{}]` is an allow-all rule.\n- `policyTypes: [Egress]` restricts outbound traffic, not inbound.\n- `matchLabels: {app: shop}` only selects Pods carrying that label, so other Pods in the namespace stay open.",
           "references": [
             {
               "title": "Network Policies",
@@ -1456,12 +1456,12 @@
           "explanation": "CoreDNS is configured through the Corefile in its ConfigMap. A per-zone server block with `forward` sends only that domain to the internal resolver.\n\n- Host networking changes Pod networking and is not needed.\n- Removing the Service breaks all cluster DNS.\n- `dnsPolicy: None` on CoreDNS would remove its own resolver settings.",
           "references": [
             {
-              "title": "Debugging DNS Resolution",
-              "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/"
+              "title": "Customizing DNS Service",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-custom-nameservers/"
             },
             {
-              "title": "DNS for Services and Pods",
-              "url": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+              "title": "Debugging DNS Resolution",
+              "url": "https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/"
             }
           ]
         },
@@ -1578,7 +1578,7 @@
           "correct": [
             1
           ],
-          "explanation": "`Exact` matches the URL path exactly, while `Prefix` matches on path elements, so `/api/users` matches the prefix `/api`.\n\n- Removing the path makes the rule ambiguous.\n- Wildcards are not valid in these paths.\n- The Service port is unrelated to path matching.",
+          "explanation": "`Exact` matches the URL path exactly, while `Prefix` matches on path elements, so `/api/users` matches the prefix `/api`.\n\n- Removing the path makes the rule ambiguous.\n- Ingress paths are not glob patterns; with `Exact` a `*` is just a literal character, so `/api/users` would still not match.\n- The Service port is unrelated to path matching.",
           "references": [
             {
               "title": "Ingress",
@@ -1635,7 +1635,7 @@
         {
           "type": "single",
           "domain": "Troubleshooting",
-          "prompt": "A running Pod `web-1` uses a distroless image without a shell. You need a shell in the same process namespace to inspect it. Which command does this?",
+          "prompt": "A running Pod `web-1` has a single container named `app` built from a distroless image without a shell. You need a shell that shares the process namespace of `app` to inspect it. Which command does this?",
           "options": [
             "`kubectl exec -it web-1 -- sh`",
             "`kubectl debug -it web-1 --image=busybox:1.36 --target=app`",
@@ -1915,21 +1915,21 @@
         {
           "type": "single",
           "domain": "Cluster Architecture, Installation and Configuration",
-          "prompt": "A cluster's `kube-apiserver` runs v1.34. According to the version skew policy, which kubelet versions are supported?",
+          "prompt": "A cluster's `kube-apiserver` runs v1.37 (the Kubernetes version of the current exam). According to the version skew policy, which kubelet versions are supported?",
           "options": [
-            "v1.33 through v1.35",
-            "v1.31 through v1.34",
-            "v1.32 through v1.34",
-            "v1.31 through v1.35"
+            "v1.36 through v1.38",
+            "v1.34 through v1.37",
+            "v1.35 through v1.37",
+            "v1.34 through v1.38"
           ],
           "correct": [
             1
           ],
-          "explanation": "The kubelet must not be newer than the API server, and may be up to **three** minor versions older, so 1.31 to 1.34.\n\n- Newer kubelets than the API server are not supported.\n- Two minor versions was the policy for older releases.",
+          "explanation": "The kubelet must not be newer than the API server, and may be up to **three** minor versions older, so 1.34 to 1.37.\n\n- Any range that reaches v1.38 allows a kubelet newer than the API server, which is not supported.\n- v1.35 through v1.37 reflects the old two-version rule; since v1.28 the kubelet may lag by three minor versions.",
           "references": [
             {
               "title": "Version Skew Policy",
-              "url": "https://kubernetes.io/docs/setup/release/version-skew-policy/"
+              "url": "https://kubernetes.io/releases/version-skew-policy/"
             }
           ]
         }

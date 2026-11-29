@@ -1,5 +1,14 @@
 {
   "certification_slug": "kubernetes-ckad",
+  "certification": {
+    "title": "Certified Kubernetes Application Developer (CKAD)",
+    "description": "Performance-based exam from The Linux Foundation and CNCF that tests designing, building, configuring and exposing cloud native applications on Kubernetes from the command line.",
+    "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
+    "exam_duration": "2 hours",
+    "exam_questions": "Performance-based tasks solved on a live command line (no multiple choice)",
+    "exam_fee": "$445 USD",
+    "exam_delivery": "Online, remotely proctored"
+  },
   "exam_code": "CKAD",
   "duration_minutes": 90,
   "pass_percent": 66,
@@ -389,10 +398,10 @@
           "type": "multiple",
           "choose": 2,
           "domain": "Application Design and Build",
-          "prompt": "Which TWO statements about init containers are correct? (Choose two.)",
+          "prompt": "Which TWO statements about **regular** init containers (those without a container-level `restartPolicy`) are correct? (Choose two.)",
           "options": [
             "If an init container fails, the kubelet retries it according to the Pod's `restartPolicy`, and the app containers do not start.",
-            "They support readiness probes that gate Service traffic.",
+            "Each init container must use the same image as the app containers.",
             "They share no volumes with the app containers.",
             "They run in parallel with the app containers.",
             "They run to completion one after another, in order, before the app containers start."
@@ -401,7 +410,7 @@
             0,
             4
           ],
-          "explanation": "Init containers prepare the Pod (wait for a dependency, fetch config) and must succeed before the main containers start.\n\n- They are sequential, not parallel.\n- Init containers do not use readiness probes in the same way, since they are expected to finish.\n- They can mount the same volumes as the other containers.",
+          "explanation": "Regular init containers prepare the Pod (wait for a dependency, fetch config) and must each succeed, in order, before the main containers start. (An init container with `restartPolicy: Always` is a native sidecar instead: it keeps running and does not block on completion.)\n\n- They are sequential, not parallel with the app containers.\n- Any image can be used; a common pattern is a small tool image such as busybox.\n- They can mount the same volumes as the other containers, which is how they hand data over.",
           "references": [
             {
               "title": "Init Containers",
@@ -559,12 +568,8 @@
           "explanation": "In a Pod spec, `command` overrides the image's `ENTRYPOINT` and `args` overrides its `CMD`. Setting only `args` keeps the entrypoint `python app.py` and replaces the default argument.\n\n- `command: [\"--port=9090\"]` would try to execute `--port=9090` as the program.\n- Putting the program in `args` passes it to the existing entrypoint as extra arguments.\n- A variable named `CMD` is not read by Kubernetes or the container runtime.",
           "references": [
             {
-              "title": "kubectl Quick Reference",
-              "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/"
-            },
-            {
-              "title": "Declarative Management of Kubernetes Objects Using Configuration Files",
-              "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/"
+              "title": "Define a Command and Arguments for a Container",
+              "url": "https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/"
             }
           ]
         },
@@ -1046,8 +1051,12 @@
           "explanation": "Layers are cached in order, so putting rarely changing steps first avoids reinstalling dependencies at every code change. `.dockerignore` shrinks the build context.\n\n- Copying all source first invalidates the dependency layer on every change.\n- A cached `apt-get update` in a separate layer leads to stale package lists.\n- Remote `ADD` is discouraged and does not fix caching.",
           "references": [
             {
-              "title": "Images",
-              "url": "https://kubernetes.io/docs/concepts/containers/images/"
+              "title": "Docker build best practices",
+              "url": "https://docs.docker.com/build/building/best-practices/"
+            },
+            {
+              "title": "Docker build cache",
+              "url": "https://docs.docker.com/build/cache/"
             }
           ]
         },
@@ -1610,12 +1619,12 @@
           "explanation": "`kubectl api-resources` lists resource kinds with their API group and version (for CronJob, `batch/v1`). `kubectl explain cronjob` also prints `GROUP` and `VERSION`.\n\n- The other commands are not valid forms.",
           "references": [
             {
-              "title": "Deprecated API Migration Guide",
-              "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/"
+              "title": "kubectl api-resources",
+              "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_api-resources/"
             },
             {
-              "title": "Kubernetes Deprecation Policy",
-              "url": "https://kubernetes.io/docs/reference/using-api/deprecation-policy/"
+              "title": "Deprecated API Migration Guide",
+              "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/"
             }
           ]
         },
@@ -1768,6 +1777,10 @@
           ],
           "explanation": "Each stage in a multi-stage build starts from a fresh image; only what you `COPY --from` reaches the final image, leaving the toolchain behind.\n\n- `go run` keeps the whole toolchain in the image.\n- Removing packages in a later layer does not shrink earlier layers.\n- Squashing merges layers but the compiler content remains in the base image.",
           "references": [
+            {
+              "title": "Multi-stage builds",
+              "url": "https://docs.docker.com/build/building/multi-stage/"
+            },
             {
               "title": "Images",
               "url": "https://kubernetes.io/docs/concepts/containers/images/"
