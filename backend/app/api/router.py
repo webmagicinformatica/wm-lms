@@ -74,6 +74,7 @@ from app.api.routes import cv
 from app.api.routes import onboarding
 from app.api.routes import admin_premium
 from app.api.routes import nav_catalog
+from app.api.routes import course_reviews
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -132,6 +133,7 @@ api_router.include_router(site_features.router)
 api_router.include_router(notifications.router)
 api_router.include_router(site_visits.router)
 api_router.include_router(admin_ratings.router)
+api_router.include_router(course_reviews.router)
 api_router.include_router(student_dashboard.router)
 api_router.include_router(admin_dashboard.router)
 api_router.include_router(mock_tests.router)

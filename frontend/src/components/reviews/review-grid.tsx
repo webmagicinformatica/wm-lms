@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { GoogleIcon, StarIcon } from "@/components/ui/icons";
 import { HomepageSettings, hasRating } from "@/lib/homepage-settings";
 
@@ -18,7 +18,7 @@ export type ReviewList = { items: Review[]; profile_url: string | null };
  * off or none are synced, so callers can tell whether the block renders. */
 export async function getReviewGridData(settings: HomepageSettings): Promise<ReviewList> {
   if (!settings.show_testimonials) return { items: [], profile_url: null };
-  const data = await apiFetch<ReviewList>("/api/reviews?min_rating=4&limit=3").catch(
+  const data = await publicFetch<ReviewList>("/api/reviews?min_rating=4&limit=3").catch(
     () => ({ items: [], profile_url: null }) as ReviewList,
   );
   return { ...data, items: data.items.filter((r) => r.text) };

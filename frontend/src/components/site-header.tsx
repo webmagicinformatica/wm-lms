@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { apiFetch, apiFetchOrNullOn401 } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { getOptionalSession } from "@/lib/dal";
 import { Cart, SiteMenu, User } from "@/lib/types";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -28,7 +29,7 @@ export async function SiteHeader() {
   // and instructors never see plan pills or upgrade links.
   const isStudent = me?.role === "STUDENT";
   const [rawMenu, features, premium, catalog] = await Promise.all([
-    apiFetch<SiteMenu>("/api/public/site-menu"),
+    publicFetch<SiteMenu>("/api/public/site-menu"),
     getSiteFeatures(),
     !me || isStudent ? getPremiumStatus() : Promise.resolve(null),
     getNavCatalog(),

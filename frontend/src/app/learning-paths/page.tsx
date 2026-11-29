@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { LearningPathCatalogItem, LearningPathKind } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
@@ -31,7 +31,7 @@ export default async function LearningPathsPage({
   // Paths with no courses yet aren't listed: an empty "0 courses" card reads
   // as an unfinished site (and AdSense reviewers reject "under construction").
   const paths = (
-    await apiFetch<LearningPathCatalogItem[]>(`/api/catalog/learning-paths?kind=${activeTab.kind}`)
+    await publicFetch<LearningPathCatalogItem[]>(`/api/catalog/learning-paths?kind=${activeTab.kind}`)
   ).filter((p) => p.course_count > 0);
 
   return (

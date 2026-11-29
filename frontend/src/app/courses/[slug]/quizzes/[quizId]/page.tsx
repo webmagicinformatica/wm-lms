@@ -18,7 +18,7 @@ import { AskInstructorContent, showAskInstructor } from "@/components/lesson-vie
 import { getSiteFeatures } from "@/lib/site-features";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
-import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
+import { curriculumItemMetadata, getCatalogCourse, notFoundUnlessUuid } from "@/lib/curriculum-metadata";
 
 export async function generateMetadata({
   params,
@@ -35,6 +35,7 @@ export default async function QuizPage({
   params: Promise<{ slug: string; quizId: string }>;
 }) {
   const { slug, quizId } = await params;
+  notFoundUnlessUuid(quizId);
 
   const course = await getCatalogCourse(slug);
 

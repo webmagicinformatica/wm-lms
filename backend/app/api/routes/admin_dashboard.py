@@ -23,6 +23,7 @@ from app.models.certification import Certification
 from app.models.classroom import Classroom
 from app.models.community import CommunityReport, CommunityReportStatus
 from app.models.course import Course, CourseStatus
+from app.models.course_review import CourseReview, CourseReviewStatus
 from app.models.course_waitlist import CourseWaitlistEntry
 from app.models.db_backup import BackupStatus, DbBackup
 from app.models.enrollment import Enrollment
@@ -99,8 +100,12 @@ async def _nav_badges(db: AsyncSession, now: datetime) -> AdminNavBadges:
     last_backup_status = await db.scalar(
         select(DbBackup.status).order_by(DbBackup.started_at.desc()).limit(1)
     )
+    course_reviews_pending = await db.scalar(
+        select(func.count(CourseReview.id)).where(CourseReview.status == CourseReviewStatus.PENDING)
+    ) or 0
     return AdminNavBadges(
         community_reports=community_reports,
+        course_reviews_pending=course_reviews_pending,
         advisor_enquiries=advisor_enquiries,
         lead_submissions_7d=lead_submissions_7d,
         errors_24h=errors_24h,
@@ -229,6 +234,19 @@ async def _attention(db: AsyncSession, now: datetime, badges: AdminNavBadges) ->
                 cta="Review",
                 href="/admin/community",
                 count=badges.community_reports,
+            )
+        )
+
+    if badges.course_reviews_pending:
+        items.append(
+            AttentionItem(
+                key="course_reviews",
+                severity="warning",
+                title=_plural(badges.course_reviews_pending, "course review") + " to approve",
+                detail="Shown on the course page once approved",
+                cta="Review",
+                href="/admin/ratings/courses?status=PENDING",
+                count=badges.course_reviews_pending,
             )
         )
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { FooterSettings, SiteMenu } from "@/lib/types";
 import { splitSiteMenu, visibleMenuItems } from "@/lib/site-menu";
 import { HIGHLIGHT_STAT_ICON_MAP, SOCIAL_ICON_MAP } from "@/lib/footer-icons";
@@ -106,10 +106,10 @@ function catalogLinkHref(
 
 export async function SiteFooter() {
   const [rawFooter, features, menu, categories, catalog, trust] = await Promise.all([
-    apiFetch<FooterSettings>("/api/public/site-footer"),
+    publicFetch<FooterSettings>("/api/public/site-footer"),
     getSiteFeatures(),
-    apiFetch<SiteMenu>("/api/public/site-menu").catch(() => ({ items: [] }) as SiteMenu),
-    apiFetch<CategoryCount[]>("/api/public/category-course-counts").catch(() => null),
+    publicFetch<SiteMenu>("/api/public/site-menu").catch(() => ({ items: [] }) as SiteMenu),
+    publicFetch<CategoryCount[]>("/api/public/category-course-counts").catch(() => null),
     getNavCatalog(),
     getHomepageSettings(),
   ]);

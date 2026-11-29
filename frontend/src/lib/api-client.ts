@@ -4,6 +4,7 @@ import { cookies, headers as requestHeaders } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
 import { forwardedIpHeaders } from "@/lib/client-ip";
+import { expirePublicDataAfterWrite } from "@/lib/public-cache";
 
 export class ApiError extends Error {
   status: number;
@@ -44,6 +45,9 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
     const body = await response.json().catch(() => null);
     throw new ApiError(response.status, body);
   }
+
+  // Admin / course-editor writes refresh the cached public pages (P5-08).
+  expirePublicDataAfterWrite(path, init.method);
 
   if (response.status === 204) {
     return undefined as T;
@@ -140,5 +144,6 @@ export async function apiUpload<T>(path: string, body: FormData): Promise<T> {
   const response = await fetch(`${process.env.API_URL}${path}`, { method: "POST", body, headers, cache: "no-store" });
   const json = await response.json().catch(() => null);
   if (!response.ok) throw new ApiError(response.status, json);
+  expirePublicDataAfterWrite(path, "POST");
   return json as T;
 }

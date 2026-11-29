@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import parse from "html-react-parser";
+import { isValidElement, type ReactElement } from "react";
 import "./globals.css";
 
 import { SiteHeader } from "@/components/site-header";
@@ -8,7 +9,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { HideOnDashboardRoutes, HideOnStudyRoutes } from "@/components/site-chrome";
 import { VisitBeacon } from "@/components/visit-beacon";
 import { PushOptIn } from "@/components/push-opt-in";
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { SeoSettings } from "@/lib/types";
 import { getSiteUrl } from "@/lib/site-url";
 import { DEFAULT_DESCRIPTION, HOME_TITLE, JsonLd, organizationJsonLd } from "@/lib/seo";
@@ -50,11 +51,30 @@ const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(
 
 async function getHeadScripts(): Promise<string> {
   try {
-    const seo = await apiFetch<SeoSettings>("/api/public/seo-settings");
+    const seo = await publicFetch<SeoSettings>("/api/public/seo-settings");
     return seo.head_scripts;
   } catch {
     return "";
   }
+}
+
+/**
+ * Admin-pasted head snippets, parsed into real elements and split in two:
+ * <meta>/<link>/<style>/... stay in <head> (verification crawlers need real
+ * server-rendered tags there), while <script> tags open <body>. AdSense
+ * inserts its own script before the first script in the document, so an
+ * inline script of ours in <head> gets hydrated against the injected one;
+ * whitespace and comments between pasted tags are dropped too, since React
+ * can't hydrate text nodes inside <head>. GA/GTM work the same from <body>.
+ */
+function splitHeadSnippets(html: string): { head: ReactElement[]; body: ReactElement[] } {
+  const parsed = html ? parse(html) : [];
+  const nodes = (Array.isArray(parsed) ? parsed : [parsed]).filter(isValidElement) as ReactElement[];
+  // html-react-parser already keys each element of an array result.
+  return {
+    head: nodes.filter((node) => node.type !== "script"),
+    body: nodes.filter((node) => node.type === "script"),
+  };
 }
 
 export default async function RootLayout({
@@ -62,7 +82,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headScripts = await getHeadScripts();
+  const snippets = splitHeadSnippets(await getHeadScripts());
 
   return (
     <html
@@ -72,24 +92,30 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Google AdSense (lib/adsense.ts). Plain <script> so it is in the
-            server-rendered <head>, where AdSense verification looks for it. */}
+            server-rendered <head>, where AdSense verification looks for it.
+            It inserts its own (non-async) <script> before the first script
+            in the document while the page loads, so no inline script of
+            ours may sit in <head>: React would try to hydrate our script
+            against the injected one (the dev "hydration mismatch" warning).
+            The theme script and JSON-LD therefore open <body> instead. */}
         <script
           async
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           crossOrigin="anonymous"
         />
-        <JsonLd data={organizationJsonLd(getSiteUrl())} />
-        {/* Admin-pasted snippets (GA/GTM <script> tags, SEMrush/Search Console
-            <meta> verification tags, ...) are parsed into real elements
+        {/* Admin-pasted snippets (SEO settings) are parsed into real elements
             rather than dumped into one dangerouslySetInnerHTML <script> --
             a nested `</script>` in the pasted HTML would otherwise close our
-            wrapper early and corrupt the page, and verification crawlers
-            need actual server-rendered <meta> tags, not JS-injected ones. */}
-        {headScripts && parse(headScripts)}
+            wrapper early and corrupt the page. Their <meta>/<link> tags stay
+            here; their <script> tags open <body> (splitHeadSnippets). */}
+        {snippets.head}
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {/* First in <body>, so it runs before anything paints (no theme flash). */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <JsonLd data={organizationJsonLd(getSiteUrl())} />
+        {snippets.body}
         <HideOnStudyRoutes>
           <SiteHeader />
         </HideOnStudyRoutes>

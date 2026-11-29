@@ -21,7 +21,7 @@ import { LockIcon } from "@/components/ui/icons";
 import { getSiteFeatures } from "@/lib/site-features";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
-import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
+import { curriculumItemMetadata, getCatalogCourse, notFoundUnlessUuid } from "@/lib/curriculum-metadata";
 import { SimLabPlayer } from "@/components/sim/sim-lab-player";
 import { isPracticeLab, LabKindIcon, labKindLabel } from "@/components/lab-kind";
 
@@ -40,6 +40,7 @@ export default async function LabPage({
   params: Promise<{ slug: string; labId: string }>;
 }) {
   const { slug, labId } = await params;
+  notFoundUnlessUuid(labId);
 
   const course = await getCatalogCourse(slug);
 

@@ -11,7 +11,8 @@ The left menu has six groups:
 - **Overview**: Dashboard, Analytics.
 - **Learning**: Courses, Mock Tests, Paths & Certifications, Blog, Ratings & Reviews, Certificates &
   Records, Gamification.
-- **Learners**: Users, Enrollments, Community, Newsletter, Course Waitlist.
+- **Learners**: Users, Enrollments (enrol someone by hand and see every enrolment), Community, Newsletter,
+  Course Waitlist.
 - **Revenue**: Premium (Members, Plan & prices, Revenue) and Orders.
 - **Careers**: Jobs (with Candidates) and Job Feed & Approvals.
 - **Settings**: one item that opens the **Settings hub** (`/admin/settings`), a page of cards. Every
@@ -178,6 +179,33 @@ with the assistant switch off, nobody sees an Ask AI tab.
   published; an existing certification is never changed. Format: `docs/mock-tests.md`.
 - Course pages, the lesson Jobs tab, the student dashboard and job pages link to a pack's readiness check
   automatically once the course is linked to the certification (or the job mentions the exam).
+### Ratings & Reviews
+
+Two tabs:
+
+- **Lesson ratings**: the stars and comments learners leave on single lessons. The stars on course cards are
+  their average. **Remove** deletes one given by mistake.
+- **Course reviews**: when a learner finishes every lesson of a course they're asked for a 1–5 star rating and
+  an optional short review of the whole course. Each one waits under **Pending** (the menu item shows how many
+  and, while any are waiting, opens straight on the pending queue; the dashboard lists them too) until you **Approve** it; then it appears on that course's page with the
+  course's average and a per-star breakdown, under the learner's first name and last initial (each review in
+  the list says "shown publicly as ..."; a name that is an email or username shows as its first word, titles
+  like Dr or Mr are dropped). **Hide** takes a
+  review off the page but keeps it; **Delete** removes it for good (the learner can write a new one). If a
+  learner edits an approved review it comes back to Pending.
+
+### Public pages and caching
+
+Catalog pages (home, courses, paths, certifications, course pages for logged-out visitors, header and footer)
+are cached for up to 5 minutes so they load fast. Anything you change in admin (courses, menus, footer, SEO,
+site features, featured courses, reviews...) clears that cache straight away, so you see it on the next load.
+Numbers that change on their own, like enrolment counts, can take up to 5 minutes to update for visitors.
+
+### Old website addresses
+
+Links to the old WordPress site (for example `/location/aws-training-in-pune/`, `/course/<name>/`,
+`/category/...`, `/about-us/`) now forward permanently to the closest page on this site (Courses, the course
+itself, Blog, About...). Nothing to set up; ask for a new rule if the visitor report shows other old addresses.
 
 ## Email
 

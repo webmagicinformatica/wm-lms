@@ -35,7 +35,7 @@ import type { CourseCareer, PublicCourseCareer } from "@/lib/career";
 import type { AssistantStatus } from "@/app/courses/[slug]/assistant-actions";
 import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
-import { curriculumItemMetadata, getCatalogCourse } from "@/lib/curriculum-metadata";
+import { curriculumItemMetadata, getCatalogCourse, notFoundUnlessUuid } from "@/lib/curriculum-metadata";
 
 export async function generateMetadata({
   params,
@@ -52,6 +52,7 @@ export default async function LessonPage({
   params: Promise<{ slug: string; lessonId: string }>;
 }) {
   const { slug, lessonId } = await params;
+  notFoundUnlessUuid(lessonId);
 
   const course = await getCatalogCourse(slug);
 
@@ -290,6 +291,7 @@ export default async function LessonPage({
                   courseId={course.id}
                   initialCompleted={lesson.completed}
                   nextHref={nextItem ? curriculumItemHref(slug, nextItem) : null}
+                  reviewHref={`/courses/${slug}#rate-course`}
                 />
               )}
             </div>

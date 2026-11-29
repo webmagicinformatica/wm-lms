@@ -11,7 +11,7 @@
   the values saved in homepage_settings (or the defaults if it's empty).
 
 Revision ID: f1c3a5e7b9d2
-Revises: e4b8c2d6f1a9
+Revises: f5c9d3a7b1e2
 Create Date: 2026-11-29
 """
 
@@ -23,7 +23,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision = "f1c3a5e7b9d2"
-down_revision = "e4b8c2d6f1a9"
+down_revision = "f5c9d3a7b1e2"
 branch_labels = None
 depends_on = None
 

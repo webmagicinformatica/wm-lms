@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
+import { apiFetch } from "@/lib/api-client";
+import { publicFetch, visitorFetchOrNotFound } from "@/lib/public-fetch";
 import { getOptionalSession } from "@/lib/dal";
 import { CourseCatalogDetail, EnrollmentCheck, Subscription, SubscriptionPlanDefinition } from "@/lib/types";
 import { pageMetadata, courseJsonLd, JsonLd } from "@/lib/seo";
@@ -40,6 +41,10 @@ import { loginHref } from "@/lib/next-path";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
 import { sectionEntries } from "@/lib/curriculum";
 import { NotifyMeForm } from "@/components/course/notify-me-form";
+import { CourseReviews } from "@/components/course/course-reviews";
+import { CourseReviewPrompt } from "@/components/course/course-review-prompt";
+import { CourseShareCard } from "@/components/course/course-share-card";
+import type { MyCourseReviewState } from "@/lib/course-reviews";
 import { ExpandableHtml } from "@/components/expandable-html";
 import { EnrolledCourseView } from "@/components/course/enrolled-course-view";
 import { isPracticeLab, LabKindIcon, PracticeBadge } from "@/components/lab-kind";
@@ -62,7 +67,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const course = await apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
+  const course = await visitorFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
   return pageMetadata({
     // Course editor > SEO tab overrides, falling back to the course's own copy.
     title: course.seo_title || course.title,
@@ -81,7 +86,7 @@ export default async function CourseDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const course = await apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
+  const course = await visitorFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`);
   const [session, features, trust] = await Promise.all([
     getOptionalSession(),
     getSiteFeatures(),
@@ -110,7 +115,7 @@ export default async function CourseDetailPage({
   // completion upgrade moment. Hidden entirely while Premium is off.
   const [courseCareer, premium] = features.premium_enabled
     ? await Promise.all([
-        apiFetch<PublicCourseCareer>(`/api/catalog/courses/${slug}/career`).catch(() => null),
+        publicFetch<PublicCourseCareer>(`/api/catalog/courses/${slug}/career`).catch(() => null),
         getPremiumStatus(),
       ])
     : [null, null];
@@ -163,7 +168,7 @@ export default async function CourseDetailPage({
     !isEnrolled &&
     !unlockedBySubscription
   ) {
-    const plans = await apiFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
+    const plans = await publicFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
       () => [] as SubscriptionPlanDefinition[],
     );
     // Exclude the free trial tier here -- "From INR 0" would be a misleading
@@ -280,7 +285,12 @@ export default async function CourseDetailPage({
             Coming soon
           </p>
           <p className="text-sm text-foreground">This course isn&apos;t available yet. Get notified when it launches.</p>
-          <NotifyMeForm slug={slug} loggedIn={!!session} />
+          <NotifyMeForm
+            slug={slug}
+            loggedIn={!!session}
+            title={course.title}
+            shareUrl={`${getSiteUrl()}/courses/${slug}`}
+          />
         </div>
       ) : isEnrolled ? (
         <>
@@ -385,14 +395,30 @@ export default async function CourseDetailPage({
   );
 
   if (session?.role === "STUDENT" && (isEnrolled || unlockedBySubscription) && !comingSoon) {
+    // P5-09: once every lesson is done, ask for a rating and short review
+    // (or show the one they gave). The backend re-checks completion.
+    const finished = courseLessons.length > 0 && courseLessons.every((l) => l.completed);
+    const myReview = finished
+      ? await apiFetch<MyCourseReviewState>(`/api/student/courses/${course.id}/review`).catch(() => null)
+      : null;
+    const reviewPrompt = myReview?.eligible ? (
+      <CourseReviewPrompt
+        courseId={course.id}
+        slug={slug}
+        title={course.title}
+        shareUrl={`${getSiteUrl()}/courses/${slug}`}
+        initial={myReview.review}
+      />
+    ) : null;
     return (
       <EnrolledCourseView
         course={course}
         slug={slug}
         sidebar={sidebar}
         extra={
-          completionNudge || careerTeaser || practiceCard ? (
+          reviewPrompt || completionNudge || careerTeaser || practiceCard ? (
             <>
+              {reviewPrompt}
               {courseComplete && practiceCard}
               {completionNudge}
               {careerTeaser}
@@ -736,6 +762,10 @@ export default async function CourseDetailPage({
                 </ul>
               </section>
             )}
+
+            {/* P5-09 / P5-07: this course's own approved reviews, then sharing. */}
+            <CourseReviews slug={slug} />
+            <CourseShareCard slug={slug} title={course.title} comingSoon={comingSoon} />
 
             {trust.show_testimonials && <ReviewStack limit={3} minRating={4} title={trust.testimonials_heading} />}
           </div>

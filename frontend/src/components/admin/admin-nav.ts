@@ -7,6 +7,7 @@ import {
   COURSES_TABS,
   CLASSROOMS_TABS,
   LEARNING_PATHS_TABS,
+  RATINGS_TABS,
 } from "@/components/admin/admin-page-tabs";
 import { PREMIUM_TABS } from "@/app/admin/premium/premium-shared";
 import { SETTINGS_HUB, SETTINGS_ROUTE_PREFIXES } from "@/components/admin/admin-settings-hub";
@@ -26,6 +27,8 @@ export type AdminNavItem = {
   exact?: boolean;
   /** AdminNavBadges field(s) that drive this item's attention badge. */
   badge?: keyof AdminNavBadges | (keyof AdminNavBadges)[];
+  /** Where the item links while its badge shows (the queue the badge counts). Defaults to href. */
+  badgeHref?: string;
   /** Hidden while this area is switched off in Site features (not being sold). */
   requires?: AdminArea;
 };
@@ -73,7 +76,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         requires: "live_training",
       },
       { label: "Blog", href: "/admin/blog" },
-      { label: "Ratings & Reviews", href: "/admin/ratings" },
+      {
+        label: "Ratings & Reviews",
+        href: "/admin/ratings",
+        badge: "course_reviews_pending",
+        badgeHref: "/admin/ratings/courses?status=PENDING",
+      },
       {
         label: "Certificates & Records",
         href: "/admin/certificates",
@@ -186,6 +194,7 @@ export const ADMIN_PAGE_INDEX: AdminPageEntry[] = [
   ),
   ...COURSES_TABS.map((tab) => ({ ...tab, section: "Learning · Courses" })),
   ...LEARNING_PATHS_TABS.map((tab) => ({ ...tab, section: "Learning · Paths & Certifications" })),
+  ...RATINGS_TABS.map((tab) => ({ ...tab, section: "Learning · Ratings & Reviews" })),
   ...CLASSROOMS_TABS.map((tab) => ({ ...tab, ...LIVE, section: "Learning · Classrooms & Events" })),
   ...REFERENCE_DATA_TABS.map((tab) => ({ ...tab, section: "Learning · Certificates & Records" })),
   ...GAMIFICATION_TABS.map((tab) => ({ ...tab, section: "Learning · Gamification" })),

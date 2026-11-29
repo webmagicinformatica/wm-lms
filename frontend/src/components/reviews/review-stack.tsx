@@ -1,4 +1,4 @@
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { ReviewCarousel } from "@/components/reviews/review-carousel";
 
 type Review = {
@@ -34,7 +34,7 @@ export async function ReviewStack({
   /** Optional heading, rendered only when there are reviews to show. */
   title?: string;
 }) {
-  const data = await apiFetch<ReviewList>(`/api/reviews?min_rating=${minRating}&limit=${limit}`).catch(
+  const data = await publicFetch<ReviewList>(`/api/reviews?min_rating=${minRating}&limit=${limit}`).catch(
     () => ({ items: [], profile_url: null }) as ReviewList,
   );
   if (data.items.length === 0) return null;
