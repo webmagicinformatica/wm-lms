@@ -31,6 +31,7 @@ export type MockPack = {
   domains: { name: string; weight: number }[];
   exams: MockExamSummary[];
   owned: boolean;
+  referral_credits: number;
   recent_attempts: MockAttemptSummary[];
 };
 

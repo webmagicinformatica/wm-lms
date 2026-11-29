@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Enum, Integer, String
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -35,6 +35,12 @@ class User(Base):
     # InstructorSlot. Talk to Advisor has its own separate, global
     # equivalent -- GoogleCalendarSettings.cc_email.
     calendar_cc_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    # Referrals (app/services/referrals.py): this user's share code, created
+    # on first use, and who referred them (set once, at sign-up).
+    referral_code: Mapped[str | None] = mapped_column(String(16), unique=True, index=True, nullable=True)
+    referred_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

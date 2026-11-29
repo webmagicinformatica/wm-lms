@@ -40,6 +40,14 @@ export async function verifyPackOrderAction(
   }
 }
 
+export async function redeemCreditAction(packId: string): Promise<Result<CourseOrder>> {
+  try {
+    return { ok: true, data: await apiFetch<CourseOrder>(`/api/mock-tests/${packId}/redeem-credit`, { method: "POST" }) };
+  } catch (err) {
+    return fail(err, "Couldn't use your credit. Please try again.");
+  }
+}
+
 export async function startAttemptAction(examId: string): Promise<Result<{ id: string }>> {
   try {
     const attempt = await apiFetch<MockAttempt>(`/api/mock-exams/${examId}/attempts`, { method: "POST" });

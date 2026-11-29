@@ -34,6 +34,7 @@ from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.user import Role, User
 from app.schemas.order import OrderCreateResponse
 from app.services.razorpay_client import create_order as create_razorpay_order
+from app.services.referrals import referral_stats
 
 router = APIRouter(prefix="/api", tags=["mock-tests"])
 
@@ -79,6 +80,8 @@ class PackRead(BaseModel):
     domains: list[dict]
     exams: list[ExamSummary]
     owned: bool = False
+    # Free packs this learner can unlock from referrals (signed-in only).
+    referral_credits: int = 0
     recent_attempts: list[AttemptSummary] = []
 
 
@@ -271,6 +274,9 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None) ->
                 .order_by(MockAttempt.started_at.desc())
             )
         )
+    credits = 0
+    if user is not None and not owned:
+        credits = (await referral_stats(db, user))["credits_available"]
     titles = {e.id: e.title for e in pack.exams}
     exams = []
     for e in pack.exams:
@@ -301,6 +307,7 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None) ->
         domains=pack.domains or [],
         exams=exams,
         owned=owned,
+        referral_credits=credits,
         recent_attempts=[
             AttemptSummary(
                 id=a.id,
@@ -391,6 +398,29 @@ async def order_pack(
         razorpay_order_id=razorpay_order["id"],
         razorpay_key_id=get_settings().razorpay_key_id,
     )
+
+
+@router.post("/mock-tests/{pack_id}/redeem-credit", response_model=OrderCreateResponse, status_code=201)
+async def redeem_referral_credit(
+    pack_id: UUID,
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> OrderCreateResponse:
+    """Unlocks a pack with a free mock-test credit earned from referrals."""
+    pack = await db.get(MockTestPack, pack_id)
+    if pack is None or not pack.is_published:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")
+    if await user_owns_pack(db, user, pack.id):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="You already have these mock tests")
+    if (await referral_stats(db, user))["credits_available"] < 1:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="You don't have a free mock-test credit yet")
+    order = Order(
+        user_id=user.id, mock_test_pack_id=pack.id, amount=0, currency=pack.currency,
+        status=OrderStatus.PAID, payment_method=PaymentMethod.FREE, paid_at=_now(), referral_credit=True,
+    )
+    db.add(order)
+    await db.commit()
+    return OrderCreateResponse(status="free", order_id=order.id, amount=order.amount, currency=order.currency)
 
 
 # ---------- taking ----------

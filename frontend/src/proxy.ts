@@ -95,7 +95,7 @@ function withAuthCookies(response: NextResponse, tokens: RefreshedTokens): NextR
   return response;
 }
 
-export async function proxy(request: NextRequest) {
+async function handle(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const token = request.cookies.get("access_token")?.value;
@@ -167,6 +167,24 @@ export async function proxy(request: NextRequest) {
   }
 
   return refreshedTokens ? nextWithTokens(request, refreshedTokens) : NextResponse.next();
+}
+
+/** Referral links (/?ref=CODE, any page): remember the code for 30 days so
+ * the sign-up that follows (email or Google) credits the referrer. The
+ * first referrer wins; a code is never overwritten. */
+export async function proxy(request: NextRequest) {
+  const response = await handle(request);
+  const ref = request.nextUrl.searchParams.get("ref");
+  if (ref && /^[a-z0-9]{4,16}$/i.test(ref) && !request.cookies.has("wm_ref")) {
+    response.cookies.set("wm_ref", ref.toLowerCase(), {
+      maxAge: 30 * 24 * 60 * 60,
+      path: "/",
+      sameSite: "lax",
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+    });
+  }
+  return response;
 }
 
 export const config = {

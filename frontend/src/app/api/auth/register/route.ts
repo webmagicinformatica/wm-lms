@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
   const backendResponse = await fetch(`${process.env.API_URL}/api/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...forwardedIpHeaders(request.headers) },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ ...body, referral_code: request.cookies.get("wm_ref")?.value ?? null }),
   });
 
   if (!backendResponse.ok) {
