@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
-import { SubscriptionPlan, SubscriptionPlanDefinitionAdmin } from "@/lib/types";
+import { SiteFeatures, SubscriptionPlan, SubscriptionPlanDefinitionAdmin } from "@/lib/types";
 import { PLAN_FEATURE_KEYS } from "@/lib/plan-features";
 
 function editPath() {
@@ -43,4 +43,28 @@ export async function updatePlanDefinitionAction(plan: SubscriptionPlan, formDat
   revalidatePath("/admin/subscriptions");
   revalidatePath("/pricing");
   redirect(editPath());
+}
+
+/** Premium Career passes (prices and the on/off switch live in Site Features). */
+export async function updatePremiumCareerAction(formData: FormData) {
+  try {
+    const current = await apiFetch<SiteFeatures>("/api/public/site-features");
+    await apiFetch<SiteFeatures>("/api/admin/site-features", {
+      method: "PUT",
+      body: JSON.stringify({
+        live_training_enabled: current.live_training_enabled,
+        subscriptions_enabled: current.subscriptions_enabled,
+        all_courses_free: current.all_courses_free,
+        lesson_discussions_enabled: current.lesson_discussions_enabled,
+        ai_assistant_enabled: current.ai_assistant_enabled,
+        premium_enabled: formData.get("premium_enabled") === "on",
+        premium_monthly_price: Number(formData.get("premium_monthly_price")) || null,
+        premium_yearly_price: Number(formData.get("premium_yearly_price")) || null,
+      }),
+    });
+  } catch (err) {
+    handleActionError(err);
+  }
+  revalidatePath("/", "layout");
+  redirect(`${editPath()}&saved=premium`);
 }

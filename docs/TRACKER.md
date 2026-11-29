@@ -33,6 +33,7 @@ Last updated: 29 Nov 2026.
 
 | When | What | PR |
 |------|------|----|
+| 29 Nov | Premium Career plan shown (and editable) in Admin → Subscriptions & Plans → Plans | #91 |
 | 29 Nov | Azure OpenAI connection in AI Models (runs all AI features on your Azure credits) | #90 |
 | 29 Nov | Premium onboarding (4 steps, CV), Mock Tests admin (stats, question editor, import), admin menu regrouped + Settings page, Premium Members page | #89 |
 | 29 Nov | CV upload + CV builder (4 themes, PDF, AI improve, tailor to job) | #88 |
