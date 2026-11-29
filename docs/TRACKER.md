@@ -14,8 +14,7 @@ Last updated: 29 Nov 2026.
 | # | What | Status |
 |---|------|--------|
 | E | **Give test user `dab8106` Premium Career**: script deployed (#102); run it for `dab8106` (1 year) once the #104 deploy finishes | In progress |
-| G | **Handoff file `docs/HANDOFF.md`** so work can continue from another account: setup, deploy, architecture, features, admin scripts, Azure, secrets (names only), rules, open items | In progress |
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until E and G are done |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until E is done |
 
 ## Next (in this order)
 
@@ -42,6 +41,7 @@ Last updated: 29 Nov 2026.
 
 | When | What | PR |
 |------|------|----|
+| 29 Nov | `docs/HANDOFF.md`: everything needed to continue from another account (rules, stack, deploy, secrets by name, local setup, feature map, admin scripts, Azure, open items, gotchas); linked from `CLAUDE.md` | #106 |
 | 29 Nov | Branch clean-up: merged `claude/ai-builder-course-image` (new text-free AI Builder picture; apply with the course-images workflow), owner deleted the 20 merged branches and turned on auto-delete of merged branches | #104 |
 | 29 Nov | `grant_premium` admin script + `args` input on "Run a course setup script"; docs/admin-scripts.md | #102 |
 | 29 Nov | Live site connected to Azure OpenAI (owner added the key); verified by generating AI assessments for all 4 published jobs (10 questions each). Note: those 4 jobs look like sample postings (Acme Corp, CloudNine, PixelForge, NeuralWorks) | (run #10) |

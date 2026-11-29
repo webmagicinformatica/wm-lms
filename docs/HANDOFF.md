@@ -1,0 +1,140 @@
+# Handoff: WebMagic LMS (webmagicinformatica.com)
+
+Everything someone (or a new Claude session on another account) needs to carry on.
+Read this first, then `docs/TRACKER.md` (what's done, in progress, next, and what needs the owner)
+and `CLAUDE.md` (the owner's working rules).
+
+Last updated: 29 Nov 2026.
+
+---
+
+## 1. Working rules (from the owner, mandatory)
+
+1. **Before starting any task, update `docs/TRACKER.md` first** (put it under "In progress now"), then do the work.
+2. **Update the necessary files in the same change**: docs, the tracker, admin help text.
+3. When something ships, move it to "Shipped" with its PR number; anything that needs the owner goes under "Needs you".
+4. **Only build what is sold now**: self-paced courses, mock tests and the **Premium Career** plan. Live classes,
+   classrooms, events, advisors and the older monthly subscription plans (Trial/Standard) are switched off. Don't add
+   features or admin surface for them unless asked.
+5. The owner has authorised: open PRs, merge them and deploy without asking each time.
+6. Never put secrets in code, commits, chat or plain-text env files. API keys go in Admin → AI Models (encrypted) or
+   GitHub secrets.
+
+## 2. Stack and layout
+
+| Part | Tech | Where |
+|---|---|---|
+| Backend | FastAPI, async SQLAlchemy, Alembic, Postgres 16, Python 3.13 | `backend/` (`app/api/routes`, `app/models`, `app/services`, `app/scripts`, `alembic/versions`) |
+| Frontend | Next.js 16 (App Router, `proxy.ts`, Server Actions), React, Tailwind v4 | `frontend/` (`src/app`, `src/components`, `src/lib`). **Read `frontend/AGENTS.md`: this Next.js version differs from older docs; check `node_modules/next/dist/docs/`.** |
+| Hosting | One Azure VM running Docker Compose (Postgres, backend, frontend, Caddy) at `/opt/wm-lms` | `docker-compose.prod.yml`, `Caddyfile` |
+| Images | GitHub Container Registry `ghcr.io/webmagicinformatica/wm-lms-{backend,frontend}` | built by `deploy.yml` |
+| Files | Azure Blob Storage (`webmagicprodobject`, container `lms-files`) | |
+| Email | Azure Communication Services (ACS) | |
+| Payments | Razorpay (one-time orders; Premium passes; mock-test packs) | |
+| AI | Admin → AI Models: Anthropic, Azure OpenAI, or any OpenAI-compatible provider (`app/services/ai_providers.py`) | currently **Azure OpenAI `webmagic-ai` / `gpt-4.1-mini`** |
+| CDN / protection | Cloudflare in front of the site. **Scripted (non-browser) logins to the site are blocked (error 1010)**, so admin changes from automation must go through server scripts (section 6), not the admin API. | |
+
+Migrations run automatically when the backend container starts (`alembic upgrade head`).
+
+## 3. Deploying
+
+- **Merge to `main` = deploy.** `.github/workflows/deploy.yml` builds both images, copies compose files to the VM,
+  upserts the VM `.env` from GitHub secrets and restarts the containers (~7 minutes).
+- Branches: work on a feature branch, open a PR, merge. "Automatically delete head branches" is on in repo settings.
+- **GitHub secrets used** (names only): `VM_HOST`, `VM_USER`, `VM_SSH_PRIVATE_KEY`, `ANTHROPIC_API_KEY` (optional
+  fallback), `GOOGLE_CALENDAR_CLIENT_ID/SECRET`, `GOOGLE_CONTACTS_CLIENT_ID/SECRET`, `GOOGLE_GMAIL_CLIENT_ID/SECRET`,
+  `NEXT_PUBLIC_GOOGLE_CLIENT_ID`. Other production settings live in the VM's `/opt/wm-lms/.env` (DATABASE/POSTGRES_*,
+  JWT_SECRET_KEY, RAZORPAY_*, AZURE_STORAGE_*, ACS_EMAIL_*, GOOGLE_*, YOUTUBE_API_KEY, SITE_URL, FRONTEND_BASE_URL).
+- Moving to another GitHub account/org: transfer or fork the repo, re-add the secrets above, make sure the new
+  account can push to GHCR (the compose file pulls `ghcr.io/webmagicinformatica/...`; update the image names if the
+  org changes) and that the VM can pull from it.
+
+## 4. Running it locally (what Claude used)
+
+```bash
+# Postgres 16 on 5433, database/user/password: lms
+cd backend && python -m venv .venv && .venv/bin/pip install -r requirements.txt
+export DATABASE_URL=postgresql+asyncpg://lms:lms@127.0.0.1:5433/lms
+.venv/bin/alembic upgrade head
+PYTHONPATH=. .venv/bin/uvicorn app.main:app --port 8000
+
+cd frontend && npm ci
+API_URL=http://localhost:8000 JWT_SECRET_KEY=dev-secret-change-me npx next dev -p 3000
+```
+
+Checks before a PR: `npx tsc --noEmit -p .` and `npx eslint <changed paths>` in `frontend/`; import-check the backend
+(`python -c "import app.main"`). UI changes were verified with Playwright screenshots (desktop + 390px phone, no
+horizontal scroll). For AI features locally, add an "OpenAI-compatible" connection pointing at a fake server.
+
+## 5. What the site does today (feature map)
+
+| Area | Where (code) | Admin |
+|---|---|---|
+| Self-paced courses, labs, quizzes, certificates (LinkedIn share) | `routes/courses*`, `app/courses`, `components/lesson-viewer` | Content → Courses |
+| **Site switches** (live training OFF, subscriptions OFF, all courses free ON, lesson discussions, AI assistant, Premium on/off) | `models/site_features.py`, `services/site_features.py` | Settings → Site Features |
+| **Mock tests** (exam mode, Razorpay, per-certification packs) | `models/mock_test.py`, `routes/mock_tests.py`, `services/mock_import.py`, `app/mock-tests` | Content → Mock Tests (stats, question editor, JSON import). Format: `docs/mock-tests.md` |
+| **Premium Career** (₹399/30 days, ₹1,999/year; prices + feature list = the PREMIUM plan definition) | `services/premium.py`, `routes/premium.py`, `app/premium` | Careers & Sales → Premium & Subscriptions → *Plan & prices* / *Members' passes*; Learners → Premium Members |
+| Premium onboarding (situation, target roles, CV, profile) | `models/career_profile.py`, `routes/onboarding.py`, `app/student/onboarding` | Premium Members |
+| Verified skills + job matching | `services/skills.py`, `routes/career.py`, `app/student/career` | Careers & Sales → Jobs & Candidates |
+| AI job assessments, "Am I eligible?", AI career coach | `services/job_assessments.py`, `routes/job_readiness.py`, `app/jobs/[slug]/readiness` | job page in admin shows assessment + Regenerate |
+| CV upload (AI parse) + CV builder (4 themes, PDF, AI improve, tailor to job) | `services/cv.py`, `routes/cv.py`, `app/student/cv`, `components/cv` | n/a |
+| AI course assistant ("Ask AI" in lessons) | `services/course_assistant.py`, `docs/course-assistant.md` | Site Features switch (currently OFF) |
+| AI Models (Anthropic, Azure OpenAI, OpenAI-compatible) | `services/ai_providers.py`, `routes/ai_providers.py` | Settings → AI Models |
+| Referrals (2 qualified sign-ups = 1 free mock test) | `services/referrals.py` | |
+| YouTube subscribe prompts with click tracking (`/yt?from=…`) | `routes/youtube.py`, `components/youtube-prompt.tsx` | dashboard tile |
+| Push notifications, daily report email, visitor counter, blog, SEO | various | Engagement, Settings |
+
+Admin menu groups: Overview, Content, Learners, Careers & Sales, Engagement, Settings (incl. **All Settings** hub page),
+System. Items for switched-off areas are hidden.
+
+## 6. Admin scripts (no admin login needed)
+
+**Actions → Run a course setup script → Run workflow**, pick the script, fill `args` if it takes any.
+Full list and arguments: `docs/admin-scripts.md`. Most useful:
+
+- `grant_premium` (args `dab8106` or `someone@example.com 30`): give a learner Premium Career without payment.
+- `generate_job_assessments`: AI assessments for all published jobs.
+- `import_mock_tests`: load question banks from `backend/app/scripts/data/mock_tests/`.
+
+To add a script: put it in `backend/app/scripts/`, add its name to the `options` list **and** the `case` line in
+`.github/workflows/run-course-script.yml`, document it in `docs/admin-scripts.md`.
+
+## 7. Azure (owner's "Visual Studio 1" subscription, MSDN offer, spending limit ON)
+
+**This subscription also runs the live site** (resource groups `webmagic-prod`, `webmagic`, `shared-hosting`).
+If the credit runs out, Azure stops everything, including the website.
+
+| Resource | Details |
+|---|---|
+| Azure OpenAI | resource `webmagic-ai`, group `wm-lms-ai`, South India; endpoint `https://webmagic-ai.openai.azure.com/`; deployment `gpt-4.1-mini` (Global Standard, pay per token, no idle cost, 50K tokens/min). Key is only in the site (Admin → AI Models, encrypted) and the Azure portal. |
+| Budgets | `monthly-subscription-budget` ₹8,000/month (whole subscription) and `monthly-ai-budget` ₹1,500/month (`wm-lms-ai`); alerts to Owners/Contributors at 50/80/100% actual and 100% forecast |
+| Spend | ~₹4,317 for 1–29 Nov (~₹150/day) before AI usage |
+
+Claude accessed Azure only through device-code sign-ins by the owner and signed out after each task.
+
+## 8. Open items (also in TRACKER.md)
+
+- **In progress:** grant Premium Career to test user `dab8106` (run `grant_premium` with args `dab8106`).
+- **Next, in order:**
+  1. Jobs from company career pages (Greenhouse/Lever/Ashby/SmartRecruiters/Workable public boards) + AI agent +
+     admin approval queue. No LinkedIn scraping. No Adzuna.
+  2. ATS check + AI cover letter.
+  3. Application tracker + weekly job alerts.
+  4. AI mock interview per role.
+  5. Web search for jobs beyond the company list (Azure "Grounding with Bing").
+- **Needs the owner:** confirm the monthly Visual Studio credit (to tune the ₹8,000 budget); decide on the 4 sample
+  jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI); optionally switch on the AI course assistant;
+  turn Premium on when ready to sell; tell Claude when AdSense is approved (ad placements: Auto ads, excluding
+  /learn, /admin, /login, /signup, /checkout; no vignette or desktop anchor ads).
+- **Security:** the website admin password was shared in chat; it must be changed (and 2-step sign-in turned on for
+  the Microsoft/Azure account if it uses the same password).
+
+## 9. Known gotchas
+
+- Cloudflare blocks non-browser requests to the site (error 1010). Use server scripts via Actions instead.
+- The Next.js dev overlay shows "1 issue" (a hydration warning from the root layout's head scripts). It predates this
+  work and doesn't affect production.
+- `frontend/src/app/jobs/page.tsx` has a pre-existing lint error (an `<a>` to `/jobs/`).
+- Server Actions body limit is 11 MB (`next.config.ts`) for CV and question-bank uploads.
+- Premium prices are on the PREMIUM row of `subscription_plan_definitions` (`price` = 30 days, `yearly_price` = 1 year),
+  not in Site Features.
