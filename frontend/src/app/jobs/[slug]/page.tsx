@@ -106,7 +106,7 @@ export default async function JobDetailPage({
                 )}
                 <div>
                   <p className="text-sm font-medium">{job.company_name}</p>
-                  <p className="text-xs text-white/70">Hiring partner</p>
+                  <p className="text-xs text-white/70">Hiring company</p>
                 </div>
               </div>
             </div>
@@ -154,7 +154,7 @@ export default async function JobDetailPage({
               )}
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium text-foreground">{job.company_name}</p>
-                <p className="text-xs text-muted">Hiring partner</p>
+                <p className="text-xs text-muted">Hiring company</p>
               </div>
             </div>
 

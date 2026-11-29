@@ -9,12 +9,12 @@ import { UpgradeNudge } from "@/components/premium/upgrade-nudge";
 export const metadata: Metadata = pageMetadata({
   title: "Job Opportunities — Premium Perk",
   description:
-    "Unlock exclusive job opportunities from hiring partners with a WebMagic Informatica Premium subscription.",
+    "Unlock jobs from companies' own career pages, matched to your skills, with a WebMagic Informatica Premium subscription.",
   path: "/jobs/locked",
 });
 
 const PERKS = [
-  "Curated openings from our hiring partners",
+  "Openings from companies' own career pages, checked by our team",
   "A profile recruiters can discover when they reach out to us",
   "Apply directly — no extra platform or middleman",
 ];
