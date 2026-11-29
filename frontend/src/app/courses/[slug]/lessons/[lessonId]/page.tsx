@@ -8,6 +8,8 @@ import { CommunityPost, LessonNote, LessonPublic, LessonRatingSummary } from "@/
 import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
 import { LessonRail, LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
+import { InstructorCard } from "@/components/brand/instructor-card";
+import { getHomepageSettings } from "@/lib/homepage-settings";
 import { VideoEmbed } from "@/components/lesson-viewer/video-embed";
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
 import { LessonRatingWidget } from "@/components/lesson-viewer/lesson-rating";
@@ -259,7 +261,7 @@ export default async function LessonPage({
       />
       <main className="flex flex-1 flex-col bg-background">
         <LessonLayout
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} />}
+          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} footer={<InstructorCard settings={await getHomepageSettings()} variant="compact" placement="lesson" />} />}
           rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} />}
         >
           <>

@@ -57,6 +57,7 @@ from app.models.google_contacts import (
 )
 from app.models.google_review import GoogleReview
 from app.models.homepage import FeaturedCourse
+from app.models.homepage_settings import HomepageSettings
 from app.models.instructor_slot import InstructorAvailabilityRule, InstructorSlot, InstructorSlotStatus
 from app.models.job import ApplyMethod, EmploymentType, JobOpportunity, JobStatus, WorkMode
 from app.models.lab import CourseLabAttachment, Lab
@@ -291,6 +292,7 @@ __all__ = [
     "DbBackup",
     "PasswordResetToken",
     "FeaturedCourse",
+    "HomepageSettings",
     "SeoSettings",
     "WorkMode",
     "SavedJob",

@@ -11,7 +11,7 @@ import { PushOptIn } from "@/components/push-opt-in";
 import { apiFetch } from "@/lib/api-client";
 import { SeoSettings } from "@/lib/types";
 import { getSiteUrl } from "@/lib/site-url";
-import { DEFAULT_DESCRIPTION, JsonLd, organizationJsonLd } from "@/lib/seo";
+import { DEFAULT_DESCRIPTION, HOME_TITLE, JsonLd, organizationJsonLd } from "@/lib/seo";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 
 const geistSans = Geist({
@@ -27,7 +27,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "WebMagic Informatica | Live Online Training in Cloud, DevOps & AI",
+    default: HOME_TITLE,
     template: "%s | WebMagic Informatica",
   },
   description: DEFAULT_DESCRIPTION,

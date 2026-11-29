@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { GoogleIcon, StarIcon } from "@/components/ui/icons";
+import { HomepageSettings, hasRating } from "@/lib/homepage-settings";
 
 type Review = {
   author_name: string | null;
@@ -11,7 +12,17 @@ type Review = {
   relative_time_description: string | null;
 };
 
-type ReviewList = { items: Review[]; profile_url: string | null };
+export type ReviewList = { items: Review[]; profile_url: string | null };
+
+/** Reviews for the grid (4+ stars, with text). Empty when testimonials are
+ * off or none are synced, so callers can tell whether the block renders. */
+export async function getReviewGridData(settings: HomepageSettings): Promise<ReviewList> {
+  if (!settings.show_testimonials) return { items: [], profile_url: null };
+  const data = await apiFetch<ReviewList>("/api/reviews?min_rating=4&limit=3").catch(
+    () => ({ items: [], profile_url: null }) as ReviewList,
+  );
+  return { ...data, items: data.items.filter((r) => r.text) };
+}
 
 function Stars({ value, className = "h-4 w-4" }: { value: number; className?: string }) {
   return (
@@ -25,25 +36,28 @@ function Stars({ value, className = "h-4 w-4" }: { value: number; className?: st
 
 /**
  * Up to three Google reviews side by side under a rating summary. Renders
- * nothing when no reviews are synced yet.
+ * nothing when no reviews are synced yet, or when testimonials are switched
+ * off. Heading and rating line come from Admin > Website & SEO > Homepage.
  */
-export async function ReviewGrid({ rating, count }: { rating: string; count: string }) {
-  const data = await apiFetch<ReviewList>("/api/reviews?min_rating=4&limit=3").catch(
-    () => ({ items: [], profile_url: null }) as ReviewList,
-  );
-  const reviews = data.items.filter((r) => r.text);
-  if (reviews.length === 0) return null;
+export async function ReviewGrid({ settings, data: prefetched }: { settings: HomepageSettings; data?: ReviewList }) {
+  const data = prefetched ?? (await getReviewGridData(settings));
+  const reviews = data.items;
+  if (!settings.show_testimonials || reviews.length === 0) return null;
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col items-center gap-2 text-center">
-        <h2 className="text-2xl font-bold text-foreground sm:text-3xl">What learners say</h2>
-        <div className="flex items-center gap-2 text-sm text-muted">
-          <GoogleIcon className="h-4 w-4" />
-          <span className="font-semibold text-foreground">{rating}</span>
-          <Stars value={Number(rating)} />
-          <span>from {count} Google reviews</span>
-        </div>
+        <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{settings.testimonials_heading}</h2>
+        {hasRating(settings) && (
+          <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted">
+            {/google/i.test(settings.rating_source) && <GoogleIcon className="h-4 w-4" />}
+            <span className="font-semibold text-foreground">{settings.rating_value}</span>
+            <Stars value={Number(settings.rating_value)} />
+            <span>
+              from {settings.rating_count} {settings.rating_source}
+            </span>
+          </div>
+        )}
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {reviews.map((review, i) => (

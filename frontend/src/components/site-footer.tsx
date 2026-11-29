@@ -6,6 +6,8 @@ import { splitSiteMenu, visibleMenuItems } from "@/lib/site-menu";
 import { HIGHLIGHT_STAT_ICON_MAP, SOCIAL_ICON_MAP } from "@/lib/footer-icons";
 import { ChevronDownIcon, CloudIcon } from "@/components/ui/icons";
 import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
+import { getNavCatalog, type NavCatalog } from "@/lib/nav-catalog";
+import { fillTrustTokens, getHomepageSettings, hasRating } from "@/lib/homepage-settings";
 
 function HighlightIcon({ iconKey, className }: { iconKey: string | null; className: string }) {
   const Icon = iconKey ? HIGHLIGHT_STAT_ICON_MAP[iconKey] : undefined;
@@ -22,11 +24,94 @@ const ONLINE_HIGHLIGHTS = [
 ];
 const LIVE_ONLY = /\b(instructor|live|sessions?|batch(es)?|mentors?|workshops?|bootcamps?)\b/i;
 
+/**
+ * P5-04, no dead links. Top-level routes that exist in src/app. A stored
+ * footer link to a site page ("/...") whose first segment isn't here is a
+ * 404 (the old seeded /tutorials, /guides, /cheat-sheets, /ebooks,
+ * /tools-templates, /faq, /instructors, /testimonials, /partner links), so
+ * it's dropped. Keep this in step when a new top-level page is added.
+ * External links (https://, mailto:, tel:) are never filtered here.
+ */
+const KNOWN_ROUTES = new Set([
+  "",
+  "about",
+  "blog",
+  "career-tracks",
+  "cart",
+  "certificates",
+  "certifications",
+  "classrooms",
+  "community",
+  "contact",
+  "courses",
+  "events",
+  "jobs",
+  "learning-paths",
+  "login",
+  "mock-tests",
+  "practice",
+  "premium",
+  "pricing",
+  "privacy-policy",
+  "r",
+  "refund-policy",
+  "signup",
+  "student",
+  "talk-to-advisor",
+  "terms-of-service",
+  "yt",
+]);
+
+export function isKnownSiteHref(href: string): boolean {
+  if (!href.startsWith("/") || href.startsWith("//")) return true;
+  const first = href.slice(1).split(/[/?#]/)[0];
+  return KNOWN_ROUTES.has(first);
+}
+
+type CategoryCount = { id: string; name: string; slug: string; course_count: number };
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+/**
+ * P5-04, only show what exists. A footer link into the course catalog that
+ * names a topic ("Cloud", "Kubernetes", or ?category_id=...) is kept only
+ * when that category has published courses, and then opens the catalog
+ * filtered to it; a topic with no category or no courses is dropped.
+ * "All courses" style links (label matching no topic) stay. Learning paths
+ * and certifications links are dropped while there are none to show.
+ * Returns the (possibly rewritten) href, or null to hide the link.
+ */
+function catalogLinkHref(
+  link: { label: string; href: string },
+  categories: CategoryCount[] | null,
+  catalog: NavCatalog | null,
+): string | null {
+  const [path, query = ""] = link.href.split("?");
+  if (path === "/learning-paths" && catalog && catalog.learning_path_count + catalog.career_track_count === 0) return null;
+  if (path === "/certifications" && catalog && catalog.certifications.length === 0 && catalog.mock_test_count === 0) {
+    return null;
+  }
+  if (path !== "/courses" || !categories) return link.href;
+  const byId = new URLSearchParams(query).get("category_id");
+  if (byId) {
+    const cat = categories.find((c) => c.id === byId);
+    return cat && cat.course_count > 0 ? link.href : null;
+  }
+  const label = norm(link.label);
+  if (/^(all)?courses?$|^allcourses|^browse/.test(label)) return link.href;
+  const cat = categories.find((c) => norm(c.name) === label || norm(c.slug) === label);
+  if (!cat || cat.course_count === 0) return null;
+  return `/courses?category_id=${cat.id}`;
+}
+
 export async function SiteFooter() {
-  const [rawFooter, features, menu] = await Promise.all([
+  const [rawFooter, features, menu, categories, catalog, trust] = await Promise.all([
     apiFetch<FooterSettings>("/api/public/site-footer"),
     getSiteFeatures(),
     apiFetch<SiteMenu>("/api/public/site-menu").catch(() => ({ items: [] }) as SiteMenu),
+    apiFetch<CategoryCount[]>("/api/public/category-course-counts").catch(() => null),
+    getNavCatalog(),
+    getHomepageSettings(),
   ]);
   // Drop links into switched-off areas (Admin > Site features).
   const hidden = hiddenPathPrefixes(features);
@@ -35,17 +120,23 @@ export async function SiteFooter() {
     columns: rawFooter.columns
       .map((column) => ({
         ...column,
-        links: column.links.filter(
-          (link) =>
-            !isHiddenHref(link.href, hidden) && (features.live_training_enabled || !LIVE_ONLY.test(link.label)),
-        ),
+        links: column.links.flatMap((link) => {
+          if (isHiddenHref(link.href, hidden) || !isKnownSiteHref(link.href)) return [];
+          if (!features.live_training_enabled && LIVE_ONLY.test(link.label)) return [];
+          const href = catalogLinkHref(link, categories, catalog);
+          return href ? [{ ...link, href }] : [];
+        }),
       }))
       .filter((column) => column.links.length > 0),
-    legal_links: rawFooter.legal_links.filter((link) => !isHiddenHref(link.href, hidden)),
+    legal_links: rawFooter.legal_links.filter((link) => !isHiddenHref(link.href, hidden) && isKnownSiteHref(link.href)),
     highlights: features.live_training_enabled ? rawFooter.highlights : ONLINE_HIGHLIGHTS,
-    stats: features.live_training_enabled
-      ? rawFooter.stats
-      : rawFooter.stats.filter((stat) => !LIVE_ONLY.test(stat.label)),
+    // {learners} / {rating} come from Admin > Website & SEO > Homepage (P5-01),
+    // so the footer always matches the homepage; the rating stat goes when
+    // the rating line is switched off.
+    stats: rawFooter.stats
+      .filter((stat) => features.live_training_enabled || !LIVE_ONLY.test(stat.label))
+      .filter((stat) => hasRating(trust) || !stat.value.includes("{rating}"))
+      .map((stat) => ({ ...stat, value: fillTrustTokens(stat.value, trust) })),
   };
 
   // Admin Site Menu items that no longer sit in the header's top bar (About,

@@ -7,6 +7,8 @@ import { getOptionalSession } from "@/lib/dal";
 import { QuizAttempt, QuizPublic } from "@/lib/types";
 import { flattenCurriculum } from "@/lib/curriculum";
 import { LessonRail, LessonSidebar } from "@/components/lesson-viewer/lesson-sidebar";
+import { InstructorCard } from "@/components/brand/instructor-card";
+import { getHomepageSettings } from "@/lib/homepage-settings";
 import { QuizPlayer } from "@/components/lesson-viewer/quiz-player";
 import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
 import { LessonLayout } from "@/components/lesson-viewer/lesson-layout";
@@ -93,7 +95,7 @@ export default async function QuizPage({
       />
       <main className="flex flex-1 flex-col bg-background">
         <LessonLayout
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={wholeCourseUnlocked} />}
+          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={wholeCourseUnlocked} footer={<InstructorCard settings={await getHomepageSettings()} variant="compact" placement="lesson" />} />}
           rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentQuizId={quizId} unlocked={wholeCourseUnlocked} />}
         >
           <>

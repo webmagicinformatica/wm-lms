@@ -105,6 +105,39 @@ banner, skills and jobs on course pages, **Add this course's skills to my CV**, 
 a mock test and on course completion only appear while Premium is switched on in **Settings → Site features**.
 Admins never see them. Learners who already have Premium see their plan instead.
 
+## Homepage, trust claims and the instructor profile
+
+**Settings → Website & SEO → Homepage** (`/admin/homepage`). Each value here is set once and used across the
+whole site, so the homepage, footer, contact page and course pages can never disagree.
+
+- **Learner count** (default **10K+**): shown as "10K+ learners" in the homepage hero, the footer stats,
+  the About page and the contact page. In **Footer** stats, type `{learners}` (e.g. `{learners} Learners`) or `{rating}`
+  (e.g. `{rating} / 5`) to show these values; existing stats were switched over automatically.
+- **Rating line**: rating out of 5, number of reviews and where they're from (default "4.8 from 230+ Google
+  reviews"). Untick **Show the rating line** to hide it in the hero, above the reviews, on the About page
+  and in the footer.
+- **Alumni logos**: heading and which company logos show under the hero. Only tick companies your alumni
+  really work at; untick **Show the alumni strip** to hide it.
+- **Testimonials**: on/off and heading for the reviews block on the homepage and course pages. The reviews
+  themselves come from **Integrations → Google Reviews**.
+- **Instructor profile**: every course shows **WebMagic Informatica team** as its instructor (never a personal
+  name or "Admin"), on the course page, course cards and the lesson sidebar. Replies you or an instructor post
+  in a lesson's **Discussion** also appear under that name (with the ADMIN / INSTRUCTOR badge); in
+  **Community** moderation you still see who wrote them. Set the short bio, a logo (empty =
+  the WebMagic cloud mark; **Upload file** works when Azure storage is set up) and a YouTube link (empty = the
+  site's channel, with clicks counted under "course" and "lesson"). A preview shows the saved card.
+- **Featured courses**: shown first in Popular courses. The first three are also used for the hero course
+  mock-up and the sample certificate (whichever has the most lessons; generic copy when there are none).
+
+What the public site hides on its own: learning paths with no published courses (homepage "Follow a path"
+tiles and the paths page), footer topic links (e.g. "Kubernetes") whose category has no published courses
+(topics that do have courses now open the catalog filtered to them), the footer's Learning Paths and
+Certification Tracks links while there are none, footer links to site pages that don't exist (for example
+the old Tutorials, Guides, Cheat Sheets, eBooks, Tools & Templates, FAQ, Our Instructors, Testimonials and
+Partner links, which were 404s), and the cart icon unless a learner's cart still holds something. Footer
+stats show a number only through `{learners}` / `{rating}`; any other figure you type (such as "50+
+Countries") is shown exactly as typed, so keep it accurate.
+
 ## Site menu
 
 The **Learn ▾** menu at the top of the site is built automatically from your catalog: course categories,

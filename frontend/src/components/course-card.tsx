@@ -8,6 +8,8 @@ import { ToolIconRow } from "@/components/ui/tool-icon-row";
 import { ChevronRightIcon, ClockIcon, LayersIcon, SparkleIcon, StarIcon, TerminalIcon } from "@/components/ui/icons";
 import { formatMoney } from "@/lib/format-money";
 import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
+import { getHomepageSettings } from "@/lib/homepage-settings";
+import { BrandMark } from "@/components/brand/instructor-card";
 
 /** Shared course card used on the catalog browse page and the student's "my
  * courses" page. Mirrors the requested layout (hero banner with overlaid
@@ -26,9 +28,8 @@ export async function CourseCard({
   progress?: EnrollmentProgress;
 }) {
   const duration = formatDuration(course.total_duration_seconds);
-  const features = await getSiteFeatures();
+  const [features, trust] = await Promise.all([getSiteFeatures(), getHomepageSettings()]);
   const isFree = effectivePrice(course.price, features) === 0;
-  const initial = course.instructor_name.trim().charAt(0).toUpperCase() || "?";
 
   return (
     <Link
@@ -133,12 +134,10 @@ export async function CourseCard({
           {/* Phones: with progress shown, the full-width "Continue" button
               is the useful part; the instructor name would only truncate. */}
           <div className={`min-w-0 items-center gap-2 ${progress ? "hidden sm:flex" : "flex"}`}>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-semibold text-accent">
-              {initial}
-            </span>
+            <BrandMark settings={trust} size="sm" />
             <div className="flex min-w-0 flex-col leading-tight">
               <span className="text-[10px] font-medium uppercase tracking-wide text-muted">Instructor</span>
-              <span className="truncate text-sm font-semibold text-foreground">{course.instructor_name}</span>
+              <span className="truncate text-sm font-semibold text-foreground">{trust.instructor_name}</span>
             </div>
           </div>
 

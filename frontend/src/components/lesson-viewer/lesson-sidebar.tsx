@@ -85,6 +85,7 @@ export function LessonSidebar({
   currentQuizId,
   currentLabId,
   unlocked = false,
+  footer,
 }: {
   slug: string;
   sections: SectionPublic[];
@@ -94,6 +95,8 @@ export function LessonSidebar({
   currentLabId?: string;
   /** Viewer can open every item (enrolled, subscribed or staff): no lock icons. */
   unlocked?: boolean;
+  /** Shown under the sections (the course's instructor profile). */
+  footer?: React.ReactNode;
 }) {
   const current: Current = { currentLessonId, currentQuizId, currentLabId };
   const groups = curriculumGroups(sections, labs);
@@ -230,6 +233,7 @@ export function LessonSidebar({
           </div>
         );
       })}
+      {footer}
     </nav>
   );
 }

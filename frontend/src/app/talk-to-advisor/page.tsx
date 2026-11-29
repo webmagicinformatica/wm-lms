@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { apiFetch } from "@/lib/api-client";
 import { AdvisorSlotPublic } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
+import { getHomepageSettings } from "@/lib/homepage-settings";
 import { TalkToAdvisorForm } from "@/components/talk-to-advisor-form";
 import { GraduationCapIcon, MailIcon, PhoneIcon, ShieldCheckIcon } from "@/components/ui/icons";
 import { requireLiveTraining } from "@/lib/site-features";
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/talk-to-advisor",
 });
 
-const HIGHLIGHTS = [
+const highlightsFor = (learners: string) => [
   {
     icon: <PhoneIcon className="h-5 w-5" />,
     title: "Free, No-Obligation Call",
@@ -28,12 +29,14 @@ const HIGHLIGHTS = [
   {
     icon: <ShieldCheckIcon className="h-5 w-5" />,
     title: "Trusted by Learners",
-    description: "Helped 5,000+ learners pick the right path and get started.",
+    description: `Helped ${learners} learners pick the right path and get started.`,
   },
 ];
 
 export default async function TalkToAdvisorPage() {
   await requireLiveTraining();
+  // Learner count: Admin > Website & SEO > Homepage (P5-01).
+  const HIGHLIGHTS = highlightsFor((await getHomepageSettings()).learner_count);
   const slots = await apiFetch<AdvisorSlotPublic[]>("/api/public/advisor-slots");
 
   return (
