@@ -16,7 +16,7 @@ from app.models.youtube_click import YouTubeClick
 
 router = APIRouter(prefix="/api", tags=["youtube"])
 
-PLACEMENTS = {"dashboard", "lesson", "certificate", "footer", "email", "enrolled", "other"}
+PLACEMENTS = {"dashboard", "lesson", "certificate", "footer", "email", "enrolled", "course", "other"}
 
 
 class ClickIn(BaseModel):

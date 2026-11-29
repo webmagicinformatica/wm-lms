@@ -1,105 +1,71 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 
 import { applyCvAction, parseCvAction } from "@/app/student/cv/actions";
-import { finishOnboardingAction, saveAnswersAction, saveProfileAction } from "@/app/student/onboarding/actions";
+import { dismissExtrasAction, finishOnboardingAction, saveAnswersAction, saveProfileAction } from "@/app/student/onboarding/actions";
+import { AlertFields, Chip, EducationFields, PayFields, SkillFields, TagInput, input, label } from "@/components/onboarding/career-fields";
 import { CheckCircleIcon, UploadIcon } from "@/components/ui/icons";
 import type { CvData } from "@/lib/cv";
-import { ROLE_SUGGESTIONS, type OnboardingAnswers, type OnboardingState } from "@/lib/onboarding";
+import { ROLE_SUGGESTIONS, type JobAlertChoice, type OnboardingAnswers, type OnboardingState } from "@/lib/onboarding";
 
-const input =
-  "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none";
-const label = "flex flex-col gap-1 text-sm font-medium text-foreground";
 const primary =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground hover:bg-accent-hover disabled:opacity-50";
-const secondary = "inline-flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:border-accent";
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground hover:bg-accent-hover disabled:opacity-50";
+const secondary =
+  "inline-flex min-h-11 items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-medium hover:border-accent disabled:opacity-50";
 
-const STEPS = ["About you", "Your goal", "Your CV", "Profile"];
+type StepKey = "about" | "goal" | "pay" | "skills" | "education" | "cv" | "profile" | "alerts";
 
-function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={`rounded-full border px-3 py-1.5 text-sm ${on ? "border-accent bg-accent/10 font-medium text-accent" : "border-border text-foreground hover:border-accent"}`}
-    >
-      {children}
-    </button>
-  );
-}
+/** One topic per step. Optional steps get a "Skip this step" button. */
+const STEPS: { key: StepKey; label: string; optional?: boolean }[] = [
+  { key: "about", label: "About you" },
+  { key: "goal", label: "Your goal" },
+  { key: "pay", label: "Pay", optional: true },
+  { key: "skills", label: "Skills", optional: true },
+  { key: "education", label: "Education", optional: true },
+  { key: "cv", label: "Your CV" },
+  { key: "profile", label: "Profile" },
+  { key: "alerts", label: "Job alerts", optional: true },
+];
+/** "Complete your profile" (members who finished onboarding before these fields existed). */
+const EXTRA_STEPS: StepKey[] = ["pay", "skills", "education", "alerts"];
+/** "Edit" from Career home (completed members): just the situation and goal. */
+const EDIT_STEPS: StepKey[] = ["about", "goal"];
 
-/** Free-text tags with suggestions (target roles, locations, skills). */
-function TagInput({
-  values,
-  onChange,
-  suggestions = [],
-  placeholder,
-  max,
-  ariaLabel,
-}: {
-  values: string[];
-  onChange: (v: string[]) => void;
-  suggestions?: string[];
-  placeholder: string;
-  max: number;
-  ariaLabel: string;
-}) {
-  const [draft, setDraft] = useState("");
-  const add = (v: string) => {
-    const t = v.trim();
-    if (t && !values.some((x) => x.toLowerCase() === t.toLowerCase()) && values.length < max) onChange([...values, t]);
-    setDraft("");
-  };
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap gap-2">
-        {values.map((v) => (
-          <span key={v} className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-3 py-1 text-sm font-medium text-accent">
-            {v}
-            <button type="button" aria-label={`Remove ${v}`} onClick={() => onChange(values.filter((x) => x !== v))} className="text-accent/70 hover:text-accent">
-              ×
-            </button>
-          </span>
-        ))}
-      </div>
-      {values.length < max && (
-        <input
-          className={input}
-          value={draft}
-          aria-label={ariaLabel}
-          placeholder={placeholder}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === ",") {
-              e.preventDefault();
-              add(draft);
-            }
-          }}
-          onBlur={() => draft && add(draft)}
-        />
-      )}
-      {suggestions.length > 0 && values.length < max && (
-        <div className="flex flex-wrap gap-1.5">
-          {suggestions
-            .filter((s) => !values.some((v) => v.toLowerCase() === s.toLowerCase()))
-            .map((s) => (
-              <button key={s} type="button" onClick={() => add(s)} className="rounded-full border border-dashed border-border px-2.5 py-1 text-xs text-muted hover:border-accent hover:text-foreground">
-                + {s}
-              </button>
-            ))}
-        </div>
-      )}
-    </div>
-  );
-}
+/** Answers each optional step owns. "Skip this step" puts them back to what was
+ * saved, so values typed and then skipped are never stored. */
+const STEP_FIELDS: Partial<Record<StepKey, (keyof OnboardingAnswers)[]>> = {
+  pay: ["current_ctc_lpa", "expected_ctc_lpa", "notice_period"],
+  skills: ["skill_ratings", "weak_areas"],
+  education: ["education_degree", "education_field", "education_institution", "graduation_year"],
+  alerts: ["whatsapp"],
+};
 
-export function PremiumOnboarding({ initial }: { initial: OnboardingState }) {
+const HEADINGS: Partial<Record<StepKey, [string, string]>> = {
+  pay: ["Your pay", "So we can put jobs that pay what you want first. Skip if you'd rather not say."],
+  skills: ["Rate your skills", "Skills for your target roles. Be honest: it only changes what we suggest you practise."],
+  education: ["Your education", "For your CV and to match jobs to your experience."],
+  alerts: ["How should we tell you about new jobs?", "New jobs from companies' official job boards, matched to your skills and target roles."],
+};
+
+/**
+ * Premium onboarding wizard. `mode="extras"` shows only the P4-01 steps (pay,
+ * skills, education, alerts) for members who finished onboarding before they
+ * existed. The full wizard resumes at the step they left (answers.last_step).
+ */
+export function PremiumOnboarding({ initial, mode = "full" }: { initial: OnboardingState; mode?: "full" | "extras" | "edit" }) {
   const router = useRouter();
-  const [step, setStep] = useState(0);
+  const steps =
+    mode === "extras" ? STEPS.filter((x) => EXTRA_STEPS.includes(x.key)) : mode === "edit" ? STEPS.filter((x) => EDIT_STEPS.includes(x.key)) : STEPS;
+  const [step, setStep] = useState(() =>
+    mode === "full" && !initial.completed ? Math.min(Math.max(initial.answers.last_step ?? 0, 0), steps.length - 1) : 0,
+  );
+  const key = steps[step].key;
+  // The skills step lists verified course skills first (initial.skill_options).
   const [a, setA] = useState<OnboardingAnswers>({ work_modes: [], target_roles: [], locations: [], ...initial.answers });
+  const [alerts, setAlerts] = useState<JobAlertChoice>(initial.job_alerts);
   const [profile, setProfile] = useState({
     headline: initial.headline,
     linkedin_url: initial.linkedin_url,
@@ -114,6 +80,8 @@ export function PremiumOnboarding({ initial }: { initial: OnboardingState }) {
   const c = initial.choices;
   const set = (patch: OnboardingAnswers) => setA((x) => ({ ...x, ...patch }));
 
+  const last = step === steps.length - 1;
+
   function next(save: () => Promise<{ ok: boolean; error?: string }>) {
     setError(null);
     start(async () => {
@@ -122,38 +90,72 @@ export function PremiumOnboarding({ initial }: { initial: OnboardingState }) {
         setError(r.error ?? "Couldn't save.");
         return;
       }
-      if (step < STEPS.length - 1) {
+      if (!last) {
         setStep(step + 1);
         window.scrollTo({ top: 0 });
+      } else if (mode === "extras") {
+        // Done with the one-time card, even if every step was skipped.
+        await dismissExtrasAction();
+        router.push("/student/career/home?updated=1");
+      } else if (mode === "edit" || initial.completed) {
+        // Already set up: no second "You're all set".
+        router.push("/student/career/home?updated=1");
       } else {
         const done = await finishOnboardingAction(false);
-        if (done.ok) router.push("/student/career?welcome=1");
+        if (done.ok) router.push("/student/career/home?welcome=1");
         else setError(done.error);
       }
     });
   }
 
-  const saveAnswers = async () => {
-    const r = await saveAnswersAction(a);
+  // The full wizard remembers the next step so a learner who leaves resumes there.
+  const resume = (): OnboardingAnswers => (mode === "full" && !last ? { last_step: step + 1 } : {});
+
+  const saveAnswers = async (patch?: OnboardingAnswers) => {
+    const r = await saveAnswersAction(patch ?? { ...a, ...resume() }, key === "alerts" && !patch ? alerts : undefined, mode !== "full" && last);
     return r.ok ? { ok: true } : { ok: false, error: r.error };
   };
 
   const canContinue =
-    step === 0 ? Boolean(a.status && a.experience_years) : step === 1 ? Boolean(a.target_roles?.length && a.timeline) : true;
+    key === "about" ? Boolean(a.status && a.experience_years) : key === "goal" ? Boolean(a.target_roles?.length && a.timeline) : true;
+  const heading = HEADINGS[key];
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-      <ol className="grid grid-cols-4 gap-2" aria-label="Onboarding steps">
-        {STEPS.map((s, i) => (
-          <li key={s} className="flex flex-col gap-1.5" aria-current={i === step ? "step" : undefined}>
-            <span className={`h-1.5 rounded-full ${i <= step ? "bg-accent" : "bg-border"}`} />
-            <span className={`text-xs ${i === step ? "font-semibold text-foreground" : "text-muted"}`}>{s}</span>
-          </li>
-        ))}
-      </ol>
+      <div className="flex flex-col gap-2">
+        <p className="flex items-baseline justify-between gap-3 text-xs text-muted">
+          <span>
+            Step {step + 1} of {steps.length} · <span className="font-semibold text-foreground">{steps[step].label}</span>
+            {steps[step].optional && " (optional)"}
+          </span>
+          <span className="tabular-nums">{Math.round(((step + 1) / steps.length) * 100)}%</span>
+        </p>
+        <ol className="flex gap-1.5" aria-label="Onboarding steps">
+          {steps.map((x, i) => (
+            <li key={x.key} className="flex-1" aria-current={i === step ? "step" : undefined}>
+              <span className="sr-only">
+                {x.label}
+                {i < step ? " (done)" : ""}
+              </span>
+              <span aria-hidden="true" className={`block h-1.5 rounded-full transition-colors ${i <= step ? "bg-accent" : "bg-border"}`} />
+            </li>
+          ))}
+        </ol>
+      </div>
 
       <div className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-        {step === 0 && (
+        {heading && (
+          <div>
+            <h2 className="text-lg font-semibold">{heading[0]}</h2>
+            <p className="text-sm text-muted">{heading[1]}</p>
+          </div>
+        )}
+        {key === "pay" && <PayFields a={a} set={set} idPrefix="onb" />}
+        {key === "skills" && <SkillFields a={a} set={set} options={initial.skill_options} verified={initial.verified_skills} />}
+        {key === "education" && <EducationFields a={a} set={set} />}
+        {key === "alerts" && <AlertFields alerts={alerts} onAlerts={setAlerts} choices={initial.choices.job_alerts} a={a} set={set} idPrefix="onb" />}
+
+        {key === "about" && (
           <>
             <div>
               <h2 className="text-lg font-semibold">Where are you today?</h2>
@@ -197,7 +199,7 @@ export function PremiumOnboarding({ initial }: { initial: OnboardingState }) {
           </>
         )}
 
-        {step === 1 && (
+        {key === "goal" && (
           <>
             <div>
               <h2 className="text-lg font-semibold">What job do you want?</h2>
@@ -249,20 +251,10 @@ export function PremiumOnboarding({ initial }: { initial: OnboardingState }) {
                 I&apos;m open to relocating
               </label>
             </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className={label}>
-                Expected salary (LPA, optional)
-                <input className={input} value={a.expected_salary_lpa ?? ""} onChange={(e) => set({ expected_salary_lpa: e.target.value })} placeholder="e.g. 8-10" />
-              </label>
-              <label className={label}>
-                Notice period (optional)
-                <input className={input} value={a.notice_period ?? ""} onChange={(e) => set({ notice_period: e.target.value })} placeholder="e.g. 30 days, immediate" />
-              </label>
-            </div>
           </>
         )}
 
-        {step === 2 && (
+        {key === "cv" && (
           <>
             <div>
               <h2 className="text-lg font-semibold">Add your CV</h2>
@@ -345,7 +337,7 @@ export function PremiumOnboarding({ initial }: { initial: OnboardingState }) {
           </>
         )}
 
-        {step === 3 && (
+        {key === "profile" && (
           <>
             <div>
               <h2 className="text-lg font-semibold">Your profile</h2>
@@ -401,10 +393,10 @@ export function PremiumOnboarding({ initial }: { initial: OnboardingState }) {
             <button type="button" className={secondary} onClick={() => setStep(step - 1)} disabled={pending}>
               Back
             </button>
-          ) : (
+          ) : mode === "full" ? (
             <button
               type="button"
-              className="text-sm text-muted hover:text-foreground"
+              className="min-h-11 text-sm text-muted hover:text-foreground"
               disabled={pending}
               onClick={() =>
                 start(async () => {
@@ -415,27 +407,51 @@ export function PremiumOnboarding({ initial }: { initial: OnboardingState }) {
             >
               Skip for now
             </button>
+          ) : mode === "edit" ? (
+            <Link href="/student/career/home" className="inline-flex min-h-11 items-center justify-center text-sm text-muted hover:text-foreground">
+              Cancel
+            </Link>
+          ) : (
+            <span />
           )}
-          <button
-            type="button"
-            className={primary}
-            disabled={pending || !canContinue || Boolean(parsed)}
-            onClick={() =>
-              next(
-                step === 3
-                  ? async () => {
-                      const p = await saveProfileAction({ ...profile, skill_names: profile.skills });
-                      if (!p.ok) return { ok: false, error: p.error };
-                      return saveAnswers();
-                    }
-                  : step === 2
-                    ? async () => ({ ok: true })
-                    : saveAnswers,
-              )
-            }
-          >
-            {pending ? "Saving…" : step === 3 ? "Finish" : step === 2 && !cvFile ? "Continue without a CV" : "Continue"}
-          </button>
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
+            {steps[step].optional && (
+              <button
+                type="button"
+                className="min-h-11 px-3 text-sm font-medium text-muted hover:text-foreground disabled:opacity-50"
+                disabled={pending}
+                onClick={() => {
+                  // Throw away what was typed on this step: back to the saved values.
+                  const fields = STEP_FIELDS[key] ?? [];
+                  set(Object.fromEntries(fields.map((f) => [f, initial.answers[f] ?? null])) as OnboardingAnswers);
+                  if (key === "alerts") setAlerts(initial.job_alerts);
+                  next(() => (mode === "full" || last ? saveAnswers({ ...resume() }) : Promise.resolve({ ok: true })));
+                }}
+              >
+                Skip this step
+              </button>
+            )}
+            <button
+              type="button"
+              className={primary}
+              disabled={pending || !canContinue || Boolean(parsed)}
+              onClick={() =>
+                next(
+                  key === "profile"
+                    ? async () => {
+                        const p = await saveProfileAction({ ...profile, skill_names: profile.skills });
+                        if (!p.ok) return { ok: false, error: p.error };
+                        return saveAnswers();
+                      }
+                    : key === "cv"
+                      ? () => saveAnswers({ ...resume() })
+                      : () => saveAnswers(),
+                )
+              }
+            >
+              {pending ? "Saving…" : last ? "Finish" : key === "cv" && !cvFile ? "Continue without a CV" : "Continue"}
+            </button>
+          </div>
         </div>
       </div>
     </div>

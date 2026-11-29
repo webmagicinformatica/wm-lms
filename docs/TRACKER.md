@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 4 + 5** (building) · Phase 2e shipping · Phase 3 shipped · Updated 29 Nov 2026
+**Current: all planned phases shipped** · next: joint testing (T-01) · Phase 3 shipped · Updated 29 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 68 | 13 | 0 | 8 |
+| 80 | 1 | 0 | 10 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -18,6 +18,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | T-01 | **Joint testing session** (owner: "we will do all the testing together"): Claude sends a click-through checklist once Phase 2c (homepage, site menu, track images) and the Premium notifications are live; you test on the live site and report findings | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
+| Y-11 | Confirm the homepage claims "2,000+ Certified Students" and "8+ Years Teaching" and the footer's "Learners from 50+ Countries" (kept as they are; editable in Settings → Website & SEO → Homepage / Footer) | Admin |
+| Y-12 | Decide whether choosing **weekly** job alerts in onboarding should also stop Premium follow-up nudges and course-skill tips (today it does, and says so) | – |
 | Y-10 | Decide what a referral credit earns now that mock tests are Premium-only: today a credit still unlocks one certification's full exams for good (no purchase involved). Alternative: Premium days | – |
 | Y-09 | Check **Replies go to** on the Email sending page and set a Notify email if it says "not set" | Admin → Settings → Email & notifications → Email sending |
 | Y-04 | Your monthly Visual Studio credit, to match the ₹8,000 Azure budget | Azure portal → Subscriptions |
@@ -105,23 +107,23 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P4-01 | in_progress | Onboarding: CTC, skill self-rating, weak areas, alert preference, WhatsApp, education | Full stack | Claude |
-| P4-02 | in_progress | Career home for Premium members | Frontend | Claude |
+| P4-01 | done | Onboarding: CTC, skill self-rating, weak areas, alert preference, WhatsApp, education (#124) | Full stack | Claude |
+| P4-02 | done | Career home for Premium members (#124) | Frontend | Claude |
 
 ## Phase 5 · Trust and growth fixes (from growth-plan.md)
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P5-01 | in_progress | One learner count everywhere from one admin setting, default 10K+ (owner: keep the claims, make them consistent; hero said 5,000+, footer 10K+) | Full stack | Claude |
-| P5-02 | in_progress | Verify or remove alumni logos, "4.8 from 230+ Google reviews" and generic testimonials | Content | Claude |
-| P5-03 | in_progress | "WebMagic Informatica team" instructor profile (logo, bio, YouTube link) on every course instead of "Admin"; no personal names | Full stack | Claude |
-| P5-04 | in_progress | Hide empty learning paths, empty footer categories and the cart icon | Frontend | Claude |
-| P5-05 | in_progress | New homepage title/description (still says "Live Online Training"); replace the homepage mock-up and sample certificate with a real course | Content | Claude |
-| P5-06 | in_progress | 301-redirect old WordPress `/location/...` URLs | Backend | Claude |
-| P5-07 | in_progress | "Share on WhatsApp" on course pages and the Notify-me screen | Frontend | Claude |
-| P5-08 | in_progress | Cache public pages (time to first byte 0.65–1.7 s) | Infra | Claude |
-| P5-09 | in_progress | Ask learners who finish a course for a review; show each course's own reviews on its page | Full stack | Claude |
-| P5-10 | in_progress | Small leftovers from reviews: the dev-only "1 Issue" hydration warning (AdSense/theme scripts in the root layout); Enrollments page heading says "Manual Enrollment"; remove the leftover COMMERCE_TABS | Frontend | Claude |
+| P5-01 | done | One learner count everywhere from one admin setting, default 10K+ (owner: keep the claims, make them consistent; hero said 5,000+, footer 10K+) (#124) | Full stack | Claude |
+| P5-02 | done | Verify or remove alumni logos, "4.8 from 230+ Google reviews" and generic testimonials (#124) | Content | Claude |
+| P5-03 | done | "WebMagic Informatica team" instructor profile (logo, bio, YouTube link) on every course instead of "Admin"; no personal names (#124) | Full stack | Claude |
+| P5-04 | done | Hide empty learning paths, empty footer categories and the cart icon (#124) | Frontend | Claude |
+| P5-05 | done | New homepage title/description (still says "Live Online Training"); replace the homepage mock-up and sample certificate with a real course (#124) | Content | Claude |
+| P5-06 | done | 301-redirect old WordPress `/location/...` URLs (#124) | Backend | Claude |
+| P5-07 | done | "Share on WhatsApp" on course pages and the Notify-me screen (#124) | Frontend | Claude |
+| P5-08 | done | Cache public pages (time to first byte 0.65–1.7 s) (#124) | Infra | Claude |
+| P5-09 | done | Ask learners who finish a course for a review; show each course's own reviews on its page (#124) | Full stack | Claude |
+| P5-10 | done | Small leftovers from reviews: the dev-only "1 Issue" hydration warning (AdSense/theme scripts in the root layout); Enrollments page heading says "Manual Enrollment"; remove the leftover COMMERCE_TABS (#124) | Frontend | Claude |
 
 ## Parked
 

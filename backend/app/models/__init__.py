@@ -57,6 +57,7 @@ from app.models.google_contacts import (
 )
 from app.models.google_review import GoogleReview
 from app.models.homepage import FeaturedCourse
+from app.models.homepage_settings import HomepageSettings
 from app.models.instructor_slot import InstructorAvailabilityRule, InstructorSlot, InstructorSlotStatus
 from app.models.job import ApplyMethod, EmploymentType, JobOpportunity, JobStatus, WorkMode
 from app.models.lab import CourseLabAttachment, Lab
@@ -66,6 +67,7 @@ from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_note import LessonNote
 from app.models.lesson_progress import LessonProgress
 from app.models.lesson_rating import LessonRating
+from app.models.course_review import CourseReview, CourseReviewStatus
 from app.models.manual_payment import ManualPayment, ManualPaymentMethod
 from app.models.milestone import Milestone, MilestoneAward, MilestoneAwardStatus, MilestoneTriggerType
 from app.models.newsletter import NewsletterSubscriber
@@ -223,6 +225,8 @@ __all__ = [
     "StudentProfile",
     "student_profile_skills",
     "LessonRating",
+    "CourseReview",
+    "CourseReviewStatus",
     "LessonProgress",
     "ContactMessage",
     "SmtpSettings",
@@ -291,6 +295,7 @@ __all__ = [
     "DbBackup",
     "PasswordResetToken",
     "FeaturedCourse",
+    "HomepageSettings",
     "SeoSettings",
     "WorkMode",
     "SavedJob",

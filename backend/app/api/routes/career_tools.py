@@ -131,7 +131,7 @@ async def write_cover_letter(slug: str, payload: CoverIn, user: User = Learner, 
     cv = await _cv(db, user)
     tone = payload.tone if payload.tone in tools.TONES else "professional"
     try:
-        text = await tools.cover_letter(await _provider(db), cv, job, await career_context(db, user.id), tone)
+        text = await tools.cover_letter(await _provider(db), cv, job, await career_context(db, user.id, "employer"), tone)
     except tools.CareerToolError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     kit = await _kit(db, user, job)

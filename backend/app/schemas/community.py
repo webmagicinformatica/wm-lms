@@ -4,8 +4,11 @@ from uuid import UUID
 from pydantic import BaseModel, Field, model_validator
 
 from app.models.community import CommunityPost, CommunityReport, CommunityReportStatus, CommunityScope
+from app.models.homepage_settings import BRAND_INSTRUCTOR_NAME
 from app.models.user import Role
 from app.schemas.taxonomy import TagRead
+
+STAFF_ROLES = (Role.ADMIN, Role.INSTRUCTOR)
 
 
 class CommunityPostCreate(BaseModel):
@@ -114,7 +117,9 @@ class CommunityPostRead(BaseModel):
             lesson_id=post.lesson_id,
             parent_id=post.parent_id,
             author_id=post.author_id,
-            author_name=post.author.name,
+            # Staff replies are shown under the brand, never a personal name
+            # (owner decision, P5-03); author_role keeps the staff badge.
+            author_name=BRAND_INSTRUCTOR_NAME if post.author.role in STAFF_ROLES else post.author.name,
             author_role=post.author.role,
             title=post.title,
             tags=[TagRead.model_validate(t) for t in post.tags],

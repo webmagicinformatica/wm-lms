@@ -65,6 +65,7 @@ from app.api.routes import course_assistant
 from app.api.routes import ai_providers
 from app.api.routes import premium
 from app.api.routes import career
+from app.api.routes import career_home
 from app.api.routes import youtube
 from app.api.routes import job_readiness
 from app.api.routes import job_feed
@@ -73,6 +74,7 @@ from app.api.routes import cv
 from app.api.routes import onboarding
 from app.api.routes import admin_premium
 from app.api.routes import nav_catalog
+from app.api.routes import course_reviews
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -131,6 +133,7 @@ api_router.include_router(site_features.router)
 api_router.include_router(notifications.router)
 api_router.include_router(site_visits.router)
 api_router.include_router(admin_ratings.router)
+api_router.include_router(course_reviews.router)
 api_router.include_router(student_dashboard.router)
 api_router.include_router(admin_dashboard.router)
 api_router.include_router(mock_tests.router)
@@ -140,6 +143,7 @@ api_router.include_router(course_assistant.router)
 api_router.include_router(ai_providers.router)
 api_router.include_router(premium.router)
 api_router.include_router(career.router)
+api_router.include_router(career_home.router)
 api_router.include_router(youtube.router)
 api_router.include_router(job_readiness.router)
 api_router.include_router(job_feed.router)

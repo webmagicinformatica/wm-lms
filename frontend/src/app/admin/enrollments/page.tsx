@@ -34,7 +34,7 @@ export default async function AdminEnrollmentsPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
-      <h1 className="text-xl font-semibold">Manual Enrollment</h1>
+      <h1 className="text-xl font-semibold">Enrollments</h1>
 
       <form
         action={recordManualPaymentAction}

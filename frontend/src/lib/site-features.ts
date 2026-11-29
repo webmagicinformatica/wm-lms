@@ -3,7 +3,7 @@ import "server-only";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 
-import { apiFetch } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { SiteFeatures } from "@/lib/types";
 
 /**
@@ -16,7 +16,7 @@ import { SiteFeatures } from "@/lib/types";
  */
 export const getSiteFeatures = cache(async (): Promise<SiteFeatures> => {
   try {
-    return await apiFetch<SiteFeatures>("/api/public/site-features");
+    return await publicFetch<SiteFeatures>("/api/public/site-features");
   } catch {
     return {
       id: "",

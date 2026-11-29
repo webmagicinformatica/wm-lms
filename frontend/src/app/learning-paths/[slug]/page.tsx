@@ -2,7 +2,8 @@ import { UsersIcon } from "@/components/ui/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
+import { apiFetch } from "@/lib/api-client";
+import { publicFetch, visitorFetchOrNotFound } from "@/lib/public-fetch";
 import { getOptionalSession } from "@/lib/dal";
 import type { TrackApiKind } from "@/lib/student-tracks";
 import { StartTrackButton } from "@/components/student/start-track-button";
@@ -78,7 +79,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const path = await apiFetchOrNotFound<LearningPathCatalogDetail>(`/api/catalog/learning-paths/${slug}`);
+  const path = await visitorFetchOrNotFound<LearningPathCatalogDetail>(`/api/catalog/learning-paths/${slug}`);
   return pageMetadata({
     title: path.title,
     description: path.description,
@@ -95,7 +96,7 @@ export default async function LearningPathDetailPage({
   const features = await getSiteFeatures();
   const { slug } = await params;
   const [path, session] = await Promise.all([
-    apiFetchOrNotFound<LearningPathCatalogDetail>(`/api/catalog/learning-paths/${slug}`),
+    visitorFetchOrNotFound<LearningPathCatalogDetail>(`/api/catalog/learning-paths/${slug}`),
     getOptionalSession(),
   ]);
 
@@ -183,7 +184,7 @@ export default async function LearningPathDetailPage({
   const nonFreeCourses = path.courses.filter((c) => !isFree(c));
   let plan: SubscriptionPlanDefinition | null = null;
   if (features.subscriptions_enabled && nonFreeCourses.some((c) => c.included_in_subscription)) {
-    const plans = await apiFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
+    const plans = await publicFetch<SubscriptionPlanDefinition[]>("/api/subscription-plans").catch(
       () => [] as SubscriptionPlanDefinition[],
     );
     plan = plans.filter((p) => Number(p.price) > 0).sort((a, b) => Number(a.price) - Number(b.price))[0] ?? null;

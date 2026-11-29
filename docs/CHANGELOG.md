@@ -21,6 +21,50 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   5 sample questions with answers, FAQ, related courses and Course/FAQ structured data, listed in the sitemap.
   The importer can create a missing certification from an optional `certification` object. Sign-up now returns
   to `?next=`.
+- **Richer Premium onboarding and Career home** (P4-01, P4-02). Onboarding now has one topic per step with a
+  progress bar, **Skip this step** on optional steps and resume where you left off. New questions: current and
+  expected CTC (lakhs per year), 1-5 self-rating for your target roles' skills plus weak areas, education and
+  graduation year, how you want job alerts (instant / weekly / off, the same setting as Profile →
+  Notifications), and an optional WhatsApp number (stored only; nothing is sent). Members who finished
+  onboarding earlier get a one-time **Complete your profile** card; everything is editable in My Profile →
+  Career profile. Jobs whose listed pay is below your expected CTC, or that ask for far more experience, move
+  down your matches; mock interviews and the AI coach focus on your weak areas; education fills an empty CV.
+  New **Career home** (first item under Career, and where you land after onboarding and from the welcome
+  email): top 3 matches, CV score with the next fix, the next mock interview to practise, applications by stage
+  with follow-ups due, and your latest mock-test result. Free learners see a locked preview.
+  Review fixes: **Skip this step** now throws away what you typed on that step; pay, self-ratings and weak areas
+  never go into AI cover letters or tailored CVs; new members no longer see the "Complete your profile" card;
+  **Edit** on Career home opens just the situation and goal steps; up to 12 skill ratings, each clearable.
+- **One source for trust claims, brand instructor, tidier public site** (P5-01..P5-05). The learner count
+  (now **10K+** everywhere: the hero said 5,000+, the footer 10K+), the "4.8 from 230+ Google reviews" line,
+  the alumni logos and the testimonials block all come from **Settings → Website & SEO → Homepage**; footer stats
+  use `{learners}` / `{rating}`, and the contact page follows too. Every course now shows the **WebMagic
+  Informatica team** as instructor (logo, short bio, YouTube link) on the course page, course cards and the lesson
+  sidebar, instead of "Admin"; the API no longer exposes personal names on courses. Learning paths with no
+  courses, footer topic links with no courses and the cart icon (unless a cart holds something) are hidden.
+  New homepage title and description about self-paced courses, certification mock tests and Premium Career; the
+  hero course mock-up and the sample certificate show a real published course. The About page now uses the same
+  learner count and rating (it said 5,000+), staff replies in lesson discussions show the brand instead of a
+  personal name, and footer links to pages that don't exist (Tutorials, Guides, FAQ, Our Instructors and others)
+  are no longer shown.
+- **Course reviews and old links: review fixes** (P5-06, P5-09). Reviewer names on course pages are always first
+  name and last initial, even when the account name is an email or username ("fiona.free@gmail.com" shows as
+  "Fiona"); admins see the public name next to each review. Half stars show (4.5 is four and a half stars). The
+  Ratings & Reviews menu item opens the pending queue while reviews are waiting. Old LearnPress lesson and quiz
+  links (`/courses/<course>/lessons/<old-slug>/`) forward to the course page, and a mistyped lesson, quiz or lab
+  address is a proper "Page not found". Referral codes (`?ref=`) survive old-link redirects. GA/GTM snippets
+  pasted into SEO settings no longer cause a hydration warning (their scripts now load at the start of the page
+  body). The course card for rating reads "Rate this course", and course share text no longer promises labs.
+
+- **Course reviews, WhatsApp sharing, faster public pages, old links fixed** (P5-06 to P5-10). Learners who finish
+  every lesson are asked to rate the course 1–5 with a short review; once an admin approves it (**Ratings &
+  Reviews → Course reviews**, pending count on the menu and dashboard) it shows on the course page with the
+  course's average and a per-star breakdown. **Share on WhatsApp** on course pages, on the Notify-me success box
+  and after reviewing (plain wa.me link, no tracking script). Public catalog data is cached for 5 minutes and
+  cleared on any admin change: logged-out course and catalog pages go from about 280 ms to under 20 ms to first
+  byte locally with production-like API delay. Old WordPress addresses (`/location/...`, `/course/...`,
+  `/category/...`, `/about-us/`...) forward permanently to the closest live page. Also: the dev-only hydration
+  warning is gone (AdSense was inserting a script into `<head>`), and the Enrollments page is titled "Enrollments".
 
 - **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
   certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track

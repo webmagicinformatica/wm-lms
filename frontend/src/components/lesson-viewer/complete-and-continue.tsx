@@ -27,11 +27,14 @@ export function CompleteAndContinue({
   courseId,
   initialCompleted,
   nextHref,
+  reviewHref,
 }: {
   lessonId: string;
   courseId: string;
   initialCompleted: boolean;
   nextHref: string | null;
+  /** The course page's review form (P5-09), offered once the course is finished. */
+  reviewHref?: string;
 }) {
   const router = useRouter();
   const [completed, setCompleted] = useState(initialCompleted);
@@ -177,7 +180,12 @@ export function CompleteAndContinue({
               </span>
             </div>
           ))}
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            {certificates.length > 0 && reviewHref && (
+              <Link href={reviewHref} className="font-semibold text-accent underline hover:text-accent-hover">
+                Rate this course
+              </Link>
+            )}
             {certificates.length > 0 && (
               <Link href="/student/certificates" className="text-accent underline hover:text-accent-hover">
                 View my certificates

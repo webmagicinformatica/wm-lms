@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { apiFetch, apiFetchOrNullOn401 } from "@/lib/api-client";
+import { publicFetch } from "@/lib/public-fetch";
 import { getOptionalSession } from "@/lib/dal";
 import { Cart, SiteMenu, User } from "@/lib/types";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -28,7 +29,7 @@ export async function SiteHeader() {
   // and instructors never see plan pills or upgrade links.
   const isStudent = me?.role === "STUDENT";
   const [rawMenu, features, premium, catalog] = await Promise.all([
-    apiFetch<SiteMenu>("/api/public/site-menu"),
+    publicFetch<SiteMenu>("/api/public/site-menu"),
     getSiteFeatures(),
     !me || isStudent ? getPremiumStatus() : Promise.resolve(null),
     getNavCatalog(),
@@ -86,18 +87,21 @@ export async function SiteHeader() {
 
         <div className="flex items-center gap-1 sm:gap-1.5">
           <SearchBox />
-          <Link
-            href="/cart"
-            aria-label="Cart"
-            className="relative flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-background hover:text-foreground"
-          >
-            <CartIcon className="h-4 w-4" />
-            {cart && cart.item_count > 0 && (
+          {/* P5-04: nothing paid is sold through the cart any more (Premium
+              has its own checkout), so the icon only appears while a cart
+              still holds something, letting that learner finish or empty it. */}
+          {cart && cart.item_count > 0 && (
+            <Link
+              href="/cart"
+              aria-label={`Cart, ${cart.item_count} item${cart.item_count === 1 ? "" : "s"}`}
+              className="relative flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-background hover:text-foreground"
+            >
+              <CartIcon className="h-4 w-4" />
               <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-foreground">
                 {cart.item_count}
               </span>
-            )}
-          </Link>
+            </Link>
+          )}
           {/* On phones the theme switch lives in the ☰ menu to keep the header on one line. */}
           <div className="hidden sm:block">
             <ThemeToggle />

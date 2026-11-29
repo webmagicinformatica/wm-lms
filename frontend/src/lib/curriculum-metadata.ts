@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { cache } from "react";
 
 import { apiFetchOrNotFound } from "@/lib/api-client";
@@ -11,6 +12,17 @@ import { CourseCatalogDetail } from "@/lib/types";
 export const getCatalogCourse = cache((slug: string) =>
   apiFetchOrNotFound<CourseCatalogDetail>(`/api/catalog/courses/${slug}`),
 );
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Lesson, quiz and lab IDs are UUIDs. Anything else (an old WordPress item
+ * slug that slipped past the redirects, a typo) is a real 404, not the error
+ * page the API's 422 would otherwise cause.
+ */
+export function notFoundUnlessUuid(id: string): void {
+  if (!UUID_RE.test(id)) notFound();
+}
 
 const KIND_LABEL = { lesson: "Lesson", quiz: "Quiz", lab: "Hands-on lab" } as const;
 const KIND_PATH = { lesson: "lessons", quiz: "quizzes", lab: "labs" } as const;
@@ -27,6 +39,7 @@ export async function curriculumItemMetadata(
   kind: keyof typeof KIND_LABEL,
   id: string,
 ): Promise<Metadata> {
+  notFoundUnlessUuid(id);
   const course = await getCatalogCourse(slug);
   const candidates: { id: string; title: string; is_preview: boolean }[] =
     kind === "lab"

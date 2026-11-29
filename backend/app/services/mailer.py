@@ -313,7 +313,8 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         "Finish setup</a><p><strong>2. Upload your CV.</strong> We read it into the CV builder, and you can check it "
         f'against any job on the site. <a href="{site}/student/cv">Upload your CV</a></p><p><strong>3. Run your first '
         "ATS check.</strong> Check your CV against a job you like and see which keywords are missing. "
-        f'<a href="{site}/student/career">Run an ATS check</a></p>',
+        f'<a href="{site}/student/career">Run an ATS check</a></p><p>Your <a href="{site}/student/career/home">Career home</a> '
+        "keeps it all on one page: your best job matches, CV score, next mock interview and applications.</p>",
         "renewed_heading": "Thank you for renewing",
         "renewed_line": "thank you. Your Premium Career pass has been extended. The new time starts where your old "
         "pass ended, so you lose nothing.",

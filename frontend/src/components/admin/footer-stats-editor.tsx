@@ -11,7 +11,9 @@ function fromStats(stats: FooterStat[]): EditableStat[] {
   return stats.map((s) => ({ icon_key: s.icon_key ?? "", label: s.label, value: s.value }));
 }
 
-/** The trust-signal stat bar (e.g. "Trusted by / 10K+ Learners"). */
+/** The trust-signal stat bar (e.g. "Trusted by / {learners} Learners"). {learners} and
+ * {rating} are filled from Admin > Website & SEO > Homepage, so the footer
+ * always matches the homepage. */
 export function FooterStatsEditor({ defaultValue }: { defaultValue: FooterStat[] }) {
   const [items, setItems] = useState<EditableStat[]>(fromStats(defaultValue));
 
@@ -54,7 +56,7 @@ export function FooterStatsEditor({ defaultValue }: { defaultValue: FooterStat[]
           <input
             value={item.value}
             onChange={(e) => update(index, { value: e.target.value })}
-            placeholder="Value (e.g. 10K+ Learners)"
+            placeholder="Value (e.g. {learners} Learners)"
             className="w-40 rounded-md border border-border bg-surface px-3 py-1.5 text-sm"
           />
           <button type="button" onClick={() => removeItem(index)} className="text-xs text-danger">
@@ -69,6 +71,11 @@ export function FooterStatsEditor({ defaultValue }: { defaultValue: FooterStat[]
       >
         + Add stat
       </button>
+      <p className="text-xs text-muted">
+        Type <code className="rounded bg-background px-1">{"{learners}"}</code> or{" "}
+        <code className="rounded bg-background px-1">{"{rating}"}</code> to show the learner count and rating set in
+        Homepage settings, so they always match the homepage.
+      </p>
     </div>
   );
 }

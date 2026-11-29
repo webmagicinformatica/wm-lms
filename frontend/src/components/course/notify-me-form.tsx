@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 
 import { joinWaitlistAction, WaitlistState } from "@/app/courses/[slug]/waitlist-actions";
 import { enablePushFromGesture, pushSupported } from "@/lib/push-client";
+import { courseShareText, WhatsAppShareButton } from "@/components/share/whatsapp-share";
 
 const inputClass =
   "w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-accent";
@@ -20,7 +21,18 @@ type PushOutcome = "pending" | "subscribed" | "denied" | "unsupported" | "failed
  * is requested in the submit handler itself, because browsers only show it
  * in response to a click.
  */
-export function NotifyMeForm({ slug, loggedIn }: { slug: string; loggedIn: boolean }) {
+export function NotifyMeForm({
+  slug,
+  loggedIn,
+  title,
+  shareUrl,
+}: {
+  slug: string;
+  loggedIn: boolean;
+  title?: string;
+  /** Absolute course URL on the canonical site (getSiteUrl()), as the other share buttons use. */
+  shareUrl: string;
+}) {
   const [state, formAction, pending] = useActionState<WaitlistState, FormData>(
     joinWaitlistAction.bind(null, slug),
     { status: "idle" },
@@ -53,6 +65,15 @@ export function NotifyMeForm({ slug, loggedIn }: { slug: string; loggedIn: boole
             <li>Notifications are off in this browser, so we&apos;ll keep you posted by email.</li>
           )}
         </ul>
+        <div className="mt-1 flex flex-col gap-2 border-t border-border pt-3">
+          <p className="text-xs font-medium text-foreground">Learning with friends? Let them know too.</p>
+          <WhatsAppShareButton
+            size="sm"
+            text={courseShareText(title ?? "This course", true)}
+            url={shareUrl}
+            className="w-full"
+          />
+        </div>
       </div>
     );
   }

@@ -2,6 +2,7 @@ import "server-only";
 
 import { CERT_VENDORS, OTHER_VENDOR, certVendorOf } from "@/lib/cert-vendors";
 import type { LearnColumn, LearnLink } from "@/lib/site-menu";
+import { PUBLIC_DATA_TAG } from "@/lib/public-cache";
 
 /** `GET /api/public/nav-catalog` (backend routes/nav_catalog.py). */
 export type NavCatalog = {
@@ -44,7 +45,7 @@ const REVALIDATE_SECONDS = 300;
 export async function getNavCatalog(): Promise<NavCatalog | null> {
   try {
     const response = await fetch(`${process.env.API_URL}/api/public/nav-catalog`, {
-      next: { revalidate: REVALIDATE_SECONDS, tags: ["nav-catalog"] },
+      next: { revalidate: REVALIDATE_SECONDS, tags: ["nav-catalog", PUBLIC_DATA_TAG] },
     });
     if (!response.ok) return null;
     return (await response.json()) as NavCatalog;

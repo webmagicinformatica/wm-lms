@@ -27,7 +27,7 @@ monthly plans.
 | 2 | **Premium awareness and conversion**: learners always know their plan, see what Premium adds at the right moments, and meet locked Premium value inside courses and lessons | Next |
 | 2e | **Mock tests sell Premium**: mock tests become a Premium feature with a free readiness check, AI tutor and study plan, placed where learners think about certification; seven new packs | Next |
 | 3 | **Admin clarity**: one Premium area instead of old/new subscriptions; one "is Premium" rule; admin menu regrouped so every setting has one home | Planned |
-| 4 | **Onboarding and Career home**: Premium onboarding collects everything the career tools need; members land on a Career home | Building |
+| 4 | **Onboarding and Career home**: Premium onboarding collects everything the career tools need; members land on a Career home | Done |
 | 5 | **Trust and growth fixes** from [`growth-plan.md`](growth-plan.md): homepage honesty (one learner count, verified logos/reviews), instructor profile, empty paths hidden, WhatsApp share, old-URL redirects, page caching | Planned |
 | – | Web search for jobs beyond the company list (Azure "Grounding with Bing") | Parked: needs owner's Azure setup |
 

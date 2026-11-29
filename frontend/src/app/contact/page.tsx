@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { pageMetadata } from "@/lib/seo";
+import { getHomepageSettings } from "@/lib/homepage-settings";
 import { ContactForm } from "@/components/contact-form";
 import {
   ChatIcon,
@@ -45,7 +46,7 @@ const CHANNELS: {
   },
 ];
 
-const HIGHLIGHTS = [
+const highlightsFor = (learners: string) => [
   {
     icon: <QuizIcon className="h-6 w-6" />,
     title: "Quick Support",
@@ -54,7 +55,7 @@ const HIGHLIGHTS = [
   {
     icon: <ShieldCheckIcon className="h-6 w-6" />,
     title: "Trusted by Learners",
-    description: "Helped 5,000+ learners achieve their goals.",
+    description: `Helped ${learners} learners achieve their goals.`,
   },
   {
     icon: <GraduationCapIcon className="h-6 w-6" />,
@@ -88,7 +89,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  // Learner count: Admin > Website & SEO > Homepage (P5-01).
+  const HIGHLIGHTS = highlightsFor((await getHomepageSettings()).learner_count);
   return (
     <main className="flex-1 bg-background">
       {/* Hero */}

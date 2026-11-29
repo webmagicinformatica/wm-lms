@@ -1,6 +1,7 @@
 import { decodeJwt } from "jose";
 import { NextRequest, NextResponse } from "next/server";
 
+import { legacyRedirectTarget } from "@/lib/legacy-redirects";
 import { Role, SessionPayload, verifyAccessToken } from "@/lib/session";
 
 const ROLE_PATH_PREFIX: Record<Role, string> = {
@@ -173,6 +174,19 @@ async function handle(request: NextRequest) {
  * the sign-up that follows (email or Google) credits the referrer. The
  * first referrer wins; a code is never overwritten. */
 export async function proxy(request: NextRequest) {
+  // Old WordPress URLs: 301 to the closest live page (lib/legacy-redirects.ts).
+  // Campaign tags (utm_*) and referral codes (ref) are kept, so the referral
+  // cookie below is still set on the page they land on; WordPress query
+  // strings are dropped.
+  const legacyTarget = legacyRedirectTarget(request.nextUrl.pathname);
+  if (legacyTarget) {
+    const target = new URL(legacyTarget, request.url);
+    for (const [key, value] of request.nextUrl.searchParams) {
+      if (key.startsWith("utm_") || key === "ref") target.searchParams.set(key, value);
+    }
+    return NextResponse.redirect(target, 301);
+  }
+
   const response = await handle(request);
   const ref = request.nextUrl.searchParams.get("ref");
   if (ref && /^[a-z0-9]{4,16}$/i.test(ref) && !request.cookies.has("wm_ref")) {

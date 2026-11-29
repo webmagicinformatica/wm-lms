@@ -20,7 +20,7 @@ from app.core.deps import require_role
 from app.database import get_db
 from app.models.course import Course, CourseStatus
 from app.models.user import Role, User
-from app.services.career_profile import get_career_profile, preference_fit
+from app.services.career_profile import get_career_profile, job_fit_notes, preference_fit
 from app.services.premium import has_premium
 from app.services.site_features import get_site_features
 from app.services.skills import (
@@ -57,6 +57,8 @@ class MatchRead(BaseModel):
     gap_courses: dict[str, dict]
     # Looks like one of the learner's target roles (Premium onboarding).
     target_fit: bool = False
+    # Pay below their expected CTC / asks for more experience (P4-01), when the job lists it.
+    fit_notes: list[str] = []
 
 
 class MatchesRead(BaseModel):
@@ -108,9 +110,22 @@ async def _to_reads(db: AsyncSession, matches, answers: dict | None = None) -> l
             missing=x.missing,
             gap_courses={m: gaps[m] for m in x.missing if m in gaps},
             target_fit=preference_fit(answers, x.job.title, x.job.location, x.job.work_mode.value),
+            fit_notes=job_fit_notes(answers, x.job),
         )
         for x in matches
     ]
+
+
+def rank_matches(matches, answers: dict | None) -> list:
+    """Target-role jobs float up, without burying much better skill matches;
+    jobs whose listed pay or experience doesn't suit them sink a little."""
+
+    def key(m):
+        fit = preference_fit(answers, m.job.title, m.job.location, m.job.work_mode.value)
+        penalty = 15 * len(job_fit_notes(answers, m.job))
+        return (-(m.score + (20 if fit else 0) - penalty), -len(m.matched))
+
+    return sorted(matches, key=key)
 
 
 @router.get("/career/matches", response_model=MatchesRead)
@@ -123,19 +138,13 @@ async def my_matches(
     skills = await user_skills(db, user.id)
     career = await get_career_profile(db, user.id)
     answers = career.answers if career else None
-
-    def rank(m):
-        # Target-role jobs float up, without burying much better skill matches.
-        fit = preference_fit(answers, m.job.title, m.job.location, m.job.work_mode.value)
-        return (-(m.score + (20 if fit else 0)), -len(m.matched))
-
-    matches = sorted((match_job(job, skills) for job in await published_jobs(db)), key=rank)
+    matches = rank_matches([match_job(job, skills) for job in await published_jobs(db)], answers)
     premium = await has_premium(db, user)
     return MatchesRead(
         premium=premium,
         total_jobs=len(matches),
         good_matches=sum(1 for m in matches if m.score >= 50),
-        best_score=matches[0].score if matches else 0,
+        best_score=max((m.score for m in matches), default=0),
         matches=await _to_reads(db, matches[:limit], answers) if premium else [],
     )
 

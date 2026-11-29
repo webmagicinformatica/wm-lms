@@ -45,13 +45,13 @@ function ProjectDiagram() {
   );
 }
 
-function Certificate() {
+function Certificate({ courseTitle }: { courseTitle: string }) {
   return (
     <div className="flex flex-col items-center gap-2 rounded-lg border-2 border-double border-border bg-surface p-5 text-center shadow-sm">
       <TrophyIcon className="h-7 w-7 text-amber-500" />
       <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Certificate of completion</span>
       <span className="text-base font-semibold text-foreground">Your Name</span>
-      <span className="text-[11px] text-muted">Docker for Beginners</span>
+      <span className="line-clamp-2 text-[11px] text-muted">{courseTitle}</span>
       <span className="mt-1 flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400">
         <CheckCircleIcon className="h-3 w-3" /> Verified
       </span>
@@ -59,7 +59,7 @@ function Certificate() {
   );
 }
 
-const POINTS = [
+const pointsFor = (certificateCourse: string) => [
   {
     title: "Hands-on labs",
     text: "Every course has labs where you run the real commands, not just watch someone else do it.",
@@ -73,16 +73,19 @@ const POINTS = [
   {
     title: "A certificate you earn",
     text: "Finish the lessons and quizzes to get a certificate of completion you can share.",
-    art: <Certificate />,
+    art: <Certificate courseTitle={certificateCourse} />,
   },
 ];
 
-export function WhyPanels() {
+/** `certificateCourse`: a real published course's title for the sample
+ * certificate (P5-05); a generic label when there is none. */
+export function WhyPanels({ certificateCourse }: { certificateCourse?: string | null }) {
+  const points = pointsFor(certificateCourse || "Your course");
   return (
     // Phones: a sideways swipe row (like the course row) instead of three
     // full-screen-tall panels stacked.
     <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-3 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
-      {POINTS.map((p) => (
+      {points.map((p) => (
         <div
           key={p.title}
           className="flex w-[80vw] max-w-sm shrink-0 snap-start flex-col gap-4 rounded-2xl border border-border bg-surface/60 p-5 md:w-auto md:max-w-none"

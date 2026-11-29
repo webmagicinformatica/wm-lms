@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { getHomepageSettings, hasRating, type HomepageSettings } from "@/lib/homepage-settings";
 import { pageMetadata } from "@/lib/seo";
 import { findStaticImage } from "@/lib/static-image";
 import {
@@ -19,12 +20,30 @@ import {
   UsersIcon,
 } from "@/components/ui/icons";
 
-const STATS = [
-  { icon: <UsersIcon className="h-5 w-5" />, value: "5,000+", label: "Students Enrolled" },
-  { icon: <TrophyIcon className="h-5 w-5" />, value: "2,000+", label: "Certified Students" },
-  { icon: <LayersIcon className="h-5 w-5" />, value: "8+", label: "Years Teaching" },
-  { icon: <StarIcon className="h-5 w-5" />, value: "4.8/5", label: "230+ Google Reviews" },
-];
+type Stat = { icon: React.ReactNode; value: string; label: string };
+
+/**
+ * The learner count and rating come from Admin > Website & SEO > Homepage
+ * (P5-01/P5-02), so this page always matches the homepage and footer; the
+ * rating tile goes when the rating line is switched off. "Certified" and
+ * "Years teaching" are about-page-only figures awaiting the owner's
+ * confirmation.
+ */
+function aboutStats(trust: HomepageSettings): Stat[] {
+  const stats: Stat[] = [
+    { icon: <UsersIcon className="h-5 w-5" />, value: trust.learner_count, label: "Learners" },
+    { icon: <TrophyIcon className="h-5 w-5" />, value: "2,000+", label: "Certified Students" },
+    { icon: <LayersIcon className="h-5 w-5" />, value: "8+", label: "Years Teaching" },
+  ];
+  if (hasRating(trust)) {
+    stats.push({
+      icon: <StarIcon className="h-5 w-5" />,
+      value: `${trust.rating_value}/5`,
+      label: [trust.rating_count, trust.rating_source].filter(Boolean).join(" "),
+    });
+  }
+  return stats;
+}
 
 const VALUES = [
   {
@@ -128,8 +147,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-export default function AboutPage() {
+export default async function AboutPage() {
   const aboutImage = findStaticImage("about-team");
+  const stats = aboutStats(await getHomepageSettings());
 
   return (
     <main className="flex-1 bg-background">
@@ -151,8 +171,8 @@ export default function AboutPage() {
               accessible, practical, and impactful for everyone&mdash;from beginners to
               professionals.
             </p>
-            <div className="grid grid-cols-2 gap-4 pt-2 sm:grid-cols-4">
-              {STATS.map((stat) => (
+            <div className={`grid grid-cols-2 gap-4 pt-2 ${stats.length === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+              {stats.map((stat) => (
                 <StatTile key={stat.label} {...stat} />
               ))}
             </div>

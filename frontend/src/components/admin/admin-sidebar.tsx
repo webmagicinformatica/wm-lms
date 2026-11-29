@@ -14,6 +14,7 @@ import type { AdminNavBadges } from "@/lib/types";
 
 const BADGE_LABELS: Record<keyof AdminNavBadges, (value: number | boolean) => string> = {
   community_reports: (n) => `${n} reported posts to review`,
+  course_reviews_pending: (n) => `${n} course reviews to approve`,
   advisor_enquiries: (n) => `${n} pending enquiries`,
   lead_submissions_7d: (n) => `${n} new submissions`,
   errors_24h: (n) => `${n} errors in the last 24 hours`,
@@ -41,7 +42,7 @@ function NavLink({
   const badge = navBadgeText(item, badges);
   return (
     <Link
-      href={item.href}
+      href={badge && item.badgeHref ? item.badgeHref : item.href}
       aria-current={isActive ? "page" : undefined}
       className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${
         isActive

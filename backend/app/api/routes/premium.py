@@ -20,7 +20,7 @@ from app.models.order import Order, OrderStatus, PaymentMethod
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.user import Role, User
 from app.schemas.order import OrderCreateResponse
-from app.services.career_profile import get_career_profile
+from app.services.career_profile import extras_needed, get_career_profile
 from app.services.premium import PERIODS, pass_price, premium_plan, premium_subscription
 from app.services.premium_notifications import getting_started
 from app.services.razorpay_client import create_order as create_razorpay_order
@@ -43,6 +43,8 @@ class PremiumStatus(BaseModel):
     # Premium learners are walked through onboarding once (app/api/routes/onboarding.py).
     onboarding_done: bool = False
     onboarding_completed: bool = False
+    # Finished onboarding before the P4-01 fields: the one-time "Complete your profile" card.
+    onboarding_extras_needed: bool = False
 
 
 class PremiumOrderRequest(BaseModel):
@@ -61,6 +63,7 @@ async def premium_status(
     return PremiumStatus(
         onboarding_done=bool(career and (career.completed_at or career.skipped_at)),
         onboarding_completed=bool(career and career.completed_at),
+        onboarding_extras_needed=extras_needed(career),
         enabled=features.premium_enabled,
         name=plan.name if plan else "Premium Career",
         features=list(plan.features or []) if plan else [],

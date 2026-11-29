@@ -28,7 +28,7 @@ from app.models.job import JobOpportunity, JobStatus
 from app.models.student_profile import StudentProfile
 from app.models.user import Role, User
 from app.services.ai_providers import AIProviderError, active_provider, complete
-from app.services.career_profile import career_context
+from app.services.career_profile import career_context, get_career_profile
 from app.services.cv import CvError, auto_sections, extract_text, improve_text, normalise, parse_cv, tailor_cv
 from app.services.job_assessments import _plain
 from app.services.premium import has_premium
@@ -98,6 +98,18 @@ async def _provider(db: AsyncSession):
     return provider
 
 
+async def _onboarding_education(db: AsyncSession, user: User) -> list[dict]:
+    """The education a Premium member gave in onboarding (P4-01), as a CV
+    education entry; [] when they gave none."""
+    career = await get_career_profile(db, user.id)
+    a = (career.answers if career else None) or {}
+    degree = " in ".join(x for x in (a.get("education_degree"), a.get("education_field")) if x)
+    if not (degree or a.get("education_institution")):
+        return []
+    year = a.get("graduation_year")
+    return [{"degree": degree, "school": a.get("education_institution") or "", "start": "", "end": str(year) if year else "", "details": ""}]
+
+
 async def _profile(db: AsyncSession, user: User) -> StudentProfile | None:
     return await db.scalar(
         select(StudentProfile).where(StudentProfile.user_id == user.id).options(selectinload(StudentProfile.skills))
@@ -128,6 +140,7 @@ async def get_cv(user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)), d
             "links": links,
             "skills": skills,
             "certifications": auto["certifications"],
+            "education": await _onboarding_education(db, user),
         }
     )
     return CvRead(data=starter, theme="modern", saved=False, source_file_name=None, auto=auto)
@@ -178,6 +191,8 @@ async def apply_parsed(
     names = {c["name"] for c in data["certifications"]}
     data["certifications"] += [c for c in auto["certifications"] if c["name"] not in names]
     data["skills"] = list(dict.fromkeys(data["skills"] + auto["verified_skills"]))
+    if not data["education"]:
+        data["education"] = normalise({"education": await _onboarding_education(db, user)})["education"]
     cv = await _save(db, user, data, None, payload.source_file_name)
     profile = await _profile(db, user)
     if profile is None:
@@ -234,7 +249,7 @@ async def tailor(
         f"Description: {_plain(job.description)}"
     )
     try:
-        result = await tailor_cv(await _provider(db), current.data, job_text, await career_context(db, user.id))
+        result = await tailor_cv(await _provider(db), current.data, job_text, await career_context(db, user.id, "employer"))
     except CvError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     return {**result, "job_title": job.title, "company_name": job.company_name, "theme": current.theme}
