@@ -321,6 +321,7 @@ reviewed independently, then integrated, tested and shipped together. Admin guid
 | 29 Nov | `CLAUDE.md` updated with this process. |
 | 29 Nov | Premium notifications: build all five parts (welcome + checklist, first-week nudges, value alerts, pass-expiry reminders with renew link and yearly upsell, rules/preferences + admin note). |
 | 29 Nov | Re-send the come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (kept as drafts); web search for jobs stays parked. |
+| 29 Nov | The YouTube subscribe link keeps the channel `@dabeerai` (the one allowed exception to "no mention of Dabeer"). |
 | 29 Nov | Courses show the **WebMagic Informatica team** as instructor (no personal name). Learner count and trust claims are kept but come from one admin setting (default 10K+) so they match everywhere. Onboarding adds CTC, skill self-rating and weak areas, optional WhatsApp, education. |
 | 29 Nov | Mock tests are **Premium-only** (no more ₹499 packs; existing buyers keep access); free 15-question readiness check per certification; Premium adds an AI tutor and study plan; build packs for CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900. |
 | 29 Nov | Student sidebar: Rewards and Refer a friend live on the dashboard (not in the sidebar); Certificates sit under Learn and in the My Learning tabs. |

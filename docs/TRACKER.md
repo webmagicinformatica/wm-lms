@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 55 | 13 | 12 | 7 |
+| 56 | 13 | 12 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -89,6 +89,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-46 | todo | New pack: Certified Kubernetes Application Developer (CKAD), scenario questions | Content | Claude |
 | P2-47 | todo | New pack: HashiCorp Terraform Associate (004) | Content | Claude |
 | P2-48 | todo | New pack: Microsoft Azure AI Fundamentals (AI-900) | Content | Claude |
+| P2-50 | done | Decision: keep the YouTube subscribe link to the @dabeerai channel (exception to P2-35) | Decision | You |
 | P2-49 | done | Decision: brand instructor profile; keep trust claims but one consistent source (default 10K+); onboarding gets all four field groups | Decision | You |
 
 ## Phase 3 · Admin clarity
