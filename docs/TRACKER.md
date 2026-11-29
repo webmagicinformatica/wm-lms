@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 35 | 5 | 4 | 7 |
+| 46 | 5 | 12 | 7 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -14,10 +14,11 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-08 | Switch on the AI course assistant (needed for the locked "Ask AI" tab and for Premium learners to use it) | Admin → Settings → Site Features |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
-| Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers & Sales → Job Feed & Approvals |
-| Y-03 | Turn on Premium Career when ready to sell (Phase 2 upgrade prompts only show while it's on) | Admin → Premium & Subscriptions → Plan & prices |
+| T-01 | **Joint testing session** (owner: "we will do all the testing together"): Claude sends a click-through checklist once Phase 2c (homepage, site menu, track images) and the Premium notifications are live; you test on the live site and report findings | Live site |
+| Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
+| Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
+| Y-09 | Check **Replies go to** on the Email sending page and set a Notify email if it says "not set" | Admin → Settings → Email & notifications → Email sending |
 | Y-04 | Your monthly Visual Studio credit, to match the ₹8,000 Azure budget | Azure portal → Subscriptions |
 | Y-06 | Tell Claude when AdSense is approved (to add ad placements) | – |
 
@@ -54,17 +55,19 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P2-20 | done | Header: drop the "Free" pill; show the plan as small text under the name ("Free" in red, "Premium" in gold); Upgrade to Premium stays in the profile menu | Frontend | Claude |
-| P2-24 | done | Profile menu: Rewards and Refer a friend links for learners (owner: Rewards as a profile-menu item) | Frontend | Claude |
-| P2-25 | done | Student sidebar: Career shows Jobs for you, CV Builder, Applications, Mock Interviews as separate items; the Premium link is hidden for Premium members | Frontend | Claude |
+| P2-20 | done | Header: drop the "Free" pill; show the plan as small text under the name ("Free" in red, "Premium" in gold); Upgrade to Premium stays in the profile menu (#116) | Frontend | Claude |
+| P2-24 | done | Profile menu: Rewards and Refer a friend links for learners (owner: Rewards as a profile-menu item) (#116) | Frontend | Claude |
+| P2-25 | done | Student sidebar: Career shows Jobs for you, CV Builder, Applications, Mock Interviews as separate items; the Premium link is hidden for Premium members (#116) | Frontend | Claude |
 | P2-26 | in_progress | Paths & tracks (and dashboard track cards): use the track and course images; less plain | Frontend | Claude |
-| P2-27 | done | Student sidebar: Certificates (now a My Learning tab) and Browse Catalog removed; My Tracks and Mock Tests added | Frontend | Claude |
+| P2-27 | done | Student sidebar: Certificates (now a My Learning tab) and Browse Catalog removed; My Tracks and Mock Tests added (#116) | Frontend | Claude |
 | P2-28 | done | Error log fixes: daily come-back reminders sent ~530 emails at once and exhausted the DB connections (all failed, plus that day's daily report) → background emails now send at most 4 at a time; deleting a course with discussion posts crashed → clear 409 message (#116) | Backend | Claude |
 | P2-21 | in_progress | Homepage sells Premium Career (what it adds, price, CTA) | Frontend | Claude |
 | P2-23 | in_progress | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note | Full stack | Claude |
 | P2-30 | done | Admin email pages (Email sending + Gmail): says plainly that Azure Communication Services sends all email; old Gmail SMTP record folded away as "backup, not used" (owner: why does it show Google SMTP?) (#119) | Frontend | Claude |
 | P2-29 | in_progress | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts) | Ops | Claude |
 | P2-22 | in_progress | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in | Frontend | Claude |
+| P2-31 | done | Decision: build all five parts of the Premium notification plan; re-send the failed reminders; unpublish the 4 sample jobs; web search stays parked | Decision | You |
+| P2-32 | done | Y-03 resolved: Premium is switched on for the live site (checked 29 Nov) | Ops | You |
 
 ## Phase 3 · Admin clarity
 
@@ -80,6 +83,21 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 |---|---|---|---|---|
 | P4-01 | todo | Onboarding: CTC, skill self-rating, weak areas, alert preference, WhatsApp, education | Full stack | Claude |
 | P4-02 | todo | Career home for Premium members | Frontend | Claude |
+
+## Phase 5 · Trust and growth fixes (from growth-plan.md)
+
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P5-01 | todo | One true learner count from the database (hero says 5,000+, footer says 10K+) | Full stack | Claude |
+| P5-02 | todo | Verify or remove alumni logos, "4.8 from 230+ Google reviews" and generic testimonials | Content | Claude |
+| P5-03 | todo | Real instructor profile (name, photo, bio, YouTube link) on every course instead of "Admin" | Full stack | Claude |
+| P5-04 | todo | Hide empty learning paths, empty footer categories and the cart icon | Frontend | Claude |
+| P5-05 | todo | New homepage title/description (still says "Live Online Training"); replace the homepage mock-up and sample certificate with a real course | Content | Claude |
+| P5-06 | todo | 301-redirect old WordPress `/location/...` URLs | Backend | Claude |
+| P5-07 | todo | "Share on WhatsApp" on course pages and the Notify-me screen | Frontend | Claude |
+| P5-08 | todo | Cache public pages (time to first byte 0.65–1.7 s) | Infra | Claude |
+| P5-09 | todo | Ask learners who finish a course for a review; show each course's own reviews on its page | Full stack | Claude |
+| P5-10 | todo | Small leftovers from reviews: the dev-only "1 Issue" hydration warning (AdSense/theme scripts in the root layout); Enrollments page heading says "Manual Enrollment"; remove the leftover COMMERCE_TABS | Frontend | Claude |
 
 ## Parked
 
