@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 5** · 29 Nov 2026
+**Version 6** · 29 Nov 2026
 
 ## 1. What we're building
 
@@ -101,6 +101,23 @@ Premium sells) in the first screen.
    is on.
 6. Phone: Continue card first, then Today, Career snapshot, tracks, courses, rewards. No horizontal
    scroll; dark and light themes.
+
+### Phase 2c · Upsell and site navigation · improved before building (v6)
+
+- **P2-20 (done)**: the plan shows as small text under the learner's name (red Free / gold Premium); no
+  pill. Upgrade to Premium stays in the profile menu. **P2-24/25 (done)**: Rewards and Refer a friend in
+  the profile menu; career tools as separate sidebar items; Premium link hidden for members.
+- **P2-21 Homepage sells Premium**: a Premium Career section on `/` (for visitors and free learners; members
+  see a "your Premium tools" strip instead): the payoff in one line, 4-6 benefit tiles with real product
+  visuals (job match score, ATS score, mock interview score, AI tutor), price (30-day / 1-year), Get
+  Premium CTA, and a jobs teaser ("N open roles from companies' own career pages this week").
+- **P2-22 Site menu**: replace the flat "Learn" dropdown with a mega menu organised by goal:
+  *Courses* (by category with counts), *Career tracks* (top tracks), *Certifications & mock tests* (by
+  vendor), *Learning paths*; plus top-level **Jobs** (Premium hook) and **Premium** (hidden for members).
+  The admin Site Menu keeps working for the other links; the mega menu is fed by catalog data. Phone menu
+  gets the same grouping as an accordion.
+- **P2-26 Tracks with images**: track cards (Paths & tracks page, dashboard) lead with the track's image
+  (or a collage of its course images when it has none) and show course thumbnails in the steps.
 
 ### Phase 3 plan · improved before building (v5)
 
