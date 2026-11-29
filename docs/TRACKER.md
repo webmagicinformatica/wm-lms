@@ -69,9 +69,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
-| P3-01 | done | One Admin → Premium page (Members / Plan & prices / Revenue); old plans hidden (#PR_P3) | Full stack | Claude |
-| P3-02 | done | One "is Premium" rule in code (replaces the three current definitions) (#PR_P3) | Backend | Claude |
-| P3-03 | done | Admin menu regrouped; one settings hub; one home per setting (#PR_P3) | Frontend | Claude |
+| P3-01 | done | One Admin → Premium page (Members / Plan & prices / Revenue); old plans hidden (#117) | Full stack | Claude |
+| P3-02 | done | One "is Premium" rule in code (replaces the three current definitions) (#117) | Backend | Claude |
+| P3-03 | done | Admin menu regrouped; one settings hub; one home per setting (#117) | Frontend | Claude |
 
 ## Phase 4 · Onboarding and Career home
 

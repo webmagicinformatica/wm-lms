@@ -4,7 +4,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
-- **Phase 3: Admin clarity** (#PR_P3). One **Premium** area (Revenue → Premium): Members (status, dates, days left,
+- **Phase 3: Admin clarity** (#117). One **Premium** area (Revenue → Premium): Members (status, dates, days left,
   paid/granted, onboarding; grant, extend +30/+365, cancel; filters, search, CSV), Plan & prices, Revenue (pass sales,
   no MRR). Old subscription pages redirect; old Trial/Standard plans show only while switched on. One rule for "is
   Premium" (active, unexpired pass, or admin) everywhere. Admin menu regrouped: Overview, Learning, Learners, Revenue,
