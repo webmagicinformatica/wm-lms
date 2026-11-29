@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 4** · 29 Nov 2026
+**Version 5** · 29 Nov 2026
 
 ## 1. What we're building
 
@@ -102,13 +102,51 @@ Premium sells) in the first screen.
 6. Phone: Continue card first, then Today, Career snapshot, tracks, courses, rewards. No horizontal
    scroll; dark and light themes.
 
-### Phase 3 plan (draft)
+### Phase 3 plan · improved before building (v5)
 
-- One **Admin → Premium** page: Members (passes, onboarding status, grant/extend/cancel), Plan & prices,
-  Revenue (pass sales, not MRR). Old Trial/Standard UI hidden while not sold; data kept.
-- One rule for "is Premium" in code: an active, unexpired Premium pass, or an admin.
-- Admin menu: Overview · Learning · Learners · Revenue · Careers · Settings; one settings hub; each setting
-  in one place; items for switched-off features hidden.
+What's wrong today (audit, 29 Nov): Premium lives in three admin places (Members' passes and Plan & prices
+under "Premium & Subscriptions", a separate "Premium Members" page, a "Subscription Plans" palette entry);
+prepaid passes are counted as "MRR" although they never renew; the code has three different meanings of
+"premium" (`has_premium`, `has_premium_access` which is true for everyone while old subscriptions are off,
+and `premium_user_ids_subquery` which ignores expiry); most settings pages are reachable from three
+places, and names mislead ("Notifications" is push only; "Catalog Settings" holds one value).
+
+**P3-01 One Premium area** (`/admin/premium`, tabs):
+- **Members**: one table of everyone with Premium (from the passes), with plan period, start, ends,
+  days left, source (paid / granted), onboarding status, and actions: grant, extend (+30 / +365 days),
+  cancel. Filters (active / expiring in 7 days / expired), search, CSV export.
+- **Plan & prices**: the existing Premium Career card (on/off, 30-day and 1-year price, features).
+- **Revenue**: Premium pass sales (not MRR): this month, last month, last 12 months by month, 30-day vs
+  1-year mix, active members, expiring in the next 7 days, repeat buyers. Mock-test pack sales stay in
+  Orders, linked from here.
+- Old URLs redirect (`/admin/subscriptions`, `/admin/subscriptions?tab=plans`, `/admin/subscription-plans`,
+  the old Premium Members page). Old Trial/Standard UI shows only while old subscriptions are switched on;
+  their data stays untouched.
+
+**P3-02 One "is Premium" rule**: `services/premium.py` is the only place that decides: *an ACTIVE,
+unexpired PREMIUM pass, or an admin*. Every check (routes, schemas, admin lists, subqueries, the frontend
+`lib/access.ts`) uses it; the old names are removed or made thin wrappers with a comment. Course access
+rules (all courses free, old plans while switched on) must behave exactly as before; only the meaning of
+"Premium" is unified. Expiry is respected everywhere.
+
+**P3-03 Admin menu regrouped** (sidebar, tabs, command palette, Settings hub):
+- **Overview**: Dashboard, Analytics.
+- **Learning**: Courses, Mock Tests, Paths & Certifications, Blog, Ratings & Reviews, Certificates &
+  Records, Gamification.
+- **Learners**: Users, Enrollments, Community, Newsletter, Course Waitlist.
+- **Revenue**: Premium, Orders.
+- **Careers**: Jobs, Job Feed & Approvals.
+- **Settings**: one item opening the Settings hub; the hub has cards: Site & features, AI models,
+  Website & SEO (homepage, menu, footer, SEO), Email & notifications (email, triggers, push
+  notifications), Integrations, System (backups, error log). Each setting has exactly one home; pages
+  keep their own tabs inside a card's area.
+- Items for switched-off areas (live training, old subscriptions) are hidden. Labels say what they are
+  ("Push notifications", "Courses per page" inside Courses settings). The command palette lists the same
+  pages once each.
+
+Build: three parallel streams (P3-01 owns `/admin/premium` and its backend; P3-02 owns the access
+rule; P3-03 owns the sidebar, tabs, palette and Settings hub and links Premium to `/admin/premium`), each
+reviewed independently, then integrated, tested and shipped together. Admin guide updated.
 
 ### Phase 4 plan (draft)
 

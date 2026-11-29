@@ -1,6 +1,6 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 3 · Admin clarity** (improving the plan) · Phases 2 and 2b shipped · Updated 29 Nov 2026
+**Current: Phase 3 · Admin clarity** (building; plan: BLUEPRINT v5) · Phases 2 and 2b shipped · Updated 29 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
