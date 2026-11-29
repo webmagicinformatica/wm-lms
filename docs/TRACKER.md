@@ -3,11 +3,18 @@
 Updated by Claude as work starts, ships or needs you. Newest first in each section.
 Last updated: 29 Nov 2026.
 
+## Working rules (owner's instructions)
+
+1. **Before starting any task, update this tracker** (move it to "In progress now"), then work on it.
+2. **When making changes, update the necessary files** (docs, this tracker, admin help text) as part of the same change.
+3. When a task ships, move it to "Shipped" with its PR number; anything that needs the owner goes to "Needs you".
+
 ## In progress now
 
 | # | What | Status |
 |---|------|--------|
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Starting |
+| A | **Set up Azure OpenAI on your Visual Studio subscription**: resource group `wm-lms-ai`, Azure OpenAI resource `webmagic-ai` (South India), model **gpt-4.1-mini** deployed as `gpt-4.1-mini` (Global Standard), test call, then sign Claude out of Azure. Last step is yours: paste endpoint + Key 1 into Admin → AI Models | In progress |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until A is done |
 
 ## Next (in this order)
 
