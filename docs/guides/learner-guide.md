@@ -12,10 +12,10 @@ top of the page.
 |---|---|
 | **Dashboard** | Your next lesson, streak, career snapshot, tracks, recommendations, rewards, refer a friend |
 | **My Learning** | **Courses** (in progress / completed / all) · **Paths & tracks** · **Bookmarks** · **Certificates** |
-| **Browse Catalog** | All courses (opens the main site) |
+| **My Tracks** | The learning paths, career tracks and certification tracks you started |
+| **Mock Tests** | Certification practice exams |
 | **Career** (Premium) | **Jobs for you**, **CV Builder**, **Applications**, **Mock Interviews**, each its own item |
 | **Premium** | What Premium includes and how to buy it (hidden once you have Premium) |
-| **Certificates** | Certificates you've earned, with LinkedIn sharing |
 | **Community**, **Saved Articles** | Discussions and articles you saved |
 
 Your profile opens from your name card at the top of the sidebar. **Rewards** (Milestones · Achievements ·
