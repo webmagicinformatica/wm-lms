@@ -60,7 +60,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-25 | done | Student sidebar: Career shows Jobs for you, CV Builder, Applications, Mock Interviews as separate items; the Premium link is hidden for Premium members | Frontend | Claude |
 | P2-26 | in_progress | Paths & tracks (and dashboard track cards): use the track and course images; less plain | Frontend | Claude |
 | P2-27 | done | Student sidebar: Certificates (now a My Learning tab) and Browse Catalog removed; My Tracks and Mock Tests added | Frontend | Claude |
-| P2-28 | done | Error log fixes: daily come-back reminders sent ~530 emails at once and exhausted the DB connections (all failed, plus that day's daily report) → background emails now send at most 4 at a time; deleting a course with discussion posts crashed → clear 409 message (#PR_HOT) | Backend | Claude |
+| P2-28 | done | Error log fixes: daily come-back reminders sent ~530 emails at once and exhausted the DB connections (all failed, plus that day's daily report) → background emails now send at most 4 at a time; deleting a course with discussion posts crashed → clear 409 message (#116) | Backend | Claude |
 | P2-21 | in_progress | Homepage sells Premium Career (what it adds, price, CTA) | Frontend | Claude |
 | P2-23 | todo | Strategy for notifying learners who upgraded to Premium (welcome, onboarding nudges, value alerts, pass-expiry reminders) | Planning | Claude |
 | P2-22 | in_progress | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in | Frontend | Claude |
