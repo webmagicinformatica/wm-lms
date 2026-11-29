@@ -4,7 +4,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 29 Nov 2026
 
-- **Site menu, track images, Azure email settings** (#PR_REL). New goal-based **Learn** mega menu (courses, career tracks,
+- **Site menu, track images, Azure email settings** (#120). New goal-based **Learn** mega menu (courses, career tracks,
   certifications & mock tests, learning paths, Premium panel) with **Jobs** and **Premium** in the top bar; image-led track
   cards on Paths & tracks and the dashboard; job pages say **Hiring company**; **Email sending** lets admins configure
   Azure Communication Services (endpoint, sender, managed identity or encrypted access key, test); the "Designed and
