@@ -13,7 +13,8 @@ Last updated: 29 Nov 2026.
 
 | # | What | Status |
 |---|------|--------|
-| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Starting |
+| E | **Give test user `dab8106` Premium Career**: add a `grant_premium` admin script (run from Actions → Run a course setup script, with the user as input), then run it for `dab8106` (1 year) | In progress |
+| 2 | **Jobs from company career pages + AI agent + approval queue** (see Next for details) | Paused until E is done |
 
 ## Next (in this order)
 
