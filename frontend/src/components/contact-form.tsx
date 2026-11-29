@@ -14,7 +14,6 @@ const SUBJECTS = [
   "Course information",
   "Enrollment & pricing",
   "Technical support",
-  "Corporate training",
   "Certificate verification",
   "Feedback & suggestions",
   "Other",

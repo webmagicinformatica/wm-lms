@@ -132,7 +132,7 @@ function MoreWaysCard({
 export const metadata: Metadata = pageMetadata({
   title: "Pricing & Subscription Plans",
   description:
-    "Compare WebMagic Informatica's Standard and Premium subscription plans for full access to live courses, classrooms, certifications, and career support.",
+    "Compare WebMagic Informatica's Standard and Premium subscription plans for full access to courses, hands-on labs and certification prep.",
   path: "/pricing",
 });
 
@@ -259,7 +259,7 @@ export default async function PricingPage() {
             <div className="h-px flex-1 bg-border" />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6">
             <MoreWaysCard
               image="/pricing/buy-course.png"
               imageWidth={600}
@@ -269,16 +269,6 @@ export default async function PricingPage() {
               bullets={["One-time payment", "Lifetime access to the course", "Certificate of completion"]}
               href="/courses"
               linkLabel="Explore courses"
-            />
-            <MoreWaysCard
-              image="/pricing/live-training.png"
-              imageWidth={600}
-              imageHeight={400}
-              title="Live training & demo lectures"
-              description="Join instructor-led live sessions, interact in real time, and get personalized guidance."
-              bullets={["Live sessions with experts", "Real-time doubt solving", "Hands-on projects & workshops"]}
-              href="/events"
-              linkLabel="View live training"
             />
           </div>
         </div>
