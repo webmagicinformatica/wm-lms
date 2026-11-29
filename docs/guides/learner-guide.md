@@ -89,6 +89,11 @@ the AI tools fit you.
 - **Premium in the site menu**: visitors and learners without Premium see a **Premium** link in the top
   bar and a Premium panel in the **Learn** menu. Members see **Your career tools** there instead (Jobs for
   you, CV Builder, Applications, Mock interviews).
+- **Homepage**: below **Popular courses**, visitors and free-plan learners see a **Premium Career** section
+  showing what Premium does (matched jobs, CV ATS check, AI cover letters, AI mock interviews, the AI tutor and
+  every mock test), both prices (one-time, no auto-renewal) and one **Get Premium** button; on phones, swipe
+  through the tiles to reach the price. Premium members see a short **Your Premium
+  tools** row instead, with links to Jobs for you, CV Builder, Applications and Mock Interviews.
 - **Dashboard Career snapshot**: free-plan learners see the dashboard's Career snapshot card blurred with
   one **Get Premium** button (the dashboard's only upgrade prompt).
 - **Ask AI tab**: on lesson pages, free-plan learners see a locked **Ask AI** tab with an example answer
