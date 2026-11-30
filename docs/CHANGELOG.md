@@ -4,8 +4,8 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 30 Nov 2026
 
-- **Mock tests in the top menu** (P6-17): the header now reads Learn, Mock tests, Jobs, Premium, Blog, on the phone
-  menu too.
+- **Mock tests in the top menu** (P6-17): the header now reads Learn, Mock tests, Jobs, Blog, then Premium last;
+  Mock tests is in the phone menu too.
 - **Prep courses set to Coming soon** (P6-16). The AWS, Azure, Terraform and Kubernetes prep courses have written
   lessons only, so they're back to Coming soon (page with Notify me, no enrolment) until their videos are recorded,
   with course images in the house style. New courses made by scripts now always start as Coming soon. Share images

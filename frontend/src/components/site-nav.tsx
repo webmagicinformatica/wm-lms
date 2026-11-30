@@ -479,8 +479,8 @@ export type SiteNavProps = {
 };
 
 /**
- * Desktop (xl+) site menu: Learn ▾ (mega menu), Mock tests, Jobs, Premium, then the
- * admin's top links (Blog, Community...). How the admin Site Menu maps onto
+ * Desktop (xl+) site menu: Learn ▾ (mega menu), Mock tests, Jobs, the
+ * admin's top links (Blog, Community...), then Premium last. How the admin Site Menu maps onto
  * this is documented in lib/site-menu.ts.
  */
 export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref, mockTestsHref }: SiteNavProps) {
@@ -503,16 +503,6 @@ export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref, moc
         <BriefcaseIcon className="hidden h-4 w-4 min-[1400px]:block" />
         {jobsLabel}
       </Link>
-      {premiumHref && (
-        <Link
-          href={premiumHref}
-          aria-current={pathname === "/premium" ? "page" : undefined}
-          className={premiumLinkClass}
-        >
-          <SparkleIcon className="h-4 w-4 text-accent" />
-          Premium
-        </Link>
-      )}
       {topLinks.map((item) => {
         if (item.children.length > 0) {
           return <DropdownItem key={item.id} item={item} pathname={pathname} />;
@@ -532,6 +522,17 @@ export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref, moc
           </Link>
         );
       })}
+      {/* Premium goes last (owner, 30 Nov). */}
+      {premiumHref && (
+        <Link
+          href={premiumHref}
+          aria-current={pathname === "/premium" ? "page" : undefined}
+          className={premiumLinkClass}
+        >
+          <SparkleIcon className="h-4 w-4 text-accent" />
+          Premium
+        </Link>
+      )}
     </nav>
   );
 }

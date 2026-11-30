@@ -120,7 +120,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-14 | done | Deleting a course that has community posts fails with a 500 (foreign key community_posts.course_id; seen 28 Nov in the error log). Show a clear message, or archive instead of delete. Already fixed by P2-28 (clear 409 since then); the error-log row predates that fix | Backend | Claude |
 | P6-15 | done | Come-back reminders sent in hourly batches within an email budget (BULK_EMAILS_PER_HOUR, default 40) so they can't use up Azure's hourly limit and block password resets; resend_failed_reminders re-queues instead of sending (#129) | Backend | Claude |
 | P6-16 | done | Owner: the four prep courses went live without videos and with no course image. Back to Coming soon; scripts now create courses as Coming soon; course and share images in the house format. Done 30 Nov (#130, #131 merged): all four Coming soon on live, house-style covers uploaded; share image says "reading" not "video" and course pages only list labs/quizzes a course has | Content | Claude |
-| P6-17 | done | Owner: the top menu looked thin. Mock tests added to the top bar after Learn (desktop and phone menu); admin view unchanged (Premium parts stay hidden for admins, by choice) (#132) | Frontend | Claude |
+| P6-17 | done | Owner: the top menu looked thin. Mock tests added to the top bar after Learn; Premium moved to the end of the top bar (owner) (desktop and phone menu); admin view unchanged (Premium parts stay hidden for admins, by choice) (#132) | Frontend | Claude |
 
 ## Phase 3 · Admin clarity
 
