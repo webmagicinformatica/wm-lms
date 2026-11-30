@@ -2,19 +2,29 @@
 Get Premium clicks -> paid passes, for the last 7/30/90 India days, plus a
 per-source table built from the links' from= tags.
 
-Where each step comes from:
-- Visitors: `site_visitors` (one row per visitor per India day, hashed).
+Where each step comes from, and how it is counted so the percentages
+compare like with like:
+- Visitors: `site_visitors`, one row per visitor per India day (the visitor
+  hash changes daily), so this is "visitor-days": one person on 30 days
+  counts 30 times.
 - Sign-ups: learner accounts created (`users.created_at`, role STUDENT).
-- Readiness checks: people who started a free readiness check
-  (`mock_readiness_attempts.started_at`), and those of them who finished it.
-- Get Premium clicks: `premium_clicks` (first-party beacon); people =
-  distinct signed-in users + distinct anonymous ids.
-- Paid passes: PAID orders with `premium_days` and an amount above zero.
+- Readiness checks: of those new sign-ups, people who started a free
+  readiness check (`mock_readiness_attempts.started_at`) in the window, and
+  those of them who submitted it. Both are subsets of the step above.
+- Get Premium clicks: `premium_clicks` (first-party beacon), counted like
+  visitors: distinct (India day, person), person = signed-in user or
+  anonymous id. Compared with visitors, not with the step above (anyone can
+  click). The hint gives distinct people and raw clicks.
+- Paid: distinct buyers of a pass (PAID orders with `premium_days` and an
+  amount above zero); the hint splits passes into new and renewals. Its %
+  is buyers with a tracked click / distinct people who clicked. Buyers who
+  never clicked (renewals, links from elsewhere) are not a subset of the
+  clickers, so the % is capped at 100 and the step is flagged.
 
-A paid pass is credited to the source of the buyer's last tracked click in
-the 30 days before payment (clicks are stored per signed-in user, so a
-click made before signing in can't be linked to the buyer; those passes
-show as "No tracked click").
+A buyer is credited to the source of their last tracked click in the 30
+days before payment (clicks are stored per signed-in user, so a click made
+before signing in can't be linked to the buyer; they show as "No tracked
+click").
 """
 
 import hashlib
@@ -22,7 +32,7 @@ import re
 from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
-from sqlalchemy import String, cast, func, select
+from sqlalchemy import Date, String, cast, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
@@ -109,7 +119,9 @@ def anon_hash(anon_id: str) -> str:
 def _rate(part: int, whole: int) -> float | None:
     if not whole:
         return None
-    value = part / whole * 100
+    # Capped: a few steps aren't strict subsets of their base (flagged in
+    # the step's `subset`), and "over 100%" would only mislead.
+    value = min(part / whole * 100, 100.0)
     # Small rates (e.g. 1 pass in 2,400 visitors) keep two decimals.
     return round(value, 2) if 0 < value < 1 else round(value, 1)
 
@@ -131,6 +143,8 @@ COMPARED_PHRASES = {
     "readiness_started": "those who started",
     "premium_clicks": "people who clicked Get Premium",
 }
+# Steps whose count is not always a subset of their base step.
+NOT_SUBSET = {"premium_clicks", "paid"}
 
 
 def window(days: int) -> tuple[date, date, datetime]:
@@ -148,6 +162,7 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
     signups = await db.scalar(
         select(func.count(User.id)).where(User.created_at >= start_dt, User.role == Role.STUDENT)
     ) or 0
+    # Only new sign-ups, so both readiness steps are subsets of Sign-ups.
     started, finished = (
         await db.execute(
             select(
@@ -155,15 +170,25 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
                 func.count(func.distinct(MockReadinessAttempt.user_id)).filter(
                     MockReadinessAttempt.submitted_at.is_not(None)
                 ),
-            ).where(MockReadinessAttempt.started_at >= start_dt)
+            )
+            .join(User, User.id == MockReadinessAttempt.user_id)
+            .where(
+                MockReadinessAttempt.started_at >= start_dt,
+                User.created_at >= start_dt,
+                User.role == Role.STUDENT,
+            )
         )
     ).one()
     person = func.coalesce(cast(PremiumClick.user_id, String), PremiumClick.anon_hash)
-    clicks_total, click_people = (
+    # India day of each click, so clicks count per person per day like visitors.
+    click_day = cast(func.timezone("Asia/Kolkata", PremiumClick.created_at), Date)
+    clicks_total, click_people, click_person_days = (
         await db.execute(
-            select(func.count(PremiumClick.id), func.count(func.distinct(person))).where(
-                PremiumClick.created_at >= start_dt
-            )
+            select(
+                func.count(PremiumClick.id),
+                func.count(func.distinct(person)),
+                func.count(func.distinct(func.concat(cast(click_day, String), "|", person))),
+            ).where(PremiumClick.created_at >= start_dt)
         )
     ).one()
 
@@ -195,6 +220,7 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
         src: {"source": src, "label": source_label(src), "clicks": int(c), "people": int(p), "signed_in": int(s), "paid": 0}
         for src, c, p, s in source_rows
     }
+    buyers_by_source: dict[str, set] = {}
 
     buyer_ids = {uid for uid, _ in paid_orders}
     clicks_by_user: dict = {}
@@ -209,39 +235,86 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
         ).all():
             clicks_by_user.setdefault(uid, []).append((created, src))
 
-    unattributed = 0
+    # New pass or renewal: a renewal is a pass bought by someone who had
+    # already paid for one before.
+    first_paid: dict = {}
+    if buyer_ids:
+        first_paid = dict(
+            (
+                await db.execute(
+                    select(Order.user_id, func.min(Order.paid_at))
+                    .where(
+                        Order.user_id.in_(buyer_ids),
+                        Order.premium_days.is_not(None),
+                        Order.status == OrderStatus.PAID,
+                        Order.amount > 0,
+                    )
+                    .group_by(Order.user_id)
+                )
+            ).all()
+        )
+    renewals = sum(1 for uid, paid_at in paid_orders if first_paid.get(uid) is not None and paid_at > first_paid[uid])
+
+    unattributed_buyers: set = set()
+    attributed_buyers: set = set()
     for uid, paid_at in paid_orders:
         credited = None
         for created, src in clicks_by_user.get(uid, []):
             if paid_at - timedelta(days=ATTRIBUTION_DAYS) <= created <= paid_at:
                 credited = src
         if credited is None:
-            unattributed += 1
+            unattributed_buyers.add(uid)
             continue
-        row = sources.setdefault(
+        attributed_buyers.add(uid)
+        sources.setdefault(
             credited,
             {"source": credited, "label": source_label(credited), "clicks": 0, "people": 0, "signed_in": 0, "paid": 0},
         )
-        row["paid"] += 1
+        buyers_by_source.setdefault(credited, set()).add(uid)
+    # A buyer credited on one pass isn't also "no tracked click" for another.
+    unattributed_buyers -= attributed_buyers
+    for src, buyers in buyers_by_source.items():
+        sources[src]["paid"] = len(buyers)
 
     source_list = sorted(sources.values(), key=lambda r: (-r["paid"], -r["people"], r["source"]))
     for row in source_list:
         row["conversion_percent"] = _rate(row["paid"], row["people"])
 
-    paid = len(paid_orders)
+    passes = len(paid_orders)
+    buyers = len(buyer_ids)
+    new_passes = passes - renewals
+    pass_split = f"{passes} {'pass' if passes == 1 else 'passes'}: {new_passes} new, {renewals} renewal{'s' if renewals != 1 else ''}"
     raw_steps = [
         ("visitors", "Visitors", int(visitors), "Unique visitors per day, added up"),
         ("signups", "Sign-ups", int(signups), "New learner accounts"),
-        ("readiness_started", "Readiness checks started", int(started), "People who started a free readiness check"),
+        ("readiness_started", "Readiness checks started", int(started), "New learners who started a free readiness check"),
         ("readiness_finished", "Readiness checks finished", int(finished), "Of those, people who submitted it"),
-        ("premium_clicks", "Get Premium clicks", int(click_people), f"People who clicked ({int(clicks_total)} clicks)"),
-        ("paid", "Paid passes", paid, "Premium passes bought"),
+        (
+            "premium_clicks",
+            "Get Premium clicks",
+            int(click_person_days),
+            f"Clickers per day, added up like visitors: {int(click_people)} "
+            f"{'person' if int(click_people) == 1 else 'people'} / {int(clicks_total)} "
+            f"click{'s' if int(clicks_total) != 1 else ''}. Anyone can click, signed in or not",
+        ),
+        (
+            "paid",
+            "Paid",
+            buyers,
+            f"People who bought a pass ({pass_split}). Not all of them clicked Get Premium first",
+        ),
     ]
     steps = []
     counts = {key: count for key, _, count, _ in raw_steps}
+    order = [key for key, _, _, _ in raw_steps]
     top = raw_steps[0][2]
-    for key, label, count, hint in raw_steps:
+    for index, (key, label, count, hint) in enumerate(raw_steps):
         base = COMPARED_TO.get(key)
+        if key == "paid":
+            # Buyers who had a tracked click / people who clicked.
+            step_percent = _rate(len(attributed_buyers), int(click_people))
+        else:
+            step_percent = _rate(count, counts[base]) if base else None
         steps.append(
             {
                 "key": key,
@@ -249,7 +322,11 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
                 "count": count,
                 "hint": hint,
                 "compared_to": COMPARED_PHRASES[base] if base else None,
-                "step_percent": _rate(count, counts[base]) if base else None,
+                # The base is the step just above (else the UI says which).
+                "adjacent": bool(base) and order[index - 1] == base,
+                # False when this step can include people outside its base.
+                "subset": key not in NOT_SUBSET,
+                "step_percent": step_percent,
                 "overall_percent": _rate(count, top) if key != "visitors" else None,
             }
         )
@@ -260,7 +337,10 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
         "end_date": end_day.isoformat(),
         "steps": steps,
         "clicks_total": int(clicks_total),
+        "click_people": int(click_people),
+        "passes": passes,
+        "renewals": renewals,
         "sources": source_list,
-        "unattributed_paid": unattributed,
+        "unattributed_paid": len(unattributed_buyers),
         "attribution_days": ATTRIBUTION_DAYS,
     }

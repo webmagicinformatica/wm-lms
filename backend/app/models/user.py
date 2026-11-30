@@ -79,3 +79,8 @@ class User(Base):
     # Last accepted time step, so a code can't be used twice.
     totp_last_step: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
     totp_backup_codes: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    # Wrong codes in a row (reset on success) and the lock they trip: 10
+    # failures lock code entry for 15 minutes and email the account. Kept in
+    # the database so a restart or deploy doesn't reset the count.
+    totp_failed_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    totp_locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

@@ -51,10 +51,13 @@ open the browser.
 3. You get **10 backup codes**. Save them now (Copy or Download, ideally into a password manager): they are shown
    only once. Each one signs you in once if you lose your phone. Tick **I've saved my backup codes** → **Done**.
 
-Other browsers that were signed in to your account are signed out and need the code next time.
+Other browsers that were signed in to your account are signed out and need the code next time. The same happens
+when you move to a new phone, or set it up again after a reset: sessions from the old authenticator stop working.
 
 **Signing in afterwards**: email and password (or Google) as usual, then the code page. **Lost your phone? Use a
-backup code** switches to a backup code. Too many wrong codes in a few minutes pauses attempts for a while.
+backup code** switches to a backup code. Too many wrong codes in a few minutes pauses attempts for a while, and
+10 wrong codes in a row lock code entry for 15 minutes and email the account (if that wasn't you, someone knows
+your password: change it). The email is the **Two-step sign-in locked after wrong codes** trigger.
 A password reset link does not skip this step.
 
 **Later**: **New backup codes** (needs a code from the app; the old codes stop working), **Move to a new phone**
@@ -66,10 +69,16 @@ instructors can (**Turn off**, with a code).
 them. Their next sign-in needs only the password, and they should set it up again straight away. You can't reset
 your own.
 
+**No other admin can reset it** (you are the only admin, or every admin is locked out, for example after the
+server's `JWT_SECRET_KEY` was changed): whoever can run GitHub Actions on the repository opens **Actions → Run a
+course setup script → Run workflow**, picks **reset_two_factor** and types the account's full email in **args**.
+That account then signs in with just its password; set two-step sign-in up again straight away.
+
 **New device emails**: whenever an admin or instructor account signs in from a browser it hasn't used before,
 the account gets an email with the time, the browser and system (e.g. "Chrome on Windows") and, when Cloudflare
 provides it, the country. The wording is the **Sign-in from a new device** trigger in **Settings → Email &
-notifications → Email triggers**. The Security page lists the browsers your account signed in from.
+notifications → Email triggers**. The Security page lists the browsers your account signed in from. Several
+sign-ins from the same kind of browser within 10 minutes (e.g. private windows) send one email.
 
 ## Analytics: the Premium funnel
 
@@ -79,17 +88,20 @@ notifications → Email triggers**. The Security page lists the browsers your ac
 |---|---|
 | Visitors | Unique visitors per day, added up (the same counter as the daily report) |
 | Sign-ups | New learner accounts |
-| Readiness checks started / finished | People who started a free readiness check, and how many of them submitted it |
-| Get Premium clicks | People who clicked any Get Premium / Upgrade link or the button on the Premium page (total clicks in brackets) |
-| Paid passes | Premium passes bought (paid, above ₹0; admin grants are not counted) |
+| Readiness checks started / finished | Of the new sign-ups, people who started a free readiness check, and how many of them submitted it |
+| Get Premium clicks | People who clicked any Get Premium / Upgrade link or the Premium page button, counted per day and added up, like visitors (the hint gives distinct people and total clicks) |
+| Paid | People who bought a pass (paid, above ₹0; admin grants are not counted); the hint splits passes into new and renewals |
 
-Under each step, "↓ x% of ..." is the conversion from an earlier step (clicks are compared with visitors because
-anyone can click, signed in or not; paid passes with clicks). The right-hand figure is the share of visitors.
+Under each step, "↓ x%" is the conversion from the step above. Two steps are compared differently and say so:
+clicks are compared with visitors ("anyone can click"), and Paid shows the share of people who clicked Get Premium
+and went on to buy. Paid isn't strictly a subset of the clickers (renewals and buyers who never clicked count too),
+so percentages are capped at 100%. Each bar is drawn as that percentage, and the figure on the right repeats it.
 
 **By source** splits clicks by the link's `from=` tag (homepage, header link, a mock test page, the expiry
 email...). Unknown or missing tags are grouped as **Other / untagged**. A paid pass is credited to the buyer's
 last click in the 30 days before paying; passes bought without a tracked click (for example, the click happened
-before the person signed in) show as **No tracked click**. Conversion = paid passes ÷ people who clicked.
+before the person signed in, or a renewal) show as **No tracked click**. Paid counts people, not passes;
+conversion = paid ÷ people who clicked. On a phone each source is a card with paid and conversion first.
 
 Clicks are recorded by our own small beacon: no third-party tracking. A signed-in click stores the account; anyone
 else gets a random id in a cookie that is stored only as a one-way hash. Bots and robots are ignored. Clicks are

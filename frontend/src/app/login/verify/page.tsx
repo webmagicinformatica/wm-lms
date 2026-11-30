@@ -143,7 +143,7 @@ export default function VerifySignInPage() {
             </button>
 
             <p className="text-center text-xs text-muted">
-              No phone and no backup codes? Ask another admin to reset your two-step sign-in from Admin → Users.{" "}
+              No phone and no backup codes? Ask another admin to reset your two-step sign-in from Admin → Users. If there is no other admin, the site owner can reset it with the reset_two_factor admin script.{" "}
               <Link href="/login" className="font-medium text-accent hover:underline">
                 Back to sign in
               </Link>

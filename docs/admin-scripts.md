@@ -6,6 +6,7 @@ Run from **Actions → Run a course setup script → Run workflow**. Pick the sc
 | Script | What it does | args |
 |---|---|---|
 | `grant_premium` | Gives one learner Premium Career without payment (test or complimentary accounts). Extends it if they already have Premium. Shows in Admin → Revenue → Premium | `<email or the part before @> [days]`, e.g. `dab8106` (1 year) or `someone@example.com 30` |
+| `reset_two_factor` | Switches two-step sign-in off for one admin or instructor (lost phone and backup codes with no other admin to reset it from Admin → Users, or after `JWT_SECRET_KEY` was rotated). They then sign in with just their password and should set it up again in Security. Logged on the server | `<full email>`, e.g. `owner@example.com` |
 | `resend_failed_reminders` | Re-sends come-back reminder emails that failed on a day (default today, India time), one at a time, with their original link; skips anyone who has since received one | optional `YYYY-MM-DD` |
 | `find_text` | Read-only: lists where a word or phrase appears in stored site content (every text column), with a snippet | the word or phrase, e.g. `Dabeer` |
 | `remove_dabeer_mentions` | One-off (P2-35): replaces "by dabeer.ai" in course descriptions and the `dabeer-ai-practice` notebook name in a lab with neutral wording. Dry run unless `--apply` | `--apply` to save |

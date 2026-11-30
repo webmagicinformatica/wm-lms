@@ -20,17 +20,26 @@ signed `wm_device` cookie (random id + HMAC) is checked against
 `user_devices`; an unknown device is recorded and the account is emailed via
 the editable `new_device_signin` trigger (time, browser/OS, and the country
 only when Cloudflare already supplied it -- no IP geolocation service).
+Device rows not seen for 400 days (the cookie's lifetime) are deleted when a
+new one is added, and the alert is sent at most once per 10 minutes per
+account for the same browser label (private windows and API clients have
+no cookie, so each sign-in would otherwise add a row and an email).
+
+The X-Client-* / X-Device-Token / X-Anon-Id headers are set by the Next
+server, which calls backend:8000 directly. Caddy strips them from requests
+to api.webmagicinformatica.com (see the Caddyfile), so they can't be forged
+from the internet to make an alert look familiar.
 """
 
 import hashlib
 import hmac
 import re
 import secrets
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from fastapi import Request
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
@@ -43,6 +52,8 @@ TWO_FACTOR_ROLES = (Role.ADMIN, Role.INSTRUCTOR)
 DEVICE_HEADER = "x-device-token"
 UA_HEADER = "x-client-ua"
 COUNTRY_HEADER = "x-client-country"
+DEVICE_KEEP_DAYS = 400  # wm_device cookie lifetime
+ALERT_QUIET_MINUTES = 10
 
 _COUNTRIES = {
     "IN": "India", "US": "United States", "GB": "United Kingdom", "AE": "United Arab Emirates",
@@ -58,6 +69,19 @@ def supports_two_factor(user: User) -> bool:
 
 def is_enabled(user: User) -> bool:
     return user.totp_enabled_at is not None
+
+
+def clear_two_factor(user: User) -> None:
+    """Switches two-step sign-in off for the account. Used by the disable
+    route, Admin -> Users -> reset, and the reset_two_factor script (the way
+    back in when no other admin can reset it)."""
+    user.totp_failed_count = 0
+    user.totp_locked_until = None
+    user.totp_secret = None
+    user.totp_pending_secret = None
+    user.totp_enabled_at = None
+    user.totp_last_step = None
+    user.totp_backup_codes = None
 
 
 # --- device cookie ---------------------------------------------------------
@@ -154,8 +178,26 @@ async def note_signin(db: AsyncSession, user: User, request: Request) -> str | N
         await db.commit()
         return token
 
+    # Same account, same browser label, a new row within the last 10
+    # minutes: record the device but don't send another email.
+    recent_same = await db.scalar(
+        select(UserDevice.id)
+        .where(
+            UserDevice.user_id == user.id,
+            UserDevice.label == label[:120],
+            UserDevice.first_seen_at >= now - timedelta(minutes=ALERT_QUIET_MINUTES),
+        )
+        .limit(1)
+    )
+    await db.execute(
+        delete(UserDevice).where(
+            UserDevice.user_id == user.id, UserDevice.last_seen_at < now - timedelta(days=DEVICE_KEEP_DAYS)
+        )
+    )
     db.add(UserDevice(user_id=user.id, device_hash=device_hash, label=label[:120], first_seen_at=now, last_seen_at=now))
     await db.commit()
+    if recent_same is not None:
+        return token
 
     place = place_from_country(request.headers.get(COUNTRY_HEADER))
     site = get_settings().frontend_base_url.rstrip("/")

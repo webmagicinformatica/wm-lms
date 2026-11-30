@@ -1,7 +1,8 @@
 """Two-step sign-in endpoints (P6-07). The flow and the security model are
 described in app/services/two_factor.py."""
 
-from datetime import datetime, timezone
+import logging
+from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -24,11 +25,20 @@ from app.schemas.user import (
     TwoFactorCodeRequest,
     TwoFactorSetupStart,
 )
-from app.services.two_factor import is_enabled, note_signin, supports_two_factor
+from app.config import get_settings
+from app.services.mailer import trigger_email
+from app.services.two_factor import IST, clear_two_factor, is_enabled, note_signin, supports_two_factor
 
 router = APIRouter(tags=["two-factor"])
 
 INVALID_CODE = "That code didn't work. Check the time on your phone and try again, or use a backup code."
+
+# Wrong codes in a row before code entry locks, and for how long. Counted in
+# the database (users.totp_failed_count), so restarts don't reset it.
+MAX_FAILED_CODES = 10
+LOCK_MINUTES = 15
+
+logger = logging.getLogger(__name__)
 
 
 class TwoFactorStatus(BaseModel):
@@ -72,6 +82,63 @@ def _limit_attempts(request: Request, user_id: UUID) -> None:
     guessing hopeless at that rate."""
     limit_identifier("mfa-5m", str(user_id), 6, 300)
     limit_identifier("mfa-1h", str(user_id), 20, 3600)
+
+
+def _ensure_not_locked(user: User) -> None:
+    locked_until = user.totp_locked_until
+    if locked_until is not None and locked_until > datetime.now(timezone.utc):
+        raise HTTPException(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "Too many wrong codes. Code entry is paused until "
+            f"{locked_until.astimezone(IST).strftime('%I:%M %p IST').lstrip('0')}. Please try again then.",
+        )
+
+
+async def _code_failed(db: AsyncSession, user: User) -> None:
+    """Counts a wrong code (and commits). The 10th in a row locks code entry
+    for 15 minutes and emails the account (editable `two_step_failures`
+    trigger): whoever typed them already knew the password."""
+    count = (user.totp_failed_count or 0) + 1
+    locked_until = None
+    if count >= MAX_FAILED_CODES:
+        locked_until = datetime.now(timezone.utc) + timedelta(minutes=LOCK_MINUTES)
+        user.totp_locked_until = locked_until
+        user.totp_failed_count = 0
+    else:
+        user.totp_failed_count = count
+    await db.commit()
+    if locked_until is None:
+        return
+    logger.warning("Two-step code entry locked for user %s after %d wrong codes", user.id, count)
+    site = get_settings().frontend_base_url.rstrip("/")
+    security_path = "/admin/security" if user.role == Role.ADMIN else "/instructor/security"
+    trigger_email(
+        "two_step_failures",
+        user.email,
+        {
+            "user_name": user.name,
+            "failed_count": str(count),
+            "locked_until": locked_until.astimezone(IST).strftime("%a, %d %b %Y, %I:%M %p IST"),
+            "security_url": f"{site}{security_path}",
+            "forgot_url": f"{site}/forgot-password",
+        },
+    )
+
+
+async def check_code_or_fail(
+    db: AsyncSession, user: User, code: str, *, allow_backup: bool = True, message: str = INVALID_CODE
+) -> None:
+    """check_code plus the database lock: refuses while locked, counts a
+    wrong code (raising 400), and resets the count on success (the caller
+    commits)."""
+    _ensure_not_locked(user)
+    # check_code changes nothing on a wrong code, so the counter can be
+    # committed directly (no rollback, which would expire the row).
+    if not code or not check_code(user, code, allow_backup=allow_backup):
+        await _code_failed(db, user)
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, message)
+    user.totp_failed_count = 0
+    user.totp_locked_until = None
 
 
 def check_code(user: User, code: str, *, allow_backup: bool = True) -> bool:
@@ -119,9 +186,7 @@ async def verify_second_step(
     user = await db.get(User, user_id, with_for_update=True)
     if user is None or not is_enabled(user) or claims.get("pwd") != password_marker(user.password_hash):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Your sign-in timed out. Please sign in again.")
-    if not check_code(user, payload.code):
-        await db.rollback()
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, INVALID_CODE)
+    await check_code_or_fail(db, user, payload.code)
     await db.commit()
     await db.refresh(user)
 
@@ -149,9 +214,7 @@ async def start_setup(
     confirmed). Replacing an existing authenticator needs a current code."""
     if is_enabled(user):
         _limit_attempts(request, user.id)
-        if not payload.code or not check_code(user, payload.code):
-            await db.rollback()
-            raise HTTPException(status.HTTP_400_BAD_REQUEST, INVALID_CODE)
+        await check_code_or_fail(db, user, payload.code or "")
     secret = totp.new_secret()
     user.totp_pending_secret = encrypt_secret(secret)
     await db.commit()
@@ -184,6 +247,10 @@ async def confirm_setup(
     user.totp_pending_secret = None
     user.totp_last_step = step
     user.totp_backup_codes = [totp.hash_backup_code(c) for c in codes]
+    user.totp_failed_count = 0
+    user.totp_locked_until = None
+    # Set again on every enrolment and replacement: sessions whose second
+    # step was passed before this moment stop counting (deps.token_satisfies_mfa).
     user.totp_enabled_at = datetime.now(timezone.utc)
     await db.commit()
     await db.refresh(user)
@@ -202,9 +269,9 @@ async def regenerate_backup_codes(
     if not is_enabled(user):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Two-step sign-in is not on.")
     _limit_attempts(request, user.id)
-    if not check_code(user, payload.code, allow_backup=False):
-        await db.rollback()
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Enter the 6-digit code from your authenticator app.")
+    await check_code_or_fail(
+        db, user, payload.code, allow_backup=False, message="Enter the 6-digit code from your authenticator app."
+    )
     codes = totp.new_backup_codes()
     user.totp_backup_codes = [totp.hash_backup_code(c) for c in codes]
     await db.commit()
@@ -228,9 +295,7 @@ async def disable(
             "Admins keep two-step sign-in on. To move to a new phone, replace your authenticator instead.",
         )
     _limit_attempts(request, user.id)
-    if not check_code(user, payload.code):
-        await db.rollback()
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, INVALID_CODE)
+    await check_code_or_fail(db, user, payload.code)
     clear_two_factor(user)
     await db.commit()
     await db.refresh(user)
@@ -253,11 +318,3 @@ async def list_devices(
         select(UserDevice).where(UserDevice.user_id == user.id).order_by(UserDevice.last_seen_at.desc()).limit(20)
     )
     return [DeviceRead(label=r.label, first_seen_at=r.first_seen_at, last_seen_at=r.last_seen_at) for r in rows]
-
-
-def clear_two_factor(user: User) -> None:
-    user.totp_secret = None
-    user.totp_pending_secret = None
-    user.totp_enabled_at = None
-    user.totp_last_step = None
-    user.totp_backup_codes = None

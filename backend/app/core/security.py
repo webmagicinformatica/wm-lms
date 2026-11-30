@@ -35,7 +35,12 @@ def hash_reset_token(raw_token: str) -> str:
 
 
 def create_token(
-    user_id: UUID, role: str, token_type: TokenType, has_phone: bool = False, mfa: bool = False
+    user_id: UUID,
+    role: str,
+    token_type: TokenType,
+    has_phone: bool = False,
+    mfa: bool = False,
+    mfa_at: int | None = None,
 ) -> str:
     now = datetime.now(timezone.utc)
     if token_type == "access":
@@ -59,6 +64,12 @@ def create_token(
         "iat": now,
         "exp": now + expires_delta,
     }
+    if mfa:
+        # When the second step was passed (unix seconds). Carried unchanged
+        # through refreshes, so a session can be checked against the
+        # account's current authenticator: it only counts while
+        # mfa_at >= users.totp_enabled_at (core/deps.token_satisfies_mfa).
+        payload["mfa_at"] = mfa_at if mfa_at is not None else int(now.timestamp())
     return jwt.encode(payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
 
 

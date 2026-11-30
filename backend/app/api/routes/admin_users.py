@@ -842,7 +842,7 @@ async def reset_user_two_factor(
     backup codes). They sign in with just their password next time and,
     as an admin, see the banner asking them to set it up again (P6-07).
     Not for your own account: that would let a stolen session undo it."""
-    from app.api.routes.two_factor import clear_two_factor
+    from app.services.two_factor import clear_two_factor
 
     if user_id == admin.id:
         raise HTTPException(

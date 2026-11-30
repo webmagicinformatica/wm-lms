@@ -354,6 +354,9 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         "place_line": "<li><strong>Approximate place:</strong> India</li>",
         "security_url": f"{site}/admin/security",
         "forgot_url": f"{site}/forgot-password",
+        # two_step_failures (app/api/routes/two_factor.py)
+        "failed_count": "10",
+        "locked_until": "Mon, 30 Nov 2026, 09:29 AM IST",
     }
     subject = render_template(trigger.subject, sample_context)
     body = render_template(trigger.body_html, sample_context)

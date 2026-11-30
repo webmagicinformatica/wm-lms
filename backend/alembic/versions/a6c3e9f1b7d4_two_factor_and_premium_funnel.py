@@ -5,7 +5,9 @@
 - user_devices: browsers an admin/instructor signed in from (hashed device
   id from the signed wm_device cookie), for new-device alerts.
 - premium_clicks: first-party log of Get Premium / Upgrade clicks.
-- email trigger new_device_signin (only where missing).
+- users.totp_failed_count / totp_locked_until: wrong codes in a row and
+  the 15-minute lock they trip.
+- email triggers new_device_signin and two_step_failures (only where missing).
 
 Revision ID: a6c3e9f1b7d4
 Revises: f1c5a7d3e9b2
@@ -23,7 +25,7 @@ down_revision = "f1c5a7d3e9b2"
 branch_labels = None
 depends_on = None
 
-TRIGGER = {
+TRIGGERS = [{
     "key": "new_device_signin",
     "label": "Sign-in from a new device (admins and instructors)",
     "description": (
@@ -44,7 +46,26 @@ TRIGGER = {
         "<p><a class=\"btn\" href=\"{{forgot_url}}\">Change my password</a></p>"
         "<p class=\"small\">Two-step sign-in settings: <a href=\"{{security_url}}\">{{security_url}}</a></p>"
     ),
-}
+}, {
+    "key": "two_step_failures",
+    "label": "Two-step sign-in locked after wrong codes (admins and instructors)",
+    "description": (
+        "Sent when someone enters 10 wrong two-step sign-in codes in a row for an admin or instructor account, "
+        "which locks code entry for 15 minutes. Whoever typed them already knew the password (or was signed in). "
+        "Variables: {{user_name}}, {{failed_count}}, {{locked_until}}, {{security_url}}, {{forgot_url}}, "
+        "{{site_url}}."
+    ),
+    "subject": "Wrong sign-in codes on your WebMagic account",
+    "body_html": (
+        "<h1>Several wrong sign-in codes</h1>"
+        "<p>Hi {{user_name}}, {{failed_count}} wrong two-step sign-in codes were just entered for your WebMagic "
+        "Informatica account, so code entry is paused until {{locked_until}}.</p>"
+        "<p>If this was you, wait and try again, and check that the time on your phone is set automatically.</p>"
+        "<p>If it wasn't you, someone knows your password. Change it now.</p>"
+        "<p><a class=\"btn\" href=\"{{forgot_url}}\">Change my password</a></p>"
+        "<p class=\"small\">Two-step sign-in settings: <a href=\"{{security_url}}\">{{security_url}}</a></p>"
+    ),
+}]
 
 
 def upgrade() -> None:
@@ -53,6 +74,8 @@ def upgrade() -> None:
     op.add_column("users", sa.Column("totp_enabled_at", sa.DateTime(timezone=True), nullable=True))
     op.add_column("users", sa.Column("totp_last_step", sa.BigInteger(), nullable=True))
     op.add_column("users", sa.Column("totp_backup_codes", sa.JSON(), nullable=True))
+    op.add_column("users", sa.Column("totp_failed_count", sa.Integer(), nullable=False, server_default="0"))
+    op.add_column("users", sa.Column("totp_locked_until", sa.DateTime(timezone=True), nullable=True))
 
     op.create_table(
         "user_devices",
@@ -79,31 +102,33 @@ def upgrade() -> None:
     op.create_index("ix_premium_clicks_user_id", "premium_clicks", ["user_id"])
 
     conn = op.get_bind()
-    exists = conn.scalar(sa.text("SELECT 1 FROM email_triggers WHERE key = :key"), {"key": TRIGGER["key"]})
-    if not exists:
-        email_triggers = sa.table(
-            "email_triggers",
-            sa.column("id", sa.Uuid()),
-            sa.column("key", sa.String()),
-            sa.column("label", sa.String()),
-            sa.column("description", sa.Text()),
-            sa.column("is_enabled", sa.Boolean()),
-            sa.column("subject", sa.String()),
-            sa.column("body_html", sa.Text()),
-            sa.column("updated_at", sa.DateTime(timezone=True)),
-        )
-        op.bulk_insert(
-            email_triggers,
-            [{"id": uuid.uuid4(), "is_enabled": True, "updated_at": datetime.now(timezone.utc), **TRIGGER}],
-        )
+    email_triggers = sa.table(
+        "email_triggers",
+        sa.column("id", sa.Uuid()),
+        sa.column("key", sa.String()),
+        sa.column("label", sa.String()),
+        sa.column("description", sa.Text()),
+        sa.column("is_enabled", sa.Boolean()),
+        sa.column("subject", sa.String()),
+        sa.column("body_html", sa.Text()),
+        sa.column("updated_at", sa.DateTime(timezone=True)),
+    )
+    for trigger in TRIGGERS:
+        exists = conn.scalar(sa.text("SELECT 1 FROM email_triggers WHERE key = :key"), {"key": trigger["key"]})
+        if not exists:
+            op.bulk_insert(
+                email_triggers,
+                [{"id": uuid.uuid4(), "is_enabled": True, "updated_at": datetime.now(timezone.utc), **trigger}],
+            )
 
 
 def downgrade() -> None:
-    op.execute(sa.text("DELETE FROM email_triggers WHERE key = :key").bindparams(key=TRIGGER["key"]))
+    for trigger in TRIGGERS:
+        op.execute(sa.text("DELETE FROM email_triggers WHERE key = :key").bindparams(key=trigger["key"]))
     op.drop_index("ix_premium_clicks_user_id", "premium_clicks")
     op.drop_index("ix_premium_clicks_created", "premium_clicks")
     op.drop_table("premium_clicks")
     op.drop_index("ix_user_devices_user_id", "user_devices")
     op.drop_table("user_devices")
-    for column in ("totp_backup_codes", "totp_last_step", "totp_enabled_at", "totp_pending_secret", "totp_secret"):
+    for column in ("totp_locked_until", "totp_failed_count", "totp_backup_codes", "totp_last_step", "totp_enabled_at", "totp_pending_secret", "totp_secret"):
         op.drop_column("users", column)

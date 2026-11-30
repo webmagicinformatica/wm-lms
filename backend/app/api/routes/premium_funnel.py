@@ -35,9 +35,11 @@ async def record_premium_click(
     user: User | None = Depends(get_current_user_optional),
     db: AsyncSession = Depends(get_db),
 ) -> None:
-    """One Get Premium / Upgrade click. Signed in: stored by user id.
-    Otherwise by a hash of the random first-party id the frontend route
-    keeps in a cookie (X-Anon-Id); without either, nothing is stored."""
+    """One Get Premium / Upgrade click. With a valid session: stored by user
+    id. Otherwise (no session, or an expired one) by a hash of the random
+    first-party id the frontend route keeps in a cookie and always sends
+    (X-Anon-Id); without either, nothing is stored. X-Anon-Id can only come
+    from the Next server: Caddy strips it from public API requests."""
     if is_bot(request.headers.get("x-client-ua") or request.headers.get("user-agent")):
         return
     anon = request.headers.get("x-anon-id", "")

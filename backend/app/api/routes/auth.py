@@ -50,13 +50,19 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 settings = get_settings()
 
 
-def _issue_token_pair(user: User, *, mfa: bool = False, device_token: str | None = None) -> TokenPair:
+def _issue_token_pair(
+    user: User, *, mfa: bool = False, mfa_at: int | None = None, device_token: str | None = None
+) -> TokenPair:
     """`mfa` is True only once the second sign-in step passed (or, inside an
-    authenticated request, when the caller's own token already had it)."""
+    authenticated request, when the caller's own token already had it).
+    `mfa_at` keeps the original second-step time on refreshes (default:
+    now)."""
     has_phone = user.phone_number is not None
+    if mfa and mfa_at is None:
+        mfa_at = int(datetime.now(timezone.utc).timestamp())
     return TokenPair(
-        access_token=create_token(user.id, user.role.value, "access", has_phone, mfa),
-        refresh_token=create_token(user.id, user.role.value, "refresh", has_phone, mfa),
+        access_token=create_token(user.id, user.role.value, "access", has_phone, mfa, mfa_at),
+        refresh_token=create_token(user.id, user.role.value, "refresh", has_phone, mfa, mfa_at),
         device_token=device_token,
     )
 
@@ -200,7 +206,9 @@ async def refresh(payload: RefreshRequest, db: AsyncSession = Depends(get_db)) -
         # Includes refresh tokens from before two-step sign-in was switched
         # on: they must not mint new access tokens (P6-07).
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
-    return _issue_token_pair(user, mfa=token_payload.get("mfa") is True)
+    mfa = token_payload.get("mfa") is True
+    mfa_at = token_payload.get("mfa_at") if mfa else None
+    return _issue_token_pair(user, mfa=mfa, mfa_at=int(mfa_at) if isinstance(mfa_at, (int, float)) else None)
 
 
 def _user_read(user: User) -> UserRead:

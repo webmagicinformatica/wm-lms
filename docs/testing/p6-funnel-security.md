@@ -64,5 +64,43 @@ light theme (funnel desktop and phone, user page, admin banner on phone, setup o
 - The first admin/instructor sign-in after release has no `wm_device` cookie yet, so each account gets one
   "new device" email.
 - Rate limits are in-memory (single uvicorn worker), like the existing login limits.
-- Rotating `JWT_SECRET_KEY` makes stored TOTP secrets unreadable (same as AI keys): every 2FA user would need a reset.
-- Independent review by a second agent is pending (workflow step).
+- Rotating `JWT_SECRET_KEY` makes stored TOTP secrets unreadable (same as AI keys): every 2FA user needs a reset with
+  the `reset_two_factor` script.
+
+## Review round 1: fixes and re-check (30 Nov)
+
+An independent review found 3 important and 7 minor issues. Fixed:
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | No way back in for a locked-out sole admin | `backend/app/scripts/reset_two_factor.py <email>` (calls `clear_two_factor`, logs it), added to `run-course-script.yml` (options + case), `docs/admin-scripts.md`, HANDOFF §P6-07 (incl. the `JWT_SECRET_KEY` warning), admin guide, and the verify page's help line |
+| 2 | Public API trusted `X-Client-*` / `X-Anon-Id` | Caddyfile `api.` block strips `X-Client-Country`, `X-Client-UA`, `X-Anon-Id`, `X-Device-Token`; `rate_limit.py` docstring corrected |
+| 3 | Funnel % compared unlike counts | Clicks = distinct (India day, person) like visitors (hint: people / clicks); readiness steps restricted to sign-ups in the window; Paid = distinct buyers (hint splits new / renewal passes), % = buyers with a tracked click ÷ people who clicked; all % capped at 100; steps carry `adjacent` and `subset` flags; per-source paid = distinct buyers |
+| 4 | Code-attempt limits reset on restart | `users.totp_failed_count` / `totp_locked_until` (same migration): 10 wrong codes in a row lock code entry for 15 min (429), reset on success, email via new editable trigger `two_step_failures` |
+| 6 | Old `mfa` sessions survive re-enrolment / new phone | `mfa_at` claim (kept through refresh); `token_satisfies_mfa` requires `mfa_at >= totp_enabled_at`, which is set on every enrolment and replacement |
+| 7 | Clicks lost with an expired access token | Next route always creates `wm_aid` and sends `X-Anon-Id`; backend uses the user when the token is valid, else the anon hash |
+| 8 | Funnel chart hard to read; table scrolls on phones | Bars scaled to the compared step (labelled %); non-adjacent wording "x% of visitors (anyone can click)"; source cards on phones (paid + conversion first); "No tracked click" row shown even with no sources |
+| 9 | "No third-party trackers" overstated | Learner guide narrowed to click counting; privacy policy Cookies section names `wm_aid` (180 days, hashed, clicks only) and `wm_device` (staff, sign-in alerts) |
+| 10 | `user_devices` grows; repeated alerts | Rows not seen for 400 days deleted when a new row is added; one new-device email per account per 10 minutes for the same browser label |
+
+Not done:
+- **#5 (email the user when an admin resets their 2FA)**: skipped on the owner's instruction for this run ("skip
+  fifth"). The reset still writes a server log line.
+- #6's optional "tokens valid after" on password reset: not added (older behaviour, unchanged; noted in HANDOFF).
+
+Re-check (scratch DB `p6fs3`, a copy of `lms`, dropped afterwards):
+
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit -p .` | Pass |
+| eslint on changed frontend files (`premium-funnel.tsx`, `premium-click/route.ts`, `privacy-policy/page.tsx`, `login/verify/page.tsx`) | Pass |
+| Backend import (`app.main`, `app.scripts.reset_two_factor`) | Pass |
+| Alembic upgrade → downgrade -1 → upgrade | Pass; both triggers (`new_device_signin`, `two_step_failures`) inserted once |
+| API checks (29): funnel shape, % ≤ 100, `adjacent`/`subset` flags, readiness ≤ sign-ups; expired-token click stored anonymously; enrol → token has `mfa` + `mfa_at`; pre-2FA session refused; refresh keeps `mfa_at`; replace authenticator → old access and refresh tokens refused, new ones work; wrong code persisted in the DB; reset script (works, idempotent, needs full email); 10 wrong codes → lock + `two_step_failures` email, correct code refused while locked (429), success resets the count; cookieless sign-ins add rows | 29/29 pass |
+| Device check: same browser twice within 10 min → one email, different browser → email; 401-day-old row pruned | Pass |
+| Funnel with seeded data (2,400 visitor-days, 46 sign-ups, 14/9 readiness, 73 clicker-days, 6 buyers incl. 1 renewal without a click) | 1.9% / 30.4% / 64.3% / 3% / 6.8%; "No tracked click" 1 |
+| Phone 390 px horizontal overflow (funnel card light/dark, privacy policy) | 0 px |
+| Caddyfile | Not validated with a Caddy binary (none here); `request_header -Field` is standard syntax |
+
+Screenshots: 21-22 funnel card desktop (light, dark), 23-24 funnel card phone with source cards (light, dark), 25
+privacy policy cookies (phone).
