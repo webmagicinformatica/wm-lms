@@ -25,6 +25,7 @@ import { ProfileFlash, ProfileTabs } from "@/app/student/profile/profile-tabs";
 import { CareerDetailsForm } from "@/components/onboarding/career-details-form";
 import type { OnboardingState } from "@/lib/onboarding";
 import { ProfileStrengthCard, StrengthItem } from "@/app/student/profile/profile-strength-card";
+import { PremiumSection } from "@/app/student/profile/premium-section";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 const fieldClass = `min-h-11 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted ${focusRing}`;
@@ -86,6 +87,9 @@ export default async function StudentProfilePage() {
   ]);
   // Premium email choices are shown to members (and to anyone whose pass
   // ended, so they can stop the "renew" reminders); never to admins.
+  // While Premium is on sale, Account & security shows the Premium Career card
+  // (pass or monthly auto-pay, P7-04) instead of the old-plan Subscription card.
+  const premiumCard = Boolean(premium?.enabled && !premium.is_admin);
   const showPremiumPrefs = Boolean(premium?.enabled && !premium.is_admin && (premium.active || subscription?.plan === "PREMIUM"));
   // Premium members edit their onboarding answers (P4-01) under Career profile.
   const onboarding =
@@ -395,6 +399,9 @@ export default async function StudentProfilePage() {
         </ul>
       </section>
 
+      {premiumCard && premium ? (
+        <PremiumSection premium={premium} />
+      ) : (
       <section aria-labelledby="plan-heading" className={cardClass}>
         <h2 id="plan-heading" className="text-lg font-semibold">
           Subscription
@@ -425,6 +432,7 @@ export default async function StudentProfilePage() {
           </div>
         )}
       </section>
+      )}
     </div>
   );
 
@@ -466,7 +474,8 @@ export default async function StudentProfilePage() {
     },
     {
       title: "Pass expiry reminders",
-      description: "7, 3 and 1 days before your pass ends, and when it has ended. Passes never renew by themselves.",
+      description:
+        "7, 3 and 1 days before your pass ends, and when it has ended. Passes never renew by themselves; nothing is sent while monthly auto-pay is on.",
       options: [{ name: "premium_expiry_reminders", label: "Email" }],
     },
   ];
@@ -553,10 +562,18 @@ export default async function StudentProfilePage() {
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-2xl font-bold tracking-tight">{me.name}</h1>
-            {activeSubscription && (
-              <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-foreground">
-                {planLabel} plan
-              </span>
+            {premiumCard ? (
+              premium?.active && (
+                <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-foreground">
+                  {premium.name || "Premium Career"}
+                </span>
+              )
+            ) : (
+              activeSubscription && (
+                <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-foreground">
+                  {planLabel} plan
+                </span>
+              )
             )}
           </div>
           <p className="break-words text-sm text-muted">
@@ -567,7 +584,8 @@ export default async function StudentProfilePage() {
         </div>
       </div>
 
-      {subscription && isSubscriptionPending(subscription) && !isSubscriptionActive(subscription) && (
+      {/* Old monthly plans only: an unpaid Premium auto-pay checkout needs no clean-up. */}
+      {subscription && !(premiumCard && subscription.plan === "PREMIUM") && isSubscriptionPending(subscription) && !isSubscriptionActive(subscription) && (
         <div
           role="status"
           className="flex flex-col gap-3 rounded-xl border border-accent/50 bg-accent/10 p-4 text-sm sm:flex-row sm:items-center"

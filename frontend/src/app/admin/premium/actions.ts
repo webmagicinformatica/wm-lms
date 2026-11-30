@@ -75,6 +75,25 @@ export async function extendPremiumAction(userId: string, days: 30 | 365, formDa
   redirect(target);
 }
 
+/** Stop a member's monthly auto-pay (P7): no more payments, Premium stays to the paid-until date. */
+export async function cancelAutopayAction(subscriptionId: string, formData: FormData) {
+  await requireRole("ADMIN");
+  const returnTo = safeReturnTo(formData.get("return_to"));
+  const who = String(formData.get("who") ?? "the learner");
+  let target = returnTo;
+  try {
+    const member = await apiFetch<{ ends: string | null }>(`/api/admin/premium/members/${subscriptionId}/cancel-autopay`, {
+      method: "POST",
+    });
+    const until = member.ends ? ` Premium stays on until ${formatDay(member.ends)}.` : "";
+    target = withNotice(returnTo, "notice", `Cancelled auto-pay for ${who}. No more payments will be taken.${until}`);
+  } catch (err) {
+    target = withNotice(returnTo, "error", errorMessage(err));
+  }
+  revalidatePath("/admin/premium", "layout");
+  redirect(target);
+}
+
 export async function cancelPremiumAction(subscriptionId: string, formData: FormData) {
   await requireRole("ADMIN");
   const returnTo = safeReturnTo(formData.get("return_to"));

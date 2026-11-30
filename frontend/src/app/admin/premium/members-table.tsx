@@ -3,7 +3,14 @@ import Link from "next/link";
 import { SortableHeader } from "@/components/admin/sortable-header";
 import type { SortDirection } from "@/lib/admin-list-params";
 import { MemberActions } from "./member-actions";
-import { formatDay, PERIOD_LABELS, type MemberOnboarding, type MemberStatus, type PremiumMember } from "./premium-shared";
+import {
+  AUTOPAY_LABELS,
+  formatDay,
+  PERIOD_LABELS,
+  type MemberOnboarding,
+  type MemberStatus,
+  type PremiumMember,
+} from "./premium-shared";
 
 const STATUS: Record<MemberStatus, { label: string; tone: string }> = {
   active: { label: "Active", tone: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" },
@@ -38,6 +45,15 @@ function daysLeft(m: PremiumMember): string {
 
 function Period({ m }: { m: PremiumMember }) {
   const title = m.total_days === null ? "No end date" : `${m.total_days} days from start to end`;
+  if (m.autopay) {
+    const badge = AUTOPAY_LABELS[m.autopay];
+    return (
+      <span className="flex flex-col items-start gap-1" title={title}>
+        <span className={`${PILL} ${badge.tone}`}>{badge.label}</span>
+        {m.next_charge_at && <span className="text-xs text-muted">Next charge {day(m.next_charge_at)}</span>}
+      </span>
+    );
+  }
   return <span title={title}>{PERIOD_LABELS[m.period]}</span>;
 }
 
@@ -46,6 +62,11 @@ function Source({ m }: { m: PremiumMember }) {
     <span>
       {m.source === "paid" ? "Paid" : "Granted"}
       {m.passes_bought > 1 && <span className="block text-xs text-muted">{m.passes_bought} passes bought</span>}
+      {(m.autopay_payments ?? 0) > 0 && (
+        <span className="block text-xs text-muted">
+          {m.autopay_payments === 1 ? "1 monthly payment" : `${m.autopay_payments} monthly payments`}
+        </span>
+      )}
     </span>
   );
 }

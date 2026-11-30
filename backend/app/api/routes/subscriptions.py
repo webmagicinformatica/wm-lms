@@ -15,6 +15,7 @@ from app.models.subscription_plan import SubscriptionPlanDefinition
 from app.models.user import Role, User
 from app.schemas.subscription import SubscriptionRead
 from app.services.mailer import trigger_email
+from app.services.premium_autopay import AutopayError, cancel_autopay, handle_webhook as handle_autopay_webhook
 from app.services.razorpay_client import (
     cancel_subscription as cancel_razorpay_subscription,
     cancel_subscription_best_effort,
@@ -111,6 +112,13 @@ async def cancel(
     subscription = await db.get(Subscription, subscription_id)
     if subscription is None or subscription.user_id != user.id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Subscription not found")
+    if subscription.autopay_state is not None:
+        # Premium auto-pay: stop future payments, keep the paid time
+        # (POST /api/premium/autopay/cancel is the usual way in).
+        try:
+            return await cancel_autopay(db, subscription.user_id)
+        except AutopayError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
     if subscription.status not in LIVE_STATUSES:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Subscription is not active")
 
@@ -174,6 +182,11 @@ async def subscription_webhook(request: Request, db: AsyncSession = Depends(get_
     )
     if subscription is None:
         return {"status": "ignored"}
+
+    # Premium monthly auto-pay (P7): its own rules (each payment extends
+    # Premium once; failures and cancellations keep the paid time).
+    if subscription.autopay_state is not None:
+        return {"status": await handle_autopay_webhook(db, subscription, event, payload)}
 
     current_end = entity.get("current_end")
     if current_end:

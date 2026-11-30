@@ -5,7 +5,8 @@ Visitors, page views, top pages and referrers (app.services.site_visits),
 new sign-ups, enrollments and top courses, active learners, lessons
 completed, certificates issued, quiz attempts and pass rate, new push
 subscribers, contact messages, "Notify me" sign-ups, new lesson ratings with
-their written reviews, Premium passes (name, plan, amount, New / Renewal / Granted), emails sent/failed and site errors.
+their written reviews, Premium passes (name, plan, amount, New / Renewal / Granted) with monthly auto-pay
+starts, renewals and cancellations, emails sent/failed and site errors.
 """
 
 import logging
@@ -32,6 +33,7 @@ from app.models.site_visit import SitePageView, SiteVisitor
 from app.models.youtube_click import YouTubeClick
 from app.models.user import Role, User
 from app.services.email_layout import AMBER, FONT, INK, LINE, MUTED, TEXT, button
+from app.services.premium_autopay import autopay_counts_between
 from app.services.premium_notifications import new_members_between
 from app.services.ratings import ReviewRow, reviews_between
 from app.services.site_visits import IST, today_ist
@@ -204,12 +206,23 @@ def _reviews_section(reviews: list[ReviewRow], site: str) -> str:
     return head + "".join(cards) + more + f'<p class="small"><a href="{site}/admin/ratings">See all ratings</a></p>'
 
 
-def _premium_section(members: list[dict], site: str) -> str:
+def _premium_section(members: list[dict], site: str, autopay: dict[str, int] | None = None) -> str:
     counts = {tag: sum(1 for m in members if m["tag"] == tag) for tag in ("New", "Renewal", "Granted")}
     split = ", ".join(
         f"{n} {label}" for n, label in ((counts["New"], "new"), (counts["Renewal"], "renewals" if counts["Renewal"] != 1 else "renewal"), (counts["Granted"], "granted")) if n
     )
-    head = f"<h2>Premium passes ({len(members)})</h2>" + (f'<p class="small">{split}</p>' if split else "")
+    autopay = autopay or {}
+    autopay_line = (
+        f"Monthly auto-pay: {autopay.get('started', 0)} started, {autopay.get('renewed', 0)} renewed, "
+        f"{autopay.get('cancelled', 0)} cancelled"
+        if any(autopay.values())
+        else ""
+    )
+    head = (
+        f"<h2>Premium passes ({len(members)})</h2>"
+        + (f'<p class="small">{split}</p>' if split else "")
+        + (f'<p class="small">{autopay_line}</p>' if autopay_line else "")
+    )
     if not members:
         return head + '<p class="small">No new Premium passes.</p>'
     cell = f"padding:8px 0;border-bottom:1px solid {LINE};font-family:{FONT};font-size:14px;color:{TEXT}"
@@ -274,6 +287,7 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
 
     reviews = await reviews_between(db, start, end)
     premium_members = await new_members_between(db, start, end)
+    autopay = await autopay_counts_between(db, start, end)
     low_reviews = sum(1 for r in reviews if r.rating <= 2)
 
     site = get_settings().frontend_base_url.rstrip("/")
@@ -312,7 +326,7 @@ async def build_report(db: AsyncSession, day: date) -> tuple[str, str]:
 {_tiles([("Active learners", now.active_learners, before.active_learners, "opened and finished a lesson"), ("Lessons completed", now.lessons_completed, before.lessons_completed),
          ("Quiz attempts", now.quiz_attempts, before.quiz_attempts, pass_rate), ("Certificates issued", now.certificates, before.certificates),
          ("Come-back reminders sent", now.reminders_sent, before.reminders_sent, "to students away a week or more"), ("Came back after a reminder", now.reminders_worked, before.reminders_worked, "opened a lesson again")])}
-{_premium_section(premium_members, site)}
+{_premium_section(premium_members, site, autopay)}
 {_reviews_section(reviews, site)}
 {_list_table("Most enrolled courses", [(t, c) for t, c in top_courses], "No new enrollments.")}
 {_list_table("Top pages", [(p, v) for p, v in top_pages], "No visits recorded yet.")}

@@ -5,7 +5,7 @@ import { useId, useRef } from "react";
 
 import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { cancelPremiumAction, extendPremiumAction } from "./actions";
+import { cancelAutopayAction, cancelPremiumAction, extendPremiumAction } from "./actions";
 import { formatDay as day, summaryItems, type PremiumMember } from "./premium-shared";
 
 const BUTTON =
@@ -33,6 +33,10 @@ export function MemberActions({ m, returnTo }: { m: PremiumMember; returnTo: str
   if (!live) state = m.status === "cancelled" ? "This pass was cancelled." : `This pass ended${m.ends ? ` on ${day(m.ends)}` : ""}.`;
   else if (m.ends === null) state = "Premium with no end date.";
   else state = `Premium until ${day(m.ends)} (${m.days_left === 1 ? "1 day" : `${m.days_left} days`} left).`;
+  const mandate = m.autopay === "active" || m.autopay === "pending" || m.autopay === "halted";
+  if (m.autopay === "active") state += m.next_charge_at ? ` Auto-pay on: next charge ${day(m.next_charge_at)}.` : " Auto-pay on.";
+  else if (m.autopay === "pending" || m.autopay === "halted") state += " Auto-pay: the last payment failed.";
+  else if (m.autopay) state += " Auto-pay is off.";
 
   return (
     <>
@@ -133,6 +137,25 @@ export function MemberActions({ m, returnTo }: { m: PremiumMember; returnTo: str
             <Link href={`/admin/subscriptions/${m.subscription_id}/edit`} className={BUTTON}>
               Set end date or note
             </Link>
+            {mandate && (
+              <form action={cancelAutopayAction.bind(null, m.subscription_id)}>
+                {hidden}
+                <ConfirmSubmitButton
+                  className={`${BUTTON} border-danger/40 text-danger hover:bg-danger/10`}
+                  title="Cancel this member's auto-pay?"
+                  message={
+                    <>
+                      Razorpay takes no more payments from {m.name}. They keep Premium until the date already paid for
+                      {m.ends ? ` (${day(m.ends)})` : ""}, and get an email that auto-pay is off.
+                    </>
+                  }
+                  confirmLabel="Cancel auto-pay"
+                  pendingLabel="Cancelling..."
+                >
+                  Cancel auto-pay
+                </ConfirmSubmitButton>
+              </form>
+            )}
             {live && (
               <form action={cancelPremiumAction.bind(null, m.subscription_id)}>
                 {hidden}

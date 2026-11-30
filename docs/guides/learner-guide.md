@@ -91,7 +91,28 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
 
 ## Premium Career
 
-₹399 for 30 days or ₹1,999 for a year (prepaid; it doesn't renew by itself). It adds:
+Three ways to pay on the Premium page:
+
+- **Monthly auto-pay, ₹399/month** (cancel anytime). You approve a mandate once in the Razorpay
+  window: **UPI AutoPay** (your UPI app), your **card**, or a **bank e-mandate**. The first ₹399 is paid straight
+  away and Premium starts at once; after that ₹399 is taken once a month, and Razorpay (or your UPI app/bank)
+  tells you before each payment. You get a receipt by email each month. If you already have a pass, you're still
+  charged ₹399 the day you turn auto-pay on and every month after; those months are added after your pass ends, so
+  you lose nothing.
+- **30-day pass, ₹399** and **1-year pass, ₹1,999**: paid once, they don't renew by themselves. Buying again adds
+  the time to your current Premium.
+
+**Manage or cancel auto-pay**: **My Profile → Account & security → Premium Career** shows "Auto-pay on · renews
+<date> · ₹399/month". **Cancel auto-pay** (you confirm first) stops all future payments straight away, and you keep
+Premium until the end of the month you've already paid for; we email you to confirm. You can turn it on again from
+the Premium page any time.
+
+**If a payment fails** (a paused UPI mandate, an expired card, not enough balance), we email you once. Razorpay
+tries again over the next few days; if those tries fail too, auto-pay is paused and we tell you so. Premium stays on until the date you've paid for. To switch payment method,
+turn auto-pay on again from the Premium page (the old mandate is cancelled), or buy a pass. While auto-pay is on you
+don't get "your pass is ending" reminders, because it renews by itself.
+
+Premium adds:
 
 (Privacy note: when you click a Get Premium or Upgrade button we count the click and which button it was, to learn
 which ones help. Click counting uses no third-party service: if you're signed in the click is linked to your account,

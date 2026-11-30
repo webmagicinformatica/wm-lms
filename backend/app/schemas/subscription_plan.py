@@ -20,6 +20,10 @@ class SubscriptionPlanDefinitionRead(BaseModel):
 class SubscriptionPlanDefinitionAdminRead(SubscriptionPlanDefinitionRead):
     feature_flags: dict[str, bool]
     razorpay_plan_id: str | None
+    # PREMIUM: the Razorpay plan behind monthly auto-pay and the price it was
+    # made for (P7-01). Empty until the first auto-pay sign-up.
+    autopay_razorpay_plan_id: str | None = None
+    autopay_plan_amount: Decimal | None = None
     updated_at: datetime
 
 
