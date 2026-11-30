@@ -59,6 +59,12 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   are sorted by fit with your target roles and pay, then by fewest skills to learn, each showing its skills to learn,
   with a **Verify your skills** box listing the skills those jobs ask for most (each linked to a course that
   teaches it) and **Finish a course** / **Your skills** buttons.
+- **Two free exam-prep courses** (Phase 6). **Terraform Associate (004) Prep** (8 domain sections) and **Kubernetes
+  Essentials for CKA and CKAD** (9 domain sections for the two exams, "Services and Networking" shared), each with
+  written lessons (HCL, CLI and YAML examples, exam tips, common traps), a five-question quiz per domain and a closing
+  "Check your readiness" lesson linking to the mock test pack and the free readiness check. Section names match the
+  mock test domains so the study plan can match them. Created by `create_terraform_associate_004_prep` and
+  `create_kubernetes_essentials_cka_ckad` (safe to re-run; they update in place) and linked to their certifications.
 
 ## 29 Nov 2026
 
