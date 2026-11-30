@@ -16,7 +16,8 @@ A run may take up to 40 minutes; every script is safe to run again.
 | `unpublish_sample_jobs` | Sets the 4 sample jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI) to draft; nothing deleted | none |
 | `fetch_jobs` | Runs the jobs feed now (company job boards → filters → AI review → approval queue), same as Admin → Job Feed & Approvals → Fetch now. Adds the starter companies if there are none | none |
 | `generate_job_assessments` | AI assessments for all published jobs (needs an active AI connection) | none |
-| `create_aws_cloud_practitioner_prep`, `create_azure_fundamentals_az_900_prep`, `create_terraform_associate_004_prep`, `create_kubernetes_essentials_cka_ckad` | Phase 6 (P6-04): create or update the four exam prep courses (sections, lessons, quizzes) and link each to its certification and mock test, so study plans can point to lessons. Safe to run again: re-running updates in place without duplicates | none |
+| `create_aws_cloud_practitioner_prep`, `create_azure_fundamentals_az_900_prep`, `create_terraform_associate_004_prep`, `create_kubernetes_essentials_cka_ckad` | Phase 6 (P6-04): create or update the four exam prep courses (new ones start as Coming soon; re-running keeps the status you set) (sections, lessons, quizzes) and link each to its certification and mock test, so study plans can point to lessons. Safe to run again: re-running updates in place without duplicates | none |
+| `set_course_status` | Changes a course's status, e.g. back to Coming soon while its videos aren't ready (public page with Notify me, no enrolment, not in the catalog) | course slugs, then the status, e.g. `docker-zero-to-pro COMING_SOON` |
 | `import_mock_tests` | Imports question banks from `backend/app/scripts/data/mock_tests/` (see docs/mock-tests.md); also possible from Admin → Mock Tests | none |
 | `setup_youtube_links` | Footer YouTube link and subscribe prompts | none |
 | `site_stats` | Prints site statistics | none |
