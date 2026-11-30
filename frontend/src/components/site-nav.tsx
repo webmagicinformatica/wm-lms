@@ -474,19 +474,31 @@ export type SiteNavProps = {
   jobsHref: string;
   /** Premium link: visitors and free learners only, while Premium is on. */
   premiumHref: string | null;
+  /** Built-in Mock tests link (null when mock tests are switched off). */
+  mockTestsHref: string | null;
 };
 
 /**
- * Desktop (xl+) site menu: Learn ▾ (mega menu), Jobs, Premium, then the
+ * Desktop (xl+) site menu: Learn ▾ (mega menu), Mock tests, Jobs, Premium, then the
  * admin's top links (Blog, Community...). How the admin Site Menu maps onto
  * this is documented in lib/site-menu.ts.
  */
-export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref }: SiteNavProps) {
+export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref, mockTestsHref }: SiteNavProps) {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
       <LearnMegaMenu menu={learn} pathname={pathname} />
+      {mockTestsHref && (
+        <Link
+          href={mockTestsHref}
+          className={linkClass(isActive(pathname, mockTestsHref))}
+          aria-current={isActive(pathname, mockTestsHref) ? "page" : undefined}
+        >
+          <QuizIcon className="hidden h-4 w-4 min-[1400px]:block" />
+          Mock tests
+        </Link>
+      )}
       <Link href={jobsHref} className={linkClass(isActive(pathname, "/jobs"))} aria-current={isActive(pathname, "/jobs") ? "page" : undefined}>
         <BriefcaseIcon className="hidden h-4 w-4 min-[1400px]:block" />
         {jobsLabel}
@@ -574,6 +586,7 @@ export function MobileNav({
   jobsLabel,
   jobsHref,
   premiumHref,
+  mockTestsHref,
   moved,
   loggedIn,
   isStudent = false,
@@ -738,6 +751,17 @@ export function MobileNav({
 
               <div className="my-2 border-t border-border" />
 
+              {mockTestsHref && (
+                <Link
+                  href={mockTestsHref}
+                  onClick={done}
+                  aria-current={isActive(pathname, mockTestsHref) ? "page" : undefined}
+                  className={rowClass(isActive(pathname, mockTestsHref))}
+                >
+                  <QuizIcon className="h-5 w-5 shrink-0 text-muted" />
+                  <span className="flex-1">Mock tests</span>
+                </Link>
+              )}
               <Link
                 href={jobsHref}
                 onClick={done}

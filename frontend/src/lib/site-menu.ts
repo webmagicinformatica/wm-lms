@@ -10,7 +10,8 @@ import type { MenuItem } from "@/lib/types";
  *   An admin dropdown whose links all point into the catalog (courses,
  *   learning paths, career tracks, certifications, mock tests) is replaced by
  *   it, as is any catalog link at the top level.
- * - **Jobs** and **Premium** are built in (Premium only for visitors and free
+ * - **Mock tests**, **Jobs** and **Premium** are built in (Mock tests unless
+ *   switched off in Site features; Premium only for visitors and free
  *   learners). An admin item pointing at /jobs gives the Jobs link its label.
  * - **Top links**: every other admin item stays in the top bar, in the
  *   admin's order (Blog, Community...), up to MAX_TOP_LINKS, plus other

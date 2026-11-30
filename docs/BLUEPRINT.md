@@ -362,6 +362,7 @@ reviewed independently, then integrated, tested and shipped together. Admin guid
 | 30 Nov | Practice pages: one per exam topic with 7+ questions left after the readiness set and samples, 5–8 shown; Quiz structured data (not FAQPage). |
 | 30 Nov | The four Phase 6 prep courses are free (like Docker Zero to Pro) and lead into the readiness check and Premium mock exams. |
 | 30 Nov | Footer links are checked at build time against the pages that exist; outside links always kept. |
+| 30 Nov | Mock tests get their own top-bar link (Learn, Mock tests, Jobs, Premium, Blog). Admins keep seeing the site without the Premium sales parts; use a private window to see the visitor view. |
 | 29 Nov | The YouTube subscribe link keeps the channel `@dabeerai` (the one allowed exception to "no mention of Dabeer"). |
 | 29 Nov | Courses show the **WebMagic Informatica team** as instructor (no personal name). Learner count and trust claims are kept but come from one admin setting (default 10K+) so they match everywhere. Onboarding adds CTC, skill self-rating and weak areas, optional WhatsApp, education. |
 | 29 Nov | Mock tests are **Premium-only** (no more ₹499 packs; existing buyers keep access); free 15-question readiness check per certification; Premium adds an AI tutor and study plan; build packs for CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900. |
