@@ -53,6 +53,7 @@ export type MockPracticeDomain = { name: string; slug: string; weight: number; q
 
 /** GET /api/mock-tests/{slug}/practice/{domain}: questions outside the readiness set and samples. */
 export type MockPracticePage = {
+  pack_id: string;
   certification_slug: string;
   certification_title: string;
   exam_code: string;
@@ -63,6 +64,8 @@ export type MockPracticePage = {
   domain: MockPracticeDomain;
   questions: MockSampleQuestion[];
   domains: MockPracticeDomain[];
+  /** The signed-in learner's readiness check; null when signed out. */
+  readiness: MockReadinessStatus | null;
 };
 
 /** How a learner has the full exams; null = no access. */

@@ -7,8 +7,9 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - **Practice questions by topic, "<exam> practice test" pages** (P6-05). Every published mock test pack now has a
   free public page per exam domain, `/mock-tests/<slug>/practice/<domain>`, with 5 to 8 questions, their answers
   and explanations (behind **Show answer and explanation**, but in the page for search engines), links to the other
-  topics and a closing **free readiness check** call to action. The questions are never in the readiness check or
-  among the 5 samples, a page shows a third of what is left in its domain (5 to 8), and a domain needs at least 10
+  topics and a closing **free readiness check** button that starts (or resumes) the check right there for
+  signed-in learners, or shows when the next one opens during the 7-day wait. The questions are never in the readiness check or
+  among the 5 samples, a page shows a third of what is left in its domain (5 to 8), and a domain needs at least 7
   unused questions to get a page, so most questions stay inside the full exams. Pages carry a canonical URL,
   schema.org `Quiz` and `BreadcrumbList` data and are listed in the sitemap (as is `/mock-tests`). Pack pages are
   now titled **"<exam code> practice test"** (title, heading, description) and have a **Practice questions by

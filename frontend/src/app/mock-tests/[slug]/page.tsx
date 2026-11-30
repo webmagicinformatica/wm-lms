@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // P6-05: the landing page targets "<exam code> practice test".
   return pageMetadata({
     title: `${pack.exam_code} Practice Test: Free Readiness Check and Mock Exams`,
-    description: `Free ${pack.exam_code} practice test: 15-question readiness check, practice questions with answers and ${pack.exams.length} timed mock exams for ${pack.certification_title}.`,
+    description: `Free ${pack.exam_code} practice test: a 15-question readiness check, practice questions with answers and ${pack.exams.length} timed mock exams.`,
     path: `/mock-tests/${slug}`,
   });
 }
@@ -102,7 +102,7 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
 
   /* ---------- the action panel ---------- */
   const readinessBlock = learner && (
-    <div className="flex flex-col gap-2 rounded-xl border border-border bg-background p-3">
+    <div id="readiness" className="flex scroll-mt-24 flex-col gap-2 rounded-xl border border-border bg-background p-3">
       <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
         <ClockIcon className="h-4 w-4 text-accent" /> Free readiness check
       </p>
@@ -267,12 +267,12 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
               <span className="w-fit rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
                 Free readiness check · {pack.exams.length} mock exams
               </span>
-              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {pack.exam_code} practice test
-                <span className="mt-1 block text-lg font-semibold tracking-normal text-muted sm:text-xl">
-                  {pack.certification_title}
-                </span>
-              </h1>
+              <div className="flex flex-col gap-1">
+                <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                  {pack.exam_code} practice test
+                </h1>
+                <p className="text-lg font-semibold text-muted sm:text-xl">{pack.certification_title}</p>
+              </div>
               <p className="max-w-2xl text-muted">
                 Find out if you&apos;re ready before you pay for the real exam. Start with a free 15-question readiness
                 check, then practise with {pack.exams.length} full-length timed exams, every answer explained.

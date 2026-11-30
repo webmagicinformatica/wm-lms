@@ -40,6 +40,7 @@ from sqlalchemy.orm import selectinload
 
 from app.config import get_settings
 from app.core.deps import get_current_user_optional, require_role
+from app.core.public_cache import invalidate
 from app.database import get_db
 from app.models.certification import Certification, CertificationCourse
 from app.models.course import Course, CourseStatus
@@ -51,6 +52,7 @@ from app.schemas.order import OrderCreateResponse
 from app.services.razorpay_client import create_order as create_razorpay_order
 from app.services.premium import has_premium
 from app.services.mock_readiness import (
+    PRACTICE_SITEMAP_CACHE,
     READINESS_MINUTES,
     READINESS_QUESTIONS,
     next_check_at,
@@ -138,6 +140,7 @@ class PracticeDomain(BaseModel):
 class PracticePage(BaseModel):
     """GET /api/mock-tests/{cert_slug}/practice/{domain_slug}."""
 
+    pack_id: UUID
     certification_slug: str
     certification_title: str
     exam_code: str
@@ -149,6 +152,8 @@ class PracticePage(BaseModel):
     questions: list[SampleQuestion]
     # Every domain with a practice page, this one included, in exam order.
     domains: list[PracticeDomain]
+    # The signed-in learner's readiness check (so the page can start it).
+    readiness: ReadinessStatus | None = None
 
 
 class RelatedCourse(BaseModel):
@@ -606,6 +611,7 @@ async def get_practice_page(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Practice questions not found")
     name, slug, weight, questions = current
     return PracticePage(
+        pack_id=pack.id,
         certification_slug=pack.certification.slug,
         certification_title=pack.certification.title,
         exam_code=pack.exam_code,
@@ -616,6 +622,7 @@ async def get_practice_page(
         domain=PracticeDomain(name=name, slug=slug, weight=weight, question_count=len(questions)),
         questions=[_sample(q) for q in questions],
         domains=[PracticeDomain(name=n, slug=s, weight=w, question_count=len(qs)) for n, s, w, qs in sets],
+        readiness=await readiness_status(db, pack, user) if user is not None else None,
     )
 
 
@@ -856,6 +863,7 @@ async def admin_update_pack(
     for field, value in payload.model_dump(exclude_none=True).items():
         setattr(pack, field, value)
     await db.commit()
+    invalidate(PRACTICE_SITEMAP_CACHE)
     return next(p for p in await admin_list_packs(admin, db) if p.id == pack_id)
 
 
@@ -1026,6 +1034,7 @@ async def admin_update_question(
     q.explanation = (payload.explanation or "").strip() or None
     q.references = payload.references
     await db.commit()
+    invalidate(PRACTICE_SITEMAP_CACHE)
     return {"id": q.id}
 
 
@@ -1050,6 +1059,7 @@ async def admin_add_question(
     )
     db.add(q)
     await db.commit()
+    invalidate(PRACTICE_SITEMAP_CACHE)
     return {"id": q.id}
 
 
@@ -1062,6 +1072,7 @@ async def admin_delete_question(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Question not found")
     await db.delete(q)
     await db.commit()
+    invalidate(PRACTICE_SITEMAP_CACHE)
 
 
 @router.post("/admin/mock-tests/import")
@@ -1091,4 +1102,5 @@ async def admin_import(
         return {"ok": False, "problems": problems[:200], "log": []}
     log = await import_pack(db, name, data)
     await db.commit()
+    invalidate(PRACTICE_SITEMAP_CACHE)
     return {"ok": not any(line.startswith("SKIP") for line in log), "problems": [], "log": log}

@@ -71,5 +71,29 @@ Date: 30 Nov 2026. Branch `wip/p6-growth` from `8adbbfc`. Servers: backend :8423
   `Quiz` is the schema for practice problems.
 - The route list is inlined at build time through `next.config.ts` `env`; if it were ever missing,
   `isAppRoute` allows every link rather than hiding the footer.
-- Independent review by a different agent: to be run by the orchestrator on this branch (not done inside this
-  stream).
+- Independent review by a different agent: done; findings and fixes below.
+
+## Review fixes (round 2)
+
+Re-checked on a fresh scratch copy of `lms` (`p6gr2`, dropped afterwards), servers :8423 / :4423.
+
+| Finding | Outcome |
+|---|---|
+| Three Phase 6 migrations share `down_revision = f1c5a7d3e9b2` (multiple heads after merge) | **Deferred to merge time**, not changed here: which branch lands first isn't known on this branch. Whoever merges second sets `a6e2c8f4b1d7`'s `down_revision` to the head already on `main` (or adds an `alembic merge` revision) and confirms `alembic heads` shows one head. On this branch: one head, up/down/up ok. |
+| `PRACTICE_MIN_LEFT = 10` dropped domains with 7–9 questions left (404s) | Fixed: `PRACTICE_MIN_LEFT = PRACTICE_MIN + 2` (7). Local data now has a page for **every** domain: 29/29 (CKAD 5/5, Terraform 8/8, incl. "Maintain infrastructure with Terraform" with exactly 7 left). New unit test `test_mid_sized_domain_gets_a_page`. The decision row for the threshold is left for the tracker/BLUEPRINT update (not edited in this stream). |
+| Meta descriptions cut at 160 chars | Fixed: pack page "Free CKAD practice test: a 15-question readiness check, practice questions with answers and 2 timed mock exams." (111); practice page "`n` free `code` practice questions on `domain` with answers and explanations, plus a free readiness check." All 29 practice pages checked in the browser: none cut, longest 158. |
+| Practice CTA only linked to the pack page | Fixed: the practice API now returns `pack_id` and the learner's `readiness`; the button is `StartReadinessButton` (starts, or resumes a running check), during the 7-day wait it shows "Your next check opens on <date>" and a link to the last score. Other signed-in roles get "Go to the free readiness check" → `/mock-tests/<slug>#readiness` (new anchor on the pack page). Visitors' sign-up link now returns them to the practice page. |
+| `normalize_youtube_url` 500 on a non-string | **Skipped** at the owner's instruction ("Skip fifth"). |
+| Browser pattern and server rule disagreed | Fixed: the pattern is case-insensitive for scheme and host (as the server), allows `/watch/?v=`, and after a youtu.be/Shorts ID only an optional `/` then `?`/`#`; after a watch ID only `&`/`#`. Checked 12 URLs against both (node with the `v` flag vs. the Python function): identical verdicts. Matching cases added to `test_normalize_youtube_url`. |
+| Sitemap loads every question per request | Fixed: practice sitemap entries cached in-process (`PRACTICE_SITEMAP_CACHE`, 10 min), invalidated by the admin pack PATCH, question add/edit/delete and import. Checked: unpublishing CKAD removes its 5 entries on the next request, republishing brings them back. The practice API itself still loads one pack per request, like `get_pack` (left as is). |
+| `markdownToText` flattened code | Fixed: fence content kept verbatim with line breaks. The CKAD kustomization question's Quiz text now reads `images:\n- name: nginx\n  newTag: "1.27"`. |
+| h1 read "CKAD practice testCertified Kubernetes…" | Fixed: certification title moved to a `<p>` under the h1; h1 text is exactly "CKAD practice test". |
+| Career home copy left out half-weight self-added skills | Fixed in the prompt ("Verified skills (from courses you finish and mock exams you pass) count fully; skills you add yourself count half.") and in the learner guide. |
+| Tracker / BLUEPRINT process | Not changed here (this stream may not edit `docs/TRACKER.md` or `docs/BLUEPRINT.md`). For the PR: P6-05, P6-06, P6-09 → done with the PR number; decision rows: practice threshold 7 (`PRACTICE_MIN + 2`), Quiz JSON-LD instead of FAQPage, footer route list built from `src/app`. |
+
+Checks after the fixes: `tsc` clean; eslint on changed files clean; backend import ok; unit tests 5/5; `alembic heads` one
+head, upgrade → downgrade -1 → upgrade ok; API script (practice page anon/student/free, readiness status, sitemap
+cache + invalidation) ok; Playwright `p6gr_shots.mjs` 35/35 and `p6gr_shots2.mjs` 15/15 (1280 and 390, light and
+dark, no horizontal scroll). New screenshots: `practice-cta-anon-*`, `practice-cta-learner-*`,
+`practice-cta-cooldown-{desktop,phone}[-dark]`, `pack-top-{desktop,phone}[-dark]` (replaced). The Career home change
+is copy only and was not re-screenshotted.

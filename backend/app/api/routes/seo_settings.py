@@ -15,9 +15,27 @@ from app.models.seo_settings import SeoSettings
 from app.models.user import Role, User
 from app.core.public_cache import cached, invalidate
 from app.schemas.seo_settings import SeoSettingsRead, SeoSettingsUpdate, SitemapEntry, SitemapUrls
-from app.services.mock_readiness import practice_sets
+from app.services.mock_readiness import PRACTICE_SITEMAP_CACHE, practice_sets
 
 router = APIRouter(prefix="/api", tags=["seo-settings"])
+
+PRACTICE_SITEMAP_TTL = 600.0
+
+
+async def _practice_entries(db: AsyncSession) -> list[SitemapEntry]:
+    packs = await db.scalars(
+        select(MockTestPack)
+        .where(MockTestPack.is_published.is_(True))
+        .options(
+            selectinload(MockTestPack.certification),
+            selectinload(MockTestPack.exams).selectinload(MockExam.questions),
+        )
+    )
+    return [
+        SitemapEntry(loc=f"/mock-tests/{pack.certification.slug}/practice/{slug}", lastmod=pack.created_at)
+        for pack in packs
+        for _name, slug, _w, _qs in practice_sets(pack)
+    ]
 
 
 async def _get_settings(db: AsyncSession) -> SeoSettings:
@@ -124,19 +142,9 @@ async def get_public_sitemap_urls(db: AsyncSession = Depends(get_db)) -> Sitemap
         )
         entries += [SitemapEntry(loc=f"/mock-tests/{slug}", lastmod=created_at) for slug, created_at in rows]
         # Practice questions by topic (P6-05): one page per pack and domain.
-        packs = await db.scalars(
-            select(MockTestPack)
-            .where(MockTestPack.is_published.is_(True))
-            .options(
-                selectinload(MockTestPack.certification),
-                selectinload(MockTestPack.exams).selectinload(MockExam.questions),
-            )
-        )
-        for pack in packs:
-            entries += [
-                SitemapEntry(loc=f"/mock-tests/{pack.certification.slug}/practice/{slug}", lastmod=pack.created_at)
-                for _name, slug, _w, _qs in practice_sets(pack)
-            ]
+        # Working these out loads every question of every published pack, so
+        # the list is cached and dropped when a pack or question changes.
+        entries += await cached(PRACTICE_SITEMAP_CACHE, lambda: _practice_entries(db), ttl=PRACTICE_SITEMAP_TTL)
 
     if settings.sitemap_include_blog:
         rows = await db.execute(

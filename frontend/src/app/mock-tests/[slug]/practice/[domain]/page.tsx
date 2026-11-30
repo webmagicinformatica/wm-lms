@@ -7,8 +7,9 @@ import { markdownToText } from "@/lib/mini-markdown";
 import { signupHref } from "@/lib/next-path";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
-import type { MockPracticePage, MockSampleQuestion } from "@/lib/mock-tests";
+import { indiaDate, type MockPracticePage, type MockSampleQuestion } from "@/lib/mock-tests";
 import { SampleQuestion } from "@/components/mock-tests/sample-question";
+import { StartReadinessButton } from "@/components/mock-tests/start-readiness-button";
 import { CheckCircleIcon, ChevronRightIcon, ClockIcon, QuizIcon } from "@/components/ui/icons";
 
 type Params = Promise<{ slug: string; domain: string }>;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const page = await load(slug, domain);
   return pageMetadata({
     title: `${page.exam_code} Practice Questions: ${page.domain.name} (with Answers)`,
-    description: `${page.questions.length} free ${page.exam_code} practice questions on ${page.domain.name}, with answers and explanations. Then check if you're ready with a free 15-question ${page.exam_code} readiness check.`,
+    description: `${page.questions.length} free ${page.exam_code} practice questions on ${page.domain.name} with answers and explanations, plus a free readiness check.`,
     path: practicePath(slug, domain),
   });
 }
@@ -75,6 +76,46 @@ export default async function PracticeDomainPage({ params }: { params: Params })
   const url = `${siteUrl}${practicePath(slug, domain)}`;
   const packHref = `/mock-tests/${slug}`;
   const others = page.domains.filter((d) => d.slug !== page.domain.slug);
+  const readiness = page.readiness;
+  const latest = readiness?.latest ?? null;
+  const ctaLink =
+    "inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-foreground hover:bg-accent-hover";
+  // The main button: sign up, start (or resume) the check right here, or say
+  // when the next one opens during the 7-day wait.
+  let cta: React.ReactNode;
+  if (!session) {
+    cta = (
+      <Link href={signupHref(practicePath(slug, domain))} className={ctaLink}>
+        Sign up free to take the check
+      </Link>
+    );
+  } else if (readiness?.can_start && (session.role === "STUDENT" || session.role === "ADMIN")) {
+    cta = (
+      <StartReadinessButton
+        packId={page.pack_id}
+        resumeAttemptId={readiness.running_attempt_id}
+        label={latest ? "Retake the readiness check" : "Take the free readiness check"}
+        className="w-full sm:w-64"
+      />
+    );
+  } else if (readiness?.next_available_at) {
+    cta = (
+      <div className="flex flex-col gap-1 text-sm sm:items-end sm:text-right">
+        <p className="text-muted">Your next check opens on {indiaDate(readiness.next_available_at)}.</p>
+        {latest && latest.percent !== null && (
+          <Link href={`/mock-tests/readiness/${latest.id}`} className="font-semibold text-accent hover:text-accent-hover">
+            Your last score: {latest.percent}% →
+          </Link>
+        )}
+      </div>
+    );
+  } else {
+    cta = (
+      <Link href={`${packHref}#readiness`} className={ctaLink}>
+        Go to the free readiness check
+      </Link>
+    );
+  }
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -158,12 +199,7 @@ export default async function PracticeDomainPage({ params }: { params: Params })
             </ul>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:items-end">
-            <Link
-              href={session ? packHref : signupHref(packHref)}
-              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-foreground hover:bg-accent-hover"
-            >
-              {session ? "Take the free readiness check" : "Sign up free to take the check"}
-            </Link>
+            {cta}
             <Link href={packHref} className="text-center text-sm font-semibold text-accent hover:text-accent-hover">
               {page.exam_count} full {page.exam_code} exams →
             </Link>

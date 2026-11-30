@@ -183,9 +183,10 @@ with the assistant switch off, nobody sees an Ask AI tab.
 - **Practice questions by topic** (for search traffic): every published pack gets a free public page per exam
   domain, `/mock-tests/<certification>/practice/<domain>`, with 5 to 8 questions and their explanations, picked
   automatically from questions that are neither in the readiness check nor among the 5 samples. A domain needs at
-  least 10 such questions to get a page, and a page shows a third of them (5 to 8), so most questions stay in the
+  least 7 such questions to get a page, and a page shows a third of them (5 to 8), so most questions stay in the
   full exams. Nothing to set up: the pages, the topic list on the pack page and the sitemap entries follow the
-  pack's domains and questions. Adding questions can change which ones a page shows. The pack page itself is
+  pack's domains and questions (the sitemap catches up at once when you edit or import a pack here, or within 10
+  minutes otherwise). Adding questions can change which ones a page shows. The pack page itself is
   titled "<exam code> practice test" for search.
 
 ### Videos in lessons and blog posts

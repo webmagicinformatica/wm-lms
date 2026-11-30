@@ -18,9 +18,9 @@ Practice questions by topic (P6-05)
   traffic. They come only from questions that are neither in the readiness
   set nor among the 5 samples, so the free check stays a fair test. A page
   shows a third of what is left in its domain, between 5 and 8 questions
-  (evenly spaced, so the choice is deterministic), and a domain with fewer
-  than PRACTICE_MIN_LEFT left gets no page, so most of each domain stays
-  inside the full exams.
+  (evenly spaced, so the choice is deterministic). A domain with fewer than
+  PRACTICE_MIN_LEFT (7) left gets no page, so a page never shows (almost)
+  all of what is left; bigger domains keep about two thirds for the exams.
 
 Study plan (P2-39)
   Exam domains ranked weakest first, each linked to up to 3 lessons from our
@@ -69,7 +69,9 @@ READINESS_REVIEWED = 3
 SAMPLE_COUNT = 5
 PRACTICE_MIN = 5
 PRACTICE_MAX = 8
-PRACTICE_MIN_LEFT = 10  # a domain needs this many unused questions for a practice page
+PRACTICE_MIN_LEFT = PRACTICE_MIN + 2  # a domain needs this many unused questions for a practice page
+# public_cache key of the practice-page sitemap entries; dropped when packs change.
+PRACTICE_SITEMAP_CACHE = "sitemap-practice"
 TUTOR_DAILY_LIMIT = 30
 STUDY_MATCH_RETRY = timedelta(hours=24)  # retry the AI after a keyword fallback
 STUDY_LOCK_NS = 0x4D4B5354  # pg advisory lock namespace for study matching ("MKST")

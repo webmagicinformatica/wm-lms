@@ -60,15 +60,20 @@ Public, indexable pages for search traffic: `/mock-tests/<cert-slug>/practice/<d
 
 - Selection (`services/mock_readiness.practice_sets`): the pack's questions minus the readiness set and the 5
   samples; per named domain (the pack's `domains` list; questions outside it are never used), if at least
-  `PRACTICE_MIN_LEFT` (10) are left, `len // 3` clamped to 5–8 questions evenly spaced through the domain's list.
+  `PRACTICE_MIN_LEFT` (7, i.e. `PRACTICE_MIN` + 2) are left, `len // 3` clamped to 5–8 questions evenly spaced through the domain's list.
   Deterministic, like the readiness set.
 - Domain slug: lowercase, non-alphanumerics to `-` (`domain_slug`); a clash gets `-2`.
 - Page: questions with answers in the HTML (`<details>`), topic chips, readiness-check CTA (sign-up link for
-  visitors, pack page for signed-in learners), sibling topics, canonical URL, `Quiz` (each `Question` with
+  visitors; for signed-in learners `StartReadinessButton` starts or resumes the check in place, using `pack_id`
+  and `readiness` from the practice API, or the date the next check opens during the 7-day wait), sibling topics, canonical URL, `Quiz` (each `Question` with
   `suggestedAnswer` / `acceptedAnswer` and the explanation as `answerExplanation`) and `BreadcrumbList` JSON-LD.
   FAQPage was not used: Google only shows FAQ results for government and health sites.
 - The pack page (`GET /api/mock-tests/{slug}` → `practice_domains`) lists the topics; the sitemap lists every
-  page (backend `/api/public/sitemap-urls`).
+  page (backend `/api/public/sitemap-urls`; those entries load every question of every published pack, so they
+  are cached in-process under `PRACTICE_SITEMAP_CACHE` for 10 minutes and invalidated by the admin pack/question
+  edit, add, delete and import endpoints).
+- Quiz `text` comes from `markdownToText`: inline marks and list markers removed, but code-fence content kept
+  verbatim with its line breaks (YAML stays YAML).
 
 ## Premium extras on a full exam
 

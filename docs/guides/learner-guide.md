@@ -100,9 +100,11 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
   **applications by stage** with **follow-ups due** (applied a week ago or more and still waiting), and your
   latest **mock-test result** with the pass mark and your weakest area. You land here after onboarding. On
   the free plan the page shows a blurred preview with one **Get Premium** button.
-  Until you have a **verified skill** (from a course you finish or a mock exam you pass) there are no match
-  scores yet: the jobs that fit your target roles and pay come first, each showing the skills it asks for, and a
-  **Verify your skills** box lists the skills those jobs ask for most. Tap a skill with a book icon to open a
+  Verified skills (from courses you finish and mock exams you pass) count fully in match scores; skills you add
+  to your profile yourself count half. Until you have a **verified skill**, jobs are ranked by fit instead: the
+  jobs that fit your target roles and pay come first, each showing the skills it asks for (with a match score
+  only if your own skills already earn one), and a **Verify your skills** box lists the skills those jobs ask
+  for most. Tap a skill with a book icon to open a
   course that teaches it, or **Finish a course** to carry on learning.
 
 - **Jobs for you**: jobs matched to your verified skills, from companies' own career pages, with your

@@ -132,7 +132,8 @@ function SkillsToLearn({ skills }: { skills: SkillToLearn[] }) {
       <div className="flex flex-col gap-1">
         <p className="text-sm font-semibold text-foreground">Verify your skills to see how well you match</p>
         <p className="text-sm text-muted">
-          Match scores count skills from courses you finish and mock exams you pass.
+          Verified skills (from courses you finish and mock exams you pass) count fully; skills you add yourself count
+          half.
           {skills.length > 0 ? " These are the skills the jobs that fit you ask for most:" : ""}
         </p>
       </div>
