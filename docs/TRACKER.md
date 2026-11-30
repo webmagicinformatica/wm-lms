@@ -116,7 +116,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-11 | done | Decision: the four prep courses are free, like Docker Zero to Pro; they lead into the readiness check and Premium mock exams | Decision | Claude |
 | P6-12 | done | Decision: footer links are checked against the pages that exist when the site is built (links to other sites always kept) | Decision | Claude |
 | P6-13 | done | An admin's 2FA reset of another account emails that account (editable "two_step_reset" email), so a reset from a stolen admin session is noticed (#127) | Security | Claude |
-| P6-14 | todo | Deleting a course that has community posts fails with a 500 (foreign key community_posts.course_id; seen 28 Nov in the error log). Show a clear message, or archive instead of delete | Backend | Claude |
+| P6-14 | done | Deleting a course that has community posts fails with a 500 (foreign key community_posts.course_id; seen 28 Nov in the error log). Show a clear message, or archive instead of delete. Already fixed by P2-28 (clear 409 since then); the error-log row predates that fix | Backend | Claude |
 
 ## Phase 3 · Admin clarity
 
