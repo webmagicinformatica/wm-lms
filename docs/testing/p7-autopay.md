@@ -87,6 +87,19 @@ Re-run after the fixes: backend import ok; one alembic head; upgrade → downgra
 pytest 27 passed + 4 skipped without a DB, 31 passed with the scratch copy and 31 passed on a fresh database migrated
 from empty; `tsc` and `eslint src` clean; Playwright 1280/390 (see below) no horizontal scroll.
 
+## Re-review fixes (of `23afe0d`)
+
+| # | Finding | Fix | Covered by |
+|---|---|---|---|
+| 1 | Razorpay calls had no timeout while DB locks are held | the SDK client uses a `requests.Session` that sets `timeout=(5, 20)` on every call; a timeout becomes `AutopayError` 502 | unit tests: the timeout is passed; a `ReadTimeout` → clean 502 |
+| 2 | Sign-up held the global plan row lock during `create_subscription` | `ensure_autopay_plan` is a plain read when the plan exists; only a new price locks, re-checks, creates and commits, before the per-learner lock and the subscription call | existing tests (plan made once; new plan on a price change) |
+| 3 | An abandoned `created` subscription could block a restart forever | checkouts get `expire_by` = now + 1 h; replacing an unpaid checkout Razorpay won't cancel is allowed when a fetch shows `created`, `paid_count` 0 and `expire_by` passed or within the hour (not when paid, far off, or authenticated); what to verify in Razorpay test mode is listed in HANDOFF | DB test `test_unpaid_checkout_expiry_and_stuck_second_mandate` |
+| 4 | A paid second mandate whose cancel failed (still `created`/`abandoned`, ACTIVE) was invisible and uncancellable | `mandate_clause()` includes such rows in `mandate_rows` (profile/admin, cancel-all, "already on", second-mandate check) | same DB test: start → 409, Cancel auto-pay cancels both |
+| 5 | Edited email seed only reaches DBs that hadn't run the migration | noted in HANDOFF (production hadn't) | docs |
+
+Re-run: backend import ok; alembic one head, upgrade → downgrade -1 → upgrade ok on a scratch copy; pytest 29 passed +
+5 skipped without a DB, 34 passed with the scratch copy. No frontend changes in this round.
+
 ## Screenshots
 
 `docs/screenshots/p7-autopay/`: `premium-free-1280`, `premium-free-390`, `premium-visitor-390`,

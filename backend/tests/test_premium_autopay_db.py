@@ -42,8 +42,8 @@ class FakeRazorpay:
         self.plans.append(plan)
         return plan
 
-    def create_subscription(self, plan_id, notes=None):
-        sub = {"id": f"sub_test_{uuid.uuid4().hex[:10]}", "plan_id": plan_id, "notes": notes or {}}
+    def create_subscription(self, plan_id, notes=None, expire_by=None):
+        sub = {"id": f"sub_test_{uuid.uuid4().hex[:10]}", "plan_id": plan_id, "notes": notes or {}, "expire_by": expire_by}
         self.subscriptions.append(sub)
         return sub
 
@@ -53,7 +53,11 @@ class FakeRazorpay:
         self.cancelled.append((sub_id, cancel_at_cycle_end))
         return {"id": sub_id, "status": "cancelled"}
 
+    fetch_override = None  # what fetch_subscription returns, when set
+
     def fetch_subscription(self, sub_id):
+        if self.fetch_override is not None:
+            return {"id": sub_id, **self.fetch_override}
         return {"id": sub_id, "status": "active" if self.cancel_fails else "cancelled"}
 
     def verify_subscription_signature(self, sub_id, payment_id, signature):
@@ -540,6 +544,87 @@ def test_one_mandate_per_learner(env):
                     f_sub = await db.scalar(select(Subscription).where(Subscription.razorpay_subscription_id == f_id))
                     assert f_sub.autopay_state == "active"
                     fake.cancel_fails = False
+            finally:
+                await _cleanup(db, users, saved)
+
+    run(scenario)
+
+
+def test_unpaid_checkout_expiry_and_stuck_second_mandate(env):
+    """Re-review: checkouts carry expire_by (1 hour); an unpaid checkout Razorpay
+    won't cancel but can't charge (created, paid_count 0, expire_by within the
+    hour) is replaceable; a paid second mandate whose cancel failed stays
+    visible and cancellable."""
+    fake, sent = env
+
+    async def scenario():
+        import httpx
+        from sqlalchemy import select
+
+        from app.database import AsyncSessionLocal
+        from app.main import app
+        from app.models.subscription import Subscription
+        from app.models.user import Role
+
+        async with AsyncSessionLocal() as db:
+            users, tokens, saved = await _setup(db, {"g": Role.STUDENT})
+            uid = users["g"].id
+            try:
+                async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+                    auth = {"Authorization": f"Bearer {tokens['g']}"}
+
+                    async def rows():
+                        db.expire_all()
+                        return {
+                            s.razorpay_subscription_id: s
+                            for s in await db.scalars(select(Subscription).where(Subscription.user_id == uid))
+                        }
+
+                    before = datetime.now(UTC)
+                    first_id = (await client.post("/api/premium/autopay", headers=auth)).json()["subscription_id"]
+                    expire_by = fake.subscriptions[-1]["expire_by"]
+                    assert before + timedelta(minutes=59) <= datetime.fromtimestamp(expire_by, UTC) <= datetime.now(UTC) + timedelta(hours=1)
+
+                    # Razorpay refuses the cancel; the checkout is unpaid and lapses within the hour: replaced.
+                    fake.cancel_fails = True
+                    fake.fetch_override = {"status": "created", "paid_count": 0, "expire_by": expire_by}
+                    r = await client.post("/api/premium/autopay", headers=auth)
+                    assert r.status_code == 201, r.text
+                    assert (await rows())[first_id].autopay_state == "abandoned"
+                    second_id = r.json()["subscription_id"]
+
+                    # ... but not one that's been paid for, or whose window is far off.
+                    for override in (
+                        {"status": "created", "paid_count": 1, "expire_by": expire_by},
+                        {"status": "created", "paid_count": 0, "expire_by": int((datetime.now(UTC) + timedelta(days=2)).timestamp())},
+                        {"status": "authenticated", "paid_count": 0, "expire_by": expire_by},
+                    ):
+                        fake.fetch_override = override
+                        assert (await client.post("/api/premium/autopay", headers=auth)).status_code == 502
+                        assert (await rows())[second_id].autopay_state == "created"
+                    fake.cancel_fails = False
+                    fake.fetch_override = None
+
+                    # The second checkout is paid: auto-pay on. Then the first one gets paid too and
+                    # Razorpay won't cancel it: it stays a paid "abandoned" row with a live mandate...
+                    data, headers = signed("subscription.charged", second_id, {"id": f"pay_g1_{RUN}", "amount": 39900, "status": "captured"})
+                    assert (await client.post("/api/subscriptions/webhook", content=data, headers=headers)).json() == {"status": "ok"}
+                    fake.cancel_fails = True
+                    data, headers = signed("subscription.charged", first_id, {"id": f"pay_g2_{RUN}", "amount": 39900, "status": "captured"})
+                    assert (await client.post("/api/subscriptions/webhook", content=data, headers=headers)).json() == {"status": "ok"}
+                    current = await rows()
+                    assert current[first_id].autopay_state == "abandoned" and current[first_id].status.value == "ACTIVE"
+                    assert any(m == "second_mandate" and "COULD NOT" in msg for m, msg in fake.errors)
+                    fake.cancel_fails = False
+
+                    # ... which blocks a new start and is cancelled along with the other one.
+                    assert (await client.post("/api/premium/autopay", headers=auth)).status_code == 409
+                    fake.cancelled.clear()
+                    r = await client.post("/api/premium/autopay/cancel", headers=auth)
+                    assert r.status_code == 200, r.text
+                    assert {sid for sid, _ in fake.cancelled} == {first_id, second_id}
+                    current = await rows()
+                    assert current[first_id].autopay_state == current[second_id].autopay_state == "cancelled"
             finally:
                 await _cleanup(db, users, saved)
 

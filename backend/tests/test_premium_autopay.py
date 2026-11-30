@@ -115,3 +115,41 @@ def test_late_failure_events_for_a_paid_month_are_stale():
     assert is_stale_failure(None, 2, t - timedelta(hours=1), t)
     assert not is_stale_failure(None, 2, t + timedelta(hours=1), t)
     assert not is_stale_failure(None, 0, t, None)
+
+
+def test_razorpay_calls_have_a_timeout(monkeypatch):
+    import requests
+
+    seen = {}
+
+    def fake_request(self, method, url, **kwargs):
+        seen.update(kwargs)
+        raise requests.exceptions.ConnectTimeout("slow")
+
+    monkeypatch.setattr(requests.Session, "request", fake_request)
+    monkeypatch.setattr(razorpay_client, "_client", None)
+    try:
+        try:
+            razorpay_client.get_client().subscription.fetch("sub_x")
+        except requests.exceptions.Timeout:
+            pass
+        assert seen["timeout"] == razorpay_client.RAZORPAY_TIMEOUT == (5, 20)
+    finally:
+        razorpay_client._client = None
+
+
+def test_razorpay_timeout_becomes_a_clean_502(monkeypatch):
+    import asyncio
+
+    import requests
+
+    from app.services.premium_autopay import AutopayError, _razorpay
+
+    def slow():
+        raise requests.exceptions.ReadTimeout("slow")
+
+    try:
+        asyncio.run(_razorpay(slow))
+        raise AssertionError("expected AutopayError")
+    except AutopayError as exc:
+        assert exc.status_code == 502 and "Razorpay" in exc.detail

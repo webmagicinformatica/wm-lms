@@ -310,8 +310,9 @@ Admins and instructors only. Spec and security model: the docstring of `backend/
   ignores auto-pay rows (old-plan logic).
 - **Razorpay plan (P7-01).** `subscription_plan_definitions.autopay_razorpay_plan_id` / `autopay_plan_amount` on the
   PREMIUM row (separate from the old-plan `razorpay_plan_id`). `ensure_autopay_plan` creates a monthly plan on the
-  first sign-up, reuses it while the price is unchanged, and makes a new one (under a row lock) after a price change;
-  existing subscribers keep their plan and price.
+  first sign-up, reuses it while the price is unchanged (a plain read, no lock), and makes a new one after a price
+  change in a short transaction of its own (row lock, re-check, create, commit) that ends before the sign-up takes
+  any other lock or creates the subscription; existing subscribers keep their plan and price.
 - **Checkout (P7-02).** `POST /api/premium/autopay` → Razorpay subscription (`total_count` 120, notes `user_id`,
   `kind=premium_autopay`) + local CREATED row, all under a per-learner advisory lock (`pg_advisory_xact_lock`,
   namespace "APPY"), so a double click or two tabs are serialised → `{subscription_id, key_id, amount, currency, name}`; the browser opens
@@ -321,12 +322,19 @@ Admins and instructors only. Spec and security model: the docstring of `backend/
   cancelled at Razorpay **strictly** and replaced, which is also how a member changes payment method. Strict means
   the cancel must succeed or Razorpay must report the subscription already cancelled/completed/expired; otherwise
   nothing new is started (502, "we didn't start a new one"), so a learner never holds two mandates.
+  Every checkout is created with `expire_by` = now + 1 hour, so an unpaid one lapses at Razorpay. When replacing an
+  unpaid checkout that Razorpay won't cancel, a fetch showing `status: created`, `paid_count: 0` and `expire_by`
+  passed or within the hour counts as replaceable (it can't charge by itself; if it is paid in that last stretch
+  anyway, the second-mandate rule below stops it).
 - **One mandate per learner.** If a first payment still lands on a second auto-pay while another has a mandate
   (e.g. paid in another tab), `apply_charge` keeps the month paid for, cancels that subscription at Razorpay at once,
-  marks it `replaced` and logs an error in Settings → System → Error log (`premium_autopay` / `second_mandate`) so an admin can decide
+  marks it `replaced` and logs an error in Settings → System → Error log (if Razorpay refuses that cancel too, the row
+  stays `created`/`abandoned` with status ACTIVE and still counts as a mandate: `mandate_clause()` includes such paid
+  rows, so the learner and admins see it, can't start a third, and Cancel auto-pay stops it) (`premium_autopay` / `second_mandate`) so an admin can decide
   on a refund. `cancel_autopay` cancels every mandate the learner has; My Profile / Admin show the live one.
-- **Razorpay calls** run in a worker thread (`asyncio.to_thread`); SDK or network errors become a 502 with a plain
-  message, never a raw 500. `GET /api/premium` adds
+- **Razorpay calls** run in a worker thread (`asyncio.to_thread`) with a `(5, 20)` second connect/read timeout on
+  every request (`razorpay_client._TimeoutSession`, the SDK sets none), since some run while database locks are held;
+  SDK, network and timeout errors become a 502 with a plain message, never a raw 500. `GET /api/premium` adds
   `autopay_available` and `autopay {state, amount, currency, paid_until, next_charge_at}`.
 - **Pass + auto-pay overlap: extend, not start later.** The first auto-pay month starts at the later of now and the
   end of any other live pass (+1 month +1 day of grace), so nothing paid for is lost; a pass bought while auto-pay
@@ -359,7 +367,11 @@ Admins and instructors only. Spec and security model: the docstring of `backend/
   wasn't wanted. `grant_premium_days` and admin Extend lock the row (`FOR UPDATE`, fresh values) like
   `apply_charge`, so a pass bought or an extension made during a renewal can't overwrite it.
 - **Emails (P7-05).** Triggers `premium_autopay_started`, `premium_autopay_renewed`, `premium_autopay_failed`,
-  `premium_autopay_cancelled` (migration `b7d3f9a1c5e8`, seeded only where missing), sent at once through the
+  `premium_autopay_cancelled` (migration `b7d3f9a1c5e8`, seeded only where missing; the seed copy, including the
+  `{{retry_line}}` in `premium_autopay_failed`, was edited inside that migration before it shipped, so it reaches
+  only databases that hadn't run `b7d3f9a1c5e8` yet. Production hadn't. A local or test database that ran an earlier
+  copy keeps the old wording until the trigger is edited in Settings or the rows are deleted and the migration
+  re-run), sent at once through the
   `premium_notices` ledger (kinds `autopay_*`, so each goes once; they don't use up the one-a-day Premium email).
   Expiry reminders (`premium_expiring`/`premium_expired`) skip members whose auto-pay is `active`. Pre-debit notices
   are sent by Razorpay/NPCI, not by us.
@@ -373,6 +385,13 @@ Admins and instructors only. Spec and security model: the docstring of `backend/
 - **Availability.** Auto-pay is offered only when Premium is on **and** `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`
   and `RAZORPAY_WEBHOOK_SECRET` are all set (without the webhook secret renewals could never be recorded); otherwise
   `/premium` shows the two passes and `POST /api/premium/autopay` answers 503.
+- **Razorpay test mode, before launch** (we couldn't call Razorpay from here): (a) a checkout opens and is paid with a
+  test card / UPI, Premium starts, a `subscription.charged` webhook arrives and is a `duplicate`; (b) `expire_by` is
+  accepted on `subscription.create` and an unpaid subscription shows `expired` after the hour; (c) cancelling a
+  never-authorised (`created`) subscription: does Razorpay allow it, or return an error (then the fetch fallback
+  above applies)? (d) cancel of an active one stops the next charge; (e) a failed test charge sends
+  `subscription.pending` with `paid_count`, and `halted` after the retries; (f) a renewal charge's webhook carries
+  `charge_at` for the next debit.
 - **Razorpay dashboard (owner).** (1) Enable **Subscriptions** and **UPI AutoPay** (and e-mandate / card recurring)
   on the account. (2) **Settings → Webhooks**: a webhook to
   `https://api.webmagicinformatica.com/api/subscriptions/webhook` with the events `subscription.activated`,

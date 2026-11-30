@@ -1,16 +1,29 @@
 import razorpay
+import requests
 from razorpay.errors import SignatureVerificationError
 
 from app.config import get_settings
 
 _client: razorpay.Client | None = None
 
+# (connect, read) seconds for every Razorpay API call. The SDK sets no
+# timeout of its own, and some callers hold database locks while they wait
+# (Premium auto-pay); a timeout raises a requests exception, which callers
+# turn into a clean "try again" error (premium_autopay._razorpay -> 502).
+RAZORPAY_TIMEOUT = (5, 20)
+
+
+class _TimeoutSession(requests.Session):
+    def request(self, *args, **kwargs):
+        kwargs.setdefault("timeout", RAZORPAY_TIMEOUT)
+        return super().request(*args, **kwargs)
+
 
 def get_client() -> razorpay.Client:
     global _client
     if _client is None:
         settings = get_settings()
-        _client = razorpay.Client(auth=(settings.razorpay_key_id, settings.razorpay_key_secret))
+        _client = razorpay.Client(session=_TimeoutSession(), auth=(settings.razorpay_key_id, settings.razorpay_key_secret))
     return _client
 
 
@@ -60,17 +73,20 @@ def create_plan(amount_paise: int, currency: str, name: str) -> dict:
     )
 
 
-def create_subscription(plan_id: str, notes: dict | None = None) -> dict:
+def create_subscription(plan_id: str, notes: dict | None = None, expire_by: int | None = None) -> dict:
     # total_count is required by Razorpay even for an open-ended subscription --
     # 120 monthly cycles (10 years) stands in for "renews until cancelled".
-    return get_client().subscription.create(
-        data={
-            "plan_id": plan_id,
-            "total_count": 120,
-            "customer_notify": 1,
-            "notes": notes or {},
-        }
-    )
+    # expire_by (unix time): the authorisation must happen before then, or
+    # Razorpay expires the subscription (Premium auto-pay uses 1 hour).
+    data = {
+        "plan_id": plan_id,
+        "total_count": 120,
+        "customer_notify": 1,
+        "notes": notes or {},
+    }
+    if expire_by is not None:
+        data["expire_by"] = expire_by
+    return get_client().subscription.create(data=data)
 
 
 def cancel_subscription(razorpay_subscription_id: str, cancel_at_cycle_end: bool = False) -> dict:
