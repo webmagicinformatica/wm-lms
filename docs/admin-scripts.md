@@ -18,6 +18,7 @@ A run may take up to 40 minutes; every script is safe to run again.
 | `generate_job_assessments` | AI assessments for all published jobs (needs an active AI connection) | none |
 | `create_aws_cloud_practitioner_prep`, `create_azure_fundamentals_az_900_prep`, `create_terraform_associate_004_prep`, `create_kubernetes_essentials_cka_ckad` | Phase 6 (P6-04): create or update the four exam prep courses (new ones start as Coming soon; re-running keeps the status you set) (sections, lessons, quizzes) and link each to its certification and mock test, so study plans can point to lessons. Safe to run again: re-running updates in place without duplicates | none |
 | `set_course_status` | Changes a course's status, e.g. back to Coming soon while its videos aren't ready (public page with Notify me, no enrolment, not in the catalog) | course slugs, then the status, e.g. `docker-zero-to-pro COMING_SOON` |
+| `set_course_images` | Uploads the cover images in `backend/app/scripts/data/course_images/<slug>.jpg` (house style, made with `docs/design/course-images/render.js`) and sets them on those courses; the share image follows automatically | optional course slugs (default: every image in the folder) |
 | `import_mock_tests` | Imports question banks from `backend/app/scripts/data/mock_tests/` (see docs/mock-tests.md); also possible from Admin → Mock Tests | none |
 | `setup_youtube_links` | Footer YouTube link and subscribe prompts | none |
 | `site_stats` | Prints site statistics | none |
