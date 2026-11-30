@@ -24,7 +24,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - name: Run in the backend container
         uses: appleboy/ssh-action@v1.2.0
@@ -36,7 +36,7 @@ jobs:
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_PRIVATE_KEY }}
           envs: SCRIPT,ARGS
-          command_timeout: 5m
+          command_timeout: 40m
           script: |
             set -e
             case "$SCRIPT" in

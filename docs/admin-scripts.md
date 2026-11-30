@@ -3,6 +3,8 @@
 Run from **Actions → Run a course setup script → Run workflow**. Pick the script; fill **args** only for scripts that take arguments
 (letters, digits, spaces and `@ . _ + -` only).
 
+A run may take up to 40 minutes (long jobs like `resend_failed_reminders` send one email at a time); every script is safe to run again.
+
 | Script | What it does | args |
 |---|---|---|
 | `grant_premium` | Gives one learner Premium Career without payment (test or complimentary accounts). Extends it if they already have Premium. Shows in Admin → Revenue → Premium | `<email or the part before @> [days]`, e.g. `dab8106` (1 year) or `someone@example.com 30` |
