@@ -4,6 +4,8 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 30 Nov 2026
 
+- **Premium link preview** (P6-19): sharing webmagicinformatica.com/premium on WhatsApp and other apps now shows a
+  Premium Career card (job match, CV score, mock interview, mock tests, prices) instead of the general site photo.
 - **293 companies in the jobs feed** (P6-18), up from 26: every board was checked to be the right company with open roles;
   130 have roles in India today. The daily fetch reads them all and the AI still reviews at most its daily cap.
 - **Mock tests in the top menu** (P6-17): the header now reads Learn, Mock tests, Jobs, Blog, then Premium last;

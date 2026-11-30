@@ -27,6 +27,8 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Go from course to job: every certification mock test, an AI course assistant, and career tools for job matching, CV building and interview prep.",
   path: "/premium",
+  // Its own link preview (opengraph-image.tsx), not the site-wide photo.
+  image: "/premium/opengraph-image",
 });
 
 /** Plan features come from Admin > Subscriptions & Plans > Plans, one per
