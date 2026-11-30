@@ -72,9 +72,12 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const label = course?.coming_soon ? `Coming soon · ${category}` : free ? `Free course · ${category}` : category;
   const lessons = course?.lesson_count ?? 0;
   const hours = Math.round((course?.total_duration_seconds ?? 0) / 3600);
+  // Only say "video" when the course has video lessons (written-only courses
+  // got "6 h of video" on their share image).
+  const hasVideo = (course?.sections ?? []).some((s) => s.lessons.some((l) => l.type === "VIDEO"));
   const facts = [
     lessons > 0 ? `${lessons} ${lessons === 1 ? "lesson" : "lessons"}` : null,
-    hours > 0 ? `${hours} h of video` : null,
+    hours > 0 ? (hasVideo ? `${hours} h of video` : `${hours} h of reading`) : null,
     course && course.labs.length > 0 ? "Hands-on labs" : null,
     "Certificate",
   ].filter(Boolean) as string[];
