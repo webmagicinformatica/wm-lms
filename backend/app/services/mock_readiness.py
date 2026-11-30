@@ -12,6 +12,16 @@ Readiness check (P2-38)
   The 5 public sample questions (P2-41) are left out of the set when the
   pack has plenty of others.
 
+Practice questions by topic (P6-05)
+  Public pages /mock-tests/<slug>/practice/<domain-slug>: for each named
+  exam domain, a few questions with answers and explanations, for search
+  traffic. They come only from questions that are neither in the readiness
+  set nor among the 5 samples, so the free check stays a fair test. A page
+  shows a third of what is left in its domain, between 5 and 8 questions
+  (evenly spaced, so the choice is deterministic). A domain with fewer than
+  PRACTICE_MIN_LEFT (7) left gets no page, so a page never shows (almost)
+  all of what is left; bigger domains keep about two thirds for the exams.
+
 Study plan (P2-39)
   Exam domains ranked weakest first, each linked to up to 3 lessons from our
   published courses. The AI matches lessons to every domain of a pack in one
@@ -57,6 +67,11 @@ READINESS_MINUTES = 20
 READINESS_COOLDOWN = timedelta(days=7)
 READINESS_REVIEWED = 3
 SAMPLE_COUNT = 5
+PRACTICE_MIN = 5
+PRACTICE_MAX = 8
+PRACTICE_MIN_LEFT = PRACTICE_MIN + 2  # a domain needs this many unused questions for a practice page
+# public_cache key of the practice-page sitemap entries; dropped when packs change.
+PRACTICE_SITEMAP_CACHE = "sitemap-practice"
 TUTOR_DAILY_LIMIT = 30
 STUDY_MATCH_RETRY = timedelta(hours=24)  # retry the AI after a keyword fallback
 STUDY_LOCK_NS = 0x4D4B5354  # pg advisory lock namespace for study matching ("MKST")
@@ -164,6 +179,39 @@ def readiness_questions(pack: MockTestPack) -> list[MockQuestion]:
 
 def readiness_question_ids(pack: MockTestPack) -> list[str]:
     return [str(q.id) for q in readiness_questions(pack)]
+
+
+def domain_slug(name: str) -> str:
+    """URL slug of an exam domain name ("Cloud Concepts" -> "cloud-concepts")."""
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return slug[:80].rstrip("-") or "domain"
+
+
+def practice_sets(pack: MockTestPack) -> list[tuple[str, str, float, list[MockQuestion]]]:
+    """(domain, slug, weight, questions) for each domain that gets a public
+    practice page, in the pack's domain order (see the module docstring).
+    Needs exams and their questions loaded."""
+    pool = pack_pool(pack)
+    used = {q.id for q in sample_questions(pack, pool)} | {q.id for q in readiness_questions(pack)}
+    left = [q for q in pool if q.id not in used]
+    weights = {str(d.get("name")): float(d.get("weight") or 0) for d in pack.domains or [] if d.get("name")}
+    by_name: dict[str, list[MockQuestion]] = {n: [] for n in weights}
+    for q in left:
+        if q.domain in by_name:
+            by_name[q.domain].append(q)
+    out: list[tuple[str, str, float, list[MockQuestion]]] = []
+    slugs: set[str] = set()
+    for name, qs in by_name.items():
+        if len(qs) < PRACTICE_MIN_LEFT:
+            continue
+        slug = base = domain_slug(name)
+        n = 2
+        while slug in slugs:  # two domains with the same slug: number the later one
+            slug, n = f"{base}-{n}", n + 1
+        slugs.add(slug)
+        count = max(PRACTICE_MIN, min(PRACTICE_MAX, len(qs) // 3))
+        out.append((name, slug, weights[name], _spread(qs, count)))
+    return out
 
 
 # ---------- grading and labels -----------------------------------------------------

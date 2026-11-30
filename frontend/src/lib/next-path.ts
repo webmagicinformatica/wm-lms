@@ -24,3 +24,8 @@ export function loginHref(returnTo: string): string {
 export function signupHref(returnTo: string): string {
   return `/signup?next=${encodeURIComponent(returnTo)}`;
 }
+
+/** The two-step sign-in code page, keeping where to go afterwards. */
+export function verifyHref(next: string | null): string {
+  return next ? `/login/verify?next=${encodeURIComponent(next)}` : "/login/verify";
+}

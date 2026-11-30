@@ -60,6 +60,11 @@ The dashboard itself, top to bottom (the same order on a phone):
   reviews; so does the "You're on the list" box after **Notify me** on a coming-soon course. It opens WhatsApp
   with the course name and link filled in; nothing is sent until you press send.
 
+## Videos in lessons and articles
+
+Some lessons and blog articles have a **related video** from our YouTube channel under the text. Press the play
+button to watch it right there. Nothing from YouTube loads until you press play.
+
 ## Mock tests
 
 Timed, full-length practice exams for certifications such as AWS Solutions Architect Associate (SAA-C03).
@@ -69,6 +74,10 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
   get a readiness score, a bar per domain, three questions explained (the ones you missed first) and an
   email with your result. You can start it again 7 days after you last started it; the page shows the date.
 - **Sample questions**: every mock test page has 5 sample questions; tap **Show answer and explanation**.
+- **Practice questions by topic**: on a mock test page, **Practice questions by topic** lists a free page for each
+  exam domain (for example "Cloud Concepts") with 5 to 8 more questions and their explanations. They're never in
+  the readiness check, so practising first doesn't spoil it. Each page links to the other topics and to the free
+  readiness check. No account needed.
 - **Full exams are included in Premium**: every full-length, timed exam for every certification, every
   answer explained, results by domain and unlimited retakes. Packs are no longer sold one by one. If you
   bought a pack before, you keep it for good.
@@ -84,6 +93,11 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
 
 ₹399 for 30 days or ₹1,999 for a year (prepaid; it doesn't renew by itself). It adds:
 
+(Privacy note: when you click a Get Premium or Upgrade button we count the click and which button it was, to learn
+which ones help. Click counting uses no third-party service: if you're signed in the click is linked to your account,
+otherwise only to a random id kept in the `wm_aid` cookie for 180 days and stored scrambled. The privacy policy's
+Cookies section has the details.)
+
 - **Career home** (first item under Career): your job search on one page. Your top 3 matched jobs (with
   "Your target role", and a note when a job's listed pay is below your expected CTC or it asks for much more
   experience), your **CV score** with the single next fix, the **next mock interview** to practise (a weak
@@ -91,6 +105,12 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
   **applications by stage** with **follow-ups due** (applied a week ago or more and still waiting), and your
   latest **mock-test result** with the pass mark and your weakest area. You land here after onboarding. On
   the free plan the page shows a blurred preview with one **Get Premium** button.
+  Verified skills (from courses you finish and mock exams you pass) count fully in match scores; skills you add
+  to your profile yourself count half. Until you have a **verified skill**, jobs are ranked by fit instead: the
+  jobs that fit your target roles and pay come first, each showing the skills it asks for (with a match score
+  only if your own skills already earn one), and a **Verify your skills** box lists the skills those jobs ask
+  for most. Tap a skill with a book icon to open a
+  course that teaches it, or **Finish a course** to carry on learning.
 
 - **Jobs for you**: jobs matched to your verified skills, from companies' own career pages, with your
   match score and the course that closes each gap.

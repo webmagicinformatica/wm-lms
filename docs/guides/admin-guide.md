@@ -28,11 +28,85 @@ The left menu has six groups:
     its own. The SMTP form underneath is a backup that is not used while Azure is on. If the page
     cannot check the channel it shows a warning and keeps the SMTP form folded.
   - **Integrations**: Google Contacts, Google Calendar, Google Reviews, Gmail.
-  - **System**: Backups, Error log.
+  - **System**: Backups, Error log, Your security (two-step sign-in, below).
 
 A red badge on Settings means a backup failed or there are new server errors. Press the search shortcut to
 jump to any page by name. Areas that are switched off (live classes, events, enquiries) are hidden from the
 menu.
+
+## Your account security: two-step sign-in
+
+**Account menu (top right) → Security**, or **Settings → System → Your security** (`/admin/security`).
+Instructors find the same page in their menu (`/instructor/security`).
+
+Two-step sign-in means that after your password (or Google) you also type a 6-digit code from an
+authenticator app on your phone (Google Authenticator, Microsoft Authenticator, 1Password, Authy...). Until you
+turn it on, every admin page shows a yellow **Protect your admin account** banner; **×** hides it until you next
+open the browser.
+
+**Setting it up (2 minutes)**
+
+1. Click **Set up two-step sign-in**. Scan the QR code with the app (or type the key shown next to it).
+2. Type the 6-digit code the app shows and click **Turn on two-step sign-in**.
+3. You get **10 backup codes**. Save them now (Copy or Download, ideally into a password manager): they are shown
+   only once. Each one signs you in once if you lose your phone. Tick **I've saved my backup codes** → **Done**.
+
+Other browsers that were signed in to your account are signed out and need the code next time. The same happens
+when you move to a new phone, or set it up again after a reset: sessions from the old authenticator stop working.
+
+**Signing in afterwards**: email and password (or Google) as usual, then the code page. **Lost your phone? Use a
+backup code** switches to a backup code. Too many wrong codes in a few minutes pauses attempts for a while, and
+10 wrong codes in a row lock code entry for 15 minutes and email the account (if that wasn't you, someone knows
+your password: change it). The email is the **Two-step sign-in locked after wrong codes** trigger.
+A password reset link does not skip this step.
+
+**Later**: **New backup codes** (needs a code from the app; the old codes stop working), **Move to a new phone**
+(a code from the old phone or a backup code, then scan a new QR code). Admins can't turn two-step sign-in off;
+instructors can (**Turn off**, with a code).
+
+**Someone lost their phone and their backup codes**: another admin opens **Learners → Users →** that person →
+**Two-step sign-in** card → **Reset two-step sign-in** and confirms. Only do this once you're sure it's really
+them. Their next sign-in needs only the password, and they should set it up again straight away. They also get an
+email saying who reset it and when (**Settings → Email & notifications → Two-step sign-in reset by an admin**), so a
+reset they didn't ask for is noticed. You can't reset your own.
+
+**No other admin can reset it** (you are the only admin, or every admin is locked out, for example after the
+server's `JWT_SECRET_KEY` was changed): whoever can run GitHub Actions on the repository opens **Actions → Run a
+course setup script → Run workflow**, picks **reset_two_factor** and types the account's full email in **args**.
+That account then signs in with just its password; set two-step sign-in up again straight away.
+
+**New device emails**: whenever an admin or instructor account signs in from a browser it hasn't used before,
+the account gets an email with the time, the browser and system (e.g. "Chrome on Windows") and, when Cloudflare
+provides it, the country. The wording is the **Sign-in from a new device** trigger in **Settings → Email &
+notifications → Email triggers**. The Security page lists the browsers your account signed in from. Several
+sign-ins from the same kind of browser within 10 minutes (e.g. private windows) send one email.
+
+## Analytics: the Premium funnel
+
+**Overview → Analytics**, top card **Premium funnel**, with its own **7 / 30 / 90 days** buttons (India days).
+
+| Step | What it counts |
+|---|---|
+| Visitors | Unique visitors per day, added up (the same counter as the daily report) |
+| Sign-ups | New learner accounts |
+| Readiness checks started / finished | Of the new sign-ups, people who started a free readiness check, and how many of them submitted it |
+| Get Premium clicks | People who clicked any Get Premium / Upgrade link or the Premium page button, counted per day and added up, like visitors (the hint gives distinct people and total clicks) |
+| Paid | People who bought a pass (paid, above ₹0; admin grants are not counted); the hint splits passes into new and renewals |
+
+Under each step, "↓ x%" is the conversion from the step above. Two steps are compared differently and say so:
+clicks are compared with visitors ("anyone can click"), and Paid shows the share of people who clicked Get Premium
+and went on to buy. Paid isn't strictly a subset of the clickers (renewals and buyers who never clicked count too),
+so percentages are capped at 100%. Each bar is drawn as that percentage, and the figure on the right repeats it.
+
+**By source** splits clicks by the link's `from=` tag (homepage, header link, a mock test page, the expiry
+email...). Unknown or missing tags are grouped as **Other / untagged**. A paid pass is credited to the buyer's
+last click in the 30 days before paying; passes bought without a tracked click (for example, the click happened
+before the person signed in, or a renewal) show as **No tracked click**. Paid counts people, not passes;
+conversion = paid ÷ people who clicked. On a phone each source is a card with paid and conversion first.
+
+Clicks are recorded by our own small beacon: no third-party tracking. A signed-in click stores the account; anyone
+else gets a random id in a cookie that is stored only as a one-way hash. Bots and robots are ignored. Clicks are
+counted from this release on; earlier periods show only the other steps.
 
 ## Daily: the job feed
 
@@ -135,7 +209,8 @@ tiles and the paths page), footer topic links (e.g. "Kubernetes") whose category
 (topics that do have courses now open the catalog filtered to them), the footer's Learning Paths and
 Certification Tracks links while there are none, footer links to site pages that don't exist (for example
 the old Tutorials, Guides, Cheat Sheets, eBooks, Tools & Templates, FAQ, Our Instructors, Testimonials and
-Partner links, which were 404s), and the cart icon unless a learner's cart still holds something. Footer
+Partner links, which were 404s; the site checks each link against its real pages, so a new page works in the
+footer as soon as it's live, and links to other websites are always kept), and the cart icon unless a learner's cart still holds something. Footer
 stats show a number only through `{learners}` / `{rating}`; any other figure you type (such as "50+
 Countries") is shown exactly as typed, so keep it accurate.
 
@@ -179,6 +254,23 @@ with the assistant switch off, nobody sees an Ask AI tab.
   published; an existing certification is never changed. Format: `docs/mock-tests.md`.
 - Course pages, the lesson Jobs tab, the student dashboard and job pages link to a pack's readiness check
   automatically once the course is linked to the certification (or the job mentions the exam).
+- **Practice questions by topic** (for search traffic): every published pack gets a free public page per exam
+  domain, `/mock-tests/<certification>/practice/<domain>`, with 5 to 8 questions and their explanations, picked
+  automatically from questions that are neither in the readiness check nor among the 5 samples. A domain needs at
+  least 7 such questions to get a page, and a page shows a third of them (5 to 8), so most questions stay in the
+  full exams. Nothing to set up: the pages, the topic list on the pack page and the sitemap entries follow the
+  pack's domains and questions (the sitemap catches up at once when you edit or import a pack here, or within 10
+  minutes otherwise). Adding questions can change which ones a page shows. The pack page itself is
+  titled "<exam code> practice test" for search.
+
+### Videos in lessons and blog posts
+
+A lesson (content editor, under **Text / notes**) and a blog post (Blog editor, under **Organization**) have a
+**Related YouTube video** field. Paste a link from our channel: `youtube.com/watch?v=…`, `youtu.be/…` or
+`youtube.com/shorts/…` (other links are refused with a message). It's saved in one standard form and shown
+under the lesson text or after the article with a light player: a thumbnail and play button, with the YouTube
+player loaded only when someone presses play. Leave it empty for no video. This is separate from a lesson's own
+**Video**, which plays at the top of the lesson; if both are the same video it's shown once.
 ### Ratings & Reviews
 
 Two tabs:
@@ -193,6 +285,12 @@ Two tabs:
   like Dr or Mr are dropped). **Hide** takes a
   review off the page but keeps it; **Delete** removes it for good (the learner can write a new one). If a
   learner edits an approved review it comes back to Pending.
+
+### Sitemap
+
+The sitemap (`/sitemap.xml`) lists the public pages and every published course, certification, mock test page and
+its practice-by-topic pages, blog post and learning path (the switches in **Website & SEO → SEO** turn each kind
+on or off). Learning paths and career tracks with no published course are left out, as they are hidden on the site.
 
 ### Public pages and caching
 
@@ -247,3 +345,26 @@ again and save, or choose **Use server settings**.
 
 Weekly job alerts and other emails appear in **Settings → Email & notifications → Send logs** (job alerts
 are logged as `job_alert`).
+
+## Server errors (Error log)
+
+**Settings → System → Error log** lists every unexpected server error (a page or action that broke, a scheduled
+job that failed, an email or Google sync that didn't go through), newest first, in India time. Click
+**Traceback** to see the technical detail to pass on to a developer.
+
+**Error alert emails.** The first time a new *kind* of error appears, the site emails your notify address (the
+Notify email on **Email sending**). A "kind" is the same error in the same place, for example a `KeyError` on the
+course page; for emails the site sends, each email type (welcome, password reset and so on) is its own place. The
+email says what the error is, where it happened, when it was first and last seen, how many times it has been
+logged, and links to the Error log. It leaves out the error message itself, because a message can contain a
+learner's email address, phone number or name: read it in the Error log. (If you add `{{message}}` to the email,
+query values, email addresses and phone numbers are hidden in it.) While the same kind keeps happening you get at
+most one email a day about it, so a burst of failures never floods your inbox. If the alert email itself can't be
+sent (for example the email channel is down or the notify address is wrong), it shows in **Send logs** and the
+Error log, and that kind won't be emailed again for a day, so check the Error log now and then too. Change the
+wording or switch the email off in **Email triggers → Admin: server error alert**.
+
+**Clearing old errors.** Once you've dealt with a batch of errors, pick a date in **Clear errors before** and click
+**Clear**. The page tells you how many errors were logged before that day (India time) and asks you to confirm
+before deleting them; newer errors stay. **Clear all** empties the whole log. Deleting can't be undone. The same
+thing can be run from GitHub Actions (script `clear_error_logs`, see `docs/admin-scripts.md`).

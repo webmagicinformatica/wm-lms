@@ -8,6 +8,7 @@ import { ChevronDownIcon, CloudIcon } from "@/components/ui/icons";
 import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
 import { getNavCatalog, type NavCatalog } from "@/lib/nav-catalog";
 import { fillTrustTokens, getHomepageSettings, hasRating } from "@/lib/homepage-settings";
+import { isAppRoute } from "@/lib/app-routes";
 
 function HighlightIcon({ iconKey, className }: { iconKey: string | null; className: string }) {
   const Icon = iconKey ? HIGHLIGHT_STAT_ICON_MAP[iconKey] : undefined;
@@ -25,47 +26,15 @@ const ONLINE_HIGHLIGHTS = [
 const LIVE_ONLY = /\b(instructor|live|sessions?|batch(es)?|mentors?|workshops?|bootcamps?)\b/i;
 
 /**
- * P5-04, no dead links. Top-level routes that exist in src/app. A stored
- * footer link to a site page ("/...") whose first segment isn't here is a
- * 404 (the old seeded /tutorials, /guides, /cheat-sheets, /ebooks,
- * /tools-templates, /faq, /instructors, /testimonials, /partner links), so
- * it's dropped. Keep this in step when a new top-level page is added.
- * External links (https://, mailto:, tel:) are never filtered here.
+ * P5-04 / P6-09, no dead links. A stored footer link to a site page ("/...")
+ * is kept only if the path is one this app serves: the route list is worked
+ * out from src/app when the app is built (lib/app-routes.ts), so a new page
+ * is picked up without editing a list here. That drops the old seeded
+ * /tutorials, /guides, /cheat-sheets, /ebooks, /faq... links. External links
+ * (https://, mailto:, tel:) are never filtered here.
  */
-const KNOWN_ROUTES = new Set([
-  "",
-  "about",
-  "blog",
-  "career-tracks",
-  "cart",
-  "certificates",
-  "certifications",
-  "classrooms",
-  "community",
-  "contact",
-  "courses",
-  "events",
-  "jobs",
-  "learning-paths",
-  "login",
-  "mock-tests",
-  "practice",
-  "premium",
-  "pricing",
-  "privacy-policy",
-  "r",
-  "refund-policy",
-  "signup",
-  "student",
-  "talk-to-advisor",
-  "terms-of-service",
-  "yt",
-]);
-
 export function isKnownSiteHref(href: string): boolean {
-  if (!href.startsWith("/") || href.startsWith("//")) return true;
-  const first = href.slice(1).split(/[/?#]/)[0];
-  return KNOWN_ROUTES.has(first);
+  return isAppRoute(href);
 }
 
 type CategoryCount = { id: string; name: string; slug: string; course_count: number };

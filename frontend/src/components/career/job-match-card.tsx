@@ -99,7 +99,7 @@ export function MatchesTeaser({ goodMatches, totalJobs, bestScore }: { goodMatch
         that closes each gap.
       </p>
       <Link
-        href="/premium"
+        href="/premium?from=job-match"
         className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent-hover"
       >
         See my matches with Premium

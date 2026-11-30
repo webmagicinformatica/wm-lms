@@ -16,8 +16,15 @@ Client IP resolution, which matters more than the counting:
   bucket would lock everyone out together. So the Next side forwards the
   X-Forwarded-For it received from Caddy (see frontend/src/lib/client-ip.ts).
 
-backend:8000 isn't published outside the Docker network, so the header
-can't be spoofed by anyone who isn't already inside it.
+The backend is also public at api.webmagicinformatica.com (through
+Cloudflare and Caddy). There Caddy overwrites X-Forwarded-For, so it can't
+be spoofed; only a direct call to backend:8000, which isn't published
+outside the Docker network, can set it freely.
+
+The same goes for the other headers the Next server adds on behalf of the
+visitor (X-Client-Country, X-Client-UA, X-Anon-Id, X-Device-Token): Caddy
+strips them from requests to api.webmagicinformatica.com, so only the Next
+server can set them.
 """
 
 import time

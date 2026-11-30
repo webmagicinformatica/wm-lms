@@ -39,14 +39,14 @@ export function AnalyticsRangePicker({
         ))}
       </div>
 
-      <form method="get" className="flex items-center gap-2">
+      <form method="get" className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
         <input type="hidden" name="range" value="custom" />
         <input
           type="date"
           name="start_date"
           defaultValue={startDate}
           required
-          className="rounded-md border border-border bg-surface px-2 py-1.5 text-sm"
+          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-2 py-1.5 text-sm sm:flex-none"
         />
         <span className="text-sm text-muted">to</span>
         <input
@@ -54,7 +54,7 @@ export function AnalyticsRangePicker({
           name="end_date"
           defaultValue={endDate}
           required
-          className="rounded-md border border-border bg-surface px-2 py-1.5 text-sm"
+          className="min-w-0 flex-1 rounded-md border border-border bg-surface px-2 py-1.5 text-sm sm:flex-none"
         />
         <button
           type="submit"

@@ -1,7 +1,9 @@
 import re
+from typing import Annotated
 from urllib.parse import parse_qs, urlparse
 
 import requests
+from pydantic import BeforeValidator
 
 from app.config import get_settings
 
@@ -74,3 +76,45 @@ def fetch_duration_seconds(video_url: str) -> int | None:
         return _fetch_duration_seconds_sync(video_id, settings.youtube_api_key)
     except (requests.RequestException, KeyError, ValueError, IndexError):
         return None
+
+
+_VIDEO_ID_RE = re.compile(r"[A-Za-z0-9_-]{11}")
+_YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com"}
+YOUTUBE_URL_ERROR = "Use a YouTube video link: youtube.com/watch?v=…, youtu.be/… or youtube.com/shorts/…"
+
+
+def normalize_youtube_url(value: str | None) -> str | None:
+    """The related-video field on lessons and blog posts (P6-06). Accepts a
+    youtube.com/watch?v=ID, youtu.be/ID or youtube.com/shorts/ID link and
+    returns it in one canonical form (https://www.youtube.com/watch?v=ID, or
+    https://www.youtube.com/shorts/ID for a Short). Blank -> None. Anything
+    else raises ValueError with a message an editor can act on."""
+    if value is not None and not isinstance(value, str):
+        raise ValueError(YOUTUBE_URL_ERROR)
+    value = (value or "").strip()
+    if not value:
+        return None
+    if "://" not in value:
+        value = f"https://{value}"
+    try:
+        parsed = urlparse(value)
+        host = (parsed.hostname or "").lower()
+    except ValueError:
+        raise ValueError(YOUTUBE_URL_ERROR) from None
+    video_id, short = "", False
+    if parsed.scheme in {"http", "https"}:
+        parts = [p for p in parsed.path.split("/") if p]
+        if host == "youtu.be" and len(parts) == 1:
+            video_id = parts[0]
+        elif host in _YOUTUBE_HOSTS:
+            if parsed.path.rstrip("/") == "/watch":
+                video_id = parse_qs(parsed.query).get("v", [""])[0]
+            elif len(parts) == 2 and parts[0] == "shorts":
+                video_id, short = parts[1], True
+    if not _VIDEO_ID_RE.fullmatch(video_id):
+        raise ValueError(YOUTUBE_URL_ERROR)
+    return f"https://www.youtube.com/shorts/{video_id}" if short else f"https://www.youtube.com/watch?v={video_id}"
+
+
+# A Pydantic field type for the related-video field: validated and normalised.
+YoutubeUrl = Annotated[str | None, BeforeValidator(normalize_youtube_url)]

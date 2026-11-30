@@ -136,7 +136,10 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
     takes precedence over this one). Logs it to app_error_logs so it's
     visible at /admin/errors, then still returns a plain 500."""
     logger.exception("unhandled exception on %s %s", request.method, request.url.path)
-    await record_error(exc, source="http", method=request.method, path=request.url.path)
+    # The matched route template ("/api/courses/{slug}") groups the error by
+    # route rather than by URL for the alert emails (P6-08).
+    route = getattr(request.scope.get("route"), "path", None)
+    await record_error(exc, source="http", method=request.method, path=request.url.path, route=route)
     return JSONResponse(status_code=500, content={"detail": "Internal server error"})
 
 

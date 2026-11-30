@@ -14,6 +14,7 @@ const STATIC_PAGES: { path: string; changeFrequency: MetadataRoute.Sitemap[numbe
   { path: "/classrooms", changeFrequency: "daily", priority: 0.9 },
   { path: "/learning-paths", changeFrequency: "weekly", priority: 0.8 },
   { path: "/certifications", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/mock-tests", changeFrequency: "weekly", priority: 0.8 },
   { path: "/blog", changeFrequency: "daily", priority: 0.8 },
   { path: "/events", changeFrequency: "weekly", priority: 0.7 },
   { path: "/community", changeFrequency: "weekly", priority: 0.6 },
@@ -43,11 +44,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
+  // The backend lists every published item, including the practice-question
+  // pages (/mock-tests/<slug>/practice/<domain>, P6-05, one per pack and exam
+  // domain) and only learning paths that have published courses (P6-09).
+  // Certification landing pages and their practice pages rank a little higher:
+  // they're what people search for ("<exam code> practice test").
   const contentEntries: MetadataRoute.Sitemap = entries.map(({ loc, lastmod }) => ({
     url: `${siteUrl}${loc}`,
     lastModified: lastmod ?? undefined,
     changeFrequency: "weekly",
-    priority: 0.6,
+    priority: loc.startsWith("/mock-tests/") ? 0.7 : 0.6,
   }));
 
   return [...staticEntries, ...contentEntries];

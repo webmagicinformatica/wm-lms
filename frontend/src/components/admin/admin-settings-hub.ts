@@ -90,6 +90,7 @@ export const SETTINGS_HUB: SettingsHubCard[] = [
     links: [
       { label: "Backups", href: "/admin/backups", text: "Database backup schedule, retention and restores.", badge: "backup_failed" },
       { label: "Error log", href: "/admin/errors", text: "Recent server errors.", badge: "errors_24h" },
+      { label: "Your security", href: "/admin/security", text: "Two-step sign-in for your account and the browsers signed in to it." },
     ],
   },
 ];

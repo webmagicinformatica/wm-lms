@@ -347,7 +347,30 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         "yearly_saving": "₹2,789",
         "yearly_offer": "<p>Planning a longer job search? The 1-year pass is <strong>₹1,999</strong>, "
         "which saves you ₹2,789 compared with twelve 30-day passes.</p>",
+        # server_error_alert (app/services/error_log.py)
+        "error_type": "KeyError",
+        "code_location": "api/routes/courses.py:get_course",
+        "first_seen": "30 Nov 2026, 2:15 PM IST",
+        "last_seen": "30 Nov 2026, 2:15 PM IST",
+        "count": "1",
+        "errors_url": f"{site}/admin/errors",
+        # new_device_signin (app/services/two_factor.py)
+        "signin_time": "Mon, 30 Nov 2026, 09:14 AM IST",
+        "device": "Chrome on Windows",
+        "place": "India",
+        "place_line": "<li><strong>Approximate place:</strong> India</li>",
+        "security_url": f"{site}/admin/security",
+        "forgot_url": f"{site}/forgot-password",
+        # two_step_failures (app/api/routes/two_factor.py)
+        "failed_count": "10",
+        "locked_until": "Mon, 30 Nov 2026, 09:29 AM IST",
+        # two_step_reset (app/services/two_factor.py)
+        "reset_time": "Mon, 30 Nov 2026, 09:40 AM IST",
+        "reset_by": "Site Admin",
     }
+    if trigger_key == "server_error_alert":
+        sample_context["message"] = "'instructor_name'"
+        sample_context["place"] = "GET /api/courses/{slug}"
     subject = render_template(trigger.subject, sample_context)
     body = render_template(trigger.body_html, sample_context)
     await send_email(to_email, subject, body, trigger_key=trigger_key)

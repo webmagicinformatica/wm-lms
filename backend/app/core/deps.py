@@ -32,7 +32,7 @@ async def get_current_user(
         raise credentials_exception
 
     user = await db.get(User, UUID(user_id))
-    if user is None:
+    if user is None or not token_satisfies_mfa(user, payload):
         raise credentials_exception
     return user
 
@@ -57,7 +57,28 @@ async def get_current_user_optional(
     if user_id is None:
         return None
 
-    return await db.get(User, UUID(user_id))
+    user = await db.get(User, UUID(user_id))
+    if user is None or not token_satisfies_mfa(user, payload):
+        return None
+    return user
+
+
+def token_satisfies_mfa(user: User, payload: dict) -> bool:
+    """With two-step sign-in on, only tokens minted after the second step
+    (claim "mfa") count, and only if that step was passed with the account's
+    current authenticator: `mfa_at` (carried through refreshes) must not be
+    older than `totp_enabled_at`, which is set again on every enrolment and
+    on "move to a new phone". So tokens from before 2FA was switched on,
+    from a first step alone, or from before an admin reset or a phone
+    replacement are refused (P6-07)."""
+    if user.totp_enabled_at is None:
+        return True
+    if payload.get("mfa") is not True:
+        return False
+    mfa_at = payload.get("mfa_at")
+    if not isinstance(mfa_at, (int, float)):
+        return False
+    return int(mfa_at) >= int(user.totp_enabled_at.timestamp())
 
 
 def require_role(*allowed_roles: Role):

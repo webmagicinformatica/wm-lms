@@ -4,7 +4,7 @@ Everything someone (or a new Claude session on another account) needs to carry o
 Read this first, then `docs/BLUEPRINT.md` (the plan and how we work), `docs/TRACKER.md` (what's done, in progress, next, and what needs the owner)
 and `CLAUDE.md` (the owner's working rules).
 
-Last updated: 29 Nov 2026.
+Last updated: 30 Nov 2026.
 
 ---
 
@@ -49,6 +49,50 @@ Migrations run automatically when the backend container starts (`alembic upgrade
   account can push to GHCR (the compose file pulls `ghcr.io/webmagicinformatica/...`; update the image names if the
   org changes) and that the VM can pull from it.
 
+## 3b. PR checks (P6-01)
+
+`.github/workflows/pr-checks.yml` runs on every pull request to `main` (a new push cancels the older run). Two jobs
+run side by side, each about 3-5 minutes with warm caches (npm, pip and the Next.js build cache are cached):
+
+| Job | Step | What a failure means |
+|---|---|---|
+| Frontend | Typecheck | `tsc --noEmit` found a type error: the log lists `file:line`. |
+| Frontend | Lint | `eslint src` (whole `src`, not only changed files) found a problem. Fix it, or for a rule that can't apply add a one-line `eslint-disable-next-line <rule>` with the reason. |
+| Frontend | Production build (no API) | `next build` with `API_URL` pointing at a closed port, like the deploy image. Usually a page that calls the API while being prerendered: it must render per request (the root layout's `await connection()` does this; don't remove it). |
+| Backend | Import the app | `python -c "import app.main"` failed: a syntax error, a bad import or a missing package in `requirements.txt`. |
+| Backend | One migration head | Two branches each added a migration on the same parent. Set the newer migration's `down_revision` to the other's `revision` (the error names the heads). |
+| Backend | Migrations up, down one, up again | On an empty Postgres 16: `alembic upgrade head`, `downgrade -1`, `upgrade head`. A failure in the middle step means the newest migration's `downgrade()` is broken. |
+| Backend | Validate mock-test packs | A JSON file in `backend/app/scripts/data/mock_tests/` breaks the format (`docs/mock-tests.md`); each problem is listed as an error. |
+| Backend | Unit tests | `pytest` in `backend/tests` (pytest is in `backend/requirements-dev.txt`, not in the production image). |
+
+Open the PR's **Checks** tab → **PR checks** → the red job → the red step; errors are also shown as annotations on
+the summary page. Merges should wait for both jobs to be green. To make it required, the owner can add both checks
+("Frontend", "Backend") under repo **Settings → Branches → Branch protection rule for `main` → Require status checks**.
+
+## 3c. Runtime and dependencies (P6-02, 30 Nov 2026)
+
+- **Frontend image:** `node:22-alpine` (Node 22 LTS; Node 20 is end of life). PR checks build with Node 22 too.
+- **Next.js 16.2.10 → 16.4.6** (and `eslint-config-next` to match): fixes the critical/high Next.js advisories
+  (image optimizer and `use cache` RCEs, Server Action DoS/SSRF, middleware bypass). Build and the standalone
+  server were checked locally on Node 22. The newer lint rules flagged three files, fixed in the same change
+  (`theme-toggle.tsx` and `share-buttons.tsx` read the browser value with `useSyncExternalStore` instead of
+  setting state in an effect; `google-sign-in-button.tsx` now actually cancels on unmount).
+- **Tiptap 3.27 → 3.35** (fixes the `@tiptap/core` advisories) and `npm audit fix` (no `--force`) for the rest:
+  48 reported issues (1 critical, 10 high) down to **2 moderate**. What remains and why:
+  `postcss-selector-parser` (moderate) via `@tailwindcss/typography`; npm's only fix is downgrading typography to
+  0.5.4, a breaking change. It runs only at build time on our own CSS, so it is not reachable by visitors. Recheck
+  with `npm audit` when typography releases a fix.
+- **Backend pins bumped** (pip-audit): anyio 4.14.2, certifi 2026.10.18, cryptography 50.0.0, dnspython 2.9.2,
+  pillow 13.0.0, pyasn1 0.6.5, urllib3 2.8.0. Checked: install with no conflicts on Python 3.12, app import, tests,
+  Fernet, VAPID push signing, JWT, certificate PDF. Python base image stays `python:3.12-slim` (supported to 2028).
+  Two advisories have no fix: `python-jose` 3.5.0 (HMAC key confusion when asymmetric keys are used; we sign only
+  HS256 with a secret, so it doesn't apply) and `ecdsa` 0.19.2 (timing attack on P-256 signing; a python-jose
+  dependency we don't call). Moving JWT to PyJWT would remove both; not urgent.
+- **GitHub Actions** moved to releases that run on Node 24 in every workflow: `actions/checkout@v6`,
+  `docker/setup-buildx-action@v4`, `docker/login-action@v4`, `docker/build-push-action@v7`,
+  `actions/github-script@v8` (PR checks also use `setup-node@v6`, `setup-python@v6`, `cache@v5`). The appleboy
+  SSH/SCP actions are composite/Docker actions, not Node, so they are unchanged.
+
 ## 4. Running it locally (what Claude used)
 
 ```bash
@@ -62,9 +106,11 @@ cd frontend && npm ci
 API_URL=http://localhost:8000 JWT_SECRET_KEY=dev-secret-change-me npx next dev -p 3000
 ```
 
-Checks before a PR: `npx tsc --noEmit -p .` and `npx eslint <changed paths>` in `frontend/`; import-check the backend
-(`python -c "import app.main"`). UI changes were verified with Playwright screenshots (desktop + 390px phone, no
-horizontal scroll). For AI features locally, add an "OpenAI-compatible" connection pointing at a fake server.
+Checks before a PR: `npx tsc --noEmit -p .` and `npx eslint src` in `frontend/`; import-check the backend
+(`python -c "import app.main"`) and run its tests (`pip install -r requirements-dev.txt`, then
+`python -m pytest -q tests` from `backend/`). The same checks run on every PR (section 3b). UI changes were verified
+with Playwright screenshots (desktop + 390px phone, no horizontal scroll). For AI features locally, add an
+"OpenAI-compatible" connection pointing at a fake server.
 
 ## 5. What the site does today (feature map)
 
@@ -73,9 +119,11 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 | Self-paced courses, labs, quizzes, certificates (LinkedIn share) | `routes/courses*`, `app/courses`, `components/lesson-viewer` | Learning → Courses |
 | **Site switches** (live training OFF, subscriptions OFF, all courses free ON, lesson discussions, AI assistant, Premium on/off) | `models/site_features.py`, `services/site_features.py` | Settings → Site features |
 | **Mock tests** (exam mode; included in Premium, sold per pack only while Premium is off; free 15-question readiness check; AI tutor + study plan for members; placement cards on course/lesson/dashboard/job pages) | `models/mock_test.py`, `routes/mock_tests.py`, `routes/mock_readiness.py`, `services/mock_readiness.py`, `services/mock_import.py`, `app/mock-tests`, `components/mock-tests` | Learning → Mock Tests (stats, readiness checks, question editor, JSON import). Everything: `docs/mock-tests.md` |
+| **Practice questions by topic** (P6-05, public, SEO): `/mock-tests/<slug>/practice/<domain-slug>`, 5–8 questions per domain with answers + explanations from `practice_sets()` (questions not in `readiness_questions()` or `sample_questions()`; a third of what's left, 5–8, evenly spaced; domains with < 7 (`PRACTICE_MIN_LEFT`) unused questions get no page). Quiz + BreadcrumbList JSON-LD, canonical, sitemap entries from `/api/public/sitemap-urls` (under the certifications toggle; the practice entries are cached in-process for 10 minutes and dropped when an admin edits or imports a pack or question). The closing button starts the readiness check in place (`pack_id` + `readiness` on the practice API). Pack pages target "<exam code> practice test" and list the topics (`practice_domains` on `GET /api/mock-tests/{slug}`). Adding questions to a pack can shift which questions a page shows | `services/mock_readiness.py` (`practice_sets`, `domain_slug`), `routes/mock_tests.py` (`GET /api/mock-tests/{slug}/practice/{domain}`), `routes/seo_settings.py`, `app/mock-tests/[slug]/practice/[domain]` | none (automatic per published pack) |
+| **Related YouTube video** (P6-06) on lessons and blog posts: `lessons.youtube_url`, `blog_posts.youtube_url` (migration `a6e2c8f4b1d7`), validated and normalised by `services/youtube.normalize_youtube_url` (`YoutubeUrl` Pydantic type; watch, youtu.be, shorts) and by the form's `pattern` (`lib/youtube.ts` `YOUTUBE_URL_PATTERN`). Shown with `components/ui/youtube-lite.tsx` (thumbnail from i.ytimg.com; iframe from youtube-nocookie.com only on click). On the lesson page it's skipped when it's the lesson's own video; for non-enrolled visitors it's only sent for free-preview lessons, like the rest of the content | `schemas/course.py`, `schemas/blog.py`, `app/courses/[slug]/lessons/[lessonId]`, `app/blog/[slug]` | content editor (lesson) → Related YouTube video; Learning → Blog → post → Related YouTube video |
 | **Premium Career** (₹399/30 days, ₹1,999/year; prices + feature list = the PREMIUM plan definition) | `services/premium.py`, `routes/premium.py`, `app/premium` | Revenue → Premium (Members, Plan & prices, Revenue; backend `routes/admin_premium.py`) |
 | Premium onboarding (situation, target roles, CV, profile; P4-01 pay/CTC, skill ratings + weak areas, education, job-alert choice, WhatsApp stored only). Answers live in `career_profiles.answers` JSON (keys in `services/career_profile.py` FIELDS, no migration). `job_alerts` writes `users.premium_value_alerts` + `job_alert_prefs` (instant = both on, weekly = weekly only, off = weekly pref off). Wizard resumes at `answers.last_step`; `?extras=1` shows only the P4-01 steps; `?edit=1` shows only about + goal (Career home "Edit"; finish goes to `?updated=1`, no second complete); one-time "Complete your profile" card while `extras_needed()` (completed, none of the new fields, not dismissed; `POST /complete` sets the dismissed flag so new members never see it; never for admins). "Skip this step" resets that step's fields (`STEP_FIELDS`) to the saved values. Up to 12 skill ratings (422 beyond). Feeds: `job_fit_notes()` demotes jobs whose listed pay < expected CTC or min experience > estimate+1 (in `/api/career/matches` ranking), weak areas go into `describe()` for the AI interviewer/coach (`career_context(audience="employer")` for cover letters and CV tailoring leaves out CTC, self-ratings and weak areas), education fills an empty CV education section | `models/career_profile.py`, `routes/onboarding.py`, `app/student/onboarding`, `components/onboarding/career-fields.tsx`, Profile → Career profile (`career-details-form.tsx`) | Revenue → Premium → Members (onboarding column + summary) |
-| **Career home** (P4-02, `/student/career/home`, first Career sidebar item; locked preview for free learners) | `routes/career_home.py` (`GET /api/career/home`: top 3 matches, interview suggestion, applications by stage + follow-ups due after 7 days, latest mock attempt), CV score computed on the page from `/api/cv` with `lib/cv.ts` | none |
+| **Career home** (P4-02, `/student/career/home`, first Career sidebar item; locked preview for free learners) | `routes/career_home.py` (`GET /api/career/home`: top 3 matches, interview suggestion, applications by stage + follow-ups due after 7 days, latest mock attempt; P6-09: with no verified skill `has_verified_skills` is false, jobs are ranked by `rank_by_fit` (target role, no pay/experience mismatch, fewest missing skills) and `skills_to_learn` lists the skills the 10 best-fitting jobs ask for most, with a course for each), CV score computed on the page from `/api/cv` with `lib/cv.ts` | none |
 | Verified skills + job matching | `services/skills.py`, `routes/career.py`, `app/student/career` | Careers → Jobs (Candidates tab) |
 | AI job assessments, "Am I eligible?", AI career coach | `services/job_assessments.py`, `routes/job_readiness.py`, `app/jobs/[slug]/readiness` | job page in admin shows assessment + Regenerate |
 | **Job feed from company career pages** (Greenhouse, Lever, Ashby, SmartRecruiters, Workable public boards → title/location filter → dedupe → AI review → approval queue; daily after 06:00 IST from the hourly loop in `main.py`; roles that leave a board are unpublished) | `models/job_feed.py`, `services/job_feed.py`, `routes/job_feed.py`, `app/admin/job-feed` | Careers → Job Feed & Approvals (queue, Companies, Feed settings); script `fetch_jobs` |
@@ -91,7 +139,7 @@ horizontal scroll). For AI features locally, add an "OpenAI-compatible" connecti
 | **Share on WhatsApp** (P5-07): plain `wa.me` links (no WhatsApp script), course URL tagged `utm_source=whatsapp&utm_medium=share`, on the course page (Share card under the reviews), the Notify-me success box and after a learner reviews a course | `components/share/whatsapp-share.tsx`, `components/course/course-share-card.tsx` | n/a |
 | **Old WordPress URLs** (P5-06): 301 to the closest live page (`/location/...` → `/courses`, old LearnPress items `/courses/<slug>/lessons|quizzes/<non-UUID>` → `/courses/<slug>`, `/course/<slug>` → `/courses/<slug>`, anything else under `/course/` → `/courses`, WordPress archives → `/blog`, `/about-us` → `/about`, ...); `utm_*` and `ref` kept. Lesson/quiz/lab pages 404 (`notFoundUnlessUuid`) on a non-UUID ID instead of showing the error page | `lib/legacy-redirects.ts`, called first in `proxy.ts` | n/a (add rules in code) |
 | Referrals (2 qualified sign-ups = 1 free mock test) | `services/referrals.py` | |
-| **Trust claims + brand instructor** (P5-01..05): one `homepage_settings` row holds the learner count (default 10K+), rating line, alumni logos, testimonials switch/heading and the "WebMagic Informatica team" instructor profile (bio, logo, YouTube link). Read by the homepage hero, footer stats (`{learners}`/`{rating}` placeholders only), About page stats, contact page, course page, course cards and lesson sidebar. The public GET never writes: if the row is missing it returns the defaults, and the admin PUT creates it. Staff (ADMIN/INSTRUCTOR) replies in lesson discussions show the brand name (`CommunityPostRead.from_post`; admin moderation views keep real names). Public catalog `instructor_name`/`instructor_display_name` are always the brand (no personal names). Footer topic links are kept only for categories with published courses (`GET /api/public/category-course-counts`), and internal footer links whose top-level route isn't in `KNOWN_ROUTES` (`site-footer.tsx`, keep it in step with `src/app`) are dropped; cart icon only while a cart has items; homepage hero mock-up + sample certificate use a real published course | `models/homepage_settings.py`, `routes/homepage.py` (`/api/public/homepage-settings`, `/api/admin/homepage-settings`), `lib/homepage-settings.ts`, `components/brand/instructor-card.tsx`, `components/home/hero-course-player.tsx`, `components/site-footer.tsx` | Settings → Website & SEO → Homepage |
+| **Trust claims + brand instructor** (P5-01..05): one `homepage_settings` row holds the learner count (default 10K+), rating line, alumni logos, testimonials switch/heading and the "WebMagic Informatica team" instructor profile (bio, logo, YouTube link). Read by the homepage hero, footer stats (`{learners}`/`{rating}` placeholders only), About page stats, contact page, course page, course cards and lesson sidebar. The public GET never writes: if the row is missing it returns the defaults, and the admin PUT creates it. Staff (ADMIN/INSTRUCTOR) replies in lesson discussions show the brand name (`CommunityPostRead.from_post`; admin moderation views keep real names). Public catalog `instructor_name`/`instructor_display_name` are always the brand (no personal names). Footer topic links are kept only for categories with published courses (`GET /api/public/category-course-counts`), and internal footer links to paths the app doesn't serve are dropped (P6-09: `next.config.ts` `appRoutePatterns()` walks `src/app` at build time into `APP_ROUTE_PATTERNS`, matched by `lib/app-routes.ts` `isAppRoute`, dynamic and catch-all segments included; external links always kept); cart icon only while a cart has items; homepage hero mock-up + sample certificate use a real published course | `models/homepage_settings.py`, `routes/homepage.py` (`/api/public/homepage-settings`, `/api/admin/homepage-settings`), `lib/homepage-settings.ts`, `components/brand/instructor-card.tsx`, `components/home/hero-course-player.tsx`, `components/site-footer.tsx` | Settings → Website & SEO → Homepage |
 | YouTube subscribe prompts with click tracking (`/yt?from=…`) | `routes/youtube.py`, `components/youtube-prompt.tsx` | dashboard tile |
 | Push notifications, daily report email, visitor counter, blog, SEO | various | Settings → Email & notifications / Website & SEO; Learning → Blog |
 
@@ -179,6 +227,73 @@ for every one of those pages and the command palette lists each page once. Tab s
 group pages of one area. Items for switched-off areas (live training: Classrooms & Events, Enquiries & Leads) are hidden
 from the sidebar and palette.
 
+### Two-step sign-in and new-device alerts (P6-07)
+
+Admins and instructors only. Spec and security model: the docstring of `backend/app/services/two_factor.py`.
+
+- **Storage** (migration `a6c3e9f1b7d4`): `users.totp_secret` / `totp_pending_secret` (encrypted with
+  `core/crypto.encrypt_secret`, the same Fernet key as AI keys, derived from `JWT_SECRET_KEY`; rotating that secret
+  makes every TOTP secret unreadable, so every 2FA admin and instructor is locked out together until reset with the
+  `reset_two_factor` script, one account at a time: see `docs/admin-scripts.md`), `totp_enabled_at`, `totp_last_step` (replay
+  guard: a step is accepted once), `totp_backup_codes` (JSON list of HMAC-SHA256 hashes; a used code is removed),
+  `totp_failed_count` / `totp_locked_until` (wrong codes in a row; 10 lock code entry for 15 minutes, emails the
+  account via trigger `two_step_failures`, and survive restarts; a correct code resets the count).
+  TOTP is RFC 6238 in `core/totp.py` (stdlib; ±1 step drift); the setup QR is drawn from reportlab's QR encoder as
+  one SVG path (no new dependency).
+- **Flow**: `POST /api/auth/login`, `/api/auth/google` and `/api/auth/reset-password` end in
+  `auth.complete_first_step`: with 2FA on they return `{mfa_required, mfa_token}` (JWT type `mfa_challenge`, 5
+  minutes, bound to the password hash) instead of tokens. `POST /api/auth/2fa/verify {mfa_token, code}` returns the
+  token pair. Next keeps the challenge in an httpOnly `mfa_pending` cookie (path `/api/auth`, SameSite strict)
+  and shows `/login/verify`; `lib/auth-flow.ts` is shared by the auth route handlers.
+- **The `mfa` claim**: tokens minted after the second step carry `"mfa": true`. For accounts with 2FA on,
+  `core/deps.token_satisfies_mfa` (in `get_current_user` and the optional variant) and `/api/auth/refresh` refuse
+  tokens without it, so tokens from before 2FA was switched on, and challenge tokens, grant nothing. Such tokens
+  also carry `mfa_at` (when the second step passed, kept unchanged by refreshes) and count only while
+  `mfa_at >= totp_enabled_at`; `totp_enabled_at` is set again on every enrolment and on "move to a new phone", so
+  sessions from an earlier authenticator (or from before an admin reset) stop working. Reissues inside a session
+  (phone update) keep the claim. A password reset still doesn't end other sessions (older behaviour). Never mint tokens anywhere else without going through
+  `complete_first_step` or `_issue_token_pair(mfa=...)` deliberately.
+- **Rate limits**: per account 6 code attempts / 5 min and 20 / hour (`two_factor._limit_attempts`, also on
+  setup/confirm/regenerate/disable), plus per IP 30 / 5 min on verify. In-memory like the other limits; the
+  database lock above is what survives deploys.
+- **Endpoints**: `GET /api/auth/2fa` (status), `POST /api/auth/2fa/setup` (needs a current code when replacing),
+  `/enable`, `/backup-codes`, `/disable` (instructors only), `GET /api/auth/devices`,
+  `POST /api/admin/users/{id}/reset-2fa` (not yourself). Frontend: `/admin/security`, `/instructor/security`
+  (`components/security/*`, actions in `app/actions/security.ts`), banner `components/admin/two-factor-banner.tsx`
+  (sessionStorage dismissal), Users → user page "Two-step sign-in" card.
+- **Locked-out admin, no other admin to reset it** (lost phone and backup codes, or `JWT_SECRET_KEY` rotated): run
+  Actions → Run a course setup script → `reset_two_factor` with the account's full email as args
+  (`backend/app/scripts/reset_two_factor.py`, calls `services/two_factor.clear_two_factor` and logs it). They sign
+  in with the password and set it up again.
+- **New device**: completed admin/instructor sign-ins call `two_factor.note_signin`: the signed `wm_device` cookie
+  (random id + HMAC, 400 days, httpOnly) is looked up in `user_devices` (hash of the id); unknown → row + email via
+  trigger `new_device_signin` (variables in its description). The Next auth routes forward `X-Client-UA`,
+  `X-Device-Token` and, when Cloudflare sent one, `X-Client-Country` (from `CF-IPCountry`); there is no IP
+  geolocation. A browser without the cookie (first sign-in after this release, cleared cookies) counts as new.
+  Rows not seen for 400 days are deleted when a new one is added; the email is sent at most once per 10 minutes per
+  account for the same browser label.
+- **Trusted headers**: `X-Client-Country`, `X-Client-UA`, `X-Device-Token` and `X-Anon-Id` are only trusted because
+  Next calls `backend:8000` directly. The `api.webmagicinformatica.com` block of the `Caddyfile` strips them
+  (`request_header -...`), so nobody can forge a familiar country/browser on a new-device alert by calling the public
+  API, or rotate anonymous ids to get round the click limit. Keep that list in step if a new such header is added.
+
+### Premium funnel (P6-03)
+
+- `premium_clicks` (source, path, `user_id` if signed in, else `anon_hash` = sha256 of secret + a random `wm_aid`
+  cookie id; no IP or user agent). Written by `POST /api/public/premium-click {from, path}` (60/hour per IP, 20/hour
+  per person; bots skipped by `site_visits.is_bot`), fed by `components/premium-click-beacon.tsx` (one document
+  click listener in the root layout: any link to `/premium`, and elements with `data-premium-click`) via the Next
+  route `/api/premium-click`.
+- `services/premium_funnel.py` builds `GET /api/admin/analytics/premium-funnel?days=7|30|90` (India days): steps from
+  `site_visitors`, `users`, `mock_readiness_attempts`, `premium_clicks` and paid Premium orders; per-source rows with
+  last-click attribution (30 days). Counting is like-for-like: visitors and clicks are both distinct (India day,
+  person); readiness steps are restricted to sign-ups in the window; Paid = distinct buyers (passes split new /
+  renewal), its % = buyers with a tracked click / people who clicked; all % are capped at 100 and each step says
+  whether its base is the step above (`adjacent`) and whether it is a strict subset (`subset`). The Next route
+  always sends the `wm_aid` id, so a click with an expired session still counts anonymously. `from=` tags are normalised against `KNOWN_SOURCES` / `KNOWN_PREFIXES`
+  (`mock-`, `mock-result-`, `mock-email-`); anything else becomes `other`. **When you add a new Get Premium link,
+  give it a `?from=` tag and add the tag (and a label) there.**
+
 ## 6. Admin scripts (no admin login needed)
 
 **Actions → Run a course setup script → Run workflow**, pick the script, fill `args` if it takes any.
@@ -187,6 +302,8 @@ Full list and arguments: `docs/admin-scripts.md`. Most useful:
 - `grant_premium` (args `dab8106` or `someone@example.com 30`): give a learner Premium Career without payment.
 - `generate_job_assessments`: AI assessments for all published jobs.
 - `import_mock_tests`: load question banks from `backend/app/scripts/data/mock_tests/`.
+- `clear_error_logs` (args `--before 2026-11-30`, then add `--apply`): delete Error log rows from before a day
+  (India time); dry run first. Use it for the 29 Nov reminder-burst rows once the P2-29 resend is done.
 
 To add a script: put it in `backend/app/scripts/`, add its name to the `options` list **and** the `case` line in
 `.github/workflows/run-course-script.yml`, document it in `docs/admin-scripts.md`.
@@ -270,6 +387,26 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 
 ## 9. Known gotchas
 
+- **Error log and alerts (P6-08).** Every unhandled error goes through `services/error_log.py` `record_error`
+  (the 500 handler in `main.py`, the background loops, mail, Google sync, Premium notifications). Each row gets a
+  `fingerprint`: SHA-1 of exception type + place + top app frame. Place is the matched route template for requests
+  (`GET /api/courses/{slug}`, passed as `route=` by the 500 handler; ids are stripped if it's missing) or
+  `source · method` for background work (paths and ids left out on purpose, except that for `mail`,
+  `google_calendar` and `google_contacts` the label before `:` in the path is added, e.g.
+  `mail · trigger · password_reset`, so triggers don't merge into one kind); the top app frame is the innermost
+  frame under `backend/app/` as `file:function`, no line number, so a deploy doesn't make known errors look new.
+  If no row with the same fingerprint has `alerted_at` in the last 24 hours, it sets `alerted_at` on the new row and
+  queues trigger `server_error_alert` to the notify address (`get_notify_email`), under a per-fingerprint Postgres
+  advisory lock so a burst sends one email. The alert reuses `record_error`'s own session and is wrapped so it can
+  never raise; a failure sending the alert itself is logged (source `mail`, path `server_error_alert: …`) but never
+  alerts again (a context flag plus that path check). `alerted_at` is committed before the email is queued, so if
+  the alert email can't be sent it shows in Send logs and the Error log and that kind isn't emailed again for a
+  day. The default email has no `{{message}}` (driver messages echo bound values such as a learner's email); if an
+  admin adds it, `safe_message()` cuts at `: invalid input` / `[parameters:` / `[SQL:` / `DETAIL:` and masks
+  emails and long numbers. Switching the trigger off stops the emails; clearing the log also clears the 24-hour
+  memory. `DELETE /api/admin/errors?before=YYYY-MM-DD` (and `GET /api/admin/errors/count`) work in India days;
+  dates outside 2000-01-01..9998-12-31 are a 422 (year 1 at +05:30 is out of Postgres's range).
+
 - Background emails (`trigger_email`) send at most 4 at a time (`MAX_CONCURRENT_BACKGROUND_EMAILS` in `services/mailer.py`); bulk sends queue rather than exhausting the DB pool (10 + 20).
 
 - The job feed uses `httpx2` (bundled with the anthropic SDK), like `ai_providers.py`; plain `httpx` isn't installed.
@@ -289,7 +426,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   (`lib/public-cache.ts`), so admin edits show at once; everything else (enrollment counts, new reviews' order) can
   be up to 5 minutes old. When adding a public page, use `publicFetch` only for responses that don't depend on who
   is asking.
-- `frontend/src/app/jobs/page.tsx` has a pre-existing lint error (an `<a>` to `/jobs/`).
+- `eslint src` is clean (30 Nov 2026) and PR checks keep it that way.
 - Server Actions body limit is 11 MB (`next.config.ts`) for CV and question-bank uploads.
 - Premium prices are on the PREMIUM row of `subscription_plan_definitions` (`price` = 30 days, `yearly_price` = 1 year),
   not in Site Features.

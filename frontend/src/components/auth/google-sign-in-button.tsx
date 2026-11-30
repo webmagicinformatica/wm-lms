@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
-import { nextPathFromLocation } from "@/lib/next-path";
+import { nextPathFromLocation, verifyHref } from "@/lib/next-path";
 
 const ROLE_HOME: Record<string, string> = {
   ADMIN: "/admin",
@@ -58,6 +58,13 @@ export function GoogleSignInButton() {
               return;
             }
 
+            const result = await googleResponse.json().catch(() => ({}));
+            if (result.mfa_required) {
+              // Admins/instructors with two-step sign-in: code page next.
+              router.push(verifyHref(nextPathFromLocation()));
+              return;
+            }
+
             const meResponse = await fetch("/api/auth/me");
             if (!meResponse.ok) throw new Error("Could not load account after sign-in");
             const me = await meResponse.json();
@@ -84,15 +91,20 @@ export function GoogleSignInButton() {
     // still in flight.
     if (window.google) {
       render();
-    } else {
-      const interval = setInterval(() => {
-        if (window.google) {
-          clearInterval(interval);
-          render();
-        }
-      }, 100);
-      return () => clearInterval(interval);
+      return () => {
+        cancelled = true;
+      };
     }
+    const interval = setInterval(() => {
+      if (window.google) {
+        clearInterval(interval);
+        render();
+      }
+    }, 100);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
   }, [clientId, router]);
 
   if (!clientId) return null;

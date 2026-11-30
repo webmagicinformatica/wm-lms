@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: all planned phases shipped** · next: joint testing (T-01) · Phase 3 shipped · Updated 29 Nov 2026
+**Current: Phase 6 · Protect, measure, grow** (building) · Updated 30 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 80 | 1 | 0 | 10 |
+| 81 | 10 | 0 | 12 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -18,6 +18,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
+| Y-15 | Optional: make the new "Frontend" and "Backend" PR checks required on main (GitHub → repo Settings → Branches → add a rule for main → Require status checks). See HANDOFF §3b | GitHub settings |
+| Y-13 | After P6-05 ships: verify the site in Google Search Console (paste the meta tag in Settings → Website & SEO → SEO & marketing) and submit the sitemap | Google Search Console |
+| Y-14 | After P6-07 ships: set up two-step sign-in on your admin account (authenticator app) and keep the backup codes safe | Profile → Security |
 | Y-11 | Confirm the homepage claims "2,000+ Certified Students" and "8+ Years Teaching" and the footer's "Learners from 50+ Countries" (kept as they are; editable in Settings → Website & SEO → Homepage / Footer) | Admin |
 | Y-12 | Decide whether choosing **weekly** job alerts in onboarding should also stop Premium follow-up nudges and course-skill tips (today it does, and says so) | – |
 | Y-10 | Decide what a referral credit earns now that mock tests are Premium-only: today a credit still unlocks one certification's full exams for good (no purchase involved). Alternative: Premium days | – |
@@ -94,6 +97,25 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-48 | done | New pack: Microsoft Azure AI Fundamentals (AI-900) (#123) | Content | Claude |
 | P2-50 | done | Decision: keep the YouTube subscribe link to the @dabeerai channel (exception to P2-35) | Decision | You |
 | P2-49 | done | Decision: brand instructor profile; keep trust claims but one consistent source (default 10K+); onboarding gets all four field groups | Decision | You |
+
+## Phase 6 · Protect, measure, grow (owner: "Do it, skip fifth")
+
+| ID | Status | Work item | Area | Owner |
+|---|---|---|---|---|
+| P6-00 | done | Decision: build improvements 1–4 and 6–8; skip the ₹49 trial / Premium days | Decision | You |
+| P6-01 | done | PR checks on every pull request: tsc, eslint, full production build, backend import, single alembic head + up/down/up, pack validation, tests (#127) | Infra | Claude |
+| P6-02 | done | Node 20 → 22 LTS image; npm audit fixes (48 issues, 1 critical); Actions off deprecated Node 20 (#127) | Infra | Claude |
+| P6-03 | done | Admin Premium funnel: visitors → sign-ups → readiness checks → Get Premium clicks → paid, by source tag (#127) | Full stack | Claude |
+| P6-04 | done | Prep courses linked to certifications: CLF-C02, AZ-900, Terraform Associate, Kubernetes CKA/CKAD (#127) | Content | Claude |
+| P6-05 | done | Public practice-question pages per exam domain, certification landing pages, sitemap and structured data (#127) | Full stack | Claude |
+| P6-06 | done | YouTube videos in lessons and blog posts (lite embed, admin picks the video) (#127) | Full stack | Claude |
+| P6-07 | done | Two-step sign-in (TOTP + backup codes) for admins/instructors; new-device sign-in alert (#127) | Full stack | Claude |
+| P6-08 | in_progress | Email alert on a new kind of server error; "clear errors before…" in Error log; clear the 29 Nov rows after P2-29. Alerts and clearing shipped (#127); the 29 Nov rows are cleared after the P2-29 resend | Full stack | Claude |
+| P6-09 | done | Polish: hide footer links to missing pages; empty paths out of the sitemap; Career home useful at 0 verified skills (#127) | Frontend | Claude |
+| P6-10 | done | Decision: practice pages for every exam topic with 7+ unused questions (5–8 shown); Quiz structured data, not FAQPage (Google only shows FAQ results for government and health sites) | Decision | Claude |
+| P6-11 | done | Decision: the four prep courses are free, like Docker Zero to Pro; they lead into the readiness check and Premium mock exams | Decision | Claude |
+| P6-12 | done | Decision: footer links are checked against the pages that exist when the site is built (links to other sites always kept) | Decision | Claude |
+| P6-13 | done | An admin's 2FA reset of another account emails that account (editable "two_step_reset" email), so a reset from a stolen admin session is noticed (#127) | Security | Claude |
 
 ## Phase 3 · Admin clarity
 

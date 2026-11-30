@@ -6,12 +6,15 @@ Run from **Actions → Run a course setup script → Run workflow**. Pick the sc
 | Script | What it does | args |
 |---|---|---|
 | `grant_premium` | Gives one learner Premium Career without payment (test or complimentary accounts). Extends it if they already have Premium. Shows in Admin → Revenue → Premium | `<email or the part before @> [days]`, e.g. `dab8106` (1 year) or `someone@example.com 30` |
+| `reset_two_factor` | Switches two-step sign-in off for one admin or instructor (lost phone and backup codes with no other admin to reset it from Admin → Users, or after `JWT_SECRET_KEY` was rotated). They then sign in with just their password and should set it up again in Security. Logged on the server | `<full email>`, e.g. `owner@example.com` |
 | `resend_failed_reminders` | Re-sends come-back reminder emails that failed on a day (default today, India time), one at a time, with their original link; skips anyone who has since received one | optional `YYYY-MM-DD` |
+| `clear_error_logs` | Deletes Admin → Error log rows logged before a date (India time), e.g. the 29 Nov reminder burst once it is dealt with. Dry run first: prints how many rows would go, by kind. The same thing is in Admin → Error log → Clear errors before | `--before YYYY-MM-DD`, then `--before YYYY-MM-DD --apply` to delete |
 | `find_text` | Read-only: lists where a word or phrase appears in stored site content (every text column), with a snippet | the word or phrase, e.g. `Dabeer` |
 | `remove_dabeer_mentions` | One-off (P2-35): replaces "by dabeer.ai" in course descriptions and the `dabeer-ai-practice` notebook name in a lab with neutral wording. Dry run unless `--apply` | `--apply` to save |
 | `unpublish_sample_jobs` | Sets the 4 sample jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI) to draft; nothing deleted | none |
 | `fetch_jobs` | Runs the jobs feed now (company job boards → filters → AI review → approval queue), same as Admin → Job Feed & Approvals → Fetch now. Adds the starter companies if there are none | none |
 | `generate_job_assessments` | AI assessments for all published jobs (needs an active AI connection) | none |
+| `create_aws_cloud_practitioner_prep`, `create_azure_fundamentals_az_900_prep`, `create_terraform_associate_004_prep`, `create_kubernetes_essentials_cka_ckad` | Phase 6 (P6-04): create or update the four exam prep courses (sections, lessons, quizzes) and link each to its certification and mock test, so study plans can point to lessons. Safe to run again: re-running updates in place without duplicates | none |
 | `import_mock_tests` | Imports question banks from `backend/app/scripts/data/mock_tests/` (see docs/mock-tests.md); also possible from Admin → Mock Tests | none |
 | `setup_youtube_links` | Footer YouTube link and subscribe prompts | none |
 | `site_stats` | Prints site statistics | none |

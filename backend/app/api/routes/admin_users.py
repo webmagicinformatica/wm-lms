@@ -737,6 +737,7 @@ async def get_user_detail(
         certificates=certificate_details,
         candidate_profile=candidate_profile,
         community_banned=bool(user.community_banned),
+        two_factor_enabled=user.totp_enabled_at is not None,
         last_active_at=user.last_active_at,
     )
 
@@ -829,3 +830,31 @@ async def delete_user(
                 "Remove or reassign those first."
             ),
         )
+
+
+@router.post("/users/{user_id}/reset-2fa", status_code=status.HTTP_204_NO_CONTENT)
+async def reset_user_two_factor(
+    user_id: UUID,
+    admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    """Switches another account's two-step sign-in off (lost phone and
+    backup codes). They sign in with just their password next time and,
+    as an admin, see the banner asking them to set it up again (P6-07).
+    Not for your own account: that would let a stolen session undo it."""
+    from app.services.two_factor import clear_two_factor, notify_two_factor_reset
+
+    if user_id == admin.id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="You can't reset your own two-step sign-in. Replace your authenticator in Security instead.",
+        )
+    user = await db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    if user.totp_enabled_at is None:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Two-step sign-in is not on for this user.")
+    clear_two_factor(user)
+    await db.commit()
+    logging.getLogger(__name__).warning("Admin %s reset two-step sign-in for user %s", admin.id, user.id)
+    notify_two_factor_reset(user, admin)

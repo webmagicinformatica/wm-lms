@@ -187,3 +187,5 @@ class AdminUserDetail(AdminUserRead):
     subscriptions: list[AdminSubscriptionDetail]
     certificates: list[AdminCertificateDetail]
     candidate_profile: AdminCandidateProfileDetail | None
+    # Two-step sign-in (P6-07) is on for this account.
+    two_factor_enabled: bool = False

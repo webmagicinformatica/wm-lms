@@ -100,6 +100,8 @@ export type Lesson = {
   body_content: string | null;
   duration_seconds: number | null;
   is_preview: boolean;
+  /** Related video from the YouTube channel (P6-06), shown with a lite embed. */
+  youtube_url?: string | null;
 };
 
 export type AttachedLesson = Lesson & {
@@ -270,6 +272,7 @@ export type LessonPublic = {
   bookmarked: boolean;
   video_url: string | null;
   body_content: string | null;
+  youtube_url?: string | null;
   resources: LessonResourcePublic[];
 };
 
@@ -1727,6 +1730,8 @@ export type AdminUserDetail = AdminUser & {
   subscriptions: AdminSubscriptionDetail[];
   certificates: AdminCertificateDetail[];
   candidate_profile: AdminCandidateProfileDetail | null;
+  /** Two-step sign-in (P6-07) is on for this account. */
+  two_factor_enabled?: boolean;
 };
 
 export type AdminUserListSummary = {
@@ -1925,6 +1930,7 @@ export type BlogPost = {
   excerpt: string | null;
   content: string | null;
   thumbnail_url: string | null;
+  youtube_url?: string | null;
   status: BlogPostStatus;
   category: Category | null;
   tags: Tag[];
@@ -1958,6 +1964,7 @@ export type BlogPostCatalogItem = {
   excerpt: string | null;
   content: string | null;
   thumbnail_url: string | null;
+  youtube_url?: string | null;
   category: Category | null;
   tags: Tag[];
   author_name: string;

@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
         <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
           Privacy Policy
         </h1>
-        <p className="mt-2 text-sm text-muted">Last updated: November 28, 2026</p>
+        <p className="mt-2 text-sm text-muted">Last updated: November 30, 2026</p>
 
         <article className="prose prose-sm dark:prose-invert mt-8 max-w-none">
           <p>
@@ -113,6 +113,20 @@ export default function PrivacyPolicyPage() {
             the Platform is used. You can control cookies through your browser settings; disabling
             them may affect some Platform features (such as staying logged in).
           </p>
+          <p>Two of our own cookies are worth naming:</p>
+          <ul>
+            <li>
+              <strong>wm_aid</strong>: a random id, kept for 180 days, used only to count clicks on our
+              Get Premium buttons so we can tell which ones help. We store it only in scrambled
+              (hashed) form, never together with your IP address or browser details. Because it lasts
+              across days, it lets us count the same visitor&apos;s clicks on different days as one
+              person.
+            </li>
+            <li>
+              <strong>wm_device</strong>: set only for staff (admins and instructors) when they sign in,
+              so we can email them when their account is used from a new device.
+            </li>
+          </ul>
 
           <h3>Advertising</h3>
           <p>

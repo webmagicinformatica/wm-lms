@@ -5,6 +5,17 @@ import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ToastProvider } from "@/components/ui/toast";
 import { getSiteFeatures } from "@/lib/site-features";
+import { TwoFactorBanner } from "@/components/admin/two-factor-banner";
+
+/** True when this admin hasn't turned on two-step sign-in (P6-07). */
+async function needsTwoFactor(): Promise<boolean> {
+  try {
+    const status = await apiFetch<{ enabled: boolean }>("/api/auth/2fa");
+    return !status.enabled;
+  } catch {
+    return false;
+  }
+}
 
 async function getNavBadges(): Promise<AdminNavBadges | null> {
   try {
@@ -22,7 +33,11 @@ async function getNavBadges(): Promise<AdminNavBadges | null> {
  * admin actions report into. Callers must already have checked the ADMIN role.
  */
 export async function AdminShell({ children }: { children: React.ReactNode }) {
-  const [badges, features] = await Promise.all([getNavBadges(), getSiteFeatures()]);
+  const [badges, features, showTwoFactorBanner] = await Promise.all([
+    getNavBadges(),
+    getSiteFeatures(),
+    needsTwoFactor(),
+  ]);
 
   return (
     <ToastProvider>
@@ -30,6 +45,7 @@ export async function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="z-20 flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface px-4 sm:px-8 lg:sticky lg:top-0">
           <AdminCommandPalette liveTraining={features.live_training_enabled} />
         </div>
+        {showTwoFactorBanner && <TwoFactorBanner />}
         {children}
       </DashboardShell>
     </ToastProvider>

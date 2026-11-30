@@ -70,9 +70,12 @@ export function ProfileMenu({
   dashboardHref,
   isStudent = false,
   plan,
+  securityHref,
 }: {
   name: string;
   dashboardHref: string;
+  /** Staff only: their Security page (two-step sign-in). */
+  securityHref?: string;
   /** Adds the learner links (My Learning, Rewards, Refer a friend, Profile). */
   isStudent?: boolean;
   /** Plan row at the top of the menu; shown only when `plan.enabled`. Omit for admins. */
@@ -140,6 +143,11 @@ export function ProfileMenu({
           <Link href={dashboardHref} onClick={close} className={ROW}>
             Dashboard
           </Link>
+          {securityHref && (
+            <Link href={securityHref} onClick={close} className={ROW}>
+              Security
+            </Link>
+          )}
           {isStudent && (
             <>
               <Link href="/student/my-courses" onClick={close} className={ROW}>

@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -93,8 +95,39 @@ const cspHeader = Object.entries(csp)
   .map(([directive, sources]) => `${directive} ${sources.join(" ")}`)
   .join("; ");
 
+/**
+ * Every page and route handler under src/app, as URL patterns ("courses/[slug]",
+ * "student/career/home"), worked out when the app is built (P6-09). The footer
+ * uses it (lib/app-routes.ts) to hide admin-entered links to pages that don't
+ * exist. Route groups "(x)" add no segment; "_private" folders and "@slot"
+ * folders are not routes.
+ */
+function appRoutePatterns(dir = join(process.cwd(), "src/app"), prefix: string[] = []): string[] {
+  let entries;
+  try {
+    entries = readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  const out: string[] = [];
+  if (entries.some((e) => e.isFile() && /^(page|route)\.(tsx|ts|jsx|js|mdx)$/.test(e.name))) out.push(prefix.join("/"));
+  // Metadata routes: sitemap.ts -> /sitemap.xml, manifest.ts -> /manifest.webmanifest.
+  for (const e of entries) {
+    const meta = { sitemap: "sitemap.xml", manifest: "manifest.webmanifest", robots: "robots.txt" }[e.name.split(".")[0]];
+    if (e.isFile() && meta && /\.(ts|js|txt)$/.test(e.name)) out.push([...prefix, meta].join("/"));
+  }
+  for (const e of entries) {
+    if (!e.isDirectory() || e.name.startsWith("_") || e.name.startsWith("@")) continue;
+    const segment = /^\(.*\)$/.test(e.name) ? [] : [e.name];
+    out.push(...appRoutePatterns(join(dir, e.name), [...prefix, ...segment]));
+  }
+  return out;
+}
+
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Read by lib/app-routes.ts (server code only); inlined at build time.
+  env: { APP_ROUTE_PATTERNS: JSON.stringify(appRoutePatterns()) },
   devIndicators: false,
   // File uploads through Server Actions: CVs (up to 5 MB, app/student/cv)
   // and mock-test question banks (up to 10 MB, app/admin/mock-tests).

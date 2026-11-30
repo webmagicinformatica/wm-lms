@@ -10,10 +10,10 @@ on:
       script:
         description: "Script to run"
         type: choice
-        options: [create_docker_zero_to_pro, backfill_newsletter_from_enrollments, site_stats, tidy_footer_links, create_ai_blog_posts, self_paced_mode, import_mock_tests, setup_youtube_links, generate_job_assessments, grant_premium, fetch_jobs, resend_failed_reminders, unpublish_sample_jobs, find_text, remove_dabeer_mentions]
+        options: [create_docker_zero_to_pro, backfill_newsletter_from_enrollments, site_stats, tidy_footer_links, create_ai_blog_posts, self_paced_mode, import_mock_tests, setup_youtube_links, generate_job_assessments, grant_premium, fetch_jobs, resend_failed_reminders, unpublish_sample_jobs, find_text, remove_dabeer_mentions, clear_error_logs, reset_two_factor, create_aws_cloud_practitioner_prep, create_azure_fundamentals_az_900_prep, create_terraform_associate_004_prep, create_kubernetes_essentials_cka_ckad]
         required: true
       args:
-        description: "Arguments for the script, if it takes any (grant_premium: email or name before @, then optional days)"
+        description: "Arguments for the script, if it takes any (grant_premium: email or name before @, then optional days; clear_error_logs: --before YYYY-MM-DD, add --apply to delete; reset_two_factor: full email)"
         type: string
         required: false
         default: ""
@@ -40,7 +40,7 @@ jobs:
           script: |
             set -e
             case "$SCRIPT" in
-              create_docker_zero_to_pro|backfill_newsletter_from_enrollments|site_stats|tidy_footer_links|create_ai_blog_posts|self_paced_mode|import_mock_tests|setup_youtube_links|generate_job_assessments|grant_premium|fetch_jobs|resend_failed_reminders|unpublish_sample_jobs|find_text|remove_dabeer_mentions) ;;
+              create_docker_zero_to_pro|backfill_newsletter_from_enrollments|site_stats|tidy_footer_links|create_ai_blog_posts|self_paced_mode|import_mock_tests|setup_youtube_links|generate_job_assessments|grant_premium|fetch_jobs|resend_failed_reminders|unpublish_sample_jobs|find_text|remove_dabeer_mentions|clear_error_logs|reset_two_factor|create_aws_cloud_practitioner_prep|create_azure_fundamentals_az_900_prep|create_terraform_associate_004_prep|create_kubernetes_essentials_cka_ckad) ;;
               *) echo "unknown script: $SCRIPT"; exit 1 ;;
             esac
             # Only plain words (emails, names, numbers) may be passed as arguments.

@@ -1,21 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { LinkedinIcon, XSocialIcon, ExternalLinkIcon } from "@/components/ui/icons";
 
 const iconButtonClass =
   "flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent hover:text-accent";
 
+const noSubscribe = () => () => {};
+
 export function ShareButtons({ path, title }: { path: string; title: string }) {
   const [copied, setCopied] = useState(false);
-  // Relative path is a valid fallback for SSR/first paint; filled in with
-  // the real origin once mounted so Twitter/LinkedIn get an absolute URL.
-  const [shareUrl, setShareUrl] = useState(path);
-
-  useEffect(() => {
-    setShareUrl(`${window.location.origin}${path}`);
-  }, [path]);
+  // Relative path is a valid fallback for SSR/first paint; the real origin
+  // is added once hydrated so Twitter/LinkedIn get an absolute URL.
+  const origin = useSyncExternalStore(noSubscribe, () => window.location.origin, () => "");
+  const shareUrl = `${origin}${path}`;
 
   async function copyLink() {
     await navigator.clipboard.writeText(shareUrl);

@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { label: "My Courses", href: "/instructor/courses" },
   { label: "Content Library", href: "/instructor/content" },
   { label: "Office Hours", href: "/instructor/office-hours" },
+  { label: "Security", href: "/instructor/security" },
 ];
 
 export function InstructorSidebar({ showOfficeHours = true }: { showOfficeHours?: boolean }) {

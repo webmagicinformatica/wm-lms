@@ -2,6 +2,79 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 30 Nov 2026
+
+- **Phase 6 integration** (#127). The five Phase 6 builds were merged together; the three new migrations now run
+  in one line (error alerts → two-step sign-in and funnel → YouTube links). Also in this merge:
+  - When an admin switches off someone's two-step sign-in, that person now gets an email (new editable email
+    **Two-step sign-in reset by an admin**), so a reset nobody asked for is noticed. The `reset_two_factor` script
+    sends it too.
+  - Error alerts take their lock in their own namespace and don't wait on it, so a burst of the same error can't
+    hold database connections.
+  - A lesson or blog post saved with a YouTube link that isn't text now gets a clear error instead of a server error.
+  - The four prep course scripts are in **Run course script** (see `docs/admin-scripts.md`).
+- **Checks on every pull request** (P6-01). A new GitHub Actions workflow, **PR checks**, typechecks, lints and fully
+  builds the website the way the deploy does (with no backend reachable), and on the backend checks the app imports,
+  there is exactly one migration head, migrations run up, down and up again on a fresh Postgres 16, every mock-test
+  pack is valid, and the unit tests pass. How to read a failure: `docs/HANDOFF.md` section 3b.
+- **Security and runtime updates** (P6-02). The website runs on Node 22 LTS (was Node 20, end of life) and Next.js
+  16.4.6 (fixes critical Next.js security advisories); the rich-text editor (Tiptap) and other packages are updated:
+  `npm audit` goes from 48 issues (1 critical, 10 high) to 2 moderate build-time ones. Backend packages with known
+  vulnerabilities are updated (cryptography, Pillow, urllib3, pyasn1 and others). All GitHub Actions workflows use
+  action versions that run on Node 24. What remains and why: `docs/HANDOFF.md` section 3c.
+- **Server error alerts and cleanup** (P6-08). When a new kind of server error appears, the notify address gets an
+  email (what, where, first seen, how many times, link to the Error log), at most once a day per kind; editable as
+  the email trigger **Admin: server error alert**. **Error log** shows times in India time and has
+  **Clear errors before <date>** (with a count and a confirm) next to **Clear all**. New admin script
+  `clear_error_logs` (`--before YYYY-MM-DD`, dry run unless `--apply`).
+- **Two-step sign-in for admins and instructors** (P6-07). Security page (account menu → Security) with a QR code
+  for any authenticator app and 10 one-time backup codes shown once (stored hashed; secrets encrypted). Once on,
+  sign-in asks for the 6-digit code or a backup code after the password, after Google sign-in and after a password
+  reset; sessions from before it was switched on stop working. Code attempts are rate limited. Admins without it
+  see a banner (dismissible per session); another admin can reset it from Users with a confirm. New email trigger
+  **Sign-in from a new device** (`new_device_signin`): sent when an admin or instructor signs in from a browser
+  not seen before (time, browser and system, country only when Cloudflare provides it; at most one email per 10
+  minutes for the same browser; old device rows are cleared after 400 days). 10 wrong codes in a row lock code entry
+  for 15 minutes (kept in the database) and send the new **Two-step sign-in locked after wrong codes** email
+  (`two_step_failures`). Moving to a new phone or setting it up again after a reset signs out sessions from the old
+  authenticator. New admin script **reset_two_factor** (full email) for when no other admin can reset it. The public
+  API no longer accepts the headers only the website's server may set (country, browser, device, anonymous id).
+- **Premium funnel in Admin → Analytics** (P6-03): visitors → sign-ups → readiness checks started/finished → Get
+  Premium clicks → paid passes for 7/30/90 days, with conversion per step and a per-source table (`from=` tag,
+  last-click attribution, unknown tags as "Other"). Clicks come from a first-party beacon on every Get Premium /
+  Upgrade link and the Premium page button (no third-party tracking). Previously untagged Premium links now carry
+  `from=` tags. Counting is like for like: clicks per person per day (as visitors), readiness steps among new
+  sign-ups, Paid as people who bought (new and renewal passes in the hint), percentages capped at 100%. Bars show
+  each step's conversion; on phones the source table becomes cards. The privacy policy now names the `wm_aid` and
+  `wm_device` cookies.
+- **Practice questions by topic, "<exam> practice test" pages** (P6-05). Every published mock test pack now has a
+  free public page per exam domain, `/mock-tests/<slug>/practice/<domain>`, with 5 to 8 questions, their answers
+  and explanations (behind **Show answer and explanation**, but in the page for search engines), links to the other
+  topics and a closing **free readiness check** button that starts (or resumes) the check right there for
+  signed-in learners, or shows when the next one opens during the 7-day wait. The questions are never in the readiness check or
+  among the 5 samples, a page shows a third of what is left in its domain (5 to 8), and a domain needs at least 7
+  unused questions to get a page, so most questions stay inside the full exams. Pages carry a canonical URL,
+  schema.org `Quiz` and `BreadcrumbList` data and are listed in the sitemap (as is `/mock-tests`). Pack pages are
+  now titled **"<exam code> practice test"** (title, heading, description) and have a **Practice questions by
+  topic** block.
+- **YouTube videos in lessons and blog posts** (P6-06). A lesson (content editor) and a blog post (Blog editor) can
+  have a **Related YouTube video**: a youtube.com/watch, youtu.be or Shorts link, checked in the form and on the
+  server and saved in one standard form. It shows under the lesson text and after the article as a light player
+  (thumbnail and play button); nothing loads from YouTube until the visitor presses play, and then the player comes
+  from youtube-nocookie.com.
+- **Polish** (P6-09). The footer now checks site links against the app's real pages, worked out when the site is
+  built (no list to keep in step), and still allows outside links. The sitemap leaves out learning paths and career
+  tracks with no published course. **Career home** for members without verified skills: no more 0% badges; jobs
+  are sorted by fit with your target roles and pay, then by fewest skills to learn, each showing its skills to learn,
+  with a **Verify your skills** box listing the skills those jobs ask for most (each linked to a course that
+  teaches it) and **Finish a course** / **Your skills** buttons.
+- **Two free exam-prep courses** (Phase 6). **Terraform Associate (004) Prep** (8 domain sections) and **Kubernetes
+  Essentials for CKA and CKAD** (9 domain sections for the two exams, "Services and Networking" shared), each with
+  written lessons (HCL, CLI and YAML examples, exam tips, common traps), a five-question quiz per domain and a closing
+  "Check your readiness" lesson linking to the mock test pack and the free readiness check. Section names match the
+  mock test domains so the study plan can match them. Created by `create_terraform_associate_004_prep` and
+  `create_kubernetes_essentials_cka_ckad` (safe to re-run; they update in place) and linked to their certifications.
+
 ## 29 Nov 2026
 
 - **Seven new mock test packs** (P2-42 to P2-48, #123): AWS Cloud Practitioner (CLF-C02), Azure Fundamentals (AZ-900),
