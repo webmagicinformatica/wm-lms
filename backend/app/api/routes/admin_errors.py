@@ -11,7 +11,7 @@ from app.schemas.pagination import Page
 from app.models.error_log import AppErrorLog
 from app.models.user import Role, User
 from app.schemas.error_log import AppErrorLogRead, ClearErrorsResult
-from app.services.error_log import clear_errors_before, count_errors_before
+from app.services.error_log import MAX_DAY, MIN_DAY, clear_errors_before, count_errors_before
 
 router = APIRouter(prefix="/api/admin/errors", tags=["admin-errors"])
 
@@ -34,7 +34,7 @@ async def list_errors(
 
 @router.get("/count", response_model=ClearErrorsResult)
 async def count_errors(
-    before: date | None = Query(None, description="India date; rows logged before this day starts"),
+    before: date | None = Query(None, ge=MIN_DAY, le=MAX_DAY, description="India date; rows logged before this day starts"),
     _admin: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> ClearErrorsResult:
@@ -44,7 +44,7 @@ async def count_errors(
 
 @router.delete("", response_model=ClearErrorsResult)
 async def clear_errors(
-    before: date | None = Query(None, description="India date; omit to clear the whole log"),
+    before: date | None = Query(None, ge=MIN_DAY, le=MAX_DAY, description="India date; omit to clear the whole log"),
     _admin: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> ClearErrorsResult:

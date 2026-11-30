@@ -84,3 +84,23 @@ different agent is still due before merge (CLAUDE.md rule 5).
 - Making the two checks **required** for merging is a repo setting only the owner can change (HANDOFF 3b).
 - Clearing the 29 Nov rows in production: run `clear_error_logs --before 2026-11-30` (then with `--apply`) after
   the P2-29 resend, or use Clear errors before in the admin.
+
+## Review fixes (re-check, 30 Nov 2026)
+
+An independent review raised seven minor findings. Six are fixed; the advisory-lock one was skipped on the owner's
+instruction for this round.
+
+| Finding | Change | Check |
+|---|---|---|
+| `?before=0001-01-01` gave a 500 (and an error row + alert) | `before` bounded to 2000-01-01..9998-12-31 on `GET /count` and `DELETE` (`MIN_DAY`/`MAX_DAY` in `services/error_log.py`); `clear_error_logs --before` checks the same range | `count?before=0001-01-01`, `9999-12-31`, `1999-12-31` and `DELETE ?before=0001-01-01` → 422; `2000-01-01` → 200 `{"count": 0}`; error log row count unchanged (16 → 16); script: `--before 0001-01-01` exits with "date must be between 2000-01-01 and 9998-12-31" |
+| Alert email could carry a learner's email/phone from a DB error message | `{{message}}` removed from the default email ("The full error message is in the error log."); if an admin adds it, `safe_message()` cuts at `invalid input for query argument $N` / `[parameters:` / `[SQL:` / `DETAIL:` and masks emails and long numbers. Admin guide explains | unit test; alert check: an asyncpg-style message with an email → `… invalid input for query argument $1 (values hidden)` |
+| Copy: "same line of code"; heading wrong for 24 h repeats | Trigger description says "same function in the code"; heading "Server error alert"; label "Admin: server error alert" (admin page, guide, CHANGELOG updated) | screenshots `alert-email-*.png` re-taken (no horizontal scroll at 1280/390) |
+| All mail failures were one place | For `mail`, `google_calendar`, `google_contacts` the label before `:` in the path is added (`mail · trigger · password_reset`); id-only paths and other sources unchanged, emails never included | unit tests; alert check: welcome, password_reset, welcome again → 2 alerts (one per trigger), places `mail · trigger · welcome` / `· password_reset` |
+| Advisory lock key space | **Skipped** (owner: skip the fifth finding) | n/a |
+| Pack validation traceback; `alembic heads` failure reported as 0 heads | Each pack's `validate()` wrapped (`validator crashed (…)` as `::error::`); `out=$(alembic heads)` first so a failure fails the step | snippet run locally: 8 packs, 0 problems; a `questions: [null]` pack → `::error::bad.json: validator crashed (AttributeError(…))`, exit 1. Workflow YAML parses |
+| Alert-send failure silences that kind for 24 h, undocumented | Admin guide and HANDOFF gotcha now say so (shows in Send logs and the Error log; that kind isn't emailed again for a day) | docs |
+
+Re-run: `pytest tests` 12 passed (5 new tests); `import app.main` OK; migrations upgrade → downgrade -1 → upgrade on a
+scratch copy of the local DB (`p6fix_mig`, dropped after), one head `a6e2f8c4d0b1`, trigger row has the new label and
+heading; `tsc --noEmit` and `eslint` on the changed page pass; Admin → Error log screenshots re-taken at 1280 and 390,
+light and dark, scrollWidth = viewport.

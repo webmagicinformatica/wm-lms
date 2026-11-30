@@ -16,12 +16,22 @@ from sqlalchemy import func, select
 
 from app.database import AsyncSessionLocal
 from app.models.error_log import AppErrorLog
-from app.services.error_log import clear_errors_before, count_errors_before, ist_day_start
+from app.services.error_log import MAX_DAY, MIN_DAY, clear_errors_before, count_errors_before, ist_day_start
+
+
+def _day(value: str) -> date:
+    try:
+        day = date.fromisoformat(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"not a YYYY-MM-DD date: {value!r}") from exc
+    if not MIN_DAY <= day <= MAX_DAY:
+        raise argparse.ArgumentTypeError(f"date must be between {MIN_DAY} and {MAX_DAY}")
+    return day
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Clear error log rows older than a date (India time).")
-    parser.add_argument("--before", required=True, type=date.fromisoformat, help="YYYY-MM-DD; rows before this day go")
+    parser.add_argument("--before", required=True, type=_day, help="YYYY-MM-DD; rows before this day go")
     parser.add_argument("--apply", action="store_true", help="delete the rows (otherwise only a dry run)")
     return parser.parse_args(argv)
 

@@ -108,7 +108,9 @@ jobs:
 
       - name: One migration head
         run: |
-          heads=$(alembic heads | tee /dev/stderr | grep -c '(head)' || true)
+          out=$(alembic heads)
+          echo "$out"
+          heads=$(printf '%s\n' "$out" | grep -c '(head)' || true)
           if [ "$heads" != "1" ]; then
             echo "::error::Expected exactly 1 Alembic head, found $heads. Two branches added migrations with the same down_revision: point the newer one's down_revision at the other's revision."
             exit 1
@@ -134,7 +136,10 @@ jobs:
               except json.JSONDecodeError as exc:
                   problems.append(f"{f.name}: not valid JSON ({exc})")
                   continue
-              problems += validate(f.name, pack)
+              try:
+                  problems += validate(f.name, pack)
+              except Exception as exc:
+                  problems.append(f"{f.name}: validator crashed ({exc!r})")
           for p in problems:
               print(f"::error::{p}")
           print(f"{len(files)} pack(s) checked, {len(problems)} problem(s)")

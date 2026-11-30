@@ -322,15 +322,21 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   (the 500 handler in `main.py`, the background loops, mail, Google sync, Premium notifications). Each row gets a
   `fingerprint`: SHA-1 of exception type + place + top app frame. Place is the matched route template for requests
   (`GET /api/courses/{slug}`, passed as `route=` by the 500 handler; ids are stripped if it's missing) or
-  `source · method` for background work (paths and ids left out on purpose); the top app frame is the innermost
+  `source · method` for background work (paths and ids left out on purpose, except that for `mail`,
+  `google_calendar` and `google_contacts` the label before `:` in the path is added, e.g.
+  `mail · trigger · password_reset`, so triggers don't merge into one kind); the top app frame is the innermost
   frame under `backend/app/` as `file:function`, no line number, so a deploy doesn't make known errors look new.
   If no row with the same fingerprint has `alerted_at` in the last 24 hours, it sets `alerted_at` on the new row and
   queues trigger `server_error_alert` to the notify address (`get_notify_email`), under a per-fingerprint Postgres
   advisory lock so a burst sends one email. The alert reuses `record_error`'s own session and is wrapped so it can
   never raise; a failure sending the alert itself is logged (source `mail`, path `server_error_alert: …`) but never
-  alerts again (a context flag plus that path check). Switching the trigger off stops the emails; clearing the log
-  also clears the 24-hour memory. `DELETE /api/admin/errors?before=YYYY-MM-DD` (and `GET /api/admin/errors/count`)
-  work in India days.
+  alerts again (a context flag plus that path check). `alerted_at` is committed before the email is queued, so if
+  the alert email can't be sent it shows in Send logs and the Error log and that kind isn't emailed again for a
+  day. The default email has no `{{message}}` (driver messages echo bound values such as a learner's email); if an
+  admin adds it, `safe_message()` cuts at `: invalid input` / `[parameters:` / `[SQL:` / `DETAIL:` and masks
+  emails and long numbers. Switching the trigger off stops the emails; clearing the log also clears the 24-hour
+  memory. `DELETE /api/admin/errors?before=YYYY-MM-DD` (and `GET /api/admin/errors/count`) work in India days;
+  dates outside 2000-01-01..9998-12-31 are a 422 (year 1 at +05:30 is out of Postgres's range).
 
 - Background emails (`trigger_email`) send at most 4 at a time (`MAX_CONCURRENT_BACKGROUND_EMAILS` in `services/mailer.py`); bulk sends queue rather than exhausting the DB pool (10 + 20).
 

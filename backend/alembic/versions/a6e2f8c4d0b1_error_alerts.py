@@ -26,25 +26,26 @@ depends_on = None
 
 TRIGGER = {
     "key": "server_error_alert",
-    "label": "Admin: new kind of server error",
+    "label": "Admin: server error alert",
     "description": (
         "Sent to the notify address the first time a new kind of server error is logged (same error type, same "
-        "place and same line of code count as one kind), then at most once a day per kind while it keeps "
+        "place and same function in the code count as one kind), then at most once a day per kind while it keeps "
         "happening. Variables: {{error_type}} (e.g. KeyError), {{place}} (e.g. GET /api/courses/{id} or "
         "daily_report_loop), {{code_location}} (file and function where it was raised), {{message}} (first "
-        "300 characters), {{first_seen}} and {{last_seen}} (India time), {{count}} (how many times it has been "
+        "line, with query values, email addresses and phone numbers hidden; not in the default email), {{first_seen}} and {{last_seen}} (India time), {{count}} (how many times it has been "
         "logged), {{errors_url}} (Admin → Error log)."
     ),
     "subject": "Server error: {{error_type}} in {{place}}",
     "body_html": (
-        "<h1>A new kind of server error</h1>"
+        "<h1>Server error alert</h1>"
         "<p>The site logged an error it hasn't emailed you about in the last 24 hours.</p>"
-        "<blockquote><strong>{{error_type}}</strong><br>{{message}}</blockquote>"
-        "<p><strong>Where:</strong> {{place}}<br>"
+        "<p><strong>Error:</strong> {{error_type}}<br>"
+        "<strong>Where:</strong> {{place}}<br>"
         "<strong>Code:</strong> {{code_location}}<br>"
         "<strong>First seen:</strong> {{first_seen}}<br>"
         "<strong>Last seen:</strong> {{last_seen}}<br>"
         "<strong>Times logged:</strong> {{count}}</p>"
+        "<p>The full error message is in the error log.</p>"
         '<a class="btn" href="{{errors_url}}">Open the error log</a>'
         '<p class="small">You get at most one email a day for each kind of error. Change or switch off this '
         "email in Admin → Email triggers.</p>"

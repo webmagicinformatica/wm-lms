@@ -15,7 +15,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   action versions that run on Node 24. What remains and why: `docs/HANDOFF.md` section 3c.
 - **Server error alerts and cleanup** (P6-08). When a new kind of server error appears, the notify address gets an
   email (what, where, first seen, how many times, link to the Error log), at most once a day per kind; editable as
-  the email trigger **Admin: new kind of server error**. **Error log** shows times in India time and has
+  the email trigger **Admin: server error alert**. **Error log** shows times in India time and has
   **Clear errors before <date>** (with a count and a confirm) next to **Clear all**. New admin script
   `clear_error_logs` (`--before YYYY-MM-DD`, dry run unless `--apply`).
 

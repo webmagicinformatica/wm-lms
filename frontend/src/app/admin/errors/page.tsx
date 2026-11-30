@@ -26,8 +26,8 @@ export default async function AdminErrorsPage({
           <p>
             Unhandled exceptions from API requests, scheduled background jobs, and integration failures
             (Google Calendar, Google Contacts, outbound mail), most recent first, in India time. A new kind of error
-            also emails the notify address, at most once a day per kind (email trigger &ldquo;Admin: new kind of
-            server error&rdquo;).
+            also emails the notify address, at most once a day per kind (email trigger &ldquo;Admin: server error
+            alert&rdquo;).
           </p>
           <p className="mt-1">{total} logged in total</p>
         </>

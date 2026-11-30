@@ -43,14 +43,30 @@ def _normalise_path(path: str) -> str:
     return _NUMBER.sub("{id}", _UUID.sub("{id}", path.split("?", 1)[0]))
 
 
+# Background sources whose `path` starts with a fixed label before ":" (the
+# email trigger key, or what a Google sync was for), followed by personal data
+# (an email address, an event summary). The label is part of the place; the
+# rest never is.
+_LABELLED_PATH_SOURCES = frozenset({"mail", "google_calendar", "google_contacts"})
+_LABEL = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
+
+
 def error_place(*, source: str, method: str = "", path: str = "", route: str | None = None) -> str:
     """Where an error happened, in words an admin recognises: the API route
     for a request ("GET /api/courses/{slug}"), else the background source and
-    step ("premium_notifications · push"). Request paths and ids are left out
-    of background places on purpose: they differ on every run."""
+    step ("premium_notifications · push"). For mail and Google syncs the label
+    before ":" in the path is added ("mail · trigger · password_reset"), so
+    different triggers are different kinds. The rest of a background path
+    (email addresses, ids) is left out on purpose: it differs on every run and
+    can be personal data."""
     if source == "http":
         return f"{method} {route or _normalise_path(path)}".strip()
-    return f"{source} · {method}" if method else source
+    place = f"{source} · {method}" if method else source
+    if source in _LABELLED_PATH_SOURCES and ":" in path:
+        label = path.split(":", 1)[0].strip()
+        if _LABEL.match(label):
+            place = f"{place} · {label}"
+    return place
 
 
 def top_app_frame(exc: BaseException) -> str:
@@ -69,6 +85,28 @@ def top_app_frame(exc: BaseException) -> str:
     return found
 
 
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_LONG_NUMBER = re.compile(r"\+?\d[\d\s-]{7,}\d")
+# Where database drivers start echoing the values bound to a query, which can
+# be a learner's email, phone or name.
+_BOUND_START = re.compile(r"invalid input for query argument \$\d+|\[parameters:|\[SQL:|DETAIL:")
+
+
+def safe_message(message: str, limit: int = 300) -> str:
+    """The first line of an error message with bound query values, email
+    addresses and phone-like numbers taken out, for an alert email that uses
+    {{message}}. The full message stays in Admin > Error log."""
+    line = message.strip().splitlines()[0] if message.strip() else ""
+    found = _BOUND_START.search(line)
+    if found:
+        # Keep "invalid input for query argument $1" (says what went wrong),
+        # drop everything after it: that's where the values are.
+        kept = found.group(0) if found.group(0).startswith("invalid input") else ""
+        line = f"{line[: found.start()]}{kept}".rstrip(" :") + " (values hidden)"
+    line = _LONG_NUMBER.sub("[number]", _EMAIL.sub("[email]", line))
+    return line[:limit] or "(no message)"
+
+
 def fingerprint_for(error_type: str, place: str, frame: str) -> str:
     return hashlib.sha1(f"{error_type}|{place}|{frame}".encode()).hexdigest()
 
@@ -76,6 +114,12 @@ def fingerprint_for(error_type: str, place: str, frame: str) -> str:
 def _ist(dt: datetime) -> str:
     local = dt.astimezone(IST)
     return local.strftime("%d %b %Y, %I:%M %p IST").lstrip("0").replace(", 0", ", ")
+
+
+# "Clear errors before" dates outside this range can't become an India-time
+# timestamp the database accepts (year 1 at +05:30 is out of range).
+MIN_DAY = date(2000, 1, 1)
+MAX_DAY = date(9998, 12, 31)
 
 
 def ist_day_start(day: date) -> datetime:
@@ -160,12 +204,11 @@ async def _maybe_alert(session, row: AppErrorLog, *, place: str, frame: str) -> 
 
     from app.services.notifications import site_url
 
-    message = row.message.strip().splitlines()[0] if row.message.strip() else "(no message)"
     context = {
         "error_type": row.error_type,
         "place": place,
         "code_location": frame or "outside the app's code",
-        "message": message[:300],
+        "message": safe_message(row.message),
         "first_seen": _ist(first_seen or row.created_at),
         "last_seen": _ist(row.created_at),
         "count": str(count or 1),

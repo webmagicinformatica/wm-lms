@@ -256,10 +256,15 @@ job that failed, an email or Google sync that didn't go through), newest first, 
 
 **Error alert emails.** The first time a new *kind* of error appears, the site emails your notify address (the
 Notify email on **Email sending**). A "kind" is the same error in the same place, for example a `KeyError` on the
-course page. The email says what the error is, where it happened, when it was first and last seen, how many times
-it has been logged, and links to the Error log. While the same kind keeps happening you get at most one email a day
-about it, so a burst of failures never floods your inbox. Change the wording or switch the email off in
-**Email triggers → Admin: new kind of server error**.
+course page; for emails the site sends, each email type (welcome, password reset and so on) is its own place. The
+email says what the error is, where it happened, when it was first and last seen, how many times it has been
+logged, and links to the Error log. It leaves out the error message itself, because a message can contain a
+learner's email address, phone number or name: read it in the Error log. (If you add `{{message}}` to the email,
+query values, email addresses and phone numbers are hidden in it.) While the same kind keeps happening you get at
+most one email a day about it, so a burst of failures never floods your inbox. If the alert email itself can't be
+sent (for example the email channel is down or the notify address is wrong), it shows in **Send logs** and the
+Error log, and that kind won't be emailed again for a day, so check the Error log now and then too. Change the
+wording or switch the email off in **Email triggers → Admin: server error alert**.
 
 **Clearing old errors.** Once you've dealt with a batch of errors, pick a date in **Clear errors before** and click
 **Clear**. The page tells you how many errors were logged before that day (India time) and asks you to confirm
