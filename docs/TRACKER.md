@@ -16,9 +16,11 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   so re-push it with `git push -u origin claude/ecstatic-mendel-e2mmkl` and sync with `git merge origin/main`).
 - **Live:** everything up to Phase 6 plus P6-15..P6-19 (email budget, prep courses Coming soon + covers, Mock tests in
   the menu with Premium last, 293 job-feed companies, Premium link preview) is merged and deployed (last PR #135).
-- **In progress:** Phase 7 auto-pay (P7-01..P7-06, plan in BLUEPRINT "Phase 7"). Built on branch `wip/p7-autopay`;
-  if that branch isn't on GitHub, the build didn't finish in the old session: rebuild from the BLUEPRINT plan.
-  Then: independent review → fix → PR → merge → check live.
+- **In progress:** Phase 7 auto-pay (P7-01..P7-06, plan in BLUEPRINT "Phase 7"). Built and pushed on branch
+  `wip/p7-autopay`. Independent review found a double-mandate blocker and 11 smaller issues (listed in
+  `docs/testing/p7-autopay.md` once fixed); fixes are being made on that branch. Then: re-check → merge into
+  `claude/ecstatic-mendel-e2mmkl` → PR → merge → check live. Auto-pay stays hidden until Razorpay keys + webhook
+  secret are set (Y-17).
 - **Running on its own:** come-back reminders go out in hourly batches of 40 (P6-15); the 29 Nov failed reminders were
   re-queued. The jobs feed AI-reviews 80 roles a day from the 349 found on 30 Nov.
 - **Live admin tasks** run through GitHub Actions → "Run a course setup script" (list in `docs/admin-scripts.md`);
