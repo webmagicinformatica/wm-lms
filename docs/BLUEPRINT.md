@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 11** · 30 Nov 2026
+**Version 12** · 30 Nov 2026
 
 ## 1. What we're building
 
@@ -250,6 +250,31 @@ Owner: "Do it, skip fifth" (no ₹49 trial / Premium days for now).
   paths left out of the sitemap; Career home shows a useful match (skills to learn, "verify skills" prompt) instead
   of 0% when a member has no verified skills yet.
 
+### Phase 7 · Premium monthly auto-pay · improved before building (v12)
+
+Owner (30 Nov): "If someone subscribes for a monthly plan, can we create an e-mandate and make it a recurring payment
+automatically?" Decision: offer **₹399/month auto-pay (cancel anytime)** as the highlighted choice, and keep the
+one-time **30-day** and **1-year** passes for people who don't want a mandate.
+
+- **P7-01 Auto-pay plan.** A Razorpay plan (monthly, the Premium monthly price) is created or reused when the price is
+  set; changing the price creates a new plan for new sign-ups only. Admin → Revenue → Premium → Plan & prices shows
+  the auto-pay option and its Razorpay plan.
+- **P7-02 Checkout.** /premium shows three options: Monthly auto-pay (default, "cancel anytime"), 30-day pass, 1-year
+  pass. Auto-pay creates a Razorpay subscription (UPI AutoPay, card or e-mandate) and opens Razorpay Checkout with
+  `subscription_id`; the first charge grants 30 days at once (signature verified on return, webhook as backup).
+- **P7-03 Renewals by webhook.** `subscription.activated` / `subscription.charged` extend Premium by one cycle (each
+  payment once, by payment id); `subscription.halted` / `pending` (failed charges) and `cancelled` / `completed` stop
+  renewal while the paid period runs out. Unknown events are ignored. Idempotent and safe to replay.
+- **P7-04 Manage and cancel.** My Profile → Premium shows "Renews on <date> · ₹399" with **Cancel auto-pay** (stops
+  future charges, keeps access to the end of the paid month) and the payment method. Admin → Premium → Members
+  shows auto-pay members and can cancel.
+- **P7-05 Emails.** Renewal receipt, payment failed (update your payment method), auto-pay cancelled; the existing
+  expiry reminders skip auto-pay members whose renewal is active. Pre-debit notices are sent by Razorpay/NPCI.
+- **P7-06 Funnel and reports.** Funnel and daily report count auto-pay starts, renewals and cancellations.
+- **Owner items:** Razorpay must have **Subscriptions** (and UPI AutoPay) enabled on the account, and the webhook in
+  the Razorpay dashboard must include the subscription events (activated, charged, halted, pending, cancelled,
+  completed) pointing at /api/subscriptions/webhook.
+
 ### Phase 3 plan · improved before building (v5)
 
 What's wrong today (audit, 29 Nov): Premium lives in three admin places (Members' passes and Plan & prices
@@ -363,6 +388,7 @@ reviewed independently, then integrated, tested and shipped together. Admin guid
 | 30 Nov | The four Phase 6 prep courses are free (like Docker Zero to Pro) and lead into the readiness check and Premium mock exams. |
 | 30 Nov | Footer links are checked at build time against the pages that exist; outside links always kept. |
 | 30 Nov | Mock tests get their own top-bar link (Learn, Mock tests, Jobs, Blog, Premium last). Admins keep seeing the site without the Premium sales parts; use a private window to see the visitor view. |
+| 30 Nov | Premium monthly auto-pay (Razorpay subscription, UPI AutoPay / card / e-mandate) as the highlighted choice; one-time 30-day and 1-year passes stay. |
 | 29 Nov | The YouTube subscribe link keeps the channel `@dabeerai` (the one allowed exception to "no mention of Dabeer"). |
 | 29 Nov | Courses show the **WebMagic Informatica team** as instructor (no personal name). Learner count and trust claims are kept but come from one admin setting (default 10K+) so they match everywhere. Onboarding adds CTC, skill self-rating and weak areas, optional WhatsApp, education. |
 | 29 Nov | Mock tests are **Premium-only** (no more ₹499 packs; existing buyers keep access); free 15-question readiness check per certification; Premium adds an AI tutor and study plan; build packs for CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900. |

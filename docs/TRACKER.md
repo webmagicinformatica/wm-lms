@@ -18,6 +18,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
+| Y-17 | Razorpay dashboard: make sure **Subscriptions** (and UPI AutoPay) are enabled, and the webhook to /api/subscriptions/webhook includes subscription.activated, charged, halted, pending, cancelled and completed | Razorpay dashboard |
 | Y-16 | Ask Azure for a higher email limit: steps and ready-to-paste text in [`azure-email-limit-request.md`](azure-email-limit-request.md) (portal only: the CLI/API refuse tickets on the free support plan, tried 30 Nov). Domain is verified (SPF, DKIM). Asking 100/min, 1,000/hour. Tell me when approved and I raise BULK_EMAILS_PER_HOUR | Azure portal |
 | Y-15 | Optional: make the new "Frontend" and "Backend" PR checks required on main (GitHub → repo Settings → Branches → add a rule for main → Require status checks). See HANDOFF §3b | GitHub settings |
 | Y-13 | After P6-05 ships: verify the site in Google Search Console (paste the meta tag in Settings → Website & SEO → SEO & marketing) and submit the sitemap | Google Search Console |
@@ -98,6 +99,18 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-48 | done | New pack: Microsoft Azure AI Fundamentals (AI-900) (#123) | Content | Claude |
 | P2-50 | done | Decision: keep the YouTube subscribe link to the @dabeerai channel (exception to P2-35) | Decision | You |
 | P2-49 | done | Decision: brand instructor profile; keep trust claims but one consistent source (default 10K+); onboarding gets all four field groups | Decision | You |
+
+## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| P7-00 | done | Decision: monthly auto-pay highlighted; keep one-time 30-day and 1-year passes | Decision | You |
+| P7-01 | in_progress | Razorpay monthly plan for Premium, created/reused from the monthly price | Backend | Claude |
+| P7-02 | in_progress | /premium checkout: Monthly auto-pay (default), 30-day pass, 1-year pass | Full stack | Claude |
+| P7-03 | in_progress | Renewals and failures from Razorpay subscription webhooks, idempotent | Backend | Claude |
+| P7-04 | in_progress | Manage/cancel auto-pay in My Profile and Admin → Premium | Full stack | Claude |
+| P7-05 | in_progress | Emails: renewal receipt, payment failed, auto-pay cancelled; reminders skip active auto-pay | Backend | Claude |
+| P7-06 | in_progress | Funnel and daily report count auto-pay starts, renewals, cancellations | Backend | Claude |
 
 ## Phase 6 · Protect, measure, grow (owner: "Do it, skip fifth")
 
