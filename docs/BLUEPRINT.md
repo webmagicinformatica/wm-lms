@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 10** · 29 Nov 2026
+**Version 11** · 30 Nov 2026
 
 ## 1. What we're building
 
@@ -29,6 +29,7 @@ monthly plans.
 | 3 | **Admin clarity**: one Premium area instead of old/new subscriptions; one "is Premium" rule; admin menu regrouped so every setting has one home | Planned |
 | 4 | **Onboarding and Career home**: Premium onboarding collects everything the career tools need; members land on a Career home | Done |
 | 5 | **Trust and growth fixes** from [`growth-plan.md`](growth-plan.md): homepage honesty (one learner count, verified logos/reviews), instructor profile, empty paths hidden, WhatsApp share, old-URL redirects, page caching | Planned |
+| 6 | **Protect, measure, grow**: PR checks before merge, conversion funnel, prep courses for every mock test, search traffic, admin security, error alerts, polish | Building |
 | – | Web search for jobs beyond the company list (Azure "Grounding with Bing") | Parked: needs owner's Azure setup |
 
 ### Phase 2 plan · improved before building (v3)
@@ -213,6 +214,42 @@ Google ("Free SAA-C03 readiness check"), Premium members ("Your mock tests are i
   plainly they prepare for, but don't simulate, the live terminal. Imported with `import_mock_tests`;
   published after the check.
 
+### Phase 6 · Protect, measure, grow · improved before building (v11)
+
+Owner: "Do it, skip fifth" (no ₹49 trial / Premium days for now).
+
+- **P6-01 PR checks.** A GitHub Actions workflow on every pull request: frontend `tsc`, eslint (whole `src`), a
+  full `next build` with an unreachable `API_URL` (catches the prerender failure that broke #124); backend import,
+  `alembic heads` must be one, `alembic upgrade head` → `downgrade -1` → `upgrade head` on a Postgres service,
+  pack-file validation, and the backend tests. Merges wait for green.
+- **P6-02 Runtime and dependencies.** Frontend image from Node 20 (end of life) to Node 22 LTS; `npm audit fix`
+  for the 48 reported issues without breaking changes, critical/high ones resolved or explained in HANDOFF;
+  Python base image and pinned packages checked the same way; GitHub Actions moved off deprecated Node 20 actions.
+- **P6-03 Conversion funnel.** Admin → Analytics gets a **Premium funnel**: visitors → sign-ups → readiness checks
+  → Get Premium clicks → paid passes, for 7/30/90 days, split by the `from=` source tag (home, nav, mock-<slug>,
+  lesson, dashboard, expiry email…), with conversion rate per step and per source. Clicks are recorded by a tiny
+  first-party beacon on Get Premium links (no third-party tracking, no personal data beyond the signed-in user id).
+- **P6-04 Prep courses.** Four self-paced prep courses, each linked to its certification (so Practice cards and
+  study plans have lessons): AWS Cloud Practitioner (CLF-C02), Azure Fundamentals (AZ-900), Terraform Associate,
+  Kubernetes CKA/CKAD essentials. Written lessons organised by the official exam domains, with a short quiz per
+  section and a closing "take the readiness check" lesson; created by idempotent scripts like
+  `create_docker_zero_to_pro`, run from GitHub Actions; content checked by a second agent.
+- **P6-05 Search traffic.** Public practice-question pages: for each pack and domain, a page with 5–8 questions
+  (answers and explanations, taken from questions not used in the readiness set), linking to the readiness check;
+  certification landing pages target "<exam> practice test"; sitemap, canonical URLs, FAQ/Quiz structured data.
+  Google Search Console verification goes to the owner (meta tag field already in SEO settings).
+- **P6-06 YouTube in learning.** Lessons and blog posts can show a related video from the channel (admin picks
+  a video URL per lesson/post; lite embed that loads the player only on click).
+- **P6-07 Admin security.** Two-step sign-in (authenticator app, TOTP, with backup codes) for admin and instructor
+  accounts, enforced for admins after they set it up (a banner until then); email alert to the account when an
+  admin signs in from a new device/browser.
+- **P6-08 Error alerts and cleanup.** Email the notify address when a new *kind* of server error appears (grouped
+  by type and place; at most one email per kind per day); a "clear errors before…" action in Error log; old rows
+  from 29 Nov cleared after the P2-29 resend.
+- **P6-09 Polish.** Footer links to pages that don't exist hidden (checked against real routes); empty learning
+  paths left out of the sitemap; Career home shows a useful match (skills to learn, "verify skills" prompt) instead
+  of 0% when a member has no verified skills yet.
+
 ### Phase 3 plan · improved before building (v5)
 
 What's wrong today (audit, 29 Nov): Premium lives in three admin places (Members' passes and Plan & prices
@@ -321,6 +358,7 @@ reviewed independently, then integrated, tested and shipped together. Admin guid
 | 29 Nov | `CLAUDE.md` updated with this process. |
 | 29 Nov | Premium notifications: build all five parts (welcome + checklist, first-week nudges, value alerts, pass-expiry reminders with renew link and yearly upsell, rules/preferences + admin note). |
 | 29 Nov | Re-send the come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (kept as drafts); web search for jobs stays parked. |
+| 30 Nov | Phase 6 approved: PR checks, Node/deps upgrade, conversion funnel, prep courses, search pages, YouTube embeds, admin 2FA, error alerts, polish. No trial pass / Premium days for now. |
 | 29 Nov | The YouTube subscribe link keeps the channel `@dabeerai` (the one allowed exception to "no mention of Dabeer"). |
 | 29 Nov | Courses show the **WebMagic Informatica team** as instructor (no personal name). Learner count and trust claims are kept but come from one admin setting (default 10K+) so they match everywhere. Onboarding adds CTC, skill self-rating and weak areas, optional WhatsApp, education. |
 | 29 Nov | Mock tests are **Premium-only** (no more ₹499 packs; existing buyers keep access); free 15-question readiness check per certification; Premium adds an AI tutor and study plan; build packs for CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900. |
