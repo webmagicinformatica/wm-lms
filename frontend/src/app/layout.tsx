@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { HideOnDashboardRoutes, HideOnStudyRoutes } from "@/components/site-chrome";
 import { VisitBeacon } from "@/components/visit-beacon";
+import { PremiumClickBeacon } from "@/components/premium-click-beacon";
 import { PushOptIn } from "@/components/push-opt-in";
 import { publicFetch } from "@/lib/public-fetch";
 import { SeoSettings } from "@/lib/types";
@@ -129,6 +130,7 @@ export default async function RootLayout({
           <SiteFooter />
         </HideOnDashboardRoutes>
         <VisitBeacon />
+        <PremiumClickBeacon />
         {/* Slides in a few seconds after landing to offer notifications. */}
         <HideOnStudyRoutes>
           <PushOptIn variant="popup" audience="popup" />

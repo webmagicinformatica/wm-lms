@@ -18,6 +18,26 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   the email trigger **Admin: server error alert**. **Error log** shows times in India time and has
   **Clear errors before <date>** (with a count and a confirm) next to **Clear all**. New admin script
   `clear_error_logs` (`--before YYYY-MM-DD`, dry run unless `--apply`).
+- **Two-step sign-in for admins and instructors** (P6-07). Security page (account menu → Security) with a QR code
+  for any authenticator app and 10 one-time backup codes shown once (stored hashed; secrets encrypted). Once on,
+  sign-in asks for the 6-digit code or a backup code after the password, after Google sign-in and after a password
+  reset; sessions from before it was switched on stop working. Code attempts are rate limited. Admins without it
+  see a banner (dismissible per session); another admin can reset it from Users with a confirm. New email trigger
+  **Sign-in from a new device** (`new_device_signin`): sent when an admin or instructor signs in from a browser
+  not seen before (time, browser and system, country only when Cloudflare provides it; at most one email per 10
+  minutes for the same browser; old device rows are cleared after 400 days). 10 wrong codes in a row lock code entry
+  for 15 minutes (kept in the database) and send the new **Two-step sign-in locked after wrong codes** email
+  (`two_step_failures`). Moving to a new phone or setting it up again after a reset signs out sessions from the old
+  authenticator. New admin script **reset_two_factor** (full email) for when no other admin can reset it. The public
+  API no longer accepts the headers only the website's server may set (country, browser, device, anonymous id).
+- **Premium funnel in Admin → Analytics** (P6-03): visitors → sign-ups → readiness checks started/finished → Get
+  Premium clicks → paid passes for 7/30/90 days, with conversion per step and a per-source table (`from=` tag,
+  last-click attribution, unknown tags as "Other"). Clicks come from a first-party beacon on every Get Premium /
+  Upgrade link and the Premium page button (no third-party tracking). Previously untagged Premium links now carry
+  `from=` tags. Counting is like for like: clicks per person per day (as visitors), readiness steps among new
+  sign-ups, Paid as people who bought (new and renewal passes in the hint), percentages capped at 100%. Bars show
+  each step's conversion; on phones the source table becomes cards. The privacy policy now names the `wm_aid` and
+  `wm_device` cookies.
 
 ## 29 Nov 2026
 

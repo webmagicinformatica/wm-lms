@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String
+from sqlalchemy import JSON, BigInteger, Boolean, DateTime, Enum, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -68,3 +68,19 @@ class User(Base):
     premium_expiry_reminders: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     # The dashboard's Premium "Getting started" checklist, hidden for good.
     premium_checklist_dismissed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    # Two-step sign-in (P6-07, app/services/two_factor.py), admins and
+    # instructors only. Secrets are encrypted with core.crypto (like AI keys);
+    # backup codes are stored only as HMACs. totp_enabled_at set = every
+    # access/refresh token must carry the "mfa" claim (core/deps.py).
+    totp_secret: Mapped[str | None] = mapped_column(Text, nullable=True)
+    totp_pending_secret: Mapped[str | None] = mapped_column(Text, nullable=True)
+    totp_enabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Last accepted time step, so a code can't be used twice.
+    totp_last_step: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    totp_backup_codes: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    # Wrong codes in a row (reset on success) and the lock they trip: 10
+    # failures lock code entry for 15 minutes and email the account. Kept in
+    # the database so a restart or deploy doesn't reset the count.
+    totp_failed_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    totp_locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

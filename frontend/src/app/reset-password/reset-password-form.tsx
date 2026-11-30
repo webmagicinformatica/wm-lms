@@ -44,7 +44,9 @@ export function ResetPasswordForm() {
       return;
     }
 
-    router.push("/student");
+    const result = await response.json().catch(() => ({}));
+    // Two-step sign-in still asks for a code after a reset.
+    router.push(result.mfa_required ? "/login/verify" : "/student");
     router.refresh();
   }
 

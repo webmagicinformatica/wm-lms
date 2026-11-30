@@ -84,6 +84,11 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
 
 ₹399 for 30 days or ₹1,999 for a year (prepaid; it doesn't renew by itself). It adds:
 
+(Privacy note: when you click a Get Premium or Upgrade button we count the click and which button it was, to learn
+which ones help. Click counting uses no third-party service: if you're signed in the click is linked to your account,
+otherwise only to a random id kept in the `wm_aid` cookie for 180 days and stored scrambled. The privacy policy's
+Cookies section has the details.)
+
 - **Career home** (first item under Career): your job search on one page. Your top 3 matched jobs (with
   "Your target role", and a note when a job's listed pay is below your expected CTC or it asks for much more
   experience), your **CV score** with the single next fix, the **next mock interview** to practise (a weak

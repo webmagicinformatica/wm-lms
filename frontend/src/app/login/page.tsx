@@ -9,7 +9,7 @@ import { AuthHeroPanel } from "@/components/auth/auth-hero-panel";
 import { AuthTrustBadges } from "@/components/auth/auth-trust-badges";
 import { AuthInput } from "@/components/auth/auth-input";
 import { LockIcon, MailIcon } from "@/components/ui/icons";
-import { nextPathFromLocation } from "@/lib/next-path";
+import { nextPathFromLocation, verifyHref } from "@/lib/next-path";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -35,6 +35,13 @@ export default function LoginPage() {
       const data = await loginResponse.json().catch(() => ({}));
       setError(data.detail ?? "Login failed");
       setPending(false);
+      return;
+    }
+
+    const result = await loginResponse.json().catch(() => ({}));
+    if (result.mfa_required) {
+      // Two-step sign-in: the code page finishes signing in.
+      router.push(verifyHref(nextPathFromLocation()));
       return;
     }
 

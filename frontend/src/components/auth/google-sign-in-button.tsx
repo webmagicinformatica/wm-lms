@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
-import { nextPathFromLocation } from "@/lib/next-path";
+import { nextPathFromLocation, verifyHref } from "@/lib/next-path";
 
 const ROLE_HOME: Record<string, string> = {
   ADMIN: "/admin",
@@ -36,7 +36,7 @@ export function GoogleSignInButton() {
 
   useEffect(() => {
     if (!clientId || !buttonRef.current) return;
-    let cancelled = false;
+    const cancelled = false;
 
     function render() {
       if (cancelled || !buttonRef.current || !window.google) return;
@@ -55,6 +55,13 @@ export function GoogleSignInButton() {
             if (!googleResponse.ok) {
               const data = await googleResponse.json().catch(() => ({}));
               setError(data.detail ?? "Google sign-in failed");
+              return;
+            }
+
+            const result = await googleResponse.json().catch(() => ({}));
+            if (result.mfa_required) {
+              // Admins/instructors with two-step sign-in: code page next.
+              router.push(verifyHref(nextPathFromLocation()));
               return;
             }
 

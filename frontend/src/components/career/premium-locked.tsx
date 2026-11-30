@@ -7,7 +7,7 @@ export function PremiumLocked({ title, text }: { title: string; text: string }) 
       <h2 className="text-lg font-semibold">{title}</h2>
       <p className="mt-1 text-sm text-muted">{text}</p>
       <Link
-        href="/premium"
+        href="/premium?from=career-locked"
         className="mt-4 inline-flex rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground hover:bg-accent-hover"
       >
         See Premium

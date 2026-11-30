@@ -142,6 +142,8 @@ from app.models.mock_test import (
 )
 from app.models.site_visit import SitePageView, SiteVisitor
 from app.models.youtube_click import YouTubeClick
+from app.models.user_device import UserDevice
+from app.models.premium_click import PremiumClick
 from app.models.user import Role, User
 
 __all__ = [
@@ -307,4 +309,6 @@ __all__ = [
     "JobAlertPref",
     "MockInterview",
     "TrackEnrollment",
+    "UserDevice",
+    "PremiumClick",
 ]

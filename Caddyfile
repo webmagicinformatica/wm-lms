@@ -43,5 +43,14 @@ api.webmagicinformatica.com {
 	# The API only returns JSON, so it never needs to load or be framed by
 	# anything. The site's own (Report-Only) CSP lives in frontend/next.config.ts.
 	header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+	# These headers are only trusted from the Next server, which calls
+	# backend:8000 directly inside the Docker network. Requests from the
+	# internet must not be able to set them: a forged country/browser would
+	# make a new-device alert look familiar, and a rotating anonymous id would
+	# get round the per-person click limit (P6-03, P6-07).
+	request_header -X-Client-Country
+	request_header -X-Client-UA
+	request_header -X-Anon-Id
+	request_header -X-Device-Token
 	import proxy_to backend:8000
 }

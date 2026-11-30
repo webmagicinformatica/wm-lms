@@ -6,6 +6,7 @@ Run from **Actions → Run a course setup script → Run workflow**. Pick the sc
 | Script | What it does | args |
 |---|---|---|
 | `grant_premium` | Gives one learner Premium Career without payment (test or complimentary accounts). Extends it if they already have Premium. Shows in Admin → Revenue → Premium | `<email or the part before @> [days]`, e.g. `dab8106` (1 year) or `someone@example.com 30` |
+| `reset_two_factor` | Switches two-step sign-in off for one admin or instructor (lost phone and backup codes with no other admin to reset it from Admin → Users, or after `JWT_SECRET_KEY` was rotated). They then sign in with just their password and should set it up again in Security. Logged on the server | `<full email>`, e.g. `owner@example.com` |
 | `resend_failed_reminders` | Re-sends come-back reminder emails that failed on a day (default today, India time), one at a time, with their original link; skips anyone who has since received one | optional `YYYY-MM-DD` |
 | `clear_error_logs` | Deletes Admin → Error log rows logged before a date (India time), e.g. the 29 Nov reminder burst once it is dealt with. Dry run first: prints how many rows would go, by kind. The same thing is in Admin → Error log → Clear errors before | `--before YYYY-MM-DD`, then `--before YYYY-MM-DD --apply` to delete |
 | `find_text` | Read-only: lists where a word or phrase appears in stored site content (every text column), with a snippet | the word or phrase, e.g. `Dabeer` |

@@ -203,3 +203,22 @@ export async function deleteUserAndRedirectAction(id: string) {
   revalidatePath("/admin/users");
   redirect("/admin/users");
 }
+
+/** Turns another account's two-step sign-in off (P6-07), e.g. lost phone. */
+export async function resetUserTwoFactorAction(id: string) {
+  await requireRole("ADMIN");
+  try {
+    await apiFetch<void>(`/api/admin/users/${id}/reset-2fa`, { method: "POST" });
+  } catch (err) {
+    let message = "Something went wrong. Please try again.";
+    if (err instanceof ApiError) {
+      const body = err.body as { detail?: unknown } | null;
+      if (body && typeof body.detail === "string") message = body.detail;
+    }
+    redirect(`/admin/users/${id}?error=${encodeURIComponent(message)}`);
+  }
+  revalidatePath(`/admin/users/${id}`);
+  redirect(
+    `/admin/users/${id}?success=${encodeURIComponent("Two-step sign-in was reset. They can sign in with their password and set it up again.")}`,
+  );
+}
