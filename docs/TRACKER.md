@@ -71,7 +71,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-21 | done | Homepage sells Premium Career (what it adds, price, CTA) (#121) | Frontend | Claude |
 | P2-23 | done | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note (#121) | Full stack | Claude |
 | P2-30 | done | Admin email pages (Email sending + Gmail): says plainly that Azure Communication Services sends all email; old Gmail SMTP record folded away as "backup, not used" (owner: why does it show Google SMTP?) (#119) | Frontend | Claude |
-| P2-29 | done | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts). 30 Nov: of 528 failed on 29 Nov, 118 were re-sent before Azure's hourly limit stopped the rest (429); the other 410 go back in the queue and are sent in the new hourly batches (P6-15). The 4 sample jobs were unpublished 18:41 UTC on 29 Nov | Ops | Claude |
+| P2-29 | done | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts). 30 Nov: of 528 failed on 29 Nov, 118 were re-sent before Azure's hourly limit stopped the rest (429); the other 410 were put back in the queue at 04:27 UTC and go out in the new hourly batches (P6-15). The 4 sample jobs were unpublished 18:41 UTC on 29 Nov | Ops | Claude |
 | P2-22 | done | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in (#120) | Frontend | Claude |
 | P2-33 | done | Job pages: say the company that's hiring (by name) instead of "Hiring partner" (#120) | Frontend | Claude |
 | P2-34 | done | Admin form to configure Azure Communication Services (endpoint, sender, access key or managed identity, test) like AI Models, instead of server-only settings; switch endpoints without code changes (#120) | Full stack | Claude |
@@ -111,7 +111,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-05 | done | Public practice-question pages per exam domain, certification landing pages, sitemap and structured data (#127) | Full stack | Claude |
 | P6-06 | done | YouTube videos in lessons and blog posts (lite embed, admin picks the video) (#127) | Full stack | Claude |
 | P6-07 | done | Two-step sign-in (TOTP + backup codes) for admins/instructors; new-device sign-in alert (#127) | Full stack | Claude |
-| P6-08 | in_progress | Email alert on a new kind of server error; "clear errors before…" in Error log; clear the 29 Nov rows after P2-29. Alerts and clearing shipped (#127); the 29 Nov rows are cleared after the P2-29 resend | Full stack | Claude |
+| P6-08 | done | Email alert on a new kind of server error; "clear errors before…" in Error log; clear the 29 Nov rows after P2-29. Alerts and clearing shipped (#127); the 29 Nov rows are cleared after the P2-29 resend. 30 Nov: 530 old rows (528 reminder mail timeouts, 1 daily report, 1 course delete) cleared | Full stack | Claude |
 | P6-09 | done | Polish: hide footer links to missing pages; empty paths out of the sitemap; Career home useful at 0 verified skills (#127) | Frontend | Claude |
 | P6-10 | done | Decision: practice pages for every exam topic with 7+ unused questions (5–8 shown); Quiz structured data, not FAQPage (Google only shows FAQ results for government and health sites) | Decision | Claude |
 | P6-11 | done | Decision: the four prep courses are free, like Docker Zero to Pro; they lead into the readiness check and Premium mock exams | Decision | Claude |
@@ -119,6 +119,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-13 | done | An admin's 2FA reset of another account emails that account (editable "two_step_reset" email), so a reset from a stolen admin session is noticed (#127) | Security | Claude |
 | P6-14 | done | Deleting a course that has community posts fails with a 500 (foreign key community_posts.course_id; seen 28 Nov in the error log). Show a clear message, or archive instead of delete. Already fixed by P2-28 (clear 409 since then); the error-log row predates that fix | Backend | Claude |
 | P6-15 | done | Come-back reminders sent in hourly batches within an email budget (BULK_EMAILS_PER_HOUR, default 40) so they can't use up Azure's hourly limit and block password resets; resend_failed_reminders re-queues instead of sending (#129) | Backend | Claude |
+| P6-16 | in_progress | Owner: the four prep courses went live without videos and with no course image. Back to Coming soon; scripts now create courses as Coming soon; course and share images in the house format | Content | Claude |
 
 ## Phase 3 · Admin clarity
 

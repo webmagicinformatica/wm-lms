@@ -88,7 +88,10 @@ async def build_course(spec: dict) -> None:
                 course.category_id = category.id
 
         course.title = spec["title"]
-        course.status = CourseStatus.PUBLISHED
+        # New courses start as Coming soon (written lessons only; videos not
+        # recorded yet). Re-running never changes the status an admin set.
+        if created:
+            course.status = CourseStatus.COMING_SOON
         course.price = 0
         course.included_in_subscription = True
         course.certificate_enabled = True

@@ -5,7 +5,7 @@ A prep course is described by plain data: course-page copy, then one section per
 official exam domain, each with written lessons (HTML) and a quiz. `sync_prep_course`
 makes the database match that data:
 
-- the course is found by slug and updated in place (or created, PUBLISHED, free);
+- the course is found by slug and updated in place (or created as COMING_SOON, free);
 - sections are matched by title, lessons by title inside their section, quizzes by
   title, quiz questions by position, so re-running never duplicates anything and
   keeps ids (and therefore learner progress and quiz attempts) stable;
@@ -108,7 +108,10 @@ async def sync_prep_course(
             await db.flush()
             await db.refresh(course, attribute_names=["tools"])
         course.title = copy["title"]
-        course.status = CourseStatus.PUBLISHED
+        # New courses start as Coming soon (written lessons only; videos not
+        # recorded yet). Re-running never changes the status an admin set.
+        if created:
+            course.status = CourseStatus.COMING_SOON
         course.price = 0
         course.currency = "INR"
         course.included_in_subscription = True
