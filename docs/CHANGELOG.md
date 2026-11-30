@@ -4,7 +4,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 30 Nov 2026
 
-- **Phase 6 integration** (#PRNUM). The five Phase 6 builds were merged together; the three new migrations now run
+- **Phase 6 integration** (#127). The five Phase 6 builds were merged together; the three new migrations now run
   in one line (error alerts → two-step sign-in and funnel → YouTube links). Also in this merge:
   - When an admin switches off someone's two-step sign-in, that person now gets an email (new editable email
     **Two-step sign-in reset by an admin**), so a reset nobody asked for is noticed. The `reset_two_factor` script

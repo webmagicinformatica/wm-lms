@@ -66,8 +66,9 @@ instructors can (**Turn off**, with a code).
 
 **Someone lost their phone and their backup codes**: another admin opens **Learners → Users →** that person →
 **Two-step sign-in** card → **Reset two-step sign-in** and confirms. Only do this once you're sure it's really
-them. Their next sign-in needs only the password, and they should set it up again straight away. You can't reset
-your own.
+them. Their next sign-in needs only the password, and they should set it up again straight away. They also get an
+email saying who reset it and when (**Settings → Email & notifications → Two-step sign-in reset by an admin**), so a
+reset they didn't ask for is noticed. You can't reset your own.
 
 **No other admin can reset it** (you are the only admin, or every admin is locked out, for example after the
 server's `JWT_SECRET_KEY` was changed): whoever can run GitHub Actions on the repository opens **Actions → Run a
