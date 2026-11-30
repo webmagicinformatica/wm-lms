@@ -89,6 +89,11 @@ class Settings(BaseSettings):
     # Public site origin, used to print a verification URL on generated
     # certificate PDFs (e.g. https://webmagicinformatica.com).
     frontend_base_url: str = "http://localhost:3000"
+    # Come-back reminder emails sent per hour at most (P6-15). Azure Communication
+    # Services caps emails per hour for the whole subscription; reminders stay under
+    # this so password resets and receipts always get through. Raise it after
+    # Azure raises the quota.
+    bulk_emails_per_hour: int = 40
 
     # Azure Communication Services Email (app.services.azure_email). When both
     # are set, all site email goes through Azure; authentication is the VM's

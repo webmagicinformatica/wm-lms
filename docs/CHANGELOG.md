@@ -4,6 +4,11 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 30 Nov 2026
 
+- **Email no longer runs out** (P6-15). Azure limits how many emails the site can send per hour, and re-sending
+  the 29 Nov reminders all at once used up the limit, so for about an hour every email failed, including a password
+  reset and a receipt. Come-back reminders now go out in hourly batches (40 an hour by default, from about 9:30 to
+  21:30 IST) so there is always room for password resets, receipts and other account emails. The failed 29 Nov
+  reminders are put back in the queue and go out in those batches.
 - **Phase 6 integration** (#127). The five Phase 6 builds were merged together; the three new migrations now run
   in one line (error alerts → two-step sign-in and funnel → YouTube links). Also in this merge:
   - When an admin switches off someone's two-step sign-in, that person now gets an email (new editable email
