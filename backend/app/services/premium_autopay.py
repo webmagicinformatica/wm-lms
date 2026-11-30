@@ -7,8 +7,9 @@ How it fits the "who is Premium" rule
   and autopay_state set. It grants Premium exactly like a pass: status ACTIVE
   and current_period_end in the future. current_period_end is the date the
   member has PAID UNTIL; only a payment moves it. autopay_state tracks the
-  mandate separately (created, active, pending, halted, cancelled, completed,
-  abandoned), so a failed or cancelled auto-pay never takes away time that
+  mandate separately (created, active, pending, halted, cancelled, completed;
+  abandoned = an unpaid checkout replaced by a newer one; replaced = a halted
+  auto-pay replaced by a new one to change payment method), so a failed or cancelled auto-pay never takes away time that
   was paid for: status stays ACTIVE and access ends on current_period_end.
 
 Flow
@@ -27,8 +28,16 @@ Flow
 
 Each payment counts once (apply_charge): the payment id is inserted into
 premium_autopay_charges (unique) in the same transaction that extends the
-period, under a row lock on the subscription, so the checkout return and
-any number of webhook deliveries (replays, out of order) extend it once.
+period, under a per-learner advisory lock and a row lock on the
+subscription, so the checkout return and any number of webhook deliveries
+(replays, out of order) extend it once.
+
+One mandate per learner: start_autopay runs under the per-learner lock and
+only replaces an older auto-pay after Razorpay confirms it is cancelled; if
+a first payment still lands on a second auto-pay, that one is cancelled at
+once and logged for an admin (apply_charge). cancel_autopay cancels every
+mandate the learner has. Razorpay SDK calls run in a worker thread
+(asyncio.to_thread) and their errors become a clean 502.
 
 Period math (pure functions below, unit-tested)
   - First payment: one calendar month from the later of now and the end of
@@ -46,6 +55,7 @@ Every payment also writes a PAID Order (premium_days=30), so the money shows
 in Admin > Orders, Premium revenue, the funnel and the daily report.
 """
 
+import asyncio
 import calendar
 import html
 import logging
@@ -134,6 +144,65 @@ def from_unix(value) -> datetime | None:
         return None
 
 
+# --- Razorpay calls -----------------------------------------------------------------------
+
+RAZORPAY_DOWN = "We couldn't reach Razorpay just now. Please try again in a few minutes."
+# Razorpay subscription states in which nothing can be charged any more.
+RAZORPAY_ENDED = ("cancelled", "completed", "expired")
+
+
+async def _razorpay(fn, *args, **kwargs):
+    """A razorpay_client call off the event loop (the SDK is blocking), with
+    any SDK / network error turned into a clean 502 instead of a raw 500."""
+    try:
+        return await asyncio.to_thread(fn, *args, **kwargs)
+    except AutopayError:
+        raise
+    except Exception as exc:
+        logger.exception("razorpay call %s failed", getattr(fn, "__name__", fn))
+        raise AutopayError(502, RAZORPAY_DOWN) from exc
+
+
+async def _cancel_at_razorpay(razorpay_subscription_id: str) -> None:
+    """Cancels a Razorpay subscription now, strictly: it returns only when
+    Razorpay confirms nothing more can be charged (the cancel worked, or the
+    subscription had already ended / expired); otherwise AutopayError 502."""
+    try:
+        await asyncio.to_thread(rzp.cancel_subscription, razorpay_subscription_id, cancel_at_cycle_end=False)
+        return
+    except Exception:
+        logger.warning("razorpay cancel of %s refused; checking its status", razorpay_subscription_id, exc_info=True)
+    try:
+        current = await asyncio.to_thread(rzp.fetch_subscription, razorpay_subscription_id)
+    except Exception as exc:
+        raise AutopayError(502, RAZORPAY_DOWN) from exc
+    if str((current or {}).get("status", "")).lower() not in RAZORPAY_ENDED:
+        raise AutopayError(502, RAZORPAY_DOWN)
+
+
+# --- per-member lock ------------------------------------------------------------------------
+
+LOCK_NAMESPACE = 0x41505059  # "APPY": pg advisory lock namespace for auto-pay
+
+
+async def _lock_member(db: AsyncSession, user_id: UUID) -> None:
+    """Transaction lock per learner: starting, paying and cancelling auto-pay
+    for one learner run one at a time (double clicks, two tabs, a webhook
+    racing the checkout return). Always taken before any row lock."""
+    key = int.from_bytes(user_id.bytes[:4], "big", signed=True)
+    await db.execute(select(func.pg_advisory_xact_lock(LOCK_NAMESPACE, key)))
+
+
+async def _locked(db: AsyncSession, subscription_id: UUID) -> Subscription | None:
+    """The row, locked and re-read (a copy loaded earlier may be stale)."""
+    return await db.scalar(
+        select(Subscription)
+        .where(Subscription.id == subscription_id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
+
+
 # --- availability and the Razorpay plan (P7-01) -----------------------------------------
 
 
@@ -166,7 +235,9 @@ async def ensure_autopay_plan(db: AsyncSession) -> SubscriptionPlanDefinition:
     price = pass_price(plan, "monthly")
     if plan.autopay_razorpay_plan_id and plan.autopay_plan_amount == price:
         return plan
-    created = rzp.create_plan(int(price * 100), plan.currency or "INR", f"WebMagic Informatica — {plan.name} (monthly auto-pay)")
+    created = await _razorpay(
+        rzp.create_plan, int(price * 100), plan.currency or "INR", f"WebMagic Informatica — {plan.name} (monthly auto-pay)"
+    )
     plan.autopay_razorpay_plan_id = created["id"]
     plan.autopay_plan_amount = price
     await db.flush()
@@ -187,26 +258,38 @@ class AutopayInfo:
     next_charge_at: datetime | None
 
 
+async def mandate_rows(db: AsyncSession, user_id: UUID, *, lock: bool = False) -> list[Subscription]:
+    """Every auto-pay of this learner that still has a mandate (normally at
+    most one), newest first."""
+    query = (
+        select(Subscription)
+        .where(Subscription.user_id == user_id, Subscription.autopay_state.in_(MANDATE_STATES))
+        .order_by(Subscription.created_at.desc())
+    )
+    if lock:
+        query = query.with_for_update().execution_options(populate_existing=True)
+    return list(await db.scalars(query))
+
+
 async def current_autopay(db: AsyncSession, user_id: UUID, now: datetime | None = None) -> Subscription | None:
-    """The member's auto-pay to show: the newest one that still has a mandate,
-    or a cancelled / completed one whose paid time hasn't run out."""
+    """The member's auto-pay to show: one that still has a mandate (any of
+    them, newest first), else a cancelled / completed one whose paid time
+    hasn't run out."""
     now = now or datetime.now(timezone.utc)
-    rows = await db.scalars(
+    live = [s for s in await mandate_rows(db, user_id) if s.status == SubscriptionStatus.ACTIVE]
+    if live:
+        return live[0]
+    return await db.scalar(
         select(Subscription)
         .where(
             Subscription.user_id == user_id,
-            Subscription.autopay_state.in_(VISIBLE_STATES),
+            Subscription.autopay_state.in_(("cancelled", "completed")),
             Subscription.status == SubscriptionStatus.ACTIVE,
+            Subscription.current_period_end > now,
         )
         .order_by(Subscription.created_at.desc())
-        .limit(5)
+        .limit(1)
     )
-    for sub in rows:
-        if sub.autopay_state in MANDATE_STATES:
-            return sub
-        if sub.current_period_end and sub.current_period_end > now:
-            return sub
-    return None
 
 
 async def autopay_info(db: AsyncSession, user_id: UUID) -> AutopayInfo | None:
@@ -228,49 +311,66 @@ async def autopay_info(db: AsyncSession, user_id: UUID) -> AutopayInfo | None:
 
 async def start_autopay(db: AsyncSession, user: User) -> dict:
     """Creates the Razorpay subscription and the local CREATED row.
-    Refuses while an auto-pay is already on; a halted one (payments failed)
-    or an unpaid checkout left behind is cancelled and replaced, so turning
-    auto-pay on again is also how a member changes payment method."""
+    Refuses while an auto-pay is already on. An unpaid checkout left behind,
+    or a halted auto-pay (payments failed), is cancelled at Razorpay first
+    and replaced, which is also how a member changes payment method. That
+    cancel is strict: if Razorpay doesn't confirm it, nothing new is started,
+    so a learner can never end up with two mandates."""
     if not await autopay_available(db):
         raise AutopayError(503, "Monthly auto-pay isn't available right now. You can buy a pass instead.")
+    user_id = user.id
+    await _lock_member(db, user_id)
     rows = list(
         await db.scalars(
-            select(Subscription).where(
-                Subscription.user_id == user.id,
-                Subscription.autopay_state.in_(("created", "active", "pending", "halted")),
-            )
+            select(Subscription)
+            .where(Subscription.user_id == user_id, Subscription.autopay_state.in_(("created", *MANDATE_STATES)))
+            .with_for_update()
+            .execution_options(populate_existing=True)
         )
     )
     if any(r.autopay_state in ("active", "pending") for r in rows):
+        await db.rollback()
         raise AutopayError(409, "Monthly auto-pay is already on. You can manage it in My Profile.")
     open_ended = await db.scalar(
         select(Subscription.id).where(
-            Subscription.user_id == user.id, *premium_pass_clauses(), Subscription.current_period_end.is_(None)
+            Subscription.user_id == user_id, *premium_pass_clauses(), Subscription.current_period_end.is_(None)
         )
     )
     if open_ended is not None:
+        await db.rollback()
         raise AutopayError(409, "You already have Premium with no end date, so there's nothing to pay for.")
 
-    plan = await ensure_autopay_plan(db)
     now = datetime.now(timezone.utc)
-    for old in rows:
-        # An unpaid checkout has no mandate; a halted one stopped charging.
-        # Either way nothing real is lost if Razorpay doesn't know it any more.
-        rzp.cancel_subscription_best_effort(old.razorpay_subscription_id)
-        if old.autopay_state == "created":
-            old.autopay_state = "abandoned"
-            old.status = SubscriptionStatus.CANCELLED
-        else:
-            old.autopay_state = "cancelled"
-            old.autopay_next_charge_at = None
-        old.cancelled_at = old.cancelled_at or now
-
-    created = rzp.create_subscription(
-        plan.autopay_razorpay_plan_id, notes={"user_id": str(user.id), "kind": AUTOPAY_KIND}
-    )
+    try:
+        for old in rows:
+            await _cancel_at_razorpay(old.razorpay_subscription_id)
+            if old.autopay_state == "created":
+                old.autopay_state = "abandoned"
+                old.status = SubscriptionStatus.CANCELLED
+            else:
+                # A halted auto-pay replaced by a new one: its paid time still
+                # counts (and is carried into the new one), and it isn't a
+                # cancellation in the reports.
+                old.autopay_state = "replaced"
+                old.autopay_next_charge_at = None
+            old.cancelled_at = old.cancelled_at or now
+        plan = await ensure_autopay_plan(db)
+        created = await _razorpay(
+            rzp.create_subscription, plan.autopay_razorpay_plan_id, notes={"user_id": str(user_id), "kind": AUTOPAY_KIND}
+        )
+    except AutopayError as exc:
+        # Keep what Razorpay already confirmed (old mandates cancelled).
+        await db.commit()
+        if rows and exc.status_code == 502:
+            raise AutopayError(
+                502,
+                "We couldn't confirm with Razorpay that your earlier auto-pay is cancelled, so we didn't start a new "
+                "one. Please try again in a few minutes.",
+            ) from exc
+        raise
     price = plan.autopay_plan_amount or pass_price(plan, "monthly")
     sub = Subscription(
-        user_id=user.id,
+        user_id=user_id,
         plan=SubscriptionPlan.PREMIUM,
         status=SubscriptionStatus.CREATED,
         source=SubscriptionSource.RAZORPAY,
@@ -281,13 +381,14 @@ async def start_autopay(db: AsyncSession, user: User) -> dict:
         note=f"Premium monthly auto-pay (Razorpay plan {plan.autopay_razorpay_plan_id})",
     )
     db.add(sub)
+    name, currency = plan.name, sub.currency
     await db.commit()
     return {
         "subscription_id": created["id"],
         "key_id": get_settings().razorpay_key_id,
         "amount": price,
-        "currency": sub.currency,
-        "name": plan.name,
+        "currency": currency,
+        "name": name,
     }
 
 
@@ -305,7 +406,8 @@ async def confirm_checkout(
     )
     if sub is None:
         raise AutopayError(404, "We couldn't find that auto-pay sign-up.")
-    if not rzp.verify_subscription_signature(razorpay_subscription_id, razorpay_payment_id, razorpay_signature):
+    ok = await _razorpay(rzp.verify_subscription_signature, razorpay_subscription_id, razorpay_payment_id, razorpay_signature)
+    if not ok:
         raise AutopayError(400, "We couldn't verify this payment. If money was taken, it will be confirmed shortly.")
     await apply_charge(db, sub.id, razorpay_payment_id, amount=sub.amount, currency=sub.currency, source="checkout")
     await db.refresh(sub)
@@ -340,21 +442,20 @@ async def apply_charge(
     now: datetime | None = None,
 ) -> Charge | None:
     """Extends Premium for one paid month, once per payment id. Returns None
-    when this payment was already applied. Sends the receipt."""
+    when this payment was already applied. Sends the receipt.
+
+    Money taken always buys its month, whatever the row's state (also after
+    an admin "Cancel pass": the payment restores access). If a FIRST payment
+    lands on an auto-pay while the learner already has another mandate, the
+    new one is cancelled at Razorpay at once and an error is logged for an
+    admin to decide on a refund, so two mandates never keep charging."""
     now = now or datetime.now(timezone.utc)
-    # Locked and re-read (populate_existing): a row loaded earlier in this
-    # session may be stale by the time the lock is ours.
-    sub = await db.scalar(
-        select(Subscription)
-        .where(Subscription.id == subscription_id)
-        .with_for_update()
-        .execution_options(populate_existing=True)
-    )
-    if sub is None:
+    user_id = await db.scalar(select(Subscription.user_id).where(Subscription.id == subscription_id))
+    if user_id is None:
         return None
-    first = not await db.scalar(
-        select(exists().where(PremiumAutopayCharge.subscription_id == sub.id))
-    )
+    await _lock_member(db, user_id)
+    sub = await _locked(db, subscription_id)
+    first = not await db.scalar(select(exists().where(PremiumAutopayCharge.subscription_id == sub.id)))
     if first:
         carry = await db.scalar(
             select(func.max(Subscription.current_period_end)).where(
@@ -382,10 +483,22 @@ async def apply_charge(
         .returning(PremiumAutopayCharge.id)
     )
     if charge_id is None:
-        # Already applied. Commit (not rollback) just ends the transaction and
-        # releases the lock without expiring the caller's loaded objects.
+        # Already applied. Still take the event's next debit date; commit (not
+        # rollback) ends the transaction without expiring loaded objects.
+        if next_charge_at and sub.autopay_state == "active":
+            sub.autopay_next_charge_at = next_charge_at
         await db.commit()
         return None
+
+    other_mandate = None
+    if first:
+        other_mandate = await db.scalar(
+            select(Subscription.id).where(
+                Subscription.user_id == sub.user_id,
+                Subscription.id != sub.id,
+                Subscription.autopay_state.in_(MANDATE_STATES),
+            )
+        )
 
     order = Order(
         user_id=sub.user_id,
@@ -402,7 +515,7 @@ async def apply_charge(
     await db.execute(update(PremiumAutopayCharge).where(PremiumAutopayCharge.id == charge_id).values(order_id=order.id))
     sub.current_period_end = new_end
     sub.status = SubscriptionStatus.ACTIVE
-    if sub.autopay_state in (None, "created", "pending", "halted", "abandoned"):
+    if sub.autopay_state in (None, "created", "pending", "halted", "abandoned") and other_mandate is None:
         sub.autopay_state = "active"
     if sub.autopay_state == "active":
         sub.autopay_next_charge_at = next_charge_at or add_months(now)
@@ -417,9 +530,41 @@ async def apply_charge(
         period_end=new_end,
         next_charge_at=sub.autopay_next_charge_at,
     )
+    razorpay_id = sub.razorpay_subscription_id
     await db.commit()
+    if other_mandate is not None:
+        await _stop_second_mandate(db, sub.id, razorpay_id, razorpay_payment_id)
     await _send_receipt(db, charge)
     return charge
+
+
+async def _stop_second_mandate(db: AsyncSession, subscription_id: UUID, razorpay_id: str, payment_id: str) -> None:
+    """A learner paid on a second auto-pay while another still had a mandate:
+    cancel the new one at Razorpay (they keep the month they paid for) and
+    log it for an admin to decide on a refund."""
+    from app.services.error_log import record_error
+
+    try:
+        await _cancel_at_razorpay(razorpay_id)
+        sub = await _locked(db, subscription_id)
+        if sub is not None:
+            sub.autopay_state = "replaced"  # not a learner cancellation; its month still counts
+            sub.autopay_next_charge_at = None
+            sub.cancelled_at = sub.cancelled_at or datetime.now(timezone.utc)
+        await db.commit()
+        note = "cancelled it at Razorpay; the month paid is kept"
+    except Exception:
+        await db.rollback()
+        note = "COULD NOT cancel it at Razorpay: cancel it in the Razorpay dashboard"
+    await record_error(
+        RuntimeError(
+            f"Premium auto-pay: a second mandate was paid ({razorpay_id}, payment {payment_id}) while the learner "
+            f"already had auto-pay on; {note}. Decide whether to refund this payment in Razorpay."
+        ),
+        source="premium_autopay",
+        method="second_mandate",
+        path=str(subscription_id),
+    )
 
 
 async def handle_webhook(db: AsyncSession, sub: Subscription, event: str, payload: dict) -> str:
@@ -431,6 +576,7 @@ async def handle_webhook(db: AsyncSession, sub: Subscription, event: str, payloa
     payment = (body.get("payment") or {}).get("entity") or {}
     charge_at = from_unix(entity.get("charge_at"))
     now = datetime.now(timezone.utc)
+    subscription_id, user_id = sub.id, sub.user_id
 
     if event in ("subscription.activated", "subscription.charged"):
         if payment.get("id") and payment.get("status") not in ("failed", "refunded"):
@@ -438,7 +584,7 @@ async def handle_webhook(db: AsyncSession, sub: Subscription, event: str, payloa
             amount = (Decimal(int(raw)) / 100) if raw else sub.amount
             charge = await apply_charge(
                 db,
-                sub.id,
+                subscription_id,
                 str(payment["id"]),
                 amount=amount,
                 currency=str(payment.get("currency") or sub.currency),
@@ -447,11 +593,11 @@ async def handle_webhook(db: AsyncSession, sub: Subscription, event: str, payloa
             )
             return "ok" if charge else "duplicate"
 
-    # State changes run under the same row lock as apply_charge, on fresh values.
-    sub = await db.scalar(
-        select(Subscription).where(Subscription.id == sub.id).with_for_update().execution_options(populate_existing=True)
-    )
+    # State changes run under the same locks as apply_charge, on fresh values.
+    await _lock_member(db, user_id)
+    sub = await _locked(db, subscription_id)
     if sub is None:
+        await db.commit()
         return "ignored"
 
     if event in ("subscription.activated", "subscription.charged"):
@@ -466,21 +612,34 @@ async def handle_webhook(db: AsyncSession, sub: Subscription, event: str, payloa
 
     if event in ("subscription.pending", "subscription.halted"):
         # Nothing to do for a mandate that's over, or one never paid for.
-        if sub.autopay_state in ("cancelled", "completed", "abandoned") or sub.status != SubscriptionStatus.ACTIVE:
+        if sub.autopay_state not in MANDATE_STATES or sub.status != SubscriptionStatus.ACTIVE:
             await db.commit()
             return "ignored"
-        sub.autopay_state = "pending" if event == "subscription.pending" else "halted"
+        # A late event about a month that has since been paid: ignore it.
+        charges, last_charge = (
+            await db.execute(
+                select(func.count(PremiumAutopayCharge.id), func.max(PremiumAutopayCharge.created_at)).where(
+                    PremiumAutopayCharge.subscription_id == sub.id
+                )
+            )
+        ).one()
+        paid_count = entity.get("paid_count")
+        event_at = from_unix(payload.get("created_at"))
+        if is_stale_failure(paid_count, charges, event_at, last_charge):
+            await db.commit()
+            return "stale"
+        halted = event == "subscription.halted"
+        sub.autopay_state = "halted" if halted else "pending"
         sub.autopay_next_charge_at = None
         await db.commit()
         # Once per billing month: pending then halted for the same month is one email.
-        cycle = entity.get("paid_count")
-        ref = f"{sub.id}:{cycle if cycle is not None else (sub.current_period_end or now).date().isoformat()}"
-        await _send_failed(db, sub, ref)
+        cycle = paid_count if paid_count is not None else charges
+        await _send_failed(db, sub, f"{sub.id}:{cycle}", halted=halted)
         return "ok"
 
     # subscription.cancelled / subscription.completed
     was = sub.autopay_state
-    if was != "abandoned":
+    if was not in ("abandoned", "replaced"):
         sub.autopay_state = "completed" if event == "subscription.completed" else "cancelled"
     sub.autopay_next_charge_at = None
     sub.cancelled_at = sub.cancelled_at or now
@@ -492,26 +651,51 @@ async def handle_webhook(db: AsyncSession, sub: Subscription, event: str, payloa
     return "ok"
 
 
-async def cancel_autopay(db: AsyncSession, sub: Subscription) -> Subscription:
-    """Stops future payments now; the member keeps Premium until the date
-    they've paid for (current_period_end). Razorpay is told first: if that
-    fails nothing changes here, so we never show "cancelled" while a mandate
-    can still be charged."""
-    if sub.autopay_state not in MANDATE_STATES:
+def is_stale_failure(paid_count, charges_applied: int, event_at: datetime | None, last_charge_at: datetime | None) -> bool:
+    """A pending / halted event is about a month already paid when Razorpay's
+    paid_count (successful charges when the event was raised) is below the
+    charges we've applied, or, without paid_count, when the event is older
+    than the last charge we applied."""
+    if paid_count is not None:
+        try:
+            return int(paid_count) < int(charges_applied or 0)
+        except (TypeError, ValueError):
+            pass
+    return bool(event_at and last_charge_at and event_at <= last_charge_at)
+
+
+async def cancel_autopay(db: AsyncSession, user_id: UUID) -> Subscription:
+    """Stops every auto-pay mandate this learner has (normally one), now; the
+    member keeps Premium until the date they've paid for. Razorpay is told
+    first, one mandate at a time: a mandate Razorpay doesn't confirm stays as
+    it is here (502), so we never show "cancelled" while it can still charge.
+    Returns the auto-pay to show."""
+    await _lock_member(db, user_id)
+    rows = await mandate_rows(db, user_id, lock=True)
+    if not rows:
+        await db.rollback()
         raise AutopayError(409, "Auto-pay isn't on.")
-    try:
-        rzp.cancel_subscription(sub.razorpay_subscription_id, cancel_at_cycle_end=False)
-    except Exception as exc:
-        logger.exception("premium auto-pay cancel failed")
-        raise AutopayError(502, "We couldn't reach Razorpay to cancel auto-pay. Please try again.") from exc
-    sub.autopay_state = "cancelled"
-    sub.autopay_next_charge_at = None
-    sub.cancelled_at = datetime.now(timezone.utc)
+    failed = False
+    done: list[Subscription] = []
+    now = datetime.now(timezone.utc)
+    for sub in rows:
+        try:
+            await _cancel_at_razorpay(sub.razorpay_subscription_id)
+        except AutopayError:
+            failed = True
+            continue
+        sub.autopay_state = "cancelled"
+        sub.autopay_next_charge_at = None
+        sub.cancelled_at = now
+        done.append(sub)
     await db.commit()
-    await db.refresh(sub)
-    if sub.status == SubscriptionStatus.ACTIVE:
-        await _send_cancelled(db, sub)
-    return sub
+    if failed:
+        raise AutopayError(502, "We couldn't reach Razorpay to cancel auto-pay. Please try again.")
+    shown = done[0]
+    await db.refresh(shown)
+    if shown.status == SubscriptionStatus.ACTIVE:
+        await _send_cancelled(db, shown)
+    return shown
 
 
 # --- reports (P7-06) --------------------------------------------------------------------
@@ -527,6 +711,7 @@ async def autopay_counts_between(db: AsyncSession, start: datetime, end: datetim
             ).where(PremiumAutopayCharge.created_at >= start, PremiumAutopayCharge.created_at < end)
         )
     ).one()
+    # "replaced" (a halted auto-pay swapped for a new one) is not a cancellation.
     cancelled = await db.scalar(
         select(func.count(Subscription.id)).where(
             Subscription.autopay_state == "cancelled",
@@ -624,7 +809,7 @@ async def _plan(db: AsyncSession):
     return await premium_plan(db)
 
 
-async def _send_simple(db: AsyncSession, sub: Subscription, kind: str, ref: str) -> None:
+async def _send_simple(db: AsyncSession, sub: Subscription, kind: str, ref: str, extra: dict | None = None) -> None:
     from app.services import premium_notifications as pn
 
     try:
@@ -640,6 +825,7 @@ async def _send_simple(db: AsyncSession, sub: Subscription, kind: str, ref: str)
             "user_name": pn.first_name(user),
             "valid_until": pn.india_date(sub.current_period_end) if sub.current_period_end else "today",
             "monthly_amount": money,
+            **(extra or {}),
         }
         pn.send_premium_email(f"premium_{kind}", user.email, context)
     except Exception as exc:
@@ -650,8 +836,15 @@ async def _send_simple(db: AsyncSession, sub: Subscription, kind: str, ref: str)
         await record_error(exc, source="premium_autopay", method=kind, path=str(sub.id))
 
 
-async def _send_failed(db: AsyncSession, sub: Subscription, ref: str) -> None:
-    await _send_simple(db, sub, "autopay_failed", ref)
+RETRY_LINES = {
+    False: "Razorpay will try again over the next few days. To keep Premium without a gap, check your UPI app or bank.",
+    True: "Razorpay has stopped trying, so auto-pay is paused. To keep Premium, turn auto-pay on again with another "
+    "payment method, or buy a pass.",
+}
+
+
+async def _send_failed(db: AsyncSession, sub: Subscription, ref: str, *, halted: bool) -> None:
+    await _send_simple(db, sub, "autopay_failed", ref, {"retry_line": RETRY_LINES[halted]})
 
 
 async def _send_cancelled(db: AsyncSession, sub: Subscription) -> None:

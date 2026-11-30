@@ -79,6 +79,10 @@ def cancel_subscription(razorpay_subscription_id: str, cancel_at_cycle_end: bool
     )
 
 
+def fetch_subscription(razorpay_subscription_id: str) -> dict:
+    return get_client().subscription.fetch(razorpay_subscription_id)
+
+
 def cancel_subscription_best_effort(razorpay_subscription_id: str) -> None:
     """Like cancel_subscription, but swallows any error Razorpay returns.
 

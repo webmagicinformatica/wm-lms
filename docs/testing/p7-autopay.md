@@ -10,7 +10,7 @@ so `razorpay_client` is mocked in tests and dummy keys were used only to make au
   unchanged (`subscription_plan_definitions.autopay_razorpay_plan_id` / `autopay_plan_amount`); a price change makes
   a new plan for new sign-ups only. Shown on Admin → Premium → Plan & prices.
 - **P7-02** `POST /api/premium/autopay`, `POST /api/premium/autopay/verify`; `/premium` with three choices (auto-pay
-  highlighted "Most popular · cancel anytime", 30-day pass, 1-year pass), Razorpay Checkout with `subscription_id`,
+  highlighted "Cancel anytime", 30-day pass, 1-year pass), Razorpay Checkout with `subscription_id`,
   copy on UPI AutoPay / card / e-mandate and Razorpay's pre-debit notice; logged-out visitors see the three prices.
 - **P7-03** auto-pay events on `POST /api/subscriptions/webhook` (old-plan behaviour unchanged), idempotent by
   payment id (`premium_autopay_charges`, unique), paid-until math, failure / cancel handling.
@@ -65,6 +65,27 @@ so `razorpay_client` is mocked in tests and dummy keys were used only to make au
 - Admin Cancel auto-pay keeps access; email sent once.
 - Price change 399 → 449: the next sign-up creates a new plan at 449; the earlier member keeps 399.
 - Without the webhook secret: `autopay_available` false, `POST /api/premium/autopay` → 503.
+
+## Review fixes (independent review of `f3706b6`)
+
+| # | Finding | Fix | Covered by |
+|---|---|---|---|
+| 1 | Two live mandates possible; the second couldn't be cancelled | (a) replacing a CREATED or halted auto-pay now cancels it at Razorpay strictly (cancel must succeed, or a fetch must show cancelled/completed/expired), else the start is aborted with 502 and nothing new is created; (b) a first payment on a second auto-pay while another has a mandate keeps the month, cancels the new subscription at Razorpay and logs `second_mandate` for an admin refund decision (state `replaced`); "abandoned" no longer turns active when another mandate exists; (c) `cancel_autopay(user_id)` cancels every mandate; `current_autopay` shows a live one first | `test_one_mandate_per_learner` |
+| 2 | Double click / two tabs created two subscriptions unaware of each other | `start_autopay` takes a per-learner `pg_advisory_xact_lock` and re-reads the rows `FOR UPDATE`; `apply_charge`, webhooks and cancel take the same lock first | concurrent `asyncio.gather` start: one `created`, one `abandoned` (cancelled at Razorpay) |
+| 3 | `grant_premium_days` could overwrite a concurrent auto-pay month | locks the row `FOR UPDATE` with `populate_existing` (admin Extend too) | code review; same lock order as `apply_charge` |
+| 4 | Pass-holder copy said "switch" | /premium: "You'll be charged ₹X today and every month; these months are added after your current pass ends on <date>."; profile button "Turn on monthly auto-pay" with the same sentence | screenshots |
+| 5 | Late pending/halted after a successful charge marked a paid month failed | ignored as `stale` when Razorpay's `paid_count` < charges applied (else event `created_at` ≤ last charge) | unit test `is_stale_failure`; DB test (`paid_count` 1 after 2 charges → stale, no email) |
+| 6 | "Most popular" claim; halted email said Razorpay would retry | badge "Cancel anytime"; `{{retry_line}}` in `premium_autopay_failed`: pending vs halted wording | DB test checks both wordings |
+| 7 | Replaced halted row counted as a cancellation | new state `replaced`, not counted | DB test: counts.cancelled == 0 |
+| 8 | Duplicate event didn't refresh the next charge date | duplicate branch stores the event's `charge_at` | DB test |
+| 9 | Blocking Razorpay calls in async handlers, raw 500s | `asyncio.to_thread` for every SDK call; SDK errors → `AutopayError(502)` with a plain message | DB test: cancel with Razorpay down → 502, nothing changed |
+| 10 | Downgrade could leave unpaid auto-pay rows as live old-style subscriptions | downgrade marks CREATED / no-end auto-pay rows CANCELLED first | alembic up/down/up |
+| 11 | Charge after admin "Cancel pass" restores access, undocumented | documented in HANDOFF and the admin guide | docs |
+| 12 | DB tests needed an existing site_features row | `_setup` creates site_features / PREMIUM plan if missing and removes them after | run on a fresh empty DB migrated from zero (`lms_p7e`): 31 passed |
+
+Re-run after the fixes: backend import ok; one alembic head; upgrade → downgrade -1 → upgrade on a scratch copy ok;
+pytest 27 passed + 4 skipped without a DB, 31 passed with the scratch copy and 31 passed on a fresh database migrated
+from empty; `tsc` and `eslint src` clean; Playwright 1280/390 (see below) no horizontal scroll.
 
 ## Screenshots
 

@@ -101,3 +101,17 @@ def test_checkout_signature_uses_payment_and_subscription_ids(monkeypatch):
         assert not razorpay_client.verify_subscription_signature("sub_2", "pay_1", good)
     finally:
         razorpay_client._client = None
+
+
+def test_late_failure_events_for_a_paid_month_are_stale():
+    from app.services.premium_autopay import is_stale_failure
+
+    t = datetime(2026, 12, 30, 9, 0, tzinfo=UTC)
+    # Razorpay's paid_count says how many charges had succeeded when the event was raised.
+    assert is_stale_failure(1, 2, None, None)  # about month 2, which has since been paid
+    assert not is_stale_failure(2, 2, None, None)  # a real failure of month 3
+    assert not is_stale_failure(0, 0, None, None)
+    # Without paid_count: an event older than the last charge applied is stale.
+    assert is_stale_failure(None, 2, t - timedelta(hours=1), t)
+    assert not is_stale_failure(None, 2, t + timedelta(hours=1), t)
+    assert not is_stale_failure(None, 0, t, None)

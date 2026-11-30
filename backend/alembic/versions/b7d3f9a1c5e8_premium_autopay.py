@@ -84,7 +84,8 @@ TRIGGERS = [
             "Sent once per billing month when Razorpay reports that a monthly auto-pay payment failed (the "
             "subscription is pending while Razorpay retries, or halted after the retries). Always sent. "
             "Variables: {{user_name}}, {{valid_until}} (Premium stays on until this date), {{monthly_amount}}, "
-            "{{renew_url}} (the Premium page, to turn auto-pay on again with another payment method or buy a "
+            "{{retry_line}} (while Razorpay retries: 'Razorpay will try again...'; once halted: 'Razorpay has "
+            "stopped trying, so auto-pay is paused...'), {{renew_url}} (the Premium page, to turn auto-pay on again with another payment method or buy a "
             "pass), {{manage_url}}."
         ),
         "subject": "Payment failed: please update your Premium Career payment method",
@@ -93,9 +94,7 @@ TRIGGERS = [
             "<p>Hi {{user_name}}, the {{monthly_amount}} auto-pay payment for Premium Career didn't go through. "
             "This usually means the UPI mandate was paused, the card expired or the account didn't have enough "
             "balance.</p>"
-            "<p>Your Premium stays on until <strong>{{valid_until}}</strong>. Razorpay will try again over the next "
-            "few days. To keep Premium without a gap, check your UPI app or bank, or switch to another payment "
-            "method by turning auto-pay on again.</p>"
+            "<p>Your Premium stays on until <strong>{{valid_until}}</strong>. {{retry_line}}</p>"
             '<a class="btn" href="{{renew_url}}">Update payment method</a>' + _MANAGE
         ),
     },
@@ -172,6 +171,14 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    # Without autopay_state, an unpaid auto-pay checkout (CREATED, no end date)
+    # would read as a live old-style subscription: close those first.
+    op.execute(
+        sa.text(
+            "UPDATE subscriptions SET status = 'CANCELLED', cancelled_at = COALESCE(cancelled_at, now()) "
+            "WHERE autopay_state IS NOT NULL AND (status = 'CREATED' OR current_period_end IS NULL)"
+        )
+    )
     op.execute(sa.text("DELETE FROM email_triggers WHERE key = ANY(:keys)").bindparams(keys=KEYS))
     op.drop_index("ix_premium_autopay_charges_user_id", "premium_autopay_charges")
     op.drop_index("ix_premium_autopay_charges_subscription_id", "premium_autopay_charges")

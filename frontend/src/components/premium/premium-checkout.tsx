@@ -205,8 +205,8 @@ export function PremiumCheckout({
               {monthlyMoney}
               <span className="text-xs font-medium text-muted">/month</span>
             </>,
-            "Renews every month. Cancel anytime.",
-            "Most popular · cancel anytime",
+            "Renews every month by UPI AutoPay, card or e-mandate.",
+            "Cancel anytime",
           )}
         {option("monthly", "30-day pass", monthlyMoney, "One-time payment, no auto-renewal")}
         {option(
@@ -238,6 +238,12 @@ export function PremiumCheckout({
       )}
       {choice === "autopay" ? (
         <div className="flex flex-col gap-1.5 text-xs text-muted">
+          {active && activeUntil && (
+            <p className="rounded-lg border border-border bg-background p-2.5 text-sm text-foreground">
+              You&apos;ll be charged {monthlyMoney} today and every month; these months are added after your current
+              pass ends on {day(activeUntil)}.
+            </p>
+          )}
           <p>
             {monthlyMoney} is paid now and then once a month, through UPI AutoPay, your card or a bank e-mandate that you
             approve in the Razorpay window. Razorpay notifies you before each payment.
@@ -245,7 +251,6 @@ export function PremiumCheckout({
           <p>
             Cancel anytime in My Profile: payments stop and you keep Premium until the end of the month you&apos;ve paid
             for.
-            {active && activeUntil ? ` Your current Premium runs until ${day(activeUntil)}; auto-pay months are added after it.` : ""}
           </p>
         </div>
       ) : (

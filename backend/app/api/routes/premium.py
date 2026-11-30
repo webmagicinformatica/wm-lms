@@ -31,7 +31,6 @@ from app.services.premium_autopay import (
     autopay_info,
     cancel_autopay,
     confirm_checkout,
-    current_autopay,
     start_autopay,
 )
 from app.services.premium_notifications import getting_started
@@ -210,11 +209,9 @@ async def cancel_premium_autopay(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> PremiumStatus:
-    sub = await current_autopay(db, user.id)
-    if sub is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Auto-pay isn't on.")
     try:
-        await cancel_autopay(db, sub)
+        # Every mandate the learner has (normally one) is cancelled.
+        await cancel_autopay(db, user.id)
     except AutopayError as exc:
         raise _autopay_http(exc) from exc
     return await premium_status(user, db)

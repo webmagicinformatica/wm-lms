@@ -68,7 +68,8 @@ class Subscription(Base):
     # Premium monthly auto-pay (P7, app/services/premium_autopay.py). NULL for
     # every other row. created -> active (first charge) -> pending / halted
     # (a charge failed; Razorpay retries) -> cancelled / completed; also
-    # "abandoned" for a checkout that was never paid. It is kept apart from
+    # "abandoned" for a checkout that was never paid, "replaced" for a halted
+    # (or duplicate) auto-pay swapped for a new one. It is kept apart from
     # `status` on purpose: a failed or cancelled auto-pay keeps status ACTIVE
     # so the member keeps the time they paid for (current_period_end).
     autopay_state: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)

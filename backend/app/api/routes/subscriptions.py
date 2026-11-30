@@ -116,7 +116,7 @@ async def cancel(
         # Premium auto-pay: stop future payments, keep the paid time
         # (POST /api/premium/autopay/cancel is the usual way in).
         try:
-            return await cancel_autopay(db, subscription)
+            return await cancel_autopay(db, subscription.user_id)
         except AutopayError as exc:
             raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
     if subscription.status not in LIVE_STATUSES:

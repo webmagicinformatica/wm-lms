@@ -100,14 +100,22 @@ export function PremiumSection({ premium }: { premium: PremiumStatus }) {
   } else if (premium.active) {
     pill = { label: "One-time pass", tone: "border border-border text-muted" };
     body = (
-      <p className="text-sm text-foreground">
-        {premium.active_until ? `Premium until ${day(premium.active_until)}.` : "Premium with no end date."} Passes
-        don&apos;t renew by themselves.
-      </p>
+      <>
+        <p className="text-sm text-foreground">
+          {premium.active_until ? `Premium until ${day(premium.active_until)}.` : "Premium with no end date."} Passes
+          don&apos;t renew by themselves.
+        </p>
+        {premium.autopay_available && premium.active_until && (
+          <p className="text-sm text-muted">
+            With monthly auto-pay you&apos;re charged {formatMoney(premium.monthly_price, "INR")} the day you turn it on
+            and every month after; those months are added after this pass ends on {day(premium.active_until)}.
+          </p>
+        )}
+      </>
     );
     actions = premium.active_until ? (
       <Link href={upgrade} className={ghostButton}>
-        {premium.autopay_available ? "Switch to monthly auto-pay" : "Extend Premium"}
+        {premium.autopay_available ? "Turn on monthly auto-pay" : "Extend Premium"}
       </Link>
     ) : null;
   } else {

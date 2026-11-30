@@ -5,7 +5,10 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 ## 30 Nov 2026
 
 - **Premium monthly auto-pay** (P7-01..P7-06). The Premium page now offers three choices: **Monthly auto-pay,
-  ₹399/month, cancel anytime** (highlighted), the 30-day pass and the 1-year pass. Auto-pay is a Razorpay
+  ₹399/month, cancel anytime** (highlighted), the 30-day pass and the 1-year pass. A learner never holds two
+  auto-pays: turning it on again only replaces the old one once Razorpay confirms it is cancelled, and Cancel
+  auto-pay stops every mandate. Learners with a pass are told plainly they're charged today and every month, with the
+  months added after the pass. Auto-pay is a Razorpay
   subscription approved once by UPI AutoPay, card or bank e-mandate; the first month starts at once (after any pass
   the learner already has) and each monthly payment adds a month, counted once per payment however often Razorpay
   reports it. A failed payment emails the learner once and keeps the paid time; **Cancel auto-pay** in My Profile

@@ -121,6 +121,16 @@ async def grant_premium_days(db: AsyncSession, order: Order) -> Subscription:
     now = datetime.now(timezone.utc)
     days = timedelta(days=order.premium_days or 0)
     current = await premium_subscription(db, order.user_id)
+    if current is not None:
+        # Locked and re-read: this may be a monthly auto-pay row that a
+        # payment webhook is extending at the same moment (premium_autopay
+        # .apply_charge takes the same row lock), so neither overwrites the other.
+        current = await db.scalar(
+            select(Subscription)
+            .where(Subscription.id == current.id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
     if current is not None and current.current_period_end is not None:
         current.current_period_end = max(current.current_period_end, now) + days
         sub = current

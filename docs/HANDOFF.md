@@ -296,12 +296,13 @@ Admins and instructors only. Spec and security model: the docstring of `backend/
 
 ### Premium monthly auto-pay (P7)
 
-`/premium` offers **Monthly auto-pay** (the PREMIUM plan's `price`, per month; highlighted, "Most popular · cancel
-anytime"), the **30-day pass** and the **1-year pass**. Spec in the docstring of `services/premium_autopay.py`.
+`/premium` offers **Monthly auto-pay** (the PREMIUM plan's `price`, per month; highlighted, "Cancel anytime"), the
+**30-day pass** and the **1-year pass**. Spec in the docstring of `services/premium_autopay.py`.
 
 - **Model.** An auto-pay is a PREMIUM `subscriptions` row with `razorpay_subscription_id` and `autopay_state`
   (`created` → `active` → `pending`/`halted` → `cancelled`/`completed`; `abandoned` for an unpaid checkout that was
-  replaced). It grants Premium exactly like a pass (status ACTIVE, `current_period_end` ahead), so the "Who is
+  replaced; `replaced` for a halted auto-pay swapped for a new one, or a second mandate that was stopped; `replaced`
+  rows keep their paid time and are not counted as cancellations). It grants Premium exactly like a pass (status ACTIVE, `current_period_end` ahead), so the "Who is
   Premium" rule is unchanged. `current_period_end` is the **paid-until** date and only a payment moves it; a failed,
   halted or cancelled auto-pay keeps status ACTIVE, so the member keeps the time paid for.
   `autopay_next_charge_at` is Razorpay's next debit ("renews on"). `held_premium_clause()` (services/premium.py)
@@ -312,11 +313,20 @@ anytime"), the **30-day pass** and the **1-year pass**. Spec in the docstring of
   first sign-up, reuses it while the price is unchanged, and makes a new one (under a row lock) after a price change;
   existing subscribers keep their plan and price.
 - **Checkout (P7-02).** `POST /api/premium/autopay` → Razorpay subscription (`total_count` 120, notes `user_id`,
-  `kind=premium_autopay`) + local CREATED row → `{subscription_id, key_id, amount, currency, name}`; the browser opens
+  `kind=premium_autopay`) + local CREATED row, all under a per-learner advisory lock (`pg_advisory_xact_lock`,
+  namespace "APPY"), so a double click or two tabs are serialised → `{subscription_id, key_id, amount, currency, name}`; the browser opens
   Razorpay Checkout with `subscription_id`; `POST /api/premium/autopay/verify` checks the signature
   (`razorpay_payment_id|razorpay_subscription_id`, key secret) and applies the first payment at once. Refused (409)
   while an auto-pay is `active`/`pending`, or for open-ended Premium; a `halted` one or an unpaid checkout is
-  cancelled (best effort) and replaced, which is also how a member changes payment method. `GET /api/premium` adds
+  cancelled at Razorpay **strictly** and replaced, which is also how a member changes payment method. Strict means
+  the cancel must succeed or Razorpay must report the subscription already cancelled/completed/expired; otherwise
+  nothing new is started (502, "we didn't start a new one"), so a learner never holds two mandates.
+- **One mandate per learner.** If a first payment still lands on a second auto-pay while another has a mandate
+  (e.g. paid in another tab), `apply_charge` keeps the month paid for, cancels that subscription at Razorpay at once,
+  marks it `replaced` and logs an error in Settings → System → Error log (`premium_autopay` / `second_mandate`) so an admin can decide
+  on a refund. `cancel_autopay` cancels every mandate the learner has; My Profile / Admin show the live one.
+- **Razorpay calls** run in a worker thread (`asyncio.to_thread`); SDK or network errors become a 502 with a plain
+  message, never a raw 500. `GET /api/premium` adds
   `autopay_available` and `autopay {state, amount, currency, paid_until, next_charge_at}`.
 - **Pass + auto-pay overlap: extend, not start later.** The first auto-pay month starts at the later of now and the
   end of any other live pass (+1 month +1 day of grace), so nothing paid for is lost; a pass bought while auto-pay
@@ -328,11 +338,14 @@ anytime"), the **30-day pass** and the **1-year pass**. Spec in the docstring of
   `X-Razorpay-Signature`, HMAC-SHA256 with `RAZORPAY_WEBHOOK_SECRET`; bad → 400). A row with `autopay_state` set
   goes to `premium_autopay.handle_webhook`; old-plan rows keep the old behaviour; unknown subscriptions/events →
   200 `ignored`. `activated`/`charged` with a payment → `apply_charge`; `pending`/`halted` → state + one
-  `premium_autopay_failed` email per billing month (ledger ref = subscription + `paid_count`); `cancelled`/`completed`
+  `premium_autopay_failed` email per billing month (ledger ref = subscription + `paid_count`; `{{retry_line}}` differs:
+  pending "Razorpay will try again", halted "Razorpay has stopped trying"). A late pending/halted about a month that
+  has since been paid (Razorpay's `paid_count` below the charges applied, or without it an event older than the
+  last charge) is ignored (`{"status": "stale"}`); `cancelled`/`completed`
   → no more renewals, access runs to paid-until. **Idempotent**: `apply_charge` locks the subscription row
   (`FOR UPDATE`, fresh values) and inserts the payment id into `premium_autopay_charges` (unique
   `razorpay_payment_id`) in the same transaction as the extension; a payment already there changes nothing
-  (`{"status": "duplicate"}`), so the checkout return and any number of webhook replays count once. Each payment
+  (`{"status": "duplicate"}`, still taking the event's `charge_at` as the next debit), so the checkout return and any number of webhook replays count once. Each payment
   also writes a PAID `Order` (`premium_days`=30) linked from the charge row, so Orders, Premium revenue, the funnel and
   the daily report see the money.
 - **Cancel (P7-04).** `POST /api/premium/autopay/cancel` (My Profile → Account & security → Premium Career) and
@@ -341,12 +354,19 @@ anytime"), the **30-day pass** and the **1-year pass**. Spec in the docstring of
   cancellation would only leave a window for one more debit); if Razorpay fails nothing changes locally (502).
   The member keeps Premium to paid-until. The old `POST /api/subscriptions/{id}/cancel` routes auto-pay rows here.
   Admin "Cancel pass" (`/api/admin/subscriptions/{id}/cancel`) still ends access at once and marks auto-pay cancelled.
+  **A payment always buys its month**: if Razorpay still takes a payment after an admin "Cancel pass" (or any
+  cancel), `apply_charge` sets the row ACTIVE again and extends it, restoring access; refund in Razorpay if that
+  wasn't wanted. `grant_premium_days` and admin Extend lock the row (`FOR UPDATE`, fresh values) like
+  `apply_charge`, so a pass bought or an extension made during a renewal can't overwrite it.
 - **Emails (P7-05).** Triggers `premium_autopay_started`, `premium_autopay_renewed`, `premium_autopay_failed`,
   `premium_autopay_cancelled` (migration `b7d3f9a1c5e8`, seeded only where missing), sent at once through the
   `premium_notices` ledger (kinds `autopay_*`, so each goes once; they don't use up the one-a-day Premium email).
   Expiry reminders (`premium_expiring`/`premium_expired`) skip members whose auto-pay is `active`. Pre-debit notices
   are sent by Razorpay/NPCI, not by us.
-- **Reports (P7-06).** `autopay_counts_between` (starts = first payments, renewals, cancellations): a line in the
+- **Downgrade** of `b7d3f9a1c5e8` first closes unpaid auto-pay rows (CREATED or no end date → CANCELLED), so they
+  can't read as live old-style subscriptions once `autopay_state` is gone.
+- **Reports (P7-06).** `autopay_counts_between` (starts = first payments, renewals, cancellations; `replaced` rows
+  aren't cancellations): a line in the
   daily report's Premium section and the funnel's Paid hint (`autopay` in the API). Auto-pay orders are tagged
   "Monthly auto-pay" New/Renewal in the report and "auto-pay" in the Revenue mix; Members shows an Auto-pay badge and
   the next charge date.
@@ -362,7 +382,8 @@ anytime"), the **30-day pass** and the **1-year pass**. Spec in the docstring of
   (`/api/payments/webhook`, `payment.captured`/`payment.failed`) stays as it is; it ignores subscription payments.
 - **Tests.** `tests/test_premium_autopay.py` (period math, signatures; no DB) and `tests/test_premium_autopay_db.py`
   (end to end over the API with signed webhooks, Razorpay mocked; runs only with `TEST_DATABASE_URL` pointing at a
-  disposable migrated database, so CI skips it). Report: `docs/testing/p7-autopay.md`.
+  disposable migrated database, so CI skips it; it creates the site-features / PREMIUM plan rows if missing and
+  removes them again). Report: `docs/testing/p7-autopay.md`.
 
 ## 6. Admin scripts (no admin login needed)
 

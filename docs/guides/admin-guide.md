@@ -182,6 +182,12 @@ next to the 30-day and 1-year passes. Where you see it:
 - Auto-pay only shows when Premium is on sale and the Razorpay keys and webhook secret are set; otherwise
   `/premium` offers the two passes only. Razorpay needs Subscriptions and UPI AutoPay enabled and the
   subscription webhook events set up (see the handoff doc, "Premium monthly auto-pay").
+- A learner has one auto-pay at a time. If they turn it on again after a failed payment, the old one is cancelled
+  at Razorpay first; if Razorpay can't confirm that, they're asked to try again later. If a payment still arrives on
+  a second auto-pay (for example paid in another tab), it's cancelled automatically, the learner keeps that month,
+  and **Settings → System → Error log** shows a "second mandate" entry so you can decide on a refund.
+- **Cancel auto-pay** cancels every auto-pay mandate the learner has. A payment Razorpay takes after you cancel (even
+  after **Cancel pass**) still buys its month and gives access back; refund it in Razorpay if you don't want that.
 - No refunds are made here: refund a payment in the Razorpay dashboard if needed.
 
 **What members hear from us** (automatic): a welcome email with the receipt the moment they pay (or when you

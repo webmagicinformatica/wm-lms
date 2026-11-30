@@ -169,7 +169,7 @@ export default async function PremiumPage({ searchParams }: { searchParams: Prom
               <ul className="flex flex-col gap-2 text-sm" aria-label="Ways to pay">
                 {[
                   ...(status.autopay_available
-                    ? [{ title: "Monthly auto-pay", price: `${formatMoney(status.monthly_price, "INR")}/month`, note: "Most popular · cancel anytime" }]
+                    ? [{ title: "Monthly auto-pay", price: `${formatMoney(status.monthly_price, "INR")}/month`, note: "Cancel anytime" }]
                     : []),
                   { title: "30-day pass", price: formatMoney(status.monthly_price, "INR"), note: "One-time payment" },
                   { title: "1-year pass", price: formatMoney(status.yearly_price, "INR"), note: "One-time payment" },

@@ -507,7 +507,7 @@ async def cancel_member_autopay(
     if sub is None or sub.autopay_state is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No auto-pay found for this member.")
     try:
-        await cancel_autopay(db, sub)
+        await cancel_autopay(db, sub.user_id)
     except AutopayError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
     await db.refresh(sub, attribute_names=["user"])
@@ -531,6 +531,13 @@ async def extend_premium(
     stamp = f"+{payload.days} days by {admin.email} on {now:%Y-%m-%d}"
     current = await premium_subscription(db, user_id)
     if current is not None:
+        # Locked and re-read: an auto-pay payment may be extending this row now.
+        current = await db.scalar(
+            select(Subscription)
+            .where(Subscription.id == current.id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
         if current.current_period_end is None:
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT, detail="This pass has no end date, so there is nothing to extend."

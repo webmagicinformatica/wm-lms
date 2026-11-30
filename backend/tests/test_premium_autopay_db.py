@@ -34,8 +34,8 @@ class FakeRazorpay:
         self.plans: list[dict] = []
         self.subscriptions: list[dict] = []
         self.cancelled: list[tuple[str, bool]] = []
-        self.best_effort: list[str] = []
         self.signature_ok = True
+        self.cancel_fails = False  # Razorpay refuses cancels (and says the subscription is still live)
 
     def create_plan(self, amount_paise, currency, name):
         plan = {"id": f"plan_test{len(self.plans) + 1}_{uuid.uuid4().hex[:6]}", "amount": amount_paise}
@@ -48,11 +48,13 @@ class FakeRazorpay:
         return sub
 
     def cancel_subscription(self, sub_id, cancel_at_cycle_end=False):
+        if self.cancel_fails:
+            raise RuntimeError("razorpay: bad request")
         self.cancelled.append((sub_id, cancel_at_cycle_end))
         return {"id": sub_id, "status": "cancelled"}
 
-    def cancel_subscription_best_effort(self, sub_id):
-        self.best_effort.append(sub_id)
+    def fetch_subscription(self, sub_id):
+        return {"id": sub_id, "status": "active" if self.cancel_fails else "cancelled"}
 
     def verify_subscription_signature(self, sub_id, payment_id, signature):
         return self.signature_ok
@@ -61,7 +63,7 @@ class FakeRazorpay:
 @pytest.fixture
 def env(monkeypatch):
     from app.config import get_settings
-    from app.services import premium_notifications, razorpay_client
+    from app.services import error_log, premium_notifications, razorpay_client
 
     settings = get_settings()
     monkeypatch.setattr(settings, "razorpay_key_id", "rzp_test_key")
@@ -72,12 +74,19 @@ def env(monkeypatch):
         "create_plan",
         "create_subscription",
         "cancel_subscription",
-        "cancel_subscription_best_effort",
+        "fetch_subscription",
         "verify_subscription_signature",
     ):
         monkeypatch.setattr(razorpay_client, name, getattr(fake, name))
     sent: list[tuple[str, str, dict]] = []
     monkeypatch.setattr(premium_notifications, "send_premium_email", lambda key, to, ctx: sent.append((key, to, ctx)))
+    errors: list[tuple[str, str]] = []
+
+    async def fake_record_error(exc, *, source, method="", path="", route=None):
+        errors.append((method, str(exc)))
+
+    monkeypatch.setattr(error_log, "record_error", fake_record_error)
+    fake.errors = errors
     return fake, sent
 
 
@@ -97,8 +106,25 @@ async def _setup(db, emails):
     from app.models.user import Role, User
     from sqlalchemy import select
 
+    # A freshly migrated database has neither row: make them (removed again in _cleanup).
+    made = []
     features = await db.scalar(select(SiteFeatures).limit(1))
+    if features is None:
+        features = SiteFeatures(
+            live_training_enabled=False, subscriptions_enabled=False, all_courses_free=True,
+            lesson_discussions_enabled=True, premium_enabled=False,
+        )
+        db.add(features)
+        made.append("features")
     plan = await db.scalar(select(SubscriptionPlanDefinition).where(SubscriptionPlanDefinition.plan == "PREMIUM"))
+    if plan is None:
+        plan = SubscriptionPlanDefinition(
+            plan="PREMIUM", name="Premium Career", price=Decimal("399"), yearly_price=Decimal("1999"),
+            currency="INR", features=[], feature_flags={},
+        )
+        db.add(plan)
+        made.append("plan")
+    await db.flush()
     saved = (features.premium_enabled, plan.price, plan.autopay_razorpay_plan_id, plan.autopay_plan_amount)
     features.premium_enabled = True
     plan.autopay_razorpay_plan_id = None
@@ -110,7 +136,7 @@ async def _setup(db, emails):
         users[key] = u
     await db.commit()
     tokens = {k: create_token(u.id, u.role.value, "access", has_phone=True) for k, u in users.items()}
-    return users, tokens, (*saved, [u.id for u in users.values()])
+    return users, tokens, (*saved, [u.id for u in users.values()], made)
 
 
 async def _cleanup(db, users, saved):
@@ -133,6 +159,10 @@ async def _cleanup(db, users, saved):
     features = await db.scalar(select(SiteFeatures).limit(1))
     plan = await db.scalar(select(SubscriptionPlanDefinition).where(SubscriptionPlanDefinition.plan == "PREMIUM"))
     features.premium_enabled, plan.price, plan.autopay_razorpay_plan_id, plan.autopay_plan_amount = saved[:4]
+    if "features" in saved[5]:
+        await db.delete(features)
+    if "plan" in saved[5]:
+        await db.delete(plan)
     await db.commit()
 
 
@@ -186,7 +216,7 @@ def test_autopay_end_to_end(env):
                     # Starting again before paying replaces the unpaid checkout, reusing the plan.
                     r = await client.post("/api/premium/autopay", headers=auth)
                     assert r.status_code == 201 and len(fake.plans) == 1
-                    assert fake.best_effort == [sub_id]
+                    assert fake.cancelled == [(sub_id, False)]
                     sub_id = r.json()["subscription_id"]
                     abandoned = await db.scalar(
                         select(Subscription).where(Subscription.razorpay_subscription_id == fake.subscriptions[0]["id"])
@@ -251,6 +281,13 @@ def test_autopay_end_to_end(env):
                     await db.commit()
                     assert users["a"].id not in await _expiry_candidates(db, datetime.now(UTC))
 
+                    # A late "pending" about the month just paid (paid_count 1 < 2 charges) is ignored.
+                    data, headers = signed("subscription.pending", sub_id, paid_count=1)
+                    assert (await client.post("/api/subscriptions/webhook", content=data, headers=headers)).json() == {"status": "stale"}
+                    await db.refresh(sub)
+                    assert sub.autopay_state == "active"
+                    assert "premium_autopay_failed" not in [k for k, _, _ in sent]
+
                     # A failed payment: state changes, one email per billing month.
                     for event in ("subscription.pending", "subscription.halted", "subscription.halted"):
                         data, headers = signed(event, sub_id, paid_count=2)
@@ -258,6 +295,8 @@ def test_autopay_end_to_end(env):
                     await db.refresh(sub)
                     assert sub.autopay_state == "halted" and sub.status.value == "ACTIVE"
                     assert [k for k, _, _ in sent].count("premium_autopay_failed") == 1
+                    failed_ctx = next(c for k, _, c in sent if k == "premium_autopay_failed")
+                    assert "try again" in failed_ctx["retry_line"]  # pending wording (halted says it stopped)
                     # ... and now the reminders do go (renewal no longer expected).
                     assert users["a"].id in await _expiry_candidates(db, datetime.now(UTC))
                     sub.current_period_end = second_end
@@ -387,6 +426,120 @@ def test_autopay_hidden_without_keys(env, monkeypatch):
                     assert (await client.get("/api/premium", headers=auth)).json()["autopay_available"] is False
                     r = await client.post("/api/premium/autopay", headers=auth)
                     assert r.status_code == 503
+            finally:
+                await _cleanup(db, users, saved)
+
+    run(scenario)
+
+
+def test_one_mandate_per_learner(env):
+    """Review fixes: strict replace, concurrent starts, a paid second mandate,
+    cancel-all, halted replacement not counted as a cancellation, and a
+    duplicate event still refreshing the next charge date."""
+    fake, sent = env
+
+    async def scenario():
+        import httpx
+        from sqlalchemy import select
+
+        from app.database import AsyncSessionLocal
+        from app.main import app
+        from app.models.subscription import Subscription
+        from app.models.user import Role
+        from app.services.premium_autopay import autopay_counts_between
+
+        async with AsyncSessionLocal() as db:
+            users, tokens, saved = await _setup(db, {"e": Role.STUDENT, "f": Role.STUDENT})
+            uid = users["e"].id
+            try:
+                transport = httpx.ASGITransport(app=app)
+                async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+                    auth = {"Authorization": f"Bearer {tokens['e']}"}
+
+                    async def rows():
+                        db.expire_all()
+                        return {
+                            s.razorpay_subscription_id: s
+                            for s in await db.scalars(select(Subscription).where(Subscription.user_id == uid))
+                        }
+
+                    # Two starts at once (double click / two tabs): serialised, one checkout left open.
+                    r1, r2 = await asyncio.gather(
+                        client.post("/api/premium/autopay", headers=auth), client.post("/api/premium/autopay", headers=auth)
+                    )
+                    assert r1.status_code == r2.status_code == 201
+                    states = sorted(s.autopay_state for s in (await rows()).values())
+                    assert states == ["abandoned", "created"], states
+                    live_id = next(k for k, s in (await rows()).items() if s.autopay_state == "created")
+
+                    # Razorpay won't confirm the old checkout is cancelled: nothing new is started.
+                    fake.cancel_fails = True
+                    before = len(fake.subscriptions)
+                    r = await client.post("/api/premium/autopay", headers=auth)
+                    assert r.status_code == 502 and "didn't start a new one" in r.json()["detail"]
+                    assert len(fake.subscriptions) == before and (await rows())[live_id].autopay_state == "created"
+                    fake.cancel_fails = False
+
+                    # Pay the open checkout: auto-pay on.
+                    data, headers = signed("subscription.charged", live_id, {"id": f"pay_e1_{RUN}", "amount": 39900, "status": "captured"}, charge_at=1900000000)
+                    assert (await client.post("/api/subscriptions/webhook", content=data, headers=headers)).json() == {"status": "ok"}
+
+                    # The abandoned checkout gets paid anyway (another tab): kept month, cancelled at Razorpay, logged.
+                    abandoned_id = next(k for k, s in (await rows()).items() if s.autopay_state == "abandoned")
+                    fake.cancelled.clear()
+                    data, headers = signed("subscription.charged", abandoned_id, {"id": f"pay_e2_{RUN}", "amount": 39900, "status": "captured"})
+                    assert (await client.post("/api/subscriptions/webhook", content=data, headers=headers)).json() == {"status": "ok"}
+                    current = await rows()
+                    assert current[abandoned_id].autopay_state == "replaced" and current[abandoned_id].status.value == "ACTIVE"
+                    assert current[live_id].autopay_state == "active"
+                    assert (abandoned_id, False) in fake.cancelled
+                    assert any(m == "second_mandate" and "refund" in msg for m, msg in fake.errors)
+
+                    # Duplicate charged event still refreshes the next debit date.
+                    data, headers = signed("subscription.charged", live_id, {"id": f"pay_e1_{RUN}", "amount": 39900, "status": "captured"}, charge_at=1900086400)
+                    assert (await client.post("/api/subscriptions/webhook", content=data, headers=headers)).json() == {"status": "duplicate"}
+                    assert (await rows())[live_id].autopay_next_charge_at == datetime.fromtimestamp(1900086400, UTC)
+
+                    # Halted, then turned on again (payment-method switch): the halted one is "replaced",
+                    # not counted as a cancellation, and the new checkout carries its paid time.
+                    data, headers = signed("subscription.halted", live_id, paid_count=1)
+                    assert (await client.post("/api/subscriptions/webhook", content=data, headers=headers)).json() == {"status": "ok"}
+                    halted_ctx = [c for k, _, c in sent if k == "premium_autopay_failed"][-1]
+                    assert "stopped trying" in halted_ctx["retry_line"]
+                    t0 = datetime.now(UTC) - timedelta(minutes=1)
+                    r = await client.post("/api/premium/autopay", headers=auth)
+                    assert r.status_code == 201
+                    assert (await rows())[live_id].autopay_state == "replaced"
+                    counts = await autopay_counts_between(db, t0, datetime.now(UTC) + timedelta(minutes=1))
+                    assert counts["cancelled"] == 0
+
+                    # Cancel stops every mandate the learner has (two forced live here).
+                    new_id = r.json()["subscription_id"]
+                    data, headers = signed("subscription.charged", new_id, {"id": f"pay_e3_{RUN}", "amount": 39900, "status": "captured"})
+                    assert (await client.post("/api/subscriptions/webhook", content=data, headers=headers)).status_code == 200
+                    current = await rows()
+                    current[abandoned_id].autopay_state = "active"  # pretend its Razorpay cancel had failed
+                    await db.commit()
+                    fake.cancelled.clear()
+                    r = await client.post("/api/premium/autopay/cancel", headers=auth)
+                    assert r.status_code == 200, r.text
+                    assert {sid for sid, _ in fake.cancelled} == {new_id, abandoned_id}
+                    current = await rows()
+                    assert current[new_id].autopay_state == current[abandoned_id].autopay_state == "cancelled"
+                    assert (await client.post("/api/premium/autopay/cancel", headers=auth)).status_code == 409
+
+                    # Razorpay down while cancelling: clean 502, nothing marked cancelled.
+                    auth_f = {"Authorization": f"Bearer {tokens['f']}"}
+                    f_id = (await client.post("/api/premium/autopay", headers=auth_f)).json()["subscription_id"]
+                    data, headers = signed("subscription.charged", f_id, {"id": f"pay_f1_{RUN}", "amount": 39900, "status": "captured"})
+                    await client.post("/api/subscriptions/webhook", content=data, headers=headers)
+                    fake.cancel_fails = True
+                    r = await client.post("/api/premium/autopay/cancel", headers=auth_f)
+                    assert r.status_code == 502 and "Razorpay" in r.json()["detail"]
+                    db.expire_all()
+                    f_sub = await db.scalar(select(Subscription).where(Subscription.razorpay_subscription_id == f_id))
+                    assert f_sub.autopay_state == "active"
+                    fake.cancel_fails = False
             finally:
                 await _cleanup(db, users, saved)
 
