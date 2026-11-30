@@ -220,7 +220,7 @@ Countries") is shown exactly as typed, so keep it accurate.
 
 The **Learn ▾** menu at the top of the site is built automatically from your catalog: course categories,
 career tracks, certifications and mock tests, and learning paths (new items appear within about 5
-minutes). **Jobs** and **Premium** (hidden for members) are always in the top bar. The links you edit in
+minutes). **Mock tests**, **Jobs** and **Premium** (hidden for members and admins) are always in the top bar. The links you edit in
 **Settings → Website & SEO → Site menu** fill the rest of the top bar and the footer; that page shows where
 each link appears.
 
