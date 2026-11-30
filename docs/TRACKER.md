@@ -106,7 +106,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-01 | done | PR checks on every pull request: tsc, eslint, full production build, backend import, single alembic head + up/down/up, pack validation, tests (#127) | Infra | Claude |
 | P6-02 | done | Node 20 → 22 LTS image; npm audit fixes (48 issues, 1 critical); Actions off deprecated Node 20 (#127) | Infra | Claude |
 | P6-03 | done | Admin Premium funnel: visitors → sign-ups → readiness checks → Get Premium clicks → paid, by source tag (#127) | Full stack | Claude |
-| P6-04 | done | Prep courses linked to certifications: CLF-C02, AZ-900, Terraform Associate, Kubernetes CKA/CKAD (#127) | Content | Claude |
+| P6-04 | done | Prep courses linked to certifications: CLF-C02, AZ-900, Terraform Associate, Kubernetes CKA/CKAD (#127; created on live 30 Nov) | Content | Claude |
 | P6-05 | done | Public practice-question pages per exam domain, certification landing pages, sitemap and structured data (#127) | Full stack | Claude |
 | P6-06 | done | YouTube videos in lessons and blog posts (lite embed, admin picks the video) (#127) | Full stack | Claude |
 | P6-07 | done | Two-step sign-in (TOTP + backup codes) for admins/instructors; new-device sign-in alert (#127) | Full stack | Claude |
@@ -116,6 +116,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-11 | done | Decision: the four prep courses are free, like Docker Zero to Pro; they lead into the readiness check and Premium mock exams | Decision | Claude |
 | P6-12 | done | Decision: footer links are checked against the pages that exist when the site is built (links to other sites always kept) | Decision | Claude |
 | P6-13 | done | An admin's 2FA reset of another account emails that account (editable "two_step_reset" email), so a reset from a stolen admin session is noticed (#127) | Security | Claude |
+| P6-14 | todo | Deleting a course that has community posts fails with a 500 (foreign key community_posts.course_id; seen 28 Nov in the error log). Show a clear message, or archive instead of delete | Backend | Claude |
 
 ## Phase 3 · Admin clarity
 
