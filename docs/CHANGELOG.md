@@ -4,6 +4,10 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 30 Nov 2026
 
+- **Prep courses set to Coming soon** (P6-16). The AWS, Azure, Terraform and Kubernetes prep courses have written
+  lessons only, so they're back to Coming soon (page with Notify me, no enrolment) until their videos are recorded,
+  with course images in the house style. New courses made by scripts now always start as Coming soon. Share images
+  no longer say "h of video" for courses without video, and course pages only list labs and quizzes a course has.
 - **Email no longer runs out** (P6-15). Azure limits how many emails the site can send per hour, and re-sending
   the 29 Nov reminders all at once used up the limit, so for about an hour every email failed, including a password
   reset and a receipt. Come-back reminders now go out in hourly batches (40 an hour by default, from about 9:30 to

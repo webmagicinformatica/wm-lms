@@ -185,8 +185,9 @@ export default async function CourseDetailPage({
   const heroFeatures = live
     ? FEATURES
     : [
-        { icon: <BeakerIcon />, label: "Hands-on labs in Codespaces" },
-        { icon: <QuizIcon />, label: "Quizzes" },
+        // Only claim labs/quizzes the course actually has.
+        ...(course.labs.length > 0 ? [{ icon: <BeakerIcon />, label: "Hands-on labs in Codespaces" }] : []),
+        ...(course.sections.some((s) => s.quizzes.length > 0) ? [{ icon: <QuizIcon />, label: "Quizzes" }] : []),
         { icon: <TrophyIcon />, label: "Certificate of completion" },
         { icon: <LockIcon />, label: "Lifetime access" },
       ];
