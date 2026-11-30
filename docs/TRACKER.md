@@ -18,7 +18,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
-| Y-16 | Ask Azure for a higher email limit: Azure portal → Help + support → Create a support request → Service: Azure Communication Services, Problem type: Email, "Increase email sending limits" (we hit the hourly limit at about 120 emails on 30 Nov). Tell me the new limit and I raise BULK_EMAILS_PER_HOUR | Azure portal |
+| Y-16 | Ask Azure for a higher email limit: steps and ready-to-paste text in [`azure-email-limit-request.md`](azure-email-limit-request.md) (portal only: the CLI/API refuse tickets on the free support plan, tried 30 Nov). Domain is verified (SPF, DKIM). Asking 100/min, 1,000/hour. Tell me when approved and I raise BULK_EMAILS_PER_HOUR | Azure portal |
 | Y-15 | Optional: make the new "Frontend" and "Backend" PR checks required on main (GitHub → repo Settings → Branches → add a rule for main → Require status checks). See HANDOFF §3b | GitHub settings |
 | Y-13 | After P6-05 ships: verify the site in Google Search Console (paste the meta tag in Settings → Website & SEO → SEO & marketing) and submit the sitemap | Google Search Console |
 | Y-14 | After P6-07 ships: set up two-step sign-in on your admin account (authenticator app) and keep the backup codes safe | Profile → Security |
@@ -121,6 +121,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-15 | done | Come-back reminders sent in hourly batches within an email budget (BULK_EMAILS_PER_HOUR, default 40) so they can't use up Azure's hourly limit and block password resets; resend_failed_reminders re-queues instead of sending (#129) | Backend | Claude |
 | P6-16 | done | Owner: the four prep courses went live without videos and with no course image. Back to Coming soon; scripts now create courses as Coming soon; course and share images in the house format. Done 30 Nov (#130, #131 merged): all four Coming soon on live, house-style covers uploaded; share image says "reading" not "video" and course pages only list labs/quizzes a course has | Content | Claude |
 | P6-17 | done | Owner: the top menu looked thin. Mock tests added to the top bar after Learn; Premium moved to the end of the top bar (owner) (desktop and phone menu); admin view unchanged (Premium parts stay hidden for admins, by choice) (#132) | Frontend | Claude |
+| P6-18 | in_progress | Owner: at least 250 companies in Job Feed → Companies. 293 boards checked live (Greenhouse, Lever, Ashby, SmartRecruiters): 130 with roles in India today, 5 open to remote in India, the rest valid boards watched daily; wrong/unsure name matches dropped. add_job_sources script (#134) | Backend | Claude |
 
 ## Phase 3 · Admin clarity
 

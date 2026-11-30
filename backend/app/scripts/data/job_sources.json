@@ -1,0 +1,2346 @@
+[
+ {
+  "company": "Swiggy",
+  "ats": "smartrecruiters",
+  "token": "swiggy",
+  "india_roles_30nov": 150,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 151
+ },
+ {
+  "company": "Zscaler",
+  "ats": "greenhouse",
+  "token": "zscaler",
+  "india_roles_30nov": 96,
+  "remote_open_30nov": 3,
+  "open_roles_30nov": 384
+ },
+ {
+  "company": "Databricks",
+  "ats": "greenhouse",
+  "token": "databricks",
+  "india_roles_30nov": 58,
+  "remote_open_30nov": 3,
+  "open_roles_30nov": 892
+ },
+ {
+  "company": "GitLab",
+  "ats": "greenhouse",
+  "token": "GitLab",
+  "india_roles_30nov": 30,
+  "remote_open_30nov": 5,
+  "open_roles_30nov": 243
+ },
+ {
+  "company": "Sprinto",
+  "ats": "lever",
+  "token": "Sprinto",
+  "india_roles_30nov": 27,
+  "remote_open_30nov": 13,
+  "open_roles_30nov": 29
+ },
+ {
+  "company": "Fivetran",
+  "ats": "greenhouse",
+  "token": "Fivetran",
+  "india_roles_30nov": 25,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 200
+ },
+ {
+  "company": "SurveyMonkey",
+  "ats": "ashby",
+  "token": "surveymonkey",
+  "india_roles_30nov": 24,
+  "remote_open_30nov": 24,
+  "open_roles_30nov": 45
+ },
+ {
+  "company": "Saviynt",
+  "ats": "lever",
+  "token": "saviynt",
+  "india_roles_30nov": 22,
+  "remote_open_30nov": 3,
+  "open_roles_30nov": 67
+ },
+ {
+  "company": "Endava",
+  "ats": "smartrecruiters",
+  "token": "Endava",
+  "india_roles_30nov": 20,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 178
+ },
+ {
+  "company": "Bureau",
+  "ats": "ashby",
+  "token": "bureau",
+  "india_roles_30nov": 18,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 19
+ },
+ {
+  "company": "Bitwarden",
+  "ats": "greenhouse",
+  "token": "bitwarden",
+  "india_roles_30nov": 16,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 40
+ },
+ {
+  "company": "Twilio",
+  "ats": "greenhouse",
+  "token": "twilio",
+  "india_roles_30nov": 15,
+  "remote_open_30nov": 15,
+  "open_roles_30nov": 113
+ },
+ {
+  "company": "Ema",
+  "ats": "ashby",
+  "token": "ema",
+  "india_roles_30nov": 15,
+  "remote_open_30nov": 2,
+  "open_roles_30nov": 38
+ },
+ {
+  "company": "UiPath",
+  "ats": "ashby",
+  "token": "uipath",
+  "india_roles_30nov": 14,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 107
+ },
+ {
+  "company": "Vultr",
+  "ats": "ashby",
+  "token": "vultr",
+  "india_roles_30nov": 13,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 84
+ },
+ {
+  "company": "OpenAI",
+  "ats": "ashby",
+  "token": "OpenAI",
+  "india_roles_30nov": 12,
+  "remote_open_30nov": 9,
+  "open_roles_30nov": 875
+ },
+ {
+  "company": "ClickHouse",
+  "ats": "ashby",
+  "token": "clickhouse",
+  "india_roles_30nov": 12,
+  "remote_open_30nov": 4,
+  "open_roles_30nov": 210
+ },
+ {
+  "company": "Snowflake",
+  "ats": "ashby",
+  "token": "Snowflake",
+  "india_roles_30nov": 11,
+  "remote_open_30nov": 7,
+  "open_roles_30nov": 382
+ },
+ {
+  "company": "Airbnb",
+  "ats": "greenhouse",
+  "token": "Airbnb",
+  "india_roles_30nov": 11,
+  "remote_open_30nov": 2,
+  "open_roles_30nov": 198
+ },
+ {
+  "company": "Kong",
+  "ats": "ashby",
+  "token": "kong",
+  "india_roles_30nov": 11,
+  "remote_open_30nov": 6,
+  "open_roles_30nov": 121
+ },
+ {
+  "company": "Coinbase",
+  "ats": "greenhouse",
+  "token": "Coinbase",
+  "india_roles_30nov": 10,
+  "remote_open_30nov": 9,
+  "open_roles_30nov": 257
+ },
+ {
+  "company": "Harvey",
+  "ats": "ashby",
+  "token": "harvey",
+  "india_roles_30nov": 7,
+  "remote_open_30nov": 6,
+  "open_roles_30nov": 385
+ },
+ {
+  "company": "ElevenLabs",
+  "ats": "ashby",
+  "token": "ElevenLabs",
+  "india_roles_30nov": 7,
+  "remote_open_30nov": 2,
+  "open_roles_30nov": 105
+ },
+ {
+  "company": "Turing",
+  "ats": "greenhouse",
+  "token": "Turing",
+  "india_roles_30nov": 5,
+  "remote_open_30nov": 2,
+  "open_roles_30nov": 31
+ },
+ {
+  "company": "Outreach",
+  "ats": "lever",
+  "token": "outreach",
+  "india_roles_30nov": 5,
+  "remote_open_30nov": 2,
+  "open_roles_30nov": 16
+ },
+ {
+  "company": "Demandbase",
+  "ats": "ashby",
+  "token": "demandbase",
+  "india_roles_30nov": 4,
+  "remote_open_30nov": 4,
+  "open_roles_30nov": 13
+ },
+ {
+  "company": "Atlan",
+  "ats": "ashby",
+  "token": "atlan",
+  "india_roles_30nov": 4,
+  "remote_open_30nov": 4,
+  "open_roles_30nov": 8
+ },
+ {
+  "company": "Shipsy",
+  "ats": "smartrecruiters",
+  "token": "shipsy",
+  "india_roles_30nov": 4,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 4
+ },
+ {
+  "company": "Captain Fresh",
+  "ats": "smartrecruiters",
+  "token": "captainfresh",
+  "india_roles_30nov": 4,
+  "remote_open_30nov": 4,
+  "open_roles_30nov": 4
+ },
+ {
+  "company": "Fastly",
+  "ats": "greenhouse",
+  "token": "Fastly",
+  "india_roles_30nov": 3,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 51
+ },
+ {
+  "company": "Gainsight",
+  "ats": "ashby",
+  "token": "gainsight",
+  "india_roles_30nov": 3,
+  "remote_open_30nov": 3,
+  "open_roles_30nov": 18
+ },
+ {
+  "company": "Notion",
+  "ats": "ashby",
+  "token": "notion",
+  "india_roles_30nov": 2,
+  "remote_open_30nov": 2,
+  "open_roles_30nov": 173
+ },
+ {
+  "company": "Mirantis",
+  "ats": "smartrecruiters",
+  "token": "mirantis",
+  "india_roles_30nov": 2,
+  "remote_open_30nov": 2,
+  "open_roles_30nov": 100
+ },
+ {
+  "company": "Temporal",
+  "ats": "ashby",
+  "token": "temporal",
+  "india_roles_30nov": 2,
+  "remote_open_30nov": 2,
+  "open_roles_30nov": 90
+ },
+ {
+  "company": "Backblaze",
+  "ats": "greenhouse",
+  "token": "Backblaze",
+  "india_roles_30nov": 2,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 35
+ },
+ {
+  "company": "Redis",
+  "ats": "ashby",
+  "token": "Redis",
+  "india_roles_30nov": 2,
+  "remote_open_30nov": 2,
+  "open_roles_30nov": 28
+ },
+ {
+  "company": "Grafana Labs",
+  "ats": "greenhouse",
+  "token": "grafanalabs",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 136
+ },
+ {
+  "company": "Cresta",
+  "ats": "greenhouse",
+  "token": "cresta",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 79
+ },
+ {
+  "company": "Thoughtworks",
+  "ats": "ashby",
+  "token": "thoughtworks",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 31
+ },
+ {
+  "company": "Upstox",
+  "ats": "smartrecruiters",
+  "token": "Upstox",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Paytm",
+  "ats": "lever",
+  "token": "paytm",
+  "india_roles_30nov": 172,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 198
+ },
+ {
+  "company": "Okta",
+  "ats": "greenhouse",
+  "token": "Okta",
+  "india_roles_30nov": 102,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 357
+ },
+ {
+  "company": "ServiceNow",
+  "ats": "smartrecruiters",
+  "token": "ServiceNow",
+  "india_roles_30nov": 75,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 966
+ },
+ {
+  "company": "MongoDB",
+  "ats": "greenhouse",
+  "token": "MongoDB",
+  "india_roles_30nov": 71,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 424
+ },
+ {
+  "company": "Pure Storage",
+  "ats": "greenhouse",
+  "token": "PureStorage",
+  "india_roles_30nov": 69,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 408
+ },
+ {
+  "company": "Meesho",
+  "ats": "lever",
+  "token": "meesho",
+  "india_roles_30nov": 59,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 60
+ },
+ {
+  "company": "Rubrik",
+  "ats": "greenhouse",
+  "token": "Rubrik",
+  "india_roles_30nov": 46,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 237
+ },
+ {
+  "company": "Stripe",
+  "ats": "greenhouse",
+  "token": "Stripe",
+  "india_roles_30nov": 44,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 771
+ },
+ {
+  "company": "Experian",
+  "ats": "smartrecruiters",
+  "token": "Experian",
+  "india_roles_30nov": 44,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 412
+ },
+ {
+  "company": "Hevo Data",
+  "ats": "lever",
+  "token": "hevodata",
+  "india_roles_30nov": 41,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 42
+ },
+ {
+  "company": "Sigmoid",
+  "ats": "greenhouse",
+  "token": "sigmoid",
+  "india_roles_30nov": 39,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 44
+ },
+ {
+  "company": "Highradius",
+  "ats": "greenhouse",
+  "token": "highradius",
+  "india_roles_30nov": 38,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 61
+ },
+ {
+  "company": "Extreme Networks",
+  "ats": "lever",
+  "token": "extremenetworks",
+  "india_roles_30nov": 37,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 70
+ },
+ {
+  "company": "Sarvam AI",
+  "ats": "ashby",
+  "token": "sarvam",
+  "india_roles_30nov": 37,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 37
+ },
+ {
+  "company": "Coupang",
+  "ats": "greenhouse",
+  "token": "Coupang",
+  "india_roles_30nov": 35,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 665
+ },
+ {
+  "company": "InMobi",
+  "ats": "greenhouse",
+  "token": "InMobi",
+  "india_roles_30nov": 35,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 64
+ },
+ {
+  "company": "Wise",
+  "ats": "smartrecruiters",
+  "token": "wise",
+  "india_roles_30nov": 34,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 416
+ },
+ {
+  "company": "Zeta",
+  "ats": "lever",
+  "token": "zeta",
+  "india_roles_30nov": 34,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 38
+ },
+ {
+  "company": "Payoneer",
+  "ats": "greenhouse",
+  "token": "payoneer",
+  "india_roles_30nov": 31,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 99
+ },
+ {
+  "company": "Freshworks",
+  "ats": "smartrecruiters",
+  "token": "freshworks",
+  "india_roles_30nov": 30,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 120
+ },
+ {
+  "company": "Flix",
+  "ats": "greenhouse",
+  "token": "flix",
+  "india_roles_30nov": 28,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 176
+ },
+ {
+  "company": "OneTrust",
+  "ats": "greenhouse",
+  "token": "OneTrust",
+  "india_roles_30nov": 28,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 89
+ },
+ {
+  "company": "Celonis",
+  "ats": "greenhouse",
+  "token": "celonis",
+  "india_roles_30nov": 26,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 254
+ },
+ {
+  "company": "ConnectWise",
+  "ats": "greenhouse",
+  "token": "ConnectWise",
+  "india_roles_30nov": 26,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 60
+ },
+ {
+  "company": "Kaseya",
+  "ats": "greenhouse",
+  "token": "Kaseya",
+  "india_roles_30nov": 21,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 86
+ },
+ {
+  "company": "HackerRank",
+  "ats": "greenhouse",
+  "token": "hackerrank",
+  "india_roles_30nov": 19,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 33
+ },
+ {
+  "company": "Netskope",
+  "ats": "greenhouse",
+  "token": "Netskope",
+  "india_roles_30nov": 18,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 123
+ },
+ {
+  "company": "Continental",
+  "ats": "smartrecruiters",
+  "token": "Continental",
+  "india_roles_30nov": 16,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 540
+ },
+ {
+  "company": "Elastic",
+  "ats": "greenhouse",
+  "token": "Elastic",
+  "india_roles_30nov": 16,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 373
+ },
+ {
+  "company": "Roblox",
+  "ats": "greenhouse",
+  "token": "Roblox",
+  "india_roles_30nov": 16,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 256
+ },
+ {
+  "company": "Mindtickle",
+  "ats": "lever",
+  "token": "mindtickle",
+  "india_roles_30nov": 16,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 17
+ },
+ {
+  "company": "Nium",
+  "ats": "lever",
+  "token": "nium",
+  "india_roles_30nov": 15,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 37
+ },
+ {
+  "company": "Safe Security",
+  "ats": "lever",
+  "token": "safe",
+  "india_roles_30nov": 14,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 19
+ },
+ {
+  "company": "CloudSEK",
+  "ats": "greenhouse",
+  "token": "cloudsek",
+  "india_roles_30nov": 14,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 18
+ },
+ {
+  "company": "Grab",
+  "ats": "smartrecruiters",
+  "token": "Grab",
+  "india_roles_30nov": 13,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 443
+ },
+ {
+  "company": "Agoda",
+  "ats": "greenhouse",
+  "token": "agoda",
+  "india_roles_30nov": 12,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 322
+ },
+ {
+  "company": "SolarWinds",
+  "ats": "greenhouse",
+  "token": "SolarWinds",
+  "india_roles_30nov": 12,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 80
+ },
+ {
+  "company": "Glance",
+  "ats": "greenhouse",
+  "token": "Glance",
+  "india_roles_30nov": 12,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 22
+ },
+ {
+  "company": "Airwallex",
+  "ats": "ashby",
+  "token": "airwallex",
+  "india_roles_30nov": 11,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 506
+ },
+ {
+  "company": "6sense",
+  "ats": "greenhouse",
+  "token": "6sense",
+  "india_roles_30nov": 11,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 36
+ },
+ {
+  "company": "CRED",
+  "ats": "lever",
+  "token": "cred",
+  "india_roles_30nov": 11,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 12
+ },
+ {
+  "company": "Sumo Logic",
+  "ats": "greenhouse",
+  "token": "sumologic",
+  "india_roles_30nov": 10,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 24
+ },
+ {
+  "company": "Druva",
+  "ats": "greenhouse",
+  "token": "druva",
+  "india_roles_30nov": 9,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 23
+ },
+ {
+  "company": "Groww",
+  "ats": "greenhouse",
+  "token": "groww",
+  "india_roles_30nov": 9,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 9
+ },
+ {
+  "company": "Commvault",
+  "ats": "greenhouse",
+  "token": "commvault",
+  "india_roles_30nov": 8,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 56
+ },
+ {
+  "company": "Ixigo",
+  "ats": "smartrecruiters",
+  "token": "ixigo",
+  "india_roles_30nov": 8,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 8
+ },
+ {
+  "company": "Anthropic",
+  "ats": "greenhouse",
+  "token": "anthropic",
+  "india_roles_30nov": 7,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 632
+ },
+ {
+  "company": "Deliveroo",
+  "ats": "greenhouse",
+  "token": "Deliveroo",
+  "india_roles_30nov": 7,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 200
+ },
+ {
+  "company": "JFrog",
+  "ats": "greenhouse",
+  "token": "jfrog",
+  "india_roles_30nov": 7,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 85
+ },
+ {
+  "company": "Zuora",
+  "ats": "greenhouse",
+  "token": "zuora",
+  "india_roles_30nov": 7,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 45
+ },
+ {
+  "company": "Sauce Labs",
+  "ats": "greenhouse",
+  "token": "saucelabs",
+  "india_roles_30nov": 7,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 11
+ },
+ {
+  "company": "Spotdraft",
+  "ats": "ashby",
+  "token": "spotdraft",
+  "india_roles_30nov": 7,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 11
+ },
+ {
+  "company": "SingleStore",
+  "ats": "greenhouse",
+  "token": "singlestore",
+  "india_roles_30nov": 6,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 41
+ },
+ {
+  "company": "Starburst",
+  "ats": "greenhouse",
+  "token": "Starburst",
+  "india_roles_30nov": 6,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 36
+ },
+ {
+  "company": "Datadog",
+  "ats": "greenhouse",
+  "token": "Datadog",
+  "india_roles_30nov": 5,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 390
+ },
+ {
+  "company": "Together AI",
+  "ats": "greenhouse",
+  "token": "togetherai",
+  "india_roles_30nov": 5,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 80
+ },
+ {
+  "company": "New Relic",
+  "ats": "greenhouse",
+  "token": "NewRelic",
+  "india_roles_30nov": 5,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 41
+ },
+ {
+  "company": "Vonage",
+  "ats": "greenhouse",
+  "token": "vonage",
+  "india_roles_30nov": 5,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 31
+ },
+ {
+  "company": "GoDaddy",
+  "ats": "greenhouse",
+  "token": "GoDaddy",
+  "india_roles_30nov": 5,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 27
+ },
+ {
+  "company": "Anyscale",
+  "ats": "ashby",
+  "token": "anyscale",
+  "india_roles_30nov": 5,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 24
+ },
+ {
+  "company": "Observe.AI",
+  "ats": "greenhouse",
+  "token": "observeai",
+  "india_roles_30nov": 5,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 10
+ },
+ {
+  "company": "Adyen",
+  "ats": "greenhouse",
+  "token": "adyen",
+  "india_roles_30nov": 4,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 232
+ },
+ {
+  "company": "Binance",
+  "ats": "greenhouse",
+  "token": "binance",
+  "india_roles_30nov": 4,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 225
+ },
+ {
+  "company": "Mixpanel",
+  "ats": "greenhouse",
+  "token": "Mixpanel",
+  "india_roles_30nov": 4,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 41
+ },
+ {
+  "company": "Yugabyte",
+  "ats": "greenhouse",
+  "token": "yugabyte",
+  "india_roles_30nov": 4,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 19
+ },
+ {
+  "company": "Xendit",
+  "ats": "greenhouse",
+  "token": "Xendit",
+  "india_roles_30nov": 4,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 18
+ },
+ {
+  "company": "Ping Identity",
+  "ats": "greenhouse",
+  "token": "pingidentity",
+  "india_roles_30nov": 3,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 66
+ },
+ {
+  "company": "LaunchDarkly",
+  "ats": "greenhouse",
+  "token": "launchdarkly",
+  "india_roles_30nov": 3,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 34
+ },
+ {
+  "company": "Unacademy",
+  "ats": "smartrecruiters",
+  "token": "Unacademy",
+  "india_roles_30nov": 3,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 3
+ },
+ {
+  "company": "Instahyre",
+  "ats": "smartrecruiters",
+  "token": "Instahyre",
+  "india_roles_30nov": 3,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 3
+ },
+ {
+  "company": "Figma",
+  "ats": "greenhouse",
+  "token": "figma",
+  "india_roles_30nov": 2,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 138
+ },
+ {
+  "company": "Pocket FM",
+  "ats": "lever",
+  "token": "pocketfm",
+  "india_roles_30nov": 2,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 14
+ },
+ {
+  "company": "Orca Security",
+  "ats": "greenhouse",
+  "token": "OrcaSecurity",
+  "india_roles_30nov": 2,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 13
+ },
+ {
+  "company": "Scale AI",
+  "ats": "greenhouse",
+  "token": "scaleai",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 158
+ },
+ {
+  "company": "Spotify",
+  "ats": "lever",
+  "token": "spotify",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 98
+ },
+ {
+  "company": "Delinea",
+  "ats": "ashby",
+  "token": "Delinea",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 74
+ },
+ {
+  "company": "Duolingo",
+  "ats": "greenhouse",
+  "token": "Duolingo",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 54
+ },
+ {
+  "company": "Amplitude",
+  "ats": "ashby",
+  "token": "Amplitude",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 47
+ },
+ {
+  "company": "Coursera",
+  "ats": "greenhouse",
+  "token": "coursera",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 35
+ },
+ {
+  "company": "Salesloft",
+  "ats": "greenhouse",
+  "token": "Salesloft",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 24
+ },
+ {
+  "company": "Nirmata",
+  "ats": "greenhouse",
+  "token": "nirmata",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "Arkose Labs",
+  "ats": "ashby",
+  "token": "arkoselabs",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "ByteDance",
+  "ats": "smartrecruiters",
+  "token": "bytedance",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "Whatfix",
+  "ats": "smartrecruiters",
+  "token": "Whatfix",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Cars24",
+  "ats": "smartrecruiters",
+  "token": "cars24",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "InterviewBit",
+  "ats": "smartrecruiters",
+  "token": "InterviewBit",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Lendingkart",
+  "ats": "smartrecruiters",
+  "token": "lendingkart",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Newton School",
+  "ats": "smartrecruiters",
+  "token": "NewtonSchool",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "NoBroker",
+  "ats": "smartrecruiters",
+  "token": "NoBroker",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Loop Health",
+  "ats": "smartrecruiters",
+  "token": "loophealth",
+  "india_roles_30nov": 1,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Alan",
+  "ats": "ashby",
+  "token": "Alan",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 3,
+  "open_roles_30nov": 141
+ },
+ {
+  "company": "SonarSource",
+  "ats": "lever",
+  "token": "sonarsource",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 111
+ },
+ {
+  "company": "Supabase",
+  "ats": "ashby",
+  "token": "Supabase",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 35,
+  "open_roles_30nov": 82
+ },
+ {
+  "company": "Toptal",
+  "ats": "lever",
+  "token": "toptal",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 23
+ },
+ {
+  "company": "Zapier",
+  "ats": "ashby",
+  "token": "zapier",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 1,
+  "open_roles_30nov": 8
+ },
+ {
+  "company": "Delivery Hero",
+  "ats": "smartrecruiters",
+  "token": "DeliveryHero",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 794
+ },
+ {
+  "company": "Cloudflare",
+  "ats": "greenhouse",
+  "token": "cloudflare",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 539
+ },
+ {
+  "company": "HelloFresh",
+  "ats": "greenhouse",
+  "token": "HelloFresh",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 359
+ },
+ {
+  "company": "Braze",
+  "ats": "greenhouse",
+  "token": "Braze",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 357
+ },
+ {
+  "company": "Canonical",
+  "ats": "greenhouse",
+  "token": "Canonical",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 319
+ },
+ {
+  "company": "CoreWeave",
+  "ats": "greenhouse",
+  "token": "coreweave",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 317
+ },
+ {
+  "company": "Brex",
+  "ats": "greenhouse",
+  "token": "brex",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 262
+ },
+ {
+  "company": "Pennylane",
+  "ats": "ashby",
+  "token": "pennylane",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 205
+ },
+ {
+  "company": "Sierra",
+  "ats": "ashby",
+  "token": "sierra",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 203
+ },
+ {
+  "company": "Ramp",
+  "ats": "ashby",
+  "token": "ramp",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 183
+ },
+ {
+  "company": "Wolt",
+  "ats": "greenhouse",
+  "token": "Wolt",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 183
+ },
+ {
+  "company": "Qualtrics",
+  "ats": "greenhouse",
+  "token": "qualtrics",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 177
+ },
+ {
+  "company": "Pinterest",
+  "ats": "greenhouse",
+  "token": "Pinterest",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 165
+ },
+ {
+  "company": "Robinhood",
+  "ats": "greenhouse",
+  "token": "Robinhood",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 162
+ },
+ {
+  "company": "Sodexo",
+  "ats": "smartrecruiters",
+  "token": "Sodexo",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 153
+ },
+ {
+  "company": "Mozilla",
+  "ats": "greenhouse",
+  "token": "mozilla",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 152
+ },
+ {
+  "company": "Doctolib",
+  "ats": "ashby",
+  "token": "Doctolib",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 151
+ },
+ {
+  "company": "Perplexity",
+  "ats": "ashby",
+  "token": "Perplexity",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 150
+ },
+ {
+  "company": "NinjaOne",
+  "ats": "greenhouse",
+  "token": "NinjaOne",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 150
+ },
+ {
+  "company": "Reddit",
+  "ats": "greenhouse",
+  "token": "reddit",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 149
+ },
+ {
+  "company": "Lalamove",
+  "ats": "lever",
+  "token": "lalamove",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 148
+ },
+ {
+  "company": "Bluestone",
+  "ats": "smartrecruiters",
+  "token": "Bluestone",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 147
+ },
+ {
+  "company": "Plaid",
+  "ats": "ashby",
+  "token": "plaid",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 144
+ },
+ {
+  "company": "Lyft",
+  "ats": "greenhouse",
+  "token": "Lyft",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 143
+ },
+ {
+  "company": "Epic Games",
+  "ats": "greenhouse",
+  "token": "epicgames",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 138
+ },
+ {
+  "company": "Intercom",
+  "ats": "greenhouse",
+  "token": "intercom",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 133
+ },
+ {
+  "company": "Ninja Van",
+  "ats": "lever",
+  "token": "ninjavan",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 133
+ },
+ {
+  "company": "Pigment",
+  "ats": "lever",
+  "token": "pigment",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 128
+ },
+ {
+  "company": "Klaviyo",
+  "ats": "greenhouse",
+  "token": "Klaviyo",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 124
+ },
+ {
+  "company": "Cohere",
+  "ats": "ashby",
+  "token": "cohere",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 122
+ },
+ {
+  "company": "Asana",
+  "ats": "greenhouse",
+  "token": "asana",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 107
+ },
+ {
+  "company": "Ripple",
+  "ats": "greenhouse",
+  "token": "Ripple",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 106
+ },
+ {
+  "company": "Lambda",
+  "ats": "ashby",
+  "token": "lambda",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 101
+ },
+ {
+  "company": "LangChain",
+  "ats": "ashby",
+  "token": "langchain",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 101
+ },
+ {
+  "company": "Decagon",
+  "ats": "ashby",
+  "token": "decagon",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 101
+ },
+ {
+  "company": "Instacart",
+  "ats": "greenhouse",
+  "token": "Instacart",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 97
+ },
+ {
+  "company": "Tailscale",
+  "ats": "greenhouse",
+  "token": "tailscale",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 87
+ },
+ {
+  "company": "Gusto",
+  "ats": "greenhouse",
+  "token": "gusto",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 86
+ },
+ {
+  "company": "Vercel",
+  "ats": "greenhouse",
+  "token": "vercel",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 85
+ },
+ {
+  "company": "1Password",
+  "ats": "ashby",
+  "token": "1password",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 79
+ },
+ {
+  "company": "n8n",
+  "ats": "ashby",
+  "token": "n8n",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 79
+ },
+ {
+  "company": "GetYourGuide",
+  "ats": "ashby",
+  "token": "GetYourGuide",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 72
+ },
+ {
+  "company": "Qonto",
+  "ats": "ashby",
+  "token": "qonto",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 69
+ },
+ {
+  "company": "Vanta",
+  "ats": "ashby",
+  "token": "vanta",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 61
+ },
+ {
+  "company": "Monzo",
+  "ats": "greenhouse",
+  "token": "Monzo",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 57
+ },
+ {
+  "company": "Workato",
+  "ats": "greenhouse",
+  "token": "workato",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 56
+ },
+ {
+  "company": "AB InBev",
+  "ats": "greenhouse",
+  "token": "abinbev",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 55
+ },
+ {
+  "company": "Twitch",
+  "ats": "greenhouse",
+  "token": "twitch",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 54
+ },
+ {
+  "company": "Modal",
+  "ats": "ashby",
+  "token": "modal",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 53
+ },
+ {
+  "company": "Dropbox",
+  "ats": "greenhouse",
+  "token": "Dropbox",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 51
+ },
+ {
+  "company": "ClickUp",
+  "ats": "ashby",
+  "token": "clickup",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 50
+ },
+ {
+  "company": "PagerDuty",
+  "ats": "greenhouse",
+  "token": "PagerDuty",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 49
+ },
+ {
+  "company": "Mollie",
+  "ats": "ashby",
+  "token": "Mollie",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 48
+ },
+ {
+  "company": "Contentful",
+  "ats": "greenhouse",
+  "token": "contentful",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 47
+ },
+ {
+  "company": "Optimizely",
+  "ats": "smartrecruiters",
+  "token": "optimizely",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 46
+ },
+ {
+  "company": "Writer",
+  "ats": "ashby",
+  "token": "writer",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 45
+ },
+ {
+  "company": "Hex",
+  "ats": "ashby",
+  "token": "hex",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 45
+ },
+ {
+  "company": "Docker",
+  "ats": "ashby",
+  "token": "Docker",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 44
+ },
+ {
+  "company": "Sentry",
+  "ats": "ashby",
+  "token": "sentry",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 40
+ },
+ {
+  "company": "Render",
+  "ats": "ashby",
+  "token": "Render",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 39
+ },
+ {
+  "company": "Bitpanda",
+  "ats": "greenhouse",
+  "token": "bitpanda",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 38
+ },
+ {
+  "company": "BeyondTrust",
+  "ats": "greenhouse",
+  "token": "BeyondTrust",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 37
+ },
+ {
+  "company": "Thunes",
+  "ats": "greenhouse",
+  "token": "thunes",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 36
+ },
+ {
+  "company": "Snyk",
+  "ats": "ashby",
+  "token": "snyk",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 35
+ },
+ {
+  "company": "Sysdig",
+  "ats": "lever",
+  "token": "sysdig",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 34
+ },
+ {
+  "company": "Abridge",
+  "ats": "ashby",
+  "token": "abridge",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 34
+ },
+ {
+  "company": "Thought Machine",
+  "ats": "ashby",
+  "token": "thought-machine",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 34
+ },
+ {
+  "company": "Canva",
+  "ats": "smartrecruiters",
+  "token": "Canva",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 33
+ },
+ {
+  "company": "Sanity",
+  "ats": "ashby",
+  "token": "sanity",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 32
+ },
+ {
+  "company": "Discord",
+  "ats": "greenhouse",
+  "token": "discord",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 30
+ },
+ {
+  "company": "Attentive",
+  "ats": "greenhouse",
+  "token": "attentive",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 29
+ },
+ {
+  "company": "HP",
+  "ats": "greenhouse",
+  "token": "HP",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 27
+ },
+ {
+  "company": "N26",
+  "ats": "greenhouse",
+  "token": "n26",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 27
+ },
+ {
+  "company": "Back Market",
+  "ats": "ashby",
+  "token": "backmarket",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 27
+ },
+ {
+  "company": "Baidu",
+  "ats": "greenhouse",
+  "token": "baidu",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 27
+ },
+ {
+  "company": "Contentsquare",
+  "ats": "lever",
+  "token": "contentsquare",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 26
+ },
+ {
+  "company": "Algolia",
+  "ats": "greenhouse",
+  "token": "Algolia",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 25
+ },
+ {
+  "company": "Drata",
+  "ats": "ashby",
+  "token": "drata",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 23
+ },
+ {
+  "company": "GoCardless",
+  "ats": "greenhouse",
+  "token": "gocardless",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 23
+ },
+ {
+  "company": "Swile",
+  "ats": "lever",
+  "token": "swile",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 23
+ },
+ {
+  "company": "Astronomer",
+  "ats": "ashby",
+  "token": "Astronomer",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 22
+ },
+ {
+  "company": "Runpod",
+  "ats": "ashby",
+  "token": "runpod",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 22
+ },
+ {
+  "company": "Synthesia",
+  "ats": "ashby",
+  "token": "synthesia",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 22
+ },
+ {
+  "company": "Collibra",
+  "ats": "greenhouse",
+  "token": "Collibra",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 22
+ },
+ {
+  "company": "Squarespace",
+  "ats": "greenhouse",
+  "token": "Squarespace",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 21
+ },
+ {
+  "company": "Substack",
+  "ats": "ashby",
+  "token": "Substack",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 20
+ },
+ {
+  "company": "Mirakl",
+  "ats": "greenhouse",
+  "token": "mirakl",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 20
+ },
+ {
+  "company": "Ledger",
+  "ats": "ashby",
+  "token": "ledger",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 19
+ },
+ {
+  "company": "Iterable",
+  "ats": "ashby",
+  "token": "iterable",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 18
+ },
+ {
+  "company": "Alchemy",
+  "ats": "ashby",
+  "token": "alchemy",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 17
+ },
+ {
+  "company": "Honeycomb",
+  "ats": "greenhouse",
+  "token": "honeycomb",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 16
+ },
+ {
+  "company": "Typeface",
+  "ats": "greenhouse",
+  "token": "typeface",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 16
+ },
+ {
+  "company": "Trivago",
+  "ats": "greenhouse",
+  "token": "trivago",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 16
+ },
+ {
+  "company": "Salt Security",
+  "ats": "greenhouse",
+  "token": "saltsecurity",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 16
+ },
+ {
+  "company": "Oyster",
+  "ats": "ashby",
+  "token": "oyster",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 15
+ },
+ {
+  "company": "CircleCI",
+  "ats": "greenhouse",
+  "token": "circleci",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 15
+ },
+ {
+  "company": "Finout",
+  "ats": "ashby",
+  "token": "finout",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 15
+ },
+ {
+  "company": "Dataiku",
+  "ats": "greenhouse",
+  "token": "Dataiku",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 15
+ },
+ {
+  "company": "Cleo",
+  "ats": "greenhouse",
+  "token": "cleo",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 15
+ },
+ {
+  "company": "Airbyte",
+  "ats": "ashby",
+  "token": "airbyte",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 14
+ },
+ {
+  "company": "Miro",
+  "ats": "ashby",
+  "token": "miro",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 13
+ },
+ {
+  "company": "Character.ai",
+  "ats": "ashby",
+  "token": "character",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 13
+ },
+ {
+  "company": "Paddle",
+  "ats": "ashby",
+  "token": "paddle",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 13
+ },
+ {
+  "company": "Udacity",
+  "ats": "greenhouse",
+  "token": "Udacity",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 13
+ },
+ {
+  "company": "CloudZero",
+  "ats": "ashby",
+  "token": "CloudZero",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 13
+ },
+ {
+  "company": "Zilliz",
+  "ats": "ashby",
+  "token": "zilliz",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 12
+ },
+ {
+  "company": "BigID",
+  "ats": "greenhouse",
+  "token": "bigid",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 12
+ },
+ {
+  "company": "Cockroach Labs",
+  "ats": "greenhouse",
+  "token": "cockroachlabs",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 11
+ },
+ {
+  "company": "Veracode",
+  "ats": "greenhouse",
+  "token": "veracode",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 11
+ },
+ {
+  "company": "Buildkite",
+  "ats": "greenhouse",
+  "token": "Buildkite",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 11
+ },
+ {
+  "company": "Forto",
+  "ats": "ashby",
+  "token": "forto",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 11
+ },
+ {
+  "company": "FullStory",
+  "ats": "ashby",
+  "token": "fullstory",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 10
+ },
+ {
+  "company": "Secureframe",
+  "ats": "ashby",
+  "token": "secureframe",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 10
+ },
+ {
+  "company": "Make",
+  "ats": "greenhouse",
+  "token": "make",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 9
+ },
+ {
+  "company": "Pinecone",
+  "ats": "ashby",
+  "token": "Pinecone",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 8
+ },
+ {
+  "company": "Quora",
+  "ats": "ashby",
+  "token": "Quora",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 8
+ },
+ {
+  "company": "Immuta",
+  "ats": "lever",
+  "token": "immuta",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 8
+ },
+ {
+  "company": "SnapLogic",
+  "ats": "lever",
+  "token": "snaplogic",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 8
+ },
+ {
+  "company": "Airtable",
+  "ats": "greenhouse",
+  "token": "Airtable",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 7
+ },
+ {
+  "company": "PlanetScale",
+  "ats": "greenhouse",
+  "token": "PlanetScale",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 7
+ },
+ {
+  "company": "Gong",
+  "ats": "smartrecruiters",
+  "token": "gong",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 7
+ },
+ {
+  "company": "Railway",
+  "ats": "ashby",
+  "token": "railway",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 7
+ },
+ {
+  "company": "Vantage",
+  "ats": "ashby",
+  "token": "vantage",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 7
+ },
+ {
+  "company": "Wasabi",
+  "ats": "greenhouse",
+  "token": "wasabi",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 7
+ },
+ {
+  "company": "Elsevier",
+  "ats": "greenhouse",
+  "token": "elsevier",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 7
+ },
+ {
+  "company": "Atera",
+  "ats": "smartrecruiters",
+  "token": "atera",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 7
+ },
+ {
+  "company": "Typeform",
+  "ats": "greenhouse",
+  "token": "typeform",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 6
+ },
+ {
+  "company": "Prefect",
+  "ats": "ashby",
+  "token": "Prefect",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 5
+ },
+ {
+  "company": "LlamaIndex",
+  "ats": "ashby",
+  "token": "llamaindex",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 5
+ },
+ {
+  "company": "Netlify",
+  "ats": "greenhouse",
+  "token": "netlify",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 5
+ },
+ {
+  "company": "Octopus Deploy",
+  "ats": "greenhouse",
+  "token": "octopusdeploy",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 5
+ },
+ {
+  "company": "Khan Academy",
+  "ats": "greenhouse",
+  "token": "khanacademy",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 5
+ },
+ {
+  "company": "Truelayer",
+  "ats": "ashby",
+  "token": "truelayer",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 5
+ },
+ {
+  "company": "Calendly",
+  "ats": "greenhouse",
+  "token": "Calendly",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 4
+ },
+ {
+  "company": "Andela",
+  "ats": "ashby",
+  "token": "andela",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 4
+ },
+ {
+  "company": "Sisense",
+  "ats": "ashby",
+  "token": "sisense",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 4
+ },
+ {
+  "company": "Flink",
+  "ats": "ashby",
+  "token": "Flink",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 4
+ },
+ {
+  "company": "Synechron",
+  "ats": "smartrecruiters",
+  "token": "synechron",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 3
+ },
+ {
+  "company": "Runway",
+  "ats": "ashby",
+  "token": "runway",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 3
+ },
+ {
+  "company": "Udemy",
+  "ats": "greenhouse",
+  "token": "Udemy",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 3
+ },
+ {
+  "company": "Deepnote",
+  "ats": "ashby",
+  "token": "deepnote",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 3
+ },
+ {
+  "company": "Jetbrains",
+  "ats": "greenhouse",
+  "token": "jetbrains",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "Weaviate",
+  "ats": "ashby",
+  "token": "Weaviate",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "Medium",
+  "ats": "greenhouse",
+  "token": "medium",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "BigCommerce",
+  "ats": "smartrecruiters",
+  "token": "BigCommerce",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "Mabl",
+  "ats": "greenhouse",
+  "token": "mabl",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "Sorare",
+  "ats": "ashby",
+  "token": "sorare",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "Picnic",
+  "ats": "smartrecruiters",
+  "token": "Picnic",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "Thales",
+  "ats": "smartrecruiters",
+  "token": "Thales",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 2
+ },
+ {
+  "company": "Uber",
+  "ats": "smartrecruiters",
+  "token": "Uber",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Glean",
+  "ats": "smartrecruiters",
+  "token": "Glean",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Raygun",
+  "ats": "smartrecruiters",
+  "token": "raygun",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Databand",
+  "ats": "smartrecruiters",
+  "token": "Databand",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "TrustArc",
+  "ats": "lever",
+  "token": "trustarc",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Brainly",
+  "ats": "ashby",
+  "token": "brainly",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Securiti",
+  "ats": "smartrecruiters",
+  "token": "securiti",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Rebel Foods",
+  "ats": "smartrecruiters",
+  "token": "RebelFoods",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ },
+ {
+  "company": "Xiaomi",
+  "ats": "smartrecruiters",
+  "token": "xiaomi",
+  "india_roles_30nov": 0,
+  "remote_open_30nov": 0,
+  "open_roles_30nov": 1
+ }
+]
