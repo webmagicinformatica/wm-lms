@@ -10,7 +10,7 @@ import { SearchBox } from "@/components/search-box";
 import { ProfileMenu } from "@/components/profile-menu";
 import { CloudIcon, CartIcon } from "@/components/ui/icons";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
-import { getSiteFeatures, hiddenPathPrefixes } from "@/lib/site-features";
+import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
 import { getNavCatalog, learnColumns } from "@/lib/nav-catalog";
 import { LearnMenu, splitSiteMenu, visibleMenuItems } from "@/lib/site-menu";
 
@@ -68,7 +68,16 @@ export async function SiteHeader() {
   // /jobs needs an account; visitors go to the public page that explains the
   // Premium jobs feed (free learners are redirected there by /jobs itself).
   const jobsHref = me ? "/jobs" : "/jobs/locked";
-  const nav = { learn, topLinks, jobsLabel: jobsLabel ?? "Jobs", jobsHref, premiumHref: upsell ? "/premium?from=nav" : null };
+  // Mock tests get their own top link (owner, 30 Nov): they sell Premium.
+  const mockTestsHref = isHiddenHref("/mock-tests", hiddenPathPrefixes(features)) ? null : "/mock-tests";
+  const nav = {
+    learn,
+    topLinks,
+    jobsLabel: jobsLabel ?? "Jobs",
+    jobsHref,
+    premiumHref: upsell ? "/premium?from=nav" : null,
+    mockTestsHref,
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
