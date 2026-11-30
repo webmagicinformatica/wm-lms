@@ -1,14 +1,28 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 6 · Protect, measure, grow** (building) · Updated 30 Nov 2026
+**Current: Phase 7 · Premium monthly auto-pay** (building) · Updated 30 Nov 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 81 | 10 | 0 | 12 |
+| 102 | 6 | 0 | 15 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
+
+## Resume here (for a new session)
+
+- **Branch:** `claude/ecstatic-mendel-e2mmkl` (merge to `main` deploys; GitHub deletes the branch after a squash merge,
+  so re-push it with `git push -u origin claude/ecstatic-mendel-e2mmkl` and sync with `git merge origin/main`).
+- **Live:** everything up to Phase 6 plus P6-15..P6-19 (email budget, prep courses Coming soon + covers, Mock tests in
+  the menu with Premium last, 293 job-feed companies, Premium link preview) is merged and deployed (last PR #135).
+- **In progress:** Phase 7 auto-pay (P7-01..P7-06, plan in BLUEPRINT "Phase 7"). Built on branch `wip/p7-autopay`;
+  if that branch isn't on GitHub, the build didn't finish in the old session: rebuild from the BLUEPRINT plan.
+  Then: independent review → fix → PR → merge → check live.
+- **Running on its own:** come-back reminders go out in hourly batches of 40 (P6-15); the 29 Nov failed reminders were
+  re-queued. The jobs feed AI-reviews 80 roles a day from the 349 found on 30 Nov.
+- **Live admin tasks** run through GitHub Actions → "Run a course setup script" (list in `docs/admin-scripts.md`);
+  error log via the "Show error log" workflow. Cloudflare blocks scripted logins (HANDOFF).
 
 ## Waiting on you
 
@@ -18,6 +32,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
+| Y-18 | Cloudflare rate-limit rule blocks you in admin (error 1015): Cloudflare → Security → WAF → Rate limiting rules → exclude paths starting /admin, /_next, /api (or raise to ≥300 requests/minute) | Cloudflare dashboard |
 | Y-17 | Razorpay dashboard: make sure **Subscriptions** (and UPI AutoPay) are enabled, and the webhook to /api/subscriptions/webhook includes subscription.activated, charged, halted, pending, cancelled and completed | Razorpay dashboard |
 | Y-16 | Ask Azure for a higher email limit: steps and ready-to-paste text in [`azure-email-limit-request.md`](azure-email-limit-request.md) (portal only: the CLI/API refuse tickets on the free support plan, tried 30 Nov). Domain is verified (SPF, DKIM). Asking 100/min, 1,000/hour. Tell me when approved and I raise BULK_EMAILS_PER_HOUR | Azure portal |
 | Y-15 | Optional: make the new "Frontend" and "Backend" PR checks required on main (GitHub → repo Settings → Branches → add a rule for main → Require status checks). See HANDOFF §3b | GitHub settings |
