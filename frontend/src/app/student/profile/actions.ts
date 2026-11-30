@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { setAuthCookies } from "@/lib/auth-cookies";
@@ -203,4 +204,27 @@ export async function sendTestNotificationAction() {
   }
 
   redirect(tabPath("notifications", { success: "Test notification sent to your subscribed browsers." }));
+}
+
+/** Account & security → Premium: stop monthly auto-pay (P7). Razorpay takes
+ * no more payments; Premium stays on until the date already paid for. */
+export async function cancelPremiumAutopayProfileAction() {
+  let until: string | null = null;
+  try {
+    const status = await apiFetch<{ autopay: { paid_until: string | null } | null }>("/api/premium/autopay/cancel", {
+      method: "POST",
+    });
+    until = status.autopay?.paid_until ?? null;
+  } catch (err) {
+    handleActionError(err, "security");
+  }
+  revalidatePath("/premium");
+  const date = until
+    ? new Date(until).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })
+    : null;
+  redirect(
+    tabPath("security", {
+      success: `Auto-pay is cancelled. Nothing more will be charged${date ? `, and you keep Premium until ${date}` : ""}.`,
+    }),
+  );
 }

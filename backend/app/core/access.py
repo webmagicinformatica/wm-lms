@@ -57,6 +57,10 @@ async def get_live_subscription(db: AsyncSession, user_id) -> Subscription | Non
             Subscription.user_id == user_id,
             Subscription.status.in_((SubscriptionStatus.CREATED, SubscriptionStatus.ACTIVE)),
             not_expired_clause(),
+            # Premium auto-pay rows (P7) follow the Premium rules in
+            # services/premium.py; an unpaid auto-pay checkout (CREATED, no
+            # end date) must not read as a live old-style subscription.
+            Subscription.autopay_state.is_(None),
         )
     )
 

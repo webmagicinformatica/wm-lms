@@ -280,6 +280,12 @@ async def admin_cancel_subscription(
 
     subscription.status = SubscriptionStatus.CANCELLED
     subscription.cancelled_at = datetime.now(timezone.utc)
+    if subscription.autopay_state is not None:
+        # Premium auto-pay cancelled together with the access (the Razorpay
+        # mandate was cancelled above). "Cancel auto-pay" on Admin > Premium
+        # stops payments but keeps the paid time instead.
+        subscription.autopay_state = "cancelled" if subscription.autopay_state != "abandoned" else "abandoned"
+        subscription.autopay_next_charge_at = None
     await db.commit()
     await db.refresh(subscription, attribute_names=["user"])
     return SubscriptionAdminRead.from_subscription(subscription)

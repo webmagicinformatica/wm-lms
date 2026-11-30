@@ -76,8 +76,8 @@ export default async function AdminPremiumRevenuePage() {
       title="Premium"
       description={
         <>
-          Premium Career pass sales from paid orders. Passes are one-time payments that don&apos;t renew, so this is sales, not
-          recurring revenue. Mock tests are part of Premium, so they count here; pack sales from before (or while Premium is
+          Premium Career sales from paid orders: one-time passes, and each monthly auto-pay payment (one order per month
+          paid). Passes don&apos;t renew, so this is sales, not recurring revenue. Mock tests are part of Premium, so they count here; pack sales from before (or while Premium is
           switched off) and course sales are in{" "}
           <Link href="/admin/orders" className="text-accent underline">Orders</Link>.
         </>
@@ -132,6 +132,7 @@ export default async function AdminPremiumRevenuePage() {
                     <th scope="col" className="py-2 pr-3 font-medium">Month</th>
                     <th scope="col" className="py-2 pr-3 text-right font-medium">Sales</th>
                     <th scope="col" className="py-2 pr-3 text-right font-medium">Passes</th>
+                    <th scope="col" className="py-2 pr-3 text-right font-medium">Auto-pay</th>
                     <th scope="col" className="py-2 pr-3 text-right font-medium">30-day</th>
                     <th scope="col" className="py-2 text-right font-medium">1-year</th>
                   </tr>
@@ -142,6 +143,7 @@ export default async function AdminPremiumRevenuePage() {
                       <th scope="row" className="py-2 pr-3 font-normal">{m.label}</th>
                       <td className="py-2 pr-3 text-right">{formatMoney(m.amount, cur)}</td>
                       <td className="py-2 pr-3 text-right">{m.count}</td>
+                      <td className="py-2 pr-3 text-right">{m.autopay_count ?? 0}</td>
                       <td className="py-2 pr-3 text-right">{m.monthly_count}</td>
                       <td className="py-2 text-right">{m.yearly_count}</td>
                     </tr>
@@ -154,8 +156,8 @@ export default async function AdminPremiumRevenuePage() {
 
         <section aria-labelledby="mix-heading" className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4">
           <div>
-            <h2 id="mix-heading" className="font-semibold">30-day vs 1-year</h2>
-            <p className="text-xs text-muted">Passes sold in the last 12 months.</p>
+            <h2 id="mix-heading" className="font-semibold">How members pay</h2>
+            <p className="text-xs text-muted">Payments in the last 12 months: auto-pay months, 30-day and 1-year passes.</p>
           </div>
           {mixTotal === 0 ? (
             <p className="py-6 text-center text-sm text-muted">Nothing sold yet.</p>
@@ -166,7 +168,7 @@ export default async function AdminPremiumRevenuePage() {
                 return (
                   <li key={m.period} className="flex flex-col gap-1.5">
                     <div className="flex items-baseline justify-between gap-3 text-sm">
-                      <span className="font-medium">{PERIOD_LABELS[m.period]} pass</span>
+                      <span className="font-medium">{PERIOD_LABELS[m.period]}{m.period === "auto-pay" ? "" : " pass"}</span>
                       <span className="tabular-nums text-muted">
                         {share}% · {passes(m.count)} · {formatMoney(m.amount, cur)}
                       </span>

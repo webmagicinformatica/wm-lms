@@ -126,6 +126,7 @@ from app.models.notifications import (
     PushSubscription,
 )
 from app.models.premium_notice import PremiumNotice
+from app.models.premium_autopay import PremiumAutopayCharge
 from app.models.ai_provider import AIProvider
 from app.models.assistant_message import AssistantMessage
 from app.models.cv_profile import CvProfile
@@ -155,6 +156,7 @@ __all__ = [
     "NotificationSettings",
     "PushSubscription",
     "PremiumNotice",
+    "PremiumAutopayCharge",
     "Role",
     "User",
     "AppErrorLog",

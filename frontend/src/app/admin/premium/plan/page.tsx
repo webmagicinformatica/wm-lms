@@ -32,8 +32,9 @@ function PremiumCareerCard({
         <div>
           <h2 className="text-lg font-semibold">{plan.name}</h2>
           <p className="text-sm text-muted">
-            The plan learners buy on <span className="font-mono text-xs">/premium</span>: a 30-day or 1-year pass (one-time
-            payment, no auto-renew). Every pass bought shows on the Members tab.
+            The plan learners buy on <span className="font-mono text-xs">/premium</span>: monthly auto-pay at the 30-day price
+            (renews each month until cancelled), or a 30-day or 1-year pass (one-time payment, no auto-renew). Every member
+            shows on the Members tab.
           </p>
         </div>
         <span
@@ -56,7 +57,7 @@ function PremiumCareerCard({
             <input name="name" defaultValue={plan.name} required maxLength={100} className={field} />
           </label>
           <label className="flex flex-col gap-1 text-sm">
-            30-day pass (₹)
+            30-day pass and monthly auto-pay (₹)
             <input name="price" type="number" min="1" step="1" defaultValue={Number(plan.price)} required className={field} />
           </label>
           <label className="flex flex-col gap-1 text-sm">
@@ -64,6 +65,7 @@ function PremiumCareerCard({
             <input name="yearly_price" type="number" min="1" step="1" defaultValue={Number(plan.yearly_price ?? 1999)} required className={field} />
           </label>
         </div>
+        <AutopayPlanInfo plan={plan} />
         <label className="flex flex-col gap-1 text-sm">
           What&apos;s included (shown on the Premium page)
           <textarea name="features" rows={8} defaultValue={plan.features.join("\n")} className={`${field} font-mono text-xs`} />
@@ -84,6 +86,33 @@ function PremiumCareerCard({
         </div>
       </form>
     </section>
+  );
+}
+
+/** Monthly auto-pay (P7-01): the Razorpay plan it charges on. Made on the first
+ * sign-up after the 30-day price changes; members already on auto-pay keep the
+ * price they signed up at. */
+function AutopayPlanInfo({ plan }: { plan: SubscriptionPlanDefinitionAdmin }) {
+  const current = plan.autopay_plan_amount != null && Number(plan.autopay_plan_amount) === Number(plan.price);
+  return (
+    <div className="flex flex-col gap-1 rounded-md border border-border bg-background px-3 py-2.5 text-sm">
+      <span className="font-medium">Monthly auto-pay (Razorpay subscription)</span>
+      <span className="text-xs text-muted">
+        {plan.autopay_razorpay_plan_id ? (
+          <>
+            Razorpay plan <span className="font-mono">{plan.autopay_razorpay_plan_id}</span>, made for ₹
+            {Number(plan.autopay_plan_amount ?? 0)}/month.{" "}
+            {current
+              ? "New sign-ups use it."
+              : "The price has changed since: the next sign-up creates a new plan at the new price."}
+          </>
+        ) : (
+          "No Razorpay plan yet: one is created at the 30-day price on the first auto-pay sign-up."
+        )}{" "}
+        A price change only affects new sign-ups; members already on auto-pay keep their price. Needs Subscriptions and UPI
+        AutoPay switched on in the Razorpay dashboard (see the handoff doc).
+      </span>
+    </div>
   );
 }
 

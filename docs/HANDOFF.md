@@ -30,7 +30,7 @@ Last updated: 30 Nov 2026.
 | Images | GitHub Container Registry `ghcr.io/webmagicinformatica/wm-lms-{backend,frontend}` | built by `deploy.yml` |
 | Files | Azure Blob Storage (`webmagicprodobject`, container `lms-files`) | |
 | Email | Azure Communication Services (ACS). Resolution (`services/azure_email.py` `resolve_config`, used by `services/mailer.py` `_resolve_channel` for every send): the admin row `acs_email_settings` when switched on and complete → env `ACS_EMAIL_ENDPOINT`/`ACS_EMAIL_SENDER` (managed identity) → Gmail OAuth → SMTP row. Admin → Email sending top card edits it (endpoint, sender, managed identity or access key; Test with unsaved values; "Use server settings" switches the admin row off). The SMTP form there is only a backup; its Notify email (saved from the Azure card) is the reply-to. See "Azure email settings" below | env: managed identity, no key |
-| Payments | Razorpay (one-time orders; Premium passes; mock-test packs) | |
+| Payments | Razorpay (one-time orders; Premium passes; mock-test packs; Premium monthly auto-pay subscriptions, see "Premium monthly auto-pay") | |
 | AI | Admin → AI Models: Anthropic, Azure OpenAI, or any OpenAI-compatible provider (`app/services/ai_providers.py`) | currently **Azure OpenAI `webmagic-ai` / `gpt-4.1-mini`** |
 | CDN / protection | Cloudflare in front of the site. **Scripted (non-browser) logins to the site are blocked (error 1010)**, so admin changes from automation must go through server scripts (section 6), not the admin API. | |
 
@@ -121,7 +121,7 @@ with Playwright screenshots (desktop + 390px phone, no horizontal scroll). For A
 | **Mock tests** (exam mode; included in Premium, sold per pack only while Premium is off; free 15-question readiness check; AI tutor + study plan for members; placement cards on course/lesson/dashboard/job pages) | `models/mock_test.py`, `routes/mock_tests.py`, `routes/mock_readiness.py`, `services/mock_readiness.py`, `services/mock_import.py`, `app/mock-tests`, `components/mock-tests` | Learning → Mock Tests (stats, readiness checks, question editor, JSON import). Everything: `docs/mock-tests.md` |
 | **Practice questions by topic** (P6-05, public, SEO): `/mock-tests/<slug>/practice/<domain-slug>`, 5–8 questions per domain with answers + explanations from `practice_sets()` (questions not in `readiness_questions()` or `sample_questions()`; a third of what's left, 5–8, evenly spaced; domains with < 7 (`PRACTICE_MIN_LEFT`) unused questions get no page). Quiz + BreadcrumbList JSON-LD, canonical, sitemap entries from `/api/public/sitemap-urls` (under the certifications toggle; the practice entries are cached in-process for 10 minutes and dropped when an admin edits or imports a pack or question). The closing button starts the readiness check in place (`pack_id` + `readiness` on the practice API). Pack pages target "<exam code> practice test" and list the topics (`practice_domains` on `GET /api/mock-tests/{slug}`). Adding questions to a pack can shift which questions a page shows | `services/mock_readiness.py` (`practice_sets`, `domain_slug`), `routes/mock_tests.py` (`GET /api/mock-tests/{slug}/practice/{domain}`), `routes/seo_settings.py`, `app/mock-tests/[slug]/practice/[domain]` | none (automatic per published pack) |
 | **Related YouTube video** (P6-06) on lessons and blog posts: `lessons.youtube_url`, `blog_posts.youtube_url` (migration `a6e2c8f4b1d7`), validated and normalised by `services/youtube.normalize_youtube_url` (`YoutubeUrl` Pydantic type; watch, youtu.be, shorts) and by the form's `pattern` (`lib/youtube.ts` `YOUTUBE_URL_PATTERN`). Shown with `components/ui/youtube-lite.tsx` (thumbnail from i.ytimg.com; iframe from youtube-nocookie.com only on click). On the lesson page it's skipped when it's the lesson's own video; for non-enrolled visitors it's only sent for free-preview lessons, like the rest of the content | `schemas/course.py`, `schemas/blog.py`, `app/courses/[slug]/lessons/[lessonId]`, `app/blog/[slug]` | content editor (lesson) → Related YouTube video; Learning → Blog → post → Related YouTube video |
-| **Premium Career** (₹399/30 days, ₹1,999/year; prices + feature list = the PREMIUM plan definition) | `services/premium.py`, `routes/premium.py`, `app/premium` | Revenue → Premium (Members, Plan & prices, Revenue; backend `routes/admin_premium.py`) |
+| **Premium Career** (₹399/month auto-pay, ₹399/30 days, ₹1,999/year; prices + feature list = the PREMIUM plan definition) | `services/premium.py`, `services/premium_autopay.py`, `routes/premium.py`, `app/premium` | Revenue → Premium (Members, Plan & prices, Revenue; backend `routes/admin_premium.py`) |
 | Premium onboarding (situation, target roles, CV, profile; P4-01 pay/CTC, skill ratings + weak areas, education, job-alert choice, WhatsApp stored only). Answers live in `career_profiles.answers` JSON (keys in `services/career_profile.py` FIELDS, no migration). `job_alerts` writes `users.premium_value_alerts` + `job_alert_prefs` (instant = both on, weekly = weekly only, off = weekly pref off). Wizard resumes at `answers.last_step`; `?extras=1` shows only the P4-01 steps; `?edit=1` shows only about + goal (Career home "Edit"; finish goes to `?updated=1`, no second complete); one-time "Complete your profile" card while `extras_needed()` (completed, none of the new fields, not dismissed; `POST /complete` sets the dismissed flag so new members never see it; never for admins). "Skip this step" resets that step's fields (`STEP_FIELDS`) to the saved values. Up to 12 skill ratings (422 beyond). Feeds: `job_fit_notes()` demotes jobs whose listed pay < expected CTC or min experience > estimate+1 (in `/api/career/matches` ranking), weak areas go into `describe()` for the AI interviewer/coach (`career_context(audience="employer")` for cover letters and CV tailoring leaves out CTC, self-ratings and weak areas), education fills an empty CV education section | `models/career_profile.py`, `routes/onboarding.py`, `app/student/onboarding`, `components/onboarding/career-fields.tsx`, Profile → Career profile (`career-details-form.tsx`) | Revenue → Premium → Members (onboarding column + summary) |
 | **Career home** (P4-02, `/student/career/home`, first Career sidebar item; locked preview for free learners) | `routes/career_home.py` (`GET /api/career/home`: top 3 matches, interview suggestion, applications by stage + follow-ups due after 7 days, latest mock attempt; P6-09: with no verified skill `has_verified_skills` is false, jobs are ranked by `rank_by_fit` (target role, no pay/experience mismatch, fewest missing skills) and `skills_to_learn` lists the skills the 10 best-fitting jobs ask for most, with a course for each), CV score computed on the page from `/api/cv` with `lib/cv.ts` | none |
 | Verified skills + job matching | `services/skills.py`, `routes/career.py`, `app/student/career` | Careers → Jobs (Candidates tab) |
@@ -294,6 +294,76 @@ Admins and instructors only. Spec and security model: the docstring of `backend/
   (`mock-`, `mock-result-`, `mock-email-`); anything else becomes `other`. **When you add a new Get Premium link,
   give it a `?from=` tag and add the tag (and a label) there.**
 
+### Premium monthly auto-pay (P7)
+
+`/premium` offers **Monthly auto-pay** (the PREMIUM plan's `price`, per month; highlighted, "Most popular · cancel
+anytime"), the **30-day pass** and the **1-year pass**. Spec in the docstring of `services/premium_autopay.py`.
+
+- **Model.** An auto-pay is a PREMIUM `subscriptions` row with `razorpay_subscription_id` and `autopay_state`
+  (`created` → `active` → `pending`/`halted` → `cancelled`/`completed`; `abandoned` for an unpaid checkout that was
+  replaced). It grants Premium exactly like a pass (status ACTIVE, `current_period_end` ahead), so the "Who is
+  Premium" rule is unchanged. `current_period_end` is the **paid-until** date and only a payment moves it; a failed,
+  halted or cancelled auto-pay keeps status ACTIVE, so the member keeps the time paid for.
+  `autopay_next_charge_at` is Razorpay's next debit ("renews on"). `held_premium_clause()` (services/premium.py)
+  leaves unpaid checkouts out of "had a pass before" checks and Admin Members; `core.access.get_live_subscription`
+  ignores auto-pay rows (old-plan logic).
+- **Razorpay plan (P7-01).** `subscription_plan_definitions.autopay_razorpay_plan_id` / `autopay_plan_amount` on the
+  PREMIUM row (separate from the old-plan `razorpay_plan_id`). `ensure_autopay_plan` creates a monthly plan on the
+  first sign-up, reuses it while the price is unchanged, and makes a new one (under a row lock) after a price change;
+  existing subscribers keep their plan and price.
+- **Checkout (P7-02).** `POST /api/premium/autopay` → Razorpay subscription (`total_count` 120, notes `user_id`,
+  `kind=premium_autopay`) + local CREATED row → `{subscription_id, key_id, amount, currency, name}`; the browser opens
+  Razorpay Checkout with `subscription_id`; `POST /api/premium/autopay/verify` checks the signature
+  (`razorpay_payment_id|razorpay_subscription_id`, key secret) and applies the first payment at once. Refused (409)
+  while an auto-pay is `active`/`pending`, or for open-ended Premium; a `halted` one or an unpaid checkout is
+  cancelled (best effort) and replaced, which is also how a member changes payment method. `GET /api/premium` adds
+  `autopay_available` and `autopay {state, amount, currency, paid_until, next_charge_at}`.
+- **Pass + auto-pay overlap: extend, not start later.** The first auto-pay month starts at the later of now and the
+  end of any other live pass (+1 month +1 day of grace), so nothing paid for is lost; a pass bought while auto-pay
+  is on extends the latest-ending row (which may be the auto-pay row) through `grant_premium_days`.
+- **Period math.** First payment: `add_months(max(now, pass end)) + 1 day`. Renewal: `add_months(max(now, paid-until))`.
+  Both floored at Razorpay's next debit (`charge_at` from the webhook) + 1 day, so month ends (sign-up on the 30th →
+  debits 28 Feb, 30 Mar) never leave a gap. Unit tests in `backend/tests/test_premium_autopay.py`.
+- **Webhooks (P7-03).** Same endpoint as the old plans: `POST /api/subscriptions/webhook` (signature
+  `X-Razorpay-Signature`, HMAC-SHA256 with `RAZORPAY_WEBHOOK_SECRET`; bad → 400). A row with `autopay_state` set
+  goes to `premium_autopay.handle_webhook`; old-plan rows keep the old behaviour; unknown subscriptions/events →
+  200 `ignored`. `activated`/`charged` with a payment → `apply_charge`; `pending`/`halted` → state + one
+  `premium_autopay_failed` email per billing month (ledger ref = subscription + `paid_count`); `cancelled`/`completed`
+  → no more renewals, access runs to paid-until. **Idempotent**: `apply_charge` locks the subscription row
+  (`FOR UPDATE`, fresh values) and inserts the payment id into `premium_autopay_charges` (unique
+  `razorpay_payment_id`) in the same transaction as the extension; a payment already there changes nothing
+  (`{"status": "duplicate"}`), so the checkout return and any number of webhook replays count once. Each payment
+  also writes a PAID `Order` (`premium_days`=30) linked from the charge row, so Orders, Premium revenue, the funnel and
+  the daily report see the money.
+- **Cancel (P7-04).** `POST /api/premium/autopay/cancel` (My Profile → Account & security → Premium Career) and
+  `POST /api/admin/premium/members/{subscription_id}/cancel-autopay` (Admin → Premium → Members → Manage). Razorpay
+  is called first (`cancel_at_cycle_end=0`: the mandate stops now; our access is tracked locally, so cycle-end
+  cancellation would only leave a window for one more debit); if Razorpay fails nothing changes locally (502).
+  The member keeps Premium to paid-until. The old `POST /api/subscriptions/{id}/cancel` routes auto-pay rows here.
+  Admin "Cancel pass" (`/api/admin/subscriptions/{id}/cancel`) still ends access at once and marks auto-pay cancelled.
+- **Emails (P7-05).** Triggers `premium_autopay_started`, `premium_autopay_renewed`, `premium_autopay_failed`,
+  `premium_autopay_cancelled` (migration `b7d3f9a1c5e8`, seeded only where missing), sent at once through the
+  `premium_notices` ledger (kinds `autopay_*`, so each goes once; they don't use up the one-a-day Premium email).
+  Expiry reminders (`premium_expiring`/`premium_expired`) skip members whose auto-pay is `active`. Pre-debit notices
+  are sent by Razorpay/NPCI, not by us.
+- **Reports (P7-06).** `autopay_counts_between` (starts = first payments, renewals, cancellations): a line in the
+  daily report's Premium section and the funnel's Paid hint (`autopay` in the API). Auto-pay orders are tagged
+  "Monthly auto-pay" New/Renewal in the report and "auto-pay" in the Revenue mix; Members shows an Auto-pay badge and
+  the next charge date.
+- **Availability.** Auto-pay is offered only when Premium is on **and** `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`
+  and `RAZORPAY_WEBHOOK_SECRET` are all set (without the webhook secret renewals could never be recorded); otherwise
+  `/premium` shows the two passes and `POST /api/premium/autopay` answers 503.
+- **Razorpay dashboard (owner).** (1) Enable **Subscriptions** and **UPI AutoPay** (and e-mandate / card recurring)
+  on the account. (2) **Settings → Webhooks**: a webhook to
+  `https://api.webmagicinformatica.com/api/subscriptions/webhook` with the events `subscription.activated`,
+  `subscription.charged`, `subscription.pending`, `subscription.halted`, `subscription.cancelled`,
+  `subscription.completed`, and the same secret as `RAZORPAY_WEBHOOK_SECRET` in the VM `.env` (the Caddyfile sends
+  `api.webmagicinformatica.com` to the backend, whose routes are under `/api`). The payment webhook
+  (`/api/payments/webhook`, `payment.captured`/`payment.failed`) stays as it is; it ignores subscription payments.
+- **Tests.** `tests/test_premium_autopay.py` (period math, signatures; no DB) and `tests/test_premium_autopay_db.py`
+  (end to end over the API with signed webhooks, Razorpay mocked; runs only with `TEST_DATABASE_URL` pointing at a
+  disposable migrated database, so CI skips it). Report: `docs/testing/p7-autopay.md`.
+
 ## 6. Admin scripts (no admin login needed)
 
 **Actions → Run a course setup script → Run workflow**, pick the script, fill `args` if it takes any.
@@ -379,7 +449,8 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   3. Web search for jobs beyond the company list (Azure "Grounding with Bing").
 - **Needs the owner:** confirm the monthly Visual Studio credit (to tune the ₹8,000 budget); decide on the 4 sample
   jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI); optionally switch on the AI course assistant;
-  turn Premium on when ready to sell; tell Claude when AdSense is approved (ad placements: Auto ads, excluding
+  turn Premium on when ready to sell; for monthly auto-pay, enable Razorpay Subscriptions + UPI AutoPay and add the
+  subscription webhook events (section "Premium monthly auto-pay"); tell Claude when AdSense is approved (ad placements: Auto ads, excluding
   /learn, /admin, /login, /signup, /checkout; no vignette or desktop anchor ads).
 - **Security:** the website admin password was shared in chat; it must be changed (and 2-step sign-in turned on for
   the Microsoft/Azure account if it uses the same password).

@@ -65,5 +65,15 @@ class Subscription(Base):
         ForeignKey("users.id"), nullable=True
     )
     note: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    # Premium monthly auto-pay (P7, app/services/premium_autopay.py). NULL for
+    # every other row. created -> active (first charge) -> pending / halted
+    # (a charge failed; Razorpay retries) -> cancelled / completed; also
+    # "abandoned" for a checkout that was never paid. It is kept apart from
+    # `status` on purpose: a failed or cancelled auto-pay keeps status ACTIVE
+    # so the member keeps the time they paid for (current_period_end).
+    autopay_state: Mapped[str | None] = mapped_column(String(16), nullable=True, index=True)
+    # Razorpay's next scheduled debit (the subscription's charge_at), for
+    # "renews on <date>"; estimated at checkout, then taken from webhooks.
+    autopay_next_charge_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     user: Mapped["User"] = relationship(foreign_keys=[user_id])

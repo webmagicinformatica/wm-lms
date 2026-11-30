@@ -6,6 +6,9 @@ GET  /api/admin/premium/members                  one row per learner who has (or
 GET  /api/admin/premium/members/export.csv       same filters, every matching row
 POST /api/admin/premium/grant                    give Premium by hand (30 days, 1 year or no end date)
 POST /api/admin/premium/members/{user_id}/extend add 30 or 365 days
+POST /api/admin/premium/members/{subscription_id}/cancel-autopay
+                                                 stop a member's monthly auto-pay (P7): no more payments,
+                                                 Premium stays until the paid-until date
 GET  /api/admin/premium/revenue                  Premium pass sales from paid orders (prepaid passes,
                                                  never "MRR": they don't renew)
 
@@ -37,10 +40,12 @@ from app.database import get_db
 from app.models.career_profile import CareerProfile
 from app.models.cv_profile import CvProfile
 from app.models.order import Order, OrderStatus
+from app.models.premium_autopay import PremiumAutopayCharge
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionSource, SubscriptionStatus
 from app.models.user import Role, User
 from app.services.career_profile import describe
-from app.services.premium import premium_subscription
+from app.services.premium import held_premium_clause, premium_subscription
+from app.services.premium_autopay import AutopayError, autopay_order_ids, cancel_autopay
 from app.services.premium_notifications import on_premium_granted
 
 router = APIRouter(prefix="/api/admin/premium", tags=["admin-premium"])
@@ -51,7 +56,8 @@ EXPORT_ROW_LIMIT = 50_000
 
 MemberStatus = Literal["active", "expiring", "expired", "cancelled"]
 MemberFilter = Literal["active", "expiring", "expired", "all"]
-Period = Literal["30-day", "1-year", "custom"]
+Period = Literal["30-day", "1-year", "auto-pay", "custom"]
+AutopayState = Literal["active", "pending", "halted", "cancelled", "completed"]
 Onboarding = Literal["done", "skipped", "started", "not_started"]
 
 
@@ -75,6 +81,11 @@ class MemberRead(BaseModel):
     summary: str
     has_cv: bool
     note: str | None
+    # Monthly auto-pay (P7): its state on this row (None for a pass), the next
+    # debit while it's on, and how many monthly payments it has taken.
+    autopay: AutopayState | None = None
+    next_charge_at: datetime | None = None
+    autopay_payments: int = 0
 
 
 class MemberCounts(BaseModel):
@@ -119,6 +130,7 @@ class RevenueMonth(BaseModel):
     count: int
     monthly_count: int
     yearly_count: int
+    autopay_count: int = 0
 
 
 class RevenueMix(BaseModel):
@@ -182,7 +194,8 @@ def _current_rows(now: datetime):
             )
             .label("rn"),
         )
-        .where(Subscription.plan == SubscriptionPlan.PREMIUM)
+        # An auto-pay checkout that was never paid (P7) gave no Premium.
+        .where(Subscription.plan == SubscriptionPlan.PREMIUM, held_premium_clause())
         .subquery()
     )
     return select(ranked.c.id).where(ranked.c.rn == 1)
@@ -249,10 +262,25 @@ async def _to_members(db: AsyncSession, subs: list[Subscription], now: datetime)
     careers = {c.user_id: c for c in await db.scalars(select(CareerProfile).where(CareerProfile.user_id.in_(ids)))}
     cvs = set(await db.scalars(select(CvProfile.user_id).where(CvProfile.user_id.in_(ids))))
     orders: dict[UUID, list[Order]] = {}
-    for order in await db.scalars(
-        _paid_premium_orders().where(Order.user_id.in_(ids)).order_by(func.coalesce(Order.paid_at, Order.created_at).desc())
-    ):
-        orders.setdefault(order.user_id, []).append(order)
+    all_orders = list(
+        await db.scalars(
+            _paid_premium_orders().where(Order.user_id.in_(ids)).order_by(func.coalesce(Order.paid_at, Order.created_at).desc())
+        )
+    )
+    # Auto-pay months are payments, not passes bought (P7).
+    autopay_orders = await autopay_order_ids(db, [o.id for o in all_orders])
+    for order in all_orders:
+        if order.id not in autopay_orders:
+            orders.setdefault(order.user_id, []).append(order)
+    autopay_payments = dict(
+        (
+            await db.execute(
+                select(PremiumAutopayCharge.subscription_id, func.count(PremiumAutopayCharge.id))
+                .where(PremiumAutopayCharge.subscription_id.in_([s.id for s in subs]))
+                .group_by(PremiumAutopayCharge.subscription_id)
+            )
+        ).all()
+    )
 
     out: list[MemberRead] = []
     for s in subs:
@@ -276,7 +304,11 @@ async def _to_members(db: AsyncSession, subs: list[Subscription], now: datetime)
         ]
         total_days = round((end - s.created_at).total_seconds() / 86400) if end else None
         # The latest pass bought names the period; otherwise the pass's own length.
-        period = _period_label(row_orders[0].premium_days if row_orders else total_days)
+        period = (
+            "auto-pay"
+            if s.autopay_state is not None
+            else _period_label(row_orders[0].premium_days if row_orders else total_days)
+        )
         if not live:
             days_left = 0
         elif end is None:
@@ -314,6 +346,9 @@ async def _to_members(db: AsyncSession, subs: list[Subscription], now: datetime)
                 summary=describe(career.answers) if career else "",
                 has_cv=s.user_id in cvs,
                 note=s.note,
+                autopay=s.autopay_state if s.autopay_state in AUTOPAY_STATES else None,
+                next_charge_at=s.autopay_next_charge_at if s.autopay_state == "active" and live else None,
+                autopay_payments=autopay_payments.get(s.id, 0),
             )
         )
     return out
@@ -354,6 +389,14 @@ async def list_members(
 
 
 STATUS_LABELS = {"active": "Active", "expiring": "Expiring soon", "expired": "Expired", "cancelled": "Cancelled"}
+AUTOPAY_STATES = ("active", "pending", "halted", "cancelled", "completed")
+AUTOPAY_LABELS = {
+    "active": "On",
+    "pending": "Payment failed, retrying",
+    "halted": "Payment failed",
+    "cancelled": "Cancelled",
+    "completed": "Ended",
+}
 ONBOARDING_LABELS = {"done": "Done", "skipped": "Skipped", "started": "Started", "not_started": "Not started"}
 
 
@@ -371,7 +414,7 @@ async def export_members_csv(
     writer = csv.writer(buffer)
     writer.writerow(
         ["Name", "Email", "Phone", "Status", "Period", "Started (UTC)", "Ends (UTC)", "Days left", "Source",
-         "Passes bought", "Onboarding", "Target roles", "Has CV", "Note"]
+         "Passes bought", "Auto-pay", "Next charge (UTC)", "Onboarding", "Target roles", "Has CV", "Note"]
     )
     for m in members:
         writer.writerow(
@@ -388,6 +431,8 @@ async def export_members_csv(
                 "" if m.days_left is None else m.days_left,
                 "Paid" if m.source == "paid" else "Granted",
                 m.passes_bought,
+                AUTOPAY_LABELS.get(m.autopay or "", ""),
+                m.next_charge_at.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M") if m.next_charge_at else "",
                 ONBOARDING_LABELS[m.onboarding],
                 csv_cell(", ".join(m.target_roles)),
                 "Yes" if m.has_cv else "No",
@@ -445,6 +490,28 @@ async def grant_premium(
     await db.refresh(sub, attribute_names=["user"])
     await on_premium_granted(db, target, sub, renewed=False, days=payload.days, stamp=now.strftime("%Y%m%d%H%M%S"))
     return (await _to_members(db, [sub], now))[0]
+
+
+@router.post("/members/{subscription_id}/cancel-autopay", response_model=MemberRead)
+async def cancel_member_autopay(
+    subscription_id: UUID,
+    _admin: User = Depends(require_role(Role.ADMIN)),
+    db: AsyncSession = Depends(get_db),
+) -> MemberRead:
+    """Stops a member's monthly auto-pay (cancels the Razorpay subscription)
+    and keeps their Premium until the date they've paid for. "Cancel pass"
+    (POST /api/admin/subscriptions/{id}/cancel) ends access now instead."""
+    sub = await db.scalar(
+        select(Subscription).where(Subscription.id == subscription_id).options(selectinload(Subscription.user))
+    )
+    if sub is None or sub.autopay_state is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No auto-pay found for this member.")
+    try:
+        await cancel_autopay(db, sub)
+    except AutopayError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    await db.refresh(sub, attribute_names=["user"])
+    return (await _to_members(db, [sub], datetime.now(timezone.utc)))[0]
 
 
 @router.post("/members/{user_id}/extend", response_model=ExtendResponse)
@@ -543,17 +610,24 @@ async def premium_revenue(
     paid_at = func.coalesce(Order.paid_at, Order.created_at)
     rows = (
         await db.execute(
-            select(Order.user_id, Order.premium_days, Order.amount, Order.currency, paid_at).where(
-                Order.status == OrderStatus.PAID, Order.premium_days.is_not(None)
+            select(
+                Order.user_id,
+                Order.premium_days,
+                Order.amount,
+                Order.currency,
+                paid_at,
+                PremiumAutopayCharge.id.is_not(None),
             )
+            .outerjoin(PremiumAutopayCharge, PremiumAutopayCharge.order_id == Order.id)
+            .where(Order.status == OrderStatus.PAID, Order.premium_days.is_not(None))
         )
     ).all()
 
     all_time = MoneyCount(amount=Decimal("0"), count=0)
-    mix = {p: RevenueMix(period=p, amount=Decimal("0"), count=0) for p in ("30-day", "1-year", "custom")}
+    mix = {p: RevenueMix(period=p, amount=Decimal("0"), count=0) for p in ("auto-pay", "30-day", "1-year", "custom")}
     per_user: dict[UUID, int] = {}
     currency = "INR"
-    for user_id, days, amount, cur, when in rows:
+    for user_id, days, amount, cur, when, is_autopay in rows:
         amount = amount or Decimal("0")
         currency = cur or currency
         all_time.amount += amount
@@ -561,11 +635,12 @@ async def premium_revenue(
         per_user[user_id] = per_user.get(user_id, 0) + 1
         bucket = buckets.get(_month_key(when, tz))
         if bucket is not None:
-            period = _period_label(days)
+            period = "auto-pay" if is_autopay else _period_label(days)
             bucket.amount += amount
             bucket.count += 1
             bucket.monthly_count += period == "30-day"
             bucket.yearly_count += period == "1-year"
+            bucket.autopay_count += period == "auto-pay"
             mix[period].amount += amount
             mix[period].count += 1
 
@@ -578,7 +653,7 @@ async def premium_revenue(
         last_12_months=MoneyCount(amount=sum((b.amount for b in by_month), Decimal("0")), count=sum(b.count for b in by_month)),
         all_time=all_time,
         by_month=by_month,
-        mix=[m for m in mix.values() if m.period != "custom" or m.count],
+        mix=[m for m in mix.values() if m.period not in ("custom", "auto-pay") or m.count],
         active_members=counts.active,
         expiring_7d=counts.expiring,
         buyers=len(per_user),

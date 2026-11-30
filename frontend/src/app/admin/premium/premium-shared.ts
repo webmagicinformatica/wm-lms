@@ -8,7 +8,9 @@ export const PREMIUM_TABS = [
 
 export type MemberStatus = "active" | "expiring" | "expired" | "cancelled";
 export type MemberFilter = "active" | "expiring" | "expired" | "all";
-export type MemberPeriod = "30-day" | "1-year" | "custom";
+export type MemberPeriod = "30-day" | "1-year" | "auto-pay" | "custom";
+/** Monthly auto-pay (P7) on a member's row; null for a pass. */
+export type MemberAutopay = "active" | "pending" | "halted" | "cancelled" | "completed";
 export type MemberOnboarding = "done" | "skipped" | "started" | "not_started";
 
 /** GET /api/admin/premium/members row: one per learner (their current pass). */
@@ -33,6 +35,10 @@ export type PremiumMember = {
   summary: string;
   has_cv: boolean;
   note: string | null;
+  autopay?: MemberAutopay | null;
+  /** The next Razorpay debit while auto-pay is on. */
+  next_charge_at?: string | null;
+  autopay_payments?: number;
 };
 
 export type PremiumMemberPage = {
@@ -52,7 +58,15 @@ export type PremiumRevenue = {
   last_month: MoneyCount;
   last_12_months: MoneyCount;
   all_time: MoneyCount;
-  by_month: { month: string; label: string; amount: string; count: number; monthly_count: number; yearly_count: number }[];
+  by_month: {
+    month: string;
+    label: string;
+    amount: string;
+    count: number;
+    monthly_count: number;
+    yearly_count: number;
+    autopay_count?: number;
+  }[];
   mix: { period: MemberPeriod; amount: string; count: number }[];
   active_members: number;
   expiring_7d: number;
@@ -70,7 +84,16 @@ export const MEMBER_FILTERS: { value: MemberFilter; label: string }[] = [
 export const PERIOD_LABELS: Record<MemberPeriod, string> = {
   "30-day": "30-day",
   "1-year": "1-year",
+  "auto-pay": "Monthly auto-pay",
   custom: "Custom",
+};
+
+export const AUTOPAY_LABELS: Record<MemberAutopay, { label: string; tone: string }> = {
+  active: { label: "Auto-pay", tone: "bg-sky-500/10 text-sky-700 dark:text-sky-400" },
+  pending: { label: "Auto-pay: payment failed", tone: "bg-amber-500/10 text-amber-700 dark:text-amber-400" },
+  halted: { label: "Auto-pay: payment failed", tone: "bg-amber-500/10 text-amber-700 dark:text-amber-400" },
+  cancelled: { label: "Auto-pay off", tone: "bg-background text-muted ring-1 ring-inset ring-border" },
+  completed: { label: "Auto-pay ended", tone: "bg-background text-muted ring-1 ring-inset ring-border" },
 };
 
 /** Members dates are shown in India time (like the Revenue tab and the

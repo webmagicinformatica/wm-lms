@@ -4,6 +4,16 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 30 Nov 2026
 
+- **Premium monthly auto-pay** (P7-01..P7-06). The Premium page now offers three choices: **Monthly auto-pay,
+  ₹399/month, cancel anytime** (highlighted), the 30-day pass and the 1-year pass. Auto-pay is a Razorpay
+  subscription approved once by UPI AutoPay, card or bank e-mandate; the first month starts at once (after any pass
+  the learner already has) and each monthly payment adds a month, counted once per payment however often Razorpay
+  reports it. A failed payment emails the learner once and keeps the paid time; **Cancel auto-pay** in My Profile
+  (or Admin → Premium → Members) stops future payments and keeps Premium to the end of the paid month. New editable
+  emails: auto-pay started, renewed, payment failed, cancelled; "pass ending" reminders skip members on auto-pay.
+  Members shows an Auto-pay badge and next charge date; Revenue, Orders, the daily report and the funnel count
+  auto-pay payments, starts, renewals and cancellations. Auto-pay appears only once Razorpay keys and the webhook
+  secret are set; the owner must enable Subscriptions/UPI AutoPay and the subscription webhook events in Razorpay.
 - **Premium link preview** (P6-19): sharing webmagicinformatica.com/premium on WhatsApp and other apps now shows a
   Premium Career card (job match, CV score, mock interview, mock tests, prices) instead of the general site photo.
 - **293 companies in the jobs feed** (P6-18), up from 26: every board was checked to be the right company with open roles;

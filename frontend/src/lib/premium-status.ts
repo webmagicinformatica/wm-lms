@@ -18,6 +18,20 @@ export type PremiumStatus = {
   onboarding_extras_needed?: boolean;
   name: string;
   features: string[];
+  /** Monthly auto-pay can be offered: Premium on and Razorpay set up (P7). */
+  autopay_available?: boolean;
+  /** The visitor's auto-pay while it has a mandate or paid time left. */
+  autopay?: AutopayStatus | null;
+};
+
+/** `state`: active (renews), pending / halted (a payment failed),
+ * cancelled / completed (no more payments; Premium runs to `paid_until`). */
+export type AutopayStatus = {
+  state: "active" | "pending" | "halted" | "cancelled" | "completed";
+  amount: string;
+  currency: string;
+  paid_until: string | null;
+  next_charge_at: string | null;
 };
 
 /**
