@@ -3,7 +3,8 @@ import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import { AdminUserDetail } from "@/lib/types";
-import { deleteUserAndRedirectAction, resetUserPasswordAction } from "@/app/admin/users/actions";
+import { deleteUserAndRedirectAction, resetUserPasswordAction, resetUserTwoFactorAction } from "@/app/admin/users/actions";
+import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
 import { UserDetailTabs, Badge, ProfileLinks, SectionCard } from "@/components/admin/user-detail-tabs";
 import { AdminResetPasswordForm } from "@/components/admin/admin-reset-password-form";
 import { AdminUserAccountControls, AdminUserDangerZone } from "@/components/admin/admin-user-controls";
@@ -154,6 +155,39 @@ export default async function AdminUserDetailPage({
           <SectionCard title="Account">
             <AdminUserAccountControls user={user} isSelf={isSelf} returnTo={`/admin/users/${user.id}`} />
           </SectionCard>
+
+          {(user.role === "ADMIN" || user.role === "INSTRUCTOR" || user.two_factor_enabled) && (
+            <SectionCard title="Two-step sign-in">
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                {user.two_factor_enabled ? <Badge tone="green">On</Badge> : <Badge tone="amber">Off</Badge>}
+                <span className="text-muted">
+                  {user.two_factor_enabled
+                    ? "Signs in with a code from an authenticator app."
+                    : isSelf
+                      ? "Set it up in Security."
+                      : "They can set it up in their Security page."}
+                </span>
+              </div>
+              {isSelf ? (
+                <Link href="/admin/security" className="w-fit text-sm font-medium underline underline-offset-2 hover:text-accent">
+                  Open Security
+                </Link>
+              ) : (
+                user.two_factor_enabled && (
+                  <form action={resetUserTwoFactorAction.bind(null, user.id)}>
+                    <ConfirmSubmitButton
+                      title={`Reset two-step sign-in for ${user.name}?`}
+                      message="Only do this when you're sure it's really them (for example, they lost their phone and backup codes). Their next sign-in needs only their password; they should set two-step sign-in up again straight away."
+                      confirmLabel="Reset two-step sign-in"
+                      pendingLabel="Resetting..."
+                    >
+                      Reset two-step sign-in
+                    </ConfirmSubmitButton>
+                  </form>
+                )
+              )}
+            </SectionCard>
+          )}
 
           {!isSelf && (
             <AdminUserDangerZone name={user.name} email={user.email} action={deleteUserAndRedirectAction.bind(null, user.id)} />

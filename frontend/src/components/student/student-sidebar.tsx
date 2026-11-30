@@ -152,7 +152,7 @@ export function StudentSidebar({
             { label: "CV Builder", href: "/student/cv", icon: NewspaperIcon },
             { label: "Applications", href: "/student/applications", icon: CheckCircleIcon },
             { label: "Mock Interviews", href: "/student/interviews", icon: ChatIcon },
-            ...(isPremiumMember ? [] : [{ label: "Premium", href: "/premium", icon: SparkleIcon }]),
+            ...(isPremiumMember ? [] : [{ label: "Premium", href: "/premium?from=sidebar-nav", icon: SparkleIcon, activePrefixes: ["/premium"] }]),
           ]
         : [{ label: "Job Opportunities", href: "/jobs", icon: BriefcaseIcon }],
     },

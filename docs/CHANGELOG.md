@@ -2,6 +2,21 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 30 Nov 2026
+
+- **Two-step sign-in for admins and instructors** (P6-07). Security page (account menu → Security) with a QR code
+  for any authenticator app and 10 one-time backup codes shown once (stored hashed; secrets encrypted). Once on,
+  sign-in asks for the 6-digit code or a backup code after the password, after Google sign-in and after a password
+  reset; sessions from before it was switched on stop working. Code attempts are rate limited. Admins without it
+  see a banner (dismissible per session); another admin can reset it from Users with a confirm. New email trigger
+  **Sign-in from a new device** (`new_device_signin`): sent when an admin or instructor signs in from a browser
+  not seen before (time, browser and system, country only when Cloudflare provides it).
+- **Premium funnel in Admin → Analytics** (P6-03): visitors → sign-ups → readiness checks started/finished → Get
+  Premium clicks → paid passes for 7/30/90 days, with conversion per step and a per-source table (`from=` tag,
+  last-click attribution, unknown tags as "Other"). Clicks come from a first-party beacon on every Get Premium /
+  Upgrade link and the Premium page button (no third-party tracking). Previously untagged Premium links now carry
+  `from=` tags.
+
 ## 29 Nov 2026
 
 - **Seven new mock test packs** (P2-42 to P2-48, #123): AWS Cloud Practitioner (CLF-C02), Azure Fundamentals (AZ-900),

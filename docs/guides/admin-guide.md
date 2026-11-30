@@ -28,11 +28,72 @@ The left menu has six groups:
     its own. The SMTP form underneath is a backup that is not used while Azure is on. If the page
     cannot check the channel it shows a warning and keeps the SMTP form folded.
   - **Integrations**: Google Contacts, Google Calendar, Google Reviews, Gmail.
-  - **System**: Backups, Error log.
+  - **System**: Backups, Error log, Your security (two-step sign-in, below).
 
 A red badge on Settings means a backup failed or there are new server errors. Press the search shortcut to
 jump to any page by name. Areas that are switched off (live classes, events, enquiries) are hidden from the
 menu.
+
+## Your account security: two-step sign-in
+
+**Account menu (top right) → Security**, or **Settings → System → Your security** (`/admin/security`).
+Instructors find the same page in their menu (`/instructor/security`).
+
+Two-step sign-in means that after your password (or Google) you also type a 6-digit code from an
+authenticator app on your phone (Google Authenticator, Microsoft Authenticator, 1Password, Authy...). Until you
+turn it on, every admin page shows a yellow **Protect your admin account** banner; **×** hides it until you next
+open the browser.
+
+**Setting it up (2 minutes)**
+
+1. Click **Set up two-step sign-in**. Scan the QR code with the app (or type the key shown next to it).
+2. Type the 6-digit code the app shows and click **Turn on two-step sign-in**.
+3. You get **10 backup codes**. Save them now (Copy or Download, ideally into a password manager): they are shown
+   only once. Each one signs you in once if you lose your phone. Tick **I've saved my backup codes** → **Done**.
+
+Other browsers that were signed in to your account are signed out and need the code next time.
+
+**Signing in afterwards**: email and password (or Google) as usual, then the code page. **Lost your phone? Use a
+backup code** switches to a backup code. Too many wrong codes in a few minutes pauses attempts for a while.
+A password reset link does not skip this step.
+
+**Later**: **New backup codes** (needs a code from the app; the old codes stop working), **Move to a new phone**
+(a code from the old phone or a backup code, then scan a new QR code). Admins can't turn two-step sign-in off;
+instructors can (**Turn off**, with a code).
+
+**Someone lost their phone and their backup codes**: another admin opens **Learners → Users →** that person →
+**Two-step sign-in** card → **Reset two-step sign-in** and confirms. Only do this once you're sure it's really
+them. Their next sign-in needs only the password, and they should set it up again straight away. You can't reset
+your own.
+
+**New device emails**: whenever an admin or instructor account signs in from a browser it hasn't used before,
+the account gets an email with the time, the browser and system (e.g. "Chrome on Windows") and, when Cloudflare
+provides it, the country. The wording is the **Sign-in from a new device** trigger in **Settings → Email &
+notifications → Email triggers**. The Security page lists the browsers your account signed in from.
+
+## Analytics: the Premium funnel
+
+**Overview → Analytics**, top card **Premium funnel**, with its own **7 / 30 / 90 days** buttons (India days).
+
+| Step | What it counts |
+|---|---|
+| Visitors | Unique visitors per day, added up (the same counter as the daily report) |
+| Sign-ups | New learner accounts |
+| Readiness checks started / finished | People who started a free readiness check, and how many of them submitted it |
+| Get Premium clicks | People who clicked any Get Premium / Upgrade link or the button on the Premium page (total clicks in brackets) |
+| Paid passes | Premium passes bought (paid, above ₹0; admin grants are not counted) |
+
+Under each step, "↓ x% of ..." is the conversion from an earlier step (clicks are compared with visitors because
+anyone can click, signed in or not; paid passes with clicks). The right-hand figure is the share of visitors.
+
+**By source** splits clicks by the link's `from=` tag (homepage, header link, a mock test page, the expiry
+email...). Unknown or missing tags are grouped as **Other / untagged**. A paid pass is credited to the buyer's
+last click in the 30 days before paying; passes bought without a tracked click (for example, the click happened
+before the person signed in) show as **No tracked click**. Conversion = paid passes ÷ people who clicked.
+
+Clicks are recorded by our own small beacon: no third-party tracking. A signed-in click stores the account; anyone
+else gets a random id in a cookie that is stored only as a one-way hash. Bots and robots are ignored. Clicks are
+counted from this release on; earlier periods show only the other steps.
 
 ## Daily: the job feed
 

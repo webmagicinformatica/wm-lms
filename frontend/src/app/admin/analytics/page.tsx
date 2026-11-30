@@ -7,25 +7,33 @@ import { AnalyticsLineChart } from "@/components/admin/analytics-line-chart";
 import { TopCoursesByEnrollmentChart } from "@/components/admin/top-courses-by-enrollment-chart";
 import { BreakdownBarChart } from "@/components/admin/breakdown-bar-chart";
 import { SourceDonutChart } from "@/components/admin/source-donut-chart";
+import { PremiumFunnel, type PremiumFunnelData } from "@/components/admin/premium-funnel";
 
 export default async function AdminAnalyticsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ range?: AnalyticsRangeKey; start_date?: string; end_date?: string }>;
+  searchParams: Promise<{ range?: AnalyticsRangeKey; start_date?: string; end_date?: string; funnel?: string }>;
 }) {
   await requireRole("ADMIN");
-  const { range = "30d", start_date, end_date } = await searchParams;
+  const { range = "30d", start_date, end_date, funnel } = await searchParams;
 
   const query = new URLSearchParams({ range });
   if (range === "custom" && start_date && end_date) {
     query.set("start_date", start_date);
     query.set("end_date", end_date);
   }
+  // The funnel has its own 7/30/90-day pills; default follows the page range.
+  const funnelDays = ["7", "30", "90"].includes(funnel ?? "")
+    ? Number(funnel)
+    : ({ "7d": 7, "30d": 30, "90d": 90 } as Record<string, number>)[range] ?? 30;
 
-  const summary = await apiFetch<AdminAnalyticsSummary>(`/api/admin/analytics?${query.toString()}`);
+  const [summary, funnelData] = await Promise.all([
+    apiFetch<AdminAnalyticsSummary>(`/api/admin/analytics?${query.toString()}`),
+    apiFetch<PremiumFunnelData>(`/api/admin/analytics/premium-funnel?days=${funnelDays}`).catch(() => null),
+  ]);
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-8">
+    <main className="flex min-w-0 flex-1 flex-col gap-6 p-4 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-semibold">Analytics</h1>
         <AnalyticsRangePicker range={range} startDate={summary.range_start} endDate={summary.range_end} />
@@ -34,6 +42,8 @@ export default async function AdminAnalyticsPage({
         Trends and engagement below reflect {summary.range_start} to {summary.range_end}. Platform
         totals and long-run charts are all-time.
       </p>
+
+      {funnelData && <PremiumFunnel data={funnelData} linkParams={Object.fromEntries(query.entries())} />}
 
       <div className="flex flex-wrap gap-4">
         <StatTile label="Total users" value={String(summary.total_users)} />

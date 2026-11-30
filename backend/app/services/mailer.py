@@ -347,6 +347,13 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         "yearly_saving": "₹2,789",
         "yearly_offer": "<p>Planning a longer job search? The 1-year pass is <strong>₹1,999</strong>, "
         "which saves you ₹2,789 compared with twelve 30-day passes.</p>",
+        # new_device_signin (app/services/two_factor.py)
+        "signin_time": "Mon, 30 Nov 2026, 09:14 AM IST",
+        "device": "Chrome on Windows",
+        "place": "India",
+        "place_line": "<li><strong>Approximate place:</strong> India</li>",
+        "security_url": f"{site}/admin/security",
+        "forgot_url": f"{site}/forgot-password",
     }
     subject = render_template(trigger.subject, sample_context)
     body = render_template(trigger.body_html, sample_context)

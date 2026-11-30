@@ -40,7 +40,12 @@ function parseFeature(line: string) {
     : { title: clean, text: "", soon };
 }
 
-export default async function PremiumPage() {
+export default async function PremiumPage({ searchParams }: { searchParams: Promise<{ from?: string | string[] }> }) {
+  const { from } = await searchParams;
+  // The source tag of the link that brought the visitor here (P6-03); the
+  // page's own buttons report it, so a click is credited to that link.
+  const rawFrom = typeof from === "string" ? from.toLowerCase().slice(0, 48) : "";
+  const source = /^[a-z0-9][a-z0-9-]*$/.test(rawFrom) ? rawFrom : "premium-page";
   const [status, session, packs] = await Promise.all([
     apiFetch<PremiumStatus>("/api/premium"),
     getOptionalSession(),
@@ -144,10 +149,16 @@ export default async function PremiumPage() {
             </div>
           )}
           {session ? (
-            <PremiumCheckout monthly={status.monthly_price} yearly={status.yearly_price} active={status.active} />
+            <PremiumCheckout
+              monthly={status.monthly_price}
+              yearly={status.yearly_price}
+              active={status.active}
+              source={source}
+            />
           ) : (
             <Link
-              href={loginHref("/premium")}
+              href={loginHref(source === "premium-page" ? "/premium" : `/premium?from=${source}`)}
+              data-premium-click={source}
               className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-foreground hover:bg-accent-hover"
             >
               Log in to get Premium

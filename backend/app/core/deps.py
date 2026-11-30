@@ -32,7 +32,7 @@ async def get_current_user(
         raise credentials_exception
 
     user = await db.get(User, UUID(user_id))
-    if user is None:
+    if user is None or not token_satisfies_mfa(user, payload):
         raise credentials_exception
     return user
 
@@ -57,7 +57,17 @@ async def get_current_user_optional(
     if user_id is None:
         return None
 
-    return await db.get(User, UUID(user_id))
+    user = await db.get(User, UUID(user_id))
+    if user is None or not token_satisfies_mfa(user, payload):
+        return None
+    return user
+
+
+def token_satisfies_mfa(user: User, payload: dict) -> bool:
+    """With two-step sign-in on, only tokens minted after the second step
+    (claim "mfa") count. Tokens from before 2FA was switched on, or from a
+    first step alone, are refused (P6-07)."""
+    return user.totp_enabled_at is None or payload.get("mfa") is True
 
 
 def require_role(*allowed_roles: Role):

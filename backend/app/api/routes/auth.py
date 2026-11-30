@@ -1,21 +1,23 @@
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token as google_id_token
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.core.deps import get_current_user
+from app.core.deps import get_current_user, token_satisfies_mfa
 from app.core.rate_limit import limit_identifier, rate_limit
 from app.core.security import (
+    create_mfa_challenge_token,
     create_token,
     decode_token,
     generate_reset_token,
     hash_password,
     hash_reset_token,
+    password_marker,
     verify_password,
 )
 from app.database import get_db
@@ -26,6 +28,7 @@ from app.schemas.user import (
     ChangePasswordRequest,
     ForgotPasswordRequest,
     GoogleAuthRequest,
+    MfaChallenge,
     PhoneNumberUpdate,
     RefreshRequest,
     ResetPasswordRequest,
@@ -38,6 +41,8 @@ from app.schemas.user import (
 from app.services.google_contacts import sync_google_contact
 from app.services.referrals import referrer_for
 from app.services.mailer import trigger_email
+from app.services.two_factor import is_enabled as two_factor_enabled
+from app.services.two_factor import note_signin
 
 RESET_TOKEN_TTL = timedelta(minutes=30)
 
@@ -45,12 +50,31 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 settings = get_settings()
 
 
-def _issue_token_pair(user: User) -> TokenPair:
+def _issue_token_pair(user: User, *, mfa: bool = False, device_token: str | None = None) -> TokenPair:
+    """`mfa` is True only once the second sign-in step passed (or, inside an
+    authenticated request, when the caller's own token already had it)."""
     has_phone = user.phone_number is not None
     return TokenPair(
-        access_token=create_token(user.id, user.role.value, "access", has_phone),
-        refresh_token=create_token(user.id, user.role.value, "refresh", has_phone),
+        access_token=create_token(user.id, user.role.value, "access", has_phone, mfa),
+        refresh_token=create_token(user.id, user.role.value, "refresh", has_phone, mfa),
+        device_token=device_token,
     )
+
+
+def _session_mfa(user: User) -> bool:
+    """For token reissues inside an authenticated request: get_current_user
+    already refused tokens without the mfa claim when 2FA is on, so the
+    caller's session passed the second step exactly when 2FA is on."""
+    return two_factor_enabled(user)
+
+
+async def complete_first_step(db: AsyncSession, user: User, request: Request) -> TokenPair | MfaChallenge:
+    """The end of every first sign-in step (password, Google, reset link):
+    accounts with two-step sign-in get a challenge, never tokens."""
+    if two_factor_enabled(user):
+        return MfaChallenge(mfa_token=create_mfa_challenge_token(user.id, password_marker(user.password_hash)))
+    device_token = await note_signin(db, user, request)
+    return _issue_token_pair(user, device_token=device_token)
 
 
 @router.post(
@@ -81,8 +105,10 @@ async def register(payload: UserCreate, db: AsyncSession = Depends(get_db)) -> T
     return _issue_token_pair(user)
 
 
-@router.post("/login", response_model=TokenPair, dependencies=[Depends(rate_limit("login", 30, 300))])
-async def login(payload: UserLogin, db: AsyncSession = Depends(get_db)) -> TokenPair:
+@router.post(
+    "/login", response_model=TokenPair | MfaChallenge, dependencies=[Depends(rate_limit("login", 30, 300))]
+)
+async def login(payload: UserLogin, request: Request, db: AsyncSession = Depends(get_db)) -> TokenPair | MfaChallenge:
     limit_identifier("login", payload.email, 10, 900)
     user = await db.scalar(select(User).where(User.email == payload.email))
     if user is None or user.password_hash is None or not verify_password(
@@ -92,11 +118,15 @@ async def login(payload: UserLogin, db: AsyncSession = Depends(get_db)) -> Token
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password",
         )
-    return _issue_token_pair(user)
+    return await complete_first_step(db, user, request)
 
 
-@router.post("/google", response_model=TokenPair, dependencies=[Depends(rate_limit("google", 30, 300))])
-async def google_auth(payload: GoogleAuthRequest, db: AsyncSession = Depends(get_db)) -> TokenPair:
+@router.post(
+    "/google", response_model=TokenPair | MfaChallenge, dependencies=[Depends(rate_limit("google", 30, 300))]
+)
+async def google_auth(
+    payload: GoogleAuthRequest, request: Request, db: AsyncSession = Depends(get_db)
+) -> TokenPair | MfaChallenge:
     if not settings.google_client_id:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -155,7 +185,8 @@ async def google_auth(payload: GoogleAuthRequest, db: AsyncSession = Depends(get
             profile.avatar_url = picture
             await db.commit()
 
-    return _issue_token_pair(user)
+    # Admins and instructors with two-step sign-in still need their code.
+    return await complete_first_step(db, user, request)
 
 
 @router.post("/refresh", response_model=TokenPair)
@@ -165,9 +196,11 @@ async def refresh(payload: RefreshRequest, db: AsyncSession = Depends(get_db)) -
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
 
     user = await db.get(User, UUID(token_payload["sub"]))
-    if user is None:
+    if user is None or not token_satisfies_mfa(user, token_payload):
+        # Includes refresh tokens from before two-step sign-in was switched
+        # on: they must not mint new access tokens (P6-07).
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
-    return _issue_token_pair(user)
+    return _issue_token_pair(user, mfa=token_payload.get("mfa") is True)
 
 
 def _user_read(user: User) -> UserRead:
@@ -220,7 +253,7 @@ async def update_phone(
     # Reissue tokens so the access token's has_phone claim flips immediately
     # — otherwise the proxy phone-gate would keep blocking until the old
     # token expires, since JWTs aren't re-checked against the DB per request.
-    return _issue_token_pair(user)
+    return _issue_token_pair(user, mfa=_session_mfa(user))
 
 
 @router.post(
@@ -258,10 +291,12 @@ async def forgot_password(payload: ForgotPasswordRequest, db: AsyncSession = Dep
 
 @router.post(
     "/reset-password",
-    response_model=TokenPair,
+    response_model=TokenPair | MfaChallenge,
     dependencies=[Depends(rate_limit("reset_password", 20, 3600))],
 )
-async def reset_password(payload: ResetPasswordRequest, db: AsyncSession = Depends(get_db)) -> TokenPair:
+async def reset_password(
+    payload: ResetPasswordRequest, request: Request, db: AsyncSession = Depends(get_db)
+) -> TokenPair | MfaChallenge:
     token_hash = hash_reset_token(payload.token)
     reset_token = await db.scalar(
         select(PasswordResetToken).where(PasswordResetToken.token_hash == token_hash)
@@ -287,7 +322,9 @@ async def reset_password(payload: ResetPasswordRequest, db: AsyncSession = Depen
     await db.refresh(user)
 
     trigger_email("password_changed", user.email, {"user_name": user.name})
-    return _issue_token_pair(user)
+    # A reset link proves the inbox, not the authenticator: two-step
+    # sign-in still asks for a code before any session is issued.
+    return await complete_first_step(db, user, request)
 
 
 @router.patch("/me/password", status_code=status.HTTP_204_NO_CONTENT)

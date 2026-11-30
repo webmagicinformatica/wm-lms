@@ -1727,6 +1727,8 @@ export type AdminUserDetail = AdminUser & {
   subscriptions: AdminSubscriptionDetail[];
   certificates: AdminCertificateDetail[];
   candidate_profile: AdminCandidateProfileDetail | null;
+  /** Two-step sign-in (P6-07) is on for this account. */
+  two_factor_enabled?: boolean;
 };
 
 export type AdminUserListSummary = {

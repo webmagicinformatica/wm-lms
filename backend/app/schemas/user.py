@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 from app.models.user import Role
 
@@ -52,6 +52,31 @@ class TokenPair(BaseModel):
     access_token: str
     refresh_token: str
     token_type: str = "bearer"
+    # Admins/instructors only: the signed device id the browser keeps in the
+    # wm_device cookie for new-device alerts (services/two_factor.py).
+    device_token: str | None = None
+
+
+class MfaChallenge(BaseModel):
+    """First sign-in step passed; the account needs its second step
+    (POST /api/auth/2fa/verify with this mfa_token and a code)."""
+
+    mfa_required: bool = True
+    mfa_token: str
+
+
+class MfaVerifyRequest(BaseModel):
+    mfa_token: str = Field(max_length=2000)
+    code: str = Field(min_length=6, max_length=32)
+
+
+class TwoFactorCodeRequest(BaseModel):
+    code: str = Field(min_length=6, max_length=32)
+
+
+class TwoFactorSetupStart(BaseModel):
+    # Only needed when replacing an authenticator that is already set up.
+    code: str | None = Field(default=None, max_length=32)
 
 
 class RefreshRequest(BaseModel):

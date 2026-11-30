@@ -121,6 +121,9 @@ export async function SiteHeader() {
                 dashboardHref={ROLE_HOME[me.role] ?? "/courses"}
                 isStudent={isStudent}
                 plan={plan}
+                securityHref={
+                  me.role === "ADMIN" ? "/admin/security" : me.role === "INSTRUCTOR" ? "/instructor/security" : undefined
+                }
               />
             </>
           ) : (

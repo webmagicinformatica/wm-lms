@@ -14,10 +14,13 @@ export function PremiumCheckout({
   monthly,
   yearly,
   active,
+  source = "premium-page",
 }: {
   monthly: string;
   yearly: string;
   active: boolean;
+  /** from= tag credited for the Get Premium click (P6-03 funnel). */
+  source?: string;
 }) {
   const router = useRouter();
   const [period, setPeriod] = useState<"monthly" | "yearly">("yearly");
@@ -97,6 +100,7 @@ export function PremiumCheckout({
         type="button"
         onClick={buy}
         disabled={busy !== null}
+        data-premium-click={source}
         className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-5 text-base font-semibold text-accent-foreground hover:bg-accent-hover disabled:opacity-70"
       >
         {busy ?? (active ? "Extend Premium" : "Get Premium")}

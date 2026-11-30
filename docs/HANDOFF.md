@@ -179,6 +179,52 @@ for every one of those pages and the command palette lists each page once. Tab s
 group pages of one area. Items for switched-off areas (live training: Classrooms & Events, Enquiries & Leads) are hidden
 from the sidebar and palette.
 
+### Two-step sign-in and new-device alerts (P6-07)
+
+Admins and instructors only. Spec and security model: the docstring of `backend/app/services/two_factor.py`.
+
+- **Storage** (migration `a6c3e9f1b7d4`): `users.totp_secret` / `totp_pending_secret` (encrypted with
+  `core/crypto.encrypt_secret`, the same Fernet key as AI keys, derived from `JWT_SECRET_KEY`; rotating that secret
+  makes every TOTP secret unreadable, so everyone would need a reset), `totp_enabled_at`, `totp_last_step` (replay
+  guard: a step is accepted once), `totp_backup_codes` (JSON list of HMAC-SHA256 hashes; a used code is removed).
+  TOTP is RFC 6238 in `core/totp.py` (stdlib; ±1 step drift); the setup QR is drawn from reportlab's QR encoder as
+  one SVG path (no new dependency).
+- **Flow**: `POST /api/auth/login`, `/api/auth/google` and `/api/auth/reset-password` end in
+  `auth.complete_first_step`: with 2FA on they return `{mfa_required, mfa_token}` (JWT type `mfa_challenge`, 5
+  minutes, bound to the password hash) instead of tokens. `POST /api/auth/2fa/verify {mfa_token, code}` returns the
+  token pair. Next keeps the challenge in an httpOnly `mfa_pending` cookie (path `/api/auth`, SameSite strict)
+  and shows `/login/verify`; `lib/auth-flow.ts` is shared by the auth route handlers.
+- **The `mfa` claim**: tokens minted after the second step carry `"mfa": true`. For accounts with 2FA on,
+  `core/deps.token_satisfies_mfa` (in `get_current_user` and the optional variant) and `/api/auth/refresh` refuse
+  tokens without it, so tokens from before 2FA was switched on, and challenge tokens, grant nothing. Reissues inside
+  a session (phone update) keep the claim. Never mint tokens anywhere else without going through
+  `complete_first_step` or `_issue_token_pair(mfa=...)` deliberately.
+- **Rate limits**: per account 6 code attempts / 5 min and 20 / hour (`two_factor._limit_attempts`, also on
+  setup/confirm/regenerate/disable), plus per IP 30 / 5 min on verify. In-memory like the other limits.
+- **Endpoints**: `GET /api/auth/2fa` (status), `POST /api/auth/2fa/setup` (needs a current code when replacing),
+  `/enable`, `/backup-codes`, `/disable` (instructors only), `GET /api/auth/devices`,
+  `POST /api/admin/users/{id}/reset-2fa` (not yourself). Frontend: `/admin/security`, `/instructor/security`
+  (`components/security/*`, actions in `app/actions/security.ts`), banner `components/admin/two-factor-banner.tsx`
+  (sessionStorage dismissal), Users → user page "Two-step sign-in" card.
+- **New device**: completed admin/instructor sign-ins call `two_factor.note_signin`: the signed `wm_device` cookie
+  (random id + HMAC, 400 days, httpOnly) is looked up in `user_devices` (hash of the id); unknown → row + email via
+  trigger `new_device_signin` (variables in its description). The Next auth routes forward `X-Client-UA`,
+  `X-Device-Token` and, when Cloudflare sent one, `X-Client-Country` (from `CF-IPCountry`); there is no IP
+  geolocation. A browser without the cookie (first sign-in after this release, cleared cookies) counts as new.
+
+### Premium funnel (P6-03)
+
+- `premium_clicks` (source, path, `user_id` if signed in, else `anon_hash` = sha256 of secret + a random `wm_aid`
+  cookie id; no IP or user agent). Written by `POST /api/public/premium-click {from, path}` (60/hour per IP, 20/hour
+  per person; bots skipped by `site_visits.is_bot`), fed by `components/premium-click-beacon.tsx` (one document
+  click listener in the root layout: any link to `/premium`, and elements with `data-premium-click`) via the Next
+  route `/api/premium-click`.
+- `services/premium_funnel.py` builds `GET /api/admin/analytics/premium-funnel?days=7|30|90` (India days): steps from
+  `site_visitors`, `users`, `mock_readiness_attempts`, `premium_clicks` and paid Premium orders; per-source rows with
+  last-click attribution (30 days). `from=` tags are normalised against `KNOWN_SOURCES` / `KNOWN_PREFIXES`
+  (`mock-`, `mock-result-`, `mock-email-`); anything else becomes `other`. **When you add a new Get Premium link,
+  give it a `?from=` tag and add the tag (and a label) there.**
+
 ## 6. Admin scripts (no admin login needed)
 
 **Actions → Run a course setup script → Run workflow**, pick the script, fill `args` if it takes any.
