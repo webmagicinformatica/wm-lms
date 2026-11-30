@@ -33,3 +33,31 @@ Scratch database dropped, local servers on :8431 and :4431 stopped.
 - Content facts worth a second look by a reviewer with the official guides open: ingress-nginx retirement wording, native sidecar GA version, the `use_lockfile` S3 locking note.
 - `exam_domains[].course_id` on the certification rows is not set by these scripts; link it in the admin if the certification page should send each domain to the course.
 - Register both scripts in `docs/admin-scripts.md` and the deploy workflow at merge (deliberately not done here).
+
+## Independent content review (second agent, 30 Nov 2026)
+
+Every lesson and quiz in both courses was read against the current Terraform Associate (004) objectives and the CKA/CKAD
+curricula (domain names match `data/mock_tests/*.json` exactly). Quiz answers were re-derived; each quiz was compared with the
+mock-test question banks for reuse. No personal names remain (example user names and third-party image/repo owners replaced).
+
+| Area | Fix |
+|---|---|
+| Terraform: "registry, editions and licence" lesson | Added the missing licence content (BSL 1.1 since 1.6; OpenTofu fork) |
+| Terraform: modules | Clarified that a private registry address adds a hostname (`HOSTNAME/ORG/NAME/PROVIDER`) |
+| Terraform: HCP policy | Sentinel has advisory / soft- / hard-mandatory; OPA is advisory or mandatory |
+| Terraform: quizzes | Rewrote two questions (sensitive values, providers) that were too close to mock-test questions as original scenarios |
+| Terraform: examples | Personal-name IAM users replaced with role names |
+| K8s: kubeadm upgrade | Added the pkgs.k8s.io per-minor apt repository step and its "version not found" trap |
+| K8s: etcd | `etcdctl snapshot restore/status` were removed in etcd 3.6; use `etcdutl` |
+| K8s: Services | `kubectl get svc,endpointslices -l ...` hid the Service; split into two commands |
+| K8s: troubleshooting | Replaced a third-party debug image with `busybox` and busybox-available commands |
+| K8s: Helm | Bitnami's free chart catalogue changed in 2025; examples now use a placeholder repo plus an OCI example |
+| K8s: Kustomize | `commonLabels` (deprecated) replaced with `labels`; patch file added to the tree |
+| K8s: ServiceAccounts | `kubectl create token` issues a short-lived token; long-lived needs a token Secret |
+| K8s: RBAC example, API versions | Personal-name user replaced; `cronjobs.v1.batch` casing |
+
+Re-checked on scratch DB `tfk8s_review` (restore of local `lms`, plus `devops` category and `kubernetes-cka` certification):
+run 1 created both courses and three certification links; run 2 reported "updated" / "already linked" with identical counts
+(68 lessons, 17 quizzes, 85 questions, 22 sections, 5 certification links). One lesson per section (19 pages) rendered at 390 px
+signed in as the student: `scrollWidth` 390 on all, no element overflowing outside code blocks and tables. Scripts compile with
+warnings as errors and import alongside `app.main`. Scratch DB dropped; servers on :8441 and :4441 stopped.

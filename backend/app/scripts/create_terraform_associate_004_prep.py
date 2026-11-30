@@ -153,6 +153,9 @@ resource "aws_subnet" "app" {
 and <strong>Community</strong>. Terraform downloads providers automatically on <code>terraform init</code>.</p>
 <p>A typical project is just a directory of <code>.tf</code> files. Terraform loads every <code>*.tf</code> (and <code>*.tf.json</code>) file in the directory as
 one configuration, so file names such as <code>main.tf</code>, <code>variables.tf</code> and <code>outputs.tf</code> are convention, not requirement.</p>
+<p><strong>Licence:</strong> since version 1.6 (2023) Terraform is released under the Business Source License (BSL 1.1), a source-available licence that
+lets you use it freely for your own infrastructure but restricts offering competing hosted products. <strong>OpenTofu</strong> is a community fork of the last open-source
+version, run by the Linux Foundation. The exam covers Terraform, not OpenTofu.</p>
 <p><strong>Exam tip:</strong> know that the Terraform CLI alone does not give you a UI, team permissions or policy enforcement; those come from HCP Terraform or Terraform Enterprise.</p>
 """),
     ], "quiz": [
@@ -170,9 +173,9 @@ one configuration, so file names such as <code>main.tf</code>, <code>variables.t
         Q("What does running terraform apply twice in a row with no changes demonstrate?",
           ["Idempotency: the second run makes no changes", "Terraform always recreates resources", "State locking", "Configuration drift"], 0,
           "Declarative tools are idempotent. If the real world already matches the configuration, the plan is empty."),
-        Q("Which statement about Terraform providers is correct?",
-          ["They are compiled into the terraform binary", "They are plugins that translate resource changes into API calls for a specific service",
-           "They only exist for the three big clouds", "They store the state file"], 1,
+        Q("A configuration manages a GitHub repository and a Datadog monitor alongside AWS resources. What makes this possible?",
+          ["Terraform has built-in support for every service compiled into the binary", "Separate provider plugins, each translating resource changes into API calls for one service",
+           "Terraform only supports the three big clouds, so this is not possible", "The state file calls each service's API"], 1,
           "Providers are separate plugins, downloaded on init, that call a service's API. There are thousands, for many services beyond clouds."),
     ]},
     # ------------------------------------------------------------------ 2
@@ -503,7 +506,7 @@ ids = aws_instance.web[*].id</code></pre>
 <tr><td><code>lifecycle</code></td><td>Customise create, update and destroy behaviour</td></tr>
 </tbody></table>
 <pre><code>resource "aws_iam_user" "team" {
-  for_each = toset(["asha", "ravi", "meera"])
+  for_each = toset(["ci-deployer", "auditor", "backup-operator"])
   name     = each.key
 }</code></pre>
 <p><strong>Prefer <code>for_each</code> over <code>count</code></strong> for things with identity. With <code>count</code>, removing the middle item of a list shifts the
@@ -572,9 +575,10 @@ Never commit <code>.tfvars</code> files that hold secrets.</p>
         Q("You create three IAM users from a list with count and later remove the first name. What is the main risk?",
           ["Terraform refuses to plan", "Remaining items shift index, so Terraform wants to destroy and re-create them", "All users are deleted from the cloud account", "The state file is encrypted"], 1,
           "count identifies instances by position, so removing an early element re-indexes the rest. for_each keyed by name avoids this."),
-        Q("What does sensitive = true on a variable do?",
-          ["Encrypts the value in the state file", "Prevents the value from being used in resources", "Redacts the value in CLI output but still stores it in state", "Stores it in a secrets manager"], 2,
-          "Sensitive values are hidden in plan and apply output only. They remain in state in plain text, so state must be protected."),
+        Q("A colleague marked the db_password variable sensitive and says the password is now safe to keep in a local state file on a shared laptop. What is the problem?",
+          ["Nothing; sensitive values are encrypted in state", "Sensitive only hides the value in CLI output; it is still written to state in plain text",
+           "Sensitive variables cannot be passed to resources", "Terraform refuses to store sensitive values, so the apply will fail"], 1,
+          "Sensitive values are hidden in plan and apply output only. They remain in state in plain text, so use a protected remote backend, or ephemeral values and write-only arguments to keep them out of state altogether."),
         Q("Which feature produces a warning, not an error, when its assertion fails?",
           ["A variable validation block", "A lifecycle precondition", "A lifecycle postcondition", "A check block"], 3,
           "check blocks report problems as warnings. Variable validation, preconditions and postconditions stop the run with an error."),
@@ -629,7 +633,7 @@ output "public_subnet_id" { value = aws_subnet.public.id }</code></pre>
 <p>The <code>version</code> argument works <strong>only with registry modules</strong>, using the same constraint syntax as providers. For Git sources pin with a tag or commit in
 <code>?ref=</code>. Without any pin you get whatever is current, which can break a working configuration.</p>
 <p>Module versions are <em>not</em> tracked in the dependency lock file; pinning is your job. Use <code>terraform init -upgrade</code> to pick up newer module versions within constraints.</p>
-<p><strong>Common trap:</strong> a registry module address has exactly three parts, <code>NAMESPACE/NAME/PROVIDER</code>.</p>
+<p><strong>Common trap:</strong> a public registry module address has exactly three parts, <code>NAMESPACE/NAME/PROVIDER</code>. A private registry address adds the hostname in front: <code>HOSTNAME/ORGANIZATION/NAME/PROVIDER</code>.</p>
 """),
         L("Designing good modules: providers, scope and the registry", 7, """
 <p>Well-designed modules are small, focused and easy to read. Habits worth knowing for the exam:</p>
@@ -913,7 +917,7 @@ Workspaces are grouped into <strong>projects</strong>, which share access rules,
 <table>
 <thead><tr><th>Feature</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><strong>Policy as code</strong></td><td>Enforce rules automatically on every run with <strong>Sentinel</strong> (HashiCorp's policy language) or <strong>Open Policy Agent (OPA)</strong>. Enforcement levels: advisory, soft-mandatory (can be overridden by authorised users), hard-mandatory (blocks the run).</td></tr>
+<tr><td><strong>Policy as code</strong></td><td>Enforce rules automatically on every run with <strong>Sentinel</strong> (HashiCorp's policy language) or <strong>Open Policy Agent (OPA)</strong>. Sentinel enforcement levels: advisory (warn only), soft-mandatory (can be overridden by authorised users), hard-mandatory (blocks the run). OPA policies are advisory or mandatory.</td></tr>
 <tr><td><strong>Run tasks</strong></td><td>Call external services (security scanners, cost tools) at set points in a run and use their result to pass or fail it.</td></tr>
 <tr><td><strong>Cost estimation</strong></td><td>Show the estimated monthly cost change of a plan.</td></tr>
 <tr><td><strong>Private registry</strong></td><td>Host your organisation's own modules and providers with versioning.</td></tr>

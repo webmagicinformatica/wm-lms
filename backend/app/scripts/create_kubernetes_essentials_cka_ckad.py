@@ -138,7 +138,10 @@ kubeadm token create --print-join-command</code></pre>
 <li>Kubelets may be up to a few minor versions older than the API server; <code>kubectl</code> may differ by one minor either way.</li>
 </ul>
 <p>The sequence on the first control plane node (shown with placeholders; use the version in your task):</p>
-<pre><code># 1. upgrade the kubeadm tool
+<pre><code># 0. the pkgs.k8s.io apt repository is per minor version: point it at the new one
+sudo sed -i 's/v1.OLD/v1.N/' /etc/apt/sources.list.d/kubernetes.list    # for example v1.33 to v1.34
+
+# 1. upgrade the kubeadm tool
 sudo apt-mark unhold kubeadm
 sudo apt-get update &amp;&amp; sudo apt-get install -y kubeadm='1.N.x-*'
 sudo apt-mark hold kubeadm
@@ -160,6 +163,7 @@ kubectl uncordon cp1</code></pre>
 <tr><td><code>kubectl drain NODE --ignore-daemonsets</code></td><td>Cordon and evict Pods (add <code>--delete-emptydir-data</code> if Pods use emptyDir)</td></tr>
 <tr><td><code>kubectl uncordon NODE</code></td><td>Allow scheduling again</td></tr>
 </tbody></table>
+<p><strong>Common trap:</strong> if <code>apt-get install kubeadm='1.N.x-*'</code> says the version is not found, the apt source still points at the old minor's repository; fix <code>/etc/apt/sources.list.d/kubernetes.list</code> first (on every node you upgrade).</p>
 <p><strong>Common trap:</strong> <code>kubeadm upgrade apply</code> is for the <em>first</em> control plane node only. Other control plane nodes and workers use <code>kubeadm upgrade node</code>.</p>
 """),
         L("Backing up and restoring etcd", 7, """
@@ -185,7 +189,7 @@ etcdutl snapshot status /backup/etcd-snapshot.db -w table</code></pre>
 #       path: /var/lib/etcd-restored      # was /var/lib/etcd
 #     name: etcd-data</code></pre>
 <p>The kubelet notices the manifest change and restarts etcd on the restored data. Give it a minute, then check <code>kubectl get nodes</code>.</p>
-<p>Notes: <code>etcdutl</code> is the tool for offline operations such as restore; <code>etcdctl snapshot restore</code> still works on some versions but is deprecated.
+<p>Notes: <code>etcdctl</code> talks to a running etcd (snapshot save); <code>etcdutl</code> works on files offline (snapshot status and restore). <code>etcdctl snapshot restore</code> and <code>status</code> were deprecated in etcd 3.5 and removed in 3.6, so use <code>etcdutl</code>.
 A restore replaces <em>all</em> cluster state with the snapshot's, so objects created after the snapshot are gone.</p>
 <p><strong>Exam tip:</strong> you do not need to memorise the certificate paths; read them from the etcd manifest or <code>kubectl -n kube-system describe pod etcd-...</code>.</p>
 """),
@@ -200,10 +204,10 @@ A restore replaces <em>all</em> cluster state with the snapshot's, so objects cr
 <tr><td><code>ClusterRoleBinding</code></td><td>Cluster-wide</td><td>Grants a ClusterRole everywhere</td></tr>
 </tbody></table>
 <pre><code>kubectl create role pod-reader --verb=get,list,watch --resource=pods -n dev
-kubectl create rolebinding asha-reads --role=pod-reader --user=asha -n dev
+kubectl create rolebinding dev-user-reads --role=pod-reader --user=dev-user -n dev
 
-kubectl auth can-i list pods -n dev --as asha       # yes
-kubectl auth can-i delete pods -n dev --as asha     # no</code></pre>
+kubectl auth can-i list pods -n dev --as dev-user       # yes
+kubectl auth can-i delete pods -n dev --as dev-user     # no</code></pre>
 <p>RBAC is purely additive: there are no deny rules. <strong>kubeconfig</strong> files hold clusters, users and <em>contexts</em> (a cluster + user + namespace). In the exam, each task begins with a
 <code>kubectl config use-context ...</code> command; run it, or you will change the wrong cluster.</p>
 <pre><code>kubectl config get-contexts
@@ -398,7 +402,8 @@ kubectl -n kube-system get configmap coredns -o yaml</code></pre>
         L("Services: ClusterIP, NodePort, LoadBalancer and headless", 9, """
 <p>Pods come and go and their IPs change, so a <strong>Service</strong> gives a set of Pods a stable virtual IP and DNS name. It selects Pods by label.</p>
 <pre><code>kubectl expose deployment web --port=80 --target-port=8080 --name=web-svc
-kubectl get svc,endpointslices -l kubernetes.io/service-name=web-svc</code></pre>
+kubectl get svc web-svc
+kubectl get endpointslices -l kubernetes.io/service-name=web-svc</code></pre>
 <pre><code>apiVersion: v1
 kind: Service
 metadata: { name: web-svc }
@@ -739,17 +744,18 @@ ls /etc/kubernetes/manifests</code></pre>
 <p>"I can't reach my app" has a short checklist. Test from the inside out:</p>
 <ol>
 <li><strong>Is the Pod healthy and Ready?</strong> <code>kubectl get pods -o wide</code></li>
-<li><strong>Does the Pod answer directly?</strong> <code>kubectl exec test -- curl -s POD_IP:PORT</code></li>
+<li><strong>Does the Pod answer directly?</strong> <code>kubectl exec test -- wget -qO- POD_IP:PORT</code></li>
 <li><strong>Does the Service select it?</strong> <code>kubectl get endpointslices</code> or <code>kubectl describe svc NAME</code> (look at Endpoints)</li>
 <li><strong>Is DNS working?</strong> <code>nslookup SERVICE</code> from a test Pod</li>
 <li><strong>Is a NetworkPolicy blocking it?</strong> <code>kubectl get netpol -A</code></li>
 <li><strong>For external access:</strong> Ingress or Gateway rules, controller Pods, NodePort and firewall</li>
 </ol>
-<pre><code>kubectl run t --image=nicolaka/netshoot --rm -it --restart=Never -- bash
+<pre><code>kubectl run t --image=busybox:1.36 --rm -it --restart=Never -- sh
 # inside:
-curl -s web-svc.shop:80
+wget -qO- -T 3 web-svc.shop:80
 nslookup web-svc.shop
-dig +short kubernetes.default.svc.cluster.local</code></pre>
+nslookup kubernetes.default.svc.cluster.local
+cat /etc/resolv.conf</code></pre>
 <table>
 <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
 <tbody>
@@ -929,18 +935,19 @@ Scale the canary up and the old one down as confidence grows. Finer traffic spli
 """),
         L("Helm: installing and managing packaged applications", 8, """
 <p><strong>Helm</strong> is the package manager for Kubernetes. A <strong>chart</strong> is a package of templated manifests; a <strong>release</strong> is one installed instance of a chart; a <strong>repository</strong> hosts charts.</p>
-<pre><code>helm repo add bitnami https://charts.bitnami.com/bitnami
+<pre><code>helm repo add example https://charts.example.com      # the task gives you the real repo URL
 helm repo update
-helm search repo nginx
+helm search repo webapp
 
-helm install web bitnami/nginx -n shop --create-namespace \\
+helm install web example/webapp -n shop --create-namespace \\
   --set replicaCount=3 --set service.type=ClusterIP
-helm install web2 bitnami/nginx -f my-values.yaml        # a values file
+helm install web2 example/webapp -n shop -f my-values.yaml   # a values file
+helm install web3 oci://registry.example.com/charts/webapp --version 1.4.0   # charts in an OCI registry
 
 helm list -A                       # releases in all namespaces
 helm status web -n shop
 helm get values web -n shop        # what you overrode
-helm upgrade web bitnami/nginx -n shop --set replicaCount=5
+helm upgrade web example/webapp -n shop --set replicaCount=5
 helm history web -n shop
 helm rollback web 1 -n shop        # back to revision 1
 helm uninstall web -n shop</code></pre>
@@ -963,7 +970,8 @@ helm uninstall web -n shop</code></pre>
 │   └── kustomization.yaml
 └── overlays/
     └── prod/
-        └── kustomization.yaml</code></pre>
+        ├── kustomization.yaml
+        └── resources-patch.yaml</code></pre>
 <pre><code># base/kustomization.yaml
 resources:
   - deployment.yaml
@@ -974,8 +982,8 @@ resources:
   - ../../base
 namespace: shop-prod
 namePrefix: prod-
-commonLabels:
-  env: prod
+labels:
+  - pairs: { env: prod }   # replaces the deprecated commonLabels
 images:
   - name: nginx
     newTag: "1.28"
@@ -1082,7 +1090,7 @@ kubectl explain pod.spec.containers.resources  # field docs, offline</code></pre
 (for example <code>Ingress</code> v1 needs <code>pathType</code> and a structured <code>backend.service</code>).</p>
 <ul>
 <li>The API server returns <strong>warnings</strong> when you use a deprecated API; read them.</li>
-<li>Use <code>kubectl get CRONJOBS.v1.batch</code> or <code>--raw</code> calls to check which versions are served.</li>
+<li>Use <code>kubectl get cronjobs.v1.batch</code> or <code>--raw</code> calls to check which versions are served.</li>
 <li>Read the deprecation guide in the Kubernetes docs before an upgrade; the exam allows the official documentation.</li>
 </ul>
 <p>Other maintenance you may be asked to do: <code>kubectl rollout restart deployment/web</code> to bounce Pods, <code>kubectl set resources</code>, and <code>kubectl label</code> / <code>annotate</code> to adjust metadata.</p>
@@ -1147,7 +1155,7 @@ spec:
   serviceAccountName: app-sa
   automountServiceAccountToken: false     # opt out if the app never calls the API</code></pre>
 <ul>
-<li>Credentials are delivered as a short-lived, automatically rotated <strong>projected token</strong> mounted at <code>/var/run/secrets/kubernetes.io/serviceaccount</code>. Long-lived token Secrets are no longer created automatically; request one explicitly with <code>kubectl create token app-sa</code> when needed.</li>
+<li>Credentials are delivered as a short-lived, automatically rotated <strong>projected token</strong> mounted at <code>/var/run/secrets/kubernetes.io/serviceaccount</code>. Long-lived token Secrets are no longer created automatically. Get a short-lived token on demand with <code>kubectl create token app-sa</code> (add <code>--duration</code> to change its lifetime); only create a <code>kubernetes.io/service-account-token</code> Secret if you truly need a long-lived one.</li>
 <li>The subject in a binding is written <code>--serviceaccount=NAMESPACE:NAME</code>.</li>
 <li>Prefer namespaced <strong>Roles</strong> over ClusterRoles and avoid broad rules such as <code>*</code>.</li>
 </ul>
