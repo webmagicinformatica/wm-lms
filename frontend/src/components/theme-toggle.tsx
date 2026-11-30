@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
@@ -9,13 +9,21 @@ function applyTheme(theme: Theme) {
   window.localStorage.setItem("theme", theme);
 }
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme | null>(null);
+// The theme lives on <html data-theme> (set before paint by the root
+// layout's script), so read it from there and re-render when it changes.
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    const current = document.documentElement.getAttribute("data-theme") as Theme | null;
-    setTheme(current === "light" ? "light" : "dark");
-  }, []);
+function currentTheme(): Theme {
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+
+export function ThemeToggle() {
+  // null on the server and during hydration, so the placeholder matches.
+  const theme = useSyncExternalStore<Theme | null>(subscribe, currentTheme, () => null);
 
   if (!theme) {
     return (
@@ -34,7 +42,6 @@ export function ThemeToggle() {
       aria-label={`Switch to ${next} mode`}
       onClick={() => {
         applyTheme(next);
-        setTheme(next);
       }}
       className="flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted transition-colors hover:text-foreground"
     >

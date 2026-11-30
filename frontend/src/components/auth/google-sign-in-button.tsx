@@ -84,15 +84,20 @@ export function GoogleSignInButton() {
     // still in flight.
     if (window.google) {
       render();
-    } else {
-      const interval = setInterval(() => {
-        if (window.google) {
-          clearInterval(interval);
-          render();
-        }
-      }, 100);
-      return () => clearInterval(interval);
+      return () => {
+        cancelled = true;
+      };
     }
+    const interval = setInterval(() => {
+      if (window.google) {
+        clearInterval(interval);
+        render();
+      }
+    }, 100);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
   }, [clientId, router]);
 
   if (!clientId) return null;

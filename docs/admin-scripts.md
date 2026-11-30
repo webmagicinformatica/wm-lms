@@ -7,6 +7,7 @@ Run from **Actions → Run a course setup script → Run workflow**. Pick the sc
 |---|---|---|
 | `grant_premium` | Gives one learner Premium Career without payment (test or complimentary accounts). Extends it if they already have Premium. Shows in Admin → Revenue → Premium | `<email or the part before @> [days]`, e.g. `dab8106` (1 year) or `someone@example.com 30` |
 | `resend_failed_reminders` | Re-sends come-back reminder emails that failed on a day (default today, India time), one at a time, with their original link; skips anyone who has since received one | optional `YYYY-MM-DD` |
+| `clear_error_logs` | Deletes Admin → Error log rows logged before a date (India time), e.g. the 29 Nov reminder burst once it is dealt with. Dry run first: prints how many rows would go, by kind. The same thing is in Admin → Error log → Clear errors before | `--before YYYY-MM-DD`, then `--before YYYY-MM-DD --apply` to delete |
 | `find_text` | Read-only: lists where a word or phrase appears in stored site content (every text column), with a snippet | the word or phrase, e.g. `Dabeer` |
 | `remove_dabeer_mentions` | One-off (P2-35): replaces "by dabeer.ai" in course descriptions and the `dabeer-ai-practice` notebook name in a lab with neutral wording. Dry run unless `--apply` | `--apply` to save |
 | `unpublish_sample_jobs` | Sets the 4 sample jobs (Acme Corp, CloudNine Systems, PixelForge, NeuralWorks AI) to draft; nothing deleted | none |

@@ -2,6 +2,23 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 30 Nov 2026
+
+- **Checks on every pull request** (P6-01). A new GitHub Actions workflow, **PR checks**, typechecks, lints and fully
+  builds the website the way the deploy does (with no backend reachable), and on the backend checks the app imports,
+  there is exactly one migration head, migrations run up, down and up again on a fresh Postgres 16, every mock-test
+  pack is valid, and the unit tests pass. How to read a failure: `docs/HANDOFF.md` section 3b.
+- **Security and runtime updates** (P6-02). The website runs on Node 22 LTS (was Node 20, end of life) and Next.js
+  16.4.6 (fixes critical Next.js security advisories); the rich-text editor (Tiptap) and other packages are updated:
+  `npm audit` goes from 48 issues (1 critical, 10 high) to 2 moderate build-time ones. Backend packages with known
+  vulnerabilities are updated (cryptography, Pillow, urllib3, pyasn1 and others). All GitHub Actions workflows use
+  action versions that run on Node 24. What remains and why: `docs/HANDOFF.md` section 3c.
+- **Server error alerts and cleanup** (P6-08). When a new kind of server error appears, the notify address gets an
+  email (what, where, first seen, how many times, link to the Error log), at most once a day per kind; editable as
+  the email trigger **Admin: new kind of server error**. **Error log** shows times in India time and has
+  **Clear errors before <date>** (with a count and a confirm) next to **Clear all**. New admin script
+  `clear_error_logs` (`--before YYYY-MM-DD`, dry run unless `--apply`).
+
 ## 29 Nov 2026
 
 - **Seven new mock test packs** (P2-42 to P2-48, #123): AWS Cloud Practitioner (CLF-C02), Azure Fundamentals (AZ-900),

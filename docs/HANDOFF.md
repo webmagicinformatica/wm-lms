@@ -4,7 +4,7 @@ Everything someone (or a new Claude session on another account) needs to carry o
 Read this first, then `docs/BLUEPRINT.md` (the plan and how we work), `docs/TRACKER.md` (what's done, in progress, next, and what needs the owner)
 and `CLAUDE.md` (the owner's working rules).
 
-Last updated: 29 Nov 2026.
+Last updated: 30 Nov 2026.
 
 ---
 
@@ -49,6 +49,50 @@ Migrations run automatically when the backend container starts (`alembic upgrade
   account can push to GHCR (the compose file pulls `ghcr.io/webmagicinformatica/...`; update the image names if the
   org changes) and that the VM can pull from it.
 
+## 3b. PR checks (P6-01)
+
+`.github/workflows/pr-checks.yml` runs on every pull request to `main` (a new push cancels the older run). Two jobs
+run side by side, each about 3-5 minutes with warm caches (npm, pip and the Next.js build cache are cached):
+
+| Job | Step | What a failure means |
+|---|---|---|
+| Frontend | Typecheck | `tsc --noEmit` found a type error: the log lists `file:line`. |
+| Frontend | Lint | `eslint src` (whole `src`, not only changed files) found a problem. Fix it, or for a rule that can't apply add a one-line `eslint-disable-next-line <rule>` with the reason. |
+| Frontend | Production build (no API) | `next build` with `API_URL` pointing at a closed port, like the deploy image. Usually a page that calls the API while being prerendered: it must render per request (the root layout's `await connection()` does this; don't remove it). |
+| Backend | Import the app | `python -c "import app.main"` failed: a syntax error, a bad import or a missing package in `requirements.txt`. |
+| Backend | One migration head | Two branches each added a migration on the same parent. Set the newer migration's `down_revision` to the other's `revision` (the error names the heads). |
+| Backend | Migrations up, down one, up again | On an empty Postgres 16: `alembic upgrade head`, `downgrade -1`, `upgrade head`. A failure in the middle step means the newest migration's `downgrade()` is broken. |
+| Backend | Validate mock-test packs | A JSON file in `backend/app/scripts/data/mock_tests/` breaks the format (`docs/mock-tests.md`); each problem is listed as an error. |
+| Backend | Unit tests | `pytest` in `backend/tests` (pytest is in `backend/requirements-dev.txt`, not in the production image). |
+
+Open the PR's **Checks** tab → **PR checks** → the red job → the red step; errors are also shown as annotations on
+the summary page. Merges should wait for both jobs to be green. To make it required, the owner can add both checks
+("Frontend", "Backend") under repo **Settings → Branches → Branch protection rule for `main` → Require status checks**.
+
+## 3c. Runtime and dependencies (P6-02, 30 Nov 2026)
+
+- **Frontend image:** `node:22-alpine` (Node 22 LTS; Node 20 is end of life). PR checks build with Node 22 too.
+- **Next.js 16.2.10 → 16.4.6** (and `eslint-config-next` to match): fixes the critical/high Next.js advisories
+  (image optimizer and `use cache` RCEs, Server Action DoS/SSRF, middleware bypass). Build and the standalone
+  server were checked locally on Node 22. The newer lint rules flagged three files, fixed in the same change
+  (`theme-toggle.tsx` and `share-buttons.tsx` read the browser value with `useSyncExternalStore` instead of
+  setting state in an effect; `google-sign-in-button.tsx` now actually cancels on unmount).
+- **Tiptap 3.27 → 3.35** (fixes the `@tiptap/core` advisories) and `npm audit fix` (no `--force`) for the rest:
+  48 reported issues (1 critical, 10 high) down to **2 moderate**. What remains and why:
+  `postcss-selector-parser` (moderate) via `@tailwindcss/typography`; npm's only fix is downgrading typography to
+  0.5.4, a breaking change. It runs only at build time on our own CSS, so it is not reachable by visitors. Recheck
+  with `npm audit` when typography releases a fix.
+- **Backend pins bumped** (pip-audit): anyio 4.14.2, certifi 2026.10.18, cryptography 50.0.0, dnspython 2.9.2,
+  pillow 13.0.0, pyasn1 0.6.5, urllib3 2.8.0. Checked: install with no conflicts on Python 3.12, app import, tests,
+  Fernet, VAPID push signing, JWT, certificate PDF. Python base image stays `python:3.12-slim` (supported to 2028).
+  Two advisories have no fix: `python-jose` 3.5.0 (HMAC key confusion when asymmetric keys are used; we sign only
+  HS256 with a secret, so it doesn't apply) and `ecdsa` 0.19.2 (timing attack on P-256 signing; a python-jose
+  dependency we don't call). Moving JWT to PyJWT would remove both; not urgent.
+- **GitHub Actions** moved to releases that run on Node 24 in every workflow: `actions/checkout@v6`,
+  `docker/setup-buildx-action@v4`, `docker/login-action@v4`, `docker/build-push-action@v7`,
+  `actions/github-script@v8` (PR checks also use `setup-node@v6`, `setup-python@v6`, `cache@v5`). The appleboy
+  SSH/SCP actions are composite/Docker actions, not Node, so they are unchanged.
+
 ## 4. Running it locally (what Claude used)
 
 ```bash
@@ -62,9 +106,11 @@ cd frontend && npm ci
 API_URL=http://localhost:8000 JWT_SECRET_KEY=dev-secret-change-me npx next dev -p 3000
 ```
 
-Checks before a PR: `npx tsc --noEmit -p .` and `npx eslint <changed paths>` in `frontend/`; import-check the backend
-(`python -c "import app.main"`). UI changes were verified with Playwright screenshots (desktop + 390px phone, no
-horizontal scroll). For AI features locally, add an "OpenAI-compatible" connection pointing at a fake server.
+Checks before a PR: `npx tsc --noEmit -p .` and `npx eslint src` in `frontend/`; import-check the backend
+(`python -c "import app.main"`) and run its tests (`pip install -r requirements-dev.txt`, then
+`python -m pytest -q tests` from `backend/`). The same checks run on every PR (section 3b). UI changes were verified
+with Playwright screenshots (desktop + 390px phone, no horizontal scroll). For AI features locally, add an
+"OpenAI-compatible" connection pointing at a fake server.
 
 ## 5. What the site does today (feature map)
 
@@ -187,6 +233,8 @@ Full list and arguments: `docs/admin-scripts.md`. Most useful:
 - `grant_premium` (args `dab8106` or `someone@example.com 30`): give a learner Premium Career without payment.
 - `generate_job_assessments`: AI assessments for all published jobs.
 - `import_mock_tests`: load question banks from `backend/app/scripts/data/mock_tests/`.
+- `clear_error_logs` (args `--before 2026-11-30`, then add `--apply`): delete Error log rows from before a day
+  (India time); dry run first. Use it for the 29 Nov reminder-burst rows once the P2-29 resend is done.
 
 To add a script: put it in `backend/app/scripts/`, add its name to the `options` list **and** the `case` line in
 `.github/workflows/run-course-script.yml`, document it in `docs/admin-scripts.md`.
@@ -270,6 +318,20 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 
 ## 9. Known gotchas
 
+- **Error log and alerts (P6-08).** Every unhandled error goes through `services/error_log.py` `record_error`
+  (the 500 handler in `main.py`, the background loops, mail, Google sync, Premium notifications). Each row gets a
+  `fingerprint`: SHA-1 of exception type + place + top app frame. Place is the matched route template for requests
+  (`GET /api/courses/{slug}`, passed as `route=` by the 500 handler; ids are stripped if it's missing) or
+  `source · method` for background work (paths and ids left out on purpose); the top app frame is the innermost
+  frame under `backend/app/` as `file:function`, no line number, so a deploy doesn't make known errors look new.
+  If no row with the same fingerprint has `alerted_at` in the last 24 hours, it sets `alerted_at` on the new row and
+  queues trigger `server_error_alert` to the notify address (`get_notify_email`), under a per-fingerprint Postgres
+  advisory lock so a burst sends one email. The alert reuses `record_error`'s own session and is wrapped so it can
+  never raise; a failure sending the alert itself is logged (source `mail`, path `server_error_alert: …`) but never
+  alerts again (a context flag plus that path check). Switching the trigger off stops the emails; clearing the log
+  also clears the 24-hour memory. `DELETE /api/admin/errors?before=YYYY-MM-DD` (and `GET /api/admin/errors/count`)
+  work in India days.
+
 - Background emails (`trigger_email`) send at most 4 at a time (`MAX_CONCURRENT_BACKGROUND_EMAILS` in `services/mailer.py`); bulk sends queue rather than exhausting the DB pool (10 + 20).
 
 - The job feed uses `httpx2` (bundled with the anthropic SDK), like `ai_providers.py`; plain `httpx` isn't installed.
@@ -289,7 +351,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   (`lib/public-cache.ts`), so admin edits show at once; everything else (enrollment counts, new reviews' order) can
   be up to 5 minutes old. When adding a public page, use `publicFetch` only for responses that don't depend on who
   is asking.
-- `frontend/src/app/jobs/page.tsx` has a pre-existing lint error (an `<a>` to `/jobs/`).
+- `eslint src` is clean (30 Nov 2026) and PR checks keep it that way.
 - Server Actions body limit is 11 MB (`next.config.ts`) for CV and question-bank uploads.
 - Premium prices are on the PREMIUM row of `subscription_plan_definitions` (`price` = 30 days, `yearly_price` = 1 year),
   not in Site Features.

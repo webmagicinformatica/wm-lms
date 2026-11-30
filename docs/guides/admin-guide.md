@@ -247,3 +247,21 @@ again and save, or choose **Use server settings**.
 
 Weekly job alerts and other emails appear in **Settings → Email & notifications → Send logs** (job alerts
 are logged as `job_alert`).
+
+## Server errors (Error log)
+
+**Settings → System → Error log** lists every unexpected server error (a page or action that broke, a scheduled
+job that failed, an email or Google sync that didn't go through), newest first, in India time. Click
+**Traceback** to see the technical detail to pass on to a developer.
+
+**Error alert emails.** The first time a new *kind* of error appears, the site emails your notify address (the
+Notify email on **Email sending**). A "kind" is the same error in the same place, for example a `KeyError` on the
+course page. The email says what the error is, where it happened, when it was first and last seen, how many times
+it has been logged, and links to the Error log. While the same kind keeps happening you get at most one email a day
+about it, so a burst of failures never floods your inbox. Change the wording or switch the email off in
+**Email triggers → Admin: new kind of server error**.
+
+**Clearing old errors.** Once you've dealt with a batch of errors, pick a date in **Clear errors before** and click
+**Clear**. The page tells you how many errors were logged before that day (India time) and asks you to confirm
+before deleting them; newer errors stay. **Clear all** empties the whole log. Deleting can't be undone. The same
+thing can be run from GitHub Actions (script `clear_error_logs`, see `docs/admin-scripts.md`).
