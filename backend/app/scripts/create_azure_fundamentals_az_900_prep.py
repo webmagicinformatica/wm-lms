@@ -106,7 +106,7 @@ D1_LESSONS = [
     ),
     (
         "Benefits of Cloud Services",
-        "<p>The exam groups cloud benefits into five families. Learn what each word means in practice.</p>"
+        "<p>The skills outline groups cloud benefits into four pairs: high availability and scalability, reliability and predictability, security and governance, and manageability. Learn what each word means in practice.</p>"
         + table(
             ["Benefit", "Meaning", "Azure example"],
             [
@@ -143,12 +143,16 @@ D1_LESSONS = [
         + table(
             ["Layer", "On-premises", "IaaS", "PaaS", "SaaS"],
             [
-                ["Data, accounts, identities, devices", "You", "You", "You", "You"],
-                ["Applications", "You", "You", "You", "Microsoft"],
-                ["Runtime, middleware", "You", "You", "Microsoft", "Microsoft"],
+                ["Information and data", "You", "You", "You", "You"],
+                ["Devices (mobile and PCs)", "You", "You", "You", "You"],
+                ["Accounts and identities", "You", "You", "You", "You"],
+                ["Identity and directory infrastructure", "You", "You", "Shared", "Shared"],
+                ["Applications", "You", "You", "Shared", "Microsoft"],
+                ["Network controls", "You", "You", "Shared", "Microsoft"],
                 ["Operating system", "You", "You", "Microsoft", "Microsoft"],
-                ["Virtual network and hypervisor", "You", "Microsoft", "Microsoft", "Microsoft"],
-                ["Physical hosts, network, datacenter", "You", "Microsoft", "Microsoft", "Microsoft"],
+                ["Physical hosts", "You", "Microsoft", "Microsoft", "Microsoft"],
+                ["Physical network", "You", "Microsoft", "Microsoft", "Microsoft"],
+                ["Physical datacenter", "You", "Microsoft", "Microsoft", "Microsoft"],
             ],
         )
         + "<h3>The three service types</h3>"
@@ -160,7 +164,7 @@ D1_LESSONS = [
                 ["SaaS", "Finished software you use over the internet", "Microsoft 365, Dynamics 365", "You just need the application"],
             ],
         )
-        + "<p>Moving from IaaS to PaaS to SaaS, you manage less and Microsoft manages more, but you gain less control.</p>"
+        + "<p><em>Shared</em> means both sides have duties: for example, in PaaS Microsoft runs the application platform while you configure and secure your own application and its network settings. Moving from IaaS to PaaS to SaaS, you manage less and Microsoft manages more, but you gain less control.</p>"
         "<h3>Worked examples</h3>"
         "<ul>"
         "<li>A team installs SQL Server on an Azure VM: IaaS. They patch the OS and the database. If the same team uses <strong>Azure SQL Database</strong> instead, Microsoft patches both: PaaS.</li>"
@@ -217,36 +221,31 @@ D1_QUIZ = [
         "A company replaces a purchased server room with Azure services billed monthly according to usage. Which type of spending change is this?",
         ["From operational expenditure to capital expenditure", "From capital expenditure to operational expenditure", "From variable cost to fixed cost", "From OpEx to depreciation"],
         1,
-        "Buying hardware is **CapEx**; paying for cloud services as consumed is **OpEx**. The other options describe the reverse or unrelated changes.",
+        "Buying hardware is CapEx; paying for cloud services as consumed is OpEx. The other options describe the reverse or unrelated changes.",
     ),
     Q(
         "A retailer's website needs additional web servers during holiday sales and fewer afterwards, automatically. Which cloud benefit is this?",
         ["Elasticity", "Data sovereignty", "Disaster recovery", "Governance"],
         0,
-        "**Elasticity** is automatic scaling out and in with demand. Governance is about rules, disaster recovery is about recovering from loss, and data sovereignty is about data location.",
+        "Elasticity is automatic scaling out and in with demand. Governance is about rules, disaster recovery is about recovering from loss, and data sovereignty is about data location.",
     ),
     Q(
         "A company hosts a custom application on Azure virtual machines. Which task is Microsoft responsible for?",
         ["Installing operating system updates on the VMs", "Managing user accounts of the application", "Maintaining the physical hosts and datacenter facilities", "Configuring the application's firewall rules"],
         2,
-        "Microsoft is always responsible for the **physical hosts and facilities**. With IaaS the customer handles the guest OS, applications, accounts and configuration.",
+        "Microsoft is always responsible for the physical hosts and facilities. With IaaS the customer handles the guest OS, applications, accounts and configuration.",
     ),
     Q(
-        "Which statement describes a hybrid cloud?",
-        [
-            "All resources are in a single public cloud region",
-            "A mix of on-premises or private cloud resources connected to a public cloud",
-            "Resources only used by one organisation in its own datacenter",
-            "A cloud where the customer manages the physical hosts",
-        ],
-        1,
-        "**Hybrid** combines private (or on-premises) resources with public cloud, connected together. The other options describe public cloud, private cloud and on-premises respectively.",
+        "A company ran some workloads in its own datacenter connected to Azure. It has now moved everything to Azure and closed the datacenter. Which cloud model does it use now?",
+        ["Hybrid cloud", "Private cloud", "Public cloud", "Multi-region private cloud"],
+        2,
+        "With every workload in Azure and no on-premises resources left, the company uses the public cloud: hardware owned by the provider and shared, with logical isolation, by many customers. Before the move, the mix of its own datacenter and Azure was hybrid; a private cloud would be used by one organisation only.",
     ),
     Q(
-        "A developer wants to run a small function whenever a file is uploaded, pay only for the execution time, and never manage servers. Which option fits BEST?",
-        ["Azure Virtual Machines", "Azure Functions", "Azure Virtual Network", "Azure Dedicated Host"],
+        "Which statement about serverless computing in Azure is correct?",
+        ["No physical servers are involved at all", "You do not provision or manage servers, and you typically pay only when your code runs", "You must choose and patch the operating system", "It runs only in your own datacenter"],
         1,
-        "**Azure Functions** is serverless and event-driven with consumption-based billing. VMs and dedicated hosts require server management; a virtual network is a networking resource, not compute.",
+        "Serverless still runs on servers, but Azure provisions, scales and maintains them, and consumption plans bill per execution. You do not patch an OS (that is IaaS), and services such as Azure Functions run in Azure.",
     ),
 ]
 
@@ -261,7 +260,7 @@ D2_LESSONS = [
                 ["Datacenter", "A physical building with servers, power, cooling and networking", "You never choose one directly"],
                 ["Region", "A set of datacenters deployed in a latency-defined perimeter and connected by a dedicated network", "You choose a region when you create most resources"],
                 ["Availability zone", "A physically separate location within a region, with independent power, cooling and networking", "Regions that support zones have at least three; protects against datacenter failure"],
-                ["Region pair", "Two regions in the same geography, usually at least 300 miles apart", "Updates are rolled out to one region of a pair at a time; recovery of one region is prioritised in a widespread outage"],
+                ["Region pair", "Two regions in the same geography, usually at least 300 miles apart", "Updates are rolled out to one region of a pair at a time; recovery of one region is prioritised in a widespread outage. Some newer regions have no pair and rely on availability zones"],
                 ["Sovereign region", "Isolated instances for specific compliance or government needs", "Azure Government (US) and Azure operated by 21Vianet (China)"],
             ],
         )
@@ -369,7 +368,7 @@ az network vnet create -g rg-demo -n vnet-main --address-prefix 10.0.0.0/16 \\
     ),
     (
         "Storage Services, Tiers and Redundancy",
-        "<h3>Azure Storage services (in a storage account)</h3>"
+        "<h3>Azure Storage services</h3>"
         + table(
             ["Service", "Stores", "Use for"],
             [
@@ -377,7 +376,17 @@ az network vnet create -g rg-demo -n vnet-main --address-prefix 10.0.0.0/16 \\
                 ["Azure Files", "Managed file shares (SMB and NFS)", "Replace file servers, lift and shift apps"],
                 ["Queue Storage", "Messages", "Decouple application components"],
                 ["Table Storage", "NoSQL key-attribute data", "Flexible, low-cost structured data"],
-                ["Managed disks", "Block storage for VMs", "VM operating system and data disks"],
+                ["Azure managed disks", "Block storage for VMs (managed by Azure, not created inside your storage account)", "VM operating system and data disks"],
+            ],
+        )
+        + "<p>Blobs, files, queues and tables live in a <strong>storage account</strong>, which has a globally unique name and its own endpoint, such as <code>https://stdemo2026web.blob.core.windows.net</code>.</p>"
+        + table(
+            ["Storage account type", "Supports", "Use for"],
+            [
+                ["Standard general-purpose v2", "Blob (including Data Lake Storage), Files, Queue, Table", "Most scenarios; the default choice"],
+                ["Premium block blobs", "Block blobs", "High transaction rates or low latency"],
+                ["Premium file shares", "Azure Files", "Enterprise or high-performance file shares"],
+                ["Premium page blobs", "Page blobs", "Page blob workloads only"],
             ],
         )
         + "<h3>Access tiers for blobs</h3>"
@@ -490,34 +499,34 @@ az storage account create -g rg-demo -n stdemo2026web --sku Standard_GZRS --kind
 
 D2_QUIZ = [
     Q(
-        "A company wants a policy to apply automatically to ten Azure subscriptions. Where should it assign the policy?",
-        ["A resource group in one subscription", "A management group that contains the subscriptions", "Each virtual machine", "A storage account"],
-        1,
-        "Policies assigned to a **management group** are inherited by all subscriptions beneath it. Assigning to a resource group or a single resource covers only that scope.",
+        "A team placed all resources for a short project in a dedicated resource group. When the project ends, what is the quickest way to remove every resource?",
+        ["Delete the resource group", "Delete the management group above the subscription", "Remove all tags from the resources", "Apply a ReadOnly lock"],
+        0,
+        "Deleting a resource group deletes every resource inside it in one action. You cannot delete a management group that still contains subscriptions, tags only label resources, and a ReadOnly lock would stop changes rather than remove anything.",
     ),
     Q(
         "Which Azure feature places virtual machines in physically separate datacenters within one region to protect against a datacenter failure?",
         ["Availability sets", "Availability zones", "Resource locks", "Region pairs"],
         1,
-        "**Availability zones** are separate locations (own power, cooling, networking) within a region. Availability sets spread VMs within a datacenter, and region pairs are about different regions.",
+        "Availability zones are separate locations (own power, cooling, networking) within a region. Availability sets spread VMs within a datacenter, and region pairs are about different regions.",
     ),
     Q(
-        "A company needs a private, high-bandwidth connection between its office and Azure that does not travel over the public internet. Which service fits?",
-        ["Azure VPN Gateway", "Azure ExpressRoute", "VNet peering", "Azure DNS"],
-        1,
-        "**ExpressRoute** uses a private connection through a provider. VPN Gateway tunnels over the internet, peering connects VNets to each other, and DNS resolves names.",
+        "Virtual machines must reach an Azure SQL database through a private IP address inside their virtual network, and public access to the database must be disabled. What should be used?",
+        ["A private endpoint (Azure Private Link)", "The database's public endpoint with a firewall rule", "Azure DNS public zones", "VNet peering to a second virtual network"],
+        0,
+        "A private endpoint gives the service a private IP address in your virtual network, so traffic stays private and public access can be turned off. A public endpoint is still reachable from the internet, Azure DNS only resolves names, and peering connects virtual networks to each other, not to a PaaS service.",
     ),
     Q(
         "Data must stay available even if an entire Azure region is lost, and the application needs to read from the secondary region when needed. Which redundancy option fits?",
         ["LRS", "ZRS", "RA-GRS", "Cool tier"],
         2,
-        "**RA-GRS** replicates to a paired region and allows read access to the secondary. LRS and ZRS stay within one region, and the access tier is about cost, not redundancy.",
+        "RA-GRS replicates to a paired region and allows read access to the secondary. LRS and ZRS stay within one region, and the access tier is about cost, not redundancy.",
     ),
     Q(
         "An administrator wants a user to be able to create and manage VMs in a resource group but not to grant access to others. Which built-in role should be assigned at the resource group scope?",
         ["Owner", "Reader", "Contributor", "User Access Administrator"],
         2,
-        "**Contributor** can create and manage resources but cannot assign roles. Owner can also grant access, Reader can only view, and User Access Administrator only manages access.",
+        "Contributor can create and manage resources but cannot assign roles. Owner can also grant access, Reader can only view, and User Access Administrator only manages access.",
     ),
 ]
 
@@ -597,7 +606,7 @@ az tag update --resource-id /subscriptions/<id>/resourceGroups/rg-demo --operati
         + code("az lock create --name no-delete --lock-type CanNotDelete --resource-group rg-prod")
         + "<h3>Microsoft Purview</h3>"
         "<p>A family of solutions for data governance, risk and compliance: map and catalogue data sources, classify sensitive data, trace lineage and help meet regulatory requirements across on-premises, multicloud and SaaS data.</p>"
-        "<p>Microsoft publishes its audit reports and compliance documentation on the Service Trust Portal. Azure Blueprints, an older way to package governance artifacts, is being retired; Azure Policy, RBAC and templates now cover that need.</p>"
+        "<p>Microsoft publishes its audit reports and compliance documentation on the Service Trust Portal. Azure Blueprints, an older preview service for packaging governance artifacts, is being retired (no new blueprints since July 2026, fully retired by 31 January 2027); use Azure Policy, RBAC, template specs and deployment stacks instead. It is no longer part of the exam.</p>"
         + tip("Policy answers \"are my resources configured to the rules?\". RBAC answers \"who may act?\". Locks answer \"can this be deleted by mistake?\".")
         + trap("Azure Policy can <em>stop a deployment</em> that breaks a rule; it does not grant permissions. A user with Owner rights still cannot delete a resource that has a CanNotDelete lock.")
     ),
@@ -623,7 +632,7 @@ az group create --name rg-demo --location centralindia
 New-AzResourceGroup -Name rg-demo -Location centralindia
 """
         )
-        + "<p>Cloud Shell keeps your files in an Azure Files share so they persist between sessions.</p>"
+        + "<p>If you attach a storage account, Cloud Shell keeps your files in an Azure Files share so they persist between sessions; you can also start it without storage for a quick, temporary session.</p>"
         "<h3>Azure Arc</h3>"
         "<p><strong>Azure Arc</strong> extends Azure management to resources <em>outside</em> Azure: on-premises or other clouds' Windows and Linux servers, Kubernetes clusters, and data services. "
         "They are projected into Azure Resource Manager, so you can organise them with tags and resource groups, govern them with Azure Policy, secure them with Defender for Cloud and monitor them with Azure Monitor.</p>"
@@ -721,28 +730,28 @@ az monitor metrics alert create -g rg-demo -n high-cpu \\
 
 D3_QUIZ = [
     Q(
-        "A project manager wants to estimate the monthly cost of a planned solution before deploying anything. Which tool should be used?",
-        ["Microsoft Cost Management", "Azure Pricing calculator", "Azure Service Health", "Azure Monitor"],
-        1,
-        "The **pricing calculator** estimates future costs from configuration choices. Cost Management analyses actual spend, Service Health reports service issues, and Monitor collects telemetry.",
+        "A finance team wants Azure cost reports grouped by department, even though each department's resources are spread across several resource groups. What should be applied to the resources?",
+        ["Tags such as Department=Finance", "Resource locks", "Availability zones", "Azure Arc"],
+        0,
+        "Tags are name-value labels that Cost Management can group and filter by, across resource groups and subscriptions. Locks prevent deletion or change, availability zones are about resilience, and Arc manages resources outside Azure.",
     ),
     Q(
-        "An organisation wants to prevent anyone, even resource owners, from accidentally deleting a production resource group's contents. What should be applied?",
-        ["A CanNotDelete resource lock", "A tag named Protected", "The Reader role", "An Azure Advisor recommendation"],
-        0,
-        "A **CanNotDelete lock** blocks deletion for all users until removed. Tags do not enforce anything, the Reader role would also stop legitimate changes, and Advisor only recommends.",
+        "What is the effect of a ReadOnly resource lock on a resource group?",
+        ["Only owners can still modify the resources", "Authorised users can read the resources, but no one can modify or delete them until the lock is removed", "Resources in the group are backed up automatically", "Only deletion is blocked; changes are still allowed"],
+        1,
+        "A ReadOnly lock blocks changes and deletions for everyone, including owners, until the lock is removed; reading is still allowed. Blocking only deletion describes a CanNotDelete lock, and locks have nothing to do with backups.",
     ),
     Q(
         "A company must ensure that new resources can only be created in two approved regions. Which Azure service enforces this?",
         ["Azure Policy", "Azure Arc", "Azure Cloud Shell", "Microsoft Entra Domain Services"],
         0,
-        "**Azure Policy** can deny deployments outside approved locations and report compliance. Arc manages external resources, Cloud Shell is a command environment, and Domain Services provides managed domain controllers.",
+        "Azure Policy can deny deployments outside approved locations and report compliance. Arc manages external resources, Cloud Shell is a command environment, and Domain Services provides managed domain controllers.",
     ),
     Q(
-        "A team has Linux servers in another cloud provider and wants to manage them with Azure Policy and Azure Monitor. Which service enables this?",
-        ["Azure Migrate", "Azure Arc", "Azure Data Box", "Azure File Sync"],
+        "An administrator wants an alert when an Azure service issue or planned maintenance affects the specific resources in their subscription. Which service should they use?",
+        ["Azure Advisor", "Azure Service Health", "Azure Policy", "Pricing calculator"],
         1,
-        "**Azure Arc** projects servers outside Azure into Azure Resource Manager so Azure governance and monitoring tools apply. Migrate and Data Box move workloads or data, and File Sync caches file shares.",
+        "Azure Service Health gives a personalised view of service issues, planned maintenance and health advisories that affect your resources, and can raise alerts. Advisor gives improvement recommendations, Policy enforces rules, and the pricing calculator estimates costs.",
     ),
     Q(
         "Which statement about Azure Resource Manager (ARM) templates is true?",
@@ -753,7 +762,7 @@ D3_QUIZ = [
             "They are used to enforce access with RBAC",
         ],
         1,
-        "ARM templates are **declarative and idempotent**: you describe the desired end state and ARM reconciles it. They can be deployed with the CLI, PowerShell, pipelines and more, and RBAC is a separate feature.",
+        "ARM templates are declarative and idempotent: you describe the desired end state and ARM reconciles it. They can be deployed with the CLI, PowerShell, pipelines and more, and RBAC is a separate feature.",
     ),
 ]
 

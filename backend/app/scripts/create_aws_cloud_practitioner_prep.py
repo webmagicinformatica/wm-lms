@@ -100,11 +100,11 @@ D1_LESSONS = [
             [
                 ["IaaS", "OS, runtime, apps, data", "Amazon EC2"],
                 ["PaaS", "Your code and data", "AWS Elastic Beanstalk, Amazon RDS"],
-                ["SaaS", "Just use the software", "Amazon Connect (cloud contact center), Amazon WorkSpaces Secure Browser"],
+                ["SaaS", "Just use the software", "Amazon Connect (cloud contact center); SaaS products bought through AWS Marketplace"],
             ],
         )
-        + "<p>Deployment models: <strong>cloud</strong> (everything on AWS), <strong>hybrid</strong> (cloud connected to on-premises) and "
-        "<strong>on-premises</strong> (private data center, including AWS Outposts, which brings AWS infrastructure to your site).</p>"
+        + "<p>Deployment models: <strong>cloud</strong> (everything on AWS), <strong>hybrid</strong> (cloud connected to on-premises, for example with "
+        "AWS Outposts, which brings AWS infrastructure to your own site) and <strong>on-premises</strong> (a private data center, sometimes called a private cloud).</p>"
         + trap("\"Stop paying for software licences\" is not one of the six advantages, and AWS does not remove all licence costs."),
     ),
     (
@@ -171,7 +171,8 @@ D1_LESSONS = [
         "<li><strong>AWS Migration Hub</strong>: one place to track migrations.</li>"
         "<li><strong>AWS Application Migration Service</strong>: rehost servers.</li>"
         "<li><strong>AWS Database Migration Service (DMS)</strong>: move databases with continuous replication; the <strong>Schema Conversion Tool (SCT)</strong> converts schemas between engines.</li>"
-        "<li><strong>AWS DataSync</strong>: move large amounts of file data over the network. For offline transfer, AWS has offered Snow-family devices; check the availability of each device, as some are closed to new customers.</li>"
+        "<li><strong>AWS DataSync</strong>: move large amounts of file data over the network, the recommended choice for new customers.</li>"
+        "<li><strong>AWS Snowball Edge</strong>: a physical device for offline transfer and edge computing. The exam guide still names it, but since November 2025 it is available only to existing customers (Snowcone and Snowmobile are retired); AWS now points new customers to DataSync, AWS Data Transfer Terminal or partner solutions.</li>"
         "</ul>"
         + tip("Same engine, different location (for example Oracle to Oracle on RDS) uses DMS alone. A different engine (Oracle to Aurora PostgreSQL) needs SCT for the schema plus DMS for the data.")
     ),
@@ -229,25 +230,25 @@ D1_QUIZ = [
         "A news site sees traffic spike during elections and drop to a trickle afterwards. It wants capacity to follow demand in both directions automatically. Which cloud property describes this?",
         ["Elasticity", "Durability", "Data sovereignty", "Fault isolation"],
         0,
-        "**Elasticity** is automatic growth and shrinkage with demand. Durability is about not losing data, data sovereignty is about where data lives, and fault isolation is about limiting the blast radius of failures.",
+        "Elasticity is automatic growth and shrinkage with demand. Durability is about not losing data, data sovereignty is about where data lives, and fault isolation is about limiting the blast radius of failures.",
     ),
     Q(
         "A team reviews a workload and decides to define all infrastructure in templates so every change is repeatable and peer reviewed. Which Well-Architected pillar does this most directly support?",
         ["Cost optimization", "Operational excellence", "Sustainability", "Performance efficiency"],
         1,
-        "\"Perform operations as code\" is a design principle of **operational excellence**. Templates also help other pillars, but this is where AWS places the principle.",
+        "\"Perform operations as code\" is a design principle of operational excellence. Templates also help other pillars, but this is where AWS places the principle.",
     ),
     Q(
         "A company moves a self-managed MySQL server running on a VM to Amazon RDS for MySQL without changing the application. Which migration strategy is this?",
         ["Retire", "Rehost", "Replatform", "Repurchase"],
         2,
-        "Moving to a managed database with minor optimisation and no re-architecture is **replatform** (lift, tinker and shift). Rehost would move the VM as it is, and repurchase would swap to a different product.",
+        "Moving to a managed database with minor optimisation and no re-architecture is replatform (lift, tinker and shift). Rehost would move the VM as it is, and repurchase would swap to a different product.",
     ),
     Q(
         "Which AWS CAF perspective focuses on training staff and managing organisational change?",
         ["Platform", "Operations", "People", "Governance"],
         2,
-        "The **People** perspective covers culture, skills and change management. Platform is architecture, Operations is running workloads, and Governance is portfolio and risk management.",
+        "The People perspective covers culture, skills and change management. Platform is architecture, Operations is running workloads, and Governance is portfolio and risk management.",
     ),
     Q(
         "Which statement about moving to managed services such as Amazon RDS is MOST accurate?",
@@ -427,36 +428,31 @@ D2_QUIZ = [
         "A company runs a database on Amazon RDS. Which task is the company's responsibility under the shared responsibility model?",
         ["Patching the database engine software", "Replacing failed storage hardware", "Deciding who can connect and which data to store", "Maintaining the hypervisor"],
         2,
-        "For RDS, AWS patches the engine and runs the hardware and hypervisor. The customer remains responsible for **access, security group settings and the data itself**.",
+        "For RDS, AWS patches the engine and runs the hardware and hypervisor. The customer remains responsible for access, security group settings and the data itself.",
     ),
     Q(
-        "An application on an EC2 instance must read objects from an S3 bucket. What is the MOST secure way to give it access?",
-        [
-            "Store an IAM user's access keys in the application code",
-            "Attach an IAM role to the instance with a policy for that bucket",
-            "Use the root user's access keys",
-            "Make the bucket public",
-        ],
-        1,
-        "An **IAM role** supplies temporary credentials automatically and keeps secrets out of code. Embedded keys can leak, root keys should not exist, and a public bucket exposes the data to everyone.",
+        "A developer accidentally pushed an IAM user's access keys to a public code repository. What should be done FIRST?",
+        ["Deactivate and delete the exposed access keys, then issue new credentials if still needed", "Make the repository private and keep using the same keys", "Enable versioning on every S3 bucket", "Ask AWS Support to change the account ID"],
+        0,
+        "Exposed keys must be treated as compromised: deactivate and delete them immediately, then review CloudTrail for misuse. Hiding the repository does not undo the leak, S3 versioning is unrelated, and account IDs cannot be changed. Better still, use IAM roles so long-term keys are not needed.",
     ),
     Q(
         "Which service continuously analyses CloudTrail events, VPC Flow Logs and DNS logs to identify potential threats such as unusual API activity?",
         ["Amazon Inspector", "Amazon GuardDuty", "AWS Artifact", "AWS Shield Standard"],
         1,
-        "**Amazon GuardDuty** is the threat detection service built on those data sources. Inspector scans workloads for vulnerabilities, Artifact provides compliance reports, and Shield protects against DDoS.",
+        "Amazon GuardDuty is the threat detection service built on those data sources. Inspector scans workloads for vulnerabilities, Artifact provides compliance reports, and Shield protects against DDoS.",
     ),
     Q(
         "A security team needs to find out which IAM user deleted an S3 bucket yesterday. Which service records this?",
         ["AWS Config", "Amazon CloudWatch metrics", "AWS CloudTrail", "AWS Trusted Advisor"],
         2,
-        "**CloudTrail** records API calls with identity, time and source IP. Config tracks resource configuration changes, CloudWatch handles metrics and alarms, and Trusted Advisor gives best-practice recommendations.",
+        "CloudTrail records API calls with identity, time and source IP. Config tracks resource configuration changes, CloudWatch handles metrics and alarms, and Trusted Advisor gives best-practice recommendations.",
     ),
     Q(
         "Which of the following can only be done with the AWS account root user?",
         ["Launching an EC2 instance", "Creating an IAM user", "Closing the AWS account", "Creating an S3 bucket"],
         2,
-        "**Closing the account** requires the root user, as do changing account settings and the Support plan. IAM users with the right permissions can launch instances, create users and create buckets.",
+        "Closing the account requires the root user, as do changing account settings and the Support plan. IAM users with the right permissions can launch instances, create users and create buckets.",
     ),
 ]
 
@@ -603,7 +599,7 @@ def lambda_handler(event, context):
                 ["S3 Glacier Deep Archive", "Cheapest, long-term retention, retrieval within hours"],
             ],
         )
-        + "<p><strong>Lifecycle policies</strong> automate moves between classes and expiry. For example, move to Glacier after 90 days and delete after seven years:</p>"
+        + "<p><strong>Lifecycle policies</strong> automate moves between classes and expiry. For example, move log files to S3 Glacier Flexible Retrieval (API name <code>GLACIER</code>) after 90 days and delete them after seven years:</p>"
         + code(
             """
 {
@@ -686,7 +682,7 @@ def lambda_handler(event, context):
                 ["Amazon Athena", "Run SQL directly on data in S3, pay per query"],
                 ["Amazon Kinesis", "Collect and process streaming data in real time"],
                 ["AWS Glue", "Serverless data integration and ETL, with a data catalog"],
-                ["Amazon QuickSight", "Business intelligence dashboards (AWS has been folding it into Amazon Quick Suite)"],
+                ["Amazon QuickSight", "Business intelligence dashboards (now part of Amazon Quick Suite as Amazon Quick Sight)"],
                 ["Amazon Redshift", "Data warehouse"],
             ],
         )
@@ -704,7 +700,7 @@ def lambda_handler(event, context):
         "<li>CI/CD: <strong>CodeBuild</strong> (build and test), <strong>CodeDeploy</strong> (deploy), <strong>CodePipeline</strong> (orchestrate), <strong>CodeArtifact</strong> (package repository).</li>"
         "<li><strong>AWS X-Ray</strong> traces requests through distributed applications to find bottlenecks; <strong>AWS AppConfig</strong> deploys configuration safely.</li>"
         "<li>The guide also names Cloud9 and CodeStar. Cloud9 is closed to new customers and CodeStar is discontinued, so know them by name only.</li>"
-        "<li><strong>Amazon WorkSpaces</strong>: virtual desktops. <strong>Amazon AppStream 2.0</strong>: stream desktop applications to a browser.</li>"
+        "<li><strong>Amazon WorkSpaces</strong>: virtual desktops. <strong>Amazon AppStream 2.0</strong> (renamed Amazon WorkSpaces Applications in November 2025; the exam guide uses the old name): stream desktop applications to a browser.</li>"
         "<li><strong>AWS Amplify</strong> and <strong>AWS AppSync</strong>: front-end, mobile and GraphQL back ends.</li>"
         "<li><strong>AWS IoT Core</strong> and <strong>IoT Greengrass</strong>: connect and manage IoT devices.</li>"
         "<li><strong>Amazon Connect</strong>: cloud contact center. <strong>Amazon SES</strong>: email sending.</li>"
@@ -719,31 +715,31 @@ D3_QUIZ = [
         "A company wants its development, test and production environments to be identical and re-creatable on demand. Which approach fits BEST?",
         ["Click through the console for each environment", "Define the environment in a CloudFormation template", "Write down the steps in a wiki", "Copy the root user's settings between accounts"],
         1,
-        "**Infrastructure as code** (CloudFormation) makes environments repeatable and reviewable. Manual console work and wiki instructions drift, and root settings are not a deployment mechanism.",
+        "Infrastructure as code (CloudFormation) makes environments repeatable and reviewable. Manual console work and wiki instructions drift, and root settings are not a deployment mechanism.",
     ),
     Q(
         "An application must keep running if a single data center fails, within one Region. What should the architect do?",
         ["Run all instances in one Availability Zone", "Deploy across multiple Availability Zones behind a load balancer", "Use one very large instance", "Place the instances in an edge location"],
         1,
-        "Spreading across **multiple AZs** behind a load balancer removes the single data center as a point of failure. A single AZ or single instance does not, and you cannot run instances in edge locations.",
+        "Spreading across multiple AZs behind a load balancer removes the single data center as a point of failure. A single AZ or single instance does not, and you cannot run instances in edge locations.",
     ),
     Q(
         "Which storage choice is a shared file system that many Linux EC2 instances in different Availability Zones can mount at the same time?",
         ["Amazon EBS", "EC2 instance store", "Amazon EFS", "Amazon S3 Glacier Deep Archive"],
         2,
-        "**Amazon EFS** is a managed NFS file system usable from many instances across AZs. EBS attaches to one instance in one AZ, instance store is temporary, and Glacier Deep Archive is an archive tier.",
+        "Amazon EFS is a managed NFS file system usable from many instances across AZs. EBS attaches to one instance in one AZ, instance store is temporary, and Glacier Deep Archive is an archive tier.",
     ),
     Q(
-        "A company wants SQL queries on log files stored in Amazon S3 without loading the data into a database or managing servers. Which service should it use?",
-        ["Amazon Athena", "Amazon ElastiCache", "AWS Direct Connect", "Amazon Lightsail"],
+        "An order service must hand work to a slower invoicing service without losing orders when invoicing is busy or briefly offline. Which service should sit between them?",
+        ["Amazon SQS", "Amazon Route 53", "AWS Glue", "Amazon Lightsail"],
         0,
-        "**Amazon Athena** queries data in S3 in place using SQL and is serverless. ElastiCache is an in-memory cache, Direct Connect is network connectivity, and Lightsail is simple virtual servers.",
+        "Amazon SQS is a message queue that buffers work and decouples producers from consumers, so messages wait until the invoicing service can process them. Route 53 is DNS, Glue is data integration (ETL), and Lightsail provides simple virtual servers.",
     ),
     Q(
-        "Application servers in a private subnet need to download operating system updates from the internet but must not be reachable from the internet. What should be added?",
-        ["An internet gateway attached to the private subnet's route table", "A NAT gateway in a public subnet", "A public IP address on every server", "A Network ACL that allows all inbound traffic"],
-        1,
-        "A **NAT gateway** in a public subnet allows outbound connections from private subnets without allowing inbound connections from the internet. The other options would expose the servers.",
+        "EC2 instances in a private subnet must read objects from Amazon S3, and the security team does not want this traffic to cross the public internet. What should be added to the VPC?",
+        ["A VPC endpoint for Amazon S3", "An internet gateway", "Amazon CloudFront", "AWS Global Accelerator"],
+        0,
+        "A VPC endpoint (for S3, a gateway endpoint) lets instances reach the service privately over the AWS network. An internet gateway sends traffic over the internet, and CloudFront and Global Accelerator speed up delivery to end users rather than providing private access from a VPC.",
     ),
 ]
 
@@ -758,7 +754,7 @@ D4_LESSONS = [
             ["Option", "How it works", "Best for", "Savings"],
             [
                 ["On-Demand", "Pay per second or hour, no commitment", "Unpredictable or short-term workloads", "Baseline price"],
-                ["Savings Plans", "Commit to an amount of usage (per hour) for 1 or 3 years; flexible across instance families (Compute Savings Plans)", "Steady usage that may change shape", "Up to 72%"],
+                ["Savings Plans", "Commit to a consistent amount of spend (dollars per hour) for 1 or 3 years; Compute Savings Plans also apply across instance families, Regions, Fargate and Lambda", "Steady usage that may change shape", "Up to 72%"],
                 ["Reserved Instances", "Commit to a specific instance configuration for 1 or 3 years", "Steady, predictable usage", "Up to 72%"],
                 ["Spot Instances", "Use spare capacity; AWS can reclaim with two minutes' notice", "Fault-tolerant, flexible work such as batch jobs", "Up to 90%"],
                 ["Dedicated Hosts", "A physical server fully for you, with visibility of sockets and cores", "Bring-your-own server-bound licences, compliance", "Costlier"],
@@ -794,7 +790,7 @@ D4_LESSONS = [
                 ["AWS Pricing Calculator", "How much will this architecture cost? (an estimate before you build)"],
                 ["AWS Cost Explorer", "What have I spent and why? View and forecast usage and costs over time, filter by service or tag"],
                 ["AWS Budgets", "Tell me when cost or usage goes over a threshold (alerts and optional actions)"],
-                ["AWS Cost and Usage Report (CUR)", "The most detailed billing data, delivered to S3, for analysis"],
+                ["AWS Cost and Usage Report (CUR)", "The most detailed billing data, delivered to S3 for analysis (now exported as CUR 2.0 through AWS Data Exports)"],
                 ["AWS Billing Conductor", "Customised billing and showback for resellers and internal charges"],
                 ["Billing and Cost Management console / bills", "Invoices and payment details"],
                 ["AWS Compute Optimizer", "Which instances are over-provisioned?"],
@@ -831,8 +827,9 @@ aws ce get-cost-and-usage --time-period Start=2026-10-01,End=2026-11-01 \\
                 ["Enterprise", "Adds a designated Technical Account Manager", "Business-critical system down within 15 minutes; concierge-style support"],
             ],
         )
-        + "<p>AWS also publishes newer plan names on its Support page: <strong>Business Support+</strong>, <strong>Enterprise Support</strong> and "
-        "<strong>Unified Operations</strong>. Check the current AWS Support plans page for details. If a question lists the names from the exam guide, answer with the guide's wording; the principle is the same: more money buys faster response and more hands-on help.</p>"
+        + "<p><strong>What changed in the real world.</strong> In December 2025 AWS introduced new plans: <strong>Business Support+</strong>, <strong>Enterprise Support</strong> and "
+        "<strong>Unified Operations</strong>. Developer and Business Support closed to new subscriptions then and end on 1 January 2027; Enterprise On-Ramp is being replaced too. "
+        "The exam questions still use the plan names in the exam guide, so answer with the guide's wording. The principle is the same: more money buys faster response and more hands-on help. Check the current AWS Support plans page before buying a plan.</p>"
         "<h3>Tools that watch your environment</h3>"
         "<ul>"
         "<li><strong>AWS Trusted Advisor</strong>: checks across cost optimization, performance, security, fault tolerance, service limits and operational excellence. Which checks you can see depends on your plan.</li>"
@@ -841,7 +838,7 @@ aws ce get-cost-and-usage --time-period Start=2026-10-01,End=2026-11-01 \\
         "<h3>Finding answers and help</h3>"
         "<ul>"
         "<li>Documentation, whitepapers and blogs on aws.amazon.com; <strong>AWS Prescriptive Guidance</strong>, <strong>AWS Knowledge Center</strong>, <strong>AWS re:Post</strong>.</li>"
-        "<li><strong>AWS Professional Services</strong> and <strong>AWS Solutions Architects</strong> offer technical assistance; <strong>AWS Managed Services</strong> operates your AWS environment for you; <strong>AWS IQ</strong> connects you with certified freelancers.</li>"
+        "<li><strong>AWS Professional Services</strong> and <strong>AWS Solutions Architects</strong> offer technical assistance; <strong>AWS Managed Services</strong> operates your AWS environment for you. The exam guide also names <strong>AWS IQ</strong>, a marketplace of certified freelancers; AWS discontinued it in May 2026 and now points customers to professional services listed in AWS Marketplace.</li>"
         "<li><strong>AWS Partner Network</strong>: independent software vendors and system integrators who build and deliver solutions. Partners benefit from training, events and co-selling.</li>"
         "<li><strong>AWS Marketplace</strong>: a catalogue of third-party software and services with consolidated AWS billing and governance controls.</li>"
         "<li>Report abuse of AWS resources to <strong>AWS Trust and Safety</strong>.</li>"
@@ -853,10 +850,10 @@ aws ce get-cost-and-usage --time-period Start=2026-10-01,End=2026-11-01 \\
 
 D4_QUIZ = [
     Q(
-        "A company runs a nightly data-processing job that can be interrupted and restarted without harm. Which EC2 purchasing option is MOST cost-effective?",
-        ["On-Demand Instances", "Dedicated Hosts", "Spot Instances", "Capacity Reservations"],
+        "A company will run a database on the same EC2 instance type in one Region, 24 hours a day, for the next three years. Which purchasing option gives a large discount for this steady usage?",
+        ["On-Demand Instances", "Spot Instances", "Reserved Instances with a 3-year term", "Capacity Reservations"],
         2,
-        "**Spot Instances** offer the deepest discounts for interruption-tolerant work. On-Demand costs more, Dedicated Hosts are for licensing or compliance, and Capacity Reservations do not reduce price.",
+        "Reserved Instances (like Savings Plans) give up to 72 percent off in exchange for a 1- or 3-year commitment, ideal for steady, predictable usage. On-Demand has no discount, Spot can be interrupted (not suitable for a database that must stay up), and a Capacity Reservation guarantees capacity but no discount by itself.",
     ),
     Q(
         "Which statement about AWS data transfer pricing is correct?",
@@ -867,25 +864,25 @@ D4_QUIZ = [
             "Data transferred out to the internet is free without limit",
         ],
         0,
-        "Inbound transfer from the internet is generally **free**. Transfer to the internet and between Regions is charged, and not all transfer inside AWS is free.",
+        "Inbound transfer from the internet is generally free. Transfer to the internet and between Regions is charged, and not all transfer inside AWS is free.",
     ),
     Q(
-        "A finance team wants an email whenever the monthly spend of a project is forecast to exceed 5,000 dollars. Which service should they configure?",
-        ["AWS Pricing Calculator", "AWS Budgets", "AWS Artifact", "Amazon Inspector"],
+        "A finance team wants to see which AWS services caused last quarter's increase in spending, month by month. Which tool should they use?",
+        ["AWS Pricing Calculator", "AWS Cost Explorer", "AWS Artifact", "Amazon Inspector"],
         1,
-        "**AWS Budgets** sets cost and usage thresholds with alerts, including on forecasted spend. The Pricing Calculator only estimates future cost, Artifact provides audit reports, and Inspector scans for vulnerabilities.",
+        "AWS Cost Explorer shows historical costs and usage, filtered or grouped by service, account or tag, and can forecast. The Pricing Calculator estimates a planned architecture, Artifact provides compliance reports, and Inspector scans for vulnerabilities.",
     ),
     Q(
         "What must a company do before a user-defined tag such as Project can be used to split costs in billing reports?",
         ["Nothing, tags work automatically", "Activate it as a cost allocation tag in the Billing console", "Move all resources to a single account", "Buy a Business Support plan"],
         1,
-        "Tags must be **activated as cost allocation tags** to appear in Cost Explorer and the Cost and Usage Report. They do not apply to past data, and they have nothing to do with support plans or account structure.",
+        "Tags must be activated as cost allocation tags to appear in Cost Explorer and the Cost and Usage Report. They do not apply to past data, and they have nothing to do with support plans or account structure.",
     ),
     Q(
         "A company needs 24/7 phone and chat access to cloud support engineers and the full set of Trusted Advisor checks. What is the LEAST expensive plan from the exam guide that meets this?",
         ["Basic", "Developer", "Business", "Enterprise"],
         2,
-        "**Business Support** is the lowest plan with 24/7 phone, chat and email access and the full Trusted Advisor checks. Basic and Developer do not include them, and Enterprise costs more than needed.",
+        "Business Support is the lowest plan with 24/7 phone, chat and email access and the full Trusted Advisor checks. Basic and Developer do not include them, and Enterprise costs more than needed.",
     ),
 ]
 
