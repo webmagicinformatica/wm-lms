@@ -17,7 +17,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 - **Live:** everything up to Phase 6 plus P6-15..P6-19 (email budget, prep courses Coming soon + covers, Mock tests in
   the menu with Premium last, 293 job-feed companies, Premium link preview) is merged and deployed (last PR #135).
 - **Phase 7 auto-pay** (P7-01..P7-06) is built, reviewed twice (findings and fixes in `docs/testing/p7-autopay.md`)
-  and shipped (#PRNUM). It stays hidden until the Razorpay keys and webhook secret are set and Subscriptions is on
+  and shipped (#137). It stays hidden until the Razorpay keys and webhook secret are set and Subscriptions is on
   (Y-17). Next: owner runs the Razorpay test-mode checklist in HANDOFF ("Premium monthly auto-pay"), then launch.
 - **Running on its own:** come-back reminders go out in hourly batches of 40 (P6-15); the 29 Nov failed reminders were
   re-queued. The jobs feed AI-reviews 80 roles a day from the 349 found on 30 Nov.
@@ -120,12 +120,12 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | P7-00 | done | Decision: monthly auto-pay highlighted; keep one-time 30-day and 1-year passes | Decision | You |
-| P7-01 | done | Razorpay monthly plan for Premium, created/reused from the monthly price (#PRNUM) | Backend | Claude |
-| P7-02 | done | /premium checkout: Monthly auto-pay (default), 30-day pass, 1-year pass (#PRNUM) | Full stack | Claude |
-| P7-03 | done | Renewals and failures from Razorpay subscription webhooks, idempotent (#PRNUM) | Backend | Claude |
-| P7-04 | done | Manage/cancel auto-pay in My Profile and Admin → Premium (#PRNUM) | Full stack | Claude |
-| P7-05 | done | Emails: renewal receipt, payment failed, auto-pay cancelled; reminders skip active auto-pay (#PRNUM) | Backend | Claude |
-| P7-06 | done | Funnel and daily report count auto-pay starts, renewals, cancellations (#PRNUM) | Backend | Claude |
+| P7-01 | done | Razorpay monthly plan for Premium, created/reused from the monthly price (#137) | Backend | Claude |
+| P7-02 | done | /premium checkout: Monthly auto-pay (default), 30-day pass, 1-year pass (#137) | Full stack | Claude |
+| P7-03 | done | Renewals and failures from Razorpay subscription webhooks, idempotent (#137) | Backend | Claude |
+| P7-04 | done | Manage/cancel auto-pay in My Profile and Admin → Premium (#137) | Full stack | Claude |
+| P7-05 | done | Emails: renewal receipt, payment failed, auto-pay cancelled; reminders skip active auto-pay (#137) | Backend | Claude |
+| P7-06 | done | Funnel and daily report count auto-pay starts, renewals, cancellations (#137) | Backend | Claude |
 
 ## Phase 6 · Protect, measure, grow (owner: "Do it, skip fifth")
 
