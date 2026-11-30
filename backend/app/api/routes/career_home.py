@@ -8,7 +8,15 @@ applications by stage with follow-ups due, the latest mock-test result, and
 the onboarding state the page needs (the "Complete your profile" card).
 The CV score is worked out on the page from GET /api/cv (frontend
 lib/cv.ts cvChecks), so the two never disagree.
+
+No verified skills yet (P6-09): every score would read 0%, so jobs are
+ranked by role fit instead (target role first, then jobs whose pay and
+experience suit them, then the fewest skills to learn) and the page gets
+`skills_to_learn`, the skills those jobs ask for most, each with a course
+that teaches it when there is one.
 """
+
+from collections import Counter
 
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
@@ -27,15 +35,24 @@ from app.models.cv_profile import CvProfile
 from app.models.job import JobOpportunity
 from app.models.mock_test import MockAttempt, MockExam, MockTestPack
 from app.models.user import Role, User
-from app.services.career_profile import extras_needed, get_career_profile, weak_area_list
+from app.services.career_profile import extras_needed, get_career_profile, job_fit_notes, preference_fit, weak_area_list
 from app.services.premium import has_premium
 from app.services.site_features import get_site_features
-from app.services.skills import match_job, published_jobs, user_skills
+from app.services.skills import courses_teaching, match_job, published_jobs, user_skills
 
 router = APIRouter(prefix="/api", tags=["career-home"])
 
 # Same gap as the Premium follow-up nudge (premium_notifications.FOLLOWUP_AFTER).
 FOLLOW_UP_AFTER = timedelta(days=7)
+SKILLS_TO_LEARN = 8
+SKILLS_FROM_JOBS = 10  # skills to learn come from this many best-fitting jobs
+
+
+class SkillToLearn(BaseModel):
+    name: str
+    jobs: int  # how many of the best-fitting jobs ask for it
+    course_title: str | None = None
+    course_url: str | None = None
 
 
 class InterviewNext(BaseModel):
@@ -91,6 +108,38 @@ class CareerHome(BaseModel):
     interview: InterviewNext
     applications: ApplicationsSummary
     readiness: Readiness | None
+    # P6-09: False until a course certificate (or passed exam) verifies a skill;
+    # jobs are then ranked by role fit and skills_to_learn is filled.
+    has_verified_skills: bool = True
+    skills_to_learn: list[SkillToLearn] = []
+
+
+def rank_by_fit(matches, answers: dict | None) -> list:
+    """Without verified skills every score is 0, so rank by role fit: target
+    role first, then no pay/experience mismatch, then fewest skills to learn."""
+
+    def key(m):
+        fit = preference_fit(answers, m.job.title, m.job.location, m.job.work_mode.value)
+        return (not fit, len(job_fit_notes(answers, m.job)), len(m.missing) or 99, -m.score)
+
+    return sorted(matches, key=key)
+
+
+async def skills_to_learn(db: AsyncSession, ranked: list) -> list[SkillToLearn]:
+    counts: Counter[str] = Counter()
+    first_seen: dict[str, int] = {}
+    for m in ranked[:SKILLS_FROM_JOBS]:
+        for name in m.missing:
+            counts[name] += 1
+            first_seen.setdefault(name, len(first_seen))
+    names = sorted(counts, key=lambda n: (-counts[n], first_seen[n]))[:SKILLS_TO_LEARN]
+    courses = await courses_teaching(db, names)
+    return [
+        SkillToLearn(
+            name=n, jobs=counts[n], course_title=(courses.get(n) or {}).get("title"), course_url=(courses.get(n) or {}).get("url")
+        )
+        for n in names
+    ]
 
 
 async def _applications(db: AsyncSession, user: User, now: datetime) -> ApplicationsSummary:
@@ -179,7 +228,9 @@ async def career_home(
     answers = (career.answers if career else None) or {}
 
     skills = await user_skills(db, user.id)
-    ranked = rank_matches([match_job(job, skills) for job in await published_jobs(db)], answers)
+    verified = any(s.verified for s in skills.values())
+    matches = [match_job(job, skills) for job in await published_jobs(db)]
+    ranked = rank_matches(matches, answers) if verified else rank_by_fit(matches, answers)
     top = ranked[:3]
 
     roles = [str(r) for r in answers.get("target_roles") or []]
@@ -202,4 +253,6 @@ async def career_home(
         interview=await _interview(db, user, role, focus, reason),
         applications=await _applications(db, user, now),
         readiness=await _readiness(db, user),
+        has_verified_skills=verified,
+        skills_to_learn=[] if verified else await skills_to_learn(db, ranked),
     )

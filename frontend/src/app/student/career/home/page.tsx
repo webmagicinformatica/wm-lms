@@ -7,6 +7,7 @@ import { ProfileExtrasCard } from "@/components/onboarding/profile-extras-card";
 import { CareerSnapshot } from "@/components/student/dashboard/career-snapshot";
 import { CARD, FOCUS, ICON_TILE, ProgressRing, SeeAllLink, plural } from "@/components/student/dashboard/ui";
 import {
+  BookOpenIcon,
   BriefcaseIcon,
   ChatIcon,
   CheckCircleIcon,
@@ -17,7 +18,7 @@ import {
   ShieldCheckIcon,
 } from "@/components/ui/icons";
 import { apiFetch, ApiError } from "@/lib/api-client";
-import type { CareerHome, CareerMatches, JobMatch } from "@/lib/career";
+import type { CareerHome, CareerMatches, JobMatch, SkillToLearn } from "@/lib/career";
 import { APP_STATUS } from "@/lib/career-tools";
 import { cvChecks, cvScore, type CvResponse } from "@/lib/cv";
 import { requireRole } from "@/lib/dal";
@@ -61,19 +62,28 @@ function scoreTone(score: number) {
   return "bg-background text-muted";
 }
 
-function JobRow({ job }: { job: JobMatch }) {
-  const missing = job.missing.slice(0, 2);
+function JobRow({ job, showScore = true }: { job: JobMatch; showScore?: boolean }) {
+  // No verified skills yet (P6-09): a 0% badge says nothing, so show the job's
+  // skills to learn as chips instead.
+  const scored = showScore || job.score > 0;
+  const missing = job.missing.slice(0, scored ? 2 : 3);
   return (
     <Link
       href={`/jobs/${job.slug}`}
       className={`group flex min-w-0 items-start gap-3 rounded-xl border border-border bg-background/60 p-3.5 transition-colors hover:border-accent/70 ${FOCUS}`}
     >
-      <span
-        className={`flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl text-sm font-bold tabular-nums ${scoreTone(job.score)}`}
-        aria-label={`${job.score}% skills match`}
-      >
-        {job.score}%
-      </span>
+      {scored ? (
+        <span
+          className={`flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl text-sm font-bold tabular-nums ${scoreTone(job.score)}`}
+          aria-label={`${job.score}% skills match`}
+        >
+          {job.score}%
+        </span>
+      ) : (
+        <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-700 dark:text-sky-300">
+          <BriefcaseIcon className="h-5 w-5" />
+        </span>
+      )}
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="line-clamp-2 text-sm font-semibold text-foreground group-hover:text-accent">{job.title}</span>
         <span className="truncate text-xs text-muted">
@@ -89,16 +99,75 @@ function JobRow({ job }: { job: JobMatch }) {
               {n}
             </span>
           ))}
-          {missing.length > 0 && (
-            <span className="text-[11px] text-muted">
-              To learn: <span className="font-medium text-foreground">{missing.join(", ")}</span>
-              {job.missing.length > missing.length ? ` +${job.missing.length - missing.length}` : ""}
-            </span>
-          )}
+          {missing.length > 0 &&
+            (scored ? (
+              <span className="text-[11px] text-muted">
+                To learn: <span className="font-medium text-foreground">{missing.join(", ")}</span>
+                {job.missing.length > missing.length ? ` +${job.missing.length - missing.length}` : ""}
+              </span>
+            ) : (
+              <>
+                <span className="sr-only">Skills to learn:</span>
+                {missing.map((m) => (
+                  <span key={m} className="rounded-full border border-border bg-surface px-2 py-0.5 text-[11px] font-medium text-foreground">
+                    {m}
+                  </span>
+                ))}
+                {job.missing.length > missing.length && (
+                  <span className="px-0.5 py-0.5 text-[11px] text-muted">+{job.missing.length - missing.length} more</span>
+                )}
+              </>
+            ))}
         </span>
       </span>
       <ChevronRightIcon className="mt-3 h-4 w-4 shrink-0 text-muted group-hover:text-accent" />
     </Link>
+  );
+}
+
+/** P6-09: shown instead of 0% scores until a member has a verified skill. */
+function SkillsToLearn({ skills }: { skills: SkillToLearn[] }) {
+  return (
+    <div className="flex flex-col gap-3 rounded-xl border border-dashed border-accent/50 bg-accent/5 p-4">
+      <div className="flex flex-col gap-1">
+        <p className="text-sm font-semibold text-foreground">Verify your skills to see how well you match</p>
+        <p className="text-sm text-muted">
+          Verified skills (from courses you finish and mock exams you pass) count fully; skills you add yourself count
+          half.
+          {skills.length > 0 ? " These are the skills the jobs that fit you ask for most:" : ""}
+        </p>
+      </div>
+      {skills.length > 0 && (
+        <ul className="flex flex-wrap gap-2" aria-label="Skills to learn">
+          {skills.map((s) => (
+            <li key={s.name} className="min-w-0">
+              {s.course_url ? (
+                <Link
+                  href={s.course_url}
+                  title={s.course_title ? `Learn it: ${s.course_title}` : undefined}
+                  className={`inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-full border border-accent/40 bg-surface px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent ${FOCUS}`}
+                >
+                  <BookOpenIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
+                  <span className="truncate">{s.name}</span>
+                </Link>
+              ) : (
+                <span className="inline-flex min-h-8 max-w-full items-center rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-foreground">
+                  <span className="truncate">{s.name}</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Link href="/student/my-courses" className={BTN}>
+          Finish a course
+        </Link>
+        <Link href="/student/career" className={BTN_GHOST}>
+          <ShieldCheckIcon className="h-4 w-4" /> Your skills
+        </Link>
+      </div>
+    </div>
   );
 }
 
@@ -392,31 +461,36 @@ export default async function CareerHomePage({ searchParams }: { searchParams: P
               id="home-jobs"
               icon={BriefcaseIcon}
               title={
-                home.top_jobs.length > 0 && home.top_jobs.every((j) => j.score === 0)
+                !home.has_verified_skills || (home.top_jobs.length > 0 && home.top_jobs.every((j) => j.score === 0))
                   ? home.target_roles.length > 0
                     ? "Jobs for your target roles"
-                    : "Latest jobs"
+                    : "Jobs to aim for"
                   : "Top matches for you"
               }
               tone="bg-sky-500/15 text-sky-700 dark:text-sky-300"
               action={<SeeAllLink href="/student/career">All {home.total_jobs}</SeeAllLink>}
             />
+            {!home.has_verified_skills && <SkillsToLearn skills={home.skills_to_learn} />}
             {home.top_jobs.length === 0 ? (
               <p className="text-sm text-muted">No open jobs right now. New ones are added every week; we&apos;ll tell you when one matches.</p>
             ) : (
               <ul className="flex flex-col gap-2.5">
                 {home.top_jobs.map((j) => (
                   <li key={j.job_id}>
-                    <JobRow job={j} />
+                    <JobRow job={j} showScore={home.has_verified_skills} />
                   </li>
                 ))}
               </ul>
             )}
             <p className="flex items-start gap-1.5 text-xs text-muted">
               <InfoIcon className="mt-px h-3.5 w-3.5 shrink-0" />
-              {home.good_matches > 0
-                ? `${plural(home.good_matches, "job matches", "jobs match")} half or more of your skills. Finish courses to raise your scores.`
-                : "Scores rise as you finish courses and pass mock exams: verified skills count fully."}
+              {!home.has_verified_skills
+                ? home.target_roles.length > 0
+                  ? "Sorted by how well each job fits your target roles and pay, then by fewest skills to learn."
+                  : "Sorted by fewest skills to learn. Add target roles in your profile to see the jobs that fit you first."
+                : home.good_matches > 0
+                  ? `${plural(home.good_matches, "job matches", "jobs match")} half or more of your skills. Finish courses to raise your scores.`
+                  : "Scores rise as you finish courses and pass mock exams: verified skills count fully."}
             </p>
           </section>
 

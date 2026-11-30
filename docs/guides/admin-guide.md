@@ -208,7 +208,8 @@ tiles and the paths page), footer topic links (e.g. "Kubernetes") whose category
 (topics that do have courses now open the catalog filtered to them), the footer's Learning Paths and
 Certification Tracks links while there are none, footer links to site pages that don't exist (for example
 the old Tutorials, Guides, Cheat Sheets, eBooks, Tools & Templates, FAQ, Our Instructors, Testimonials and
-Partner links, which were 404s), and the cart icon unless a learner's cart still holds something. Footer
+Partner links, which were 404s; the site checks each link against its real pages, so a new page works in the
+footer as soon as it's live, and links to other websites are always kept), and the cart icon unless a learner's cart still holds something. Footer
 stats show a number only through `{learners}` / `{rating}`; any other figure you type (such as "50+
 Countries") is shown exactly as typed, so keep it accurate.
 
@@ -252,6 +253,23 @@ with the assistant switch off, nobody sees an Ask AI tab.
   published; an existing certification is never changed. Format: `docs/mock-tests.md`.
 - Course pages, the lesson Jobs tab, the student dashboard and job pages link to a pack's readiness check
   automatically once the course is linked to the certification (or the job mentions the exam).
+- **Practice questions by topic** (for search traffic): every published pack gets a free public page per exam
+  domain, `/mock-tests/<certification>/practice/<domain>`, with 5 to 8 questions and their explanations, picked
+  automatically from questions that are neither in the readiness check nor among the 5 samples. A domain needs at
+  least 7 such questions to get a page, and a page shows a third of them (5 to 8), so most questions stay in the
+  full exams. Nothing to set up: the pages, the topic list on the pack page and the sitemap entries follow the
+  pack's domains and questions (the sitemap catches up at once when you edit or import a pack here, or within 10
+  minutes otherwise). Adding questions can change which ones a page shows. The pack page itself is
+  titled "<exam code> practice test" for search.
+
+### Videos in lessons and blog posts
+
+A lesson (content editor, under **Text / notes**) and a blog post (Blog editor, under **Organization**) have a
+**Related YouTube video** field. Paste a link from our channel: `youtube.com/watch?v=…`, `youtu.be/…` or
+`youtube.com/shorts/…` (other links are refused with a message). It's saved in one standard form and shown
+under the lesson text or after the article with a light player: a thumbnail and play button, with the YouTube
+player loaded only when someone presses play. Leave it empty for no video. This is separate from a lesson's own
+**Video**, which plays at the top of the lesson; if both are the same video it's shown once.
 ### Ratings & Reviews
 
 Two tabs:
@@ -266,6 +284,12 @@ Two tabs:
   like Dr or Mr are dropped). **Hide** takes a
   review off the page but keeps it; **Delete** removes it for good (the learner can write a new one). If a
   learner edits an approved review it comes back to Pending.
+
+### Sitemap
+
+The sitemap (`/sitemap.xml`) lists the public pages and every published course, certification, mock test page and
+its practice-by-topic pages, blog post and learning path (the switches in **Website & SEO → SEO** turn each kind
+on or off). Learning paths and career tracks with no published course are left out, as they are hidden on the site.
 
 ### Public pages and caching
 

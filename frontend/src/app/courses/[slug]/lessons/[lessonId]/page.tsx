@@ -12,6 +12,8 @@ import { InstructorCard } from "@/components/brand/instructor-card";
 import { getHomepageSettings } from "@/lib/homepage-settings";
 import { VideoEmbed } from "@/components/lesson-viewer/video-embed";
 import { TextLesson } from "@/components/lesson-viewer/text-lesson";
+import { YoutubeLite } from "@/components/ui/youtube-lite";
+import { parseYoutubeUrl } from "@/lib/youtube";
 import { LessonRatingWidget } from "@/components/lesson-viewer/lesson-rating";
 import { CompleteAndContinue } from "@/components/lesson-viewer/complete-and-continue";
 import { ItemNav, StudyBar } from "@/components/lesson-viewer/study-bar";
@@ -128,6 +130,12 @@ export default async function LessonPage({
   // the course's rating in the catalog) and mark it complete.
   const signedInWithAccess = unlocked && session !== null;
   const hasVideo = unlocked && Boolean(lesson?.video_url);
+  // P6-06: a related video from the channel, unless it's the lesson's own video.
+  const related = parseYoutubeUrl(lesson?.youtube_url);
+  const relatedVideo =
+    unlocked && lesson?.youtube_url && related && parseYoutubeUrl(lesson.video_url)?.id !== related.id
+      ? lesson.youtube_url
+      : null;
 
   const tabs: LessonTab[] = [];
   let assistantOpen = false;
@@ -142,9 +150,17 @@ export default async function LessonPage({
             {lesson.body_content ? (
               <TextLesson html={lesson.body_content} />
             ) : (
-              <p className="text-[15px] text-muted">
-                {lesson.video_url ? "Watch the video above." : "No content available for this lesson."}
-              </p>
+              !relatedVideo && (
+                <p className="text-[15px] text-muted">
+                  {lesson.video_url ? "Watch the video above." : "No content available for this lesson."}
+                </p>
+              )
+            )}
+            {relatedVideo && (
+              <section aria-label="Related video" className="mt-6 flex max-w-3xl flex-col gap-2.5">
+                <h2 className="text-sm font-semibold text-foreground">Watch: a related video from our YouTube channel</h2>
+                <YoutubeLite url={relatedVideo} title={`${lessonMeta?.title ?? lesson.title}: related video`} />
+              </section>
             )}
           </div>
           {signedInWithAccess && (

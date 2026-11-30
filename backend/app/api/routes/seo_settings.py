@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
-from sqlalchemy import select
+from sqlalchemy import exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.core.deps import require_role
 from app.database import get_db
@@ -8,14 +9,33 @@ from app.models.blog import BlogPost, BlogPostStatus
 from app.models.certification import Certification, CertificationStatus
 from app.models.classroom import Classroom, ClassroomStatus
 from app.models.course import Course, CourseStatus
-from app.models.learning_path import LearningPath, LearningPathStatus
-from app.models.mock_test import MockTestPack
+from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathStatus
+from app.models.mock_test import MockExam, MockTestPack
 from app.models.seo_settings import SeoSettings
 from app.models.user import Role, User
 from app.core.public_cache import cached, invalidate
 from app.schemas.seo_settings import SeoSettingsRead, SeoSettingsUpdate, SitemapEntry, SitemapUrls
+from app.services.mock_readiness import PRACTICE_SITEMAP_CACHE, practice_sets
 
 router = APIRouter(prefix="/api", tags=["seo-settings"])
+
+PRACTICE_SITEMAP_TTL = 600.0
+
+
+async def _practice_entries(db: AsyncSession) -> list[SitemapEntry]:
+    packs = await db.scalars(
+        select(MockTestPack)
+        .where(MockTestPack.is_published.is_(True))
+        .options(
+            selectinload(MockTestPack.certification),
+            selectinload(MockTestPack.exams).selectinload(MockExam.questions),
+        )
+    )
+    return [
+        SitemapEntry(loc=f"/mock-tests/{pack.certification.slug}/practice/{slug}", lastmod=pack.created_at)
+        for pack in packs
+        for _name, slug, _w, _qs in practice_sets(pack)
+    ]
 
 
 async def _get_settings(db: AsyncSession) -> SeoSettings:
@@ -88,9 +108,17 @@ async def get_public_sitemap_urls(db: AsyncSession = Depends(get_db)) -> Sitemap
         ]
 
     if settings.sitemap_include_learning_paths:
+        # Learning paths and career tracks (both live at /learning-paths/<slug>)
+        # with no published course are hidden on the site (P5-04), so they're
+        # left out here too (P6-09).
+        has_course = exists().where(
+            LearningPathCourse.learning_path_id == LearningPath.id,
+            LearningPathCourse.course_id == Course.id,
+            Course.status == CourseStatus.PUBLISHED,
+        )
         rows = await db.execute(
             select(LearningPath.slug, LearningPath.updated_at).where(
-                LearningPath.status == LearningPathStatus.PUBLISHED
+                LearningPath.status == LearningPathStatus.PUBLISHED, has_course
             )
         )
         entries += [
@@ -113,6 +141,10 @@ async def get_public_sitemap_urls(db: AsyncSession = Depends(get_db)) -> Sitemap
             .where(MockTestPack.is_published.is_(True))
         )
         entries += [SitemapEntry(loc=f"/mock-tests/{slug}", lastmod=created_at) for slug, created_at in rows]
+        # Practice questions by topic (P6-05): one page per pack and domain.
+        # Working these out loads every question of every published pack, so
+        # the list is cached and dropped when a pack or question changes.
+        entries += await cached(PRACTICE_SITEMAP_CACHE, lambda: _practice_entries(db), ttl=PRACTICE_SITEMAP_TTL)
 
     if settings.sitemap_include_blog:
         rows = await db.execute(

@@ -48,6 +48,26 @@ export type MockSampleQuestion = {
   references: { title: string; url: string }[];
 };
 
+/** An exam domain with a public practice page: /mock-tests/<slug>/practice/<slug> (P6-05). */
+export type MockPracticeDomain = { name: string; slug: string; weight: number; question_count: number };
+
+/** GET /api/mock-tests/{slug}/practice/{domain}: questions outside the readiness set and samples. */
+export type MockPracticePage = {
+  pack_id: string;
+  certification_slug: string;
+  certification_title: string;
+  exam_code: string;
+  pass_percent: number;
+  exam_count: number;
+  total_questions: number;
+  premium_enabled: boolean;
+  domain: MockPracticeDomain;
+  questions: MockSampleQuestion[];
+  domains: MockPracticeDomain[];
+  /** The signed-in learner's readiness check; null when signed out. */
+  readiness: MockReadinessStatus | null;
+};
+
 /** How a learner has the full exams; null = no access. */
 export type MockAccess = "admin" | "premium" | "purchased" | null;
 
@@ -75,6 +95,8 @@ export type MockPack = {
   exam_facts: Partial<Record<"duration" | "questions" | "fee" | "delivery" | "official_url", string>>;
   faqs: { question: string; answer: string }[];
   samples: MockSampleQuestion[];
+  /** Exam domains with a public practice-questions page (P6-05). */
+  practice_domains: MockPracticeDomain[];
   related_courses: { slug: string; title: string; thumbnail_url: string | null; stage: string | null }[];
   match_terms: string[];
 };

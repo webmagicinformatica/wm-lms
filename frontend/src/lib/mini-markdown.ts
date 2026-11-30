@@ -42,3 +42,26 @@ export function miniMarkdown(src: string): string {
   });
   return out.join("");
 }
+
+/** The same Markdown as plain text (structured data, meta descriptions):
+ * inline marks and list markers removed, links reduced to their text. The
+ * content of code fences is kept exactly, line breaks included, so YAML and
+ * code still read right (only the ``` lines go). */
+export function markdownToText(src: string): string {
+  const text = (t: string) =>
+    t
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1$2")
+      .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, "$1")
+      .replace(/^\s*(?:[-*]|\d+[.)]) /gm, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  // Split on fence lines: even pieces are text, odd pieces are code.
+  return src
+    .replace(/\r\n/g, "\n")
+    .split(/^```[^\n]*$/m)
+    .map((piece, i) => (i % 2 === 0 ? text(piece) : piece.replace(/^\n/, "").replace(/\s+$/, "")))
+    .filter(Boolean)
+    .join("\n");
+}

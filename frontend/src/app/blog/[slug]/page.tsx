@@ -14,6 +14,7 @@ import { SaveButton } from "@/components/blog/save-button";
 import { ShareButtons } from "@/components/blog/share-buttons";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 import { NewsletterBox } from "@/components/blog/newsletter-box";
+import { YoutubeLite } from "@/components/ui/youtube-lite";
 
 function authorInitials(name: string) {
   const parts = name.trim().split(/\s+/);
@@ -136,6 +137,13 @@ export default async function BlogPostPage({
                 className="prose prose-sm dark:prose-invert max-w-none prose-code:before:content-none prose-code:after:content-none"
                 dangerouslySetInnerHTML={{ __html: contentWithIds }}
               />
+            )}
+
+            {post.youtube_url && (
+              <section aria-label="Video" className="flex flex-col gap-2.5">
+                <h2 className="text-base font-semibold text-foreground">Watch the video</h2>
+                <YoutubeLite url={post.youtube_url} title={post.title} />
+              </section>
             )}
 
             <TagChips tags={post.tags} />

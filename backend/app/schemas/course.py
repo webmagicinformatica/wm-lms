@@ -20,6 +20,7 @@ from app.schemas.lesson_resource import LessonResourcePublicRead
 from app.schemas.quiz import AttachedQuizRead, QuizSummaryPublicRead
 from app.schemas.reference_document import AttachedReferenceDocRead, ReferenceDocumentPublicRead
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead, certs_field, tools_field
+from app.services.youtube import YoutubeUrl
 
 
 class ReorderItem(BaseModel):
@@ -49,6 +50,7 @@ class LessonCreate(BaseModel):
     body_content: str | None = None
     duration_seconds: int | None = None
     is_preview: bool = False
+    youtube_url: YoutubeUrl = None
     order: int = 0  # only used by the section-scoped convenience create route
 
 
@@ -60,6 +62,7 @@ class LessonUpdate(BaseModel):
     body_content: str | None = None
     duration_seconds: int | None = None
     is_preview: bool | None = None
+    youtube_url: YoutubeUrl = None
 
 
 class LessonRead(BaseModel):
@@ -72,6 +75,7 @@ class LessonRead(BaseModel):
     body_content: str | None
     duration_seconds: int | None
     is_preview: bool
+    youtube_url: str | None = None
 
     model_config = {"from_attributes": True}
 
@@ -98,6 +102,7 @@ class AttachedLessonRead(LessonRead):
             body_content=link.lesson.body_content,
             duration_seconds=link.lesson.duration_seconds,
             is_preview=link.lesson.is_preview,
+            youtube_url=link.lesson.youtube_url,
             order=link.order,
         )
 
@@ -272,6 +277,7 @@ class LessonPublicRead(BaseModel):
     bookmarked: bool = False
     video_url: str | None = None
     body_content: str | None = None
+    youtube_url: str | None = None
     resources: list[LessonResourcePublicRead] = []
 
     @classmethod
@@ -289,6 +295,7 @@ class LessonPublicRead(BaseModel):
             completed=lesson.id in completed_lesson_ids if completed_lesson_ids else False,
             video_url=lesson.video_url if lesson.is_preview else None,
             body_content=lesson.body_content if lesson.is_preview else None,
+            youtube_url=lesson.youtube_url if lesson.is_preview else None,
         )
 
     @classmethod
@@ -316,6 +323,7 @@ class LessonPublicRead(BaseModel):
             ],
             video_url=lesson.video_url,
             body_content=lesson.body_content,
+            youtube_url=lesson.youtube_url,
         )
 
 
