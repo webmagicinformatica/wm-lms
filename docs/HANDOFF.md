@@ -308,6 +308,15 @@ Full list and arguments: `docs/admin-scripts.md`. Most useful:
 To add a script: put it in `backend/app/scripts/`, add its name to the `options` list **and** the `case` line in
 `.github/workflows/run-course-script.yml`, document it in `docs/admin-scripts.md`.
 
+### Email sending limit (P6-15)
+
+Azure Communication Services caps emails **per hour for the whole subscription** (30 Nov: a 429
+`PerSubscriptionPerHourLimitExceeded` after roughly 120 sends in an hour). While the cap is used up, *every* email fails,
+password resets and receipts included. So come-back reminders (`run_inactivity_reminders`) go out in hourly batches from
+04:00 to 15:59 UTC, at most `BULK_EMAILS_PER_HOUR` (env, default 40) per hour; anyone left over stays due and goes in the
+next batch. `resend_failed_reminders` only re-queues failed reminders for those batches. Never send bulk email in a loop
+from a script. After Azure raises the quota (owner item Y-16), raise `BULK_EMAILS_PER_HOUR` in the server `.env`.
+
 ### Azure email settings (P2-34)
 
 - **Where settings come from**: `azure_email.resolve_config(db)`: the single `acs_email_settings` row if

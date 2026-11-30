@@ -3,13 +3,13 @@
 Run from **Actions → Run a course setup script → Run workflow**. Pick the script; fill **args** only for scripts that take arguments
 (letters, digits, spaces and `@ . _ + -` only).
 
-A run may take up to 40 minutes (long jobs like `resend_failed_reminders` send one email at a time); every script is safe to run again.
+A run may take up to 40 minutes; every script is safe to run again.
 
 | Script | What it does | args |
 |---|---|---|
 | `grant_premium` | Gives one learner Premium Career without payment (test or complimentary accounts). Extends it if they already have Premium. Shows in Admin → Revenue → Premium | `<email or the part before @> [days]`, e.g. `dab8106` (1 year) or `someone@example.com 30` |
 | `reset_two_factor` | Switches two-step sign-in off for one admin or instructor (lost phone and backup codes with no other admin to reset it from Admin → Users, or after `JWT_SECRET_KEY` was rotated). They then sign in with just their password and should set it up again in Security. Logged on the server | `<full email>`, e.g. `owner@example.com` |
-| `resend_failed_reminders` | Re-sends come-back reminder emails that failed on a day (default today, India time), one at a time, with their original link; skips anyone who has since received one | optional `YYYY-MM-DD` |
+| `resend_failed_reminders` | Puts come-back reminders that failed on a day back in the queue: the hourly reminder run then sends them in its normal hourly batches (nothing is sent by the script itself; sending ~400 at once used up Azure's hourly email limit on 30 Nov). Skips anyone who has since received one. Dry run unless `--apply` | `YYYY-MM-DD`, then `YYYY-MM-DD --apply` |
 | `clear_error_logs` | Deletes Admin → Error log rows logged before a date (India time), e.g. the 29 Nov reminder burst once it is dealt with. Dry run first: prints how many rows would go, by kind. The same thing is in Admin → Error log → Clear errors before | `--before YYYY-MM-DD`, then `--before YYYY-MM-DD --apply` to delete |
 | `find_text` | Read-only: lists where a word or phrase appears in stored site content (every text column), with a snippet | the word or phrase, e.g. `Dabeer` |
 | `remove_dabeer_mentions` | One-off (P2-35): replaces "by dabeer.ai" in course descriptions and the `dabeer-ai-practice` notebook name in a lab with neutral wording. Dry run unless `--apply` | `--apply` to save |

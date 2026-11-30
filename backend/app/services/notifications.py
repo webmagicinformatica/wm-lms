@@ -52,6 +52,10 @@ REMINDER_SPACING = timedelta(days=7)
 # The daily reminder run happens on the first check after this UTC hour
 # (04:00 UTC = 09:30 IST), so reminders don't arrive at night.
 REMINDER_RUN_HOUR_UTC = 4
+# Reminders go out in hourly batches (P6-15) from 04:00 to 15:59 UTC
+# (09:30-21:29 IST) until everyone due has had theirs.
+REMINDER_LAST_HOUR_UTC = 15
+REMINDER_BATCH_GAP = timedelta(minutes=50)
 
 _background_tasks: set[asyncio.Task] = set()
 
@@ -308,6 +312,19 @@ def away_filters(settings: NotificationSettings, now: datetime) -> list:
     ]
 
 
+async def reminder_email_budget(db: AsyncSession, now: datetime) -> int:
+    """How many come-back reminder emails may still go out this hour: the
+    configured hourly limit minus those attempted in the last 60 minutes."""
+    from app.models.email import EmailLog
+
+    recent = await db.scalar(
+        select(func.count(EmailLog.id)).where(
+            EmailLog.trigger_key == "inactivity_reminder", EmailLog.created_at >= now - timedelta(hours=1)
+        )
+    )
+    return max(0, get_settings().bulk_emails_per_hour - int(recent or 0))
+
+
 def due_for_reminder_filters(settings: NotificationSettings, now: datetime) -> list:
     """away_filters + not yet at the reminder limit + a week since the last one."""
     return [
@@ -328,13 +345,16 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
         settings = await get_notification_settings(db)
         now = datetime.now(timezone.utc)
         if not force:
-            if not settings.inactivity_enabled or now.hour < REMINDER_RUN_HOUR_UTC:
+            if not settings.inactivity_enabled or not (REMINDER_RUN_HOUR_UTC <= now.hour <= REMINDER_LAST_HOUR_UTC):
                 return None
             last = settings.inactivity_last_run_at
-            if last is not None and last.date() >= now.date():
+            if last is not None and last > now - REMINDER_BATCH_GAP:
                 return None
         settings.inactivity_last_run_at = now
         await db.commit()
+        # Hourly email budget (P6-15): anyone who needs an email beyond it
+        # stays due and is picked up by the next hourly batch.
+        email_budget = await reminder_email_budget(db, now)
 
         users = (await db.scalars(select(User).where(*due_for_reminder_filters(settings, now)))).all()
 
@@ -374,7 +394,8 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
             total_sent += sent
             total_failed += failed
             emailed = False
-            if sent == 0 and settings.inactivity_email_fallback and user.notify_reminders_email:
+            if sent == 0 and settings.inactivity_email_fallback and user.notify_reminders_email and email_budget > 0:
+                email_budget -= 1
                 trigger_email(
                     "inactivity_reminder",
                     user.email,

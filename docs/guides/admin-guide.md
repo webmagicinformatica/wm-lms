@@ -27,6 +27,8 @@ The left menu has six groups:
     Email below). Notify email, the reply-to and internal-notification address, is saved from that Azure card on
     its own. The SMTP form underneath is a backup that is not used while Azure is on. If the page
     cannot check the channel it shows a warning and keeps the SMTP form folded.
+    Azure limits how many emails the site can send per hour. Come-back reminders therefore go out in hourly batches
+    (40 an hour by default), so password resets, receipts and other account emails always have room.
   - **Integrations**: Google Contacts, Google Calendar, Google Reviews, Gmail.
   - **System**: Backups, Error log, Your security (two-step sign-in, below).
 

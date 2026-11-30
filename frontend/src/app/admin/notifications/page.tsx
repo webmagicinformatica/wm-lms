@@ -365,7 +365,7 @@ export default async function AdminNotificationsPage({
             name="inactivity_enabled"
             defaultChecked={settings.inactivity_enabled}
             title="Come-back reminder"
-            hint="Each morning (about 9:30 IST), students who haven’t opened a lesson for the set number of days get a reminder, at most once a week, stopping after the maximum until they come back."
+            hint="From about 9:30 IST, students who haven’t opened a lesson for the set number of days get a reminder, at most once a week, stopping after the maximum until they come back. Emails go out in hourly batches (40 an hour by default) so password resets and receipts always get through."
           />
           <div className="grid gap-4 md:grid-cols-2">
             <label className={label}>

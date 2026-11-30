@@ -18,6 +18,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
+| Y-16 | Ask Azure for a higher email limit: Azure portal → Help + support → Create a support request → Service: Azure Communication Services, Problem type: Email, "Increase email sending limits" (we hit the hourly limit at about 120 emails on 30 Nov). Tell me the new limit and I raise BULK_EMAILS_PER_HOUR | Azure portal |
 | Y-15 | Optional: make the new "Frontend" and "Backend" PR checks required on main (GitHub → repo Settings → Branches → add a rule for main → Require status checks). See HANDOFF §3b | GitHub settings |
 | Y-13 | After P6-05 ships: verify the site in Google Search Console (paste the meta tag in Settings → Website & SEO → SEO & marketing) and submit the sitemap | Google Search Console |
 | Y-14 | After P6-07 ships: set up two-step sign-in on your admin account (authenticator app) and keep the backup codes safe | Profile → Security |
@@ -70,7 +71,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-21 | done | Homepage sells Premium Career (what it adds, price, CTA) (#121) | Frontend | Claude |
 | P2-23 | done | Premium notifications (owner approved all five parts): welcome + checklist, first-week nudges, value alerts, pass-expiry reminders + renew/yearly upsell, preferences and caps, admin note (#121) | Full stack | Claude |
 | P2-30 | done | Admin email pages (Email sending + Gmail): says plainly that Azure Communication Services sends all email; old Gmail SMTP record folded away as "backup, not used" (owner: why does it show Google SMTP?) (#119) | Frontend | Claude |
-| P2-29 | in_progress | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts) | Ops | Claude |
+| P2-29 | done | Re-send the ~530 come-back reminders that failed on 29 Nov; unpublish the 4 sample jobs (as drafts). 30 Nov: of 528 failed on 29 Nov, 118 were re-sent before Azure's hourly limit stopped the rest (429); the other 410 go back in the queue and are sent in the new hourly batches (P6-15). The 4 sample jobs were unpublished 18:41 UTC on 29 Nov | Ops | Claude |
 | P2-22 | done | Site menu redesigned: clearer organisation of courses, learning paths, career tracks, certifications and mock tests, with Premium upsell built in (#120) | Frontend | Claude |
 | P2-33 | done | Job pages: say the company that's hiring (by name) instead of "Hiring partner" (#120) | Frontend | Claude |
 | P2-34 | done | Admin form to configure Azure Communication Services (endpoint, sender, access key or managed identity, test) like AI Models, instead of server-only settings; switch endpoints without code changes (#120) | Full stack | Claude |
@@ -117,6 +118,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-12 | done | Decision: footer links are checked against the pages that exist when the site is built (links to other sites always kept) | Decision | Claude |
 | P6-13 | done | An admin's 2FA reset of another account emails that account (editable "two_step_reset" email), so a reset from a stolen admin session is noticed (#127) | Security | Claude |
 | P6-14 | done | Deleting a course that has community posts fails with a 500 (foreign key community_posts.course_id; seen 28 Nov in the error log). Show a clear message, or archive instead of delete. Already fixed by P2-28 (clear 409 since then); the error-log row predates that fix | Backend | Claude |
+| P6-15 | done | Come-back reminders sent in hourly batches within an email budget (BULK_EMAILS_PER_HOUR, default 40) so they can't use up Azure's hourly limit and block password resets; resend_failed_reminders re-queues instead of sending (#PRNUM) | Backend | Claude |
 
 ## Phase 3 · Admin clarity
 
