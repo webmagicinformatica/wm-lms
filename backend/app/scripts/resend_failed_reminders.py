@@ -54,7 +54,9 @@ async def main() -> None:
         requeued = 0
         for email in todo:
             user = await db.scalar(select(User).where(User.email == email))
-            if user is None or not user.notify_reminders_email or user.last_inactivity_reminder_at is None:
+            # Only undo the reminder from that day: a newer one (e.g. by push) stays.
+            last = user.last_inactivity_reminder_at if user else None
+            if user is None or not user.notify_reminders_email or last is None or not (start <= last < end):
                 continue
             requeued += 1
             if apply:

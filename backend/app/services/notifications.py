@@ -361,6 +361,10 @@ async def run_inactivity_reminders(force: bool = False) -> NotificationLog | Non
         total_sent = total_failed = emails = reminded = 0
         delivery_ids: list[UUID] = []
         for user in users:
+            # Email-only learner and this hour's email budget is used up: they
+            # stay due for the next batch; skip the work (P6-15).
+            if email_budget <= 0 and not user.notify_reminders_push:
+                continue
             # The course to come back to: their most recent active enrollment
             # in a published course.
             course = await db.scalar(
