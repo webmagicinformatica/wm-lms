@@ -18,6 +18,8 @@ export function actionErrorMessage(err: unknown, fallback = FALLBACK_MESSAGE): s
     if (Array.isArray(detail) && detail.length > 0) {
       const first = detail[0] as { msg?: unknown; loc?: unknown };
       if (typeof first?.msg === "string") {
+        // A custom validator's message (ValueError) is written for people: show it as is.
+        if (first.msg.startsWith("Value error, ")) return first.msg.slice("Value error, ".length);
         const field = Array.isArray(first.loc) ? first.loc[first.loc.length - 1] : null;
         return typeof field === "string" ? `${field}: ${first.msg}` : first.msg;
       }

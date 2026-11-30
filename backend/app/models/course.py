@@ -161,6 +161,9 @@ class Lesson(Base):
     body_content: Mapped[str | None] = mapped_column(Text, nullable=True)
     duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     is_preview: Mapped[bool] = mapped_column(default=False)
+    # A related video from our YouTube channel (P6-06), shown under the lesson
+    # with a lite player; separate from video_url, the lesson's own video.
+    youtube_url: Mapped[str | None] = mapped_column(String(255), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

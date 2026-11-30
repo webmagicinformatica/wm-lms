@@ -9,6 +9,7 @@ import { RichTextEditor } from "@/components/ui/rich-text-editor";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { Lab, Lesson, Quiz, ReferenceDocument, UploadKind } from "@/lib/types";
 import { SIM_LAB_OPTIONS } from "@/lib/sim/labs/options";
+import { YOUTUBE_URL_PATTERN } from "@/lib/youtube";
 
 /**
  * Edit forms for standalone content (lesson / lab / quiz / reference doc),
@@ -59,6 +60,22 @@ export function LessonDetailsForm({ lesson, returnTo }: { lesson: Lesson; return
         <span className="text-xs text-muted">Text / notes (optional)</span>
         <RichTextEditor name="body_content" defaultValue={lesson.body_content} />
       </div>
+      <label className="flex flex-col gap-1 text-sm">
+        <span className="text-xs text-muted">Related YouTube video (optional)</span>
+        <input
+          name="youtube_url"
+          type="text"
+          inputMode="url"
+          defaultValue={lesson.youtube_url ?? ""}
+          placeholder="https://www.youtube.com/watch?v=… or youtu.be/… or /shorts/…"
+          pattern={YOUTUBE_URL_PATTERN}
+          title="A YouTube video link: youtube.com/watch?v=…, youtu.be/… or youtube.com/shorts/…"
+          className={fieldClass}
+        />
+        <span className="text-xs text-muted">
+          A video from our channel, shown under the lesson text. The player loads only when the learner presses play.
+        </span>
+      </label>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="is_preview" defaultChecked={lesson.is_preview} /> Free preview
       </label>

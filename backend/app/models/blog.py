@@ -32,6 +32,8 @@ class BlogPost(Base):
     excerpt: Mapped[str | None] = mapped_column(String(500), nullable=True)
     content: Mapped[str | None] = mapped_column(Text, nullable=True)
     thumbnail_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    # A related video from our YouTube channel (P6-06), shown in the article.
+    youtube_url: Mapped[str | None] = mapped_column(String(255), nullable=True)
     status: Mapped[BlogPostStatus] = mapped_column(
         Enum(BlogPostStatus, name="blog_post_status"), default=BlogPostStatus.DRAFT
     )

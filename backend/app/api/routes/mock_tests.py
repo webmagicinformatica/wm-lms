@@ -4,6 +4,10 @@ Public:   GET  /api/mock-tests                     published packs
           GET  /api/mock-tests/{cert_slug}          one pack: overview, domains, 5 sample questions with
                                                     answers, FAQ, related courses (+ access, attempts and
                                                     readiness check status when signed in)
+          GET  /api/mock-tests/{cert_slug}/practice/{domain_slug}
+                                                    public practice questions for one exam domain,
+                                                    with answers (P6-05; not in the readiness set
+                                                    or the samples)
 Learner:  POST /api/mock-tests/{pack_id}/order      buy (Razorpay; verify via /api/orders/{id}/verify).
                                                     Only while Premium is switched off: with Premium on,
                                                     mock tests are part of Premium and this answers 409.
@@ -50,6 +54,7 @@ from app.services.mock_readiness import (
     READINESS_MINUTES,
     READINESS_QUESTIONS,
     next_check_at,
+    practice_sets,
     readiness_label,
     sample_questions,
 )
@@ -121,6 +126,31 @@ class SampleQuestion(BaseModel):
     references: list[dict]
 
 
+class PracticeDomain(BaseModel):
+    """An exam domain with a public practice page (P6-05)."""
+
+    name: str
+    slug: str
+    weight: float
+    question_count: int
+
+
+class PracticePage(BaseModel):
+    """GET /api/mock-tests/{cert_slug}/practice/{domain_slug}."""
+
+    certification_slug: str
+    certification_title: str
+    exam_code: str
+    pass_percent: int
+    exam_count: int
+    total_questions: int
+    premium_enabled: bool
+    domain: PracticeDomain
+    questions: list[SampleQuestion]
+    # Every domain with a practice page, this one included, in exam order.
+    domains: list[PracticeDomain]
+
+
 class RelatedCourse(BaseModel):
     slug: str
     title: str
@@ -157,6 +187,7 @@ class PackRead(BaseModel):
     exam_facts: dict[str, str] = {}
     faqs: list[dict] = []
     samples: list[SampleQuestion] = []
+    practice_domains: list[PracticeDomain] = []
     related_courses: list[RelatedCourse] = []
     # Exam code, certification title and official names: job pages use these
     # to spot a job that asks for this certification.
@@ -498,13 +529,8 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None, *,
             if v
         }
         out.faqs = [f for f in cert.faqs or [] if isinstance(f, dict) and f.get("question") and f.get("answer")]
-        out.samples = [
-            SampleQuestion(
-                id=q.id, type=q.type, choose=q.choose, domain=q.domain, prompt=q.prompt, options=q.options,
-                correct=q.correct, explanation=q.explanation, references=q.references or [],
-            )
-            for q in sample_questions(pack)
-        ]
+        out.samples = [_sample(q) for q in sample_questions(pack)]
+        out.practice_domains = _practice_domains(pack)
         rows = (
             await db.execute(
                 select(Course, CertificationCourse.stage)
@@ -518,6 +544,32 @@ async def _pack_read(db: AsyncSession, pack: MockTestPack, user: User | None, *,
             RelatedCourse(slug=c.slug, title=c.title, thumbnail_url=c.thumbnail_url, stage=stage) for c, stage in rows
         ]
     return out
+
+
+def _sample(q: MockQuestion) -> SampleQuestion:
+    return SampleQuestion(
+        id=q.id, type=q.type, choose=q.choose, domain=q.domain, prompt=q.prompt, options=q.options,
+        correct=q.correct, explanation=q.explanation, references=q.references or [],
+    )
+
+
+def _practice_domains(pack: MockTestPack) -> list[PracticeDomain]:
+    return [
+        PracticeDomain(name=name, slug=slug, weight=weight, question_count=len(qs))
+        for name, slug, weight, qs in practice_sets(pack)
+    ]
+
+
+async def _published_pack(db: AsyncSession, cert_slug: str, user: User | None) -> MockTestPack:
+    pack = await db.scalar(
+        select(MockTestPack)
+        .join(Certification, Certification.id == MockTestPack.certification_id)
+        .where(Certification.slug == cert_slug)
+        .options(*PACK_OPTIONS)
+    )
+    if pack is None or (not pack.is_published and (user is None or user.role != Role.ADMIN)):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")
+    return pack
 
 
 # ---------- public ----------
@@ -536,15 +588,35 @@ async def get_pack(
     user: User | None = Depends(get_current_user_optional),
     db: AsyncSession = Depends(get_db),
 ) -> PackRead:
-    pack = await db.scalar(
-        select(MockTestPack)
-        .join(Certification, Certification.id == MockTestPack.certification_id)
-        .where(Certification.slug == cert_slug)
-        .options(*PACK_OPTIONS)
-    )
-    if pack is None or (not pack.is_published and (user is None or user.role != Role.ADMIN)):
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")
+    pack = await _published_pack(db, cert_slug, user)
     return await _pack_read(db, pack, user, detail=True)
+
+
+@router.get("/mock-tests/{cert_slug}/practice/{domain_slug}", response_model=PracticePage)
+async def get_practice_page(
+    cert_slug: str,
+    domain_slug: str,
+    user: User | None = Depends(get_current_user_optional),
+    db: AsyncSession = Depends(get_db),
+) -> PracticePage:
+    pack = await _published_pack(db, cert_slug, user)
+    sets = practice_sets(pack)
+    current = next((s for s in sets if s[1] == domain_slug), None)
+    if current is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Practice questions not found")
+    name, slug, weight, questions = current
+    return PracticePage(
+        certification_slug=pack.certification.slug,
+        certification_title=pack.certification.title,
+        exam_code=pack.exam_code,
+        pass_percent=pack.pass_percent,
+        exam_count=len(pack.exams),
+        total_questions=sum(len(e.questions) for e in pack.exams),
+        premium_enabled=bool((await get_site_features(db)).premium_enabled),
+        domain=PracticeDomain(name=name, slug=slug, weight=weight, question_count=len(questions)),
+        questions=[_sample(q) for q in questions],
+        domains=[PracticeDomain(name=n, slug=s, weight=w, question_count=len(qs)) for n, s, w, qs in sets],
+    )
 
 
 # ---------- buying ----------

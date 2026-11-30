@@ -8,13 +8,25 @@ const PROSE =
 /** A public sample question: the question and options, with the answer and
  * explanation behind "Show answer" (in the page HTML, so search engines and
  * screen readers get all of it). */
-export function SampleQuestion({ q, number }: { q: MockSampleQuestion; number: number }) {
+export function SampleQuestion({
+  q,
+  number,
+  label = "Sample question",
+  showDomain = true,
+}: {
+  q: MockSampleQuestion;
+  number: number;
+  label?: string;
+  showDomain?: boolean;
+}) {
   const answer = q.correct.map((i) => LETTERS[i]).join(" and ");
   return (
     <article className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-semibold text-muted">Sample question {number}</span>
-        {q.domain && <span className="rounded-full bg-background px-2 py-0.5 text-muted">{q.domain}</span>}
+        <span className="font-semibold text-muted">
+          {label} {number}
+        </span>
+        {showDomain && q.domain && <span className="rounded-full bg-background px-2 py-0.5 text-muted">{q.domain}</span>}
         {q.type === "multiple" && (
           <span className="rounded-full bg-accent/15 px-2 py-0.5 font-semibold text-accent">Choose {q.choose}</span>
         )}

@@ -3,7 +3,8 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
-import { apiFetch, ApiError } from "@/lib/api-client";
+import { apiFetch } from "@/lib/api-client";
+import { actionErrorMessage } from "@/lib/action-error";
 import { readReturnTo, withErrorParam, withoutErrorParam } from "@/lib/editor-return";
 import {
   Lab,
@@ -40,12 +41,7 @@ function quizEditPath(id: string) {
  * friendly message instead of letting them crash the Server Action.
  */
 function handleLibraryError(returnPath: string, err: unknown, formData?: FormData): never {
-  let message = "Something went wrong. Please try again.";
-  if (err instanceof ApiError) {
-    const body = err.body as { detail?: unknown } | null;
-    if (body && typeof body.detail === "string") message = body.detail;
-  }
-  redirect(withErrorParam(readReturnTo(formData, returnPath), message));
+  redirect(withErrorParam(readReturnTo(formData, returnPath), actionErrorMessage(err)));
 }
 
 /**
@@ -111,6 +107,8 @@ export async function updateLibraryLessonAction(lessonId: string, formData: Form
         // the real YouTube duration right after (see _autofill_lesson_duration).
         duration_seconds: durationMinutes ? Math.round(Number(durationMinutes) * 60) : null,
         is_preview: formData.get("is_preview") === "on",
+        // Related channel video (P6-06); the backend validates and normalises it.
+        youtube_url: String(formData.get("youtube_url") ?? "").trim() || null,
       }),
     });
   } catch (err) {

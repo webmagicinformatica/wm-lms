@@ -53,6 +53,23 @@ Mock tests are part of **Premium Career** ("Learn → Get certified → Get hire
   second result for the same pack on the same day (e.g. an abandoned check graded later) gets no email; there's no
   queue. Variables are listed on the trigger.
 
+## Practice questions by topic (P6-05)
+
+Public, indexable pages for search traffic: `/mock-tests/<cert-slug>/practice/<domain-slug>` (frontend
+`app/mock-tests/[slug]/practice/[domain]`, API `GET /api/mock-tests/{cert_slug}/practice/{domain_slug}`).
+
+- Selection (`services/mock_readiness.practice_sets`): the pack's questions minus the readiness set and the 5
+  samples; per named domain (the pack's `domains` list; questions outside it are never used), if at least
+  `PRACTICE_MIN_LEFT` (10) are left, `len // 3` clamped to 5–8 questions evenly spaced through the domain's list.
+  Deterministic, like the readiness set.
+- Domain slug: lowercase, non-alphanumerics to `-` (`domain_slug`); a clash gets `-2`.
+- Page: questions with answers in the HTML (`<details>`), topic chips, readiness-check CTA (sign-up link for
+  visitors, pack page for signed-in learners), sibling topics, canonical URL, `Quiz` (each `Question` with
+  `suggestedAnswer` / `acceptedAnswer` and the explanation as `answerExplanation`) and `BreadcrumbList` JSON-LD.
+  FAQPage was not used: Google only shows FAQ results for government and health sites.
+- The pack page (`GET /api/mock-tests/{slug}` → `practice_domains`) lists the topics; the sitemap lists every
+  page (backend `/api/public/sitemap-urls`).
+
 ## Premium extras on a full exam
 
 - **Ask the AI tutor** under every reviewed question: the question, options, correct answer, the learner's answer and

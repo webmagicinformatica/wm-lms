@@ -3,7 +3,8 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
-import { apiFetch, ApiError } from "@/lib/api-client";
+import { apiFetch } from "@/lib/api-client";
+import { actionErrorMessage } from "@/lib/action-error";
 import { BlogPost, BlogPostStatus } from "@/lib/types";
 import { parseTagNames } from "@/lib/tags";
 
@@ -35,11 +36,7 @@ function editPath(id: string) {
 }
 
 function handleActionError(id: string | null, err: unknown): never {
-  let message = "Something went wrong. Please try again.";
-  if (err instanceof ApiError) {
-    const body = err.body as { detail?: unknown } | null;
-    if (body && typeof body.detail === "string") message = body.detail;
-  }
+  const message = actionErrorMessage(err);
   const target = id ? editPath(id) : "/admin/blog/new";
   redirect(`${target}?error=${encodeURIComponent(message)}`);
 }
@@ -52,6 +49,8 @@ function buildBlogPostPayload(formData: FormData) {
     excerpt: String(formData.get("excerpt") ?? "").trim() || null,
     content: String(formData.get("content") ?? "") || null,
     thumbnail_url: String(formData.get("thumbnail_url") ?? "").trim() || null,
+    // Related channel video (P6-06); the backend validates and normalises it.
+    youtube_url: String(formData.get("youtube_url") ?? "").trim() || null,
     category_id: categoryId || null,
     tag_names: parseTagNames(String(formData.get("tags") ?? "")),
   };

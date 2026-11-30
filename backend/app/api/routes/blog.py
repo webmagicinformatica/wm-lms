@@ -60,6 +60,7 @@ async def create_blog_post(
         excerpt=payload.excerpt,
         content=payload.content,
         thumbnail_url=payload.thumbnail_url,
+        youtube_url=payload.youtube_url,
         category_id=payload.category_id,
         author_id=admin.id,
         tags=tags,

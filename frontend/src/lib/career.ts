@@ -25,7 +25,13 @@ export type JobMatch = {
 };
 
 /** GET /api/career/home (backend app/api/routes/career_home.py), Premium only. */
+/** A skill the jobs that fit a member ask for most (P6-09), with a course that teaches it. */
+export type SkillToLearn = { name: string; jobs: number; course_title: string | null; course_url: string | null };
+
 export type CareerHome = {
+  /** False until a finished course or passed exam verifies a skill: jobs are then ranked by role fit. */
+  has_verified_skills: boolean;
+  skills_to_learn: SkillToLearn[];
   target_roles: string[];
   onboarding_completed: boolean;
   extras_needed: boolean;

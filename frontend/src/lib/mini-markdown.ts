@@ -42,3 +42,17 @@ export function miniMarkdown(src: string): string {
   });
   return out.join("");
 }
+
+/** The same Markdown as plain text (structured data, meta descriptions):
+ * code fences and inline marks removed, links reduced to their text. */
+export function markdownToText(src: string): string {
+  return src
+    .replace(/^```[^\n]*$/gm, "")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1$2")
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, "$1")
+    .replace(/^\s*(?:[-*]|\d+[.)]) /gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}

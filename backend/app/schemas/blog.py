@@ -5,6 +5,7 @@ from pydantic import BaseModel
 
 from app.models.blog import BlogPost, BlogPostStatus
 from app.schemas.taxonomy import CategoryRead, TagRead
+from app.services.youtube import YoutubeUrl
 
 
 class BlogPostCreate(BaseModel):
@@ -13,6 +14,7 @@ class BlogPostCreate(BaseModel):
     excerpt: str | None = None
     content: str | None = None
     thumbnail_url: str | None = None
+    youtube_url: YoutubeUrl = None
     category_id: UUID | None = None
     tag_names: list[str] = []
 
@@ -23,6 +25,7 @@ class BlogPostUpdate(BaseModel):
     excerpt: str | None = None
     content: str | None = None
     thumbnail_url: str | None = None
+    youtube_url: YoutubeUrl = None
     status: BlogPostStatus | None = None
     category_id: UUID | None = None
     tag_names: list[str] | None = None
@@ -35,6 +38,7 @@ class BlogPostRead(BaseModel):
     excerpt: str | None
     content: str | None
     thumbnail_url: str | None
+    youtube_url: str | None = None
     status: BlogPostStatus
     category: CategoryRead | None
     tags: list[TagRead]
@@ -52,6 +56,7 @@ class BlogPostRead(BaseModel):
             excerpt=post.excerpt,
             content=post.content,
             thumbnail_url=post.thumbnail_url,
+            youtube_url=post.youtube_url,
             status=post.status,
             category=CategoryRead.model_validate(post.category) if post.category else None,
             tags=[TagRead.model_validate(tag) for tag in post.tags],
@@ -72,6 +77,7 @@ class BlogPostCatalogItem(BaseModel):
     excerpt: str | None
     content: str | None
     thumbnail_url: str | None
+    youtube_url: str | None = None
     category: CategoryRead | None
     tags: list[TagRead]
     author_name: str
@@ -90,6 +96,7 @@ class BlogPostCatalogItem(BaseModel):
             excerpt=post.excerpt,
             content=post.content,
             thumbnail_url=post.thumbnail_url,
+            youtube_url=post.youtube_url,
             category=CategoryRead.model_validate(post.category) if post.category else None,
             tags=[TagRead.model_validate(tag) for tag in post.tags],
             author_name=post.author.name,

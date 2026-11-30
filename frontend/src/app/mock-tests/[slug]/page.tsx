@@ -32,10 +32,10 @@ function totals(pack: MockPack) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const pack = await apiFetchOrNotFound<MockPack>(`/api/mock-tests/${slug}`);
-  const { questions } = totals(pack);
+  // P6-05: the landing page targets "<exam code> practice test".
   return pageMetadata({
-    title: `${pack.exam_code} Practice Exams and Free Readiness Check`,
-    description: `Free 15-question ${pack.exam_code} readiness check, then ${pack.exams.length} full-length timed practice exams (${questions} questions) for ${pack.certification_title}, with every answer explained, sample questions and results by exam domain.`,
+    title: `${pack.exam_code} Practice Test: Free Readiness Check and Mock Exams`,
+    description: `Free ${pack.exam_code} practice test: 15-question readiness check, practice questions with answers and ${pack.exams.length} timed mock exams for ${pack.certification_title}.`,
     path: `/mock-tests/${slug}`,
   });
 }
@@ -236,7 +236,7 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
   const courseLd = {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: `${pack.exam_code} practice exams: ${pack.certification_title}`,
+    name: `${pack.exam_code} practice test: ${pack.certification_title}`,
     description: `${pack.exams.length} full-length timed practice exams (${questions} questions) and a free 15-question readiness check for ${pack.certification_title}, covering every exam domain with explanations.`,
     provider: { "@type": "Organization", name: "WebMagic Informatica", sameAs: siteUrl },
     url: `${siteUrl}/mock-tests/${slug}`,
@@ -265,10 +265,13 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
           <div className="flex min-w-0 flex-col gap-8">
             <header className="flex flex-col gap-3">
               <span className="w-fit rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
-                {pack.exam_code} practice exams
+                Free readiness check · {pack.exams.length} mock exams
               </span>
               <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {pack.certification_title}: mock tests
+                {pack.exam_code} practice test
+                <span className="mt-1 block text-lg font-semibold tracking-normal text-muted sm:text-xl">
+                  {pack.certification_title}
+                </span>
               </h1>
               <p className="max-w-2xl text-muted">
                 Find out if you&apos;re ready before you pay for the real exam. Start with a free 15-question readiness
@@ -411,6 +414,38 @@ export default async function MockPackPage({ params }: { params: Promise<{ slug:
                     <SampleQuestion key={q.id} q={q} number={i + 1} />
                   ))}
                 </div>
+              </section>
+            )}
+
+            {pack.practice_domains.length > 0 && (
+              <section className="flex flex-col gap-3" aria-labelledby="practice-by-topic">
+                <div>
+                  <h2 id="practice-by-topic" className="text-lg font-bold text-foreground">Practice questions by topic</h2>
+                  <p className="text-sm text-muted">
+                    Free {pack.exam_code} questions for each exam domain, with answers and explanations.
+                  </p>
+                </div>
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {pack.practice_domains.map((d) => (
+                    <li key={d.slug}>
+                      <Link
+                        href={`/mock-tests/${slug}/practice/${d.slug}`}
+                        className="group flex h-full items-center gap-3 rounded-2xl border border-border bg-surface p-4 hover:border-accent/60"
+                      >
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                          <QuizIcon className="h-4 w-4" />
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <span className="font-semibold text-foreground group-hover:text-accent">{d.name}</span>
+                          <span className="text-xs text-muted">
+                            {d.question_count} questions{d.weight > 0 ? ` · ${d.weight}% of the exam` : ""}
+                          </span>
+                        </span>
+                        <ChevronRightIcon className="h-4 w-4 shrink-0 text-muted group-hover:text-accent" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
 

@@ -2,6 +2,29 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 30 Nov 2026
+
+- **Practice questions by topic, "<exam> practice test" pages** (P6-05). Every published mock test pack now has a
+  free public page per exam domain, `/mock-tests/<slug>/practice/<domain>`, with 5 to 8 questions, their answers
+  and explanations (behind **Show answer and explanation**, but in the page for search engines), links to the other
+  topics and a closing **free readiness check** call to action. The questions are never in the readiness check or
+  among the 5 samples, a page shows a third of what is left in its domain (5 to 8), and a domain needs at least 10
+  unused questions to get a page, so most questions stay inside the full exams. Pages carry a canonical URL,
+  schema.org `Quiz` and `BreadcrumbList` data and are listed in the sitemap (as is `/mock-tests`). Pack pages are
+  now titled **"<exam code> practice test"** (title, heading, description) and have a **Practice questions by
+  topic** block.
+- **YouTube videos in lessons and blog posts** (P6-06). A lesson (content editor) and a blog post (Blog editor) can
+  have a **Related YouTube video**: a youtube.com/watch, youtu.be or Shorts link, checked in the form and on the
+  server and saved in one standard form. It shows under the lesson text and after the article as a light player
+  (thumbnail and play button); nothing loads from YouTube until the visitor presses play, and then the player comes
+  from youtube-nocookie.com.
+- **Polish** (P6-09). The footer now checks site links against the app's real pages, worked out when the site is
+  built (no list to keep in step), and still allows outside links. The sitemap leaves out learning paths and career
+  tracks with no published course. **Career home** for members without verified skills: no more 0% badges; jobs
+  are sorted by fit with your target roles and pay, then by fewest skills to learn, each showing its skills to learn,
+  with a **Verify your skills** box listing the skills those jobs ask for most (each linked to a course that
+  teaches it) and **Finish a course** / **Your skills** buttons.
+
 ## 29 Nov 2026
 
 - **Seven new mock test packs** (P2-42 to P2-48, #123): AWS Cloud Practitioner (CLF-C02), Azure Fundamentals (AZ-900),
