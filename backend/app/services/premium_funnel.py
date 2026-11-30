@@ -19,7 +19,9 @@ compare like with like:
   amount above zero); the hint splits passes into new and renewals. Its %
   is buyers with a tracked click / distinct people who clicked. Buyers who
   never clicked (renewals, links from elsewhere) are not a subset of the
-  clickers, so the % is capped at 100 and the step is flagged.
+  clickers, so the % is capped at 100 and the step is flagged. Monthly
+  auto-pay payments (P7) write a PAID order each, so they count here too;
+  the hint and `autopay` add auto-pay starts, renewals and cancellations.
 
 A buyer is credited to the source of their last tracked click in the 30
 days before payment (clicks are stored per signed-in user, so a click made
@@ -52,7 +54,7 @@ KNOWN_SOURCES = {
     "home", "nav", "nav-mega", "nav-mobile", "profile-menu", "sidebar", "sidebar-nav", "sidebar-card", "dashboard",
     "dashboard-career", "course-jobs", "course-complete", "course-career", "cv-builder", "job-readiness",
     "job-match", "jobs-locked", "career-locked", "lesson", "lesson-ai", "lesson-jobs", "mock-catalog",
-    "expiry-email", "premium-page", "login",
+    "expiry-email", "autopay-email", "profile-premium", "premium-page", "login",
 }
 KNOWN_PREFIXES = ("mock-result-", "mock-email-", "mock-")
 _TAG = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
@@ -81,6 +83,8 @@ SOURCE_LABELS = {
     "lesson-jobs": "Lesson careers tab",
     "mock-catalog": "Mock tests page",
     "expiry-email": "Pass expiry email",
+    "autopay-email": "Auto-pay email (payment failed / cancelled)",
+    "profile-premium": "My Profile Premium card",
     "premium-page": "Premium page (no tag)",
     "login": "Log in to get Premium",
     "other": "Other / untagged",
@@ -280,6 +284,15 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
     for row in source_list:
         row["conversion_percent"] = _rate(row["paid"], row["people"])
 
+    from app.services.premium_autopay import autopay_counts_between
+
+    autopay = await autopay_counts_between(db, start_dt, datetime.now(IST) + timedelta(minutes=1))
+    autopay_hint = (
+        f". Monthly auto-pay: {autopay['started']} started, {autopay['renewed']} renewed, "
+        f"{autopay['cancelled']} cancelled"
+        if any(autopay.values())
+        else ""
+    )
     passes = len(paid_orders)
     buyers = len(buyer_ids)
     new_passes = passes - renewals
@@ -301,7 +314,7 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
             "paid",
             "Paid",
             buyers,
-            f"People who bought a pass ({pass_split}). Not all of them clicked Get Premium first",
+            f"People who bought a pass ({pass_split}). Not all of them clicked Get Premium first{autopay_hint}",
         ),
     ]
     steps = []
@@ -340,6 +353,7 @@ async def build_funnel(db: AsyncSession, days: int) -> dict:
         "click_people": int(click_people),
         "passes": passes,
         "renewals": renewals,
+        "autopay": autopay,
         "sources": source_list,
         "unattributed_paid": len(unattributed_buyers),
         "attribution_days": ATTRIBUTION_DAYS,

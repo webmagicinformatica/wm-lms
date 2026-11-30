@@ -72,12 +72,13 @@ from app.models.email import EmailTrigger
 from app.models.job import JobOpportunity, JobStatus
 from app.models.notifications import PushSubscription
 from app.models.order import Order, OrderStatus
+from app.models.premium_autopay import PremiumAutopayCharge
 from app.models.premium_notice import PremiumNotice
 from app.models.subscription import Subscription, SubscriptionPlan, SubscriptionStatus
 from app.models.user import Role, User
 from app.services.error_log import record_error
 from app.services.mailer import trigger_email
-from app.services.premium import pass_price, premium_pass_clauses, premium_plan, premium_subscription
+from app.services.premium import held_premium_clause, pass_price, premium_pass_clauses, premium_plan, premium_subscription
 from app.services.site_visits import IST
 
 logger = logging.getLogger(__name__)
@@ -451,6 +452,8 @@ async def _had_earlier_pass(db: AsyncSession, user_id: UUID, sub: Subscription) 
                     Subscription.user_id == user_id,
                     Subscription.plan == SubscriptionPlan.PREMIUM,
                     Subscription.id != sub.id,
+                    # An auto-pay checkout that was never paid is not a pass.
+                    held_premium_clause(),
                 )
             )
         )
@@ -1140,10 +1143,18 @@ async def _expiry_candidates(db: AsyncSession, now: datetime) -> Due:
 
     # Still live, ending within the week, and no other live pass that runs
     # longer (open-ended or ending later): that learner has already renewed.
+    # Members whose monthly auto-pay is on (P7) are left out too: their
+    # renewal is expected, so "your pass ends" would be wrong. A failed,
+    # halted or cancelled auto-pay gets the reminders like a pass.
     horizon = now + timedelta(days=EXPIRING_DAYS[0] + 1)
     covered_later = select(Subscription.user_id).where(
         *premium_pass_clauses(),
         (Subscription.current_period_end.is_(None)) | (Subscription.current_period_end > horizon),
+    )
+    renewing = select(Subscription.user_id).where(
+        Subscription.plan == SubscriptionPlan.PREMIUM,
+        Subscription.status == SubscriptionStatus.ACTIVE,
+        Subscription.autopay_state == "active",
     )
     for user, sub in await _members(
         db,
@@ -1151,6 +1162,7 @@ async def _expiry_candidates(db: AsyncSession, now: datetime) -> Due:
         Subscription.current_period_end.is_not(None),
         Subscription.current_period_end <= horizon,
         User.id.not_in(covered_later),
+        User.id.not_in(renewing),
     ):
         end = sub.current_period_end
         days_left = (end.astimezone(IST).date() - today).days
@@ -1184,6 +1196,8 @@ async def _expiry_candidates(db: AsyncSession, now: datetime) -> Due:
                 User.role != Role.ADMIN,
                 User.premium_expiry_reminders.is_(True),
                 User.id.not_in(live),
+                # A renewal payment running a little late isn't "your pass ended".
+                User.id.not_in(renewing),
             )
             .order_by(User.id, Subscription.current_period_end.desc())
         )
@@ -1476,6 +1490,7 @@ async def new_members_between(db: AsyncSession, start: datetime, end: datetime) 
         exists().where(
             Subscription.user_id == Order.user_id,
             Subscription.plan == SubscriptionPlan.PREMIUM,
+            held_premium_clause(),
             Subscription.created_at < Order.created_at,
         )
         | exists().where(
@@ -1488,8 +1503,11 @@ async def new_members_between(db: AsyncSession, start: datetime, end: datetime) 
     ).label("renewal")
     orders = (
         await db.execute(
-            select(User.name, User.email, Order.premium_days, Order.amount, Order.currency, renewal)
+            select(
+                User.name, User.email, Order.premium_days, Order.amount, Order.currency, renewal, PremiumAutopayCharge.first
+            )
             .join(User, User.id == Order.user_id)
+            .outerjoin(PremiumAutopayCharge, PremiumAutopayCharge.order_id == Order.id)
             .where(Order.status == OrderStatus.PAID, Order.premium_days.is_not(None), paid_at >= start, paid_at < end)
             .order_by(paid_at)
         )
@@ -1498,11 +1516,12 @@ async def new_members_between(db: AsyncSession, start: datetime, end: datetime) 
         {
             "name": name,
             "email": email,
-            "plan": period_label(days),
+            # A monthly auto-pay payment (P7) says so; only its first payment is New.
+            "plan": period_label(days) if autopay_first is None else "Monthly auto-pay",
             "amount": rupees(amount) if currency == "INR" else f"{currency} {amount}",
-            "tag": "Renewal" if is_renewal else "New",
+            "tag": ("Renewal" if is_renewal else "New") if autopay_first is None else ("New" if autopay_first else "Renewal"),
         }
-        for name, email, days, amount, currency, is_renewal in orders
+        for name, email, days, amount, currency, is_renewal, autopay_first in orders
     ]
     grants = (
         await db.execute(

@@ -38,6 +38,13 @@ class SubscriptionPlanDefinition(Base):
     # A key missing from this dict is treated as disabled.
     feature_flags: Mapped[dict[str, bool]] = mapped_column(JSON, default=dict)
     razorpay_plan_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # PREMIUM only: the Razorpay monthly Plan behind Premium auto-pay (P7-01)
+    # and the price it was made for. Created on the first auto-pay sign-up
+    # after the monthly price changes (app/services/premium_autopay.py);
+    # members already on auto-pay keep the plan they signed up on. Kept apart
+    # from razorpay_plan_id, which belongs to the old monthly-plan flow.
+    autopay_razorpay_plan_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    autopay_plan_amount: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),

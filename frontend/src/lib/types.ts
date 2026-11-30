@@ -1519,6 +1519,9 @@ export type SubscriptionPlanDefinition = {
 export type SubscriptionPlanDefinitionAdmin = SubscriptionPlanDefinition & {
   feature_flags: Record<string, boolean>;
   razorpay_plan_id: string | null;
+  /** PREMIUM: the Razorpay plan behind monthly auto-pay and the price it was made for (P7-01). */
+  autopay_razorpay_plan_id?: string | null;
+  autopay_plan_amount?: string | null;
   updated_at: string;
 };
 

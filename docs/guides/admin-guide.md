@@ -161,6 +161,35 @@ Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`)
 
 The old addresses (`/admin/subscriptions`, `/admin/subscription-plans`) redirect here.
 
+**Monthly auto-pay** (P7). Learners can pay ₹399/month (the 30-day price) by **auto-pay**, a Razorpay
+subscription they approve once by UPI AutoPay, card or bank e-mandate; it's the highlighted choice on `/premium`,
+next to the 30-day and 1-year passes. Where you see it:
+
+- **Members**: the Period column shows an **Auto-pay** badge with the **next charge** date (or "Auto-pay: payment
+  failed" / "Auto-pay off"), and Source counts the monthly payments. **Manage → Cancel auto-pay** stops future
+  payments (the Razorpay subscription is cancelled) and the member keeps Premium until the date already paid for;
+  they get the "auto-pay cancelled" email. **Cancel pass** still ends access at once (and stops auto-pay too).
+  +30 days / +1 year work as before and add to the auto-pay member's paid-until date.
+- **Plan & prices**: the 30-day price is also the monthly auto-pay price. The card shows the Razorpay plan auto-pay
+  charges on. Changing the price creates a new Razorpay plan on the next sign-up; members already on auto-pay keep
+  the price they signed up at.
+- **Revenue** and **Orders**: every monthly payment is a paid order (Premium Career, 30 days), so it counts in sales;
+  the mix shows **Monthly auto-pay** next to the passes and the monthly table has an Auto-pay column.
+- **Daily report** and the **Premium funnel** (Analytics) count auto-pay starts, renewals and cancellations.
+- Emails (editable in **Email triggers**): `premium_autopay_started` (receipt + welcome), `premium_autopay_renewed`
+  (monthly receipt), `premium_autopay_failed` (once per month when a payment fails), `premium_autopay_cancelled`.
+  "Your pass is ending" reminders are not sent while a member's auto-pay is on.
+- Auto-pay only shows when Premium is on sale and the Razorpay keys and webhook secret are set; otherwise
+  `/premium` offers the two passes only. Razorpay needs Subscriptions and UPI AutoPay enabled and the
+  subscription webhook events set up (see the handoff doc, "Premium monthly auto-pay").
+- A learner has one auto-pay at a time. If they turn it on again after a failed payment, the old one is cancelled
+  at Razorpay first; if Razorpay can't confirm that, they're asked to try again later. If a payment still arrives on
+  a second auto-pay (for example paid in another tab), it's cancelled automatically, the learner keeps that month,
+  and **Settings → System → Error log** shows a "second mandate" entry so you can decide on a refund.
+- **Cancel auto-pay** cancels every auto-pay mandate the learner has. A payment Razorpay takes after you cancel (even
+  after **Cancel pass**) still buys its month and gives access back; refund it in Razorpay if you don't want that.
+- No refunds are made here: refund a payment in the Razorpay dashboard if needed.
+
 **What members hear from us** (automatic): a welcome email with the receipt the moment they pay (or when you
 give or extend Premium: it then says the pass is a gift from the WebMagic team, with no amount), tips on day 1,
 3 and 7 for steps they haven't done, job-match alerts for strong matches (80% or more of their skills, or one of

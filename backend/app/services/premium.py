@@ -5,6 +5,12 @@ Admin > Premium > Members. Everything is hidden while
 SiteFeatures.premium_enabled is off. Name, prices and the feature list
 are the PREMIUM plan definition.
 
+Monthly auto-pay (P7, app/services/premium_autopay.py) is a third way in: a
+Razorpay subscription whose PREMIUM row works like a pass (ACTIVE, ends on
+the date paid for) and is extended by each monthly payment. A pass bought
+while auto-pay is on extends that row too (grant_premium_days picks the
+latest-ending live row), so nothing paid for is lost either way.
+
 WHO IS PREMIUM -- this module is the only place that decides it:
 an admin, or a user with an ACTIVE, unexpired PREMIUM subscription (a pass;
 current_period_end NULL means open-ended, e.g. granted with no end date).
@@ -19,7 +25,7 @@ live in core/access.py; docs/HANDOFF.md "Who is Premium" lists them."""
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
-from sqlalchemy import or_, select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.access import not_expired_clause
@@ -53,6 +59,17 @@ def premium_pass_clauses() -> tuple:
         Subscription.plan == SubscriptionPlan.PREMIUM,
         Subscription.status == SubscriptionStatus.ACTIVE,
         not_expired_clause(),
+    )
+
+
+def held_premium_clause():
+    """WHERE condition on Subscription for a row that ever gave Premium: it
+    leaves out monthly auto-pay checkouts that were never paid (P7; status
+    CREATED, or "abandoned" once replaced by a newer checkout). For "had a
+    pass before" checks and the admin Members list."""
+    return and_(
+        Subscription.status != SubscriptionStatus.CREATED,
+        or_(Subscription.autopay_state.is_(None), Subscription.autopay_state != "abandoned"),
     )
 
 
@@ -104,6 +121,16 @@ async def grant_premium_days(db: AsyncSession, order: Order) -> Subscription:
     now = datetime.now(timezone.utc)
     days = timedelta(days=order.premium_days or 0)
     current = await premium_subscription(db, order.user_id)
+    if current is not None:
+        # Locked and re-read: this may be a monthly auto-pay row that a
+        # payment webhook is extending at the same moment (premium_autopay
+        # .apply_charge takes the same row lock), so neither overwrites the other.
+        current = await db.scalar(
+            select(Subscription)
+            .where(Subscription.id == current.id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
     if current is not None and current.current_period_end is not None:
         current.current_period_end = max(current.current_period_end, now) + days
         sub = current

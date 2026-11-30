@@ -9,6 +9,8 @@ import { pageMetadata } from "@/lib/seo";
 import { PremiumCheckout } from "@/components/premium/premium-checkout";
 import { CheckCircleIcon, ClockIcon, QuizIcon, SparkleIcon } from "@/components/ui/icons";
 import type { MockPack } from "@/lib/mock-tests";
+import type { AutopayStatus } from "@/lib/premium-status";
+import { formatMoney } from "@/lib/format-money";
 
 type PremiumStatus = {
   enabled: boolean;
@@ -20,6 +22,8 @@ type PremiumStatus = {
   onboarding_completed: boolean;
   name: string;
   features: string[];
+  autopay_available?: boolean;
+  autopay?: AutopayStatus | null;
 };
 
 export const metadata: Metadata = pageMetadata({
@@ -155,9 +159,35 @@ export default async function PremiumPage({ searchParams }: { searchParams: Prom
               monthly={status.monthly_price}
               yearly={status.yearly_price}
               active={status.active}
+              activeUntil={status.active_until}
+              autopayAvailable={Boolean(status.autopay_available)}
+              autopay={status.autopay ?? null}
               source={source}
             />
           ) : (
+            <>
+              <ul className="flex flex-col gap-2 text-sm" aria-label="Ways to pay">
+                {[
+                  ...(status.autopay_available
+                    ? [{ title: "Monthly auto-pay", price: `${formatMoney(status.monthly_price, "INR")}/month`, note: "Cancel anytime" }]
+                    : []),
+                  { title: "30-day pass", price: formatMoney(status.monthly_price, "INR"), note: "One-time payment" },
+                  { title: "1-year pass", price: formatMoney(status.yearly_price, "INR"), note: "One-time payment" },
+                ].map((o, i) => (
+                  <li
+                    key={o.title}
+                    className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${
+                      i === 0 && status.autopay_available ? "border-accent bg-accent/10" : "border-border bg-background"
+                    }`}
+                  >
+                    <span className="flex min-w-0 flex-col">
+                      <span className="font-semibold text-foreground">{o.title}</span>
+                      <span className="text-xs text-muted">{o.note}</span>
+                    </span>
+                    <span className="shrink-0 font-bold text-foreground">{o.price}</span>
+                  </li>
+                ))}
+              </ul>
             <Link
               href={loginHref(source === "premium-page" ? "/premium" : `/premium?from=${source}`)}
               data-premium-click={source}
@@ -165,6 +195,7 @@ export default async function PremiumPage({ searchParams }: { searchParams: Prom
             >
               Log in to get Premium
             </Link>
+            </>
           )}
           {status.active && !status.is_admin && !status.onboarding_completed && (
             <Link
