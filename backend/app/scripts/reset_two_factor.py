@@ -23,7 +23,8 @@ from sqlalchemy import func, select
 
 from app.database import AsyncSessionLocal
 from app.models.user import User
-from app.services.two_factor import clear_two_factor
+from app.services.mailer import _send_triggered_email
+from app.services.two_factor import clear_two_factor, two_factor_reset_context
 
 logger = logging.getLogger("app.scripts.reset_two_factor")
 
@@ -43,6 +44,8 @@ async def main() -> None:
             return
         clear_two_factor(user)
         await db.commit()
+    # Awaited (not fire-and-forget) so it is sent before the script exits.
+    await _send_triggered_email("two_step_reset", user.email, two_factor_reset_context(user, None), None)
     logging.basicConfig(level=logging.INFO)
     logger.warning("reset_two_factor script: two-step sign-in reset for user %s (%s)", user.id, user.email)
     print(

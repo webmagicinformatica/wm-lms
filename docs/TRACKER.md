@@ -18,6 +18,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
 | Y-02 | Review the first jobs from the feed: approve the good ones, reject the rest | Admin → Careers → Job Feed & Approvals |
 | Y-07 | Re-upload your CV on account dab8106 to confirm the parsing fix picks up every company | Student → CV Builder → Upload CV |
+| Y-15 | Optional: make the new "Frontend" and "Backend" PR checks required on main (GitHub → repo Settings → Branches → add a rule for main → Require status checks). See HANDOFF §3b | GitHub settings |
 | Y-13 | After P6-05 ships: verify the site in Google Search Console (paste the meta tag in Settings → Website & SEO → SEO & marketing) and submit the sitemap | Google Search Console |
 | Y-14 | After P6-07 ships: set up two-step sign-in on your admin account (authenticator app) and keep the backup codes safe | Profile → Security |
 | Y-11 | Confirm the homepage claims "2,000+ Certified Students" and "8+ Years Teaching" and the footer's "Learners from 50+ Countries" (kept as they are; editable in Settings → Website & SEO → Homepage / Footer) | Admin |
@@ -102,15 +103,19 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | Work item | Area | Owner |
 |---|---|---|---|---|
 | P6-00 | done | Decision: build improvements 1–4 and 6–8; skip the ₹49 trial / Premium days | Decision | You |
-| P6-01 | in_progress | PR checks on every pull request: tsc, eslint, full production build, backend import, single alembic head + up/down/up, pack validation, tests | Infra | Claude |
-| P6-02 | in_progress | Node 20 → 22 LTS image; npm audit fixes (48 issues, 1 critical); Actions off deprecated Node 20 | Infra | Claude |
-| P6-03 | in_progress | Admin Premium funnel: visitors → sign-ups → readiness checks → Get Premium clicks → paid, by source tag | Full stack | Claude |
-| P6-04 | in_progress | Prep courses linked to certifications: CLF-C02, AZ-900, Terraform Associate, Kubernetes CKA/CKAD | Content | Claude |
-| P6-05 | in_progress | Public practice-question pages per exam domain, certification landing pages, sitemap and structured data | Full stack | Claude |
-| P6-06 | in_progress | YouTube videos in lessons and blog posts (lite embed, admin picks the video) | Full stack | Claude |
-| P6-07 | in_progress | Two-step sign-in (TOTP + backup codes) for admins/instructors; new-device sign-in alert | Full stack | Claude |
-| P6-08 | in_progress | Email alert on a new kind of server error; "clear errors before…" in Error log; clear the 29 Nov rows after P2-29 | Full stack | Claude |
-| P6-09 | in_progress | Polish: hide footer links to missing pages; empty paths out of the sitemap; Career home useful at 0 verified skills | Frontend | Claude |
+| P6-01 | done | PR checks on every pull request: tsc, eslint, full production build, backend import, single alembic head + up/down/up, pack validation, tests (#PRNUM) | Infra | Claude |
+| P6-02 | done | Node 20 → 22 LTS image; npm audit fixes (48 issues, 1 critical); Actions off deprecated Node 20 (#PRNUM) | Infra | Claude |
+| P6-03 | done | Admin Premium funnel: visitors → sign-ups → readiness checks → Get Premium clicks → paid, by source tag (#PRNUM) | Full stack | Claude |
+| P6-04 | done | Prep courses linked to certifications: CLF-C02, AZ-900, Terraform Associate, Kubernetes CKA/CKAD (#PRNUM) | Content | Claude |
+| P6-05 | done | Public practice-question pages per exam domain, certification landing pages, sitemap and structured data (#PRNUM) | Full stack | Claude |
+| P6-06 | done | YouTube videos in lessons and blog posts (lite embed, admin picks the video) (#PRNUM) | Full stack | Claude |
+| P6-07 | done | Two-step sign-in (TOTP + backup codes) for admins/instructors; new-device sign-in alert (#PRNUM) | Full stack | Claude |
+| P6-08 | in_progress | Email alert on a new kind of server error; "clear errors before…" in Error log; clear the 29 Nov rows after P2-29. Alerts and clearing shipped (#PRNUM); the 29 Nov rows are cleared after the P2-29 resend | Full stack | Claude |
+| P6-09 | done | Polish: hide footer links to missing pages; empty paths out of the sitemap; Career home useful at 0 verified skills (#PRNUM) | Frontend | Claude |
+| P6-10 | done | Decision: practice pages for every exam topic with 7+ unused questions (5–8 shown); Quiz structured data, not FAQPage (Google only shows FAQ results for government and health sites) | Decision | Claude |
+| P6-11 | done | Decision: the four prep courses are free, like Docker Zero to Pro; they lead into the readiness check and Premium mock exams | Decision | Claude |
+| P6-12 | done | Decision: footer links are checked against the pages that exist when the site is built (links to other sites always kept) | Decision | Claude |
+| P6-13 | done | An admin's 2FA reset of another account emails that account (editable "two_step_reset" email), so a reset from a stolen admin session is noticed (#PRNUM) | Security | Claude |
 
 ## Phase 3 · Admin clarity
 

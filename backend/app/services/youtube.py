@@ -89,6 +89,8 @@ def normalize_youtube_url(value: str | None) -> str | None:
     returns it in one canonical form (https://www.youtube.com/watch?v=ID, or
     https://www.youtube.com/shorts/ID for a Short). Blank -> None. Anything
     else raises ValueError with a message an editor can act on."""
+    if value is not None and not isinstance(value, str):
+        raise ValueError(YOUTUBE_URL_ERROR)
     value = (value or "").strip()
     if not value:
         return None

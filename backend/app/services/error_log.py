@@ -170,6 +170,9 @@ async def record_error(
         logger.exception("failed to persist error log")
 
 
+ALERT_LOCK_NS = 0x45525241  # 'ERRA'
+
+
 async def _maybe_alert(session, row: AppErrorLog, *, place: str, frame: str) -> bool:
     """Queues the alert email for `row` unless one for the same fingerprint
     went out in the last 24 hours. Returns whether an email was queued."""
@@ -178,7 +181,15 @@ async def _maybe_alert(session, row: AppErrorLog, *, place: str, frame: str) -> 
     fingerprint = row.fingerprint
     # One alert per kind even when the same error hits several requests at
     # once: the check-and-mark below runs under a per-fingerprint lock.
-    await session.execute(text("SELECT pg_advisory_xact_lock(hashtext(:fp))"), {"fp": fingerprint})
+    # Two-key form in our own namespace ('ERRA') so it can't collide with the
+    # single-key locks other jobs hold; try-lock so a burst of the same error
+    # doesn't queue up on it: whoever holds the lock is already alerting.
+    got = await session.scalar(
+        text("SELECT pg_try_advisory_xact_lock(:ns, hashtext(:fp))"), {"ns": ALERT_LOCK_NS, "fp": fingerprint}
+    )
+    if not got:
+        await session.rollback()
+        return False
     now = datetime.now(timezone.utc)
     recently = await session.scalar(
         select(AppErrorLog.id)

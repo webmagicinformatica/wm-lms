@@ -217,3 +217,24 @@ async def note_signin(db: AsyncSession, user: User, request: Request) -> str | N
         html_keys=frozenset({"place_line"}),
     )
     return token
+
+
+
+def two_factor_reset_context(user: User, admin: User | None) -> dict[str, str]:
+    site = get_settings().frontend_base_url.rstrip("/")
+    security_path = "/admin/security" if user.role == Role.ADMIN else "/instructor/security"
+    return {
+        "user_name": user.name,
+        "reset_time": datetime.now(timezone.utc).astimezone(IST).strftime("%a, %d %b %Y, %I:%M %p IST"),
+        "reset_by": admin.name if admin is not None else "the site owner (server script)",
+        "security_url": f"{site}{security_path}",
+        "forgot_url": f"{site}/forgot-password",
+    }
+
+
+def notify_two_factor_reset(user: User, admin: User | None) -> None:
+    """Tells the account that an admin switched its two-step sign-in off
+    (Admin -> Users), so a reset done from a stolen admin session doesn't go
+    unnoticed (editable `two_step_reset` trigger). The reset_two_factor
+    script sends the same email awaited."""
+    trigger_email("two_step_reset", user.email, two_factor_reset_context(user, admin))

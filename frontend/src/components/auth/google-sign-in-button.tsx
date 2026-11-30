@@ -36,7 +36,7 @@ export function GoogleSignInButton() {
 
   useEffect(() => {
     if (!clientId || !buttonRef.current) return;
-    const cancelled = false;
+    let cancelled = false;
 
     function render() {
       if (cancelled || !buttonRef.current || !window.google) return;

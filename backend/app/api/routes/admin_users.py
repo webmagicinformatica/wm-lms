@@ -842,7 +842,7 @@ async def reset_user_two_factor(
     backup codes). They sign in with just their password next time and,
     as an admin, see the banner asking them to set it up again (P6-07).
     Not for your own account: that would let a stolen session undo it."""
-    from app.services.two_factor import clear_two_factor
+    from app.services.two_factor import clear_two_factor, notify_two_factor_reset
 
     if user_id == admin.id:
         raise HTTPException(
@@ -857,3 +857,4 @@ async def reset_user_two_factor(
     clear_two_factor(user)
     await db.commit()
     logging.getLogger(__name__).warning("Admin %s reset two-step sign-in for user %s", admin.id, user.id)
+    notify_two_factor_reset(user, admin)

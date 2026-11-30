@@ -364,6 +364,9 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         # two_step_failures (app/api/routes/two_factor.py)
         "failed_count": "10",
         "locked_until": "Mon, 30 Nov 2026, 09:29 AM IST",
+        # two_step_reset (app/services/two_factor.py)
+        "reset_time": "Mon, 30 Nov 2026, 09:40 AM IST",
+        "reset_by": "Site Admin",
     }
     if trigger_key == "server_error_alert":
         sample_context["message"] = "'instructor_name'"

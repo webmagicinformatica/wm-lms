@@ -7,10 +7,10 @@
 - premium_clicks: first-party log of Get Premium / Upgrade clicks.
 - users.totp_failed_count / totp_locked_until: wrong codes in a row and
   the 15-minute lock they trip.
-- email triggers new_device_signin and two_step_failures (only where missing).
+- email triggers new_device_signin, two_step_failures and two_step_reset (only where missing).
 
 Revision ID: a6c3e9f1b7d4
-Revises: f1c5a7d3e9b2
+Revises: a6e2f8c4d0b1
 Create Date: 2026-11-30
 """
 
@@ -21,7 +21,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision = "a6c3e9f1b7d4"
-down_revision = "f1c5a7d3e9b2"
+down_revision = "a6e2f8c4d0b1"
 branch_labels = None
 depends_on = None
 
@@ -64,6 +64,24 @@ TRIGGERS = [{
         "<p>If it wasn't you, someone knows your password. Change it now.</p>"
         "<p><a class=\"btn\" href=\"{{forgot_url}}\">Change my password</a></p>"
         "<p class=\"small\">Two-step sign-in settings: <a href=\"{{security_url}}\">{{security_url}}</a></p>"
+    ),
+}, {
+    "key": "two_step_reset",
+    "label": "Two-step sign-in reset by an admin (admins and instructors)",
+    "description": (
+        "Sent when an admin switches off someone's two-step sign-in (Admin -> Users) or the reset_two_factor "
+        "script is run, so a reset nobody asked for is noticed. Variables: {{user_name}}, {{reset_time}}, "
+        "{{reset_by}}, {{security_url}}, {{forgot_url}}, {{site_url}}."
+    ),
+    "subject": "Two-step sign-in was switched off on your WebMagic account",
+    "body_html": (
+        "<h1>Two-step sign-in was reset</h1>"
+        "<p>Hi {{user_name}}, two-step sign-in on your WebMagic Informatica account was switched off on "
+        "{{reset_time}} by {{reset_by}}. You can now sign in with just your password.</p>"
+        "<p>Set it up again now:</p>"
+        "<p><a class=\"btn\" href=\"{{security_url}}\">Set up two-step sign-in</a></p>"
+        "<p>If you didn't ask for this, change your password and tell the site owner straight away.</p>"
+        "<p class=\"small\"><a href=\"{{forgot_url}}\">Change my password</a></p>"
     ),
 }]
 

@@ -4,6 +4,15 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 30 Nov 2026
 
+- **Phase 6 integration** (#PRNUM). The five Phase 6 builds were merged together; the three new migrations now run
+  in one line (error alerts → two-step sign-in and funnel → YouTube links). Also in this merge:
+  - When an admin switches off someone's two-step sign-in, that person now gets an email (new editable email
+    **Two-step sign-in reset by an admin**), so a reset nobody asked for is noticed. The `reset_two_factor` script
+    sends it too.
+  - Error alerts take their lock in their own namespace and don't wait on it, so a burst of the same error can't
+    hold database connections.
+  - A lesson or blog post saved with a YouTube link that isn't text now gets a clear error instead of a server error.
+  - The four prep course scripts are in **Run course script** (see `docs/admin-scripts.md`).
 - **Checks on every pull request** (P6-01). A new GitHub Actions workflow, **PR checks**, typechecks, lints and fully
   builds the website the way the deploy does (with no backend reachable), and on the backend checks the app imports,
   there is exactly one migration head, migrations run up, down and up again on a fresh Postgres 16, every mock-test

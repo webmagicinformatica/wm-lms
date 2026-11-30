@@ -5,7 +5,7 @@
   with a lite embed that loads the player only on click.
 
 Revision ID: a6e2c8f4b1d7
-Revises: f1c5a7d3e9b2
+Revises: a6c3e9f1b7d4
 Create Date: 2026-11-30
 """
 
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision = "a6e2c8f4b1d7"
-down_revision = "f1c5a7d3e9b2"
+down_revision = "a6c3e9f1b7d4"
 branch_labels = None
 depends_on = None
 
