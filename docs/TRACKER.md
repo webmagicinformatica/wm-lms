@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 102 | 6 | 0 | 15 |
+| 102 | 8 | 0 | 15 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -151,6 +151,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-17 | done | Owner: the top menu looked thin. Mock tests added to the top bar after Learn; Premium moved to the end of the top bar (owner) (desktop and phone menu); admin view unchanged (Premium parts stay hidden for admins, by choice) (#132) | Frontend | Claude |
 | P6-18 | done | Owner: at least 250 companies in Job Feed → Companies. 293 boards checked live (Greenhouse, Lever, Ashby, SmartRecruiters): 130 with roles in India today, 5 open to remote in India, the rest valid boards watched daily; wrong/unsure name matches dropped. add_job_sources script (#134). Live 30 Nov: 267 added (293 total); first fetch: 93 companies, 349 matching roles going to AI review (80/day) | Backend | Claude |
 | P6-19 | done | Owner: the Premium link showed the site-wide live-class photo when shared. /premium now has its own link preview (house style, live prices) (#135) | Frontend | Claude |
+| P6-20 | in_progress | Owner: attach the AWS Foundation YouTube videos on the website (19 now, 20 more in 2 days): `set_lesson_videos` script (lesson video URL + provider + duration from YouTube, matched by exact title, course stays Coming soon), run via Actions. YouTube playlist and thumbnails need the YouTube channel login (other session) | Content | Claude |
+| P6-21 | in_progress | Owner: nobody should have to watch Admin → Errors. Read the live error log, fix the causes, and clear what's fixed | Full stack | Claude |
 
 ## Phase 3 · Admin clarity
 
