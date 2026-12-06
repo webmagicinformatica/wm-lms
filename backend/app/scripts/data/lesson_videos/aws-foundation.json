@@ -19,6 +19,16 @@
     {"title": "S3 security: Block Public Access, policies, encryption and versioning", "url": "https://www.youtube.com/watch?v=DyANn6TH_6k"},
     {"title": "Serving content fast: static websites and CloudFront", "url": "https://www.youtube.com/watch?v=nfSgZKGgB-E"},
     {"title": "Amazon RDS: Multi-AZ, read replicas and backups", "url": "https://www.youtube.com/watch?v=Z0sGw3p7UmQ"},
-    {"title": "Amazon Aurora: what's different", "url": "https://www.youtube.com/watch?v=Sgx8mMrToXk"}
+    {"title": "Amazon Aurora: what's different", "url": "https://www.youtube.com/watch?v=Sgx8mMrToXk"},
+    {"title": "DynamoDB: keys, capacity and indexes", "url": "https://www.youtube.com/watch?v=9M8CLpAS6E4"},
+    {"title": "Caching with ElastiCache, and choosing the right database", "url": "https://www.youtube.com/watch?v=fIbmCdXTqJE"},
+    {"title": "Route 53: hosted zones, records and routing policies", "url": "https://www.youtube.com/watch?v=wcZ4GgJ4CZA"},
+    {"title": "Going global: CloudFront vs Global Accelerator", "url": "https://www.youtube.com/watch?v=nYb49WfHR2k"},
+    {"title": "Containers on AWS: ECR, ECS on Fargate and EKS", "url": "https://www.youtube.com/watch?v=SHUNni4PN8M"},
+    {"title": "Serverless with Lambda", "url": "https://www.youtube.com/watch?v=zACEKoVSSAg"},
+    {"title": "APIs with API Gateway, and when serverless is the wrong choice", "url": "https://www.youtube.com/watch?v=NcFlpWCIthM"},
+    {"title": "Queues and topics: SQS and SNS", "url": "https://www.youtube.com/watch?v=VybZuh6qplk"},
+    {"title": "Events and workflows: EventBridge, Step Functions and Kinesis", "url": "https://www.youtube.com/watch?v=XaH5o9C7Klw"},
+    {"title": "CloudWatch: metrics, logs, alarms and dashboards", "url": "https://www.youtube.com/watch?v=PNqkHh1p11E"}
   ]
 }
