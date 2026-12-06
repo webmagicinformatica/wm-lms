@@ -527,7 +527,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   memory. `DELETE /api/admin/errors?before=YYYY-MM-DD` (and `GET /api/admin/errors/count`) work in India days;
   dates outside 2000-01-01..9998-12-31 are a 422 (year 1 at +05:30 is out of Postgres's range).
 
-- Background emails (`trigger_email`) send at most 4 at a time (`MAX_CONCURRENT_BACKGROUND_EMAILS` in `services/mailer.py`); bulk sends queue rather than exhausting the DB pool (10 + 20).
+- Background emails (`trigger_email`) send at most 4 at a time (`MAX_CONCURRENT_BACKGROUND_EMAILS` in `services/mailer.py`); bulk sends queue rather than exhausting the DB pool (20 + 30 since P6-21; public settings reads are cached in `core/public_cache.py`).
 
 - The job feed uses `httpx2` (bundled with the anthropic SDK), like `ai_providers.py`; plain `httpx` isn't installed.
 - Job descriptions imported by the feed are sanitised with `nh3` before storage, because job pages render description HTML directly.

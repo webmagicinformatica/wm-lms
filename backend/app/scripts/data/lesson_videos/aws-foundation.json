@@ -1,0 +1,24 @@
+{
+  "course": "aws-foundation",
+  "videos": [
+    {"title": "What the cloud really is", "url": "https://www.youtube.com/watch?v=g_PXdzw1sB0"},
+    {"title": "AWS global infrastructure: Regions, Availability Zones and the edge", "url": "https://www.youtube.com/watch?v=fT4zlEo5QFc"},
+    {"title": "Set up your AWS account safely", "url": "https://www.youtube.com/watch?v=TOxTUkOw28w"},
+    {"title": "Users, groups, roles and policies", "url": "https://www.youtube.com/watch?v=3ftkDq4PxeU"},
+    {"title": "How AWS decides: policy evaluation and least privilege", "url": "https://www.youtube.com/watch?v=xxsrpq6Ll4E"},
+    {"title": "Roles for services and other accounts", "url": "https://www.youtube.com/watch?v=I5bEn3O3fJA"},
+    {"title": "Your own network in the cloud: VPC, CIDR, subnets and routes", "url": "https://www.youtube.com/watch?v=ytMEorBqiss"},
+    {"title": "Public vs private subnets, and NAT", "url": "https://www.youtube.com/watch?v=rwWnmGUzHU0"},
+    {"title": "Security groups vs network ACLs", "url": "https://www.youtube.com/watch?v=3r7gq5gh-Zo"},
+    {"title": "Connecting networks: endpoints, peering, Transit Gateway, VPN and Direct Connect", "url": "https://www.youtube.com/watch?v=_5UU9cvaklE"},
+    {"title": "EC2 in depth: instance types, AMIs, Session Manager and user data", "url": "https://www.youtube.com/watch?v=XC768jiO0bg"},
+    {"title": "Storage for servers: EBS, snapshots, instance store and EFS", "url": "https://www.youtube.com/watch?v=V8bTDboBAXo"},
+    {"title": "Load balancing: ALB vs NLB, target groups, health checks and HTTPS", "url": "https://www.youtube.com/watch?v=M8_bdMq9HL8"},
+    {"title": "Auto Scaling and multi-AZ high availability", "url": "https://www.youtube.com/watch?v=jTVr63vKpQU"},
+    {"title": "S3 fundamentals: buckets, objects, storage classes and lifecycle", "url": "https://www.youtube.com/watch?v=4zLUam4ydHQ"},
+    {"title": "S3 security: Block Public Access, policies, encryption and versioning", "url": "https://www.youtube.com/watch?v=DyANn6TH_6k"},
+    {"title": "Serving content fast: static websites and CloudFront", "url": "https://www.youtube.com/watch?v=nfSgZKGgB-E"},
+    {"title": "Amazon RDS: Multi-AZ, read replicas and backups", "url": "https://www.youtube.com/watch?v=Z0sGw3p7UmQ"},
+    {"title": "Amazon Aurora: what's different", "url": "https://www.youtube.com/watch?v=Sgx8mMrToXk"}
+  ]
+}

@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 6 Dec 2026
+
+- **Pages no longer fail during traffic bursts** (P6-21). On 3 and 5 Dec, bursts of visits (crawlers) used up all
+  30 database connections and pages like the homepage, course pages and mock tests failed. The homepage settings
+  that every page reads are now cached for 30 seconds (like the menu, footer and SEO settings), and the app can use
+  up to 50 connections. Tested: 600 requests, 120 at a time, all succeeded.
+- **Lesson videos from a list** (P6-20). New `set_lesson_videos` admin script attaches YouTube videos to a course's
+  lessons by title, with the length from YouTube; first used for AWS Foundation (19 videos). See
+  `docs/admin-scripts.md`.
+
 ## 30 Nov 2026
 
 - **Premium monthly auto-pay** (P7-01..P7-06). The Premium page now offers three choices: **Monthly auto-pay,

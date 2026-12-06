@@ -14,9 +14,11 @@ settings = get_settings()
 engine = create_async_engine(
     settings.database_url,
     echo=False,
-    pool_size=10,
-    max_overflow=20,
-    pool_timeout=15,
+    # One app process; Postgres allows 100 connections. Sized for traffic
+    # bursts (crawlers) that exhausted 10+20 on 3 and 5 Dec (P6-21).
+    pool_size=20,
+    max_overflow=30,
+    pool_timeout=20,
     pool_pre_ping=True,
     pool_recycle=1800,
 )

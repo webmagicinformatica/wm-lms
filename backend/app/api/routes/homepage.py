@@ -7,6 +7,7 @@ from sqlalchemy.orm import selectinload
 
 from app.api.routes.catalog import _course_rating_map
 from app.core.deps import require_role
+from app.core.public_cache import cached, invalidate
 from app.database import get_db
 from app.models.course import Course, CourseStatus, Section, SectionLesson, SectionQuiz
 from app.models.homepage import FeaturedCourse
@@ -151,9 +152,17 @@ async def get_homepage_settings(db: AsyncSession) -> HomepageSettings:
     return await _read_homepage_settings(db) or _default_homepage_settings()
 
 
+HOMEPAGE_SETTINGS_CACHE = "homepage-settings"
+
+
 @router.get("/public/homepage-settings", response_model=HomepageSettingsRead)
-async def get_public_homepage_settings(db: AsyncSession = Depends(get_db)) -> HomepageSettings:
-    return await get_homepage_settings(db)
+async def get_public_homepage_settings(db: AsyncSession = Depends(get_db)) -> HomepageSettingsRead:
+    # Read on every page render: cached like the menu/footer/SEO settings so a
+    # traffic burst can't exhaust the DB pool (the top live error, P6-21).
+    async def load() -> HomepageSettingsRead:
+        return HomepageSettingsRead.model_validate(await get_homepage_settings(db))
+
+    return await cached(HOMEPAGE_SETTINGS_CACHE, load)
 
 
 @router.get("/admin/homepage-settings", response_model=HomepageSettingsRead)
@@ -177,4 +186,5 @@ async def update_homepage_settings(
         setattr(settings, field, value)
     await db.commit()
     await db.refresh(settings)
+    invalidate(HOMEPAGE_SETTINGS_CACHE)
     return settings
