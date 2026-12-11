@@ -28,7 +28,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-20 | Turn the new switches off when you want: Admin → Site Features → "Show courses on the website", "Allow new sign-ups", "Send emails" (they ship ON, so nothing changes until you save) | Admin → Site Features |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
@@ -158,6 +157,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-22 | done | Owner (11 Dec): hide all courses from the website, no new enrolments; enrolled learners still log in and see their courses. Switch "Show courses on the website" in Site Features: catalog, course pages, learning paths, career/certification tracks, homepage course sections and sitemap hidden; enrol/checkout refused (#143) | Full stack | Claude |
 | P6-23 | done | Owner (11 Dec): switch to stop new sign-ups ("enable/disable credential", read as account creation); existing users still log in (#143) | Full stack | Claude |
 | P6-24 | done | Owner (11 Dec): switch to stop ALL outbound emails (incl. password resets) (#143) | Backend | Claude |
+| P6-25 | in_progress | Owner (11 Dec): set live switches: courses OFF, new sign-ups ON, emails OFF. `set_site_switches` admin script (Cloudflare blocks scripted admin logins), run via Actions | Ops | Claude |
 
 ## Phase 3 · Admin clarity
 
