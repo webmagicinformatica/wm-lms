@@ -157,7 +157,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-22 | done | Owner (11 Dec): hide all courses from the website, no new enrolments; enrolled learners still log in and see their courses. Switch "Show courses on the website" in Site Features: catalog, course pages, learning paths, career/certification tracks, homepage course sections and sitemap hidden; enrol/checkout refused (#143) | Full stack | Claude |
 | P6-23 | done | Owner (11 Dec): switch to stop new sign-ups ("enable/disable credential", read as account creation); existing users still log in (#143) | Full stack | Claude |
 | P6-24 | done | Owner (11 Dec): switch to stop ALL outbound emails (incl. password resets) (#143) | Backend | Claude |
-| P6-25 | in_progress | Owner (11 Dec): set live switches: courses OFF, new sign-ups ON, emails OFF. `set_site_switches` admin script (Cloudflare blocks scripted admin logins), run via Actions | Ops | Claude |
+| P6-25 | done | Owner (11 Dec): set live switches: courses OFF, new sign-ups ON, emails OFF. `set_site_switches` admin script (Cloudflare blocks scripted admin logins), run via Actions Live 11 Dec: courses off, sign-ups on, emails off; visitor view checked (#144) | Ops | Claude |
 
 ## Phase 3 · Admin clarity
 
