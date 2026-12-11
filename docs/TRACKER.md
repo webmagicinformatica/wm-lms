@@ -158,6 +158,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-23 | done | Owner (11 Dec): switch to stop new sign-ups ("enable/disable credential", read as account creation); existing users still log in (#143) | Full stack | Claude |
 | P6-24 | done | Owner (11 Dec): switch to stop ALL outbound emails (incl. password resets) (#143) | Backend | Claude |
 | P6-25 | done | Owner (11 Dec): set live switches: courses OFF, new sign-ups ON, emails OFF. `set_site_switches` admin script (Cloudflare blocks scripted admin logins), run via Actions Live 11 Dec: courses off, sign-ups on, emails off; visitor view checked (#144) | Ops | Claude |
+| P6-26 | in_progress | Owner (11 Dec): turn off mock tests, jobs, everything. The "Show courses" switch becomes "Show courses, mock tests, jobs and Premium": off also hides Mock tests/Jobs/Premium links and pages, refuses mock-test and Premium purchases, drops them from the sitemap, and removes the footer's course claims. Existing Premium members and enrolled learners keep their access | Full stack | Claude |
 
 ## Phase 3 · Admin clarity
 
