@@ -18,6 +18,7 @@ from sqlalchemy.orm import selectinload
 
 from app.core.deps import require_role
 from app.database import get_db
+from app.services.site_features import require_feature
 from app.models.course import Course, CourseStatus
 from app.models.user import Role, User
 from app.services.career_profile import get_career_profile, job_fit_notes, preference_fit
@@ -190,7 +191,7 @@ class PublicCourseCareerRead(BaseModel):
     jobs: list[PublicJobRead]  # up to 3, best skill overlap first
 
 
-@router.get("/catalog/courses/{slug}/career", response_model=PublicCourseCareerRead)
+@router.get("/catalog/courses/{slug}/career", response_model=PublicCourseCareerRead, dependencies=[Depends(require_feature("courses"))])
 async def public_course_career(slug: str, db: AsyncSession = Depends(get_db)) -> PublicCourseCareerRead:
     """Course page teaser: no auth, no slugs or apply links (job titles are public on the Jobs teaser)."""
     await _require_enabled(db)

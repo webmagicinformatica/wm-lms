@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.public_cache import cached
+from app.core.access import courses_hidden
 from app.database import get_db
 from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.course import Course, CourseStatus, Section
@@ -199,7 +200,15 @@ async def _load(db: AsyncSession) -> NavCatalogRead:
 
 @router.get("/public/nav-catalog", response_model=NavCatalogRead)
 async def get_nav_catalog(db: AsyncSession = Depends(get_db)) -> NavCatalogRead:
-    return await cached("nav-catalog", lambda: _load(db), ttl=TTL_SECONDS)
+    nav = await cached("nav-catalog", lambda: _load(db), ttl=TTL_SECONDS)
+    if await courses_hidden(db):
+        # P6-22: no courses, paths or tracks in the menu; mock tests stay.
+        return NavCatalogRead(
+            course_count=0, practice_lab_course_count=0, popular_courses=[], categories=[],
+            career_track_count=0, career_tracks=[], learning_path_count=0, learning_paths=[],
+            certifications=[], mock_test_count=nav.mock_test_count,
+        )
+    return nav
 
 
 async def _load_category_counts(db: AsyncSession) -> list[NavCategory]:
@@ -219,4 +228,6 @@ async def _load_category_counts(db: AsyncSession) -> list[NavCategory]:
 async def get_category_course_counts(db: AsyncSession = Depends(get_db)) -> list[NavCategory]:
     """Every category with its published-course count (0 included), so the
     footer can drop topic links that would open an empty catalog (P5-04)."""
+    if await courses_hidden(db):
+        return []  # P6-22
     return await cached("category-course-counts", lambda: _load_category_counts(db), ttl=TTL_SECONDS)

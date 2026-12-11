@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { requireCoursesVisible } from "@/lib/site-features";
 
 import { publicFetch } from "@/lib/public-fetch";
 import { LearningPathCatalogItem, LearningPathKind } from "@/lib/types";
@@ -24,6 +25,7 @@ export default async function LearningPathsPage({
 }: {
   searchParams: Promise<{ kind?: string }>;
 }) {
+  await requireCoursesVisible(); // P6-22
   const { kind: kindParam } = await searchParams;
   const activeTab = KIND_TABS.find((t) => t.param === kindParam) ?? KIND_TABS[0];
   const isCareerTrack = activeTab.kind === "CAREER_TRACK";
@@ -31,7 +33,9 @@ export default async function LearningPathsPage({
   // Paths with no courses yet aren't listed: an empty "0 courses" card reads
   // as an unfinished site (and AdSense reviewers reject "under construction").
   const paths = (
-    await publicFetch<LearningPathCatalogItem[]>(`/api/catalog/learning-paths?kind=${activeTab.kind}`)
+    await publicFetch<LearningPathCatalogItem[]>(`/api/catalog/learning-paths?kind=${activeTab.kind}`).catch(
+      () => [] as LearningPathCatalogItem[],
+    )
   ).filter((p) => p.course_count > 0);
 
   return (

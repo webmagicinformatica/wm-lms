@@ -21,6 +21,7 @@ from app.core.security import (
     verify_password,
 )
 from app.database import get_db
+from app.services.site_features import get_site_features
 from app.models.password_reset_token import PasswordResetToken
 from app.models.student_profile import StudentProfile
 from app.models.user import Role, User
@@ -83,6 +84,15 @@ async def complete_first_step(db: AsyncSession, user: User, request: Request) ->
     return _issue_token_pair(user, device_token=device_token)
 
 
+SIGNUPS_CLOSED = "New sign-ups are closed for now. If you already have an account, log in."
+
+
+async def _ensure_signups_open(db: AsyncSession) -> None:
+    """P6-23: Site Features → "Allow new sign-ups". Existing accounts can always log in."""
+    if not (await get_site_features(db)).signups_enabled:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=SIGNUPS_CLOSED)
+
+
 @router.post(
     "/register",
     response_model=TokenPair,
@@ -90,6 +100,7 @@ async def complete_first_step(db: AsyncSession, user: User, request: Request) ->
     dependencies=[Depends(rate_limit("register", 20, 3600))],
 )
 async def register(payload: UserCreate, db: AsyncSession = Depends(get_db)) -> TokenPair:
+    await _ensure_signups_open(db)
     existing = await db.scalar(select(User).where(User.email == payload.email))
     if existing is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email already registered")
@@ -162,6 +173,7 @@ async def google_auth(
         if user is not None:
             user.google_sub = google_sub
         else:
+            await _ensure_signups_open(db)
             referrer = await referrer_for(db, payload.referral_code, email)
             user = User(
                 name=name,

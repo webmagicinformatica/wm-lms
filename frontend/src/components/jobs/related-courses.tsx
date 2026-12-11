@@ -18,6 +18,7 @@ export async function RelatedCourses({
   title?: string;
 }) {
   const features = await getSiteFeatures();
+  if (!features.courses_visible) return null; // P6-22
   const params = new URLSearchParams({ page_size: "3" });
   if (categoryId) params.set("category_id", categoryId);
   const { items: courses } = await apiFetch<CourseCatalogListResponse>(

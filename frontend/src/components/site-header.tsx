@@ -54,7 +54,8 @@ export async function SiteHeader() {
   // catalog (mapping documented in lib/site-menu.ts).
   const { topLinks, jobsLabel, moved } = splitSiteMenu(items);
   const learn: LearnMenu = {
-    columns: learnColumns(catalog, { premiumEnabled: features.premium_enabled }),
+    // P6-22: no Learn menu while courses are hidden from the site.
+    columns: features.courses_visible ? learnColumns(catalog, { premiumEnabled: features.premium_enabled }) : [],
     panel: upsell
       ? {
           kind: "upsell",
@@ -143,15 +144,17 @@ export async function SiteHeader() {
               >
                 Log in
               </Link>
-              <Link
-                href="/signup"
-                className="hidden whitespace-nowrap rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground sm:block transition-colors hover:bg-accent-hover"
-              >
-                Sign up
-              </Link>
+              {features.signups_enabled && (
+                <Link
+                  href="/signup"
+                  className="hidden whitespace-nowrap rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground sm:block transition-colors hover:bg-accent-hover"
+                >
+                  Sign up
+                </Link>
+              )}
             </>
           )}
-          <MobileNav {...nav} moved={moved} loggedIn={!!me} isStudent={isStudent} />
+          <MobileNav {...nav} moved={moved} loggedIn={!!me} isStudent={isStudent} signupsOpen={features.signups_enabled} />
         </div>
       </div>
     </header>

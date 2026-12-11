@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { requireCoursesVisible } from "@/lib/site-features";
 
 import { apiFetch } from "@/lib/api-client";
 import { publicFetch } from "@/lib/public-fetch";
@@ -22,10 +23,11 @@ function vendorOf(c: CertificationCatalogItem): string {
 }
 
 export default async function CertificationsPage() {
+  await requireCoursesVisible(); // P6-22
   // Tracks with no courses yet are not listed (an empty card reads as an
   // unfinished site), unless they sell mock tests.
   const [all, packs] = await Promise.all([
-    publicFetch<CertificationCatalogItem[]>("/api/catalog/certifications"),
+    publicFetch<CertificationCatalogItem[]>("/api/catalog/certifications").catch(() => [] as CertificationCatalogItem[]),
     apiFetch<MockPack[]>("/api/mock-tests").catch(() => [] as MockPack[]),
   ]);
   const withMocks = new Set(packs.map((p) => p.certification_slug));

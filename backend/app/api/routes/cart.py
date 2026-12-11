@@ -12,6 +12,7 @@ from app.config import get_settings
 from app.core.access import get_live_subscription, has_active_subscription
 from app.core.deps import require_role
 from app.database import get_db
+from app.services.site_features import ensure_enrolment_open
 from app.models.batch import BatchStatus
 from app.models.cart_checkout import CartCheckout
 from app.models.cart_item import CartItem
@@ -295,6 +296,7 @@ async def add_cart_item(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> CartItemRead:
+    await ensure_enrolment_open(db, user)  # P6-22
     existing_items = await _load_cart_items(db, user.id)
     await _ensure_items_allowed(
         db,
@@ -632,6 +634,7 @@ async def checkout_cart(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> CartCheckoutResponse:
+    await ensure_enrolment_open(db, user)  # P6-22
     items = await _load_cart_items(db, user.id)
     if not items:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Cart is empty")

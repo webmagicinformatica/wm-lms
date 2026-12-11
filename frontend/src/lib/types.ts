@@ -2053,6 +2053,10 @@ export type SiteFeatures = {
   lesson_discussions_enabled: boolean;
   ai_assistant_enabled: boolean;
   premium_enabled: boolean;
+  /** P6-22..24 */
+  courses_visible: boolean;
+  signups_enabled: boolean;
+  emails_enabled: boolean;
 };
 
 export type CourseWaitlistEntry = {

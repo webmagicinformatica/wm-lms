@@ -19,6 +19,9 @@ export async function updateSiteFeaturesAction(formData: FormData) {
         lesson_discussions_enabled: formData.get("lesson_discussions_enabled") === "on",
         ai_assistant_enabled: formData.get("ai_assistant_enabled") === "on",
         premium_enabled: formData.get("premium_enabled") === "on",
+        courses_visible: formData.get("courses_visible") === "on",
+        signups_enabled: formData.get("signups_enabled") === "on",
+        emails_enabled: formData.get("emails_enabled") === "on",
       }),
     });
   } catch (err) {

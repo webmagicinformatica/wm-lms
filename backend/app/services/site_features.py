@@ -16,9 +16,19 @@ from app.database import get_db
 from app.models.site_features import SiteFeatures
 from app.models.user import Role, User
 
-Feature = Literal["live_training", "subscriptions", "lesson_discussions"]
+Feature = Literal["live_training", "subscriptions", "lesson_discussions", "courses"]
 
 UNAVAILABLE = "This feature is currently unavailable."
+ENROLMENT_CLOSED = "New enrolments are closed for now."
+
+
+async def ensure_enrolment_open(db: AsyncSession, user: User | None) -> None:
+    """P6-22: while courses are hidden, nobody but an admin can enrol in or buy
+    a course (free enrolment, checkout, cart). Existing enrolments are untouched."""
+    if user is not None and user.role == Role.ADMIN:
+        return
+    if not (await get_site_features(db)).courses_visible:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=ENROLMENT_CLOSED)
 
 
 async def get_site_features(db: AsyncSession) -> SiteFeatures:
@@ -41,6 +51,8 @@ def is_enabled(features: SiteFeatures, feature: Feature) -> bool:
         return features.live_training_enabled
     if feature == "lesson_discussions":
         return features.lesson_discussions_enabled
+    if feature == "courses":
+        return features.courses_visible
     return features.subscriptions_enabled
 
 

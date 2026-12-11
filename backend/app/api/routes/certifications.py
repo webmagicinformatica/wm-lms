@@ -9,6 +9,7 @@ from sqlalchemy.orm import selectinload
 from app.core.deps import get_current_user_optional, require_role
 from app.core.slugify import slugify
 from app.database import get_db
+from app.services.site_features import require_feature
 from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.course import Course, CourseStatus, Quiz, Section, SectionLesson, SectionQuiz
 from app.models.lab import CourseLabAttachment
@@ -264,7 +265,7 @@ async def update_certification_item(
 # --- Public catalog ---
 
 
-@router.get("/catalog/certifications", response_model=list[CertificationCatalogItem])
+@router.get("/catalog/certifications", response_model=list[CertificationCatalogItem], dependencies=[Depends(require_feature("courses"))])
 async def list_certifications_catalog(db: AsyncSession = Depends(get_db)) -> list[CertificationCatalogItem]:
     # Counts only courses a visitor can take now (not drafts or coming-soon).
     course_count = func.count(Course.id).label("course_count")
@@ -298,7 +299,7 @@ async def list_certifications_catalog(db: AsyncSession = Depends(get_db)) -> lis
     ]
 
 
-@router.get("/catalog/certifications/{slug}", response_model=CertificationCatalogDetail)
+@router.get("/catalog/certifications/{slug}", response_model=CertificationCatalogDetail, dependencies=[Depends(require_feature("courses"))])
 async def get_certification_catalog(
     slug: str,
     user: User | None = Depends(get_current_user_optional),
