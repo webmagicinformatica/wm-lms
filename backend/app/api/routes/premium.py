@@ -35,7 +35,7 @@ from app.services.premium_autopay import (
 )
 from app.services.premium_notifications import getting_started
 from app.services.razorpay_client import create_order as create_razorpay_order
-from app.services.site_features import get_site_features
+from app.services.site_features import ensure_store_open_or_member, get_site_features
 
 router = APIRouter(prefix="/api/premium", tags=["premium"])
 
@@ -131,6 +131,7 @@ async def order_premium(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> OrderCreateResponse:
+    await ensure_store_open_or_member(db, user)  # P6-26
     features = await get_site_features(db)
     if not features.premium_enabled:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Premium isn't available yet.")
@@ -179,6 +180,7 @@ async def start_premium_autopay(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> AutopayStart:
+    await ensure_store_open_or_member(db, user)  # P6-26
     features = await get_site_features(db)
     if not features.premium_enabled:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Premium isn't available yet.")

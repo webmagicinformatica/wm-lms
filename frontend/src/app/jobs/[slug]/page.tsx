@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { requirePlanFeature } from "@/lib/access";
 import { apiFetch, apiFetchOrNotFound } from "@/lib/api-client";
-import { getSiteFeatures } from "@/lib/site-features";
+import { getSiteFeatures, requireStoreOpenOrMember } from "@/lib/site-features";
 import type { JobReadiness } from "@/lib/career";
 import { coveredCertification, type MockPack } from "@/lib/mock-tests";
 import { getOptionalSession } from "@/lib/dal";
@@ -37,6 +37,7 @@ export default async function JobDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await requireStoreOpenOrMember(); // P6-26
   await requirePlanFeature("job_board", "/jobs/locked");
   const session = await getOptionalSession();
   const { slug } = await params;

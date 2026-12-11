@@ -4,6 +4,11 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 11 Dec 2026
 
+- **Mock tests, jobs and Premium are hidden with the courses** (P6-26). The switch is now "Show courses, mock tests,
+  jobs and Premium on the website". Off also removes Mock tests, Jobs and Premium from the menu, their public pages
+  (404), mock-test and Premium purchases, mock-test pages from the sitemap, and the footer's course claims. Current
+  Premium members keep everything they have and can renew.
+
 - **Three new switches in Admin → Site Features** (P6-22..24).
   - **Show courses on the website**: off hides the catalog, course pages, learning paths, career and certification
     tracks, the Learn menu, homepage course sections and course URLs in the sitemap, and refuses new enrolments,

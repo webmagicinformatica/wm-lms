@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { requireStoreOpenOrMember } from "@/lib/site-features";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -47,6 +48,7 @@ function parseFeature(line: string) {
 }
 
 export default async function PremiumPage({ searchParams }: { searchParams: Promise<{ from?: string | string[] }> }) {
+  await requireStoreOpenOrMember(); // P6-26
   const { from } = await searchParams;
   // The source tag of the link that brought the visitor here (P6-03); the
   // page's own buttons report it, so a click is credited to that link.

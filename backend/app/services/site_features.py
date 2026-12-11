@@ -20,6 +20,22 @@ Feature = Literal["live_training", "subscriptions", "lesson_discussions", "cours
 
 UNAVAILABLE = "This feature is currently unavailable."
 ENROLMENT_CLOSED = "New enrolments are closed for now."
+STORE_CLOSED = "This isn't available right now."
+
+
+async def ensure_store_open_or_member(db: AsyncSession, user: User | None) -> None:
+    """P6-26: while the store is closed (courses_visible off) no mock-test pack
+    or Premium can be bought, except by admins and current Premium members
+    renewing what they already have."""
+    if user is not None and user.role == Role.ADMIN:
+        return
+    if (await get_site_features(db)).courses_visible:
+        return
+    from app.services.premium import has_premium  # avoids an import cycle
+
+    if user is not None and await has_premium(db, user):
+        return
+    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=STORE_CLOSED)
 
 
 async def ensure_enrolment_open(db: AsyncSession, user: User | None) -> None:

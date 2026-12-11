@@ -470,8 +470,8 @@ export type SiteNavProps = {
   /** Admin Site Menu items kept in the top bar (lib/site-menu.ts). */
   topLinks: MenuItem[];
   jobsLabel: string;
-  /** /jobs for signed-in users, /jobs/locked (public Premium teaser) for visitors. */
-  jobsHref: string;
+  /** /jobs for signed-in users, /jobs/locked (public Premium teaser) for visitors; null hides Jobs (P6-26). */
+  jobsHref: string | null;
   /** Premium link: visitors and free learners only, while Premium is on. */
   premiumHref: string | null;
   /** Built-in Mock tests link (null when mock tests are switched off). */
@@ -499,10 +499,12 @@ export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref, moc
           Mock tests
         </Link>
       )}
-      <Link href={jobsHref} className={linkClass(isActive(pathname, "/jobs"))} aria-current={isActive(pathname, "/jobs") ? "page" : undefined}>
-        <BriefcaseIcon className="hidden h-4 w-4 min-[1400px]:block" />
-        {jobsLabel}
-      </Link>
+      {jobsHref && (
+        <Link href={jobsHref} className={linkClass(isActive(pathname, "/jobs"))} aria-current={isActive(pathname, "/jobs") ? "page" : undefined}>
+          <BriefcaseIcon className="hidden h-4 w-4 min-[1400px]:block" />
+          {jobsLabel}
+        </Link>
+      )}
       {topLinks.map((item) => {
         if (item.children.length > 0) {
           return <DropdownItem key={item.id} item={item} pathname={pathname} />;
@@ -768,15 +770,17 @@ export function MobileNav({
                   <span className="flex-1">Mock tests</span>
                 </Link>
               )}
-              <Link
-                href={jobsHref}
-                onClick={done}
-                aria-current={isActive(pathname, "/jobs") ? "page" : undefined}
-                className={rowClass(isActive(pathname, "/jobs"))}
-              >
-                <BriefcaseIcon className="h-5 w-5 shrink-0 text-muted" />
-                <span className="flex-1">{jobsLabel}</span>
-              </Link>
+              {jobsHref && (
+                <Link
+                  href={jobsHref}
+                  onClick={done}
+                  aria-current={isActive(pathname, "/jobs") ? "page" : undefined}
+                  className={rowClass(isActive(pathname, "/jobs"))}
+                >
+                  <BriefcaseIcon className="h-5 w-5 shrink-0 text-muted" />
+                  <span className="flex-1">{jobsLabel}</span>
+                </Link>
+              )}
               {topLinks.map((item) =>
                 item.children.length > 0 ? (
                   <AccordionSection key={item.id} id={item.id} title={item.label} icon={ICON_MAP[item.icon_key ?? ""] ?? LayersIcon}>

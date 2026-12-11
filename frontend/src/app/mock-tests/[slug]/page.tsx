@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { requireStoreOpenOrMember } from "@/lib/site-features";
 import Link from "next/link";
 
 import { apiFetchOrNotFound } from "@/lib/api-client";
@@ -70,6 +71,7 @@ function defaultFaqs(pack: MockPack, perExam: number): { question: string; answe
 }
 
 export default async function MockPackPage({ params }: { params: Promise<{ slug: string }> }) {
+  await requireStoreOpenOrMember(); // P6-26
   const { slug } = await params;
   const [pack, session, premium] = await Promise.all([
     apiFetchOrNotFound<MockPack>(`/api/mock-tests/${slug}`),

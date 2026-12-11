@@ -48,6 +48,20 @@ export async function requireCoursesVisible() {
   if (session?.role !== "ADMIN") notFound();
 }
 
+/** P6-26: Mock tests, Jobs and Premium pages while the store is closed
+ * ("Show courses…" off): only admins and current Premium members (who keep
+ * what they paid for) get in; everyone else gets a 404. */
+export async function requireStoreOpenOrMember() {
+  if ((await getSiteFeatures()).courses_visible) return;
+  const session = await getOptionalSession();
+  if (session?.role === "ADMIN") return;
+  if (session) {
+    const { getPremiumStatus } = await import("@/lib/premium-status");
+    if ((await getPremiumStatus())?.active) return;
+  }
+  notFound();
+}
+
 export async function requireSubscriptions() {
   if (!(await getSiteFeatures()).subscriptions_enabled) notFound();
 }
@@ -65,7 +79,9 @@ export function hiddenPathPrefixes(features: SiteFeatures): string[] {
   const prefixes: string[] = [];
   if (!features.live_training_enabled) prefixes.push("/talk-to-advisor", "/events", "/classrooms");
   if (!features.subscriptions_enabled) prefixes.push("/pricing");
-  if (!features.courses_visible) prefixes.push("/courses", "/learning-paths", "/career-tracks", "/certifications");
+  // P6-22 / P6-26: everything that's sold goes when the store is closed.
+  if (!features.courses_visible)
+    prefixes.push("/courses", "/learning-paths", "/career-tracks", "/certifications", "/mock-tests", "/jobs", "/premium");
   return prefixes;
 }
 

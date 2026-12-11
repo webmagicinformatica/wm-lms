@@ -17,3 +17,14 @@ Local stack (Postgres 16, API, Next dev), all three switches OFF unless stated.
 | Browser, desktop 1366 + phone 390: `/` paused page, /courses, /learning-paths, /certifications 404, /signup closed, no Sign up buttons, no horizontal scroll | pass |
 | Learner dashboard + own lesson page with courses hidden | pass (found and fixed: cart guard was on GET /cart, which crashed the header) |
 | Typecheck, eslint, backend import, migration up | pass |
+
+## P6-26 (mock tests, jobs, Premium)
+
+| Check | Result |
+|---|---|
+| Visitor: /, /mock-tests, /premium, /jobs/locked | paused home, 404, 404, 404 |
+| Header Mock tests / Jobs / Premium; footer course claims | hidden / hidden |
+| Free learner: Premium order, mock-pack order | 403 "This isn't available right now." |
+| Premium member: /mock-tests | 200 |
+| Sitemap /mock-tests URLs | 0 |
+| Desktop 1366 and phone 390 widths | no horizontal scroll |

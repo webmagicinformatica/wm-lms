@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { requireStoreOpenOrMember } from "@/lib/site-features";
 import Link from "next/link";
 
 import { pageMetadata } from "@/lib/seo";
@@ -20,6 +21,7 @@ const PERKS = [
 ];
 
 export default async function JobsLockedPage() {
+  await requireStoreOpenOrMember(); // P6-26
   const premium = await getPremiumStatus();
   return (
     <main className="flex-1 bg-background">

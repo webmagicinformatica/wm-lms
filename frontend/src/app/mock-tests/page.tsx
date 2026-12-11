@@ -4,7 +4,7 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api-client";
 import { formatMoney } from "@/lib/format-money";
 import { pageMetadata } from "@/lib/seo";
-import { getSiteFeatures } from "@/lib/site-features";
+import { getSiteFeatures, requireStoreOpenOrMember } from "@/lib/site-features";
 import type { MockPack } from "@/lib/mock-tests";
 import { ClockIcon, SparkleIcon } from "@/components/ui/icons";
 
@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function MockTestsPage() {
+  await requireStoreOpenOrMember(); // P6-26
   const [packs, features] = await Promise.all([apiFetch<MockPack[]>("/api/mock-tests"), getSiteFeatures()]);
   const premium = features.premium_enabled;
   return (
