@@ -98,7 +98,8 @@ export async function SiteFooter() {
       }))
       .filter((column) => column.links.length > 0),
     legal_links: rawFooter.legal_links.filter((link) => !isHiddenHref(link.href, hidden) && isKnownSiteHref(link.href)),
-    highlights: features.live_training_enabled ? rawFooter.highlights : ONLINE_HIGHLIGHTS,
+    // P6-26: no course claims while courses are hidden from the site.
+    highlights: !features.courses_visible ? [] : features.live_training_enabled ? rawFooter.highlights : ONLINE_HIGHLIGHTS,
     // {learners} / {rating} come from Admin > Website & SEO > Homepage (P5-01),
     // so the footer always matches the homepage; the rating stat goes when
     // the rating line is switched off.

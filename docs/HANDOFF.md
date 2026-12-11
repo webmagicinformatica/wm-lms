@@ -562,4 +562,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 - Sign-ups off: `/api/auth/register` and first-time Google sign-in return 403; `/signup` layout shows a closed notice.
 - Emails off: `mailer.emails_switched_off` checked in `send_email` (admin tests pass `admin_test=True`) and in every
   triggered email. The PUT accepts these three as optional, so older callers can't reset them.
+- P6-26: the same switch closes the whole store: `requireStoreOpenOrMember()` (frontend) on /mock-tests, /mock-tests/[slug],
+  /premium, /jobs/locked, /jobs/[slug]; `ensure_store_open_or_member` (backend) on Premium order/auto-pay and mock-pack
+  orders; header hides Mock tests/Jobs/Premium (admins still see them); footer highlights empty; sitemap drops mock tests.
 

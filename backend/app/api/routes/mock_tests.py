@@ -61,7 +61,7 @@ from app.services.mock_readiness import (
     sample_questions,
 )
 from app.services.referrals import referral_stats
-from app.services.site_features import get_site_features
+from app.services.site_features import ensure_store_open_or_member, get_site_features
 
 router = APIRouter(prefix="/api", tags=["mock-tests"])
 
@@ -635,6 +635,7 @@ async def order_pack(
     user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
     db: AsyncSession = Depends(get_db),
 ) -> OrderCreateResponse:
+    await ensure_store_open_or_member(db, user)  # P6-26
     pack = await db.get(MockTestPack, pack_id)
     if pack is None or not pack.is_published:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock tests not found")

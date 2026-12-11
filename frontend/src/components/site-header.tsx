@@ -10,7 +10,7 @@ import { SearchBox } from "@/components/search-box";
 import { ProfileMenu } from "@/components/profile-menu";
 import { CloudIcon, CartIcon } from "@/components/ui/icons";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
-import { getSiteFeatures, hiddenPathPrefixes, isHiddenHref } from "@/lib/site-features";
+import { getSiteFeatures, hiddenPathPrefixes } from "@/lib/site-features";
 import { getNavCatalog, learnColumns } from "@/lib/nav-catalog";
 import { LearnMenu, splitSiteMenu, visibleMenuItems } from "@/lib/site-menu";
 
@@ -46,7 +46,9 @@ export async function SiteHeader() {
   // Upgrade prompts in the menu only when Premium is on and the visitor is
   // logged out or a learner without it; members get their career tools
   // instead; admins and instructors get neither.
-  const upsell = (!me || isStudent) && shouldUpsell(premium);
+  // P6-22 / P6-26: store closed -> no Mock tests, Jobs or Premium links (admins still see them).
+  const storeOpen = features.courses_visible || me?.role === "ADMIN";
+  const upsell = storeOpen && (!me || isStudent) && shouldUpsell(premium);
   const member = isStudent && Boolean(premium?.enabled && premium.active);
   // Drop links into switched-off areas (Admin > Site features).
   const items = visibleMenuItems(rawMenu.items, hiddenPathPrefixes(features));
@@ -68,9 +70,9 @@ export async function SiteHeader() {
   };
   // /jobs needs an account; visitors go to the public page that explains the
   // Premium jobs feed (free learners are redirected there by /jobs itself).
-  const jobsHref = me ? "/jobs" : "/jobs/locked";
+  const jobsHref = storeOpen ? (me ? "/jobs" : "/jobs/locked") : null;
   // Mock tests get their own top link (owner, 30 Nov): they sell Premium.
-  const mockTestsHref = isHiddenHref("/mock-tests", hiddenPathPrefixes(features)) ? null : "/mock-tests";
+  const mockTestsHref = storeOpen ? "/mock-tests" : null;
   const nav = {
     learn,
     topLinks,

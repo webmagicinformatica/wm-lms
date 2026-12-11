@@ -138,7 +138,8 @@ async def get_public_sitemap_urls(db: AsyncSession = Depends(get_db)) -> Sitemap
             entries += [
                 SitemapEntry(loc=f"/certifications/{slug}", lastmod=updated_at) for slug, updated_at in rows
             ]
-        # Public mock test pages (exam overview, sample questions, FAQ).
+    if settings.sitemap_include_certifications and show_courses:
+        # Public mock test pages (exam overview, sample questions, FAQ); not while the store is closed (P6-26).
         rows = await db.execute(
             select(Certification.slug, MockTestPack.created_at)
             .join(MockTestPack, MockTestPack.certification_id == Certification.id)

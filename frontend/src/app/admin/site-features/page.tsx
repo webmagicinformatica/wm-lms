@@ -59,10 +59,10 @@ const SWITCHES: Switch[] = [
   },
   {
     name: "courses_visible",
-    title: "Show courses on the website",
-    whenOn: "Visitors see the course catalog, course pages, learning paths, career and certification tracks, and the homepage course sections, and can enrol.",
+    title: "Show courses, mock tests, jobs and Premium on the website",
+    whenOn: "Visitors see the course catalog, course pages, learning paths, career and certification tracks, mock tests, jobs and Premium, and can enrol and buy.",
     whenOff:
-      "All of that is hidden (also from the menu, footer links and sitemap) and nobody can enrol in or buy a course. The homepage shows a simple \"New courses are on the way\" page. Learners who are already enrolled (and Premium members) still log in and use their courses from My Learning. Nothing is deleted; admins still see everything.",
+      "All of that is hidden (menu, footer links and course claims, sitemap) and nobody can enrol in a course or buy mock tests or Premium. The homepage shows a simple \"New courses are on the way\" page. Learners who are already enrolled still use their courses from My Learning, and current Premium members keep their mock tests, jobs and career tools (and can renew). Nothing is deleted; admins still see everything.",
   },
   {
     name: "signups_enabled",
