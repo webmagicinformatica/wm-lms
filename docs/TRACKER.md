@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 103 | 7 | 0 | 15 |
+| 103 | 10 | 0 | 15 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -154,6 +154,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P6-19 | done | Owner: the Premium link showed the site-wide live-class photo when shared. /premium now has its own link preview (house style, live prices) (#135) | Frontend | Claude |
 | P6-20 | in_progress | Owner: AWS Foundation YouTube videos on the website. `set_lesson_videos` script (#139); 6 Dec: 19 attached and checked (lessons 1–19); 10 more (lessons 20–29, DynamoDB to CloudWatch) added. Lessons 30–39 wait for the last 10 URLs (add to `scripts/data/lesson_videos/aws-foundation.json`, merge, run `set_lesson_videos aws-foundation`). YouTube playlist/thumbnails need the channel login (AWS Foundation session) | Content | Claude |
 | P6-21 | done | Owner: nobody should have to watch Admin → Errors. Live log read: nearly all errors were DB pool exhaustion during traffic bursts (3 Dec 00:00/09:40, 5 Dec 23:18). Homepage settings cached, pool 20+30; 600-request burst test OK (#139). Older entries are 30 Nov email-limit failures (already fixed by P6-15) | Full stack | Claude |
+| P6-22 | in_progress | Owner (11 Dec): hide all courses from the website, no new enrolments; enrolled learners still log in and see their courses. Switch "Show courses on the website" in Site Features: catalog, course pages, learning paths, career/certification tracks, homepage course sections and sitemap hidden; enrol/checkout refused | Full stack | Claude |
+| P6-23 | in_progress | Owner (11 Dec): switch to stop new sign-ups ("enable/disable credential", read as account creation); existing users still log in | Full stack | Claude |
+| P6-24 | in_progress | Owner (11 Dec): switch to stop ALL outbound emails (incl. password resets) | Backend | Claude |
 
 ## Phase 3 · Admin clarity
 
