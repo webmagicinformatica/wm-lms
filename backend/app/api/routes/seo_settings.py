@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import require_role
+from app.core.access import courses_hidden
 from app.database import get_db
 from app.models.blog import BlogPost, BlogPostStatus
 from app.models.certification import Certification, CertificationStatus
@@ -90,8 +91,10 @@ async def get_public_sitemap_urls(db: AsyncSession = Depends(get_db)) -> Sitemap
     own site URL, since that's a frontend-only concern."""
     settings = await _get_settings(db)
     entries: list[SitemapEntry] = []
+    # P6-22: while courses are hidden, no course/path/track URLs are listed.
+    show_courses = not await courses_hidden(db)
 
-    if settings.sitemap_include_courses:
+    if settings.sitemap_include_courses and show_courses:
         rows = await db.execute(
             select(Course.slug, Course.updated_at).where(Course.status == CourseStatus.PUBLISHED)
         )
@@ -107,7 +110,7 @@ async def get_public_sitemap_urls(db: AsyncSession = Depends(get_db)) -> Sitemap
             SitemapEntry(loc=f"/classrooms/{slug}", lastmod=updated_at) for slug, updated_at in rows
         ]
 
-    if settings.sitemap_include_learning_paths:
+    if settings.sitemap_include_learning_paths and show_courses:
         # Learning paths and career tracks (both live at /learning-paths/<slug>)
         # with no published course are hidden on the site (P5-04), so they're
         # left out here too (P6-09).
@@ -131,9 +134,10 @@ async def get_public_sitemap_urls(db: AsyncSession = Depends(get_db)) -> Sitemap
                 Certification.status == CertificationStatus.PUBLISHED
             )
         )
-        entries += [
-            SitemapEntry(loc=f"/certifications/{slug}", lastmod=updated_at) for slug, updated_at in rows
-        ]
+        if show_courses:
+            entries += [
+                SitemapEntry(loc=f"/certifications/{slug}", lastmod=updated_at) for slug, updated_at in rows
+            ]
         # Public mock test pages (exam overview, sample questions, FAQ).
         rows = await db.execute(
             select(Certification.slug, MockTestPack.created_at)

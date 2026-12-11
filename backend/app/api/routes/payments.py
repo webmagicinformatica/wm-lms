@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import get_settings
 from app.core.deps import require_role
 from app.database import get_db
+from app.services.site_features import ensure_enrolment_open
 from app.models.batch import BatchStatus
 from app.models.cart_checkout import CartCheckout
 from app.models.course import Course, CourseStatus
@@ -38,6 +39,7 @@ router = APIRouter(prefix="/api", tags=["payments"])
 async def _create_course_order(
     payload: OrderCreate, user: User, db: AsyncSession
 ) -> OrderCreateResponse:
+    await ensure_enrolment_open(db, user)  # P6-22
     course = await db.get(Course, payload.course_id)
     if course is None or course.status != CourseStatus.PUBLISHED:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")

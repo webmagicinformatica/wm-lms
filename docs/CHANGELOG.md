@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 11 Dec 2026
+
+- **Three new switches in Admin → Site Features** (P6-22..24).
+  - **Show courses on the website**: off hides the catalog, course pages, learning paths, career and certification
+    tracks, the Learn menu, homepage course sections and course URLs in the sitemap, and refuses new enrolments,
+    course purchases and the cart. The homepage shows "New courses are on the way". Enrolled learners (and Premium
+    members) still log in and use their courses from My Learning. Admins still see everything.
+  - **Allow new sign-ups**: off hides the Sign up buttons, /signup says sign-ups are closed, and the API refuses new
+    accounts (email and first-time Google). Existing users log in as usual.
+  - **Send emails**: off stops every outbound email (password resets included); only an admin's own test email
+    still sends.
+
 ## 6 Dec 2026
 
 - **Pages no longer fail during traffic bursts** (P6-21). On 3 and 5 Dec, bursts of visits (crawlers) used up all

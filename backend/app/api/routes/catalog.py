@@ -9,12 +9,14 @@ from sqlalchemy.orm import selectinload
 from app.core.access import (
     authorize_lab_access,
     authorize_lesson_access,
+    courses_hidden,
     has_active_subscription,
     has_course_access,
 )
 from app.core.deps import get_current_user, get_current_user_optional
 from app.core.like import LIKE_ESCAPE, contains_pattern
 from app.database import get_db
+from app.services.site_features import require_feature
 from app.models.catalog_settings import CatalogSettings
 from app.models.course import (
     Course,
@@ -115,7 +117,7 @@ async def _course_rating_map(
     }
 
 
-@router.get("/catalog/courses", response_model=CourseCatalogListResponse)
+@router.get("/catalog/courses", response_model=CourseCatalogListResponse, dependencies=[Depends(require_feature("courses"))])
 async def list_catalog_courses(
     q: str | None = Query(default=None, description="Search by title"),
     category_id: UUID | None = Query(default=None),
@@ -200,6 +202,10 @@ async def get_catalog_course(
         course.status not in (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON)
         and not _can_preview_unpublished(user, course)
     ):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
+    # P6-22: courses hidden from the site -> only people who already have the
+    # course (enrolled, pass holders, its instructor, admins) can open its page.
+    if await courses_hidden(db) and not (user is not None and await has_course_access(db, user, course)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
 
     average_rating, rating_count = (await _course_rating_map(db, [course.id])).get(course.id, (None, 0))
@@ -528,7 +534,7 @@ async def _authorize_quiz_access(
     """Raises if the caller can't see this quiz's real content. Shared by the
     content-fetch and submit routes -- submit never trusts that reaching it
     means the student legitimately saw the quiz via get_quiz_content first."""
-    if quiz.is_preview:
+    if quiz.is_preview and not await courses_hidden(db):
         return
 
     if user is None:

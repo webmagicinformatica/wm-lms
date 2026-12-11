@@ -126,12 +126,25 @@ def _send_sync(channel: str, settings, to_email: str, subject: str, html_body: s
         _smtp_send(settings, to_email, subject, html_body)
 
 
-async def send_email(to_email: str, subject: str, html_body: str, *, trigger_key: str = "manual") -> None:
+async def emails_switched_off(db) -> bool:
+    """P6-24: Site Features → "Send emails" off stops every outbound email."""
+    from app.services.site_features import get_site_features
+
+    return not (await get_site_features(db)).emails_enabled
+
+
+async def send_email(
+    to_email: str, subject: str, html_body: str, *, trigger_key: str = "manual", admin_test: bool = False
+) -> None:
     """Sends immediately (awaited) and writes an EmailLog row -- used by the
     admin "send test email" actions, which want to know the outcome right
     away rather than fire-and-forget. Ignores is_active so an admin can test
     a connection before flipping the "Active" switch on."""
     async with AsyncSessionLocal() as db:
+        # An admin's own "send test email" still goes out (to check a connection).
+        if not admin_test and await emails_switched_off(db):
+            logger.info("Emails are switched off; not sending %s to %s", trigger_key, to_email)
+            return
         channel, settings = await _resolve_channel(db, require_active=False)
         if settings is None:
             raise RuntimeError("No mail channel is configured yet (set up Azure, connect Gmail or set SMTP host/from address)")
@@ -196,6 +209,9 @@ async def _send_triggered_email_now(
         try:
             trigger = await db.scalar(select(EmailTrigger).where(EmailTrigger.key == trigger_key))
             if trigger is None or not trigger.is_enabled:
+                return
+            if await emails_switched_off(db):
+                logger.info("Emails are switched off; not sending %s to %s", trigger_key, to_email)
                 return
 
             channel, settings = await _resolve_channel(db, require_active=True)

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
+import { CoursesPausedHome } from "@/components/home/courses-paused-home";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
 import { getHomepageSettings, hasRating } from "@/lib/homepage-settings";
 import { publicFetch } from "@/lib/public-fetch";
@@ -107,9 +108,13 @@ export default async function HomePage() {
   const live = features.live_training_enabled;
   const session = await getOptionalSession();
   const isStudent = session?.role === "STUDENT";
+  // P6-22: courses hidden from the site -> a simple page instead of the catalog homepage (admins still see it).
+  if (!features.courses_visible && session?.role !== "ADMIN") {
+    return <CoursesPausedHome loggedIn={!!session} isStudent={isStudent} />;
+  }
   const premiumAudience = !session || isStudent;
   const [learningPaths, events, curatedCourses, classrooms, latestCourses, enrollments, premium, mockPacks, trust] = await Promise.all([
-    publicFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
+    publicFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths").catch(() => [] as LearningPathCatalogItem[]),
     live ? apiFetch<Event[]>("/api/events") : Promise.resolve([] as Event[]),
     publicFetch<CourseCatalogItem[]>("/api/catalog/featured-courses"),
     live

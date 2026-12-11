@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { publicFetch } from "@/lib/public-fetch";
+import { visitorFetch } from "@/lib/public-fetch";
 import { CourseCatalogListResponse } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import { CatalogTabs } from "@/components/catalog-tabs";
 import { CourseCard } from "@/components/course-card";
 import { Pagination } from "@/components/admin/pagination";
-import { getSiteFeatures } from "@/lib/site-features";
+import { getSiteFeatures, requireCoursesVisible } from "@/lib/site-features";
 import { TerminalIcon } from "@/components/ui/icons";
 
 export const metadata: Metadata = pageMetadata({
@@ -22,6 +22,7 @@ export default async function CourseCatalogPage({
 }: {
   searchParams: Promise<{ category_id?: string; q?: string; page?: string; practice_labs?: string }>;
 }) {
+  await requireCoursesVisible(); // P6-22
   const { category_id: categoryFilter, q: searchQuery, page: pageParam, practice_labs } = await searchParams;
   const practiceOnly = practice_labs === "1";
   const live = (await getSiteFeatures()).live_training_enabled;
@@ -37,7 +38,8 @@ export default async function CourseCatalogPage({
     total,
     page_size: pageSize,
     practice_lab_course_count: practiceCourses = 0,
-  } = await publicFetch<CourseCatalogListResponse>(
+  } = await visitorFetch<CourseCatalogListResponse>(
+    // Signed in: sent with the session, so an admin still sees the catalog while it's hidden (P6-22).
     `/api/catalog/courses${query}`,
   );
 

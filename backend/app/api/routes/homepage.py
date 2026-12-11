@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.api.routes.catalog import _course_rating_map
+from app.core.access import courses_hidden
 from app.core.deps import require_role
 from app.core.public_cache import cached, invalidate
 from app.database import get_db
@@ -87,6 +88,8 @@ async def reorder_featured_courses(
 
 @router.get("/catalog/featured-courses", response_model=list[CourseCatalogItem])
 async def list_featured_courses_catalog(db: AsyncSession = Depends(get_db)) -> list[CourseCatalogItem]:
+    if await courses_hidden(db):
+        return []  # P6-22: the homepage drops its course sections
     query = (
         select(FeaturedCourse)
         .join(Course, Course.id == FeaturedCourse.course_id)

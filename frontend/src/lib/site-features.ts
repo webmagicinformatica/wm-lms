@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 
+import { getOptionalSession } from "@/lib/dal";
 import { publicFetch } from "@/lib/public-fetch";
 import { SiteFeatures } from "@/lib/types";
 
@@ -26,6 +27,9 @@ export const getSiteFeatures = cache(async (): Promise<SiteFeatures> => {
       lesson_discussions_enabled: true,
       ai_assistant_enabled: false,
       premium_enabled: false,
+      courses_visible: true,
+      signups_enabled: true,
+      emails_enabled: true,
     };
   }
 });
@@ -33,6 +37,15 @@ export const getSiteFeatures = cache(async (): Promise<SiteFeatures> => {
 /** For pages that belong entirely to a switchable area: 404 when it's off. */
 export async function requireLiveTraining() {
   if (!(await getSiteFeatures()).live_training_enabled) notFound();
+}
+
+/** P6-22: catalog pages (courses, paths, tracks, certifications) 404 while
+ * courses are hidden, except for admins. Course pages themselves are gated by
+ * the API (enrolled learners still open theirs). */
+export async function requireCoursesVisible() {
+  if ((await getSiteFeatures()).courses_visible) return;
+  const session = await getOptionalSession();
+  if (session?.role !== "ADMIN") notFound();
 }
 
 export async function requireSubscriptions() {
@@ -52,6 +65,7 @@ export function hiddenPathPrefixes(features: SiteFeatures): string[] {
   const prefixes: string[] = [];
   if (!features.live_training_enabled) prefixes.push("/talk-to-advisor", "/events", "/classrooms");
   if (!features.subscriptions_enabled) prefixes.push("/pricing");
+  if (!features.courses_visible) prefixes.push("/courses", "/learning-paths", "/career-tracks", "/certifications");
   return prefixes;
 }
 

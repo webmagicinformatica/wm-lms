@@ -32,6 +32,10 @@ async def update_site_features(
     features.lesson_discussions_enabled = payload.lesson_discussions_enabled
     features.ai_assistant_enabled = payload.ai_assistant_enabled
     features.premium_enabled = payload.premium_enabled
+    for name in ("courses_visible", "signups_enabled", "emails_enabled"):
+        value = getattr(payload, name)
+        if value is not None:
+            setattr(features, name, value)
     await db.commit()
     invalidate("site-features")
     return features

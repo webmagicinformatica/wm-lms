@@ -488,7 +488,7 @@ export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref, moc
 
   return (
     <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
-      <LearnMegaMenu menu={learn} pathname={pathname} />
+      {learn.columns.length > 0 && <LearnMegaMenu menu={learn} pathname={pathname} />}
       {mockTestsHref && (
         <Link
           href={mockTestsHref}
@@ -591,7 +591,10 @@ export function MobileNav({
   moved,
   loggedIn,
   isStudent = false,
+  signupsOpen = true,
 }: SiteNavProps & {
+  /** P6-23: hide "Sign up" while new sign-ups are switched off. */
+  signupsOpen?: boolean;
   /** Admin items shown in the footer on desktop (About, Contact...). */
   moved: MenuItem[];
   loggedIn: boolean;
@@ -691,7 +694,9 @@ export function MobileNav({
             )}
 
             <nav aria-label="Main" className="flex flex-col gap-0.5">
-              <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-muted">Learn</p>
+              {learn.columns.length > 0 && (
+                <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-muted">Learn</p>
+              )}
               {learn.columns.map((column) => (
                 <AccordionSection
                   key={column.id}
@@ -822,13 +827,15 @@ export function MobileNav({
                 >
                   Log in
                 </Link>
-                <Link
-                  href="/signup"
-                  onClick={done}
-                  className="rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
-                >
-                  Sign up
-                </Link>
+                {signupsOpen && (
+                  <Link
+                    href="/signup"
+                    onClick={done}
+                    className="rounded-md bg-accent px-4 py-2.5 text-center text-sm font-semibold text-accent-foreground"
+                  >
+                    Sign up
+                  </Link>
+                )}
               </div>
             )}
           </div>,

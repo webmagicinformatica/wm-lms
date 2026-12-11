@@ -550,3 +550,16 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 - Server Actions body limit is 11 MB (`next.config.ts`) for CV and question-bank uploads.
 - Premium prices are on the PREMIUM row of `subscription_plan_definitions` (`price` = 30 days, `yearly_price` = 1 year),
   not in Site Features.
+
+## Site switches added 11 Dec (P6-22..24)
+
+`site_features.courses_visible`, `signups_enabled`, `emails_enabled` (migration `c4e8a2d6f0b3`), edited in Admin → Site Features.
+- Courses hidden: catalog/path/certification/career list endpoints use `require_feature("courses")`; course detail
+  (`/api/catalog/courses/{slug}`) needs `has_course_access`; free previews need access (`core/access.courses_hidden`);
+  `/orders` (course) and cart add/checkout call `services/site_features.ensure_enrolment_open`; nav catalog, category
+  counts, featured courses and sitemap return no course items. Frontend: `requireCoursesVisible()` on catalog pages,
+  `CoursesPausedHome` on `/`, menu links dropped via `hiddenPathPrefixes`.
+- Sign-ups off: `/api/auth/register` and first-time Google sign-in return 403; `/signup` layout shows a closed notice.
+- Emails off: `mailer.emails_switched_off` checked in `send_email` (admin tests pass `admin_test=True`) and in every
+  triggered email. The PUT accepts these three as optional, so older callers can't reset them.
+

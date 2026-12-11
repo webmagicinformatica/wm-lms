@@ -18,7 +18,7 @@ import { formatDuration } from "@/lib/format";
 import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
 import type { MockPack } from "@/lib/mock-tests";
-import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
+import { effectivePrice, getSiteFeatures, requireCoursesVisible } from "@/lib/site-features";
 import { ProgressRing } from "@/components/ui/progress-ring";
 import { ChevronRightIcon } from "@/components/ui/icons";
 import { SectionNav, SectionNavItem } from "@/components/learning-path/section-nav";
@@ -134,6 +134,7 @@ export default async function CertificationDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await requireCoursesVisible(); // P6-22
   const features = await getSiteFeatures();
   const { slug } = await params;
   const [cert, session, mockPack] = await Promise.all([

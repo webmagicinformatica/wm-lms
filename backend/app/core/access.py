@@ -35,6 +35,14 @@ async def _subscriptions_switched_off(db: AsyncSession) -> bool:
     return not (await get_site_features(db)).subscriptions_enabled
 
 
+async def courses_hidden(db: AsyncSession) -> bool:
+    """P6-22: courses switched off on the public site. Free-preview lessons,
+    quizzes and labs then need real access like any other item."""
+    from app.services.site_features import get_site_features  # avoids an import cycle via core.deps
+
+    return not (await get_site_features(db)).courses_visible
+
+
 def not_expired_clause():
     """A subscription past its current_period_end is treated as not live --
     this is how TRIAL auto-expiry works without a cron job (nothing flips
@@ -190,7 +198,7 @@ async def authorize_lesson_access(
             .where(SectionLesson.lesson_id == lesson.id, Section.course_id == course_id)
         )
 
-    if lesson.is_preview:
+    if lesson.is_preview and not await courses_hidden(db):
         return link
 
     if user is None:
@@ -223,7 +231,7 @@ async def authorize_lab_access(
             )
         )
 
-    if lab.is_preview:
+    if lab.is_preview and not await courses_hidden(db):
         return link
 
     if user is None:

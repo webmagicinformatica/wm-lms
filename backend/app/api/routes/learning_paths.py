@@ -9,6 +9,7 @@ from sqlalchemy.orm import selectinload
 from app.core.deps import get_current_user_optional, require_role
 from app.core.slugify import slugify
 from app.database import get_db
+from app.services.site_features import require_feature
 from app.models.course import Course, CourseStatus, Section, SectionLesson, SectionQuiz
 from app.models.lab import CourseLabAttachment
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
@@ -255,7 +256,7 @@ async def update_learning_path_item(
 # --- Public catalog ---
 
 
-@router.get("/catalog/learning-paths", response_model=list[LearningPathCatalogItem])
+@router.get("/catalog/learning-paths", response_model=list[LearningPathCatalogItem], dependencies=[Depends(require_feature("courses"))])
 async def list_learning_paths_catalog(
     kind: LearningPathKind | None = Query(default=None, description="Filter to TECHNOLOGY or CAREER_TRACK paths"),
     db: AsyncSession = Depends(get_db),
@@ -295,7 +296,7 @@ async def list_learning_paths_catalog(
     ]
 
 
-@router.get("/catalog/learning-paths/{slug}", response_model=LearningPathCatalogDetail)
+@router.get("/catalog/learning-paths/{slug}", response_model=LearningPathCatalogDetail, dependencies=[Depends(require_feature("courses"))])
 async def get_learning_path_catalog(
     slug: str,
     user: User | None = Depends(get_current_user_optional),

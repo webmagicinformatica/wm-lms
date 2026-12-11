@@ -24,7 +24,8 @@ export default async function MyMilestonesPage() {
 
   const [milestones, learningPaths] = await Promise.all([
     apiFetch<MilestoneStudent[]>("/api/student/milestones"),
-    apiFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths"),
+    // 404 while courses are hidden from the site (P6-22): titles just fall back.
+    apiFetch<LearningPathCatalogItem[]>("/api/catalog/learning-paths").catch(() => [] as LearningPathCatalogItem[]),
   ]);
   const pathTitleById = new Map(learningPaths.map((lp) => [lp.id, lp.title]));
   const earnedCount = milestones.filter((m) => m.earned).length;

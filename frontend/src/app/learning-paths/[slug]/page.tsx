@@ -20,7 +20,7 @@ import { formatDuration } from "@/lib/format";
 import { formatMoney } from "@/lib/format-money";
 import { loginHref } from "@/lib/next-path";
 import { getSiteUrl } from "@/lib/site-url";
-import { effectivePrice, getSiteFeatures } from "@/lib/site-features";
+import { effectivePrice, getSiteFeatures, requireCoursesVisible } from "@/lib/site-features";
 import { ProgressRing } from "@/components/ui/progress-ring";
 import { ChevronRightIcon, TrophyIcon } from "@/components/ui/icons";
 import { PathTabs } from "@/components/learning-path/path-tabs";
@@ -93,6 +93,7 @@ export default async function LearningPathDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await requireCoursesVisible(); // P6-22
   const features = await getSiteFeatures();
   const { slug } = await params;
   const [path, session] = await Promise.all([

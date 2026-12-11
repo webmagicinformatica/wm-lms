@@ -57,6 +57,26 @@ const SWITCHES: Switch[] = [
       "Learners can buy Premium Career (30-day or 1-year pass; prices in Revenue → Premium → Plan & prices). Premium unlocks every mock-test pack (full exams, AI tutor and a study plan; packs aren't sold one by one) and the AI assistant, plus the career tools: job matching, CV builder, ATS check and cover letters, application tracker with weekly job alerts, and AI mock interviews.",
     whenOff: "Premium is hidden and can't be bought. Mock tests are sold per exam again (at each pack's price) and the AI assistant follows its own switch.",
   },
+  {
+    name: "courses_visible",
+    title: "Show courses on the website",
+    whenOn: "Visitors see the course catalog, course pages, learning paths, career and certification tracks, and the homepage course sections, and can enrol.",
+    whenOff:
+      "All of that is hidden (also from the menu, footer links and sitemap) and nobody can enrol in or buy a course. The homepage shows a simple \"New courses are on the way\" page. Learners who are already enrolled (and Premium members) still log in and use their courses from My Learning. Nothing is deleted; admins still see everything.",
+  },
+  {
+    name: "signups_enabled",
+    title: "Allow new sign-ups",
+    whenOn: "Anyone can create an account (email or Google).",
+    whenOff: "Nobody can create a new account: the Sign up buttons are hidden and /signup says sign-ups are closed. Existing users still log in as usual.",
+  },
+  {
+    name: "emails_enabled",
+    title: "Send emails",
+    whenOn: "The site sends its emails (welcome, password reset, reminders, receipts, job alerts, daily report, error alerts).",
+    whenOff:
+      "No email goes out at all, including password resets: a learner who forgets their password can't reset it until this is back on. Only your own \"send test email\" in Email settings still sends.",
+  },
 ];
 
 export default async function AdminSiteFeaturesPage({

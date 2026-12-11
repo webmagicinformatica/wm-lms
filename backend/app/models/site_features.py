@@ -36,3 +36,14 @@ class SiteFeatures(Base):
     # unlock jobs matching, CV tools, interview prep, every mock-test pack and
     # the AI assistant. Off until launch; prices are admin-editable.
     premium_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # P6-22: courses on the public site. Off hides the catalog, course pages,
+    # learning paths, career/certification tracks, homepage course sections and
+    # course URLs in the sitemap, and refuses new enrolments and course
+    # purchases. Enrolled learners keep full access to their courses.
+    courses_visible: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    # P6-23: new account creation (email sign-up and first-time Google
+    # sign-in). Off: existing users still log in.
+    signups_enabled: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+    # P6-24: every outbound email (app/services/mailer.py). Off: nothing is
+    # sent (password resets included) except an admin's own test emails.
+    emails_enabled: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
