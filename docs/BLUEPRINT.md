@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 12** · 30 Nov 2026
+**Version 13** · 12 Dec 2026
 
 ## 1. What we're building
 
@@ -366,6 +366,33 @@ reviewed independently, then integrated, tested and shipped together. Admin guid
 - **P5-10 Leftovers**: fix the dev-only hydration warning in the root layout, "Manual Enrollment" heading
   → "Enrollments", remove leftover COMMERCE_TABS.
 
+### Phase 8 · AI course studio · improved before building (v13)
+
+Owner (12 Dec): "as soon as I click New course and give the topic, it should create the lessons, the videos,
+the lab guides: everything I've been doing manually or through Claude's chat", using the Azure developer credit
+(about ₹12,000 a month) through Azure AI Foundry.
+
+- **Flow (Admin → Courses → New course with AI):** topic (or an existing course) + audience + length →
+  outline (modules, lessons, labs) the admin approves or edits → lesson text, quizzes, lab guides and video
+  scripts → videos rendered in the background → draft course with a progress page → admin reviews and
+  publishes. Nothing publishes itself.
+- **Text (Phase 8A)** runs on the Azure OpenAI connection already in Admin → AI Models, with daily and
+  monthly spend caps in the LMS (the credit also keeps the website up). Style rules come from the course
+  repo's playbook (`dab8106/dabeer-ai-course`: CLAUDE.md, briefs/, docs/explainer-video-playbook.md).
+- **Videos (Phase 8B)** use a library of scene templates (title, bullet build, diagram, code walkthrough,
+  comparison, quiz pause, recap) filled from a JSON scene plan the model writes, rather than hand-built
+  scenes. Narration: **Kokoro `am_fenrir`** (free, CPU, as in AWS Foundation); the voice step is pluggable so
+  Azure Speech HD voices can be tried later. Render: headless Chromium frame by frame + ffmpeg.
+- **Where it renders:** GitHub Actions in the public repo `webmagicinformatica/wm-course-renderer`
+  (engine code only; standard runners are free and unlimited on public repos). The LMS starts a workflow
+  per lesson; the runner fetches the lesson with a secret token, uploads the MP4 to Azure Blob and calls
+  the LMS back. Logs print progress only. Fallback: Azure Container Apps job on the credit.
+- **Publishing:** videos carry **WebMagic Informatica** branding and go to the **dabeer.ai** YouTube channel.
+  The LMS uploads from Blob within YouTube's daily limits, sets the lesson video to the YouTube link once
+  processed, then deletes the Blob copy. Scripts and scene plans stay in the LMS, so any video can be
+  re-rendered for free.
+- **Labs (Phase 8C):** approach still to be agreed (see tracker P8-00c).
+
 ## 3. Decisions agreed
 
 | Date | Decision |
@@ -393,6 +420,7 @@ reviewed independently, then integrated, tested and shipped together. Admin guid
 | 29 Nov | Courses show the **WebMagic Informatica team** as instructor (no personal name). Learner count and trust claims are kept but come from one admin setting (default 10K+) so they match everywhere. Onboarding adds CTC, skill self-rating and weak areas, optional WhatsApp, education. |
 | 29 Nov | Mock tests are **Premium-only** (no more ₹499 packs; existing buyers keep access); free 15-question readiness check per certification; Premium adds an AI tutor and study plan; build packs for CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900. |
 | 29 Nov | Student sidebar: Rewards and Refer a friend live on the dashboard (not in the sidebar); Certificates sit under Learn and in the My Learning tabs. |
+| 12 Dec | AI course studio: text on Azure AI Foundry (owner's credit, capped in the LMS); videos from scene templates with Kokoro `am_fenrir` narration (no cloned voice), rendered on GitHub Actions in the public repo `webmagicinformatica/wm-course-renderer`; WebMagic Informatica branding on the dabeer.ai YouTube channel; Blob copy deleted once YouTube has the video. |
 
 ## 4. How we work
 
