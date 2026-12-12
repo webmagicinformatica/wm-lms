@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 108 | 7 | 8 | 17 |
+| 108 | 13 | 2 | 17 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -124,14 +124,14 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-00b | done | Decision (13 Dec, replaces Opus): all course text on models paid by the Azure credit, no card spend. Primary: GPT-5.5 (sold by Microsoft in Foundry). Claude/Anthropic is out (Marketplace, needs a card). Course spend capped so the website keeps ~₹4,500/month of the credit | Decision | You |
 | P8-00d | done | GPT-5.5 deployed on `webmagic-ai` as `gpt-5-5` (100K TPM); budgets ₹11,000 subscription / ₹5,500 AI with alerts to dab8106@gmail.com (owner, 13 Dec) | Azure | You |
 | P8-00c | blocked | Decision: how labs are verified and recorded (AWS console access) | Decision | You |
-| P8-01 | todo | 8A: New course with AI: topic → outline the admin approves → modules and lessons as a draft course | Full stack | Claude |
-| P8-02 | todo | 8A: lesson text, quizzes, lab guides and video scripts per lesson, with progress page and retry | Full stack | Claude |
-| P8-03 | todo | 8A: AI spend caps (daily, monthly) and a per-course cost readout | Backend | Claude |
-| P8-04 | todo | 8B: renderer engine in `wm-course-renderer`: scene templates, Kokoro narration, timing, render, mix, captions | Renderer | Claude |
-| P8-05 | todo | 8B: LMS ↔ GitHub Actions: start a render per lesson, secret-token lesson fetch, upload to Blob, callback | Full stack | Claude |
-| P8-06 | todo | 8B: YouTube upload queue within daily limits; lesson video → YouTube link; delete Blob copy | Backend | Claude |
+| P8-01 | in_progress | 8A: New course with AI: topic → outline the admin approves → modules and lessons as a draft course | Full stack | Claude |
+| P8-02 | in_progress | 8A: lesson text, quizzes, lab guides and video scripts per lesson, with progress page and retry | Full stack | Claude |
+| P8-03 | in_progress | 8A: AI spend caps (daily, monthly) and a per-course cost readout | Backend | Claude |
+| P8-04 | in_progress | 8B: renderer engine in `wm-course-renderer`: scene templates, Kokoro narration, timing, render, mix, captions | Renderer | Claude |
+| P8-05 | in_progress | 8B: LMS ↔ GitHub Actions: start a render per lesson, secret-token lesson fetch, upload to Blob, callback | Full stack | Claude |
+| P8-06 | todo | 8B-3: YouTube upload queue within daily limits; lesson video → YouTube link; delete Blob copy (needs the owner's YouTube sign-in) | Backend | Claude |
 | P8-07 | todo | 8C: labs (after P8-00c) | Full stack | Claude |
-| P8-08 | todo | Docs: HANDOFF, admin guide, CHANGELOG, testing report | Docs | Claude |
+| P8-08 | in_progress | Docs: HANDOFF, admin guide, CHANGELOG, testing report | Docs | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
 

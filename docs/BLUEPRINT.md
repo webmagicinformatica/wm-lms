@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 13** · 12 Dec 2026
+**Version 14** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -391,7 +391,13 @@ the lab guides: everything I've been doing manually or through Claude's chat", u
   The LMS uploads from Blob within YouTube's daily limits, sets the lesson video to the YouTube link once
   processed, then deletes the Blob copy. Scripts and scene plans stay in the LMS, so any video can be
   re-rendered for free.
-- **Labs (Phase 8C):** approach still to be agreed (see tracker P8-00c).
+- **Labs (Phase 8C):** approach still to be agreed (see tracker P8-00c). Phase 8A writes lab *guides* only.
+- **Improved before building (v14, 13 Dec):** text on `gpt-5-5` (main) + `gpt-4.1-mini` (light), both on the
+  credit; a spend stop per billing period (from the 10th) and per day, checked before every AI call, that
+  pauses a job rather than failing it; one step per worker tick with state in the database, so a restart or
+  deploy never loses work; a review-and-fix pass on every script; videos land in Blob first and play from
+  there (read SAS), so lessons work before YouTube is connected; YouTube upload (8B-3) waits for the owner's
+  sign-in. Full design: [`course-studio.md`](course-studio.md).
 
 ## 3. Decisions agreed
 
