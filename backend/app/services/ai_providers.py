@@ -15,7 +15,7 @@ working.
 
 import logging
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import anthropic
 import httpx2 as httpx  # ships with the anthropic SDK
@@ -88,6 +88,18 @@ class Completion:
     stop: str  # "end" | "max_tokens" | "refusal"
     input_tokens: int | None
     output_tokens: int | None
+    # Part of input_tokens the provider served from its prompt cache (billed
+    # cheaper), when it says so (`usage.prompt_tokens_details.cached_tokens`).
+    cached_tokens: int | None = None
+
+
+@dataclass(frozen=True)
+class CallOptions:
+    """Per-call extras for complete_with(); the defaults reproduce complete()."""
+
+    timeout: float | None = None  # seconds; None = the kind's usual timeout
+    reasoning_effort: str | None = None  # "low" | "medium" | "high" (GPT-5 / o-series only)
+    json_mode: bool = False  # ask chat-completions providers for a JSON object
 
 
 class AIProviderError(Exception):
@@ -164,24 +176,69 @@ async def list_models(kind: str, base_url: str | None, api_key: str) -> list[dic
 
 
 async def complete(cfg: ProviderConfig, system: str, user_text: str, max_tokens: int = 4096) -> Completion:
+    return await complete_with(cfg, system, user_text, max_tokens=max_tokens)
+
+
+_DEFAULT_OPTS = CallOptions()
+EFFORTS = ("low", "medium", "high")
+# Models that take `reasoning_effort` (GPT-5 family and o-series). Azure
+# deployment names usually keep the model's name ("gpt-5-5").
+_REASONING_MODEL = re.compile(r"^(gpt-5|o\d)", re.I)
+
+
+async def complete_with(
+    cfg: ProviderConfig,
+    system: str,
+    user_text: str,
+    *,
+    max_tokens: int = 4096,
+    model: str | None = None,
+    timeout: float | None = None,
+    reasoning_effort: str | None = None,
+    json_mode: bool = False,
+) -> Completion:
+    """complete() with extras for long generation jobs (course studio):
+    `model` overrides the connection's model / Azure deployment (same key and
+    endpoint), `timeout` in seconds, `reasoning_effort` for GPT-5 models and
+    `json_mode` (response_format json_object). Anthropic ignores json_mode
+    (the prompt asks for JSON) and uses reasoning_effort as its effort."""
+    if reasoning_effort is not None and reasoning_effort not in EFFORTS:
+        raise ValueError(f"reasoning_effort must be one of {EFFORTS}")
+    if model:
+        cfg = replace(cfg, model=model)
+    opts = CallOptions(timeout=timeout, reasoning_effort=reasoning_effort, json_mode=json_mode)
     if cfg.kind == "anthropic":
-        return await _anthropic(cfg, system, user_text, max_tokens)
+        return await _anthropic(cfg, system, user_text, max_tokens, opts)
     if cfg.kind == "openai_compatible":
-        return await _openai_compatible(cfg, system, user_text, max_tokens)
+        return await _openai_compatible(cfg, system, user_text, max_tokens, opts)
     if cfg.kind == "azure_openai":
-        return await _azure_openai(cfg, system, user_text, max_tokens)
+        return await _azure_openai(cfg, system, user_text, max_tokens, opts)
     raise AIProviderError(f"Unknown provider type {cfg.kind!r}.")
 
 
-async def _anthropic(cfg: ProviderConfig, system: str, user_text: str, max_tokens: int) -> Completion:
+def _chat_extras(cfg: ProviderConfig, opts: CallOptions) -> dict:
+    """Optional chat-completions body fields for these options."""
+    extra: dict = {}
+    if opts.json_mode:
+        extra["response_format"] = {"type": "json_object"}
+    if opts.reasoning_effort and _REASONING_MODEL.match(cfg.model):
+        extra["reasoning_effort"] = opts.reasoning_effort
+    return extra
+
+
+async def _anthropic(
+    cfg: ProviderConfig, system: str, user_text: str, max_tokens: int, opts: CallOptions = _DEFAULT_OPTS
+) -> Completion:
     if not cfg.api_key:
         raise AIProviderError("This connection has no API key.")
-    client = anthropic.AsyncAnthropic(api_key=cfg.api_key, base_url=cfg.base_url or None, timeout=60, max_retries=2)
+    client = anthropic.AsyncAnthropic(
+        api_key=cfg.api_key, base_url=cfg.base_url or None, timeout=opts.timeout or 60, max_retries=2
+    )
     try:
         response = await client.messages.create(
             model=cfg.model,
             max_tokens=max_tokens,
-            output_config={"effort": "low"},
+            output_config={"effort": opts.reasoning_effort or "low"},
             system=system,
             messages=[{"role": "user", "content": user_text}],
         )
@@ -212,7 +269,9 @@ def azure_endpoint(raw: str) -> str:
     return url[:cut] if cut != -1 else url
 
 
-async def _azure_openai(cfg: ProviderConfig, system: str, user_text: str, max_tokens: int) -> Completion:
+async def _azure_openai(
+    cfg: ProviderConfig, system: str, user_text: str, max_tokens: int, opts: CallOptions = _DEFAULT_OPTS
+) -> Completion:
     """Azure OpenAI: the v1 API (no api-version), falling back to the classic
     per-deployment URL for older resources. Auth is the `api-key` header."""
     if not cfg.base_url:
@@ -222,14 +281,18 @@ async def _azure_openai(cfg: ProviderConfig, system: str, user_text: str, max_to
     root = azure_endpoint(cfg.base_url)
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user_text}]
     headers = {"Content-Type": "application/json", "api-key": cfg.api_key}
-    v1 = (f"{root}/openai/v1/chat/completions", {"model": cfg.model, "messages": messages, "max_completion_tokens": max_tokens})
+    extra = _chat_extras(cfg, opts)
+    v1 = (
+        f"{root}/openai/v1/chat/completions",
+        {"model": cfg.model, "messages": messages, "max_completion_tokens": max_tokens, **extra},
+    )
     classic = (
         f"{root}/openai/deployments/{cfg.model}/chat/completions?api-version=2024-10-21",
-        {"messages": messages, "max_completion_tokens": max_tokens},
+        {"messages": messages, "max_completion_tokens": max_tokens, **extra},
     )
     res = None
     try:
-        async with httpx.AsyncClient(timeout=90) as client:
+        async with httpx.AsyncClient(timeout=opts.timeout or 90) as client:
             for url, body in (v1, classic):
                 res = await client.post(url, json=body, headers=headers)
                 if res.status_code != 404:
@@ -241,7 +304,9 @@ async def _azure_openai(cfg: ProviderConfig, system: str, user_text: str, max_to
     return _parse_chat(cfg, res)
 
 
-async def _openai_compatible(cfg: ProviderConfig, system: str, user_text: str, max_tokens: int) -> Completion:
+async def _openai_compatible(
+    cfg: ProviderConfig, system: str, user_text: str, max_tokens: int, opts: CallOptions = _DEFAULT_OPTS
+) -> Completion:
     if not cfg.base_url:
         raise AIProviderError("This connection has no API address (base URL).")
     url = cfg.base_url.rstrip("/") + "/chat/completions"
@@ -251,11 +316,12 @@ async def _openai_compatible(cfg: ProviderConfig, system: str, user_text: str, m
     }
     # OpenAI's newer models take max_completion_tokens; most others max_tokens.
     body["max_completion_tokens" if "api.openai.com" in url else "max_tokens"] = max_tokens
+    body.update(_chat_extras(cfg, opts))
     headers = {"Content-Type": "application/json"}
     if cfg.api_key:
         headers["Authorization"] = f"Bearer {cfg.api_key}"
     try:
-        async with httpx.AsyncClient(timeout=60) as client:
+        async with httpx.AsyncClient(timeout=opts.timeout or 60) as client:
             res = await client.post(url, json=body, headers=headers)
     except httpx.HTTPError as exc:
         raise AIProviderError(f"Couldn't reach {cfg.base_url}.") from exc
@@ -286,4 +352,6 @@ def _parse_chat(cfg: ProviderConfig, res) -> Completion:
         raise AIProviderError("The provider sent a response in an unexpected format.") from exc
     stop = "max_tokens" if finish == "length" else "refusal" if finish == "content_filter" else "end"
     usage = data.get("usage") or {}
-    return Completion(text, stop, usage.get("prompt_tokens"), usage.get("completion_tokens"))
+    details = usage.get("prompt_tokens_details") or {}
+    cached = details.get("cached_tokens") if isinstance(details, dict) else None
+    return Completion(text, stop, usage.get("prompt_tokens"), usage.get("completion_tokens"), cached)

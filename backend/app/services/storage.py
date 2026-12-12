@@ -102,3 +102,68 @@ def open_blob_download(blob_name: str):
         blob_name=blob_name,
     )
     return client.download_blob()
+
+
+def _account_url_and_container() -> tuple[str, str, str, str]:
+    settings = get_settings()
+    account_name, account_key = _account_name_and_key(settings.azure_storage_connection_string)
+    return f"https://{account_name}.blob.core.windows.net", settings.azure_storage_container, account_name, account_key
+
+
+def blob_public_url(blob_name: str) -> str:
+    """The bare blob URL (no SAS). Not fetchable by browsers on its own:
+    anonymous access is off, see blob_read_url."""
+    account_url, container, _, _ = _account_url_and_container()
+    return f"{account_url}/{container}/{blob_name}"
+
+
+def blob_write_sas_url(blob_name: str, ttl: timedelta) -> str:
+    """A write-only (create + write) URL for one named blob, e.g. the course
+    studio renderer's MP4 upload. It can't read or list anything."""
+    account_url, container, account_name, account_key = _account_url_and_container()
+    sas = generate_blob_sas(
+        account_name=account_name,
+        container_name=container,
+        blob_name=blob_name,
+        account_key=account_key,
+        permission=BlobSasPermissions(write=True, create=True),
+        expiry=datetime.now(timezone.utc) + ttl,
+    )
+    return f"{account_url}/{container}/{blob_name}?{sas}"
+
+
+def blob_read_url(blob_name: str, ttl: timedelta) -> str:
+    """A short-lived read-only URL for one blob (anonymous access is off)."""
+    account_url, container, account_name, account_key = _account_url_and_container()
+    sas = generate_blob_sas(
+        account_name=account_name,
+        container_name=container,
+        blob_name=blob_name,
+        account_key=account_key,
+        permission=BlobSasPermissions(read=True),
+        expiry=datetime.now(timezone.utc) + ttl,
+    )
+    return f"{account_url}/{container}/{blob_name}?{sas}"
+
+
+VIDEO_READ_TTL = timedelta(hours=6)
+
+
+def playable_video_url(url: str | None) -> str | None:
+    """For a lesson video stored in our own container (course studio renders,
+    video_provider S3), a read SAS URL the browser can play; any other URL
+    (YouTube, Vimeo, external hosts, already-signed links) is returned as is.
+    Never raises: without storage settings the URL comes back unchanged."""
+    if not url or "?" in url:
+        return url
+    try:
+        account_url, container, _, _ = _account_url_and_container()
+    except (KeyError, ValueError):
+        return url
+    prefix = f"{account_url}/{container}/"
+    if not url.startswith(prefix):
+        return url
+    try:
+        return blob_read_url(url[len(prefix):], VIDEO_READ_TTL)
+    except Exception:  # a bad key must not break lesson pages
+        return url

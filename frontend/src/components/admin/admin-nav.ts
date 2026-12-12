@@ -60,8 +60,8 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       {
         label: "Courses",
         href: "/admin/courses",
-        activePrefixes: ["/admin/courses", "/instructor/content"],
-        excludePrefixes: ["/admin/courses/settings"],
+        activePrefixes: ["/admin/courses", "/instructor/content", "/admin/course-studio"],
+        excludePrefixes: ["/admin/courses/settings", "/admin/course-studio/settings"],
       },
       { label: "Mock Tests", href: "/admin/mock-tests" },
       {
@@ -204,6 +204,7 @@ export const ADMIN_PAGE_INDEX: AdminPageEntry[] = [
   ...PREMIUM_TABS.map((tab) => ({ ...tab, section: "Revenue · Premium" })),
   { label: "Import mock test questions", href: "/admin/mock-tests#import", section: "Learning · Mock Tests" },
   { label: "New course", href: "/instructor/courses/new", section: "Create" },
+  { label: "New course with AI", href: "/admin/course-studio#new", section: "Create" },
   { label: "New blog post", href: "/admin/blog/new", section: "Create" },
   { label: "New user", href: "/admin/users/new", section: "Create" },
 ].filter((entry, index, all) => all.findIndex((e) => e.href === entry.href) === index);

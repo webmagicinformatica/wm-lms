@@ -7,6 +7,7 @@ import { AdminCoursesTable, CourseRow } from "@/components/admin/admin-courses-t
 import { AdminPageTabs, COURSES_TABS } from "@/components/admin/admin-page-tabs";
 import { Pagination } from "@/components/admin/pagination";
 import { PageSizeSelect } from "@/components/admin/page-size-select";
+import { SparkleIcon } from "@/components/ui/icons";
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 const DEFAULT_PAGE_SIZE = 25;
@@ -39,19 +40,28 @@ export default async function AdminCoursesPage({
   }));
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-8">
+    <main className="flex min-w-0 flex-1 flex-col gap-6 p-4 sm:p-8">
       <AdminPageTabs tabs={COURSES_TABS} />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold">All Courses</h1>
           <p className="text-sm text-muted">{total} total</p>
         </div>
-        <Link
-          href="/instructor/courses/new"
-          className="rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover"
-        >
-          New Course
-        </Link>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <Link
+            href="/admin/course-studio#new"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-sm hover:border-accent/60"
+          >
+            <SparkleIcon className="h-4 w-4" />
+            New course with AI
+          </Link>
+          <Link
+            href="/instructor/courses/new"
+            className="rounded-md bg-accent px-3 py-2 text-sm text-accent-foreground hover:bg-accent-hover"
+          >
+            New Course
+          </Link>
+        </div>
       </div>
 
       {total === 0 ? (
