@@ -267,6 +267,46 @@ with the assistant switch off, nobody sees an Ask AI tab.
 **Learning → Courses**, **Mock Tests** (question editor, JSON import), **Paths & Certifications**,
 **Blog**, **Ratings & Reviews**, **Certificates & Records**, **Gamification**.
 
+### AI course studio: new courses with AI
+
+**Learning → Courses → New course with AI** (or **Course studio**, `/admin/course-studio`). Type a topic and the
+studio writes a whole draft course: outline, lessons with narration scripts and reading notes, a quiz after
+each lesson, and lab guides. It can then turn each lesson into a narrated video. **Nothing is published by
+itself**: the course stays a draft until you publish it in the course editor.
+
+1. **Start**: topic, who it's for, level, number of lessons and minutes per lesson, and any notes (tools to use,
+   things to avoid). The outline takes about 15 seconds.
+2. **Check the outline**: rename, reorder, add or remove lessons and labs, edit each one's goals, or
+   **Regenerate with feedback** ("more hands-on", "add a lesson on networking"). Then **Approve and build**.
+   This creates the draft course with its sections, and the studio starts writing.
+3. **Building**: each lesson goes through script → review and fix → scene plan → reading notes → quiz; each lab
+   through guide → review. A 6-minute lesson takes about a minute and costs about ₹25; a lab about ₹17; a
+   30-lesson course about ₹1,000. Progress updates on the page. Open a lesson to read its script, review notes,
+   reading notes and quiz. **Regenerate** a lesson with feedback if you don't like it; **Retry** a failed one.
+4. **Videos**: **Render videos** sends the finished lessons to the video renderer (GitHub Actions, free). Each
+   video takes roughly as long as it runs (a 7-minute lesson ≈ 8 minutes). When it's back, the lesson becomes a
+   video lesson with captions, playing from the site's own storage.
+5. **Review and publish**: read the lessons in the course editor, fix anything, add a thumbnail, and publish.
+
+**What it costs and the spending stop.** The studio uses GPT-5.5 (scripts, reviews, labs, outlines) and
+gpt-4.1-mini (reading notes, quizzes) in your Azure OpenAI resource, so it's paid from the monthly Azure credit.
+**Course studio → Settings** has a stop per billing period (default ₹5,000; the credit renews on the 10th) and
+per day (₹1,500). When the next step would cross a stop, the job **pauses** with a yellow note instead of failing,
+and carries on by itself when the new day or period starts, or when you raise the stop. The website keeps
+its own share of the credit. Azure also emails dab8106@gmail.com at 50/80/100% of the ₹5,500 AI budget.
+
+**Settings** (`/admin/course-studio/settings`): switch the studio on, the model names (Azure deployments), prices,
+the stops, the brand name shown in videos ("WebMagic Informatica") and **style notes** that go into every prompt
+(for example "use Indian examples", "always mention free-tier limits").
+
+**Video rendering, one-time setup**: in **Course studio → Settings → Video rendering**:
+1. Paste a GitHub token that can run workflows in `webmagicinformatica/wm-course-renderer` (GitHub → Settings →
+   Developer settings → Fine-grained tokens → only that repository → Permissions: **Actions: Read and write**).
+2. Press **Generate render secret**, copy it, and add it in GitHub → `wm-course-renderer` → Settings → Secrets and
+   variables → Actions → **New repository secret** named `RENDER_SHARED_SECRET`. It's shown once; generating a new
+   one replaces it.
+3. Switch **Video rendering** on.
+
 ### Mock tests
 
 - Mock tests are **included in Premium** while Premium is switched on: the list shows "Included in Premium"
