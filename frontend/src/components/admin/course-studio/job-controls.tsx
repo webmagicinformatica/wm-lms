@@ -19,13 +19,6 @@ import type { JobStatus, StudioItem } from "@/lib/course-studio";
 import { ConfirmDialog } from "./confirm-dialog";
 import { BTN_DANGER, BTN_PRIMARY, BTN_SECONDARY, BTN_SMALL, INPUT } from "./ui";
 
-/** Items that have a narration script and no video on the way yet. */
-export function renderableItems(items: StudioItem[]): StudioItem[] {
-  return items.filter(
-    (i) => i.kind === "lesson" && i.status === "done" && i.has_script && (i.render_status === "none" || i.render_status === "failed"),
-  );
-}
-
 /** Pause / resume / cancel / delete, and "Render videos" for the whole job. */
 export function JobControls({
   jobId,
@@ -55,7 +48,7 @@ export function JobControls({
 
   const canPause = status === "building";
   const canResume = status === "paused";
-  const canCancel = status === "building" || status === "paused" || status === "outline_ready" || status === "outlining";
+  const canCancel = status === "building" || status === "paused" || status === "outlining";
   const canRender = (status === "building" || status === "paused" || status === "done") && renderable > 0;
   const canDelete = status !== "building" && status !== "outlining";
 
@@ -241,7 +234,7 @@ export function ItemActions({
             className={`${INPUT} min-h-28`}
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
-            maxLength={4000}
+            maxLength={2000}
             placeholder="e.g. Use a real-world example from banking; shorter intro; explain pods before deployments."
           />
         </label>

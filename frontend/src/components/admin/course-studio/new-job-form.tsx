@@ -83,7 +83,7 @@ export function NewJobForm({ enabled, courses }: { enabled: boolean; courses: Co
           onChange={(e) => setTopic(e.target.value)}
           required
           minLength={3}
-          maxLength={300}
+          maxLength={200}
           placeholder="e.g. Kubernetes for developers who already know Docker"
         />
       </label>
@@ -95,7 +95,7 @@ export function NewJobForm({ enabled, courses }: { enabled: boolean; courses: Co
             className={INPUT}
             value={audience}
             onChange={(e) => setAudience(e.target.value)}
-            maxLength={300}
+            maxLength={500}
             placeholder="e.g. Freshers aiming for DevOps roles"
           />
         </label>
@@ -145,7 +145,7 @@ export function NewJobForm({ enabled, courses }: { enabled: boolean; courses: Co
           className={`${INPUT} min-h-24`}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          maxLength={4000}
+          maxLength={2000}
           placeholder="Tools to use, topics to include or skip, a certification to line up with…"
         />
       </label>

@@ -82,7 +82,7 @@ function fromDraft(d: Draft): Outline {
         kind: i.kind,
         title: i.title.trim(),
         goals: fromLines(i.goals),
-        minutes: Math.min(20, Math.max(1, Math.round(Number(i.minutes) || 8))),
+        minutes: Math.min(120, Math.max(1, Math.round(Number(i.minutes) || 8))),
       })),
     })),
   };
@@ -109,7 +109,8 @@ export function OutlineEditor({
 
   const current = fromDraft(draft);
   const counts = countItems(current);
-  const emptyTitles = current.sections.some((s) => !s.title || s.items.some((i) => !i.title));
+  const emptyTitles = !current.title || current.sections.some((s) => !s.title || s.items.some((i) => !i.title));
+  const emptySection = current.sections.length === 0 || current.sections.some((s) => s.items.length === 0);
   const noItems = counts.lessons + counts.labs === 0;
 
   function update(fn: (d: Draft) => Draft) {
@@ -300,7 +301,7 @@ export function OutlineEditor({
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
                       <select
                         aria-label="Kind"
-                        className={`${INPUT} w-auto py-1.5 text-xs font-medium`}
+                        className="min-h-9 rounded-md border border-border bg-surface px-2 text-xs font-medium text-foreground focus:border-accent focus:outline-none"
                         value={item.kind}
                         onChange={(e) => set({ kind: e.target.value as ItemKind })}
                       >
@@ -311,10 +312,10 @@ export function OutlineEditor({
                         <input
                           type="number"
                           min={1}
-                          max={20}
+                          max={120}
                           inputMode="numeric"
                           aria-label="Minutes"
-                          className={`${INPUT} w-16 py-1.5 text-xs`}
+                          className="min-h-9 rounded-md border border-border bg-surface px-2 text-xs font-medium text-foreground focus:border-accent focus:outline-none w-16"
                           value={item.minutes}
                           onChange={(e) => set({ minutes: Number(e.target.value) })}
                         />
@@ -398,10 +399,11 @@ export function OutlineEditor({
       <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8 md:flex-row md:items-center">
         <p className="text-xs text-muted md:mr-auto">
           {dirty ? "You have unsaved changes." : "Saved."}
-          {emptyTitles && <span className="text-warning"> Give every section and item a title.</span>}
+          {emptyTitles && <span className="text-warning"> Give the course, every section and every item a title.</span>}
+          {emptySection && <span className="text-warning"> Every section needs at least one lesson or lab.</span>}
         </p>
         <div className="grid grid-cols-2 gap-2 md:flex">
-          <button type="button" className={BTN_SECONDARY} disabled={!dirty || busy !== null || emptyTitles} onClick={save}>
+          <button type="button" className={BTN_SECONDARY} disabled={!dirty || busy !== null || emptyTitles || emptySection} onClick={save}>
             {busy === "save" ? "Saving…" : "Save outline"}
           </button>
           <button type="button" className={BTN_SECONDARY} disabled={busy !== null} onClick={() => setRegenOpen(true)}>
@@ -410,7 +412,7 @@ export function OutlineEditor({
           <button
             type="button"
             className={`${BTN_PRIMARY} col-span-2 md:px-5`}
-            disabled={busy !== null || emptyTitles || noItems}
+            disabled={busy !== null || emptyTitles || emptySection || noItems}
             onClick={() => setApproveOpen(true)}
           >
             Approve and build
@@ -437,7 +439,7 @@ export function OutlineEditor({
             className={`${INPUT} min-h-28`}
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
-            maxLength={4000}
+            maxLength={2000}
             placeholder="e.g. Fewer theory lessons, add a lab on Helm, finish with a capstone project."
           />
         </label>

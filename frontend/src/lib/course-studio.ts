@@ -168,6 +168,7 @@ export const NEUTRAL_CHIP = `${CHIP} ${TONE.neutral}`;
 const STEP_LABELS: Record<string, string> = {
   script: "Narration script",
   review: "Review",
+  review_fix: "Review and fix",
   scene_plan: "Scene plan",
   scenes: "Scene plan",
   reading: "Reading text",
@@ -185,6 +186,13 @@ const STEP_LABELS: Record<string, string> = {
 export function stepLabel(step: string | null | undefined): string | null {
   if (!step) return null;
   return STEP_LABELS[step] ?? step.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+}
+
+/** Items that have a narration script and no video on the way yet. */
+export function renderableItems(items: StudioItem[]): StudioItem[] {
+  return items.filter(
+    (i) => i.kind === "lesson" && i.status === "done" && i.has_script && (i.render_status === "none" || i.render_status === "failed"),
+  );
 }
 
 /** Whether the job page should keep refreshing itself. */

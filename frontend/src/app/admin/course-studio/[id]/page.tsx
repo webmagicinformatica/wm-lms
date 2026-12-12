@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AdminPage } from "@/components/admin/admin-page";
 import { AdminPageTabs, COURSE_STUDIO_TABS } from "@/components/admin/admin-page-tabs";
 import { AutoRefresh } from "@/components/admin/course-studio/auto-refresh";
-import { ItemActions, JobControls, renderableItems } from "@/components/admin/course-studio/job-controls";
+import { ItemActions, JobControls } from "@/components/admin/course-studio/job-controls";
 import { OutlineEditor } from "@/components/admin/course-studio/outline-editor";
 import { CARD, ProgressBar } from "@/components/admin/course-studio/ui";
 import { BeakerIcon, ExternalLinkIcon, PlayCircleIcon } from "@/components/ui/icons";
@@ -20,6 +20,7 @@ import {
   formatSeconds,
   inr,
   isLive,
+  renderableItems,
   stepLabel,
   type StudioItem,
   type StudioJobDetail,

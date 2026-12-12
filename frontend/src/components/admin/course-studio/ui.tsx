@@ -52,10 +52,12 @@ function meterTone(spent: number, cap: number): "accent" | "warning" | "danger" 
   return spent / cap >= 0.8 ? "warning" : "accent";
 }
 
-function shortDate(iso: string) {
+/** Period bounds are instants; the end is exclusive, so show the day before it. */
+function shortDate(iso: string, exclusiveEnd = false) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+  if (exclusiveEnd) d.setTime(d.getTime() - 1000);
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
 }
 
 /** This period's and today's AI spend against the studio's own stops. */
@@ -73,7 +75,7 @@ export function SpendMeter({ usage, billingDay, compact = false }: { usage: Stud
           AI spend this period
         </h2>
         <p className="text-xs text-muted">
-          {shortDate(usage.period_start)} – {shortDate(usage.period_end)} · credit renews on the {ordinal(billingDay)}
+          {shortDate(usage.period_start)} – {shortDate(usage.period_end, true)} · credit renews on the {ordinal(billingDay)}
         </p>
       </div>
       <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
