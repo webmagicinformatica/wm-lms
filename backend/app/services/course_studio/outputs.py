@@ -147,6 +147,8 @@ class Scene(BaseModel):
     title: str | None = Field(default=None, max_length=200)
     items: list | None = None
     code: str | None = Field(default=None, max_length=6000)
+    language: str | None = Field(default=None, max_length=40)
+    answer: int | str | None = None
     cues: list[Cue] = []
 
     @field_validator("template", mode="before")
@@ -162,10 +164,55 @@ class ScenePlan(BaseModel):
     scenes: list[Scene] = Field(min_length=1, max_length=120)
 
 
+CUE_ACTIONS = {"show", "highlight", "answer"}
+
+
+def _item_text(item) -> str:
+    """Renderer items are plain strings. Models sometimes send objects
+    (diagram {"label", "to"}, compare {"heading", "points"}); flatten them
+    into the renderer's string forms ("A -> B", "Left | Right")."""
+    if isinstance(item, str):
+        return item.strip()
+    if isinstance(item, dict):
+        label = str(item.get("label") or item.get("title") or item.get("heading") or item.get("text") or "").strip()
+        to = item.get("to")
+        if label and to:
+            targets = to if isinstance(to, list) else [to]
+            return " ; ".join(f"{label} -> {str(t).strip()}" for t in targets if str(t).strip()) or label
+        points = item.get("points")
+        if label and isinstance(points, list):
+            return label + ": " + ", ".join(str(p) for p in points)
+        return label
+    return str(item).strip()
+
+
+def normalise_scene(scene: "Scene") -> "Scene":
+    items: list[str] = []
+    for raw in scene.items or []:
+        text = _item_text(raw)
+        # one object can stand for several flows ("A -> B ; A -> C")
+        items.extend(t.strip() for t in text.split(" ; ") if t.strip()) if " -> " in text else items.append(text)
+    if scene.template == "compare" and items and not any("|" in i for i in items):
+        cols = [i for i in (scene.items or []) if isinstance(i, dict)]
+        if len(cols) == 2:
+            left, right = (c.get("points") or [] for c in cols)
+            heads = [str(c.get("heading") or c.get("title") or "").strip() for c in cols]
+            items = [f"{heads[0]} | {heads[1]}"] + [f"{a} | {b}" for a, b in zip(left, right)]
+    scene.items = [i for i in items if i][:8] or None
+    for cue in scene.cues:
+        if cue.action not in CUE_ACTIONS:
+            cue.action = "show"
+    return scene
+
+
 def check_scene_plan(plan: ScenePlan, script: Script) -> ScenePlan:
     """Cross-checks against the script: every scene a line uses exists, and
     each cue points at a real line whose text contains its keyword. A few
     bad cues are dropped; mostly-bad cues fail the step."""
+    plan.scenes = [normalise_scene(s) for s in plan.scenes]
+    # Keep scenes in the order the narration reaches them.
+    first_use = {sid: i for i, sid in enumerate(dict.fromkeys(line.scene for line in script.lines))}
+    plan.scenes.sort(key=lambda s: first_use.get(s.id, len(first_use)))
     scene_ids = {s.id for s in plan.scenes}
     missing = sorted({line.scene for line in script.lines} - scene_ids)
     if missing:

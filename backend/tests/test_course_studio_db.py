@@ -510,7 +510,7 @@ def test_settings_render_dispatch_hmac_and_callback(env):
                     assert body["script"]["lines"] and body["scene_plan"]["scenes"]
                     blob = f"course-studio/{job['id']}/{item.id}/{rid}"
                     assert body["upload"]["video_put_url"].startswith(f"https://studiotest.blob.core.windows.net/lms-files/{blob}.mp4?")
-                    assert "sp=cw" in body["upload"]["video_put_url"] and f"{blob}.srt?" in body["upload"]["captions_put_url"]
+                    assert "sp=cw" in body["upload"]["video_put_url"] and f"{blob}.vtt?" in body["upload"]["captions_put_url"]
 
                     # Callbacks: rendering → done converts the lesson to a VIDEO lesson.
                     r = await client.post(f"{url}/callback", headers=h(now), json={"status": "rendering", "run_url": "https://github.com/x/y/actions/runs/1"})
@@ -525,7 +525,7 @@ def test_settings_render_dispatch_hmac_and_callback(env):
                     assert lesson.video_url == f"https://studiotest.blob.core.windows.net/lms-files/{blob}.mp4"
                     assert lesson.duration_seconds == 312 and lesson.body_content == BODY_MD.strip()
                     await db.refresh(item)
-                    assert (item.video_blob, item.captions_blob, item.video_seconds) == (f"{blob}.mp4", f"{blob}.srt", 312)
+                    assert (item.video_blob, item.captions_blob, item.video_seconds) == (f"{blob}.mp4", f"{blob}.vtt", 312)
 
                     # Learners get a short-lived read link; YouTube lessons are untouched.
                     await db.refresh(lesson, ["resources"])

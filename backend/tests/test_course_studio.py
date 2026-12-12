@@ -304,3 +304,28 @@ def test_complete_with_sends_deployment_effort_json_and_reads_cached_tokens(monk
     asyncio.run(ai_providers.complete(cfg, "s", "u", max_tokens=50))
     url, body, timeout = _FakeClient.calls[0]
     assert body == {"model": "gpt-4.1-mini", "messages": body["messages"], "max_completion_tokens": 50} and timeout == 90
+
+
+def test_scene_plan_normalised_for_renderer():
+    """Object items become the renderer's strings, unknown cue actions
+    become "show", and scenes follow the narration order."""
+    from app.services.course_studio.outputs import ScenePlan, Script, check_scene_plan
+
+    script = Script.model_validate({
+        "title": "T", "lines": [
+            {"id": "l1", "scene": "s1", "text": "Build the image then test it."},
+            {"id": "l2", "scene": "s2", "text": "Laptop versus server."},
+            {"id": "l3", "scene": "s10", "text": "Pause and think."},
+            {"id": "l4", "scene": "s10", "text": "The answer is the image."},
+        ],
+    })
+    plan = ScenePlan.model_validate({"scenes": [
+        {"id": "s10", "template": "quiz", "items": ["A", "B", "C"], "cues": [{"line": "l3", "keyword": "Pause", "action": "next"}]},
+        {"id": "s1", "template": "diagram", "items": [{"label": "Build", "to": ["Test", "Ship"]}], "cues": [{"line": "l1", "keyword": "image"}]},
+        {"id": "s2", "template": "compare", "items": [{"heading": "Laptop", "points": ["new lib"]}, {"heading": "Server", "points": ["old lib"]}], "cues": []},
+    ]})
+    out = check_scene_plan(plan, script)
+    assert [s.id for s in out.scenes] == ["s1", "s2", "s10"]
+    assert out.scenes[0].items == ["Build -> Test", "Build -> Ship"]
+    assert out.scenes[1].items == ["Laptop | Server", "new lib | old lib"]
+    assert out.scenes[2].cues[0].action == "show"

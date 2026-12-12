@@ -162,18 +162,28 @@ def review_script_prompts(
 
 SCENE_SHAPE = """Reply with one JSON object only:
 {"scenes": [{"id": "s1", "template": "title"|"bullets"|"diagram"|"code"|"compare"|"quiz"|"recap"|"outro",
-  "title"?: str, "items"?: [...], "code"?: str,
-  "cues": [{"line": "<line id>", "keyword": "<a word or short phrase copied exactly from that line's text>", "action": "show"|"highlight"|"next"}]}]}
-Template guide: title = opening card (title + subtitle); bullets = up to 5 short items revealed one by one;
-diagram = items are boxes [{"label": str, "to"?: [labels]}] drawn as a simple flow; code = a short snippet in `code`
-(max 12 lines); compare = items are two columns [{"heading": str, "points": [str]}]; quiz = the pause-and-think
-question with items as options; recap = the 3 recap points; outro = closing card with the brand name.
-Screen text is short (2 to 6 words per bullet), no lesson numbers."""
+  "title"?: str, "items"?: [str], "code"?: str, "language"?: str, "answer"?: int,
+  "cues": [{"line": "<line id>", "keyword": "<a word or short phrase copied exactly from that line's text>",
+            "action": "show"|"highlight"|"answer", "item"?: int}]}]}
+Template guide (items are always plain strings):
+- title: opening card; items[0] = subtitle. No cues.
+- bullets: 2 to 5 short items; one "show" cue per item, in order.
+- diagram: items are flows like "Build image -> Test image -> Run in cloud" or "App -> Database: reads data";
+  a plain "Host" adds a box. One "show" cue per item. Max 6 boxes in total.
+- code: a short snippet in `code` (max 12 lines) with `language`; separate the parts you explain with a blank
+  line and give one "show" cue per part. Up to 4 short side notes in items.
+- compare: items are rows "Left | Right", the first row being the two headings; one "show" cue per row.
+- quiz: the pause-and-think question: title = the question (short), items = 3 or 4 options, "answer" = index of
+  the correct option, and an "answer" cue on the line that gives the answer.
+- recap: the 3 recap points; one "show" cue per point.
+- outro: closing card (title optional). No cues.
+"highlight" re-emphasises an item already shown ("item" = its index). Screen text is short (2 to 6 words per
+item), no lesson or module numbers."""
 
 
 def scene_plan_prompts(*, brand_name: str, style_notes: str | None, script: dict) -> tuple[str, str]:
     system = system_prompt("a motion designer planning slides for a narrated explainer video", brand_name, style_notes, SCENE_SHAPE)
-    scene_ids = sorted({line.get("scene") for line in script.get("lines", []) if line.get("scene")})
+    scene_ids = list(dict.fromkeys(line.get("scene") for line in script.get("lines", []) if line.get("scene")))
     user = (
         f"Plan one scene for each scene id the script uses ({', '.join(scene_ids)}), in order. Cues make things "
         "appear in time with the narration: each cue names a line of that scene and a keyword that appears "
