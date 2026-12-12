@@ -20,7 +20,7 @@ from app.schemas.lesson_resource import LessonResourcePublicRead
 from app.schemas.quiz import AttachedQuizRead, QuizSummaryPublicRead
 from app.schemas.reference_document import AttachedReferenceDocRead, ReferenceDocumentPublicRead
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead, certs_field, tools_field
-from app.services.storage import playable_video_url
+from app.services.storage import playable_captions_url, playable_video_url
 from app.services.youtube import YoutubeUrl
 
 
@@ -273,6 +273,12 @@ def _learner_video_url(lesson: Lesson) -> str | None:
     return lesson.video_url
 
 
+def _learner_captions_url(lesson: Lesson) -> str | None:
+    if lesson.video_provider == VideoProvider.S3:
+        return playable_captions_url(lesson.video_url)
+    return None
+
+
 class LessonPublicRead(BaseModel):
     """Omits video_url/body_content unless the lesson is a free preview."""
 
@@ -285,6 +291,8 @@ class LessonPublicRead(BaseModel):
     completed: bool = False
     bookmarked: bool = False
     video_url: str | None = None
+    # WebVTT captions for videos rendered by the course studio (read link).
+    captions_url: str | None = None
     body_content: str | None = None
     youtube_url: str | None = None
     resources: list[LessonResourcePublicRead] = []
@@ -303,6 +311,7 @@ class LessonPublicRead(BaseModel):
             duration_seconds=lesson.duration_seconds,
             completed=lesson.id in completed_lesson_ids if completed_lesson_ids else False,
             video_url=_learner_video_url(lesson) if lesson.is_preview else None,
+            captions_url=_learner_captions_url(lesson) if lesson.is_preview else None,
             body_content=lesson.body_content if lesson.is_preview else None,
             youtube_url=lesson.youtube_url if lesson.is_preview else None,
         )
@@ -331,6 +340,7 @@ class LessonPublicRead(BaseModel):
                 LessonResourcePublicRead.from_resource(r) for r in sorted(lesson.resources, key=lambda r: r.order)
             ],
             video_url=_learner_video_url(lesson),
+            captions_url=_learner_captions_url(lesson),
             body_content=lesson.body_content,
             youtube_url=lesson.youtube_url,
         )

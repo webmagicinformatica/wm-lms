@@ -167,3 +167,22 @@ def playable_video_url(url: str | None) -> str | None:
         return blob_read_url(url[len(prefix):], VIDEO_READ_TTL)
     except Exception:  # a bad key must not break lesson pages
         return url
+
+
+def playable_captions_url(url: str | None) -> str | None:
+    """Read link for the WebVTT captions the course studio renderer uploads
+    next to a rendered lesson video (same blob name, .vtt instead of .mp4).
+    None for anything that isn't an unsigned .mp4 in our own container."""
+    if not url or "?" in url or not url.endswith(".mp4"):
+        return None
+    try:
+        account_url, container, _, _ = _account_url_and_container()
+    except (KeyError, ValueError):
+        return None
+    prefix = f"{account_url}/{container}/"
+    if not url.startswith(prefix):
+        return None
+    try:
+        return blob_read_url(url[len(prefix):-4] + ".vtt", VIDEO_READ_TTL)
+    except Exception:  # captions are optional; never break the lesson page
+        return None
