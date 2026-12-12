@@ -2,6 +2,18 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 13 Dec 2026
+
+- **AI course studio** (P8-01..05). **Learning → Courses → New course with AI**: type a topic, check and edit the
+  outline, approve, and the studio writes a draft course. Each lesson gets a narration script (reviewed and
+  fixed), reading notes and a quiz; each lab gets a guide. Writing runs on GPT-5.5 and gpt-4.1-mini in the
+  Azure OpenAI resource, paid by the monthly Azure credit: about ₹26 a lesson and ₹1,000 a 30-lesson course.
+  Spending limits per billing period and day pause the work instead of failing it, so the website keeps its
+  share of the credit. **Render videos** turns lessons into narrated 1080p videos with captions on free GitHub
+  Actions (public repo `wm-course-renderer`, voice Kokoro am_fenrir, WebMagic Informatica branding). Lessons play
+  them from the site's storage. Nothing is published by itself. Off until it's switched on in Studio settings;
+  rendering needs a one-time setup (admin guide).
+
 ## 11 Dec 2026
 
 - **Mock tests, jobs and Premium are hidden with the courses** (P6-26). The switch is now "Show courses, mock tests,
