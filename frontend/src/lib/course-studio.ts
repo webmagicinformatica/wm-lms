@@ -111,7 +111,30 @@ export type StudioJobDetail = StudioJob & {
 
 export type ScriptLine = { id: string; scene: string; emo?: string | null; text: string; cap?: string | null; say?: string | null };
 export type Script = { title?: string; subtitle?: string; lines: ScriptLine[] };
-export type QuizQuestion = { prompt: string; options: string[]; correct_index: number; explanation?: string | null };
+/** As the studio stores it (the quiz model's shape), or flat. Read with `quizQuestionsOf`. */
+export type QuizQuestion = {
+  prompt: string;
+  type?: string;
+  data?: { options?: string[]; correct_index?: number } | null;
+  options?: string[];
+  correct_index?: number;
+  explanation?: string | null;
+};
+
+/** Questions with their options and answer flattened, whichever shape the quiz is stored in. */
+export function quizQuestionsOf(
+  quiz: { questions?: QuizQuestion[] } | null | undefined,
+): { prompt: string; options: string[]; correct_index: number; explanation?: string | null }[] {
+  const qs = Array.isArray(quiz?.questions) ? quiz.questions : [];
+  return qs
+    .filter((q) => q && typeof q === "object")
+    .map((q) => ({
+      prompt: String(q.prompt ?? ""),
+      options: (Array.isArray(q.data?.options) ? q.data.options : Array.isArray(q.options) ? q.options : []).map(String),
+      correct_index: q.data?.correct_index ?? q.correct_index ?? -1,
+      explanation: q.explanation,
+    }));
+}
 
 export type StudioItemDetail = StudioItem & {
   script: Script | null;

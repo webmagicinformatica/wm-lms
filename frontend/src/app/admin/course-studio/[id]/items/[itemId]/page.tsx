@@ -15,6 +15,7 @@ import {
   RENDER_STATUS,
   formatSeconds,
   inr,
+  quizQuestionsOf,
   stepLabel,
   type ScriptLine,
   type StudioItemDetail,
@@ -90,7 +91,7 @@ export default async function CourseStudioItemPage({ params }: { params: Promise
   const lines = item.script?.lines ?? [];
   const words = lines.reduce((n, l) => n + (l.say || l.text || "").split(/\s+/).filter(Boolean).length, 0);
   const scenes = scenesOf(item.scene_plan);
-  const questions = item.quiz?.questions ?? [];
+  const questions = quizQuestionsOf(item.quiz);
   const jobTitle = job.course_title || job.outline?.title || job.topic;
   const sectionTitle = job.outline?.sections?.[item.section_index]?.title;
   const live = item.status === "running" || item.status === "queued" || item.render_status === "queued" || item.render_status === "rendering";
