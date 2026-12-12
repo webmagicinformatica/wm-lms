@@ -24,6 +24,8 @@ log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/course-studio/render", tags=["course-studio-render"])
 
+MAX_CALLBACK_BYTES = 64 * 1024
+
 _UNAUTHORISED = HTTPException(status_code=401, detail="Bad or expired signature")
 
 
@@ -89,8 +91,19 @@ async def render_callback(
     x_render_timestamp: str | None = Header(default=None),
     x_render_signature: str | None = Header(default=None),
 ) -> dict:
-    # The signature covers the raw body, so it is read before parsing.
-    raw = await request.body()
+    # The signature covers the raw body, so it is read before parsing; it is
+    # small (status, seconds, a short error), so anything big is refused unread.
+    try:
+        declared = int(request.headers.get("content-length") or 0)
+    except ValueError:
+        declared = 0
+    if declared > MAX_CALLBACK_BYTES:
+        raise HTTPException(status_code=413, detail="Callback body too large")
+    raw = b""
+    async for chunk in request.stream():
+        raw += chunk
+        if len(raw) > MAX_CALLBACK_BYTES:
+            raise HTTPException(status_code=413, detail="Callback body too large")
     item = await _signed_item(
         render_id, db, x_render_timestamp, x_render_signature, method="POST", action="callback", body=raw
     )

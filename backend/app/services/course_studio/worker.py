@@ -234,7 +234,7 @@ async def course_studio_loop() -> None:
                 await lock_conn.commit()
                 if got:
                     try:
-                        await _work_while_locked()
+                        await _work_while_locked(lock_conn)
                     finally:
                         await lock_conn.execute(text("SELECT pg_advisory_unlock(:k)"), {"k": STUDIO_LOCK_KEY})
                         await lock_conn.commit()
@@ -246,9 +246,10 @@ async def course_studio_loop() -> None:
         await asyncio.sleep(TICK_SECONDS)
 
 
-async def _work_while_locked() -> None:
-    """The worker proper. Returns (letting the lock go) after a long idle
-    spell, so a lost lock connection is noticed and taken again."""
+async def _work_while_locked(lock_conn) -> None:
+    """The worker proper. Before each unit it checks the lock's connection is
+    still alive (a database restart drops the lock with it); if not, it
+    returns so the lock is taken again. Also returns after a long idle spell."""
     try:
         n = await reset_interrupted()
         if n:
@@ -258,6 +259,8 @@ async def _work_while_locked() -> None:
         await record_error(exc, source="course_studio")
     idle = 0
     while idle < 120:  # ~10 minutes with nothing to do
+        await lock_conn.scalar(text("SELECT 1"))  # raises if the lock's connection is gone
+        await lock_conn.commit()
         busy = False
         try:
             busy = await run_once()

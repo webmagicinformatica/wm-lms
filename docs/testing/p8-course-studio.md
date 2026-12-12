@@ -67,6 +67,12 @@ The mock-API screenshots hadn't caught it.
 | L15 | Deleting a job while its outline is written logs a spurious error | Known, harmless |
 | L16 | SAS links signed with the account key | Known; user-delegation SAS later |
 
+**Re-check by the same reviewer.** All fixes are confirmed. Two follow-ups were fixed:
+- The worker now checks that its lock connection is alive before each step; a database restart drops the lock.
+- The callback refuses bodies over 64 KB before reading them.
+
+Restarting the API shows the advisory lock held by one loop.
+
 ## Not checked here
 
 - **A real GitHub Actions render against production.** This needs the owner's setup: the GitHub token, the render
