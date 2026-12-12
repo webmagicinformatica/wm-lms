@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 107 | 7 | 8 | 20 |
+| 107 | 7 | 8 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -28,7 +28,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-20 | Make **webmagicinformatica/wm-course-renderer** public (this session can only create private repos): repo → Settings → General → Danger Zone → Change visibility → Public | GitHub |
+| Y-22 | Foundry check with Claude in Chrome (prompt in chat, 12 Dec): can `claude-opus-5-5` be deployed, and is it paid by credits or by card; is GPT-5.5 available, and in which region | Azure / Foundry portal |
 | Y-21 | Later (P8-06): sign the LMS in to the dabeer.ai YouTube channel once | Admin |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
@@ -123,7 +123,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | P8-00 | done | Decision: Foundry for text, Kokoro `am_fenrir` voice, GitHub Actions render in public `wm-course-renderer`, WebMagic branding on the dabeer.ai channel | Decision | You |
-| P8-00b | blocked | Decision: stronger Foundry model for outlines and scripts + `gpt-4.1-mini` for bulk text, or mini for everything | Decision | You |
+| P8-00b | blocked | Decision: text model, by bake-off (Claude Opus 5.5 / GPT-5.5 / Claude Sonnet 5.5). First: owner checks in the Foundry portal whether Claude can be deployed on the Visual Studio subscription and whether credits pay for it (Y-22) | Decision | You |
 | P8-00c | blocked | Decision: how labs are verified and recorded (AWS console access) | Decision | You |
 | P8-01 | todo | 8A: New course with AI: topic → outline the admin approves → modules and lessons as a draft course | Full stack | Claude |
 | P8-02 | todo | 8A: lesson text, quizzes, lab guides and video scripts per lesson, with progress page and retry | Full stack | Claude |
