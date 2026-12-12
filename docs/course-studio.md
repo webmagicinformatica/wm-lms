@@ -69,14 +69,17 @@ validates both and falls back to `bullets` for anything it doesn't know.
 
 ## Render API (runner ↔ LMS)
 
-- Auth: header `X-Render-Signature: hex(HMAC-SHA256(render_secret, render_id + "." + unix_ts))` and
-  `X-Render-Timestamp`; reject if older than 10 minutes. The same secret is the repo secret
+- Host: `https://api.webmagicinformatica.com` (the website host doesn't proxy `/api`).
+- Auth: header `X-Render-Signature: hex(HMAC-SHA256(render_secret, METHOD + "\n" + render_id + "\n" + ("job" |
+  "callback") + "\n" + unix_ts + "\n" + sha256_hex(body)))` and `X-Render-Timestamp`. A signature fits one request
+  only (method, endpoint, body), and is rejected if older than 10 minutes. The same secret is the repo secret
   `RENDER_SHARED_SECRET` in `wm-course-renderer`. The workflow input is only the `render_id` (a UUID).
 - `GET /api/course-studio/render/{render_id}/job` → `{lesson_title, course_title, brand, script, scene_plan,
   voice: "kokoro:am_fenrir", upload: {video_put_url, captions_put_url}}` (write-only SAS, 6 h).
 - `POST /api/course-studio/render/{render_id}/callback` `{status: "rendering"|"done"|"failed", seconds?,
   error?, run_url?}`. On `done` the lesson becomes `VIDEO` with `video_provider = S3` pointing at the blob;
-  playback uses a short-lived read SAS (the storage account has anonymous access off).
+  playback uses a short-lived read SAS, signed only for `course-studio/…/<uuid>.mp4` blobs.
+- Renders that don't report back within 150 minutes are marked failed by the worker's sweep.
 
 ## Owner setup (one time)
 

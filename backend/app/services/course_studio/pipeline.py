@@ -27,6 +27,7 @@ from app.models.course_studio import CourseGenItem, CourseGenJob, CourseStudioSe
 from app.models.user import User
 from app.services.course_studio import prompts
 from app.services.course_studio.engine import CallSpec, studio_call
+from app.services.course_studio.html import markdown_to_html
 from app.services.course_studio.outputs import (
     Outline,
     QuizOut,
@@ -298,11 +299,11 @@ async def step_write(ctx: ItemContext) -> None:
     if lesson is None:
         raise StepError("This item's lesson was deleted from the course.")
     if it.kind == "lab":
-        lesson.body_content = _need(it.lab_md, "lab guide")
+        lesson.body_content = markdown_to_html(_need(it.lab_md, "lab guide"))
         if lesson.type == LessonType.TEXT:
             lesson.duration_seconds = max(it.minutes or 15, 5) * 60
         return
-    lesson.body_content = _need(it.body_md, "reading text")
+    lesson.body_content = markdown_to_html(_need(it.body_md, "reading text"))
     # A rendered video already set the real length.
     if lesson.type == LessonType.TEXT:
         lesson.duration_seconds = spoken_seconds(it.script)

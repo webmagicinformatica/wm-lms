@@ -134,6 +134,7 @@ class CourseGenItem(Base):
     render_status: Mapped[str] = mapped_column(String(10), default="none", server_default="none")
     render_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True, unique=True)
     render_run_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    render_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     video_blob: Mapped[str | None] = mapped_column(String(500), nullable=True)
     captions_blob: Mapped[str | None] = mapped_column(String(500), nullable=True)
     video_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)

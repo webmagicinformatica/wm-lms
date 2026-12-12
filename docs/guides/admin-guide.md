@@ -269,7 +269,7 @@ with the assistant switch off, nobody sees an Ask AI tab.
 
 ### AI course studio: new courses with AI
 
-**Learning → Courses → New course with AI** (or **Course studio**, `/admin/course-studio`). Type a topic and the
+**Learning → Courses → New course with AI**, or the **AI course studio** tab on the Courses page (`/admin/course-studio`). Type a topic and the
 studio writes a whole draft course: outline, lessons with narration scripts and reading notes, a quiz after
 each lesson, and lab guides. It can then turn each lesson into a narrated video. **Nothing is published by
 itself**: the course stays a draft until you publish it in the course editor.
@@ -290,22 +290,22 @@ itself**: the course stays a draft until you publish it in the course editor.
 
 **What it costs and the spending stop.** The studio uses GPT-5.5 (scripts, reviews, labs, outlines) and
 gpt-4.1-mini (reading notes, quizzes) in your Azure OpenAI resource, so it's paid from the monthly Azure credit.
-**Course studio → Settings** has a stop per billing period (default ₹5,000; the credit renews on the 10th) and
+**Studio settings** has a limit per billing period (default ₹5,000; the credit renews on the 10th) and
 per day (₹1,500). When the next step would cross a stop, the job **pauses** with a yellow note instead of failing,
 and carries on by itself when the new day or period starts, or when you raise the stop. The website keeps
 its own share of the credit. Azure also emails dab8106@gmail.com at 50/80/100% of the ₹5,500 AI budget.
 
-**Settings** (`/admin/course-studio/settings`): switch the studio on, the model names (Azure deployments), prices,
+**Studio settings** (`/admin/course-studio/settings`): switch the studio on (**Studio is on**), the model names (Azure deployments), prices,
 the stops, the brand name shown in videos ("WebMagic Informatica") and **style notes** that go into every prompt
 (for example "use Indian examples", "always mention free-tier limits").
 
-**Video rendering, one-time setup**: in **Course studio → Settings → Video rendering**:
+**Video rendering, one-time setup**: in **Studio settings**, under video rendering:
 1. Paste a GitHub token that can run workflows in `webmagicinformatica/wm-course-renderer` (GitHub → Settings →
    Developer settings → Fine-grained tokens → only that repository → Permissions: **Actions: Read and write**).
 2. Press **Generate render secret**, copy it, and add it in GitHub → `wm-course-renderer` → Settings → Secrets and
    variables → Actions → **New repository secret** named `RENDER_SHARED_SECRET`. It's shown once; generating a new
    one replaces it.
-3. Switch **Video rendering** on.
+3. Switch **Video rendering is on** and save.
 
 ### Mock tests
 

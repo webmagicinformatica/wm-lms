@@ -22,6 +22,8 @@ export function NewJobForm({ enabled, courses }: { enabled: boolean; courses: Co
   const [minutes, setMinutes] = useState(8);
   const [notes, setNotes] = useState("");
   const [courseId, setCourseId] = useState("");
+  // Lessons are added empty and filled one by one, so only drafts can take them.
+  const drafts = (courses ?? []).filter((c) => c.status === "DRAFT");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -150,19 +152,20 @@ export function NewJobForm({ enabled, courses }: { enabled: boolean; courses: Co
         />
       </label>
 
-      {courses && courses.length > 0 && (
+      {drafts.length > 0 && (
         <label className="flex flex-col gap-1 text-sm">
           <span className="font-medium">Add to an existing course (optional)</span>
           <select className={INPUT} value={courseId} onChange={(e) => setCourseId(e.target.value)}>
             <option value="">No, create a new draft course</option>
-            {courses.map((c) => (
+            {drafts.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.title}
-                {c.status !== "DRAFT" ? ` (${c.status.toLowerCase()})` : ""}
               </option>
             ))}
           </select>
-          <span className="text-xs text-muted">The approved outline&apos;s lessons go into that course instead of a new draft course.</span>
+          <span className="text-xs text-muted">
+            Draft courses only. The approved outline&apos;s lessons go into that course instead of a new draft course.
+          </span>
         </label>
       )}
 

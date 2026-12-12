@@ -108,6 +108,7 @@ def upgrade() -> None:
         sa.Column("render_status", sa.String(10), nullable=False, server_default="none"),
         sa.Column("render_id", sa.Uuid(), nullable=True, unique=True),
         sa.Column("render_run_url", sa.String(500), nullable=True),
+        sa.Column("render_started_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("video_blob", sa.String(500), nullable=True),
         sa.Column("captions_blob", sa.String(500), nullable=True),
         sa.Column("video_seconds", sa.Integer(), nullable=True),

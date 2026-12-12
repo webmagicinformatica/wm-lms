@@ -9,10 +9,11 @@ shown once to the admin to save as the repo secret RENDER_SHARED_SECRET."""
 import hashlib
 import hmac
 import logging
+import re
 import secrets
 import time
 import uuid
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 import httpx2 as httpx  # ships with the anthropic SDK (as in ai_providers)
 
@@ -38,13 +39,37 @@ def new_render_secret() -> str:
     return secrets.token_hex(32)
 
 
-def sign(secret: str, render_id: str, ts: int | str) -> str:
-    return hmac.new(secret.encode(), f"{render_id}.{ts}".encode(), hashlib.sha256).hexdigest()
+_HEX64 = re.compile(r"[0-9a-f]{64}")
 
 
-def verify_signature(secret: str, render_id: str, ts_header: str | None, sig_header: str | None, now: float | None = None) -> bool:
+def body_hash(body: bytes) -> str:
+    return hashlib.sha256(body or b"").hexdigest()
+
+
+def sign(secret: str, render_id: str, ts: int | str, *, method: str, action: str, body: bytes = b"") -> str:
+    """HMAC-SHA256 over method, render id, endpoint ("job" or "callback"),
+    timestamp and the body's SHA-256, so a signature only fits the one
+    request it was made for."""
+    msg = f"{method.upper()}\n{render_id}\n{action}\n{ts}\n{body_hash(body)}"
+    return hmac.new(secret.encode(), msg.encode(), hashlib.sha256).hexdigest()
+
+
+def verify_signature(
+    secret: str,
+    render_id: str,
+    ts_header: str | None,
+    sig_header: str | None,
+    *,
+    method: str,
+    action: str,
+    body: bytes = b"",
+    now: float | None = None,
+) -> bool:
     """Constant-time check of the runner's signature, within 10 minutes."""
     if not secret or not ts_header or not sig_header:
+        return False
+    sig = sig_header.strip().lower()
+    if not _HEX64.fullmatch(sig):
         return False
     try:
         ts = int(ts_header)
@@ -53,7 +78,8 @@ def verify_signature(secret: str, render_id: str, ts_header: str | None, sig_hea
     now = time.time() if now is None else now
     if abs(now - ts) > SIGNATURE_WINDOW_SECONDS:
         return False
-    return hmac.compare_digest(sign(secret, render_id, ts), sig_header.strip().lower())
+    expected = sign(secret, render_id, ts, method=method, action=action, body=body)
+    return hmac.compare_digest(expected.encode(), sig.encode())
 
 
 def render_problem(s: CourseStudioSettings) -> str | None:
@@ -67,6 +93,18 @@ def render_problem(s: CourseStudioSettings) -> str | None:
     if not s.render_repo or "/" not in s.render_repo or not s.render_workflow:
         return "Set the renderer repository (owner/name) and workflow file in Course studio settings."
     return None
+
+
+# The workflow times out at 120 minutes; past this the run is assumed lost.
+RENDER_STALE_AFTER = timedelta(minutes=150)
+IN_FLIGHT = ("queued", "rendering")
+
+
+def render_in_flight(item: CourseGenItem, now: datetime | None = None) -> bool:
+    """A render was sent recently and hasn't reported back yet."""
+    if item.render_status not in IN_FLIGHT or item.render_started_at is None:
+        return False
+    return (now or datetime.now(UTC)) - item.render_started_at < RENDER_STALE_AFTER
 
 
 def can_render(item: CourseGenItem) -> bool:
@@ -111,6 +149,7 @@ def prepare_render(item: CourseGenItem) -> None:
     """A fresh render_id (links held by an older run stop working), queued.
     Committed before the dispatch, so the runner can never ask too early."""
     item.render_id = uuid.uuid4()
+    item.render_started_at = datetime.now(UTC)
     item.render_status = "queued"
     item.render_error = None
     item.render_run_url = None

@@ -49,7 +49,7 @@ export type JobStatus = "outlining" | "outline_ready" | "building" | "paused" | 
 export type JobLevel = "beginner" | "intermediate" | "advanced";
 export type ItemKind = "lesson" | "lab";
 export type ItemStatus = "queued" | "running" | "done" | "failed";
-export type RenderStatus = "none" | "queued" | "rendering" | "done" | "failed";
+export type RenderStatus = "none" | "queued" | "rendering" | "done" | "failed" | "outdated";
 
 export type StudioJob = {
   id: string;
@@ -183,6 +183,8 @@ export const RENDER_STATUS: Record<RenderStatus, { label: string; className: str
   rendering: { label: "Rendering", className: `${CHIP} ${TONE.info}` },
   done: { label: "Video ready", className: `${CHIP} ${TONE.good}` },
   failed: { label: "Video failed", className: `${CHIP} ${TONE.bad}` },
+  // Regenerated after rendering: the old video still plays until a new one lands.
+  outdated: { label: "Video outdated", className: `${CHIP} ${TONE.warn}` },
 };
 
 export const NEUTRAL_CHIP = `${CHIP} ${TONE.neutral}`;

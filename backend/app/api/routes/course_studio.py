@@ -15,7 +15,7 @@ from app.core.crypto import encrypt_secret
 from app.core.deps import require_role
 from app.database import get_db
 from app.models.ai_provider import AIProvider
-from app.models.course import Course
+from app.models.course import Course, CourseStatus
 from app.models.course_studio import AIUsageLog, CourseGenItem, CourseGenJob, CourseStudioSettings
 from app.models.user import Role, User
 from app.schemas.course_studio import (
@@ -213,8 +213,22 @@ async def _detail(db: AsyncSession, job: CourseGenJob) -> JobDetail:
     )
 
 
-async def _job(db: AsyncSession, job_id: UUID) -> CourseGenJob:
-    job = await db.get(CourseGenJob, job_id)
+# Lessons are added empty and filled one by one, so learners must not see them yet.
+_DRAFT_ONLY = "Lessons can only be added to a draft course. Unpublish it first, or create a new course."
+
+
+async def _job(db: AsyncSession, job_id: UUID, *, lock: bool = False) -> CourseGenJob:
+    """The job; with lock=True its row stays locked until the commit, so two
+    clicks (or tabs) can't both pass a status check and act twice."""
+    if lock:
+        job = await db.scalar(
+            select(CourseGenJob)
+            .where(CourseGenJob.id == job_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+    else:
+        job = await db.get(CourseGenJob, job_id)
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
     return job
@@ -243,8 +257,12 @@ async def list_jobs(_: User = Admin, db: AsyncSession = Depends(get_db)) -> list
 
 @router.post("/jobs", response_model=JobDetail, status_code=201)
 async def create_job(payload: JobCreate, admin: User = Admin, db: AsyncSession = Depends(get_db)) -> JobDetail:
-    if payload.course_id is not None and await db.get(Course, payload.course_id) is None:
-        raise HTTPException(status_code=404, detail="Course not found")
+    if payload.course_id is not None:
+        target = await db.get(Course, payload.course_id)
+        if target is None:
+            raise HTTPException(status_code=404, detail="Course not found")
+        if target.status != CourseStatus.DRAFT:
+            raise _conflict(_DRAFT_ONLY)
     job = CourseGenJob(
         topic=payload.topic, audience=(payload.audience or "").strip() or None, level=payload.level,
         target_lessons=payload.target_lessons, target_minutes=payload.target_minutes,
@@ -263,7 +281,7 @@ async def get_job(job_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_
 
 @router.put("/jobs/{job_id}/outline", response_model=JobDetail)
 async def update_outline(job_id: UUID, payload: OutlineUpdate, _: User = Admin, db: AsyncSession = Depends(get_db)) -> JobDetail:
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     if job.status != "outline_ready":
         raise _conflict("The outline can only be edited before it is approved.")
     try:
@@ -279,7 +297,7 @@ async def update_outline(job_id: UUID, payload: OutlineUpdate, _: User = Admin, 
 async def regenerate_outline(
     job_id: UUID, payload: FeedbackIn | None = None, _: User = Admin, db: AsyncSession = Depends(get_db)
 ) -> JobDetail:
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     if not (job.status == "outline_ready" or (job.status == "failed" and job.approved_at is None)):
         raise _conflict("A new outline can only be written before the outline is approved.")
     job.outline_feedback = ((payload.feedback if payload else None) or "").strip() or None
@@ -292,20 +310,24 @@ async def regenerate_outline(
 
 @router.post("/jobs/{job_id}/approve", response_model=JobDetail)
 async def approve(job_id: UUID, admin: User = Admin, db: AsyncSession = Depends(get_db)) -> JobDetail:
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     if job.status != "outline_ready" or not job.outline:
         raise _conflict("Only a job with an outline waiting for approval can be approved.")
     try:
         parse(Outline, job.outline, "outline")
     except StepError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if job.course_id is not None:
+        target = await db.get(Course, job.course_id)
+        if target is not None and target.status != CourseStatus.DRAFT:
+            raise _conflict(_DRAFT_ONLY)
     await approve_job(db, job, admin)
     return await _detail(db, job)
 
 
 @router.post("/jobs/{job_id}/pause", response_model=JobDetail)
 async def pause(job_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_db)) -> JobDetail:
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     if job.status not in ("outlining", "building"):
         raise _conflict("Only a job that is writing its outline or building can be paused.")
     job.resume_status = job.status
@@ -318,7 +340,7 @@ async def pause(job_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_db
 
 @router.post("/jobs/{job_id}/resume", response_model=JobDetail)
 async def resume(job_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_db)) -> JobDetail:
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     if job.status != "paused":
         raise _conflict("This job isn't paused.")
     # Still over a spend stop? The worker pauses it again before any call.
@@ -330,7 +352,7 @@ async def resume(job_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_d
 
 @router.post("/jobs/{job_id}/cancel", response_model=JobDetail)
 async def cancel(job_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_db)) -> JobDetail:
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     # A done job can be cancelled too (so it can then be deleted); the
     # course and everything already written into it stay.
     if job.status == "cancelled":
@@ -345,7 +367,7 @@ async def cancel(job_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_d
 async def delete_job(job_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_db)) -> None:
     """Removes the job and its items. A course it created stays (with
     whatever was written into it)."""
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     if job.approved_at is not None and job.status != "cancelled":
         raise _conflict("An approved job can only be deleted after it is cancelled. Its course is never deleted.")
     await db.delete(job)
@@ -369,7 +391,7 @@ def _reopen_job(job: CourseGenJob) -> None:
 
 @router.post("/jobs/{job_id}/items/{item_id}/retry", response_model=ItemDetail)
 async def retry_item(job_id: UUID, item_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_db)) -> ItemDetail:
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     item = await _item(db, job, item_id)
     if item.status != "failed":
         raise _conflict("Only a failed item can be retried.")
@@ -385,7 +407,7 @@ async def retry_item(job_id: UUID, item_id: UUID, _: User = Admin, db: AsyncSess
 async def regenerate_item(
     job_id: UUID, item_id: UUID, payload: FeedbackIn | None = None, _: User = Admin, db: AsyncSession = Depends(get_db)
 ) -> ItemDetail:
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     item = await _item(db, job, item_id)
     if item.status == "running":
         raise _conflict("This item is being written right now. Try again when the current step finishes.")
@@ -395,6 +417,10 @@ async def regenerate_item(
     item.attempts = 0
     item.error = None
     item.feedback = ((payload.feedback if payload else None) or "").strip() or None
+    if item.render_status == "done":
+        # The old video stays on the lesson until a new render lands, but no
+        # longer matches the new script: flag it, so "Render videos" picks it up.
+        item.render_status = "outdated"
     await db.commit()
     return _item_detail(item)
 
@@ -421,13 +447,14 @@ async def render_job(
 ) -> JobDetail:
     """Renders the chosen lesson items (default: every lesson with a script
     and scene plan that isn't rendered or rendering already)."""
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     items = [i for i in await _items(db, job.id) if render.can_render(i)]
     if payload and payload.item_ids:
         wanted = set(payload.item_ids)
         items = [i for i in items if i.id in wanted]
     else:
-        items = [i for i in items if i.render_status not in ("done", "queued", "rendering")]
+        items = [i for i in items if i.render_status != "done"]
+    items = [i for i in items if not render.render_in_flight(i)]
     if not items:
         raise _conflict("No lessons are ready to render (each needs a finished script and scene plan).")
     await _queue_renders(db, items)
@@ -436,9 +463,11 @@ async def render_job(
 
 @router.post("/jobs/{job_id}/items/{item_id}/render", response_model=ItemDetail)
 async def render_item(job_id: UUID, item_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_db)) -> ItemDetail:
-    job = await _job(db, job_id)
+    job = await _job(db, job_id, lock=True)
     item = await _item(db, job, item_id)
     if not render.can_render(item):
         raise _conflict("Only a lesson with a finished script and scene plan can be rendered.")
+    if render.render_in_flight(item):
+        raise _conflict("This lesson's video is already being rendered.")
     await _queue_renders(db, [item])
     return _item_detail(item)

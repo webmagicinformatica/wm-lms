@@ -7,19 +7,22 @@ that runs ONE unit of work at a time, oldest job first:
 
 State is saved after every step, so a restart or deploy loses at most the
 step that was running (items left "running" are queued again on startup).
+Only one process runs the studio at a time: the loop holds a Postgres
+advisory lock while it works, so extra API workers simply wait.
 A spend stop pauses the job; it carries on by itself once the day or billing
 period has room again, or when the admin presses Resume."""
 
 import asyncio
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import exists, select, update
+from sqlalchemy import exists, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database import AsyncSessionLocal
+from app.database import AsyncSessionLocal, engine
 from app.models.course_studio import CourseGenItem, CourseGenJob, CourseStudioSettings
 from app.services.ai_providers import AIProviderError
+from app.services.course_studio import render
 from app.services.course_studio.costs import current_spend, largest_step_estimate, over_cap_reason
 from app.services.course_studio.engine import BudgetPaused
 from app.services.course_studio.outputs import StepError
@@ -38,6 +41,9 @@ from app.services.error_log import record_error
 logger = logging.getLogger(__name__)
 
 TICK_SECONDS = 5
+RESUME_AFTER_SECONDS = 60
+# Any fixed number, unique in this app: the studio worker's advisory lock.
+STUDIO_LOCK_KEY = 784_120_331
 
 
 async def reset_interrupted() -> int:
@@ -63,8 +69,15 @@ async def pause_job(db: AsyncSession, job: CourseGenJob, reason: str, kind: str)
 async def auto_resume(db: AsyncSession, s: CourseStudioSettings) -> int:
     """Jobs paused by a spend stop go on once both stops have room for the
     largest step again (a new IST day / billing period, or raised caps)."""
+    # Checked at most once a minute per job, so a job that is paused again by
+    # its next step doesn't flip between paused and building every tick.
+    settled = datetime.now(timezone.utc) - timedelta(seconds=RESUME_AFTER_SECONDS)
     paused = list(
-        await db.scalars(select(CourseGenJob).where(CourseGenJob.status == "paused", CourseGenJob.pause_kind == "limit"))
+        await db.scalars(
+            select(CourseGenJob).where(
+                CourseGenJob.status == "paused", CourseGenJob.pause_kind == "limit", CourseGenJob.updated_at < settled
+            )
+        )
     )
     if not paused:
         return 0
@@ -76,6 +89,30 @@ async def auto_resume(db: AsyncSession, s: CourseStudioSettings) -> int:
         job.pause_reason = job.pause_kind = job.resume_status = None
     await db.commit()
     return len(paused)
+
+
+async def sweep(db: AsyncSession) -> None:
+    """Housekeeping before each unit of work. This loop is the only one
+    running (advisory lock) and runs one step at a time, so an item still
+    "running" here was left by a failure and goes back to the queue. Renders
+    that never reported back after the workflow's timeout are marked failed."""
+    await db.execute(
+        update(CourseGenItem)
+        .where(CourseGenItem.status == "running")
+        .values(status="queued")
+        .execution_options(synchronize_session=False)
+    )
+    cutoff = datetime.now(timezone.utc) - render.RENDER_STALE_AFTER
+    await db.execute(
+        update(CourseGenItem)
+        .where(CourseGenItem.render_status.in_(render.IN_FLIGHT), CourseGenItem.render_started_at < cutoff)
+        .values(
+            render_status="failed",
+            render_error="The renderer never reported back. Check the GitHub Actions run, then render again.",
+        )
+        .execution_options(synchronize_session=False)
+    )
+    await db.commit()
 
 
 async def finish_jobs(db: AsyncSession) -> None:
@@ -162,6 +199,7 @@ async def run_once() -> bool:
         s = await get_studio_settings(db)
         if not s.enabled:
             return False
+        await sweep(db)
         await auto_resume(db, s)
         await finish_jobs(db)
         job = await db.scalar(
@@ -187,6 +225,30 @@ async def run_once() -> bool:
 
 
 async def course_studio_loop() -> None:
+    """Runs forever. Holds the advisory lock on its own connection while it
+    works; a process that can't get it checks again every tick."""
+    while True:
+        try:
+            async with engine.connect() as lock_conn:
+                got = await lock_conn.scalar(text("SELECT pg_try_advisory_lock(:k)"), {"k": STUDIO_LOCK_KEY})
+                await lock_conn.commit()
+                if got:
+                    try:
+                        await _work_while_locked()
+                    finally:
+                        await lock_conn.execute(text("SELECT pg_advisory_unlock(:k)"), {"k": STUDIO_LOCK_KEY})
+                        await lock_conn.commit()
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logger.exception("course studio: lock connection failed, will retry")
+            await record_error(exc, source="course_studio")
+        await asyncio.sleep(TICK_SECONDS)
+
+
+async def _work_while_locked() -> None:
+    """The worker proper. Returns (letting the lock go) after a long idle
+    spell, so a lost lock connection is noticed and taken again."""
     try:
         n = await reset_interrupted()
         if n:
@@ -194,12 +256,14 @@ async def course_studio_loop() -> None:
     except Exception as exc:
         logger.exception("course studio: could not reset interrupted items")
         await record_error(exc, source="course_studio")
-    while True:
+    idle = 0
+    while idle < 120:  # ~10 minutes with nothing to do
         busy = False
         try:
             busy = await run_once()
         except Exception as exc:
             logger.exception("course studio worker failed, will retry")
             await record_error(exc, source="course_studio")
+        idle = 0 if busy else idle + 1
         # Straight on to the next step while there is work; otherwise idle.
         await asyncio.sleep(0.5 if busy else TICK_SECONDS)

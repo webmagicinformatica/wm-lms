@@ -1,3 +1,4 @@
+import re
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -149,22 +150,39 @@ def blob_read_url(blob_name: str, ttl: timedelta) -> str:
 VIDEO_READ_TTL = timedelta(hours=6)
 
 
-def playable_video_url(url: str | None) -> str | None:
-    """For a lesson video stored in our own container (course studio renders,
-    video_provider S3), a read SAS URL the browser can play; any other URL
-    (YouTube, Vimeo, external hosts, already-signed links) is returned as is.
-    Never raises: without storage settings the URL comes back unchanged."""
-    if not url or "?" in url:
-        return url
+_UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+# Only course studio renders are ever signed for playback: the container also
+# holds backups and certificates, and lesson video URLs can be set by staff.
+_STUDIO_VIDEO = re.compile(rf"course-studio/{_UUID}/{_UUID}/{_UUID}\.mp4")
+
+
+def _studio_video_blob(url: str) -> str | None:
+    """The blob name of an unsigned course studio render in our container, else None."""
+    if "?" in url or "#" in url:
+        return None
     try:
         account_url, container, _, _ = _account_url_and_container()
     except (KeyError, ValueError):
-        return url
+        return None
     prefix = f"{account_url}/{container}/"
     if not url.startswith(prefix):
+        return None
+    name = url[len(prefix):]
+    return name if _STUDIO_VIDEO.fullmatch(name) else None
+
+
+def playable_video_url(url: str | None) -> str | None:
+    """For a course studio render in our own container (video_provider S3),
+    a read SAS URL the browser can play; any other URL
+    (YouTube, Vimeo, external hosts, already-signed links) is returned as is.
+    Never raises: without storage settings the URL comes back unchanged."""
+    if not url:
+        return url
+    name = _studio_video_blob(url)
+    if name is None:
         return url
     try:
-        return blob_read_url(url[len(prefix):], VIDEO_READ_TTL)
+        return blob_read_url(name, VIDEO_READ_TTL)
     except Exception:  # a bad key must not break lesson pages
         return url
 
@@ -172,17 +190,11 @@ def playable_video_url(url: str | None) -> str | None:
 def playable_captions_url(url: str | None) -> str | None:
     """Read link for the WebVTT captions the course studio renderer uploads
     next to a rendered lesson video (same blob name, .vtt instead of .mp4).
-    None for anything that isn't an unsigned .mp4 in our own container."""
-    if not url or "?" in url or not url.endswith(".mp4"):
+    None for anything that isn't a course studio render in our own container."""
+    name = _studio_video_blob(url) if url else None
+    if name is None:
         return None
     try:
-        account_url, container, _, _ = _account_url_and_container()
-    except (KeyError, ValueError):
-        return None
-    prefix = f"{account_url}/{container}/"
-    if not url.startswith(prefix):
-        return None
-    try:
-        return blob_read_url(url[len(prefix):-4] + ".vtt", VIDEO_READ_TTL)
+        return blob_read_url(name[:-4] + ".vtt", VIDEO_READ_TTL)
     except Exception:  # captions are optional; never break the lesson page
         return None

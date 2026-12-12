@@ -18,6 +18,7 @@ import json
 import os
 import time
 import uuid
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -71,6 +72,7 @@ class FakeAI:
         self.fail: dict[str, int] = {}  # step -> how many bad replies to give next
         self.always_bad: set[tuple[str, str]] = set()  # (step, text in the prompt)
         self.outline = _outline()
+        self.timeouts = 0  # how many calls to time out next (maybe billed, no reply)
 
     def _step(self, system: str) -> str:
         for key, step in (
@@ -82,10 +84,14 @@ class FakeAI:
                 return step
         raise AssertionError("unknown step prompt")
 
-    async def __call__(self, cfg, system, user, *, max_tokens=4096, model=None, timeout=None, reasoning_effort=None, json_mode=False):
-        from app.services.ai_providers import Completion
+    async def __call__(self, cfg, system, user, *, max_tokens=4096, model=None, timeout=None, reasoning_effort=None, json_mode=False, max_retries=None):
+        from app.services.ai_providers import AIProviderError, Completion
 
+        assert max_retries == 0  # studio calls never retry inside the SDK
         step = self._step(system)
+        if self.timeouts:
+            self.timeouts -= 1
+            raise AIProviderError("Couldn't reach the provider.", maybe_billed=True)
         title = next((ln.split(": ", 1)[1] for ln in user.splitlines() if ln.startswith("This item: ")), "")
         self.calls.append({"step": step, "model": model, "effort": reasoning_effort, "json": json_mode, "user": user, "title": title})
         left = self.fail.get(step, 0)
@@ -225,6 +231,7 @@ def test_outline_approve_build_retry_and_usage(env):
         from app.main import app
         from app.models.course import Course, CourseStatus, Lesson, LessonType, Quiz, Section, SectionLesson, SectionQuiz
         from app.models.course_studio import AIUsageLog
+        from app.services.course_studio.html import markdown_to_html
         from app.services.course_studio.worker import reset_interrupted, run_once
 
         async with AsyncSessionLocal() as db:
@@ -273,6 +280,13 @@ def test_outline_approve_build_retry_and_usage(env):
                     assert course.who_this_is_for == ["New engineers"] and job["course_title"] == course.title
                     sections = list(await db.scalars(select(Section).where(Section.course_id == course.id).order_by(Section.order)))
                     assert [s.title for s in sections] == ["Names, numbers and caches", "Hands on"]
+                    # Lessons are only ever added to a draft course (they start empty).
+                    course.status = CourseStatus.PUBLISHED
+                    await db.commit()
+                    r = await client.post(f"{base}/jobs", headers=auth, json={"topic": "More DNS", "course_id": str(course.id)})
+                    assert r.status_code == 409 and "draft course" in r.json()["detail"]
+                    course.status = CourseStatus.DRAFT
+                    await db.commit()
                     items = job["items"]
                     assert [i["kind"] for i in items] == ["lesson", "lesson", "lab"]
                     assert all(i["lesson_id"] and i["status"] == "queued" for i in items)
@@ -295,7 +309,7 @@ def test_outline_approve_build_retry_and_usage(env):
                     # Lesson written: reading notes, spoken length, quiz right after it.
                     lesson = await db.get(Lesson, uuid.UUID(a["lesson_id"]))
                     await db.refresh(lesson)
-                    assert lesson.type == LessonType.TEXT and lesson.body_content == BODY_MD.strip()
+                    assert lesson.type == LessonType.TEXT and lesson.body_content == markdown_to_html(BODY_MD.strip())
                     words = 8 * len(_script("x")["lines"][0]["text"].split())
                     assert lesson.duration_seconds == max(60, round(words / 145 * 60))
                     link = await db.scalar(select(SectionLesson).where(SectionLesson.lesson_id == lesson.id))
@@ -306,7 +320,7 @@ def test_outline_approve_build_retry_and_usage(env):
                     assert len(quiz.questions) == 4 and quiz.questions[1].data == {"options": ["A", "B", "C", "D"], "correct_index": 1}
                     lab_lesson = await db.get(Lesson, uuid.UUID(lab["lesson_id"]))
                     await db.refresh(lab_lesson)
-                    assert "## Clean up" in lab_lesson.body_content
+                    assert "<h2>Clean up</h2>" in lab_lesson.body_content
 
                     detail = (await client.get(f"{base}/jobs/{job['id']}/items/{a['id']}", headers=auth)).json()
                     assert detail["scene_plan"]["scenes"][0]["cues"][0]["keyword"] == "resolver"
@@ -368,6 +382,9 @@ def test_spend_stop_pauses_and_resumes(env):
         from app.database import AsyncSessionLocal
         from app.main import app
         from app.services.course_studio.settings import get_studio_settings
+        from sqlalchemy import select
+
+        from app.models.course_studio import AIUsageLog
         from app.services.course_studio.worker import run_once
 
         async with AsyncSessionLocal() as db:
@@ -389,10 +406,18 @@ def test_spend_stop_pauses_and_resumes(env):
                     assert not await run_once()
                     assert (await client.get(f"{base}/jobs/{job['id']}", headers=auth)).json()["status"] == "paused"
 
-                    # Room again (as on a new day): it resumes by itself and runs.
+                    # Room again (as on a new day): it resumes by itself and runs,
+                    # once the job has been paused for a minute (no flip-flopping).
                     s.daily_cap_inr = Decimal("1500")
                     await db.commit()
-                    assert await run_once()
+                    assert not await run_once()
+                    from app.services.course_studio import worker as worker_mod
+
+                    worker_mod.RESUME_AFTER_SECONDS = -5
+                    try:
+                        assert await run_once()
+                    finally:
+                        worker_mod.RESUME_AFTER_SECONDS = 60
                     job = (await client.get(f"{base}/jobs/{job['id']}", headers=auth)).json()
                     assert job["status"] == "outline_ready" and len(fake.calls) == 1
 
@@ -406,6 +431,15 @@ def test_spend_stop_pauses_and_resumes(env):
                     assert r.json()["status"] == "outlining"
                     assert await run_once()
                     assert "Fewer labs" in fake.calls[-1]["user"] and "previous outline" in fake.calls[-1]["user"]
+
+                    # A call that times out may still be billed: its worst case is counted.
+                    await client.post(f"{base}/jobs/{job['id']}/regenerate-outline", headers=auth)
+                    fake.timeouts = 1
+                    assert await run_once()
+                    row = await db.scalar(
+                        select(AIUsageLog).where(AIUsageLog.job_id == uuid.UUID(job["id"]), AIUsageLog.purpose.like("%(no reply)"))
+                    )
+                    assert row is not None and row.output_tokens > 0 and row.cost_inr > 0
 
                     # Switched off: nothing runs.
                     s.enabled = False
@@ -432,6 +466,7 @@ def test_settings_render_dispatch_hmac_and_callback(env):
         from app.models.course_studio import CourseGenItem, CourseStudioSettings
         from app.schemas.course import LessonPublicRead
         from app.services.course_studio import render
+        from app.services.course_studio.html import markdown_to_html
 
         async with AsyncSessionLocal() as db:
             admin, auth = await _setup(db)
@@ -482,6 +517,19 @@ def test_settings_render_dispatch_hmac_and_callback(env):
                     rid = str(item.render_id)
                     assert rid in fake.dispatched
 
+                    # A lesson already rendering can't be sent twice...
+                    one = f"{base}/jobs/{job['id']}/items/{job['items'][1]['id']}/render"
+                    assert (await client.post(one, headers=auth)).status_code == 409
+                    # ...until the run is lost: the worker's sweep marks it failed.
+                    other_item = await db.get(CourseGenItem, uuid.UUID(job["items"][1]["id"]))
+                    other_item.render_started_at = datetime.now(UTC) - timedelta(hours=3)
+                    await db.commit()
+                    from app.services.course_studio.worker import sweep
+
+                    await sweep(db)
+                    await db.refresh(other_item)
+                    assert other_item.render_status == "failed" and "never reported back" in other_item.render_error
+
                     # A failing dispatch marks just that item failed.
                     fake.dispatch_fails = True
                     r = await client.post(f"{base}/jobs/{job['id']}/items/{job['items'][1]['id']}/render", headers=auth)
@@ -495,13 +543,20 @@ def test_settings_render_dispatch_hmac_and_callback(env):
                     now = int(time.time())
 
                     def h(ts, sig=None):
-                        return {"X-Render-Timestamp": str(ts), "X-Render-Signature": sig or render.sign(secret, rid, ts)}
+                        return {"X-Render-Timestamp": str(ts), "X-Render-Signature": sig or render.sign(secret, rid, ts, method="GET", action="job")}
+
+                    async def cb(data, ts=None, sig=None):
+                        raw = json.dumps(data).encode()
+                        ts = now if ts is None else ts
+                        sig = sig or render.sign(secret, rid, ts, method="POST", action="callback", body=raw)
+                        headers = {"X-Render-Timestamp": str(ts), "X-Render-Signature": sig, "Content-Type": "application/json"}
+                        return await client.post(f"{url}/callback", headers=headers, content=raw)
 
                     assert (await client.get(f"{url}/job")).status_code == 401
                     assert (await client.get(f"{url}/job", headers=h(now, "0" * 64))).status_code == 401
                     assert (await client.get(f"{url}/job", headers=h(now - 700))).status_code == 401
                     other = str(uuid.uuid4())
-                    r = await client.get(f"/api/course-studio/render/{other}/job", headers={"X-Render-Timestamp": str(now), "X-Render-Signature": render.sign(secret, other, now)})
+                    r = await client.get(f"/api/course-studio/render/{other}/job", headers={"X-Render-Timestamp": str(now), "X-Render-Signature": render.sign(secret, other, now, method="GET", action="job")})
                     assert r.status_code == 404
                     r = await client.get(f"{url}/job", headers=h(now))
                     assert r.status_code == 200, r.text
@@ -513,17 +568,25 @@ def test_settings_render_dispatch_hmac_and_callback(env):
                     assert "sp=cw" in body["upload"]["video_put_url"] and f"{blob}.vtt?" in body["upload"]["captions_put_url"]
 
                     # Callbacks: rendering → done converts the lesson to a VIDEO lesson.
-                    r = await client.post(f"{url}/callback", headers=h(now), json={"status": "rendering", "run_url": "https://github.com/x/y/actions/runs/1"})
+                    r = await cb({"status": "rendering", "run_url": "https://github.com/x/y/actions/runs/1"})
                     assert r.json()["render_status"] == "rendering"
-                    r = await client.post(f"{url}/callback", headers=h(now, "f" * 64), json={"status": "done", "seconds": 300})
+                    r = await cb({"status": "done", "seconds": 300}, sig="f" * 64)
                     assert r.status_code == 401
-                    r = await client.post(f"{url}/callback", headers=h(now), json={"status": "done", "seconds": 312.4})
+                    # A job signature doesn't work on the callback, and a signed body can't be swapped.
+                    r = await client.post(f"{url}/callback", headers=h(now), json={"status": "done", "seconds": 300})
+                    assert r.status_code == 401
+                    signed = render.sign(secret, rid, now, method="POST", action="callback", body=b'{"status": "failed"}')
+                    r = await cb({"status": "done", "seconds": 300}, sig=signed)
+                    assert r.status_code == 401
+                    r = await client.get(f"{url}/job", headers={"X-Render-Timestamp": str(now), "X-Render-Signature": ("\u00e9" * 32).encode()})
+                    assert r.status_code == 401
+                    r = await cb({"status": "done", "seconds": 312.4})
                     assert r.status_code == 200 and r.json()["render_status"] == "done"
                     lesson = await db.get(Lesson, item.lesson_id)
                     await db.refresh(lesson)
                     assert lesson.type == LessonType.VIDEO and lesson.video_provider == VideoProvider.S3
                     assert lesson.video_url == f"https://studiotest.blob.core.windows.net/lms-files/{blob}.mp4"
-                    assert lesson.duration_seconds == 312 and lesson.body_content == BODY_MD.strip()
+                    assert lesson.duration_seconds == 312 and lesson.body_content == markdown_to_html(BODY_MD.strip())
                     await db.refresh(item)
                     assert (item.video_blob, item.captions_blob, item.video_seconds) == (f"{blob}.mp4", f"{blob}.vtt", 312)
 
@@ -534,10 +597,20 @@ def test_settings_render_dispatch_hmac_and_callback(env):
                     yt = Lesson(id=uuid.uuid4(), is_preview=False, title="t", type=LessonType.VIDEO, video_provider=VideoProvider.YOUTUBE,
                                 video_url="https://www.youtube.com/watch?v=abc", instructor_id=admin.id, resources=[])
                     assert LessonPublicRead.from_lesson(yt).video_url == "https://www.youtube.com/watch?v=abc"
+                    # Other blobs in the container (backups, certificates) are never signed.
+                    from app.services import storage
+
+                    for other_blob in ("db-backups/x.dump", f"course-studio/{job['id']}/../../db-backups/x.mp4"):
+                        u = f"https://studiotest.blob.core.windows.net/lms-files/{other_blob}"
+                        assert storage.playable_video_url(u) == u and storage.playable_captions_url(u) is None
+
+                    # Regenerating a rendered lesson flags its video as outdated (the old one keeps playing).
+                    r = await client.post(f"{base}/jobs/{job['id']}/items/{item.id}/regenerate", headers=auth, json={"feedback": "shorter"})
+                    assert r.status_code == 200 and r.json()["render_status"] == "outdated"
 
                     # A failed render keeps its reason.
                     item2 = await db.scalar(select(CourseGenItem).where(CourseGenItem.id == uuid.UUID(job["items"][0]["id"])))
-                    r = await client.post(f"{url}/callback", headers=h(now), json={"status": "failed", "error": "ffmpeg crashed"})
+                    r = await cb({"status": "failed", "error": "ffmpeg crashed"})
                     await db.refresh(item2)
                     assert item2.render_status == "failed" and item2.render_error == "ffmpeg crashed"
 

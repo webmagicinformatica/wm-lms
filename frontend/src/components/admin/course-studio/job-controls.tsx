@@ -226,7 +226,7 @@ export function ItemActions({
           onClick={() => run("render", () => renderItemAction(jobId, item.id), "Video render started.")}
         >
           <PlayCircleIcon className="h-3.5 w-3.5" />
-          {busy === "render" ? "Starting…" : item.render_status === "done" ? "Re-render" : "Render"}
+          {busy === "render" ? "Starting…" : item.render_status === "done" || item.render_status === "outdated" ? "Re-render" : "Render"}
         </button>
       )}
 

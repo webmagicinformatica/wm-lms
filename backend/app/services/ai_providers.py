@@ -100,10 +100,18 @@ class CallOptions:
     timeout: float | None = None  # seconds; None = the kind's usual timeout
     reasoning_effort: str | None = None  # "low" | "medium" | "high" (GPT-5 / o-series only)
     json_mode: bool = False  # ask chat-completions providers for a JSON object
+    max_retries: int | None = None  # SDK retries (Anthropic); None = the usual 2
 
 
 class AIProviderError(Exception):
-    """A user-presentable failure (bad key, rate limit, provider down)."""
+    """A user-presentable failure (bad key, rate limit, provider down).
+
+    maybe_billed: the request reached the provider and may have been charged
+    even though no usable answer came back (timeout, dropped connection, 5xx)."""
+
+    def __init__(self, message: str = "", *, maybe_billed: bool = False) -> None:
+        super().__init__(message)
+        self.maybe_billed = maybe_billed
 
 
 def config_from_row(row: AIProvider) -> ProviderConfig:
@@ -196,6 +204,7 @@ async def complete_with(
     timeout: float | None = None,
     reasoning_effort: str | None = None,
     json_mode: bool = False,
+    max_retries: int | None = None,
 ) -> Completion:
     """complete() with extras for long generation jobs (course studio):
     `model` overrides the connection's model / Azure deployment (same key and
@@ -206,7 +215,9 @@ async def complete_with(
         raise ValueError(f"reasoning_effort must be one of {EFFORTS}")
     if model:
         cfg = replace(cfg, model=model)
-    opts = CallOptions(timeout=timeout, reasoning_effort=reasoning_effort, json_mode=json_mode)
+    opts = CallOptions(
+        timeout=timeout, reasoning_effort=reasoning_effort, json_mode=json_mode, max_retries=max_retries
+    )
     if cfg.kind == "anthropic":
         return await _anthropic(cfg, system, user_text, max_tokens, opts)
     if cfg.kind == "openai_compatible":
@@ -232,7 +243,8 @@ async def _anthropic(
     if not cfg.api_key:
         raise AIProviderError("This connection has no API key.")
     client = anthropic.AsyncAnthropic(
-        api_key=cfg.api_key, base_url=cfg.base_url or None, timeout=opts.timeout or 60, max_retries=2
+        api_key=cfg.api_key, base_url=cfg.base_url or None, timeout=opts.timeout or 60,
+        max_retries=2 if opts.max_retries is None else opts.max_retries,
     )
     try:
         response = await client.messages.create(
@@ -253,9 +265,9 @@ async def _anthropic(
         raise AIProviderError(f"Anthropic rejected the request: {exc.message}") from exc
     except anthropic.APIStatusError as exc:
         log.error("anthropic API error %s: %s", exc.status_code, exc)
-        raise AIProviderError("The AI provider had an error. Please try again.") from exc
+        raise AIProviderError("The AI provider had an error. Please try again.", maybe_billed=exc.status_code >= 500) from exc
     except anthropic.APIConnectionError as exc:
-        raise AIProviderError("Couldn't reach Anthropic. Please try again.") from exc
+        raise AIProviderError("Couldn't reach Anthropic. Please try again.", maybe_billed=True) from exc
     stop = {"refusal": "refusal", "max_tokens": "max_tokens"}.get(response.stop_reason or "", "end")
     text = "".join(block.text for block in response.content if block.type == "text")
     return Completion(text, stop, response.usage.input_tokens, response.usage.output_tokens)
@@ -298,7 +310,7 @@ async def _azure_openai(
                 if res.status_code != 404:
                     break
     except httpx.HTTPError as exc:
-        raise AIProviderError(f"Couldn't reach {root}.") from exc
+        raise AIProviderError(f"Couldn't reach {root}.", maybe_billed=not isinstance(exc, httpx.ConnectError)) from exc
     if res is not None and res.status_code == 404:
         raise AIProviderError(f"Azure couldn't find the deployment {cfg.model!r} at {root}. Check the endpoint and deployment name.")
     return _parse_chat(cfg, res)
@@ -324,7 +336,7 @@ async def _openai_compatible(
         async with httpx.AsyncClient(timeout=opts.timeout or 60) as client:
             res = await client.post(url, json=body, headers=headers)
     except httpx.HTTPError as exc:
-        raise AIProviderError(f"Couldn't reach {cfg.base_url}.") from exc
+        raise AIProviderError(f"Couldn't reach {cfg.base_url}.", maybe_billed=not isinstance(exc, httpx.ConnectError)) from exc
     return _parse_chat(cfg, res)
 
 
@@ -342,7 +354,9 @@ def _parse_chat(cfg: ProviderConfig, res) -> Completion:
         except ValueError:
             detail = res.text[:300]
         log.error("openai-compatible %s error %s: %s", cfg.base_url, res.status_code, detail)
-        raise AIProviderError(f"The provider returned an error ({res.status_code}): {detail}")
+        raise AIProviderError(
+            f"The provider returned an error ({res.status_code}): {detail}", maybe_billed=res.status_code >= 500
+        )
     try:
         data = res.json()
         choice = data["choices"][0]

@@ -236,16 +236,22 @@ def test_prompts_carry_style_rules_brand_and_notes():
 
 def test_hmac_accepts_valid_and_rejects_bad_or_expired():
     secret, rid, now = "s3cret", "3f1c0a4e-0000-4000-8000-000000000001", 1_800_000_000
-    sig = render.sign(secret, rid, now)
-    assert render.verify_signature(secret, rid, str(now), sig, now=now + 30)
-    assert render.verify_signature(secret, rid, str(now), sig.upper(), now=now)
-    assert not render.verify_signature(secret, rid, str(now), "0" * 64, now=now)
-    assert not render.verify_signature("other", rid, str(now), sig, now=now)
-    assert not render.verify_signature(secret, rid + "x", str(now), sig, now=now)
-    assert not render.verify_signature(secret, rid, str(now), sig, now=now + 601)  # older than 10 minutes
-    assert not render.verify_signature(secret, rid, str(now), sig, now=now - 601)  # from the future
-    assert not render.verify_signature(secret, rid, "abc", sig, now=now)
-    assert not render.verify_signature("", rid, str(now), sig, now=now)
+    kw = {"method": "POST", "action": "callback", "body": b'{"status":"done"}'}
+    sig = render.sign(secret, rid, now, **kw)
+    assert render.verify_signature(secret, rid, str(now), sig, now=now + 30, **kw)
+    assert render.verify_signature(secret, rid, str(now), sig.upper(), now=now, **kw)
+    assert not render.verify_signature(secret, rid, str(now), "0" * 64, now=now, **kw)
+    assert not render.verify_signature("other", rid, str(now), sig, now=now, **kw)
+    assert not render.verify_signature(secret, rid + "x", str(now), sig, now=now, **kw)
+    assert not render.verify_signature(secret, rid, str(now), sig, now=now + 601, **kw)  # older than 10 minutes
+    assert not render.verify_signature(secret, rid, str(now), sig, now=now - 601, **kw)  # from the future
+    assert not render.verify_signature(secret, rid, "abc", sig, now=now, **kw)
+    # Bound to the request: another endpoint, method or body fails.
+    assert not render.verify_signature(secret, rid, str(now), sig, now=now, method="POST", action="job", body=kw["body"])
+    assert not render.verify_signature(secret, rid, str(now), sig, now=now, method="GET", action="callback", body=kw["body"])
+    assert not render.verify_signature(secret, rid, str(now), sig, now=now, method="POST", action="callback", body=b"{}")
+    assert not render.verify_signature(secret, rid, str(now), "\u00e9" * 64, now=now, **kw)  # non-hex, no crash
+    assert not render.verify_signature("", rid, str(now), sig, now=now, **kw)
     assert len(render.new_render_secret()) == 64
 
 
@@ -329,3 +335,12 @@ def test_scene_plan_normalised_for_renderer():
     assert out.scenes[0].items == ["Build -> Test", "Build -> Ship"]
     assert out.scenes[1].items == ["Laptop | Server", "new lib | old lib"]
     assert out.scenes[2].cues[0].action == "show"
+
+
+def test_markdown_to_html_escapes_model_html():
+    from app.services.course_studio.html import markdown_to_html
+
+    out = markdown_to_html("## Run it\n\n```html\n<img src=x onerror=alert(1)>\n```\n\n<script>x</script> [a](javascript:alert(1))")
+    assert "<h2>Run it</h2>" in out and "<pre><code" in out
+    assert "<img" not in out and "<script" not in out
+    assert "&lt;img src=x onerror=alert(1)&gt;" in out and 'href="javascript' not in out

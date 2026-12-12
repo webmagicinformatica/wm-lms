@@ -6,7 +6,8 @@ latest render of one lesson."""
 import logging
 import uuid
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -27,11 +28,18 @@ _UNAUTHORISED = HTTPException(status_code=401, detail="Bad or expired signature"
 
 
 async def _signed_item(
-    render_id: str, db: AsyncSession, timestamp: str | None, signature: str | None
+    render_id: str,
+    db: AsyncSession,
+    timestamp: str | None,
+    signature: str | None,
+    *,
+    method: str,
+    action: str,
+    body: bytes = b"",
 ) -> CourseGenItem:
     s = await get_studio_settings(db)
     secret = decrypt_secret(s.encrypted_render_secret) if s.encrypted_render_secret else ""
-    if not render.verify_signature(secret, render_id, timestamp, signature):
+    if not render.verify_signature(secret, render_id, timestamp, signature, method=method, action=action, body=body):
         raise _UNAUTHORISED
     try:
         rid = uuid.UUID(render_id)
@@ -50,7 +58,7 @@ async def render_job(
     x_render_timestamp: str | None = Header(default=None),
     x_render_signature: str | None = Header(default=None),
 ) -> RenderJobOut:
-    item = await _signed_item(render_id, db, x_render_timestamp, x_render_signature)
+    item = await _signed_item(render_id, db, x_render_timestamp, x_render_signature, method="GET", action="job")
     if not render.can_render(item):
         raise HTTPException(status_code=409, detail="This lesson has no script or scene plan")
     s = await get_studio_settings(db)
@@ -76,12 +84,20 @@ async def render_job(
 @router.post("/{render_id}/callback")
 async def render_callback(
     render_id: str,
-    payload: RenderCallback,
+    request: Request,
     db: AsyncSession = Depends(get_db),
     x_render_timestamp: str | None = Header(default=None),
     x_render_signature: str | None = Header(default=None),
 ) -> dict:
-    item = await _signed_item(render_id, db, x_render_timestamp, x_render_signature)
+    # The signature covers the raw body, so it is read before parsing.
+    raw = await request.body()
+    item = await _signed_item(
+        render_id, db, x_render_timestamp, x_render_signature, method="POST", action="callback", body=raw
+    )
+    try:
+        payload = RenderCallback.model_validate_json(raw)
+    except ValidationError as exc:
+        raise HTTPException(status_code=422, detail="Bad callback body") from exc
     if payload.run_url:
         item.render_run_url = payload.run_url
     if payload.status == "rendering":
