@@ -12,7 +12,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   share of the credit. **Render videos** turns lessons into narrated 1080p videos with captions on free GitHub
   Actions (public repo `wm-course-renderer`, voice Kokoro am_fenrir, WebMagic Informatica branding). Lessons play
   them from the site's storage. Nothing is published by itself. Off until it's switched on in Studio settings;
-  rendering needs a one-time setup (admin guide).
+  rendering needs a one-time setup (admin guide). (#148)
 
 ## 11 Dec 2026
 

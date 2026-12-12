@@ -130,14 +130,14 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-00b | done | Decision (13 Dec, replaces Opus): all course text on models paid by the Azure credit, no card spend. Primary: GPT-5.5 (sold by Microsoft in Foundry). Claude/Anthropic is out (Marketplace, needs a card). Course spend capped so the website keeps ~₹4,500/month of the credit | Decision | You |
 | P8-00d | done | GPT-5.5 deployed on `webmagic-ai` as `gpt-5-5` (100K TPM); budgets ₹11,000 subscription / ₹5,500 AI with alerts to dab8106@gmail.com (owner, 13 Dec) | Azure | You |
 | P8-00c | blocked | Decision: how labs are verified and recorded (AWS console access) | Decision | You |
-| P8-01 | done | 8A: New course with AI: topic → outline the admin approves → modules and lessons as a draft course | Full stack | Claude |
-| P8-02 | done | 8A: lesson text, quizzes, lab guides and video scripts per lesson, with progress page and retry | Full stack | Claude |
-| P8-03 | done | 8A: AI spend caps (daily, monthly) and a per-course cost readout | Backend | Claude |
-| P8-04 | done | 8B: renderer engine in `wm-course-renderer`: scene templates, Kokoro narration, timing, render, mix, captions | Renderer | Claude |
-| P8-05 | done | 8B: LMS ↔ GitHub Actions: start a render per lesson, secret-token lesson fetch, upload to Blob, callback | Full stack | Claude |
+| P8-01 | done | 8A: New course with AI: topic → outline the admin approves → modules and lessons as a draft course (#148) | Full stack | Claude |
+| P8-02 | done | 8A: lesson text, quizzes, lab guides and video scripts per lesson, with progress page and retry (#148) | Full stack | Claude |
+| P8-03 | done | 8A: AI spend caps (daily, monthly) and a per-course cost readout (#148) | Backend | Claude |
+| P8-04 | done | 8B: renderer engine in `wm-course-renderer`: scene templates, Kokoro narration, timing, render, mix, captions (#148) | Renderer | Claude |
+| P8-05 | done | 8B: LMS ↔ GitHub Actions: start a render per lesson, secret-token lesson fetch, upload to Blob, callback (#148) | Full stack | Claude |
 | P8-06 | todo | 8B-3: YouTube upload queue within daily limits; lesson video → YouTube link; delete Blob copy (needs the owner's YouTube sign-in) | Backend | Claude |
 | P8-07 | todo | 8C: labs (after P8-00c) | Full stack | Claude |
-| P8-08 | done | Docs: HANDOFF, admin guide, CHANGELOG, testing report (`testing/p8-course-studio.md`) | Docs | Claude |
+| P8-08 | done | Docs: HANDOFF, admin guide, CHANGELOG, testing report (`testing/p8-course-studio.md`) (#148) | Docs | Claude |
 | P8-09 | todo | Move DB backups (and certificates) out of `lms-files`: that container allows anonymous blob reads, so they rely on unguessable names only | Backend | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
