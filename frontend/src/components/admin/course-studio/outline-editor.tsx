@@ -14,6 +14,8 @@ import { BTN_PRIMARY, BTN_SECONDARY, CARD, INPUT } from "./ui";
 const ICON_BTN =
   "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted hover:bg-background hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-30";
 
+const ITEM_ICON_BTN = ICON_BTN.replace("w-9", "w-8");
+
 /** Lines of a textarea ↔ a list of strings (blank lines dropped on save). */
 const toLines = (list: string[] | undefined) => (list ?? []).join("\n");
 const fromLines = (text: string) =>
@@ -322,15 +324,15 @@ export function OutlineEditor({
                         min
                       </label>
                       <div className="ml-auto flex shrink-0 items-center">
-                        <button type="button" className={`${ICON_BTN} w-8`} aria-label="Move up" disabled={first} onClick={() => moveItem(si, ii, -1)}>
+                        <button type="button" className={ITEM_ICON_BTN} aria-label="Move up" disabled={first} onClick={() => moveItem(si, ii, -1)}>
                           <ChevronUpIcon className="h-4 w-4" />
                         </button>
-                        <button type="button" className={`${ICON_BTN} w-8`} aria-label="Move down" disabled={last} onClick={() => moveItem(si, ii, 1)}>
+                        <button type="button" className={ITEM_ICON_BTN} aria-label="Move down" disabled={last} onClick={() => moveItem(si, ii, 1)}>
                           <ChevronDownIcon className="h-4 w-4" />
                         </button>
                         <button
                           type="button"
-                          className={`${ICON_BTN} w-8 hover:text-danger`}
+                          className={`${ITEM_ICON_BTN} hover:text-danger`}
                           aria-label={`Remove ${item.title || "item"}`}
                           onClick={() =>
                             update((d) => {
