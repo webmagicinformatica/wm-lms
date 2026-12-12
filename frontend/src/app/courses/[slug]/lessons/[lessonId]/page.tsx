@@ -282,7 +282,7 @@ export default async function LessonPage({
           rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} />}
         >
           <>
-            {hasVideo && lesson?.video_url && <VideoEmbed url={lesson.video_url} />}
+            {hasVideo && lesson?.video_url && <VideoEmbed url={lesson.video_url} captionsUrl={lesson.captions_url} />}
 
             {/* Title + meta on the left; theatre, bookmark and completion on the right. */}
             <div className="flex flex-wrap items-start gap-x-2 gap-y-3">

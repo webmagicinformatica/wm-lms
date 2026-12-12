@@ -24,8 +24,19 @@ function toEmbedUrl(url: string): string | null {
   }
 }
 
-export function VideoEmbed({ url }: { url: string }) {
+/** A video file we host ourselves (course studio renders in Blob storage). */
+function isVideoFile(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" && /\.(mp4|webm)$/i.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
+export function VideoEmbed({ url, captionsUrl }: { url: string; captionsUrl?: string | null }) {
   const embedUrl = toEmbedUrl(url);
+  const fileVideo = !embedUrl && isVideoFile(url);
   const frame = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -59,6 +70,27 @@ export function VideoEmbed({ url }: { url: string }) {
     frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
   }
 
+  const frameClass =
+    "mx-auto aspect-video w-full max-w-[max(20rem,calc((100dvh-14rem)*16/9))] overflow-hidden rounded-[14px] border border-border bg-black";
+
+  if (fileVideo) {
+    return (
+      <div className={frameClass}>
+        <video
+          src={url}
+          controls
+          playsInline
+          preload="metadata"
+          crossOrigin={captionsUrl ? "anonymous" : undefined}
+          className="h-full w-full"
+          onEnded={() => window.dispatchEvent(new Event(VIDEO_ENDED_EVENT))}
+        >
+          {captionsUrl && <track kind="captions" src={captionsUrl} srcLang="en" label="English" default />}
+        </video>
+      </div>
+    );
+  }
+
   if (!embedUrl) {
     return <p className="text-sm text-danger">Could not load video: invalid URL</p>;
   }
@@ -68,7 +100,7 @@ export function VideoEmbed({ url }: { url: string }) {
   // width = min(column, (100dvh - study bar - padding - title row) * 16/9),
   // never narrower than 20rem (short landscape screens), centered.
   return (
-    <div className="mx-auto aspect-video w-full max-w-[max(20rem,calc((100dvh-14rem)*16/9))] overflow-hidden rounded-[14px] border border-border bg-black">
+    <div className={frameClass}>
       <iframe
         ref={frame}
         src={embedUrl}

@@ -271,6 +271,8 @@ export type LessonPublic = {
   completed: boolean;
   bookmarked: boolean;
   video_url: string | null;
+  /** WebVTT captions for videos rendered by the course studio. */
+  captions_url?: string | null;
   body_content: string | null;
   youtube_url?: string | null;
   resources: LessonResourcePublic[];

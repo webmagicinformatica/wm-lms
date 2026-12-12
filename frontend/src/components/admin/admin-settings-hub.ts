@@ -43,8 +43,15 @@ export const SETTINGS_HUB: SettingsHubCard[] = [
   {
     id: "ai",
     title: "AI models",
-    note: "The model behind the course assistant, CV builder, job reviews and career coach.",
-    links: [{ label: "AI models", href: "/admin/ai-models", text: "Connect AI providers, test a key and pick the active model." }],
+    note: "The models behind the course assistant, CV builder, job reviews, career coach and the AI course studio.",
+    links: [
+      { label: "AI models", href: "/admin/ai-models", text: "Connect AI providers, test a key and pick the active model." },
+      {
+        label: "Course studio settings",
+        href: "/admin/course-studio/settings",
+        text: "Models, spend limits, price table, house style and video rendering for courses written by AI.",
+      },
+    ],
   },
   {
     id: "website",

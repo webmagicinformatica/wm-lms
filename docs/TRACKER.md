@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 7 · Premium monthly auto-pay** (shipped; waiting on Razorpay setup) · Updated 30 Nov 2026
+**Current: Phase 8 · AI course studio** (shipped 13 Dec; waiting on Y-24, Y-25) · Updated 13 Dec 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 106 | 7 | 0 | 16 |
+| 123 | 1 | 5 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -14,6 +14,10 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 - **Branch:** `claude/ecstatic-mendel-e2mmkl` (merge to `main` deploys; GitHub deletes the branch after a squash merge,
   so re-push it with `git push -u origin claude/ecstatic-mendel-e2mmkl` and sync with `git merge origin/main`).
+- **Phase 8 (13 Dec):** AI course studio shipped (branch `claude/quirky-euler-qohurr`). Spec `course-studio.md`,
+  ops notes in HANDOFF "AI course studio", test report `testing/p8-course-studio.md`. Renderer repo
+  `webmagicinformatica/wm-course-renderer` (public). Next: owner setup Y-24/Y-25, then P8-06 (YouTube) and P8-07 (labs,
+  after the P8-00c decision).
 - **Live:** everything up to Phase 6 plus P6-15..P6-19 (email budget, prep courses Coming soon + covers, Mock tests in
   the menu with Premium last, 293 job-feed companies, Premium link preview) is merged and deployed (last PR #135).
 - **Phase 7 auto-pay** (P7-01..P7-06) is built, reviewed twice (findings and fixes in `docs/testing/p7-autopay.md`)
@@ -28,6 +32,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-24 | **Turn on the AI course studio**: Learning → Courses → AI course studio → Studio settings → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
+| Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
+| Y-21 | Later (P8-06): sign the LMS in to the dabeer.ai YouTube channel once | Admin |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
@@ -43,7 +50,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-12 | Decide whether choosing **weekly** job alerts in onboarding should also stop Premium follow-up nudges and course-skill tips (today it does, and says so) | – |
 | Y-10 | Decide what a referral credit earns now that mock tests are Premium-only: today a credit still unlocks one certification's full exams for good (no purchase involved). Alternative: Premium days | – |
 | Y-09 | Check **Replies go to** on the Email sending page and set a Notify email if it says "not set" | Admin → Settings → Email & notifications → Email sending |
-| Y-04 | Your monthly Visual Studio credit, to match the ₹8,000 Azure budget | Azure portal → Subscriptions |
 | Y-06 | Tell Claude when AdSense is approved (to add ad placements) | – |
 
 ## Phase 2 · Premium awareness and conversion
@@ -115,6 +121,24 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-48 | done | New pack: Microsoft Azure AI Fundamentals (AI-900) (#123) | Content | Claude |
 | P2-50 | done | Decision: keep the YouTube subscribe link to the @dabeerai channel (exception to P2-35) | Decision | You |
 | P2-49 | done | Decision: brand instructor profile; keep trust claims but one consistent source (default 10K+); onboarding gets all four field groups | Decision | You |
+
+## Phase 8 · AI course studio (owner: "click New course, it creates everything")
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| P8-00 | done | Decision: Foundry for text, Kokoro `am_fenrir` voice, GitHub Actions render in public `wm-course-renderer`, WebMagic branding on the dabeer.ai channel | Decision | You |
+| P8-00b | done | Decision (13 Dec, replaces Opus): all course text on models paid by the Azure credit, no card spend. Primary: GPT-5.5 (sold by Microsoft in Foundry). Claude/Anthropic is out (Marketplace, needs a card). Course spend capped so the website keeps ~₹4,500/month of the credit | Decision | You |
+| P8-00d | done | GPT-5.5 deployed on `webmagic-ai` as `gpt-5-5` (100K TPM); budgets ₹11,000 subscription / ₹5,500 AI with alerts to dab8106@gmail.com (owner, 13 Dec) | Azure | You |
+| P8-00c | blocked | Decision: how labs are verified and recorded (AWS console access) | Decision | You |
+| P8-01 | done | 8A: New course with AI: topic → outline the admin approves → modules and lessons as a draft course (#148) | Full stack | Claude |
+| P8-02 | done | 8A: lesson text, quizzes, lab guides and video scripts per lesson, with progress page and retry (#148) | Full stack | Claude |
+| P8-03 | done | 8A: AI spend caps (daily, monthly) and a per-course cost readout (#148) | Backend | Claude |
+| P8-04 | done | 8B: renderer engine in `wm-course-renderer`: scene templates, Kokoro narration, timing, render, mix, captions (#148) | Renderer | Claude |
+| P8-05 | done | 8B: LMS ↔ GitHub Actions: start a render per lesson, secret-token lesson fetch, upload to Blob, callback (#148) | Full stack | Claude |
+| P8-06 | todo | 8B-3: YouTube upload queue within daily limits; lesson video → YouTube link; delete Blob copy (needs the owner's YouTube sign-in) | Backend | Claude |
+| P8-07 | todo | 8C: labs (after P8-00c) | Full stack | Claude |
+| P8-08 | done | Docs: HANDOFF, admin guide, CHANGELOG, testing report (`testing/p8-course-studio.md`) (#148) | Docs | Claude |
+| P8-09 | todo | Move DB backups (and certificates) out of `lms-files`: that container allows anonymous blob reads, so they rely on unguessable names only | Backend | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
 

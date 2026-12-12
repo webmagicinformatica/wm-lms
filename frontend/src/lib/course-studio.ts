@@ -1,0 +1,316 @@
+/**
+ * AI course studio (docs/course-studio.md): the shapes the admin pages read
+ * from /api/admin/course-studio, plus labels, colors and small helpers the
+ * server pages and client components share. Plain module (no "use client").
+ */
+
+/** Rupee amounts come back as numbers or Decimal strings. */
+export type Money = number | string;
+
+export type ModelPrice = { in: number; cached_in: number; out: number };
+
+export type StudioSettings = {
+  enabled: boolean;
+  provider_id: string | null;
+  provider_name: string | null;
+  main_model: string;
+  light_model: string;
+  period_cap_inr: Money;
+  daily_cap_inr: Money;
+  billing_day: number;
+  usd_inr: Money;
+  prices: Record<string, ModelPrice>;
+  brand_name: string;
+  style_notes: string | null;
+  render_repo: string;
+  render_workflow: string;
+  render_enabled: boolean;
+  has_github_token: boolean;
+  has_render_secret: boolean;
+};
+
+export type StudioSettingsInput = Omit<StudioSettings, "provider_name" | "has_github_token" | "has_render_secret"> & {
+  /** Write-only: omit to keep the saved token, "" to clear it. */
+  github_token?: string;
+};
+
+export type StudioUsage = {
+  period_start: string;
+  period_end: string;
+  period_spent_inr: Money;
+  period_cap_inr: Money;
+  today_spent_inr: Money;
+  daily_cap_inr: Money;
+  by_model: { model: string; calls: number; input_tokens: number; output_tokens: number; cost_inr: Money }[];
+  recent: { created_at: string; purpose: string; model: string; cost_inr: Money; job_id: string | null }[];
+};
+
+export type JobStatus = "outlining" | "outline_ready" | "building" | "paused" | "done" | "failed" | "cancelled";
+export type JobLevel = "beginner" | "intermediate" | "advanced";
+export type ItemKind = "lesson" | "lab";
+export type ItemStatus = "queued" | "running" | "done" | "failed";
+export type RenderStatus = "none" | "queued" | "rendering" | "done" | "failed" | "outdated";
+
+export type StudioJob = {
+  id: string;
+  topic: string;
+  status: JobStatus;
+  course_id: string | null;
+  course_title: string | null;
+  items_total: number;
+  items_done: number;
+  items_failed: number;
+  cost_inr: Money;
+  created_at: string;
+  updated_at: string;
+  pause_reason: string | null;
+  error: string | null;
+};
+
+export type OutlineItem = { kind: ItemKind; title: string; goals: string[]; minutes: number };
+export type OutlineSection = { title: string; items: OutlineItem[] };
+export type Outline = {
+  title: string;
+  subtitle: string;
+  description: string;
+  who_this_is_for: string[];
+  prerequisites: string[];
+  learning_outcomes: string[];
+  sections: OutlineSection[];
+};
+
+export type StudioItem = {
+  id: string;
+  section_index: number;
+  position: number;
+  kind: ItemKind;
+  title: string;
+  step: string | null;
+  status: ItemStatus;
+  attempts: number;
+  error: string | null;
+  lesson_id: string | null;
+  quiz_id: string | null;
+  render_status: RenderStatus;
+  render_error: string | null;
+  video_seconds: number | null;
+  cost_inr: Money;
+  has_script: boolean;
+  has_lab: boolean;
+};
+
+export type StudioJobDetail = StudioJob & {
+  audience: string | null;
+  level: JobLevel | null;
+  target_lessons: number;
+  target_minutes: number;
+  notes: string | null;
+  outline: Outline | null;
+  items: StudioItem[];
+};
+
+export type ScriptLine = { id: string; scene: string; emo?: string | null; text: string; cap?: string | null; say?: string | null };
+export type Script = { title?: string; subtitle?: string; lines: ScriptLine[] };
+/** As the studio stores it (the quiz model's shape), or flat. Read with `quizQuestionsOf`. */
+export type QuizQuestion = {
+  prompt: string;
+  type?: string;
+  data?: { options?: string[]; correct_index?: number } | null;
+  options?: string[];
+  correct_index?: number;
+  explanation?: string | null;
+};
+
+/** Questions with their options and answer flattened, whichever shape the quiz is stored in. */
+export function quizQuestionsOf(
+  quiz: { questions?: QuizQuestion[] } | null | undefined,
+): { prompt: string; options: string[]; correct_index: number; explanation?: string | null }[] {
+  const qs = Array.isArray(quiz?.questions) ? quiz.questions : [];
+  return qs
+    .filter((q) => q && typeof q === "object")
+    .map((q) => ({
+      prompt: String(q.prompt ?? ""),
+      options: (Array.isArray(q.data?.options) ? q.data.options : Array.isArray(q.options) ? q.options : []).map(String),
+      correct_index: q.data?.correct_index ?? q.correct_index ?? -1,
+      explanation: q.explanation,
+    }));
+}
+
+export type StudioItemDetail = StudioItem & {
+  script: Script | null;
+  scene_plan: unknown;
+  body_md: string | null;
+  quiz: { questions: QuizQuestion[] } | null;
+  lab_md: string | null;
+  review_notes: string | null;
+};
+
+export const LEVELS: { value: JobLevel; label: string }[] = [
+  { value: "beginner", label: "Beginner" },
+  { value: "intermediate", label: "Intermediate" },
+  { value: "advanced", label: "Advanced" },
+];
+
+const CHIP = "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium";
+const TONE = {
+  neutral: "bg-background text-muted ring-1 ring-inset ring-border",
+  info: "bg-accent/15 text-foreground",
+  good: "bg-success/10 text-success",
+  warn: "bg-warning/10 text-warning",
+  bad: "bg-danger/10 text-danger",
+} as const;
+
+export const JOB_STATUS: Record<JobStatus, { label: string; className: string; live?: boolean }> = {
+  outlining: { label: "Writing outline", className: `${CHIP} ${TONE.info}`, live: true },
+  outline_ready: { label: "Outline ready", className: `${CHIP} ${TONE.warn}` },
+  building: { label: "Building", className: `${CHIP} ${TONE.info}`, live: true },
+  paused: { label: "Paused", className: `${CHIP} ${TONE.warn}` },
+  done: { label: "Done", className: `${CHIP} ${TONE.good}` },
+  failed: { label: "Failed", className: `${CHIP} ${TONE.bad}` },
+  cancelled: { label: "Cancelled", className: `${CHIP} ${TONE.neutral}` },
+};
+
+export const ITEM_STATUS: Record<ItemStatus, { label: string; className: string }> = {
+  queued: { label: "Queued", className: `${CHIP} ${TONE.neutral}` },
+  running: { label: "Working", className: `${CHIP} ${TONE.info}` },
+  done: { label: "Done", className: `${CHIP} ${TONE.good}` },
+  failed: { label: "Failed", className: `${CHIP} ${TONE.bad}` },
+};
+
+export const RENDER_STATUS: Record<RenderStatus, { label: string; className: string }> = {
+  none: { label: "No video", className: `${CHIP} ${TONE.neutral}` },
+  queued: { label: "Video queued", className: `${CHIP} ${TONE.info}` },
+  rendering: { label: "Rendering", className: `${CHIP} ${TONE.info}` },
+  done: { label: "Video ready", className: `${CHIP} ${TONE.good}` },
+  failed: { label: "Video failed", className: `${CHIP} ${TONE.bad}` },
+  // Regenerated after rendering: the old video still plays until a new one lands.
+  outdated: { label: "Video outdated", className: `${CHIP} ${TONE.warn}` },
+};
+
+export const NEUTRAL_CHIP = `${CHIP} ${TONE.neutral}`;
+
+/** The worker's step names, as a person would say them. Unknown steps show as is. */
+const STEP_LABELS: Record<string, string> = {
+  script: "Narration script",
+  review: "Review",
+  review_fix: "Review and fix",
+  scene_plan: "Scene plan",
+  scenes: "Scene plan",
+  reading: "Reading text",
+  body: "Reading text",
+  body_md: "Reading text",
+  quiz: "Quiz",
+  lab: "Lab guide",
+  lab_md: "Lab guide",
+  lab_review: "Lab review",
+  write: "Saving to course",
+  save: "Saving to course",
+  done: "Finished",
+};
+
+export function stepLabel(step: string | null | undefined): string | null {
+  if (!step) return null;
+  return STEP_LABELS[step] ?? step.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+}
+
+/** Items that have a narration script and no video on the way yet. */
+export function renderableItems(items: StudioItem[]): StudioItem[] {
+  return items.filter(
+    (i) => i.kind === "lesson" && i.status === "done" && i.has_script && (i.render_status === "none" || i.render_status === "failed"),
+  );
+}
+
+/** Whether the job page should keep refreshing itself. */
+export function isLive(status: JobStatus): boolean {
+  return Boolean(JOB_STATUS[status]?.live);
+}
+
+/** 10 → "10th", 1 → "1st", 22 → "22nd". */
+export function ordinal(n: number): string {
+  const rem100 = n % 100;
+  if (rem100 >= 11 && rem100 <= 13) return `${n}th`;
+  return `${n}${({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th"}`;
+}
+
+export function num(v: Money | null | undefined): number {
+  const n = Number(v ?? 0);
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** "₹1,234" for whole amounts, "₹12.40" otherwise; tiny amounts keep 2 decimals. */
+export function inr(v: Money | null | undefined): string {
+  const n = num(v);
+  const whole = Math.abs(n - Math.round(n)) < 0.005;
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(n);
+}
+
+export function formatDate(iso: string, withTime = false): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "numeric",
+    month: "short",
+    ...(withTime ? { hour: "numeric", minute: "2-digit" } : { year: "numeric" }),
+  });
+}
+
+export function formatSeconds(s: number | null | undefined): string | null {
+  if (!s) return null;
+  const m = Math.floor(s / 60);
+  const sec = Math.round(s % 60);
+  return `${m}:${String(sec).padStart(2, "0")}`;
+}
+
+/**
+ * A rough cost range (₹) for building an approved outline, from the studio's
+ * own prices. Per lesson: script, review and scene plan on the main model,
+ * reading text and quiz on the light model; per lab: guide and review on the
+ * main model. Token counts are deliberately generous guesses (~145 spoken
+ * words a minute, prompts carrying the outline and style rules), so the real
+ * spend normally lands inside the range.
+ */
+export function estimateBuildCost(outline: Outline, settings: StudioSettings): { low: number; high: number } | null {
+  const rate = num(settings.usd_inr);
+  const main = settings.prices?.[settings.main_model];
+  const light = settings.prices?.[settings.light_model];
+  if (!rate || !main || !light) return null;
+  const cost = (p: ModelPrice, inTok: number, outTok: number) => ((inTok * p.in + outTok * p.out) / 1_000_000) * rate;
+  let total = 0;
+  for (const section of outline.sections) {
+    for (const item of section.items) {
+      const minutes = Math.max(1, Number(item.minutes) || 8);
+      const scriptTokens = minutes * 145 * 1.5;
+      if (item.kind === "lab") {
+        total += cost(main, 4000, 3500) + cost(main, 6000, 2000);
+      } else {
+        total +=
+          cost(main, 4000, scriptTokens) + // script
+          cost(main, 4000 + scriptTokens, scriptTokens) + // review + fix
+          cost(main, 3000 + scriptTokens, 2500) + // scene plan
+          cost(light, 3000 + scriptTokens, 2500) + // reading text
+          cost(light, 2500, 1500); // quiz
+      }
+    }
+  }
+  return { low: total * 0.6, high: total * 1.6 };
+}
+
+export function countItems(outline: Outline): { lessons: number; labs: number; minutes: number } {
+  let lessons = 0;
+  let labs = 0;
+  let minutes = 0;
+  for (const s of outline.sections) {
+    for (const i of s.items) {
+      if (i.kind === "lab") labs += 1;
+      else lessons += 1;
+      minutes += Number(i.minutes) || 0;
+    }
+  }
+  return { lessons, labs, minutes };
+}

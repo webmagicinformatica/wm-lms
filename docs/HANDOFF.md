@@ -117,6 +117,7 @@ with Playwright screenshots (desktop + 390px phone, no horizontal scroll). For A
 | Area | Where (code) | Admin |
 |---|---|---|
 | Self-paced courses, labs, quizzes, certificates (LinkedIn share) | `routes/courses*`, `app/courses`, `components/lesson-viewer` | Learning → Courses |
+| **AI course studio** (P8): topic → outline → lessons (narration script, review, scene plan, reading notes, quiz) and lab guides on Azure OpenAI (GPT-5.5 + gpt-4.1-mini, paid by the Azure credit), into a draft course; narrated videos rendered on GitHub Actions in the public repo `webmagicinformatica/wm-course-renderer`, stored in Blob with `.vtt` captions. Spend limits per billing period and day pause jobs instead of failing | `models/course_studio.py`, `services/course_studio/`, `routes/course_studio.py`, `routes/course_studio_render.py`, `app/admin/course-studio`, `components/admin/course-studio` | Learning → Courses → AI course studio (Studio, Studio settings). Everything: `docs/course-studio.md` |
 | **Site switches** (live training OFF, subscriptions OFF, all courses free ON, lesson discussions, AI assistant, Premium on/off) | `models/site_features.py`, `services/site_features.py` | Settings → Site features |
 | **Mock tests** (exam mode; included in Premium, sold per pack only while Premium is off; free 15-question readiness check; AI tutor + study plan for members; placement cards on course/lesson/dashboard/job pages) | `models/mock_test.py`, `routes/mock_tests.py`, `routes/mock_readiness.py`, `services/mock_readiness.py`, `services/mock_import.py`, `app/mock-tests`, `components/mock-tests` | Learning → Mock Tests (stats, readiness checks, question editor, JSON import). Everything: `docs/mock-tests.md` |
 | **Practice questions by topic** (P6-05, public, SEO): `/mock-tests/<slug>/practice/<domain-slug>`, 5–8 questions per domain with answers + explanations from `practice_sets()` (questions not in `readiness_questions()` or `sample_questions()`; a third of what's left, 5–8, evenly spaced; domains with < 7 (`PRACTICE_MIN_LEFT`) unused questions get no page). Quiz + BreadcrumbList JSON-LD, canonical, sitemap entries from `/api/public/sitemap-urls` (under the certifications toggle; the practice entries are cached in-process for 10 minutes and dropped when an admin edits or imports a pack or question). The closing button starts the readiness check in place (`pack_id` + `readiness` on the practice API). Pack pages target "<exam code> practice test" and list the topics (`practice_domains` on `GET /api/mock-tests/{slug}`). Adding questions to a pack can shift which questions a page shows | `services/mock_readiness.py` (`practice_sets`, `domain_slug`), `routes/mock_tests.py` (`GET /api/mock-tests/{slug}/practice/{domain}`), `routes/seo_settings.py`, `app/mock-tests/[slug]/practice/[domain]` | none (automatic per published pack) |
@@ -404,6 +405,45 @@ Admins and instructors only. Spec and security model: the docstring of `backend/
   disposable migrated database, so CI skips it; it creates the site-features / PREMIUM plan rows if missing and
   removes them again). Report: `docs/testing/p7-autopay.md`.
 
+### AI course studio (P8, 13 Dec)
+
+Spec, data model, prompts and render API: `docs/course-studio.md`. In short:
+
+- **Worker.** `services/course_studio/worker.py` runs inside the API process (started from `main.py`'s lifespan),
+  one step at a time. It holds a Postgres advisory lock (`STUDIO_LOCK_KEY`) while it works, so extra uvicorn
+  workers would just wait. Before each step, `sweep()` re-queues items left `running` (by a crash or restart) and
+  fails renders that haven't reported back within 150 minutes.
+- **Admin actions** (approve, pause, resume, cancel, regenerate, render…) lock the job row (`_job(..., lock=True)`),
+  so a double click can't build a course twice. Lessons are only added to **draft** courses.
+- **Lesson text.** The model writes Markdown. `course_studio/html.py` renders it with raw HTML off, then cleans it
+  with nh3, before it goes into `lessons.body_content` (shown as HTML to learners).
+- **Steps.** A lesson goes script → review_fix → scene_plan → body_md → quiz → write; a lab goes lab_md → review →
+  write. Each step gets up to 3 attempts, and every model output is checked by pydantic in `outputs.py` (scene plans
+  are normalised to the renderer's format). Each call goes to `ai_usage_log` with tokens and ₹ cost.
+- **Spending stop.** `costs.over_cap_reason` checks the period (from the credit renewal day) and day (IST) totals
+  before each call. Over a limit, the job is paused with a reason and resumes by itself.
+- **Models.** These use the Azure key saved in Admin → AI Models (encrypted). The deployment names are set in Studio
+  settings (`gpt-5-5`, `gpt-4.1-mini`). `ai_providers.complete_with` sends `reasoning_effort` only to gpt-5*/o* models.
+- **Rendering.**
+  - **Render videos** dispatches `render.yml` in `wm-course-renderer` (`workflow_dispatch`, input `render_id`) with
+    the GitHub token from Studio settings.
+  - The runner calls `GET /api/course-studio/render/{id}/job` and `POST …/callback` on
+    **api.webmagicinformatica.com** (the website host doesn't proxy `/api`). Both are signed with HMAC-SHA256:
+    `X-Render-Timestamp`, and `X-Render-Signature` = hex HMAC(secret, `METHOD\nrender_id\njob|callback\nts\nsha256(body)`),
+    valid for 10 minutes. The secret is shared with the repo secret `RENDER_SHARED_SECRET`.
+  - The job response carries 6-hour write-only SAS URLs for `course-studio/<job>/<item>.mp4` and `.vtt`.
+  - On success, the lesson becomes a video lesson. The player plays the MP4 through a read SAS
+    (`storage.playable_video_url`) with captions from `playable_captions_url`. Only blobs named
+    `course-studio/<uuid>/<uuid>/<uuid>.mp4` are ever signed; backups and certificates share the container.
+  - The `<video>` uses `crossOrigin="anonymous"` (for the captions track), which needs the Blob CORS rule allowing
+    GET/HEAD from the site origins. It was checked on 13 Dec. Don't remove it.
+  - Regenerating a rendered lesson marks its video **outdated** (the old one keeps playing until a re-render).
+- **Renderer** (public repo): Puppeteer frames from an HTML scene engine, Kokoro `am_fenrir` voice, ffmpeg. It runs
+  about 1.5× real time on a 4-CPU runner. It never logs URLs (`::add-mask::`). Local test:
+  `node src/cli.js render --job examples/sample-job.json --out out/`.
+- **Measured** (13 Dec, real GPT-5.5; a 6 min 50 s lesson rendered in 4.5 minutes on 4 CPUs): outline ₹3, a 6-minute lesson ₹26, a lab ₹17, about 1 minute per item.
+- **Tests:** `tests/test_course_studio.py` (unit) and `tests/test_course_studio_db.py` (needs `TEST_DATABASE_URL`).
+
 ## 6. Admin scripts (no admin login needed)
 
 **Actions → Run a course setup script → Run workflow**, pick the script, fill `args` if it takes any.
@@ -474,9 +514,10 @@ If the credit runs out, Azure stops everything, including the website.
 
 | Resource | Details |
 |---|---|
-| Azure OpenAI | resource `webmagic-ai`, group `wm-lms-ai`, South India; endpoint `https://webmagic-ai.openai.azure.com/`; deployment `gpt-4.1-mini` (Global Standard, pay per token, no idle cost, 50K tokens/min). Key is only in the site (Admin → AI Models, encrypted) and the Azure portal. |
-| Budgets | `monthly-subscription-budget` ₹8,000/month (whole subscription) and `monthly-ai-budget` ₹1,500/month (`wm-lms-ai`); alerts to Owners/Contributors at 50/80/100% actual and 100% forecast |
-| Spend | ~₹4,317 for 1–29 Nov (~₹150/day) before AI usage |
+| Azure OpenAI | resource `webmagic-ai`, group `wm-lms-ai`, South India; endpoint `https://webmagic-ai.openai.azure.com/`; deployment `gpt-4.1-mini` (Global Standard, pay per token, no idle cost, 50K tokens/min). Key is only in the site (Admin → AI Models, encrypted) and the Azure portal.. **Second deployment `gpt-5-5`** (13 Dec, for the AI course studio, Phase 8): model `gpt-5.5` v2026-04-24, Global Standard, 100K tokens/min, 100 requests/min, content filter DefaultV2, sold direct by Azure (paid by the credit). Price per 1M tokens: $5 in, $0.50 cached in, $30 out. Responses API at `https://webmagic-ai.openai.azure.com/`. |
+| Budgets | `monthly-subscription-budget` **₹11,000**/month (whole subscription) and `monthly-ai-budget` **₹5,500**/month (`wm-lms-ai`), both changed 13 Dec; reset on the 1st of the calendar month (Azure doesn't offer billing-month reset here); alerts at actual 50/80/(90)/100% and forecast 100% to dab8106@gmail.com; no action groups (nothing is stopped automatically) |
+| Credit | Monthly Visual Studio credit about ₹12,460; billing period runs from the 10th (e.g. 10 Dec – 9 Jan). Claude models in Foundry are **not** payable by the credit ("Usage will be billed to the credit card"), so they're not used |
+| Spend | ~₹4,317 for 1–29 Nov (~₹150/day) before AI usage; 10–13 Dec: ₹300.85 (webmagic-prod ₹229.95, shared-hosting ₹56.42, webmagic ₹14.48), forecast ₹4,478 for the billing month |
 
 Claude accessed Azure only through device-code sign-ins by the owner and signed out after each task.
 
