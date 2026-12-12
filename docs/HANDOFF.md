@@ -474,9 +474,10 @@ If the credit runs out, Azure stops everything, including the website.
 
 | Resource | Details |
 |---|---|
-| Azure OpenAI | resource `webmagic-ai`, group `wm-lms-ai`, South India; endpoint `https://webmagic-ai.openai.azure.com/`; deployment `gpt-4.1-mini` (Global Standard, pay per token, no idle cost, 50K tokens/min). Key is only in the site (Admin → AI Models, encrypted) and the Azure portal. |
-| Budgets | `monthly-subscription-budget` ₹8,000/month (whole subscription) and `monthly-ai-budget` ₹1,500/month (`wm-lms-ai`); alerts to Owners/Contributors at 50/80/100% actual and 100% forecast |
-| Spend | ~₹4,317 for 1–29 Nov (~₹150/day) before AI usage |
+| Azure OpenAI | resource `webmagic-ai`, group `wm-lms-ai`, South India; endpoint `https://webmagic-ai.openai.azure.com/`; deployment `gpt-4.1-mini` (Global Standard, pay per token, no idle cost, 50K tokens/min). Key is only in the site (Admin → AI Models, encrypted) and the Azure portal.. **Second deployment `gpt-5-5`** (13 Dec, for the AI course studio, Phase 8): model `gpt-5.5` v2026-04-24, Global Standard, 100K tokens/min, 100 requests/min, content filter DefaultV2, sold direct by Azure (paid by the credit). Price per 1M tokens: $5 in, $0.50 cached in, $30 out. Responses API at `https://webmagic-ai.openai.azure.com/`. |
+| Budgets | `monthly-subscription-budget` **₹11,000**/month (whole subscription) and `monthly-ai-budget` **₹5,500**/month (`wm-lms-ai`), both changed 13 Dec; reset on the 1st of the calendar month (Azure doesn't offer billing-month reset here); alerts at actual 50/80/(90)/100% and forecast 100% to dab8106@gmail.com; no action groups (nothing is stopped automatically) |
+| Credit | Monthly Visual Studio credit about ₹12,460; billing period runs from the 10th (e.g. 10 Dec – 9 Jan). Claude models in Foundry are **not** payable by the credit ("Usage will be billed to the credit card"), so they're not used |
+| Spend | ~₹4,317 for 1–29 Nov (~₹150/day) before AI usage; 10–13 Dec: ₹300.85 (webmagic-prod ₹229.95, shared-hosting ₹56.42, webmagic ₹14.48), forecast ₹4,478 for the billing month |
 
 Claude accessed Azure only through device-code sign-ins by the owner and signed out after each task.
 

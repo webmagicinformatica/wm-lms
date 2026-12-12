@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 108 | 7 | 8 | 19 |
+| 108 | 7 | 8 | 17 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -28,7 +28,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-23 | Deploy **GPT-5.5** in Foundry on the Visual Studio subscription (Global Standard, pay per token, no idle cost) and tell Claude the deployment name, region and tokens-per-minute quota; also send the price per 1M tokens from its Pricing tab | Foundry portal |
 | Y-21 | Later (P8-06): sign the LMS in to the dabeer.ai YouTube channel once | Admin |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
@@ -45,7 +44,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | Y-12 | Decide whether choosing **weekly** job alerts in onboarding should also stop Premium follow-up nudges and course-skill tips (today it does, and says so) | – |
 | Y-10 | Decide what a referral credit earns now that mock tests are Premium-only: today a credit still unlocks one certification's full exams for good (no purchase involved). Alternative: Premium days | – |
 | Y-09 | Check **Replies go to** on the Email sending page and set a Notify email if it says "not set" | Admin → Settings → Email & notifications → Email sending |
-| Y-04 | Your monthly Visual Studio credit, to match the ₹8,000 Azure budget | Azure portal → Subscriptions |
 | Y-06 | Tell Claude when AdSense is approved (to add ad placements) | – |
 
 ## Phase 2 · Premium awareness and conversion
@@ -124,6 +122,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 |---|---|---|---|---|
 | P8-00 | done | Decision: Foundry for text, Kokoro `am_fenrir` voice, GitHub Actions render in public `wm-course-renderer`, WebMagic branding on the dabeer.ai channel | Decision | You |
 | P8-00b | done | Decision (13 Dec, replaces Opus): all course text on models paid by the Azure credit, no card spend. Primary: GPT-5.5 (sold by Microsoft in Foundry). Claude/Anthropic is out (Marketplace, needs a card). Course spend capped so the website keeps ~₹4,500/month of the credit | Decision | You |
+| P8-00d | done | GPT-5.5 deployed on `webmagic-ai` as `gpt-5-5` (100K TPM); budgets ₹11,000 subscription / ₹5,500 AI with alerts to dab8106@gmail.com (owner, 13 Dec) | Azure | You |
 | P8-00c | blocked | Decision: how labs are verified and recorded (AWS console access) | Decision | You |
 | P8-01 | todo | 8A: New course with AI: topic → outline the admin approves → modules and lessons as a draft course | Full stack | Claude |
 | P8-02 | todo | 8A: lesson text, quizzes, lab guides and video scripts per lesson, with progress page and retry | Full stack | Claude |
