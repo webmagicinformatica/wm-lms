@@ -298,7 +298,7 @@ export function OutlineEditor({
                   });
                 return (
                   <li key={item.key} className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-background p-3">
-                    <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <div className="flex min-w-0 items-center gap-1.5">
                       <select
                         aria-label="Kind"
                         className="min-h-9 rounded-md border border-border bg-surface px-2 text-xs font-medium text-foreground focus:border-accent focus:outline-none"
@@ -308,39 +308,40 @@ export function OutlineEditor({
                         <option value="lesson">Lesson</option>
                         <option value="lab">Lab</option>
                       </select>
-                      <label className="flex items-center gap-1.5 text-xs text-muted">
+                      <label className="flex items-center gap-1 text-xs text-muted">
                         <input
                           type="number"
                           min={1}
                           max={120}
                           inputMode="numeric"
                           aria-label="Minutes"
-                          className="min-h-9 rounded-md border border-border bg-surface px-2 text-xs font-medium text-foreground focus:border-accent focus:outline-none w-16"
+                          className="min-h-9 rounded-md border border-border bg-surface px-2 text-xs font-medium text-foreground focus:border-accent focus:outline-none w-14"
                           value={item.minutes}
                           onChange={(e) => set({ minutes: Number(e.target.value) })}
                         />
                         min
                       </label>
-                      <span className="flex-1" />
-                      <button type="button" className={ICON_BTN} aria-label="Move up" disabled={first} onClick={() => moveItem(si, ii, -1)}>
-                        <ChevronUpIcon className="h-4 w-4" />
-                      </button>
-                      <button type="button" className={ICON_BTN} aria-label="Move down" disabled={last} onClick={() => moveItem(si, ii, 1)}>
-                        <ChevronDownIcon className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        className={`${ICON_BTN} hover:text-danger`}
-                        aria-label={`Remove ${item.title || "item"}`}
-                        onClick={() =>
-                          update((d) => {
-                            d.sections[si].items.splice(ii, 1);
-                            return d;
-                          })
-                        }
-                      >
-                        <TrashIcon className="h-4 w-4" />
-                      </button>
+                      <div className="ml-auto flex shrink-0 items-center">
+                        <button type="button" className={`${ICON_BTN} w-8`} aria-label="Move up" disabled={first} onClick={() => moveItem(si, ii, -1)}>
+                          <ChevronUpIcon className="h-4 w-4" />
+                        </button>
+                        <button type="button" className={`${ICON_BTN} w-8`} aria-label="Move down" disabled={last} onClick={() => moveItem(si, ii, 1)}>
+                          <ChevronDownIcon className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          className={`${ICON_BTN} w-8 hover:text-danger`}
+                          aria-label={`Remove ${item.title || "item"}`}
+                          onClick={() =>
+                            update((d) => {
+                              d.sections[si].items.splice(ii, 1);
+                              return d;
+                            })
+                          }
+                        >
+                          <TrashIcon className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                     <input
                       className={INPUT}

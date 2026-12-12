@@ -7,6 +7,7 @@ import {
   deleteJobAction,
   jobControlAction,
   regenerateItemAction,
+  regenerateOutlineAction,
   renderItemAction,
   renderJobAction,
   retryItemAction,
@@ -25,11 +26,14 @@ export function JobControls({
   status,
   renderable,
   renderEnabled,
+  approved,
 }: {
   jobId: string;
   status: JobStatus;
   renderable: number;
   renderEnabled: boolean;
+  /** The outline was approved (a course and items exist). */
+  approved: boolean;
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -46,11 +50,13 @@ export function JobControls({
     else router.refresh();
   }
 
-  const canPause = status === "building";
+  const canPause = status === "building" || status === "outlining";
   const canResume = status === "paused";
   const canCancel = status === "building" || status === "paused" || status === "outlining";
   const canRender = (status === "building" || status === "paused" || status === "done") && renderable > 0;
-  const canDelete = status !== "building" && status !== "outlining";
+  // The backend only deletes an approved job once it is cancelled; its course always stays.
+  const canDelete = status === "cancelled" || (!approved && status !== "outlining");
+  const canRetryOutline = status === "failed" && !approved;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -63,6 +69,17 @@ export function JobControls({
           onClick={() => setDialog("render")}
         >
           <PlayCircleIcon className="h-4 w-4" /> Render videos ({renderable})
+        </button>
+      )}
+      {canRetryOutline && (
+        <button
+          type="button"
+          className={BTN_PRIMARY}
+          disabled={busy !== null}
+          onClick={() => run("outline", () => regenerateOutlineAction(jobId, ""), "Writing the outline again.")}
+        >
+          <SparkleIcon className="h-4 w-4" />
+          {busy === "outline" ? "Starting…" : "Write the outline again"}
         </button>
       )}
       {canPause && (
@@ -123,8 +140,8 @@ export function JobControls({
         onCancel={() => setDialog(null)}
       >
         <p>
-          The studio stops writing lessons for this course. Anything already written stays in the draft course; the money
-          already spent isn&apos;t refunded. A cancelled job can&apos;t be resumed.
+          The studio stops writing lessons for this course. Anything already written stays in the draft course, and the
+          money already spent isn&apos;t refunded. A cancelled job can&apos;t be resumed, but it can then be deleted.
         </p>
       </ConfirmDialog>
 
@@ -142,7 +159,7 @@ export function JobControls({
       >
         <p>
           Removes the job and its working copies (outline, scripts, scene plans) from the studio. This can&apos;t be undone.
-          Check Courses afterwards if you also want the draft course gone.
+          {approved ? " The draft course and everything written into it stay in Courses." : ""}
         </p>
       </ConfirmDialog>
     </div>

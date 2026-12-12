@@ -158,7 +158,13 @@ export default async function CourseStudioJobPage({ params }: { params: Promise<
         </div>
       }
       actions={
-        <JobControls jobId={job.id} status={job.status} renderable={renderable} renderEnabled={settings.render_enabled} />
+        <JobControls
+          jobId={job.id}
+          status={job.status}
+          renderable={renderable}
+          renderEnabled={settings.render_enabled}
+          approved={items.length > 0}
+        />
       }
     >
       <AutoRefresh active={isLive(job.status) || renderingNow} />
@@ -172,11 +178,16 @@ export default async function CourseStudioJobPage({ params }: { params: Promise<
                 : `Paused: ${job.pause_reason}`
               : "Paused."}
           </strong>{" "}
-          Nothing is lost; press Resume to carry on from the next step.{" "}
-          <Link href="/admin/course-studio/settings" className="font-medium underline">
-            Check spend limits in Studio settings
-          </Link>
-          .
+          Nothing is lost; press Resume to carry on from the next step.
+          {/limit/i.test(job.pause_reason ?? "") && (
+            <>
+              {" "}A job over a limit pauses again until the limit resets or you raise it in{" "}
+              <Link href="/admin/course-studio/settings" className="font-medium underline">
+                Studio settings
+              </Link>
+              .
+            </>
+          )}
         </Banner>
       )}
       {job.error && (job.status === "failed" || job.status === "cancelled") && (
@@ -309,11 +320,11 @@ export default async function CourseStudioJobPage({ params }: { params: Promise<
       )}
       {job.status === "failed" && items.length === 0 && (
         <p className="text-sm text-muted">
-          Nothing was written. Delete this job and start again from the{" "}
+          No lessons were written. Write the outline again, or delete this job and start afresh from the{" "}
           <Link href="/admin/course-studio#new" className="text-accent underline hover:text-accent-hover">
             studio
-          </Link>
-          , perhaps with a clearer topic or notes.
+          </Link>{" "}
+          with a clearer topic or notes.
         </p>
       )}
     </AdminPage>
