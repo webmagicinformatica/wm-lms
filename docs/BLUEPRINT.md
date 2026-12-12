@@ -376,7 +376,7 @@ the lab guides: everything I've been doing manually or through Claude's chat", u
   outline (modules, lessons, labs) the admin approves or edits → lesson text, quizzes, lab guides and video
   scripts → videos rendered in the background → draft course with a progress page → admin reviews and
   publishes. Nothing publishes itself.
-- **Text (Phase 8A)** runs on the Azure OpenAI connection already in Admin → AI Models, with daily and
+- **Text (Phase 8A)** runs on **Claude Opus 5.5** (owner, 13 Dec) through Admin → AI Models, with daily and
   monthly spend caps in the LMS (the credit also keeps the website up). Style rules come from the course
   repo's playbook (`dab8106/dabeer-ai-course`: CLAUDE.md, briefs/, docs/explainer-video-playbook.md).
 - **Videos (Phase 8B)** use a library of scene templates (title, bullet build, diagram, code walkthrough,
@@ -421,6 +421,7 @@ the lab guides: everything I've been doing manually or through Claude's chat", u
 | 29 Nov | Mock tests are **Premium-only** (no more ₹499 packs; existing buyers keep access); free 15-question readiness check per certification; Premium adds an AI tutor and study plan; build packs for CLF-C02, AZ-900, AZ-104, CKA, CKAD, Terraform Associate, AI-900. |
 | 29 Nov | Student sidebar: Rewards and Refer a friend live on the dashboard (not in the sidebar); Certificates sit under Learn and in the My Learning tabs. |
 | 12 Dec | AI course studio: text on Azure AI Foundry (owner's credit, capped in the LMS); videos from scene templates with Kokoro `am_fenrir` narration (no cloned voice), rendered on GitHub Actions in the public repo `webmagicinformatica/wm-course-renderer`; WebMagic Informatica branding on the dabeer.ai YouTube channel; Blob copy deleted once YouTube has the video. |
+| 13 Dec | All AI course text (research, outline, scripts, lesson text, quizzes, lab guides, review pass) uses **Claude Opus 5.5**, paid per token (about ₹2,500–3,500 per 30-lesson course, estimated); GPT is not used. Each step's model stays a setting. |
 
 ## 4. How we work
 
