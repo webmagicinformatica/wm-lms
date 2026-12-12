@@ -28,6 +28,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-23 | Deploy **GPT-5.5** in Foundry on the Visual Studio subscription (Global Standard, pay per token, no idle cost) and tell Claude the deployment name, region and tokens-per-minute quota; also send the price per 1M tokens from its Pricing tab | Foundry portal |
 | Y-21 | Later (P8-06): sign the LMS in to the dabeer.ai YouTube channel once | Admin |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
@@ -122,7 +123,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | P8-00 | done | Decision: Foundry for text, Kokoro `am_fenrir` voice, GitHub Actions render in public `wm-course-renderer`, WebMagic branding on the dabeer.ai channel | Decision | You |
-| P8-00b | done | Decision (13 Dec): Claude Opus 5.5 for all course text (outline, scripts, lessons, quizzes, lab guides, review); no GPT. Pay per token (card, not credits); spend caps in the LMS. Provider: Foundry or Anthropic direct (open) | Decision | You |
+| P8-00b | done | Decision (13 Dec, replaces Opus): all course text on models paid by the Azure credit, no card spend. Primary: GPT-5.5 (sold by Microsoft in Foundry). Claude/Anthropic is out (Marketplace, needs a card). Course spend capped so the website keeps ~₹4,500/month of the credit | Decision | You |
 | P8-00c | blocked | Decision: how labs are verified and recorded (AWS console access) | Decision | You |
 | P8-01 | todo | 8A: New course with AI: topic → outline the admin approves → modules and lessons as a draft course | Full stack | Claude |
 | P8-02 | todo | 8A: lesson text, quizzes, lab guides and video scripts per lesson, with progress page and retry | Full stack | Claude |
