@@ -32,7 +32,7 @@ Admin edits / approves outline
         lab:    lab guide (gpt-5-5) → review (gpt-5-5) → Lesson (TEXT) with the guide
 Admin: Render videos (per lesson or all) ──► GitHub workflow_dispatch(render_id)
   runner ─ GET /api/course-studio/render/{id}/job (HMAC) ─► script + scene plan + branding + upload SAS
-  runner ─ Kokoro → timeline → Chromium frames → ffmpeg mix → PUT MP4 + SRT to Blob
+  runner ─ Kokoro → timeline → Chromium frames → ffmpeg mix → PUT MP4 + WebVTT captions to Blob
   runner ─ POST /api/course-studio/render/{id}/callback (HMAC) ─► lesson becomes a VIDEO lesson
 ```
 

@@ -1,0 +1,205 @@
+"""The course studio worker: a loop in the app process (started in app.main)
+that runs ONE unit of work at a time, oldest job first:
+
+1. the outline of a job in "outlining", else
+2. the next step of the next queued item (in outline order) of the oldest
+   "building" job.
+
+State is saved after every step, so a restart or deploy loses at most the
+step that was running (items left "running" are queued again on startup).
+A spend stop pauses the job; it carries on by itself once the day or billing
+period has room again, or when the admin presses Resume."""
+
+import asyncio
+import logging
+from datetime import datetime, timezone
+
+from sqlalchemy import exists, select, update
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.database import AsyncSessionLocal
+from app.models.course_studio import CourseGenItem, CourseGenJob, CourseStudioSettings
+from app.services.ai_providers import AIProviderError
+from app.services.course_studio.costs import current_spend, largest_step_estimate, over_cap_reason
+from app.services.course_studio.engine import BudgetPaused
+from app.services.course_studio.outputs import StepError
+from app.services.course_studio.pipeline import (
+    DONE_STEP,
+    MAX_ATTEMPTS,
+    STEP_FUNCS,
+    _err,
+    item_context,
+    next_step,
+    run_outline,
+)
+from app.services.course_studio.settings import get_studio_settings
+from app.services.error_log import record_error
+
+logger = logging.getLogger(__name__)
+
+TICK_SECONDS = 5
+
+
+async def reset_interrupted() -> int:
+    """Single process: anything "running" at startup was cut off."""
+    async with AsyncSessionLocal() as db:
+        res = await db.execute(
+            update(CourseGenItem).where(CourseGenItem.status == "running").values(status="queued")
+        )
+        await db.commit()
+        return res.rowcount or 0
+
+
+async def pause_job(db: AsyncSession, job: CourseGenJob, reason: str, kind: str) -> None:
+    await db.refresh(job)
+    if job.status in ("outlining", "building"):
+        job.resume_status = job.status
+        job.status = "paused"
+        job.pause_reason = reason[:300]
+        job.pause_kind = kind
+    await db.commit()
+
+
+async def auto_resume(db: AsyncSession, s: CourseStudioSettings) -> int:
+    """Jobs paused by a spend stop go on once both stops have room for the
+    largest step again (a new IST day / billing period, or raised caps)."""
+    paused = list(
+        await db.scalars(select(CourseGenJob).where(CourseGenJob.status == "paused", CourseGenJob.pause_kind == "limit"))
+    )
+    if not paused:
+        return 0
+    spend = await current_spend(db, s, datetime.now(timezone.utc))
+    if over_cap_reason(s, spend, largest_step_estimate(s, 32000)):
+        return 0
+    for job in paused:
+        job.status = job.resume_status or ("building" if job.approved_at else "outlining")
+        job.pause_reason = job.pause_kind = job.resume_status = None
+    await db.commit()
+    return len(paused)
+
+
+async def finish_jobs(db: AsyncSession) -> None:
+    """Building jobs with nothing queued or running are done (failed items
+    are counted on the job; the admin can retry them)."""
+    pending = exists().where(
+        CourseGenItem.job_id == CourseGenJob.id, CourseGenItem.status.in_(("queued", "running"))
+    )
+    await db.execute(
+        update(CourseGenJob)
+        .where(CourseGenJob.status == "building", ~pending)
+        .values(status="done")
+        .execution_options(synchronize_session=False)
+    )
+    await db.commit()
+
+
+async def _outline_unit(db: AsyncSession, s: CourseStudioSettings, job: CourseGenJob) -> None:
+    try:
+        await run_outline(db, s, job)
+    except BudgetPaused as exc:
+        await db.rollback()
+        await pause_job(db, job, exc.reason, "limit")
+    except (AIProviderError, StepError) as exc:
+        await db.rollback()
+        await _outline_failed(db, job, _err(exc))
+    except Exception as exc:
+        logger.exception("course studio outline failed")
+        await record_error(exc, source="course_studio")
+        await db.rollback()
+        await _outline_failed(db, job, "Unexpected error while writing the outline (see Admin → Errors).")
+
+
+async def _outline_failed(db: AsyncSession, job: CourseGenJob, error: str) -> None:
+    await db.refresh(job)
+    if job.status != "outlining":
+        return
+    job.attempts += 1
+    job.error = error
+    if job.attempts >= MAX_ATTEMPTS:
+        job.status = "failed"
+    await db.commit()
+
+
+async def _item_unit(db: AsyncSession, s: CourseStudioSettings, job: CourseGenJob, item: CourseGenItem) -> None:
+    item.status = "running"
+    await db.commit()
+    step = item.step
+    try:
+        ctx = await item_context(db, s, job, item)
+        await STEP_FUNCS[step](ctx)
+    except BudgetPaused as exc:
+        await db.rollback()
+        await db.refresh(item)
+        item.status = "queued"
+        await db.commit()
+        await pause_job(db, job, exc.reason, "limit")
+        return
+    except Exception as exc:
+        expected = isinstance(exc, (AIProviderError, StepError))
+        if not expected:
+            logger.exception("course studio step %s failed", step)
+            await record_error(exc, source="course_studio", path=f"step:{step}")
+        await db.rollback()
+        await db.refresh(item)
+        item.attempts += 1
+        item.error = _err(exc) if expected else f"Unexpected error in step {step} (see Admin → Errors)."
+        item.status = "failed" if item.attempts >= MAX_ATTEMPTS else "queued"
+        await db.commit()
+        return
+    item.step = next_step(item.kind, step)
+    item.status = "done" if item.step == DONE_STEP else "queued"
+    item.attempts = 0
+    item.error = None
+    if item.step == DONE_STEP:
+        item.feedback = None
+    await db.commit()
+
+
+async def run_once() -> bool:
+    """Runs one unit of work. True if something ran (so the loop can go on
+    straight away)."""
+    async with AsyncSessionLocal() as db:
+        s = await get_studio_settings(db)
+        if not s.enabled:
+            return False
+        await auto_resume(db, s)
+        await finish_jobs(db)
+        job = await db.scalar(
+            select(CourseGenJob).where(CourseGenJob.status == "outlining").order_by(CourseGenJob.created_at).limit(1)
+        )
+        if job is not None:
+            await _outline_unit(db, s, job)
+            return True
+        row = (
+            await db.execute(
+                select(CourseGenJob, CourseGenItem)
+                .join(CourseGenItem, CourseGenItem.job_id == CourseGenJob.id)
+                .where(CourseGenJob.status == "building", CourseGenItem.status == "queued")
+                .order_by(CourseGenJob.created_at, CourseGenItem.section_index, CourseGenItem.position)
+                .limit(1)
+            )
+        ).first()
+        if row is None:
+            return False
+        await _item_unit(db, s, row[0], row[1])
+        await finish_jobs(db)
+        return True
+
+
+async def course_studio_loop() -> None:
+    try:
+        n = await reset_interrupted()
+        if n:
+            logger.info("course studio: re-queued %s interrupted item(s)", n)
+    except Exception as exc:
+        logger.exception("course studio: could not reset interrupted items")
+        await record_error(exc, source="course_studio")
+    while True:
+        busy = False
+        try:
+            busy = await run_once()
+        except Exception as exc:
+            logger.exception("course studio worker failed, will retry")
+            await record_error(exc, source="course_studio")
+        # Straight on to the next step while there is work; otherwise idle.
+        await asyncio.sleep(0.5 if busy else TICK_SECONDS)

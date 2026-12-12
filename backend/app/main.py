@@ -13,6 +13,7 @@ from app.services.db_backup import fail_orphaned_backups_on_startup, maybe_run_s
 from app.services.daily_report import maybe_send_daily_report
 from app.services.error_log import record_error
 from app.services.career_tools import maybe_send_weekly_alerts
+from app.services.course_studio.worker import course_studio_loop
 from app.services.job_feed import maybe_run_daily as maybe_run_job_feed
 from app.services.notifications import run_inactivity_reminders
 from app.services.premium_notifications import run_premium_notifications
@@ -103,6 +104,8 @@ async def lifespan(app: FastAPI):
         asyncio.create_task(_db_backup_loop()),
         asyncio.create_task(_slot_generation_loop()),
         asyncio.create_task(_inactivity_reminder_loop()),
+        # AI course studio: one generation step at a time (Phase 8).
+        asyncio.create_task(course_studio_loop()),
     ]
     yield
     for task in tasks:

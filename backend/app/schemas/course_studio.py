@@ -1,0 +1,210 @@
+"""Admin > Course studio API shapes (docs/course-studio.md)."""
+
+from datetime import datetime
+from typing import Literal
+from uuid import UUID
+
+from pydantic import BaseModel, Field, field_validator
+
+
+class PriceRow(BaseModel):
+    in_: float = Field(alias="in", ge=0, le=1000)
+    cached_in: float = Field(ge=0, le=1000)
+    out: float = Field(ge=0, le=1000)
+
+    model_config = {"populate_by_name": True}
+
+
+class StudioSettingsRead(BaseModel):
+    enabled: bool
+    provider_id: UUID | None
+    provider_name: str | None
+    main_model: str
+    light_model: str
+    period_cap_inr: float
+    daily_cap_inr: float
+    billing_day: int
+    usd_inr: float
+    prices: dict[str, dict[str, float]]
+    brand_name: str
+    style_notes: str | None
+    render_repo: str
+    render_workflow: str
+    render_enabled: bool
+    has_github_token: bool
+    has_render_secret: bool
+
+
+class StudioSettingsWrite(BaseModel):
+    enabled: bool
+    provider_id: UUID | None = None
+    main_model: str = Field(min_length=1, max_length=200)
+    light_model: str = Field(min_length=1, max_length=200)
+    period_cap_inr: float = Field(ge=0, le=10_000_000)
+    daily_cap_inr: float = Field(ge=0, le=10_000_000)
+    billing_day: int = Field(ge=1, le=28)
+    usd_inr: float = Field(gt=0, le=1000)
+    prices: dict[str, PriceRow]
+    brand_name: str = Field(min_length=1, max_length=200)
+    style_notes: str | None = Field(default=None, max_length=5000)
+    render_repo: str = Field(min_length=3, max_length=200, pattern=r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+    render_workflow: str = Field(min_length=1, max_length=200, pattern=r"^[A-Za-z0-9_.-]+$")
+    render_enabled: bool = False
+    # Write-only. Omitted or null keeps the saved token; "" clears it.
+    github_token: str | None = Field(default=None, max_length=500)
+
+    @field_validator("main_model", "light_model", "brand_name")
+    @classmethod
+    def strip(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("can't be empty")
+        return v
+
+
+class RenderSecretOut(BaseModel):
+    secret: str
+
+
+class UsageByModel(BaseModel):
+    model: str
+    calls: int
+    input_tokens: int
+    output_tokens: int
+    cost_inr: float
+
+
+class UsageRecent(BaseModel):
+    created_at: datetime
+    purpose: str
+    model: str
+    cost_inr: float
+    job_id: UUID | None
+
+
+class UsageOut(BaseModel):
+    period_start: datetime
+    period_end: datetime
+    period_spent_inr: float
+    period_cap_inr: float
+    today_spent_inr: float
+    daily_cap_inr: float
+    by_model: list[UsageByModel]
+    recent: list[UsageRecent]
+
+
+class JobCreate(BaseModel):
+    topic: str = Field(min_length=3, max_length=200)
+    audience: str | None = Field(default=None, max_length=500)
+    level: Literal["beginner", "intermediate", "advanced"] | None = None
+    target_lessons: int = Field(default=12, ge=3, le=60)
+    target_minutes: int = Field(default=8, ge=3, le=20)
+    notes: str | None = Field(default=None, max_length=2000)
+    course_id: UUID | None = None
+
+    @field_validator("topic")
+    @classmethod
+    def topic_text(cls, v: str) -> str:
+        v = v.strip()
+        if len(v) < 3:
+            raise ValueError("Give a topic of at least 3 characters")
+        return v
+
+
+class JobListItem(BaseModel):
+    id: UUID
+    topic: str
+    status: str
+    course_id: UUID | None
+    course_title: str | None
+    items_total: int
+    items_done: int
+    items_failed: int
+    cost_inr: float
+    created_at: datetime
+    updated_at: datetime
+    pause_reason: str | None
+    error: str | None
+
+
+class ItemSummary(BaseModel):
+    id: UUID
+    section_index: int
+    position: int
+    kind: str
+    title: str
+    step: str
+    status: str
+    attempts: int
+    error: str | None
+    lesson_id: UUID | None
+    quiz_id: UUID | None
+    render_status: str
+    render_error: str | None
+    video_seconds: int | None
+    cost_inr: float
+    has_script: bool
+    has_lab: bool
+
+
+class JobDetail(JobListItem):
+    audience: str | None
+    level: str | None
+    target_lessons: int
+    target_minutes: int
+    notes: str | None
+    outline: dict | None
+    items: list[ItemSummary]
+
+
+class ItemDetail(ItemSummary):
+    goals: list[str]
+    minutes: int | None
+    script: dict | None
+    scene_plan: dict | None
+    body_md: str | None
+    quiz: dict | None
+    lab_md: str | None
+    review_notes: str | None
+    feedback: str | None
+    render_id: UUID | None
+    render_run_url: str | None
+    created_at: datetime
+    updated_at: datetime
+
+
+class OutlineUpdate(BaseModel):
+    outline: dict
+
+
+class FeedbackIn(BaseModel):
+    feedback: str | None = Field(default=None, max_length=2000)
+
+
+class RenderRequest(BaseModel):
+    item_ids: list[UUID] | None = None
+
+
+# --- Runner (GitHub Actions) ---
+
+
+class RenderUpload(BaseModel):
+    video_put_url: str
+    captions_put_url: str
+
+
+class RenderJobOut(BaseModel):
+    lesson_title: str
+    course_title: str
+    brand: str
+    script: dict
+    scene_plan: dict
+    voice: str
+    upload: RenderUpload
+
+
+class RenderCallback(BaseModel):
+    status: Literal["rendering", "done", "failed"]
+    seconds: float | None = Field(default=None, ge=0, le=6 * 3600)
+    error: str | None = Field(default=None, max_length=4000)
+    run_url: str | None = Field(default=None, max_length=500)
