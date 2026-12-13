@@ -46,7 +46,7 @@ export async function SiteHeader() {
   // Upgrade prompts in the menu only when Premium is on and the visitor is
   // logged out or a learner without it; members get their career tools
   // instead; admins and instructors get neither.
-  // P6-22 / P6-26: store closed -> no Mock tests, Jobs or Premium links (admins still see them).
+  // P6-22 / P6-26: store closed -> no Jobs or Pricing links (admins still see them).
   const storeOpen = features.courses_visible || me?.role === "ADMIN";
   const upsell = storeOpen && (!me || isStudent) && shouldUpsell(premium);
   const member = isStudent && Boolean(premium?.enabled && premium.active);
@@ -71,15 +71,15 @@ export async function SiteHeader() {
   // /jobs needs an account; visitors go to the public page that explains the
   // Premium jobs feed (free learners are redirected there by /jobs itself).
   const jobsHref = storeOpen ? (me ? "/jobs" : "/jobs/locked") : null;
-  // Mock tests get their own top link (owner, 30 Nov): they sell Premium.
-  const mockTestsHref = storeOpen ? "/mock-tests" : null;
+  // "Pricing" is a plain menu item for everyone while Premium is sold (owner, 13 Dec:
+  // renamed from "Premium", no highlight; Mock tests left the menu).
+  const pricingHref = storeOpen && features.premium_enabled && me?.role !== "INSTRUCTOR" ? "/premium?from=nav" : null;
   const nav = {
     learn,
     topLinks,
     jobsLabel: jobsLabel ?? "Jobs",
     jobsHref,
-    premiumHref: upsell ? "/premium?from=nav" : null,
-    mockTestsHref,
+    pricingHref,
   };
 
   return (

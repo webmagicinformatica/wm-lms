@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 13 Dec 2026 (menu)
+
+- **Simpler menu** (P9-06). "Premium" in the top menu is now a plain **Pricing** link, shown to everyone while Premium
+  is on sale; Mock tests is no longer a top menu item (still under Learn → Certifications). The Learn menu's offer
+  card is titled "Premium" and lists "Every course included" first. PR #156.
+
 ## 13 Dec 2026 (no YouTube promotions)
 
 - **No more "free videos on YouTube"** (P9-01). Removed the YouTube link from the instructor card (course page and
