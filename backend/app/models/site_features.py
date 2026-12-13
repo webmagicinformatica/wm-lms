@@ -32,7 +32,7 @@ class SiteFeatures(Base):
     # AI course assistant on lesson pages (app/services/course_assistant.py).
     # Off until the owner turns it on; it also needs ANTHROPIC_API_KEY.
     ai_assistant_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
-    # Premium Career (app/services/premium.py): prepaid 30/365-day passes that
+    # Premium (app/services/premium.py): prepaid 30/365-day passes that
     # unlock jobs matching, CV tools, interview prep, every mock-test pack and
     # the AI assistant. Off until launch; prices are admin-editable.
     premium_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")

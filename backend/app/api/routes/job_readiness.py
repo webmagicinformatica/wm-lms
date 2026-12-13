@@ -1,4 +1,4 @@
-"""Job readiness (Premium Career): "Am I eligible for this job?"
+"""Job readiness (Premium): "Am I eligible for this job?"
 
 GET  /api/jobs/{slug}/readiness     match, last test score, verdict, gap courses, interview prep
 GET  /api/jobs/{slug}/assessment    the skills test (no answers)
@@ -6,7 +6,7 @@ POST /api/jobs/{slug}/assessment    submit answers -> score, explanations, verdi
 POST /api/jobs/{slug}/coach         ask the AI coach about this role / practise interview answers
 GET  /api/admin/jobs/{job_id}/assessment, POST .../regenerate   (admin)
 
-Learner endpoints need Premium; everything is hidden while Premium Career is off.
+Learner endpoints need Premium; everything is hidden while Premium is off.
 """
 
 from datetime import datetime, time, timezone

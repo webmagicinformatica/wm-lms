@@ -27,7 +27,7 @@ class SubscriptionPlanDefinition(Base):
     )
     name: Mapped[str] = mapped_column(String(100))
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
-    # PREMIUM is Premium Career: `price` is its 30-day pass and this its
+    # PREMIUM is Premium: `price` is its 30-day pass and this its
     # 365-day pass (one-time Razorpay orders, see app/services/premium.py).
     yearly_price: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True)
     currency: Mapped[str] = mapped_column(String(3), default="INR")

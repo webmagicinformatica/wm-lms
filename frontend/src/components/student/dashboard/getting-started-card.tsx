@@ -28,7 +28,7 @@ export function GettingStartedCard({ data }: { data: GettingStarted }) {
           <SparkleIcon className="h-5 w-5" />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">Premium Career</span>
+          <span className="text-xs font-semibold uppercase tracking-wider text-muted">Premium</span>
           <h2 id="getting-started-heading" className="text-lg font-semibold tracking-tight text-foreground">
             Getting started
           </h2>

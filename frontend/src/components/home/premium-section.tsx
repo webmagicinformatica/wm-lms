@@ -12,7 +12,7 @@ import { formatMoney } from "@/lib/format-money";
 import type { PremiumStatus } from "@/lib/premium-status";
 
 /**
- * P2-21: the homepage sells Premium Career.
+ * P2-21: the homepage sells Premium.
  *
  * - Visitors and free learners get the full section: payoff headline, six
  *   benefit tiles (each with a small product visual drawn in markup, so it
@@ -193,25 +193,6 @@ function InterviewVisual() {
   );
 }
 
-function TutorVisual() {
-  return (
-    <div className={`${CARD_VISUAL} flex flex-col gap-2`}>
-      <span className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-foreground/10 px-2.5 py-1.5 text-[11px] text-foreground">
-        Why is my pod stuck in CrashLoopBackOff?
-      </span>
-      <span className="flex max-w-[92%] items-start gap-1.5">
-        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
-          <SparkleIcon className="h-3 w-3" />
-        </span>
-        <span className="rounded-2xl rounded-tl-sm border border-border bg-surface px-2.5 py-1.5 text-[11px] text-foreground">
-          Run <code className="rounded bg-foreground/10 px-1 font-mono text-[10px]">kubectl logs</code> first. In this
-          lesson the container exits because…
-        </span>
-      </span>
-    </div>
-  );
-}
-
 /** A mock-test pack as the homepage needs it (from `GET /api/mock-tests`). */
 export type HomeMockPack = { code: string; title: string };
 
@@ -246,8 +227,41 @@ function MockTestsVisual({ packs }: { packs: HomeMockPack[] }) {
   );
 }
 
-function benefits(packs: HomeMockPack[]): { title: string; text: string; visual: React.ReactNode }[] {
+/** Phase 9a: Premium includes every course. Illustrative course rows. */
+function CoursesVisual({ count }: { count: number }) {
+  const rows = [
+    { title: "AWS Foundation", done: 72 },
+    { title: "Docker Zero to Pro", done: 40 },
+    { title: "Azure Foundation", done: 12 },
+  ];
+  return (
+    <div className="flex flex-col gap-2">
+      {rows.map((r, i) => (
+        <div key={r.title} className={`${CARD_VISUAL} flex flex-col gap-1.5 ${i === 2 ? "opacity-70" : ""}`}>
+          <div className="flex items-center justify-between gap-2">
+            <p className="truncate text-[13px] font-semibold text-foreground">{r.title}</p>
+            <span className="text-[10px] font-medium tabular-nums text-muted">{r.done}%</span>
+          </div>
+          <span className="h-1.5 overflow-hidden rounded-full bg-border">
+            <span className="block h-full rounded-full bg-accent" style={{ width: `${r.done}%` }} />
+          </span>
+        </div>
+      ))}
+      {count > 3 && <p className="text-center text-[11px] font-medium text-muted">+ {count - 3} more courses</p>}
+    </div>
+  );
+}
+
+function benefits(packs: HomeMockPack[], courseCount: number): { title: string; text: string; visual: React.ReactNode }[] {
   return [
+  {
+    title: "Every course included",
+    text:
+      courseCount > 1
+        ? `All ${courseCount} courses with their labs, quizzes and certificates, for as long as your Premium is active.`
+        : "Every course with its labs, quizzes and certificates, for as long as your Premium is active.",
+    visual: <CoursesVisual count={courseCount} />,
+  },
   {
     title: "Jobs matched to your skills",
     text: "Openings ranked by how well they fit the skills you've proven in your courses.",
@@ -267,11 +281,6 @@ function benefits(packs: HomeMockPack[]): { title: string; text: string; visual:
     title: "AI mock interviews",
     text: "Answer real interview questions for the role you want and get every answer scored out of 10, with feedback and a model answer.",
     visual: <InterviewVisual />,
-  },
-  {
-    title: "An AI tutor in every course",
-    text: "Stuck on a lesson? Ask, and get an answer about that exact lesson.",
-    visual: <TutorVisual />,
   },
   {
     title: "Every certification mock test",
@@ -307,22 +316,25 @@ export function PremiumSection({ status, packs = [] }: { status: PremiumStatus; 
         <div className="relative grid grid-cols-[minmax(0,1fr)] gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:items-center lg:gap-x-10 lg:p-10">
           <div className="flex flex-col gap-3">
             <p className="flex w-fit items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-accent">
-              <SparkleIcon className="h-3.5 w-3.5" /> {status.name || "Premium Career"}
+              <SparkleIcon className="h-3.5 w-3.5" /> {status.name || "Premium"}
             </p>
             <h2 id="home-premium-title" className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
-              Turn your learning into a <span className="text-accent">job offer</span>.
+              Every course, plus the tools that get you <span className="text-accent">hired</span>.
             </h2>
             <p className="max-w-xl text-muted">
-              Premium adds the tools that get you hired, built around the skills you prove in your courses: matched
-              jobs, a stronger CV, interview practice and exam prep.
+              One plan for everything: every course on the site, every certification mock test, jobs matched to your
+              skills, a stronger CV and interview practice.
             </p>
           </div>
 
           <div className="order-last flex flex-col gap-3 rounded-2xl border border-border bg-background/70 p-4 backdrop-blur-sm sm:order-none">
             <div className="grid grid-cols-2 gap-2">
               <div className="rounded-xl border border-border bg-surface px-3 py-2.5">
-                <p className="text-[11px] font-medium uppercase tracking-wide text-muted">30 days</p>
-                <p className="text-xl font-bold tabular-nums text-foreground">{formatMoney(status.monthly_price, "INR")}</p>
+                <p className="text-[11px] font-medium uppercase tracking-wide text-muted">Monthly</p>
+                <p className="text-xl font-bold tabular-nums text-foreground">
+                  {formatMoney(status.monthly_price, "INR")}
+                  {status.autopay_available && <span className="text-xs font-medium text-muted">/month</span>}
+                </p>
               </div>
               <div className="relative rounded-xl border border-accent/60 bg-accent/10 px-3 py-2.5">
                 {save > 0 && (
@@ -335,8 +347,14 @@ export function PremiumSection({ status, packs = [] }: { status: PremiumStatus; 
               </div>
             </div>
             <p className="text-balance text-center text-xs text-muted">
-              <span className="whitespace-nowrap">One-time payment</span> ·{" "}
-              <span className="whitespace-nowrap">no auto-renewal</span>
+              {status.autopay_available ? (
+                <span className="whitespace-nowrap">Monthly auto-pay, cancel anytime</span>
+              ) : (
+                <>
+                  <span className="whitespace-nowrap">One-time payment</span> ·{" "}
+                  <span className="whitespace-nowrap">no auto-renewal</span>
+                </>
+              )}
               {perMonth > 0 && (
                 <>
                   {" "}· <span className="whitespace-nowrap">1 year ≈ {formatMoney(perMonth, "INR")}/month</span>
@@ -359,7 +377,7 @@ export function PremiumSection({ status, packs = [] }: { status: PremiumStatus; 
               aria-label="Premium benefits"
               className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
             >
-              {benefits(packs).map((b) => (
+              {benefits(packs, status.course_count ?? 0).map((b) => (
                 <li
                   key={b.title}
                   className="flex w-[86%] max-w-[320px] shrink-0 snap-start flex-col gap-4 rounded-2xl border border-border bg-surface/80 p-4 sm:w-auto sm:max-w-none"
@@ -403,7 +421,7 @@ export function PremiumToolsStrip({ name }: { name: string }) {
           </span>
           <div>
             <h2 id="home-premium-tools" className="font-semibold text-foreground">Your Premium tools</h2>
-            <p className="text-xs text-muted">{name || "Premium Career"} is active</p>
+            <p className="text-xs text-muted">{name || "Premium"} is active</p>
           </div>
         </div>
         <ul className="grid flex-1 grid-cols-2 gap-2 lg:grid-cols-4">

@@ -1,4 +1,4 @@
-"""Gives one learner Premium Career (e.g. a test account) without a payment.
+"""Gives one learner Premium (e.g. a test account) without a payment.
 
 Usage (Actions → Run a course setup script → grant_premium, "args" = user):
     python -m app.scripts.grant_premium <email or the part before @> [days, default 365]
@@ -68,7 +68,7 @@ async def main() -> None:
             )
             db.add(sub)
             until = sub.current_period_end
-            print(f"Gave {user.name} Premium Career for {days} days.")
+            print(f"Gave {user.name} Premium for {days} days.")
         await db.commit()
         print(f"Premium until {until:%d %b %Y}. Role: {user.role.value}.")
 

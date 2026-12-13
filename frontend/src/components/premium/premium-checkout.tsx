@@ -118,7 +118,7 @@ export function PremiumCheckout({
         amount: Math.round(Number(order.amount) * 100),
         currency: order.currency,
         name: "WebMagic Informatica",
-        description: period === "yearly" ? "Premium Career, 1 year" : "Premium Career, 30 days",
+        description: period === "yearly" ? "Premium, 1 year" : "Premium, 30 days",
         order_id: order.razorpay_order_id,
         handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           setBusy("Confirming payment…");
@@ -208,7 +208,9 @@ export function PremiumCheckout({
             "Renews every month by UPI AutoPay, card or e-mandate.",
             "Cancel anytime",
           )}
-        {option("monthly", "30-day pass", monthlyMoney, "One-time payment, no auto-renewal")}
+        {/* Owner, 13 Dec: no 30-day pass while monthly auto-pay is offered; it stays as the
+            monthly choice only when auto-pay can't be offered (Razorpay not set up). */}
+        {!offerAutopay && option("monthly", "30-day pass", monthlyMoney, "One-time payment, no auto-renewal")}
         {option(
           "yearly",
           "1-year pass",

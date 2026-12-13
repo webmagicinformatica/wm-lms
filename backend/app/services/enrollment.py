@@ -25,7 +25,7 @@ async def send_purchase_confirmation(db: AsyncSession, order: Order) -> None:
     api/routes/payments.py, the only three places an Order reaches PAID."""
     user = await db.get(User, order.user_id)
     if order.premium_days:
-        item_title = f"Premium Career ({'1 year' if order.premium_days >= 365 else f'{order.premium_days} days'})"
+        item_title = f"Premium ({'1 year' if order.premium_days >= 365 else f'{order.premium_days} days'})"
     elif order.mock_test_pack_id is not None:
         from app.models.mock_test import MockTestPack
 
@@ -82,6 +82,9 @@ async def enroll_user(
     award_rewards: bool = True,
 ) -> Enrollment:
     """Idempotent: returns the existing ACTIVE enrollment if one already exists.
+    A PREMIUM one (a course started on Premium) is upgraded in place to the
+    new source, so buying such a course keeps the learner's row and makes it
+    theirs for good.
 
     ``award_rewards=False`` skips the post-enrollment milestone sweep; callers
     enrolling into several courses at once (classrooms, carts) pass it and run
@@ -93,7 +96,17 @@ async def enroll_user(
             Enrollment.status == EnrollmentStatus.ACTIVE,
         )
     )
-    if existing is not None:
+    if existing is not None and not (
+        existing.source == EnrollmentSource.PREMIUM and source != EnrollmentSource.PREMIUM
+    ):
+        return existing
+    if existing is not None:  # PREMIUM -> owned (bought, free or granted)
+        existing.source = source
+        existing.order_id = order_id
+        if classroom_batch_id is not None:
+            existing.classroom_batch_id = classroom_batch_id
+        await db.commit()
+        await db.refresh(existing)
         return existing
 
     enrollment = Enrollment(
@@ -198,3 +211,33 @@ async def fulfill_order(db: AsyncSession, order: Order) -> None:
         )
 
     await send_purchase_confirmation(db, order)
+
+
+async def ensure_premium_enrollment(db: AsyncSession, user: User, course: Course) -> bool:
+    """Lists a course a subscriber opens in My Learning (Phase 9a): a PREMIUM
+    enrollment, only for learners, only for courses included in Premium, only
+    while a subscription is live, and only when they don't already have an
+    enrollment row for it. It grants nothing by itself (core/access.py).
+    Returns True when the learner has the course in My Learning afterwards.
+    Never sends an email or awards rewards; safe to call on every progress save."""
+    from sqlalchemy.dialects.postgresql import insert
+
+    from app.core.access import has_active_subscription
+    from app.models.user import Role
+
+    if user.role != Role.STUDENT or not course.included_in_subscription:
+        return False
+    row = await db.scalar(
+        select(Enrollment.status).where(Enrollment.user_id == user.id, Enrollment.course_id == course.id)
+    )
+    if row is not None:
+        return row == EnrollmentStatus.ACTIVE
+    if not await has_active_subscription(db, user.id):
+        return False
+    await db.execute(
+        insert(Enrollment)
+        .values(user_id=user.id, course_id=course.id, source=EnrollmentSource.PREMIUM, status=EnrollmentStatus.ACTIVE)
+        .on_conflict_do_nothing(constraint="uq_enrollment_user_course")
+    )
+    await db.commit()
+    return True

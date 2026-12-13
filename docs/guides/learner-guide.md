@@ -107,21 +107,28 @@ Open **Learn → Certifications → Mock tests**, or a certification's page.
   course leads to a certification, a **Get certified** card on your dashboard with your latest readiness
   score, and a link to the readiness check on job pages that ask for that certification.
 
-## Premium Career
+## Premium
 
-Three ways to pay on the Premium page:
+Premium includes **every course** on the site (with its labs, quizzes and certificate) for as long as your Premium is
+active, plus every certification mock test, jobs matched to your skills, the CV builder and AI mock interviews. Open
+any course and start; it appears in **My Learning** with a small **Premium** tag. If your Premium ends, those courses
+lock again (your progress is kept) until you renew, or you can buy a single course to keep it for good. When you buy a
+single course, the site first shows how it compares with Premium; choose **Buy just this course** to carry on.
 
-- **Monthly auto-pay, ₹399/month** (cancel anytime). You approve a mandate once in the Razorpay
-  window: **UPI AutoPay** (your UPI app), your **card**, or a **bank e-mandate**. The first ₹399 is paid straight
-  away and Premium starts at once; after that ₹399 is taken once a month, and Razorpay (or your UPI app/bank)
+Ways to pay on the Premium page:
+
+- **Monthly auto-pay, ₹499/month** (cancel anytime). You approve a mandate once in the Razorpay
+  window: **UPI AutoPay** (your UPI app), your **card**, or a **bank e-mandate**. The first ₹499 is paid straight
+  away and Premium starts at once; after that ₹499 is taken once a month, and Razorpay (or your UPI app/bank)
   tells you before each payment. You get a receipt by email each month. If you already have a pass, you're still
-  charged ₹399 the day you turn auto-pay on and every month after; those months are added after your pass ends, so
+  charged ₹499 the day you turn auto-pay on and every month after; those months are added after your pass ends, so
   you lose nothing.
-- **30-day pass, ₹399** and **1-year pass, ₹1,999**: paid once, they don't renew by themselves. Buying again adds
+- **1-year pass, ₹2,999**: paid once, it doesn't renew by itself (a **30-day pass, ₹499** is offered instead of
+  auto-pay only when auto-pay isn't available). Buying again adds
   the time to your current Premium.
 
-**Manage or cancel auto-pay**: **My Profile → Account & security → Premium Career** shows "Auto-pay on · renews
-<date> · ₹399/month". **Cancel auto-pay** (you confirm first) stops all future payments straight away, and you keep
+**Manage or cancel auto-pay**: **My Profile → Account & security → Premium** shows "Auto-pay on · renews
+<date> · ₹499/month". **Cancel auto-pay** (you confirm first) stops all future payments straight away, and you keep
 Premium until the end of the month you've already paid for; we email you to confirm. You can turn it on again from
 the Premium page any time.
 
@@ -225,7 +232,7 @@ and follow-ups** and **Pass expiry reminders** on or off in **My Profile → Not
 - **Premium in the site menu**: visitors and learners without Premium see a **Premium** link in the top
   bar and a Premium panel in the **Learn** menu. Members see **Your career tools** there instead (Jobs for
   you, CV Builder, Applications, Mock interviews).
-- **Homepage**: below **Popular courses**, visitors and free-plan learners see a **Premium Career** section
+- **Homepage**: below **Popular courses**, visitors and free-plan learners see a **Premium** section
   showing what Premium does (matched jobs, CV ATS check, AI cover letters, AI mock interviews, the AI tutor and
   every mock test), both prices (one-time, no auto-renewal) and one **Get Premium** button; on phones, swipe
   through the tiles to reach the price. Premium members see a short **Your Premium

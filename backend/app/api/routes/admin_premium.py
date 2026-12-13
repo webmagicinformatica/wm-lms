@@ -1,4 +1,4 @@
-"""Admin > Premium: one place for Premium Career passes (P3-01).
+"""Admin > Premium: one place for Premium passes (P3-01).
 
 GET  /api/admin/premium/members                  one row per learner who has (or had) a Premium pass,
                                                  with status, period, days left, source and onboarding;

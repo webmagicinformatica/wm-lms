@@ -313,7 +313,7 @@ async def send_readiness_email(
         )
     else:
         next_step = (
-            f"<p>Want to be sure before you book? Premium Career unlocks all {len(pack.exams)} full-length "
+            f"<p>Want to be sure before you book? Premium unlocks all {len(pack.exams)} full-length "
             f"{html.escape(pack.exam_code)} exams with every explanation, an AI tutor for your mistakes and a "
             f'study plan built from your weakest areas. <a href="{site}/premium?from=mock-email-{slug}">'
             "See Premium</a>.</p>"

@@ -517,7 +517,7 @@ async def ask_tutor(
 ) -> TutorAnswer:
     # Membership is checked before anything else: no AI call for non-members.
     if not await _is_member(db, user):
-        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="The AI tutor is part of Premium Career.")
+        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="The AI tutor is part of Premium.")
     attempt = await _graded_attempt(db, attempt_id, user)
     question = next((q for q in attempt.exam.questions if q.id == payload.question_id), None)
     if question is None:
@@ -626,7 +626,7 @@ async def study_plan(
     db: AsyncSession = Depends(get_db),
 ) -> StudyPlan:
     if not await _is_member(db, user):
-        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="The study plan is part of Premium Career.")
+        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="The study plan is part of Premium.")
     attempt = await _graded_attempt(db, attempt_id, user)
     pack = await db.scalar(
         select(MockTestPack).where(MockTestPack.id == attempt.exam.pack_id).options(*PACK_LOAD)

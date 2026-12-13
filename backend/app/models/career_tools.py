@@ -1,4 +1,4 @@
-"""Premium Career tools around applying for a job (app/services/career_tools.py).
+"""Premium tools around applying for a job (app/services/career_tools.py).
 
 - JobApplyKit: a learner's latest ATS check of their CV against one job and
   their AI cover letter for it (kept so reopening the page costs no AI call).

@@ -9,7 +9,7 @@ from sqlalchemy.orm import selectinload
 
 from app.api.routes.subscriptions import get_plan_definition
 from app.config import get_settings
-from app.core.access import get_live_subscription, has_active_subscription
+from app.core.access import get_live_subscription, has_active_subscription, owned_enrollment_clauses
 from app.core.deps import require_role
 from app.database import get_db
 from app.services.site_features import ensure_enrolment_open
@@ -87,11 +87,12 @@ async def _validate_course_target(db: AsyncSession, user: User, course_id: UUID)
     if course is None or course.status != CourseStatus.PUBLISHED:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
 
+    # A PREMIUM enrollment (started on Premium) doesn't own the course, so it can still be bought.
     existing_enrollment = await db.scalar(
         select(Enrollment).where(
             Enrollment.user_id == user.id,
             Enrollment.course_id == course.id,
-            Enrollment.status == EnrollmentStatus.ACTIVE,
+            *owned_enrollment_clauses(),
         )
     )
     if existing_enrollment is not None:

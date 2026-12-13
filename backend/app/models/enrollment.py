@@ -16,6 +16,9 @@ class EnrollmentSource(str, enum.Enum):
     FREE = "FREE"
     MANUAL = "MANUAL"
     PAID = "PAID"
+    # A course a Premium member started (Phase 9a): listed in My Learning, but
+    # it opens the course only while Premium is live (core/access.py).
+    PREMIUM = "PREMIUM"
 
 
 class EnrollmentStatus(str, enum.Enum):

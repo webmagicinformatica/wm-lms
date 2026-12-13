@@ -65,7 +65,7 @@ function buildStrengthItems(
     { label: "Portfolio link", done: Boolean(profile?.portfolio_url), href: "/student/profile?tab=career" },
   ];
   // CV upload is an old-plan perk (open to all while old plans are off; else a
-  // live PREMIUM subscription, Premium Career pass included) -- only
+  // live PREMIUM subscription, Premium pass included) -- only
   // count it for students who can add one.
   if (canAddCv) {
     items.push({ label: "CV uploaded", done: Boolean(profile?.resume_url), href: "/student/profile?tab=career" });
@@ -87,7 +87,7 @@ export default async function StudentProfilePage() {
   ]);
   // Premium email choices are shown to members (and to anyone whose pass
   // ended, so they can stop the "renew" reminders); never to admins.
-  // While Premium is on sale, Account & security shows the Premium Career card
+  // While Premium is on sale, Account & security shows the Premium card
   // (pass or monthly auto-pay, P7-04) instead of the old-plan Subscription card.
   const premiumCard = Boolean(premium?.enabled && !premium.is_admin);
   const showPremiumPrefs = Boolean(premium?.enabled && !premium.is_admin && (premium.active || subscription?.plan === "PREMIUM"));
@@ -522,7 +522,7 @@ export default async function StudentProfilePage() {
           <div className="flex flex-col gap-3">
             <input type="hidden" name="premium_section" value="1" />
             <div>
-              <h3 className="text-base font-semibold">Premium Career</h3>
+              <h3 className="text-base font-semibold">Premium</h3>
               <p className="mt-0.5 text-sm text-muted">
                 Your welcome email and receipts always arrive. We never send more than one Premium email a day, and
                 never between 9 pm and 8 am.
@@ -565,7 +565,7 @@ export default async function StudentProfilePage() {
             {premiumCard ? (
               premium?.active && (
                 <span className="rounded-full bg-accent/15 px-2.5 py-1 text-xs font-semibold text-foreground">
-                  {premium.name || "Premium Career"}
+                  {premium.name || "Premium"}
                 </span>
               )
             ) : (

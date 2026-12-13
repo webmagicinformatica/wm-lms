@@ -1,4 +1,4 @@
-"""CV upload parsing and the CV maker (Premium Career).
+"""CV upload parsing and the CV maker (Premium).
 
 - extract_text(): plain text from an uploaded PDF or Word (.docx) file.
 - parse_cv(): the active AI model turns that text into structured sections.

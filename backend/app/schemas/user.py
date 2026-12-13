@@ -150,7 +150,7 @@ class NotificationPreferences(BaseModel):
     reminders_email: bool
     new_courses_push: bool
     announcements_push: bool
-    # Premium Career (app/services/premium_notifications.py)
+    # Premium (app/services/premium_notifications.py)
     premium_tips_email: bool = True
     premium_value_alerts: bool = True
     premium_expiry_reminders: bool = True

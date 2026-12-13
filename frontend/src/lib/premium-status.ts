@@ -22,6 +22,8 @@ export type PremiumStatus = {
   autopay_available?: boolean;
   /** The visitor's auto-pay while it has a mandate or paid time left. */
   autopay?: AutopayStatus | null;
+  /** Published courses Premium opens (Phase 9a). */
+  course_count?: number;
 };
 
 /** `state`: active (renews), pending / halted (a payment failed),
@@ -52,8 +54,8 @@ export function shouldUpsell(status: PremiumStatus | null): boolean {
   return Boolean(status?.enabled && !status.active);
 }
 
-/** "₹399" from "399.00". */
+/** "₹499" from "499.00", "₹2,999" from "2999.00" (Indian digit grouping). */
 export function rupees(price: string | number | undefined): string {
   const n = Number(price ?? 0);
-  return `₹${Number.isInteger(n) ? n : n.toFixed(2)}`;
+  return `₹${n.toLocaleString("en-IN", { maximumFractionDigits: Number.isInteger(n) ? 0 : 2, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })}`;
 }

@@ -1,4 +1,4 @@
-"""Premium Career notifications (P2-23): what a member hears from us, and when.
+"""Premium notifications (P2-23): what a member hears from us, and when.
 
 What fires
   1. On purchase / grant (immediate): `premium_welcome` (receipt, what's
@@ -433,7 +433,7 @@ def _receipt_lines(
     *, renewed: bool, granted: bool, period: str, valid_until: str, amount_paid: str, paid_on: str
 ) -> str:
     e = html.escape
-    lines = [f"<strong>{'Added' if renewed else 'Plan'}:</strong> Premium Career, {e(period)}"]
+    lines = [f"<strong>{'Added' if renewed else 'Plan'}:</strong> Premium, {e(period)}"]
     if not granted:
         lines.append(f"<strong>Amount paid:</strong> {e(amount_paid)}")
         if paid_on:
@@ -486,18 +486,18 @@ async def send_receipt(
 
     if renewed and granted:
         title, body, url = (
-            "Premium Career extended",
-            f"Good news: your Premium Career pass has been extended to {valid_until}.",
+            "Premium extended",
+            f"Good news: your Premium pass has been extended to {valid_until}.",
             site_url("/student"),
         )
     elif renewed:
         title, body, url = (
-            "Premium Career renewed",
+            "Premium renewed",
             f"Thank you. Your pass now runs until {valid_until}.",
             site_url("/student"),
         )
     else:
-        title = "Welcome back to Premium Career" if returning else "Welcome to Premium Career"
+        title = "Welcome back to Premium" if returning else "Welcome to Premium"
         if steps and steps[0]["key"] == "setup":
             body = "Your pass is active. Start with the 3-minute setup so everything fits you."
         elif steps:
@@ -516,7 +516,7 @@ async def send_receipt(
     period = period_label(days)
     if granted:
         welcome_line = (
-            "the WebMagic team has given you a Premium Career pass. It's active now and everything is ready for you."
+            "the WebMagic team has given you a Premium pass. It's active now and everything is ready for you."
         )
         closing = "We'll remind you before your pass ends. Questions? Just reply to this email."
     else:
@@ -545,15 +545,15 @@ async def send_receipt(
             renewed=renewed, granted=granted, period=period, valid_until=valid_until, amount_paid=amount_paid, paid_on=paid_on
         ),
         "closing_note": closing,
-        "welcome_heading": "Welcome back to Premium Career" if returning else "Welcome to Premium Career",
+        "welcome_heading": "Welcome back to Premium" if returning else "Welcome to Premium",
         "welcome_line": welcome_line,
         "first_steps": _first_steps_html(steps, returning),
         "renewed_heading": "Your pass has been extended" if granted else "Thank you for renewing",
         "renewed_line": (
-            "good news: the WebMagic team has extended your Premium Career pass. The new time starts where your "
+            "good news: the WebMagic team has extended your Premium pass. The new time starts where your "
             "old pass ended, so you lose nothing."
             if granted
-            else "thank you. Your Premium Career pass has been extended. The new time starts where your old pass "
+            else "thank you. Your Premium pass has been extended. The new time starts where your old pass "
             "ended, so you lose nothing."
         ),
     }
@@ -1222,10 +1222,10 @@ async def _expiry_candidates(db: AsyncSession, now: datetime) -> Due:
         end_text = india_date(sub.current_period_end)
         if stage == "0d":
             copy = {
-                "expired_subject": "Your Premium Career pass has ended",
+                "expired_subject": "Your Premium pass has ended",
                 "expired_heading": "Your Premium pass has ended",
                 "expired_intro": (
-                    f"your Premium Career pass ended on {end_text}. Your CV, applications and interview history "
+                    f"your Premium pass ended on {end_text}. Your CV, applications and interview history "
                     "are saved, and your courses carry on as before. Renew any time to pick up where you left off."
                 ),
             }
@@ -1241,7 +1241,7 @@ async def _expiry_candidates(db: AsyncSession, now: datetime) -> Due:
                 "expired_subject": "Your CV and job matches are waiting for you",
                 "expired_heading": "Your CV and job matches are waiting",
                 "expired_intro": (
-                    f"your Premium Career pass ended on {end_text}. {missed}Your CV, applications and interview "
+                    f"your Premium pass ended on {end_text}. {missed}Your CV, applications and interview "
                     "history are all saved, so renewing picks up exactly where you left off."
                 ),
             }

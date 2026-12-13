@@ -32,7 +32,7 @@ export default async function CvPage({ searchParams }: { searchParams: Promise<{
           <p className="mt-1 text-sm text-muted">Build a recruiter-ready CV, pick a template and tailor it to every job.</p>
         </div>
         <UpgradeNudge
-          title="The CV Builder is part of Premium Career"
+          title="The CV Builder is part of Premium"
           text="Upload your CV or build one from your verified skills, then download it in six professional templates."
           perks={["Six ATS-friendly templates with your choice of colour", "AI rewrites your summary and bullets", "Tailor your CV to every job in one click"]}
           price={premium ? `${rupees(premium.monthly_price)} / 30 days` : undefined}

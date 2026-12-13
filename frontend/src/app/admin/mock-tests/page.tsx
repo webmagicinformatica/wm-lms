@@ -19,7 +19,7 @@ export default async function AdminMockTestsPage() {
         <p className="text-sm text-muted">
           Timed practice exams per certification: {packs.length} pack{packs.length === 1 ? "" : "s"}, {questions} questions.
           {premium
-            ? " Every pack is included in Premium Career; signed-in learners also get a free 15-question readiness check per pack. Learners who bought a pack before keep it."
+            ? " Every pack is included in Premium; signed-in learners also get a free 15-question readiness check per pack. Learners who bought a pack before keep it."
             : " Sold per certification while Premium is switched off; Premium members get every pack."}{" "}
           Open a pack to see and edit its questions, attempts and buyers.
         </p>

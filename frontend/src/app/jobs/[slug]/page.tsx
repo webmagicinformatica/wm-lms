@@ -42,7 +42,7 @@ export default async function JobDetailPage({
   const session = await getOptionalSession();
   const { slug } = await params;
   const job = await apiFetchOrNotFound<Job>(`/api/jobs/${slug}`);
-  // Premium Career: "Am I eligible?" readiness for signed-in learners.
+  // Premium: "Am I eligible?" readiness for signed-in learners.
   const readiness =
     session && (await getSiteFeatures()).premium_enabled
       ? await apiFetch<JobReadiness>(`/api/jobs/${slug}/readiness`).catch(() => null)

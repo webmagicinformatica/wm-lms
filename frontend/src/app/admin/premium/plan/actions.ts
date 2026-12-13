@@ -43,7 +43,7 @@ export async function updatePlanDefinitionAction(plan: SubscriptionPlan, formDat
   redirect(`${PLAN_PATH}?saved=legacy`);
 }
 
-/** Premium Career = the PREMIUM plan (name, 30-day and 1-year pass prices,
+/** Premium = the PREMIUM plan (name, 30-day and 1-year pass prices,
  * feature list shown on /premium) + the on-sale switch in Site Features. */
 export async function updatePremiumCareerAction(formData: FormData) {
   const features = String(formData.get("features") ?? "")
@@ -54,7 +54,7 @@ export async function updatePremiumCareerAction(formData: FormData) {
     await apiFetch<SubscriptionPlanDefinitionAdmin>("/api/admin/subscription-plans/PREMIUM", {
       method: "PATCH",
       body: JSON.stringify({
-        name: String(formData.get("name") ?? "").trim() || "Premium Career",
+        name: String(formData.get("name") ?? "").trim() || "Premium",
         price: String(formData.get("price") ?? "").trim(),
         yearly_price: String(formData.get("yearly_price") ?? "").trim(),
         features,

@@ -15,7 +15,7 @@ from sqlalchemy.orm import selectinload
 from app.core.deps import require_role
 from app.database import get_db
 from app.models.course import Course, CourseStatus, Lesson, Quiz, Section, SectionLesson, SectionQuiz
-from app.models.enrollment import Enrollment, EnrollmentStatus
+from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
 from app.models.certificate import Certificate, CertificateStatus
 from app.models.certification import Certification, CertificationCourse, CertificationStatus
 from app.models.lab import CourseLabAttachment, Lab
@@ -29,6 +29,7 @@ from app.schemas.student_dashboard import (
     ActivityDay,
     CourseRecommendation,
     EnrollmentCheck,
+    StartCourseOut,
     NextMilestone,
     StudentDashboardActivity,
     StudentEnrollmentSummary,
@@ -39,6 +40,7 @@ from app.schemas.student_dashboard import (
     UpNextLesson,
 )
 from app.services.milestone import count_completed_courses, count_earned_certificates
+from app.services.enrollment import ensure_premium_enrollment
 
 router = APIRouter(prefix="/api/student", tags=["student-dashboard"])
 
@@ -165,6 +167,7 @@ async def list_my_enrollment_summaries(
             StudentEnrollmentSummary(
                 enrollment_id=enrollment.id,
                 course_id=course.id,
+                via_premium=enrollment.source == EnrollmentSource.PREMIUM,
                 slug=course.slug,
                 title=course.title,
                 thumbnail_url=course.thumbnail_url,
@@ -194,15 +197,40 @@ async def check_my_enrollment(
     db: AsyncSession = Depends(get_db),
 ) -> EnrollmentCheck:
     """Cheap "is this student actively enrolled in this course?" for the
-    course page, instead of fetching every enrollment with its course tree."""
-    found = await db.scalar(
-        select(Enrollment.id).where(
+    course page, instead of fetching every enrollment with its course tree.
+    `enrolled` means owned; a PREMIUM enrollment is reported as `via_premium`."""
+    source = await db.scalar(
+        select(Enrollment.source).where(
             Enrollment.user_id == user.id,
             Enrollment.course_id == course_id,
             Enrollment.status == EnrollmentStatus.ACTIVE,
         )
     )
-    return EnrollmentCheck(course_id=course_id, enrolled=found is not None)
+    return EnrollmentCheck(
+        course_id=course_id,
+        enrolled=source is not None and source != EnrollmentSource.PREMIUM,
+        via_premium=source == EnrollmentSource.PREMIUM,
+    )
+
+
+@router.post("/courses/{course_id}/start", response_model=StartCourseOut)
+async def start_course_on_premium(
+    course_id: UUID,
+    user: User = Depends(require_role(Role.ADMIN, Role.STUDENT)),
+    db: AsyncSession = Depends(get_db),
+) -> StartCourseOut:
+    """"Start learning" for a subscriber (Phase 9a): adds a course included in
+    Premium to My Learning as a PREMIUM enrollment. 403 without a live pass."""
+    course = await db.get(Course, course_id)
+    if course is None or course.status != CourseStatus.PUBLISHED:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
+    if user.role != Role.STUDENT:
+        return StartCourseOut(course_id=course_id, in_my_learning=False)
+    if not await ensure_premium_enrollment(db, user, course):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="This course isn't included in a live Premium pass."
+        )
+    return StartCourseOut(course_id=course_id, in_my_learning=True)
 
 
 @router.get("/courses/{course_id}/up-next", response_model=list[UpNextLesson])

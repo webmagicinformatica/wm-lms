@@ -59,7 +59,7 @@ class User(Base):
     notify_reminders_email: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     notify_new_courses_push: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     notify_announcements_push: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
-    # Premium Career notifications (app/services/premium_notifications.py):
+    # Premium notifications (app/services/premium_notifications.py):
     # first-week tips, value alerts (job matches, application follow-ups,
     # "add these skills to your CV") and pass expiry reminders. The welcome /
     # renewal receipt always goes.

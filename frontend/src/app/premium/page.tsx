@@ -25,12 +25,13 @@ type PremiumStatus = {
   features: string[];
   autopay_available?: boolean;
   autopay?: AutopayStatus | null;
+  course_count?: number;
 };
 
 export const metadata: Metadata = pageMetadata({
-  title: "Premium Career",
+  title: "Premium",
   description:
-    "Go from course to job: every certification mock test, an AI course assistant, and career tools for job matching, CV building and interview prep.",
+    "Every course, every certification mock test, and career tools for job matching, CV building and interview prep, in one plan.",
   path: "/premium",
   // Its own link preview (opengraph-image.tsx), not the site-wide photo.
   image: "/premium/opengraph-image",
@@ -69,19 +70,26 @@ export default async function PremiumPage({ searchParams }: { searchParams: Prom
           <span className="w-fit rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
             {status.name}
           </span>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">From course to job, in one place.</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl">Every course, and everything that gets you hired.</h1>
           <p className="max-w-2xl text-lg text-muted">
-            Courses stay free. Premium adds what gets you hired: exam-ready practice, an AI tutor inside every course,
-            and career tools built around your verified skills.
+            {(status.course_count ?? 0) > 1 ? `All ${status.course_count} courses` : "Every course"} on the site, exam-ready
+            practice and career tools built around your verified skills. One plan, cancel or stop any time.
           </p>
           {!status.enabled && (
             <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-foreground">
               Admin preview: Premium is switched off in Site Features, so learners can&apos;t see this page yet.
             </p>
           )}
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {status.features.map(parseFeature).map((f) => (
-              <li key={f.title} className="flex gap-3 rounded-2xl border border-border bg-surface p-4">
+          <h2 id="premium-includes" className="text-xl font-bold text-foreground sm:text-2xl">Premium includes</h2>
+          <ul aria-labelledby="premium-includes" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {status.features.map(parseFeature).map((f, i) => (
+              <li
+                key={f.title}
+                className={`flex gap-3 rounded-2xl border p-4 ${
+                  // The first item (every course, Phase 9a) leads, full width.
+                  i === 0 ? "border-accent/50 bg-accent/10 sm:col-span-2" : "border-border bg-surface"
+                }`}
+              >
                 <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
                 <div>
                   <p className="flex flex-wrap items-center gap-2 font-semibold text-foreground">
@@ -172,8 +180,7 @@ export default async function PremiumPage({ searchParams }: { searchParams: Prom
                 {[
                   ...(status.autopay_available
                     ? [{ title: "Monthly auto-pay", price: `${formatMoney(status.monthly_price, "INR")}/month`, note: "Cancel anytime" }]
-                    : []),
-                  { title: "30-day pass", price: formatMoney(status.monthly_price, "INR"), note: "One-time payment" },
+                    : [{ title: "30-day pass", price: formatMoney(status.monthly_price, "INR"), note: "One-time payment" }]),
                   { title: "1-year pass", price: formatMoney(status.yearly_price, "INR"), note: "One-time payment" },
                 ].map((o, i) => (
                   <li

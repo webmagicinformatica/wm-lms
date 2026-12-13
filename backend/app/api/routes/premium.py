@@ -1,4 +1,4 @@
-"""Premium Career passes (app/services/premium.py).
+"""Premium passes (app/services/premium.py).
 
 GET  /api/premium          plan, prices and the caller's status
 POST /api/premium/order    buy a 30- or 365-day pass (verify via /api/orders/{id}/verify)
@@ -14,11 +14,13 @@ from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
 from app.core.deps import get_current_user_optional, require_role
 from app.database import get_db
+from app.models.course import Course, CourseStatus
 from app.models.order import Order, OrderStatus, PaymentMethod
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
 from app.models.user import Role, User
@@ -53,7 +55,7 @@ class AutopayStatus(BaseModel):
 
 class PremiumStatus(BaseModel):
     enabled: bool
-    name: str = "Premium Career"
+    name: str = "Premium"
     # "Title: description", optionally ending in "(coming soon)".
     features: list[str] = []
     monthly_price: Decimal
@@ -70,6 +72,8 @@ class PremiumStatus(BaseModel):
     # Monthly auto-pay (P7) can be offered: Premium on and Razorpay set up.
     autopay_available: bool = False
     autopay: AutopayStatus | None = None
+    # Published courses Premium opens (Phase 9a: "every course included").
+    course_count: int = 0
 
 
 class AutopayStart(BaseModel):
@@ -115,14 +119,24 @@ async def premium_status(
         onboarding_completed=bool(career and career.completed_at),
         onboarding_extras_needed=extras_needed(career),
         enabled=features.premium_enabled,
-        name=plan.name if plan else "Premium Career",
+        name=plan.name if plan else "Premium",
         features=list(plan.features or []) if plan else [],
         monthly_price=pass_price(plan, "monthly"),
         yearly_price=pass_price(plan, "yearly"),
         active=is_admin or sub is not None,
         active_until=sub.current_period_end if sub else None,
         is_admin=is_admin,
+        course_count=await _included_course_count(db),
     )
+
+
+async def _included_course_count(db: AsyncSession) -> int:
+    return await db.scalar(
+        select(func.count(Course.id)).where(
+            Course.status == CourseStatus.PUBLISHED,
+            Course.included_in_subscription.is_(True),
+        )
+    ) or 0
 
 
 @router.post("/order", response_model=OrderCreateResponse, status_code=201)

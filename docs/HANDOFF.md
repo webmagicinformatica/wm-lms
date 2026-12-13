@@ -13,7 +13,7 @@ Last updated: 30 Nov 2026.
 1. **Before starting any task, update `docs/TRACKER.md` first** (put it under "In progress now"), then do the work.
 2. **Update the necessary files in the same change**: docs, the tracker, admin help text.
 3. When something ships, move it to "Shipped" with its PR number; anything that needs the owner goes under "Needs you".
-4. **Only build what is sold now**: self-paced courses, mock tests and the **Premium Career** plan. Live classes,
+4. **Only build what is sold now**: self-paced courses, mock tests and the **Premium** plan (which includes every course marked "Included in Premium"). Live classes,
    classrooms, events, advisors and the older monthly subscription plans (Trial/Standard) are switched off. Don't add
    features or admin surface for them unless asked.
 5. The owner has authorised: open PRs, merge them and deploy without asking each time.
@@ -122,7 +122,7 @@ with Playwright screenshots (desktop + 390px phone, no horizontal scroll). For A
 | **Mock tests** (exam mode; included in Premium, sold per pack only while Premium is off; free 15-question readiness check; AI tutor + study plan for members; placement cards on course/lesson/dashboard/job pages) | `models/mock_test.py`, `routes/mock_tests.py`, `routes/mock_readiness.py`, `services/mock_readiness.py`, `services/mock_import.py`, `app/mock-tests`, `components/mock-tests` | Learning → Mock Tests (stats, readiness checks, question editor, JSON import). Everything: `docs/mock-tests.md` |
 | **Practice questions by topic** (P6-05, public, SEO): `/mock-tests/<slug>/practice/<domain-slug>`, 5–8 questions per domain with answers + explanations from `practice_sets()` (questions not in `readiness_questions()` or `sample_questions()`; a third of what's left, 5–8, evenly spaced; domains with < 7 (`PRACTICE_MIN_LEFT`) unused questions get no page). Quiz + BreadcrumbList JSON-LD, canonical, sitemap entries from `/api/public/sitemap-urls` (under the certifications toggle; the practice entries are cached in-process for 10 minutes and dropped when an admin edits or imports a pack or question). The closing button starts the readiness check in place (`pack_id` + `readiness` on the practice API). Pack pages target "<exam code> practice test" and list the topics (`practice_domains` on `GET /api/mock-tests/{slug}`). Adding questions to a pack can shift which questions a page shows | `services/mock_readiness.py` (`practice_sets`, `domain_slug`), `routes/mock_tests.py` (`GET /api/mock-tests/{slug}/practice/{domain}`), `routes/seo_settings.py`, `app/mock-tests/[slug]/practice/[domain]` | none (automatic per published pack) |
 | **Related YouTube video** (P6-06) on lessons and blog posts: `lessons.youtube_url`, `blog_posts.youtube_url` (migration `a6e2c8f4b1d7`), validated and normalised by `services/youtube.normalize_youtube_url` (`YoutubeUrl` Pydantic type; watch, youtu.be, shorts) and by the form's `pattern` (`lib/youtube.ts` `YOUTUBE_URL_PATTERN`). Shown with `components/ui/youtube-lite.tsx` (thumbnail from i.ytimg.com; iframe from youtube-nocookie.com only on click). On the lesson page it's skipped when it's the lesson's own video; for non-enrolled visitors it's only sent for free-preview lessons, like the rest of the content | `schemas/course.py`, `schemas/blog.py`, `app/courses/[slug]/lessons/[lessonId]`, `app/blog/[slug]` | content editor (lesson) → Related YouTube video; Learning → Blog → post → Related YouTube video |
-| **Premium Career** (₹399/month auto-pay, ₹399/30 days, ₹1,999/year; prices + feature list = the PREMIUM plan definition) | `services/premium.py`, `services/premium_autopay.py`, `routes/premium.py`, `app/premium` | Revenue → Premium (Members, Plan & prices, Revenue; backend `routes/admin_premium.py`) |
+| **Premium** (₹499/month auto-pay, ₹499/30 days only when auto-pay is unavailable, ₹2,999/year; prices + feature list = the PREMIUM plan definition; includes every course with `included_in_subscription`, see "Premium includes courses") | `services/premium.py`, `services/premium_autopay.py`, `routes/premium.py`, `app/premium` | Revenue → Premium (Members, Plan & prices, Revenue; backend `routes/admin_premium.py`) |
 | Premium onboarding (situation, target roles, CV, profile; P4-01 pay/CTC, skill ratings + weak areas, education, job-alert choice, WhatsApp stored only). Answers live in `career_profiles.answers` JSON (keys in `services/career_profile.py` FIELDS, no migration). `job_alerts` writes `users.premium_value_alerts` + `job_alert_prefs` (instant = both on, weekly = weekly only, off = weekly pref off). Wizard resumes at `answers.last_step`; `?extras=1` shows only the P4-01 steps; `?edit=1` shows only about + goal (Career home "Edit"; finish goes to `?updated=1`, no second complete); one-time "Complete your profile" card while `extras_needed()` (completed, none of the new fields, not dismissed; `POST /complete` sets the dismissed flag so new members never see it; never for admins). "Skip this step" resets that step's fields (`STEP_FIELDS`) to the saved values. Up to 12 skill ratings (422 beyond). Feeds: `job_fit_notes()` demotes jobs whose listed pay < expected CTC or min experience > estimate+1 (in `/api/career/matches` ranking), weak areas go into `describe()` for the AI interviewer/coach (`career_context(audience="employer")` for cover letters and CV tailoring leaves out CTC, self-ratings and weak areas), education fills an empty CV education section | `models/career_profile.py`, `routes/onboarding.py`, `app/student/onboarding`, `components/onboarding/career-fields.tsx`, Profile → Career profile (`career-details-form.tsx`) | Revenue → Premium → Members (onboarding column + summary) |
 | **Career home** (P4-02, `/student/career/home`, first Career sidebar item; locked preview for free learners) | `routes/career_home.py` (`GET /api/career/home`: top 3 matches, interview suggestion, applications by stage + follow-ups due after 7 days, latest mock attempt; P6-09: with no verified skill `has_verified_skills` is false, jobs are ranked by `rank_by_fit` (target role, no pay/experience mismatch, fewest missing skills) and `skills_to_learn` lists the skills the 10 best-fitting jobs ask for most, with a course for each), CV score computed on the page from `/api/cv` with `lib/cv.ts` | none |
 | Verified skills + job matching | `services/skills.py`, `routes/career.py`, `app/student/career` | Careers → Jobs (Candidates tab) |
@@ -164,11 +164,31 @@ Separate checks that are **not** "is Premium" (kept as they were, named for what
 
 | Check | Where | Who gets `True` |
 |---|---|---|
-| Course content | `has_course_access` (core/access.py) | admin; the course's instructor; active enrollment; any live subscription, including a Premium pass, for courses marked "included in subscription" |
+| Course content | `has_course_access` (core/access.py) | admin; the course's instructor; an owned (non-`PREMIUM`) active enrollment; any live subscription, including a Premium pass, for courses marked "included in subscription" |
 | Old-plan perks: CV upload on the profile, "Ask instructor" prompt | `has_old_plan_premium_perks` (core/access.py), `GET /api/me/old-plan-perks`, frontend `hasOldPlanPremiumPerks()` | admin, instructor; **everyone while old subscriptions are switched off**; otherwise a live PREMIUM subscription (old plan or a live Premium pass) |
 | Per-plan features (`job_board`, `instructor_connect`) | `has_plan_feature` / `require_plan_feature`, `GET /api/me/plan-features` | admin, instructor; `job_board` follows `has_premium` while Premium is on; everyone while old subscriptions are off; otherwise the flag of the live subscription's plan (a live Premium pass gets the PREMIUM plan's flags) |
 | Mock-test packs (full exams) | `pack_access` / `user_owns_pack` (routes/mock_tests.py) | admin; a paid order for the pack (kept for good); `has_premium` while Premium is on. New pack orders answer 409 while Premium is on |
 | Mock AI tutor, study plan | `_is_member` (routes/mock_readiness.py) | Premium on **and** `has_premium` (pack buyers get static explanations only) |
+
+### Premium includes courses (P9-02)
+
+- A course with `included_in_subscription` (course editor: "Included in Premium") is open to anyone with a live
+  Premium pass, through `has_course_access`. Untick it to sell a course only on its own.
+- **`PREMIUM` enrollments.** When a Premium member opens a lesson (`GET` lesson content with a course id), completes
+  one, or presses Start (`POST /api/student/courses/{id}/start`), `services/enrollment.ensure_premium_enrollment`
+  adds an enrollment with `source = PREMIUM` so the course is in My Learning with progress. It is a bookmark, **not
+  ownership**: `core/access.owned_enrollment_clauses()` (ACTIVE and source != PREMIUM) is what "owns this course"
+  means, in `has_course_access`, the payment and cart "already enrolled" checks and `GET .../enrollment` (`enrolled`
+  = owned, `via_premium` = the bookmark). When the pass ends the row stays, access stops, and the course page shows
+  "Your Premium has ended" with Renew and Buy.
+- **Buying a course you started on Premium** upgrades the same row in place (`enroll_user` sets source, order and
+  batch), so progress is kept and access no longer depends on the pass.
+- **Course page buy dialog.** `components/premium/premium-choice-gate.tsx` catches the first click on Buy / Add to cart
+  (sidebar and phone bar) and compares the course price against Premium (₹/month, number of included courses from
+  `GET /api/premium` `course_count`). "Buy just this course" carries on with the original click; "Get Premium" goes to
+  `/premium?from=course-buy-dialog`. Shown only while Premium is on sale and the course is included.
+- **Pricing page.** When monthly auto-pay is available the 30-day pass is not offered (Monthly auto-pay and 1-year
+  pass only); without auto-pay keys the 30-day pass is the monthly option.
 
 ### Premium notifications (P2-23)
 
@@ -207,7 +227,7 @@ run, a mock interview completed, an application past Saved) and `show` false for
 after `POST /api/premium/getting-started/dismiss` (stored in `users.premium_checklist_dismissed_at`). The daily admin
 report has a **Premium passes (N)** section (`new_members_between`: paid passes and admin grants, with name, plan,
 amount and a New / Renewal / Granted tag, plus the split under the heading). The dashboard hides the "Finish setting up
-Premium Career" banner while the Getting started card is showing.
+Premium" banner while the Getting started card is showing.
 
 Student dashboard: the sidebar is kept short (Dashboard; Learn: My Learning, Certificates, Browse Catalog; Career: Career & Jobs, Premium; Community). Rewards and Refer Friends have no sidebar entry; they open from the dashboard's Rewards strip (P2-18). Related pages are hubs with tabs (`components/student/hub-tabs.tsx`): **My Learning** = Courses / Paths & tracks / Bookmarks, **Career & Jobs** = Jobs for you / CV Builder / Applications / Mock interviews, **Rewards** = Milestones / Achievements / Leaderboard. "Paths & tracks" (`/student/my-courses/tracks`, API `GET /api/student/tracks`) returns `following` (tracks the learner started with **Start this track**, stored in `track_enrollments`), `touched` (not started, but the learner takes some of their courses) and `recommended` (ranked by shared tags), each with per-course progress (P2-19). The dashboard home (`app/student/page.tsx`, P2-17) has no hub tabs: it is built from `components/student/dashboard/*` (Continue card or new-learner welcome, Today panel, Career snapshot, two track slots filled from following then touched then recommended, keep learning, rewards strip with Refer a friend, saved lessons/live sessions), with every read done in parallel by `lib/student-dashboard.ts` so one failing endpoint only hides its own card. Its Career snapshot's locked state is the page's only upgrade prompt.
 
@@ -357,7 +377,7 @@ Admins and instructors only. Spec and security model: the docstring of `backend/
   (`{"status": "duplicate"}`, still taking the event's `charge_at` as the next debit), so the checkout return and any number of webhook replays count once. Each payment
   also writes a PAID `Order` (`premium_days`=30) linked from the charge row, so Orders, Premium revenue, the funnel and
   the daily report see the money.
-- **Cancel (P7-04).** `POST /api/premium/autopay/cancel` (My Profile → Account & security → Premium Career) and
+- **Cancel (P7-04).** `POST /api/premium/autopay/cancel` (My Profile → Account & security → Premium) and
   `POST /api/admin/premium/members/{subscription_id}/cancel-autopay` (Admin → Premium → Members → Manage). Razorpay
   is called first (`cancel_at_cycle_end=0`: the mandate stops now; our access is tracked locally, so cycle-end
   cancellation would only leave a window for one more debit); if Razorpay fails nothing changes locally (502).
@@ -527,7 +547,7 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
 **Actions → Run a course setup script → Run workflow**, pick the script, fill `args` if it takes any.
 Full list and arguments: `docs/admin-scripts.md`. Most useful:
 
-- `grant_premium` (args `dab8106` or `someone@example.com 30`): give a learner Premium Career without payment.
+- `grant_premium` (args `dab8106` or `someone@example.com 30`): give a learner Premium without payment.
 - `generate_job_assessments`: AI assessments for all published jobs.
 - `import_mock_tests`: load question banks from `backend/app/scripts/data/mock_tests/`.
 - `clear_error_logs` (args `--before 2026-11-30`, then add `--apply`): delete Error log rows from before a day

@@ -19,8 +19,8 @@ export function showAskInstructor(liveTrainingEnabled: boolean, role: Role | nul
  * Premium plan's perks are open to this user, otherwise an upgrade prompt. */
 export async function AskInstructorContent({ course }: { course: CourseCatalogDetail }) {
   // Old-plan perk (open to all while old subscriptions are off; otherwise a
-  // live PREMIUM subscription, which a Premium Career pass also is), not the
-  // Premium Career rule; booking itself is gated by the instructor_connect
+  // live PREMIUM subscription, which a Premium pass also is), not the
+  // Premium rule; booking itself is gated by the instructor_connect
   // plan feature on the backend.
   if (!(await hasOldPlanPremiumPerks())) {
     return (

@@ -65,6 +65,7 @@ from app.schemas.quiz import (
 from app.services.certificate import check_and_issue_for_course
 from app.services.rewards import award_progress_rewards
 from app.services.enrollment_stats import course_enrollment_counts
+from app.services.enrollment import ensure_premium_enrollment
 from app.services.notifications import touch_activity
 from app.services.premium_notifications import course_progress_saved
 from app.services.review_quality import review_problem
@@ -242,6 +243,11 @@ async def get_lesson_content(
 
     link = await authorize_lesson_access(db, lesson, course_id, user)
     await touch_activity(db, user)
+    if user is not None and course_id is not None and user.role == Role.STUDENT:
+        # A subscriber opening a lesson gets the course in My Learning (Phase 9a).
+        course = await db.get(Course, course_id)
+        if course is not None:
+            await ensure_premium_enrollment(db, user, course)
 
     completed = False
     bookmarked = False
@@ -397,6 +403,11 @@ async def set_lesson_progress(
         await db.delete(existing)
 
     await db.commit()
+    if payload.completed and course_id is not None:
+        # A subscriber learning a course gets it in My Learning (Phase 9a).
+        course = await db.get(Course, course_id)
+        if course is not None:
+            await ensure_premium_enrollment(db, user, course)
 
     issued_certificates = []
     awarded_milestones = []

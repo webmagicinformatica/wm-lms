@@ -1,4 +1,4 @@
-"""Premium Career: ATS check + cover letter per job, application tracker and
+"""Premium: ATS check + cover letter per job, application tracker and
 weekly job alerts, AI mock interviews (app/services/career_tools.py)."""
 
 from datetime import datetime, timezone

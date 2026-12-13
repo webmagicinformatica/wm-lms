@@ -55,12 +55,17 @@ KNOWN_SOURCES = {
     "dashboard-career", "course-jobs", "course-complete", "course-career", "cv-builder", "job-readiness",
     "job-match", "jobs-locked", "career-locked", "lesson", "lesson-ai", "lesson-jobs", "mock-catalog",
     "expiry-email", "autopay-email", "profile-premium", "premium-page", "login",
+    "course-buy-dialog", "course-premium", "course-renew", "home-premium",
 }
 KNOWN_PREFIXES = ("mock-result-", "mock-email-", "mock-")
 _TAG = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
 
 SOURCE_LABELS = {
     "home": "Homepage",
+    "home-premium": "Homepage Premium section",
+    "course-buy-dialog": "Course page: pop-up before buying",
+    "course-premium": "Course page: Premium option",
+    "course-renew": "Course page: renew to continue",
     "nav": "Header link",
     "nav-mega": "Learn menu",
     "nav-mobile": "Phone menu",

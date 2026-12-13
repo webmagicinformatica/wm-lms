@@ -286,7 +286,7 @@ async def pack_access(db: AsyncSession, user: User | None, pack_id: UUID) -> str
         return None
     if user.role == Role.ADMIN:
         return "admin"
-    # Premium Career includes every mock-test pack.
+    # Premium includes every mock-test pack.
     if (await get_site_features(db)).premium_enabled and await has_premium(db, user):
         return "premium"
     bought = await db.scalar(
@@ -304,7 +304,7 @@ async def user_owns_pack(db: AsyncSession, user: User | None, pack_id: UUID) -> 
 
 
 PREMIUM_ONLY = (
-    "Mock tests are now included in Premium Career and are no longer sold one by one. "
+    "Mock tests are now included in Premium and are no longer sold one by one. "
     "Get Premium to unlock every mock test."
 )
 
@@ -718,7 +718,7 @@ async def start_attempt(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Exam not found")
     if not await user_owns_pack(db, user, exam.pack_id):
         detail = (
-            "Full mock exams are part of Premium Career. Get Premium to start this exam."
+            "Full mock exams are part of Premium. Get Premium to start this exam."
             if (await get_site_features(db)).premium_enabled
             else "Buy the mock tests to start this exam"
         )

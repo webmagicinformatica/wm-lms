@@ -134,7 +134,7 @@ export default async function HomePage() {
     getHomepageSettings(),
   ]);
 
-  // Premium Career (P2-21): the full pitch for visitors and free learners,
+  // Premium (P2-21): the full pitch for visitors and free learners,
   // a tools strip for members, nothing for admins/instructors or when
   // Premium is switched off.
   const showPremiumPitch = premiumAudience && !!premium && !premium.is_admin && shouldUpsell(premium);
@@ -416,7 +416,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Premium Career: after the first course rail, where it gets seen.
+      {/* Premium: after the first course rail, where it gets seen.
           (Falls back to here even if the rail is empty.) */}
       {premiumBlock}
 

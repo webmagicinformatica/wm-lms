@@ -13,6 +13,7 @@ from app.models.batch import BatchStatus
 from app.models.cart_checkout import CartCheckout
 from app.models.course import Course, CourseStatus
 from app.models.enrollment import Enrollment, EnrollmentSource, EnrollmentStatus
+from app.core.access import owned_enrollment_clauses
 from app.models.order import Order, OrderStatus, PaymentMethod
 from app.models.classroom import Classroom, ClassroomBatch, ClassroomStatus
 from app.models.razorpay_payment import RazorpayPayment, RazorpayPaymentStatus
@@ -44,11 +45,12 @@ async def _create_course_order(
     if course is None or course.status != CourseStatus.PUBLISHED:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
 
+    # A PREMIUM enrollment (started on Premium) doesn't own the course, so it can still be bought.
     existing = await db.scalar(
         select(Enrollment).where(
             Enrollment.user_id == user.id,
             Enrollment.course_id == course.id,
-            Enrollment.status == EnrollmentStatus.ACTIVE,
+            *owned_enrollment_clauses(),
         )
     )
     if existing is not None:
