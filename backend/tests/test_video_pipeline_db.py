@@ -366,6 +366,7 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     uid = up["upload_id"]
                     assert f"/video-pipeline/{l1}/{uid}.mp4?" in up["video_put_url"] and "sig=" in up["video_put_url"]
                     assert f"/video-pipeline/{l1}/{uid}.vtt?" in up["captions_put_url"]
+                    assert f"/video-pipeline/{l1}/{uid}.chapters.vtt?" in up["chapters_put_url"] and "sig=" in up["chapters_put_url"]
                     expires = datetime.fromisoformat(up["expires_at"])
                     assert timedelta(hours=1, minutes=59) < expires - datetime.now(UTC) <= timedelta(hours=2)
                     row = await db.get(VideoPipelineLesson, l1)
@@ -416,6 +417,10 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     public = LessonPublicRead.from_lesson(loaded)
                     assert public.captions_url and f"/video-pipeline/{l1}/{uid}.vtt?" in public.captions_url
                     assert public.video_url.startswith(first_url + "?")
+                    assert public.chapters_url and f"/video-pipeline/{l1}/{uid}.chapters.vtt?" in public.chapters_url
+                    chap = storage.playable_chapters_url(first_url)
+                    assert chap and f"/video-pipeline/{l1}/{uid}.chapters.vtt?" in chap and "sp=r" in chap
+                    assert parse_qs(urlsplit(chap).query)["rsct"] == ["text/vtt"]
                     cap = storage.playable_captions_url(first_url)
                     assert cap and f"/video-pipeline/{l1}/{uid}.vtt?" in cap and "sp=r" in cap
                     play = storage.playable_video_url(first_url)
@@ -437,6 +442,7 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                         f"{account}/{container}/video-pipeline/{str(l1).upper()}/{uid}.mp4",
                     ):
                         assert storage.playable_captions_url(bad_url) is None, bad_url
+                        assert storage.playable_chapters_url(bad_url) is None, bad_url
                         assert storage.playable_video_url(bad_url) == bad_url
 
                     # A re-render replaces our own Blob video (the old files are deleted).
@@ -446,7 +452,9 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     pipe.missing.add(f"video-pipeline/{l1}/{uid}.vtt")  # a missing blob is fine
                     r = await client.post(f"{BASE}/lessons/{l1}/attach", headers=tok, json={"source": "blob", "upload_id": uid2})
                     assert r.status_code == 200
-                    assert pipe.deleted == [f"video-pipeline/{l1}/{uid}.mp4", f"video-pipeline/{l1}/{uid}.vtt"]
+                    assert pipe.deleted == [
+                        f"video-pipeline/{l1}/{uid}.mp4", f"video-pipeline/{l1}/{uid}.vtt", f"video-pipeline/{l1}/{uid}.chapters.vtt",
+                    ]
                     await db.refresh(lesson)
                     assert lesson.duration_seconds == 312  # kept when not sent
 
@@ -455,7 +463,9 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     uid3 = (await client.post(f"{BASE}/lessons/{l1}/upload", headers=tok)).json()["upload_id"]
                     assert pipe.deleted == []  # uid2 is the lesson's video: kept
                     uid4 = (await client.post(f"{BASE}/lessons/{l1}/upload", headers=tok)).json()["upload_id"]
-                    assert pipe.deleted == [f"video-pipeline/{l1}/{uid3}.mp4", f"video-pipeline/{l1}/{uid3}.vtt"]
+                    assert pipe.deleted == [
+                        f"video-pipeline/{l1}/{uid3}.mp4", f"video-pipeline/{l1}/{uid3}.vtt", f"video-pipeline/{l1}/{uid3}.chapters.vtt",
+                    ]
 
                     # YouTube: the id is checked, then the Blob copy is deleted.
                     for yid in ("short", "abcdefghijk!", "abc defghij", "../../etc/pa"):
@@ -469,12 +479,16 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     assert r.status_code == 200, r.text
                     assert r.json() == {"attached": True, "video_url": "https://www.youtube.com/watch?v=dQw4w9WgX-_"}
                     assert set(pipe.deleted) == {
-                        f"video-pipeline/{l1}/{uid2}.mp4", f"video-pipeline/{l1}/{uid2}.vtt",
-                        f"video-pipeline/{l1}/{uid4}.mp4", f"video-pipeline/{l1}/{uid4}.vtt",
+                        f"video-pipeline/{l1}/{uid2}.mp4", f"video-pipeline/{l1}/{uid2}.vtt", f"video-pipeline/{l1}/{uid2}.chapters.vtt",
+                        f"video-pipeline/{l1}/{uid4}.mp4", f"video-pipeline/{l1}/{uid4}.vtt", f"video-pipeline/{l1}/{uid4}.chapters.vtt",
                     }
                     await db.refresh(lesson)
                     assert lesson.video_provider == VideoProvider.YOUTUBE and lesson.duration_seconds == 300
                     assert storage.playable_captions_url(lesson.video_url) is None
+                    assert storage.playable_chapters_url(lesson.video_url) is None
+                    assert LessonPublicRead.from_lesson(
+                        await db.scalar(select(Lesson).where(Lesson.id == l1).options(selectinload(Lesson.resources)))
+                    ).chapters_url is None
                     await db.refresh(row)
                     assert row.status == "youtube" and row.youtube_id == "dQw4w9WgX-_"
 

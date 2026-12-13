@@ -39,6 +39,8 @@ class UploadOut(BaseModel):
     upload_id: UUID
     video_put_url: str
     captions_put_url: str
+    # WebVTT chapters (one cue per chapter); optional, same expiry as the others.
+    chapters_put_url: str
     expires_at: datetime
 
 
