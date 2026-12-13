@@ -9,6 +9,8 @@
 - CourseGenItem: one lesson or lab of an approved outline (or one existing
   lesson an editor action works on), its AI outputs,
   where it was written (lesson_id / quiz_id) and its video render state.
+- VideoPipelineLesson: Phase 8d, a lesson the external video pipeline
+  claimed or attached a video to (docs/course-studio.md "Video pipeline").
 - AIUsageLog: every AI call the studio makes, with tokens and cost in rupees,
   so the spend stops can be checked before each call.
 """
@@ -70,6 +72,12 @@ class CourseStudioSettings(Base):
     encrypted_github_token: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     encrypted_render_secret: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     render_enabled: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # Phase 8d video pipeline: sha256 hex of the X-Pipeline-Token (the token
+    # itself is shown once and never stored), its last 4 characters for the
+    # settings page, and the courses whose lessons get videos first.
+    pipeline_token_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    pipeline_token_hint: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    pipeline_course_ids: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
 
 
@@ -194,3 +202,23 @@ class AIUsageLog(Base):
     item_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("course_gen_items.id", ondelete="SET NULL"), nullable=True
     )
+
+
+PIPELINE_STATUSES = ("claimed", "blob", "youtube", "released")
+
+
+class VideoPipelineLesson(Base):
+    """Phase 8d: one lesson the external video pipeline claimed (or attached a
+    video to). A claim holds the lesson for 7 days; upload_id names the
+    latest Blob upload (video-pipeline/{lesson_id}/{upload_id}.mp4/.vtt)."""
+
+    __tablename__ = "video_pipeline_lessons"
+    __table_args__ = (Index("ix_video_pipeline_lessons_status", "status"),)
+
+    lesson_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("lessons.id", ondelete="CASCADE"), primary_key=True)
+    claimed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    status: Mapped[str] = mapped_column(String(10), default="claimed", server_default="claimed")
+    upload_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    youtube_id: Mapped[str | None] = mapped_column(String(11), nullable=True)
+    attached_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)

@@ -336,6 +336,20 @@ the stops, the brand name shown in videos ("WebMagic Informatica") and **style n
    one replaces it.
 3. Switch **Video rendering is on** and save.
 
+**Video pipeline** (Settings → AI course studio → Video pipeline): gives text-only lessons a narrated video without
+using the Azure credit, even while the studio is off. A scheduled Claude session writes the scripts, GitHub renders
+the videos, and each one goes on its lesson (and to YouTube, unlisted, once that's set up). It also writes outlines
+for empty coming-soon courses. It only adds videos to lessons that have none (and may redo its own video for 3
+days after adding it); it can't publish anything or change a video someone else added. A lesson used in several
+courses gets the video in all of them; lessons also used in an archived course are left alone.
+1. Press **Generate token** and copy the token (it's shown once). Save it as the GitHub secret `LMS_PIPELINE_TOKEN` in
+   `webmagicinformatica/wm-course-renderer` (Settings → Secrets and variables → Actions), and in Claude's credential
+   form with host `api.webmagicinformatica.com` and header `X-Pipeline-Token`.
+2. Under **Courses first**, add the courses that should get videos first, put them in order and press **Save order**.
+   After them come coming-soon courses, then drafts, then published courses.
+3. **Progress** shows lessons waiting, being made, on the site, on YouTube, and empty courses.
+4. **Revoke** stops the pipeline straight away; **Generate a new token** replaces the old one (update both places).
+
 ### Mock tests
 
 - Mock tests are **included in Premium** while Premium is switched on: the list shows "Included in Premium"

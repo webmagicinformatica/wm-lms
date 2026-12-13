@@ -5,8 +5,9 @@ import { AdminPage } from "@/components/admin/admin-page";
 import type { AIProviderRow } from "@/components/admin/ai-models-manager";
 import { StudioSettingsForm } from "@/components/admin/course-studio/settings-form";
 import { CARD, SpendMeter } from "@/components/admin/course-studio/ui";
+import { VideoPipelineCard } from "@/components/admin/course-studio/video-pipeline-card";
 import { apiFetch } from "@/lib/api-client";
-import { inr, type StudioSettings, type StudioUsage } from "@/lib/course-studio";
+import { inr, type PipelineStatus, type StudioSettings, type StudioUsage } from "@/lib/course-studio";
 import { requireRole } from "@/lib/dal";
 
 export const metadata: Metadata = { title: "AI course studio" };
@@ -19,12 +20,21 @@ async function loadProviders(): Promise<AIProviderRow[] | null> {
   }
 }
 
+async function loadPipelineStatus(): Promise<PipelineStatus | null> {
+  try {
+    return await apiFetch<PipelineStatus>("/api/admin/course-studio/pipeline-status");
+  } catch {
+    return null;
+  }
+}
+
 export default async function CourseStudioSettingsPage() {
   await requireRole("ADMIN");
-  const [settings, usage, providers] = await Promise.all([
+  const [settings, usage, providers, pipeline] = await Promise.all([
     apiFetch<StudioSettings>("/api/admin/course-studio/settings"),
     apiFetch<StudioUsage>("/api/admin/course-studio/usage"),
     loadProviders(),
+    loadPipelineStatus(),
   ]);
 
   return (
@@ -32,7 +42,8 @@ export default async function CourseStudioSettingsPage() {
       title="AI course studio"
       description={
         <p className="max-w-3xl">
-          Which models write the courses, how much they may spend, the house style and video rendering. Limits apply from the
+          Which models write the courses, how much they may spend, the house style, video rendering and the video
+          pipeline. Limits apply from the
           next AI call; a job over a limit pauses itself instead of failing.{" "}
           <Link href="/admin/settings" className="text-accent hover:text-accent-hover">
             All settings
@@ -41,7 +52,16 @@ export default async function CourseStudioSettingsPage() {
       }
     >
       <div className="grid min-w-0 grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,48rem)_minmax(0,22rem)]">
-        <StudioSettingsForm initial={settings} providers={providers} />
+        <div className="flex min-w-0 flex-col gap-6">
+          <StudioSettingsForm initial={settings} providers={providers} />
+          <VideoPipelineCard
+            key={settings.pipeline_course_ids.join(",")}
+            hasToken={settings.has_pipeline_token}
+            tokenHint={settings.pipeline_token_hint}
+            courseIds={settings.pipeline_course_ids}
+            status={pipeline}
+          />
+        </div>
         <div className="flex min-w-0 flex-col gap-6 xl:sticky xl:top-4">
           <SpendMeter usage={usage} billingDay={settings.billing_day} compact />
           {usage.by_model.length > 0 && (

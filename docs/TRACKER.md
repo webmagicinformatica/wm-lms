@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 8b/8c · AI inside the editors, paths and certifications** (8a shipped 13 Dec; waiting on Y-24, Y-25) · Updated 13 Dec 2026
+**Current: Phase 8d · Video pipeline (Claude writes, GitHub renders, YouTube hosts)** (8a–8c shipped 13 Dec; waiting on Y-24, Y-25, Y-21) · Updated 13 Dec 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 131 | 1 | 5 | 19 |
+| 133 | 4 | 5 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -34,7 +34,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 |---|---|---|
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
-| Y-21 | Later (P8-06): sign the LMS in to the dabeer.ai YouTube channel once | Admin |
+| Y-21 | **YouTube upload setup** (P8-20, once): Google Cloud project → enable **YouTube Data API v3** → OAuth consent screen (External, **publish to production**) → OAuth client (Desktop app) → run the renderer's `youtube-auth` helper and sign in as the dabeer.ai channel → add `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` as Actions secrets in `wm-course-renderer` → tick **YouTube upload is on** in Settings → AI course studio | Admin + Google |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
@@ -135,7 +135,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-03 | done | 8A: AI spend caps (daily, monthly) and a per-course cost readout (#148) | Backend | Claude |
 | P8-04 | done | 8B: renderer engine in `wm-course-renderer`: scene templates, Kokoro narration, timing, render, mix, captions (#148) | Renderer | Claude |
 | P8-05 | done | 8B: LMS ↔ GitHub Actions: start a render per lesson, secret-token lesson fetch, upload to Blob, callback (#148) | Full stack | Claude |
-| P8-06 | todo | 8B-3: YouTube upload queue within daily limits; lesson video → YouTube link; delete Blob copy (needs the owner's YouTube sign-in) | Backend | Claude |
+| P8-06 | in_progress | 8B-3: YouTube upload queue within daily limits; lesson video → YouTube link; delete Blob copy (now part of 8d: P8-19, P8-20) | Backend | Claude |
 | P8-07 | todo | 8C: labs (after P8-00c) | Full stack | Claude |
 | P8-08 | done | Docs: HANDOFF, admin guide, CHANGELOG, testing report (`testing/p8-course-studio.md`) (#148) | Docs | Claude |
 | P8-09 | todo | Move DB backups (and certificates) out of `lms-files`: that container allows anonymous blob reads, so they rely on unguessable names only | Backend | Claude |
@@ -147,6 +147,11 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-15 | done | 8c UI: Start with AI on new path/certification, proposal review, Create missing course with AI, Improve with Keep/Discard, domain coverage map (PR #149) | Frontend | Claude |
 | P8-16 | done | 8b/8c docs, tests, screenshots, independent review (PR #149) | Docs | Claude |
 | P8-17 | done | Owner request (13 Dec): "can't find any of the AI settings" in the course editor. While the studio is off, admins now see an "AI tools are switched off · Turn it on in Settings" card in the curriculum (PR #150) | Frontend | Claude |
+| P8-18 | done | Decision (13 Dec): video pipeline with no Azure credit ("You do it"). Claude writes, GitHub renders in the public renderer repository, YouTube hosts unlisted. 30 a day by default, gaps only, outlines go in without review | Decision | You |
+| P8-19 | done | 8d LMS: `/api/video-pipeline` with its own token (claim lessons, upload links, attach Blob or YouTube, list empty courses, import an outline), plus a Video pipeline card in Settings | Full stack | Claude (#151) |
+| P8-20 | in_progress | 8d renderer: daily workflow (render N jobs from `jobs/`, Blob, YouTube unlisted with captions, attach), `youtube-auth` helper, script guide | Renderer | Claude |
+| P8-21 | in_progress | 8d content: the daily Claude writing session (scheduled task), plus the first course written (Azure Foundation) | Content | Claude |
+| P8-22 | todo | 8d docs, tests, review | Docs | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
 

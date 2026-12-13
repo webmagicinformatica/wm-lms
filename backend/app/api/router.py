@@ -78,6 +78,7 @@ from app.api.routes import course_reviews
 from app.api.routes import premium_funnel, two_factor
 from app.api.routes import course_studio, course_studio_editor, course_studio_render
 from app.api.routes import course_studio_paths
+from app.api.routes import video_pipeline
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -160,3 +161,4 @@ api_router.include_router(course_studio.router)
 api_router.include_router(course_studio_editor.router)
 api_router.include_router(course_studio_render.router)
 api_router.include_router(course_studio_paths.router)
+api_router.include_router(video_pipeline.router)

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 15** · 13 Dec 2026
+**Version 16** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -467,6 +467,47 @@ spends from the same studio limits.
   - Course matching uses titles, descriptions and section/lesson titles, so the model never invents course ids:
     ids are checked against the database before anything is saved.
 
+### Phase 8d · Video pipeline: Claude writes, GitHub renders, YouTube hosts · improved before building (v16)
+
+Owner (13 Dec): "For all the courses on the website, create the necessary outline and schedule the jobs in GitHub
+for rendering and uploading to YouTube … upload to YouTube with titles and content … link back to the website."
+Then: "Who told you to use my credit? You do it." So nothing here calls Azure OpenAI. Answers: fill gaps only,
+uploads unlisted, outlines approved automatically, the scripts live in the public renderer repository, and 30 a day
+(a setting up to 100: "If it's 100 a day, why limit ourselves to 9").
+
+- **What's there (13 Dec):**
+  - The 4 published courses already have every video.
+  - 24 coming-soon courses have about 1,700 written lessons and no videos.
+  - 26 coming-soon courses are empty, including Azure Foundation and Google Cloud Foundation.
+- **Facts checked (13 Dec, Google's revision history):**
+  - `videos.insert` has its own bucket of 100 uploads a day (1 Jun 2026).
+  - Unverified projects are no longer locked to private (2 Nov 2026).
+  - Captions cost 400 units from the 10,000-unit pool.
+- **Who does what:**
+  1. **Writing (a daily scheduled Claude Code session, the owner's Claude plan):**
+     - It claims the next lessons from the LMS and writes a narration script and scene plan for each, from the
+       lesson's own text, following `docs/script-guide.md` in the renderer repository.
+     - It validates each with the renderer, then commits `jobs/<course>/<nnn>-<lesson_id>.json`.
+     - Each day it also writes the outline and lesson text for one empty course and imports it.
+  2. **Rendering (a daily GitHub Actions run in `wm-course-renderer`, free on a public repository):**
+     - It renders up to *N* pending jobs in parallel (Kokoro Fenrir voice, WebMagic Informatica branding).
+     - It uploads the MP4 and `.vtt` to Blob storage through write links from the LMS and attaches them, so the
+       video shows on the site straight away.
+     - With YouTube set up, it uploads the video unlisted with a title, a description that links back to the
+       course, tags and captions. It then tells the LMS, which switches the lesson to YouTube and deletes the Blob
+       copy.
+     - Its progress goes into `state/published.json`.
+  3. **The LMS** (`/api/video-pipeline`, its own token, in the `X-Pipeline-Token` header):
+     - The admin generates the token in Settings → AI course studio → Video pipeline; only its hash is stored.
+     - The token can do only these things: claim lessons that need a video, get upload links, attach a Blob or
+       YouTube video to a lesson that has no other video, list empty coming-soon courses, and import an outline
+       into an empty one.
+     - It can't publish anything, and it can't change a lesson that already has a video.
+- **Owner setup:**
+  1. Generate the pipeline token, then save it twice: as the GitHub secret `LMS_PIPELINE_TOKEN`, and in the Claude
+     credential form (host `api.webmagicinformatica.com`, header `X-Pipeline-Token`).
+  2. For YouTube (Y-21): an OAuth client and refresh token, saved as `YT_*` GitHub secrets.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
@@ -497,6 +538,7 @@ spends from the same studio limits.
 | 12 Dec | AI course studio: text on Azure AI Foundry (owner's credit, capped in the LMS); videos from scene templates with Kokoro `am_fenrir` narration (no cloned voice), rendered on GitHub Actions in the public repo `webmagicinformatica/wm-course-renderer`; WebMagic Informatica branding on the dabeer.ai YouTube channel; Blob copy deleted once YouTube has the video. |
 | 13 Dec | All AI course text runs on models the **Azure credit pays for** (no card spend): **GPT-5.5** in Foundry. Claude is out because Foundry sells it through Marketplace (card). Course generation gets a monthly cap so the website keeps its share (~₹4,500/month). Each step's model stays a setting. |
 | 13 Dec | The AI tools live **inside the existing editors** (course editor, new course, paths and certifications), not on a separate studio page. For existing courses: fill empty lessons, make videos, add sections, improve lessons (each change kept only when the admin chooses). |
+| 13 Dec | **Video pipeline (8d), no Azure credit:** Claude writes the scripts and outlines, GitHub Actions renders them (free on the public renderer repository), and YouTube hosts the videos (**unlisted**, with a title, a description and a link back to the course). It runs at **30 a day** by default (a setting up to 100). Only gaps are filled; outlines for empty courses go in without review. |
 | 13 Dec | AI for **learning paths and certification tracks**: build from a goal using existing courses, create the missing courses with the studio, improve an existing path or certification, and map exam domains to the lessons that cover them. |
 
 ## 4. How we work
