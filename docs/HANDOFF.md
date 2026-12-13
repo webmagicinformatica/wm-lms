@@ -117,7 +117,7 @@ with Playwright screenshots (desktop + 390px phone, no horizontal scroll). For A
 | Area | Where (code) | Admin |
 |---|---|---|
 | Self-paced courses, labs, quizzes, certificates (LinkedIn share) | `routes/courses*`, `app/courses`, `components/lesson-viewer` | Learning → Courses |
-| **AI course studio** (P8): topic → outline → lessons (narration script, review, scene plan, reading notes, quiz) and lab guides on Azure OpenAI (GPT-5.5 + gpt-4.1-mini, paid by the Azure credit), into a draft course; narrated videos rendered on GitHub Actions in the public repo `webmagicinformatica/wm-course-renderer`, stored in Blob with `.vtt` captions. Spend limits per billing period and day pause jobs instead of failing | `models/course_studio.py`, `services/course_studio/`, `routes/course_studio.py`, `routes/course_studio_render.py`, `app/admin/course-studio`, `components/admin/course-studio` | Learning → Courses → AI course studio (Studio, Studio settings). Everything: `docs/course-studio.md` |
+| **AI course studio** (P8): topic → outline → lessons (narration script, review, scene plan, reading notes, quiz) and lab guides on Azure OpenAI (GPT-5.5 + gpt-4.1-mini, paid by the Azure credit), into a draft course; narrated videos rendered on GitHub Actions in the public repo `webmagicinformatica/wm-course-renderer`, stored in Blob with `.vtt` captions. Spend limits per billing period and day pause jobs instead of failing | `models/course_studio.py`, `services/course_studio/`, `routes/course_studio.py`, `routes/course_studio_render.py`, `app/admin/course-studio`, `components/admin/course-studio` | Course editor (Curriculum: Fill empty lessons, Add section with AI; lesson AI panel), New course → Start with AI, Paths & Certifications (Start with AI, Improve with AI, Exam domains); Settings → AI course studio. Everything: `docs/course-studio.md` |
 | **Site switches** (live training OFF, subscriptions OFF, all courses free ON, lesson discussions, AI assistant, Premium on/off) | `models/site_features.py`, `services/site_features.py` | Settings → Site features |
 | **Mock tests** (exam mode; included in Premium, sold per pack only while Premium is off; free 15-question readiness check; AI tutor + study plan for members; placement cards on course/lesson/dashboard/job pages) | `models/mock_test.py`, `routes/mock_tests.py`, `routes/mock_readiness.py`, `services/mock_readiness.py`, `services/mock_import.py`, `app/mock-tests`, `components/mock-tests` | Learning → Mock Tests (stats, readiness checks, question editor, JSON import). Everything: `docs/mock-tests.md` |
 | **Practice questions by topic** (P6-05, public, SEO): `/mock-tests/<slug>/practice/<domain-slug>`, 5–8 questions per domain with answers + explanations from `practice_sets()` (questions not in `readiness_questions()` or `sample_questions()`; a third of what's left, 5–8, evenly spaced; domains with < 7 (`PRACTICE_MIN_LEFT`) unused questions get no page). Quiz + BreadcrumbList JSON-LD, canonical, sitemap entries from `/api/public/sitemap-urls` (under the certifications toggle; the practice entries are cached in-process for 10 minutes and dropped when an admin edits or imports a pack or question). The closing button starts the readiness check in place (`pack_id` + `readiness` on the practice API). Pack pages target "<exam code> practice test" and list the topics (`practice_domains` on `GET /api/mock-tests/{slug}`). Adding questions to a pack can shift which questions a page shows | `services/mock_readiness.py` (`practice_sets`, `domain_slug`), `routes/mock_tests.py` (`GET /api/mock-tests/{slug}/practice/{domain}`), `routes/seo_settings.py`, `app/mock-tests/[slug]/practice/[domain]` | none (automatic per published pack) |
@@ -442,7 +442,24 @@ Spec, data model, prompts and render API: `docs/course-studio.md`. In short:
   about 1.5× real time on a 4-CPU runner. It never logs URLs (`::add-mask::`). Local test:
   `node src/cli.js render --job examples/sample-job.json --out out/`.
 - **Measured** (13 Dec, real GPT-5.5; a 6 min 50 s lesson rendered in 4.5 minutes on 4 CPUs): outline ₹3, a 6-minute lesson ₹26, a lab ₹17, about 1 minute per item.
-- **Tests:** `tests/test_course_studio.py` (unit) and `tests/test_course_studio_db.py` (needs `TEST_DATABASE_URL`).
+- **Tests:** `tests/test_course_studio.py` (unit) and `tests/test_course_studio_db.py` (needs `TEST_DATABASE_URL`), plus `test_course_ai_db.py` (8b) and `test_path_ai_db.py`
+  (8c). They wipe the studio tables, so don't run two suites at once on the same database.
+- **In the editors (8b, 13 Dec).**
+  - `routes/course_studio_editor.py` serves the course editor. Each course has one hidden `editor` job; each
+    lesson has at most one AI item, reused by every action on that lesson.
+  - Item modes are `create`, `fill`, `video` and `improve`. Add section uses `section` jobs, whose Section and
+    Lesson rows are created only when a lesson is written (safe on published courses).
+  - The worker drops a step's result if the item was changed while the model was working.
+  - "Empty" means no video and under 200 characters of text, with no images, embeds, code or tables.
+  - Improve is refused for lessons with media or over 6,000 words.
+- **Paths and certifications (8c).**
+  - `services/course_studio/paths.py` and `routes/course_studio_paths.py`, with proposals in `ai_path_proposals`,
+    run by the same worker and spend limits.
+  - Model course ids are checked against the catalog.
+  - Descriptions arrive as Markdown and are converted to safe HTML. `core/rich_text.clean_rich_html` also cleans
+    path and certification descriptions on every admin create and PATCH.
+  - "Create with AI" on a missing course links the studio job (`course_gen_jobs.link`); on approve the new course
+    is appended to the path.
 
 ## 6. Admin scripts (no admin login needed)
 
