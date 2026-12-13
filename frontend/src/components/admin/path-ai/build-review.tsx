@@ -454,7 +454,9 @@ export function BuildReview({
                         {m.level && <span className={CHIP_CLASS.neutral}>{m.level}</span>}
                       </div>
                       {m.reason && <p className="text-sm text-muted">{m.reason}</p>}
-                      {job ? (
+                      {m.course_id ? (
+                        <span className={`${CHIP_CLASS.good} w-fit`}>Approved: joins at the suggested place</span>
+                      ) : job ? (
                         <Link href={studioJobHref(job)} className={`${BTN_SECONDARY} w-fit`}>
                           <SparkleIcon className="h-4 w-4" /> Open the course outline
                         </Link>
@@ -482,6 +484,7 @@ export function BuildReview({
         <p className="text-sm text-muted sm:mr-auto">
           Creates a <strong className="font-medium text-foreground">draft</strong> {meta.noun} with {included.length}{" "}
           {included.length === 1 ? "course" : "courses"}. Nothing is published.
+          {kind === "path" && " It starts as a Technology path; switch it to a Career Track on Details if it is one."}
         </p>
         <div className="flex flex-wrap gap-2">
           <button type="button" className={`${BTN_SECONDARY} flex-1 sm:flex-none`} onClick={() => setDiscardOpen(true)} disabled={creating}>

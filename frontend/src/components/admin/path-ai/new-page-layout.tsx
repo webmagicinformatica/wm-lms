@@ -64,7 +64,7 @@ export function NewWithAiLayout({
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="min-w-0 break-words font-semibold">{p.goal ?? "Untitled goal"}</span>
-                      <ProposalChip status={p.status} />
+                      <ProposalChip proposal={p} />
                     </span>
                     <span className="text-xs text-muted">Started {formatDate(p.created_at, true)}</span>
                   </span>

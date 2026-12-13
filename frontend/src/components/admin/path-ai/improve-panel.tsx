@@ -12,13 +12,14 @@ import {
 import { AutoRefresh } from "@/components/admin/course-studio/auto-refresh";
 import { ConfirmDialog } from "@/components/admin/course-studio/confirm-dialog";
 import { BTN_PRIMARY, BTN_SECONDARY, CARD } from "@/components/admin/course-studio/ui";
-import { Banner, FIELD, PanelHeader, ProposalChip, ProposalMeta, WorkingCard } from "@/components/admin/path-ai/parts";
+import { Banner, FIELD, PanelHeader, PausedBanner, ProposalChip, ProposalMeta, WorkingCard } from "@/components/admin/path-ai/parts";
 import { SparkleIcon } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import { formatDate } from "@/lib/course-studio";
 import {
   IMPROVE_FIELDS,
   KIND_META,
+  isPaused,
   isProposalLive,
   suggestedFields,
   type Faq,
@@ -181,7 +182,7 @@ export function ImprovePanel({
           id={`${uid}-title`}
           icon={<SparkleIcon className="h-5 w-5" />}
           title="Improve with AI"
-          aside={latest && <ProposalChip status={latest.status} />}
+          aside={latest && <ProposalChip proposal={latest} />}
         >
           The AI reads this {meta.noun} and its courses, then suggests better copy, a clearer order and the gaps. You pick
           what to keep; nothing changes until you apply.
@@ -202,7 +203,8 @@ export function ImprovePanel({
         )}
       </div>
 
-      {live && <WorkingCard title="The AI is reviewing this page and its courses…" />}
+      {latest && <PausedBanner proposal={latest} />}
+      {live && !isPaused(latest) && <WorkingCard title="The AI is reviewing this page and its courses…" />}
 
       {latest?.status === "ready" && ready && (
         <>

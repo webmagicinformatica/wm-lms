@@ -150,7 +150,9 @@ export function LessonAIPanel({
 
   const render = ai && ai.render_status !== "none" ? RENDER_STATUS[ai.render_status] : null;
   const seconds = formatSeconds(ai?.video_seconds);
-  const renderOffNote = ai?.mode === "video" && ai.status === "done" && ai.render_status === "none" && !renderEnabled;
+  // With rendering not set up, the video action finishes with render_status "none" and a note in
+  // render_error: information, not a failure (only render_status "failed" is an error).
+  const renderNote = ai && ai.render_status === "none" && ai.status === "done" ? ai.render_error : null;
 
   return (
     <section aria-labelledby={`ai-panel-${lessonId}`} className="flex min-w-0 flex-col gap-3 rounded-lg border border-accent/40 bg-surface p-4 shadow-sm">
@@ -196,9 +198,9 @@ export function LessonAIPanel({
             </div>
           </div>
         )}
-        {renderOffNote && (
-          <p className="text-xs text-muted">
-            The script and scene plan are ready. Video rendering is off, so no video was made.{" "}
+        {renderNote && (
+          <p className="rounded-md border border-border bg-background px-3 py-2 text-xs text-muted">
+            <span className="break-words">{renderNote}</span>{" "}
             <Link href="/admin/course-studio/settings#render" className="text-accent underline hover:text-accent-hover">
               Set it up in Settings
             </Link>
@@ -245,10 +247,20 @@ export function LessonAIPanel({
               <PlayCircleIcon className="h-4 w-4" /> {videoExists ? "Re-render video" : "Make video"}
             </button>
           </div>
-          {isEmpty && (
+          {isEmpty ? (
             <p id={`ai-video-hint-${lessonId}`} className="text-xs text-muted">
               A video is made from the lesson&apos;s text, so write the lesson first.
             </p>
+          ) : (
+            !renderEnabled && (
+              <p className="text-xs text-muted">
+                Make video writes the script and scene plan; videos need rendering set up in{" "}
+                <Link href="/admin/course-studio/settings#render" className="text-accent underline hover:text-accent-hover">
+                  Settings
+                </Link>
+                .
+              </p>
+            )
           )}
           {working && <p className="text-xs text-muted">The other AI actions open again when this one finishes.</p>}
         </>

@@ -26,6 +26,8 @@ export type MissingCourse = {
   level: string | null;
   after_course_id: string | null;
   job_id: string | null;
+  /** Set once that course's studio job is approved and its draft course joined the path. */
+  course_id?: string | null;
 };
 export type ExamFacts = {
   exam_duration: string | null;
@@ -113,6 +115,11 @@ export const PROPOSAL_STATUS: Record<ProposalStatus, { label: string; className:
   discarded: { label: "Discarded", className: CHIP.neutral },
 };
 export const CHIP_CLASS = CHIP;
+
+/** The worker holds a proposal at "queued" with the reason in `error` while a spend limit is reached. */
+export function isPaused(p: Pick<Proposal, "status" | "error"> | null | undefined): boolean {
+  return Boolean(p && p.status === "queued" && p.error);
+}
 
 export function isProposalLive(status: ProposalStatus): boolean {
   return Boolean(PROPOSAL_STATUS[status]?.live);

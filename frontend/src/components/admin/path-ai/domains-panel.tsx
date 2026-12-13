@@ -9,13 +9,14 @@ import { discardPathProposalAction, startPathProposalAction } from "@/app/admin/
 import { AutoRefresh } from "@/components/admin/course-studio/auto-refresh";
 import { ConfirmDialog } from "@/components/admin/course-studio/confirm-dialog";
 import { BTN_PRIMARY, BTN_SECONDARY, CARD, ProgressBar } from "@/components/admin/course-studio/ui";
-import { Banner, FIELD, PanelHeader, ProposalChip, ProposalMeta, WorkingCard } from "@/components/admin/path-ai/parts";
+import { Banner, FIELD, PanelHeader, PausedBanner, ProposalChip, ProposalMeta, WorkingCard } from "@/components/admin/path-ai/parts";
 import { BookOpenIcon, ExternalLinkIcon, LayersIcon, SparkleIcon } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import {
   CHIP_CLASS,
   aiSectionHref,
   formatWeight,
+  isPaused,
   isProposalLive,
   lessonEditHref,
   weightNumber,
@@ -183,7 +184,7 @@ export function DomainsPanel({
           title="Exam domains"
           aside={
             <>
-              {latest && <ProposalChip status={latest.status} />}
+              {latest && <ProposalChip proposal={latest} />}
               {canStart && (
                 <button type="button" onClick={start} disabled={busy !== null} className={BTN_PRIMARY}>
                   <SparkleIcon className="h-4 w-4" />
@@ -225,7 +226,8 @@ export function DomainsPanel({
         )}
       </div>
 
-      {live && <WorkingCard title="The AI is reading the exam guide and your lessons…" />}
+      {latest && <PausedBanner proposal={latest} />}
+      {live && !isPaused(latest) && <WorkingCard title="The AI is reading the exam guide and your lessons…" />}
 
       {ready && (
         <>

@@ -4,7 +4,9 @@
  */
 import { CARD, INPUT } from "@/components/admin/course-studio/ui";
 import { formatDate, inr, num } from "@/lib/course-studio";
-import { PROPOSAL_STATUS, type Proposal } from "@/lib/path-ai";
+import Link from "next/link";
+
+import { CHIP_CLASS, PROPOSAL_STATUS, isPaused, type Proposal } from "@/lib/path-ai";
 
 export function Spinner({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -32,8 +34,9 @@ export function Banner({ tone, children }: { tone: "warning" | "danger" | "info"
   );
 }
 
-export function ProposalChip({ status }: { status: Proposal["status"] }) {
-  const meta = PROPOSAL_STATUS[status] ?? PROPOSAL_STATUS.failed;
+export function ProposalChip({ proposal }: { proposal: Pick<Proposal, "status" | "error"> }) {
+  if (isPaused(proposal)) return <span className={CHIP_CLASS.warn}>Paused</span>;
+  const meta = PROPOSAL_STATUS[proposal.status] ?? PROPOSAL_STATUS.failed;
   return (
     <span className={meta.className}>
       {meta.live && <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" />}
@@ -104,3 +107,18 @@ export function PanelHeader({
 
 /** The studio's input style with a 40px minimum height for touch. */
 export const FIELD = `${INPUT} min-h-10`;
+
+/** A queued proposal held back by a spend limit: it starts by itself once the limit resets or is raised. */
+export function PausedBanner({ proposal }: { proposal: Pick<Proposal, "status" | "error"> }) {
+  if (!isPaused(proposal)) return null;
+  return (
+    <Banner tone="warning">
+      <strong className="font-semibold">{/^paused/i.test(proposal.error ?? "") ? proposal.error : `Paused: ${proposal.error}`}</strong>{" "}
+      Nothing is lost; it starts by itself when the limit resets, or raise the limit in{" "}
+      <Link href="/admin/course-studio/settings" className="font-medium underline">
+        Studio settings
+      </Link>
+      .
+    </Banner>
+  );
+}

@@ -5,13 +5,14 @@ import { AdminPage } from "@/components/admin/admin-page";
 import { AutoRefresh } from "@/components/admin/course-studio/auto-refresh";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/components/admin/course-studio/ui";
 import { BuildReview } from "@/components/admin/path-ai/build-review";
-import { Banner, ProposalChip, ProposalMeta, WorkingCard } from "@/components/admin/path-ai/parts";
+import { Banner, PausedBanner, ProposalChip, ProposalMeta, WorkingCard } from "@/components/admin/path-ai/parts";
 import { StartWithAiForm } from "@/components/admin/path-ai/start-with-ai-form";
 import { apiFetchOrNotFound } from "@/lib/api-client";
 import {
   KIND_META,
   PATH_AI_API,
   editHref,
+  isPaused,
   isProposalLive,
   newHref,
   type BuildProposal,
@@ -44,7 +45,7 @@ export async function ProposalReviewPage({ kind, proposalId }: { kind: PathKind;
             </Link>
           </nav>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <ProposalChip status={proposal.status} />
+            <ProposalChip proposal={proposal} />
             {proposal.goal && <span className="min-w-0 break-words">Goal: {proposal.goal}</span>}
           </div>
           <ProposalMeta proposal={proposal} />
@@ -53,7 +54,8 @@ export async function ProposalReviewPage({ kind, proposalId }: { kind: PathKind;
     >
       <AutoRefresh active={live} intervalMs={4000} />
 
-      {live && (
+      <PausedBanner proposal={proposal} />
+      {live && !isPaused(proposal) && (
         <WorkingCard
           title={
             proposal.status === "queued"
