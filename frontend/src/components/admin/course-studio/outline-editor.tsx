@@ -94,12 +94,20 @@ export function OutlineEditor({
   jobId,
   outline,
   estimate,
+  flow = "course",
 }: {
   jobId: string;
   outline: Outline;
   /** Rough build cost in ₹, computed from the studio's price table (null if prices are missing). */
   estimate: { low: number; high: number } | null;
+  /**
+   * "course": a new course (Approve then opens its course editor).
+   * "section": Add section with AI in the course editor: one section, no course details,
+   * and Approve stays on the page.
+   */
+  flow?: "course" | "section";
 }) {
+  const isSection = flow === "section";
   const router = useRouter();
   const toast = useToast();
   const [draft, setDraft] = useState<Draft>(() => toDraft(outline));
@@ -111,7 +119,7 @@ export function OutlineEditor({
 
   const current = fromDraft(draft);
   const counts = countItems(current);
-  const emptyTitles = !current.title || current.sections.some((s) => !s.title || s.items.some((i) => !i.title));
+  const emptyTitles = (!isSection && !current.title) || current.sections.some((s) => !s.title || s.items.some((i) => !i.title));
   const emptySection = current.sections.length === 0 || current.sections.some((s) => s.items.length === 0);
   const noItems = counts.lessons + counts.labs === 0;
 
@@ -175,10 +183,18 @@ export function OutlineEditor({
       }
     }
     const r = await approveJobAction(jobId);
-    setBusy(null);
-    if (!toast.fromResult(r, "Approved. The build has started.")) return;
-    setApproveOpen(false);
+    if (!toast.fromResult(r, isSection ? "Approved. Lessons appear here as each one is written." : "Approved. The build has started.")) {
+      setBusy(null);
+      return;
+    }
     setDirty(false);
+    if (!isSection && r.data.course_id) {
+      // Keep the dialog busy while the course editor loads.
+      router.push(`/instructor/courses/${r.data.course_id}/edit?tab=curriculum`);
+      return;
+    }
+    setBusy(null);
+    setApproveOpen(false);
     router.refresh();
   }
 
@@ -199,42 +215,44 @@ export function OutlineEditor({
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <section className={`${CARD} flex flex-col gap-4`} aria-labelledby="course-details">
-        <h2 id="course-details" className="text-base font-semibold">
-          Course details
-        </h2>
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium">Title</span>
-          <input className={INPUT} value={draft.title} maxLength={200} onChange={(e) => {
-            const v = e.target.value;
-            update((d) => ({ ...d, title: v }));
-          }} />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium">Subtitle</span>
-          <input className={INPUT} value={draft.subtitle} maxLength={300} onChange={(e) => {
-            const v = e.target.value;
-            update((d) => ({ ...d, subtitle: v }));
-          }} />
-        </label>
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium">Description</span>
-          <textarea className={`${INPUT} min-h-28`} value={draft.description} onChange={(e) => {
-            const v = e.target.value;
-            update((d) => ({ ...d, description: v }));
-          }} />
-        </label>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {listField("Who this is for", "One per line.", "who_this_is_for")}
-          {listField("Prerequisites", "One per line.", "prerequisites")}
-          {listField("What learners will be able to do", "One per line.", "learning_outcomes")}
-        </div>
-      </section>
+      {!isSection && (
+        <section className={`${CARD} flex flex-col gap-4`} aria-labelledby="course-details">
+          <h2 id="course-details" className="text-base font-semibold">
+            Course details
+          </h2>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-medium">Title</span>
+            <input className={INPUT} value={draft.title} maxLength={200} onChange={(e) => {
+              const v = e.target.value;
+              update((d) => ({ ...d, title: v }));
+            }} />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-medium">Subtitle</span>
+            <input className={INPUT} value={draft.subtitle} maxLength={300} onChange={(e) => {
+              const v = e.target.value;
+              update((d) => ({ ...d, subtitle: v }));
+            }} />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            <span className="font-medium">Description</span>
+            <textarea className={`${INPUT} min-h-28`} value={draft.description} onChange={(e) => {
+              const v = e.target.value;
+              update((d) => ({ ...d, description: v }));
+            }} />
+          </label>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {listField("Who this is for", "One per line.", "who_this_is_for")}
+            {listField("Prerequisites", "One per line.", "prerequisites")}
+            {listField("What learners will be able to do", "One per line.", "learning_outcomes")}
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="sections-title" className="flex min-w-0 flex-col gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="sections-title" className="text-base font-semibold">
-            Sections and lessons
+            {isSection ? "The new section" : "Sections and lessons"}
           </h2>
           <p className="text-sm text-muted tabular-nums">
             {counts.lessons} lesson{counts.lessons === 1 ? "" : "s"} · {counts.labs} lab{counts.labs === 1 ? "" : "s"} · about{" "}
@@ -245,35 +263,41 @@ export function OutlineEditor({
         {draft.sections.map((section, si) => (
           <div key={section.key} className={`${CARD} flex min-w-0 flex-col gap-3`}>
             <div className="flex items-center gap-1">
-              <span className="mr-1 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted">Section {si + 1}</span>
+              <span className="mr-1 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted">
+                {isSection ? "Section title" : `Section ${si + 1}`}
+              </span>
               <span className="flex-1" />
-              <button type="button" className={ICON_BTN} aria-label="Move section up" disabled={si === 0} onClick={() => moveSection(si, -1)}>
-                <ChevronUpIcon className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                className={ICON_BTN}
-                aria-label="Move section down"
-                disabled={si === draft.sections.length - 1}
-                onClick={() => moveSection(si, 1)}
-              >
-                <ChevronDownIcon className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                className={`${ICON_BTN} hover:text-danger`}
-                aria-label={`Remove section ${section.title || si + 1}`}
-                onClick={() => {
-                  if (section.items.length === 0 || window.confirm(`Remove the section "${section.title}" and its ${section.items.length} item(s)?`)) {
-                    update((d) => {
-                      d.sections.splice(si, 1);
-                      return d;
-                    });
-                  }
-                }}
-              >
-                <TrashIcon className="h-4 w-4" />
-              </button>
+              {!isSection && (
+                <>
+                <button type="button" className={ICON_BTN} aria-label="Move section up" disabled={si === 0} onClick={() => moveSection(si, -1)}>
+                  <ChevronUpIcon className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  className={ICON_BTN}
+                  aria-label="Move section down"
+                  disabled={si === draft.sections.length - 1}
+                  onClick={() => moveSection(si, 1)}
+                >
+                  <ChevronDownIcon className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  className={`${ICON_BTN} hover:text-danger`}
+                  aria-label={`Remove section ${section.title || si + 1}`}
+                  onClick={() => {
+                    if (section.items.length === 0 || window.confirm(`Remove the section "${section.title}" and its ${section.items.length} item(s)?`)) {
+                      update((d) => {
+                        d.sections.splice(si, 1);
+                        return d;
+                      });
+                    }
+                  }}
+                >
+                  <TrashIcon className="h-4 w-4" />
+                </button>
+                </>
+              )}
             </div>
             <input
               className={`${INPUT} font-semibold`}
@@ -384,28 +408,40 @@ export function OutlineEditor({
           </div>
         ))}
 
-        <button
-          type="button"
-          className={`${BTN_SECONDARY} w-full border-dashed sm:w-fit`}
-          onClick={() =>
-            update((d) => {
-              d.sections.push({ key: key(), title: "", items: [{ key: key(), kind: "lesson", title: "", goals: "", minutes: 8 }] });
-              return d;
-            })
-          }
-        >
-          <PlusIcon className="h-4 w-4" /> Add section
-        </button>
+        {!isSection && (
+          <button
+            type="button"
+            className={`${BTN_SECONDARY} w-full border-dashed sm:w-fit`}
+            onClick={() =>
+              update((d) => {
+                d.sections.push({ key: key(), title: "", items: [{ key: key(), kind: "lesson", title: "", goals: "", minutes: 8 }] });
+                return d;
+              })
+            }
+          >
+            <PlusIcon className="h-4 w-4" /> Add section
+          </button>
+        )}
       </section>
 
       {/* Sticky action bar: always reachable on a long outline, phone included. */}
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8 md:flex-row md:items-center">
-        <p className="text-xs text-muted md:mr-auto">
+      <div
+        className={`sticky bottom-0 z-10 flex flex-col gap-2 border-border bg-surface/95 py-3 backdrop-blur ${
+          isSection
+            ? "rounded-xl border px-4 shadow-sm 2xl:flex-row 2xl:items-center"
+            : "-mx-4 border-t px-4 sm:-mx-8 sm:px-8 md:flex-row md:items-center"
+        }`}
+      >
+        <p className={`text-xs text-muted ${isSection ? "2xl:mr-auto" : "md:mr-auto"}`}>
           {dirty ? "You have unsaved changes." : "Saved."}
-          {emptyTitles && <span className="text-warning"> Give the course, every section and every item a title.</span>}
+          {emptyTitles && (
+            <span className="text-warning">
+              {isSection ? " Give the section and every item a title." : " Give the course, every section and every item a title."}
+            </span>
+          )}
           {emptySection && <span className="text-warning"> Every section needs at least one lesson or lab.</span>}
         </p>
-        <div className="grid grid-cols-2 gap-2 md:flex">
+        <div className={`grid grid-cols-2 gap-2 ${isSection ? "2xl:flex" : "md:flex"}`}>
           <button type="button" className={BTN_SECONDARY} disabled={!dirty || busy !== null || emptyTitles || emptySection} onClick={save}>
             {busy === "save" ? "Saving…" : "Save outline"}
           </button>
@@ -414,11 +450,11 @@ export function OutlineEditor({
           </button>
           <button
             type="button"
-            className={`${BTN_PRIMARY} col-span-2 md:px-5`}
+            className={`${BTN_PRIMARY} col-span-2 ${isSection ? "2xl:px-5" : "md:px-5"}`}
             disabled={busy !== null || emptyTitles || emptySection || noItems}
             onClick={() => setApproveOpen(true)}
           >
-            Approve and build
+            {isSection ? "Approve and write" : "Approve and build"}
           </button>
         </div>
       </div>
@@ -450,30 +486,49 @@ export function OutlineEditor({
 
       <ConfirmDialog
         open={approveOpen}
-        title="Approve and build this course?"
-        confirmLabel="Approve and build"
+        title={isSection ? "Approve and write this section?" : "Approve and build this course?"}
+        confirmLabel={isSection ? "Approve and write" : "Approve and build"}
         pendingLabel="Starting…"
         pending={busy === "approve"}
         onConfirm={approve}
         onCancel={() => setApproveOpen(false)}
       >
-        <p>
-          The studio creates a <strong className="font-medium text-foreground">draft course</strong> with{" "}
-          {counts.lessons} lesson{counts.lessons === 1 ? "" : "s"} and {counts.labs} lab{counts.labs === 1 ? "" : "s"}, then
-          writes each one in turn: narration script, review, scene plan, reading text and quiz (lab guides for labs).
-        </p>
+        {isSection ? (
+          <p>
+            The AI writes {counts.lessons} lesson{counts.lessons === 1 ? "" : "s"}
+            {counts.labs > 0 ? ` and ${counts.labs} lab${counts.labs === 1 ? "" : "s"}` : ""} in turn: narration script,
+            review, scene plan, reading text and quiz. The section is added at the end of the course with its first lesson, and
+            each lesson appears when it is written, so learners never see empty lessons.
+          </p>
+        ) : (
+          <p>
+            The studio creates a <strong className="font-medium text-foreground">draft course</strong> with{" "}
+            {counts.lessons} lesson{counts.lessons === 1 ? "" : "s"} and {counts.labs} lab{counts.labs === 1 ? "" : "s"}, then
+            writes each one in turn: narration script, review, scene plan, reading text and quiz (lab guides for labs).
+          </p>
+        )}
         {estimate && (
           <p className="rounded-md border border-border bg-background px-3 py-2 text-foreground">
-            Estimated text cost: <strong className="tabular-nums">{inr(Math.round(estimate.low))}</strong> to{" "}
-            <strong className="tabular-nums">{inr(Math.round(estimate.high))}</strong> of Azure credit.
+            {Math.round(estimate.low) === Math.round(estimate.high) ? (
+              <>
+                Estimated text cost: about <strong className="tabular-nums">{inr(Math.round(estimate.high))}</strong> of Azure
+                credit.
+              </>
+            ) : (
+              <>
+                Estimated text cost: <strong className="tabular-nums">{inr(Math.round(estimate.low))}</strong> to{" "}
+                <strong className="tabular-nums">{inr(Math.round(estimate.high))}</strong> of Azure credit.
+              </>
+            )}
             <span className="block text-xs text-muted">
               A rough guide from the price table. Videos render free on GitHub Actions and are started separately.
             </span>
           </p>
         )}
         <p>
-          It pauses itself if the daily or period limit is reached. Nothing is published: you review the draft and publish it
-          yourself in the course editor.
+          {isSection
+            ? "It pauses itself if the daily or period limit is reached. Progress shows in the banner above the curriculum."
+            : "It pauses itself if the daily or period limit is reached. Nothing is published: you review the draft and publish it yourself in the course editor, which opens next."}
           {dirty ? " Your unsaved edits are saved first." : ""}
         </p>
       </ConfirmDialog>

@@ -104,6 +104,111 @@ def outline_prompts(
     return system, "\n\n".join(user) + _feedback(feedback)
 
 
+SECTION_SHAPE = """Reply with one JSON object only, exactly this shape:
+{"title": "<the course title, as given>", "sections": [{"title": str, "items": [{"kind": "lesson" | "lab", "title": str, "goals": [str], "minutes": int}]}]}
+`sections` has exactly ONE section."""
+
+
+def section_outline_prompts(
+    *, brand_name: str, style_notes: str | None, course_title: str, brief: str, lessons: int, include_lab: bool,
+    minutes: int, curriculum: list[tuple[str, list[str]]], feedback: str | None, previous: dict | None,
+) -> tuple[str, str]:
+    """One new section for an existing course (Add section with AI)."""
+    system = system_prompt(
+        "the lead curriculum designer",
+        brand_name,
+        style_notes,
+        "Plan one new section for an existing self-paced video course. Lessons are short narrated videos with "
+        "reading notes and a quiz; labs are hands-on guides the learner does in their own account or machine. "
+        "Titles are plain and specific (no numbers, no clickbait). Each item has 2 to 4 concrete, checkable "
+        "goals.\n\n" + SECTION_SHAPE,
+    )
+    existing = "\n".join(
+        f"- {title}: " + ("; ".join(lessons_) if lessons_ else "(no lessons yet)") for title, lessons_ in curriculum
+    ) or "(the course has no sections yet)"
+    lab = (
+        "Include one hands-on lab (kind \"lab\") where practice fits best, counted in that number."
+        if include_lab else "Lessons only, no labs."
+    )
+    user = [
+        f"Course: {course_title}",
+        f"What the new section should cover (from the admin):\n{brief.strip()}",
+        f"Exactly {lessons} items, each lesson about {minutes} minutes. {lab}",
+        "The course already has these sections and lessons. Don't repeat them; build on them where it helps:\n"
+        + existing,
+    ]
+    if previous:
+        user.append("The previous outline:\n" + json.dumps(previous, ensure_ascii=False))
+    return system, "\n\n".join(user) + _feedback(feedback)
+
+
+def _lesson_place(course_title: str, section_title: str, item_title: str, previous: list[str], later: list[str]) -> str:
+    return (
+        f"Course: {course_title}\nSection: {section_title or '(none)'}\nThis lesson: {item_title}\n"
+        f"Lessons before it: {', '.join(previous[-6:]) or '(none)'}\n"
+        f"Lessons after it: {', '.join(later[:6]) or '(none)'}"
+    )
+
+
+# --- Existing lessons (course editor) ---
+
+
+FROM_TEXT_RULES = (
+    "Keep to the lesson's own content: every fact, example, command and number in the script must come from the "
+    "lesson text. Add nothing new beyond light framing (a hook, short transitions, a pause-and-think question about "
+    "what the text covers, and a short recap). Where the text is unclear, keep it simple rather than adding claims."
+)
+
+
+def script_from_text_prompts(
+    *, brand_name: str, style_notes: str | None, course_title: str, section_title: str, item_title: str,
+    lesson_text: str, minutes: int, previous_titles: list[str], later_titles: list[str], feedback: str | None,
+) -> tuple[str, str]:
+    """A narration script that teaches what an existing lesson's text says."""
+    words = minutes * WORDS_PER_MINUTE
+    system = system_prompt(
+        "an expert teacher turning a written lesson into the narration script for a short explainer video",
+        brand_name,
+        style_notes,
+        "\n\n".join([FROM_TEXT_RULES, SPEECH_RULES, SCRIPT_SHAPE]),
+    )
+    user = (
+        _lesson_place(course_title, section_title, item_title, previous_titles, later_titles)
+        + f"\n\nLength: about {words} spoken words in `text` overall ({minutes} minutes at {WORDS_PER_MINUTE} words "
+        "a minute); shorter is fine if the text is short.\n\nThe lesson text:\n" + lesson_text
+    )
+    return system, user + _feedback(feedback)
+
+
+# The improve reply: the new lesson text, then this line, then what changed.
+IMPROVE_NOTES_MARK = "===CHANGES==="
+
+IMPROVE_SHAPE = f"""Reply in Markdown only (no JSON, no code fences around the whole reply): the full improved lesson
+text, using `##` headings, short paragraphs, bullet lists and code blocks where useful. Don't start with the lesson
+title as a heading (the page shows it). After the lesson, add a line with only {IMPROVE_NOTES_MARK} and then a short
+bullet list of what you changed and anything the admin should double-check."""
+
+
+def improve_prompts(
+    *, brand_name: str, style_notes: str | None, course_title: str, section_title: str, item_title: str,
+    lesson_text: str, previous_titles: list[str], later_titles: list[str], note: str | None,
+) -> tuple[str, str]:
+    """A better version of an existing lesson's text (a proposal the admin
+    keeps or discards)."""
+    system = system_prompt("a careful editor improving a written lesson", brand_name, style_notes, IMPROVE_SHAPE)
+    ask = (
+        f"The admin's note (what to improve):\n{note.strip()}"
+        if note and note.strip()
+        else "Improve clarity, structure and accuracy; fix mistakes; keep the scope and length about the same."
+    )
+    user = (
+        _lesson_place(course_title, section_title, item_title, previous_titles, later_titles)
+        + f"\n\n{ask}\n\nKeep what is right and the lesson's scope; don't pad it.\n\nThe current lesson text:\n"
+        + lesson_text
+    )
+    return system, user
+
+
 # --- Lesson steps ---
 
 SCRIPT_SHAPE = """Reply with one JSON object only:
@@ -115,7 +220,7 @@ Line ids are l1, l2, l3... in order."""
 def script_prompts(
     *, brand_name: str, style_notes: str | None, course_title: str, section_title: str, item_title: str,
     goals: list[str], minutes: int, level: str | None, audience: str | None, feedback: str | None,
-    previous_titles: list[str],
+    previous_titles: list[str], later_titles: list[str] | None = None, current_text: str | None = None,
 ) -> tuple[str, str]:
     words = minutes * WORDS_PER_MINUTE
     system = system_prompt(
@@ -131,6 +236,10 @@ def script_prompts(
         f"Earlier items in the course (don't repeat them; you may build on them without numbering): {earlier}\n\n"
         f"Length: about {words} spoken words in `text` overall ({minutes} minutes at {WORDS_PER_MINUTE} words a minute)."
     )
+    if later_titles:
+        user += f"\nLater items in the course (leave their topics for them): {', '.join(later_titles[:6])}"
+    if current_text and current_text.strip():
+        user += f"\n\nThe lesson already has these short notes (use them as a starting point):\n{current_text.strip()}"
     return system, user + _feedback(feedback)
 
 

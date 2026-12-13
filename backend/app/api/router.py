@@ -76,7 +76,8 @@ from app.api.routes import admin_premium
 from app.api.routes import nav_catalog
 from app.api.routes import course_reviews
 from app.api.routes import premium_funnel, two_factor
-from app.api.routes import course_studio, course_studio_render
+from app.api.routes import course_studio, course_studio_editor, course_studio_render
+from app.api.routes import course_studio_paths
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -156,4 +157,6 @@ api_router.include_router(admin_premium.router)
 api_router.include_router(two_factor.router)
 api_router.include_router(premium_funnel.router)
 api_router.include_router(course_studio.router)
+api_router.include_router(course_studio_editor.router)
 api_router.include_router(course_studio_render.router)
+api_router.include_router(course_studio_paths.router)

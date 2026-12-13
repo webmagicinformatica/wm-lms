@@ -47,7 +47,7 @@ export const SETTINGS_HUB: SettingsHubCard[] = [
     links: [
       { label: "AI models", href: "/admin/ai-models", text: "Connect AI providers, test a key and pick the active model." },
       {
-        label: "Course studio settings",
+        label: "AI course studio",
         href: "/admin/course-studio/settings",
         text: "Models, spend limits, price table, house style and video rendering for courses written by AI.",
       },

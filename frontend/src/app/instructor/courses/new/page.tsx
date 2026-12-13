@@ -1,23 +1,88 @@
-import { requireRole } from "@/lib/dal";
+import type { Metadata } from "next";
+import Link from "next/link";
+
 import { createCourseAction } from "@/app/instructor/courses/actions";
+import { NewJobForm } from "@/components/admin/course-studio/new-job-form";
+import { NewCourseChooser } from "@/components/course-editor/ai/new-course-chooser";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { apiFetch } from "@/lib/api-client";
+import type { StudioSettings } from "@/lib/course-studio";
+import { requireRole } from "@/lib/dal";
 
-export default async function NewCoursePage() {
-  await requireRole("ADMIN", "INSTRUCTOR");
+export const metadata: Metadata = { title: "New course" };
 
-  return (
-    <main className="flex flex-1 items-center justify-center p-8">
-      <form action={createCourseAction} className="flex w-full max-w-sm flex-col gap-4">
-        <h1 className="text-xl font-semibold">New Course</h1>
+/** Studio settings for an admin, or null when they can't be read (AI options then stay hidden). */
+async function loadStudioEnabled(): Promise<boolean | null> {
+  try {
+    const s = await apiFetch<StudioSettings>("/api/admin/course-studio/settings");
+    return Boolean(s.enabled);
+  } catch {
+    return null;
+  }
+}
+
+export default async function NewCoursePage({ searchParams }: { searchParams: Promise<{ ai?: string }> }) {
+  const session = await requireRole("ADMIN", "INSTRUCTOR");
+  const { ai } = await searchParams;
+  const isAdmin = session.role === "ADMIN";
+  const studioEnabled = isAdmin ? await loadStudioEnabled() : null;
+
+  const blank = (
+    <form
+      action={createCourseAction}
+      className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4 shadow-sm sm:p-5"
+    >
+      <label className="flex flex-col gap-1 text-sm">
+        <span className="font-medium">Course title</span>
         <input
           name="title"
           type="text"
-          placeholder="Course title"
+          placeholder="e.g. Terraform from zero to production"
           required
-          className="rounded-md border border-border bg-surface px-3 py-2"
+          maxLength={200}
+          className="w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
         />
-        <SubmitButton className="rounded-md bg-accent px-3 py-2 text-accent-foreground hover:bg-accent-hover">Create</SubmitButton>
-      </form>
+        <span className="text-xs text-muted">You can change it later. The course starts as a draft.</span>
+      </label>
+      <SubmitButton
+        pendingLabel="Creating…"
+        className="inline-flex min-h-10 items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground hover:bg-accent-hover sm:w-fit"
+      >
+        Create course
+      </SubmitButton>
+    </form>
+  );
+
+  return (
+    <main className="flex w-full min-w-0 flex-1 flex-col gap-6 p-4 sm:p-8">
+      <div className="flex w-full max-w-3xl min-w-0 flex-col gap-6">
+        <header className="flex min-w-0 flex-col gap-1">
+          <nav aria-label="Breadcrumb" className="text-sm">
+            <Link href={isAdmin ? "/admin/courses" : "/instructor/courses"} className="text-accent hover:text-accent-hover">
+              ← Courses
+            </Link>
+          </nav>
+          <h1 className="text-2xl font-semibold tracking-tight">New course</h1>
+          <p className="text-sm text-muted">Everything starts as a draft. Nothing is published until you publish it.</p>
+        </header>
+
+        {studioEnabled ? (
+          <NewCourseChooser initial={ai === "1" ? "ai" : "blank"} blank={blank} ai={<NewJobForm enabled courses={null} />} />
+        ) : (
+          <>
+            {blank}
+            {isAdmin && studioEnabled === false && (
+              <p className="text-sm text-muted">
+                Want the AI to draft it? The AI course studio is switched off.{" "}
+                <Link href="/admin/course-studio/settings" className="text-accent underline hover:text-accent-hover">
+                  Turn it on in Settings
+                </Link>
+                .
+              </p>
+            )}
+          </>
+        )}
+      </div>
     </main>
   );
 }

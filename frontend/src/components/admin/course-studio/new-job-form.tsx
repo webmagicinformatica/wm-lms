@@ -12,7 +12,7 @@ import { BTN_PRIMARY, INPUT } from "./ui";
 
 export type CourseOption = { id: string; title: string; status: string };
 
-/** "New course with AI": the topic and a few knobs; the AI drafts an outline next. */
+/** New course → Start with AI: the topic and a few knobs; the AI drafts an outline next. */
 export function NewJobForm({ enabled, courses }: { enabled: boolean; courses: CourseOption[] | null }) {
   const router = useRouter();
   const [topic, setTopic] = useState("");
@@ -45,7 +45,7 @@ export function NewJobForm({ enabled, courses }: { enabled: boolean; courses: Co
       setError(r.error);
       return;
     }
-    router.push(`/admin/course-studio/${r.data.id}`);
+    router.push(`/instructor/courses/new/ai/${r.data.id}`);
   }
 
   return (
@@ -59,9 +59,9 @@ export function NewJobForm({ enabled, courses }: { enabled: boolean; courses: Co
           <SparkleIcon className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h2 className="text-base font-semibold">New course with AI</h2>
+          <h2 className="text-base font-semibold">Describe the course</h2>
           <p className="text-sm text-muted">
-            Describe the course. The AI drafts an outline in about a minute (a few rupees); you edit and approve it before
+            The AI drafts an outline of sections, lessons and labs in about a minute (a few rupees). You edit and approve it before
             anything else is written.
           </p>
         </div>

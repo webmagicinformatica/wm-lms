@@ -113,6 +113,7 @@ class JobCreate(BaseModel):
 
 class JobListItem(BaseModel):
     id: UUID
+    kind: str  # "course" | "section" | "editor"
     topic: str
     status: str
     course_id: UUID | None
@@ -183,6 +184,93 @@ class FeedbackIn(BaseModel):
 
 class RenderRequest(BaseModel):
     item_ids: list[UUID] | None = None
+
+
+# --- Course editor (Phase 8b) ---
+
+
+class LessonAI(BaseModel):
+    """The AI state of one lesson: its one item (reused for every action)."""
+
+    item_id: UUID
+    job_id: UUID
+    mode: str  # "create" | "fill" | "video" | "improve"
+    status: str
+    step: str
+    error: str | None
+    render_status: str
+    render_error: str | None
+    render_run_url: str | None
+    video_seconds: int | None
+    has_proposal: bool
+    cost_inr: float
+    updated_at: datetime
+
+
+class CourseAIActive(BaseModel):
+    items_total: int
+    items_done: int
+    items_failed: int
+    items_running: int
+    cost_inr: float
+    paused_reason: str | None
+    job_ids: list[UUID]
+
+
+class SectionJobOut(BaseModel):
+    id: UUID
+    status: str
+    brief: str
+    outline: dict | None
+    error: str | None
+    cost_inr: float
+
+
+class CourseAIEstimate(BaseModel):
+    fill_per_lesson: float
+    video_per_lesson: float
+    improve_per_lesson: float
+
+
+class CourseAIOut(BaseModel):
+    enabled: bool
+    render_enabled: bool
+    lessons: dict[str, LessonAI]
+    active: CourseAIActive
+    section_jobs: list[SectionJobOut]
+    empty_lesson_ids: list[UUID]
+    estimate_inr: CourseAIEstimate
+
+
+class LessonAIAction(BaseModel):
+    action: Literal["write", "improve", "video"]
+    feedback: str | None = Field(default=None, max_length=2000)
+
+
+class ProposalOut(BaseModel):
+    html: str
+    current_html: str
+    notes: str | None
+
+
+class FillEmptyOut(BaseModel):
+    queued: int
+    lesson_ids: list[UUID]
+
+
+class SectionJobCreate(BaseModel):
+    brief: str = Field(min_length=3, max_length=500)
+    lessons: int = Field(ge=2, le=12)
+    include_lab: bool = False
+    minutes: int | None = Field(default=None, ge=3, le=20)
+
+    @field_validator("brief")
+    @classmethod
+    def brief_text(cls, v: str) -> str:
+        v = v.strip()
+        if len(v) < 3:
+            raise ValueError("Give a brief of at least 3 characters")
+        return v
 
 
 # --- Runner (GitHub Actions) ---

@@ -22,7 +22,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import AsyncSessionLocal, engine
 from app.models.course_studio import CourseGenItem, CourseGenJob, CourseStudioSettings
 from app.services.ai_providers import AIProviderError
-from app.services.course_studio import render
+from app.services.course_studio import paths, render
 from app.services.course_studio.costs import current_spend, largest_step_estimate, over_cap_reason
 from app.services.course_studio.engine import BudgetPaused
 from app.services.course_studio.outputs import StepError
@@ -183,7 +183,7 @@ async def _item_unit(db: AsyncSession, s: CourseStudioSettings, job: CourseGenJo
         item.status = "failed" if item.attempts >= MAX_ATTEMPTS else "queued"
         await db.commit()
         return
-    item.step = next_step(item.kind, step)
+    item.step = next_step(item.kind, step, item.mode)
     item.status = "done" if item.step == DONE_STEP else "queued"
     item.attempts = 0
     item.error = None
@@ -207,6 +207,9 @@ async def run_once() -> bool:
         )
         if job is not None:
             await _outline_unit(db, s, job)
+            return True
+        # Phase 8c: one queued learning path / certification proposal.
+        if await paths.run_next_proposal(db, s):
             return True
         row = (
             await db.execute(

@@ -11,6 +11,7 @@ import {
 } from "@/app/instructor/courses/actions";
 import type { CurriculumTreeData, TreeIcon, TreeRow } from "@/components/course-editor/curriculum-model";
 import { SubmitButton } from "@/components/ui/submit-button";
+import type { LessonBadge } from "@/lib/course-studio";
 import {
   BeakerIcon,
   BookOpenIcon,
@@ -50,10 +51,16 @@ export function CurriculumTree({
   courseId,
   tree,
   selected,
+  badges,
+  aiActions,
 }: {
   courseId: string;
   tree: CurriculumTreeData;
   selected: string | null;
+  /** AI status per row key ("lesson:<id>"), admin + studio on only. */
+  badges?: Record<string, LessonBadge>;
+  /** The AI actions (Fill empty lessons, Add section with AI), shown under the heading. */
+  aiActions?: React.ReactNode;
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -101,6 +108,7 @@ export function CurriculumTree({
   function rowLink(row: TreeRow, draggable: boolean) {
     const Icon = ICONS[row.icon];
     const isSelected = selected === row.key;
+    const badge = badges?.[row.key];
     return (
       <Link
         href={hrefFor(row.key)}
@@ -119,7 +127,16 @@ export function CurriculumTree({
         {row.preview && (
           <span className="shrink-0 rounded border border-border px-1.5 text-[11px] text-muted">Preview</span>
         )}
-        {row.meta && <span className="shrink-0 text-xs text-muted">{row.meta}</span>}
+        {badge && (
+          <span className={`${badge.className} shrink-0`} title={badge.label}>
+            {badge.live && <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" />}
+            <span aria-hidden="true">{badge.short}</span>
+            <span className="sr-only">{badge.label}</span>
+          </span>
+        )}
+        {row.meta && (
+          <span className={`shrink-0 text-xs text-muted ${badge ? "hidden sm:inline lg:hidden xl:inline" : ""}`}>{row.meta}</span>
+        )}
       </Link>
     );
   }
@@ -133,6 +150,7 @@ export function CurriculumTree({
           {tree.itemCount === 1 ? "" : "s"}
         </span>
       </div>
+      {aiActions}
       <p className="text-xs text-muted">
         Drag to reorder within a section, or select an item and use Move up / Move down. To move an
         item to another section, remove it here and add it there.

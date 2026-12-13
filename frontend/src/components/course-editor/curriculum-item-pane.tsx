@@ -34,9 +34,11 @@ import { PaneHeading } from "@/components/course-editor/pane-heading";
 import { QuizQuestionForm } from "@/components/course-editor/quiz-question-form";
 import { QuizQuestionList } from "@/components/course-editor/quiz-question-list";
 import { QuizResourceList } from "@/components/course-editor/quiz-resource-list";
+import { LessonAIPanel } from "@/components/course-editor/ai/lesson-ai-panel";
 import { ChevronDownIcon, ChevronUpIcon, ExternalLinkIcon } from "@/components/ui/icons";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { apiFetch } from "@/lib/api-client";
+import type { CourseAI, LessonProposal } from "@/lib/course-studio";
 import {
   CourseDetail,
   LibraryLab,
@@ -51,6 +53,14 @@ import {
 const toolBtn =
   "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md border border-border px-3 text-sm text-foreground transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40";
 const card = "flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 shadow-sm";
+
+/** A short fingerprint of a lesson's saved fields (djb2 hash). */
+function contentKey(lesson: { title: string; video_url: string | null; body_content: string | null; duration_seconds: number | null }) {
+  const text = `${lesson.title}\u0000${lesson.video_url ?? ""}\u0000${lesson.duration_seconds ?? ""}\u0000${lesson.body_content ?? ""}`;
+  let hash = 5381;
+  for (let i = 0; i < text.length; i++) hash = ((hash << 5) + hash + text.charCodeAt(i)) | 0;
+  return `${lesson.title.length}-${hash >>> 0}`;
+}
 
 async function tryFetch<T>(path: string): Promise<T | null> {
   try {
@@ -145,6 +155,7 @@ export async function CurriculumItemPane({
   libraryLessons,
   libraryLabs,
   libraryQuizzes,
+  ai = null,
 }: {
   course: CourseDetail;
   item: string | undefined;
@@ -152,6 +163,8 @@ export async function CurriculumItemPane({
   libraryLessons: LibraryLesson[];
   libraryLabs: LibraryLab[];
   libraryQuizzes: LibraryQuiz[];
+  /** The course's AI state (admin, studio on); null hides the lesson AI panel. */
+  ai?: CourseAI | null;
 }) {
   const selection = parseItemKey(item);
   const curriculumPath = `${editPath}?tab=curriculum`;
@@ -336,7 +349,13 @@ export async function CurriculumItemPane({
   );
 
   if (selection.kind === "lesson" && section) {
-    const lesson = await tryFetch<LibraryLessonDetail>(`/api/content/lessons/${selection.id}`);
+    const lessonAI = ai?.lessons[selection.id] ?? null;
+    const [lesson, proposal] = await Promise.all([
+      tryFetch<LibraryLessonDetail>(`/api/content/lessons/${selection.id}`),
+      ai && lessonAI?.has_proposal
+        ? tryFetch<LessonProposal>(`/api/admin/course-studio/courses/${course.id}/lessons/${selection.id}/ai/proposal`)
+        : Promise.resolve(null),
+    ]);
     if (!lesson) return notFound;
     return (
       <Shell
@@ -361,7 +380,25 @@ export async function CurriculumItemPane({
           </>
         }
       >
-        <LessonDetailsForm lesson={lesson} returnTo={returnTo} />
+        {ai && (
+          <LessonAIPanel
+            courseId={course.id}
+            lessonId={lesson.id}
+            ai={lessonAI}
+            proposal={proposal}
+            isEmpty={ai.empty_lesson_ids.includes(lesson.id)}
+            hasVideo={Boolean(lesson.video_url)}
+            renderEnabled={ai.render_enabled}
+            estimate={{
+              write: ai.estimate_inr.fill_per_lesson,
+              improve: ai.estimate_inr.improve_per_lesson,
+              video: ai.estimate_inr.video_per_lesson,
+            }}
+          />
+        )}
+        {/* Keyed by the saved content so text the AI writes (Write, Keep, a video) replaces the
+            form's stale defaults when the page refreshes, without resetting it on other refreshes. */}
+        <LessonDetailsForm key={contentKey(lesson)} lesson={lesson} returnTo={returnTo} />
         <Panel title="Resources" description="External links or reference docs students can access alongside this lesson.">
           <LessonResourceList lessonId={lesson.id} resources={lesson.resources} returnTo={returnTo} />
           <ResourceAddForm

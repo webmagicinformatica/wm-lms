@@ -49,7 +49,7 @@ export default async function AdminCoursesPage({
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <Link
-            href="/admin/course-studio#new"
+            href="/instructor/courses/new?ai=1"
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-sm hover:border-accent/60"
           >
             <SparkleIcon className="h-4 w-4" />

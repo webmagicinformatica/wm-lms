@@ -15,13 +15,13 @@ export function EditorTabs({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex gap-6 border-b border-border">
+      <div className="flex gap-6 overflow-x-auto shadow-[inset_0_-1px_0_var(--border-color)] [scrollbar-width:none]">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActive(tab.id)}
-            className={`-mb-px flex items-center gap-1.5 border-b-2 px-1 pb-3 text-sm font-medium transition-colors ${
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-1 pb-3 pt-2 text-sm font-medium transition-colors ${
               active === tab.id
                 ? "border-accent text-foreground"
                 : "border-transparent text-muted hover:text-foreground"

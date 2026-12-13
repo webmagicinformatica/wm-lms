@@ -129,6 +129,7 @@ from app.models.premium_notice import PremiumNotice
 from app.models.premium_autopay import PremiumAutopayCharge
 from app.models.ai_provider import AIProvider
 from app.models.course_studio import AIUsageLog, CourseGenItem, CourseGenJob, CourseStudioSettings
+from app.models.path_ai import AIPathProposal
 from app.models.assistant_message import AssistantMessage
 from app.models.cv_profile import CvProfile
 from app.models.career_profile import CareerProfile
@@ -314,4 +315,5 @@ __all__ = [
     "TrackEnrollment",
     "UserDevice",
     "PremiumClick",
+    "AIPathProposal",
 ]

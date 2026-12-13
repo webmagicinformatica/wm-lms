@@ -58,12 +58,14 @@ export async function regenerateOutlineAction(jobId: string, feedback: string): 
   }
 }
 
-export async function approveJobAction(jobId: string): Promise<ActionResult> {
+/** Returns the job's course (created on approval for a new course) so the caller can open its editor. */
+export async function approveJobAction(jobId: string): Promise<ActionResult<{ course_id: string | null }>> {
   try {
-    await post(`/jobs/${jobId}/approve`);
+    const job = await post<StudioJobDetail>(`/jobs/${jobId}/approve`);
     refresh();
     revalidatePath("/admin/courses");
-    return { ok: true, data: undefined };
+    if (job?.course_id) revalidatePath(`/instructor/courses/${job.course_id}/edit`);
+    return { ok: true, data: { course_id: job?.course_id ?? null } };
   } catch (err) {
     return handleActionError(err, "Couldn't start the build.");
   }

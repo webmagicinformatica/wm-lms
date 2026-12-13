@@ -153,7 +153,7 @@ export function JobControls({
         pendingLabel="Deleting…"
         pending={busy === "delete"}
         onConfirm={() =>
-          run("delete", () => deleteJobAction(jobId), "Job deleted.", () => router.push("/admin/course-studio"))
+          run("delete", () => deleteJobAction(jobId), "Job deleted.", () => router.push("/instructor/courses/new?ai=1"))
         }
         onCancel={() => setDialog(null)}
       >

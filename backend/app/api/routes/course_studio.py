@@ -37,7 +37,7 @@ from app.schemas.course_studio import (
 from app.services.course_studio import render
 from app.services.course_studio.costs import current_spend
 from app.services.course_studio.outputs import Outline, StepError, parse
-from app.services.course_studio.pipeline import approve_job, steps_for
+from app.services.course_studio.pipeline import approve_job, check_section_outline, steps_for
 from app.services.course_studio.settings import get_studio_settings, studio_provider_row
 from app.services.ai_providers import active_provider
 
@@ -166,7 +166,7 @@ async def _counts(db: AsyncSession, job_ids: list[UUID]) -> dict[UUID, tuple[int
 
 def _list_fields(job: CourseGenJob, course_title: str | None, counts: tuple[int, int, int]) -> dict:
     return dict(
-        id=job.id, topic=job.topic, status=job.status, course_id=job.course_id, course_title=course_title,
+        id=job.id, kind=job.kind, topic=job.topic, status=job.status, course_id=job.course_id, course_title=course_title,
         items_total=counts[0], items_done=counts[1], items_failed=counts[2], cost_inr=float(job.cost_inr or 0),
         created_at=job.created_at, updated_at=job.updated_at, pause_reason=job.pause_reason, error=job.error,
     )
@@ -286,6 +286,8 @@ async def update_outline(job_id: UUID, payload: OutlineUpdate, _: User = Admin, 
         raise _conflict("The outline can only be edited before it is approved.")
     try:
         outline = parse(Outline, payload.outline, "outline")
+        if job.kind == "section":
+            outline = check_section_outline(outline)
     except StepError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     job.outline = outline.model_dump()
@@ -314,10 +316,16 @@ async def approve(job_id: UUID, admin: User = Admin, db: AsyncSession = Depends(
     if job.status != "outline_ready" or not job.outline:
         raise _conflict("Only a job with an outline waiting for approval can be approved.")
     try:
-        parse(Outline, job.outline, "outline")
+        outline = parse(Outline, job.outline, "outline")
+        if job.kind == "section":
+            check_section_outline(outline)
     except StepError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    if job.course_id is not None:
+    if job.kind == "section":
+        # Any course, published included: lessons appear only once written.
+        if job.course_id is None or await db.get(Course, job.course_id) is None:
+            raise _conflict("This section's course was deleted.")
+    elif job.course_id is not None:
         target = await db.get(Course, job.course_id)
         if target is not None and target.status != CourseStatus.DRAFT:
             raise _conflict(_DRAFT_ONLY)
@@ -412,7 +420,7 @@ async def regenerate_item(
     if item.status == "running":
         raise _conflict("This item is being written right now. Try again when the current step finishes.")
     _reopen_job(job)
-    item.step = steps_for(item.kind)[0]
+    item.step = steps_for(item.kind, item.mode)[0]
     item.status = "queued"
     item.attempts = 0
     item.error = None

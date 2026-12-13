@@ -51,8 +51,13 @@ export type ItemKind = "lesson" | "lab";
 export type ItemStatus = "queued" | "running" | "done" | "failed";
 export type RenderStatus = "none" | "queued" | "rendering" | "done" | "failed" | "outdated";
 
+/** `course` from a topic, `section` from Add section with AI, `editor` holds actions started in the course editor. */
+export type JobKind = "course" | "section" | "editor";
+
 export type StudioJob = {
   id: string;
+  /** Missing on jobs from before Phase 8b; treat as "course". */
+  kind?: JobKind;
   topic: string;
   status: JobStatus;
   course_id: string | null;
@@ -205,6 +210,9 @@ const STEP_LABELS: Record<string, string> = {
   lab_review: "Lab review",
   write: "Saving to course",
   save: "Saving to course",
+  script_from_text: "Narration script from the text",
+  render: "Rendering the video",
+  improve: "Improving the text",
   done: "Finished",
 };
 
@@ -313,4 +321,121 @@ export function countItems(outline: Outline): { lessons: number; labs: number; m
     }
   }
   return { lessons, labs, minutes };
+}
+
+// ---------------------------------------------------------------------------
+// Course editor integration (Phase 8b): GET /courses/{id}/ai and friends.
+// ---------------------------------------------------------------------------
+
+export type ItemMode = "create" | "fill" | "video" | "improve";
+export type LessonAIAction = "write" | "improve" | "video";
+
+/** The one AI item a lesson keeps (reused for every action on it). */
+export type LessonAI = {
+  item_id: string;
+  job_id: string;
+  mode: ItemMode;
+  status: ItemStatus;
+  step: string | null;
+  error: string | null;
+  render_status: RenderStatus;
+  render_error: string | null;
+  render_run_url: string | null;
+  video_seconds: number | null;
+  has_proposal: boolean;
+  cost_inr: Money;
+  updated_at: string;
+};
+
+export type SectionJob = {
+  id: string;
+  status: JobStatus;
+  brief: string;
+  outline: Outline | null;
+  error: string | null;
+  cost_inr: Money;
+};
+
+export type CourseAI = {
+  enabled: boolean;
+  render_enabled: boolean;
+  lessons: Record<string, LessonAI>;
+  active: {
+    items_total: number;
+    items_done: number;
+    items_failed: number;
+    items_running: number;
+    cost_inr: Money;
+    paused_reason: string | null;
+    job_ids: string[];
+  };
+  section_jobs: SectionJob[];
+  empty_lesson_ids: string[];
+  estimate_inr: { fill_per_lesson: Money; video_per_lesson: Money; improve_per_lesson: Money };
+};
+
+/** GET …/lessons/{id}/ai/proposal: both sides already sanitized by the backend. */
+export type LessonProposal = { html: string; current_html: string; notes: string | null };
+
+/** Which action re-runs an item of this mode (Retry). */
+export const MODE_ACTION: Record<ItemMode, LessonAIAction> = {
+  create: "write",
+  fill: "write",
+  video: "video",
+  improve: "improve",
+};
+
+export const MODE_LABEL: Record<ItemMode, string> = {
+  create: "Writing the lesson",
+  fill: "Writing the lesson",
+  video: "Making the video",
+  improve: "Improving the text",
+};
+
+export type LessonBadge = { label: string; short: string; className: string; live?: boolean };
+
+/** The badge a lesson shows in the curriculum tree, or null when there is nothing to say. */
+export function lessonBadge(ai: LessonAI | null | undefined): LessonBadge | null {
+  if (!ai) return null;
+  if (ai.has_proposal) return { label: "AI proposal ready", short: "Review", className: `${CHIP} ${TONE.warn}` };
+  if (ai.status === "running") {
+    const label = ai.mode === "video" ? "Making video" : ai.mode === "improve" ? "Improving" : "Writing";
+    return { label: `AI: ${label.toLowerCase()}`, short: label, className: `${CHIP} ${TONE.info}`, live: true };
+  }
+  if (ai.status === "queued") return { label: "AI: queued", short: "Queued", className: `${CHIP} ${TONE.neutral}` };
+  if (ai.status === "failed") return { label: "AI failed", short: "Failed", className: `${CHIP} ${TONE.bad}` };
+  if (ai.render_status === "queued" || ai.render_status === "rendering") {
+    return { label: "Video rendering", short: "Rendering", className: `${CHIP} ${TONE.info}`, live: true };
+  }
+  if (ai.render_status === "failed") return { label: "Video failed", short: "Video failed", className: `${CHIP} ${TONE.bad}` };
+  return null;
+}
+
+/** Work on this lesson that the editor should keep refreshing for. */
+export function isLessonAILive(ai: LessonAI | null | undefined): boolean {
+  if (!ai) return false;
+  return ai.status === "queued" || ai.status === "running" || ai.render_status === "queued" || ai.render_status === "rendering";
+}
+
+/** Whether anything in the course editor's AI data is still moving. */
+export function isCourseAILive(ai: CourseAI): boolean {
+  return (
+    ai.active.items_running > 0 ||
+    (ai.active.paused_reason === null && ai.active.items_done + ai.active.items_failed < ai.active.items_total) ||
+    ai.section_jobs.some((j) => j.status === "outlining") ||
+    Object.values(ai.lessons).some(isLessonAILive)
+  );
+}
+
+/**
+ * Where a studio job is worked on now that the studio list is gone: a section
+ * job in its course editor's Add section pane, an approved course job in its
+ * course editor. Null while a new course's outline is still being written or
+ * reviewed (that lives at /instructor/courses/new/ai/{id}).
+ */
+export function jobHome(job: Pick<StudioJobDetail, "kind" | "course_id" | "status" | "items">): string | null {
+  if (!job.course_id) return null;
+  if (job.kind === "section") return `/instructor/courses/${job.course_id}/edit?tab=curriculum&item=ai-section`;
+  const approved = job.kind === "editor" || job.items.length > 0 || job.status === "building" || job.status === "done";
+  return approved ? `/instructor/courses/${job.course_id}/edit?tab=curriculum` : null;
 }

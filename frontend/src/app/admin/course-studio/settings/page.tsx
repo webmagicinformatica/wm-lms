@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AdminPage } from "@/components/admin/admin-page";
-import { AdminPageTabs, COURSE_STUDIO_TABS } from "@/components/admin/admin-page-tabs";
 import type { AIProviderRow } from "@/components/admin/ai-models-manager";
 import { StudioSettingsForm } from "@/components/admin/course-studio/settings-form";
 import { CARD, SpendMeter } from "@/components/admin/course-studio/ui";
@@ -10,7 +9,7 @@ import { apiFetch } from "@/lib/api-client";
 import { inr, type StudioSettings, type StudioUsage } from "@/lib/course-studio";
 import { requireRole } from "@/lib/dal";
 
-export const metadata: Metadata = { title: "Course studio settings" };
+export const metadata: Metadata = { title: "AI course studio" };
 
 async function loadProviders(): Promise<AIProviderRow[] | null> {
   try {
@@ -30,8 +29,7 @@ export default async function CourseStudioSettingsPage() {
 
   return (
     <AdminPage
-      tabs={<AdminPageTabs tabs={COURSE_STUDIO_TABS} />}
-      title="Course studio settings"
+      title="AI course studio"
       description={
         <p className="max-w-3xl">
           Which models write the courses, how much they may spend, the house style and video rendering. Limits apply from the
