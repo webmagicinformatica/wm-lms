@@ -32,7 +32,7 @@ replaced, and when the lesson switches to YouTube.
 A temporary harness page rendered the real `VideoPlayer` with the lesson page's frame class against a local
 40-second H.264/AAC test MP4 (colour bars, sine tone, burnt-in timecode), a 3-cue captions VTT and a 4-chapter VTT,
 on `next dev` with a stub API. The harness and media were removed from the branch afterwards.
-**71 of 71 checks passed.**
+**82 of 82 checks passed** after the review fixes (71 in the first round, plus 11 review cases).
 
 Desktop 1366×768:
 
@@ -40,7 +40,7 @@ Desktop 1366×768:
 - No native controls; `controlsList="nodownload"`; the context menu is prevented on the video.
 - Captions are drawn by the player (cue visible); C toggles them; the CC button reflects the state.
 - Controls hide after about 2.5 s without movement while playing.
-- Shortcuts with the player focused: K and Space play/pause, L +10 s, J −10 s, → +5 s (the lesson's next-lesson
+- Shortcuts with the player focused (after review L3, only when focused or fullscreen, not on hover): K and Space play/pause, L +10 s, J −10 s, → +5 s (the lesson's next-lesson
   arrow did not fire), ← −5 s, ↑/↓ volume ±10 %, M mute/unmute, Shift+> / Shift+< speed.
 - Seek bar: `aria-valuetext` ("… seconds of 40 seconds"), the hover tooltip shows the chapter title and time,
   click seeks to 50 %, drag seeks to 75 %, Home on the slider goes to 0. The current chapter name shows next to the
@@ -86,6 +86,7 @@ Phone (iPhone 13 descriptor at 375×812) and 320 px:
 | `phone-double-tap.png` | Double-tap ripple |
 | `phone-chapters-menu.png` | Phone chapters menu |
 | `phone-320.png` | 320 px wide |
+| `desktop-link-expired.png` | Expired-link message with Reload |
 
 ## Not verified / known limits
 
@@ -98,3 +99,20 @@ Phone (iPhone 13 descriptor at 375×812) and 320 px:
 - Picture-in-picture was only checked for button presence (headless Chromium can't open a PiP window). Media Session
   action handlers were set but not triggered from a lock screen.
 - The watermark and no-download measures deter casual sharing; they aren't DRM.
+
+## Review findings and fixes (independent review, 13 Dec)
+
+No high findings; backend and security clean. Each medium and low finding was fixed and re-checked. The checks were
+re-run after the fixes: tsc pass, eslint pass, `next build` pass, backend 5 + 33 passed, `import app.main` pass,
+Playwright 82/82.
+
+| # | Finding | Fix | Checked by |
+|---|---|---|---|
+| M1 | Every server render signs fresh links, so a `router.refresh()` (Complete & continue, Mark incomplete) changed `<video src>` and restarted the video at 0. | The player keeps the first src/captions/chapters URLs for the lesson. It takes new ones only when the file itself changes (path without the query) or while recovering from an error. | Playwright: refresh at 0:10 keeps the same src and the position (harness signs a new `sig=` per render). |
+| M2 | No `onError` on the video: an expired 6 h link spun forever. | Error overlay: "This video link has expired" (a SAS `se=` in the past) with **Reload**, or "This video couldn't be loaded" with **Try again**. Reload runs `router.refresh()`, takes the fresh link and seeks back to the last position (current time, else the saved one), playing again if it was playing. `waiting` is cleared. Errors that happen before hydration are caught on mount. | Playwright: an expired link shows the message (no spinner behind it); Reload switches to the new link and restores 0:12; a missing file shows Try again. |
+| L3 | Hover-only capture took ←/→, Space and M from the page. | Shortcuts only while the player has focus or is fullscreen (clicking the video focuses it). | Playwright: hover without focus, → is not prevented and doesn't seek. |
+| L4 | ←/→ (and J/L) were swallowed without a known duration. | Seeking keys return "not handled" until the duration is known. | Playwright: → on an errored player is not prevented. |
+| L5 | `savePosition()` on unmount read `video.current` after it was null. | The element is captured in the effect and passed in. | Code review only (unmount save isn't driven in the harness). |
+| L6 | Media Session metadata stayed after unmount. | `navigator.mediaSession.metadata = null` in the cleanup. | Code review only. |
+| L7 | Duplicate React keys when chapters share a start time. | Keys include the index (seek bar ticks and chapters menu); the checked chapter is compared by identity. | Playwright: a chapters file with two cues at 0:10 renders 4 items, no duplicate-key error. |
+| Minor | `getMe()` ran for every lesson. | The lesson page calls it only when the lesson's video is our own `https://…mp4/webm` file, chained off the lesson fetch, so it still runs in parallel with the other requests. | tsc/eslint/build; not exercised against a live API. |

@@ -75,6 +75,8 @@ Lesson videos play in our own player.
   apps (on phones and browsers that support it), and your lock screen shows the lesson with play and pause.
 - **Keyboard shortcuts** (click the video first): Space or K play/pause, J / L back/forward 10 s, ← / → 5 s,
   ↑ / ↓ volume, F full screen, C captions, M mute, Shift + < / > slower/faster.
+- If a lesson page was left open for many hours, the video link may expire; press **Reload** on the video and it
+  carries on from where you were.
 - Your email appears faintly over the video. It's there to discourage people from recording and sharing paid
   lessons.
 

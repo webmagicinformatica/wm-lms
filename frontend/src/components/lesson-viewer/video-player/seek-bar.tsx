@@ -120,9 +120,9 @@ export function SeekBar({ current, duration, buffered, chapters, onSeek, onScrub
         {known &&
           chapters
             .filter((c) => c.start > 0.5 && c.start < duration - 0.5)
-            .map((c) => (
+            .map((c, i) => (
               <div
-                key={c.start}
+                key={`${i}-${c.start}`}
                 data-chapter-tick=""
                 className="absolute inset-y-0 w-[3px] -translate-x-1/2 bg-black/70"
                 style={{ left: `${pct(c.start)}%` }}

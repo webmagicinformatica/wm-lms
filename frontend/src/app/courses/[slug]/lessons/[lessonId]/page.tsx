@@ -40,6 +40,11 @@ import { canAccessWholeCourse } from "@/lib/course-access";
 import { loginHref } from "@/lib/next-path";
 import { curriculumItemMetadata, getCatalogCourse, notFoundUnlessUuid } from "@/lib/curriculum-metadata";
 
+/** A video file in our own storage (played by the site's player, not YouTube). */
+function isSelfHostedVideo(url: string | null | undefined): boolean {
+  return Boolean(url && /^https:\/\/[^?#]+\.(mp4|webm)(?:[?#]|$)/i.test(url));
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -64,11 +69,12 @@ export default async function LessonPage({
   // fetch is settled rather than awaited directly, since its 401/403 are
   // expected outcomes handled below (redirect() must not run inside
   // Promise.all).
+  const lessonFetch = apiFetch<LessonPublic>(`/api/lessons/${lessonId}/content?course_id=${course.id}`).then(
+    (value) => ({ ok: true as const, value }),
+    (error: unknown) => ({ ok: false as const, error }),
+  );
   const [lessonResult, ratingSummary, session, siteFeatures, wholeCourseUnlocked, note, discussionPosts, viewer] = await Promise.all([
-    apiFetch<LessonPublic>(`/api/lessons/${lessonId}/content?course_id=${course.id}`).then(
-      (value) => ({ ok: true as const, value }),
-      (error: unknown) => ({ ok: false as const, error }),
-    ),
+    lessonFetch,
     apiFetch<LessonRatingSummary>(`/api/lessons/${lessonId}/rating`).catch(
       () => ({ average: null, count: 0, my_rating: null }) satisfies LessonRatingSummary,
     ),
@@ -82,8 +88,10 @@ export default async function LessonPage({
     apiFetch<CommunityPost[]>(
       `/api/community/posts?${new URLSearchParams({ scope: "LESSON", course_id: course.id, lesson_id: lessonId })}`,
     ).catch(() => null),
-    // The signed-in learner's email for the video watermark (null when signed out).
-    getOptionalSession().then((s) => (s ? getMe().catch(() => null) : null)),
+    // The signed-in learner's email for the watermark, only for a video in our own storage (null when signed out).
+    lessonFetch.then(async (r) =>
+      r.ok && isSelfHostedVideo(r.value.video_url) && (await getOptionalSession()) ? getMe().catch(() => null) : null,
+    ),
   ]);
 
   let lesson: LessonPublic | null = null;

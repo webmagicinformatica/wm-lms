@@ -390,7 +390,8 @@ Our own Blob videos play in the site's player (`frontend/src/components/lesson-v
 links keep the YouTube iframe. `VideoEmbed` (`video-embed.tsx`) is still the entry point and picks the player for
 `https://…/*.mp4|webm` URLs. The lesson page passes `captionsUrl`, `chaptersUrl`, `lessonId`, the lesson and course
 titles, and the signed-in learner's email (`getMe()`, only when signed in) for the watermark; the lab page passes
-the same minus captions/chapters (resume key `lab-<id>`).
+the same minus captions/chapters (resume key `lab-<id>`). The lesson page asks for the email (`getMe()`) only when
+the lesson's video is our own file.
 
 | File | What it does |
 |---|---|
@@ -406,12 +407,16 @@ the same minus captions/chapters (resume key `lab-<id>`).
   (iPhone falls back to the video's own fullscreen). They hide after 2.5 s without movement while playing.
 - **Layout:** the wrapper is a size container. Under 42rem of player width (phones) the play/±10 buttons move to
   the middle and the volume slider is hidden; captions hide while those centre buttons show.
-- **Shortcuts** (player focused, hovered, or fullscreen; captured before the lesson's ←/→ navigation): Space/K,
+- **Shortcuts** (player focused or fullscreen, never just hovered; captured before the lesson's ←/→ navigation): Space/K,
   J/L ±10 s, ←/→ ±5 s, ↑/↓ volume, F, C, M, Shift+< / Shift+> speed. On the seek bar also Home/End/PageUp/PageDown.
 - **Phones:** tap shows/hides controls, double-tap the left/right third skips ∓10 s with a ripple.
 - **Resume:** `localStorage["wm-video-resume:<lessonId>"]` (whole seconds), saved every 5 s, on pause and when the
   page hides. Not restored under 5 s or within the last 10 s; cleared at the end and by **Start over**. Speed,
   volume, mute and captions on/off are remembered across lessons (`wm-player-*`).
+- **Refresh-safe:** the first signed URLs are kept for the lesson, so a `router.refresh()` (e.g. marking the
+  lesson done) doesn't restart playback; new URLs are taken only when the file path changes or after an error.
+- **Errors:** an expired link (SAS `se=` passed) shows "This video link has expired" with **Reload**
+  (`router.refresh()`, then back to the last position); other load errors show **Try again**.
 - **End:** fires `VIDEO_ENDED_EVENT` on `window` (Complete & continue listens), then shows a Replay button.
 - **Chapters:** fetched from `chaptersUrl` and parsed by `parseChapters`; a failed fetch or empty file shows no
   chapter UI.

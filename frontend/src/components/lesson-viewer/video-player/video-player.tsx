@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
 import {
@@ -62,6 +63,21 @@ function usePipSupported() {
   );
 }
 
+/** The URL without its query (a new read SAS only changes the query). */
+function bare(url: string | null | undefined): string {
+  return (url ?? "").split(/[?#]/)[0];
+}
+
+/** True when a signed (SAS) link's expiry (`se=`) has passed. */
+function linkExpired(url: string): boolean {
+  try {
+    const se = new URL(url, window.location.href).searchParams.get("se");
+    return se !== null && Date.parse(se) <= Date.now();
+  } catch {
+    return false;
+  }
+}
+
 type WebkitVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void; webkitDisplayingFullscreen?: boolean };
 type WebkitElement = HTMLElement & { webkitRequestFullscreen?: () => void };
 type WebkitDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
@@ -84,11 +100,28 @@ export type VideoPlayerProps = {
  * custom controls, chapters, captions overlay, resume, keyboard shortcuts,
  * phone gestures, picture-in-picture, Media Session and a moving watermark.
  */
-export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, courseTitle, watermark, className }: VideoPlayerProps) {
+export function VideoPlayer(props: VideoPlayerProps) {
+  const { lessonId, title, courseTitle, watermark, className } = props;
+  const router = useRouter();
+  // Each server render signs fresh links, so a router.refresh() (e.g. marking the lesson done) passes new URLs
+  // for the same files. Keep the first ones so playback isn't restarted; take new ones only when the file itself
+  // changed or while recovering from a failed (e.g. expired) link.
+  const [media, setMedia] = useState(() => ({
+    src: props.src,
+    captionsUrl: props.captionsUrl ?? null,
+    chaptersUrl: props.chaptersUrl ?? null,
+  }));
+  const [recovering, setRecovering] = useState(false);
+  if (props.src !== media.src && (recovering || bare(props.src) !== bare(media.src))) {
+    setMedia({ src: props.src, captionsUrl: props.captionsUrl ?? null, chaptersUrl: props.chaptersUrl ?? null });
+    setRecovering(false);
+  }
+  const { src, captionsUrl, chaptersUrl } = media;
+
   const video = useRef<HTMLVideoElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const trackEl = useRef<HTMLTrackElement>(null);
-  const hovered = useRef(false);
+  const restoreAt = useRef<{ t: number; play: boolean } | null>(null);
   const hideTimer = useRef<number | undefined>(undefined);
   const lastSaved = useRef(0);
   const resumed = useRef(false);
@@ -101,6 +134,7 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
   const [started, setStarted] = useState(false);
   const [ended, setEnded] = useState(false);
   const [waiting, setWaiting] = useState(false);
+  const [failure, setFailure] = useState<null | "expired" | "other">(null);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
   const [buffered, setBuffered] = useState<[number, number][]>([]);
@@ -137,8 +171,8 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
   }, []);
 
   // ---- resume position ----------------------------------------------------
-  const savePosition = useCallback(() => {
-    const v = video.current;
+  const savePosition = useCallback((el?: HTMLVideoElement | null) => {
+    const v = el ?? video.current;
     if (!v || !lessonId || !Number.isFinite(v.duration) || v.duration <= 0) return;
     const t = v.currentTime;
     lastSaved.current = t;
@@ -147,7 +181,9 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
   }, [lessonId]);
 
   useEffect(() => {
-    const onHide = () => savePosition();
+    // Held here: on unmount video.current is already null.
+    const el = video.current;
+    const onHide = () => savePosition(el);
     window.addEventListener("pagehide", onHide);
     document.addEventListener("visibilitychange", onHide);
     return () => {
@@ -323,13 +359,15 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
     [setRate, showFlash],
   );
 
-  // ---- keyboard shortcuts (player focused or hovered) ------------------------
+  // ---- keyboard shortcuts (player focused, or fullscreen) ---------------------
   const keyActions = useRef<(e: KeyboardEvent) => boolean>(() => false);
   useEffect(() => {
     keyActions.current = (e: KeyboardEvent) => {
       const v = video.current;
       if (!v) return false;
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      // Seeking needs a known duration (not before metadata, not after an error).
+      if (["j", "l", "ArrowLeft", "ArrowRight"].includes(key) && !(Number.isFinite(v.duration) && v.duration > 0)) return false;
       const onButton = (e.target as Element | null)?.closest?.("button");
       if (e.key === "<") stepRate(-1);
       else if (e.key === ">") stepRate(1);
@@ -375,10 +413,10 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       if (t?.closest?.('[role="menu"]')) return; // menus handle their own keys
+      // Only while the player has focus: hovering must not take ← → (lesson navigation), Space or M from the page.
       const focusedIn = el.contains(document.activeElement);
-      const idleFocus = !document.activeElement || document.activeElement === document.body;
       const isFs = document.fullscreenElement === el;
-      if (!focusedIn && !isFs && !(hovered.current && idleFocus)) return;
+      if (!focusedIn && !isFs) return;
       if (keyActions.current(e)) {
         e.preventDefault();
         e.stopPropagation();
@@ -410,6 +448,7 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
       }
     }
     return () => {
+      ms.metadata = null;
       for (const [action] of handlers) {
         try {
           ms.setActionHandler(action, null);
@@ -452,6 +491,18 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
     setVolumeState(v.volume);
     setMuted(v.muted);
     setRateState(v.playbackRate);
+    // Back where the learner was after a link was renewed (see reload()).
+    if (restoreAt.current) {
+      const { t, play } = restoreAt.current;
+      restoreAt.current = null;
+      resumed.current = true;
+      if (t > 0 && t < v.duration) {
+        v.currentTime = t;
+        setCurrent(t);
+      }
+      if (play) void v.play().catch(() => {});
+      return;
+    }
     // Resume where the learner stopped.
     if (!resumed.current && lessonId) {
       resumed.current = true;
@@ -466,13 +517,17 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
 
   // The video can load its metadata before React hydrates and attaches the
   // handlers above (preload="metadata", cached file): catch up once on mount.
+  // The same for a load error (an expired link fails fast).
   const onMetadataRef = useRef(onLoadedMetadata);
+  const onErrorRef = useRef(onVideoError);
   useEffect(() => {
     onMetadataRef.current = onLoadedMetadata;
+    onErrorRef.current = onVideoError;
   });
   useEffect(() => {
     const v = video.current;
-    if (v && v.readyState >= 1) onMetadataRef.current();
+    if (v?.error) onErrorRef.current();
+    else if (v && v.readyState >= 1) onMetadataRef.current();
   }, []);
 
   function onTimeUpdate() {
@@ -480,6 +535,27 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
     if (!v) return;
     if (!scrubbing) setCurrent(v.currentTime);
     if (Math.abs(v.currentTime - lastSaved.current) >= SAVE_EVERY_S) savePosition();
+  }
+
+  function onVideoError() {
+    const v = video.current;
+    if (!v?.error) return;
+    setWaiting(false);
+    setPlaying(false);
+    setFailure(linkExpired(v.currentSrc || src) ? "expired" : "other");
+  }
+
+  /** Gets fresh signed links (router.refresh()) and picks up where the learner was. */
+  function reload() {
+    const v = video.current;
+    const saved = lessonId ? Number(readStore(resumeKey(lessonId))) : NaN;
+    const at = v && v.currentTime > 0 ? v.currentTime : Number.isFinite(saved) ? saved : 0;
+    restoreAt.current = { t: at, play: started };
+    setFailure(null);
+    setRecovering(true);
+    router.refresh();
+    // A file that failed for another reason (not an expired link) keeps its URL: just try it again.
+    if (failure === "other") v?.load();
   }
 
   function onEnded() {
@@ -553,11 +629,7 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
       onPointerDown={(e) => {
         pointerType.current = e.pointerType;
       }}
-      onPointerEnter={() => {
-        hovered.current = true;
-      }}
       onPointerLeave={(e) => {
-        hovered.current = false;
         if (e.pointerType === "mouse" && playing && menu === null) {
           window.clearTimeout(hideTimer.current);
           hideTimer.current = window.setTimeout(() => setIdle(true), 600);
@@ -610,6 +682,7 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
           writeStore(PREF.rate, String(v.playbackRate));
         }}
         onEnded={onEnded}
+        onError={onVideoError}
       >
         {captionsUrl && (
           <track ref={trackEl} kind="captions" src={captionsUrl} srcLang="en" label="English" onError={() => setCaptionsOk(false)} />
@@ -661,7 +734,7 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
 
       {/* Centre: big play before the first play, replay at the end, spinner while loading */}
       <div className="pointer-events-none absolute inset-0 z-[12] flex items-center justify-center">
-        {!started || ended ? (
+        {failure ? null : !started || ended ? (
           <button
             type="button"
             onClick={togglePlay}
@@ -689,6 +762,32 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
           )
         )}
       </div>
+
+      {/* Playback error: an expired link (pages left open > 6 h) or a file that won't load */}
+      {failure && (
+        <div
+          role="alert"
+          data-video-error={failure}
+          className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-3 bg-black/80 px-6 text-center text-white backdrop-blur-sm"
+        >
+          <p className="max-w-sm text-[15px] font-semibold @lg:text-base">
+            {failure === "expired" ? "This video link has expired." : "This video couldn't be loaded."}
+          </p>
+          <p className="max-w-sm text-[13px] text-white/75">
+            {failure === "expired"
+              ? "Links to lesson videos last a few hours. Reload to keep watching from where you were."
+              : "Check your connection and try again."}
+          </p>
+          <button
+            type="button"
+            onClick={reload}
+            className="mt-1 inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-foreground outline-none hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <ReplayIcon className="h-4 w-4" />
+            {failure === "expired" ? "Reload" : "Try again"}
+          </button>
+        </div>
+      )}
 
       {/* Keyboard action feedback */}
       {flash && (
@@ -847,11 +946,11 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
               id={`${menuId}-menu`}
               label="Chapters"
               onClose={closeMenu}
-              items={chapters.map((c) => ({
-                key: String(c.start),
+              items={chapters.map((c, i) => ({
+                key: `${i}-${c.start}`,
                 label: c.title,
                 hint: formatTime(c.start),
-                checked: currentChapter?.start === c.start,
+                checked: currentChapter === c,
                 onSelect: () => seekTo(c.start),
               }))}
             />
