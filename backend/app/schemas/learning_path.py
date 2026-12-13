@@ -2,6 +2,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.core.rich_text import clean_rich_html
 from app.models.learning_path import LearningPathKind, LearningPathStatus
 from app.schemas.course import CourseCatalogItem, CourseRead
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead, certs_field, tools_field
@@ -39,6 +40,11 @@ class LearningPathCreate(BaseModel):
     tool_names: list[str] = []
     cert_names: list[str] = []
 
+    @field_validator("description")
+    @classmethod
+    def _safe_description(cls, value: str | None) -> str | None:
+        return clean_rich_html(value)
+
 
 class LearningPathUpdate(BaseModel):
     title: str | None = None
@@ -55,6 +61,11 @@ class LearningPathUpdate(BaseModel):
     audience: str | None = None
     prerequisites: str | None = None
     faqs: list[LearningPathFaq] | None = None
+
+    @field_validator("description")
+    @classmethod
+    def _safe_description(cls, value: str | None) -> str | None:
+        return clean_rich_html(value)
 
     @field_validator("outcomes")
     @classmethod

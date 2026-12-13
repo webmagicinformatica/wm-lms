@@ -3,6 +3,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.core.rich_text import clean_rich_html
 from app.models.certification import CertificationStatus
 from app.models.learning_path import LearningPathKind
 from app.schemas.course import CourseRead
@@ -79,6 +80,11 @@ class CertificationCreate(BaseModel):
     tool_names: list[str] = []
     cert_names: list[str] = []
 
+    @field_validator("description")
+    @classmethod
+    def _safe_description(cls, value: str | None) -> str | None:
+        return clean_rich_html(value)
+
 
 class CertificationUpdate(CertificationPageContent):
     title: str | None = None
@@ -90,6 +96,11 @@ class CertificationUpdate(CertificationPageContent):
     tag_names: list[str] | None = None
     tool_names: list[str] | None = None
     cert_names: list[str] | None = None
+
+    @field_validator("description")
+    @classmethod
+    def _safe_description(cls, value: str | None) -> str | None:
+        return clean_rich_html(value)
 
 
 class CertificationRead(BaseModel):

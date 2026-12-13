@@ -32,18 +32,55 @@ def markdown_to_html(source: str) -> str:
     )
 
 
-_BREAKS = re.compile(r"</(?:p|div|h[1-6]|li|pre|blockquote|tr|table|ul|ol)\s*>|<br\s*/?>", re.IGNORECASE)
+_BREAKS = re.compile(r"</(?:p|div|h[1-6]|li|blockquote|tr|table|ul|ol)\s*>|<br\s*/?>", re.IGNORECASE)
 _LIST_ITEM = re.compile(r"<li\b[^>]*>", re.IGNORECASE)
+_PRE_OPEN = re.compile(r"<pre\b[^>]*>", re.IGNORECASE)
+_PRE_CLOSE = re.compile(r"</pre\s*>", re.IGNORECASE)
+_LINK = re.compile(r"<a\b[^>]*?\bhref\s*=\s*([\"'])(.*?)\1[^>]*>(.*?)</a\s*>", re.IGNORECASE | re.DOTALL)
+# Things a plain-text view can't carry: pictures, video, embeds.
+_MEDIA = re.compile(r"<(?:img|iframe|video|audio|embed|object|source|picture|svg|canvas)\b", re.IGNORECASE)
+# Content even without much text: the media above, code blocks and tables.
+_CONTENT_TAGS = re.compile(r"<(?:img|iframe|video|audio|embed|object|source|picture|svg|canvas|pre|table)\b", re.IGNORECASE)
+
+
+def has_media(source: str | None) -> bool:
+    """Images, video or embeds, which Improve (text in, Markdown out) would lose."""
+    return bool(_MEDIA.search(source or ""))
+
+
+def has_content_tags(source: str | None) -> bool:
+    return bool(_CONTENT_TAGS.search(source or ""))
+
+
+def _link(m: re.Match) -> str:
+    label = re.sub(r"<[^>]+>", "", m.group(3)).strip()
+    url = m.group(2).strip()
+    return f"[{label or url}]({url})" if url else label
+
+
+def word_count(text: str) -> int:
+    return len(text.split())
 
 
 def html_to_text(source: str | None, max_words: int | None = None) -> str:
     """A lesson body as plain text (tags stripped, line breaks kept between
-    blocks), optionally cut to about `max_words` words. Used as AI context
-    and to tell whether a lesson is still empty."""
-    text = _BREAKS.sub("\n", source or "")
+    blocks, links as [text](url), code blocks fenced with ```), optionally
+    cut to about `max_words` words. Used as AI context and to tell whether a
+    lesson is still empty."""
+    text = _LINK.sub(_link, source or "")
+    text = _PRE_OPEN.sub("\n```\n", text)
+    text = _PRE_CLOSE.sub("\n```\n", text)
+    text = _BREAKS.sub("\n", text)
     text = _LIST_ITEM.sub("- ", text)
     text = unescape(nh3.clean(text, tags=set()))
-    lines = [" ".join(line.split()) for line in text.splitlines()]
+    lines, in_code = [], False
+    for line in text.splitlines():
+        if line.strip() == "```":
+            in_code = not in_code
+            lines.append("```")
+        else:
+            # Code keeps its indentation; prose is tidied.
+            lines.append(line.rstrip() if in_code else " ".join(line.split()))
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
     if max_words:
         words = list(re.finditer(r"\S+", text))

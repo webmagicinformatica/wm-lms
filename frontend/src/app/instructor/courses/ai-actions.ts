@@ -61,12 +61,13 @@ export async function lessonProposalAction(
   }
 }
 
-export async function fillEmptyLessonsAction(courseId: string): Promise<ActionResult<{ queued: number }>> {
+/** Queues up to `limit` empty lessons (backend default 50); `remaining` are left for another run. */
+export async function fillEmptyLessonsAction(courseId: string): Promise<ActionResult<{ queued: number; remaining: number }>> {
   await requireRole("ADMIN");
   try {
-    const r = await post<{ queued: number; lesson_ids: string[] }>(`/courses/${courseId}/ai/fill-empty`);
+    const r = await post<{ queued: number; lesson_ids: string[]; remaining?: number }>(`/courses/${courseId}/ai/fill-empty`, {});
     refresh(courseId);
-    return { ok: true, data: { queued: r.queued } };
+    return { ok: true, data: { queued: r.queued, remaining: r.remaining ?? 0 } };
   } catch (err) {
     return handleActionError(err, "Couldn't queue the empty lessons.");
   }

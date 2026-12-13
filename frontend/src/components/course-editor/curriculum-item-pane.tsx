@@ -389,6 +389,7 @@ export async function CurriculumItemPane({
             isEmpty={ai.empty_lesson_ids.includes(lesson.id)}
             hasVideo={Boolean(lesson.video_url)}
             renderEnabled={ai.render_enabled}
+            paused={ai.active.paused_reason !== null}
             estimate={{
               write: ai.estimate_inr.fill_per_lesson,
               improve: ai.estimate_inr.improve_per_lesson,

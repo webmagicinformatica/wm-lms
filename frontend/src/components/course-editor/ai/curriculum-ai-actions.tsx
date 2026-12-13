@@ -46,11 +46,13 @@ export function CurriculumAIActions({
       toast.error(r.error);
       return;
     }
-    toast.success(
-      r.data.queued > 0
-        ? `Queued ${r.data.queued} lesson${r.data.queued === 1 ? "" : "s"}. Progress shows above the curriculum.`
-        : "Nothing to fill: no lesson is empty now.",
-    );
+    const { queued, remaining } = r.data;
+    if (queued === 0) toast.info("Nothing was queued: no lesson is empty now.");
+    else
+      toast.success(
+        `Queued ${queued} lesson${queued === 1 ? "" : "s"}. Progress shows above the curriculum.` +
+          (remaining > 0 ? ` ${remaining} more empty lesson${remaining === 1 ? "" : "s"}; run Fill again after these.` : ""),
+      );
     setOpen(false);
     router.refresh();
   }
@@ -105,6 +107,7 @@ export function CurriculumAIActions({
           For each lesson with no video and almost no text, the AI writes a narration script, reviews it, plans the scenes, and
           writes the reading text and a short quiz, using the course, its section and the lessons around it as context.
         </p>
+        {n > 50 && <p>The first 50 are queued now; run Fill again after these for the rest.</p>}
         <ul className="max-h-40 list-disc overflow-y-auto rounded-md border border-border bg-background py-2 pl-8 pr-3 text-foreground">
           {emptyLessons.map((l) => (
             <li key={l.id} className="break-words">

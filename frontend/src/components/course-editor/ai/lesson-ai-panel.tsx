@@ -70,6 +70,7 @@ export function LessonAIPanel({
   hasVideo,
   renderEnabled,
   estimate,
+  paused = false,
 }: {
   courseId: string;
   lessonId: string;
@@ -80,6 +81,8 @@ export function LessonAIPanel({
   hasVideo: boolean;
   renderEnabled: boolean;
   estimate: Record<LessonAIAction, Money>;
+  /** AI work on the course is paused: lesson actions are refused until it is resumed. */
+  paused?: boolean;
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -90,7 +93,7 @@ export function LessonAIPanel({
   const working = ai?.status === "queued" || ai?.status === "running";
   const rendering = ai?.render_status === "queued" || ai?.render_status === "rendering";
   const reviewing = Boolean(ai?.has_proposal);
-  const locked = working || reviewing;
+  const locked = working || reviewing || paused;
   const videoExists = hasVideo || ai?.render_status === "done" || ai?.render_status === "outdated";
 
   async function run(name: string, fn: () => Promise<ActionResult<unknown>>, success: string) {
@@ -262,7 +265,10 @@ export function LessonAIPanel({
               </p>
             )
           )}
-          {working && <p className="text-xs text-muted">The other AI actions open again when this one finishes.</p>}
+          {working && !paused && <p className="text-xs text-muted">The other AI actions open again when this one finishes.</p>}
+          {paused && (
+            <p className="text-xs text-warning">AI work on this course is paused. Resume it from the banner above the curriculum first.</p>
+          )}
         </>
       )}
 
