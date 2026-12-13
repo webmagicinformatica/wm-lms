@@ -1,6 +1,6 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 8d · Autopilot: daily videos and YouTube** (8a–8c shipped 13 Dec; waiting on Y-24, Y-25, Y-21) · Updated 13 Dec 2026
+**Current: Phase 8d · Video pipeline (Claude writes, GitHub renders, YouTube hosts)** (8a–8c shipped 13 Dec; waiting on Y-24, Y-25, Y-21) · Updated 13 Dec 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
@@ -147,10 +147,10 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-15 | done | 8c UI: Start with AI on new path/certification, proposal review, Create missing course with AI, Improve with Keep/Discard, domain coverage map (PR #149) | Frontend | Claude |
 | P8-16 | done | 8b/8c docs, tests, screenshots, independent review (PR #149) | Docs | Claude |
 | P8-17 | done | Owner request (13 Dec): "can't find any of the AI settings" in the course editor. While the studio is off, admins now see an "AI tools are switched off · Turn it on in Settings" card in the curriculum (PR #150) | Frontend | Claude |
-| P8-18 | done | Decision (13 Dec): Autopilot. Fill gaps only, 30 videos a day by default (a setting up to 100; YouTube allows 100 uploads a day), all YouTube uploads unlisted, outlines for empty draft courses approved automatically | Decision | You |
-| P8-19 | in_progress | 8d backend: autopilot (daily outlines, fills, renders), YouTube metadata in the render job, upload mode, callback switches the lesson to YouTube and deletes the Blob copy | Backend | Claude |
-| P8-20 | in_progress | 8d renderer: YouTube upload (video, captions) after render, upload-only mode, `youtube-auth` helper for the refresh token | Renderer | Claude |
-| P8-21 | in_progress | 8d UI: Autopilot card in Settings → AI course studio, YouTube status on lessons | Frontend | Claude |
+| P8-18 | done | Decision (13 Dec): video pipeline with no Azure credit ("You do it"). Claude writes, GitHub renders in the public renderer repository, YouTube hosts unlisted. 30 a day by default, gaps only, outlines go in without review | Decision | You |
+| P8-19 | in_progress | 8d LMS: `/api/video-pipeline` with its own token (claim lessons, upload links, attach Blob or YouTube, list empty courses, import an outline), plus a Video pipeline card in Settings | Full stack | Claude |
+| P8-20 | in_progress | 8d renderer: daily workflow (render N jobs from `jobs/`, Blob, YouTube unlisted with captions, attach), `youtube-auth` helper, script guide | Renderer | Claude |
+| P8-21 | in_progress | 8d content: the daily Claude writing session (scheduled task), plus the first course written (Azure Foundation) | Content | Claude |
 | P8-22 | todo | 8d docs, tests, review | Docs | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
