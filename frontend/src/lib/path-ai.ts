@@ -95,7 +95,20 @@ export type StartProposalInput = {
   target_id?: string;
 };
 
-export type ApplyBody = { keep?: string[]; order?: boolean; course_ids?: string[] };
+/** Build only: the review screen's edits; given values replace the proposal's. */
+export type ApplyCopy = {
+  title?: string;
+  description?: string;
+  audience?: string;
+  prerequisites?: string;
+  outcomes?: string[];
+  faqs?: Faq[];
+  certification?: Partial<Omit<ExamFacts, "exam_domains">> & { exam_domains?: { name: string; weight: number | null }[] };
+  /** course id → stage label */
+  stages?: Record<string, string | null>;
+};
+
+export type ApplyBody = { keep?: string[]; order?: boolean; course_ids?: string[]; copy?: ApplyCopy };
 
 // Chip styles come from the studio's own status chips so both look the same.
 const CHIP = {

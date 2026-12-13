@@ -8,7 +8,7 @@
 import { revalidatePath } from "next/cache";
 
 import { apiFetch } from "@/lib/api-client";
-import { actionErrorMessage, handleActionError } from "@/lib/action-error";
+import { handleActionError } from "@/lib/action-error";
 import type { ActionResult } from "@/lib/action-result";
 import {
   KIND_META,
@@ -16,15 +16,13 @@ import {
   blankToNull,
   weightNumber,
   type ApplyBody,
-  type BuildProposal,
+  type ApplyCopy,
   type Faq,
   type ImproveField,
   type PathKind,
   type Proposal,
   type StartProposalInput,
 } from "@/lib/path-ai";
-
-type EntityItem = { id: string; course_id: string; order: number; stage?: string | null };
 
 function refresh(kind: PathKind, targetId?: string | null) {
   revalidatePath(KIND_META[kind].adminBase, "layout");
@@ -102,121 +100,63 @@ export type BuildEdits = {
   courses: { course_id: string; stage: string }[];
 };
 
-const sameJson = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-const cleanFaqs = (faqs: Faq[] | null | undefined) =>
-  (faqs ?? [])
+/** Lines and FAQ rows with blanks dropped, as the editor saves them. */
+const cleanLines = (lines: string[]) => lines.map((l) => l.trim()).filter(Boolean);
+const cleanFaqs = (faqs: Faq[]) =>
+  faqs
     .map((f) => ({ question: (f.question ?? "").trim(), answer: (f.answer ?? "").trim() }))
     .filter((f) => f.question && f.answer);
-const cleanLines = (lines: string[] | null | undefined) => (lines ?? []).map((l) => l.trim()).filter(Boolean);
 
 /**
- * The contract's build apply body ({ keep, order, course_ids }) can't carry
- * edited copy or stages. So: apply (creates the draft with the AI's copy and
- * the chosen courses in order), then save whatever the admin changed through
- * the entity's normal PATCH endpoints, then fix order and stages if they
- * differ. If the follow-up fails, the draft still exists: the result carries
- * a warning and the editor shows it.
+ * Create from a build proposal. The review screen's edits go in apply's
+ * `copy` (they replace the proposal's values; the description is sent as
+ * typed and turned into safe HTML by the backend), `course_ids` sets the
+ * included courses and their order, and `copy.stages` the edited stages.
  */
 export async function applyBuildProposalAction(
   id: string,
   kind: PathKind,
   edits: BuildEdits,
-): Promise<ActionResult<{ target_id: string; warning: string | null }>> {
-  const api = KIND_META[kind].entityApi;
-  if (!edits.title.trim()) return { ok: false, error: "Give it a title first." };
+): Promise<ActionResult<{ target_id: string }>> {
+  const title = edits.title.trim();
+  if (!title) return { ok: false, error: "Give it a title first." };
 
-  let proposal: Proposal<BuildProposal>;
-  let targetId: string;
-  try {
-    proposal = await apiFetch<Proposal<BuildProposal>>(`${PATH_AI_API}/proposals/${id}`);
-    if (proposal.action !== "build" || proposal.kind !== kind) return { ok: false, error: "This isn't a build proposal." };
-    const applied = await post<{ kind: PathKind; target_id: string }>(`/proposals/${id}/apply`, {
-      course_ids: edits.courses.map((c) => c.course_id),
-    } satisfies ApplyBody);
-    targetId = applied.target_id;
-  } catch (err) {
-    return handleActionError(err, `Couldn't create the ${KIND_META[kind].noun}.`);
-  }
-
-  const ai = proposal.proposal;
-  try {
-    // 1. Copy the admin edited.
-    const patch: Record<string, unknown> = {};
-    const title = edits.title.trim();
-    if (title !== (ai?.title ?? "").trim()) patch.title = title;
-    const desc = blankToNull(edits.description);
-    if (desc !== blankToNull(ai?.description)) patch.description = desc;
-    const faqs = cleanFaqs(edits.faqs);
-    if (!sameJson(faqs, cleanFaqs(ai?.faqs))) patch.faqs = faqs;
-    if (kind === "path") {
-      const audience = blankToNull(edits.audience);
-      if (audience !== blankToNull(ai?.audience)) patch.audience = audience;
-      const prereq = blankToNull(edits.prerequisites);
-      if (prereq !== blankToNull(ai?.prerequisites)) patch.prerequisites = prereq;
-      const outcomes = cleanLines(edits.outcomes);
-      if (!sameJson(outcomes, cleanLines(ai?.outcomes))) patch.outcomes = outcomes;
-    } else {
-      const facts = ai?.certification;
-      if (edits.facts) {
-        for (const key of ["exam_duration", "exam_questions", "exam_fee", "exam_delivery", "official_url"] as const) {
-          const v = blankToNull(edits.facts[key]);
-          if (v !== blankToNull(facts?.[key])) patch[key] = v;
-        }
-      }
-      if (edits.domains) {
-        const domains = edits.domains
-          .map((d) => ({ name: d.name.trim(), weight_percent: weightNumber(d.weight) }))
-          .filter((d) => d.name);
-        const aiDomains = (facts?.exam_domains ?? [])
-          .map((d) => ({ name: (d.name ?? "").trim(), weight_percent: weightNumber(d.weight) }))
-          .filter((d) => d.name);
-        if (!sameJson(domains, aiDomains)) {
-          patch.exam_domains = domains.map((d) => ({
-            ...d,
-            weight_percent: d.weight_percent === null ? null : Math.round(Math.min(100, Math.max(0, d.weight_percent))),
-            course_id: null,
-          }));
-        }
-      }
-    }
-    if (Object.keys(patch).length > 0) {
-      await apiFetch(`${api}/${targetId}`, { method: "PATCH", body: JSON.stringify(patch) });
-    }
-
-    // 2. Order and stages, checked against what was actually saved.
-    const saved = await apiFetch<{ items: EntityItem[] }>(`${api}/${targetId}`);
-    const items = [...saved.items].sort((a, b) => a.order - b.order);
-    const byCourse = new Map(items.map((i) => [i.course_id, i]));
-    const wanted = edits.courses.filter((c) => byCourse.has(c.course_id));
-    const currentOrder = items.map((i) => i.course_id).filter((cid) => wanted.some((w) => w.course_id === cid));
-    if (!sameJson(currentOrder, wanted.map((w) => w.course_id))) {
-      const rest = items.filter((i) => !wanted.some((w) => w.course_id === i.course_id));
-      const ordered = [...wanted.map((w) => byCourse.get(w.course_id)!), ...rest];
-      await apiFetch(`${api}/${targetId}/items/reorder`, {
-        method: "PATCH",
-        body: JSON.stringify(ordered.map((item, i) => ({ id: item.id, order: i }))),
-      });
-    }
-    for (const w of wanted) {
-      const item = byCourse.get(w.course_id)!;
-      const stage = blankToNull(w.stage);
-      if (stage !== blankToNull(item.stage)) {
-        await apiFetch(`${api}/${targetId}/items/${item.id}`, { method: "PATCH", body: JSON.stringify({ stage }) });
-      }
-    }
-  } catch (err) {
-    refresh(kind, targetId);
-    return {
-      ok: true,
-      data: {
-        target_id: targetId,
-        warning: `The draft was created, but some of your edits weren't saved (${actionErrorMessage(err)}). Check the tabs below.`,
-      },
+  const copy: ApplyCopy = {
+    title,
+    description: edits.description.trim(),
+    faqs: cleanFaqs(edits.faqs),
+    stages: Object.fromEntries(edits.courses.map((c) => [c.course_id, blankToNull(c.stage)])),
+  };
+  if (kind === "path") {
+    copy.audience = edits.audience.trim();
+    copy.prerequisites = edits.prerequisites.trim();
+    copy.outcomes = cleanLines(edits.outcomes);
+  } else if (edits.facts) {
+    copy.certification = {
+      exam_duration: blankToNull(edits.facts.exam_duration),
+      exam_questions: blankToNull(edits.facts.exam_questions),
+      exam_fee: blankToNull(edits.facts.exam_fee),
+      exam_delivery: blankToNull(edits.facts.exam_delivery),
+      official_url: blankToNull(edits.facts.official_url),
+      exam_domains: (edits.domains ?? [])
+        .map((d) => {
+          const w = weightNumber(d.weight);
+          return { name: d.name.trim(), weight: w === null ? null : Math.round(Math.min(100, Math.max(0, w))) };
+        })
+        .filter((d) => d.name),
     };
   }
 
-  refresh(kind, targetId);
-  return { ok: true, data: { target_id: targetId, warning: null } };
+  try {
+    const applied = await post<{ kind: PathKind; target_id: string }>(`/proposals/${id}/apply`, {
+      course_ids: edits.courses.map((c) => c.course_id),
+      copy,
+    } satisfies ApplyBody);
+    refresh(kind, applied.target_id);
+    return { ok: true, data: { target_id: applied.target_id } };
+  } catch (err) {
+    return handleActionError(err, `Couldn't create the ${KIND_META[kind].noun}.`);
+  }
 }
 
 /** Improve: saves only the kept fields, and the suggested order when asked. */

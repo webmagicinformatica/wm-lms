@@ -167,12 +167,8 @@ export function BuildReview({
       toast.error(r.error);
       return;
     }
-    const href = editHref(kind, r.data.target_id);
-    if (r.data.warning) router.push(`${href}?error=${encodeURIComponent(r.data.warning)}`);
-    else {
-      toast.success(`${meta.Noun} created as a draft.`);
-      router.push(href);
-    }
+    toast.success(`${meta.Noun} created as a draft.`);
+    router.push(editHref(kind, r.data.target_id));
   }
 
   async function discard() {
