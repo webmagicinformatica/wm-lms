@@ -6,7 +6,6 @@ import { ALUMNI_COMPANY_LOGOS } from "@/components/ui/company-logos";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { StarIcon } from "@/components/ui/icons";
 import { HomepageSettings, hasRating } from "@/lib/homepage-settings";
-import { YOUTUBE_SUBSCRIBE_URL } from "@/lib/youtube";
 
 const input = "w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground";
 const hint = "text-xs text-muted";
@@ -160,17 +159,6 @@ export function HomepageTrustForm({
                 className={input}
               />
               <FileUploadField targetInputId="instructor-logo-url" kind="THUMBNAIL" />
-            </label>
-            <label className="flex flex-col gap-1 text-sm">
-              YouTube link
-              <input
-                name="instructor_youtube_url"
-                maxLength={500}
-                defaultValue={settings.instructor_youtube_url}
-                placeholder={YOUTUBE_SUBSCRIBE_URL}
-                className={input}
-              />
-              <span className={hint}>Empty = the site&apos;s channel (clicks are counted).</span>
             </label>
           </div>
           <div className="flex flex-col gap-2">

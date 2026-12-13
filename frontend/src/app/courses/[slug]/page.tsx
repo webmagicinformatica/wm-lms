@@ -389,7 +389,7 @@ export default async function CourseDetailPage({
         ))}
       </div>
 
-      <InstructorCard settings={trust} variant="card" placement="course" />
+      <InstructorCard settings={trust} variant="card" />
 
       <TalkToAdvisorCard variant="inline" />
     </aside>

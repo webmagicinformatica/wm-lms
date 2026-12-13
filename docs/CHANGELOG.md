@@ -2,6 +2,13 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 13 Dec 2026 (no YouTube promotions)
+
+- **No more "free videos on YouTube"** (P9-01). Removed the YouTube link from the instructor card (course page and
+  lesson, quiz and lab sidebars), the first-lesson and certificate prompts, the cards on the Certificates page and the
+  dashboard, the "Free lessons on YouTube" button on the courses-paused home, and the YouTube link field in Admin →
+  Website & SEO → Homepage. "Complete & continue" on a learner's first lesson now moves straight on. PR #PRNUM.
+
 ## 13 Dec 2026 (video player)
 
 - **No watermark on videos** (P8-29). The faint email over the video is gone. PR #153.
