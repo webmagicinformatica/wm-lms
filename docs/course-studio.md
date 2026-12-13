@@ -188,9 +188,16 @@ created_at, updated_at.
 The studio worker runs queued proposals: one main-model call each, through `studio_call` (same limits and usage
 log, purpose `path_build` / `path_improve` / `cert_domains`).
 
-- **Course matching:** the prompt gets every PUBLISHED or COMING_SOON course as `{id, title, level, short
-  description, section titles}`. For `domains`, it also gets each course's lesson titles. Any id in the reply
-  that isn't in that list is dropped.
+- **Course matching:** the prompt gets every PUBLISHED or COMING_SOON course (plus the target's own courses) as
+  `{id, title, status, short description, section titles}` (courses have no level). For `domains`, it also gets
+  lesson ids and titles for the track's own courses and the 5 others whose titles best match the exam (at most
+  400 lesson titles in all). Any course or lesson id in the reply that isn't in that list is dropped.
+- **Descriptions** are written as Markdown (the improve prompt sends the current description as plain text) and
+  saved as HTML through `markdown_to_html`. The admin create/PATCH routes for paths and certifications also clean
+  `description` with nh3 (`app/core/rich_text.py`, the tags the rich-text editor produces).
+- **Spend stops:** a proposal held by a stop stays `queued` with the reason in `error` ("Paused: …") and is tried
+  again at most once a minute. A reply that can't be used is retried; after 3 attempts the status is `failed`.
+  `cost_inr` includes calls that were billed but cut off or refused.
 
 ```
 POST /proposals  { kind, action, goal?: str, audience?: str, level?: str, target_id?: uuid }
@@ -201,23 +208,40 @@ Proposal = { id, kind, action, target_id, goal, status, error, cost_inr, created
 
 proposal (build) = { title, description, audience, prerequisites, outcomes: [str], faqs: [{question, answer}],
   courses: [{course_id, title, stage, reason}],
-  missing: [{title, reason, stage, level, after_course_id|null, job_id|null}],
+  missing: [{title, reason, stage, level, after_course_id|null, job_id|null, course_id|null}],
+  # course_id: set when that missing course's job is approved before the proposal is applied
   certification?: { exam_duration, exam_questions, exam_fee, exam_delivery, official_url,
                     exam_domains: [{name, weight}] } }        # certification only
-proposal (improve) = { fields: { description?, audience?, prerequisites?, outcomes?, faqs? },
+  # certifications have no audience/prerequisites/outcomes: "" and [] for them
+proposal (improve) = { fields: { description?, audience?, prerequisites?, outcomes?, faqs? },   # never empty values;
+  # certification: description and faqs only
   order: [{course_id, title, stage}], gaps: [{title, reason}] }
 proposal (domains) = { source_url|null, domains: [{ name, weight, covered_by: [{course_id, course_title,
   lesson_id|null, lesson_title|null}], uncovered: bool }] }
 
-POST /proposals/{id}/apply  { keep?: [field names], order?: bool, course_ids?: [uuid] }
-  # build: creates a DRAFT path/certification with the kept copy and chosen courses → { kind, target_id }
-  # improve: updates only the kept fields (and the order if order=true)
-  # domains: writes exam_domains (names and weights) to the certification; facts_checked_on is not set
-POST /proposals/{id}/discard
-POST /proposals/{id}/missing/{index}/course   → { job_id }
+POST /proposals/{id}/apply  { keep?: [field names], order?: bool, course_ids?: [uuid], copy?: Copy }  → { kind, target_id }
+  # keep left out = every field. Build field names: description, audience, prerequisites, outcomes, faqs,
+  #   certification (exam facts + domains); the title is always used.
+  # build: creates a DRAFT path (kind TECHNOLOGY) / certification with the kept copy and the chosen courses;
+  #   course_ids sets which courses and their order (stages from the proposal, or copy.stages);
+  #   courses already made from "missing" entries are added after their after_course_id
+  # improve: updates only the kept fields; with order=true the suggested courses come first in the suggested
+  #   order and stages (new ones added), courses it leaves out stay after them (nothing is removed)
+  # domains: writes exam_domains [{name, weight_percent, course_id}] (course_id: the one already on file for
+  #   that name, else the first covering course in the track); facts_checked_on is not set; 409 with no domains
+Copy (build only; the review screen's edits) = { title?, description?: Markdown or plain text, audience?,
+  prerequisites?, outcomes?: [str], faqs?: [{question, answer}],
+  certification?: { exam_duration?, exam_questions?, exam_fee?, exam_delivery?, official_url?,
+                    exam_domains?: [{name, weight}] },        # merged over the proposal's facts
+  stages?: { "<course_id>": "stage" } }
+  # given values replace the proposal's and are saved even if not in keep
+POST /proposals/{id}/discard   → Proposal   # 409 when running, applied or discarded
+POST /proposals/{id}/missing/{index}/course   → { job_id }   # same job_id when called again
   # starts a studio course job (topic = title, audience/level from the proposal) linked to the
   # path/certification; when that job is approved its new draft course is appended to the path at the
-  # suggested stage (job.link JSON {kind, target_id, stage})
+  # suggested stage, after after_course_id (job.link JSON {kind, target_id|null, stage, after_course_id,
+  # proposal_id, missing_index})
+# Creating a proposal or a missing course returns 409 while the studio is switched off.
 ```
 
 **UI** (in the existing editors under Learning → Paths & Certifications):
