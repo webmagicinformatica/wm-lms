@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
-import { getMe } from "@/lib/student";
 import { CommunityPost, LessonNote, LessonPublic, LessonRatingSummary } from "@/lib/types";
 import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
@@ -41,9 +40,6 @@ import { loginHref } from "@/lib/next-path";
 import { curriculumItemMetadata, getCatalogCourse, notFoundUnlessUuid } from "@/lib/curriculum-metadata";
 
 /** A video file in our own storage (played by the site's player, not YouTube). */
-function isSelfHostedVideo(url: string | null | undefined): boolean {
-  return Boolean(url && /^https:\/\/[^?#]+\.(mp4|webm)(?:[?#]|$)/i.test(url));
-}
 
 export async function generateMetadata({
   params,
@@ -73,7 +69,7 @@ export default async function LessonPage({
     (value) => ({ ok: true as const, value }),
     (error: unknown) => ({ ok: false as const, error }),
   );
-  const [lessonResult, ratingSummary, session, siteFeatures, wholeCourseUnlocked, note, discussionPosts, viewer] = await Promise.all([
+  const [lessonResult, ratingSummary, session, siteFeatures, wholeCourseUnlocked, note, discussionPosts] = await Promise.all([
     lessonFetch,
     apiFetch<LessonRatingSummary>(`/api/lessons/${lessonId}/rating`).catch(
       () => ({ average: null, count: 0, my_rating: null }) satisfies LessonRatingSummary,
@@ -88,10 +84,6 @@ export default async function LessonPage({
     apiFetch<CommunityPost[]>(
       `/api/community/posts?${new URLSearchParams({ scope: "LESSON", course_id: course.id, lesson_id: lessonId })}`,
     ).catch(() => null),
-    // The signed-in learner's email for the watermark, only for a video in our own storage (null when signed out).
-    lessonFetch.then(async (r) =>
-      r.ok && isSelfHostedVideo(r.value.video_url) && (await getOptionalSession()) ? getMe().catch(() => null) : null,
-    ),
   ]);
 
   let lesson: LessonPublic | null = null;
@@ -301,7 +293,6 @@ export default async function LessonPage({
                 lessonId={lessonId}
                 title={lessonMeta?.title ?? lesson.title}
                 courseTitle={course.title}
-                watermark={viewer?.email ?? null}
               />
             )}
 

@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 138 | 3 | 4 | 20 |
+| 139 | 3 | 4 | 20 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -159,6 +159,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-26 | in_progress | Renderer writes `chapters.vtt` from scenes. Move the 9 YouTube lessons to Blob, then delete them from YouTube | Renderer | Claude |
 | P8-27 | blocked | Old courses off YouTube: Takeout zip → Blob → admin switch per lesson (waits on Y-26) | Full stack | Claude |
 | P8-28 | todo | 8e docs (learner guide, admin guide, HANDOFF), tests and an independent review | Docs | Claude |
+| P8-29 | done | Remove the email watermark from the video player (owner, 13 Dec) | Frontend | Claude (#153) |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
 

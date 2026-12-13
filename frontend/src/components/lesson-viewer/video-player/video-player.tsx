@@ -18,7 +18,6 @@ import {
 import { PlayerMenu } from "./menu";
 import { SeekBar } from "./seek-bar";
 import { type Chapter, chapterAt, cueText, formatTime, parseChapters } from "./vtt";
-import { Watermark } from "./watermark";
 
 /** Fired on window when the video finishes playing (see video-embed.tsx). */
 export const VIDEO_ENDED_EVENT = "wm:video-ended";
@@ -91,17 +90,16 @@ export type VideoPlayerProps = {
   title?: string | null;
   courseTitle?: string | null;
   /** The signed-in learner's email, drawn faintly over the video. */
-  watermark?: string | null;
   className: string;
 };
 
 /**
  * The site's own video player for lesson videos in our Blob storage:
  * custom controls, chapters, captions overlay, resume, keyboard shortcuts,
- * phone gestures, picture-in-picture, Media Session and a moving watermark.
+ * phone gestures, picture-in-picture, and Media Session.
  */
 export function VideoPlayer(props: VideoPlayerProps) {
-  const { lessonId, title, courseTitle, watermark, className } = props;
+  const { lessonId, title, courseTitle, className } = props;
   const router = useRouter();
   // Each server render signs fresh links, so a router.refresh() (e.g. marking the lesson done) passes new URLs
   // for the same files. Keep the first ones so playback isn't restarted; take new ones only when the file itself
@@ -703,8 +701,6 @@ export function VideoPlayer(props: VideoPlayerProps) {
           </p>
         </div>
       )}
-
-      {watermark && <Watermark text={watermark} />}
 
       {/* Click / tap surface */}
       <div

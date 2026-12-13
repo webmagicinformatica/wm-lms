@@ -527,9 +527,8 @@ the website." This replaces the YouTube half of 8d.
      lesson content (`chapters_url`). With no chapters file the player just shows no chapters.
   3. Phones: tap to show or hide controls, double-tap left or right to skip 10 s, picture-in-picture, and Media
      Session (lock-screen title and controls). Big touch targets, no horizontal scroll.
-  4. Watermark: the signed-in learner's email, faint, moving to a new spot every ~20 s, also shown in fullscreen.
-     No download button (`controlsList="nodownload"`, context menu off). Links expire. This deters casual
-     sharing; it isn't DRM.
+  4. No download button (`controlsList="nodownload"`, context menu off), and links expire. (An email watermark
+     was built, then removed at the owner's request on 13 Dec: "I don't like it.")
   - Polished and consistent with the site: dark glass controls in brand colours, focus rings, `aria` labels,
     `prefers-reduced-motion` respected.
 - **The 9 Azure Foundation lessons on YouTube:** as admin, clear their video, release and re-claim them, and drop
@@ -575,6 +574,7 @@ the website." This replaces the YouTube half of 8d.
 | 13 Dec | **Video pipeline (8d), no Azure credit:** Claude writes the scripts and outlines, GitHub Actions renders them (free on the public renderer repository), and YouTube hosts the videos (**unlisted**, with a title, a description and a link back to the course). It runs at **30 a day** by default (a setting up to 100). Only gaps are filled; outlines for empty courses go in without review. |
 | 13 Dec | AI for **learning paths and certification tracks**: build from a goal using existing courses, create the missing courses with the studio, improve an existing path or certification, and map exam domains to the lessons that cover them. |
 | 13 Dec | **No YouTube (8e).** Videos stay in our Blob storage and play in the site's own player: core controls, chapters, phone gestures and picture-in-picture, and an email watermark. The 9 Azure lessons on YouTube are re-rendered into Blob, then deleted from YouTube. The old courses' YouTube videos move to Blob through a Google Takeout export. |
+| 13 Dec | **No watermark** on the video player (owner: "I don't like it"). Removed. |
 
 ## 4. How we work
 
