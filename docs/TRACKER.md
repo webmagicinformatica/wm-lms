@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 144 | 4 | 2 | 22 |
+| 144 | 5 | 2 | 22 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -154,6 +154,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P9-17 | done | Decision (owner, 13 Dec): Azure labs are UI-driven, about 70–80% portal and 20–30% CLI; Claude records each lab in the portal (identity blurred) and the written steps follow the recording; the portal-first rewrite goes live now | Decision | You |
 | P9-18 | in_progress | 9e Azure labs rewritten portal-first (16 labs, same titles, updated in place by `update_azure_foundation`) | Content | Claude |
 | P9-19 | blocked | 9e Record the 16 Azure labs in the portal (GitHub workflow, Playwright, identity blurred), then align the steps with the recordings. Waits on Y-28 | Content | Claude |
+| P9-20 | in_progress | 9f Curriculum plan: outlines with quizzes and labs for all 55 courses plus recommended new ones (GitHub and other certifications), a shared lesson library and a reuse report (BLUEPRINT v22 9f) | Content | Claude |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
 
 ## Phase 8 · AI course studio (owner: "click New course, it creates everything")

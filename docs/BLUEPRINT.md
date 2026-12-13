@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 21** · 13 Dec 2026
+**Version 22** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -599,6 +599,22 @@ longer draws captions; Azure Foundation re-made in one run.
   same chapter, same share of it (the two videos differ in length). The choice is remembered across lessons, and each
   language keeps its own resume point.
 - **Order.** Sample lesson (Azure Foundation 001) for the owner; on approval, Hindi scripts for the rest of the course.
+
+**9f · Curriculum plan for every course, built for reuse (P9-20).** Improved before building (v22). Owner (13 Dec):
+outline every course on the site with quizzes and labs before recording more, so lessons that repeat across courses
+are recorded once; also evaluate what to add (cloud certifications, the GitHub certifications, others).
+- **Inventory:** 55 courses: 6 published, 28 coming soon with old imported content, 21 only a title; several
+  duplicates (two AZ-900, two Terraform Associate, two CLF-C02, CKA/CKAD twice).
+- **Reuse model:** lessons get stable ids (`<module>.<nn>`). `core-*` modules hold vendor-neutral fundamentals
+  (Linux, networking, Git, YAML, Python, security, CI/CD, IaC, AI basics, exam skills); domain modules hold lessons
+  shared inside a domain (an AWS Foundation IAM lesson is reused by CLF-C02, SAA-C03 and SOA-C03). A course outline
+  points at shared lessons or adds its own. Exam preps = shared lessons + exam-specific lessons + mock tests.
+  Lessons are written to stand alone (no "in this course", no numbering), with per-course intros and outros.
+- **Every section** ends with a 10-question quiz; labs per section where hands-on helps (cloud labs 70–80% portal).
+- **Output:** a library file, one outline per course (renderer repo `docs/curriculum/`), a catalog plan
+  (keep / merge / rename / new / retire) and a reuse report: how many unique lessons to record vs total placements.
+- **Order:** core library and catalog decisions first, then domain outlines in parallel, then a cross-check
+  for duplicates and exam-guide coverage, then the owner reviews before any recording.
 
 **9d · Streamlining review (P9-05):** a review page of every learner and admin area with what to cut, merge or
 hide (the old `/pricing` page selling Trial/Standard is the first item); the owner ticks, then it is built.
