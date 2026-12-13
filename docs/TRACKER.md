@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 8d · Video pipeline (Claude writes, GitHub renders, YouTube hosts)** (8a–8c shipped 13 Dec; waiting on Y-24, Y-25, Y-21) · Updated 13 Dec 2026
+**Current: Phase 8e · Our own video player, no YouTube** (8d pipeline live: 30 Azure Foundation videos on 13 Dec) (8a–8c shipped 13 Dec; waiting on Y-24, Y-25, Y-21) · Updated 13 Dec 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 133 | 4 | 5 | 19 |
+| 137 | 4 | 4 | 20 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -34,7 +34,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 |---|---|---|
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
-| Y-21 | **YouTube upload setup** (P8-20, once): Google Cloud project → enable **YouTube Data API v3** → OAuth consent screen (External, **publish to production**) → OAuth client (Desktop app) → run the renderer's `youtube-auth` helper and sign in as the dabeer.ai channel → add `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` as Actions secrets in `wm-course-renderer` → tick **YouTube upload is on** in Settings → AI course studio | Admin + Google |
+| Y-26 | **Export the old YouTube videos** (P8-27): takeout.google.com → deselect all → tick **YouTube and YouTube Music** → "All YouTube data included" → keep only **videos** → export once as .zip → put the download link (or the zip) where Claude can fetch it | Google Takeout |
+| Y-27 | Optional: remove the `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` secrets from `wm-course-renderer` and rotate the Google client secret (it was pasted in chat) once the 9 videos are deleted | GitHub, Google Cloud |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
 | Y-01 | **Change the admin password** (it was shared in chat again on 29 Nov, evening) | Your profile |
 | T-01 | **Joint testing session**: click through [`testing/joint-testing-checklist.md`](testing/joint-testing-checklist.md) on the live site and report what looks wrong | Live site |
@@ -135,7 +136,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-03 | done | 8A: AI spend caps (daily, monthly) and a per-course cost readout (#148) | Backend | Claude |
 | P8-04 | done | 8B: renderer engine in `wm-course-renderer`: scene templates, Kokoro narration, timing, render, mix, captions (#148) | Renderer | Claude |
 | P8-05 | done | 8B: LMS ↔ GitHub Actions: start a render per lesson, secret-token lesson fetch, upload to Blob, callback (#148) | Full stack | Claude |
-| P8-06 | in_progress | 8B-3: YouTube upload queue within daily limits; lesson video → YouTube link; delete Blob copy (now part of 8d: P8-19, P8-20) | Backend | Claude |
+| P8-06 | done | 8B-3: YouTube upload queue within daily limits; lesson video → YouTube link; delete Blob copy (now part of 8d: P8-19, P8-20) | Backend | Claude |
 | P8-07 | todo | 8C: labs (after P8-00c) | Full stack | Claude |
 | P8-08 | done | Docs: HANDOFF, admin guide, CHANGELOG, testing report (`testing/p8-course-studio.md`) (#148) | Docs | Claude |
 | P8-09 | todo | Move DB backups (and certificates) out of `lms-files`: that container allows anonymous blob reads, so they rely on unguessable names only | Backend | Claude |
@@ -149,9 +150,15 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-17 | done | Owner request (13 Dec): "can't find any of the AI settings" in the course editor. While the studio is off, admins now see an "AI tools are switched off · Turn it on in Settings" card in the curriculum (PR #150) | Frontend | Claude |
 | P8-18 | done | Decision (13 Dec): video pipeline with no Azure credit ("You do it"). Claude writes, GitHub renders in the public renderer repository, YouTube hosts unlisted. 30 a day by default, gaps only, outlines go in without review | Decision | You |
 | P8-19 | done | 8d LMS: `/api/video-pipeline` with its own token (claim lessons, upload links, attach Blob or YouTube, list empty courses, import an outline), plus a Video pipeline card in Settings | Full stack | Claude (#151) |
-| P8-20 | in_progress | 8d renderer: daily workflow (render N jobs from `jobs/`, Blob, YouTube unlisted with captions, attach), `youtube-auth` helper, script guide | Renderer | Claude |
+| P8-20 | done | 8d renderer: daily workflow (render N jobs from `jobs/`, Blob, YouTube unlisted with captions, attach), `youtube-auth` helper, script guide | Renderer | Claude |
 | P8-21 | in_progress | 8d content: the daily Claude writing session (scheduled task), plus the first course written (Azure Foundation) | Content | Claude |
 | P8-22 | todo | 8d docs, tests, review | Docs | Claude |
+| P8-23 | done | Decision (13 Dec): no YouTube; Blob plus our own player with core controls, chapters, phone gestures and PiP, and an email watermark; move old courses off YouTube | Decision | You |
+| P8-24 | done | Renderer: YouTube switched off (renderer #4); claim-first 409 is a retryable failure (renderer #3) | Renderer | Claude |
+| P8-25 | in_progress | Site video player: core controls, chapters, phone gestures and PiP, Media Session, watermark; `chapters_url` in lesson content and a chapters write link at upload | Full stack | Claude |
+| P8-26 | in_progress | Renderer writes `chapters.vtt` from scenes. Move the 9 YouTube lessons to Blob, then delete them from YouTube | Renderer | Claude |
+| P8-27 | blocked | Old courses off YouTube: Takeout zip → Blob → admin switch per lesson (waits on Y-26) | Full stack | Claude |
+| P8-28 | todo | 8e docs (learner guide, admin guide, HANDOFF), tests and an independent review | Docs | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
 
