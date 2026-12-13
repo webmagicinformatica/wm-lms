@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 8 · AI course studio** (shipped 13 Dec; waiting on Y-24, Y-25) · Updated 13 Dec 2026
+**Current: Phase 8b/8c · AI inside the editors, paths and certifications** (8a shipped 13 Dec; waiting on Y-24, Y-25) · Updated 13 Dec 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 123 | 1 | 5 | 19 |
+| 125 | 3 | 8 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -139,6 +139,13 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-07 | todo | 8C: labs (after P8-00c) | Full stack | Claude |
 | P8-08 | done | Docs: HANDOFF, admin guide, CHANGELOG, testing report (`testing/p8-course-studio.md`) (#148) | Docs | Claude |
 | P8-09 | todo | Move DB backups (and certificates) out of `lms-files`: that container allows anonymous blob reads, so they rely on unguessable names only | Backend | Claude |
+| P8-10 | done | Decision (13 Dec): AI tools inside the existing editors; for existing courses fill / video / add section / improve | Decision | You |
+| P8-11 | in_progress | 8b backend: editor job per course, item modes (fill, video, improve), section jobs with lazy lesson creation, course AI API | Backend | Claude |
+| P8-12 | in_progress | 8b UI: AI panel in the lesson pane, Fill empty lessons and Add section with AI in the curriculum, progress banner and badges, Start with AI on New course; studio settings under Settings; old studio pages redirect | Frontend | Claude |
+| P8-13 | done | Decision (13 Dec): AI for learning paths and certification tracks: build from a goal, create missing courses, improve existing, map exam domains | Decision | You |
+| P8-14 | todo | 8c backend: path/certification proposals (goal → courses + copy + missing courses; improve; domain map) on the studio engine | Backend | Claude |
+| P8-15 | todo | 8c UI: Start with AI on new path/certification, proposal review, Create missing course with AI, Improve with Keep/Discard, domain coverage map | Frontend | Claude |
+| P8-16 | todo | 8b/8c docs, tests, screenshots, independent review | Docs | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
 

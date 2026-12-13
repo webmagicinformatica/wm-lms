@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 14** · 13 Dec 2026
+**Version 15** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -399,6 +399,74 @@ the lab guides: everything I've been doing manually or through Claude's chat", u
   there (read SAS), so lessons work before YouTube is connected; YouTube upload (8B-3) waits for the owner's
   sign-in. Full design: [`course-studio.md`](course-studio.md).
 
+### Phase 8b · AI inside the course editor · improved before building (v15)
+
+Owner (13 Dec): "I was thinking it will get integrated in existing screens rather than a dedicated page", and for
+courses that already exist the AI should fill empty lessons, make videos, add sections and improve lessons (all
+four picked). So the studio moves into the course editor and the separate studio page goes away.
+
+- **Lesson pane (admin only, studio on):** an **AI** panel on every lesson.
+  - **Write with AI** for an empty lesson: script, review, scene plan, reading text, quiz.
+  - **Improve** with a note. The AI's version is shown next to the current one, and nothing changes until the
+    admin presses **Keep**.
+  - **Make video**: a narration script is written from the lesson's own text, the video is rendered, and the
+    text is kept. It replaces an existing video only after a warning.
+- **Curriculum:**
+  - **Fill empty lessons with AI** queues every lesson with no video and almost no text, with a cost estimate
+    first.
+  - **Add section with AI** takes a short brief and a lesson count. The admin edits the outline in the pane,
+    then approves.
+  - On any course, published ones included, a new section and its lessons are only created when each lesson
+    is written, so learners never see empty lessons.
+- **New course:** a **Start with AI** option next to the blank form leads to the outline in the editor flow,
+  then the course editor, where each lesson shows its AI progress.
+- **Progress:** a banner on the Curriculum tab while AI work is running (items done, spend, Pause), plus a
+  badge on each lesson in the tree. Every lesson links to its script, review notes and scene plan.
+- **Costs and limits** live in Settings → AI course studio (the same page). The Courses → AI course studio tab
+  and the job list go away. Old links redirect.
+- **Under the hood:**
+  - Each lesson keeps at most one AI item, which is reused for every action on that lesson, so its script and
+    video stay together.
+  - Actions started in the editor go into one hidden "editor" job per course.
+  - Item modes are `create`, `fill`, `video` and `improve`.
+  - Context for an existing lesson comes from the course's real curriculum (course, section and neighbouring
+    lesson titles).
+  - Instructors don't see the AI tools; AI spend stays an admin decision.
+
+Full contract: [`course-studio.md`](course-studio.md) "Course editor integration (8b)".
+
+### Phase 8c · AI for learning paths and certification tracks · improved before building (v15)
+
+Owner (13 Dec): "I need something which creates or edits learning paths and certification paths", with all four
+options picked. As in 8b, it lives in the existing editors (Learning → Paths & Certifications), admin only, and
+spends from the same studio limits.
+
+- **Build from a goal.** On New learning path or New certification, choose **Start with AI** and enter a goal
+  ("DevOps engineer", "AWS SAA-C03").
+  - The AI picks existing published or coming-soon courses, puts them in order with stages, and writes the
+    description, outcomes, audience, prerequisites and FAQs. For a certification it also fills the exam facts
+    and domains.
+  - It lists **missing courses** (title and why each is needed).
+  - Nothing is saved until the admin reviews the proposal and presses **Create**. The path starts as a draft.
+- **Create missing courses.** Each missing course has **Create with AI**, which starts a course studio job
+  (topic = that title, audience and level from the path). When the job is approved, the new draft course is
+  added to the path at its suggested place.
+- **Improve an existing path or certification.**
+  - The AI suggests order and stages, rewrites the copy and points out gaps.
+  - Suggestions show as a field-by-field comparison with **Keep** / **Discard** for each.
+  - Only kept fields are saved.
+- **Exam domain map (certifications).**
+  - The AI lists the official domains and weights. Facts are given with the source URL the admin can check;
+    `facts_checked_on` is set only when the admin confirms.
+  - Each domain gets the course or lesson that covers it, matched from real lesson titles and text, with
+    uncovered domains flagged.
+  - From an uncovered domain, **Add section with AI** (8b) opens on the chosen course.
+- **Data:**
+  - One `ai_path_proposals` table holds proposals: kind, target id, goal, JSON proposal, status, cost.
+  - Calls go through the studio engine (`studio_call`), so limits, the usage log and models are shared.
+  - Course matching uses titles, descriptions and section/lesson titles, so the model never invents course ids:
+    ids are checked against the database before anything is saved.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
@@ -428,6 +496,8 @@ the lab guides: everything I've been doing manually or through Claude's chat", u
 | 29 Nov | Student sidebar: Rewards and Refer a friend live on the dashboard (not in the sidebar); Certificates sit under Learn and in the My Learning tabs. |
 | 12 Dec | AI course studio: text on Azure AI Foundry (owner's credit, capped in the LMS); videos from scene templates with Kokoro `am_fenrir` narration (no cloned voice), rendered on GitHub Actions in the public repo `webmagicinformatica/wm-course-renderer`; WebMagic Informatica branding on the dabeer.ai YouTube channel; Blob copy deleted once YouTube has the video. |
 | 13 Dec | All AI course text runs on models the **Azure credit pays for** (no card spend): **GPT-5.5** in Foundry. Claude is out because Foundry sells it through Marketplace (card). Course generation gets a monthly cap so the website keeps its share (~₹4,500/month). Each step's model stays a setting. |
+| 13 Dec | The AI tools live **inside the existing editors** (course editor, new course, paths and certifications), not on a separate studio page. For existing courses: fill empty lessons, make videos, add sections, improve lessons (each change kept only when the admin chooses). |
+| 13 Dec | AI for **learning paths and certification tracks**: build from a goal using existing courses, create the missing courses with the studio, improve an existing path or certification, and map exam domains to the lessons that cover them. |
 
 ## 4. How we work
 
