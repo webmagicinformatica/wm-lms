@@ -2,6 +2,26 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 13 Dec 2026 (later)
+
+- **AI in the course editor** (P8-11, P8-12).
+  - The AI tools now sit in the screens you already use; the separate studio page is gone, and its settings are
+    under **Settings → AI course studio**.
+  - **New course → Start with AI** writes a course from a topic.
+  - On any course, **Fill empty lessons with AI** and **Add section with AI** work from the Curriculum tab. On a
+    published course, new lessons appear only once written.
+  - Each lesson's AI panel offers **Write with AI**, **Improve** (you keep or discard the AI's version) and **Make
+    video** (narration from the lesson's own text).
+  - A banner and per-lesson badges show progress.
+- **AI for learning paths and certification tracks** (P8-14, P8-15).
+  - **Start with AI** from a goal picks your existing courses in order with stages, writes the copy and lists the
+    missing courses. **Create with AI** on a missing course starts it, and it joins the path when approved.
+  - **Improve with AI** compares the current and suggested text field by field.
+  - **Exam domains → Map with AI** shows which lessons cover each exam domain.
+- **Safer descriptions.** Path and certification descriptions are now cleaned of scripts and unsafe links
+  whenever they're saved.
+- PR #149.
+
 ## 13 Dec 2026
 
 - **AI course studio** (P8-01..05). **Learning → Courses → New course with AI**: type a topic, check and edit the

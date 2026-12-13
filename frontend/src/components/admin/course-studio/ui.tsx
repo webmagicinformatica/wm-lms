@@ -107,3 +107,26 @@ export function SpendMeter({ usage, billingDay, compact = false }: { usage: Stud
     </section>
   );
 }
+
+export function Spinner({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-block shrink-0 animate-spin rounded-full border-2 border-accent border-t-transparent ${className}`}
+    />
+  );
+}
+
+/** A full-width notice: info is a status, warning and danger are alerts. */
+export function Banner({ tone, children }: { tone: "warning" | "danger" | "info"; children: React.ReactNode }) {
+  const cls = {
+    warning: "border-warning/30 bg-warning/10 text-warning",
+    danger: "border-danger/30 bg-danger/10 text-danger",
+    info: "border-border bg-surface text-foreground",
+  }[tone];
+  return (
+    <div role={tone === "info" ? "status" : "alert"} className={`rounded-lg border px-4 py-3 text-sm ${cls}`}>
+      {children}
+    </div>
+  );
+}

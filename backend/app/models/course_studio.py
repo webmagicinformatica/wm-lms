@@ -4,7 +4,10 @@
   deployments, spend stops, prices, branding, style notes, render settings.
 - CourseGenJob: one "New course with AI" run: topic → outline → approved →
   items built one step at a time by the worker (services/course_studio/worker).
-- CourseGenItem: one lesson or lab of an approved outline, its AI outputs,
+  Also "section" jobs (Add section with AI) and one "editor" job per course
+  holding actions started in the course editor (Phase 8b).
+- CourseGenItem: one lesson or lab of an approved outline (or one existing
+  lesson an editor action works on), its AI outputs,
   where it was written (lesson_id / quiz_id) and its video render state.
 - AIUsageLog: every AI call the studio makes, with tokens and cost in rupees,
   so the spend stops can be checked before each call.
@@ -19,6 +22,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
 
+JOB_KINDS = ("course", "section", "editor")
+ITEM_MODES = ("create", "fill", "video", "improve")
 JOB_STATUSES = ("outlining", "outline_ready", "building", "paused", "done", "failed", "cancelled")
 ITEM_STATUSES = ("queued", "running", "done", "failed")
 RENDER_STATUSES = ("none", "queued", "rendering", "done", "failed")
@@ -70,9 +75,21 @@ class CourseStudioSettings(Base):
 
 class CourseGenJob(Base):
     __tablename__ = "course_gen_jobs"
-    __table_args__ = (Index("ix_course_gen_jobs_status_created", "status", "created_at"),)
+    __table_args__ = (
+        Index("ix_course_gen_jobs_status_created", "status", "created_at"),
+        Index("ix_course_gen_jobs_course_kind", "course_id", "kind"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    # "course" (from a topic), "section" (Add section with AI to an existing
+    # course) or "editor" (one per course: actions started in the editor).
+    kind: Mapped[str] = mapped_column(String(10), default="course", server_default="course")
+    # Section jobs: the section, created when its first lesson is written.
+    section_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("sections.id", ondelete="SET NULL"), nullable=True
+    )
+    # Section jobs: whether the outline should include a hands-on lab.
+    include_lab: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     topic: Mapped[str] = mapped_column(String(200))
     audience: Mapped[str | None] = mapped_column(String(500), nullable=True)
     level: Mapped[str | None] = mapped_column(String(20), nullable=True)
@@ -101,19 +118,28 @@ class CourseGenJob(Base):
     cached_tokens: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     output_tokens: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     created_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    # Phase 8c "Create missing course": the path or certification the new
+    # course joins on approve, {kind, target_id, stage, proposal_id, ...}.
+    link: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
 
 
 class CourseGenItem(Base):
     __tablename__ = "course_gen_items"
-    __table_args__ = (Index("ix_course_gen_items_job_order", "job_id", "section_index", "position"),)
+    __table_args__ = (
+        Index("ix_course_gen_items_job_order", "job_id", "section_index", "position"),
+        Index("ix_course_gen_items_lesson", "lesson_id"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     job_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("course_gen_jobs.id", ondelete="CASCADE"))
     section_index: Mapped[int] = mapped_column(Integer)
     position: Mapped[int] = mapped_column(Integer)
     kind: Mapped[str] = mapped_column(String(10))  # "lesson" | "lab"
+    # "create" (placeholder lesson), "fill" (existing lesson, full write),
+    # "video" (lesson text -> script -> render) or "improve" (proposal only).
+    mode: Mapped[str] = mapped_column(String(10), default="create", server_default="create")
     title: Mapped[str] = mapped_column(String(255))
     goals: Mapped[list[str]] = mapped_column(JSON, default=list)
     minutes: Mapped[int | None] = mapped_column(Integer, nullable=True)
@@ -129,6 +155,9 @@ class CourseGenItem(Base):
     quiz: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     lab_md: Mapped[str | None] = mapped_column(Text, nullable=True)
     review_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    # Improve: the suggested lesson text (Markdown), kept until the admin
+    # keeps or discards it.
+    proposal_md: Mapped[str | None] = mapped_column(Text, nullable=True)
     lesson_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("lessons.id", ondelete="SET NULL"), nullable=True)
     quiz_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("quizzes.id", ondelete="SET NULL"), nullable=True)
     render_status: Mapped[str] = mapped_column(String(10), default="none", server_default="none")

@@ -122,13 +122,6 @@ export const INTEGRATIONS_TABS = [
 export const COURSES_TABS = [
   { label: "All courses", href: "/admin/courses" },
   { label: "Content library", href: "/instructor/content" },
-  { label: "AI course studio", href: "/admin/course-studio" },
-];
-
-/** Learning → Courses → AI course studio. Its settings also sit in the Settings hub. */
-export const COURSE_STUDIO_TABS = [
-  { label: "Studio", href: "/admin/course-studio" },
-  { label: "Studio settings", href: "/admin/course-studio/settings" },
 ];
 
 /** Live training → Classrooms & Events (hidden while live training is off). */

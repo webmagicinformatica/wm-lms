@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AdminPage } from "@/components/admin/admin-page";
-import { AdminPageTabs, COURSE_STUDIO_TABS } from "@/components/admin/admin-page-tabs";
 import { AutoRefresh } from "@/components/admin/course-studio/auto-refresh";
 import { ItemActions } from "@/components/admin/course-studio/job-controls";
 import { MarkdownView } from "@/components/admin/course-studio/markdown-view";
@@ -96,6 +95,12 @@ export default async function CourseStudioItemPage({ params }: { params: Promise
   const sectionTitle = job.outline?.sections?.[item.section_index]?.title;
   const live = item.status === "running" || item.status === "queued" || item.render_status === "queued" || item.render_status === "rendering";
 
+  // Back to where this item is worked on: its lesson in the course editor, else the new course's outline.
+  const editorHref = job.course_id
+    ? `/instructor/courses/${job.course_id}/edit?tab=curriculum${item.lesson_id ? `&item=lesson:${item.lesson_id}` : ""}`
+    : null;
+  const backHref = editorHref ?? `/instructor/courses/new/ai/${job.id}`;
+
   // Only the list fields go to the client component, not the whole script.
   const summary = job.items.find((i) => i.id === item.id) ?? item;
 
@@ -110,13 +115,12 @@ export default async function CourseStudioItemPage({ params }: { params: Promise
 
   return (
     <AdminPage
-      tabs={<AdminPageTabs tabs={COURSE_STUDIO_TABS} />}
       width="form"
       title={<span className="break-words">{item.title}</span>}
       description={
         <div className="flex flex-col gap-2">
           <nav aria-label="Breadcrumb">
-            <Link href={`/admin/course-studio/${job.id}`} className="break-words text-accent hover:text-accent-hover">
+            <Link href={backHref} className="break-words text-accent hover:text-accent-hover">
               ← {jobTitle}
             </Link>
           </nav>
@@ -141,7 +145,7 @@ export default async function CourseStudioItemPage({ params }: { params: Promise
         <ItemActions jobId={job.id} item={summary} jobStatus={job.status} renderEnabled={settings.render_enabled} size="normal" />
         {job.course_id && item.lesson_id && (
           <Link
-            href={`/instructor/courses/${job.course_id}/edit`}
+            href={editorHref ?? `/instructor/courses/${job.course_id}/edit`}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover"
           >
             Edit in the course editor <ExternalLinkIcon className="h-3.5 w-3.5" />

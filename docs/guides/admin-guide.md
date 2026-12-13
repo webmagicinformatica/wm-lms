@@ -267,39 +267,68 @@ with the assistant switch off, nobody sees an Ask AI tab.
 **Learning → Courses**, **Mock Tests** (question editor, JSON import), **Paths & Certifications**,
 **Blog**, **Ratings & Reviews**, **Certificates & Records**, **Gamification**.
 
-### AI course studio: new courses with AI
+### AI course studio: AI in the course editor
 
-**Learning → Courses → New course with AI**, or the **AI course studio** tab on the Courses page (`/admin/course-studio`). Type a topic and the
-studio writes a whole draft course: outline, lessons with narration scripts and reading notes, a quiz after
-each lesson, and lab guides. It can then turn each lesson into a narrated video. **Nothing is published by
-itself**: the course stays a draft until you publish it in the course editor.
+The AI tools sit in the screens you already use. Only admins see them, and only once **Settings → AI course
+studio → Studio is on** is ticked. **Nothing is published by itself**: what the AI writes goes into the course
+as you'd write it, and the course stays as it is (draft or published) until you change it.
 
-1. **Start**: topic, who it's for, level, number of lessons and minutes per lesson, and any notes (tools to use,
-   things to avoid). The outline takes about 15 seconds.
-2. **Check the outline**: rename, reorder, add or remove lessons and labs, edit each one's goals, or
-   **Regenerate with feedback** ("more hands-on", "add a lesson on networking"). Then **Approve and build**.
-   This creates the draft course with its sections, and the studio starts writing.
-3. **Building**: each lesson goes through script → review and fix → scene plan → reading notes → quiz; each lab
-   through guide → review. A 6-minute lesson takes about a minute and costs about ₹25; a lab about ₹17; a
-   30-lesson course about ₹1,000. Progress updates on the page. Open a lesson to read its script, review notes,
-   reading notes and quiz. **Regenerate** a lesson with feedback if you don't like it; **Retry** a failed one.
-4. **Videos**: **Render videos** sends the finished lessons to the video renderer (GitHub Actions, free). Each
-   video takes roughly as long as it runs (a 7-minute lesson ≈ 8 minutes). When it's back, the lesson becomes a
-   video lesson with captions, playing from the site's own storage.
-5. **Review and publish**: read the lessons in the course editor, fix anything, add a thumbnail, and publish.
+**A new course from a topic.** Go to **Learning → Courses → New course** and choose **Start with AI**. Give the
+topic, who it's for, the level, the number of lessons and the minutes per lesson, plus any notes (tools to use,
+things to avoid).
+1. The outline takes about 15 seconds.
+2. Rename, reorder, add or remove lessons and labs, or use **Regenerate with feedback** ("more hands-on").
+3. **Approve and build** creates the draft course and opens it in the course editor. Each lesson then shows its
+   progress in the curriculum.
+
+If you leave an outline before approving it, find it again under **AI outlines not approved yet** on the New course
+page.
+
+**An existing course.** Open it in the course editor and go to the **Curriculum** tab.
+- **Fill N empty lessons with AI** writes every lesson that has a title but no video and almost no text: a
+  narration script, a review, reading notes and a quiz. It does 50 at a time and shows the cost first. Lessons
+  with images, embeds, code or tables count as content and are left alone.
+- **Add section with AI**: describe the section ("a module on IAM"), pick the number of lessons, check the
+  outline, then approve. On a published course, each new lesson appears only once it is written, so learners
+  never see an empty lesson.
+- **In each lesson's AI panel:**
+  - **Write with AI** (empty lessons).
+  - **Improve**, with a note such as "add a worked example". The AI's version shows next to yours with its notes,
+    and nothing changes until you press **Keep**. Lessons with images, video or embeds, or very long ones, can't
+    be improved this way, so their media isn't lost.
+  - **Make video**: writes a narration script from the lesson's own text and renders a narrated video. Your text
+    stays. It warns you first if the lesson already has a video.
+  - A link to the script, review notes and scene plan.
+- A banner shows the work in progress (done, running, failed, spent) with **Pause**. A badge on each lesson
+  shows Queued, Writing, Review, Rendering or Failed. **Retry** a failed lesson from its panel.
+
+**Learning paths and certification tracks** (Learning → Paths & Certifications):
+- **New → Start with AI**: give a goal ("DevOps engineer", "AWS SAA-C03").
+  - The AI picks your existing courses in order with stages, writes the page copy (and the exam facts and
+    domains for a certification), and lists the **missing courses**.
+  - Edit anything, untick or reorder courses, then **Create**. The path or certification starts as a draft.
+  - **Create with AI** on a missing course starts that course's outline. Once you approve it, the new draft
+    course joins the path at its stage.
+- **Improve with AI** (tab on an existing path or certification): the current and suggested text are shown
+  side by side, field by field. Tick **Keep** for what you want, and optionally use the suggested course order. A kept description keeps
+  headings, lists and links but not text colours.
+- **Exam domains** (certifications): **Map with AI** lists the exam's domains and weights with the source to
+  check, shows the course or lesson covering each one, and flags uncovered domains. From an uncovered domain,
+  **Add section with AI** opens a course you choose. **Save domains** doesn't set "Facts last checked on"; set it
+  once you've checked the source.
 
 **What it costs and the spending stop.** The studio uses GPT-5.5 (scripts, reviews, labs, outlines) and
 gpt-4.1-mini (reading notes, quizzes) in your Azure OpenAI resource, so it's paid from the monthly Azure credit.
-**Studio settings** has a limit per billing period (default ₹5,000; the credit renews on the 10th) and
+**Settings → AI course studio** has a limit per billing period (default ₹5,000; the credit renews on the 10th) and
 per day (₹1,500). When the next step would cross a stop, the job **pauses** with a yellow note instead of failing,
 and carries on by itself when the new day or period starts, or when you raise the stop. The website keeps
 its own share of the credit. Azure also emails dab8106@gmail.com at 50/80/100% of the ₹5,500 AI budget.
 
-**Studio settings** (`/admin/course-studio/settings`): switch the studio on (**Studio is on**), the model names (Azure deployments), prices,
+**Settings → AI course studio** (`/admin/course-studio/settings`): switch the studio on (**Studio is on**), the model names (Azure deployments), prices,
 the stops, the brand name shown in videos ("WebMagic Informatica") and **style notes** that go into every prompt
 (for example "use Indian examples", "always mention free-tier limits").
 
-**Video rendering, one-time setup**: in **Studio settings**, under video rendering:
+**Video rendering, one-time setup**: in **Settings → AI course studio**, under video rendering:
 1. Paste a GitHub token that can run workflows in `webmagicinformatica/wm-course-renderer` (GitHub → Settings →
    Developer settings → Fine-grained tokens → only that repository → Permissions: **Actions: Read and write**).
 2. Press **Generate render secret**, copy it, and add it in GitHub → `wm-course-renderer` → Settings → Secrets and

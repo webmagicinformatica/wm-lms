@@ -153,7 +153,7 @@ export function JobControls({
         pendingLabel="Deleting…"
         pending={busy === "delete"}
         onConfirm={() =>
-          run("delete", () => deleteJobAction(jobId), "Job deleted.", () => router.push("/admin/course-studio"))
+          run("delete", () => deleteJobAction(jobId), "Job deleted.", () => router.push("/instructor/courses/new?ai=1"))
         }
         onCancel={() => setDialog(null)}
       >
@@ -199,7 +199,8 @@ export function ItemActions({
 
   const active = jobStatus !== "cancelled";
   const canRetry = active && item.status === "failed";
-  const canRegen = active && item.status === "done";
+  // Editor actions (fill, improve, video) are re-run from the lesson's AI panel in the course editor.
+  const canRegen = active && item.status === "done" && (item.mode ?? "create") === "create";
   const canRender =
     active && item.kind === "lesson" && item.status === "done" && item.has_script && item.render_status !== "queued" && item.render_status !== "rendering";
 
@@ -242,7 +243,7 @@ export function ItemActions({
         <p>
           The AI writes this {item.kind} again from the start
           {item.kind === "lesson" ? " (script, review, scene plan, reading text and quiz)" : " (lab guide and review)"} and
-          updates it in the draft course. It costs about the same as the first time
+          updates it in the course. It costs about the same as the first time
           {item.render_status === "done" ? "; render the video again afterwards" : ""}.
         </p>
         <label className="flex flex-col gap-1 text-foreground">

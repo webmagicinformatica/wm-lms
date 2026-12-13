@@ -1,11 +1,11 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 8 · AI course studio** (shipped 13 Dec; waiting on Y-24, Y-25) · Updated 13 Dec 2026
+**Current: Phase 8b/8c · AI inside the editors, paths and certifications** (8a shipped 13 Dec; waiting on Y-24, Y-25) · Updated 13 Dec 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 123 | 1 | 5 | 19 |
+| 130 | 1 | 5 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -32,7 +32,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-24 | **Turn on the AI course studio**: Learning → Courses → AI course studio → Studio settings → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
+| Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
 | Y-21 | Later (P8-06): sign the LMS in to the dabeer.ai YouTube channel once | Admin |
 | Y-19 | Optional: clear the old (fixed) entries in Admin → Errors, or tell Claude "clear the error log" | Admin → Errors |
@@ -139,6 +139,13 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-07 | todo | 8C: labs (after P8-00c) | Full stack | Claude |
 | P8-08 | done | Docs: HANDOFF, admin guide, CHANGELOG, testing report (`testing/p8-course-studio.md`) (#148) | Docs | Claude |
 | P8-09 | todo | Move DB backups (and certificates) out of `lms-files`: that container allows anonymous blob reads, so they rely on unguessable names only | Backend | Claude |
+| P8-10 | done | Decision (13 Dec): AI tools inside the existing editors; for existing courses fill / video / add section / improve | Decision | You |
+| P8-11 | done | 8b backend: editor job per course, item modes (fill, video, improve), section jobs with lazy lesson creation, course AI API (PR #149) | Backend | Claude |
+| P8-12 | done | 8b UI: AI panel in the lesson pane, Fill empty lessons and Add section with AI in the curriculum, progress banner and badges, Start with AI on New course; studio settings under Settings; old studio pages redirect (PR #149) | Frontend | Claude |
+| P8-13 | done | Decision (13 Dec): AI for learning paths and certification tracks: build from a goal, create missing courses, improve existing, map exam domains | Decision | You |
+| P8-14 | done | 8c backend: path/certification proposals (goal → courses + copy + missing courses; improve; domain map) on the studio engine (PR #149) | Backend | Claude |
+| P8-15 | done | 8c UI: Start with AI on new path/certification, proposal review, Create missing course with AI, Improve with Keep/Discard, domain coverage map (PR #149) | Frontend | Claude |
+| P8-16 | done | 8b/8c docs, tests, screenshots, independent review (PR #149) | Docs | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
 

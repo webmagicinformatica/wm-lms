@@ -6,6 +6,9 @@ import { CuratedListItems } from "@/components/admin/curated-list-items";
 import { EditorTabs } from "@/components/admin/editor-tabs";
 import { LiveLink } from "@/components/admin/live-link";
 import { LearningPathContentForm } from "@/components/admin/learning-path-content-form";
+import { ImprovePanel } from "@/components/admin/path-ai/improve-panel";
+import { loadProposals, pathAiEnabled } from "@/components/admin/path-ai/server";
+import { latestOf, type ImproveProposal } from "@/lib/path-ai";
 import {
   addLearningPathItemAction,
   deleteLearningPathAction,
@@ -28,19 +31,22 @@ export default async function EditLearningPathPage({
   const { id } = await params;
   const { error, tab } = await searchParams;
 
-  const [path, courses, categories] = await Promise.all([
+  const [path, courses, categories, aiOn] = await Promise.all([
     apiFetch<LearningPathDetail>(`/api/admin/learning-paths/${id}`),
     apiFetch<Course[]>("/api/courses"),
     apiFetch<Category[]>("/api/catalog/categories"),
+    pathAiEnabled(),
   ]);
+  const improve = aiOn ? latestOf<ImproveProposal>(await loadProposals("path", id), "improve") : null;
+  const ordered = [...path.items].sort((a, b) => a.order - b.order);
 
   const memberCourseIds = new Set(path.items.map((item) => item.course_id));
   const availableCourses = courses.filter((course) => !memberCourseIds.has(course.id));
 
   return (
-    <main className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-6 p-8">
-      <div className="flex items-center gap-3">
-        <h1 className="text-2xl font-semibold">{path.title}</h1>
+    <main className="mx-auto flex w-full min-w-0 max-w-[1600px] flex-1 flex-col gap-6 p-4 sm:p-8">
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="min-w-0 break-words text-2xl font-semibold">{path.title}</h1>
         {path.status === "PUBLISHED" && <LiveLink href={`/learning-paths/${path.slug}`} />}
       </div>
       {error && (
@@ -57,6 +63,7 @@ export default async function EditLearningPathPage({
             label: "Details",
             content: (
               <CuratedListMetaForm
+                key={path.description ?? ""}
                 title={path.title}
                 description={path.description}
                 thumbnailUrl={path.thumbnail_url}
@@ -79,6 +86,7 @@ export default async function EditLearningPathPage({
             label: "Page content",
             content: (
               <LearningPathContentForm
+                key={JSON.stringify([path.outcomes, path.audience, path.prerequisites, path.faqs])}
                 path={path}
                 updateAction={updateLearningPathContentAction.bind(null, path.id)}
               />
@@ -100,6 +108,31 @@ export default async function EditLearningPathPage({
               />
             ),
           },
+          ...(aiOn
+            ? [
+                {
+                  id: "ai",
+                  label: "Improve with AI",
+                  content: (
+                    <ImprovePanel
+                      key={`${improve?.id}:${improve?.status}`}
+                      kind="path"
+                      targetId={path.id}
+                      latest={improve}
+                      fields={["description", "audience", "prerequisites", "outcomes", "faqs"]}
+                      current={{
+                        description: path.description,
+                        audience: path.audience,
+                        prerequisites: path.prerequisites,
+                        outcomes: path.outcomes,
+                        faqs: path.faqs,
+                      }}
+                      currentOrder={ordered.map((i) => ({ course_id: i.course_id, title: i.course.title, stage: i.stage ?? null }))}
+                    />
+                  ),
+                },
+              ]
+            : []),
         ]}
       />
     </main>
