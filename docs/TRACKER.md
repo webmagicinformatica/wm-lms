@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 142 | 3 | 3 | 20 |
+| 143 | 2 | 3 | 20 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -148,7 +148,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P9-12 | done | 9c LMS: `lesson_video_tracks`, pipeline track upload/attach, `video_tracks` in lesson content, player language picker (#160) | Full stack | Claude |
 | P9-13 | done | 9c sample: Azure Foundation lesson 001 in Hindi, owner approved (13 Dec); published by renderer run 49100761608 (renderer #11) | Review | You |
 | P9-14 | todo | 9c Hindi scripts for the other 41 Azure Foundation lessons, rendered by the daily run | Content | Claude |
-| P9-15 | in_progress | 9e Azure Foundation course page complete: copy, tools with icons, cover image, free preview, 15 quizzes × 10, guided labs in the learner's own Azure account (BLUEPRINT v20 9e) | Content | Claude |
+| P9-15 | done | 9e Azure Foundation course page complete: copy, tools with icons, cover image, free preview, 15 quizzes × 10, guided labs in the learner's own Azure account (BLUEPRINT v20 9e) (#162; live 13 Dec via run-course-script run 49122413317) | Content | Claude |
 | P9-16 | done | Decision (owner, 13 Dec): Azure labs in the learner's own free Azure account; 10 questions per section quiz | Decision | You |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
 
