@@ -1,0 +1,51 @@
+{
+  "description": "<p>Learn Microsoft Azure the way a cloud engineer uses it at work. You start with what the cloud really is and how Azure is organised (regions, subscriptions, resource groups and Resource Manager), then build up the core of every real Azure setup: identity with <strong>Microsoft Entra ID</strong> and RBAC, private networks with <strong>VNets</strong>, compute with virtual machines, scale sets and <strong>App Service</strong>, storage, and databases from <strong>Azure SQL</strong> to <strong>Cosmos DB</strong>.</p><p>From there you go further: DNS and global delivery, containers with Container Apps and AKS, serverless with Azure Functions, queues and events, monitoring and governance, Key Vault and the security services, infrastructure as code with Bicep and Terraform, and how to keep costs and reliability under control. The capstone puts it together by running <strong>ShopKart</strong>, a small online store, on Azure three ways.</p><p>Every section ends with a quiz, and the guided labs run in <strong>your own free Azure account</strong> in Cloud Shell, with a cost note and a clean-up step in each, so nothing keeps running and charging you.</p>",
+  "highlights": [
+    "42 short video lessons that build one idea at a time, from regions to the Well-Architected Framework",
+    "Guided labs in your own free Azure account, in Cloud Shell: exact commands, a check step and a clean-up step",
+    "A 10-question quiz after every section, each answer explained",
+    "Real design choices: Load Balancer vs Application Gateway, Front Door vs Traffic Manager, SQL vs Cosmos DB",
+    "Ends with a capstone: ShopKart on Azure three ways (VMs, App Service, containers)",
+    "A solid base for the AZ-104 Azure Administrator exam, with practice tests in Premium"
+  ],
+  "who_this_is_for": [
+    "Beginners who want a clear, practical start in Microsoft Azure",
+    "Developers who deploy to Azure and want to understand what they are clicking",
+    "System administrators and support engineers moving to the cloud",
+    "Anyone preparing for AZ-900 or AZ-104 who wants hands-on understanding, not just notes"
+  ],
+  "prerequisites": [
+    "Basic computer and internet skills; no cloud experience needed",
+    "Comfort typing simple commands helps (the labs show every command)",
+    "For the labs: a free Azure account (needs a phone number and a card for identity checks; the labs stay within free or very low-cost options)"
+  ],
+  "learning_outcomes": [
+    "Explain how Azure is organised: regions, availability zones, subscriptions, resource groups and Resource Manager",
+    "Control who can do what with Microsoft Entra ID, RBAC, managed identities and least privilege",
+    "Design a VNet with subnets, NSGs, private endpoints and safe access through Bastion",
+    "Run and scale apps on virtual machines, scale sets and App Service, behind the right load balancer",
+    "Choose and secure the right storage and database: Blob Storage, Azure SQL, PostgreSQL, Cosmos DB and Redis",
+    "Use containers and serverless: Container Registry, Container Apps, AKS and Azure Functions",
+    "Monitor, govern and secure a subscription with Azure Monitor, Azure Policy, Key Vault and Defender for Cloud",
+    "Deploy with Bicep or Terraform, and keep costs under control with budgets, tags and reservations"
+  ],
+  "seo_title": "Azure Foundation | Hands-On Microsoft Azure Course",
+  "seo_description": "Learn Microsoft Azure hands-on: Entra ID and RBAC, VNets, VMs, App Service, storage, Azure SQL and Cosmos DB, AKS, Functions, monitoring, security and cost. 42 lessons, section quizzes and guided labs in your own free Azure account.",
+  "tools": [
+    "Microsoft Azure",
+    "Microsoft Entra ID",
+    "Azure Virtual Network",
+    "Azure Virtual Machines",
+    "Azure Load Balancer",
+    "Azure App Service",
+    "Azure Storage",
+    "Azure SQL Database",
+    "Azure Cosmos DB",
+    "Azure Kubernetes Service",
+    "Azure Functions",
+    "Azure Monitor",
+    "Azure Policy",
+    "Azure Key Vault",
+    "Azure Cost Management"
+  ]
+}

@@ -4,7 +4,7 @@
 // Pro and AI Builder covers. The share image (/courses/<slug>/opengraph-image)
 // is generated from this cover automatically.
 //
-// Usage (from this folder): node render.js   -> writes <slug>.jpg into backend/app/scripts/data/course_images/ (uploaded by the set_course_images script).
+// Usage (from this folder): node render.js [slug ...]   -> writes <slug>.jpg into backend/app/scripts/data/course_images/ (uploaded by the set_course_images script).
 // Icons are Simple Icons (CC0) in ./icons; generic glyphs are inline below.
 const fs = require("fs");
 const path = require("path");
@@ -42,6 +42,13 @@ const COURSES = [
     centre: { bg: "linear-gradient(145deg,#4cc2ff,#0067c0)", mark: g("cloud", "#fff") },
     tiles: [g("server", "#0078D4"), g("database", "#0EA5E9"), g("shield", "#16A34A"), g("key", "#F59E0B"), g("globe", "#6366F1"), g("coins", "#E11D48")],
     accent: "#38bdf8",
+  },
+  {
+    slug: "azure-foundation",
+    glow: "#2563eb", glow2: "#14b8a6",
+    centre: { bg: "linear-gradient(145deg,#60a5fa,#1d4ed8)", mark: g("cube", "#fff") },
+    tiles: [g("cloud", "#0078D4"), g("server", "#2563EB"), g("database", "#0D9488"), g("shield", "#16A34A"), g("globe", "#7C3AED"), g("key", "#D97706")],
+    accent: "#60a5fa",
   },
   {
     slug: "terraform-associate-004-prep",
@@ -120,7 +127,8 @@ function html(c) {
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
-  for (const c of COURSES) {
+  const only = process.argv.slice(2);
+  for (const c of COURSES.filter((x) => !only.length || only.includes(x.slug))) {
     await page.setContent(html(c));
     await page.screenshot({ path: path.join(__dirname, "../../../backend/app/scripts/data/course_images", `${c.slug}.jpg`), type: "jpeg", quality: 90 });
     console.log("wrote", c.slug + ".jpg");

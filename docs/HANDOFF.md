@@ -540,6 +540,9 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
     repo, in `docs/writer-brief.md` and `docs/outlines/azure-foundation.json`.
   - 13 Dec: all 42 videos re-made without burned-in captions and in Blob (run 49091956407). Lesson 001 has a
     Hindi script (sample, waiting on the owner).
+  - 13 Dec: course page completed (P9-15): `update_azure_foundation` adds the copy, tools with Azure icons, cover,
+    free first lesson, 15 section quizzes (10 questions each) and guided labs in the learner's own Azure account.
+    Edit `backend/app/scripts/data/azure_foundation/*.json` and re-run it to change them.
 - **Still to do** (TRACKER): P8-21, the daily scheduled Claude session that writes the next empty course; P8-26,
   delete the 9 YouTube copies; P8-27, move the 4 older courses' YouTube videos to Blob, after the owner's Google
   Takeout export (Y-26); P8-28, docs and review.

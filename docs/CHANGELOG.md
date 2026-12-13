@@ -2,6 +2,13 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 13 Dec 2026 (Azure Foundation, complete course page)
+
+- **Azure Foundation** (P9-15) now has what the other courses have: a cover image, skills with Azure service
+  icons, highlights, who it's for, prerequisites and what you'll learn, a free first lesson, a **10-question quiz
+  after every section**, and **guided labs in your own free Azure account** (Cloud Shell, with a cost note and a
+  clean-up step in each). PR #162.
+
 ## 13 Dec 2026 (Hindi videos)
 
 - **Lessons in Hindi** (P9-04). The video player gets a language button (**EN / हि**) on lessons that have a Hindi

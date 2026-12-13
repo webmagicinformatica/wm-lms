@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 19** · 13 Dec 2026
+**Version 20** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -603,10 +603,30 @@ longer draws captions; Azure Foundation re-made in one run.
 **9d · Streamlining review (P9-05):** a review page of every learner and admin area with what to cut, merge or
 hide (the old `/pricing` page selling Trial/Standard is the first item); the owner ticks, then it is built.
 
+**9e · Azure Foundation, a complete course page (P9-15).** Improved before building (v20). Owner (13 Dec): "no
+quizzes, no labs, not proper icons; look at the entire Azure course page". Audit against Docker: Zero to Pro, the
+reference course:
+- Missing: cover image (plain gradient on the catalog card and course page), skills/tools with icons (so also no
+  "Jobs this course prepares you for"), highlights, who it's for, prerequisites, what you'll learn, SEO title and
+  description, a free preview lesson, quizzes (0; Docker has one per section), labs (0), and a one-line description.
+- **Quizzes:** one per section, **10 questions** each (owner's pick), 15 quizzes, 150 questions with explanations,
+  written from the lesson scripts.
+- **Labs:** guided labs in the learner's **own free Azure account** (owner's pick), in Cloud Shell: a setup lab
+  (account, Cloud Shell, resource group, budget alert), then one per section. Each has a cost note, exact commands,
+  "check your work" and a clean-up step; expensive services are taught read-only. No in-browser Azure simulator
+  for now.
+- **Page:** fuller description, highlights, audience, prerequisites, outcomes, SEO, tools with Azure icons
+  (`cdn.simpleicons.org`), cover image in the house style (`docs/design/course-images/render.js`), lesson 1 as a
+  free preview.
+- **How:** an idempotent admin script `update_azure_foundation` (data in `scripts/data/azure_foundation/`), run
+  from the "Run a course setup script" workflow; it matches quizzes and labs by title, so re-running updates in
+  place; then `set_course_images azure-foundation`.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
 |---|---|
+| 13 Dec | Azure Foundation: guided labs in the learner's own free Azure account (Cloud Shell), and one 10-question quiz per section. |
 | 29 Nov | Jobs come only from companies' official public job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workable). No LinkedIn scraping, no Adzuna. Admin approves every job before it's published. |
 | 29 Nov | AI runs on Azure OpenAI `gpt-4.1-mini` on the owner's credits; daily caps keep spend predictable. |
 | 29 Nov | Premium Career is the only paid plan sold (plus mock-test packs). |
