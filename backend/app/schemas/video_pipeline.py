@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class ClaimIn(BaseModel):
@@ -99,6 +99,12 @@ class OutlineSectionIn(_Titled):
 class OutlineIn(BaseModel):
     sections: list[OutlineSectionIn] = Field(min_length=1, max_length=40)
     description_markdown: str | None = Field(default=None, max_length=20000)
+
+    @model_validator(mode="after")
+    def total_lessons(self):
+        if sum(len(sec.lessons) for sec in self.sections) > 300:
+            raise ValueError("An outline can have at most 300 lessons in total.")
+        return self
 
 
 class OutlineSectionOut(BaseModel):

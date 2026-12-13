@@ -18,6 +18,7 @@ import hashlib
 import os
 import uuid
 from datetime import UTC, datetime, timedelta
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -50,7 +51,19 @@ def pipe(monkeypatch):
             raise ResourceNotFoundError("gone")
 
     monkeypatch.setattr(storage, "delete_blob", fake_delete)
-    return type("Pipe", (), {"deleted": deleted, "missing": missing})
+    # Uploaded blobs as Azure would report them: name -> (size, content type);
+    # anything not listed looks like a good MP4.
+    uploaded: dict[str, tuple[int, str]] = {}
+    absent: set[str] = set()
+
+    def fake_props(name):
+        if name in absent:
+            raise ResourceNotFoundError("no such blob")
+        size, ctype = uploaded.get(name, (123456, "video/mp4"))
+        return type("Props", (), {"size": size, "content_settings": type("CS", (), {"content_type": ctype})()})()
+
+    monkeypatch.setattr(storage, "get_blob_properties", fake_props)
+    return type("Pipe", (), {"deleted": deleted, "missing": missing, "uploaded": uploaded, "absent": absent})
 
 
 async def _start(db):
@@ -354,7 +367,7 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     assert f"/video-pipeline/{l1}/{uid}.mp4?" in up["video_put_url"] and "sig=" in up["video_put_url"]
                     assert f"/video-pipeline/{l1}/{uid}.vtt?" in up["captions_put_url"]
                     expires = datetime.fromisoformat(up["expires_at"])
-                    assert timedelta(hours=2, minutes=59) < expires - datetime.now(UTC) <= timedelta(hours=3)
+                    assert timedelta(hours=1, minutes=59) < expires - datetime.now(UTC) <= timedelta(hours=2)
                     row = await db.get(VideoPipelineLesson, l1)
                     await db.refresh(row)
                     assert str(row.upload_id) == uid
@@ -366,9 +379,25 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                         f"{BASE}/lessons/{l1}/attach", headers=tok, json={"source": "blob", "upload_id": uid, "duration_seconds": 0}
                     )
                     assert r.status_code == 422
-                    r = await client.post(
-                        f"{BASE}/lessons/{l1}/attach", headers=tok, json={"source": "blob", "upload_id": uid, "duration_seconds": 312}
-                    )
+                    # The upload itself is checked: there, not empty, uploaded as video/mp4.
+                    good = {"source": "blob", "upload_id": uid, "duration_seconds": 312}
+                    mp4 = f"video-pipeline/{l1}/{uid}.mp4"
+                    for setup in (
+                        lambda: pipe.absent.add(mp4),
+                        lambda: pipe.uploaded.__setitem__(mp4, (0, "video/mp4")),
+                        lambda: pipe.uploaded.__setitem__(mp4, (5000, "text/html")),
+                    ):
+                        pipe.absent.clear()
+                        pipe.uploaded.clear()
+                        setup()
+                        r = await client.post(f"{BASE}/lessons/{l1}/attach", headers=tok, json=good)
+                        assert r.status_code == 409 and r.json()["detail"] == "The video wasn't uploaded.", r.text
+                    pipe.absent.clear()
+                    pipe.uploaded.clear()
+                    unchanged = await db.get(Lesson, l1)
+                    await db.refresh(unchanged)
+                    assert unchanged.video_url is None and unchanged.type == LessonType.TEXT
+                    r = await client.post(f"{BASE}/lessons/{l1}/attach", headers=tok, json=good)
                     assert r.status_code == 200, r.text
                     first_url = storage.blob_public_url(f"video-pipeline/{l1}/{uid}.mp4")
                     assert r.json() == {"attached": True, "video_url": first_url}
@@ -391,6 +420,9 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     assert cap and f"/video-pipeline/{l1}/{uid}.vtt?" in cap and "sp=r" in cap
                     play = storage.playable_video_url(first_url)
                     assert play.startswith(first_url + "?") and "sp=r" in play
+                    # Read links force the served type, whatever was uploaded.
+                    assert parse_qs(urlsplit(play).query)["rsct"] == ["video/mp4"]
+                    assert parse_qs(urlsplit(cap).query)["rsct"] == ["text/vtt"]
                     assert storage.pipeline_video_blob(first_url, l1) == f"video-pipeline/{l1}/{uid}.mp4"
                     assert storage.pipeline_video_blob(first_url, l2) is None
                     account, container = first_url.split("/video-pipeline/")[0].rsplit("/", 1)
@@ -418,6 +450,13 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     await db.refresh(lesson)
                     assert lesson.duration_seconds == 312  # kept when not sent
 
+                    # A new upload replaces an unattached earlier one: its files go.
+                    pipe.deleted.clear()
+                    uid3 = (await client.post(f"{BASE}/lessons/{l1}/upload", headers=tok)).json()["upload_id"]
+                    assert pipe.deleted == []  # uid2 is the lesson's video: kept
+                    uid4 = (await client.post(f"{BASE}/lessons/{l1}/upload", headers=tok)).json()["upload_id"]
+                    assert pipe.deleted == [f"video-pipeline/{l1}/{uid3}.mp4", f"video-pipeline/{l1}/{uid3}.vtt"]
+
                     # YouTube: the id is checked, then the Blob copy is deleted.
                     for yid in ("short", "abcdefghijk!", "abc defghij", "../../etc/pa"):
                         r = await client.post(f"{BASE}/lessons/{l1}/attach", headers=tok, json={"source": "youtube", "youtube_id": yid})
@@ -429,7 +468,10 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     )
                     assert r.status_code == 200, r.text
                     assert r.json() == {"attached": True, "video_url": "https://www.youtube.com/watch?v=dQw4w9WgX-_"}
-                    assert set(pipe.deleted) == {f"video-pipeline/{l1}/{uid2}.mp4", f"video-pipeline/{l1}/{uid2}.vtt"}
+                    assert set(pipe.deleted) == {
+                        f"video-pipeline/{l1}/{uid2}.mp4", f"video-pipeline/{l1}/{uid2}.vtt",
+                        f"video-pipeline/{l1}/{uid4}.mp4", f"video-pipeline/{l1}/{uid4}.vtt",
+                    }
                     await db.refresh(lesson)
                     assert lesson.video_provider == VideoProvider.YOUTUBE and lesson.duration_seconds == 300
                     assert storage.playable_captions_url(lesson.video_url) is None
@@ -454,22 +496,21 @@ def test_upload_attach_blob_youtube_and_captions(pipe):
                     r = await client.post(f"{BASE}/lessons/{l1}/release", headers=tok)
                     assert r.status_code == 409
 
-                    # A lesson never claimed (no row) can take a YouTube video
-                    # straight away; a Blob attach needs an upload first.
+                    # A lesson with no claim gets nothing: no upload, no Blob or YouTube attach.
                     async with AsyncSessionLocal() as fresh:
                         await fresh.execute(VideoPipelineLesson.__table__.delete().where(VideoPipelineLesson.lesson_id == l2))
                         await fresh.commit()
-                    r = await client.post(f"{BASE}/lessons/{l2}/attach", headers=tok, json={"source": "blob", "upload_id": uid2})
-                    assert r.status_code == 409
-                    pipe.deleted.clear()
-                    r = await client.post(f"{BASE}/lessons/{l2}/attach", headers=tok, json={"source": "youtube", "youtube_id": "bbbbbbbbbbb"})
-                    assert r.status_code == 200
-                    assert pipe.deleted == []
-                    row2 = await db.get(VideoPipelineLesson, l2)
-                    assert row2 is not None and row2.status == "youtube"
+                    for path, body in (
+                        ("upload", None),
+                        ("attach", {"source": "blob", "upload_id": uid2}),
+                        ("attach", {"source": "youtube", "youtube_id": "bbbbbbbbbbb"}),
+                    ):
+                        r = await client.post(f"{BASE}/lessons/{l2}/{path}", headers=tok, json=body)
+                        assert r.status_code == 409 and "Claim this lesson first" in r.json()["detail"], (path, r.text)
+                    assert await db.get(VideoPipelineLesson, l2) is None
 
                     st = (await client.get(f"{BASE}/status", headers=tok)).json()
-                    assert st["attached_youtube"] >= 2
+                    assert st["attached_youtube"] >= 1
             finally:
                 await _finish(db, admin)
 
@@ -543,6 +584,11 @@ def test_empty_courses_outline_import_and_status(pipe):
                         {"sections": [{"title": "S" * 201, "lessons": [{"title": "L", "body_markdown": "x"}]}]},
                         {"sections": [{"title": "S", "lessons": [{"title": "L", "body_markdown": "x" * 60001}]}]},
                         {"sections": [{"title": f"S{i}", "lessons": [{"title": "L", "body_markdown": "x"}]} for i in range(41)]},
+                        # 8 × 38 = 304 lessons: over the 300-lesson total.
+                        {"sections": [
+                            {"title": f"S{i}", "lessons": [{"title": f"L{j}", "body_markdown": "x"} for j in range(38)]}
+                            for i in range(8)
+                        ]},
                     ):
                         assert (await client.post(url, headers=tok, json=bad)).status_code == 422
                     assert (await client.post(f"{BASE}/courses/{uuid.uuid4()}/outline", headers=tok, json=outline)).status_code == 404
@@ -605,6 +651,101 @@ def test_empty_courses_outline_import_and_status(pipe):
                     assert by_id[str(described.id)]["remaining_lessons"] == 1
                     assert by_id[str(full.id)]["status"] == "COMING_SOON"
                     assert (await client.get(f"{ADMIN}/pipeline-status")).status_code == 401
+            finally:
+                await _finish(db, admin)
+
+    run(scenario)
+
+
+def test_claim_rules_shared_lessons_and_replace_window(pipe):
+    async def scenario():
+        from sqlalchemy import select, update
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus, Lesson, LessonType, Section, SectionLesson
+        from app.models.course_studio import VideoPipelineLesson
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            try:
+                course, (ids,) = await _course(
+                    db, admin, CourseStatus.COMING_SOON, lessons=[[("Shared", LONG, None), ("X", LONG, None), ("Y", LONG, None)]]
+                )
+                shared, x, y = ids
+                archived, (arch_ids,) = await _course(db, admin, CourseStatus.ARCHIVED, lessons=[[("Old only", LONG, None)]])
+                arch_section = await db.scalar(select(Section.id).where(Section.course_id == archived.id))
+                db.add(SectionLesson(section_id=arch_section, lesson_id=shared, order=10))
+                orphan = Lesson(instructor_id=admin.id, title="Nowhere", type=LessonType.TEXT, body_content=LONG)
+                db.add(orphan)
+                await db.commit()
+                now = datetime.now(UTC)
+
+                async with _client() as client:
+                    tok = await _token(client, auth)
+                    # A lesson also used in an archived course is never claimed.
+                    r = await client.post(f"{BASE}/claim", headers=tok, json={"course_id": str(course.id)})
+                    assert [ls["title"] for ls in r.json()["lessons"]] == ["X", "Y"]
+                    r = await client.post(f"{BASE}/claim", headers=tok, json={"course_id": str(archived.id)})
+                    assert r.json()["lessons"] == []
+
+                    # Even with a claim row, a lesson outside the pipeline's courses can't take an upload.
+                    for lid in (shared, arch_ids[0], orphan.id):
+                        db.add(VideoPipelineLesson(lesson_id=lid, claimed_at=now, status="claimed"))
+                    await db.commit()
+                    for lid in (shared, arch_ids[0], orphan.id):
+                        r = await client.post(f"{BASE}/lessons/{lid}/upload", headers=tok)
+                        assert r.status_code == 409 and "coming-soon, draft or published" in r.json()["detail"], r.text
+
+                    # Released or lapsed claims don't allow uploads; YouTube needs claimed or blob.
+                    first_up = (await client.post(f"{BASE}/lessons/{y}/upload", headers=tok)).json()["upload_id"]
+                    assert (await client.post(f"{BASE}/lessons/{y}/release", headers=tok)).status_code == 200
+                    for path, body in (
+                        ("upload", None),
+                        ("attach", {"source": "blob", "upload_id": first_up}),
+                        ("attach", {"source": "youtube", "youtube_id": "ccccccccccc"}),
+                    ):
+                        r = await client.post(f"{BASE}/lessons/{y}/{path}", headers=tok, json=body)
+                        assert r.status_code == 409 and "Claim this lesson first" in r.json()["detail"], (path, r.text)
+                    await db.execute(
+                        update(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == x)
+                        .values(claimed_at=now - timedelta(days=8))
+                    )
+                    await db.commit()
+                    r = await client.post(f"{BASE}/lessons/{x}/upload", headers=tok)
+                    assert r.status_code == 409 and "Claim this lesson first" in r.json()["detail"]
+
+                    # Taking a claim again clears the old upload_id.
+                    r = await client.post(f"{BASE}/claim", headers=tok, json={"course_id": str(course.id)})
+                    assert sorted(ls["title"] for ls in r.json()["lessons"]) == ["X", "Y"]
+                    row = await db.get(VideoPipelineLesson, y)
+                    await db.refresh(row)
+                    assert row.status == "claimed" and row.upload_id is None
+
+                    # Our own Blob video can be replaced for 3 days after attaching, not after.
+                    up = (await client.post(f"{BASE}/lessons/{y}/upload", headers=tok)).json()["upload_id"]
+                    r = await client.post(f"{BASE}/lessons/{y}/attach", headers=tok, json={"source": "blob", "upload_id": up})
+                    assert r.status_code == 200, r.text
+                    video_url = r.json()["video_url"]
+                    assert (await client.post(f"{BASE}/lessons/{y}/upload", headers=tok)).status_code == 200
+                    await db.execute(
+                        update(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == y)
+                        .values(attached_at=now - timedelta(days=4))
+                    )
+                    await db.commit()
+                    await db.refresh(row)
+                    for path, body in (
+                        ("upload", None),
+                        ("attach", {"source": "blob", "upload_id": str(row.upload_id)}),
+                        ("attach", {"source": "youtube", "youtube_id": "ddddddddddd"}),
+                    ):
+                        r = await client.post(f"{BASE}/lessons/{y}/{path}", headers=tok, json=body)
+                        assert r.status_code == 409 and "more than 3 days ago" in r.json()["detail"], (path, r.text)
+                    lesson = await db.get(Lesson, y)
+                    await db.refresh(lesson)
+                    assert lesson.video_url == video_url
+                    # And a lesson with a video is never claimed again.
+                    r = await client.post(f"{BASE}/claim", headers=tok, json={"course_id": str(course.id)})
+                    assert [ls["title"] for ls in r.json()["lessons"]] == []
             finally:
                 await _finish(db, admin)
 

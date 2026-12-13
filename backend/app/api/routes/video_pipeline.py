@@ -93,12 +93,38 @@ def _own_blob(lesson: Lesson) -> str | None:
     return storage.pipeline_video_blob(lesson.video_url, lesson.id)
 
 
-def _check_can_attach(lesson: Lesson) -> str | None:
-    """409 unless the lesson has no video or its video is our own Blob upload;
-    returns that upload's blob name, if any."""
+NOT_CLAIMED = "Claim this lesson first: it has no live claim (claims last 7 days and end on release)."
+NOT_ELIGIBLE = "This lesson isn't only in coming-soon, draft or published courses, so the pipeline can't change it."
+NO_UPLOAD = "The video wasn't uploaded."
+LOCKED_IN = "This lesson's pipeline video was attached more than 3 days ago, so the pipeline can't replace it now."
+
+
+def _replaceable_own_blob(lesson: Lesson, row: VideoPipelineLesson | None, now: datetime) -> str | None:
+    """None when the lesson has no video. When its video is this lesson's
+    pipeline Blob, its blob name, but only while the pipeline may still
+    replace it (attached within 3 days, or still claimed); 409 otherwise,
+    and for any other video."""
+    if not (lesson.video_url or "").strip():
+        return None
     own = _own_blob(lesson)
-    if (lesson.video_url or "").strip() and own is None:
+    if own is None:
         raise _conflict(HAS_VIDEO)
+    if not (vp.recently_attached_blob(row, now) or vp.live_claim(row, now)):
+        raise _conflict(LOCKED_IN)
+    return own
+
+
+async def _check_blob_rules(
+    db: AsyncSession, lesson: Lesson, row: VideoPipelineLesson | None, now: datetime
+) -> str | None:
+    """Upload and Blob attach: the lesson is used only in courses the pipeline
+    works on, and has a live claim (or its own Blob video attached within 3
+    days: a re-render). Returns the current own blob name, if any."""
+    own = _replaceable_own_blob(lesson, row, now)
+    if not vp.in_work_courses(await vp.lesson_course_statuses(db, lesson.id)):
+        raise _conflict(NOT_ELIGIBLE)
+    if own is None and not vp.live_claim(row, now):
+        raise _conflict(NOT_CLAIMED)
     return own
 
 
@@ -109,18 +135,44 @@ async def _row(db: AsyncSession, lesson_id: uuid.UUID) -> VideoPipelineLesson | 
     )
 
 
-async def _delete_blobs(names: list[str]) -> None:
-    """Deletes blobs after the commit; a missing blob (or any storage
-    error) never undoes the attach."""
+async def _delete_blobs(db: AsyncSession, names: list[str]) -> None:
+    """Deletes pipeline blobs after the commit. Skips any file whose video a
+    lesson still points at; a missing blob (or any storage error) never
+    undoes the request."""
     from azure.core.exceptions import ResourceNotFoundError
 
     for name in dict.fromkeys(names):
+        mp4 = name[:-4] + ".mp4" if name.endswith(".vtt") else name
+        try:
+            url = storage.blob_public_url(mp4)
+        except (KeyError, ValueError):
+            return
+        if await db.scalar(select(Lesson.id).where(Lesson.video_url == url).limit(1)):
+            continue
         try:
             await asyncio.to_thread(storage.delete_blob, name)
         except ResourceNotFoundError:
             pass
         except Exception as exc:  # noqa: BLE001
             log.warning("video pipeline: couldn't delete blob %s: %s", name, exc)
+
+
+async def _check_uploaded(video_blob: str) -> None:
+    """409 unless the .mp4 exists, isn't empty and was uploaded as video/mp4."""
+    from azure.core.exceptions import ResourceNotFoundError
+
+    try:
+        props = await asyncio.to_thread(storage.get_blob_properties, video_blob)
+    except ResourceNotFoundError:
+        raise _conflict(NO_UPLOAD) from None
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
+    except Exception as exc:  # noqa: BLE001
+        log.warning("video pipeline: couldn't read blob %s: %s", video_blob, exc)
+        raise HTTPException(status_code=503, detail="Couldn't check the upload. Try again.") from exc
+    content_type = (getattr(getattr(props, "content_settings", None), "content_type", None) or "").split(";")[0]
+    if not (getattr(props, "size", 0) or 0) > 0 or content_type.strip().lower() != "video/mp4":
+        raise _conflict(NO_UPLOAD)
 
 
 @router.post("/claim", response_model=ClaimOut, dependencies=_limit("claim", 120))
@@ -147,7 +199,9 @@ async def release(lesson_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> R
 @router.post("/lessons/{lesson_id}/upload", response_model=UploadOut, dependencies=_limit("upload", 600))
 async def upload(lesson_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> UploadOut:
     lesson = await _locked_lesson(db, lesson_id)
-    _check_can_attach(lesson)
+    row = await _row(db, lesson_id)
+    now = datetime.now(timezone.utc)
+    await _check_blob_rules(db, lesson, row, now)
     upload_id = uuid.uuid4()
     video_blob, captions_blob = storage.pipeline_blob_names(lesson.id, upload_id)
     try:
@@ -156,14 +210,12 @@ async def upload(lesson_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> Up
     except (KeyError, ValueError) as exc:
         log.error("video pipeline: storage not configured: %s", exc)
         raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
-    now = datetime.now(timezone.utc)
-    row = await _row(db, lesson_id)
-    if row is None:
-        row = VideoPipelineLesson(lesson_id=lesson.id, claimed_at=now, status="claimed")
-        db.add(row)
+    previous = row.upload_id  # rules above guarantee a row
     row.upload_id = upload_id
     row.updated_at = now
     await db.commit()
+    if previous and previous != upload_id:
+        await _delete_blobs(db, list(storage.pipeline_blob_names(lesson.id, previous)))
     return UploadOut(
         upload_id=upload_id, video_put_url=video_put_url, captions_put_url=captions_put_url,
         expires_at=now + vp.UPLOAD_TTL,
@@ -172,32 +224,34 @@ async def upload(lesson_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> Up
 
 @router.post("/lessons/{lesson_id}/attach", response_model=AttachOut, dependencies=_limit("attach", 600))
 async def attach(lesson_id: uuid.UUID, payload: AttachIn = Body(...), db: AsyncSession = Depends(get_db)) -> AttachOut:
+    """Attaches to the lesson itself, so the video shows everywhere the lesson is used."""
     lesson = await _locked_lesson(db, lesson_id)
-    own = _check_can_attach(lesson)
     row = await _row(db, lesson_id)
     now = datetime.now(timezone.utc)
     to_delete: list[str] = []
     if isinstance(payload, AttachBlob):
-        if row is None or row.upload_id != payload.upload_id:
+        own = await _check_blob_rules(db, lesson, row, now)
+        if row.upload_id != payload.upload_id:
             raise _conflict("That upload_id isn't this lesson's latest upload. Ask for a new upload link.")
         video_blob, _ = storage.pipeline_blob_names(lesson.id, payload.upload_id)
         try:
             video_url = storage.blob_public_url(video_blob)
         except (KeyError, ValueError) as exc:
             raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
+        await _check_uploaded(video_blob)
         if own and own != video_blob:  # an earlier upload this one replaces
             to_delete += [own, own[:-4] + ".vtt"]
         lesson.video_provider = VideoProvider.S3
         row.status = "blob"
     else:
+        own = _replaceable_own_blob(lesson, row, now)
+        if row is None or row.status not in ("claimed", "blob"):
+            raise _conflict(NOT_CLAIMED)
         video_url = f"https://www.youtube.com/watch?v={payload.youtube_id}"
         if own:
             to_delete += [own, own[:-4] + ".vtt"]
-        if row is not None and row.upload_id:
+        if row.upload_id:
             to_delete += list(storage.pipeline_blob_names(lesson.id, row.upload_id))
-        if row is None:
-            row = VideoPipelineLesson(lesson_id=lesson.id, claimed_at=now)
-            db.add(row)
         lesson.video_provider = VideoProvider.YOUTUBE
         row.status = "youtube"
         row.youtube_id = payload.youtube_id
@@ -209,7 +263,7 @@ async def attach(lesson_id: uuid.UUID, payload: AttachIn = Body(...), db: AsyncS
     row.updated_at = now
     await db.commit()
     if to_delete:
-        await _delete_blobs(to_delete)
+        await _delete_blobs(db, to_delete)
     return AttachOut(attached=True, video_url=video_url)
 
 

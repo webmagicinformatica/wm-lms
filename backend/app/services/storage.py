@@ -63,6 +63,19 @@ def upload_bytes(blob_name: str, data: bytes, content_type: str) -> str:
     return f"https://{account_name}.blob.core.windows.net/{container}/{blob_name}"
 
 
+def get_blob_properties(blob_name: str):
+    """The blob's properties (size, content_settings.content_type, ...).
+    Raises azure.core.exceptions.ResourceNotFoundError when it doesn't exist.
+    Blocking network call: run it in a thread from async code."""
+    settings = get_settings()
+    client = BlobClient.from_connection_string(
+        settings.azure_storage_connection_string,
+        container_name=settings.azure_storage_container,
+        blob_name=blob_name,
+    )
+    return client.get_blob_properties()
+
+
 def delete_blob(blob_name: str) -> None:
     """Removes a blob outright. Used by DB backup retention cleanup so old
     dumps don't accumulate in the storage account indefinitely."""
@@ -133,9 +146,19 @@ def blob_write_sas_url(blob_name: str, ttl: timedelta) -> str:
     return f"{account_url}/{container}/{blob_name}?{sas}"
 
 
+# Served type forced on read links (rsct), whatever type the uploader set.
+_FORCED_TYPES = {".mp4": "video/mp4", ".vtt": "text/vtt"}
+
+
 def blob_read_url(blob_name: str, ttl: timedelta) -> str:
-    """A short-lived read-only URL for one blob (anonymous access is off)."""
+    """A short-lived read-only URL for one blob (anonymous access is off).
+    .mp4 and .vtt links force their content type, so an upload with a wrong
+    type can't be served as something else (e.g. HTML)."""
     account_url, container, account_name, account_key = _account_url_and_container()
+    extra = {}
+    for ext, ctype in _FORCED_TYPES.items():
+        if blob_name.lower().endswith(ext):
+            extra["content_type"] = ctype
     sas = generate_blob_sas(
         account_name=account_name,
         container_name=container,
@@ -143,6 +166,7 @@ def blob_read_url(blob_name: str, ttl: timedelta) -> str:
         account_key=account_key,
         permission=BlobSasPermissions(read=True),
         expiry=datetime.now(timezone.utc) + ttl,
+        **extra,
     )
     return f"{account_url}/{container}/{blob_name}?{sas}"
 

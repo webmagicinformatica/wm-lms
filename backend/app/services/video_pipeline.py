@@ -24,7 +24,11 @@ from app.services.course_studio.html import html_to_text
 
 TOKEN_PREFIX = "wmp_"
 CLAIM_HOLD = timedelta(days=7)
-UPLOAD_TTL = timedelta(hours=3)
+UPLOAD_TTL = timedelta(hours=2)
+# How long after attaching its own Blob video the pipeline may still replace it
+# (a re-render, or the switch to YouTube). After that the video is the lesson's.
+REPLACE_WINDOW = timedelta(days=3)
+MAX_OUTLINE_LESSONS = 300
 MIN_TEXT_CHARS = 200
 MAX_TEXT_CHARS = 30_000
 DEFAULT_SITE = "https://webmagicinformatica.com"
@@ -179,8 +183,52 @@ async def _candidates(
             seen.add(slot.lesson_id)
             if not _has_video(slot.video_url) and slot.body_len >= MIN_TEXT_CHARS:
                 pre.append(slot)
-    claims = await _claims(db, [sl.lesson_id for sl in pre])
-    return courses, [sl for sl in pre if _claimable(claims.get(sl.lesson_id), cutoff)]
+    ids = [sl.lesson_id for sl in pre]
+    claims = await _claims(db, ids)
+    shared = await _linked_elsewhere(db, ids)
+    return courses, [
+        sl for sl in pre if sl.lesson_id not in shared and _claimable(claims.get(sl.lesson_id), cutoff)
+    ]
+
+
+async def _linked_elsewhere(db: AsyncSession, lesson_ids: list[uuid.UUID]) -> set[uuid.UUID]:
+    """Lessons also used in a course the pipeline doesn't work on (e.g.
+    archived): a video attached to a lesson shows everywhere it's used."""
+    if not lesson_ids:
+        return set()
+    rows = await db.scalars(
+        select(SectionLesson.lesson_id)
+        .join(Section, Section.id == SectionLesson.section_id)
+        .join(Course, Course.id == Section.course_id)
+        .where(SectionLesson.lesson_id.in_(lesson_ids), Course.status.not_in(WORK_STATUSES))
+    )
+    return set(rows)
+
+
+async def lesson_course_statuses(db: AsyncSession, lesson_id: uuid.UUID) -> set[CourseStatus]:
+    rows = await db.scalars(
+        select(Course.status)
+        .join(Section, Section.course_id == Course.id)
+        .join(SectionLesson, SectionLesson.section_id == Section.id)
+        .where(SectionLesson.lesson_id == lesson_id)
+    )
+    return set(rows)
+
+
+def in_work_courses(statuses: set[CourseStatus]) -> bool:
+    """Used in at least one course the pipeline works on, and in no other."""
+    return bool(statuses) and statuses <= set(WORK_STATUSES)
+
+
+def live_claim(row: VideoPipelineLesson | None, now: datetime) -> bool:
+    return row is not None and row.status == "claimed" and row.claimed_at >= now - CLAIM_HOLD
+
+
+def recently_attached_blob(row: VideoPipelineLesson | None, now: datetime) -> bool:
+    return (
+        row is not None and row.status == "blob" and row.attached_at is not None
+        and row.attached_at >= now - REPLACE_WINDOW
+    )
 
 
 async def _texts(db: AsyncSession, lesson_ids: list[uuid.UUID]) -> dict[uuid.UUID, str]:
@@ -236,7 +284,7 @@ async def claim_lessons(
             )
             stmt = stmt.on_conflict_do_update(
                 index_elements=[VideoPipelineLesson.lesson_id],
-                set_={"claimed_at": now, "status": "claimed", "updated_at": now},
+                set_={"claimed_at": now, "status": "claimed", "upload_id": None, "updated_at": now},
                 where=or_(VideoPipelineLesson.status == "released", VideoPipelineLesson.claimed_at < cutoff),
             ).returning(VideoPipelineLesson.lesson_id)
             if (await db.execute(stmt)).first() is None:
