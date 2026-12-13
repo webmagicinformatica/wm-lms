@@ -142,7 +142,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P9-08 | done | 9a course page: Buy vs Premium side by side, and the "Premium is better value" pop-up before buying or adding to cart (#158) | Frontend | Claude |
 | P9-09 | done | 9a homepage Premium benefits section, /premium copy (every course included), funnel tags (#158) | Frontend | Claude |
 | P9-10 | done | 9a docs, tests, screenshots, independent review (#158) | Docs | Claude |
-| P9-03 | in_progress | Video player: captions off by default (#157); renderer stops drawing captions into the picture and all 42 Azure Foundation videos are (re)made in one run (renderer #8) | Full stack | Claude |
+| P9-03 | done | Video player: captions off by default (#157); renderer stops drawing captions into the picture and all 42 Azure Foundation videos are (re)made in one run (renderer #8, run 49091956407: 42/42 uploaded on 13 Dec) | Full stack | Claude |
 | P9-04 | todo | English + Hindi narration and captions per lesson, with a language picker in the player | Full stack | Claude |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
 
