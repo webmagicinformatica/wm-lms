@@ -1,0 +1,116 @@
+{
+  "section": "Triggers and events",
+  "title": "Triggers and events: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team wants CI to stop running when a push changes only files in `docs/` or Markdown files. Pushes that change code must still run CI. Which filter does this?",
+      "options": [
+        "`tags-ignore: ['docs/**', '**.md']` under `push`",
+        "`paths-ignore: ['docs/**', '**.md']` under `push`",
+        "`paths: ['docs/**', '**.md']` under `push`",
+        "`branches-ignore: ['docs/**', '**.md']` under `push`"
+      ],
+      "correct_index": 1,
+      "explanation": "`paths-ignore` skips the run when every changed file matches the patterns, so a push that also touches code still runs. `paths` does the opposite: it would run CI only when docs or Markdown files change."
+    },
+    {
+      "question": "You want a nightly workflow to start at 02:00 India Standard Time, which is UTC+5:30. Which `schedule` entry does that?",
+      "options": [
+        "`cron: '0 2 * * *'`",
+        "`cron: '30 20 * * *'`",
+        "`cron: '30 7 * * *'`",
+        "`cron: '0 20 * * *'`"
+      ],
+      "correct_index": 1,
+      "explanation": "Cron schedules in GitHub Actions always use UTC, and 02:00 IST is 20:30 UTC on the previous day. `'0 2 * * *'` is tempting, but it runs at 02:00 UTC, which is 07:30 in India."
+    },
+    {
+      "question": "A public repository has a nightly scheduled workflow. Nobody has pushed or changed anything in the repository for more than two months, and the nightly runs have stopped. What most likely happened?",
+      "options": [
+        "The cron expression expired, because each schedule is valid for 60 days only",
+        "GitHub's runners skip schedules for repositories with no open pull requests",
+        "GitHub disabled the schedule after 60 days with no repository activity",
+        "The `GITHUB_TOKEN` used by scheduled runs expired after 60 days"
+      ],
+      "correct_index": 2,
+      "explanation": "GitHub automatically disables scheduled workflows in a public repository after 60 days without repository activity, and you can enable them again from the Actions tab. The cron expression itself never expires."
+    },
+    {
+      "question": "Your manual workflow needs a dropdown on the Run workflow form with exactly three values that you write in the workflow file: `dev`, `staging` and `prod`. Which input definition gives you that?",
+      "options": [
+        "`type: environment` with an `options` list",
+        "`type: string` with a `default` of `dev`",
+        "`type: boolean` with `required: true`",
+        "`type: choice` with an `options` list"
+      ],
+      "correct_index": 3,
+      "explanation": "A `choice` input shows a dropdown built from the `options` list in the file. The `environment` type also shows a dropdown, but it lists the environments configured in the repository, not values you type into the workflow."
+    },
+    {
+      "question": "An external content system should start a workflow by calling the GitHub API with a custom event type, `content-updated`, and a JSON payload. Several workflows in the repository must react to that same event. Which trigger fits?",
+      "options": [
+        "`workflow_run` with `workflows: [content-updated]`",
+        "`issues` with `types: [opened, content-updated]`",
+        "`workflow_dispatch` with an input named `content-updated`",
+        "`repository_dispatch` with `types: [content-updated]`"
+      ],
+      "correct_index": 3,
+      "explanation": "`repository_dispatch` is sent by an API call with an event type and a payload, and every workflow listening for that type starts. `workflow_dispatch` starts one specific workflow with its inputs, so it does not fit a shared custom event."
+    },
+    {
+      "question": "You want a \"Publish docs\" workflow to start after the \"CI\" workflow finishes on `main`, and to do nothing if CI failed. What do you set up?",
+      "options": [
+        "`workflow_run` on CI, `types: [completed]`, then check its conclusion",
+        "`needs: CI` on the deploy job, because `needs` can name another workflow",
+        "`push` to `main` with a `paths` filter on the CI workflow file",
+        "`repository_dispatch` with `types: [CI]`, which GitHub sends after CI"
+      ],
+      "correct_index": 0,
+      "explanation": "`workflow_run` starts a workflow after another one completes, and `completed` fires on success and failure alike, so you check `github.event.workflow_run.conclusion` before publishing. `needs` only links jobs inside the same workflow."
+    },
+    {
+      "question": "A contributor opens a pull request from a fork. How do the `pull_request` and `pull_request_target` events differ in what the workflow can do?",
+      "options": [
+        "`pull_request_target` uses the fork's secrets; `pull_request` uses the base repo's secrets",
+        "`pull_request` is read-only with no secrets; `pull_request_target` can write and read secrets",
+        "`pull_request` can write and read secrets; `pull_request_target` is read-only with none",
+        "Both events are read-only with no secrets for fork PRs; they differ only in the code checked out"
+      ],
+      "correct_index": 1,
+      "explanation": "For fork PRs, `pull_request` gets a read-only token and no secrets, while `pull_request_target` runs in the base repository's context with access to secrets and a token that can write. That is why checking out and running the PR's code under `pull_request_target` is dangerous."
+    },
+    {
+      "question": "A workflow has this setting:\n\n```yaml\nconcurrency:\n  group: ci-${{ github.ref }}\n  cancel-in-progress: true\n```\n\nYou push three commits to the same branch within a minute. What happens?",
+      "options": [
+        "All three run in parallel, because each commit creates its own group",
+        "The newer runs are cancelled so that the run that started first can finish its work",
+        "Older runs in that branch's group are cancelled, and only the newest finishes",
+        "All three runs finish, one after another, in the order you pushed them"
+      ],
+      "correct_index": 2,
+      "explanation": "All three runs share the group `ci-` plus the branch ref, and `cancel-in-progress: true` cancels the running or pending run whenever a newer one arrives. Without `cancel-in-progress`, runs would wait in turn instead of being cancelled."
+    },
+    {
+      "question": "Your release workflow must run only when someone pushes a version tag such as `v1.2.0`, and never on ordinary branch pushes. Which trigger does that?",
+      "options": [
+        "`on: push` with `tags: ['v*']` and no `branches` filter",
+        "`on: release` with `tags: ['v*']` listed underneath it",
+        "`on: push` with `branches: ['v*']` and no `tags` filter",
+        "`on: pull_request` with `tags: ['v*']` listed under it"
+      ],
+      "correct_index": 0,
+      "explanation": "A `push` trigger with only a `tags` filter runs for matching tag pushes and not for branch pushes. A `branches: ['v*']` filter matches branch names that start with `v`, not tags."
+    },
+    {
+      "question": "Read these triggers:\n\n```yaml\non:\n  push:\n    branches: [main]\n    paths-ignore: ['docs/**']\n  pull_request:\n    types: [opened, synchronize]\n  workflow_dispatch:\n```\n\nWhich of these starts a run?",
+      "options": [
+        "Pushing a new commit to an open pull request's branch",
+        "A push to `main` that changes only `docs/setup.md`",
+        "Adding a `needs-review` label to an open pull request",
+        "A push to `feature/login`, a branch with no open pull request"
+      ],
+      "correct_index": 0,
+      "explanation": "A new commit on an open pull request's branch is the `synchronize` activity type, which is listed. The docs-only push to `main` is skipped by `paths-ignore`, and labelling a PR is the `labeled` type, which is not in the list."
+    }
+  ]
+}

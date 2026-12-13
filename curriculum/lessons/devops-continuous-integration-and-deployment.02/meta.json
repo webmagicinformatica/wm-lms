@@ -1,0 +1,28 @@
+{
+  "key": "devops-continuous-integration-and-deployment.02",
+  "title": "Capstone brief: from commit to production",
+  "shared": false,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will see the full capstone pipeline for a small Node.js API: pull request checks with lint, database tests and a matrix, a Terraform plan in the pull request, an image pushed to GitHub Container Registry, and an OIDC deploy behind an approval. You will also learn what each stage must prove, how triggers and needs keep the stages in order, and what evidence shows each one is done.",
+    "hashtags": [
+      "GitHubActions",
+      "CICD",
+      "DevOps"
+    ],
+    "tags": [
+      "GitHub Actions capstone project",
+      "GitHub Actions deploy pipeline",
+      "OIDC deploy to Azure",
+      "GitHub Container Registry",
+      "Terraform plan in pull request",
+      "artifact attestation",
+      "GitHub Actions environments",
+      "CI/CD pipeline design",
+      "GitHub Actions",
+      "DevOps"
+    ]
+  }
+}

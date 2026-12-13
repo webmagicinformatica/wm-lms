@@ -1,0 +1,468 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-8d08ef5d3d1f",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Repository events: push, pull_request and filters",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Repository events: push, pull_request and filters | CI/CD with GitHub Actions",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-repository-events-filters",
+    "title": "Repository events: push, pull_request and filters",
+    "subtitle": "Run workflows only for the branches, tags and files that matter",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You fix a typo in a README file, push it, and your whole test suite starts running again. Several minutes of runner time, for one changed word.",
+        "say": "You fix a typo in a read me file, push it, and your whole test suite starts running again. Several minutes of runner time, for one changed word."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how the push and pull request events work, and how filters make a workflow run only for the branches, tags and files that matter."
+      },
+      {
+        "id": "c1",
+        "scene": "events",
+        "emo": "calm",
+        "text": "Most workflows start from one of two repository events. The push event fires when commits or tags are pushed to the repository."
+      },
+      {
+        "id": "c2",
+        "scene": "events",
+        "emo": "calm",
+        "text": "The pull request event fires when something happens on a pull request, such as opening it or pushing new commits to its branch."
+      },
+      {
+        "id": "c3",
+        "scene": "events",
+        "emo": "calm",
+        "text": "Without filters, a push to any branch runs the workflow, and so does every pull request."
+      },
+      {
+        "id": "c4",
+        "scene": "events",
+        "emo": "calm",
+        "text": "So a push to a branch with an open pull request starts two runs of the same workflow. Filters are how you trim that down."
+      },
+      {
+        "id": "f1",
+        "scene": "filters",
+        "emo": "calm",
+        "text": "Filters sit under the event name. The branches filter lists the branch names that should start the workflow, using glob patterns such as main or releases slash star star.",
+        "cap": "Filters sit under the event name. The branches filter lists the branch names that should start the workflow, using glob patterns such as main or releases/**."
+      },
+      {
+        "id": "f2",
+        "scene": "filters",
+        "emo": "calm",
+        "text": "On a pull request, the branches filter matches the base branch, the one you are merging into, not the branch where the work was done."
+      },
+      {
+        "id": "f3",
+        "scene": "filters",
+        "emo": "calm",
+        "text": "The tags filter does the same for pushed tags. A pattern like v star matches version tags such as v1.0.0.",
+        "cap": "The tags filter does the same for pushed tags. A pattern like v* matches version tags such as v1.0.0.",
+        "say": "The tags filter does the same for pushed tags. A pattern like v star matches version tags such as v one point oh point oh."
+      },
+      {
+        "id": "f4",
+        "scene": "filters",
+        "emo": "calm",
+        "text": "The paths filter looks at the files the commits change. The workflow runs if at least one changed file matches a pattern."
+      },
+      {
+        "id": "f5",
+        "scene": "filters",
+        "emo": "calm",
+        "text": "When you set both a branches filter and a paths filter, both must match before the workflow runs."
+      },
+      {
+        "id": "f6",
+        "scene": "filters",
+        "emo": "calm",
+        "text": "Each filter also has an ignore form. You can't use a filter and its ignore form on the same event, so to include and exclude together, put an exclamation mark pattern inside the filter."
+      },
+      {
+        "id": "d1",
+        "scene": "twoflows",
+        "emo": "calm",
+        "text": "Here is how that looks in practice. Two workflows live in one repository: a CI workflow that ignores the docs folder, and a docs workflow that watches only that folder.",
+        "say": "Here is how that looks in practice. Two workflows live in one repository: a C I workflow that ignores the docs folder, and a docs workflow that watches only that folder."
+      },
+      {
+        "id": "d2",
+        "scene": "twoflows",
+        "emo": "calm",
+        "text": "You push one commit to main, and it changes only one file under docs."
+      },
+      {
+        "id": "d3",
+        "scene": "twoflows",
+        "emo": "calm",
+        "text": "GitHub checks each workflow's filters against that push. CI is skipped, because every changed file matches its ignore pattern.",
+        "say": "GitHub checks each workflow's filters against that push. C I is skipped, because every changed file matches its ignore pattern."
+      },
+      {
+        "id": "d4",
+        "scene": "twoflows",
+        "emo": "calm",
+        "text": "The docs workflow runs, because a changed file matches its paths filter. Same commit, two different outcomes."
+      },
+      {
+        "id": "k1",
+        "scene": "yaml",
+        "emo": "calm",
+        "text": "Here is a trigger you might write for a CI workflow. Pushes run only on main, and a push that changes only the docs folder or Markdown files is ignored.",
+        "say": "Here is a trigger you might write for a C I workflow. Pushes run only on main, and a push that changes only the docs folder or Markdown files is ignored."
+      },
+      {
+        "id": "k2",
+        "scene": "yaml",
+        "emo": "calm",
+        "text": "Notice the two stars in the docs pattern. Two stars match across folder levels, while a single star stops at a slash."
+      },
+      {
+        "id": "k3",
+        "scene": "yaml",
+        "emo": "calm",
+        "text": "Pull requests run when they target main. The types list says which pull request activities count, and here it adds labeled to the usual three."
+      },
+      {
+        "id": "a1",
+        "scene": "types",
+        "emo": "calm",
+        "text": "Activity types narrow an event to the specific things that happened. The push event has none, but pull request has many."
+      },
+      {
+        "id": "a2",
+        "scene": "types",
+        "emo": "calm",
+        "text": "If you leave types out, a pull request workflow runs on opened, synchronize and reopened. Synchronize means new commits were pushed to the pull request's branch."
+      },
+      {
+        "id": "a3",
+        "scene": "types",
+        "emo": "calm",
+        "text": "List types when you need others, such as labeled when a label is added, ready for review when a draft is ready, or closed. Only the types you list will start the workflow."
+      },
+      {
+        "id": "p1",
+        "scene": "forks",
+        "emo": "calm",
+        "text": "One more rule matters for public repositories. A fork is another account's copy of your repository, and anyone can open a pull request from one."
+      },
+      {
+        "id": "p2",
+        "scene": "forks",
+        "emo": "calm",
+        "text": "That pull request runs code you haven't reviewed. So GitHub gives the run a read-only GitHub token, and it doesn't pass your repository secrets to the runner."
+      },
+      {
+        "id": "p3",
+        "scene": "forks",
+        "emo": "calm",
+        "text": "Your tests still run, but the code can't use the token to push changes, and it can't read your secrets."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A workflow's pull request trigger has a branches filter set to main. Someone opens a pull request from a branch called feature into main. Does the workflow run?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Yes, it runs. On a pull request, the branches filter matches the base branch, and this pull request targets main."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Push and pull request are the everyday events, and without filters they fire for every branch."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Branches, tags and paths filters narrow them, each with an ignore form, and on a pull request the branches filter matches the base branch."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Activity types choose which pull request activities count."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And pull requests from forks get a read-only token and no secrets."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "When you write your next trigger, ask which branches, tags and files should really start it, and filter for exactly those."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Repository events: push, pull_request and filters",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "events",
+        "template": "bullets",
+        "title": "Two everyday events",
+        "items": [
+          "`push`: commits or **tags** pushed",
+          "`pull_request`: **activity** on a PR",
+          "No filters: **every** branch, every PR",
+          "Push to a PR branch: **two** runs"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "request",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Without",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "two",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "filters",
+        "template": "bullets",
+        "title": "Filters narrow the trigger",
+        "items": [
+          "`branches`: glob patterns like `releases/**`",
+          "On a PR, `branches` matches the **base** branch",
+          "`tags`: `v*` matches **v1.0.0**",
+          "`paths`: runs if **one** changed file matches",
+          "Each has an `-ignore` form; never **both** on one event"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "branches",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "base",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "tags",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "paths",
+            "action": "show"
+          },
+          {
+            "line": "f6",
+            "keyword": "ignore",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "twoflows",
+        "template": "diagram",
+        "title": "One commit, two workflows",
+        "items": [
+          "Push to main -> docs/guide.md: the only change",
+          "docs/guide.md -> CI workflow: skipped",
+          "docs/guide.md -> Docs workflow: runs"
+        ],
+        "cues": [
+          {
+            "line": "d2",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "skipped",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "runs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "yaml",
+        "template": "code",
+        "title": "A filtered CI trigger",
+        "items": [
+          "`**` crosses folders; `*` stops at `/`",
+          "Default types: **opened**, **synchronize**, **reopened**"
+        ],
+        "code": "on:\n  push:\n    branches: [main]\n    paths-ignore: ['docs/**', '**.md']\n\n  pull_request:\n    branches: [main]\n    types: [opened, synchronize, reopened, labeled]",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "Pushes",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "types",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "types",
+        "template": "bullets",
+        "title": "Activity types for pull requests",
+        "items": [
+          "`types` picks **which** activities count",
+          "Default: `opened`, `synchronize`, `reopened`",
+          "Add others: `labeled`, `ready_for_review`, `closed`"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "Activity",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "leave",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "labeled",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "forks",
+        "template": "bullets",
+        "title": "Pull requests from forks",
+        "items": [
+          "Anyone can open a PR from a **fork**",
+          "Read-only **token**, no **secrets**",
+          "Tests **run**; writes are blocked"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "anyone",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "token",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "tests",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A PR trigger has `branches: [main]`. A PR from `feature` into `main` is opened. Does the workflow run?",
+        "items": [
+          "No, the source branch is feature",
+          "Yes, the filter matches the base branch",
+          "Only after the pull request is merged",
+          "Only if a push filter also matches"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Yes",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`push` and `pull_request` fire **everywhere** by default",
+          "Filters narrow them; PRs match the **base** branch",
+          "`types` picks pull request **activities**",
+          "Fork PRs: **read-only** token, no secrets"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "everyday",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "narrow",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Activity",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "forks",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-5fa5bbd0ce9a",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Managing runners, secrets and variables across an organization",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Managing runners, secrets and variables across an organization | CI/CD with GitHub Actions",
+    "description": "Learn how to run GitHub Actions across many repositories from the organization level. You will see how runner groups give each team its own self-hosted runners, how organization secrets and variables reach only selected repositories, and how to script the setup with gh and the REST API while keeping an eye on usage and billing.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions runner groups",
+      "GitHub Actions organization secrets",
+      "GitHub organization variables",
+      "gh secret set",
+      "GitHub Actions REST API",
+      "GitHub Actions billing and usage",
+      "self-hosted runners",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-org-runners-secrets-variables",
+    "title": "Managing runners, secrets and variables across an organization",
+    "subtitle": "Share runners, secrets and settings with the right repos, and watch the cost",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Picture an organization with fifty repositories and four teams. Each team has pasted the same deploy token into every repo, and nobody knows which repos can use which build machines."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You'll see how to share runners, secrets and variables from one place, give each team only what it needs, and keep an eye on what it costs."
+      },
+      {
+        "id": "c0",
+        "scene": "org",
+        "emo": "calm",
+        "text": "At organization level, you manage four things, and each one answers a question about access."
+      },
+      {
+        "id": "c1",
+        "scene": "org",
+        "emo": "calm",
+        "text": "Runner groups decide which repositories can send jobs to which self-hosted runners."
+      },
+      {
+        "id": "c2",
+        "scene": "org",
+        "emo": "calm",
+        "text": "Organization secrets hold one sensitive value, such as a deploy token, and you choose which repositories may read it."
+      },
+      {
+        "id": "c3",
+        "scene": "org",
+        "emo": "calm",
+        "text": "Organization variables do the same for settings that aren't sensitive, like a registry name."
+      },
+      {
+        "id": "c4",
+        "scene": "org",
+        "emo": "calm",
+        "text": "And usage and billing pages show what all of this costs, so you can spot waste early."
+      },
+      {
+        "id": "g1",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "Every organization starts with a runner group called Default. A new self-hosted runner lands there unless you choose another group."
+      },
+      {
+        "id": "g2",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "For teams, you create one group per team, for example payments runners, and register that team's machines into it."
+      },
+      {
+        "id": "g3",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "Then you set the group's repository access to selected repositories, and pick only the payments repos."
+      },
+      {
+        "id": "g4",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "The web team gets its own group the same way. A job from a web repo can't land on a payments machine, even if the labels match."
+      },
+      {
+        "id": "g5",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "Groups also have a setting for public repositories, which is off by default. Leave it off, because pull requests from forks could run code on your machines."
+      },
+      {
+        "id": "g6",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "Whether you can create extra groups depends on your plan, so check the current documentation."
+      },
+      {
+        "id": "y1",
+        "scene": "runson",
+        "emo": "calm",
+        "text": "In a workflow, you target a group with the group key under runs-on. You can add labels to narrow the choice further."
+      },
+      {
+        "id": "y2",
+        "scene": "runson",
+        "emo": "calm",
+        "text": "This job only runs on a runner that is in the payments runners group and has both labels. If the repo isn't allowed to use the group, no runner can pick the job up."
+      },
+      {
+        "id": "y3",
+        "scene": "runson",
+        "emo": "calm",
+        "text": "The step prints the runner name, which is a quick way to confirm where the job ran."
+      },
+      {
+        "id": "s1",
+        "scene": "secrets",
+        "emo": "calm",
+        "text": "When you create an organization secret, you choose its repository access. There are three options."
+      },
+      {
+        "id": "s2",
+        "scene": "secrets",
+        "emo": "calm",
+        "text": "All repositories shares it everywhere. Private repositories shares it with private and internal repos, but not public ones."
+      },
+      {
+        "id": "s3",
+        "scene": "secrets",
+        "emo": "calm",
+        "text": "Selected repositories is the least-privilege choice. Only repos on the list can read the secret, and you update the list as teams change."
+      },
+      {
+        "id": "s4",
+        "scene": "secrets",
+        "emo": "calm",
+        "text": "If a repository has its own secret with the same name, the repository secret wins. Variables follow the same rules, and workflows read them through the vars context."
+      },
+      {
+        "id": "a1",
+        "scene": "automate",
+        "emo": "calm",
+        "text": "With fifty repos, clicking through settings doesn't scale, so you script it. The gh command line tool covers the common cases.",
+        "say": "With fifty repos, clicking through settings doesn't scale, so you script it. The G H command line tool covers the common cases."
+      },
+      {
+        "id": "a2",
+        "scene": "automate",
+        "emo": "calm",
+        "text": "The first command creates an org secret shared with two selected repos. It reads the value from a file, so it never appears in your shell history."
+      },
+      {
+        "id": "a3",
+        "scene": "automate",
+        "emo": "calm",
+        "text": "The second sets an org variable for every repository. Variable values can be read back later, but secret values never can."
+      },
+      {
+        "id": "a4",
+        "scene": "automate",
+        "emo": "calm",
+        "text": "The third calls the REST API directly and lists each secret's name and visibility, which is useful for audits."
+      },
+      {
+        "id": "a5",
+        "scene": "automate",
+        "emo": "calm",
+        "text": "When you call the secrets API yourself, you must first encrypt the value with the organization's public key. The gh tool does that step for you.",
+        "say": "When you call the secrets API yourself, you must first encrypt the value with the organization's public key. The G H tool does that step for you."
+      },
+      {
+        "id": "u1",
+        "scene": "usage",
+        "emo": "calm",
+        "text": "Someone also has to watch the bill. In organization settings, the billing and usage pages show Actions minutes and storage for the whole organization."
+      },
+      {
+        "id": "u2",
+        "scene": "usage",
+        "emo": "calm",
+        "text": "You can break usage down by repository and runner type, and download a report. Windows and macOS hosted runners use minutes faster than Linux.",
+        "say": "You can break usage down by repository and runner type, and download a report. Windows and mac O S hosted runners use minutes faster than Linux."
+      },
+      {
+        "id": "u3",
+        "scene": "usage",
+        "emo": "calm",
+        "text": "Set a budget with alerts so a runaway workflow can't surprise you. Menu names and prices change, so check the current documentation and pricing page."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your organization has fifty repositories, and a deploy token must reach only two of them. Which access setting should the organization secret use?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Selected repositories. It limits the secret to an explicit list. Private repositories would still expose it to every private and internal repo."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, runner groups decide which repositories can use which self-hosted runners, often one group per team."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Organization secrets and variables are created once, then shared with all, private, or selected repositories."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Script the setup with gh and the REST API, and watch usage and budgets in the billing pages.",
+        "say": "Script the setup with G H and the REST API, and watch usage and budgets in the billing pages."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a test organization: share one variable with a selected repo, and confirm that a second repo can't read it."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Managing runners, secrets and variables across an organization",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "org",
+        "template": "bullets",
+        "title": "Four things to manage centrally",
+        "items": [
+          "**Runner groups**: which repos use which runners",
+          "**Org secrets**: one value, chosen repos",
+          "**Org variables**: shared, non-secret settings",
+          "**Usage and billing**: what it all costs"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "Runner",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "variables",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "billing",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "groups",
+        "template": "diagram",
+        "title": "Runner groups by team",
+        "items": [
+          "New runner -> Default group",
+          "Payments runners -> payments-runners group: register",
+          "payments-runners group -> Payments repos: selected only",
+          "web-runners group -> Web repos: selected only"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "Default",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "register",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "selected",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "web",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "runson",
+        "template": "code",
+        "title": "Targeting a runner group",
+        "items": [
+          "`group`: the runner group name",
+          "`labels`: narrow the choice further"
+        ],
+        "code": "jobs:\n  deploy:\n    runs-on:\n      group: payments-runners\n      labels: [self-hosted, linux]\n\n    steps:\n      - run: echo \"Running on $RUNNER_NAME\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "y1",
+            "keyword": "group",
+            "action": "show"
+          },
+          {
+            "line": "y3",
+            "keyword": "prints",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "secrets",
+        "template": "bullets",
+        "title": "Who can read an org secret",
+        "items": [
+          "**All repositories**",
+          "**Private repositories**: private and internal",
+          "**Selected repositories**: an explicit list",
+          "A repo secret with the same name **wins**"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "All",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "Private",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "Selected",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "wins",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "automate",
+        "template": "code",
+        "title": "Scripting it with gh and the API",
+        "items": [
+          "Secret values are **write-only**",
+          "`--visibility`: all, private or selected"
+        ],
+        "code": "gh secret set NPM_TOKEN --org my-org \\\n  --visibility selected --repos octo-app,octo-api < npm-token.txt\n\ngh variable set REGISTRY --org my-org \\\n  --visibility all --body \"registry.example.com\"\n\ngh api /orgs/my-org/actions/secrets \\\n  --jq '.secrets[] | {name, visibility}'",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "second",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "third",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "usage",
+        "template": "bullets",
+        "title": "Watching usage and billing",
+        "items": [
+          "Billing and usage pages in **org settings**",
+          "Usage by **repository** and runner type",
+          "**Budgets** and alerts to cap spend"
+        ],
+        "cues": [
+          {
+            "line": "u1",
+            "keyword": "settings",
+            "action": "show"
+          },
+          {
+            "line": "u2",
+            "keyword": "repository",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "budget",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A deploy token must reach only two of fifty repos. Which access setting should the org secret use?",
+        "items": [
+          "All repositories",
+          "Private repositories",
+          "Selected repositories",
+          "A separate copy in each repo"
+        ],
+        "answer": "C",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Selected",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Runner groups** control which repos use which runners",
+          "Org secrets and variables: all, private or **selected** repos",
+          "Script with **gh** and the REST API, and watch budgets"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "groups",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Script",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

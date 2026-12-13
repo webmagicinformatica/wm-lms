@@ -1,0 +1,532 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-ff2de99db598",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Capstone brief: from commit to production",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Capstone brief: from commit to production | CI/CD with GitHub Actions",
+    "description": "You will see the full capstone pipeline for a small Node.js API: pull request checks with lint, database tests and a matrix, a Terraform plan in the pull request, an image pushed to GitHub Container Registry, and an OIDC deploy behind an approval. You will also learn what each stage must prove, how triggers and needs keep the stages in order, and what evidence shows each one is done.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #CICD #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions capstone project",
+      "GitHub Actions deploy pipeline",
+      "OIDC deploy to Azure",
+      "GitHub Container Registry",
+      "Terraform plan in pull request",
+      "artifact attestation",
+      "GitHub Actions environments",
+      "CI/CD pipeline design",
+      "GitHub Actions",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devops-cicd-capstone-brief",
+    "title": "Capstone brief: from commit to production",
+    "subtitle": "The stages of the capstone pipeline, and what each one must prove",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A teammate opens a pull request on Monday, and by Friday the change is running in production. What had to be true at every step for you to trust it?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "This brief answers that as a plan: the stages of the capstone pipeline, and what each one must prove."
+      },
+      {
+        "id": "g1",
+        "scene": "goal",
+        "emo": "calm",
+        "text": "The capstone takes the sample app, a small Node.js API with tests, from one commit all the way to production."
+      },
+      {
+        "id": "g2",
+        "scene": "goal",
+        "emo": "calm",
+        "text": "Every pull request gets checks: lint, tests against a real Postgres database, and a small matrix."
+      },
+      {
+        "id": "g3",
+        "scene": "goal",
+        "emo": "calm",
+        "text": "Infrastructure changes appear as a Terraform plan, posted as a comment that reviewers can read before anything happens."
+      },
+      {
+        "id": "g4",
+        "scene": "goal",
+        "emo": "calm",
+        "text": "On merge, the app is built into a container image and pushed to GitHub Container Registry, or GHCR.",
+        "say": "On merge, the app is built into a container image and pushed to GitHub Container Registry, or G H C R."
+      },
+      {
+        "id": "g5",
+        "scene": "goal",
+        "emo": "calm",
+        "text": "Then a deploy job signs in to Azure with OIDC, so no cloud key is stored, and a required reviewer must approve it.",
+        "say": "Then a deploy job signs in to Azure with O I D C, so no cloud key is stored, and a required reviewer must approve it."
+      },
+      {
+        "id": "g6",
+        "scene": "goal",
+        "emo": "calm",
+        "text": "Finally, the build gets an attestation you can verify, and a version tag creates a GitHub Release."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Two ideas hold it together. The first is triggers. A pull request runs the checks, and nothing that needs secrets or write access."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "That matters because a pull request from a fork gets a read-only token and no secrets."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "When the checks are green and the change is merged, a push to main builds the image."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "The second idea is needs. The image job needs the tests, and the deploy needs the image, so a failing test never reaches production."
+      },
+      {
+        "id": "f5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "A version tag takes a separate path and turns the same build into a GitHub Release."
+      },
+      {
+        "id": "p1",
+        "scene": "prove",
+        "emo": "calm",
+        "text": "Each stage must prove one thing. Lint proves the code follows the project's style rules."
+      },
+      {
+        "id": "p2",
+        "scene": "prove",
+        "emo": "calm",
+        "text": "Tests prove the API works against a real Postgres database, started as a service container."
+      },
+      {
+        "id": "p3",
+        "scene": "prove",
+        "emo": "calm",
+        "text": "The matrix proves the tests pass on every version you list, not just the one on your laptop."
+      },
+      {
+        "id": "p4",
+        "scene": "prove",
+        "emo": "calm",
+        "text": "And the plan proves reviewers can see the infrastructure change before it happens."
+      },
+      {
+        "id": "d1",
+        "scene": "deliver",
+        "emo": "calm",
+        "text": "After merge, the image must be the exact merged commit, tagged with its SHA, so you always know what is running.",
+        "say": "After merge, the image must be the exact merged commit, tagged with its S H A, so you always know what is running."
+      },
+      {
+        "id": "d2",
+        "scene": "deliver",
+        "emo": "calm",
+        "text": "The Terraform apply runs only when the environment's rules allow it."
+      },
+      {
+        "id": "d3",
+        "scene": "deliver",
+        "emo": "calm",
+        "text": "The deploy must show an approval on the run page, and use OIDC instead of a stored Azure secret.",
+        "say": "The deploy must show an approval on the run page, and use O I D C instead of a stored Azure secret."
+      },
+      {
+        "id": "d4",
+        "scene": "deliver",
+        "emo": "calm",
+        "text": "The attestation must pass when you check it with gh attestation verify.",
+        "say": "The attestation must pass when you check it with G H attestation verify."
+      },
+      {
+        "id": "d5",
+        "scene": "deliver",
+        "emo": "calm",
+        "text": "And a version tag, such as v one point zero point zero, must produce a release with generated notes.",
+        "cap": "And a version tag, such as v1.0.0, must produce a release with generated notes."
+      },
+      {
+        "id": "d6",
+        "scene": "deliver",
+        "emo": "calm",
+        "text": "For each of the twelve checklist items, you keep evidence: a run link or a screenshot."
+      },
+      {
+        "id": "k1",
+        "scene": "skeleton",
+        "emo": "calm",
+        "text": "Before adding real tools, sketch the shape. The triggers cover pull requests to main, pushes to main, and tags that start with v."
+      },
+      {
+        "id": "k2",
+        "scene": "skeleton",
+        "emo": "calm",
+        "text": "The deploy job needs the image job, runs only on main, uses the production environment, and asks for id-token write so it can use OIDC.",
+        "say": "The deploy job needs the image job, runs only on main, uses the production environment, and asks for I D token write so it can use O I D C."
+      },
+      {
+        "id": "k3",
+        "scene": "skeleton",
+        "emo": "calm",
+        "text": "Start with placeholder steps, check which jobs run for each event, then swap in the real actions one by one."
+      },
+      {
+        "id": "m1",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "It is easy to mix up the two paths. On a pull request, you run lint, tests and the matrix, while a push to main builds and pushes the image."
+      },
+      {
+        "id": "m2",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "The pull request gets the Terraform plan as a comment, and the push to main runs the apply behind the environment."
+      },
+      {
+        "id": "m3",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "And the pull request path stays read-only with no secrets, while the deploy uses OIDC after someone approves it.",
+        "say": "And the pull request path stays read-only with no secrets, while the deploy uses O I D C after someone approves it."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A teammate opens a pull request against main. Which of these should run on it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Lint, tests and a Terraform plan. They prove the change is safe without writing anything, while the push, the apply and the deploy wait for the merge."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, pull requests run lint, tests with a database, a small matrix and a Terraform plan."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A merge builds the image, tags it with the commit SHA and pushes it to GHCR.",
+        "say": "A merge builds the image, tags it with the commit S H A and pushes it to G H C R."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The deploy uses OIDC behind a required reviewer. The build is attested and verified, and a version tag cuts a release.",
+        "say": "The deploy uses O I D C behind a required reviewer. The build is attested and verified, and a version tag cuts a release."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And for every checklist item, keep a run link or a screenshot as evidence."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at the reference solution, file by file, and why each permission, trigger and gate is there."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Capstone brief: from commit to production",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "goal",
+        "template": "bullets",
+        "title": "What you will build",
+        "items": [
+          "**PR checks**: lint, tests, a matrix",
+          "**Terraform plan** in the pull request",
+          "**Image** pushed to GHCR",
+          "**OIDC deploy** behind an approval",
+          "**Attestation** and a **release** on a tag"
+        ],
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "checks",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "Terraform",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "image",
+            "action": "show"
+          },
+          {
+            "line": "g5",
+            "keyword": "OIDC",
+            "action": "show"
+          },
+          {
+            "line": "g6",
+            "keyword": "attestation",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "How a commit travels",
+        "items": [
+          "Pull request -> PR checks",
+          "PR checks -> Merge to main: all green",
+          "Merge to main -> Image in GHCR",
+          "Image in GHCR -> Production: approved",
+          "Version tag -> GitHub Release"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "merged",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "builds",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "deploy",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "tag",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "prove",
+        "template": "bullets",
+        "title": "What the PR checks must prove",
+        "items": [
+          "Lint: code follows the **style rules**",
+          "Tests: the API works with a **real database**",
+          "Matrix: tests pass on **every version**",
+          "Plan: reviewers **see** the change first"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "Lint",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "Tests",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "matrix",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "plan",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "deliver",
+        "template": "bullets",
+        "title": "What delivery must prove",
+        "items": [
+          "Image tagged with the **commit SHA**",
+          "Apply only when the **environment** allows",
+          "Deploy with an **approval**, no stored keys",
+          "Provenance passes `gh attestation verify`",
+          "A **release** with generated notes"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "tagged",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "apply",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "approval",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "check",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "release",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "skeleton",
+        "template": "code",
+        "title": "Sketch the skeleton first",
+        "items": [
+          "Triggers pick **what** runs",
+          "`needs` and `if` pick **when**"
+        ],
+        "code": "on:\n  pull_request:\n    branches: [main]\n  push:\n    branches: [main]\n    tags: ['v*']\n\njobs:\n  deploy:\n    needs: build-image\n    if: github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest\n    environment: production\n    permissions:\n      id-token: write\n      contents: read",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "triggers",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "deploy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "paths",
+        "template": "compare",
+        "title": "Pull request path vs merge path",
+        "items": [
+          "Pull request | Push to main",
+          "Lint, tests, matrix | Build and push the image",
+          "Terraform plan comment | Terraform apply, gated",
+          "Read-only, no secrets | OIDC deploy after approval"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "lint",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Terraform",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "read",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate opens a pull request against main. Which of these should run on it?",
+        "items": [
+          "Lint, tests and a Terraform plan",
+          "Pushing the image to GHCR",
+          "Terraform apply to production",
+          "The OIDC deploy to Azure"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Lint",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "PR checks: **lint**, tests, matrix, plan",
+          "Merge builds an **image** tagged with the SHA",
+          "Deploy uses **OIDC** behind an approval",
+          "Attest, verify, and **release** on a tag"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "merge",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "deploy",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "attested",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: the capstone reference solution"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

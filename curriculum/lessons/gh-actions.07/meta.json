@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.07",
+  "title": "Workflow-level settings: permissions, concurrency, defaults and run-name",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Four top-level keys shape every run of a GitHub Actions workflow. You will see how permissions gives the GITHUB_TOKEN least-privilege access, how concurrency groups and cancel-in-progress stop duplicate runs, and how defaults.run and run-name keep shells consistent and run lists readable.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps",
+      "CICD"
+    ],
+    "tags": [
+      "GitHub Actions concurrency cancel-in-progress",
+      "GitHub Actions permissions block",
+      "GITHUB_TOKEN least privilege",
+      "GitHub Actions run-name",
+      "defaults run shell",
+      "GH-200 exam",
+      "GitHub Actions workflow syntax",
+      "GitHub Actions tutorial",
+      "CI/CD",
+      "DevOps"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "key": "gh-actions.05",
+  "title": "Webhook and cross-workflow events: repository_dispatch, workflow_run, issues, release",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Learn how to start GitHub Actions workflows from signals outside your code. You will see how repository_dispatch accepts an API call with a payload, how workflow_run chains one workflow after another and why completed does not mean success, and how issue, comment and release events react to activity on GitHub.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps"
+    ],
+    "tags": [
+      "GitHub Actions repository_dispatch",
+      "workflow_run trigger",
+      "GitHub Actions issue_comment event",
+      "GitHub Actions release event",
+      "chaining GitHub Actions workflows",
+      "GitHub Actions webhook events",
+      "GitHub Actions triggers",
+      "GH-200 exam prep",
+      "CI/CD automation",
+      "DevOps"
+    ]
+  }
+}

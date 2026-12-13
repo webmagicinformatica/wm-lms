@@ -1,0 +1,116 @@
+{
+  "section": "Building your own actions",
+  "title": "Building your own actions: Section Quiz",
+  "questions": [
+    {
+      "question": "Your workflow runs a matrix across ubuntu-latest, windows-latest and macos-latest, and every leg must call the same custom action. Which statement about action types is correct?",
+      "options": [
+        "Docker container actions run on Linux, Windows and macOS runners",
+        "JavaScript actions run on Linux, Windows and macOS runners",
+        "Composite actions run only on Linux runners",
+        "JavaScript actions run only on Linux runners"
+      ],
+      "correct_index": 1,
+      "explanation": "JavaScript actions run directly on the runner's Node.js runtime, so they work on Linux, Windows and macOS. Composite actions also work on all three. Docker container actions are the type that is limited to Linux runners."
+    },
+    {
+      "question": "You are reviewing four drafts of an `action.yml`. Each draft leaves out one key. Which missing key makes the metadata invalid?",
+      "options": [
+        "`outputs`",
+        "`branding`",
+        "`inputs`",
+        "`runs`"
+      ],
+      "correct_index": 3,
+      "explanation": "`runs` is required because it tells the runner how to execute the action, for example `using: node20`, `docker` or `composite`. `name` and `description` are also required. `inputs`, `outputs` and `branding` are optional, and `branding` only affects how the action looks on the Marketplace."
+    },
+    {
+      "question": "A composite action has a step with `run: npm test` and no `shell:` key. What happens when a workflow uses this action?",
+      "options": [
+        "It runs with pwsh on Windows and bash everywhere else",
+        "It inherits `defaults.run.shell` from the calling workflow",
+        "The action fails, because each `run` step must set `shell`",
+        "It runs with bash, the default shell on every runner"
+      ],
+      "correct_index": 2,
+      "explanation": "In a composite action, every `run` step must declare `shell` explicitly. The action does not fall back to a default. It also does not inherit the caller's `defaults.run.shell`, which only applies to the workflow's own `run` steps."
+    },
+    {
+      "question": "Your JavaScript action counts the tests it ran. A later step in the workflow reads that count with `steps.tests.outputs.test-count`. Which toolkit call sets the value?",
+      "options": [
+        "`core.setOutput('test-count', count)`",
+        "`process.env['test-count'] = count`",
+        "`core.saveState('test-count', count)`",
+        "`core.exportVariable('test-count', count)`"
+      ],
+      "correct_index": 0,
+      "explanation": "`core.setOutput` from `@actions/core` writes a step output that later steps read through the `steps` context. `core.exportVariable` sets an environment variable for later steps instead, so the value would not appear under `outputs`."
+    },
+    {
+      "question": "A workflow uses a Docker container action in a job with `runs-on: windows-latest`, and the step fails before the action's code starts. What is the cause?",
+      "options": [
+        "The image must be pulled with `docker login` first",
+        "Docker actions need a Dockerfile in the caller repo",
+        "Docker container actions run only on Linux runners",
+        "Windows runners need `shell: pwsh` for Docker actions"
+      ],
+      "correct_index": 2,
+      "explanation": "Docker container actions run only on Linux runners. On GitHub-hosted runners that means an Ubuntu image, and self-hosted runners must be Linux with Docker installed. The Dockerfile belongs in the action's own repository, not in the caller's repository."
+    },
+    {
+      "question": "You maintain an action and its users reference it as `@v1`. You have just released a bug fix tagged `v1.2.0`. What should you do so those users get the fix?",
+      "options": [
+        "Move the `v1` tag to the `v1.2.0` commit",
+        "Create a `v2` tag so that callers get the fix",
+        "Nothing, because `v1` follows new `v1.x.y` tags automatically",
+        "Delete `v1.1.0` so that `v1` resolves to the newest"
+      ],
+      "correct_index": 0,
+      "explanation": "A major version tag is a moving tag that you update yourself to point at the latest compatible release. Git tags never move on their own, so without this step users on `@v1` keep running the old commit. A new major version is meant for breaking changes, not for fixes."
+    },
+    {
+      "question": "Your team's action lives in `.github/actions/setup-and-test` inside a private application repository. You want to list it on the GitHub Marketplace. What must change?",
+      "options": [
+        "Keep it in the private repo and add a `branding` block to `action.yml`",
+        "Move it to a public repo, with `action.yml` at the root",
+        "Rename the folder to `.github/marketplace` in the same repository",
+        "Request the verified creator badge before drafting the release"
+      ],
+      "correct_index": 1,
+      "explanation": "A Marketplace action must sit in a public repository that contains a single action, with its metadata file at the root of the repository. A `branding` block only sets the action's icon and colour, so it cannot make a private, nested action publishable."
+    },
+    {
+      "question": "An action sits in a private repository in your organization. Other private repositories in the same organization need to use it, but it must not become public. What do you do?",
+      "options": [
+        "Publish it to the Marketplace as a private listing",
+        "Add the action to the org's allowed actions list",
+        "Store the action's code as an organization secret",
+        "Grant org access in the action repo's Actions settings"
+      ],
+      "correct_index": 3,
+      "explanation": "In the action repository's Settings > Actions > General, you can allow access from other repositories in the organization, and then they can call it with `uses:`. An allow list only controls which actions are permitted to run, so it does not give other repositories access to a private repository."
+    },
+    {
+      "question": "Your JavaScript action calls `core.debug()` to log the inputs it received, but none of these messages appear in the run log. What is the most likely reason?",
+      "options": [
+        "Step debug logging is off for this run",
+        "`core.debug` only writes to the job summary, never to the log",
+        "Debug messages appear only on self-hosted runners",
+        "The action must be republished before its debug output shows"
+      ],
+      "correct_index": 0,
+      "explanation": "Debug messages are hidden unless step debug logging is on. To turn it on, re-run the job with debug logging enabled, or set `ACTIONS_STEP_DEBUG` to `true`. Republishing the action changes nothing, because the setting belongs to the run, not to the action."
+    },
+    {
+      "question": "Your action depends on a specific version of a command-line tool and several system libraries that are not on the runner images. All your workflows run on ubuntu-latest. Which option packages this most reliably?",
+      "options": [
+        "A composite action that installs the tool with `run` steps",
+        "A Docker container action that builds its own image",
+        "A JavaScript action bundled into a single file",
+        "A starter workflow that each repository copies"
+      ],
+      "correct_index": 1,
+      "explanation": "A Docker container action carries its own toolchain inside the image, so the tool and libraries are always the versions you chose. The cost is a slower start and Linux-only support, and both are acceptable here. A composite action would reinstall the tool on every run and depend on what the runner image provides."
+    }
+  ]
+}

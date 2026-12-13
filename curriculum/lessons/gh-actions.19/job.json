@@ -1,0 +1,500 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-eb6b0d7ca3fc",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Matrix strategy: versions and operating systems",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Matrix strategy: versions and operating systems | CI/CD with GitHub Actions",
+    "description": "A matrix strategy lets one GitHub Actions job definition run across several versions and operating systems. You will see how the matrix expands into jobs, how exclude and include change that list, and how fail-fast, max-parallel and job names behave. You will also learn why a small, well-chosen matrix keeps your runs fast and your minutes under control.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #CICD #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions matrix strategy",
+      "strategy matrix include exclude",
+      "fail-fast max-parallel",
+      "Node version matrix",
+      "cross platform CI testing",
+      "GH-200 exam prep",
+      "GitHub Actions workflows",
+      "CI/CD pipelines",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-matrix-strategy",
+    "title": "Matrix strategy: versions and operating systems",
+    "subtitle": "Run one job definition across versions and operating systems",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your code works on your laptop. Then a user on Windows reports a bug, and another says it breaks on an older Node version you never tested."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You could copy the same test job six times. Instead, a matrix lets one job definition run on every version and operating system you care about."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A matrix lives under the strategy key of a job. You list one or more axes, and each axis is a variable with a list of values."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "GitHub Actions takes every combination of those values and creates a separate job for each one. Two operating systems and three Node versions give you six jobs."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Inside the job, you read the current values from the matrix context. For example, runs-on can be set to matrix dot os, and the Node setup step can use matrix dot node.",
+        "cap": "Inside the job, you read the current values from the matrix context. For example, runs-on can be set to matrix.os, and the Node setup step can use matrix.node.",
+        "say": "Inside the job, you read the current values from the matrix context. For example, runs-on can be set to matrix dot O S, and the Node setup step can use matrix dot node."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "The jobs are independent, so they run in parallel when runners are free. Each one shows up separately on the run page."
+      },
+      {
+        "id": "e1",
+        "scene": "expand",
+        "emo": "calm",
+        "text": "Here's how the expansion works. Start with the full grid: two values for os times three values for node, which is six combinations.",
+        "say": "Here's how the expansion works. Start with the full grid: two values for O S times three values for node, which is six combinations."
+      },
+      {
+        "id": "e2",
+        "scene": "expand",
+        "emo": "calm",
+        "text": "Now say Node twenty on Windows doesn't matter to you. An exclude entry removes that exact pair, leaving five jobs.",
+        "cap": "Now say Node 20 on Windows doesn't matter to you. An exclude entry removes that exact pair, leaving five jobs."
+      },
+      {
+        "id": "e3",
+        "scene": "expand",
+        "emo": "calm",
+        "text": "Then you want one macOS check, but not three. An include entry adds that single combination, so you end up with six jobs, not nine.",
+        "say": "Then you want one mac O S check, but not three. An include entry adds that single combination, so you end up with six jobs, not nine."
+      },
+      {
+        "id": "e4",
+        "scene": "expand",
+        "emo": "calm",
+        "text": "Order matters here. Exclude is applied first, and include is applied after it, so include can even add back a pair you excluded."
+      },
+      {
+        "id": "e5",
+        "scene": "expand",
+        "emo": "calm",
+        "text": "One more detail. If an include entry only adds a new key, such as a flag, it's merged into the combinations it matches instead of creating a new job."
+      },
+      {
+        "id": "f1",
+        "scene": "control",
+        "emo": "calm",
+        "text": "Two settings control how the jobs behave together. The first is fail-fast, and it's on by default."
+      },
+      {
+        "id": "f2",
+        "scene": "control",
+        "emo": "calm",
+        "text": "With fail-fast on, if any matrix job fails, GitHub cancels the jobs that are still running or queued. Set it to false when you want to see every failing combination."
+      },
+      {
+        "id": "f3",
+        "scene": "control",
+        "emo": "calm",
+        "text": "The second is max-parallel. It caps how many matrix jobs run at the same time, which helps when tests hit a shared service or you want to spread out runner use."
+      },
+      {
+        "id": "f4",
+        "scene": "control",
+        "emo": "calm",
+        "text": "Finally, names. By default each job is called the job id followed by its matrix values in brackets, such as test, ubuntu latest, twenty.",
+        "cap": "Finally, names. By default each job is called the job id followed by its matrix values in brackets, such as test (ubuntu-latest, 20)."
+      },
+      {
+        "id": "f5",
+        "scene": "control",
+        "emo": "calm",
+        "text": "You can set your own name with an expression that reads the matrix, so a failure tells you at a glance which combination broke."
+      },
+      {
+        "id": "x1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's the whole idea in one job. The name and runs-on lines read the matrix, and the strategy turns off fail-fast and allows four jobs at once."
+      },
+      {
+        "id": "x2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The matrix block lists two operating systems and three Node versions, which is the six job grid."
+      },
+      {
+        "id": "x3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then exclude drops Windows with Node twenty, and include adds a single macOS job on Node twenty-four. The run page shows six jobs.",
+        "cap": "Then exclude drops Windows with Node 20, and include adds a single macOS job on Node 24. The run page shows six jobs.",
+        "say": "Then exclude drops Windows with Node twenty, and include adds a single mac O S job on Node twenty-four. The run page shows six jobs."
+      },
+      {
+        "id": "x4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Each job then checks out the code, sets up its own Node version from matrix dot node, and runs the tests.",
+        "cap": "Each job then checks out the code, sets up its own Node version from matrix.node, and runs the tests."
+      },
+      {
+        "id": "k1",
+        "scene": "cost",
+        "emo": "calm",
+        "text": "Every combination is a full job, so it uses runner minutes. A matrix that grows to dozens of jobs gets slow and expensive."
+      },
+      {
+        "id": "k2",
+        "scene": "cost",
+        "emo": "calm",
+        "text": "On private repositories, Windows and macOS jobs use your included minutes faster than Linux jobs. Check the current pricing page for the rates.",
+        "say": "On private repositories, Windows and mac O S jobs use your included minutes faster than Linux jobs. Check the current pricing page for the rates."
+      },
+      {
+        "id": "k3",
+        "scene": "cost",
+        "emo": "calm",
+        "text": "There's also a maximum number of jobs a matrix can create in one workflow run. Check the current documentation for the exact figure."
+      },
+      {
+        "id": "k4",
+        "scene": "cost",
+        "emo": "calm",
+        "text": "A good habit is to test the oldest and newest versions you support, use exclude to drop pairs that add little, and run expensive platforms only once."
+      },
+      {
+        "id": "v1",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "Learners often mix these two up. Exclude only ever removes combinations from the grid, and it's applied first."
+      },
+      {
+        "id": "v2",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "Include is applied after it. It adds new combinations, or adds extra values to the combinations it matches."
+      },
+      {
+        "id": "v3",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "And include never changes a value that came from the grid. If it would have to, GitHub creates a new combination instead."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your matrix leaves fail-fast at its default, and one job fails early. What happens to the other matrix jobs?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The jobs still running or queued are cancelled. Fail-fast is on by default, so set it to false when you need the full picture."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a matrix turns one job definition into one job for each combination of its values."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Exclude removes pairs first, then include adds combinations or extra values."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Fail-fast cancels the rest on the first failure by default, and max-parallel caps how many run at once."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And every job uses minutes, so keep the matrix small and test the edges."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you push your next matrix, count the jobs it will create, then compare your answer with the run page."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Matrix strategy: versions and operating systems",
+        "items": [
+          "Run one job definition across versions and operating systems"
+        ],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "One job, many combinations",
+        "items": [
+          "A matrix lists **axes** of values",
+          "Each **combination** becomes its own job",
+          "Read values with `matrix.os`, `matrix.node`",
+          "Jobs run in **parallel** when runners are free"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "axes",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "combination",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "context",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "parallel",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "expand",
+        "template": "diagram",
+        "title": "How the matrix expands",
+        "items": [
+          "os × node -> 6 combinations",
+          "6 combinations -> 5 jobs: exclude windows-latest, 20",
+          "5 jobs -> 6 jobs: include macos-latest, 24"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "grid",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "exclude",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "include",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "template": "bullets",
+        "title": "Controlling how the jobs run",
+        "items": [
+          "`fail-fast` cancels the rest (on by **default**)",
+          "Set `fail-fast: false` to see **every** failure",
+          "`max-parallel` **caps** jobs running at once",
+          "Job **names** show the matrix values"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "false",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "caps",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "names",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A Node matrix on two operating systems",
+        "items": [
+          "`exclude` runs before `include`",
+          "**6** jobs, at most **4** at once"
+        ],
+        "code": "test:\n  name: test (${{ matrix.os }}, node ${{ matrix.node }})\n  runs-on: ${{ matrix.os }}\n  strategy:\n    fail-fast: false\n    max-parallel: 4\n\n    matrix:\n      os: [ubuntu-latest, windows-latest]\n      node: [20, 22, 24]\n\n      exclude:\n        - { os: windows-latest, node: 20 }\n      include:\n        - { os: macos-latest, node: 24 }",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "name",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "lists",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "drops",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "cost",
+        "template": "bullets",
+        "title": "Keep the matrix small",
+        "items": [
+          "Every combination **uses minutes**",
+          "Windows and macOS **cost more** on private repos",
+          "A **maximum** jobs per run: check the docs",
+          "Test the **edges**, not every pair"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "minutes",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "faster",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "maximum",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "oldest",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "versus",
+        "template": "compare",
+        "title": "exclude vs include",
+        "items": [
+          "exclude | include",
+          "Removes combinations | Adds combinations or values",
+          "Applied first | Applied after exclude",
+          "Names the pair to drop | Never overwrites grid values"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "removes",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "after",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "never",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "fail-fast is left at its default and one matrix job fails. What happens to the others?",
+        "items": [
+          "Every other job keeps running to the end",
+          "Running and queued ones are cancelled",
+          "They are retried once automatically",
+          "They pause until someone approves"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "cancelled",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "One job per **combination** of values",
+          "**exclude** first, then **include**",
+          "`fail-fast` on by default; `max-parallel` caps",
+          "Keep it **small**: every job uses minutes"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "combination",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Exclude",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "cancels",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "minutes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

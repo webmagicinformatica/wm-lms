@@ -1,0 +1,116 @@
+{
+  "section": "Reuse: Marketplace actions, reusable workflows and templates",
+  "title": "Reuse: Marketplace actions, reusable workflows and templates: Section Quiz",
+  "questions": [
+    {
+      "question": "Your workflow uses `some-org/deploy-action@v2`. The maintainer's account is compromised, and the attacker moves the `v2` tag to new, malicious code. Why would pinning the action to a full commit SHA have protected you?",
+      "options": [
+        "SHA-pinned actions skip the download and start faster",
+        "GitHub scans SHA-pinned actions for malware before each run",
+        "A SHA picks up the maintainer's security fixes automatically",
+        "A commit SHA can't be moved to point at different code"
+      ],
+      "correct_index": 3,
+      "explanation": "A full commit SHA always refers to exactly the same code, while a tag like `v2` can be moved to point somewhere else. A SHA does not pull in new fixes on its own; that is why tools like Dependabot are used to keep pinned SHAs up to date."
+    },
+    {
+      "question": "You find a Marketplace action with a verified creator badge. What does that badge tell you?",
+      "options": [
+        "GitHub has reviewed every line of the action's code for security issues",
+        "GitHub has confirmed the identity of the organisation that publishes it",
+        "The action can run in any repository without an admin's approval",
+        "The action is guaranteed to work on every GitHub-hosted runner image"
+      ],
+      "correct_index": 1,
+      "explanation": "The badge means GitHub has verified who publishes the action. It is not a code review, so you should still read `action.yml` and the source, and pin the version you trust."
+    },
+    {
+      "question": "A reusable workflow declares a required secret named `npm_token` under `on: workflow_call: secrets:`. In the caller repository the secret is stored as `NPM_TOKEN`. How should the calling job pass it?",
+      "options": [
+        "Under the calling job, add `secrets:` with `npm_token: ${{ secrets.NPM_TOKEN }}`",
+        "Under the calling job, add `with:` with `npm_token: ${{ secrets.NPM_TOKEN }}`",
+        "Under the calling job, add `env:` with `npm_token: ${{ secrets.NPM_TOKEN }}`",
+        "Nothing; the called workflow reads `secrets.NPM_TOKEN` from the caller directly"
+      ],
+      "correct_index": 0,
+      "explanation": "Secrets are mapped explicitly under the calling job's `secrets:` key, using the name the called workflow declares. The `with:` key is for typed inputs, not secrets, and a called workflow cannot read the caller's secrets unless they are passed in."
+    },
+    {
+      "question": "A caller job named `ci` uses a reusable workflow that defines a workflow-level output called `artifact_name`. A later job in the caller has `needs: ci`. Which expression reads the value?",
+      "options": [
+        "`${{ needs.ci.outputs.artifact_name }}`",
+        "`${{ steps.ci.outputs.artifact_name }}`",
+        "`${{ workflow.ci.outputs.artifact_name }}`",
+        "`${{ jobs.ci.outputs.artifact_name }}`"
+      ],
+      "correct_index": 0,
+      "explanation": "The caller treats the reusable workflow's outputs as the outputs of the calling job, so a dependent job reads them through `needs.<job-id>.outputs`. The `jobs` context is used inside the called workflow to map job outputs to workflow outputs, not by the caller."
+    },
+    {
+      "question": "You want a workflow template to appear for every member of your organisation when they click \"New workflow\" in any repository. Where do you put the template file and its metadata file?",
+      "options": [
+        "In the organisation settings page under Actions, in a templates field",
+        "In a `templates/` folder of any public repository the organisation owns",
+        "In `workflow-templates/` in the organisation's `.github` repository",
+        "In the `.github/workflows/` folder of each repository in the organisation"
+      ],
+      "correct_index": 2,
+      "explanation": "Organisation templates live in the `workflow-templates/` folder of the organisation's `.github` repository, each with a matching metadata file. Files in a repository's `.github/workflows/` folder are that repository's own workflows, not templates offered to others."
+    },
+    {
+      "question": "Your platform team wants every repository to run the same full CI pipeline, with its own jobs and runner choices, and to pick up fixes when the central version changes. Which option fits best?",
+      "options": [
+        "A starter workflow, so each repository gets a copy of the pipeline",
+        "A reusable workflow called with `uses:` at the job level",
+        "A YAML anchor shared between the repositories' workflow files",
+        "A composite action that bundles the jobs into one step"
+      ],
+      "correct_index": 1,
+      "explanation": "A reusable workflow is called, not copied, so it can define whole jobs and repositories get changes from the ref they call. A starter workflow is copied once and then drifts, and a composite action only packages steps that run inside the caller's job."
+    },
+    {
+      "question": "During a two-week migration you want to stop a nightly scheduled workflow from running. You do not want to change the code, and you want to keep its run history. What should you do?",
+      "options": [
+        "Disable it from the Actions tab or with `gh workflow disable`",
+        "Delete all of its past runs so the schedule has nothing to resume",
+        "Set its artifact retention to zero days until the migration ends",
+        "Delete the workflow file and restore it from Git history later"
+      ],
+      "correct_index": 0,
+      "explanation": "Disabling stops new runs while the file and its run history stay in place, and you can enable it again at any time. Deleting the file needs a commit that changes the code, and deleting runs removes the history you wanted to keep."
+    },
+    {
+      "question": "A teammate replaces an explicit secrets mapping in a caller job with `secrets: inherit`. What changes?",
+      "options": [
+        "Only the secrets the called workflow marks as required are passed in",
+        "The caller's secrets are printed in plain text in the run logs",
+        "The called workflow can use all the caller's secrets by name",
+        "Secrets are copied into the called workflow's repository settings"
+      ],
+      "correct_index": 2,
+      "explanation": "With `secrets: inherit`, the called workflow receives all the secrets available to the caller, under their existing names, without a mapping. That is convenient but less explicit than mapping only the secrets it needs; it does not filter to required secrets or copy anything into another repository."
+    },
+    {
+      "question": "A workflow run with ID 1234567890 finished with one failed job and several passing ones. From your terminal, you want to re-run only the failed job. Which command does that?",
+      "options": [
+        "`gh run retry 1234567890 --jobs failed`",
+        "`gh run rerun 1234567890 --failed`",
+        "`gh workflow run 1234567890 --failed`",
+        "`gh run view 1234567890 --log-failed`"
+      ],
+      "correct_index": 1,
+      "explanation": "`gh run rerun` with `--failed` re-runs only the failed jobs of that run. `gh run view --log-failed` only shows the logs of the failed steps and does not start anything."
+    },
+    {
+      "question": "Read this caller workflow:\n\njobs:\n  test:\n    uses: my-org/ci-templates/.github/workflows/node-ci.yml@v1\n    with:\n      node-version: '22'\n    secrets: inherit\n  deploy:\n    needs: test\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Deploying ${{ needs.test.outputs.image-tag }}\"\n\nWhat does it do?",
+      "options": [
+        "Runs the shared workflow as one step inside a job on `ubuntu-latest`, then runs deploy",
+        "Calls the shared workflow on `main` with Node 22 and runs deploy whether or not it passes",
+        "Copies the shared workflow into this repo on first run, then deploy runs in parallel",
+        "Calls the shared workflow at ref `v1` with Node 22, then deploy runs after it succeeds"
+      ],
+      "correct_index": 3,
+      "explanation": "The `test` job calls the reusable workflow at the `v1` ref, passes `node-version` as an input, and passes the caller's secrets with `inherit`. Because `deploy` has `needs: test` and no `if:` condition, it waits for `test` and runs only if `test` succeeds; a reusable workflow is called at the job level, not run as a step."
+    }
+  ]
+}

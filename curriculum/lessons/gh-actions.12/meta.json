@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.12",
+  "title": "Service containers for databases and queues",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Integration tests need a real database or queue, and a fresh runner has neither. You will see how the services key starts Postgres or Redis beside one job, how health checks make your steps wait until the service is ready, and how to connect from the runner host with localhost and mapped ports or from a job container with the service label.",
+    "hashtags": [
+      "GitHubActions",
+      "CICD",
+      "DevOps"
+    ],
+    "tags": [
+      "GitHub Actions service containers",
+      "services key GitHub Actions",
+      "Postgres in GitHub Actions",
+      "Redis in GitHub Actions",
+      "integration tests in CI",
+      "Docker health check options",
+      "job container networking",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD"
+    ]
+  }
+}

@@ -1,0 +1,492 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-f859404894fd",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Starter workflows and organization templates",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Starter workflows and organization templates | CI/CD with GitHub Actions",
+    "description": "Learn how workflow templates, also called starter workflows, give every new repository an approved starting point from the New workflow page. You will see how to publish organization templates in the workflow-templates folder of the .github repository with a matching properties.json metadata file. You will also understand who can see private templates and why a template is a copy rather than a link.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #CICD #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions organization workflow templates",
+      "workflow-templates folder",
+      "starter workflows GitHub",
+      "properties.json metadata file",
+      "default-branch placeholder",
+      "GitHub .github repository",
+      "GH-200 exam prep",
+      "GitHub Actions",
+      "CI/CD pipelines",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-workflow-templates",
+    "title": "Starter workflows and organization templates",
+    "subtitle": "Publish approved workflow templates from your organization's .github repository",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Every time your team creates a new repository, someone copies a CI file from an older repo, along with its outdated versions and old mistakes.",
+        "say": "Every time your team creates a new repository, someone copies a C I file from an older repo, along with its outdated versions and old mistakes."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "There's a cleaner way. Your organization can publish its own workflow templates, so they appear next to GitHub's when someone clicks New workflow."
+      },
+      {
+        "id": "c1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Open the Actions tab in any repository and choose New workflow. GitHub shows a list of ready-made workflow templates."
+      },
+      {
+        "id": "c2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "You'll also see them called starter workflows. GitHub's own templates come from a public repository named actions slash starter workflows.",
+        "cap": "You'll also see them called starter workflows. GitHub's own templates come from a public repository named actions/starter-workflows."
+      },
+      {
+        "id": "c3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Your organization can add its own templates to that list, and members see them in a section for your organization."
+      },
+      {
+        "id": "c4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Choosing a template copies its YAML into a new file in the repository. From then on, that file belongs to the repo, and nothing links it back to the template."
+      },
+      {
+        "id": "b1",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Organization templates live in one special place: a repository named dot github, owned by the organization.",
+        "cap": "Organization templates live in one special place: a repository named .github, owned by the organization."
+      },
+      {
+        "id": "b2",
+        "scene": "where",
+        "emo": "calm",
+        "text": "At the root of that repository, you create a folder called workflow templates. This is not the dot github slash workflows folder that normal workflows use.",
+        "cap": "At the root of that repository, you create a folder called workflow-templates. This is not the .github/workflows folder that normal workflows use."
+      },
+      {
+        "id": "b3",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Each template is a pair of files with the same base name: the workflow YAML file, such as node CI dot yml, and a metadata file, node CI dot properties dot JSON.",
+        "cap": "Each template is a pair of files with the same base name: the workflow YAML file, such as node-ci.yml, and a metadata file, node-ci.properties.json.",
+        "say": "Each template is a pair of files with the same base name: the workflow yammel file, such as node C I dot Y M L, and a metadata file, node C I dot properties dot Jason."
+      },
+      {
+        "id": "b4",
+        "scene": "where",
+        "emo": "calm",
+        "text": "When a member picks the template, GitHub copies the YAML into that repository's workflows folder, and they commit it like any other file."
+      },
+      {
+        "id": "m1",
+        "scene": "metadata",
+        "emo": "calm",
+        "text": "The metadata file is a small JSON object. Two fields are required: name, the title people see, and description, the short line under it."
+      },
+      {
+        "id": "m2",
+        "scene": "metadata",
+        "emo": "calm",
+        "text": "Three fields are optional. Icon name sets the icon, using either an SVG file in the same folder or one of GitHub's octicons.",
+        "say": "Three fields are optional. Icon name sets the icon, using either an S V G file in the same folder or one of GitHub's octicons."
+      },
+      {
+        "id": "m3",
+        "scene": "metadata",
+        "emo": "calm",
+        "text": "Categories decide where the template is listed, for example under a language. File patterns are regular expressions: if a file at the repository root matches one, such as package dot json, GitHub can suggest the template.",
+        "cap": "Categories decide where the template is listed, for example under a language. File patterns are regular expressions: if a file at the repository root matches one, such as package.json, GitHub can suggest the template.",
+        "say": "Categories decide where the template is listed, for example under a language. File patterns are regular expressions: if a file at the repository root matches one, such as package dot Jason, GitHub can suggest the template."
+      },
+      {
+        "id": "y1",
+        "scene": "template",
+        "emo": "calm",
+        "text": "The template itself is an ordinary workflow file, with one useful placeholder: dollar default branch.",
+        "cap": "The template itself is an ordinary workflow file, with one useful placeholder: $default-branch."
+      },
+      {
+        "id": "y2",
+        "scene": "template",
+        "emo": "calm",
+        "text": "When the copy is made, GitHub replaces it with the new repository's default branch, so one template works whether a repo uses main or another name."
+      },
+      {
+        "id": "y3",
+        "scene": "template",
+        "emo": "calm",
+        "text": "The jobs section is plain CI: check out the code, set up Node, install with npm ci, and run the tests.",
+        "say": "The jobs section is plain C I: check out the code, set up Node, install with N P M C I, and run the tests."
+      },
+      {
+        "id": "y4",
+        "scene": "template",
+        "emo": "calm",
+        "text": "Keep templates short and current, because every copy you hand out is a copy you can't update later."
+      },
+      {
+        "id": "v1",
+        "scene": "access",
+        "emo": "calm",
+        "text": "To create or change templates, you need write access to the dot github repository. Members who can create workflows can then use them.",
+        "cap": "To create or change templates, you need write access to the .github repository. Members who can create workflows can then use them."
+      },
+      {
+        "id": "v2",
+        "scene": "access",
+        "emo": "calm",
+        "text": "Who can see them depends on that repository. If it's public, anyone can read the templates, so keep secrets and internal details out of them."
+      },
+      {
+        "id": "v3",
+        "scene": "access",
+        "emo": "calm",
+        "text": "If it's private, only people who can access it see the templates. That's how you share internal templates with members without publishing them."
+      },
+      {
+        "id": "v4",
+        "scene": "access",
+        "emo": "calm",
+        "text": "Whether templates can create workflows in private repositories depends on your GitHub plan. This has changed over time, so check the current documentation."
+      },
+      {
+        "id": "x1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Templates are easy to mix up with reusable workflows. A template is copied once, but a reusable workflow is called every time the caller runs."
+      },
+      {
+        "id": "x2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "So editing a template changes nothing in existing repos, while editing a reusable workflow reaches every caller that points at the ref you changed."
+      },
+      {
+        "id": "x3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "A template gives a good starting point, and a reusable workflow keeps shared logic in one place."
+      },
+      {
+        "id": "x4",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "A common pattern uses both: a short template whose only job calls the central reusable workflow."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You fix a bug in your organization's CI template. What happens to the repositories that already created a workflow from it?",
+        "say": "Quick question. You fix a bug in your organization's C I template. What happens to the repositories that already created a workflow from it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. Choosing a template copies the file, so each repo keeps its own copy until someone edits it there. To change many repos at once, call a reusable workflow instead."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, workflow templates, also called starter workflows, appear under New workflow, and choosing one copies the YAML into the repository."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Organization templates live in the workflow templates folder of the org's dot github repository.",
+        "cap": "Organization templates live in the workflow-templates folder of the org's .github repository."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Each one needs a matching properties dot JSON file with a name and a description.",
+        "cap": "Each one needs a matching .properties.json file with a name and a description."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And a private dot github repository keeps your templates visible only to people who can access it.",
+        "cap": "And a private .github repository keeps your templates visible only to people who can access it."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "When you set one up, remember that a template gives each repo a good start, but only a reusable workflow keeps them in sync over time."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Starter workflows and organization templates",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What a workflow template is",
+        "items": [
+          "Actions tab > **New workflow** shows templates",
+          "Also called **starter workflows**",
+          "Your organization can add **its own**",
+          "Choosing one **copies** the YAML"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "New",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "starter",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "add",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "copies",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "where",
+        "template": "diagram",
+        "title": "Where organization templates live",
+        "items": [
+          ".github repo",
+          ".github repo -> workflow-templates/",
+          "workflow-templates/ -> node-ci.yml",
+          "workflow-templates/ -> node-ci.properties.json",
+          "node-ci.yml -> Your repo's workflow: copied by New workflow"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "named",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "folder",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "YAML",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "metadata",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "copies",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "metadata",
+        "template": "code",
+        "title": "The metadata file",
+        "items": [
+          "**name** and **description**: required",
+          "**iconName**: SVG file or octicon",
+          "**categories**: where it is listed",
+          "**filePatterns**: suggest on matching files"
+        ],
+        "code": "{\n  \"name\": \"My Org Node.js CI\",\n  \"description\": \"Install and test a Node.js project the my-org way.\",\n\n  \"iconName\": \"octicon package\",\n  \"categories\": [\"JavaScript\"],\n  \"filePatterns\": [\"package.json$\"]\n}",
+        "language": "json",
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "required",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "optional",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "template",
+        "template": "code",
+        "title": "The template workflow",
+        "items": [
+          "`$default-branch` becomes the repo's default branch",
+          "Every copy is **frozen** once committed"
+        ],
+        "code": "on:\n  push:\n    branches: [ $default-branch ]\n  pull_request:\n    branches: [ $default-branch ]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n      - uses: actions/setup-node@v5\n        with:\n          node-version: lts/*\n      - run: npm ci\n      - run: npm test",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "y1",
+            "keyword": "placeholder",
+            "action": "show"
+          },
+          {
+            "line": "y3",
+            "keyword": "jobs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "access",
+        "template": "bullets",
+        "title": "Who can create and see them",
+        "items": [
+          "**Write access** to `.github` to create them",
+          "Public `.github`: **anyone** can read them",
+          "Private `.github`: only people **with access**",
+          "Use in private repos **depends on your plan**"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "write",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "private",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "plan",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Template vs reusable workflow",
+        "items": [
+          "Workflow template | Reusable workflow",
+          "Copied once into the repo | Called on every run",
+          "Edits never reach copies | Edits reach every caller",
+          "A good starting point | Shared logic in one place"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "copied",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "editing",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "starting",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You fix a bug in your org's CI template. What happens to repos that already used it?",
+        "items": [
+          "They pick up the fix on their next run",
+          "Nothing changes; each repo has its own copy",
+          "GitHub opens a pull request in each repo",
+          "Their workflows are disabled until updated"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "copies",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Choosing a template **copies** the YAML into the repo",
+          "Org templates live in `.github` under `workflow-templates/`",
+          "Each needs `.properties.json` with **name** and **description**",
+          "A **private** `.github` repo limits who sees them"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "copies",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "folder",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "properties",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "private",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

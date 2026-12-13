@@ -1,0 +1,482 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-0f0f21764853",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Retention and housekeeping with the REST API",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Retention and housekeeping with the REST API | CI/CD with GitHub Actions",
+    "description": "Learn how long GitHub Actions keeps logs and artifacts, where the retention period is set at enterprise, organization, repository and artifact level, and why a change affects only new files. You will also see how to change retention and delete old workflow runs, logs and caches with the REST API and the gh command line tool.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #GH200 #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions artifact retention",
+      "GitHub Actions log retention",
+      "delete old workflow runs",
+      "gh api",
+      "gh run delete",
+      "gh cache delete",
+      "GitHub REST API",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD housekeeping",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-retention-housekeeping",
+    "title": "Retention and housekeeping with the REST API",
+    "subtitle": "Decide how long GitHub keeps run data, and clean up the rest",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your Actions storage keeps growing, and nobody is sure why. Old test reports, build outputs and logs from runs nobody will open again are all still there."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here's how to decide how long GitHub keeps those things, and how to clean up the rest with the REST API and the gh command line tool.",
+        "say": "Here's how to decide how long GitHub keeps those things, and how to clean up the rest with the REST API and the G H command line tool."
+      },
+      {
+        "id": "w1",
+        "scene": "pile",
+        "emo": "calm",
+        "text": "Every workflow run leaves things behind. First, its logs: the output of every step."
+      },
+      {
+        "id": "w2",
+        "scene": "pile",
+        "emo": "calm",
+        "text": "Second, artifacts: files a job uploads, such as test reports or a built package. In private repositories, they count toward the storage included in your plan."
+      },
+      {
+        "id": "w3",
+        "scene": "pile",
+        "emo": "calm",
+        "text": "Third, caches, which hold dependencies between runs. Retention doesn't control them. GitHub removes caches that haven't been used for a while, and the oldest ones when a repository goes over its cache limit."
+      },
+      {
+        "id": "w4",
+        "scene": "pile",
+        "emo": "calm",
+        "text": "And finally, the run history itself: the list of runs you see on the Actions tab."
+      },
+      {
+        "id": "s1",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "Retention is how many days GitHub keeps logs and artifacts before deleting them automatically. The default is ninety days.",
+        "cap": "Retention is how many days GitHub keeps logs and artifacts before deleting them automatically. The default is 90 days."
+      },
+      {
+        "id": "s2",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "An enterprise or organization owner sets the limit under Settings, then Actions, then General, in the section called Artifact and log retention."
+      },
+      {
+        "id": "s3",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "A repository admin can set a shorter period for one repository, but never longer than the organization allows."
+      },
+      {
+        "id": "s4",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "Inside a workflow, the retention days input of upload artifact shortens the life of one artifact. It can't go past the repository limit either.",
+        "cap": "Inside a workflow, the retention-days input of upload-artifact shortens the life of one artifact. It can't go past the repository limit either."
+      },
+      {
+        "id": "s5",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "One detail matters: a new retention period applies only to logs and artifacts created after the change. Existing ones keep their original expiry date."
+      },
+      {
+        "id": "k1",
+        "scene": "setapi",
+        "emo": "calm",
+        "text": "Clicking through settings works for one repository. For many, the REST API is faster. With gh api, a GET request returns the current setting as a small JSON object.",
+        "say": "Clicking through settings works for one repository. For many, the REST API is faster. With G H api, a GET request returns the current setting as a small JSON object."
+      },
+      {
+        "id": "k2",
+        "scene": "setapi",
+        "emo": "calm",
+        "text": "A PUT request to the same path changes it. Capital F sends days as a number, here thirty.",
+        "cap": "A PUT request to the same path changes it. Capital F sends days as a number, here 30."
+      },
+      {
+        "id": "k3",
+        "scene": "setapi",
+        "emo": "calm",
+        "text": "You need admin rights on the repository for this call. There's a matching endpoint for organizations, under orgs and the organization name."
+      },
+      {
+        "id": "d1",
+        "scene": "prune",
+        "emo": "calm",
+        "text": "Retention removes logs and artifacts, but old runs stay in the list. To clear them, first work out a cut-off date, here thirty days ago.",
+        "cap": "Retention removes logs and artifacts, but old runs stay in the list. To clear them, first work out a cut-off date, here 30 days ago."
+      },
+      {
+        "id": "d2",
+        "scene": "prune",
+        "emo": "calm",
+        "text": "Next, list the runs created before that date. The created filter takes a less-than sign and the date, and paginate fetches every page."
+      },
+      {
+        "id": "d3",
+        "scene": "prune",
+        "emo": "calm",
+        "text": "Collect all the IDs first, then delete each run in a loop. Deleting while you're still paging can shift the pages and skip runs.",
+        "say": "Collect all the I Ds first, then delete each run in a loop. Deleting while you're still paging can shift the pages and skip runs."
+      },
+      {
+        "id": "d4",
+        "scene": "prune",
+        "emo": "calm",
+        "text": "Run the list step on its own first, and check the IDs. A deleted run can't be restored, and its logs and artifacts go with it.",
+        "say": "Run the list step on its own first, and check the I Ds. A deleted run can't be restored, and its logs and artifacts go with it."
+      },
+      {
+        "id": "h1",
+        "scene": "more",
+        "emo": "calm",
+        "text": "For a single run, gh run delete with the run ID does the same job.",
+        "say": "For a single run, G H run delete with the run I D does the same job."
+      },
+      {
+        "id": "h2",
+        "scene": "more",
+        "emo": "calm",
+        "text": "If you want to keep the run record but drop its output, the API has a separate call that deletes only the logs."
+      },
+      {
+        "id": "h3",
+        "scene": "more",
+        "emo": "calm",
+        "text": "Caches have their own commands. gh cache list shows them, and gh cache delete removes one by key or ID, which helps when a cache has gone stale.",
+        "say": "Caches have their own commands. G H cache list shows them, and G H cache delete removes one by key or I D, which helps when a cache has gone stale."
+      },
+      {
+        "id": "h4",
+        "scene": "more",
+        "emo": "calm",
+        "text": "You can also run your clean-up as a scheduled workflow. Give the job the actions write permission, because a read-only token can't delete runs."
+      },
+      {
+        "id": "m1",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "So you have two tools. Retention works automatically, by age, and it covers logs and artifacts."
+      },
+      {
+        "id": "m2",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "Clean-up through the API works on demand, with whatever filter you choose, and it can remove runs and caches too."
+      },
+      {
+        "id": "m3",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "And because retention changes only affect new files, the API is how you deal with what already exists."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You lower a repository's retention from ninety days to thirty. What happens to an artifact that was uploaded sixty days ago?",
+        "cap": "Quick question. You lower a repository's retention from 90 days to 30. What happens to an artifact that was uploaded 60 days ago?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B: it keeps its original expiry date. The new period applies only to files created after the change, so to remove it now, delete it with the API."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, logs and artifacts expire after ninety days unless you change it.",
+        "cap": "So, logs and artifacts expire after 90 days unless you change it."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The organization sets the ceiling, and repositories and the retention days input can only go lower.",
+        "cap": "The organization sets the ceiling, and repositories and the retention-days input can only go lower."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A new retention period applies only to new files."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And the REST API and gh let you delete old runs, logs, artifacts and caches on your own schedule.",
+        "say": "And the REST API and G H let you delete old runs, logs, artifacts and caches on your own schedule."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you delete anything in bulk, list it first, and keep a short retention period on repositories that run often."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Retention and housekeeping with the REST API",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "pile",
+        "template": "bullets",
+        "title": "What builds up over time",
+        "items": [
+          "**Logs** from every run",
+          "**Artifacts** you uploaded",
+          "**Caches** of dependencies",
+          "The **run history** itself"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "logs",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "artifacts",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "caches",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "history",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "levels",
+        "template": "diagram",
+        "title": "Where retention is set",
+        "items": [
+          "Enterprise or org -> Repository: sets the maximum",
+          "Repository -> One artifact: retention-days",
+          "Default: 90 days"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "owner",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "shortens",
+            "action": "show"
+          },
+          {
+            "line": "s1",
+            "keyword": "default",
+            "action": "show",
+            "item": 2
+          }
+        ]
+      },
+      {
+        "id": "setapi",
+        "template": "code",
+        "title": "Set retention with the API",
+        "items": [
+          "Needs **admin** on the repository",
+          "Orgs: `orgs/my-org/...` endpoint"
+        ],
+        "code": "# Read the current setting\ngh api repos/my-org/octo-app/actions/permissions/artifact-and-log-retention\n\n# Lower it to 30 days\ngh api --method PUT \\\n  repos/my-org/octo-app/actions/permissions/artifact-and-log-retention \\\n  -F days=30",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "GET",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "PUT",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "prune",
+        "template": "code",
+        "title": "Delete runs older than a date",
+        "items": [
+          "List first, then delete",
+          "Deleted runs **can't be restored**"
+        ],
+        "code": "cutoff=$(date -u -d '30 days ago' +%Y-%m-%d)\n\nids=$(gh api --method GET repos/my-org/octo-app/actions/runs \\\n  -f created=\"<$cutoff\" -F per_page=100 --paginate \\\n  --jq '.workflow_runs[].id')\n\nfor id in $ids; do\n  gh api --method DELETE repos/my-org/octo-app/actions/runs/$id\ndone",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "work",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "list",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "delete",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "more",
+        "template": "bullets",
+        "title": "More housekeeping tools",
+        "items": [
+          "`gh run delete` removes one run",
+          "Delete **logs only**, keep the run",
+          "`gh cache delete` clears a stale cache",
+          "Schedule it with **actions: write**"
+        ],
+        "cues": [
+          {
+            "line": "h1",
+            "keyword": "single",
+            "action": "show"
+          },
+          {
+            "line": "h2",
+            "keyword": "logs",
+            "action": "show"
+          },
+          {
+            "line": "h3",
+            "keyword": "Caches",
+            "action": "show"
+          },
+          {
+            "line": "h4",
+            "keyword": "scheduled",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "versus",
+        "template": "compare",
+        "title": "Retention vs API clean-up",
+        "items": [
+          "Retention setting | API clean-up",
+          "Automatic, by age | On demand, by your filter",
+          "Logs and artifacts | Runs, logs, artifacts, caches",
+          "New files only | What exists now"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "automatically",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "caches",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "exists",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You lower retention from 90 to 30 days. What happens to an artifact uploaded 60 days ago?",
+        "items": [
+          "It is deleted straight away",
+          "It keeps its original expiry date",
+          "It expires in 30 more days",
+          "It is kept with no expiry"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "keeps",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Logs and artifacts expire after **90 days** by default",
+          "The org caps repo and `retention-days` values",
+          "New retention affects **new** files only",
+          "Use the **REST API** or `gh` to delete old runs"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "expire",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "ceiling",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "applies",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "delete",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

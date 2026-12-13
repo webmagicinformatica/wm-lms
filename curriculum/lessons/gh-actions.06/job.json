@@ -1,0 +1,449 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-dd8e654f9381",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "pull_request vs pull_request_target, and choosing the right event safely",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "pull_request vs pull_request_target, and choosing the right event safely | CI/CD with GitHub Actions",
+    "description": "When a pull request comes from a fork, the trigger you choose decides which code runs and whether it can reach your secrets. You will compare the pull_request and pull_request_target events in GitHub Actions, see how checking out a pull request's code under pull_request_target exposes secrets, and learn safe patterns such as splitting privileged work with workflow_run.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevSecOps #CICD #WebMagicInformatica",
+    "tags": [
+      "pull_request vs pull_request_target",
+      "pull_request_target security",
+      "fork pull request secrets",
+      "GitHub Actions pwn request",
+      "GITHUB_TOKEN permissions",
+      "workflow_run artifacts",
+      "GitHub Actions security",
+      "GitHub Actions triggers",
+      "GH-200 exam",
+      "CI/CD security",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-pull-request-target-safety",
+    "title": "pull_request vs pull_request_target, and choosing the right event safely",
+    "subtitle": "Which code runs, and with what access, when a pull request opens",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Someone you have never met forks your public repository, edits a test file, and opens a pull request. Your workflow starts. Whose code is running, and what can it reach?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The answer depends on which event you trigger on. You'll compare pull_request with pull_request_target, and see how to choose safely.",
+        "say": "The answer depends on which event you trigger on. You'll compare pull request with pull request target, and see how to choose safely."
+      },
+      {
+        "id": "p1",
+        "scene": "problem",
+        "emo": "calm",
+        "text": "A pull request from a fork contains code from outside your team. You should treat it as untrusted, because anyone can write it."
+      },
+      {
+        "id": "p2",
+        "scene": "problem",
+        "emo": "calm",
+        "text": "Your workflows, on the other hand, can hold secrets, such as cloud keys, and a GitHub token that can change your repository."
+      },
+      {
+        "id": "p3",
+        "scene": "problem",
+        "emo": "calm",
+        "text": "Each pull request event gives a run a different mix of code and access. Pick the wrong one, and untrusted code runs with your secrets."
+      },
+      {
+        "id": "c1",
+        "scene": "events",
+        "emo": "calm",
+        "text": "With pull_request, the run uses the pull request's merge commit, so you test the proposed change. With pull_request_target, it uses the workflow and code from your default branch instead.",
+        "say": "With pull request, the run uses the pull request's merge commit, so you test the proposed change. With pull request target, it uses the workflow and code from your default branch instead."
+      },
+      {
+        "id": "c2",
+        "scene": "events",
+        "emo": "calm",
+        "text": "For a pull request from a fork, pull_request gets a read-only GitHub token. pull_request_target gets a token that can write to your repository.",
+        "say": "For a pull request from a fork, pull request gets a read-only GitHub token. Pull request target gets a token that can write to your repository."
+      },
+      {
+        "id": "c3",
+        "scene": "events",
+        "emo": "calm",
+        "text": "Secrets follow the same split. pull_request passes no secrets to fork runs, while pull_request_target makes them available.",
+        "say": "Secrets follow the same split. Pull request passes no secrets to fork runs, while pull request target makes them available."
+      },
+      {
+        "id": "c4",
+        "scene": "events",
+        "emo": "calm",
+        "text": "That's why pull_request suits building and testing, and pull_request_target suits small trusted jobs, such as adding a label or a comment.",
+        "say": "That's why pull request suits building and testing, and pull request target suits small trusted jobs, such as adding a label or a comment."
+      },
+      {
+        "id": "c5",
+        "scene": "events",
+        "emo": "calm",
+        "text": "One more detail: these limits are about forks. A pull request from a branch in your own repository already gets secrets."
+      },
+      {
+        "id": "d1",
+        "scene": "danger",
+        "emo": "calm",
+        "text": "Here's the classic mistake. A fork opens a pull request, and a workflow on pull_request_target starts with full access.",
+        "say": "Here's the classic mistake. A fork opens a pull request, and a workflow on pull request target starts with full access."
+      },
+      {
+        "id": "d2",
+        "scene": "danger",
+        "emo": "calm",
+        "text": "By default, that workflow checks out your own trusted code. But a maintainer wants to test the contribution, so they set checkout to fetch the pull request's head commit."
+      },
+      {
+        "id": "d3",
+        "scene": "danger",
+        "emo": "calm",
+        "text": "Then the job installs dependencies and runs the tests. Install scripts and test files now come from the fork, so the stranger's code is running."
+      },
+      {
+        "id": "d4",
+        "scene": "danger",
+        "emo": "calm",
+        "text": "And it runs in a job that holds your secrets and a token with write access. That code can send the secrets away, or push changes to your repository."
+      },
+      {
+        "id": "k1",
+        "scene": "risky",
+        "emo": "calm",
+        "text": "Here's what that looks like in YAML. The trigger is pull_request_target, so this run has access to secrets.",
+        "say": "Here's what that looks like in yammel. The trigger is pull request target, so this run has access to secrets."
+      },
+      {
+        "id": "k2",
+        "scene": "risky",
+        "emo": "calm",
+        "text": "The checkout step sets ref to the pull request's head commit. That one line swaps your trusted code for the fork's code."
+      },
+      {
+        "id": "k3",
+        "scene": "risky",
+        "emo": "calm",
+        "text": "Finally, npm ci and npm test run that code, with an API key in the environment.",
+        "say": "Finally, N P M C I and N P M test run that code, with an A P I key in the environment."
+      },
+      {
+        "id": "k4",
+        "scene": "risky",
+        "emo": "calm",
+        "text": "Each line looks harmless on its own. Together, they hand your secret to anyone who opens a pull request."
+      },
+      {
+        "id": "s1",
+        "scene": "safe",
+        "emo": "calm",
+        "text": "So how do you choose? For anything that builds, installs or tests contributed code, use pull_request. Forks get no secrets there, and that's the point.",
+        "say": "So how do you choose? For anything that builds, installs or tests contributed code, use pull request. Forks get no secrets there, and that's the point."
+      },
+      {
+        "id": "s2",
+        "scene": "safe",
+        "emo": "calm",
+        "text": "Use pull_request_target only for jobs that never run the pull request's code, such as labelling or posting a welcome comment.",
+        "say": "Use pull request target only for jobs that never run the pull request's code, such as labelling or posting a welcome comment."
+      },
+      {
+        "id": "s3",
+        "scene": "safe",
+        "emo": "calm",
+        "text": "If a privileged step needs results from an untrusted build, split the work. A pull_request workflow uploads an artifact, and a workflow_run workflow picks it up with access.",
+        "say": "If a privileged step needs results from an untrusted build, split the work. A pull request workflow uploads an artifact, and a workflow run workflow picks it up with access."
+      },
+      {
+        "id": "s4",
+        "scene": "safe",
+        "emo": "calm",
+        "text": "Treat that artifact as data. Read it, check it, and never run it as code."
+      },
+      {
+        "id": "s5",
+        "scene": "safe",
+        "emo": "calm",
+        "text": "And in every workflow, set a permissions block that grants only what the job needs, and pass fields such as titles through environment variables, not straight into scripts."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A workflow on pull_request_target checks out the pull request's head commit and runs npm ci. What is the risk?",
+        "say": "Quick question. A workflow on pull request target checks out the pull request's head commit and runs N P M C I. What is the risk?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The fork's code runs with your secrets and a token that can write. The trigger gives full access, and the checkout brings in untrusted code."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, pull_request runs the proposed change, but fork runs get no secrets and a read-only token.",
+        "say": "So, pull request runs the proposed change, but fork runs get no secrets and a read-only token."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "pull_request_target runs your own code, with secrets and a token that can write.",
+        "say": "Pull request target runs your own code, with secrets and a token that can write."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Never combine it with checking out and running the pull request's code. If you need access after an untrusted build, split the work with workflow_run.",
+        "say": "Never combine it with checking out and running the pull request's code. If you need access after an untrusted build, split the work with workflow run."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you add pull_request_target to any workflow, ask one question: does this job run code from the pull request? If it does, choose pull_request instead.",
+        "say": "Before you add pull request target to any workflow, ask one question: does this job run code from the pull request? If it does, choose pull request instead."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "pull_request vs pull_request_target, and choosing the right event safely",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "problem",
+        "template": "bullets",
+        "title": "Why the trigger matters",
+        "items": [
+          "Fork pull requests bring **untrusted code**",
+          "Workflows hold **secrets** and a token",
+          "The event decides code and **access**"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "untrusted",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "access",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "events",
+        "template": "compare",
+        "title": "Two events, two contexts",
+        "items": [
+          "pull_request | pull_request_target",
+          "Runs the **merge commit** | Runs your **default branch** code",
+          "Fork: **read-only** token | Token **can write**",
+          "Fork: **no secrets** | Secrets **available**",
+          "Build and test | Label and comment"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "merge",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "token",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Secrets",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "building",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "danger",
+        "template": "diagram",
+        "title": "The dangerous combination",
+        "items": [
+          "Fork PR -> pull_request_target: opened",
+          "pull_request_target -> Checkout PR head",
+          "Checkout PR head -> Install and test",
+          "Install and test -> Secrets and write token: exposed"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "fork",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "head",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "installs",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "secrets",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "risky",
+        "template": "code",
+        "title": "The risky workflow",
+        "items": [
+          "**Trigger**: secrets and write token",
+          "**ref**: pulls in the fork's code",
+          "**npm ci** and tests run that code"
+        ],
+        "code": "on: pull_request_target\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n\n      - run: npm ci\n      - run: npm test\n        env:\n          API_KEY: ${{ secrets.API_KEY }}",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "trigger",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "ref",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "npm",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "safe",
+        "template": "bullets",
+        "title": "Safe patterns",
+        "items": [
+          "Build and test on **pull_request**",
+          "**pull_request_target**: never run PR code",
+          "**Split** privileged work with workflow_run",
+          "Grant the **least** permissions"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "builds",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "only",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "split",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "permissions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A pull_request_target workflow checks out the PR head and runs npm ci. What is the risk?",
+        "items": [
+          "The run fails because forks cannot trigger it",
+          "Fork code runs with your secrets and write token",
+          "The token turns read-only for the whole repository",
+          "The tests run against an outdated base branch"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "runs",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**pull_request**: proposed change, no secrets for forks",
+          "**pull_request_target**: your code, secrets, write token",
+          "Never check out and run PR code under it",
+          "**Split** privileged work with workflow_run"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "proposed",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "own",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Never",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "split",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

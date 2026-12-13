@@ -1,0 +1,26 @@
+{
+  "key": "gh-actions.14",
+  "title": "Step and job outputs with GITHUB_OUTPUT and GITHUB_ENV",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Each step in GitHub Actions runs as its own process, so values need help to move between steps and jobs. You will see how the GITHUB_OUTPUT, GITHUB_ENV and GITHUB_PATH environment files carry values to later steps, how job outputs and the needs context pass a version number to the next job, and how to write multi-line values safely with a delimiter.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps"
+    ],
+    "tags": [
+      "GITHUB_OUTPUT",
+      "GITHUB_ENV",
+      "GitHub Actions job outputs",
+      "GitHub Actions step outputs",
+      "multi-line output GitHub Actions",
+      "needs context",
+      "GH-200",
+      "GitHub Actions",
+      "CI/CD"
+    ]
+  }
+}

@@ -1,0 +1,538 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-eb35fa734308",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Capstone walk-through: the reference solution",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Capstone walk-through: the reference solution | CI/CD with GitHub Actions",
+    "description": "Walk through a reference GitHub Actions pipeline file by file, from pull request checks to an approved, keyless deploy to Azure App Service and a tagged release. You will understand why each trigger, job permission and production gate is there, and which mistakes reviewers see most often in real submissions.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #CICD #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions reference pipeline",
+      "GitHub Actions permissions per job",
+      "OIDC deploy to Azure App Service",
+      "artifact attestation GitHub",
+      "GitHub environments required reviewers",
+      "GitHub Container Registry pipeline",
+      "GitHub Actions common mistakes",
+      "CI CD pipeline review",
+      "GH-200 exam prep",
+      "DevOps CI CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devops-continuous-integration-and-deployment-capstone-walkthrough",
+    "title": "Capstone walk-through: the reference solution",
+    "subtitle": "Why each trigger, permission and gate is there",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your capstone pipeline is green. The checks pass, the image is in the registry, and the app answers at its URL. But would it survive a careful review?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Let's walk through a reference solution, file by file, and see why each trigger, permission and gate is there. Then you can hold your own pipeline up against it."
+      },
+      {
+        "id": "f1",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The reference keeps the pipeline in four workflow files, in the dot github slash workflows folder. Each file has one purpose, so its triggers stay simple.",
+        "cap": "The reference keeps the pipeline in four workflow files, in the .github/workflows folder. Each file has one purpose, so its triggers stay simple."
+      },
+      {
+        "id": "f2",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The first is ci dot yml. On every pull request, it runs lint, the tests against a Postgres service container, and a small Node.js matrix.",
+        "cap": "The first is ci.yml. On every pull request, it runs lint, the tests against a Postgres service container, and a small Node.js matrix.",
+        "say": "The first is C I dot Y M L. On every pull request, it runs lint, the tests against a Postgres service container, and a small Node J S matrix."
+      },
+      {
+        "id": "f3",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The second is infra dot yml. It runs a Terraform plan on pull requests, and an apply after merge.",
+        "cap": "The second is infra.yml. It runs a Terraform plan on pull requests, and an apply after merge.",
+        "say": "The second is infra dot Y M L. It runs a Terraform plan on pull requests, and an apply after merge."
+      },
+      {
+        "id": "f4",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The third is deploy dot yml. On a push to main, it builds the image, pushes it to GitHub Container Registry, attests it and deploys it.",
+        "cap": "The third is deploy.yml. On a push to main, it builds the image, pushes it to GitHub Container Registry, attests it and deploys it.",
+        "say": "The third is deploy dot Y M L. On a push to main, it builds the image, pushes it to GitHub Container Registry, attests it and deploys it."
+      },
+      {
+        "id": "f5",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The fourth is release dot yml, which turns a version tag into a GitHub Release with generated notes.",
+        "cap": "The fourth is release.yml, which turns a version tag into a GitHub Release with generated notes.",
+        "say": "The fourth is release dot Y M L, which turns a version tag into a GitHub Release with generated notes."
+      },
+      {
+        "id": "d1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Now follow one change through it. You open a pull request, and the CI checks run.",
+        "say": "Now follow one change through it. You open a pull request, and the C I checks run."
+      },
+      {
+        "id": "d2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "A repository ruleset makes those checks required, so nothing reaches main until they pass. That's why the deploy workflow doesn't run the tests again."
+      },
+      {
+        "id": "d3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "When you merge, the push to main builds the image and pushes it. Then the deploy job waits for a reviewer to approve it before it touches production."
+      },
+      {
+        "id": "d4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Later, when you push a version tag such as v one point two point zero, the release workflow runs on its own.",
+        "cap": "Later, when you push a version tag such as v1.2.0, the release workflow runs on its own."
+      },
+      {
+        "id": "g1",
+        "scene": "triggers",
+        "emo": "calm",
+        "text": "Now the triggers. CI runs on pull request with no path filter at all, and that's deliberate.",
+        "say": "Now the triggers. C I runs on pull request with no path filter at all, and that's deliberate."
+      },
+      {
+        "id": "g2",
+        "scene": "triggers",
+        "emo": "calm",
+        "text": "When a path filter skips a required check, the check never reports. It stays pending, and a docs-only pull request can't merge."
+      },
+      {
+        "id": "g3",
+        "scene": "triggers",
+        "emo": "calm",
+        "text": "Terraform plans on pull requests so reviewers see the change, but it only applies after merge, behind its own environment."
+      },
+      {
+        "id": "g4",
+        "scene": "triggers",
+        "emo": "calm",
+        "text": "Images are pushed only on a push to main, never from a pull request. So untested code, or code from a fork, never reaches the registry."
+      },
+      {
+        "id": "g5",
+        "scene": "triggers",
+        "emo": "calm",
+        "text": "And releases run only for tags that start with v, so an ordinary branch push can't create one."
+      },
+      {
+        "id": "k1",
+        "scene": "perms",
+        "emo": "calm",
+        "text": "Next, permissions. At the top, the workflow grants only contents read. Anything more is granted job by job."
+      },
+      {
+        "id": "k2",
+        "scene": "perms",
+        "emo": "calm",
+        "text": "The build job adds packages write to push to the registry, and id-token write with attestations write, so it can sign a provenance attestation.",
+        "say": "The build job adds packages write to push to the registry, and I D token write with attestations write, so it can sign a provenance attestation."
+      },
+      {
+        "id": "k3",
+        "scene": "perms",
+        "emo": "calm",
+        "text": "The deploy job needs build, runs in the production environment, and adds id-token write. That lets azure login use OIDC instead of a stored key.",
+        "cap": "The deploy job needs build, runs in the production environment, and adds id-token write. That lets azure/login use OIDC instead of a stored key.",
+        "say": "The deploy job needs build, runs in the production environment, and adds I D token write. That lets azure login use O I D C instead of a stored key."
+      },
+      {
+        "id": "k4",
+        "scene": "perms",
+        "emo": "calm",
+        "text": "One detail people miss: job-level permissions replace the top-level set, and anything not listed becomes none. That's why each job repeats contents read."
+      },
+      {
+        "id": "p1",
+        "scene": "gates",
+        "emo": "calm",
+        "text": "Now the gates. The production environment has you as a required reviewer, so every deploy pauses on the run page until someone approves it."
+      },
+      {
+        "id": "p2",
+        "scene": "gates",
+        "emo": "calm",
+        "text": "In Entra ID, the federated credential's subject names that environment. Only a job running in production, in this repository, can get an Azure token.",
+        "say": "In Entra I D, the federated credential's subject names that environment. Only a job running in production, in this repository, can get an Azure token."
+      },
+      {
+        "id": "p3",
+        "scene": "gates",
+        "emo": "calm",
+        "text": "The build job attests the image by its digest, and the deploy uses the same commit SHA tag. Anyone can check it with gh attestation verify.",
+        "say": "The build job attests the image by its digest, and the deploy uses the same commit S H A tag. Anyone can check it with G H attestation verify."
+      },
+      {
+        "id": "p4",
+        "scene": "gates",
+        "emo": "calm",
+        "text": "Finally, the deploy workflow has a concurrency group with cancel in progress set to false. A newer deploy waits for the running one to finish, instead of stopping it halfway."
+      },
+      {
+        "id": "m1",
+        "scene": "mistakes",
+        "emo": "calm",
+        "text": "Here are the mistakes reviewers see most often in submissions. The first is permissions write all at the top of the file, instead of scopes per job.",
+        "cap": "Here are the mistakes reviewers see most often in submissions. The first is permissions: write-all at the top of the file, instead of scopes per job."
+      },
+      {
+        "id": "m2",
+        "scene": "mistakes",
+        "emo": "calm",
+        "text": "The second is pushing images on pull requests. The reference pushes only after merge, when the code has passed review and checks."
+      },
+      {
+        "id": "m3",
+        "scene": "mistakes",
+        "emo": "calm",
+        "text": "The third is tagging only latest. With a commit SHA tag you know exactly what is running, and you can roll back by deploying an older tag.",
+        "say": "The third is tagging only latest. With a commit S H A tag you know exactly what is running, and you can roll back by deploying an older tag."
+      },
+      {
+        "id": "m4",
+        "scene": "mistakes",
+        "emo": "calm",
+        "text": "The fourth is a path filter on a required check, which leaves docs-only pull requests stuck as pending."
+      },
+      {
+        "id": "m5",
+        "scene": "mistakes",
+        "emo": "calm",
+        "text": "Two more show up as failed logins: a missing id-token write, and a federated subject that names a branch while the job uses an environment.",
+        "say": "Two more show up as failed logins: a missing I D token write, and a federated subject that names a branch while the job uses an environment."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A deploy job using the production environment fails at Azure login, because no matching federated credential is found. It already has id-token write. What's the likely cause?",
+        "say": "Quick question. A deploy job using the production environment fails at Azure login, because no matching federated credential is found. It already has I D token write. What's the likely cause?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The credential's subject names the main branch. A job that uses an environment presents the environment as its subject, so the credential must name production."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, four files, each with one purpose: CI, infrastructure, deploy and release.",
+        "say": "So, four files, each with one purpose: C I, infrastructure, deploy and release."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Every trigger is chosen on purpose: checks on pull requests, images and deploys only after merge, and releases only from tags."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Permissions start at contents read and grow job by job."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And production is gated by a reviewer, an environment-bound OIDC subject and an attested image.",
+        "say": "And production is gated by a reviewer, an environment-bound O I D C subject and an attested image."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at interview questions on GitHub Actions, and short, clear answers you can give."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Capstone walk-through: the reference solution",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "files",
+        "template": "bullets",
+        "title": "Four files, one purpose each",
+        "items": [
+          "`ci.yml`: lint, tests, **matrix**",
+          "`infra.yml`: Terraform **plan** and apply",
+          "`deploy.yml`: image, attest, **deploy**",
+          "`release.yml`: release from a **tag**"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "second",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "third",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "fourth",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "One change, end to end",
+        "items": [
+          "Pull request -> CI checks",
+          "CI checks -> Merge to main: required",
+          "Merge to main -> Build and push -> Deploy: approval",
+          "Version tag -> Release"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "required",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "builds",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "tag",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "triggers",
+        "template": "bullets",
+        "title": "Why each trigger",
+        "items": [
+          "CI on `pull_request`, with **no** path filter",
+          "Plan on pull requests, **apply** on merge",
+          "Images only on **push** to `main`",
+          "Releases only on tags matching `v*`"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "filter",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "applies",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "main",
+            "action": "show"
+          },
+          {
+            "line": "g5",
+            "keyword": "tags",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "perms",
+        "template": "code",
+        "title": "Permissions per job",
+        "items": [
+          "Job permissions **replace** the top level",
+          "Unlisted scopes become **none**"
+        ],
+        "code": "permissions:\n  contents: read\n\njobs:\n  build:\n    permissions:\n      contents: read\n      packages: write\n      id-token: write\n      attestations: write\n\n  deploy:\n    needs: build\n    environment: production\n    permissions:\n      contents: read\n      id-token: write",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "top",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "build",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "deploy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "gates",
+        "template": "bullets",
+        "title": "The gates on production",
+        "items": [
+          "**Required reviewer** on `production`",
+          "OIDC subject names the **environment**",
+          "**Attestation** on the image digest",
+          "Deploys **queue**, never cancel"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "reviewer",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "subject",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "attests",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "concurrency",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "mistakes",
+        "template": "compare",
+        "title": "Common mistakes in submissions",
+        "items": [
+          "Submission | Reference",
+          "`write-all` at the top | Scopes per job",
+          "Images pushed on pull requests | Pushed only after merge",
+          "Only a `latest` tag | Commit SHA tag",
+          "Path filter on a required check | Required check always runs"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "write",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "pushing",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "latest",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "path",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A production deploy fails at Azure login: no matching federated credential. It has id-token: write. Why?",
+        "items": [
+          "The job lacks `packages: write`",
+          "The subject names the main branch",
+          "The image tag is the commit SHA",
+          "Deploy has no concurrency group"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "subject",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Four** files: CI, infra, deploy, release",
+          "Triggers chosen on **purpose**",
+          "Permissions grow **job by job**",
+          "Reviewer, OIDC subject and **attestation** gate production"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "four",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "trigger",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Permissions",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "production",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Interview questions on GitHub Actions"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

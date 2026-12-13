@@ -1,0 +1,461 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-1e111fd9ca24",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Jobs and dependencies with needs",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Jobs and dependencies with needs | CI/CD with GitHub Actions",
+    "description": "By default, GitHub Actions starts every job in a workflow at the same time. This lesson shows how the needs keyword puts jobs in order, how fan-in and fan-out shape a test, build and deploy graph, and why a failed job causes its dependents to be skipped unless they use always().\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #CICD #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions needs",
+      "GitHub Actions job dependencies",
+      "fan-in fan-out jobs",
+      "if always GitHub Actions",
+      "workflow job graph",
+      "GitHub Actions workflow",
+      "GH-200",
+      "CI/CD pipeline",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-jobs-needs",
+    "title": "Jobs and dependencies with needs",
+    "subtitle": "Put jobs in order, and know what happens when one fails",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You push a change, and your workflow starts lint, test and deploy all at once. The deploy job finishes first and ships code whose tests are still running."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The fix is one small keyword called needs. You'll see how it puts jobs in order, and what happens to the rest of the graph when one job fails."
+      },
+      {
+        "id": "c1",
+        "scene": "parallel",
+        "emo": "calm",
+        "text": "Inside one workflow, every job starts at the same time unless you say otherwise. That is good for speed, but wrong when one job depends on another."
+      },
+      {
+        "id": "c2",
+        "scene": "parallel",
+        "emo": "calm",
+        "text": "Each job also runs on its own fresh runner, which is the machine that executes the job's steps."
+      },
+      {
+        "id": "c3",
+        "scene": "parallel",
+        "emo": "calm",
+        "text": "The needs keyword changes the order. You give a job a list of other job IDs, and it waits until all of them have finished successfully.",
+        "say": "The needs keyword changes the order. You give a job a list of other job I Ds, and it waits until all of them have finished successfully."
+      },
+      {
+        "id": "c4",
+        "scene": "parallel",
+        "emo": "calm",
+        "text": "Keep in mind that needs controls order only. It does not copy files between runners. To pass data along, you use job outputs or artifacts."
+      },
+      {
+        "id": "d1",
+        "scene": "shapes",
+        "emo": "calm",
+        "text": "Here's a common shape. Lint and test have no needs, so they start together and run in parallel."
+      },
+      {
+        "id": "d2",
+        "scene": "shapes",
+        "emo": "calm",
+        "text": "Build lists both of them under needs. Several jobs flowing into one is called fan-in, and build starts only when lint and test have both passed."
+      },
+      {
+        "id": "d3",
+        "scene": "shapes",
+        "emo": "calm",
+        "text": "Then two jobs need build: deploy and a report job. One job feeding several is called fan-out, and those two run in parallel with each other."
+      },
+      {
+        "id": "d4",
+        "scene": "shapes",
+        "emo": "calm",
+        "text": "So the graph reads left to right: parallel checks, one gate, then parallel follow-up work."
+      },
+      {
+        "id": "f1",
+        "scene": "failure",
+        "emo": "calm",
+        "text": "Now the important part. If a job fails, every job that needs it is skipped. It doesn't fail, it simply never starts."
+      },
+      {
+        "id": "f2",
+        "scene": "failure",
+        "emo": "calm",
+        "text": "And the skip travels down the chain. If test fails, build is skipped, and because deploy needs build, deploy is skipped too."
+      },
+      {
+        "id": "f3",
+        "scene": "failure",
+        "emo": "calm",
+        "text": "Sometimes you want a job to run whatever happens, for example to send a notification. Add an if condition with the always function, and the job runs even when its needs failed."
+      },
+      {
+        "id": "f4",
+        "scene": "failure",
+        "emo": "calm",
+        "text": "There's also the failure function, which is true when any job earlier in the chain has failed. That suits an alert or a clean-up job."
+      },
+      {
+        "id": "f5",
+        "scene": "failure",
+        "emo": "calm",
+        "text": "Inside that job, the needs context tells you each needed job's result: success, failure, cancelled or skipped."
+      },
+      {
+        "id": "k1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's part of a workflow. The build job needs lint and test, written as a list in square brackets."
+      },
+      {
+        "id": "k2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The notify job needs build and deploy, and its if condition uses always, so it runs even if something earlier failed."
+      },
+      {
+        "id": "k3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Its step prints the deploy job's result. When everything passes, it prints success. If test fails, build and deploy are skipped, and notify prints the word skipped."
+      },
+      {
+        "id": "g1",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "You can see all of this on the run's summary page in the Actions tab. GitHub draws the jobs as a graph."
+      },
+      {
+        "id": "g2",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "Lines connect each job to the jobs it needs, so you can check the order at a glance."
+      },
+      {
+        "id": "g3",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "Each job shows an icon for passed, failed or skipped, and you select a job to open its logs."
+      },
+      {
+        "id": "m1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "So here's the difference to remember. A plain needs runs a job only when every needed job succeeds, and the job is skipped after any failure upstream."
+      },
+      {
+        "id": "m2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Adding an if condition with always runs the job whatever happens. Use plain needs for build and deploy, and always for notify or clean-up jobs."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Test fails. Build needs test, and deploy needs build. Neither has an if condition. What happens to deploy?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Deploy is skipped. Test failed, so build was skipped, and the skip passes down the chain to deploy."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, jobs run in parallel by default, and needs makes a job wait for the jobs it lists."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Needs controls order, not files. Several jobs into one is fan-in, and one job into several is fan-out."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And when a job fails, its dependents are skipped down the chain, unless they use always."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it in a test repository: make one job fail on purpose, and watch which jobs on the graph are skipped."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Jobs and dependencies with needs",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "parallel",
+        "template": "bullets",
+        "title": "Jobs run in parallel by default",
+        "items": [
+          "Jobs start **at the same time** by default",
+          "Each job gets its **own runner**",
+          "`needs` makes a job **wait** for others",
+          "Order only, **no shared files**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "same",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "runner",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "waits",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "files",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "shapes",
+        "template": "diagram",
+        "title": "Fan-in and fan-out",
+        "items": [
+          "Lint -> Build",
+          "Test -> Build: fan-in",
+          "Build -> Deploy",
+          "Build -> Report: fan-out"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "Lint",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "Several",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "deploy",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "feeding",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "failure",
+        "template": "bullets",
+        "title": "When a needed job fails",
+        "items": [
+          "A failed or skipped job **skips** its dependents",
+          "Skips pass down the **whole chain**",
+          "`if: always()` runs a job **anyway**",
+          "`needs.<job>.result` tells you **what happened**"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "skipped",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "travels",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "always",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "failure",
+            "action": "highlight",
+            "item": 2
+          },
+          {
+            "line": "f5",
+            "keyword": "result",
+            "action": "show",
+            "item": 3
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A build gate and a notify job",
+        "items": [
+          "`needs` takes one ID or a **list**",
+          "`always()` makes notify run **regardless**"
+        ],
+        "code": "jobs:\n  build:\n    needs: [lint, test]\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Building\"\n\n  notify:\n    needs: [build, deploy]\n    if: ${{ always() }}\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Deploy result: ${{ needs.deploy.result }}\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "build",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "notify",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "graph",
+        "template": "bullets",
+        "title": "Reading the job graph",
+        "items": [
+          "Open the run's **summary** page",
+          "Lines show **dependencies**",
+          "Icons show **passed**, failed or skipped",
+          "Select a job to see its **logs**"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "summary",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "Lines",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "icon",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "logs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Plain needs vs needs with always()",
+        "items": [
+          "Plain needs | needs plus if: always()",
+          "Runs only if all needs succeed | Runs whatever the needs result",
+          "Skipped after a failure upstream | Still runs after a failure",
+          "Use for build and deploy | Use for notify or clean-up"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "only",
+            "action": "show"
+          },
+          {
+            "line": "m1",
+            "keyword": "skipped",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Use",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Test fails. Build needs test, deploy needs build, no if conditions. What happens to deploy?",
+        "items": [
+          "Deploy runs, since it only needs build",
+          "Deploy is skipped, because build was skipped",
+          "Deploy waits for test to be re-run",
+          "Deploy fails with a dependency error"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Deploy",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Jobs run in **parallel** unless you add `needs`",
+          "`needs` sets order; **fan-in** and fan-out shape the graph",
+          "Failures **skip** dependents unless `always()`"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "parallel",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Several",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "fails",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

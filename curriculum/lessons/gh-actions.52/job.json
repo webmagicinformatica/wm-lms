@@ -1,0 +1,459 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-1325f0faeed3",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Monitoring and auditing Actions",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Monitoring and auditing Actions | CI/CD with GitHub Actions",
+    "description": "You will learn where GitHub records each answer about Actions: commit history for edits to workflow files, the audit log for changes to settings, secrets and runners, and the run history for what ran. You will also see how usage reports show minutes and storage, and how Actions performance metrics reveal slow, queued or failing workflows.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #GH200 #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions audit log",
+      "Actions performance metrics",
+      "GitHub Actions usage report",
+      "audit log workflows events",
+      "who changed a GitHub workflow",
+      "GitHub organization audit log",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD monitoring",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-monitoring-auditing",
+    "title": "Monitoring and auditing Actions",
+    "subtitle": "Who changed a workflow, what ran, and what it cost",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A deploy workflow ran late last night, and nobody expected it. Your team lead asks two short questions: who changed this workflow, and what exactly ran?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "GitHub records both answers, but they live in different places. You'll see where each one is, and how to read it."
+      },
+      {
+        "id": "p1",
+        "scene": "places",
+        "emo": "calm",
+        "text": "Start with a simple idea. Each question you might ask about Actions has its own place to look."
+      },
+      {
+        "id": "p2",
+        "scene": "places",
+        "emo": "calm",
+        "text": "A workflow file is code, so changes to it show up in the commit history of that file, like any other code change."
+      },
+      {
+        "id": "p3",
+        "scene": "places",
+        "emo": "calm",
+        "text": "Changes to Actions settings, secrets and runners are not commits. They are recorded as events in the audit log."
+      },
+      {
+        "id": "p4",
+        "scene": "places",
+        "emo": "calm",
+        "text": "What ran, when and from which event is in the run history on the Actions tab."
+      },
+      {
+        "id": "p5",
+        "scene": "places",
+        "emo": "calm",
+        "text": "And two views answer the cost and health questions: usage reports for minutes and storage, and performance metrics for speed and failures."
+      },
+      {
+        "id": "a1",
+        "scene": "audit",
+        "emo": "calm",
+        "text": "For an organization, open Settings, then Archive, then Logs, then Audit log. Organization owners can see it."
+      },
+      {
+        "id": "a2",
+        "scene": "audit",
+        "emo": "calm",
+        "text": "Each entry is one event. It records the action name, the actor who did it, the repository and the time."
+      },
+      {
+        "id": "a3",
+        "scene": "audit",
+        "emo": "calm",
+        "text": "For Actions, the workflows category covers runs being created, completed, re-run or cancelled, and deployments approved or rejected."
+      },
+      {
+        "id": "a4",
+        "scene": "audit",
+        "emo": "calm",
+        "text": "Other events record changes to secrets, runners, runner groups and Actions policies. A secret event says that a secret changed, never what its value is."
+      },
+      {
+        "id": "a5",
+        "scene": "audit",
+        "emo": "calm",
+        "text": "You narrow the list with qualifiers: action, actor, repo, and created for a date range. You can also export the results as JSON or CSV.",
+        "say": "You narrow the list with qualifiers: action, actor, repo, and created for a date range. You can also export the results as JSON or C S V."
+      },
+      {
+        "id": "a6",
+        "scene": "audit",
+        "emo": "calm",
+        "text": "On GitHub Enterprise Cloud, you can also read the audit log through the REST API, or stream it to an external system. Check the documentation for what your plan includes."
+      },
+      {
+        "id": "e1",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "Let's trace that late night deploy in a repository called octo-app. First, search the audit log for workflows events in that repository, and for any change to an Actions secret."
+      },
+      {
+        "id": "e2",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "That shows when the run was created and, if the job used a protected environment, who approved the deployment. But it says nothing about what is in the workflow file."
+      },
+      {
+        "id": "e3",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "For that, use git log with the follow and patch options on the workflow file. It lists every commit that touched the file, with the author and the exact change."
+      },
+      {
+        "id": "e4",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "Here, you find a commit that added a manual trigger to the deploy workflow."
+      },
+      {
+        "id": "e5",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "Finally, gh run list shows each run of the workflow with its event, the commit SHA and the result. Now you know who changed it and what ran.",
+        "say": "Finally, G H run list shows each run of the workflow with its event, the commit shah and the result. Now you know who changed it and what ran."
+      },
+      {
+        "id": "m1",
+        "scene": "health",
+        "emo": "calm",
+        "text": "For cost, open Billing and licensing, then Usage, in your organization or personal settings."
+      },
+      {
+        "id": "m2",
+        "scene": "health",
+        "emo": "calm",
+        "text": "Filter to Actions and group by repository to see where the minutes and storage go. You can download the report and open it in a spreadsheet."
+      },
+      {
+        "id": "m3",
+        "scene": "health",
+        "emo": "calm",
+        "text": "For health, the organization's Insights tab can show Actions usage metrics and Actions performance metrics, depending on your plan."
+      },
+      {
+        "id": "m4",
+        "scene": "health",
+        "emo": "calm",
+        "text": "Performance metrics show average run time, average queue time and failure rate, broken down by workflow, job, repository and runner type."
+      },
+      {
+        "id": "m5",
+        "scene": "health",
+        "emo": "calm",
+        "text": "A long queue time points to too few runners. A high failure rate points to flaky tests or a broken step."
+      },
+      {
+        "id": "c1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "These two are easy to mix up. The audit log records changes to settings, secrets and runners, while commit history records edits to the workflow YAML."
+      },
+      {
+        "id": "c2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "The audit log tells you who and when, but never a secret's value. Commit history adds the full diff of what changed."
+      },
+      {
+        "id": "c3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "And the audit log is for organization owners, while anyone who can read the repository can read its history."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A teammate edited the YAML of a deploy workflow. Where do you see who made that change, and exactly what changed?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is the file's commit history. A workflow file is code, so each edit is a commit with an author and a diff. The audit log covers settings, secrets and runners instead."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, workflow file edits live in commit history, while changes to settings, secrets and runners live in the audit log."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The workflows events and the run history tell you what ran, when, and on which commit."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Usage reports show minutes and storage, and performance metrics show run time, queue time and failure rate."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time a run surprises you, first decide which question you are asking, then open the place that holds that answer."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Monitoring and auditing Actions",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "places",
+        "template": "bullets",
+        "title": "One question, one place to look",
+        "items": [
+          "File edits: **commit history**",
+          "Settings, secrets, runners: **audit log**",
+          "What ran: **run history**",
+          "Minutes and storage: **usage reports**",
+          "Speed and failures: **performance metrics**"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "audit",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "run",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "usage",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "performance",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "audit",
+        "template": "bullets",
+        "title": "Reading the audit log",
+        "items": [
+          "**Settings > Archive > Logs > Audit log**",
+          "Each event: **action**, actor, repo, time",
+          "`workflows` events: runs, re-runs, approvals",
+          "Secret, runner and policy **changes**",
+          "Search with `action:` `actor:` `repo:` `created:`"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "Settings",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "entry",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "workflows",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "a5",
+            "keyword": "qualifiers",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "trace",
+        "template": "code",
+        "title": "Tracing an unexpected run",
+        "items": [
+          "Audit log: **settings** and runs",
+          "Git: edits to the **YAML**",
+          "Run list: **event** and commit"
+        ],
+        "code": "# Audit log search box\naction:workflows repo:my-org/octo-app\naction:org.update_actions_secret\n\n# Who edited the workflow file\ngit log --follow -p -- .github/workflows/deploy.yml\n\n# What ran, and on which commit\ngh run list --workflow deploy.yml --json event,headSha,conclusion",
+        "language": "text",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "search",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "git",
+            "action": "show"
+          },
+          {
+            "line": "e5",
+            "keyword": "list",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "health",
+        "template": "bullets",
+        "title": "Cost and health",
+        "items": [
+          "**Billing and licensing > Usage**",
+          "Filter to **Actions**, group by repository",
+          "Insights: **performance metrics**",
+          "Run time, **queue time**, failure rate"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "Billing",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Filter",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "Insights",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "queue",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Audit log vs commit history",
+        "items": [
+          "Audit log | Commit history",
+          "Settings, secrets, runners | Workflow YAML edits",
+          "Who and when, no values | Who, when and the diff",
+          "Organization owners | Anyone who can read the repo"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "records",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "tells",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "owners",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate edited a deploy workflow's YAML. Where do you see who changed it and what changed?",
+        "items": [
+          "The organization audit log",
+          "The file's commit history",
+          "The Actions usage report",
+          "Actions performance metrics"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "commit",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "YAML edits: **commit history**; settings and secrets: **audit log**",
+          "`workflows` events and run history show **what ran**",
+          "Usage reports for **minutes**; metrics for **queue time** and failures"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "edits",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "workflows",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Usage",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

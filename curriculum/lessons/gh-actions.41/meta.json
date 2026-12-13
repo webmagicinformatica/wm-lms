@@ -1,0 +1,29 @@
+{
+  "key": "gh-actions.41",
+  "title": "Environments, approvals and artifact attestations",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will see how GitHub Actions environments gate a production deployment with required reviewers, wait timers and deployment branch rules, and why environment secrets stay locked until those rules pass. You will also understand the SLSA idea of provenance, and how to attest a build with actions/attest-build-provenance and check it with gh attestation verify.",
+    "hashtags": [
+      "GitHubActions",
+      "DevSecOps",
+      "CICD"
+    ],
+    "tags": [
+      "GitHub Actions environments",
+      "required reviewers GitHub Actions",
+      "environment secrets",
+      "artifact attestations",
+      "attest-build-provenance",
+      "gh attestation verify",
+      "SLSA provenance",
+      "GH-200 exam",
+      "software supply chain security",
+      "GitHub Actions",
+      "CI CD"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "key": "gh-actions.15",
+  "title": "Artifacts: upload, download, retention",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Each GitHub Actions job runs on a fresh runner, so build outputs and test reports vanish unless you save them as artifacts. You will see how upload-artifact and download-artifact move files between jobs, why uploaded artifacts are immutable, and how the 90-day default retention can be shortened per upload or per repository. You will also learn three ways to download artifacts: the run page, gh run download and the REST API.",
+    "hashtags": [
+      "GitHubActions",
+      "CICD"
+    ],
+    "tags": [
+      "GitHub Actions artifacts",
+      "upload-artifact",
+      "download-artifact",
+      "artifact retention days",
+      "gh run download",
+      "GitHub Actions REST API",
+      "GH-200 exam",
+      "GitHub Actions tutorial",
+      "CI/CD pipelines",
+      "DevOps"
+    ]
+  }
+}

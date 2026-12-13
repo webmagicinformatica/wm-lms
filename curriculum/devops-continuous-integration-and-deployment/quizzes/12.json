@@ -1,0 +1,116 @@
+{
+  "section": "Capstone and next steps",
+  "title": "Capstone and next steps: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team wants a workflow that builds and publishes a release only when someone pushes a version tag such as `v1.2.0`. Which trigger fits best?",
+      "options": [
+        "`on: pull_request` with a `branches: ['v*']` filter",
+        "`on: workflow_dispatch` with a `choice` input for the tag",
+        "`on: schedule` with a cron that checks for new tags",
+        "`on: push` with a `tags: ['v*']` filter"
+      ],
+      "correct_index": 3,
+      "explanation": "A `push` event with a `tags` filter runs the workflow exactly when a matching tag is pushed. A `pull_request` branch filter matches the pull request's target branch, not a tag, so a tag push would never trigger it."
+    },
+    {
+      "question": "Your pipeline has four jobs: `lint`, `test`, `build` and `deploy`. Lint and test should run in parallel, build should start only when both pass, and deploy should come after build. How should you set `needs`?",
+      "options": [
+        "`deploy` needs `[lint, test]`, and `build` has no `needs`",
+        "`build` needs `[lint, test]`, and `deploy` needs `build`",
+        "`build` needs `lint`, and `deploy` needs `[lint, test]`",
+        "No `needs` at all, because jobs run in the order they are written"
+      ],
+      "correct_index": 1,
+      "explanation": "Jobs with no `needs` run in parallel, so lint and test start together, build waits for both, and deploy waits for build. Leaving out `needs` does not create an order: by default every job starts at the same time."
+    },
+    {
+      "question": "The build job creates a compiled `dist/` folder, and a separate deploy job must deploy exactly those files. What should you use to hand the folder from build to deploy?",
+      "options": [
+        "Upload it as an artifact, then download it in the deploy job",
+        "Save it with `actions/cache` using a key from the lock file",
+        "Pass the folder through a job output with `GITHUB_OUTPUT`",
+        "Write the folder path to `GITHUB_ENV` in the build job"
+      ],
+      "correct_index": 0,
+      "explanation": "Artifacts are for keeping build outputs and passing them between jobs, and they cannot be changed once uploaded. A cache is meant to speed up things like dependency installs and is not guaranteed to be there, so it is the wrong tool for a deployable build."
+    },
+    {
+      "question": "A job's `strategy.matrix` has `os: [ubuntu-latest, windows-latest]` and `node: [20, 22, 24]`. It excludes `{os: windows-latest, node: 20}` and includes `{os: macos-latest, node: 24}`. How many jobs does one run create?",
+      "options": [
+        "4 jobs",
+        "6 jobs",
+        "5 jobs",
+        "7 jobs"
+      ],
+      "correct_index": 1,
+      "explanation": "Two operating systems times three versions gives 6, and the exclude removes one, leaving 5. The include cannot be merged into an existing combination without changing its `os` value, so it adds a new job, giving 6."
+    },
+    {
+      "question": "A platform team wants 20 repositories to run the same multi-job CI pipeline, and wants a fix made in one place to reach every repository without editing each one. What should they build?",
+      "options": [
+        "A reusable workflow triggered by `workflow_call`",
+        "A composite action that each repo adds as a step",
+        "A YAML anchor shared between the repositories' files",
+        "An organization starter workflow that each repo copies"
+      ],
+      "correct_index": 0,
+      "explanation": "A reusable workflow is called, not copied, so callers pick up changes from the referenced ref, and it can contain whole jobs. A starter workflow is copied into each repository once, so later changes to the template do not reach existing copies."
+    },
+    {
+      "question": "A release job runs `gh release create` with the `GITHUB_TOKEN` to create a GitHub Release and upload build files as assets. The workflow sets least-privilege permissions. Which permission must this job have?",
+      "options": [
+        "`packages: write`",
+        "`actions: write`",
+        "`contents: write`",
+        "`id-token: write`"
+      ],
+      "correct_index": 2,
+      "explanation": "Creating a release and uploading its assets writes to the repository's contents, so the job needs `contents: write`. `packages: write` is for pushing images to GitHub Container Registry, not for releases."
+    },
+    {
+      "question": "Your deploy job logs in to Azure with OIDC. The federated credential in Entra ID is set up for the `production` environment. A job without `environment: production` fails to log in. What is the most likely cause?",
+      "options": [
+        "The stored client secret has expired and must be rotated",
+        "The token's subject claim doesn't match the credential",
+        "OIDC login works only on self-hosted runner machines",
+        "The job lacks `packages: write`, which OIDC login needs"
+      ],
+      "correct_index": 1,
+      "explanation": "With OIDC, Azure trusts only tokens whose subject claim matches the federated credential, and that claim names the environment when the job uses one. There is no stored client secret to expire, which is the whole point of OIDC."
+    },
+    {
+      "question": "A workflow runs on `issues: opened`. Which step lets someone who opens an issue run their own shell commands on the runner?",
+      "options": [
+        "`run: echo \"Issue ${{ github.event.issue.number }}\"`",
+        "`run: echo \"$TITLE\"` with `TITLE` set from the issue title in `env:`",
+        "`run: echo \"Run ${{ github.run_id }}\"`",
+        "`run: echo \"${{ github.event.issue.title }}\"`"
+      ],
+      "correct_index": 3,
+      "explanation": "The expression is pasted into the script text before the shell runs, so a title containing quotes and commands becomes code. Passing the title through `env:` keeps it as data in a variable, which is the safe pattern."
+    },
+    {
+      "question": "Deployments to production must pause until a team lead approves them, and must only come from the `main` branch. What should the deploy job use?",
+      "options": [
+        "A `production` environment with required reviewers and branch rules",
+        "A `concurrency` group on the deploy job with `cancel-in-progress`",
+        "A `workflow_dispatch` input that asks who approved the release",
+        "An `if:` condition on the deploy job that checks for the main branch"
+      ],
+      "correct_index": 0,
+      "explanation": "An environment with required reviewers pauses the job until someone approves it, and deployment branch rules limit which branches can deploy. An `if:` check on the branch limits where the job runs but never waits for an approval."
+    },
+    {
+      "question": "On a pull request from a branch in the same repository, the Terraform plan job fails at the step that posts the plan as a PR comment. The log ends with `Resource not accessible by integration` (HTTP 403). The workflow's `permissions` block sets only `contents: read`. What is the cause?",
+      "options": [
+        "The step's YAML indentation is invalid",
+        "A repository secret for the token is missing",
+        "The job's token cannot write to pull requests",
+        "The job's `needs` points to a job that failed"
+      ],
+      "correct_index": 2,
+      "explanation": "A 403 from the API with a limited `permissions` block means the `GITHUB_TOKEN` lacks the scope it needs, so grant write access to pull requests for that job. An indentation error would stop the workflow before any step runs, not produce an API error mid-job."
+    }
+  ]
+}

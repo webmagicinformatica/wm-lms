@@ -1,0 +1,26 @@
+{
+  "key": "gh-actions.49",
+  "title": "Actions policies: allow and deny lists, and required reviewers for actions",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Actions policies let administrators control which actions and reusable workflows can run in an enterprise, organization or repository. You will see how the three policy levels cascade, how allow and block patterns work, and why requiring SHA pinning matters. You will also see how approval for fork pull request workflows protects public repositories.",
+    "hashtags": [
+      "GitHubActions",
+      "DevSecOps"
+    ],
+    "tags": [
+      "GitHub Actions policies",
+      "allowed actions and reusable workflows",
+      "SHA pinning GitHub Actions",
+      "fork pull request workflow approval",
+      "GitHub Actions enterprise settings",
+      "GH-200 exam",
+      "GitHub Actions security",
+      "CI/CD security",
+      "GitHub Actions"
+    ]
+  }
+}

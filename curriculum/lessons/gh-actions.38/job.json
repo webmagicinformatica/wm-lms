@@ -1,0 +1,459 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-7fef214dcdc2",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "GITHUB_TOKEN vs personal access tokens, and least-privilege permissions",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "GITHUB_TOKEN vs personal access tokens, and least-privilege permissions | CI/CD with GitHub Actions",
+    "description": "Every GitHub Actions job gets its own short-lived GITHUB_TOKEN that works only on its own repository. You will see how the read-only default and the permissions block keep each job to the access it needs. You will also learn when to use a fine-grained personal access token or a GitHub App instead.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevSecOps #CICD #WebMagicInformatica",
+    "tags": [
+      "GITHUB_TOKEN permissions",
+      "GitHub Actions permissions block",
+      "least privilege GitHub Actions",
+      "fine-grained personal access token",
+      "GitHub App installation token",
+      "GH-200 exam",
+      "GitHub Actions security",
+      "CI/CD security",
+      "GitHub Actions",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-github-token-least-privilege",
+    "title": "GITHUB_TOKEN vs personal access tokens, and least-privilege permissions",
+    "subtitle": "Give each job only the access it needs",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A workflow that only runs your tests calls a third party action. One day that action is compromised. What can it do to your repository?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The answer depends on the token the job holds. Here you'll see how that token works, how to cut it down to what a job needs, and what to use when a job must reach further."
+      },
+      {
+        "id": "k1",
+        "scene": "token",
+        "emo": "calm",
+        "text": "Every job in GitHub Actions gets its own token, called the GITHUB_TOKEN. GitHub creates it when the job starts, so there's nothing for you to store.",
+        "say": "Every job in GitHub Actions gets its own token, called the GitHub token. GitHub creates it when the job starts, so there's nothing for you to store."
+      },
+      {
+        "id": "k2",
+        "scene": "token",
+        "emo": "calm",
+        "text": "It is short-lived. The token expires when the job finishes, or after a maximum of twenty four hours.",
+        "cap": "It is short-lived. The token expires when the job finishes, or after a maximum of 24 hours."
+      },
+      {
+        "id": "k3",
+        "scene": "token",
+        "emo": "calm",
+        "text": "It can only act on the repository that runs the workflow. It can't push to another repository, even one in the same organization."
+      },
+      {
+        "id": "k4",
+        "scene": "token",
+        "emo": "calm",
+        "text": "Actions like checkout use it for you. In your own run steps, you read it as github dot token, and pass it in through an environment variable.",
+        "cap": "Actions like checkout use it for you. In your own run steps, you read it as github.token, and pass it in through an environment variable."
+      },
+      {
+        "id": "d1",
+        "scene": "default",
+        "emo": "calm",
+        "text": "What the token may do starts with a default. Under Settings, Actions, General, workflow permissions, you choose read-only, or read and write."
+      },
+      {
+        "id": "d2",
+        "scene": "default",
+        "emo": "calm",
+        "text": "Newer repositories and organizations start with read-only. Older ones may still allow write, so check yours, and keep it at read-only where you can."
+      },
+      {
+        "id": "d3",
+        "scene": "default",
+        "emo": "calm",
+        "text": "Then, in the workflow file, the permissions key sets the exact rights. You can place it at the top for every job, or inside one job."
+      },
+      {
+        "id": "d4",
+        "scene": "default",
+        "emo": "calm",
+        "text": "Common scopes include contents, issues, pull requests, packages, and id token, which cloud login with OIDC needs. Each one takes read, write or none.",
+        "cap": "Common scopes include contents, issues, pull-requests, packages, and id-token, which cloud login with OIDC needs. Each one takes read, write or none."
+      },
+      {
+        "id": "d5",
+        "scene": "default",
+        "emo": "calm",
+        "text": "Here's the rule that surprises people. As soon as you list one permission, every scope you don't list is set to none."
+      },
+      {
+        "id": "d6",
+        "scene": "default",
+        "emo": "calm",
+        "text": "And a permissions block inside a job replaces the top level block for that job. It doesn't add to it."
+      },
+      {
+        "id": "c1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a release workflow. At the top, contents read is the safe baseline for every job.",
+        "cap": "Here's a release workflow. At the top, contents: read is the safe baseline for every job."
+      },
+      {
+        "id": "c2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The test job lists nothing of its own, so it inherits read-only access. A compromised action in that job can read your code, but it can't change it."
+      },
+      {
+        "id": "c3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The release job needs to create a GitHub release, so it raises contents to write, for that job only. The gh command reads the token from GH_TOKEN.",
+        "say": "The release job needs to create a GitHub release, so it raises contents to write, for that job only. The G H command reads the token from G H token."
+      },
+      {
+        "id": "c4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "To check the result, open a run and expand Set up job. It lists the GITHUB_TOKEN permissions the job really received.",
+        "say": "To check the result, open a run and expand Set up job. It lists the GitHub token permissions the job really received."
+      },
+      {
+        "id": "b1",
+        "scene": "beyond",
+        "emo": "calm",
+        "text": "Sometimes the job token isn't enough. The first case is another repository, for example pushing generated docs to a separate docs repository."
+      },
+      {
+        "id": "b2",
+        "scene": "beyond",
+        "emo": "calm",
+        "text": "The second case is starting another workflow. Pushes and pull requests made with the GITHUB_TOKEN don't trigger new runs. That prevents accidental loops.",
+        "say": "The second case is starting another workflow. Pushes and pull requests made with the GitHub token don't trigger new runs. That prevents accidental loops."
+      },
+      {
+        "id": "b3",
+        "scene": "beyond",
+        "emo": "calm",
+        "text": "Workflow dispatch and repository dispatch events are the exceptions. For anything else, you need a different credential.",
+        "cap": "workflow_dispatch and repository_dispatch events are the exceptions. For anything else, you need a different credential."
+      },
+      {
+        "id": "b4",
+        "scene": "beyond",
+        "emo": "calm",
+        "text": "You have two good options: a fine-grained personal access token, or a GitHub App."
+      },
+      {
+        "id": "p1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "A fine-grained personal access token belongs to a user. You pick the repositories it can reach, its permissions, and an expiry date."
+      },
+      {
+        "id": "p2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "A GitHub App belongs to the organization, not a person. You install it on the repositories it needs, and the job asks for a short-lived installation token each time it runs."
+      },
+      {
+        "id": "p3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "If the person who made a personal token leaves, the token stops working. The app doesn't depend on one person, so it suits team automation."
+      },
+      {
+        "id": "p4",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Whichever you choose, store it as a secret. And avoid classic personal access tokens, because their scopes are broad and they can reach every repository the user can."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A workflow sets contents read at the top. One job runs gh issue create, and fails with resource not accessible by integration. What's the smallest fix?",
+        "cap": "Quick question. A workflow sets contents: read at the top. One job runs gh issue create, and fails with \"Resource not accessible by integration\". What's the smallest fix?",
+        "say": "Quick question. A workflow sets contents read at the top. One job runs G H issue create, and fails with resource not accessible by integration. What's the smallest fix?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Add issues write to that job's permissions. Listing contents read set every other scope to none, and the other choices either change nothing or give far more access than the job needs.",
+        "cap": "Add issues: write to that job's permissions. Listing contents: read set every other scope to none, and the other choices either change nothing or give far more access than the job needs."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the GITHUB_TOKEN is created for each job, works on one repository, and expires when the job ends.",
+        "say": "So, the GitHub token is created for each job, works on one repository, and expires when the job ends."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Start from a read-only default, and use the permissions block to raise only the jobs that need more."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Remember that listing one scope sets the rest to none, and a job block replaces the top level block."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "When you must cross repositories, use a GitHub App or a fine-grained personal access token, not a classic one."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you move on, open one of your own workflows and give each job only the permissions it really needs."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "GITHUB_TOKEN vs personal access tokens, and least-privilege permissions",
+        "items": [
+          "Give each job only the access it needs"
+        ],
+        "cues": []
+      },
+      {
+        "id": "token",
+        "template": "bullets",
+        "title": "The GITHUB_TOKEN",
+        "items": [
+          "Created **per job**, automatically",
+          "Expires when the **job ends**",
+          "Works on **one repository** only",
+          "Read it as `github.token`"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "creates",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "expires",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "only",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "read",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "default",
+        "template": "bullets",
+        "title": "Start from read-only",
+        "items": [
+          "Settings default: **read-only** or read and write",
+          "`permissions:` at workflow or **job** level",
+          "Unlisted scopes become **none**",
+          "A job block **replaces** the top-level block"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "choose",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "permissions",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "none",
+            "action": "show"
+          },
+          {
+            "line": "d6",
+            "keyword": "replaces",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Least privilege in practice",
+        "items": [
+          "Baseline: `contents: read`",
+          "Raise **only** the job that writes"
+        ],
+        "code": "permissions:\n  contents: read\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n      - run: npm ci && npm test\n\n  release:\n    needs: test\n    runs-on: ubuntu-latest\n    permissions:\n      contents: write\n    steps:\n      - run: gh release create \"$GITHUB_REF_NAME\" --generate-notes\n        env:\n          GH_TOKEN: ${{ github.token }}\n          GH_REPO: ${{ github.repository }}",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "top",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "test",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "release",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "beyond",
+        "template": "bullets",
+        "title": "When the job token is not enough",
+        "items": [
+          "Writing to **another repository**",
+          "Starting **another workflow** from a push",
+          "Use a **GitHub App** or a **fine-grained** token"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "another",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "starting",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "options",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Fine-grained token vs GitHub App",
+        "items": [
+          "Fine-grained PAT | GitHub App",
+          "Belongs to a user | Belongs to the organization",
+          "Repos and expiry you pick | Repos where it is installed",
+          "Valid until it expires | Short-lived token per run",
+          "Stops if the user leaves | Not tied to a person"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "belongs",
+            "action": "show"
+          },
+          {
+            "line": "p1",
+            "keyword": "pick",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "installation",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "leaves",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "With contents: read at the top, gh issue create fails. What is the smallest fix?",
+        "items": [
+          "Use a classic personal access token instead",
+          "Add issues: write to that job's permissions",
+          "Set the repository default to read and write",
+          "Re-run the job with debug logging turned on"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Add",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "The token is **per job**, one repository, short-lived",
+          "Read-only default, raise only the jobs that **need** it",
+          "Unlisted scopes are **none**; job blocks **replace**",
+          "Cross repos with a **GitHub App** or fine-grained token"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "created",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "listing",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "cross",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

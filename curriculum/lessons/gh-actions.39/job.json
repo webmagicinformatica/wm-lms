@@ -1,0 +1,471 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-c594103c61eb",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "OIDC to Azure and AWS in practice",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "OIDC to Azure and AWS in practice | CI/CD with GitHub Actions",
+    "description": "You will see the three pieces every GitHub Actions OIDC login needs: the id-token write permission, a trust rule in the cloud, and a matching subject claim. The lesson walks through a federated credential in Microsoft Entra ID and an IAM role trust policy in AWS, with the workflow YAML for each. You will also learn why adding an environment to a job changes the subject and can break a branch-based credential.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #OIDC #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions OIDC Azure",
+      "GitHub Actions OIDC AWS",
+      "Entra ID federated credential",
+      "AWS IAM role trust policy",
+      "id-token write permission",
+      "OIDC subject claim",
+      "keyless cloud deployment",
+      "GitHub Actions security",
+      "GH-200 exam",
+      "CI/CD pipelines",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-oidc-azure-aws-practice",
+    "title": "OIDC to Azure and AWS in practice",
+    "subtitle": "Federated credentials, trust policies and the subject claim",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your deploy job used to sign in to the cloud with a key stored as a repository secret. You've deleted that key, and now the job has to prove who it is some other way."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here's how to wire up OpenID Connect, or OIDC, for Azure and for AWS, and how to choose the one claim that decides which jobs get in.",
+        "say": "Here's how to wire up OpenID Connect, or O I D C, for Azure and for A W S, and how to choose the one claim that decides which jobs get in."
+      },
+      {
+        "id": "c1",
+        "scene": "pieces",
+        "emo": "calm",
+        "text": "Every OIDC setup has three pieces, and a failed login almost always means one of them is missing.",
+        "say": "Every O I D C setup has three pieces, and a failed login almost always means one of them is missing."
+      },
+      {
+        "id": "c2",
+        "scene": "pieces",
+        "emo": "calm",
+        "text": "First, the workflow needs the id-token write permission. Without it, the job can't ask GitHub for a token at all.",
+        "say": "First, the workflow needs the I D token write permission. Without it, the job can't ask GitHub for a token at all."
+      },
+      {
+        "id": "c3",
+        "scene": "pieces",
+        "emo": "calm",
+        "text": "Second, the cloud must trust GitHub's token issuer. In Azure that's a federated credential, and in AWS it's an identity provider plus a role trust policy.",
+        "say": "Second, the cloud must trust GitHub's token issuer. In Azure that's a federated credential, and in A W S it's an identity provider plus a role trust policy."
+      },
+      {
+        "id": "c4",
+        "scene": "pieces",
+        "emo": "calm",
+        "text": "Third, the token's subject claim must match what the cloud expects. When all three line up, the job gets short-lived credentials, and no key is ever stored."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "When the job reaches its login step, the login action asks GitHub's OIDC provider for a signed token.",
+        "say": "When the job reaches its login step, the login action asks GitHub's O I D C provider for a signed token."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "The token says which repository, branch, environment and workflow the job is running for. The action sends it to the cloud's token service."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "The cloud checks three things against its trust rule: the issuer, which is GitHub, the audience, which names the cloud, and the subject."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "If they match, the cloud returns short-lived credentials for the role you allowed. If not, the login fails, and re-running won't help."
+      },
+      {
+        "id": "a1",
+        "scene": "azure",
+        "emo": "calm",
+        "text": "In Azure, the identity is an app registration in Microsoft Entra ID, or a user-assigned managed identity.",
+        "say": "In Azure, the identity is an app registration in Microsoft Entra I D, or a user-assigned managed identity."
+      },
+      {
+        "id": "a2",
+        "scene": "azure",
+        "emo": "calm",
+        "text": "Open it, go to Certificates and secrets, then the Federated credentials tab, and choose Add credential with the GitHub Actions scenario."
+      },
+      {
+        "id": "a3",
+        "scene": "azure",
+        "emo": "calm",
+        "text": "You enter your organization and repository, then an entity type: environment, branch, pull request or tag. That choice builds the subject for you."
+      },
+      {
+        "id": "a4",
+        "scene": "azure",
+        "emo": "calm",
+        "text": "Finally, give the identity a role, such as Contributor on one resource group, at the narrowest scope that still lets the deploy work."
+      },
+      {
+        "id": "y1",
+        "scene": "azure-yaml",
+        "emo": "calm",
+        "text": "Here's the workflow side. The permissions block grants id-token write, and contents read, because any permission you don't list becomes none.",
+        "say": "Here's the workflow side. The permissions block grants I D token write, and contents read, because any permission you don't list becomes none."
+      },
+      {
+        "id": "y2",
+        "scene": "azure-yaml",
+        "emo": "calm",
+        "text": "The job targets the production environment, and the login action takes three IDs: client, tenant and subscription.",
+        "say": "The job targets the production environment, and the login action takes three I Ds: client, tenant and subscription."
+      },
+      {
+        "id": "y3",
+        "scene": "azure-yaml",
+        "emo": "calm",
+        "text": "None of them is a secret. They're identifiers, so you can keep them as configuration variables, and there's no password anywhere in the file."
+      },
+      {
+        "id": "w1",
+        "scene": "aws-trust",
+        "emo": "calm",
+        "text": "In AWS, you first add an identity provider in IAM. The provider URL is GitHub's token issuer, and the audience is the AWS security token service.",
+        "say": "In A W S, you first add an identity provider in I A M. The provider U R L is GitHub's token issuer, and the audience is the A W S security token service."
+      },
+      {
+        "id": "w2",
+        "scene": "aws-trust",
+        "emo": "calm",
+        "text": "Then you create a role with a web identity trust. Its trust policy lets that provider call assume role with web identity."
+      },
+      {
+        "id": "w3",
+        "scene": "aws-trust",
+        "emo": "calm",
+        "text": "The conditions do the real work. The audience must be the token service, and the subject must name your repository and environment."
+      },
+      {
+        "id": "w4",
+        "scene": "aws-trust",
+        "emo": "calm",
+        "text": "Never leave the subject condition out, and avoid wide wildcards. Without it, a token from any repository on GitHub passes the audience check."
+      },
+      {
+        "id": "w5",
+        "scene": "aws-trust",
+        "emo": "calm",
+        "text": "In the workflow, the configure AWS credentials action takes the role's ARN and a region, with the same id-token write permission.",
+        "say": "In the workflow, the configure A W S credentials action takes the role's A R N and a region, with the same I D token write permission."
+      },
+      {
+        "id": "s1",
+        "scene": "subject",
+        "emo": "calm",
+        "text": "The subject is the part people get wrong most often. Without an environment, it names the branch, like repo, my-org slash octo-app, ref, refs heads main.",
+        "cap": "The subject is the part people get wrong most often. Without an environment, it names the branch, like repo:my-org/octo-app:ref:refs/heads/main."
+      },
+      {
+        "id": "s2",
+        "scene": "subject",
+        "emo": "calm",
+        "text": "As soon as the job sets an environment, the subject names the environment instead, and a branch-based credential no longer matches."
+      },
+      {
+        "id": "s3",
+        "scene": "subject",
+        "emo": "calm",
+        "text": "Tying trust to an environment is usually safer, because only jobs that target it get in, and its reviewers and branch rules run first."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your Azure federated credential uses the entity type branch, for main. You add environment production to the deploy job, and login starts failing. Why?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. The subject now names the environment. Add a federated credential for the production environment, and the login works again."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the job needs id-token write before it can request a token.",
+        "say": "So, the job needs I D token write before it can request a token."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Azure trusts the token through a federated credential in Entra ID, and AWS through an identity provider and a role trust policy.",
+        "say": "Azure trusts the token through a federated credential in Entra I D, and A W S through an identity provider and a role trust policy."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And the subject claim decides which jobs get in. Tie it to an environment where you can, and never leave it out."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "When you set this up yourself, write down the exact subject your job sends, and check it first whenever a login fails."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "OIDC to Azure and AWS in practice",
+        "items": [
+          "Federated credentials, trust policies and the subject claim"
+        ],
+        "cues": []
+      },
+      {
+        "id": "pieces",
+        "template": "bullets",
+        "title": "Three pieces to wire up",
+        "items": [
+          "Workflow: **`id-token: write`**",
+          "Cloud: **trust** for GitHub's token issuer",
+          "Match: the token's **subject** claim",
+          "Result: **short-lived** credentials, no stored key"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "permission",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "trust",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "subject",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "credentials",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "The token exchange",
+        "items": [
+          "Job -> GitHub OIDC provider: request token",
+          "Job -> Cloud: present token",
+          "Cloud -> Trust rule: check iss, aud, sub",
+          "Cloud -> Job: short-lived credentials"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "asks",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "sends",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "checks",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "returns",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "azure",
+        "template": "bullets",
+        "title": "Azure: a federated credential in Entra ID",
+        "items": [
+          "App registration or **user-assigned managed identity**",
+          "Federated credentials: **Add credential**",
+          "Entity type: **Environment**, Branch, Pull request or Tag",
+          "Role assignment at the **narrowest scope**"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "registration",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "Federated",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "entity",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "role",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "azure-yaml",
+        "template": "code",
+        "title": "Azure login with OIDC",
+        "items": [
+          "**`id-token: write`** lets the job request a token",
+          "Three IDs as **variables**, not secrets"
+        ],
+        "code": "permissions:\n  id-token: write\n  contents: read\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    environment: production\n    steps:\n      - uses: azure/login@v2\n        with:\n          client-id: ${{ vars.AZURE_CLIENT_ID }}\n          tenant-id: ${{ vars.AZURE_TENANT_ID }}\n          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}\n      - run: az account show",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "y1",
+            "keyword": "permissions",
+            "action": "show"
+          },
+          {
+            "line": "y2",
+            "keyword": "production",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "aws-trust",
+        "template": "code",
+        "title": "AWS: the role trust policy",
+        "items": [
+          "**aud**: sts.amazonaws.com",
+          "**sub**: your repository and environment"
+        ],
+        "code": "{\n  \"Effect\": \"Allow\",\n  \"Principal\": {\n    \"Federated\": \"arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com\"\n  },\n  \"Action\": \"sts:AssumeRoleWithWebIdentity\",\n\n  \"Condition\": {\n    \"StringEquals\": {\n      \"token.actions.githubusercontent.com:aud\": \"sts.amazonaws.com\",\n      \"token.actions.githubusercontent.com:sub\": \"repo:my-org/octo-app:environment:production\"\n    }\n  }\n}",
+        "language": "json",
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "trust",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "conditions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "subject",
+        "template": "compare",
+        "title": "Subject claim: branch or environment",
+        "items": [
+          "Branch | Environment",
+          "`ref:refs/heads/main` | `environment:production`",
+          "Any job on that branch | Only jobs that target it",
+          "No approval gate | Reviewers and branch rules apply"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "only",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "reviewers",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your federated credential is for branch main. You add environment: production and login fails. Why?",
+        "items": [
+          "Environments block OIDC tokens",
+          "The subject now names the environment",
+          "The client ID must become a secret",
+          "`id-token: write` is reset by environments"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "subject",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**`id-token: write`** lets the job request a token",
+          "Azure: **federated credential**; AWS: **trust policy**",
+          "The **subject** claim decides which jobs get in"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "needs",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Azure",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "subject",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

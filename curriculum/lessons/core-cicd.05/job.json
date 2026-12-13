@@ -1,0 +1,542 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-b752aa02553b",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Deployment strategies: rolling, blue/green, canary and feature flags",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Deployment strategies: rolling, blue/green, canary and feature flags | CI/CD with GitHub Actions",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-cicd-deployment-strategies",
+    "title": "Deployment strategies: rolling, blue/green, canary and feature flags",
+    "subtitle": "How a new version replaces the old one, and how you get back",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've finished a new version. The tests pass and the build is ready. Now the question is how it reaches your users without an outage, and how you get back if something is wrong."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The answer is a deployment strategy. You'll look at four of them, rolling, blue green, canary and feature flags, and at how to plan the rollback for each.",
+        "cap": "The answer is a deployment strategy. You'll look at four of them, rolling, blue/green, canary and feature flags, and at how to plan the rollback for each."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "The simplest way to deploy is to stop everything, copy the new version and start it again. Users see errors while it restarts, and a bad release reaches everyone at once."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A deployment strategy replaces the old version in a more controlled way. It answers three questions."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "How many users see the new version first? How long do old and new run side by side? And how fast can you go back?"
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "That last part is the rollback: returning to the last version that worked. Plan it before you deploy, not during an incident."
+      },
+      {
+        "id": "r1",
+        "scene": "rolling",
+        "emo": "calm",
+        "text": "In a rolling update, you replace copies of your app a few at a time. Say you run four copies behind a load balancer, which spreads requests across them."
+      },
+      {
+        "id": "r2",
+        "scene": "rolling",
+        "emo": "calm",
+        "text": "The platform starts one new copy and waits until its health check passes. Then it removes one old copy, and repeats until all four run the new version."
+      },
+      {
+        "id": "r3",
+        "scene": "rolling",
+        "emo": "calm",
+        "text": "You need no spare environment, so it costs little. But for a while, old and new versions serve users together, so they must work with each other."
+      },
+      {
+        "id": "r4",
+        "scene": "rolling",
+        "emo": "calm",
+        "text": "To roll back, you roll again in the other direction, and that takes about as long as the rollout did."
+      },
+      {
+        "id": "b1",
+        "scene": "bluegreen",
+        "emo": "calm",
+        "text": "Blue green deployment keeps two full environments. Blue runs the current version and takes all the traffic.",
+        "cap": "Blue/green deployment keeps two full environments. Blue runs the current version and takes all the traffic."
+      },
+      {
+        "id": "b2",
+        "scene": "bluegreen",
+        "emo": "calm",
+        "text": "You deploy the new version to green, which no users reach yet, and you test it there with the real configuration."
+      },
+      {
+        "id": "b3",
+        "scene": "bluegreen",
+        "emo": "calm",
+        "text": "When you're happy, you switch the router or load balancer so all traffic goes to green, in one step."
+      },
+      {
+        "id": "b4",
+        "scene": "bluegreen",
+        "emo": "calm",
+        "text": "Blue stays running, untouched. If green misbehaves, you switch back, and that takes about as long as the first switch."
+      },
+      {
+        "id": "b5",
+        "scene": "bluegreen",
+        "emo": "calm",
+        "text": "The cost is two full environments for a while, and both must share any database safely."
+      },
+      {
+        "id": "k1",
+        "scene": "canary",
+        "emo": "calm",
+        "text": "A canary release sends a small share of real traffic to the new version first. The name comes from the canary birds that miners once used as an early warning."
+      },
+      {
+        "id": "k2",
+        "scene": "canary",
+        "emo": "calm",
+        "text": "For example, your router sends five percent of requests to the new version, and the rest still go to the old one.",
+        "cap": "For example, your router sends 5% of requests to the new version, and the rest still go to the old one."
+      },
+      {
+        "id": "k3",
+        "scene": "canary",
+        "emo": "calm",
+        "text": "You watch the numbers you agreed on before the release: the error rate, the response time, and failed health checks."
+      },
+      {
+        "id": "k4",
+        "scene": "canary",
+        "emo": "calm",
+        "text": "If they stay normal, you raise the share in steps, for example to twenty five percent, then fifty, then all traffic.",
+        "cap": "If they stay normal, you raise the share in steps, for example to 25%, then 50%, then all traffic."
+      },
+      {
+        "id": "k5",
+        "scene": "canary",
+        "emo": "calm",
+        "text": "If they get worse, you send all traffic back to the old version. Only that small share of users ever saw the problem."
+      },
+      {
+        "id": "f1",
+        "scene": "flags",
+        "emo": "calm",
+        "text": "The first three strategies move a new version of the code. A feature flag works differently. It's a switch inside the code that turns a feature on or off while the app runs."
+      },
+      {
+        "id": "f2",
+        "scene": "flags",
+        "emo": "calm",
+        "text": "You deploy the code with the new feature switched off. So deploying and releasing become two separate steps."
+      },
+      {
+        "id": "f3",
+        "scene": "flags",
+        "emo": "calm",
+        "text": "Later, you turn the feature on for your team, then for some users, then for everyone, without another deployment."
+      },
+      {
+        "id": "f4",
+        "scene": "flags",
+        "emo": "calm",
+        "text": "If the feature causes trouble, you turn the flag off. That's often the fastest rollback of all, because nothing is redeployed."
+      },
+      {
+        "id": "f5",
+        "scene": "flags",
+        "emo": "calm",
+        "text": "The cost is extra code paths to test, and old flags you must remove once a feature is fully released."
+      },
+      {
+        "id": "p1",
+        "scene": "rollback",
+        "emo": "calm",
+        "text": "Whichever strategy you choose, write the rollback plan before you deploy. Start by defining bad as numbers, such as an error rate you won't accept."
+      },
+      {
+        "id": "p2",
+        "scene": "rollback",
+        "emo": "calm",
+        "text": "Decide who or what makes the call. It might be a person on call, or an automated check that stops the rollout."
+      },
+      {
+        "id": "p3",
+        "scene": "rollback",
+        "emo": "calm",
+        "text": "Keep the previous version ready to run. If it's a container image or a build artifact, keep it, and know its exact tag."
+      },
+      {
+        "id": "p4",
+        "scene": "rollback",
+        "emo": "calm",
+        "text": "Be careful with databases. Code is easy to roll back, but data changes are not. Make schema changes in steps, so the old and new versions both work with them."
+      },
+      {
+        "id": "p5",
+        "scene": "rollback",
+        "emo": "calm",
+        "text": "This is often called expand and contract: add the new column first, move the code over, and remove the old column only in a later release."
+      },
+      {
+        "id": "p6",
+        "scene": "rollback",
+        "emo": "calm",
+        "text": "And finally, practise the rollback before you need it."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A new checkout page went out to every server behind a feature flag, and the flag is on. Ten minutes later, users report checkout errors. What's the fastest safe way back?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Turn the flag off. The old checkout path is still in the code, so users get it back at once, with no redeployment."
+      },
+      {
+        "id": "s1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a deployment strategy controls how a new version replaces the old one, and how you get back."
+      },
+      {
+        "id": "s2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A rolling update replaces copies a few at a time. Blue green switches all traffic between two environments in one step.",
+        "cap": "A rolling update replaces copies a few at a time. Blue/green switches all traffic between two environments in one step."
+      },
+      {
+        "id": "s3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A canary sends a small share of traffic first, and widens only while the numbers stay healthy. Feature flags separate deploying from releasing."
+      },
+      {
+        "id": "s4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And whichever you pick, plan the rollback before you deploy, including your database changes."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before your next release, write down three things: what bad looks like, who decides, and the exact steps to go back."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Deployment strategies: rolling, blue/green, canary and feature flags",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What a strategy decides",
+        "items": [
+          "Stop all and redeploy: **downtime**, all at once",
+          "Who sees the **new version** first",
+          "How long **old and new** run together",
+          "How fast you can **roll back**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "stop",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "users",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "side",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "rollback",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rolling",
+        "template": "diagram",
+        "title": "Rolling update",
+        "items": [
+          "Load balancer -> Old version",
+          "Load balancer -> New version: one copy at a time",
+          "Old version -> New version: replaced in steps",
+          "New version -> Old version: roll back"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "load",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "starts",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "repeats",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "back",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "bluegreen",
+        "template": "diagram",
+        "title": "Blue/green deployment",
+        "items": [
+          "Router -> Blue (current version): all traffic",
+          "Green (new version)",
+          "Router -> Green (new version): switch",
+          "Green (new version) -> Blue (current version): roll back"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "traffic",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "deploy",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "switch",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "back",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "canary",
+        "template": "diagram",
+        "title": "A canary release, step by step",
+        "items": [
+          "Router -> New version: 5% of traffic",
+          "Router -> Old version: the rest",
+          "New version -> Metrics: errors, latency, health",
+          "Metrics -> Widen: 25%, 50%, all",
+          "Metrics -> Roll back: all traffic to old"
+        ],
+        "cues": [
+          {
+            "line": "k2",
+            "keyword": "five",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "rest",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "watch",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "raise",
+            "action": "show"
+          },
+          {
+            "line": "k5",
+            "keyword": "back",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flags",
+        "template": "bullets",
+        "title": "Feature flags",
+        "items": [
+          "A **switch** in the code, read at run time",
+          "**Deploy** with the feature off",
+          "Turn it on for **some users**, then all",
+          "Roll back by turning the **flag off**",
+          "Remove old flags: they add **code paths**"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "switch",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "deploy",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "users",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "flag",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "old",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rollback",
+        "template": "bullets",
+        "title": "Plan the rollback first",
+        "items": [
+          "Define **bad** as numbers before you deploy",
+          "Decide **who** makes the call",
+          "Keep the **previous version** ready",
+          "**Expand and contract** database changes",
+          "**Practise** the rollback"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "bad",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "who",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "previous",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "expand",
+            "action": "show"
+          },
+          {
+            "line": "p6",
+            "keyword": "practise",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A flagged checkout page is failing on every server. What is the fastest safe way back?",
+        "items": [
+          "Redeploy the previous version everywhere",
+          "Turn the checkout feature flag off",
+          "Start a canary release of a fix",
+          "Roll the servers back one at a time"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "flag",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A strategy controls **rollout** and **rollback**",
+          "**Rolling**: a few at a time. **Blue/green**: one switch",
+          "**Canary**: small share first. **Flags**: release separately",
+          "Plan the **rollback** first, database included"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "strategy",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "rolling",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "canary",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "plan",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

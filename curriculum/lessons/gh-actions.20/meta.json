@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.20",
+  "title": "Reading and re-running matrix failures",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "When a matrix job fails in GitHub Actions, the job name tells you which combination of values broke and why other jobs may show as cancelled. You will see when to use Re-run failed jobs and when to re-run a single job, and why every re-run uses the original commit. You will also learn how to add debug logging to a re-run from the web UI or the GitHub CLI.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps",
+      "CICD"
+    ],
+    "tags": [
+      "re-run failed jobs GitHub Actions",
+      "GitHub Actions matrix failure",
+      "matrix job names",
+      "GitHub Actions debug logging",
+      "gh run rerun",
+      "fail-fast matrix",
+      "GH-200 exam",
+      "GitHub Actions troubleshooting",
+      "GitHub Actions",
+      "WebMagic Informatica"
+    ]
+  }
+}

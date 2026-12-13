@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.31",
+  "title": "Action types: JavaScript, Docker container and composite",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "GitHub Actions lets you build your own actions in three ways: JavaScript, Docker container and composite. You will see how each type differs in start-up speed, runner operating system support and the way it ships dependencies. You will also learn how to read the type from the runs section of action.yml and how to pick the right type for a task.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps",
+      "CICD"
+    ],
+    "tags": [
+      "GitHub Actions action types",
+      "composite action",
+      "JavaScript action",
+      "Docker container action",
+      "action.yml runs using",
+      "GH-200 exam",
+      "custom GitHub Actions",
+      "GitHub Actions",
+      "CI/CD",
+      "DevOps"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.27",
+  "title": "Starter workflows and organization templates",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Learn how workflow templates, also called starter workflows, give every new repository an approved starting point from the New workflow page. You will see how to publish organization templates in the workflow-templates folder of the .github repository with a matching properties.json metadata file. You will also understand who can see private templates and why a template is a copy rather than a link.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps",
+      "CICD"
+    ],
+    "tags": [
+      "GitHub Actions organization workflow templates",
+      "workflow-templates folder",
+      "starter workflows GitHub",
+      "properties.json metadata file",
+      "default-branch placeholder",
+      "GitHub .github repository",
+      "GH-200 exam prep",
+      "GitHub Actions",
+      "CI/CD pipelines",
+      "DevOps"
+    ]
+  }
+}

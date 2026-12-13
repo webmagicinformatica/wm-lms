@@ -1,0 +1,468 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-ffae91d34eaa",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Script injection and untrusted input",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Script injection and untrusted input | CI/CD with GitHub Actions",
+    "description": "You will see why event text such as an issue title, a comment or a branch name becomes code when you place it in an expression inside a run step of a GitHub Actions workflow. A harmless demo shows the attack, then the fix: pass the value through an environment variable and quote it. You will also learn where else to look, why vetted actions help, and how minimal permissions limit the damage.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions script injection",
+      "github.event.issue.title injection",
+      "untrusted input in workflows",
+      "GitHub Actions env variable fix",
+      "GitHub Actions security",
+      "GH-200 exam",
+      "workflow security",
+      "CI/CD security",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-script-injection",
+    "title": "Script injection and untrusted input",
+    "subtitle": "Why event text in a run step can become code, and how to keep it as data",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Someone opens an issue in your repository. The title looks a little strange. A minute later, your workflow has run their command on your runner."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here's how that happens, how to spot it in a workflow file, and the small change that stops it."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Many workflows react to things that anyone can create, such as a new issue, a comment or a pull request."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "That event data includes text the author chose freely: the issue title, the body, a branch name, a commit message. Treat all of it as untrusted input."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Script injection happens when that text ends up inside a run step, and the shell executes part of it as a command."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "The command then runs with whatever the job can reach: the GITHUB_TOKEN, any secrets the job uses, and the network.",
+        "say": "The command then runs with whatever the job can reach: the GitHub token, any secrets the job uses, and the network."
+      },
+      {
+        "id": "b1",
+        "scene": "build",
+        "emo": "calm",
+        "text": "The key detail is the order of events. Expressions in double curly braces are evaluated by the runner before your script starts."
+      },
+      {
+        "id": "b2",
+        "scene": "build",
+        "emo": "calm",
+        "text": "The runner pastes the result straight into the script text. It doesn't escape quotes or special characters."
+      },
+      {
+        "id": "b3",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Then the shell reads that text. It can't tell which parts you wrote and which came from the issue title, so it parses all of it."
+      },
+      {
+        "id": "b4",
+        "scene": "build",
+        "emo": "calm",
+        "text": "If the title contains a command substitution, or a quote that closes your string early, the shell runs it as code."
+      },
+      {
+        "id": "a1",
+        "scene": "attack",
+        "emo": "calm",
+        "text": "Here's a small triage workflow. It runs when an issue is opened, and prints the title with echo, using the expression directly inside the run step."
+      },
+      {
+        "id": "a2",
+        "scene": "attack",
+        "emo": "calm",
+        "text": "Now someone opens an issue titled test, followed by a dollar sign and uname dash a in brackets. That's a shell command substitution.",
+        "cap": "Now someone opens an issue titled test $(uname -a). That's a shell command substitution."
+      },
+      {
+        "id": "a3",
+        "scene": "attack",
+        "emo": "calm",
+        "text": "In the run log you don't see that text. You see details of the runner's operating system, because the shell ran the command. A real attacker might send your token to their own server instead."
+      },
+      {
+        "id": "f1",
+        "scene": "fix",
+        "emo": "calm",
+        "text": "The fix is to stop putting untrusted values into the script text. Instead, map the value to an environment variable with the env key on the step.",
+        "say": "The fix is to stop putting untrusted values into the script text. Instead, map the value to an environment variable with the E N V key on the step."
+      },
+      {
+        "id": "f2",
+        "scene": "fix",
+        "emo": "calm",
+        "text": "Then use that variable in the script, written as dollar TITLE inside double quotes.",
+        "cap": "Then use that variable in the script, written as \"$TITLE\" inside double quotes."
+      },
+      {
+        "id": "f3",
+        "scene": "fix",
+        "emo": "calm",
+        "text": "Now the runner places the title in a variable, not in the code. The shell expands it as plain data, so the same title prints exactly as typed."
+      },
+      {
+        "id": "f4",
+        "scene": "fix",
+        "emo": "calm",
+        "text": "The quotes matter too. Without them, the shell splits the value into words and may expand wildcards, which can break your script even when nothing is malicious."
+      },
+      {
+        "id": "m1",
+        "scene": "more",
+        "emo": "calm",
+        "text": "The same rule applies to every free text field: pull request titles and bodies, comment bodies, commit messages, author names and branch names."
+      },
+      {
+        "id": "m2",
+        "scene": "more",
+        "emo": "calm",
+        "text": "It also applies inside your own composite actions. An input placed directly in a run step is just as injectable, so map it through env there too.",
+        "say": "It also applies inside your own composite actions. An input placed directly in a run step is just as injectable, so map it through E N V there too."
+      },
+      {
+        "id": "m3",
+        "scene": "more",
+        "emo": "calm",
+        "text": "Where you can, prefer a vetted action that receives the value as an input, instead of building a shell command yourself. Read its source to check it handles the value safely, and pin it."
+      },
+      {
+        "id": "m4",
+        "scene": "more",
+        "emo": "calm",
+        "text": "Finally, limit the damage if something slips through. Give the job a minimal permissions block, and keep secrets out of jobs that handle untrusted text."
+      },
+      {
+        "id": "k1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "So when you review a workflow, look for one pattern: an expression with event data written directly inside a run step."
+      },
+      {
+        "id": "k2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "That's the unsafe form, because the text becomes part of the script. The safe form maps the value through an environment variable, so it stays data."
+      },
+      {
+        "id": "k3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Both forms print the same thing for a normal title. Only the safe form stays safe for a hostile one."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A step runs echo with the pull request title placed directly in an expression. Someone sends a title that closes the quote and adds a curl command. What is the best fix?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Map the title to an environment variable and use it in double quotes. Single quotes don't help, because an attacker can put a single quote in the title too."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Event text like issue titles, comments and branch names is untrusted input, because anyone can write it."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Expressions are filled in before the shell runs, so untrusted text inside a run step can become code."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Pass the value through an environment variable, and quote it when you use it."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Prefer vetted actions, and keep permissions minimal to limit the damage."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it in a private test repository: open an issue with a harmless command in the title, then fix the workflow and watch the difference."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Script injection and untrusted input",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "How untrusted text gets in",
+        "items": [
+          "Events anyone can trigger: **issues**, comments, PRs",
+          "Free text: titles, bodies, **branch names**",
+          "Text in `run:` can become **code**",
+          "It runs with the job's token and **secrets**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "issue",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "executes",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "secrets",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "template": "diagram",
+        "title": "Why the expression is the problem",
+        "items": [
+          "Issue title -> Expression filled in: before the script starts",
+          "Expression filled in -> Script text: no escaping",
+          "Script text -> Shell: parses all of it",
+          "Shell -> Command runs"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "evaluated",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "pastes",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "parses",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "runs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "attack",
+        "template": "code",
+        "title": "A vulnerable workflow",
+        "items": [
+          "Expression directly inside `run:`",
+          "Harmless test: `$(uname -a)`",
+          "Log shows the command's **output**"
+        ],
+        "code": "on:\n  issues:\n    types: [opened]\njobs:\n  triage:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"New issue: ${{ github.event.issue.title }}\"\n\n# Issue title typed by anyone:\n# test $(uname -a)",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "triage",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "titled",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fix",
+        "template": "code",
+        "title": "The fix: pass it through env",
+        "items": [
+          "Value goes into a **variable**, not the script",
+          "Quote it: `\"$TITLE\"`",
+          "Prints **exactly as typed**"
+        ],
+        "code": "- name: Print title (safe)\n  env:\n    TITLE: ${{ github.event.issue.title }}\n\n  run: echo \"New issue: $TITLE\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "env",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "double",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "more",
+        "template": "bullets",
+        "title": "Other places to watch",
+        "items": [
+          "PR titles, comments, **commit messages**, branches",
+          "Composite actions: map **inputs** through env",
+          "Prefer **vetted actions** over hand-built commands",
+          "Minimal **permissions** limit the damage"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "composite",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "vetted",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "permissions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Unsafe vs safe",
+        "items": [
+          "Unsafe | Safe",
+          "Expression inside `run:` | Value mapped through `env:`",
+          "Text becomes part of the script | Text stays data in a variable",
+          "Shell may run attacker code | Shell prints it as typed"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "directly",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "script",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "hostile",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A PR title in an expression inside `run:` closes the quote and adds a curl command. Best fix?",
+        "items": [
+          "Wrap the expression in single quotes",
+          "Map the title to env and use it quoted",
+          "Run the step only on the main branch",
+          "Store the title in a repository secret"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Map",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Event text is **untrusted input**",
+          "Expressions are filled in **before** the shell runs",
+          "Pass values through **env**, and quote them",
+          "Prefer **vetted actions**, keep permissions minimal"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "untrusted",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Expressions",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "environment",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "vetted",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

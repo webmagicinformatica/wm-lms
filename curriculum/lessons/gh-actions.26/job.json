@@ -1,0 +1,494 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-60344617ccf2",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Reusable workflows with workflow_call: inputs, secrets, outputs",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Reusable workflows with workflow_call: inputs, secrets, outputs | CI/CD with GitHub Actions",
+    "description": "Reusable workflows let you keep CI logic in one GitHub Actions workflow and call it from many repositories. You will see how on: workflow_call declares typed inputs, secrets and outputs, how a caller job runs it with uses and a ref, and when to choose secrets: inherit over an explicit mapping. You will also learn the limits that matter, including nesting, permissions and environment variables.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #CICD #DevOps #WebMagicInformatica",
+    "tags": [
+      "reusable workflows GitHub Actions",
+      "workflow_call",
+      "secrets inherit",
+      "reusable workflow outputs",
+      "reusable workflow inputs",
+      "GH-200 exam",
+      "GitHub Actions tutorial",
+      "CI/CD pipeline",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-reusable-workflows-workflow-call",
+    "title": "Reusable workflows with workflow_call: inputs, secrets, outputs",
+    "subtitle": "Write your CI once and call it from many repositories",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your team has twelve repositories, and each one has its own copy of the same CI file. Someone fixes a bug in one copy, and the other eleven stay broken."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here, you'll see how to keep that logic in one central workflow, and call it from every repository with a single job."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A reusable workflow is an ordinary workflow file with one special trigger, called workflow call.",
+        "cap": "A reusable workflow is an ordinary workflow file with one special trigger: workflow_call."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Another workflow runs it much as a step runs an action, except that a whole workflow is called, from a job."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "The caller passes in typed inputs and secrets, and can read outputs back when the call finishes."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "So you fix the logic once, and every caller picks up the change from the version it points to."
+      },
+      {
+        "id": "b1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here's the flow. An event starts the caller workflow as usual, and one of its jobs has a uses key instead of steps.",
+        "cap": "Here's the flow. An event starts the caller workflow as usual, and one of its jobs has a uses: key instead of steps."
+      },
+      {
+        "id": "b2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "That job hands its inputs and secrets to the reusable workflow."
+      },
+      {
+        "id": "b3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "The reusable workflow's jobs run inside the caller's run, so they appear in the same graph and use the caller's context."
+      },
+      {
+        "id": "b4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "When they finish, their outputs come back to the calling job, and later jobs read them through the needs context."
+      },
+      {
+        "id": "b5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "One rule to remember: a job that calls a reusable workflow can't have its own steps. It can still set with, secrets, needs, if, permissions and a matrix."
+      },
+      {
+        "id": "d1",
+        "scene": "define",
+        "emo": "calm",
+        "text": "On the reusable side, you declare an interface. First, inputs. Each one has a type, which is string, number or boolean, plus an optional default or required flag."
+      },
+      {
+        "id": "d2",
+        "scene": "define",
+        "emo": "calm",
+        "text": "Next, the secrets it expects, by name. Inside the workflow you read one as secrets dot npm token.",
+        "cap": "Next, the secrets it expects, by name. Inside the workflow you read one as secrets.npm-token."
+      },
+      {
+        "id": "d3",
+        "scene": "define",
+        "emo": "calm",
+        "text": "Last, outputs. Each output's value points at a job output, so the caller never needs to know which job produced it."
+      },
+      {
+        "id": "k1",
+        "scene": "caller",
+        "emo": "calm",
+        "text": "In the calling repository, the job's uses value has four parts: the owner, the repository, the path to the file, and a ref after the at sign.",
+        "cap": "In the calling repository, the job's uses: value has four parts: the owner, the repository, the path to the file, and a ref after the @ sign."
+      },
+      {
+        "id": "k2",
+        "scene": "caller",
+        "emo": "calm",
+        "text": "The ref can be a tag, a branch or a full commit SHA. A full commit SHA is the safest choice, because it can't be moved.",
+        "say": "The ref can be a tag, a branch or a full commit S H A. A full commit S H A is the safest choice, because it can't be moved."
+      },
+      {
+        "id": "k3",
+        "scene": "caller",
+        "emo": "calm",
+        "text": "With passes the inputs, and secrets maps the caller's own secret to the name the workflow declared.",
+        "cap": "with: passes the inputs, and secrets: maps the caller's own secret to the name the workflow declared."
+      },
+      {
+        "id": "k4",
+        "scene": "caller",
+        "emo": "calm",
+        "text": "The report job needs the c i job, then reads the version from the needs context.",
+        "cap": "The report job needs the ci job, then reads the version from the needs context."
+      },
+      {
+        "id": "k5",
+        "scene": "caller",
+        "emo": "calm",
+        "text": "For a workflow in the same repository, use a local path that starts with dot slash, and no ref. It runs from the same commit as the caller.",
+        "cap": "For a workflow in the same repository, use a local path that starts with ./ and no ref. It runs from the same commit as the caller."
+      },
+      {
+        "id": "m1",
+        "scene": "secrets",
+        "emo": "calm",
+        "text": "There are two ways to pass secrets. With secrets inherit, the called workflow gets every secret the caller can see.",
+        "cap": "There are two ways to pass secrets. With secrets: inherit, the called workflow gets every secret the caller can see."
+      },
+      {
+        "id": "m2",
+        "scene": "secrets",
+        "emo": "calm",
+        "text": "That's convenient inside one organization or enterprise, which is the only place inherit works."
+      },
+      {
+        "id": "m3",
+        "scene": "secrets",
+        "emo": "calm",
+        "text": "An explicit mapping passes only the secrets you name. It's more typing, but it follows least privilege and shows exactly what is passed."
+      },
+      {
+        "id": "l1",
+        "scene": "limits",
+        "emo": "calm",
+        "text": "A few limits. Environment variables set at the caller's workflow level don't flow into the called workflow, so pass them as inputs instead."
+      },
+      {
+        "id": "l2",
+        "scene": "limits",
+        "emo": "calm",
+        "text": "The token's permissions can stay the same or go down inside the called workflow, but never up."
+      },
+      {
+        "id": "l3",
+        "scene": "limits",
+        "emo": "calm",
+        "text": "Reusable workflows can call other reusable workflows, but only to a limited depth, and one run can only use so many. The numbers change, so check the current documentation."
+      },
+      {
+        "id": "l4",
+        "scene": "limits",
+        "emo": "calm",
+        "text": "And a workflow in a private repository can only be called from other repositories once that repository's Actions settings allow access."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A job with the id c i calls a reusable workflow that declares an output named version. How does a later job read it?",
+        "cap": "Quick question. A job with the id ci calls a reusable workflow that declares an output named version. How does a later job read it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It's needs dot c i dot outputs dot version. The later job lists c i under needs, and the value arrives through the needs context, like any job output.",
+        "cap": "It's needs.ci.outputs.version. The later job lists ci under needs, and the value arrives through the needs context, like any job output."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A reusable workflow uses the workflow call trigger and declares typed inputs, secrets and outputs.",
+        "cap": "A reusable workflow uses the workflow_call trigger and declares typed inputs, secrets and outputs."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A caller job runs it with uses, pointing at owner, repository, file path and a ref, or at a local path."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Map secrets explicitly for least privilege, or use inherit inside one organization or enterprise."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Read results through the needs context, and check the docs for the current nesting limits."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it yourself: move one shared job into a reusable workflow, call it from two places, and watch both runs use the same logic."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Reusable workflows with workflow_call: inputs, secrets, outputs",
+        "items": [
+          "Write your CI once and call it from many repositories"
+        ],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "One workflow, many callers",
+        "items": [
+          "Trigger: `on: workflow_call`",
+          "Called from a **job** with `uses:`",
+          "Typed **inputs**, secrets and outputs",
+          "Fix it **once**, every caller benefits"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "trigger",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "job",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "inputs",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "once",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "How a call flows",
+        "items": [
+          "Caller workflow -> Caller job: event fires",
+          "Caller job -> Reusable workflow: inputs and secrets",
+          "Reusable workflow -> Its jobs: run in caller's run",
+          "Its jobs -> Caller job: outputs"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "event",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "hands",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "jobs",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "outputs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "define",
+        "template": "code",
+        "title": "Declare the interface",
+        "items": [
+          "Input types: **string**, **number**, **boolean**",
+          "Read inputs as `inputs.node-version`",
+          "Outputs map to **job outputs**"
+        ],
+        "code": "on:\n  workflow_call:\n    inputs:\n      node-version:\n        type: string\n        default: \"20\"\n\n    secrets:\n      npm-token:\n        required: true\n\n    outputs:\n      version:\n        value: ${{ jobs.build.outputs.version }}",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "inputs",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "outputs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "caller",
+        "template": "code",
+        "title": "Call it from another repository",
+        "items": [
+          "`owner/repo/path@ref`",
+          "Safest ref: a full **commit SHA**",
+          "Same repo: `./.github/workflows/...`"
+        ],
+        "code": "jobs:\n  ci:\n    uses: my-org/shared-workflows/.github/workflows/node-ci.yml@v1\n    with:\n      node-version: \"22\"\n    secrets:\n      npm-token: ${{ secrets.NPM_TOKEN }}\n\n  report:\n    needs: ci\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Tested version ${{ needs.ci.outputs.version }}\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "uses",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "report",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "secrets",
+        "template": "compare",
+        "title": "Passing secrets",
+        "items": [
+          "secrets: inherit | Explicit mapping",
+          "Every caller secret | Only the secrets you list",
+          "Same org or enterprise only | Any allowed caller",
+          "Short to write | Least privilege, clear"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "every",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "organization",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "privilege",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "template": "bullets",
+        "title": "Limits to know",
+        "items": [
+          "Caller **env** isn't passed: use inputs",
+          "Token **permissions** can only stay or shrink",
+          "Nesting **depth** and count are limited",
+          "**Private** repos must allow access"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "Environment",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "permissions",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "depth",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "private",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Job `ci` calls a reusable workflow with an output named version. How does a later job read it?",
+        "items": [
+          "`steps.ci.outputs.version`",
+          "`needs.ci.outputs.version`",
+          "`jobs.ci.outputs.version`",
+          "`inputs.ci.version`"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "needs",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`workflow_call` declares **inputs**, secrets, outputs",
+          "A caller **job** runs it with `uses:` and a ref",
+          "Map secrets **explicitly**, or inherit within one org",
+          "Read results via `needs`; nesting is **limited**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "trigger",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "caller",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "needs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

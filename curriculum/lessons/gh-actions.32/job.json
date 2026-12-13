@@ -1,0 +1,493 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-64a55322c771",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "action.yml metadata and folder structure",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "action.yml metadata and folder structure | CI/CD with GitHub Actions",
+    "description": "Every GitHub Action is described by a metadata file, action.yml, that sets its name, description, inputs, outputs, runtime and branding. You will see how the runs block differs for JavaScript, Docker container and composite actions, and read a complete composite action file line by line. You will also learn when to give an action its own repository and when to keep it under .github/actions, and why a local action needs a checkout step first.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #CICD #WebMagicInformatica",
+    "tags": [
+      "action.yml metadata",
+      "GitHub Actions action.yml",
+      "composite action metadata",
+      "GitHub Actions inputs and outputs",
+      "local action github actions folder",
+      "custom GitHub Action",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-action-yml-metadata",
+    "title": "action.yml metadata and folder structure",
+    "subtitle": "What goes in an action's metadata file, and where the file lives",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've written the same four setup steps in five different workflows. You'd like to turn them into one action, but where does it go, and how does GitHub know what it is?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The answer is one small file called action.yml. Let's look at what goes in it, and where it lives.",
+        "say": "The answer is one small file called action dot Y M L. Let's look at what goes in it, and where it lives."
+      },
+      {
+        "id": "w1",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "Every action, whatever its type, is described by a metadata file named action.yml or action.yaml, written in YAML.",
+        "say": "Every action, whatever its type, is described by a metadata file named action dot Y M L or action dot Y A M L, written in yammel."
+      },
+      {
+        "id": "w2",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "At the top are name and description. Both are required, and they're what people see when they pick your action."
+      },
+      {
+        "id": "w3",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "Next come inputs and outputs, the values a workflow passes in and gets back. Both are optional."
+      },
+      {
+        "id": "w4",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "Then runs, which is required. It tells the runner what kind of action this is and how to start it."
+      },
+      {
+        "id": "w5",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "Finally, an optional branding section sets the icon and colour shown for the action on GitHub Marketplace."
+      },
+      {
+        "id": "r1",
+        "scene": "runs",
+        "emo": "calm",
+        "text": "The heart of the file is the using key under runs. Its value decides the action type."
+      },
+      {
+        "id": "r2",
+        "scene": "runs",
+        "emo": "calm",
+        "text": "For a JavaScript action, using names a Node runtime, such as node20 or node24, and main points to the script to run.",
+        "say": "For a JavaScript action, using names a Node runtime, such as node twenty or node twenty-four, and main points to the script to run."
+      },
+      {
+        "id": "r3",
+        "scene": "runs",
+        "emo": "calm",
+        "text": "Runtimes are retired over time, so check the current documentation for the versions GitHub supports."
+      },
+      {
+        "id": "r4",
+        "scene": "runs",
+        "emo": "calm",
+        "text": "For a Docker container action, using is docker, and image points to a Dockerfile in the action or to a published image."
+      },
+      {
+        "id": "r5",
+        "scene": "runs",
+        "emo": "calm",
+        "text": "For a composite action, using is composite, and a steps list holds ordinary workflow steps."
+      },
+      {
+        "id": "i1",
+        "scene": "io",
+        "emo": "calm",
+        "text": "Each input gets an ID and a description. You can also mark it as required, and give it a default value for callers who leave it out."
+      },
+      {
+        "id": "i2",
+        "scene": "io",
+        "emo": "calm",
+        "text": "A JavaScript action reads inputs with core.getInput from the toolkit. A composite action reads them with the inputs context.",
+        "say": "A JavaScript action reads inputs with core dot get input from the toolkit. A composite action reads them with the inputs context."
+      },
+      {
+        "id": "i3",
+        "scene": "io",
+        "emo": "calm",
+        "text": "Outputs are declared the same way, with an ID and a description."
+      },
+      {
+        "id": "i4",
+        "scene": "io",
+        "emo": "calm",
+        "text": "A composite action has one extra rule. Each output needs a value that maps it to the output of one of its steps."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a complete file for a small composite action. The top block names it and declares one input, who-to-greet, with a default of World."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The outputs block declares time, and its value reads the time output from the step with the ID greet."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The runs block sets using to composite. Its one step passes the input through an environment variable, prints the greeting, and writes the time to the GITHUB_OUTPUT file.",
+        "say": "The runs block sets using to composite. Its one step passes the input through an environment variable, prints the greeting, and writes the time to the github output file."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Notice the shell key on that step. A composite action needs it on every run step."
+      },
+      {
+        "id": "f1",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Now, where does the file live? An action can have its own repository, or sit in the repository that uses it."
+      },
+      {
+        "id": "f2",
+        "scene": "where",
+        "emo": "calm",
+        "text": "In its own repository, action.yml sits at the root. In the same repository, the convention is one folder per action under .github/actions.",
+        "say": "In its own repository, action dot Y M L sits at the root. In the same repository, the convention is one folder per action under dot github slash actions."
+      },
+      {
+        "id": "f3",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Callers reference a separate repository by owner, name and a ref, such as a version tag. A local action is referenced by a path that starts with a dot and a slash."
+      },
+      {
+        "id": "f4",
+        "scene": "where",
+        "emo": "calm",
+        "text": "A separate repository can be shared and versioned with tags, and it's the form GitHub Marketplace expects. A local action is simpler, but the runner only finds it after a checkout step."
+      },
+      {
+        "id": "c1",
+        "scene": "calling",
+        "emo": "calm",
+        "text": "Here's a workflow that calls the local version. The checkout step comes first, so the action's folder exists on the runner."
+      },
+      {
+        "id": "c2",
+        "scene": "calling",
+        "emo": "calm",
+        "text": "Then the step with the ID hello uses the action by its path, and passes a value for who-to-greet under the with key."
+      },
+      {
+        "id": "c3",
+        "scene": "calling",
+        "emo": "calm",
+        "text": "The last step reads the action's output through the steps context, exactly like the output of any other step."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A workflow calls a local action at ./.github/actions/hello, but the runner can't find the action file. What's the most likely cause?",
+        "say": "Quick question. A workflow calls a local action at dot slash dot github slash actions slash hello, but the runner can't find the action file. What's the most likely cause?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The job has no checkout step before it. A local action is read from the workspace, so the repository has to be checked out first. Branding and version tags don't matter here."
+      },
+      {
+        "id": "p1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, action.yml describes the action. Name, description and runs are required; inputs, outputs and branding are optional.",
+        "say": "So, action dot Y M L describes the action. Name, description and runs are required; inputs, outputs and branding are optional."
+      },
+      {
+        "id": "p2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The using key sets the type: a Node runtime for JavaScript, docker, or composite."
+      },
+      {
+        "id": "p3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Composite actions need shell on every run step and a value on every output."
+      },
+      {
+        "id": "p4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Share an action from its own repository with a version tag, or keep it under .github/actions and check out the repository first.",
+        "say": "Share an action from its own repository with a version tag, or keep it under dot github slash actions and check out the repository first."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it yourself: write an action.yml for steps you repeat often, and check each required field against the documentation.",
+        "say": "Try it yourself: write an action dot Y M L for steps you repeat often, and check each required field against the documentation."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "action.yml metadata and folder structure",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "fields",
+        "template": "bullets",
+        "title": "One file describes the action",
+        "items": [
+          "**name** and **description**: required",
+          "**inputs** and **outputs**: optional",
+          "**runs**: required, says how to start it",
+          "**branding**: optional icon and colour"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "name",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "inputs",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "runs",
+            "action": "show"
+          },
+          {
+            "line": "w5",
+            "keyword": "branding",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "runs",
+        "template": "bullets",
+        "title": "The runs block for each type",
+        "items": [
+          "JavaScript: `using: node20` or `node24`, plus `main`",
+          "Docker: `using: docker`, plus `image`",
+          "Composite: `using: composite`, plus `steps`"
+        ],
+        "cues": [
+          {
+            "line": "r2",
+            "keyword": "JavaScript",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Docker",
+            "action": "show"
+          },
+          {
+            "line": "r5",
+            "keyword": "composite",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "io",
+        "template": "bullets",
+        "title": "Inputs and outputs",
+        "items": [
+          "Input: **description**, plus `required` and `default`",
+          "Read with `core.getInput` or the `inputs` context",
+          "Output: an ID and a **description**",
+          "Composite outputs also need a **value**"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "description",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "toolkit",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "Outputs",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "value",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A complete composite action.yml",
+        "items": [
+          "`shell` is required on `run` steps",
+          "Input passed through `env:`"
+        ],
+        "code": "name: Hello greeter\ndescription: Greets someone and returns the time\ninputs:\n  who-to-greet:\n    description: Who to greet\n    default: World\n\noutputs:\n  time:\n    description: Time of the greeting\n    value: ${{ steps.greet.outputs.time }}\n\nruns:\n  using: composite\n  steps:\n    - id: greet\n      shell: bash\n      env:\n        WHO: ${{ inputs.who-to-greet }}\n      run: |\n        echo \"Hello $WHO\"\n        echo \"time=$(date -u +%T)\" >> \"$GITHUB_OUTPUT\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "top",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "outputs",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "runs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "where",
+        "template": "compare",
+        "title": "Where the action lives",
+        "items": [
+          "Its own repository | Same repository",
+          "`action.yml` at the repo root | `.github/actions/<name>/`",
+          "`uses: owner/repo@v1` | `uses: ./.github/actions/<name>`",
+          "Shared, versioned, Marketplace form | Needs a checkout step first"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "root",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "Callers",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "shared",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "calling",
+        "template": "code",
+        "title": "Calling a local action",
+        "items": [
+          "Checkout comes **first**",
+          "Output read via the `steps` context"
+        ],
+        "code": "on: workflow_dispatch\njobs:\n  greet:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n\n      - id: hello\n        uses: ./.github/actions/hello\n        with:\n          who-to-greet: Asha\n\n      - run: echo \"Greeted at ${{ steps.hello.outputs.time }}\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "checkout",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "path",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "last",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A local action at ./.github/actions/hello can't be found. What's the most likely cause?",
+        "items": [
+          "The job has no checkout step before it",
+          "The action has no branding section",
+          "Local actions need a version tag",
+          "The file must be named actions.yml"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "checkout",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**name**, **description** and **runs** are required",
+          "`using` sets the type: Node runtime, docker or composite",
+          "Composite: **shell** on run steps, **value** on outputs",
+          "Own repo with a tag, or local path after **checkout**"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "describes",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "using",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "shell",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "Share",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

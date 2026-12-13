@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.16",
+  "title": "Caching dependencies the right way",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will understand how GitHub Actions caches work: how a cache key built with hashFiles on your lock file decides when a cache is reused, and how restore-keys give a useful partial hit. You will also see the built-in caching in setup-node and setup-python, how cache access is scoped by branch, why secrets never belong in a cache, and when to use a cache instead of an artifact.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps",
+      "CICD"
+    ],
+    "tags": [
+      "actions/cache restore-keys",
+      "hashFiles cache key",
+      "setup-node cache npm",
+      "setup-python cache pip",
+      "GitHub Actions dependency caching",
+      "cache vs artifact",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD pipeline speed",
+      "DevOps"
+    ]
+  }
+}

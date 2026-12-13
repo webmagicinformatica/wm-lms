@@ -1,0 +1,27 @@
+{
+  "key": "gh-actions.18",
+  "title": "Workflow commands: annotations, masking, groups",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Workflow commands are special lines a step prints so the GitHub Actions runner can create error, warning and notice annotations on the exact file and line, fold noisy output into groups, and mask values created at run time. You will also see why an error annotation does not fail a step, how to reveal debug messages with ACTIONS_STEP_DEBUG, and how commands differ from environment files such as GITHUB_OUTPUT.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps"
+    ],
+    "tags": [
+      "GitHub Actions workflow commands",
+      "GitHub Actions annotations",
+      "add-mask GitHub Actions",
+      "ACTIONS_STEP_DEBUG",
+      "GitHub Actions log groups",
+      "GitHub Actions debug logging",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD pipelines",
+      "DevOps"
+    ]
+  }
+}
