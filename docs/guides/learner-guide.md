@@ -68,7 +68,7 @@ Lesson videos play in our own player.
   "Resumed at 2:31 · Start over" note. Press **Start over** to go back to the beginning.
 - **Chapters:** when a video has chapters you'll see small marks on the progress bar. Point at the bar to see the
   chapter name, or press the list button to jump to a chapter.
-- **Speed and captions:** the **1×** button changes the speed (0.75× to 2×) and **CC** turns captions on or off.
+- **Speed and captions:** the **1×** button changes the speed (0.75× to 2×) and **CC** turns captions on or off (they start off; your choice is remembered).
   The player remembers your choice.
 - **On your phone:** tap the video to show or hide the controls, and double-tap the left or right side to go back
   or forward 10 seconds. The picture-in-picture button keeps the video playing in a small window while you use other
