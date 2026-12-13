@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
+import { getMe } from "@/lib/student";
 import { CommunityPost, LessonNote, LessonPublic, LessonRatingSummary } from "@/lib/types";
 import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
@@ -63,7 +64,7 @@ export default async function LessonPage({
   // fetch is settled rather than awaited directly, since its 401/403 are
   // expected outcomes handled below (redirect() must not run inside
   // Promise.all).
-  const [lessonResult, ratingSummary, session, siteFeatures, wholeCourseUnlocked, note, discussionPosts] = await Promise.all([
+  const [lessonResult, ratingSummary, session, siteFeatures, wholeCourseUnlocked, note, discussionPosts, viewer] = await Promise.all([
     apiFetch<LessonPublic>(`/api/lessons/${lessonId}/content?course_id=${course.id}`).then(
       (value) => ({ ok: true as const, value }),
       (error: unknown) => ({ ok: false as const, error }),
@@ -81,6 +82,8 @@ export default async function LessonPage({
     apiFetch<CommunityPost[]>(
       `/api/community/posts?${new URLSearchParams({ scope: "LESSON", course_id: course.id, lesson_id: lessonId })}`,
     ).catch(() => null),
+    // The signed-in learner's email for the video watermark (null when signed out).
+    getOptionalSession().then((s) => (s ? getMe().catch(() => null) : null)),
   ]);
 
   let lesson: LessonPublic | null = null;
@@ -282,7 +285,17 @@ export default async function LessonPage({
           rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} />}
         >
           <>
-            {hasVideo && lesson?.video_url && <VideoEmbed url={lesson.video_url} captionsUrl={lesson.captions_url} />}
+            {hasVideo && lesson?.video_url && (
+              <VideoEmbed
+                url={lesson.video_url}
+                captionsUrl={lesson.captions_url}
+                chaptersUrl={lesson.chapters_url}
+                lessonId={lessonId}
+                title={lessonMeta?.title ?? lesson.title}
+                courseTitle={course.title}
+                watermark={viewer?.email ?? null}
+              />
+            )}
 
             {/* Title + meta on the left; theatre, bookmark and completion on the right. */}
             <div className="flex flex-wrap items-start gap-x-2 gap-y-3">

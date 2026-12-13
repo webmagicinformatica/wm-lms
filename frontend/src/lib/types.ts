@@ -273,6 +273,8 @@ export type LessonPublic = {
   video_url: string | null;
   /** WebVTT captions for videos rendered by the course studio. */
   captions_url?: string | null;
+  /** WebVTT chapters next to our own Blob videos (may 404: the player then shows no chapters). */
+  chapters_url?: string | null;
   body_content: string | null;
   youtube_url?: string | null;
   resources: LessonResourcePublic[];
