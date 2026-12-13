@@ -12,6 +12,13 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 ## Resume here (for a new session)
 
+- **Video pipeline + own player (8d/8e, 13 Dec):**
+  - Claude writes, the renderer's daily GitHub run renders 30 a day into Blob, and the site's own player plays them.
+    YouTube is off.
+  - Read HANDOFF "Video pipeline and our own player" first.
+  - Azure Foundation: 42 lessons, still coming soon.
+  - Next: P8-26 (delete the 9 YouTube copies after the 14 Dec run), P8-21 (daily writing session for the next empty
+    course, Google Cloud Foundation), P8-27 (waits on the owner's Takeout export, Y-26).
 - **Branch:** `claude/ecstatic-mendel-e2mmkl` (merge to `main` deploys; GitHub deletes the branch after a squash merge,
   so re-push it with `git push -u origin claude/ecstatic-mendel-e2mmkl` and sync with `git merge origin/main`).
 - **Phase 8 (13 Dec):** AI course studio shipped (branch `claude/quirky-euler-qohurr`). Spec `course-studio.md`,

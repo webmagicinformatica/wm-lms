@@ -464,6 +464,64 @@ Spec, data model, prompts and render API: `docs/course-studio.md`. In short:
   - "Create with AI" on a missing course links the studio job (`course_gen_jobs.link`); on approve the new course
     is appended to the path.
 
+### Video pipeline and our own player (8d + 8e, 13 Dec)
+
+**How course videos get made, with no Azure credit and no YouTube.** Claude writes the lessons and scripts, GitHub
+renders them for free in the public repo `webmagicinformatica/wm-course-renderer`, the videos go into our Blob
+storage, and they play in the site's own player. Specs: `docs/course-studio.md` ("Video pipeline" and "Video player
+(8e)"), BLUEPRINT "Phase 8d" and "Phase 8e". Test reports: `docs/testing/p8d-video-pipeline.md` and
+`docs/testing/p8e-video-player.md`.
+
+- **The flow:**
+  1. Lesson text goes into the course. For an empty course, `POST /api/video-pipeline/courses/{id}/outline`
+     creates sections and lessons with their Markdown text.
+  2. Lessons are claimed (`POST /api/video-pipeline/claim`, which holds a lesson for 7 days). **A lesson must be
+     claimed before its video can upload.**
+  3. A job file per lesson is committed to the renderer: `jobs/<course-slug>/<nnn>-<lesson_id>.json`, with the
+     format in that repo's `docs/script-guide.md`. Add the course slug to `jobs/order.txt`. `node src/cli.js
+     validate-jobs --strict` must pass.
+  4. The renderer's **daily** workflow runs at 01:17 UTC (6:47 am IST). It can also be started by hand from
+     Actions → daily → Run workflow, with an optional `limit`.
+  5. For each job, the daily run:
+     - picks the next pending jobs (30 a day by default; the repo variable `VIDEOS_PER_DAY` changes it);
+     - renders the video (Kokoro `am_fenrir` voice, 1080p, about 5 minutes for 5 minutes of video);
+     - asks the LMS for upload links, uploads the `.mp4`, `.vtt` captions and `.chapters.vtt`;
+     - attaches the video to the lesson;
+     - records the result in `state/published.json`. A lesson in that file is never redone. To re-render one,
+       delete its entry.
+- **Where the videos are:** Azure Blob account `webmagicprodobject`, container `lms-files`, folder
+  `video-pipeline/<lesson>/<upload>.mp4` (plus `.vtt` and `.chapters.vtt`). The container is private. The site
+  signs a 6-hour read link each time a lesson opens (`storage.playable_*_url`). Blob CORS allows GET/HEAD from the
+  site origin, which the captions and chapters need. Checked 13 Dec.
+- **Secrets**, never in code or chat:
+  - **GitHub secret in `wm-course-renderer`:** `LMS_PIPELINE_TOKEN`. The LMS stores only its sha256.
+    - To replace it: Settings → AI course studio → Video pipeline → **Generate token** (the old one stops working),
+      then update the GitHub secret.
+  - **`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`:** left from the YouTube trial. They are unused now
+    and can be deleted (Y-27).
+- **YouTube is off** (owner, 13 Dec): `daily.yml` sets `HAS_YT: 'false'`. The YouTube code is still in the repo but
+  never runs.
+- **The player:** `frontend/src/components/lesson-viewer/video-player/`. `VideoEmbed` picks it for our own
+  `https://…mp4|webm` URLs and keeps the iframe for YouTube links.
+  - Features: custom controls, speed, captions overlay, chapters, resume (localStorage), and shortcuts that work
+    only while the player has focus.
+  - Phones: double-tap to skip, picture-in-picture, Media Session.
+  - When a link expires, it shows "link expired → Reload" and restores the position.
+  - **No watermark** (built, then removed at the owner's request).
+- **Azure Foundation** (`1fddc355-…`), the first course made this way:
+  - 42 lessons in 15 sections, imported 13 Dec, still **coming soon**. The brief and outline are in the renderer
+    repo, in `docs/writer-brief.md` and `docs/outlines/azure-foundation.json`.
+  - On 13 Dec, 21 videos were in Blob. The other 21 render in the 14 Dec run: lessons 31–42, plus 9 that briefly
+    went to YouTube and were moved back.
+  - Once those 9 are in Blob, their YouTube copies get deleted (P8-26).
+- **Still to do** (TRACKER): P8-21, the daily scheduled Claude session that writes the next empty course; P8-26,
+  delete the 9 YouTube copies; P8-27, move the 4 older courses' YouTube videos to Blob, after the owner's Google
+  Takeout export (Y-26); P8-28, docs and review.
+- **Gotchas:**
+  - Cloudflare blocks Python's default user agent on the API (error 1010). Use `curl` or set a User-Agent.
+  - A 409 "Claim this lesson first" means the claim lapsed. Claim again and the next run picks the lesson up.
+  - The renderer treats only "already has a video" as a skip.
+
 ## 6. Admin scripts (no admin login needed)
 
 **Actions → Run a course setup script → Run workflow**, pick the script, fill `args` if it takes any.
