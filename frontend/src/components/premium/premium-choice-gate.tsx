@@ -35,6 +35,9 @@ const PERKS = [
  */
 export function PremiumChoiceGate({ offer, children }: { offer: PremiumOffer; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  // Shared by every gate for this course (sidebar and phone bar) for the
+  // rest of the visit, so "Buy just this course" is asked only once.
+  const chosenKey = `wm-buy-chosen:${offer.courseTitle}`;
   const allowed = useRef(false);
   const target = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -47,10 +50,20 @@ export function PremiumChoiceGate({ offer, children }: { offer: PremiumOffer; ch
     else if (!open && d.open) d.close();
   }, [open]);
 
+  function chosen(): boolean {
+    if (allowed.current) return true;
+    try {
+      return sessionStorage.getItem(chosenKey) === "1";
+    } catch {
+      return false;
+    }
+  }
+
   function onClickCapture(e: React.MouseEvent<HTMLDivElement>) {
-    if (allowed.current || dialogRef.current?.contains(e.target as Node)) return;
+    if (chosen() || dialogRef.current?.contains(e.target as Node)) return;
     const button = (e.target as HTMLElement).closest("button");
-    if (!button || button.disabled) return;
+    // Buttons that aren't a purchase ("view cart") opt out.
+    if (!button || button.disabled || button.hasAttribute("data-no-premium-gate")) return;
     e.preventDefault();
     e.stopPropagation();
     target.current = button;
@@ -59,6 +72,11 @@ export function PremiumChoiceGate({ offer, children }: { offer: PremiumOffer; ch
 
   function buyAnyway() {
     allowed.current = true;
+    try {
+      sessionStorage.setItem(chosenKey, "1");
+    } catch {
+      // Private mode: this gate still remembers the choice.
+    }
     setOpen(false);
     const button = target.current;
     // Let the dialog close first, then replay the click on the real button.
@@ -73,6 +91,10 @@ export function PremiumChoiceGate({ offer, children }: { offer: PremiumOffer; ch
         ref={dialogRef}
         aria-labelledby={`${id}-title`}
         onClose={() => setOpen(false)}
+        // A click on the backdrop lands on the <dialog> itself: close.
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setOpen(false);
+        }}
         className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-border bg-surface p-0 text-left text-foreground shadow-2xl backdrop:bg-black/60"
       >
         <div className="flex flex-col gap-4 p-5 sm:p-6">

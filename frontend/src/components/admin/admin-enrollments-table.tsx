@@ -104,6 +104,11 @@ function EnrollmentEditForm({
               className="rounded-md border border-border bg-background px-3 py-2 text-foreground"
             >
               <option value="">{bulk ? "Don't change" : "Select"}</option>
+              {initial.source === "PREMIUM" && (
+                <option value="PREMIUM" disabled>
+                  PREMIUM (set automatically)
+                </option>
+              )}
               {SOURCES.map((s) => (
                 <option key={s} value={s}>
                   {s}

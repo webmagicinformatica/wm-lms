@@ -21,4 +21,17 @@ What the screenshots showed:
 - Buy dialog (desktop and phone): "Get all 3 courses for ₹499 a month", This course ₹1,499 vs Premium ₹499/month or
   ₹2,999 a year, perks list, "Buy just this course" continues to checkout.
 
-Independent review: see PR #158 description.
+## Independent review (separate agent) and fixes
+
+| Finding | Fix |
+|---|---|
+| A PREMIUM row inserted during payment verification could make `enroll_user` hit the unique constraint, so the payment is taken but no course | Insert in a savepoint; on conflict re-read and upgrade the row. Test `test_purchase_survives_a_concurrent_premium_row` |
+| Upgrading a PREMIUM row skipped newsletter, rewards and the admin-grant email, and kept the old date | The upgrade now goes through the same tail as a new enrollment and sets `enrolled_at` to the purchase time. REVOKED rows are reactivated the same way |
+| Old Trial/Standard plans got rows labelled "Premium" | `ensure_premium_enrollment` requires `has_premium` |
+| Admin could create or set source PREMIUM by hand | 422 in `POST/PATCH /admin/enrollments`; edit form shows it read-only |
+| Enrollment source chart had no Premium slice | Added |
+| Lesson-page lock icons ignored subscription expiry | `course-access.ts` checks `current_period_end` |
+| Gate: second gate on the page asked again; "view cart" button gated; backdrop didn't close | Choice kept in sessionStorage per course; `data-no-premium-gate` opt-out; backdrop click closes |
+| Left as is | PREMIUM rows count in enrollment totals (learner counts, analytics, daily report); revenue is unaffected (from orders). Existing auto-pay mandates stay at ₹399 (Razorpay plan per price) |
+
+After fixes: backend 69 pass (same 5 local-only auto-pay failures as `main`), `tsc` and `eslint` clean.
