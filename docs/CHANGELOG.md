@@ -6,7 +6,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 - **Captions start off** (P9-03). The video player's CC is off until a learner turns it on, and that choice is
   remembered. Course videos no longer have captions drawn into the picture (renderer #8); the Azure Foundation videos
-  are being made again without them. PR #PRNUM.
+  are being made again without them. PR #157.
 
 ## 13 Dec 2026 (menu)
 
