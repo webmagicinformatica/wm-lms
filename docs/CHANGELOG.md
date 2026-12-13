@@ -8,7 +8,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   pipeline (a scheduled Claude session plus a GitHub Actions renderer) that gives text-only lessons a narrated video,
   on the site from Blob storage and then on YouTube, and writes outlines for empty coming-soon courses. It doesn't use
   the Azure credit, works while the studio is off, can't publish anything and never touches a lesson that already has
-  a video. The card shows progress and lets you choose which courses go first. PR pending.
+  a video. The card shows progress and lets you choose which courses go first. PR #151.
 
 ## 13 Dec 2026 (later)
 

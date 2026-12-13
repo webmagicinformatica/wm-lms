@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 132 | 4 | 6 | 19 |
+| 133 | 4 | 5 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -148,7 +148,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-16 | done | 8b/8c docs, tests, screenshots, independent review (PR #149) | Docs | Claude |
 | P8-17 | done | Owner request (13 Dec): "can't find any of the AI settings" in the course editor. While the studio is off, admins now see an "AI tools are switched off · Turn it on in Settings" card in the curriculum (PR #150) | Frontend | Claude |
 | P8-18 | done | Decision (13 Dec): video pipeline with no Azure credit ("You do it"). Claude writes, GitHub renders in the public renderer repository, YouTube hosts unlisted. 30 a day by default, gaps only, outlines go in without review | Decision | You |
-| P8-19 | in_progress | 8d LMS: `/api/video-pipeline` with its own token (claim lessons, upload links, attach Blob or YouTube, list empty courses, import an outline), plus a Video pipeline card in Settings | Full stack | Claude |
+| P8-19 | done | 8d LMS: `/api/video-pipeline` with its own token (claim lessons, upload links, attach Blob or YouTube, list empty courses, import an outline), plus a Video pipeline card in Settings | Full stack | Claude (#151) |
 | P8-20 | in_progress | 8d renderer: daily workflow (render N jobs from `jobs/`, Blob, YouTube unlisted with captions, attach), `youtube-auth` helper, script guide | Renderer | Claude |
 | P8-21 | in_progress | 8d content: the daily Claude writing session (scheduled task), plus the first course written (Azure Foundation) | Content | Claude |
 | P8-22 | todo | 8d docs, tests, review | Docs | Claude |
