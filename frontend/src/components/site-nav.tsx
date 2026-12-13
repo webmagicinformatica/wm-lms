@@ -55,8 +55,9 @@ const COLUMN_ICON: Record<LearnColumn["id"], typeof HomeIcon> = {
   "learning-paths": RouteIcon,
 };
 
-/** Premium Career tools, as sold on /premium (keep in step with its feature list). */
+/** Premium tools, as sold on /premium (keep in step with its feature list). */
 const PREMIUM_PERKS = [
+  { icon: GraduationCapIcon, label: "Every course included" },
   { icon: BriefcaseIcon, label: "Jobs matched to your skills" },
   { icon: FileTextIcon, label: "AI CV builder, tailored per job" },
   { icon: ChatIcon, label: "AI mock interviews per role" },
@@ -74,8 +75,6 @@ const pill =
   "flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent";
 const linkClass = (active: boolean) =>
   active ? `${pill} bg-accent/15 font-semibold text-foreground` : `${pill} text-muted hover:text-foreground`;
-
-const premiumLinkClass = `${pill} ml-1 border border-accent/40 bg-accent/10 font-medium text-foreground hover:border-accent hover:bg-accent/20`;
 
 function isActive(pathname: string, href: string) {
   const path = href.split(/[?#]/)[0];
@@ -250,7 +249,7 @@ function PremiumPanel({ panel, onNavigate, compact = false }: { panel: Exclude<L
     <div className="relative flex flex-col overflow-hidden rounded-2xl border border-accent/40 bg-gradient-to-br from-accent/20 via-accent/5 to-surface p-5">
       <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/20 blur-2xl" />
       <p className="relative flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-foreground">
-        <SparkleIcon className="h-4 w-4 text-accent" /> Premium Career
+        <SparkleIcon className="h-4 w-4 text-accent" /> Premium
       </p>
       <p className="relative mt-2 text-base font-semibold leading-snug text-foreground">
         Turn what you learn into a job offer.
@@ -472,33 +471,21 @@ export type SiteNavProps = {
   jobsLabel: string;
   /** /jobs for signed-in users, /jobs/locked (public Premium teaser) for visitors; null hides Jobs (P6-26). */
   jobsHref: string | null;
-  /** Premium link: visitors and free learners only, while Premium is on. */
-  premiumHref: string | null;
-  /** Built-in Mock tests link (null when mock tests are switched off). */
-  mockTestsHref: string | null;
+  /** Pricing link (/premium), a plain item, while Premium is on. */
+  pricingHref: string | null;
 };
 
 /**
- * Desktop (xl+) site menu: Learn ▾ (mega menu), Mock tests, Jobs, the
- * admin's top links (Blog, Community...), then Premium last. How the admin Site Menu maps onto
+ * Desktop (xl+) site menu: Learn ▾ (mega menu), Jobs, the
+ * admin's top links (Blog, Community...), then Pricing last. How the admin Site Menu maps onto
  * this is documented in lib/site-menu.ts.
  */
-export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref, mockTestsHref }: SiteNavProps) {
+export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, pricingHref }: SiteNavProps) {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
       {learn.columns.length > 0 && <LearnMegaMenu menu={learn} pathname={pathname} />}
-      {mockTestsHref && (
-        <Link
-          href={mockTestsHref}
-          className={linkClass(isActive(pathname, mockTestsHref))}
-          aria-current={isActive(pathname, mockTestsHref) ? "page" : undefined}
-        >
-          <QuizIcon className="hidden h-4 w-4 min-[1400px]:block" />
-          Mock tests
-        </Link>
-      )}
       {jobsHref && (
         <Link href={jobsHref} className={linkClass(isActive(pathname, "/jobs"))} aria-current={isActive(pathname, "/jobs") ? "page" : undefined}>
           <BriefcaseIcon className="hidden h-4 w-4 min-[1400px]:block" />
@@ -524,15 +511,13 @@ export function SiteNav({ learn, topLinks, jobsLabel, jobsHref, premiumHref, moc
           </Link>
         );
       })}
-      {/* Premium goes last (owner, 30 Nov). */}
-      {premiumHref && (
+      {pricingHref && (
         <Link
-          href={premiumHref}
+          href={pricingHref}
+          className={linkClass(pathname === "/premium")}
           aria-current={pathname === "/premium" ? "page" : undefined}
-          className={premiumLinkClass}
         >
-          <SparkleIcon className="h-4 w-4 text-accent" />
-          Premium
+          Pricing
         </Link>
       )}
     </nav>
@@ -588,8 +573,7 @@ export function MobileNav({
   topLinks,
   jobsLabel,
   jobsHref,
-  premiumHref,
-  mockTestsHref,
+  pricingHref,
   moved,
   loggedIn,
   isStudent = false,
@@ -689,7 +673,7 @@ export function MobileNav({
               </Link>
             )}
 
-            {premiumHref && learn.panel?.kind === "upsell" && (
+            {learn.panel?.kind === "upsell" && (
               <div className="mb-3">
                 <PremiumPanel panel={{ ...learn.panel, href: "/premium?from=nav-mobile" }} onNavigate={done} compact />
               </div>
@@ -759,17 +743,6 @@ export function MobileNav({
 
               <div className="my-2 border-t border-border" />
 
-              {mockTestsHref && (
-                <Link
-                  href={mockTestsHref}
-                  onClick={done}
-                  aria-current={isActive(pathname, mockTestsHref) ? "page" : undefined}
-                  className={rowClass(isActive(pathname, mockTestsHref))}
-                >
-                  <QuizIcon className="h-5 w-5 shrink-0 text-muted" />
-                  <span className="flex-1">Mock tests</span>
-                </Link>
-              )}
               {jobsHref && (
                 <Link
                   href={jobsHref}
@@ -779,6 +752,17 @@ export function MobileNav({
                 >
                   <BriefcaseIcon className="h-5 w-5 shrink-0 text-muted" />
                   <span className="flex-1">{jobsLabel}</span>
+                </Link>
+              )}
+              {pricingHref && (
+                <Link
+                  href={pricingHref}
+                  onClick={done}
+                  aria-current={pathname === "/premium" ? "page" : undefined}
+                  className={rowClass(pathname === "/premium")}
+                >
+                  <SparkleIcon className="h-5 w-5 shrink-0 text-muted" />
+                  <span className="flex-1">Pricing</span>
                 </Link>
               )}
               {topLinks.map((item) =>
