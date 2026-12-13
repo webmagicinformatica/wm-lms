@@ -46,7 +46,6 @@ export type VideoEmbedProps = {
   title?: string | null;
   courseTitle?: string | null;
   /** The signed-in learner's email, shown faintly over our own videos. */
-  watermark?: string | null;
 };
 
 /** Sized to the viewport height, not just the column width, so the title row
@@ -56,7 +55,7 @@ export type VideoEmbedProps = {
 export const VIDEO_FRAME_CLASS =
   "mx-auto aspect-video w-full max-w-[max(20rem,calc((100dvh-14rem)*16/9))] overflow-hidden rounded-[14px] border border-border bg-black";
 
-export function VideoEmbed({ url, captionsUrl, chaptersUrl, lessonId, title, courseTitle, watermark }: VideoEmbedProps) {
+export function VideoEmbed({ url, captionsUrl, chaptersUrl, lessonId, title, courseTitle }: VideoEmbedProps) {
   const embedUrl = toEmbedUrl(url);
   const frameClass = VIDEO_FRAME_CLASS;
   const fileVideo = !embedUrl && isVideoFile(url);
@@ -105,7 +104,6 @@ export function VideoEmbed({ url, captionsUrl, chaptersUrl, lessonId, title, cou
         lessonId={lessonId}
         title={title}
         courseTitle={courseTitle}
-        watermark={watermark}
         className={frameClass}
       />
     );

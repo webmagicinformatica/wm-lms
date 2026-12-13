@@ -439,8 +439,7 @@ Spec, data model, prompts and render API: `docs/course-studio.md`. In short:
     GET/HEAD from the site origins. It was checked on 13 Dec. Don't remove it.
   - The site's own player (`components/lesson-viewer/video-player/`, Phase 8e) plays these files: chapters come from
     `<same name>.chapters.vtt` (`playable_chapters_url`, `chapters_url` in lesson content; the video pipeline's
-    upload returns `chapters_put_url`), fetched by the browser, so the same CORS rule covers it. Resume, shortcuts,
-    watermark: see "Video player (8e)" in `docs/course-studio.md`.
+    upload returns `chapters_put_url`), fetched by the browser, so the same CORS rule covers it. Resume and shortcuts: see "Video player (8e)" in `docs/course-studio.md`.
   - Regenerating a rendered lesson marks its video **outdated** (the old one keeps playing until a re-render).
 - **Renderer** (public repo): Puppeteer frames from an HTML scene engine, Kokoro `am_fenrir` voice, ffmpeg. It runs
   about 1.5× real time on a 4-CPU runner. It never logs URLs (`::add-mask::`). Local test:

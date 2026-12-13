@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 
 import { apiFetch, ApiError } from "@/lib/api-client";
 import { getOptionalSession } from "@/lib/dal";
-import { getMe } from "@/lib/student";
 import { LabPublic } from "@/lib/types";
 import { curriculumItemHref, flattenCurriculum } from "@/lib/curriculum";
 import { formatDuration } from "@/lib/format";
@@ -76,12 +75,10 @@ export default async function LabPage({
 
   const labDuration = labMeta?.duration_seconds ? formatDuration(labMeta.duration_seconds) : null;
 
-  const [session, wholeCourseUnlocked, siteFeatures, viewer] = await Promise.all([
+  const [session, wholeCourseUnlocked, siteFeatures] = await Promise.all([
     getOptionalSession(),
     canAccessWholeCourse(course),
     getSiteFeatures(),
-    // The signed-in learner's email for the video watermark (only when there is a video).
-    lab?.video_url ? getOptionalSession().then((s) => (s ? getMe().catch(() => null) : null)) : null,
   ]);
   const role = session?.role ?? null;
 
@@ -140,7 +137,6 @@ export default async function LabPage({
                 lessonId={`lab-${labId}`}
                 title={labMeta?.title ?? lab.title}
                 courseTitle={course.title}
-                watermark={viewer?.email ?? null}
               />
             )}
 

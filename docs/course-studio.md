@@ -389,16 +389,13 @@ the Blob container's CORS to allow GET from the site's origin.
 Our own Blob videos play in the site's player (`frontend/src/components/lesson-viewer/video-player/`); YouTube
 links keep the YouTube iframe. `VideoEmbed` (`video-embed.tsx`) is still the entry point and picks the player for
 `https://…/*.mp4|webm` URLs. The lesson page passes `captionsUrl`, `chaptersUrl`, `lessonId`, the lesson and course
-titles, and the signed-in learner's email (`getMe()`, only when signed in) for the watermark; the lab page passes
-the same minus captions/chapters (resume key `lab-<id>`). The lesson page asks for the email (`getMe()`) only when
-the lesson's video is our own file.
+titles; the lab page passes the same minus captions/chapters (resume key `lab-<id>`).
 
 | File | What it does |
 |---|---|
 | `video-player.tsx` | The player: state, video events, shortcuts, gestures, Media Session, resume, captions overlay, control bar. |
 | `seek-bar.tsx` | ARIA slider: played and buffered ranges, chapter marks, hover/drag tooltip (time + chapter). |
 | `menu.tsx` | The speed and chapters popup menus (`role="menu"`, arrow keys, Esc). |
-| `watermark.tsx` | The moving email watermark. |
 | `vtt.ts` | Time formatting and the WebVTT chapters parser. |
 | `icons.tsx` | Control icons. |
 
@@ -422,9 +419,8 @@ the lesson's video is our own file.
   chapter UI.
 - **Captions:** the `<track>` is kept in `hidden` mode and its active cues are drawn by the player (styled, scales
   with the player, shows in fullscreen). In iPhone native fullscreen the track is switched to `showing` instead.
-- **Watermark and download:** the email at 16 % opacity, moving every 20 s (it jumps without gliding when the
-  learner prefers reduced motion), inside the fullscreen wrapper; `controlsList="nodownload"` and no context menu.
-  This deters casual sharing; it isn't DRM (iPhone native fullscreen and picture-in-picture don't show the watermark).
+- **Download:** `controlsList="nodownload"`, no context menu on the video, and links that expire. There is no
+  watermark: it was built and then removed at the owner's request (13 Dec).
 
 ### Owner setup
 
