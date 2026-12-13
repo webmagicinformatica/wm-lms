@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 16** · 13 Dec 2026
+**Version 17** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -508,6 +508,40 @@ uploads unlisted, outlines approved automatically, the scripts live in the publi
      credential form (host `api.webmagicinformatica.com`, header `X-Pipeline-Token`).
   2. For YouTube (Y-21): an OAuth client and refresh token, saved as `YT_*` GitHub secrets.
 
+### Phase 8e · Our own video player, no YouTube · improved before building (v17)
+
+Owner (13 Dec): "Let's get rid of YouTube completely … keep the videos on Blob storage, but develop a media player for
+the website." This replaces the YouTube half of 8d.
+
+- **Hosting:** every lesson video lives in our Blob container (`lms-files`) and plays through a short-lived signed
+  link. The renderer no longer uploads to YouTube (`HAS_YT: 'false'`, renderer PR #4).
+- **Cost note:** Blob storage is cheap (about 15 MB per 5-minute lesson), but streaming is billed as outbound data
+  from Azure. That is small at today's traffic. If it grows, put Azure Front Door/CDN in front of the container.
+- **The site's player** (`components/lesson-viewer/`) replaces the bare `<video controls>` for our own files:
+  1. Core: a custom seek bar with buffered range and hover time, play/pause, ±10 s, speed 0.75–2×, volume and
+     mute, captions on/off, fullscreen, keyboard shortcuts (space/K, J/L, arrows, F, C, M, `<`/`>`), and resume
+     from the last position. Progress is kept per lesson in `localStorage`. When the video ends it fires
+     `VIDEO_ENDED_EVENT`.
+  2. Chapters: marks on the seek bar plus a chapter menu, read from a WebVTT `chapters` track. The renderer writes
+     `<upload>.chapters.vtt` from the job's scenes. The LMS gives it a write link at upload and a read link in
+     lesson content (`chapters_url`). With no chapters file the player just shows no chapters.
+  3. Phones: tap to show or hide controls, double-tap left or right to skip 10 s, picture-in-picture, and Media
+     Session (lock-screen title and controls). Big touch targets, no horizontal scroll.
+  4. Watermark: the signed-in learner's email, faint, moving to a new spot every ~20 s, also shown in fullscreen.
+     No download button (`controlsList="nodownload"`, context menu off). Links expire. This deters casual
+     sharing; it isn't DRM.
+  - Polished and consistent with the site: dark glass controls in brand colours, focus rings, `aria` labels,
+    `prefers-reduced-motion` respected.
+- **The 9 Azure Foundation lessons on YouTube:** as admin, clear their video, release and re-claim them, and drop
+  their state entries. The next run re-renders them into Blob, and then the 9 YouTube videos are deleted.
+- **Old courses off YouTube:** 4 published courses (Docker 39, Prompting 12, AI Builder 60, AI for Beginners 38)
+  and AWS Foundation link to YouTube. Their source files aren't in the renderer.
+  - Plan: the owner exports the channel's videos with Google Takeout (one zip download).
+  - A GitHub workflow uploads each MP4 to Blob (`courses/<slug>/<lesson>.mp4`) and maps it to its lesson by
+    YouTube id.
+  - An admin-only API switches each lesson to its Blob file.
+  - YouTube-link lessons keep the YouTube player until they are moved.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
@@ -540,6 +574,7 @@ uploads unlisted, outlines approved automatically, the scripts live in the publi
 | 13 Dec | The AI tools live **inside the existing editors** (course editor, new course, paths and certifications), not on a separate studio page. For existing courses: fill empty lessons, make videos, add sections, improve lessons (each change kept only when the admin chooses). |
 | 13 Dec | **Video pipeline (8d), no Azure credit:** Claude writes the scripts and outlines, GitHub Actions renders them (free on the public renderer repository), and YouTube hosts the videos (**unlisted**, with a title, a description and a link back to the course). It runs at **30 a day** by default (a setting up to 100). Only gaps are filled; outlines for empty courses go in without review. |
 | 13 Dec | AI for **learning paths and certification tracks**: build from a goal using existing courses, create the missing courses with the studio, improve an existing path or certification, and map exam domains to the lessons that cover them. |
+| 13 Dec | **No YouTube (8e).** Videos stay in our Blob storage and play in the site's own player: core controls, chapters, phone gestures and picture-in-picture, and an email watermark. The 9 Azure lessons on YouTube are re-rendered into Blob, then deleted from YouTube. The old courses' YouTube videos move to Blob through a Google Takeout export. |
 
 ## 4. How we work
 

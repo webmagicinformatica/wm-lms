@@ -331,9 +331,10 @@ Claim rules for upload and attach ("live claim" = row status "claimed" with clai
     that replaces it is allowed at any age, once: after it the row is `youtube` and further attaches get 409.
   - Any other video: 409 "This lesson already has a video."
 
-POST /lessons/{lesson_id}/upload  → 200 {upload_id, video_put_url, captions_put_url, expires_at}
-  - Write-only SAS links (2 h) for video-pipeline/{lesson_id}/{upload_id}.mp4 and .vtt. PUT each file with header
-    `x-ms-blob-type: BlockBlob` (and `x-ms-blob-content-type: video/mp4` / `text/vtt`).
+POST /lessons/{lesson_id}/upload  → 200 {upload_id, video_put_url, captions_put_url, chapters_put_url, expires_at}
+  - Write-only SAS links (2 h) for video-pipeline/{lesson_id}/{upload_id}.mp4, .vtt and .chapters.vtt (chapters
+    optional: a WebVTT file with one cue per chapter, the title on the line after the timing). PUT each file with
+    header `x-ms-blob-type: BlockBlob` (and `x-ms-blob-content-type: video/mp4` / `text/vtt`).
   - 404 unknown lesson; 409 per the claim rules above. Stores upload_id; the previous upload's files are deleted
     after the commit unless a lesson's video still points at them.
   - 503 if Blob storage isn't configured on the LMS.
@@ -343,10 +344,11 @@ POST /lessons/{lesson_id}/attach  → 200 {attached: true, video_url}
     - upload_id must equal the latest one from /upload (else 409). The .mp4 must exist, be non-empty and have content
       type video/mp4 (else 409 "The video wasn't uploaded."). Sets type VIDEO, video_provider S3,
       video_url = bare Blob URL of the .mp4 (learners get a signed link, captions from the .vtt). Status "blob".
-      An earlier pipeline Blob upload it replaces is deleted.
+      An earlier pipeline Blob upload it replaces is deleted (mp4, captions and chapters).
   body {source: "youtube", youtube_id: ^[A-Za-z0-9_-]{11}$, duration_seconds?: 1–36000}
     - Sets type VIDEO, video_provider YOUTUBE, video_url = https://www.youtube.com/watch?v={id}. Status "youtube".
-      Deletes this lesson's pipeline Blob mp4 + vtt (current video and latest upload; missing blobs ignored).
+      Deletes this lesson's pipeline Blob mp4 + vtt + chapters.vtt (current video and latest upload; missing blobs
+      ignored).
       Needs a row with status "claimed" or "blob" (so never on an unclaimed lesson).
   - Both: 404 unknown lesson; 409 per the claim rules above; duration_seconds kept when omitted; 422 on a bad body.
   - The video goes on the lesson itself, so it shows in every course that uses the lesson.
@@ -375,8 +377,54 @@ GET /status → 200 {claimed, attached_blob, attached_youtube, remaining_lessons
 `storage.playable_video_url` / `playable_captions_url` sign (read SAS, 6 h, served type forced to `video/mp4` /
 `text/vtt`) both `course-studio/{uuid}/{uuid}/{uuid}.mp4`
 and `video-pipeline/{uuid}/{uuid}.mp4` in our own container, unsigned URLs only (lower-case UUIDs, exact pattern);
-captions are the same name with `.vtt`. Anything else (YouTube, other hosts, other paths) is returned unchanged / no
-captions.
+captions are the same name with `.vtt`, and `playable_chapters_url` signs the same name with `.chapters.vtt`
+(`storage.chapters_blob_name`). Anything else (YouTube, other hosts, other paths) is returned unchanged / no
+captions / no chapters. `LessonPublicRead` carries `captions_url` and `chapters_url` (None unless `video_provider`
+is S3). There is no existence check per request: a lesson without a chapters file gets a link that 404s, and the
+player then shows no chapters. Fetching the chapters file and loading captions (`crossOrigin="anonymous"`) both need
+the Blob container's CORS to allow GET from the site's origin.
+
+## Video player (8e)
+
+Our own Blob videos play in the site's player (`frontend/src/components/lesson-viewer/video-player/`); YouTube
+links keep the YouTube iframe. `VideoEmbed` (`video-embed.tsx`) is still the entry point and picks the player for
+`https://…/*.mp4|webm` URLs. The lesson page passes `captionsUrl`, `chaptersUrl`, `lessonId`, the lesson and course
+titles, and the signed-in learner's email (`getMe()`, only when signed in) for the watermark; the lab page passes
+the same minus captions/chapters (resume key `lab-<id>`). The lesson page asks for the email (`getMe()`) only when
+the lesson's video is our own file.
+
+| File | What it does |
+|---|---|
+| `video-player.tsx` | The player: state, video events, shortcuts, gestures, Media Session, resume, captions overlay, control bar. |
+| `seek-bar.tsx` | ARIA slider: played and buffered ranges, chapter marks, hover/drag tooltip (time + chapter). |
+| `menu.tsx` | The speed and chapters popup menus (`role="menu"`, arrow keys, Esc). |
+| `watermark.tsx` | The moving email watermark. |
+| `vtt.ts` | Time formatting and the WebVTT chapters parser. |
+| `icons.tsx` | Control icons. |
+
+- **Controls:** play/pause, ±10 s, volume + mute (wide players), time and current chapter, chapters menu, captions
+  on/off, speed (0.75–2×), picture-in-picture (where `document.pictureInPictureEnabled`), fullscreen on the wrapper
+  (iPhone falls back to the video's own fullscreen). They hide after 2.5 s without movement while playing.
+- **Layout:** the wrapper is a size container. Under 42rem of player width (phones) the play/±10 buttons move to
+  the middle and the volume slider is hidden; captions hide while those centre buttons show.
+- **Shortcuts** (player focused or fullscreen, never just hovered; captured before the lesson's ←/→ navigation): Space/K,
+  J/L ±10 s, ←/→ ±5 s, ↑/↓ volume, F, C, M, Shift+< / Shift+> speed. On the seek bar also Home/End/PageUp/PageDown.
+- **Phones:** tap shows/hides controls, double-tap the left/right third skips ∓10 s with a ripple.
+- **Resume:** `localStorage["wm-video-resume:<lessonId>"]` (whole seconds), saved every 5 s, on pause and when the
+  page hides. Not restored under 5 s or within the last 10 s; cleared at the end and by **Start over**. Speed,
+  volume, mute and captions on/off are remembered across lessons (`wm-player-*`).
+- **Refresh-safe:** the first signed URLs are kept for the lesson, so a `router.refresh()` (e.g. marking the
+  lesson done) doesn't restart playback; new URLs are taken only when the file path changes or after an error.
+- **Errors:** an expired link (SAS `se=` passed) shows "This video link has expired" with **Reload**
+  (`router.refresh()`, then back to the last position); other load errors show **Try again**.
+- **End:** fires `VIDEO_ENDED_EVENT` on `window` (Complete & continue listens), then shows a Replay button.
+- **Chapters:** fetched from `chaptersUrl` and parsed by `parseChapters`; a failed fetch or empty file shows no
+  chapter UI.
+- **Captions:** the `<track>` is kept in `hidden` mode and its active cues are drawn by the player (styled, scales
+  with the player, shows in fullscreen). In iPhone native fullscreen the track is switched to `showing` instead.
+- **Watermark and download:** the email at 16 % opacity, moving every 20 s (it jumps without gliding when the
+  learner prefers reduced motion), inside the fullscreen wrapper; `controlsList="nodownload"` and no context menu.
+  This deters casual sharing; it isn't DRM (iPhone native fullscreen and picture-in-picture don't show the watermark).
 
 ### Owner setup
 

@@ -188,6 +188,26 @@ def pipeline_blob_names(lesson_id: uuid.UUID | str, upload_id: uuid.UUID | str) 
     return f"{base}.mp4", f"{base}.vtt"
 
 
+def chapters_blob_name(video_blob: str) -> str:
+    """The WebVTT chapters blob next to a lesson video: same name, .chapters.vtt
+    instead of .mp4 (course studio renders and video pipeline uploads)."""
+    return video_blob.removesuffix(".mp4") + ".chapters.vtt"
+
+
+def companion_blobs(video_blob: str) -> list[str]:
+    """A lesson video blob and the files stored next to it (captions, chapters)."""
+    base = video_blob.removesuffix(".mp4")
+    return [f"{base}.mp4", f"{base}.vtt", f"{base}.chapters.vtt"]
+
+
+def video_blob_of(name: str) -> str:
+    """The .mp4 a captions or chapters blob belongs to (the name itself for an .mp4)."""
+    for suffix in (".chapters.vtt", ".vtt"):
+        if name.endswith(suffix):
+            return name[: -len(suffix)] + ".mp4"
+    return name
+
+
 def _own_blob_name(url: str) -> str | None:
     """The blob name of an unsigned URL in our own container, else None."""
     if "?" in url or "#" in url:
@@ -252,4 +272,19 @@ def playable_captions_url(url: str | None) -> str | None:
     try:
         return blob_read_url(name[:-4] + ".vtt", VIDEO_READ_TTL)
     except Exception:  # captions are optional; never break the lesson page
+        return None
+
+
+def playable_chapters_url(url: str | None) -> str | None:
+    """Read link for the WebVTT chapters file stored next to a lesson video
+    (same blob name, .chapters.vtt instead of .mp4). Like captions it is
+    optional: no existence check here, the player hides chapters on a 404.
+    None for anything that isn't a course studio render or video pipeline
+    upload in our own container."""
+    name = _studio_video_blob(url) if url else None
+    if name is None:
+        return None
+    try:
+        return blob_read_url(chapters_blob_name(name), VIDEO_READ_TTL)
+    except Exception:  # noqa: BLE001  # chapters are optional; never break the lesson page
         return None

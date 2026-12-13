@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
+import { VIDEO_ENDED_EVENT, VideoPlayer } from "./video-player/video-player";
+
 /** Fired on window when the embedded video finishes playing. The lesson's
  * "Complete & continue" control listens for it to mark the lesson done. */
-export const VIDEO_ENDED_EVENT = "wm:video-ended";
+export { VIDEO_ENDED_EVENT };
 
 function toEmbedUrl(url: string): string | null {
   try {
@@ -34,8 +36,29 @@ function isVideoFile(url: string): boolean {
   }
 }
 
-export function VideoEmbed({ url, captionsUrl }: { url: string; captionsUrl?: string | null }) {
+export type VideoEmbedProps = {
+  url: string;
+  captionsUrl?: string | null;
+  /** WebVTT chapters next to our own Blob videos (optional; a 404 shows no chapters). */
+  chaptersUrl?: string | null;
+  /** Remembers the position per lesson (resume). */
+  lessonId?: string | null;
+  title?: string | null;
+  courseTitle?: string | null;
+  /** The signed-in learner's email, shown faintly over our own videos. */
+  watermark?: string | null;
+};
+
+/** Sized to the viewport height, not just the column width, so the title row
+ * and its buttons under the player stay above the fold:
+ * width = min(column, (100dvh - study bar - padding - title row) * 16/9),
+ * never narrower than 20rem (short landscape screens), centered. */
+export const VIDEO_FRAME_CLASS =
+  "mx-auto aspect-video w-full max-w-[max(20rem,calc((100dvh-14rem)*16/9))] overflow-hidden rounded-[14px] border border-border bg-black";
+
+export function VideoEmbed({ url, captionsUrl, chaptersUrl, lessonId, title, courseTitle, watermark }: VideoEmbedProps) {
   const embedUrl = toEmbedUrl(url);
+  const frameClass = VIDEO_FRAME_CLASS;
   const fileVideo = !embedUrl && isVideoFile(url);
   const frame = useRef<HTMLIFrameElement>(null);
 
@@ -70,24 +93,21 @@ export function VideoEmbed({ url, captionsUrl }: { url: string; captionsUrl?: st
     frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
   }
 
-  const frameClass =
-    "mx-auto aspect-video w-full max-w-[max(20rem,calc((100dvh-14rem)*16/9))] overflow-hidden rounded-[14px] border border-border bg-black";
 
   if (fileVideo) {
+    // Our own player (Blob-hosted files); keyed so a new lesson starts fresh.
     return (
-      <div className={frameClass}>
-        <video
-          src={url}
-          controls
-          playsInline
-          preload="metadata"
-          crossOrigin={captionsUrl ? "anonymous" : undefined}
-          className="h-full w-full"
-          onEnded={() => window.dispatchEvent(new Event(VIDEO_ENDED_EVENT))}
-        >
-          {captionsUrl && <track kind="captions" src={captionsUrl} srcLang="en" label="English" default />}
-        </video>
-      </div>
+      <VideoPlayer
+        key={lessonId ?? url}
+        src={url}
+        captionsUrl={captionsUrl}
+        chaptersUrl={chaptersUrl}
+        lessonId={lessonId}
+        title={title}
+        courseTitle={courseTitle}
+        watermark={watermark}
+        className={frameClass}
+      />
     );
   }
 
@@ -95,10 +115,6 @@ export function VideoEmbed({ url, captionsUrl }: { url: string; captionsUrl?: st
     return <p className="text-sm text-danger">Could not load video: invalid URL</p>;
   }
 
-  // Sized to the viewport height, not just the column width, so the title
-  // row and its buttons under the player stay above the fold:
-  // width = min(column, (100dvh - study bar - padding - title row) * 16/9),
-  // never narrower than 20rem (short landscape screens), centered.
   return (
     <div className={frameClass}>
       <iframe

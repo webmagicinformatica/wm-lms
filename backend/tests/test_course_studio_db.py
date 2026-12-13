@@ -597,15 +597,19 @@ def test_settings_render_dispatch_hmac_and_callback(env):
                     await db.refresh(lesson, ["resources"])
                     played = LessonPublicRead.from_lesson(lesson).video_url
                     assert played.startswith(lesson.video_url + "?") and "sp=r" in played
+                    chapters = LessonPublicRead.from_lesson(lesson).chapters_url
+                    assert chapters and f"/{blob}.chapters.vtt?" in chapters and "sp=r" in chapters
                     yt = Lesson(id=uuid.uuid4(), is_preview=False, title="t", type=LessonType.VIDEO, video_provider=VideoProvider.YOUTUBE,
                                 video_url="https://www.youtube.com/watch?v=abc", instructor_id=admin.id, resources=[])
                     assert LessonPublicRead.from_lesson(yt).video_url == "https://www.youtube.com/watch?v=abc"
+                    assert LessonPublicRead.from_lesson(yt).chapters_url is None
                     # Other blobs in the container (backups, certificates) are never signed.
                     from app.services import storage
 
                     for other_blob in ("db-backups/x.dump", f"course-studio/{job['id']}/../../db-backups/x.mp4"):
                         u = f"https://studiotest.blob.core.windows.net/lms-files/{other_blob}"
                         assert storage.playable_video_url(u) == u and storage.playable_captions_url(u) is None
+                        assert storage.playable_chapters_url(u) is None
 
                     # Regenerating a rendered lesson flags its video as outdated (the old one keeps playing).
                     r = await client.post(f"{base}/jobs/{job['id']}/items/{item.id}/regenerate", headers=auth, json={"feedback": "shorter"})
