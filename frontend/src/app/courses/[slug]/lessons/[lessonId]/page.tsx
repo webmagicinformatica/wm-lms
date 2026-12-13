@@ -290,6 +290,11 @@ export default async function LessonPage({
                 url={lesson.video_url}
                 captionsUrl={lesson.captions_url}
                 chaptersUrl={lesson.chapters_url}
+                languages={(lesson.video_tracks ?? []).flatMap((t) =>
+                  t.video_url
+                    ? [{ lang: t.lang, label: t.label, src: t.video_url, captionsUrl: t.captions_url, chaptersUrl: t.chapters_url }]
+                    : [],
+                )}
                 lessonId={lessonId}
                 title={lessonMeta?.title ?? lesson.title}
                 courseTitle={course.title}

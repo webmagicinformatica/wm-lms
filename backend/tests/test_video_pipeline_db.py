@@ -776,3 +776,83 @@ def test_claim_rules_shared_lessons_and_replace_window(pipe):
                 await _finish(db, admin)
 
     run(scenario)
+
+
+def test_language_tracks_upload_attach_and_lesson_content(pipe):
+    """Phase 9c: a Hindi version next to the lesson's own pipeline video."""
+
+    async def scenario():
+        from sqlalchemy import select
+        from sqlalchemy.orm import selectinload
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus, Lesson, LessonVideoTrack
+        from app.schemas.course import LessonPublicRead
+        from app.services import storage
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            try:
+                course, ((l1, manual),) = await _course(
+                    db, admin, CourseStatus.COMING_SOON,
+                    lessons=[[("L1", LONG, None), ("Manual", LONG, "https://www.youtube.com/watch?v=zzzzzzzzzzz")]],
+                )
+                async with _client() as client:
+                    tok = await _token(client, auth)
+                    base = f"{BASE}/lessons/{l1}/tracks/hi"
+                    # No token, unknown language, no English pipeline video yet, a lesson with someone else's video
+                    assert (await client.post(f"{base}/upload")).status_code == 401
+                    assert (await client.post(f"{BASE}/lessons/{l1}/tracks/xx/upload", headers=tok)).status_code == 404
+                    r = await client.post(f"{base}/upload", headers=tok)
+                    assert r.status_code == 409 and "English video comes first" in r.json()["detail"]
+                    assert (await client.post(f"{BASE}/lessons/{manual}/tracks/hi/upload", headers=tok)).status_code == 409
+
+                    # The English video goes in first, the usual way.
+                    await client.post(f"{BASE}/claim", headers=tok, json={"course_id": str(course.id)})
+                    en = (await client.post(f"{BASE}/lessons/{l1}/upload", headers=tok)).json()
+                    r = await client.post(f"{BASE}/lessons/{l1}/attach", headers=tok, json={"source": "blob", "upload_id": en["upload_id"], "duration_seconds": 300})
+                    assert r.status_code == 200, r.text
+
+                    # Hindi: upload link, then attach with that upload_id only
+                    up1 = (await client.post(f"{base}/upload", headers=tok)).json()
+                    up2 = (await client.post(f"{base}/upload", headers=tok)).json()
+                    assert f"/video-pipeline/{l1}/{up2['upload_id']}.mp4?" in up2["video_put_url"]
+                    # the unused first link's files are cleaned up
+                    assert f"video-pipeline/{l1}/{up1['upload_id']}.mp4" in pipe.deleted
+                    stale = {"upload_id": up1["upload_id"], "duration_seconds": 320}
+                    assert (await client.post(f"{base}/attach", headers=tok, json=stale)).status_code == 409
+                    pipe.absent.add(f"video-pipeline/{l1}/{up2['upload_id']}.mp4")
+                    good = {"upload_id": up2["upload_id"], "duration_seconds": 320}
+                    assert (await client.post(f"{base}/attach", headers=tok, json=good)).status_code == 409
+                    pipe.absent.clear()
+                    r = await client.post(f"{base}/attach", headers=tok, json=good)
+                    assert r.status_code == 200, r.text
+                    hi_url = storage.blob_public_url(f"video-pipeline/{l1}/{up2['upload_id']}.mp4")
+                    assert r.json()["video_url"] == hi_url
+
+                    # The lesson's English video is untouched; content lists the Hindi track with signed links
+                    loaded = await db.scalar(
+                        select(Lesson).where(Lesson.id == l1).options(selectinload(Lesson.resources))
+                        .execution_options(populate_existing=True)
+                    )
+                    assert loaded.video_url == storage.blob_public_url(f"video-pipeline/{l1}/{en['upload_id']}.mp4")
+                    public = LessonPublicRead.from_lesson(loaded)
+                    assert [(t.lang, t.label, t.duration_seconds) for t in public.video_tracks] == [("hi", "हिन्दी", 320)]
+                    t = public.video_tracks[0]
+                    assert t.video_url.startswith(hi_url + "?") and "sig=" in t.video_url
+                    assert f"/video-pipeline/{l1}/{up2['upload_id']}.vtt?" in t.captions_url
+                    assert f"/video-pipeline/{l1}/{up2['upload_id']}.chapters.vtt?" in t.chapters_url
+
+                    # A re-render replaces the Hindi video and deletes the old files
+                    up3 = (await client.post(f"{base}/upload", headers=tok)).json()
+                    r = await client.post(f"{base}/attach", headers=tok, json={"upload_id": up3["upload_id"], "duration_seconds": 330})
+                    assert r.status_code == 200
+                    assert f"video-pipeline/{l1}/{up2['upload_id']}.mp4" in pipe.deleted
+                    rows = list(await db.scalars(select(LessonVideoTrack).where(LessonVideoTrack.lesson_id == l1).execution_options(populate_existing=True)))
+                    assert len(rows) == 1 and rows[0].duration_seconds == 330
+                    # the English video's files were never deleted
+                    assert not any(en["upload_id"] in d for d in pipe.deleted)
+            finally:
+                await _finish(db, admin)
+
+    run(scenario)

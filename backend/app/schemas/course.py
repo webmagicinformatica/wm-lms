@@ -12,6 +12,7 @@ from app.models.course import (
     LessonType,
     Section,
     SectionLesson,
+    VIDEO_TRACK_LANGS,
     VideoProvider,
 )
 from app.models.homepage_settings import BRAND_INSTRUCTOR_NAME
@@ -285,6 +286,34 @@ def _learner_chapters_url(lesson: Lesson) -> str | None:
     return None
 
 
+class VideoTrackRead(BaseModel):
+    """Another language's version of the lesson video (Phase 9c). English is
+    the lesson's own video_url; these are listed only when it is ours too."""
+
+    lang: str
+    label: str
+    video_url: str | None
+    captions_url: str | None = None
+    chapters_url: str | None = None
+    duration_seconds: int | None = None
+
+
+def _learner_video_tracks(lesson: Lesson) -> list[VideoTrackRead]:
+    if lesson.video_provider != VideoProvider.S3 or not playable_captions_url(lesson.video_url):
+        return []  # only next to our own Blob video (the player switches between our files)
+    out = []
+    for t in lesson.video_tracks or []:
+        url = playable_video_url(t.video_url) if t.video_url else None
+        if not url or url == t.video_url:  # not one of our pipeline blobs, or storage not configured
+            continue
+        out.append(VideoTrackRead(
+            lang=t.lang, label=VIDEO_TRACK_LANGS.get(t.lang, t.lang), video_url=url,
+            captions_url=playable_captions_url(t.video_url), chapters_url=playable_chapters_url(t.video_url),
+            duration_seconds=t.duration_seconds,
+        ))
+    return out
+
+
 class LessonPublicRead(BaseModel):
     """Omits video_url/body_content unless the lesson is a free preview."""
 
@@ -301,6 +330,8 @@ class LessonPublicRead(BaseModel):
     captions_url: str | None = None
     # WebVTT chapters next to our own Blob videos (read link; may 404, the player then hides chapters).
     chapters_url: str | None = None
+    # Other languages of the same video (Hindi); empty for most lessons.
+    video_tracks: list[VideoTrackRead] = []
     body_content: str | None = None
     youtube_url: str | None = None
     resources: list[LessonResourcePublicRead] = []
@@ -321,6 +352,7 @@ class LessonPublicRead(BaseModel):
             video_url=_learner_video_url(lesson) if lesson.is_preview else None,
             captions_url=_learner_captions_url(lesson) if lesson.is_preview else None,
             chapters_url=_learner_chapters_url(lesson) if lesson.is_preview else None,
+            video_tracks=_learner_video_tracks(lesson) if lesson.is_preview else [],
             body_content=lesson.body_content if lesson.is_preview else None,
             youtube_url=lesson.youtube_url if lesson.is_preview else None,
         )
@@ -351,6 +383,7 @@ class LessonPublicRead(BaseModel):
             video_url=_learner_video_url(lesson),
             captions_url=_learner_captions_url(lesson),
             chapters_url=_learner_chapters_url(lesson),
+            video_tracks=_learner_video_tracks(lesson),
             body_content=lesson.body_content,
             youtube_url=lesson.youtube_url,
         )

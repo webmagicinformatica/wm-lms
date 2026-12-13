@@ -59,6 +59,13 @@ class AttachYouTube(BaseModel):
 AttachIn = Annotated[AttachBlob | AttachYouTube, Field(discriminator="source")]
 
 
+class TrackAttachIn(BaseModel):
+    """Attach an uploaded other-language video (Phase 9c)."""
+
+    upload_id: UUID
+    duration_seconds: int | None = Field(default=None, ge=1, le=36000)
+
+
 class AttachOut(BaseModel):
     attached: bool
     video_url: str

@@ -69,6 +69,9 @@ Lesson videos play in our own player.
 - **Chapters:** when a video has chapters you'll see small marks on the progress bar. Point at the bar to see the
   chapter name, or press the list button to jump to a chapter.
 - **Speed and captions:** the **1×** button changes the speed (0.75× to 2×) and **CC** turns captions on or off (they start off; your choice is remembered).
+- **Hindi:** lessons that have a Hindi version show an **EN** button. Choose **हिन्दी** to hear the lesson in Hindi
+  (Hinglish, with technical terms in English) with Hindi captions; the video carries on from the same point. The site
+  remembers your choice for the next lessons.
   The player remembers your choice.
 - **On your phone:** tap the video to show or hide the controls, and double-tap the left or right side to go back
   or forward 10 seconds. The picture-in-picture button keeps the video playing in a small window while you use other

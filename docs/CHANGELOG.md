@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 13 Dec 2026 (Hindi videos)
+
+- **Lessons in Hindi** (P9-04). The video player gets a language button (**EN / हि**) on lessons that have a Hindi
+  version: the same lesson with Hindi narration and captions, carrying on from the same point. Hindi videos are made
+  by the daily video run once a lesson's English video is live; the first one is a sample for review. PR #160.
+
 ## 13 Dec 2026 (Premium includes every course)
 
 - **Premium now includes every course** (P9-02). Members can open any course marked "Included in Premium" (all of
