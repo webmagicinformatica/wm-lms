@@ -275,9 +275,20 @@ export type LessonPublic = {
   captions_url?: string | null;
   /** WebVTT chapters next to our own Blob videos (may 404: the player then shows no chapters). */
   chapters_url?: string | null;
+  /** Other languages of the same video (Hindi), for the player's language picker. */
+  video_tracks?: VideoTrack[];
   body_content: string | null;
   youtube_url?: string | null;
   resources: LessonResourcePublic[];
+};
+
+export type VideoTrack = {
+  lang: string;
+  label: string;
+  video_url: string | null;
+  captions_url?: string | null;
+  chapters_url?: string | null;
+  duration_seconds?: number | null;
 };
 
 /** GET /api/student/bookmarks/count */

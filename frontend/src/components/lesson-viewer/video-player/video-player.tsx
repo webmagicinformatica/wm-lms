@@ -34,6 +34,8 @@ const PREF = {
   volume: "wm-player-volume",
   muted: "wm-player-muted",
   captions: "wm-player-captions",
+  // Narration language ("en", "hi"), for lessons that have more than one (Phase 9c).
+  lang: "wm-player-lang",
 };
 export const resumeKey = (id: string) => `wm-video-resume:${id}`;
 
@@ -54,6 +56,7 @@ function writeStore(key: string, value: string | null) {
 }
 
 const noop = () => () => {};
+const NO_CHAPTERS: Chapter[] = [];
 function usePipSupported() {
   return useSyncExternalStore(
     noop,
@@ -81,10 +84,40 @@ type WebkitVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void; webk
 type WebkitElement = HTMLElement & { webkitRequestFullscreen?: () => void };
 type WebkitDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
 
+/** Another language's version of the same video (Hindi): same scenes, other narration and captions. */
+export type VideoLanguage = {
+  lang: string;
+  label: string;
+  src: string;
+  captionsUrl?: string | null;
+  chaptersUrl?: string | null;
+};
+
+type Sources = { src: string; captionsUrl: string | null; chaptersUrl: string | null };
+
+/**
+ * Where the same moment is in another language's video: the same chapter, the same share of it (the videos have
+ * the same chapters but different lengths). Without matching chapters, the same share of the whole video.
+ */
+function mapPosition(t: number, from: Chapter[], fromDur: number, to: Chapter[], toDur: number): number {
+  if (from.length && from.length === to.length) {
+    const i = Math.max(0, from.findIndex((c, k) => t >= c.start && (k === from.length - 1 || t < from[k + 1].start)));
+    const a = from[i];
+    const aEnd = i < from.length - 1 ? from[i + 1].start : fromDur;
+    const b = to[i];
+    const bEnd = i < to.length - 1 ? to[i + 1].start : toDur;
+    const frac = aEnd > a.start ? (t - a.start) / (aEnd - a.start) : 0;
+    return b.start + Math.min(1, Math.max(0, frac)) * Math.max(0, bEnd - b.start);
+  }
+  return fromDur > 0 && toDur > 0 ? (t / fromDur) * toDur : t;
+}
+
 export type VideoPlayerProps = {
   src: string;
   captionsUrl?: string | null;
   chaptersUrl?: string | null;
+  /** English is src; these are the other languages (a picker shows when there are any). */
+  languages?: VideoLanguage[];
   /** Used to remember where the learner stopped (resume). */
   lessonId?: string | null;
   title?: string | null;
@@ -104,17 +137,35 @@ export function VideoPlayer(props: VideoPlayerProps) {
   // Each server render signs fresh links, so a router.refresh() (e.g. marking the lesson done) passes new URLs
   // for the same files. Keep the first ones so playback isn't restarted; take new ones only when the file itself
   // changed or while recovering from a failed (e.g. expired) link.
-  const [media, setMedia] = useState(() => ({
-    src: props.src,
-    captionsUrl: props.captionsUrl ?? null,
-    chaptersUrl: props.chaptersUrl ?? null,
-  }));
+  const fromProps = (): { en: Sources; others: (VideoLanguage & Sources)[] } => ({
+    en: { src: props.src, captionsUrl: props.captionsUrl ?? null, chaptersUrl: props.chaptersUrl ?? null },
+    others: (props.languages ?? []).map((l) => ({ ...l, captionsUrl: l.captionsUrl ?? null, chaptersUrl: l.chaptersUrl ?? null })),
+  });
+  const [media, setMedia] = useState(fromProps);
   const [recovering, setRecovering] = useState(false);
-  if (props.src !== media.src && (recovering || bare(props.src) !== bare(media.src))) {
-    setMedia({ src: props.src, captionsUrl: props.captionsUrl ?? null, chaptersUrl: props.chaptersUrl ?? null });
+  const filesKey = (m: { en: Sources; others: { src: string }[] }) => [m.en.src, ...m.others.map((o) => o.src)].map(bare).join("|");
+  const next = fromProps();
+  if (filesKey(next) !== filesKey(media) || (recovering && next.en.src !== media.en.src)) {
+    setMedia(next);
     setRecovering(false);
   }
-  const { src, captionsUrl, chaptersUrl } = media;
+  // Narration language: the learner's pick in this player, else their remembered one (read after hydration,
+  // localStorage isn't there on the server), else English.
+  const [picked, setLang] = useState<string | null>(null);
+  const savedLang = useSyncExternalStore(
+    noop,
+    () => readStore(PREF.lang),
+    () => null,
+  );
+  const lang = picked ?? (savedLang && media.others.some((o) => o.lang === savedLang) ? savedLang : "en");
+  const active: Sources & { lang: string; label: string } =
+    media.others.find((o) => o.lang === lang) ?? { ...media.en, lang: "en", label: "English" };
+  const { src, captionsUrl, chaptersUrl } = active;
+  const hasLanguages = media.others.length > 0;
+  // With other languages, the file is only set after hydration, once the remembered language is known: otherwise
+  // the English file starts loading (and resuming) and is then thrown away.
+  const hydrated = useSyncExternalStore(noop, () => true, () => false);
+  const posKey = lessonId ? (active.lang === "en" ? resumeKey(lessonId) : `${resumeKey(lessonId)}:${active.lang}`) : null;
 
   const video = useRef<HTMLVideoElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -122,7 +173,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const restoreAt = useRef<{ t: number; play: boolean } | null>(null);
   const hideTimer = useRef<number | undefined>(undefined);
   const lastSaved = useRef(0);
-  const resumed = useRef(false);
+  // The resume key (language) the saved place was applied for: each language resumes once.
+  const resumedFor = useRef<string | null>(null);
   const pointerType = useRef<string>("mouse");
   const lastTap = useRef<{ time: number; zone: "left" | "mid" | "right"; idleBefore: boolean } | null>(null);
   const flashSeq = useRef(0);
@@ -141,14 +193,18 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const [rate, setRateState] = useState(1);
   // Off until the learner turns them on (owner, 13 Dec); their choice is remembered.
   const [captionsOn, setCaptionsOn] = useState(false);
-  const [captionsOk, setCaptionsOk] = useState(Boolean(captionsUrl));
+  // The captions file that failed to load, if any (captions then hide for that file only).
+  const [failedCaptions, setFailedCaptions] = useState<string | null>(null);
+  const captionsOk = Boolean(captionsUrl) && failedCaptions !== captionsUrl;
   const [cue, setCue] = useState("");
-  const [chapters, setChapters] = useState<Chapter[]>([]);
+  // Chapters with the file they came from, so another language's video never shows the old ones.
+  const [chaptersOf, setChaptersOf] = useState<{ url: string; list: Chapter[] } | null>(null);
+  const chapters: Chapter[] = chaptersOf && chaptersOf.url === chaptersUrl ? chaptersOf.list : NO_CHAPTERS;
   const [fullscreen, setFullscreen] = useState(false);
   const [pip, setPip] = useState(false);
   const [idle, setIdle] = useState(false);
   const [scrubbing, setScrubbing] = useState(false);
-  const [menu, setMenu] = useState<null | "speed" | "chapters">(null);
+  const [menu, setMenu] = useState<null | "speed" | "chapters" | "language">(null);
   const [resumeChip, setResumeChip] = useState<number | null>(null);
   const [flash, setFlash] = useState<{ id: number; label: React.ReactNode } | null>(null);
   const [ripple, setRipple] = useState<{ id: number; side: "left" | "right" } | null>(null);
@@ -172,12 +228,12 @@ export function VideoPlayer(props: VideoPlayerProps) {
   // ---- resume position ----------------------------------------------------
   const savePosition = useCallback((el?: HTMLVideoElement | null) => {
     const v = el ?? video.current;
-    if (!v || !lessonId || !Number.isFinite(v.duration) || v.duration <= 0) return;
+    if (!v || !posKey || !Number.isFinite(v.duration) || v.duration <= 0) return;
     const t = v.currentTime;
     lastSaved.current = t;
-    if (t < RESUME_MIN_S || t > v.duration - RESUME_END_GAP_S) writeStore(resumeKey(lessonId), null);
-    else writeStore(resumeKey(lessonId), String(Math.floor(t)));
-  }, [lessonId]);
+    if (t < RESUME_MIN_S || t > v.duration - RESUME_END_GAP_S) writeStore(posKey, null);
+    else writeStore(posKey, String(Math.floor(t)));
+  }, [posKey]);
 
   useEffect(() => {
     // Held here: on unmount video.current is already null.
@@ -204,7 +260,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const ctrl = new AbortController();
     fetch(chaptersUrl, { signal: ctrl.signal, credentials: "omit" })
       .then((r) => (r.ok ? r.text() : ""))
-      .then((text) => setChapters(parseChapters(text)))
+      .then((text) => setChaptersOf({ url: chaptersUrl, list: parseChapters(text) }))
       .catch(() => {
         /* no chapters file (404) or blocked: the player just shows no chapters */
       });
@@ -225,7 +281,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     }
     track.addEventListener("cuechange", onCue);
     return () => track.removeEventListener("cuechange", onCue);
-  }, [captionsOn]);
+  }, [captionsOn, captionsUrl]);
 
   // ---- fullscreen + picture-in-picture state -------------------------------
   useEffect(() => {
@@ -323,6 +379,54 @@ export function VideoPlayer(props: VideoPlayerProps) {
       return !on;
     });
   }, []);
+
+  // ---- narration language -------------------------------------------------------
+  // Switch narration and captions, keeping the place: same chapter, same share of it. The menu only records the
+  // request; the work (reading the video, fetching the other chapters) happens in this effect.
+  const [switchReq, setSwitchReq] = useState<{ to: string; n: number } | null>(null);
+  useEffect(() => {
+    if (!switchReq) return;
+    const to = switchReq.to;
+    const target = to === "en" ? { ...media.en, label: "English" } : media.others.find((o) => o.lang === to);
+    if (!target) return;
+    let cancelled = false;
+    writeStore(PREF.lang, to);
+    const v = video.current;
+    if (!v || !started || !Number.isFinite(v.duration) || v.duration <= 0) {
+      restoreAt.current = null; // not started yet: that language's own saved place, if any
+      queueMicrotask(() => !cancelled && setLang(to));
+      return () => {
+        cancelled = true;
+      };
+    }
+    const t = v.currentTime;
+    const fromDur = v.duration;
+    const play = !v.paused && !v.ended;
+    savePosition(v);
+    const from = chapters;
+    (async () => {
+      let toChapters: Chapter[] = [];
+      if (target.chaptersUrl) {
+        try {
+          const r = await fetch(target.chaptersUrl, { credentials: "omit" });
+          if (r.ok) toChapters = parseChapters(await r.text());
+        } catch {
+          /* no chapters: the same share of the video instead */
+        }
+      }
+      if (cancelled) return;
+      const toDur = toChapters.length ? toChapters[toChapters.length - 1].end : 0;
+      // Without the other video's length, a negative share: mapped once its metadata is in (onLoadedMetadata).
+      restoreAt.current = { t: toDur > 0 ? mapPosition(t, from, fromDur, toChapters, toDur) : -t / fromDur, play };
+      setLang(to);
+      showFlash(target.label);
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // Only a new request starts a switch.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [switchReq]);
 
   const toggleFullscreen = useCallback(() => {
     const d = document as WebkitDocument;
@@ -492,9 +596,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
     setRateState(v.playbackRate);
     // Back where the learner was after a link was renewed (see reload()).
     if (restoreAt.current) {
-      const { t, play } = restoreAt.current;
+      const { play } = restoreAt.current;
+      // A negative value is a share of the video (a language switch without chapters to map by).
+      const t = restoreAt.current.t < 0 ? -restoreAt.current.t * v.duration : restoreAt.current.t;
       restoreAt.current = null;
-      resumed.current = true;
+      resumedFor.current = posKey;
       if (t > 0 && t < v.duration) {
         v.currentTime = t;
         setCurrent(t);
@@ -503,15 +609,30 @@ export function VideoPlayer(props: VideoPlayerProps) {
       return;
     }
     // Resume where the learner stopped.
-    if (!resumed.current && lessonId) {
-      resumed.current = true;
-      const saved = Number(readStore(resumeKey(lessonId)));
+    if (posKey && resumedFor.current !== posKey) {
+      resumedFor.current = posKey;
+      const saved = Number(readStore(posKey));
       if (Number.isFinite(saved) && saved >= RESUME_MIN_S && saved < v.duration - RESUME_END_GAP_S) {
         v.currentTime = saved;
         setCurrent(saved);
         setResumeChip(saved);
       }
     }
+  }
+
+  function onTimeUpdate() {
+    const v = video.current;
+    if (!v) return;
+    if (!scrubbing) setCurrent(v.currentTime);
+    if (Math.abs(v.currentTime - lastSaved.current) >= SAVE_EVERY_S) savePosition();
+  }
+
+  function onVideoError() {
+    const v = video.current;
+    if (!v?.error) return;
+    setWaiting(false);
+    setPlaying(false);
+    setFailure(linkExpired(v.currentSrc || src) ? "expired" : "other");
   }
 
   // The video can load its metadata before React hydrates and attaches the
@@ -529,27 +650,13 @@ export function VideoPlayer(props: VideoPlayerProps) {
     else if (v && v.readyState >= 1) onMetadataRef.current();
   }, []);
 
-  function onTimeUpdate() {
-    const v = video.current;
-    if (!v) return;
-    if (!scrubbing) setCurrent(v.currentTime);
-    if (Math.abs(v.currentTime - lastSaved.current) >= SAVE_EVERY_S) savePosition();
-  }
-
-  function onVideoError() {
-    const v = video.current;
-    if (!v?.error) return;
-    setWaiting(false);
-    setPlaying(false);
-    setFailure(linkExpired(v.currentSrc || src) ? "expired" : "other");
-  }
-
   /** Gets fresh signed links (router.refresh()) and picks up where the learner was. */
   function reload() {
     const v = video.current;
-    const saved = lessonId ? Number(readStore(resumeKey(lessonId))) : NaN;
+    const saved = posKey ? Number(readStore(posKey)) : NaN;
     const at = v && v.currentTime > 0 ? v.currentTime : Number.isFinite(saved) ? saved : 0;
-    restoreAt.current = { t: at, play: started };
+    // A language switch in progress keeps its mapped place.
+    restoreAt.current ??= { t: at, play: started };
     setFailure(null);
     setRecovering(true);
     router.refresh();
@@ -560,7 +667,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   function onEnded() {
     setPlaying(false);
     setEnded(true);
-    if (lessonId) writeStore(resumeKey(lessonId), null);
+    if (posKey) writeStore(posKey, null);
     window.dispatchEvent(new Event(VIDEO_ENDED_EVENT));
   }
 
@@ -610,7 +717,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
       if (refocus && m) document.getElementById(`${menuId}-${m}-btn`)?.focus();
       return null;
     });
-  }, [menuId]);
+  }, [menuId, setMenu]);
 
   return (
     <div
@@ -639,7 +746,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     >
       <video
         ref={video}
-        src={src}
+        src={hasLanguages && !hydrated ? undefined : src}
         playsInline
         preload="metadata"
         controlsList="nodownload noremoteplayback"
@@ -684,7 +791,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
         onError={onVideoError}
       >
         {captionsUrl && (
-          <track ref={trackEl} kind="captions" src={captionsUrl} srcLang="en" label="English" onError={() => setCaptionsOk(false)} />
+          <track
+            key={captionsUrl}
+            ref={trackEl}
+            kind="captions"
+            src={captionsUrl}
+            srcLang={active.lang}
+            label={active.label}
+            onError={() => setFailedCaptions(captionsUrl)}
+          />
         )}
       </video>
 
@@ -890,6 +1005,17 @@ export function VideoPlayer(props: VideoPlayerProps) {
               <ChaptersIcon className="h-6 w-6" />
             </CtrlButton>
           )}
+          {hasLanguages && (
+            <CtrlButton
+              id={`${menuId}-language-btn`}
+              label={`Language, ${active.label}`}
+              onClick={() => setMenu((m) => (m === "language" ? null : "language"))}
+              expanded={menu === "language"}
+              controls={`${menuId}-menu`}
+            >
+              <span lang={active.lang} className="min-w-[2.25rem] text-center text-[13px] font-bold">{active.lang === "en" ? "EN" : active.lang === "hi" ? "हि" : active.lang.toUpperCase()}</span>
+            </CtrlButton>
+          )}
           {captionsOk && (
             <CtrlButton
               label={captionsOn ? "Turn captions off" : "Turn captions on"}
@@ -935,6 +1061,23 @@ export function VideoPlayer(props: VideoPlayerProps) {
                 hint: s === 1 ? "1×" : undefined,
                 checked: Math.abs(rate - s) < 0.01,
                 onSelect: () => setRate(s),
+              }))}
+            />
+          )}
+          {menu === "language" && (
+            <PlayerMenu
+              id={`${menuId}-menu`}
+              label="Language"
+              onClose={closeMenu}
+              items={[{ lang: "en", label: "English" }, ...media.others].map((o) => ({
+                key: o.lang,
+                label: o.label,
+                lang: o.lang,
+                hint: o.lang === "en" ? undefined : "Voice and captions",
+                checked: active.lang === o.lang,
+                onSelect: () => {
+                  if (o.lang !== active.lang) setSwitchReq((r) => ({ to: o.lang, n: (r?.n ?? 0) + 1 }));
+                },
               }))}
             />
           )}

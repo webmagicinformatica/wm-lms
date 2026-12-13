@@ -23,7 +23,16 @@ from sqlalchemy.orm import selectinload
 
 from app.core.rate_limit import rate_limit
 from app.database import get_db
-from app.models.course import Course, Lesson, LessonType, Section, SectionLesson, VideoProvider
+from app.models.course import (
+    VIDEO_TRACK_LANGS,
+    Course,
+    Lesson,
+    LessonType,
+    LessonVideoTrack,
+    Section,
+    SectionLesson,
+    VideoProvider,
+)
 from app.models.course_studio import VideoPipelineLesson
 from app.schemas.video_pipeline import (
     AttachBlob,
@@ -38,6 +47,7 @@ from app.schemas.video_pipeline import (
     OutlineSectionOut,
     PipelineStatus,
     ReleaseOut,
+    TrackAttachIn,
     UploadOut,
 )
 from app.services import storage
@@ -137,7 +147,7 @@ async def _row(db: AsyncSession, lesson_id: uuid.UUID) -> VideoPipelineLesson | 
 
 async def _delete_blobs(db: AsyncSession, names: list[str]) -> None:
     """Deletes pipeline blobs after the commit. Skips any file whose video a
-    lesson still points at; a missing blob (or any storage error) never
+    lesson or a language track still points at; a missing blob (or any storage error) never
     undoes the request."""
     from azure.core.exceptions import ResourceNotFoundError
 
@@ -148,6 +158,8 @@ async def _delete_blobs(db: AsyncSession, names: list[str]) -> None:
         except (KeyError, ValueError):
             return
         if await db.scalar(select(Lesson.id).where(Lesson.video_url == url).limit(1)):
+            continue
+        if await db.scalar(select(LessonVideoTrack.id).where(LessonVideoTrack.video_url == url).limit(1)):
             continue
         try:
             await asyncio.to_thread(storage.delete_blob, name)
@@ -271,6 +283,99 @@ async def attach(lesson_id: uuid.UUID, payload: AttachIn = Body(...), db: AsyncS
     await db.commit()
     if to_delete:
         await _delete_blobs(db, to_delete)
+    return AttachOut(attached=True, video_url=video_url)
+
+
+# ---------- other-language videos (Phase 9c) ----------
+
+NO_ENGLISH = "This lesson's own video isn't a pipeline Blob video yet; the English video comes first."
+
+
+def _track_lang(lang: str) -> str:
+    if lang not in VIDEO_TRACK_LANGS:
+        raise HTTPException(status_code=404, detail="Unknown language")
+    return lang
+
+
+async def _check_track_rules(db: AsyncSession, lesson: Lesson) -> None:
+    """A language track sits next to the lesson's own pipeline Blob video, in
+    courses the pipeline works on. It can be replaced at any time: it is
+    always the pipeline's own upload, and the English video stays as it is."""
+    if _own_blob(lesson) is None:
+        raise _conflict(NO_ENGLISH)
+    if not vp.in_work_courses(await vp.lesson_course_statuses(db, lesson.id)):
+        raise _conflict(NOT_ELIGIBLE)
+
+
+async def _track(db: AsyncSession, lesson_id: uuid.UUID, lang: str) -> LessonVideoTrack | None:
+    return await db.scalar(
+        select(LessonVideoTrack).where(LessonVideoTrack.lesson_id == lesson_id, LessonVideoTrack.lang == lang)
+        .with_for_update().execution_options(populate_existing=True)
+    )
+
+
+@router.post("/lessons/{lesson_id}/tracks/{lang}/upload", response_model=UploadOut, dependencies=_limit("upload", 600))
+async def track_upload(lesson_id: uuid.UUID, lang: str, db: AsyncSession = Depends(get_db)) -> UploadOut:
+    lang = _track_lang(lang)
+    lesson = await _locked_lesson(db, lesson_id)
+    await _check_track_rules(db, lesson)
+    track = await _track(db, lesson_id, lang)
+    now = datetime.now(timezone.utc)
+    upload_id = uuid.uuid4()
+    video_blob, captions_blob = storage.pipeline_blob_names(lesson.id, upload_id)
+    try:
+        video_put_url = storage.blob_write_sas_url(video_blob, vp.UPLOAD_TTL)
+        captions_put_url = storage.blob_write_sas_url(captions_blob, vp.UPLOAD_TTL)
+        chapters_put_url = storage.blob_write_sas_url(storage.chapters_blob_name(video_blob), vp.UPLOAD_TTL)
+    except (KeyError, ValueError) as exc:
+        log.error("video pipeline: storage not configured: %s", exc)
+        raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
+    previous = None
+    if track is None:
+        track = LessonVideoTrack(lesson_id=lesson.id, lang=lang)
+        db.add(track)
+    else:
+        previous = track.upload_id
+    track.upload_id = upload_id
+    track.updated_at = now
+    await db.commit()
+    attached = storage.pipeline_video_blob(track.video_url, lesson.id) if track.video_url else None
+    if previous and previous != upload_id:  # an upload link that was never attached
+        prev_blob = storage.pipeline_blob_names(lesson.id, previous)[0]
+        if prev_blob != attached:
+            await _delete_blobs(db, storage.companion_blobs(prev_blob))
+    return UploadOut(
+        upload_id=upload_id, video_put_url=video_put_url, captions_put_url=captions_put_url,
+        chapters_put_url=chapters_put_url, expires_at=now + vp.UPLOAD_TTL,
+    )
+
+
+@router.post("/lessons/{lesson_id}/tracks/{lang}/attach", response_model=AttachOut, dependencies=_limit("attach", 600))
+async def track_attach(
+    lesson_id: uuid.UUID, lang: str, payload: TrackAttachIn = Body(...), db: AsyncSession = Depends(get_db)
+) -> AttachOut:
+    lang = _track_lang(lang)
+    lesson = await _locked_lesson(db, lesson_id)
+    await _check_track_rules(db, lesson)
+    track = await _track(db, lesson_id, lang)
+    if track is None or track.upload_id != payload.upload_id:
+        raise _conflict("That upload_id isn't this track's latest upload. Ask for a new upload link.")
+    video_blob, _ = storage.pipeline_blob_names(lesson.id, payload.upload_id)
+    try:
+        video_url = storage.blob_public_url(video_blob)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
+    await _check_uploaded(video_blob)
+    old = storage.pipeline_video_blob(track.video_url, lesson.id) if track.video_url else None
+    now = datetime.now(timezone.utc)
+    track.video_url = video_url
+    if payload.duration_seconds is not None:
+        track.duration_seconds = payload.duration_seconds
+    track.attached_at = now
+    track.updated_at = now
+    await db.commit()
+    if old and old != video_blob:
+        await _delete_blobs(db, storage.companion_blobs(old))
     return AttachOut(attached=True, video_url=video_url)
 
 

@@ -143,7 +143,11 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P9-09 | done | 9a homepage Premium benefits section, /premium copy (every course included), funnel tags (#158) | Frontend | Claude |
 | P9-10 | done | 9a docs, tests, screenshots, independent review (#158) | Docs | Claude |
 | P9-03 | done | Video player: captions off by default (#157); renderer stops drawing captions into the picture and all 42 Azure Foundation videos are (re)made in one run (renderer #8, run 49091956407: 42/42 uploaded on 13 Dec) | Full stack | Claude |
-| P9-04 | todo | English + Hindi narration and captions per lesson, with a language picker in the player | Full stack | Claude |
+| P9-04 | in_progress | English + Hindi narration and captions per lesson, with a language picker in the player (plan: BLUEPRINT v19 9c) | Full stack | Claude |
+| P9-11 | done | 9c renderer: Hindi script files, `hm_psi` voice, Hindi uploads to the lesson's Hindi track, `only`/`dry_run` sample runs (renderer #9) | Pipeline | Claude |
+| P9-12 | in_progress | 9c LMS: `lesson_video_tracks`, pipeline track upload/attach, `video_tracks` in lesson content, player language picker | Full stack | Claude |
+| P9-13 | todo | 9c sample: Azure Foundation lesson 001 in Hindi, owner approves voice and Hinglish | Review | You |
+| P9-14 | todo | 9c Hindi scripts for the other 41 Azure Foundation lessons, rendered by the daily run | Content | Claude |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
 
 ## Phase 8 · AI course studio (owner: "click New course, it creates everything")

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 import { CheckIcon } from "./icons";
 
-export type MenuItem = { key: string; label: string; hint?: string; checked: boolean; onSelect: () => void };
+export type MenuItem = { key: string; label: string; lang?: string; hint?: string; checked: boolean; onSelect: () => void };
 
 /**
  * A small popup menu above the control bar (speed, chapters). Opens with
@@ -99,7 +99,7 @@ export function PlayerMenu({
           <span className="flex h-4 w-4 shrink-0 items-center justify-center">
             {item.checked && <CheckIcon className="h-4 w-4" />}
           </span>
-          <span className="min-w-0 flex-1 leading-snug">{item.label}</span>
+          <span lang={item.lang} className="min-w-0 flex-1 leading-snug">{item.label}</span>
           {item.hint && <span className="shrink-0 pl-3 text-xs text-white/55 tabular-nums">{item.hint}</span>}
         </button>
       ))}

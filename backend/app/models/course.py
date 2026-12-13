@@ -175,6 +175,42 @@ class Lesson(Base):
     resources: Mapped[list["LessonResource"]] = relationship(
         back_populates="lesson", cascade="all, delete-orphan", order_by="LessonResource.order"
     )
+    # Other-language versions of video_url (Phase 9c: Hindi), loaded with the lesson.
+    video_tracks: Mapped[list["LessonVideoTrack"]] = relationship(
+        back_populates="lesson", cascade="all, delete-orphan", passive_deletes=True, lazy="selectin",
+        order_by="LessonVideoTrack.lang",
+    )
+
+
+# Languages a lesson video can have besides English (the lesson's own video_url).
+VIDEO_TRACK_LANGS = {"hi": "हिन्दी"}
+
+
+class LessonVideoTrack(Base):
+    """Another language's version of a lesson's video (Phase 9c, owner 13 Dec
+    2026): same scenes, other narration and captions. Written only by the
+    video pipeline (POST /api/video-pipeline/lessons/{id}/tracks/{lang}/...),
+    always a Blob upload video-pipeline/{lesson_id}/{upload_id}.mp4 with its
+    .vtt and .chapters.vtt. The player shows a language picker when a lesson
+    has one; English stays Lesson.video_url."""
+
+    __tablename__ = "lesson_video_tracks"
+    __table_args__ = (UniqueConstraint("lesson_id", "lang", name="uq_lesson_video_track_lang"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    lesson_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("lessons.id", ondelete="CASCADE"), index=True)
+    lang: Mapped[str] = mapped_column(String(8))
+    # Set once attached; None while only an upload link has been handed out.
+    video_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # The latest upload link handed out (attach must name it).
+    upload_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    attached_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
+    )
+
+    lesson: Mapped[Lesson] = relationship(back_populates="video_tracks")
 
 
 class SectionLesson(Base):

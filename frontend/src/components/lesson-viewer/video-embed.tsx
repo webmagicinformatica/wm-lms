@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { VIDEO_ENDED_EVENT, VideoPlayer } from "./video-player/video-player";
+import { VIDEO_ENDED_EVENT, type VideoLanguage, VideoPlayer } from "./video-player/video-player";
 
 /** Fired on window when the embedded video finishes playing. The lesson's
  * "Complete & continue" control listens for it to mark the lesson done. */
@@ -41,6 +41,8 @@ export type VideoEmbedProps = {
   captionsUrl?: string | null;
   /** WebVTT chapters next to our own Blob videos (optional; a 404 shows no chapters). */
   chaptersUrl?: string | null;
+  /** Other languages of the same video (our own player only). */
+  languages?: VideoLanguage[];
   /** Remembers the position per lesson (resume). */
   lessonId?: string | null;
   title?: string | null;
@@ -55,7 +57,7 @@ export type VideoEmbedProps = {
 export const VIDEO_FRAME_CLASS =
   "mx-auto aspect-video w-full max-w-[max(20rem,calc((100dvh-14rem)*16/9))] overflow-hidden rounded-[14px] border border-border bg-black";
 
-export function VideoEmbed({ url, captionsUrl, chaptersUrl, lessonId, title, courseTitle }: VideoEmbedProps) {
+export function VideoEmbed({ url, captionsUrl, chaptersUrl, languages, lessonId, title, courseTitle }: VideoEmbedProps) {
   const embedUrl = toEmbedUrl(url);
   const frameClass = VIDEO_FRAME_CLASS;
   const fileVideo = !embedUrl && isVideoFile(url);
@@ -101,6 +103,7 @@ export function VideoEmbed({ url, captionsUrl, chaptersUrl, lessonId, title, cou
         src={url}
         captionsUrl={captionsUrl}
         chaptersUrl={chaptersUrl}
+        languages={languages}
         lessonId={lessonId}
         title={title}
         courseTitle={courseTitle}

@@ -384,18 +384,35 @@ is S3). There is no existence check per request: a lesson without a chapters fil
 player then shows no chapters. Fetching the chapters file and loading captions (`crossOrigin="anonymous"`) both need
 the Blob container's CORS to allow GET from the site's origin.
 
+### Other languages (9c, Hindi)
+
+`lesson_video_tracks` holds other-language versions of a lesson's video (unique per lesson and `lang`; `VIDEO_TRACK_LANGS`
+in `models/course.py` lists the languages, today `hi`). English stays `Lesson.video_url`.
+
+| Endpoint (pipeline token) | Rules |
+|---|---|
+| `POST /api/video-pipeline/lessons/{id}/tracks/{lang}/upload` | 404 for an unknown language. 409 unless the lesson's own video is its pipeline Blob upload and it is only in courses the pipeline works on. Returns the same `UploadOut` as the English upload (`video-pipeline/<lesson>/<upload>.mp4`, `.vtt`, `.chapters.vtt`); an earlier unused link's files are deleted. No claim needed. |
+| `POST …/tracks/{lang}/attach` `{upload_id, duration_seconds}` | 409 unless `upload_id` is the track's latest and the `.mp4` was uploaded as video/mp4. Replaces an earlier Hindi video and deletes its files; the English video is never touched. |
+
+`LessonPublicRead.video_tracks` lists `{lang, label, video_url, captions_url, chapters_url, duration_seconds}` with
+signed links, only when the lesson's own video is one of our Blob videos. The renderer side (script files, voice,
+planner) is in the renderer's README, "Hindi narration".
+
 ## Video player (8e)
 
 Our own Blob videos play in the site's player (`frontend/src/components/lesson-viewer/video-player/`); YouTube
 links keep the YouTube iframe. `VideoEmbed` (`video-embed.tsx`) is still the entry point and picks the player for
 `https://…/*.mp4|webm` URLs. The lesson page passes `captionsUrl`, `chaptersUrl`, `lessonId`, the lesson and course
-titles; the lab page passes the same minus captions/chapters (resume key `lab-<id>`).
+titles; the lab page passes the same minus captions/chapters (resume key `lab-<id>`). With `languages` (the lesson's
+`video_tracks`) the player shows an **EN / हि** button: switching maps the position by chapter (`mapPosition`: same
+chapter, same share of it; without chapters, the same share of the video), remembers the choice
+(`wm-player-lang`) and keeps a resume point per language (`wm-video-resume:<id>:hi`).
 
 | File | What it does |
 |---|---|
 | `video-player.tsx` | The player: state, video events, shortcuts, gestures, Media Session, resume, captions overlay, control bar. |
 | `seek-bar.tsx` | ARIA slider: played and buffered ranges, chapter marks, hover/drag tooltip (time + chapter). |
-| `menu.tsx` | The speed and chapters popup menus (`role="menu"`, arrow keys, Esc). |
+| `menu.tsx` | The speed, chapters and language popup menus (`role="menu"`, arrow keys, Esc). |
 | `vtt.ts` | Time formatting and the WebVTT chapters parser. |
 | `icons.tsx` | Control icons. |
 

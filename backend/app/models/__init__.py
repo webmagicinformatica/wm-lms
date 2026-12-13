@@ -34,6 +34,7 @@ from app.models.course import (
     CourseStatus,
     Lesson,
     LessonType,
+    LessonVideoTrack,
     Section,
     SectionLesson,
     VideoProvider,
@@ -150,6 +151,7 @@ from app.models.premium_click import PremiumClick
 from app.models.user import Role, User
 
 __all__ = [
+    "LessonVideoTrack",
     "SitePageView",
     "SiteVisitor",
     "NotificationKind",

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 18** · 13 Dec 2026
+**Version 19** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -580,9 +580,25 @@ burned into the picture; narration and captions in English and Hindi with a lang
 **9b · Captions (P9-03, shipped):** player starts with captions off (remembered when turned on); the renderer no
 longer draws captions; Azure Foundation re-made in one run.
 
-**9c · English and Hindi (P9-04)**, after 9a. Hinglish scripts (Hindi sentences, technical terms in English),
-Kokoro Hindi voice (free), a separate Hindi render per lesson (timing differs), Hindi `.vtt` captions and
-chapters, and a language picker in the player that keeps the position. Plan detailed before it is built.
+**9c · English and Hindi (P9-04)**, after 9a. Improved before building (v19):
+
+- **Voice.** Kokoro `hm_psi` (owner's pick after two A/B/C/D rounds). Kokoro's Hindi voice reads Latin letters with
+  an English lisp ("update download karna hai"), so what is *spoken* is all Devanagari, with English terms spelled out
+  (अपडेट डाउनलोड). The *captions* keep English terms in English letters ("आपके web server को…"), which reads better.
+- **Scripts.** One file per lesson next to the English job in the renderer: `<nnn>-<lesson>.hi.json`, same line ids,
+  `text` (caption), `say` (voice), optional `kw` (cue keyword in the Hindi text). Slides are shared, so technical
+  terms stay in English on screen. Written by Claude sessions from the English scripts; checked by `validate-jobs`.
+- **Rendering on GitHub.** The daily run makes English videos first, then Hindi ones for lessons whose English video
+  is already live. Samples: run it by hand with `only` + `dry_run` (an artifact, nothing uploaded).
+- **LMS.** `lesson_video_tracks` (lesson, lang, video, duration). The pipeline uploads to
+  `…/lessons/{id}/tracks/hi/upload` and `…/tracks/hi/attach`, only next to the lesson's own pipeline video; a re-render
+  replaces it and deletes the old files. Lesson content lists `video_tracks` with signed links.
+  Unlike English, a Hindi track needs no claim and has no 3-day lock: the daily run only renders a language once per
+  lesson (state `published.json`), so a replacement only happens when someone re-runs that file on purpose.
+- **Player.** An **EN / हि** button (only when a lesson has Hindi) opens a Language menu. Switching keeps the place:
+  same chapter, same share of it (the two videos differ in length). The choice is remembered across lessons, and each
+  language keeps its own resume point.
+- **Order.** Sample lesson (Azure Foundation 001) for the owner; on approval, Hindi scripts for the rest of the course.
 
 **9d · Streamlining review (P9-05):** a review page of every learner and admin area with what to cut, merge or
 hide (the old `/pricing` page selling Trial/Standard is the first item); the owner ticks, then it is built.

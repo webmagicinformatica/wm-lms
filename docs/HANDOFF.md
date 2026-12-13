@@ -519,6 +519,13 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
       then update the GitHub secret.
   - **`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`:** left from the YouTube trial. They are unused now
     and can be deleted (Y-27).
+- **Hindi videos (9c, P9-04):** a Hindi script file next to the job (`<nnn>-<lesson_id>.hi.json`: captions in
+  Hinglish with English terms in English letters, the voice text all in Devanagari, voice Kokoro `hm_psi`). The daily
+  run makes it after the lesson's English video is in Blob and uploads it to the lesson's Hindi track
+  (`lesson_video_tracks`, `…/tracks/hi/upload|attach`). Recorded as `state/published.json[<id>].hi`. Samples:
+  Actions → daily → Run workflow with `only` = the file path and `dry_run` ticked (artifact, nothing uploaded).
+  The player shows an **EN / हि** button on lessons with Hindi. Details: `docs/course-studio.md` "Other languages".
+- **Captions are never drawn into the picture** (owner, 13 Dec): the player reads the `.vtt` and starts with CC off.
 - **YouTube is off** (owner, 13 Dec): `daily.yml` sets `HAS_YT: 'false'`. The YouTube code is still in the repo but
   never runs.
 - **The player:** `frontend/src/components/lesson-viewer/video-player/`. `VideoEmbed` picks it for our own
@@ -531,9 +538,8 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
 - **Azure Foundation** (`1fddc355-…`), the first course made this way:
   - 42 lessons in 15 sections, imported 13 Dec, still **coming soon**. The brief and outline are in the renderer
     repo, in `docs/writer-brief.md` and `docs/outlines/azure-foundation.json`.
-  - On 13 Dec, 21 videos were in Blob. The other 21 render in the 14 Dec run: lessons 31–42, plus 9 that briefly
-    went to YouTube and were moved back.
-  - Once those 9 are in Blob, their YouTube copies get deleted (P8-26).
+  - 13 Dec: all 42 videos re-made without burned-in captions and in Blob (run 49091956407). Lesson 001 has a
+    Hindi script (sample, waiting on the owner).
 - **Still to do** (TRACKER): P8-21, the daily scheduled Claude session that writes the next empty course; P8-26,
   delete the 9 YouTube copies; P8-27, move the 4 older courses' YouTube videos to Blob, after the owner's Google
   Takeout export (Y-26); P8-28, docs and review.
