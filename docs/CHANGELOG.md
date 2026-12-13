@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 13 Dec 2026 (video pipeline)
+
+- **Video pipeline** (Phase 8d). **Settings → AI course studio → Video pipeline** creates a token for an outside
+  pipeline (a scheduled Claude session plus a GitHub Actions renderer) that gives text-only lessons a narrated video,
+  on the site from Blob storage and then on YouTube, and writes outlines for empty coming-soon courses. It doesn't use
+  the Azure credit, works while the studio is off, can't publish anything and never touches a lesson that already has
+  a video. The card shows progress and lets you choose which courses go first. PR pending.
+
 ## 13 Dec 2026 (later)
 
 - **AI tools are easier to find** (P8-17). While the AI course studio is switched off, the course editor's

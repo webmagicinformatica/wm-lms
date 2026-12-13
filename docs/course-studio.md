@@ -257,3 +257,111 @@ POST /proposals/{id}/missing/{index}/course   → { job_id }   # same job_id whe
 - **Certification:** an **Exam domains** panel with **Map with AI** showing each domain, its weight, the covering
   course or lesson (links into the course editor) and uncovered domains. Each uncovered domain has **Add section
   with AI** on a chosen course (opens 8b).
+
+## Video pipeline (8d)
+
+An external pipeline gives text-only lessons a narrated video without touching the Azure credit: a daily scheduled
+Claude session claims lessons and writes scripts (committed to `wm-course-renderer` as jobs), a daily GitHub Actions
+run renders them, uploads the MP4 + WebVTT to Blob through write links from the LMS, attaches them, and (once YouTube
+is set up) uploads to YouTube and switches the lesson over. **No AI calls anywhere in the LMS side.** It works whether
+or not the studio's `enabled` setting is on.
+
+Code: `app/api/routes/video_pipeline.py` (pipeline API), `app/services/video_pipeline.py` (token, queue, claims,
+counts), admin routes in `app/api/routes/course_studio.py`, UI `frontend/src/components/admin/course-studio/video-pipeline-card.tsx`
+(Settings → AI course studio → Video pipeline). Tests: `backend/tests/test_video_pipeline_db.py`.
+
+### Data (migration `a7d3e9b5c1f8`)
+
+- `course_studio_settings`: `pipeline_token_hash` (sha256 hex of the token; the token itself is never stored),
+  `pipeline_token_hint` (its last 4 characters), `pipeline_course_ids` (JSON list of course UUID strings, priority
+  order, default `[]`).
+- `video_pipeline_lessons`: `lesson_id` (PK, FK `lessons` ON DELETE CASCADE), `claimed_at`, `status`
+  (`claimed` | `blob` | `youtube` | `released`), `upload_id` (latest Blob upload, nullable), `youtube_id`,
+  `attached_at`, `updated_at`.
+
+### Auth
+
+- Header `X-Pipeline-Token: wmp_…`. The LMS compares `sha256(token)` with the stored hash (`hmac.compare_digest`).
+  Missing header, wrong token or no token configured → `401 {"detail": "Bad pipeline token"}`.
+- Admin: `POST /api/admin/course-studio/pipeline-token` → `{token}` (shown once; replaces any old token at once),
+  `DELETE` same path → 204 (revoked). `GET /api/admin/course-studio/settings` adds `has_pipeline_token`,
+  `pipeline_token_hint` (read-only) and `pipeline_course_ids`; `PUT` accepts `pipeline_course_ids` (omitted or null keeps
+  the saved list; duplicates dropped; an id that isn't a course → 422).
+- `GET /api/admin/course-studio/pipeline-status` (admin): the same five numbers as `/status` plus
+  `courses: [{id, title, status, remaining_lessons}]` (every coming-soon/draft/published course, queue order).
+- Rate limits (per client IP, per hour): 3000 across the API; claim 120, release/upload/attach 600, courses/empty 120,
+  outline 60, status 600. Over the limit → 429 with `Retry-After`.
+
+### API (prefix `/api/video-pipeline`, all need the token)
+
+```
+POST /claim                       body {limit?: 1–50 = 10, course_id?: uuid}   (body optional)
+  → 200 {lessons: [{lesson_id, title, course_id, course_title, course_slug, course_url,
+                    section_title, section_index, lesson_index, text, prev_title, next_title}]}
+  - Eligible: the lesson sits (SectionLesson → Section) in a COMING_SOON, DRAFT or PUBLISHED course (never ARCHIVED),
+    has no video_url, its body has ≥ 200 characters of plain text (html_to_text), and it isn't claimed: no row,
+    status "released", or claimed_at older than 7 days.
+  - Order: courses in pipeline_course_ids order first; then COMING_SOON, DRAFT, PUBLISHED, each by created_at;
+    within a course by section order, then lesson order. A lesson used in several courses comes once (first place).
+  - course_url = {FRONTEND_BASE_URL}/courses/{slug} (https://webmagicinformatica.com in production).
+  - section_index and lesson_index are 1-based (lesson_index counts lessons only, within its section).
+  - text: plain text (links as [text](url), code fenced with ```), at most 30,000 characters.
+  - prev_title / next_title: neighbouring lessons in the same course across sections, null at the ends.
+  - Each returned lesson gets a row (status "claimed", claimed_at now). Concurrency-safe: lesson rows are locked
+    FOR UPDATE SKIP LOCKED and the claim is an upsert whose WHERE re-checks the hold, so two claims never return the
+    same lesson. Fewer than `limit` (or []) means nothing else is eligible right now.
+
+POST /lessons/{lesson_id}/release → 200 {released: true}
+  - 404 if the lesson doesn't exist or was never claimed; 409 if its pipeline video is attached and still on the lesson.
+
+POST /lessons/{lesson_id}/upload  → 200 {upload_id, video_put_url, captions_put_url, expires_at}
+  - Write-only SAS links (3 h) for video-pipeline/{lesson_id}/{upload_id}.mp4 and .vtt. PUT each file with header
+    `x-ms-blob-type: BlockBlob` (and `x-ms-blob-content-type: video/mp4` / `text/vtt`).
+  - 404 unknown lesson; 409 "This lesson already has a video." unless the lesson has no video or its video is this
+    lesson's own pipeline Blob (a re-render). Creates the row if missing; stores upload_id (replaces the previous one).
+  - 503 if Blob storage isn't configured on the LMS.
+
+POST /lessons/{lesson_id}/attach  → 200 {attached: true, video_url}
+  body {source: "blob", upload_id, duration_seconds?: 1–36000}
+    - upload_id must equal the latest one from /upload (else 409). Sets type VIDEO, video_provider S3,
+      video_url = bare Blob URL of the .mp4 (learners get a signed link, captions from the .vtt). Status "blob".
+      An earlier pipeline Blob upload it replaces is deleted.
+  body {source: "youtube", youtube_id: ^[A-Za-z0-9_-]{11}$, duration_seconds?: 1–36000}
+    - Sets type VIDEO, video_provider YOUTUBE, video_url = https://www.youtube.com/watch?v={id}. Status "youtube".
+      Deletes this lesson's pipeline Blob mp4 + vtt (current video and latest upload; missing blobs ignored).
+      Works on a lesson that was never claimed (the row is created).
+  - Both: 404 unknown lesson; 409 "This lesson already has a video." unless the lesson has no video or its video is
+    this lesson's pipeline Blob; duration_seconds kept when omitted; 422 on a bad body.
+
+GET /courses/empty → 200 [{course_id, title, slug, status, description (plain text), who_this_is_for,
+                            prerequisites, learning_outcomes, tags: [names], category: name | null}]
+  - COMING_SOON or DRAFT courses with zero sections, oldest first.
+
+POST /courses/{course_id}/outline → 201 {sections: [{id, title, lesson_ids: [...]}]}
+  body {sections: 1–40 × {title ≤ 200, lessons: 1–40 × {title ≤ 200, body_markdown ≤ 60000, minutes?: 1–120}},
+        description_markdown?: ≤ 20000}
+  - 404 unknown course; 409 unless the course is COMING_SOON or DRAFT and has zero sections.
+  - One transaction: Section (order 0, 1, …), Lesson (type TEXT, instructor = the course's instructor,
+    body = markdown_to_html(body_markdown), sanitised; duration_seconds = minutes × 60 or null) and SectionLesson
+    (order 0, 2, 4, … leaving odd slots for quizzes), in the order given. Titles are trimmed.
+  - The course description is set from description_markdown (as safe HTML) only if it is empty now.
+
+GET /status → 200 {claimed, attached_blob, attached_youtube, remaining_lessons, empty_courses}
+  - claimed: rows "claimed" within the last 7 days; attached_*: rows "blob" / "youtube"; remaining_lessons: lessons
+    eligible for /claim now; empty_courses: as /courses/empty.
+```
+
+### Captions and playback
+
+`storage.playable_video_url` / `playable_captions_url` sign (read SAS, 6 h) both `course-studio/{uuid}/{uuid}/{uuid}.mp4`
+and `video-pipeline/{uuid}/{uuid}.mp4` in our own container, unsigned URLs only (lower-case UUIDs, exact pattern);
+captions are the same name with `.vtt`. Anything else (YouTube, other hosts, other paths) is returned unchanged / no
+captions.
+
+### Owner setup
+
+1. Settings → AI course studio → Video pipeline → **Generate token**. Save it as the GitHub secret
+   `LMS_PIPELINE_TOKEN` in `webmagicinformatica/wm-course-renderer`, and in Claude's credential form (host
+   `api.webmagicinformatica.com`, header `X-Pipeline-Token`).
+2. Optionally pick the courses that go first ("Courses first" → Save order).
+3. **Revoke** stops the pipeline at once; videos already on lessons stay.
