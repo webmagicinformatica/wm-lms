@@ -13,6 +13,7 @@ import { BookOpenIcon, ExternalLinkIcon, PencilIcon, PlayCircleIcon, SparkleIcon
 import { useToast } from "@/components/ui/toast";
 import type { ActionResult } from "@/lib/action-result";
 import {
+  MODE_ACTION,
   MODE_LABEL,
   RENDER_STATUS,
   formatSeconds,
@@ -81,7 +82,7 @@ export function LessonAIPanel({
   hasVideo: boolean;
   renderEnabled: boolean;
   estimate: Record<LessonAIAction, Money>;
-  /** AI work on the course is paused: lesson actions are refused until it is resumed. */
+  /** The lesson's AI job was paused by an admin: lesson actions are refused until it is resumed. */
   paused?: boolean;
 }) {
   const router = useRouter();
@@ -91,6 +92,7 @@ export function LessonAIPanel({
   const [busy, setBusy] = useState<string | null>(null);
 
   const working = ai?.status === "queued" || ai?.status === "running";
+  const isLab = ai?.kind === "lab";
   const rendering = ai?.render_status === "queued" || ai?.render_status === "rendering";
   const reviewing = Boolean(ai?.has_proposal);
   const locked = working || reviewing || paused;
@@ -140,7 +142,18 @@ export function LessonAIPanel({
               type="button"
               className={`${BTN_SECONDARY} text-foreground`}
               disabled={busy !== null}
-              onClick={() => run("retry", () => retryItemAction(ai.job_id, ai.item_id), "Queued again from the failed step.")}
+              onClick={() =>
+                run(
+                  "retry",
+                  async () => {
+                    // Retry from the failed step; a cancelled or stopped job refuses that, so
+                    // start the same action again (the backend moves it to the editor job).
+                    const r = await retryItemAction(ai.job_id, ai.item_id);
+                    return r.ok ? r : lessonAIAction(courseId, lessonId, MODE_ACTION[ai.mode]);
+                  },
+                  "Queued again.",
+                )
+              }
             >
               {busy === "retry" ? "Retrying…" : "Retry"}
             </button>
@@ -240,6 +253,7 @@ export function LessonAIPanel({
                 <PencilIcon className="h-4 w-4" /> Improve
               </button>
             )}
+            {!isLab && (
             <button
               type="button"
               className={BTN_SECONDARY}
@@ -249,6 +263,7 @@ export function LessonAIPanel({
             >
               <PlayCircleIcon className="h-4 w-4" /> {videoExists ? "Re-render video" : "Make video"}
             </button>
+            )}
           </div>
           {isEmpty ? (
             <p id={`ai-video-hint-${lessonId}`} className="text-xs text-muted">
@@ -267,7 +282,7 @@ export function LessonAIPanel({
           )}
           {working && !paused && <p className="text-xs text-muted">The other AI actions open again when this one finishes.</p>}
           {paused && (
-            <p className="text-xs text-warning">AI work on this course is paused. Resume it from the banner above the curriculum first.</p>
+            <p className="text-xs text-warning">AI work on this lesson is paused. Resume it from the AI banner above the curriculum first.</p>
           )}
         </>
       )}
@@ -393,6 +408,7 @@ function ProposalColumn({ label, tone, html }: { label: string; tone: "accent" |
       </figcaption>
       <div
         tabIndex={0}
+        role="region"
         aria-label={`${label} of the lesson text`}
         className={`max-h-[28rem] min-w-0 overflow-auto rounded-lg border bg-background p-4 focus-visible:outline-2 focus-visible:outline-accent ${
           tone === "accent" ? "border-accent/50" : "border-border"

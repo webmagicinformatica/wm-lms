@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.routes.course_studio import _conflict, _detail
 from app.core.deps import require_role
+from app.core.rich_text import clean_rich_html
 from app.database import get_db
 from app.models.course import Course, Lesson, Section, SectionLesson
 from app.models.course_studio import (
@@ -63,9 +64,17 @@ ACTION_MODES = {"write": "fill", "improve": "improve", "video": "video"}
 MODE_NAMES = {"create": "writing", "fill": "writing", "video": "a video", "improve": "an improvement"}
 
 
-def _lesson_ai(it: CourseGenItem) -> LessonAI:
+def _lesson_ai(it: CourseGenItem, job: CourseGenJob | None = None) -> LessonAI:
+    """With its job: queued work in a stopped job (one cancelled mid-build)
+    will never run, so it reads as "stopped" and the lesson isn't locked;
+    `paused` is the job's pause kind ("admin" or "limit") while paused."""
+    status = it.status
+    if job is not None and job.status in STOPPED_STATUSES and status in ("queued", "running"):
+        status = "stopped"
+    paused = (job.pause_kind or "limit") if job is not None and job.status == "paused" else None
     return LessonAI(
-        item_id=it.id, job_id=it.job_id, mode=it.mode, status=it.status, step=it.step, error=it.error,
+        item_id=it.id, job_id=it.job_id, kind=it.kind, mode=it.mode, status=status, paused=paused,
+        step=it.step, error=it.error,
         render_status=it.render_status, render_error=it.render_error, render_run_url=it.render_run_url,
         video_seconds=it.video_seconds, has_proposal=bool(it.proposal_md), cost_inr=float(it.cost_inr or 0),
         updated_at=it.updated_at,
@@ -245,15 +254,15 @@ async def _start(
 async def course_ai(course_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_db)) -> CourseAIOut:
     s = await get_studio_settings(db)
     course = await _course(db, course_id)
-    items = list(
-        await db.scalars(
-            select(CourseGenItem)
+    rows = (
+        await db.execute(
+            select(CourseGenItem, CourseGenJob)
             .join(CourseGenJob, CourseGenJob.id == CourseGenItem.job_id)
             .where(CourseGenJob.course_id == course.id, CourseGenItem.lesson_id.is_not(None))
             .order_by(CourseGenItem.created_at)
         )
-    )
-    lessons = {str(it.lesson_id): _lesson_ai(it) for it in items}  # the latest per lesson wins
+    ).all()
+    lessons = {str(it.lesson_id): _lesson_ai(it, job) for it, job in rows}  # the latest per lesson wins
 
     jobs = list(
         await db.scalars(
@@ -350,7 +359,7 @@ async def _proposal_item(db: AsyncSession, course_id: UUID, lesson_id: UUID, *, 
 async def get_proposal(course_id: UUID, lesson_id: UUID, _: User = Admin, db: AsyncSession = Depends(get_db)) -> ProposalOut:
     lesson, item = await _proposal_item(db, course_id, lesson_id)
     body, notes = split_proposal(item.proposal_md)
-    return ProposalOut(html=markdown_to_html(body), current_html=lesson.body_content or "", notes=notes)
+    return ProposalOut(html=markdown_to_html(body), current_html=clean_rich_html(lesson.body_content or "") or "", notes=notes)
 
 
 @router.post("/courses/{course_id}/lessons/{lesson_id}/ai/proposal/keep", response_model=LessonAI)

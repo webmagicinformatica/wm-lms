@@ -15,8 +15,12 @@ export async function pathAiEnabled(): Promise<boolean> {
 }
 
 /** Proposals for a path/certification (newest first), or for a kind when no target. Null on failure. */
-export async function loadProposals(kind: PathKind, targetId?: string): Promise<Proposal[] | null> {
-  const q = new URLSearchParams({ kind, ...(targetId ? { target_id: targetId } : {}) });
+export async function loadProposals(
+  kind: PathKind,
+  targetId?: string,
+  action?: "build" | "improve" | "domains",
+): Promise<Proposal[] | null> {
+  const q = new URLSearchParams({ kind, ...(targetId ? { target_id: targetId } : {}), ...(action ? { action } : {}) });
   try {
     return await apiFetch<Proposal[]>(`${PATH_AI_API}/proposals?${q}`);
   } catch {

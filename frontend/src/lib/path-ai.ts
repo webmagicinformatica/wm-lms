@@ -131,7 +131,8 @@ export const CHIP_CLASS = CHIP;
 
 /** The worker holds a proposal at "queued" with the reason in `error` while a spend limit is reached. */
 export function isPaused(p: Pick<Proposal, "status" | "error"> | null | undefined): boolean {
-  return Boolean(p && p.status === "queued" && p.error);
+  // Matches the backend's PAUSE_PREFIX; a queued proposal with any other error is a retry after a failed attempt.
+  return Boolean(p && p.status === "queued" && p.error?.startsWith("Paused"));
 }
 
 export function isProposalLive(status: ProposalStatus): boolean {

@@ -6,7 +6,7 @@ import { NewJobForm } from "@/components/admin/course-studio/new-job-form";
 import { NewCourseChooser } from "@/components/course-editor/ai/new-course-chooser";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { apiFetch } from "@/lib/api-client";
-import type { StudioSettings } from "@/lib/course-studio";
+import { JOB_STATUS, formatDate, isOpenOutline, type StudioJob, type StudioSettings } from "@/lib/course-studio";
 import { requireRole } from "@/lib/dal";
 
 export const metadata: Metadata = { title: "New course" };
@@ -21,11 +21,22 @@ async function loadStudioEnabled(): Promise<boolean | null> {
   }
 }
 
+/** New-course outlines not approved yet (writing, ready, paused or failed), so they can be found again. */
+async function loadOpenOutlines(): Promise<StudioJob[]> {
+  try {
+    const jobs = await apiFetch<StudioJob[]>("/api/admin/course-studio/jobs");
+    return jobs.filter(isOpenOutline);
+  } catch {
+    return [];
+  }
+}
+
 export default async function NewCoursePage({ searchParams }: { searchParams: Promise<{ ai?: string }> }) {
   const session = await requireRole("ADMIN", "INSTRUCTOR");
   const { ai } = await searchParams;
   const isAdmin = session.role === "ADMIN";
   const studioEnabled = isAdmin ? await loadStudioEnabled() : null;
+  const outlines = isAdmin ? await loadOpenOutlines() : [];
 
   const blank = (
     <form
@@ -65,6 +76,31 @@ export default async function NewCoursePage({ searchParams }: { searchParams: Pr
           <h1 className="text-2xl font-semibold tracking-tight">New course</h1>
           <p className="text-sm text-muted">Everything starts as a draft. Nothing is published until you publish it.</p>
         </header>
+
+        {outlines.length > 0 && (
+          <section aria-labelledby="open-outlines" className="flex min-w-0 flex-col gap-2 rounded-xl border border-border bg-surface p-4 shadow-sm sm:p-5">
+            <h2 id="open-outlines" className="text-sm font-semibold">
+              AI outlines not approved yet
+            </h2>
+            <ul className="flex flex-col divide-y divide-border">
+              {outlines.map((job) => {
+                const st = JOB_STATUS[job.status];
+                return (
+                  <li key={job.id}>
+                    <Link
+                      href={`/instructor/courses/new/ai/${job.id}`}
+                      className="flex min-h-11 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm hover:text-accent"
+                    >
+                      <span className="min-w-0 flex-1 break-words font-medium">{job.topic}</span>
+                      <span className="text-xs text-muted">{formatDate(job.created_at)}</span>
+                      {st && <span className={st.className}>{st.label}</span>}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         {studioEnabled ? (
           <NewCourseChooser initial={ai === "1" ? "ai" : "blank"} blank={blank} ai={<NewJobForm enabled courses={null} />} />

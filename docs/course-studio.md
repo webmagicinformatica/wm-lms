@@ -140,12 +140,16 @@ GET  /courses/{course_id}/ai
       section_jobs: [ { id, status, brief, outline|null, error|null, cost_inr } ],   # not done/cancelled
       empty_lesson_ids: [uuid],
       estimate_inr: { fill_per_lesson, video_per_lesson, improve_per_lesson } }
-LessonAI = { item_id, job_id, mode, status, step, error, render_status, render_error, render_run_url,
-             video_seconds, has_proposal, cost_inr, updated_at }
+LessonAI = { item_id, job_id, kind, mode, status, paused, step, error, render_status, render_error,
+             render_run_url, video_seconds, has_proposal, cost_inr, updated_at }
+# kind: lesson | quiz | lab. status "stopped": queued in a cancelled or stopped job, so it will never run and
+# the lesson isn't locked (any action moves it to the editor job). paused: "admin" | "limit" | null, the item's
+# job's pause; only "admin" refuses new actions.
 
 POST /courses/{course_id}/lessons/{lesson_id}/ai   { action: "write"|"improve"|"video", feedback?: str }
   → LessonAI           # write = fill mode; 409 with a readable detail when not allowed
 GET  /courses/{course_id}/lessons/{lesson_id}/ai/proposal   → { html, current_html, notes|null }
+  # both html and current_html are sanitised (current_html with clean_rich_html)
 POST /courses/{course_id}/lessons/{lesson_id}/ai/proposal/keep     → LessonAI   # writes sanitized HTML
 POST /courses/{course_id}/lessons/{lesson_id}/ai/proposal/discard  → LessonAI
 POST /courses/{course_id}/ai/fill-empty   { limit?: int (1–100, default 50) }
@@ -203,7 +207,7 @@ log, purpose `path_build` / `path_improve` / `cert_domains`).
 POST /proposals  { kind, action, goal?: str, audience?: str, level?: str, target_id?: uuid }
   # build needs goal; improve and domains need target_id (domains: certification only)  → Proposal
 GET  /proposals/{id} → Proposal
-GET  /proposals?target_id=&kind= → [Proposal]   (latest first, last 20)
+GET  /proposals?target_id=&kind=&action= → [Proposal]   (latest first, last 20)
 Proposal = { id, kind, action, target_id, goal, status, error, cost_inr, created_at, proposal|null }
 
 proposal (build) = { title, description, audience, prerequisites, outcomes: [str], faqs: [{question, answer}],

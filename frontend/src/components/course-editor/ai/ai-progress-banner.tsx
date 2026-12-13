@@ -50,10 +50,10 @@ export function AIProgressBanner({ courseId, active }: { courseId: string; activ
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-            <h2 id="ai-progress-title" className="text-sm font-semibold">
+            <h2 id="ai-progress-title" className="text-sm font-semibold" aria-live="polite">
               {heading}
             </h2>
-            <p className="text-xs tabular-nums text-muted" aria-live="polite">
+            <p className="text-xs tabular-nums text-muted">
               <span className="font-medium text-foreground">
                 {active.items_done} of {active.items_total}
               </span>{" "}

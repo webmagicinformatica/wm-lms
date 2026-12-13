@@ -47,7 +47,12 @@ export function CurriculumAIActions({
       return;
     }
     const { queued, remaining } = r.data;
-    if (queued === 0) toast.info("Nothing was queued: no lesson is empty now.");
+    if (queued === 0)
+      toast.info(
+        remaining > 0
+          ? `Nothing was queued: the ${remaining} empty lesson${remaining === 1 ? " is" : "s are"} busy with other AI work. Try again when it finishes.`
+          : "Nothing was queued: no lesson is empty now.",
+      );
     else
       toast.success(
         `Queued ${queued} lesson${queued === 1 ? "" : "s"}. Progress shows above the curriculum.` +

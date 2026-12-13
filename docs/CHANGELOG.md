@@ -20,6 +20,7 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   - **Exam domains → Map with AI** shows which lessons cover each exam domain.
 - **Safer descriptions.** Path and certification descriptions are now cleaned of scripts and unsafe links
   whenever they're saved.
+- PR #TBD.
 
 ## 13 Dec 2026
 

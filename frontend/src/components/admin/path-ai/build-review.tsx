@@ -39,10 +39,10 @@ const ICON_BTN =
 type Row = { course_id: string; title: string; stage: string; reason: string; include: boolean };
 
 const FACT_FIELDS = [
-  { key: "exam_duration", label: "Duration", placeholder: "e.g. 130 minutes" },
-  { key: "exam_questions", label: "Questions", placeholder: "e.g. 65 multiple choice" },
-  { key: "exam_fee", label: "Exam fee", placeholder: "e.g. US$150 + tax" },
-  { key: "exam_delivery", label: "Delivery", placeholder: "e.g. Online proctored or test centre" },
+  { key: "exam_duration", label: "Duration", placeholder: "e.g. 130 minutes", max: 100 },
+  { key: "exam_questions", label: "Questions", placeholder: "e.g. 65 multiple choice", max: 150 },
+  { key: "exam_fee", label: "Exam fee", placeholder: "e.g. US$150 + tax", max: 100 },
+  { key: "exam_delivery", label: "Delivery", placeholder: "e.g. Online proctored or test centre", max: 150 },
 ] as const;
 
 function SectionCard({ title, hint, children, id }: { title: string; hint?: React.ReactNode; children: React.ReactNode; id: string }) {
@@ -192,7 +192,7 @@ export function BuildReview({
               <input className={FIELD} value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} />
             </Field>
             <Field label="Description">
-              <textarea className={`${INPUT} min-h-28`} value={description} onChange={(e) => setDescription(e.target.value)} />
+              <textarea className={`${INPUT} min-h-28`} value={description} maxLength={20000} onChange={(e) => setDescription(e.target.value)} />
             </Field>
             {kind === "path" && (
               <>
@@ -227,6 +227,7 @@ export function BuildReview({
                     <input
                       className={FIELD}
                       value={examFacts[f.key]}
+                      maxLength={f.max}
                       placeholder={f.placeholder}
                       onChange={(e) => setExamFacts((p) => ({ ...p, [f.key]: e.target.value }))}
                     />
@@ -316,6 +317,7 @@ export function BuildReview({
                       placeholder="Question"
                       className={`${FIELD} flex-1 font-medium`}
                       value={f.question}
+                      maxLength={500}
                       onChange={(e) => setFaqs((p) => p.map((x, j) => (j === i ? { ...x, question: e.target.value } : x)))}
                     />
                     <button
@@ -332,6 +334,7 @@ export function BuildReview({
                     placeholder="Answer"
                     className={`${INPUT} min-h-20`}
                     value={f.answer}
+                    maxLength={5000}
                     onChange={(e) => setFaqs((p) => p.map((x, j) => (j === i ? { ...x, answer: e.target.value } : x)))}
                   />
                 </li>
@@ -453,8 +456,9 @@ export function BuildReview({
                       {m.course_id ? (
                         <span className={`${CHIP_CLASS.good} w-fit`}>Approved: joins at the suggested place</span>
                       ) : job ? (
-                        <Link href={studioJobHref(job)} className={`${BTN_SECONDARY} w-fit`}>
+                        <Link href={studioJobHref(job)} target="_blank" rel="noopener" className={`${BTN_SECONDARY} w-fit`}>
                           <SparkleIcon className="h-4 w-4" /> Open the course outline
+                          <span className="sr-only"> (opens in a new tab, so your edits here stay)</span>
                         </Link>
                       ) : (
                         <button

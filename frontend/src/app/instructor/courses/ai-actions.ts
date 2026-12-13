@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { handleActionError } from "@/lib/action-error";
 import type { ActionResult } from "@/lib/action-result";
 import { apiFetch } from "@/lib/api-client";
+import { safeApiPath } from "@/lib/safe-api-path";
 import type { LessonAI, LessonAIAction, StudioJobDetail } from "@/lib/course-studio";
 import { requireRole } from "@/lib/dal";
 
@@ -21,7 +22,7 @@ function refresh(courseId: string) {
 }
 
 async function post<T>(path: string, body?: unknown): Promise<T> {
-  return apiFetch<T>(`${BASE}${path}`, {
+  return apiFetch<T>(`${BASE}${safeApiPath(path)}`, {
     method: "POST",
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });

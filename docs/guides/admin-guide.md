@@ -281,6 +281,9 @@ things to avoid).
 3. **Approve and build** creates the draft course and opens it in the course editor. Each lesson then shows its
    progress in the curriculum.
 
+If you leave an outline before approving it, find it again under **AI outlines not approved yet** on the New course
+page.
+
 **An existing course.** Open it in the course editor and go to the **Curriculum** tab.
 - **Fill N empty lessons with AI** writes every lesson that has a title but no video and almost no text: a
   narration script, a review, reading notes and a quiz. It does 50 at a time and shows the cost first. Lessons

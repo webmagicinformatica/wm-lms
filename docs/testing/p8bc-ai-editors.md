@@ -46,4 +46,29 @@ the result.
 
 ## Frontend review
 
-See the table below. The fixes went in before merge.
+An independent reviewer read the frontend diff against the backend routes and schemas. It found no high-severity
+issues, 6 medium and 11 low. Every fix below went in before merge, then the checks were run again: 33 studio
+tests (3 new assertions), 49 passed / 18 skipped in the full suite, tsc, eslint and `next build` all clean.
+
+| # | Finding | Fix |
+|---|---|---|
+| M1 | A lesson queued in a cancelled job stayed locked as "queued" for good and kept the editor refreshing every 8 s | The course AI API reports such items as `stopped`, which isn't live or locked. Tested |
+| M2 | Retry on a failed item in a cancelled job always got 409 | Retry tries the item's own retry first, then starts the same action again; the backend moves it to the editor job |
+| M3 | The Improve proposal's "current" side was the lesson's raw HTML, rendered unsanitised in the admin's session | `current_html` goes through `clean_rich_html`. Tested with an event handler and a script tag |
+| M4 | The "Gaps" link went to the studio settings | It goes to New course → Start with AI |
+| M5 | An outline not yet approved couldn't be found again once you left its page | New course lists "AI outlines not approved yet", linking to each |
+| M6 | Improve with AI showed the current description as raw HTML next to raw Markdown | The current side shows readable text; the suggestion is rendered as Markdown |
+| L1 | Any provider error on a queued proposal was shown as "Paused" | Only errors with the backend's `Paused` prefix count as paused |
+| L2 | Any pause (spend limit, another job) locked every lesson | Lessons lock only when their own job is admin-paused (`paused` on each lesson); a paused queued lesson shows "Paused" and stops the refresh |
+| L3 | Fill said "no lesson is empty" when all empty lessons were busy | The toast says they're busy with other AI work |
+| L4 | Make video was offered on labs; Regenerate was offered on editor items | Hidden for labs (`kind` on each lesson); Regenerate only on outline items (`mode` in the item summary) |
+| L5 | A paused section job could point to a banner that wasn't shown | The banner shows while anything is paused; the text explains that limit pauses resume by themselves |
+| L6 | A forged `kind` could throw after a successful write | The refresh step ignores unknown kinds |
+| L7 | Ids went into backend paths unchecked | `safeApiPath` refuses anything but id characters and `.`/`..` segments |
+| L8 | Unsaved lesson edits can be replaced when the AI writes that lesson | Not changed: the AI panel warns that the lesson is being written. Recorded here as known |
+| L9 | Build review had no length limits; "Open the course outline" left the page | `maxLength` matches the backend; the outline opens in a new tab |
+| L10 | Other proposal types could push build drafts out of the list | `GET /proposals` takes `action`; the new pages ask for `build` only |
+| L11 | Accessibility: unannounced region, chatty live counter, hidden tab scrollbar | `role="region"`, the live region moved to the banner heading, a thin scrollbar on the tab bar. Static banners keep `role="alert"` |
+
+These fixes change little on screen. The screenshots in this folder were taken before them; the visible changes are
+the outline list on New course and the readable description in Improve with AI.

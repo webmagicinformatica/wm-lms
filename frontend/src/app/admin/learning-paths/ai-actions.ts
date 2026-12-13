@@ -8,6 +8,7 @@
 import { revalidatePath } from "next/cache";
 
 import { apiFetch } from "@/lib/api-client";
+import { safeApiPath } from "@/lib/safe-api-path";
 import { handleActionError } from "@/lib/action-error";
 import type { ActionResult } from "@/lib/action-result";
 import {
@@ -25,12 +26,14 @@ import {
 } from "@/lib/path-ai";
 
 function refresh(kind: PathKind, targetId?: string | null) {
-  revalidatePath(KIND_META[kind].adminBase, "layout");
-  if (targetId) revalidatePath(`${KIND_META[kind].adminBase}/${targetId}/edit`);
+  const meta = KIND_META[kind];
+  if (!meta) return; // a forged kind: the backend already refused or accepted on its own terms
+  revalidatePath(meta.adminBase, "layout");
+  if (targetId) revalidatePath(`${meta.adminBase}/${targetId}/edit`);
 }
 
 async function post<T = unknown>(path: string, body?: unknown): Promise<T> {
-  return apiFetch<T>(`${PATH_AI_API}${path}`, {
+  return apiFetch<T>(`${PATH_AI_API}${safeApiPath(path)}`, {
     method: "POST",
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
@@ -155,7 +158,7 @@ export async function applyBuildProposalAction(
     refresh(kind, applied.target_id);
     return { ok: true, data: { target_id: applied.target_id } };
   } catch (err) {
-    return handleActionError(err, `Couldn't create the ${KIND_META[kind].noun}.`);
+    return handleActionError(err, `Couldn't create the ${KIND_META[kind]?.noun ?? "draft"}.`);
   }
 }
 

@@ -80,7 +80,7 @@ function JobCard({ courseId, job, perLesson }: { courseId: string; job: SectionJ
       {header}
       <p className="text-sm text-muted">
         {job.status === "paused"
-          ? "Paused. Resume it from the banner above the curriculum."
+          ? "Paused. A spend-limit pause resumes by itself; otherwise resume it from the AI banner above the curriculum."
           : "Approved. The section appears at the end of the curriculum with its first lesson, and each lesson appears when it is written."}
       </p>
     </div>

@@ -26,7 +26,7 @@ export function EditorTabs({
 
   return (
     <div className="flex flex-col gap-6">
-      <div ref={barRef} className="flex gap-6 overflow-x-auto shadow-[inset_0_-1px_0_var(--border-color)] [scrollbar-width:none]">
+      <div ref={barRef} className="flex gap-6 overflow-x-auto shadow-[inset_0_-1px_0_var(--border-color)] [scrollbar-width:thin]">
         {tabs.map((tab) => (
           <button
             key={tab.id}

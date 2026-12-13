@@ -174,7 +174,7 @@ def _list_fields(job: CourseGenJob, course_title: str | None, counts: tuple[int,
 
 def _item_summary(it: CourseGenItem) -> dict:
     return dict(
-        id=it.id, section_index=it.section_index, position=it.position, kind=it.kind, title=it.title,
+        id=it.id, section_index=it.section_index, position=it.position, kind=it.kind, mode=it.mode, title=it.title,
         step=it.step, status=it.status, attempts=it.attempts, error=it.error, lesson_id=it.lesson_id,
         quiz_id=it.quiz_id, render_status=it.render_status, render_error=it.render_error,
         video_seconds=it.video_seconds, cost_inr=float(it.cost_inr or 0),

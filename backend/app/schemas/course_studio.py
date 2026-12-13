@@ -133,6 +133,7 @@ class ItemSummary(BaseModel):
     section_index: int
     position: int
     kind: str
+    mode: str = "create"  # "create" | "fill" | "video" | "improve"
     title: str
     step: str
     status: str
@@ -194,8 +195,10 @@ class LessonAI(BaseModel):
 
     item_id: UUID
     job_id: UUID
+    kind: str  # "lesson" | "quiz" | "lab"
     mode: str  # "create" | "fill" | "video" | "improve"
-    status: str
+    status: str  # item status; "stopped" = queued in a cancelled/stopped job
+    paused: str | None = None  # "admin" | "limit" while the item's job is paused
     step: str
     error: str | None
     render_status: str

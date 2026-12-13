@@ -236,6 +236,13 @@ def test_fill_improve_video_and_fill_empty(ai):
                     p = (await client.get(f"{lesson_url(empty)}/proposal", headers=auth)).json()
                     assert "<h2>Why caches matter</h2>" in p["html"] and p["current_html"] == before
                     assert p["notes"] == "- Tightened the opening" and "<script>" not in p["html"]
+                    # The current text is sanitised too (instructor HTML isn't cleaned on save).
+                    empty.body_content = before + '<details open ontoggle="alert(1)"><summary>x</summary></details><script>x()</script>'
+                    await db.commit()
+                    cur = (await client.get(f"{lesson_url(empty)}/proposal", headers=auth)).json()["current_html"]
+                    assert "ontoggle" not in cur and "<script" not in cur and "Key points" in cur
+                    empty.body_content = before
+                    await db.commit()
 
                     # Keep writes sanitised HTML.
                     r = await client.post(f"{lesson_url(empty)}/proposal/keep", headers=auth)
@@ -589,6 +596,9 @@ def test_review_fixes(ai):
                     await _drain()
                     await db.refresh(other)
                     assert other.status == "queued" and other.job_id == old_job  # not revived
+                    # ...and the editor reports it as stopped, so the lesson isn't locked.
+                    lessons = (await client.get(f"{c}/ai", headers=auth)).json()["lessons"]
+                    assert lessons[str(empty.id)]["status"] == "stopped" and lessons[str(empty.id)]["kind"] == "lesson"
                     new_job = uuid.UUID(r.json()["job_id"])
 
                     # (11) Paused by an admin: new actions are refused.
@@ -598,6 +608,7 @@ def test_review_fixes(ai):
                     r = await client.post(url(full), headers=auth, json={"action": "video"})
                     assert r.status_code == 409 and "paused" in r.json()["detail"]
                     assert (await client.post(f"{c}/ai/fill-empty", headers=auth)).status_code == 409
+                    assert (await client.get(f"{c}/ai", headers=auth)).json()["lessons"][str(full.id)]["paused"] == "admin"
                     await client.post(f"{BASE}/jobs/{new_job}/resume", headers=auth)
 
                     # (1b) The item changed while its step's AI call ran: the result is thrown away.

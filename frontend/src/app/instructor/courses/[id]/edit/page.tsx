@@ -74,7 +74,7 @@ export default async function EditCoursePage({
       }
     }
   }
-  const showBanner = ai !== null && ai.active.job_ids.length > 0 && ai.active.items_total > 0;
+  const showBanner = ai !== null && ai.active.job_ids.length > 0 && (ai.active.items_total > 0 || ai.active.paused_reason !== null);
 
   return (
     <main className="flex min-w-0 flex-1 flex-col">

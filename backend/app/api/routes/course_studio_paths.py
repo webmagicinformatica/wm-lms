@@ -98,9 +98,12 @@ async def create_proposal(payload: ProposalCreate, admin: User = Admin, db: Asyn
 
 @router.get("/proposals", response_model=list[ProposalOut])
 async def list_proposals(
-    target_id: UUID | None = None, kind: str | None = None, _: User = Admin, db: AsyncSession = Depends(get_db)
+    target_id: UUID | None = None, kind: str | None = None, action: str | None = None,
+    _: User = Admin, db: AsyncSession = Depends(get_db),
 ) -> list[ProposalOut]:
     query = select(AIPathProposal).order_by(AIPathProposal.created_at.desc()).limit(20)
+    if action:
+        query = query.where(AIPathProposal.action == action)
     if target_id is not None:
         query = query.where(AIPathProposal.target_id == target_id)
     if kind:

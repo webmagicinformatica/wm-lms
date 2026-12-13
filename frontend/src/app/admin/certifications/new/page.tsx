@@ -9,7 +9,7 @@ export default async function NewCertificationPage() {
 
   if (await pathAiEnabled()) {
     return (
-      <NewWithAiLayout kind="certification" drafts={(await loadProposals("certification")) ?? []}>
+      <NewWithAiLayout kind="certification" drafts={(await loadProposals("certification", undefined, "build")) ?? []}>
         <form action={createCertificationAction} className="flex flex-col gap-4">
           <input
             name="title"

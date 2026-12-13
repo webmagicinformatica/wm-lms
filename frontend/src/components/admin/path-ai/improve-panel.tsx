@@ -11,6 +11,7 @@ import {
 } from "@/app/admin/learning-paths/ai-actions";
 import { AutoRefresh } from "@/components/admin/course-studio/auto-refresh";
 import { ConfirmDialog } from "@/components/admin/course-studio/confirm-dialog";
+import { MarkdownView } from "@/components/admin/course-studio/markdown-view";
 import { BTN_PRIMARY, BTN_SECONDARY, CARD } from "@/components/admin/course-studio/ui";
 import { Banner, FIELD, PanelHeader, PausedBanner, ProposalChip, ProposalMeta, WorkingCard } from "@/components/admin/path-ai/parts";
 import { SparkleIcon } from "@/components/ui/icons";
@@ -37,9 +38,42 @@ function Empty() {
   return <p className="text-sm italic text-muted">Empty</p>;
 }
 
-/** One field's value, as text, a bullet list or question/answer pairs. */
-function FieldValue({ field, value }: { field: ImproveField; value: ImproveFields[ImproveField] | undefined }) {
+/** A saved description (sanitised HTML) as plain text, for side-by-side reading. */
+function htmlToText(html: string): string {
+  return html
+    .replace(/<(br|\/p|\/li|\/h[1-6]|\/tr|\/blockquote)\s*\/?>/gi, "\n")
+    .replace(/<li[^>]*>/gi, "• ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+/**
+ * One field's value, as text, a bullet list or question/answer pairs. The
+ * description is stored as HTML ("now") and suggested as Markdown, so each
+ * side is shown readably rather than as raw markup.
+ */
+function FieldValue({
+  field,
+  value,
+  side,
+}: {
+  field: ImproveField;
+  value: ImproveFields[ImproveField] | undefined;
+  side: "now" | "suggested";
+}) {
   if (value === null || value === undefined || (Array.isArray(value) && value.length === 0) || value === "") return <Empty />;
+  if (field === "description" && typeof value === "string") {
+    if (side === "suggested") return <MarkdownView source={value} />;
+    const text = htmlToText(value);
+    return text ? <p className="whitespace-pre-line break-words text-sm">{text}</p> : <Empty />;
+  }
   if (field === "faqs") {
     return (
       <dl className="flex flex-col gap-2 text-sm">
@@ -246,11 +280,11 @@ export function ImprovePanel({
                 <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
                   <div className="min-w-0 rounded-lg border border-border bg-background p-3">
                     <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Now</p>
-                    <FieldValue field={field} value={current[field]} />
+                    <FieldValue field={field} value={current[field]} side="now" />
                   </div>
                   <div className={`min-w-0 rounded-lg border p-3 ${kept ? "border-accent/40 bg-accent/5" : "border-border bg-background opacity-70"}`}>
                     <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-accent">Suggested</p>
-                    <FieldValue field={field} value={ready.fields[field]} />
+                    <FieldValue field={field} value={ready.fields[field]} side="suggested" />
                   </div>
                 </div>
               </article>
@@ -307,11 +341,11 @@ export function ImprovePanel({
                 ))}
               </ul>
               <p className="text-xs text-muted">
-                Gaps aren&apos;t saved. To fill one, start a course in the{" "}
-                <Link href="/admin/course-studio" className="text-accent underline hover:text-accent-hover">
-                  AI course studio
+                Gaps aren&apos;t saved. To fill one,{" "}
+                <Link href="/instructor/courses/new?ai=1" className="text-accent underline hover:text-accent-hover">
+                  start a new course with AI
                 </Link>{" "}
-                and add it on the Courses tab.
+                and add it on the Courses tab once it&apos;s approved.
               </p>
             </article>
           )}

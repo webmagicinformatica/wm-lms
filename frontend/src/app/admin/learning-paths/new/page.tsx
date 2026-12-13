@@ -35,7 +35,7 @@ export default async function NewLearningPathPage() {
 
   if (await pathAiEnabled()) {
     return (
-      <NewWithAiLayout kind="path" drafts={(await loadProposals("path")) ?? []}>
+      <NewWithAiLayout kind="path" drafts={(await loadProposals("path", undefined, "build")) ?? []}>
         <form action={createLearningPathAction} className="flex flex-col gap-4">
           <BlankFields />
           <SubmitButton className="min-h-10 rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-background">
