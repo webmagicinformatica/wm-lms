@@ -130,6 +130,16 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-50 | done | Decision: keep the YouTube subscribe link to the @dabeerai channel (exception to P2-35) | Decision | You |
 | P2-49 | done | Decision: brand instructor profile; keep trust claims but one consistent source (default 10K+); onboarding gets all four field groups | Decision | You |
 
+## Phase 9 · One subscription, bilingual videos, a simpler site (owner, 13 Dec)
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| P9-01 | done | Remove every "free videos on YouTube" promotion from the site: instructor card link (course page, lesson/quiz/lab sidebars), first-lesson and certificate prompts, Certificates page and dashboard cards, the "Free lessons on YouTube" button on the courses-paused home, and the admin YouTube link field | Frontend | Claude (#155) |
+| P9-02 | todo | Premium includes every course; individual courses stay on sale; a "Premium is better value" pop-up before buying one course (plan to come, owner decisions first) | Full stack | Claude |
+| P9-03 | todo | Video player: captions off by default; renderer stops burning captions into the picture; re-render the videos that have them | Full stack | Claude |
+| P9-04 | todo | English + Hindi narration and captions per lesson, with a language picker in the player | Full stack | Claude |
+| P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
+
 ## Phase 8 · AI course studio (owner: "click New course, it creates everything")
 
 | ID | Status | What | Area | Owner |

@@ -3,7 +3,6 @@ import "server-only";
 import { cache } from "react";
 
 import { apiFetch } from "@/lib/api-client";
-import { YOUTUBE_SUBSCRIBE_URL, youtubeHref } from "@/lib/youtube";
 
 /**
  * Trust claims and the brand instructor profile (P5-01..P5-03), from
@@ -80,10 +79,3 @@ export function fillTrustTokens(text: string, s: HomepageSettings): string {
     .replace(/\{rating\}/g, s.rating_value);
 }
 
-/** Where the instructor card's YouTube link goes: the admin's link, or the
- * site's channel through /yt so the click is counted. */
-export function instructorYoutubeHref(s: HomepageSettings, placement: string): { href: string; counted: boolean } {
-  const custom = s.instructor_youtube_url.trim();
-  if (custom && custom !== YOUTUBE_SUBSCRIBE_URL) return { href: custom, counted: false };
-  return { href: youtubeHref(placement), counted: true };
-}

@@ -281,7 +281,7 @@ export default async function LessonPage({
       />
       <main className="flex flex-1 flex-col bg-background">
         <LessonLayout
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} footer={<InstructorCard settings={await getHomepageSettings()} variant="compact" placement="lesson" />} />}
+          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} footer={<InstructorCard settings={await getHomepageSettings()} variant="compact" />} />}
           rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLessonId={lessonId} unlocked={wholeCourseUnlocked} />}
         >
           <>

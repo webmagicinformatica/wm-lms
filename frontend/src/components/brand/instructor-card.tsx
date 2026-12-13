@@ -1,5 +1,5 @@
-import { CloudIcon, YoutubeIcon } from "@/components/ui/icons";
-import { HomepageSettings, instructorYoutubeHref } from "@/lib/homepage-settings";
+import { CloudIcon } from "@/components/ui/icons";
+import { HomepageSettings } from "@/lib/homepage-settings";
 
 /**
  * The brand instructor (P5-03): every course is taught by the
@@ -43,27 +43,12 @@ export function BrandMark({
   );
 }
 
-function YoutubeLink({ settings, placement, className }: { settings: HomepageSettings; placement: string; className: string }) {
-  const { href } = instructorYoutubeHref(settings, placement);
-  return (
-    <a href={href} target="_blank" rel="noopener" className={className}>
-      <YoutubeIcon className="h-4 w-4 shrink-0" />
-      <span>
-        Free videos on YouTube<span className="sr-only"> (opens in a new tab)</span>
-      </span>
-    </a>
-  );
-}
-
 export function InstructorCard({
   settings,
   variant,
-  placement = "course",
 }: {
   settings: HomepageSettings;
   variant: "byline" | "card" | "compact";
-  /** /yt click placement (backend routes/youtube.py PLACEMENTS). */
-  placement?: string;
 }) {
   if (variant === "byline") {
     return (
@@ -86,11 +71,6 @@ export function InstructorCard({
           <p className="min-w-0 text-[13px] font-semibold leading-snug text-foreground">{settings.instructor_name}</p>
         </div>
         {settings.instructor_bio && <p className="text-xs leading-relaxed text-muted">{settings.instructor_bio}</p>}
-        <YoutubeLink
-          settings={settings}
-          placement={placement}
-          className="inline-flex min-h-9 w-fit items-center gap-1.5 text-xs font-semibold text-foreground hover:underline [&_svg]:text-[#FF0000]"
-        />
       </section>
     );
   }
@@ -106,11 +86,6 @@ export function InstructorCard({
         </div>
       </div>
       {settings.instructor_bio && <p className="text-sm leading-relaxed text-muted">{settings.instructor_bio}</p>}
-      <YoutubeLink
-        settings={settings}
-        placement={placement}
-        className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-foreground transition-colors hover:bg-background [&_svg]:text-[#FF0000]"
-      />
     </section>
   );
 }

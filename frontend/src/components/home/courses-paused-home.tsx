@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { YoutubeIcon } from "@/components/ui/icons";
 
 /** P6-22: the homepage while courses are hidden (Admin → Site Features →
  * "Show courses on the website" off). No catalog, prices or sign-up pitch;
@@ -39,15 +38,6 @@ export function CoursesPausedHome({ loggedIn, isStudent }: { loggedIn: boolean; 
               Log in
             </Link>
           )}
-          <a
-            href="https://www.youtube.com/@dabeerai"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-6 text-base font-semibold text-foreground hover:border-accent sm:w-auto"
-          >
-            <YoutubeIcon className="h-5 w-5 text-red-600" />
-            Free lessons on YouTube
-          </a>
         </div>
       </div>
     </main>
