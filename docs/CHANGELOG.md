@@ -4,6 +4,9 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 ## 13 Dec 2026 (later)
 
+- **AI tools are easier to find** (P8-17). While the AI course studio is switched off, the course editor's
+  Curriculum tab shows admins a card saying so, with a link to turn it on in Settings.
+
 - **AI in the course editor** (P8-11, P8-12).
   - The AI tools now sit in the screens you already use; the separate studio page is gone, and its settings are
     under **Settings → AI course studio**.
