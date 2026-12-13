@@ -1,0 +1,82 @@
+{
+ "slug": "terraform-associate-004-prep",
+ "title": "Terraform Associate (004) Prep",
+ "status": "coming_soon",
+ "description": "<p>A free, self-paced prep course for the <strong>HashiCorp Certified: Terraform Associate (004)</strong> exam. It follows the official exam domains one by one, so you always know which objective you are studying: infrastructure as code, Terraform fundamentals, the core workflow, configuration, modules, state, maintaining infrastructure and HCP Terraform.</p><p>Every lesson is short and written for the exam: a clear explanation, real HCL and CLI examples, an exam tip and the common traps. Each domain ends with a five-question quiz with explained answers, and the course closes with a free readiness check so you can see how ready you are before you book.</p>",
+ "sections": [
+  {
+   "title": "Infrastructure as Code (IaC) with Terraform",
+   "lessons": [
+    "What infrastructure as code is and why it matters",
+    "Terraform compared with other tools",
+    "How Terraform works: core, providers and the dependency graph",
+    "Terraform's ecosystem: registry, editions and licence"
+   ]
+  },
+  {
+   "title": "Terraform fundamentals",
+   "lessons": [
+    "Providers: requirements, configuration and aliases",
+    "Version constraints and the dependency lock file",
+    "terraform init, plugin installation and where things are stored"
+   ]
+  },
+  {
+   "title": "Core Terraform workflow",
+   "lessons": [
+    "The core workflow: write, plan, apply",
+    "Saved plans, targeted runs and replacing resources",
+    "validate, fmt and the other everyday commands",
+    "How apply and destroy behave when things go wrong"
+   ]
+  },
+  {
+   "title": "Terraform configuration",
+   "lessons": [
+    "Resources and data sources",
+    "Variables, locals and outputs",
+    "Expressions, functions and dynamic blocks",
+    "count, for_each, depends_on and lifecycle",
+    "Validation, custom conditions, secrets and sensitive data"
+   ]
+  },
+  {
+   "title": "Terraform modules",
+   "lessons": [
+    "What a module is and how to call one",
+    "Module sources and versions",
+    "Designing good modules: providers, scope and the registry"
+   ]
+  },
+  {
+   "title": "Terraform state management",
+   "lessons": [
+    "What state is and why Terraform needs it",
+    "Backends, remote state and locking",
+    "Working with state: the terraform state commands and workspaces"
+   ]
+  },
+  {
+   "title": "Maintain infrastructure with Terraform",
+   "lessons": [
+    "Importing existing infrastructure",
+    "Moving, renaming and removing without downtime",
+    "Drift, refresh-only runs and debugging with logs"
+   ]
+  },
+  {
+   "title": "HCP Terraform",
+   "lessons": [
+    "What HCP Terraform is and how it runs your code",
+    "Variables, credentials and sharing across workspaces",
+    "Policy, registry and governance features"
+   ]
+  },
+  {
+   "title": "Check your readiness",
+   "lessons": [
+    "Check your readiness"
+   ]
+  }
+ ]
+}

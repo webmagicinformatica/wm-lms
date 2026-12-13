@@ -1,0 +1,222 @@
+{
+ "slug": "aws-certified-cloud-practitioner",
+ "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the AWS Certified Cloud Practitioner exam: the official exam domains, the gaps not covered in Cloud Computing Fundamentals and AWS Foundation, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Define Benefits of AWS Cloud",
+   "lessons": [
+    "Understanding Traditional IT",
+    "Understanding Cloud Computing",
+    "AWS Overview",
+    "Shared Responsibility Model Overview"
+   ]
+  },
+  {
+   "title": "Define AWS global infrastructure",
+   "lessons": [
+    "Regions & Availability Zone Overview",
+    "Edge Location Overview",
+    "Local Zone Overview",
+    "Outpost Overview",
+    "Wavelength Overview",
+    "Why Global Applications"
+   ]
+  },
+  {
+   "title": "Identify AWS Access Management Capabilities",
+   "lessons": [
+    "AWS IAM Overview",
+    "IAM Policy Overview",
+    "MFA Overview",
+    "IAM Role Overview",
+    "Shared Responsibility Model For IAM",
+    "Security Token Service Overview",
+    "Amazon Cognito Overview",
+    "AWS Directory Services Overview",
+    "AWS IAM Identity Center Overview"
+   ]
+  },
+  {
+   "title": "Identify AWS Compute Services",
+   "lessons": [
+    "Compute Service Overview",
+    "Amazon EC2 Overview",
+    "Shared Responsibility Model For EC2",
+    "What Is Docker?",
+    "Amazon ECS, Fargate & ECR Overview",
+    "AWS Lambda Overview",
+    "AWS Batch Overview",
+    "Amazon Lightsail Overview"
+   ]
+  },
+  {
+   "title": "Identify AWS Storage Services",
+   "lessons": [
+    "Amazon EBS Overview",
+    "Amazon EC2 Instance Store Overview",
+    "Amazon EFS Overview",
+    "Amazon S3 Overview",
+    "AWS Snow Family Overview",
+    "AWS Storage Gateway Overview"
+   ]
+  },
+  {
+   "title": "Identify AWS Network Services",
+   "lessons": [
+    "Amazon VPC Overview",
+    "AWS Transit Gateway Overview",
+    "Amazon Route 53 Overview",
+    "Amazon Cloudfront Overview",
+    "AWS Global Accelerator Overview"
+   ]
+  },
+  {
+   "title": "Identify AWS Database Services",
+   "lessons": [
+    "Amazon RDS Overview",
+    "Amazon DynamoDB Overview",
+    "Amazon Elasticache Overview",
+    "Amazon Redshift Overview",
+    "Amazon EMR Overview",
+    "Amazon Athena Overview",
+    "Amazon Quicksight Overview",
+    "Amazon DocumentDB Overview",
+    "Amazon Neptune Overview",
+    "Amazon Timestream Overview",
+    "Amazon QLDB Overview",
+    "Amazon Managed Blockchain Overview",
+    "AWS Glue Overview",
+    "AWS DMS Overview"
+   ]
+  },
+  {
+   "title": "Identify Components & Resources For Security",
+   "lessons": [
+    "AWS WAF Overview",
+    "AWS Shield Overview",
+    "AWS Network Firewall Overview",
+    "Penetration Testing in AWS",
+    "AWS KMS Overview",
+    "AWS Certificate Manager Overview",
+    "AWS Secrets Manager Overview",
+    "Amazon GuardDuty Overview",
+    "Amazon Macie Overview",
+    "Security Hub Overview",
+    "AWS Abuse",
+    "Root User Privileges"
+   ]
+  },
+  {
+   "title": "Understand AWS Cloud Security, Governance & Compliance Concepts",
+   "lessons": [
+    "AWS Config Overview",
+    "AWS Artifact Overview",
+    "AWS Organizations Overview",
+    "AWS Control Tower Overview",
+    "AWS Service Catalog Overview",
+    "AWS Service Quotas Overview"
+   ]
+  },
+  {
+   "title": "Understand Benefits & Strategies For Migration to AWS Cloud",
+   "lessons": [
+    "6Rs Of Migration",
+    "AWS Application Discovery Service Overview",
+    "AWS Application Migration Service Overview",
+    "AWS Migration Evaluator Overview",
+    "AWS Migration Hub Overview",
+    "AWS Datasync Overview"
+   ]
+  },
+  {
+   "title": "Define Methods of Deploying & Operating in AWS Cloud",
+   "lessons": [
+    "AWS Cloudformation Overview",
+    "AWS CDK Overview",
+    "AWS Elastic Beanstalk Overview",
+    "AWS Codedeploy Overview",
+    "AWS Codecommit Overview",
+    "AWS Codebuild Overview",
+    "AWS Codepipeline Overview",
+    "AWS Codeartifact Overview",
+    "AWS CodeStar Overview",
+    "AWS Cloud9 Overview",
+    "AWS Systems Manager Overview",
+    "Amazon CloudWatch Overview",
+    "AWS Eventbridge Overview",
+    "AWS Cloudtrail Overview",
+    "AWS X-Ray Overview",
+    "AWS Codeguru Overview",
+    "AWS Health Dashboard",
+    "AWS Backup Overview"
+   ]
+  },
+  {
+   "title": "Identify AWS Artificial Intelligence & Machine Learning Services & Analytics",
+   "lessons": [
+    "Amazon Rekognition Overview",
+    "Amazon Transcribe Overview",
+    "Amazon Polly Overview",
+    "Amazon Translate Overview",
+    "Amazon Lex Overview",
+    "Amazon Comprehend Overview",
+    "Amazon Sagemaker Overview",
+    "Amazon Forecast Overview",
+    "Amazon Kendra Overview",
+    "Amazon Personalize Overview",
+    "Amazon Textract Overview"
+   ]
+  },
+  {
+   "title": "Identify Design Principles Of  AWS Cloud",
+   "lessons": [
+    "High Availability, Scalability, Elasticity",
+    "AWS Elastic Load Balancing Overview",
+    "Configuring Application Load Balancer",
+    "AWS Auto Scaling Overview",
+    "Configuring AWS Auto Scaling with Dynamic Scaling Policy",
+    "AWS Well-Architected Framework Overview"
+   ]
+  },
+  {
+   "title": "Understand Concepts of Cloud Economics",
+   "lessons": [
+    "Estimating Costs In The Cloud - Pricing Calculator",
+    "Tracking Costs In The Cloud - Billing Dashboard, Cost Allocation Tags, Reports"
+   ]
+  },
+  {
+   "title": "Other Services",
+   "lessons": [
+    "Amazon SQS Overview",
+    "Amazon Kinesis Overview",
+    "Amazon SNS Overview",
+    "Amazon MQ Overview",
+    "Amazon Workspaces Overview",
+    "Amazon Appstream 2.0 Overview",
+    "AWS IoT Core Overview",
+    "AWS AppSync Overview",
+    "AWS Amplify Overview",
+    "AWS Device Farm Overview",
+    "AWS Fault Injection Simulator Overview",
+    "AWS Ground Station Overview",
+    "AWS Pinpoint Overview"
+   ]
+  },
+  {
+   "title": "Exam Preparation",
+   "lessons": [
+    "Exam Sample Question Walkthrough",
+    "Exam Walkthrough And Signup",
+    "AWS Certification Paths",
+    "Congratulations - AWS Certified Cloud Practitioner Completed"
+   ]
+  },
+  {
+   "title": "Practice Exam",
+   "lessons": []
+  }
+ ]
+}

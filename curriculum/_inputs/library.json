@@ -1,0 +1,1035 @@
+{
+ "version": "1.0",
+ "date": "2026-12-13",
+ "modules": [
+  {
+   "id": "core-cloud",
+   "title": "How the cloud works (vendor-neutral)",
+   "audience": "Anyone starting cloud; reused by Cloud Computing Fundamentals, every Foundation course and every fundamentals exam prep (CLF-C02, AZ-900, Digital Leader).",
+   "lessons": [
+    {
+     "id": "core-cloud.01",
+     "title": "What the cloud really is",
+     "summary": "Explain on-demand, pay-as-you-go computing and why companies move to it.",
+     "minutes": 6,
+     "source": "aws-foundation: What the cloud really is"
+    },
+    {
+     "id": "core-cloud.02",
+     "title": "IaaS, PaaS, SaaS and serverless",
+     "summary": "Place any service in the right model and say who manages what.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-cloud.03",
+     "title": "Public, private, hybrid and multi-cloud",
+     "summary": "Choose a deployment model for a given business situation.",
+     "minutes": 4,
+     "source": null
+    },
+    {
+     "id": "core-cloud.04",
+     "title": "Regions, availability zones and the edge",
+     "summary": "Explain how cloud providers lay out data centers and why it matters for uptime and latency.",
+     "minutes": 6,
+     "source": "aws-foundation: AWS global infrastructure: Regions, Availability Zones and the edge"
+    },
+    {
+     "id": "core-cloud.05",
+     "title": "The shared responsibility model",
+     "summary": "Say which security tasks belong to the provider and which to you, per service model.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-cloud.06",
+     "title": "CapEx vs OpEx and how cloud pricing works",
+     "summary": "Read a pricing page: on-demand, reserved, spot, data transfer and free tiers.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-cloud.07",
+     "title": "Scaling up, scaling out and elasticity",
+     "summary": "Tell vertical from horizontal scaling and explain autoscaling.",
+     "minutes": 4,
+     "source": null
+    },
+    {
+     "id": "core-cloud.08",
+     "title": "Accounts, subscriptions and projects: organising cloud resources",
+     "summary": "Map AWS accounts, Azure subscriptions and Google projects to one mental model.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-cloud.09",
+     "title": "Set up any cloud account safely",
+     "summary": "Protect the root/owner login with MFA, add a budget alert and stop working as the owner.",
+     "minutes": 5,
+     "source": "aws-foundation: Set up your AWS account safely"
+    },
+    {
+     "id": "core-cloud.10",
+     "title": "AWS, Azure and Google Cloud side by side",
+     "summary": "Translate core service names between the three clouds.",
+     "minutes": 6,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-arch",
+   "title": "Architecture fundamentals",
+   "audience": "Associate and professional cloud learners; reused by SAA, SAP, AZ-305, PCA (Google) and the Foundation 'Well-Architected' sections.",
+   "lessons": [
+    {
+     "id": "core-arch.01",
+     "title": "High availability vs fault tolerance vs disaster recovery",
+     "summary": "Pick the right resilience goal for a workload.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-arch.02",
+     "title": "RTO and RPO: backup, pilot light, warm standby, active-active",
+     "summary": "Match a DR strategy to a recovery target and a budget.",
+     "minutes": 6,
+     "source": "aws-foundation: Designing for failure: disaster recovery and the Well-Architected Framework"
+    },
+    {
+     "id": "core-arch.03",
+     "title": "Stateless apps, sessions and horizontal scale",
+     "summary": "Redesign a stateful app so it can scale out.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-arch.04",
+     "title": "Caching layers: CDN, application cache, database cache",
+     "summary": "Choose where to cache and what goes stale.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-arch.05",
+     "title": "Decoupling with queues, topics and events",
+     "summary": "Explain why queues and pub/sub make systems resilient.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-arch.06",
+     "title": "Choosing a database: relational, key-value, document, analytics",
+     "summary": "Pick a database family from access patterns.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-arch.07",
+     "title": "Monoliths, microservices and serverless: trade-offs",
+     "summary": "Argue for an architecture style with its costs.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-arch.08",
+     "title": "Well-Architected pillars, the shared model",
+     "summary": "Review a design against reliability, security, cost, performance, operations and sustainability.",
+     "minutes": 6,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-net",
+   "title": "Networking for cloud and DevOps",
+   "audience": "Everyone who configures cloud networks or debugs connectivity; backbone of Networking for Cloud and DevOps and reused by every Foundation and associate exam.",
+   "lessons": [
+    {
+     "id": "core-net.01",
+     "title": "How data moves: packets, ports and the TCP/IP model",
+     "summary": "Explain what happens between a browser and a server, layer by layer.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-net.02",
+     "title": "IP addresses, public vs private, and IPv6",
+     "summary": "Tell public from private ranges and read an IPv6 address.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-net.03",
+     "title": "CIDR and subnetting without fear",
+     "summary": "Split a /16 into subnets and count usable addresses.",
+     "minutes": 7,
+     "source": null
+    },
+    {
+     "id": "core-net.04",
+     "title": "Routing, route tables, gateways and NAT",
+     "summary": "Trace how a packet leaves a private subnet.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-net.05",
+     "title": "DNS: how a name becomes an address",
+     "summary": "Follow a DNS lookup and choose A, AAAA, CNAME, alias, MX and TXT records.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-net.06",
+     "title": "HTTP and HTTPS: requests, status codes and headers",
+     "summary": "Read a request and a response and explain a 301, 403, 502 and 504.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-net.07",
+     "title": "TLS and certificates",
+     "summary": "Explain the handshake, certificate chains and why certificates expire.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-net.08",
+     "title": "Load balancers: layer 4 vs layer 7, health checks",
+     "summary": "Choose a load balancer type and debug a failing health check.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-net.09",
+     "title": "Firewalls: stateful vs stateless, security groups vs ACLs",
+     "summary": "Write allow rules for a three-tier app and know which side is stateful.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-net.10",
+     "title": "Connecting networks: peering, VPN, private links and dedicated lines",
+     "summary": "Pick the right option to connect two networks or an office.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-net.11",
+     "title": "Network troubleshooting toolkit: ping, dig, curl, traceroute, ss",
+     "summary": "Find out where a broken connection actually fails.",
+     "minutes": 7,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-linux",
+   "title": "Linux essentials",
+   "audience": "Anyone running servers, containers or CI; core of Linux: Zero to Pro and reused by Docker, Kubernetes, LFCS and every cloud VM lab.",
+   "lessons": [
+    {
+     "id": "core-linux.01",
+     "title": "Why Linux runs the cloud, and how to get a terminal",
+     "summary": "Open a Linux shell in Codespaces, a VM or WSL.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-linux.02",
+     "title": "Files and directories: navigate the filesystem",
+     "summary": "Move around and know what lives in /etc, /var, /home and /tmp.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-linux.03",
+     "title": "Working with files: create, copy, move, find and view",
+     "summary": "Manage files with cp, mv, rm, find, less and head/tail.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-linux.04",
+     "title": "Text power tools: grep, sed, awk, cut, sort and pipes",
+     "summary": "Extract what you need from logs and command output.",
+     "minutes": 7,
+     "source": null
+    },
+    {
+     "id": "core-linux.05",
+     "title": "Users, groups and sudo",
+     "summary": "Create users and grant admin rights safely.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-linux.06",
+     "title": "Permissions and ownership: chmod, chown, umask",
+     "summary": "Read and fix permission errors.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-linux.07",
+     "title": "Packages: apt and dnf",
+     "summary": "Install, update and remove software on Ubuntu and RHEL-family systems.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-linux.08",
+     "title": "Processes, signals and resource usage",
+     "summary": "Find and stop a runaway process with ps, top and kill.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-linux.09",
+     "title": "Services with systemd and logs with journalctl",
+     "summary": "Start, enable and debug a service from its logs.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-linux.10",
+     "title": "SSH: keys, config and secure access",
+     "summary": "Log in with keys, disable password login and use an SSH config file.",
+     "minutes": 6,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-shell",
+   "title": "Shell scripting basics",
+   "audience": "Admins and DevOps learners automating tasks; reused by Linux, LFCS, CI/CD and cloud CLI labs.",
+   "lessons": [
+    {
+     "id": "core-shell.01",
+     "title": "Your first bash script: shebang, permissions and running it",
+     "summary": "Write and run a script safely.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-shell.02",
+     "title": "Variables, quoting and command substitution",
+     "summary": "Avoid the classic quoting bugs.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-shell.03",
+     "title": "Conditions, exit codes and set -euo pipefail",
+     "summary": "Make scripts stop on errors and branch on results.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-shell.04",
+     "title": "Loops and functions",
+     "summary": "Repeat work over files and lines and organise code into functions.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-shell.05",
+     "title": "Arguments, input and environment variables",
+     "summary": "Build a script that takes flags and reads config from the environment.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-shell.06",
+     "title": "Scheduling: cron and systemd timers",
+     "summary": "Run a backup script every night and check that it ran.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-shell.07",
+     "title": "Scripting the cloud CLI: loops, JSON output and jq",
+     "summary": "Query cloud resources from a script and filter JSON with jq.",
+     "minutes": 6,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-git",
+   "title": "Git and GitHub basics",
+   "audience": "Everyone who writes code, IaC or docs; core of Git and GitHub: Zero to Pro and GitHub Foundations, reused by CI/CD, Terraform and AI builder setup.",
+   "lessons": [
+    {
+     "id": "core-git.01",
+     "title": "Why version control, and how Git thinks: snapshots, not diffs",
+     "summary": "Explain commits, the working tree, the staging area and the repository.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-git.02",
+     "title": "First repository: init, add, commit, log, diff",
+     "summary": "Record and inspect changes from the command line.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-git.03",
+     "title": "Branches and merging",
+     "summary": "Create a branch, merge it and read the history graph.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-git.04",
+     "title": "Merge conflicts, calmly",
+     "summary": "Resolve a conflict and verify the result.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-git.05",
+     "title": "Remotes and GitHub: clone, push, pull and fetch",
+     "summary": "Connect a local repo to GitHub and sync it.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-git.06",
+     "title": "Pull requests and code review",
+     "summary": "Open a PR, review one and merge with a clear history.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-git.07",
+     "title": "Rebase, reset, revert and recovering mistakes",
+     "summary": "Undo the right way for local vs shared history, and recover with reflog.",
+     "minutes": 7,
+     "source": null
+    },
+    {
+     "id": "core-git.08",
+     "title": "Keeping secrets out of Git, and .gitignore",
+     "summary": "Prevent, detect and clean up a leaked secret.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-git.09",
+     "title": "Set up a project like a professional: uv, Git and API keys",
+     "summary": "Start a Python project with clean Git and safely stored keys.",
+     "minutes": 7,
+     "source": "ai-builder: Set Up Python for AI Like a Pro: uv, Git and API Keys"
+    }
+   ]
+  },
+  {
+   "id": "core-data",
+   "title": "YAML, JSON and APIs",
+   "audience": "Anyone reading config files, cloud templates or API output; reused by Kubernetes, Compose, Actions, IaC, Python and AI courses.",
+   "lessons": [
+    {
+     "id": "core-data.01",
+     "title": "JSON: objects, arrays and types",
+     "summary": "Read and write valid JSON and spot common errors.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-data.02",
+     "title": "YAML: indentation, lists, maps and multi-line strings",
+     "summary": "Write YAML that parses, and know the traps (tabs, 'no', anchors).",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-data.03",
+     "title": "Querying JSON and YAML: jq and yq",
+     "summary": "Pull one field out of a large document from the shell.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-data.04",
+     "title": "REST APIs: methods, endpoints, auth headers and pagination",
+     "summary": "Call an API with curl and read the response.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-data.05",
+     "title": "Webhooks and events",
+     "summary": "Explain push vs poll and test a webhook receiver.",
+     "minutes": 4,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-python",
+   "title": "Python basics for cloud, DevOps and AI",
+   "audience": "Learners who need just enough Python to automate and call APIs; reused by Python for Cloud, DevOps and AI, AI for Beginners and AI Builder.",
+   "lessons": [
+    {
+     "id": "core-python.01",
+     "title": "Python in 10 minutes",
+     "summary": "Run Python and read basic syntax: values, lists, dicts, loops and functions.",
+     "minutes": 4,
+     "source": "ai-for-beginners: Python in 10 Minutes for AI Beginners"
+    },
+    {
+     "id": "core-python.02",
+     "title": "Projects and packages with uv and virtual environments",
+     "summary": "Create an isolated project and add dependencies.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-python.03",
+     "title": "Files, JSON and YAML in Python",
+     "summary": "Load, change and save config and data files.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-python.04",
+     "title": "Calling HTTP APIs with requests and httpx",
+     "summary": "Call a REST API, handle errors and paginate.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-python.05",
+     "title": "Errors, logging and retries",
+     "summary": "Write code that fails clearly and retries safely.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-python.06",
+     "title": "Command-line tools with argparse or Typer",
+     "summary": "Turn a script into a tool with flags and help text.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-python.07",
+     "title": "Cloud SDKs: boto3, Azure SDK and Google Cloud client libraries",
+     "summary": "Make the same call from Python on all three clouds.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-python.08",
+     "title": "Testing with pytest",
+     "summary": "Write and run small tests for your automation.",
+     "minutes": 5,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-containers",
+   "title": "Container concepts",
+   "audience": "Anyone meeting containers before Kubernetes or managed container services; reused by Docker, Kubernetes, KCNA, cloud Foundation container sections and AI deployment.",
+   "lessons": [
+    {
+     "id": "core-containers.01",
+     "title": "Why containers: 'works on my machine', containers vs VMs",
+     "summary": "Explain what problem containers solve and what they are not.",
+     "minutes": 8,
+     "source": "docker-zero-to-pro: Why Containers? Works on My Machine, Containers vs VMs, What Docker Is"
+    },
+    {
+     "id": "core-containers.02",
+     "title": "How containers work inside: images, namespaces and cgroups",
+     "summary": "Describe isolation and resource limits in plain words.",
+     "minutes": 8,
+     "source": "docker-zero-to-pro: How Docker Works Inside: Engine, Images, Containers, Namespaces and cgroups"
+    },
+    {
+     "id": "core-containers.03",
+     "title": "Images, layers, tags and digests",
+     "summary": "Tell a tag from a digest and explain layer caching.",
+     "minutes": 8,
+     "source": "docker-zero-to-pro: What Is a Docker Image Really? Layers, Build Cache, Tags vs Digests"
+    },
+    {
+     "id": "core-containers.04",
+     "title": "Registries and the 'latest' trap",
+     "summary": "Push and pull images and pin versions.",
+     "minutes": 8,
+     "source": "docker-zero-to-pro: Docker Registries Explained: Docker Hub, GHCR, Tags and the latest Trap"
+    },
+    {
+     "id": "core-containers.05",
+     "title": "Why containers forget data: volumes and state",
+     "summary": "Decide where state lives in a containerised app.",
+     "minutes": 8,
+     "source": "docker-zero-to-pro: Why Docker Containers Forget Your Data: The Writable Layer Explained"
+    },
+    {
+     "id": "core-containers.06",
+     "title": "Container security basics",
+     "summary": "Run as non-root, read-only, with dropped capabilities.",
+     "minutes": 7,
+     "source": "docker-zero-to-pro: Container Security Basics: Non-root, Read-only, cap_drop, no-new-privileges"
+    },
+    {
+     "id": "core-containers.07",
+     "title": "Beyond Docker: OCI, containerd, Podman and orchestration",
+     "summary": "Place Docker, containerd, Kubernetes and managed services on one map.",
+     "minutes": 7,
+     "source": "docker-zero-to-pro: Where Next After Docker: Swarm, Kubernetes, OCI, containerd and Podman"
+    }
+   ]
+  },
+  {
+   "id": "core-security",
+   "title": "Security fundamentals",
+   "audience": "Every learner; reused by all Foundation courses, DevSecOps, SC-500, CKS, GitHub Advanced Security and the security specialty preps.",
+   "lessons": [
+    {
+     "id": "core-security.01",
+     "title": "The CIA triad and thinking like an attacker",
+     "summary": "Name what you protect and the common ways it is attacked.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-security.02",
+     "title": "Identity: authentication vs authorization, MFA and SSO",
+     "summary": "Explain who you are vs what you may do, and why MFA matters.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-security.03",
+     "title": "Least privilege and role-based access",
+     "summary": "Write a minimal permission set and explain how cloud policy evaluation works.",
+     "minutes": 4,
+     "source": "aws-foundation: How AWS decides: policy evaluation and least privilege"
+    },
+    {
+     "id": "core-security.04",
+     "title": "Workload identity: roles, managed identities and OIDC federation",
+     "summary": "Replace long-lived keys with short-lived credentials.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-security.05",
+     "title": "Encryption at rest and in transit, and key management",
+     "summary": "Explain envelope encryption and who holds the keys.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-security.06",
+     "title": "Secrets: what not to hard-code, and where to keep them",
+     "summary": "Move a secret from code into a secrets manager.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-security.07",
+     "title": "API keys and how not to leak them",
+     "summary": "Store, scope and rotate an API key.",
+     "minutes": 3,
+     "source": "ai-for-beginners: What Is an API Key? (and How Not to Leak It)"
+    },
+    {
+     "id": "core-security.08",
+     "title": "Defense in depth: network, host, app and data layers",
+     "summary": "Layer controls so one failure is not a breach.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-security.09",
+     "title": "Logging, audit trails and detection",
+     "summary": "Know which logs prove who did what, and how alerts are raised.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-security.10",
+     "title": "Software supply chain: dependencies, SBOMs and signing",
+     "summary": "Explain CVEs, SBOMs and image signing.",
+     "minutes": 7,
+     "source": "docker-zero-to-pro: Image Scanning and Supply Chain: CVEs, Trivy, Docker Scout, SBOMs and cosign"
+    },
+    {
+     "id": "core-security.11",
+     "title": "Compliance basics: frameworks, data residency and India's DPDP Act",
+     "summary": "Explain what compliance asks of a cloud team.",
+     "minutes": 6,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-obs",
+   "title": "Observability concepts",
+   "audience": "Ops, SRE and developers; reused by Observability (Prometheus, Grafana, OTel), CloudOps/SysOps, AZ-104 monitoring and LLMOps.",
+   "lessons": [
+    {
+     "id": "core-obs.01",
+     "title": "Monitoring vs observability: metrics, logs and traces",
+     "summary": "Pick the right signal for a question.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-obs.02",
+     "title": "Metrics: counters, gauges, histograms and the RED and USE methods",
+     "summary": "Choose what to measure for a service and a server.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-obs.03",
+     "title": "Logs that help: structure, levels and retention",
+     "summary": "Write structured logs you can search later.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-obs.04",
+     "title": "Distributed tracing and OpenTelemetry in one picture",
+     "summary": "Follow a request across services.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-obs.05",
+     "title": "Alerting without noise: symptoms, thresholds and on-call",
+     "summary": "Write an alert someone will act on.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-obs.06",
+     "title": "SLIs, SLOs and error budgets",
+     "summary": "Define an SLO and use its error budget to make decisions.",
+     "minutes": 6,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-cicd",
+   "title": "CI/CD concepts",
+   "audience": "Developers and DevOps learners; reused by CI/CD with GitHub Actions, AZ-400, AWS DevOps Pro, DVA and the GitHub Actions exam.",
+   "lessons": [
+    {
+     "id": "core-cicd.01",
+     "title": "What CI and CD really mean",
+     "summary": "Explain integration, delivery and deployment and what each automates.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-cicd.02",
+     "title": "Anatomy of a pipeline: triggers, jobs, stages, runners and artifacts",
+     "summary": "Read any pipeline file and say what runs where.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-cicd.03",
+     "title": "Testing in the pipeline: unit, integration and quality gates",
+     "summary": "Decide which tests block a merge.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-cicd.04",
+     "title": "Versioning, artifacts and environments",
+     "summary": "Promote one build from dev to prod.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-cicd.05",
+     "title": "Deployment strategies: rolling, blue/green, canary and feature flags",
+     "summary": "Choose a rollout strategy and plan the rollback.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-cicd.06",
+     "title": "Secrets and cloud access from pipelines: OIDC instead of keys",
+     "summary": "Let a pipeline deploy without stored cloud keys.",
+     "minutes": 6,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-iac",
+   "title": "Infrastructure as code concepts",
+   "audience": "Anyone automating cloud infrastructure; reused by Terraform, Ansible, the cloud Foundation IaC sections and the Terraform exam.",
+   "lessons": [
+    {
+     "id": "core-iac.01",
+     "title": "Why infrastructure as code",
+     "summary": "Explain repeatability, review and drift, and what goes wrong with click-ops.",
+     "minutes": 4,
+     "source": "aws-foundation: Why IaC, and CloudFormation basics"
+    },
+    {
+     "id": "core-iac.02",
+     "title": "Declarative vs imperative, provisioning vs configuration",
+     "summary": "Place Terraform, CloudFormation, Bicep and Ansible on one map.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-iac.03",
+     "title": "Choosing a tool: native templates vs Terraform vs CDK",
+     "summary": "Pick an IaC tool for a team and a cloud.",
+     "minutes": 5,
+     "source": "aws-foundation: CloudFormation vs CDK vs Terraform"
+    },
+    {
+     "id": "core-iac.04",
+     "title": "State, drift and idempotency",
+     "summary": "Explain why IaC tools track state and how drift happens.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-iac.05",
+     "title": "Modules, environments and reuse",
+     "summary": "Structure code for dev, test and prod without copy-paste.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-iac.06",
+     "title": "IaC in a pipeline: plan, review, apply and policy",
+     "summary": "Put infrastructure changes through review and policy checks.",
+     "minutes": 6,
+     "source": null
+    }
+   ]
+  },
+  {
+   "id": "core-ai",
+   "title": "AI and LLM basics",
+   "audience": "Every learner meeting AI; reused by AI for Beginners, the AI fundamentals exams (AIF-C01, AI-901, Generative AI Leader) and cloud AI sections.",
+   "lessons": [
+    {
+     "id": "core-ai.01",
+     "title": "AI vs ML vs deep learning vs generative AI",
+     "summary": "Place any AI product in the right category.",
+     "minutes": 3,
+     "source": "ai-for-beginners: AI vs ML vs Deep Learning vs Generative AI, Explained Simply"
+    },
+    {
+     "id": "core-ai.02",
+     "title": "How an LLM writes answers: next-token prediction",
+     "summary": "Explain why models are fluent but can be wrong.",
+     "minutes": 3,
+     "source": "ai-for-beginners: How ChatGPT Actually Writes Answers (It's Guessing)"
+    },
+    {
+     "id": "core-ai.03",
+     "title": "Tokens and context windows",
+     "summary": "Estimate tokens and explain why a chat 'forgets'.",
+     "minutes": 3,
+     "source": "ai-for-beginners: Tokens and Context Windows: Why AI Forgets Your Chat"
+    },
+    {
+     "id": "core-ai.04",
+     "title": "Training vs inference",
+     "summary": "Explain whether a model learns from your chats.",
+     "minutes": 3,
+     "source": "ai-for-beginners: Does ChatGPT Learn From Your Chats? Training vs Inference"
+    },
+    {
+     "id": "core-ai.05",
+     "title": "Hallucinations and how to catch them",
+     "summary": "Spot and reduce made-up answers.",
+     "minutes": 3,
+     "source": "ai-for-beginners: Why AI Makes Things Up (Hallucinations) and How to Catch It"
+    },
+    {
+     "id": "core-ai.06",
+     "title": "Prompt basics: the four-part prompt",
+     "summary": "Write a prompt with role, task, context and format.",
+     "minutes": 3,
+     "source": "ai-for-beginners: The 4-Part Prompt Formula That Fixes Bad AI Answers"
+    },
+    {
+     "id": "core-ai.07",
+     "title": "Embeddings and vector search",
+     "summary": "Explain meaning-as-numbers and similarity search.",
+     "minutes": 3,
+     "source": "ai-for-beginners: Embeddings Explained Simply: Meaning as Numbers"
+    },
+    {
+     "id": "core-ai.08",
+     "title": "RAG: answering from your own documents",
+     "summary": "Explain retrieval-augmented generation and when to use it.",
+     "minutes": 3,
+     "source": "ai-for-beginners: RAG Explained: Chat With Your Own Documents"
+    },
+    {
+     "id": "core-ai.09",
+     "title": "Agents and tool calling",
+     "summary": "Explain how an agent loops over tools.",
+     "minutes": 3,
+     "source": "ai-for-beginners: From Chatbot to AI Agent: How Agents Actually Work"
+    },
+    {
+     "id": "core-ai.10",
+     "title": "MCP in one picture",
+     "summary": "Explain what the Model Context Protocol connects.",
+     "minutes": 5,
+     "source": "ai-for-beginners: MCP (Model Context Protocol) Explained Simply"
+    },
+    {
+     "id": "core-ai.11",
+     "title": "Prompting vs RAG vs fine-tuning",
+     "summary": "Choose how to adapt a model to a task.",
+     "minutes": 9,
+     "source": "ai-builder: Prompting vs RAG vs Fine-Tuning: The Decision Guide"
+    },
+    {
+     "id": "core-ai.12",
+     "title": "Choosing a model: quality, speed and cost",
+     "summary": "Compare models on a task and a budget.",
+     "minutes": 7,
+     "source": "ai-builder: Which LLM Should You Use? Choosing a Model for Quality, Speed and Cost"
+    }
+   ]
+  },
+  {
+   "id": "core-ai-risk",
+   "title": "Responsible and secure AI",
+   "audience": "Everyone using or building AI; reused by AI fundamentals exams, SC-500 (AI security), GitHub Copilot, AIP-C01 and AI-103.",
+   "lessons": [
+    {
+     "id": "core-ai-risk.01",
+     "title": "Privacy, bias and copyright: what not to share",
+     "summary": "Decide what data can go into an AI tool.",
+     "minutes": 3,
+     "source": "ai-for-beginners: AI Privacy, Bias and Copyright: What Not to Share"
+    },
+    {
+     "id": "core-ai-risk.02",
+     "title": "Prompt injection explained",
+     "summary": "Explain how hidden instructions hijack a model.",
+     "minutes": 3,
+     "source": "ai-for-beginners: Prompt Injection: The Hidden AI Hack Explained"
+    },
+    {
+     "id": "core-ai-risk.03",
+     "title": "Defending AI apps: permissions, output checks and isolation",
+     "summary": "Layer defenses around an AI feature.",
+     "minutes": 9,
+     "source": "ai-builder: Prompt Injection Defence in Depth, Part 2: Permissions, Output Checks and Isolation"
+    },
+    {
+     "id": "core-ai-risk.04",
+     "title": "Least privilege for agents",
+     "summary": "Scope keys, sandbox tools and keep audit trails for agents.",
+     "minutes": 9,
+     "source": "ai-builder: Least Privilege for Agents: Scoped Keys, Sandboxes, Audit Trails"
+    },
+    {
+     "id": "core-ai-risk.05",
+     "title": "Responsible AI principles and governance",
+     "summary": "Map fairness, transparency, accountability and safety to concrete controls.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-ai-risk.06",
+     "title": "AI rules: DPDP Act, EU AI Act basics and company policies",
+     "summary": "Know what regulation asks of an AI project.",
+     "minutes": 9,
+     "source": "ai-builder: Rules You Must Know: India's DPDP Act, EU AI Act Basics, Company AI Policies"
+    },
+    {
+     "id": "core-ai-risk.07",
+     "title": "Checking AI's work before you use it",
+     "summary": "Verify AI output with a repeatable checklist.",
+     "minutes": 3,
+     "source": "ai-at-work-prompting-for-professionals: Check AI's Work Before You Send It"
+    }
+   ]
+  },
+  {
+   "id": "core-exam",
+   "title": "Certification and exam skills",
+   "audience": "Every exam-prep learner; the start and end of every exam-prep course.",
+   "lessons": [
+    {
+     "id": "core-exam.01",
+     "title": "How certification exams work: formats, scoring and booking",
+     "summary": "Know question types, scaled scores, online vs test-centre and retake rules.",
+     "minutes": 5,
+     "source": null
+    },
+    {
+     "id": "core-exam.02",
+     "title": "Reading an exam guide: domains, weights and objectives",
+     "summary": "Turn an exam guide into a study plan.",
+     "minutes": 4,
+     "source": null
+    },
+    {
+     "id": "core-exam.03",
+     "title": "A 30-day study plan that works",
+     "summary": "Plan learning, labs and mock tests around a job.",
+     "minutes": 4,
+     "source": null
+    },
+    {
+     "id": "core-exam.04",
+     "title": "Answering scenario questions: keywords and elimination",
+     "summary": "Remove wrong options fast and spot the requirement that decides.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-exam.05",
+     "title": "Hands-on (performance-based) exams: CKA, LFCS and lab tasks",
+     "summary": "Manage time, bookmarks and the docs in a live terminal exam.",
+     "minutes": 6,
+     "source": null
+    },
+    {
+     "id": "core-exam.06",
+     "title": "Using mock tests well: review, gap list and retake",
+     "summary": "Turn mock-test results into the next week's study.",
+     "minutes": 4,
+     "source": null
+    },
+    {
+     "id": "core-exam.07",
+     "title": "Exam day: online proctoring checklist and time management",
+     "summary": "Avoid the setup mistakes that end an online exam.",
+     "minutes": 4,
+     "source": null
+    },
+    {
+     "id": "core-exam.08",
+     "title": "After you pass: badge, LinkedIn, resume and renewals",
+     "summary": "Use the certification in a job search and keep it current.",
+     "minutes": 4,
+     "source": null
+    }
+   ]
+  }
+ ]
+}

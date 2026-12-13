@@ -1,0 +1,176 @@
+{
+ "slug": "designing-and-implementing-microsoft-devops-solutions",
+ "title": "DevOps Engineer Expert (AZ-400) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the DevOps Engineer Expert (AZ-400) exam: the official exam domains, the gaps not covered in CI/CD with GitHub Actions and Terraform, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Introduction",
+   "lessons": [
+    "Introduction Azure DevOps Expert Certification",
+    "DevOps Overview",
+    "Azure DevOps Overview",
+    "Azure DevOps Service Pricing",
+    "[LAB] Buying a Domain Name for Entra ID",
+    "[LAB] Creating a Microsoft Account",
+    "Microsoft Entra Overview",
+    "[LAB] Mapping Custom Domain to Entra ID",
+    "[LAB] Creating Users in Entra ID",
+    "Understanding Azure DevOps Resource Hierarchy",
+    "[LAB] Creating an Azure DevOps Organization",
+    "[LAB] Creating an Azure DevOps Project",
+    "Understanding Permission in Azure DevOps",
+    "[LAB] Adding Users to Azure DevOps Organization",
+    "[LAB] Working with Azure DevOps Permission"
+   ]
+  },
+  {
+   "title": "Planning, Communication & Collaboration",
+   "lessons": [
+    "Section Introduction",
+    "Traditional Approach",
+    "Modern Approach",
+    "Azure Boards Overview",
+    "[LAB] Exploring Azure Board",
+    "[LAB] Creating Product Backlog & Task",
+    "[LAB] Working with Sprint",
+    "[LAB] Organizing Items in Kanban Board",
+    "[LAB] Creating Feature & Epic",
+    "[LAB] Exploring Azure Board Reports",
+    "[LAB] Creating Queries for Advanced Filtering",
+    "[LAB] Integrating Azure DevOps Board & Slack",
+    "Azure DevOps Wikis Overview",
+    "[LAB] Exploring Azure DevOps Wiki"
+   ]
+  },
+  {
+   "title": "Source Control Management",
+   "lessons": [
+    "Section Introduction",
+    "[COURSE] Complete Git for Beginner Course",
+    "Azure Repos Overview",
+    "[LAB] Pushing Commits to Azure Repos",
+    "[LAB] Creating a Pull Request in Azure Repos",
+    "[LAB] Implementing Repos & Branch Policy",
+    "[LAB] Azure Repos Security",
+    "[LAB] Working with Azure Repos from Visual Studio",
+    "[LAB] Creating your First Azure DevOps Pipeline"
+   ]
+  },
+  {
+   "title": "Continuous Integration",
+   "lessons": [
+    "Continuous Integration Overview",
+    "Azure DevOps Pipelines Overview",
+    "Requesting Parallelism for New Azure DevOps Account",
+    "Application Build Overview",
+    "[LAB] Creating & Building Dotnet Webapp Application",
+    "[LAB] Creating your First Azure DevOps Pipeline",
+    "[LAB] Using Pipeline Task Editor",
+    "[LAB] What is Azure DevOps Market place",
+    "Microsoft Hosted Agent Overview",
+    "Self-hosted Agents Overview",
+    "[LAB] Deploying & Registering Self Hosted Agents",
+    "Software Testing Overview",
+    "Source Vulnerabilities Overview",
+    "[LAB] Implementation Source Vulnerabilities Scanning using Mend Bolt",
+    "Unit Testing Overview",
+    "[LAB] Adding Unit test to application",
+    "[LAB] Running Unit testing in Pipeline",
+    "Static Code Analysis Overview",
+    "[LAB] Implementing Static Code Analysis with SonarQube in Pipeline",
+    "[LAB] Using Azure DevOps Pipeline with GitHub",
+    "[LAB] Running parallel job",
+    "[LAB] Integrating Pipeline & Slack",
+    "Jenkins Overview",
+    "[LAB] Creating a build pipeline using Jenkins and Azure Repos",
+    "GitHub Actions Overview",
+    "[LAB] Creating a CI pipeline using GitHub Actions"
+   ]
+  },
+  {
+   "title": "Continuous Deployment",
+   "lessons": [
+    "Continuous Deployment Overview",
+    "[LAB] Manually deploying application Azure Web App",
+    "Azure Release Pipelines Overview",
+    "[LAB] Deploy to App Service using Azure Release Pipelines",
+    "[LAB] Understanding a Multi-stage Release Pipeline",
+    "Approvals & Gates Overview",
+    "[LAB] Implementing Approvals in Release Pipeline",
+    "[LAB] Implementing Gate with Work Item Query in Release Pipeline",
+    "Deployment Group Overview",
+    "[LAB] Deploying Application to VM using Deployment Group in Release Pipeline",
+    "[LAB] Release Pipeline for Deploying Applications with Database Integration",
+    "[LAB] Associating Release Pipeline with Work item",
+    "[COURSE] Complete Docker for Beginner Course",
+    "[LAB] Creating Build Pipeline To Build And Push Docker Image",
+    "[LAB] Creating Release Pipeline to Deploy Container to Azure Container Instance",
+    "[COURSE] Complete Kubernetes for Beginner Course",
+    "[LAB] Building & Releasing a Microservices App to Kubernetes using Pipeline"
+   ]
+  },
+  {
+   "title": "IaC & Configuration Management",
+   "lessons": [
+    "What is IaC",
+    "ARM Template Overview",
+    "[LAB] Deploying App Service using ARM Template",
+    "[LAB] IaC Pipeline using ARM Template",
+    "[COURSE] Complete Terraform for Beginner Course",
+    "[LAB] Deploying Azure Resource using Terraform",
+    "[LAB] Using Terraform in Pipeline",
+    "What is Configuration Management",
+    "Azure Automation Account Overview",
+    "Ansible Overview",
+    "[LAB] Running Ansible playbook with Azure DevOps Pipelines"
+   ]
+  },
+  {
+   "title": "Package Management",
+   "lessons": [
+    "Package Management Overview",
+    "[LAB] Creating, Publish & Consume a Package from NuGet",
+    "Azure Artifact Overview",
+    "[LAB] Publish package to Azure Artifact",
+    "[LAB] Downloading Packages from Azure Artifact"
+   ]
+  },
+  {
+   "title": "Test Management",
+   "lessons": [
+    "Azure DevOps Test Plans Overview",
+    "[LAB] Creating a Test Plan",
+    "[LAB] Executing a Test Plan",
+    "Selenium Overview"
+   ]
+  },
+  {
+   "title": "Develop a Security & Compliance Plan",
+   "lessons": [
+    "Azure Key Vault Overview",
+    "[LAB] Storing Variable in Key Vault using in Pipeline"
+   ]
+  },
+  {
+   "title": "Implementation an Instrumentation Strategy",
+   "lessons": [
+    "Azure Monitor Overview",
+    "[LAB] Creating an Azure Monitor Alert",
+    "[LAB] Working with Log analytics workspace",
+    "Application Insights Overview",
+    "[LAB] Exploring Application Insights"
+   ]
+  },
+  {
+   "title": "Practice Exam",
+   "lessons": []
+  },
+  {
+   "title": "Miscellaneous",
+   "lessons": [
+    "Generate Azure DevOps Course Completion Certificate"
+   ]
+  }
+ ]
+}

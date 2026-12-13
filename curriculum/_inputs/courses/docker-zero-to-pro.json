@@ -1,0 +1,112 @@
+{
+ "slug": "docker-zero-to-pro",
+ "title": "Docker: Zero to Pro",
+ "status": "published",
+ "description": "<p>Learn Docker the way it's used at work, by containerizing a real app. <strong>ShopKart</strong> is a small online store: a FastAPI product and cart API, an nginx front end, PostgreSQL and Redis. Over the course you run it in containers, write and shrink its Dockerfile, connect the services on a network, run the whole stack with Docker Compose, handle configuration and secrets, back up and restore its data, scan and harden it, debug it in production and ship it through a CI/CD pipeline.</p><p>Every lab runs in <strong>GitHub Codespaces</strong>, so there is nothing to install, and short in-browser practice warm-ups let you try the commands before the real thing.</p>",
+ "sections": [
+  {
+   "title": "Getting started",
+   "lessons": [
+    "Why Containers? Works on My Machine, Containers vs VMs, What Docker Is",
+    "How Docker Works Inside: Engine, Images, Containers, Namespaces and cgroups",
+    "How to Install Docker: Desktop (Windows, Mac), Engine (Ubuntu) or Codespaces"
+   ]
+  },
+  {
+   "title": "Containers in practice",
+   "lessons": [
+    "docker run Explained: Images, Tags, -d, -p, --name, --rm and -e",
+    "Docker Container Lifecycle: stop vs kill, Exit Codes (137) and Restart Policies",
+    "Looking Inside a Docker Container: logs, exec, inspect, top, stats",
+    "Docker Limits and Clean-up: Memory, CPU, docker system df and prune"
+   ]
+  },
+  {
+   "title": "Building images with Dockerfiles",
+   "lessons": [
+    "What Is a Docker Image Really? Layers, Build Cache, Tags vs Digests",
+    "Your First Dockerfile: FROM, WORKDIR, COPY, RUN, CMD (Containerize FastAPI)",
+    "Fast Docker Builds: Layer Cache, Instruction Order and .dockerignore",
+    "Dockerfile CMD vs ENTRYPOINT, ARG vs ENV, EXPOSE and HEALTHCHECK Explained"
+   ]
+  },
+  {
+   "title": "Registries: tag, push and pull",
+   "lessons": [
+    "Docker Registries Explained: Docker Hub, GHCR, Tags and the latest Trap",
+    "docker login Safely: Tokens, --password-stdin, Private Images, Digest Pins"
+   ]
+  },
+  {
+   "title": "Networking and storage",
+   "lessons": [
+    "Docker Networking Explained: Bridge, Host, None and Publishing Ports",
+    "Docker Networks by Name: User-Defined Networks, Container DNS and 127.0.0.11",
+    "Why Docker Containers Forget Your Data: The Writable Layer Explained",
+    "Docker Volumes vs Bind Mounts vs tmpfs: Which One When"
+   ]
+  },
+  {
+   "title": "The full stack with Docker Compose",
+   "lessons": [
+    "Why Docker Compose: From Five docker run Commands to One compose.yaml",
+    "Writing compose.yaml: Services, Networks, Volumes, depends_on + Healthchecks",
+    "The Docker Compose Workflow: up, down, logs, exec, scale and profiles",
+    "Docker Compose for Development: Override Files, Bind Mounts and compose watch"
+   ]
+  },
+  {
+   "title": "Configuration and secrets",
+   "lessons": [
+    "Docker Environment Variables: -e, --env-file, env_file and .env Explained",
+    "Docker Secrets Done Right: Build Secrets and Compose Secrets"
+   ]
+  },
+  {
+   "title": "Smaller, faster images",
+   "lessons": [
+    "Multi-stage Builds: Build Tools Out, App In (COPY --from, --target)",
+    "Docker Base Images: Full vs Slim vs Alpine vs Distroless vs Scratch",
+    "Docker BuildKit: Cache Mounts, Secret Mounts, Parallel Stages and buildx"
+   ]
+  },
+  {
+   "title": "Data: back up, restore, migrate",
+   "lessons": [
+    "Databases in Containers: Init Scripts, POSTGRES_* and When Not To",
+    "Docker Volume Backup and Restore: pg_dump vs Tarballs, Moving Data"
+   ]
+  },
+  {
+   "title": "Security: scan and harden",
+   "lessons": [
+    "Container Security Basics: Non-root, Read-only, cap_drop, no-new-privileges",
+    "Image Scanning and Supply Chain: CVEs, Trivy, Docker Scout, SBOMs and cosign",
+    "The Docker Socket Risk, Rootless Docker and userns-remap"
+   ]
+  },
+  {
+   "title": "Production habits",
+   "lessons": [
+    "Docker Logging, Health Checks and Restart Policies: Log Drivers, Rotation",
+    "Docker Resource Limits: CPU Throttling, OOM Kills, PIDs and docker stats",
+    "Debugging Docker Containers Like a Pro: docker debug, netshoot, nsenter, events",
+    "Multi-platform Docker Images: amd64 + arm64 with buildx, QEMU, Cross-compile"
+   ]
+  },
+  {
+   "title": "CI/CD with Docker",
+   "lessons": [
+    "Docker in CI with GitHub Actions: Build, Test, Scan, Push to GHCR + Caching",
+    "Deploy Docker Containers: Compose on a Server, Rollbacks, Managed Services",
+    "Where Next After Docker: Swarm, Kubernetes, OCI, containerd and Podman"
+   ]
+  },
+  {
+   "title": "Capstone: containerize and ship a full app",
+   "lessons": [
+    "Docker Capstone Review: Reference Solution, Common Mistakes and Rubric"
+   ]
+  }
+ ]
+}

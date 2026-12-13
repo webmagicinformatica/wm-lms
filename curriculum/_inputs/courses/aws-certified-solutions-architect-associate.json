@@ -1,0 +1,373 @@
+{
+ "slug": "aws-certified-solutions-architect-associate",
+ "title": "AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the AWS Certified Solutions Architect – Associate exam: the official exam domains, the gaps not covered in AWS Foundation, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Introduction",
+   "lessons": [
+    "CSA Lab Manual",
+    "Global vs Regional vs AZ Resources",
+    "Regions, Availability Zones, Edge Locations",
+    "Interaction Tools",
+    "Support Tiers"
+   ]
+  },
+  {
+   "title": "Identity Access Management",
+   "lessons": [
+    "AWS IAM Overview",
+    "AWS IAM Role",
+    "Identity Providers and Federation",
+    "Policy and Permissions",
+    "IAM Roles vs Resource-Based Policies",
+    "IAM Best Practices",
+    "IAM Quiz"
+   ]
+  },
+  {
+   "title": "Simple Storage Service – S3",
+   "lessons": [
+    "S3 Overview",
+    "Data Consistency Model",
+    "S3 Subresources",
+    "Storage Classes",
+    "S3 Object Versioning",
+    "Lifecycle Management",
+    "Permissions",
+    "Data Protection",
+    "S3 Best Practices",
+    "Glacier Overview",
+    "S3 Quiz"
+   ]
+  },
+  {
+   "title": "Elastic Compute Cloud",
+   "lessons": [
+    "EC2 Overview",
+    "Amazon Machine Image",
+    "EC2 Instance Types",
+    "EC2 Instance Purchasing Options",
+    "EC2 Instance Lifecycle",
+    "EC2 Automated Startup – Metadata & Userdata",
+    "Placement Groups",
+    "EC2 Storage Overview",
+    "Instance Store Storage",
+    "Elastic Block Store Storage",
+    "EBS Volume Types",
+    "EBS vs Instance Store",
+    "EBS Snapshot",
+    "EBS Performance",
+    "EC2 VM Import/Export",
+    "Enhanced Networking",
+    "EC2 Network Features",
+    "EC2 Security",
+    "EC2 Monitoring",
+    "EC2 Best Practices",
+    "EC2 Troubleshooting"
+   ]
+  },
+  {
+   "title": "Elastic Load Balancing – ELB",
+   "lessons": [
+    "ELB Overview",
+    "ELB Monitoring",
+    "Application Load Balancer",
+    "Classic vs Application Load Balancer"
+   ]
+  },
+  {
+   "title": "CloudWatch",
+   "lessons": [
+    "CloudWatch Overview",
+    "CloudWatch Monitoring Supported Services"
+   ]
+  },
+  {
+   "title": "Network & Content Delivery",
+   "lessons": [
+    "VPC Overview & Components",
+    "VPC Endpoints",
+    "VPC Peering",
+    "VPN – CloudHub Connections",
+    "VPC Security",
+    "NAT",
+    "Bastion Host",
+    "CloudFront Overview",
+    "Direct Connect Overview",
+    "Route 53 Overview",
+    "Route 53 Routing Policy"
+   ]
+  },
+  {
+   "title": "Relation Database Service",
+   "lessons": [
+    "RDS Overview",
+    "RDS Multi-AZ & Read Replica",
+    "RDS Storage",
+    "RDS Snapshot, Backup & Restore",
+    "RDS Security",
+    "RDS Maintenance & Upgrades",
+    "RDS Monitoring & Notification",
+    "RDS Best Practices"
+   ]
+  },
+  {
+   "title": "Storage Gateway",
+   "lessons": [
+    "Storage Gateway Overview"
+   ]
+  },
+  {
+   "title": "Billing and Cost Management",
+   "lessons": [
+    "Billing and Cost Management Overview",
+    "Consolidated Billing Overview"
+   ]
+  },
+  {
+   "title": "Management and Governance",
+   "lessons": [
+    "Auto Scaling & ELB",
+    "Auto Scaling Overview",
+    "Auto Scaling Troubleshooting",
+    "OpsWorks Overview",
+    "Elastic Beanstalk Overview",
+    "CloudFormation Overview"
+   ]
+  },
+  {
+   "title": "Directory Services",
+   "lessons": [
+    "Directory Services Overview"
+   ]
+  },
+  {
+   "title": "Media Services",
+   "lessons": [
+    "Elastic Transcoder Overview"
+   ]
+  },
+  {
+   "title": "WorkSpace",
+   "lessons": [
+    "WorkSpace Overview"
+   ]
+  },
+  {
+   "title": "Application Integration",
+   "lessons": [
+    "SNS Overview",
+    "API Gateway Overview",
+    "SQS Overview",
+    "Simple Email Service Overview",
+    "Simple Workflow Overview"
+   ]
+  },
+  {
+   "title": "Databases",
+   "lessons": [
+    "DynamoDB Overview",
+    "ElastiCache Overview"
+   ]
+  },
+  {
+   "title": "Analytics",
+   "lessons": [
+    "CloudSearch Overview",
+    "Elasticsearch Overview",
+    "Data Pipeline Overview",
+    "Kinesis Overview",
+    "Redshift Overview"
+   ]
+  },
+  {
+   "title": "Lambda",
+   "lessons": [
+    "Lambda Overview",
+    "Lambda Event Source"
+   ]
+  },
+  {
+   "title": "Container",
+   "lessons": [
+    "ECS Overview"
+   ]
+  },
+  {
+   "title": "Security, Identity, and Compliance on AWS",
+   "lessons": [
+    "Trusted Advisor Overview",
+    "ECS Overview",
+    "CloudTrail Overview",
+    "Config Overview",
+    "CloudHSM Overview",
+    "Web Application Firewall Overview",
+    "Tags, Resource Groups & Tag Editor Overview"
+   ]
+  },
+  {
+   "title": "Practice Exam",
+   "lessons": []
+  },
+  {
+   "title": "Miscellaneous",
+   "lessons": [
+    "Generate AWS Course Completion Certificate"
+   ]
+  },
+  {
+   "title": "Foundation & Cross-Cutting",
+   "lessons": [
+    "What is Cloud Computing",
+    "What is AWS? Why Amazon Built AWS?",
+    "AWS Global Infrastructure",
+    "Shared Responsibility Model",
+    "AWS Well-Architected Framework",
+    "AWS Support Plans",
+    "AWS Trusted Advisor",
+    "AWS Health Dashboard"
+   ]
+  },
+  {
+   "title": "Identity, Access & Governance",
+   "lessons": [
+    "IAM",
+    "IAM Identity Center",
+    "AWS Organizations",
+    "AWS Resource Access Manager",
+    "AWS Control Tower",
+    "AWS Systems Manager",
+    "AWS Config",
+    "AWS CloudTrail"
+   ]
+  },
+  {
+   "title": "Networking & Connectivity",
+   "lessons": [
+    "Amazon VPC",
+    "Security Groups vs NACLs",
+    "VPC Endpoints",
+    "VPC Peering",
+    "AWS Transit Gateway",
+    "AWS Direct Connect",
+    "AWS Network Firewall"
+   ]
+  },
+  {
+   "title": "Compute",
+   "lessons": [
+    "Amazon EC2",
+    "Auto Scaling Groups",
+    "Elastic Load Balancing",
+    "AWS Lambda",
+    "Amazon EKS",
+    "AWS Elastic Beanstalk",
+    "AWS App Runner"
+   ]
+  },
+  {
+   "title": "Serverless & Application Integration",
+   "lessons": [
+    "Amazon API Gateway",
+    "AWS Step Functions",
+    "Amazon EventBridge",
+    "Amazon SNS",
+    "Amazon SQS",
+    "Amazon MQ",
+    "AWS AppSync",
+    "Amazon AppFlow"
+   ]
+  },
+  {
+   "title": "Storage",
+   "lessons": [
+    "Amazon S3",
+    "Amazon EBS",
+    "Amazon EFS",
+    "Amazon FSx",
+    "AWS Storage Gateway",
+    "AWS Backup"
+   ]
+  },
+  {
+   "title": "Databases",
+   "lessons": [
+    "Amazon RDS",
+    "Amazon Aurora",
+    "Amazon DynamoDB",
+    "Amazon ElastiCache",
+    "Amazon Redshift",
+    "Amazon DocumentDB",
+    "Amazon Neptune",
+    "Amazon Keyspaces",
+    "Amazon Timestream",
+    "Amazon QLDB"
+   ]
+  },
+  {
+   "title": "Security & Compliance",
+   "lessons": [
+    "AWS KMS",
+    "AWS Secrets Manager",
+    "AWS Certificate Manager",
+    "AWS WAF",
+    "AWS Shield",
+    "Amazon GuardDuty",
+    "Amazon Inspector",
+    "Amazon Macie",
+    "AWS Security Hub",
+    "AWS Firewall Manager"
+   ]
+  },
+  {
+   "title": "Monitoring, Observability & Operations",
+   "lessons": [
+    "Amazon CloudWatch",
+    "AWS X-Ray",
+    "Amazon CloudWatch Application Insights",
+    "AWS Compute Optimizer",
+    "AWS Cost Explorer/Budgets/Cost Anomaly Detection"
+   ]
+  },
+  {
+   "title": "Content Delivery & Edge",
+   "lessons": [
+    "Amazon CloudFront",
+    "AWS Global Accelerator",
+    "Amazon Route 53"
+   ]
+  },
+  {
+   "title": "Migration, Transfer & Hybrid",
+   "lessons": [
+    "AWS Database Migration Service",
+    "AWS Schema Conversion Tool",
+    "AWS Snow Family",
+    "AWS DataSync",
+    "AWS Transfer Family",
+    "AWS Application Migration Service"
+   ]
+  },
+  {
+   "title": "Analytics Basics",
+   "lessons": [
+    "Amazon Athena",
+    "Amazon Kinesis",
+    "AWS Glue",
+    "Amazon QuickSight",
+    "Amazon EMR"
+   ]
+  },
+  {
+   "title": "Other / Emerging",
+   "lessons": [
+    "AWS Outposts/Local Zones/Wavelength",
+    "AWS Elastic Disaster Recovery",
+    "AWS Fault Injection Simulator",
+    "Amazon Managed Grafana/Prometheus"
+   ]
+  }
+ ]
+}

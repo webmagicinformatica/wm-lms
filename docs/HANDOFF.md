@@ -551,6 +551,53 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
   - A 409 "Claim this lesson first" means the claim lapsed. Claim again and the next run picks the lesson up.
   - The renderer treats only "already has a video" as a skip.
 
+### Courses written with the Claude API (P9-21, 13 Dec)
+
+**A whole course (outline, lesson scripts and notes, quizzes, labs) written by the Anthropic API and put on the site
+as Coming soon.** Plan: BLUEPRINT "9f · Courses written with the Claude API". Everything lives in **this repo**
+(private; owner decision, because the renderer repo is public): the generator `tools/curriculum/`, the master copy
+of outlines and written lessons in `curriculum/`, and `.github/workflows/curriculum.yml`. The renderer only gets job
+files (held) through its own PRs.
+
+- **Layout:** `curriculum/_inputs/` (lesson library, catalog plan, approved samples, published-lesson list, old
+  course dumps), `curriculum/<slug>/` (outline.json, REPORT.md, quizzes/, labs/, usage.json, ids.json),
+  `curriculum/lessons/<key>/` (notes.md, job.json, meta.json; shared lessons are written once and reused),
+  `backend/app/scripts/data/outlines/<slug>.json` (the importer's file, written by `build-lms-bundle`).
+- **Write (GitHub):** Actions → **Curriculum** → course slug, stage (`outline`, `content` or `all`), `dry_run` (on by
+  default: prompts and a cost estimate, no API call), optional `only` (lesson keys, `quiz:NN`, `lab:NN-K`), `batch`
+  (Batch API, half price, slower). A real run needs this repo's Actions secret `ANTHROPIC_API_KEY` (Y-29) and
+  "Allow GitHub Actions to create and approve pull requests"; it commits to the branch `curriculum/<slug>` and opens
+  a PR with `curriculum/<slug>/REPORT.md` (what was written, problems, cost). Model `claude-opus-5-5`. The public
+  renderer (`main`) is checked out read-only into `.renderer/` for its script guide and `validate-jobs --strict`.
+- **Locally:** `pip install -r tools/curriculum/requirements.txt`, a renderer checkout (`git clone
+  https://github.com/webmagicinformatica/wm-course-renderer .renderer`, or `--renderer PATH` / `RENDERER_DIR`), then
+  from the repo root `python3 -m tools.curriculum <command> <slug>`: `from-sample`, `outline`, `content`
+  (`--dry-run`, `--only`, `--force`, `--batch`), `check`, `report`, `build-lms-bundle`, `assign-ids`. The key is
+  read only from the `ANTHROPIC_API_KEY` environment variable; never put it in a file.
+- **Import:** merge the curriculum PR (merging changes no course), then "Run a course setup script" →
+  `import_course_outline` with args `<slug> --dry-run`, check the log, then `<slug>` (pilot: `--replace`, Y-31).
+  - Creates the course as **COMING_SOON** (a DRAFT or ARCHIVED course becomes COMING_SOON; a PUBLISHED one keeps its
+    status). Page copy, tools, sections, lessons (notes as HTML, or an outline summary until the notes exist), labs
+    and the section quiz (only once its 10 questions are written). Order in a section: lessons, labs, quiz.
+  - Safe to re-run: matched by section title, lesson title inside the section, lab title and quiz title; ids stay.
+    A lesson that already has a video keeps it. A lesson the bundle marks as recorded in a published course (e.g.
+    Docker in CI from Docker: Zero to Pro) is linked from that course, not copied (a warning if it isn't found).
+    Lessons and labs also used by another course are never edited from here.
+  - Sections and lessons that are not in the bundle stay and are reported. `--replace` removes them: refused for a
+    PUBLISHED course, and refused (nothing changed) when learner progress, bookmarks, notes, ratings, quiz attempts,
+    achievements, community posts, video pipeline rows or reference-document attachments point at them. Before
+    removing it saves the whole structure as JSON to Blob `course-backups/<slug>-<time>-<random>.json`.
+  - The last log lines are the lesson key → lesson id mapping.
+- **Videos:** `python3 -m tools.curriculum assign-ids <slug> --renderer <renderer checkout>` reads the course from the
+  public catalog API, matches lessons by title and writes `jobs/<slug>/<nnn>-<lesson id>.json` with `"hold": true`
+  into that checkout (it refuses without `--renderer` or `RENDERER_DIR`); open a renderer PR with them. The daily run
+  skips held jobs (renderer #12 must be merged first). When the owner approves, remove the hold; the daily run then
+  claims and renders as usual.
+- **Tests:** `python3 -m unittest discover -s tools/tests -t .` (the validate-jobs tests need node and a renderer
+  checkout; PR checks run them in the "Curriculum generator" job), `backend/tests/test_import_course_outline_db.py`
+  (needs `TEST_DATABASE_URL`), `backend/tests/test_import_course_outline_bundle.py`. Report:
+  `docs/testing/p9f-curriculum-importer.md`.
+
 ## 6. Admin scripts (no admin login needed)
 
 **Actions → Run a course setup script → Run workflow**, pick the script, fill `args` if it takes any.
@@ -559,6 +606,8 @@ Full list and arguments: `docs/admin-scripts.md`. Most useful:
 - `grant_premium` (args `dab8106` or `someone@example.com 30`): give a learner Premium without payment.
 - `generate_job_assessments`: AI assessments for all published jobs.
 - `import_mock_tests`: load question banks from `backend/app/scripts/data/mock_tests/`.
+- `import_course_outline` (args `<slug> --dry-run`, then `<slug>`): put a course written by the Curriculum
+  workflow on the site as Coming soon (see "Courses written with the Claude API" above).
 - `clear_error_logs` (args `--before 2026-11-30`, then add `--apply`): delete Error log rows from before a day
   (India time); dry run first. Use it for the 29 Nov reminder-burst rows once the P2-29 resend is done.
 

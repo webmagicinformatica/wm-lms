@@ -1,0 +1,7 @@
+{
+ "slug": "gitops-with-argo-cd",
+ "title": "GitOps with Argo CD",
+ "status": "coming_soon",
+ "description": "GitOps principles, Argo CD applications and sync, Helm and Kustomize with Argo, promotion across environments, rollbacks and secrets.",
+ "sections": []
+}

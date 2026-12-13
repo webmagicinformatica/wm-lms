@@ -1,0 +1,7 @@
+{
+ "slug": "llmops-running-ai-in-production",
+ "title": "LLMOps: Running AI in Production",
+ "status": "coming_soon",
+ "description": "Serving open models on Kubernetes and GPUs, gateways, caching, tracing, cost control, evaluation pipelines in CI and safety filters.",
+ "sections": []
+}

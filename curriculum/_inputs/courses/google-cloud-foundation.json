@@ -1,0 +1,7 @@
+{
+ "slug": "google-cloud-foundation",
+ "title": "Google Cloud Foundation",
+ "status": "coming_soon",
+ "description": "IAM, VPC, Compute Engine, GKE, Cloud Run, Cloud Storage, Cloud SQL and Firestore, Pub/Sub, Cloud Build, monitoring and cost, with Vertex AI.",
+ "sections": []
+}

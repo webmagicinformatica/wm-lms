@@ -1,0 +1,114 @@
+{
+  "_comment": "Hand-written parts of the pilot outline that the approved sample leaves implicit: course-page copy, the can-do line of the four capstone lessons, the capstone lab's done-when, and the ten things the mixed final quiz checks. `from-sample` merges this file into outline.json.",
+  "subtitle": "Automate build, test, release and deploy with GitHub Actions, and prepare for the GH-200 exam",
+  "project": "A small Node.js API with tests (the course sample app), taken from a first CI run to a container image on GitHub Container Registry and an approved, keyless deploy to Azure App Service",
+  "prerequisites": [
+    "git-for-beginners"
+  ],
+  "page": {
+    "description": "<p>Build real CI/CD pipelines with <strong>GitHub Actions</strong>, from your first workflow to a production deploy with approvals and no stored cloud keys. You start in the browser with a starter workflow, then learn triggers, jobs and expressions, outputs, artifacts and caching, matrix builds, hosted and self-hosted runners, reusable workflows and your own actions.</p><p>Security runs through the whole course: least-privilege tokens, OIDC to Azure and AWS, script injection, environments with approvals and artifact attestations. You finish with containers on GitHub Container Registry, Terraform plans in pull requests, automated releases, troubleshooting and cost, and the organization policies that keep many repositories safe. Every lesson is tagged with the GH-200 exam domain it covers.</p>",
+    "highlights": [
+      "Covers every skill in the GitHub Actions (GH-200) study guide",
+      "Short video lessons, each with written notes",
+      "A 10-question quiz with explained answers after every section",
+      "Guided labs in your own free GitHub account, mostly in the browser",
+      "Security first: least-privilege tokens, OIDC and safe triggers",
+      "A capstone pipeline from commit to production"
+    ],
+    "who_this_is_for": [
+      "Developers who want their tests, builds and deploys to run on every push",
+      "DevOps and platform engineers standardising CI/CD across many repositories",
+      "Anyone preparing for the GitHub Actions (GH-200) certification"
+    ],
+    "prerequisites": [
+      "Basic Git and GitHub: commits, branches and pull requests",
+      "Comfort with a terminal; no prior CI/CD experience needed",
+      "A free GitHub account (a free Azure account for one optional deploy lab)"
+    ],
+    "learning_outcomes": [
+      "Write workflows with the right triggers, jobs, conditions and expressions",
+      "Pass data between steps and jobs with outputs, artifacts and caches",
+      "Test across versions and operating systems with matrix builds",
+      "Choose and manage GitHub-hosted and self-hosted runners",
+      "Reuse automation with reusable workflows, templates and your own actions",
+      "Secure pipelines with least-privilege tokens, OIDC, environments and attestations",
+      "Ship container images, Terraform changes and releases from a pipeline",
+      "Troubleshoot failed runs, cut minutes and govern Actions across an organization"
+    ],
+    "seo_title": "CI/CD with GitHub Actions | Course and GH-200 Prep",
+    "seo_description": "Learn GitHub Actions from your first workflow to secure production deploys: triggers, matrix builds, runners, reusable workflows, custom actions, OIDC, environments and GH-200 exam tips.",
+    "tools": [
+      "GitHub Actions",
+      "GitHub",
+      "YAML",
+      "Docker",
+      "Terraform"
+    ]
+  },
+  "lessons": {
+    "Welcome: what you will automate, and how this course maps to GH-200": {
+      "after": "Know the path through the course, how the labs are set up and how the lessons map to the GH-200 exam"
+    },
+    "Capstone brief: from commit to production": {
+      "after": "Plan the full capstone pipeline and know what each stage must prove",
+      "covers": [
+        "PR checks: lint, tests with a database, a matrix",
+        "image to GHCR",
+        "Terraform plan in the PR",
+        "OIDC deploy with an approval",
+        "attestation",
+        "release on a tag"
+      ]
+    },
+    "Capstone walk-through: the reference solution": {
+      "after": "Compare your pipeline with a reference solution and explain each design choice",
+      "covers": [
+        "the reference workflows file by file",
+        "why each permission, trigger and gate is there",
+        "common mistakes seen in submissions"
+      ]
+    },
+    "Interview questions on GitHub Actions": {
+      "after": "Answer ten common DevOps interview questions on GitHub Actions clearly and briefly",
+      "covers": [
+        "ten questions asked in DevOps interviews, with short model answers"
+      ]
+    },
+    "What next: the GH-200 exam, AZ-400, and DevSecOps": {
+      "after": "Choose a next step: the GH-200 exam, AZ-400, or DevSecOps",
+      "covers": [
+        "how the GH-200 prep course builds on these lessons",
+        "where AZ-400 and DevSecOps go further"
+      ]
+    }
+  },
+  "labs": {
+    "Capstone lab: Ship the sample app end to end": {
+      "steps": [
+        "Read the 12-item pass/fail checklist in the capstone repository.",
+        "Build the pull request checks: lint, tests with a Postgres service, and a small matrix.",
+        "On merge, build the image and push it to GitHub Container Registry tagged with the commit SHA.",
+        "Add a Terraform plan that comments on the pull request, and an apply gated by an environment.",
+        "Deploy with OIDC behind a required reviewer, then attest the build and verify the attestation.",
+        "Cut a release from a version tag with generated notes.",
+        "Tick each checklist item with evidence: a run link or a screenshot."
+      ],
+      "done_when": "All 12 checklist items are ticked, each with a run link or screenshot as evidence.",
+      "cleanup": "Delete the Azure resource group and app registration if you deployed to Azure, remove any self-hosted runner, and stop your Codespace."
+    }
+  },
+  "quizzes": {
+    "Capstone and next steps": [
+      "Choosing the right trigger for a scenario",
+      "Ordering a full pipeline's jobs with needs",
+      "Artifact vs cache in a given pipeline",
+      "Reading a matrix and predicting the jobs it creates",
+      "Starter workflow vs reusable workflow vs composite action",
+      "The permissions block a release job needs",
+      "OIDC instead of stored cloud keys",
+      "Spotting a script-injection risk",
+      "Gating production with an environment",
+      "Diagnosing a failed run from a log excerpt"
+    ]
+  }
+}

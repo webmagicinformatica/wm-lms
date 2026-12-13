@@ -1,0 +1,98 @@
+{
+ "slug": "microsoft-certified-azure-administrator-associate",
+ "title": "Azure Administrator (AZ-104) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the Azure Administrator Associate (AZ-104) exam: the official exam domains, the gaps not covered in Azure Foundation, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Getting Started",
+   "lessons": [
+    "Welcome to AZ-104: Azure Administrator Associate",
+    "Understanding the AZ-104 Exam Format and Scoring"
+   ]
+  },
+  {
+   "title": "Manage Azure Identities and Governance",
+   "lessons": [
+    "Creating and Managing Microsoft Entra Users",
+    "Group Types: Assigned vs. Dynamic Groups",
+    "Administrative Units",
+    "RBAC Built-in Roles",
+    "How RBAC Assignments Combine and Are Checked",
+    "Azure Policy: Effects and Initiatives",
+    "Resource Locks: CanNotDelete and ReadOnly",
+    "Moving Resources and Setting Budgets",
+    "Multi-Factor Authentication and Conditional Access",
+    "Self-Service Password Reset (SSPR)"
+   ]
+  },
+  {
+   "title": "Implement and Manage Storage",
+   "lessons": [
+    "Storage Account Performance Tiers and Redundancy",
+    "Storage Account Kinds and Network Access Settings",
+    "Blob Lifecycle Management Policies",
+    "Blob Versioning and Soft Delete",
+    "Shared Access Signatures (SAS)",
+    "Storage Encryption and Private Endpoints",
+    "Azure Files: Managed SMB/NFS Shares",
+    "Azure File Sync and Cloud Tiering",
+    "AzCopy and Storage Explorer",
+    "Azure Data Box for Large Offline Transfers"
+   ]
+  },
+  {
+   "title": "Deploy and Manage Compute Resources",
+   "lessons": [
+    "VM Sizing and Resizing",
+    "Availability Sets vs. Availability Zones",
+    "VM Extensions and the Custom Script Extension",
+    "Azure Compute Gallery and Custom Images",
+    "Managed Disks and Boot Diagnostics",
+    "ARM Template Deployment Modes: Incremental vs. Complete",
+    "Bicep and Parameters Files",
+    "VM Scale Sets and Autoscale Rules",
+    "Uniform vs. Flexible Orchestration",
+    "App Service Plans: Scaling Up vs. Scaling Out",
+    "Deployment Slots",
+    "Azure Container Registry (ACR)",
+    "Azure Container Instances (ACI) and Restart Policies"
+   ]
+  },
+  {
+   "title": "Implement and Manage Virtual Networking",
+   "lessons": [
+    "Virtual Networks and Subnet Addressing",
+    "Service Endpoints, Private Endpoints, and Subnet Delegation",
+    "Azure DNS Public and Private Zones",
+    "Network Security Groups and Rule Priority",
+    "Effective Security Rules and Azure Firewall",
+    "Azure Load Balancer",
+    "Application Gateway and Web Application Firewall",
+    "VNet Peering and Gateway Transit",
+    "VPN Gateway vs. ExpressRoute",
+    "Network Watcher: IP Flow Verify, Next Hop, Connection Troubleshoot",
+    "NSG Flow Logs and Effective Routes"
+   ]
+  },
+  {
+   "title": "Monitor and Maintain Azure Resources",
+   "lessons": [
+    "Azure Monitor: Metrics vs. Logs",
+    "Log Analytics Workspace and Diagnostic Settings",
+    "Alert Rules",
+    "Action Groups",
+    "Recovery Services Vault and Backup Policies",
+    "Restoring VMs and Files",
+    "Azure Site Recovery Replication",
+    "RPO and RTO, and Backup vs. Site Recovery"
+   ]
+  },
+  {
+   "title": "Practice Exams",
+   "lessons": [
+    "AZ-104 Exam Tips and Study Strategy"
+   ]
+  }
+ ]
+}

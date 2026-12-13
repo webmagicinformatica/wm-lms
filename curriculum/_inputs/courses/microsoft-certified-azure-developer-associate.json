@@ -1,0 +1,88 @@
+{
+ "slug": "microsoft-certified-azure-developer-associate",
+ "title": "Azure AI Cloud Developer (AI-200) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the Azure AI Cloud Developer Associate (AI-200), the successor to AZ-204, exam: the official exam domains, the gaps not covered in Azure Foundation, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Getting Started",
+   "lessons": [
+    "Welcome to AZ-204: Azure Developer Associate",
+    "Understanding the AZ-204 Exam Format and Scoring"
+   ]
+  },
+  {
+   "title": "Develop Azure Compute Solutions",
+   "lessons": [
+    "Configuring App Service Web Apps",
+    "App Service Deployment Slots and Swaps",
+    "Configuring Autoscale for App Service",
+    "Implementing Azure Functions Basics",
+    "Azure Functions Triggers and Bindings",
+    "Durable Functions Patterns",
+    "Configuring Virtual Machines for Development Workloads",
+    "Building Container Images with Docker",
+    "Publishing Images to Azure Container Registry",
+    "Running Containers with Azure Container Instances",
+    "Creating and Configuring an AKS Cluster",
+    "Deploying Applications to AKS",
+    "Implementing Azure Container Apps"
+   ]
+  },
+  {
+   "title": "Develop for Azure Storage",
+   "lessons": [
+    "Developing with the Cosmos DB SDK",
+    "Cosmos DB Consistency Levels",
+    "Cosmos DB Partitioning Strategy",
+    "Cosmos DB Change Feed",
+    "Developing with the Blob Storage SDK",
+    "Blob Storage Lifecycle Management and Static Websites",
+    "Implementing Data Retention with Soft Delete"
+   ]
+  },
+  {
+   "title": "Implement Azure Security",
+   "lessons": [
+    "The Microsoft Identity Platform",
+    "Authenticating Users with MSAL",
+    "OAuth 2.0 and OpenID Connect Flows",
+    "Microsoft Graph API",
+    "Managed Identities: System-Assigned vs. User-Assigned",
+    "Implementing Azure Key Vault",
+    "Securing App Configuration and Secrets"
+   ]
+  },
+  {
+   "title": "Monitor, Troubleshoot, and Optimize Azure Solutions",
+   "lessons": [
+    "Azure Cache for Redis",
+    "Azure CDN for Content Delivery",
+    "Instrumenting Solutions with Application Insights",
+    "Analyzing Telemetry with Application Insights",
+    "Implementing Autoscale Programmatically",
+    "Optimizing Application Performance",
+    "Structured Logging and Distributed Tracing"
+   ]
+  },
+  {
+   "title": "Connect to and Consume Azure Services",
+   "lessons": [
+    "API Management: Policies and Products",
+    "Azure Event Grid",
+    "Azure Service Bus: Queues and Topics",
+    "Azure Queue Storage",
+    "Azure Event Hubs",
+    "Choosing Between Event Grid, Service Bus, and Event Hubs",
+    "Consuming Third-Party and Web APIs",
+    "Implementing Webhooks"
+   ]
+  },
+  {
+   "title": "Practice Exams",
+   "lessons": [
+    "AZ-204 Exam Tips and Study Strategy"
+   ]
+  }
+ ]
+}

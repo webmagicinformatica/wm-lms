@@ -1,0 +1,152 @@
+# Curriculum generator (tools/curriculum, P9-21): writes a course's outline, then its lesson notes and video
+# jobs, section quizzes and lab guides with the Claude API, and opens a pull request in this repository for a
+# person to review. It lives here (private), not in the public renderer. Nothing here publishes: merging the PR
+# deploys only data files; the course changes when an admin runs `import_course_outline`, and videos only
+# start after `assign-ids` writes held job files into the renderer and the owner removes the hold.
+#
+# Needs the repository secret ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions) for real runs.
+# A dry run (the default) needs no key: it uploads the prompts and a cost estimate as an artifact.
+# The public renderer (webmagicinformatica/wm-course-renderer, main) is checked out read-only into .renderer/
+# for its script guide and `validate-jobs --strict`.
+name: Curriculum
+
+on:
+  workflow_dispatch:
+    inputs:
+      course:
+        description: "Course slug (e.g. devops-continuous-integration-and-deployment)"
+        required: true
+        type: string
+      stage:
+        description: "What to generate"
+        required: true
+        type: choice
+        options: [outline, content, all]
+        default: outline
+      dry_run:
+        description: "Dry run: print the prompts and a cost estimate, call nothing"
+        required: false
+        type: boolean
+        default: true
+      only:
+        description: "Content stage only: lesson keys, quiz:NN or lab:NN-K, comma-separated (empty: everything missing)"
+        required: false
+        type: string
+        default: ""
+      batch:
+        description: "Content stage: use the Message Batches API (50% cheaper, can take hours)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# One generation at a time: a shared lesson is written once and reused, so two courses must not race for it.
+concurrency:
+  group: curriculum
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      COURSE: ${{ inputs.course }}
+      STAGE: ${{ inputs.stage }}
+      ONLY: ${{ inputs.only }}
+      DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+      BATCH: ${{ inputs.batch && '--batch' || '' }}
+      BRANCH: curriculum/${{ inputs.course }}
+    steps:
+      - name: Check the inputs
+        run: |
+          [[ "$COURSE" =~ ^[a-z0-9][a-z0-9-]{0,99}$ ]] || { echo "course must be a slug (lowercase letters, digits, hyphens)"; exit 1; }
+          [[ "$ONLY" =~ ^[A-Za-z0-9.:,\ _-]*$ ]] || { echo "only may contain letters, digits and . : , _ - only"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Continue on the course branch if it exists (stages skip files that are already written)
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" merge --no-edit origin/main
+          else
+            git checkout -B "$BRANCH"
+          fi
+
+      - name: Renderer (read-only, for the script guide and validate-jobs)
+        uses: actions/checkout@v4
+        with:
+          repository: webmagicinformatica/wm-course-renderer
+          ref: main
+          path: .renderer
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python packages
+        run: pip install -q -r tools/curriculum/requirements.txt
+
+      - name: Outline
+        if: inputs.stage == 'outline' || inputs.stage == 'all'
+        env:
+          ANTHROPIC_API_KEY: ${{ !inputs.dry_run && secrets.ANTHROPIC_API_KEY || '' }}
+        run: python -m tools.curriculum outline "$COURSE" $DRY
+
+      - name: Content (lesson notes and video jobs, quizzes, labs)
+        if: inputs.stage == 'content' || inputs.stage == 'all'
+        env:
+          ANTHROPIC_API_KEY: ${{ !inputs.dry_run && secrets.ANTHROPIC_API_KEY || '' }}
+        run: |
+          set +e
+          python -m tools.curriculum content "$COURSE" ${ONLY:+--only "$ONLY"} $DRY $BATCH
+          code=$?
+          # 3 = some items failed their checks after one retry: keep what passed, list the rest in REPORT.md
+          if [ "$code" != 0 ] && [ "$code" != 3 ]; then exit "$code"; fi
+
+      - name: Check everything on disk (validate-jobs --strict on every generated job, quizzes, labs)
+        if: ${{ !inputs.dry_run }}
+        run: python -m tools.curriculum check "$COURSE"
+
+      - name: Report and LMS bundle
+        if: ${{ !inputs.dry_run }}
+        run: |
+          python -m tools.curriculum report "$COURSE"
+          python -m tools.curriculum build-lms-bundle "$COURSE"
+          cat "curriculum/$COURSE/REPORT.md" | sed -n '1,40p' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the prompts (dry run)
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: curriculum-dry-run-${{ inputs.course }}
+          path: curriculum/${{ inputs.course }}/_dry-run/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit to the course branch and open a pull request
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add curriculum/ backend/app/scripts/data/outlines/
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Curriculum: $COURSE ($STAGE${ONLY:+, only $ONLY})" -m "Generated by the curriculum workflow, run $GITHUB_RUN_ID."
+          git push -q origin "HEAD:$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "Curriculum: $COURSE" \
+              --body "Generated outline and content for \`$COURSE\` (see \`curriculum/$COURSE/REPORT.md\` for counts, failures and cost; the importer file is \`backend/app/scripts/data/outlines/$COURSE.json\`). Review before merging; merging changes no course. Then: Run a course setup script, \`import_course_outline\` with \`$COURSE --dry-run\`, then \`$COURSE\`. For videos: \`python -m tools.curriculum assign-ids $COURSE --renderer <wm-course-renderer checkout>\` writes held job files there; open a renderer PR with them."
+          fi

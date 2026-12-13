@@ -1,0 +1,35 @@
+{
+ "slug": "ai-at-work-prompting-for-professionals",
+ "title": "Prompting for Professionals",
+ "status": "published",
+ "description": "<p><strong>Prompting for Professionals</strong> is a free, practical course by WebMagic Informatica on using AI at work. It is for people who already use ChatGPT, Claude or Gemini a little, and find the answers generic.</p><p><strong>The method:</strong> why AI gives generic answers, how to brief it like a new colleague, how to show it what good looks like, how to let it interview you and then edit together, and how to check its work before you send it.</p><p><strong>AI for your role:</strong> the same method applied to real work for managers and team leads, sales and marketing, HR and recruiting, finance and analysts, teachers and trainers, and customer support. <strong>Your prompt kit:</strong> custom instructions, saved Projects, GPTs and Gems, and a template library, used safely.</p><p>12 short video lessons, 4 hands-on labs with practice files, copy-paste prompt packs for 7 roles and a quiz after every section. Works with the free tiers of ChatGPT, Claude and Gemini (and with Microsoft Copilot if your company provides it). No coding. New to AI? Start with <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"/courses/ai-for-beginners\">AI for Beginners</a>.</p>",
+ "sections": [
+  {
+   "title": "The method",
+   "lessons": [
+    "Why AI Gives You Generic Answers (and How to Fix It)",
+    "How to Brief AI Like a New Colleague",
+    "Show AI What Good Looks Like: Examples, Templates, Formats",
+    "Let AI Interview You, Then Edit Together",
+    "Check AI's Work Before You Send It"
+   ]
+  },
+  {
+   "title": "AI for your role",
+   "lessons": [
+    "AI for Managers and Team Leads: Notes, Updates, Tough Messages",
+    "AI for Sales and Marketing: Research, Outreach, Campaigns",
+    "AI for HR and Recruiting: Job Posts, Interviews, Policies",
+    "AI for Finance and Analysts: Explain, Comment, Check",
+    "AI for Teachers and Trainers: Lesson Plans and Quizzes",
+    "AI for Customer Support: Calm Replies, Done Safely"
+   ]
+  },
+  {
+   "title": "Your prompt kit",
+   "lessons": [
+    "Build Your Personal Prompt Kit and Use AI Safely at Work"
+   ]
+  }
+ ]
+}

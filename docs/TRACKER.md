@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 144 | 5 | 2 | 22 |
+| 147 | 6 | 2 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -39,6 +39,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-29 | **Claude API key for course writing** (P9-21): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-lms`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-lms`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Nothing to add in `wm-course-renderer` | Anthropic console + GitHub |
+| Y-30 | **Pilot run** (P9-21), after Y-29: `wm-lms` → Actions → **Curriculum** → course `devops-continuous-integration-and-deployment`, stage `content`, **dry run on** (free: shows the prompts and the cost, ≈ US$21); then again with dry run off. Review the PR it opens (lessons, quizzes, labs) | GitHub Actions |
+| Y-31 | **Pilot import** (P9-21), after #165 is merged: Actions → Run a course setup script → `import_course_outline`, args `devops-continuous-integration-and-deployment --replace --dry-run`; if the log shows no refusal, run again with `devops-continuous-integration-and-deployment --replace`. If it is refused because learners have progress or quiz attempts on the old items, tell Claude what to do with them | GitHub Actions |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
@@ -155,6 +158,10 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P9-18 | in_progress | 9e Azure labs rewritten portal-first (16 labs, same titles, updated in place by `update_azure_foundation`) | Content | Claude |
 | P9-19 | blocked | 9e Record the 16 Azure labs in the portal (GitHub workflow, Playwright, identity blurred), then align the steps with the recordings. Waits on Y-28 | Content | Claude |
 | P9-20 | in_progress | 9f Curriculum plan: outlines with quizzes and labs for all 55 courses plus recommended new ones (GitHub and other certifications), a shared lesson library and a reuse report (BLUEPRINT v22 9f) | Content | Claude |
+| P9-21 | in_progress | 9f Courses written with the Claude API, shown as Coming soon (BLUEPRINT v24 9f): generator `tools/curriculum` + Curriculum workflow **in wm-lms** (dry run by default, PR per course; public renderer checked out read-only for validate-jobs), pilot outline from the approved sample; importer `import_course_outline` (coming soon, idempotent, `--replace` with Blob backup and learner-record guard); fuller coming-soon course page (#165); renderer `hold` for held jobs (renderer #12). Waits on Y-29 for the API runs | Full stack | Claude |
+| P9-22 | done | Decision (owner, 13 Dec): course writing on the Anthropic API (`claude-opus-5-5`, owner's key); courses go live as Coming soon with the full outline; pilot CI/CD with GitHub Actions first | Decision | You |
+| P9-23 | done | Decisions (owner, 13 Dec): the generator and the master copy of outlines and lessons move to the private wm-lms repo (the renderer is public); the pilot import **replaces** the old CI/CD content (backup first; the learner-record refusal stays) | Decision | You |
+| P9-24 | done | Removed the 150 Python wheel files committed to the repo root by mistake in #162 (unreferenced) (#165) | Repo | Claude |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
 
 ## Phase 8 · AI course studio (owner: "click New course, it creates everything")

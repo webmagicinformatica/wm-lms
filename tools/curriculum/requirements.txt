@@ -1,0 +1,3 @@
+# Curriculum generator (tools/curriculum). Install with: pip install -r tools/curriculum/requirements.txt
+anthropic==2.20.0
+markdown==3.11.4

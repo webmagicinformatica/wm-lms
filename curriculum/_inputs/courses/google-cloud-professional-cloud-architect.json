@@ -1,0 +1,127 @@
+{
+ "slug": "google-cloud-professional-cloud-architect",
+ "title": "Google Cloud Professional Cloud Architect Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the Google Cloud Professional Cloud Architect exam: the official exam domains, the gaps not covered in Google Cloud Foundation, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Course Object",
+   "lessons": [
+    "Analyzing Business Requirements",
+    "Analyzing Technical Requirements",
+    "Exam Case Studies"
+   ]
+  },
+  {
+   "title": "Designing for Business Requirements",
+   "lessons": [
+    "Business Use Cases and Product Strategy",
+    "Application Design and Cost Considerations",
+    "Systems Integration and Data Management",
+    "Compliance and Regulation",
+    "Security",
+    "Success Measures"
+   ]
+  },
+  {
+   "title": "Designing for Technical Requirements",
+   "lessons": [
+    "High Availability",
+    "Scalability"
+   ]
+  },
+  {
+   "title": "Designing Compute Systems",
+   "lessons": [
+    "Compute Services and Use Cases",
+    "Compute System Provisioning",
+    "Additional Design Issues"
+   ]
+  },
+  {
+   "title": "Designing Storage Systems",
+   "lessons": [
+    "Overview of Storage Services",
+    "Object Storage with Google Cloud Storage",
+    "Network-Attached Storage with Google Cloud Filestore",
+    "Databases",
+    "Data Retention and Lifecycle Management",
+    "Networking and Latency"
+   ]
+  },
+  {
+   "title": "Designing Networks",
+   "lessons": [
+    "Virtual Private Clouds",
+    "Hybrid-Cloud Networking",
+    "Load Balancing"
+   ]
+  },
+  {
+   "title": "Designing for Security and Legal Compliance",
+   "lessons": [
+    "Identity and Access Management",
+    "Data Security"
+   ]
+  },
+  {
+   "title": "Designing for Reliability",
+   "lessons": [
+    "Improving Reliability with Stackdriver",
+    "Release Management",
+    "Systems Reliability Engineering"
+   ]
+  },
+  {
+   "title": "Analyzing and Defining Technical Processes",
+   "lessons": [
+    "Software Development Lifecycle Plan",
+    "Continuous Integration/Continuous Development",
+    "IT Enterprise Processes",
+    "Business Continuity Planning and Disaster Recovery"
+   ]
+  },
+  {
+   "title": "Analyzing and Defining Business Processes",
+   "lessons": [
+    "Stakeholder Management",
+    "Change Management",
+    "Team Skill Management",
+    "Customer Success Management",
+    "Cost Management"
+   ]
+  },
+  {
+   "title": "Development and Operations",
+   "lessons": [
+    "Application Development Methodologies",
+    "Technical Debt",
+    "API Best Practices",
+    "Testing Frameworks",
+    "Data and System Migration Tooling"
+   ]
+  },
+  {
+   "title": "Migration Planning",
+   "lessons": [
+    "Integrating Cloud Services with Existing Systems",
+    "Migrating Systems and Data",
+    "Licensing Mapping",
+    "Network and Management Planning"
+   ]
+  },
+  {
+   "title": "Case Study",
+   "lessons": [
+    "EHR Healthcare",
+    "Helicopter Racing League",
+    "Mountkirk Games",
+    "TerramEarth"
+   ]
+  },
+  {
+   "title": "Practice Exam",
+   "lessons": []
+  }
+ ]
+}

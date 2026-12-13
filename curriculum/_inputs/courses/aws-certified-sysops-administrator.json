@@ -1,0 +1,77 @@
+{
+ "slug": "aws-certified-sysops-administrator",
+ "title": "AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the AWS Certified CloudOps Engineer – Associate, which replaced SysOps Administrator, exam: the official exam domains, the gaps not covered in AWS Foundation, Terraform and Observability, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Getting Started",
+   "lessons": [
+    "Welcome to AWS Certified SysOps Administrator - Associate",
+    "Understanding the SOA-C02 Exam Format and Scoring"
+   ]
+  },
+  {
+   "title": "Monitoring, Logging, and Remediation",
+   "lessons": [
+    "Amazon CloudWatch Metrics, Alarms, and Dashboards",
+    "CloudWatch Logs and Log Insights",
+    "AWS CloudTrail for Auditing API Activity",
+    "AWS Config for Resource Compliance",
+    "Automated Remediation with EventBridge and Systems Manager"
+   ]
+  },
+  {
+   "title": "Reliability and Business Continuity",
+   "lessons": [
+    "High Availability with Multi-AZ and Auto Scaling",
+    "Elastic Load Balancing for Fault Tolerance",
+    "Backup Strategies with AWS Backup",
+    "Disaster Recovery Strategies on AWS"
+   ]
+  },
+  {
+   "title": "Deployment, Provisioning, and Automation",
+   "lessons": [
+    "Infrastructure as Code with CloudFormation",
+    "AWS Systems Manager for Fleet Management",
+    "Patch Management with Systems Manager Patch Manager",
+    "Automating Operational Tasks with Systems Manager Automation",
+    "Deploying Applications with Elastic Beanstalk and OpsWorks"
+   ]
+  },
+  {
+   "title": "Security and Compliance",
+   "lessons": [
+    "IAM Users, Groups, Roles, and Policies",
+    "Securing Resources with Security Groups and NACLs",
+    "Data Encryption with AWS KMS",
+    "AWS Organizations and Service Control Policies"
+   ]
+  },
+  {
+   "title": "Networking and Content Delivery",
+   "lessons": [
+    "Amazon VPC Fundamentals",
+    "VPC Peering and Transit Gateway",
+    "Route 53 DNS and Routing Policies",
+    "Amazon CloudFront for Content Delivery",
+    "Troubleshooting Network Connectivity"
+   ]
+  },
+  {
+   "title": "Cost and Performance Optimization",
+   "lessons": [
+    "Cost Management with Cost Explorer and Budgets",
+    "Right-Sizing with Compute Optimizer and Trusted Advisor",
+    "Storage Lifecycle and Cost Optimization"
+   ]
+  },
+  {
+   "title": "Practice Exams",
+   "lessons": [
+    "SOA-C02 Exam Tips and Study Strategy"
+   ]
+  }
+ ]
+}

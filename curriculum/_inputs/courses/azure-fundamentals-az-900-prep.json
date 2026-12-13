@@ -1,0 +1,44 @@
+{
+ "slug": "azure-fundamentals-az-900-prep",
+ "title": "Azure Fundamentals (AZ-900) Prep",
+ "status": "coming_soon",
+ "description": "<p>A free, self-paced study course for the <strong>Microsoft Azure Fundamentals (AZ-900)</strong> exam. It follows the official skills outline domain by domain: cloud concepts, Azure architecture and services, and Azure management and governance.</p><p>Each lesson explains what the exam expects you to recognise, with comparison tables, real Azure CLI, PowerShell, Bicep and policy examples, exam tips and the traps that catch candidates. Every section ends with a five-question quiz with explained answers, and the course finishes with a readiness plan that links to our full-length practice exams and the free 15-question readiness check.</p>",
+ "sections": [
+  {
+   "title": "Describe cloud concepts",
+   "lessons": [
+    "Cloud Computing, Cloud Models and the Consumption Model",
+    "Benefits of Cloud Services",
+    "The Shared Responsibility Model and IaaS, PaaS, SaaS",
+    "Serverless and Picking the Right Cloud Approach"
+   ]
+  },
+  {
+   "title": "Describe Azure architecture and services",
+   "lessons": [
+    "Core Architecture: Regions, Zones, Subscriptions and Resource Groups",
+    "Compute Services: VMs, Containers and App Hosting",
+    "Networking: Virtual Networks, VPN Gateway, ExpressRoute and Endpoints",
+    "Storage Services, Tiers and Redundancy",
+    "Identity and Access: Microsoft Entra ID, Conditional Access and RBAC",
+    "Zero Trust, Defense in Depth and Microsoft Defender for Cloud"
+   ]
+  },
+  {
+   "title": "Describe Azure management and governance",
+   "lessons": [
+    "Cost Management: What Drives Cost, Pricing Calculator and Tags",
+    "Governance and Compliance: Microsoft Purview, Azure Policy and Resource Locks",
+    "Managing Azure: Portal, Cloud Shell, CLI, PowerShell and Azure Arc",
+    "Infrastructure as Code, Azure Resource Manager and ARM Templates",
+    "Monitoring: Azure Advisor, Service Health and Azure Monitor"
+   ]
+  },
+  {
+   "title": "Final readiness check",
+   "lessons": [
+    "Check your readiness"
+   ]
+  }
+ ]
+}

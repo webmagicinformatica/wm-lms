@@ -1,0 +1,51 @@
+{
+ "slug": "aws-cloud-practitioner-clf-c02-prep",
+ "title": "AWS Cloud Practitioner (CLF-C02) Prep",
+ "status": "coming_soon",
+ "description": "<p>A free, self-paced study course for the <strong>AWS Certified Cloud Practitioner (CLF-C02)</strong> exam. It follows the official exam guide domain by domain: cloud concepts, security and compliance, cloud technology and services, and billing, pricing and support.</p><p>Each lesson explains what the exam expects you to recognise, with comparison tables, real AWS CLI and CloudFormation examples, exam tips and the traps that catch candidates. Every section ends with a five-question quiz with explained answers, and the course finishes with a readiness plan that links to our full-length practice exams and the free 15-question readiness check.</p>",
+ "sections": [
+  {
+   "title": "Cloud Concepts",
+   "lessons": [
+    "Why the Cloud? Benefits of the AWS Cloud",
+    "The Well-Architected Framework: Six Pillars",
+    "Migrating to AWS: Cloud Adoption Framework and the 7 Rs",
+    "Cloud Economics: Costs, Licensing and Automation"
+   ]
+  },
+  {
+   "title": "Security and Compliance",
+   "lessons": [
+    "The Shared Responsibility Model",
+    "IAM: Users, Roles, Policies and the Root User",
+    "Threat Detection and Protection Services",
+    "Encryption, Logging and Compliance"
+   ]
+  },
+  {
+   "title": "Cloud Technology and Services",
+   "lessons": [
+    "Deploying and Operating: Console, CLI, SDKs and IaC",
+    "AWS Global Infrastructure",
+    "Compute: EC2, Containers and Serverless",
+    "Storage and Databases",
+    "Networking: VPC, Route 53 and Connectivity",
+    "AI/ML, Analytics, Integration and Developer Tools"
+   ]
+  },
+  {
+   "title": "Billing, Pricing, and Support",
+   "lessons": [
+    "AWS Pricing Models and Data Transfer",
+    "Billing, Budgets and Cost Management Tools",
+    "AWS Support Plans and Technical Resources"
+   ]
+  },
+  {
+   "title": "Final readiness check",
+   "lessons": [
+    "Check your readiness"
+   ]
+  }
+ ]
+}
