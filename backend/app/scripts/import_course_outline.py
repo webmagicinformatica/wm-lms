@@ -19,11 +19,14 @@ What it does:
   `assign-ids` matches lessons by title and keeps the mapping in curriculum/<slug>/ids.json).
 
 --replace (for coming-soon courses with old imported content): first writes a full JSON backup of the
-course's current structure to Blob (course-backups/...), then removes the sections, lessons, quizzes and
-labs that are not in the bundle. It refuses, changing nothing, when any learner record points at something
-it would remove (lesson progress, bookmarks, notes, ratings, community posts, quiz attempts, achievements,
-reference documents, video pipeline rows). Lessons or labs that are also used by another course are only
-unlinked from this one.
+course's current structure to Blob (course-backups/...: every column of the course, sections, lessons with
+their resources and video tracks, quizzes with questions and resources, labs with resources), then removes
+the sections, lessons, quizzes and labs that are not in the bundle, all in one transaction (a failed backup
+aborts with nothing changed). It locks those rows and refuses, changing nothing, when any learner record
+points at something it would remove (lesson progress, bookmarks, notes, ratings, community posts, quiz
+attempts, achievements, reference documents, video pipeline rows, video tracks). Lessons, quizzes or labs
+that are also used by another course are only unlinked from this one. It warns about removed lessons that
+have a video (run --dry-run first to see them).
 
 --dry-run does everything in a transaction and rolls it back, printing what would change.
 
@@ -40,7 +43,7 @@ import secrets
 import sys
 from collections import Counter
 
-from sqlalchemy import func, select
+from sqlalchemy import func, inspect, select
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
@@ -50,8 +53,11 @@ from app.models.course import (
     Course,
     CourseStatus,
     Lesson,
+    LessonResource,
     LessonType,
+    LessonVideoTrack,
     Quiz,
+    QuizResource,
     QuizQuestion,
     QuizQuestionType,
     Section,
@@ -59,7 +65,7 @@ from app.models.course import (
     SectionQuiz,
 )
 from app.models.course_studio import VideoPipelineLesson
-from app.models.lab import CourseLabAttachment, Lab
+from app.models.lab import CourseLabAttachment, Lab, LabResource
 from app.models.lesson_bookmark import LessonBookmark
 from app.models.lesson_note import LessonNote
 from app.models.lesson_progress import LessonProgress
@@ -193,7 +199,7 @@ def removal_plan(course: Course, bundle: dict) -> dict:
             continue
         titles = {l["title"] for l in spec["lessons"]}
         plan["lesson_links"] += [link for link in section.lesson_links if link.lesson.title not in titles]
-        qt = quiz_title(spec["title"])
+        qt = (spec.get("quiz") or {}).get("title") or quiz_title(spec["title"])
         plan["quiz_links"] += [link for link in section.quiz_links if link.quiz.title != qt]
     plan["lab_attachments"] = [a for a in course.lab_attachments if a.lab.title not in keep_labs]
     return plan
@@ -209,6 +215,7 @@ async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list) 
         ("lesson ratings", LessonRating, LessonRating.lesson_id, lesson_ids),
         ("community posts", CommunityPost, CommunityPost.lesson_id, lesson_ids),
         ("video pipeline rows", VideoPipelineLesson, VideoPipelineLesson.lesson_id, lesson_ids),
+        ("lesson video tracks", LessonVideoTrack, LessonVideoTrack.lesson_id, lesson_ids),
         ("quiz attempts", QuizAttempt, QuizAttempt.quiz_id, quiz_ids),
         ("achievements", Achievement, Achievement.quiz_id, quiz_ids),
         ("reference document attachments", CourseReferenceDocAttachment, CourseReferenceDocAttachment.section_id, section_ids),
@@ -221,47 +228,82 @@ async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list) 
     return found
 
 
-def snapshot(course: Course) -> dict:
-    """The course's whole structure as JSON (for the backup before --replace)."""
+def _row(obj) -> dict:
+    """Every column of a row, JSON-ready (ids, enums and dates as strings)."""
+    out = {}
+    for attr in inspect(obj).mapper.column_attrs:
+        v = getattr(obj, attr.key)
+        if hasattr(v, "value") and not isinstance(v, (int, float, str, bool)):
+            v = v.value  # enums
+        elif v is not None and not isinstance(v, (int, float, str, bool, list, dict)):
+            v = str(v)  # uuid, datetime, Decimal
+        out[attr.key] = v
+    return out
 
-    def lesson(l: Lesson) -> dict:
-        return {
-            "id": str(l.id), "title": l.title, "type": l.type.value, "video_url": l.video_url,
-            "video_provider": l.video_provider.value if l.video_provider else None, "youtube_url": l.youtube_url,
-            "body_content": l.body_content, "duration_seconds": l.duration_seconds, "is_preview": l.is_preview,
-        }
+
+async def snapshot(db, course: Course) -> dict:
+    """The course's whole structure as JSON (for the backup before --replace): every column of the course, its
+    sections, lessons (with resources and video tracks), quizzes (with questions and resources) and labs (with
+    resources), so anything --replace removes can be rebuilt from it."""
+    lesson_ids = [link.lesson_id for s in course.sections for link in s.lesson_links]
+    quiz_ids = [link.quiz_id for s in course.sections for link in s.quiz_links]
+    lab_ids = [a.lab_id for a in course.lab_attachments]
+
+    async def by(model, col, ids) -> dict:
+        grouped: dict = {}
+        if ids:
+            for r in (await db.scalars(select(model).where(col.in_(ids)))).all():
+                grouped.setdefault(getattr(r, col.key), []).append(_row(r))
+        return grouped
+
+    lesson_res = await by(LessonResource, LessonResource.lesson_id, lesson_ids)
+    tracks = await by(LessonVideoTrack, LessonVideoTrack.lesson_id, lesson_ids)
+    quiz_res = await by(QuizResource, QuizResource.quiz_id, quiz_ids)
+    lab_res = await by(LabResource, LabResource.lab_id, lab_ids)
 
     return {
-        "course": {"id": str(course.id), "slug": course.slug, "title": course.title, "status": course.status.value,
-                   **{k: getattr(course, k) for k in PAGE_KEYS}},
+        "course": _row(course),
         "sections": [
             {
-                "id": str(s.id), "title": s.title, "order": s.order,
-                "lessons": [{"order": link.order, **lesson(link.lesson)} for link in sorted(s.lesson_links, key=lambda x: x.order)],
+                **_row(s),
+                "lessons": [
+                    {"order": link.order, "link_id": str(link.id), **_row(link.lesson),
+                     "resources": lesson_res.get(link.lesson_id, []), "video_tracks": tracks.get(link.lesson_id, [])}
+                    for link in sorted(s.lesson_links, key=lambda x: x.order)
+                ],
                 "quizzes": [
-                    {"order": link.order, "id": str(link.quiz.id), "title": link.quiz.title, "description": link.quiz.description,
-                     "questions": [{"type": q.type.value, "prompt": q.prompt, "data": q.data, "explanation": q.explanation, "order": q.order}
-                                   for q in sorted(link.quiz.questions, key=lambda x: x.order)]}
+                    {"order": link.order, "link_id": str(link.id), **_row(link.quiz),
+                     "questions": [_row(q) for q in sorted(link.quiz.questions, key=lambda x: x.order)],
+                     "resources": quiz_res.get(link.quiz_id, [])}
                     for link in sorted(s.quiz_links, key=lambda x: x.order)
                 ],
             }
             for s in sorted(course.sections, key=lambda x: x.order)
         ],
         "labs": [
-            {"id": str(a.lab.id), "section_id": str(a.section_id) if a.section_id else None, "order": a.order, "title": a.lab.title,
-             "description": a.lab.description, "duration_seconds": a.lab.duration_seconds}
+            {"attachment": _row(a), **_row(a.lab), "resources": lab_res.get(a.lab_id, [])}
             for a in course.lab_attachments
         ],
         "taken": dt.datetime.now(dt.UTC).isoformat(),
     }
 
 
-async def backup(course: Course) -> str:
-    data = json.dumps(snapshot(course), ensure_ascii=False, indent=1).encode("utf-8")
+async def backup(db, course: Course) -> str:
+    data = json.dumps(await snapshot(db, course), ensure_ascii=False, indent=1).encode("utf-8")
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
     name = f"course-backups/{course.slug}-{stamp}-{secrets.token_hex(6)}.json"
     await asyncio.to_thread(upload_bytes, name, data, "application/json")
     return name
+
+
+async def _lock(db, lesson_ids: list, quiz_ids: list, section_ids: list) -> None:
+    """Row locks on everything --replace would remove, taken before the learner check: a learner record
+    created meanwhile (progress, a note...) waits for this transaction and then fails on its foreign key,
+    instead of slipping in after the check and being deleted with the lesson (notes and video tracks
+    cascade)."""
+    for model, ids in ((Lesson, lesson_ids), (Quiz, quiz_ids), (Section, section_ids)):
+        if ids:
+            await db.execute(select(model.id).where(model.id.in_(ids)).with_for_update())
 
 
 async def _used_elsewhere(db, model, col, ids: list, keep_ids: set) -> set:
@@ -380,6 +422,7 @@ async def import_outline(slug: str, *, replace: bool = False, dry_run: bool = Fa
             lesson_ids = list({link.lesson_id for link in plan["lesson_links"]})
             quiz_ids = list({link.quiz_id for link in plan["quiz_links"]})
             section_ids = [s.id for s in plan["sections"]]
+            await _lock(db, lesson_ids, quiz_ids, section_ids)
             refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids)
             if refs:
                 detail = ", ".join(f"{n} {name}" for name, n in refs.most_common())
@@ -387,10 +430,16 @@ async def import_outline(slug: str, *, replace: bool = False, dry_run: bool = Fa
                     f"refused: --replace would remove {len(lesson_ids)} lessons, {len(quiz_ids)} quizzes and {len(section_ids)} sections "
                     f"that learner records still point at ({detail}). Nothing changed."
                 )
+            with_video = sorted({link.lesson.title for link in plan["lesson_links"] if has_video(link.lesson)})
+            if with_video:
+                log(f"warning: --replace removes {len(with_video)} lessons that have a video (their links are in the backup): "
+                    + "; ".join(with_video[:20]) + (" ..." if len(with_video) > 20 else ""))
             if dry_run:
                 log(f"dry run: would back up the current structure ({len(course.sections)} sections) to Blob first")
             else:
-                name = await backup(course)
+                # written before anything is removed; if the upload fails the exception aborts the run and
+                # the transaction is rolled back with nothing changed
+                name = await backup(db, course)
                 log(f"backup: {name}")
             removed = await apply_removals(db, plan)
             stats.update({f"removed {k}": v for k, v in removed.items()})
@@ -527,6 +576,15 @@ async def import_outline(slug: str, *, replace: bool = False, dry_run: bool = Fa
                     if q_order >= len(old):
                         db.add(row)
                     stats["questions"] += 1
+                extra = old[len(qspec["questions"]):]
+                if extra:
+                    # an older quiz of the same title had more questions: drop the rest unless learners answered it
+                    if await db.scalar(select(func.count()).select_from(QuizAttempt).where(QuizAttempt.quiz_id == quiz.id)):
+                        log(f"warning: quiz {qt!r} keeps {len(extra)} older extra questions (learners have attempts)")
+                    else:
+                        for row in extra:
+                            await db.delete(row)
+                        stats["old extra questions removed"] += len(extra)
             for qlink in section.quiz_links:
                 if qlink.order < order and (not qspec or qlink.quiz.title != (qspec.get("title") or quiz_title(spec["title"]))):
                     qlink.order = order  # an older quiz in the section goes last

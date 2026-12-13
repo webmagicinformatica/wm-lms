@@ -69,8 +69,45 @@ Screenshots: `docs/screenshots/p9f-curriculum/` (`coming-soon-desktop-top`, `-de
 
 ## Independent review
 
-Not done inside this build (single agent). To do before merge: a second agent reviews the importer (`--replace`
-guard and backup) and the workflow's secret handling.
+Second agent (Claude Opus 5.5, 13 Dec 2026), on both PRs. Read the importer, the workflow, the generator's API
+calls (checked against the Claude API skill docs and the `anthropic==2.20.0` wheel: `beta.messages.stream` takes
+`fallbacks="default"` + `output_config`; batches can't take `fallbacks`, and the code doesn't send it there),
+the course page and the renderer change. Fixed on the branches:
+
+| Severity | Finding | Fix |
+|---|---|---|
+| Must | `--replace` did not check `lesson_video_tracks` (ON DELETE CASCADE): a Hindi video attached to an old lesson would have been deleted silently | Added to the learner/record check ("lesson video tracks"); test |
+| Must | Backup was partial: listed fields only; lesson/quiz/lab resources (deleted by the ORM cascade) and video tracks were not in it | Backup now holds every column of the course, sections, links, lessons, questions, quizzes, labs and attachments, plus lesson/quiz/lab resources and video tracks; test |
+| Should | Race: a note or video track created between the check and the delete would cascade away | Rows to remove are locked (`SELECT ... FOR UPDATE`) before the check, so a concurrent insert waits and then fails on its FK |
+| Should | Removing lessons that have a video was silent | Logged as a warning with their titles (visible in `--dry-run`) |
+| Should | `removal_plan` used the default quiz title while the import uses the bundle's `quiz.title` | Both use the bundle's title |
+| Should | A re-imported quiz that had more than 10 questions kept the extra old ones | Extras removed when the quiz has no attempts, else a warning; test |
+| Should | `validate-jobs` (the public renderer's code) ran with `ANTHROPIC_API_KEY` in its environment | Key removed from the subprocess env |
+| Should (renderer #12) | A held English job's Hindi file was still rendered once the English video was in Blob (e.g. after an `only` sample run) | Lang files are skipped while the lesson's English job is held; test; README |
+
+Checked and fine: the backup is uploaded before any deletion and a failed upload aborts with nothing changed
+(test); the whole run is one transaction (`--dry-run` rolls back); PUBLISHED courses refuse `--replace`; lessons,
+quizzes and labs also used by another course are only unlinked, never edited or deleted; every FK to
+lessons/sections/quizzes/labs in `app/models` is covered (progress, bookmarks, notes, ratings, community posts,
+quiz attempts, achievements, reference-doc attachments, video pipeline rows, video tracks; studio rows are
+`SET NULL`, resources go with their item and are in the backup). Workflow: inputs reach `run:` only through
+`env` and are validated; the key is only in the env of the outline/content steps and is `''` on dry runs;
+`workflow_dispatch` only (no `pull_request_target`); permissions are `contents`/`pull-requests: write`, needed for
+the push and PR. Cost maths match $4/$20, cache read $0.20, cache write $5 (1.25x), batch 50%. Frontend: server
+component, `tsc --noEmit` and `eslint` clean.
+
+Re-run after the fixes: importer DB + bundle tests **8 passed** (Postgres 16, `TEST_DATABASE_URL`); tools tests
+**32 OK, none skipped** (renderer checkout + `markdown` installed); backend import OK; renderer `npm run check`
+**35/35**. No API calls were made.
+
+Left for the owner:
+- The PR the workflow opens is created with `GITHUB_TOKEN`, so the "PR checks" workflow does not run on it
+  automatically (GitHub rule), and the repository must allow Actions to create pull requests (Settings > Actions >
+  General). Re-run checks by pushing an empty commit or closing/reopening the PR.
+- Pilot (`devops-continuous-integration-and-deployment`, 266 enrollments): run `--replace --dry-run` first. If
+  any learner has progress, notes, bookmarks or quiz attempts on the old lessons, `--replace` refuses (by design);
+  decide then whether to keep those lessons. Removed lessons that have a video are listed as warnings.
+- When the fallback model serves a call, `usage.json` prices it at Opus 5.5 rates (the model name is logged).
 
 ## Known limits
 

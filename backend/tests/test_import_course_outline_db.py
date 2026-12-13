@@ -67,12 +67,16 @@ async def _setup(db):
 async def _cleanup(db, admin):
     from sqlalchemy import delete, select
 
-    from app.models.course import Course
+    from app.models.course import Course, Lesson, LessonResource, Quiz, QuizResource
+    from app.models.lab import Lab, LabResource
     from app.models.taxonomy import course_tools
 
     await db.rollback()
     ids = select(Course.id).where(Course.instructor_id == admin.id)
     await db.execute(delete(course_tools).where(course_tools.c.course_id.in_(ids)))
+    await db.execute(delete(LessonResource).where(LessonResource.lesson_id.in_(select(Lesson.id).where(Lesson.instructor_id == admin.id))))
+    await db.execute(delete(QuizResource).where(QuizResource.quiz_id.in_(select(Quiz.id).where(Quiz.instructor_id == admin.id))))
+    await db.execute(delete(LabResource).where(LabResource.lab_id.in_(select(Lab.id).where(Lab.instructor_id == admin.id))))
     await db.commit()
     await _studio_cleanup(db, admin)
 
@@ -169,8 +173,15 @@ def test_create_then_idempotent_update(blob):
                 s1 = c.sections[0]
                 assert s1.lesson_links[0].lesson.body_content == "<h2>Real notes</h2>"
                 assert len(s1.quiz_links) == 1 and s1.quiz_links[0].order == 3
+                # an extra (older) question in the quiz is dropped on the next import (no attempts)
+                from app.models.course import QuizQuestion, QuizQuestionType
+
+                db.add(QuizQuestion(quiz_id=s1.quiz_links[0].quiz_id, type=QuizQuestionType.MCQ, prompt="Stale?",
+                                    data={"options": ["a", "b"], "correct_index": 0}, order=10))
+                await db.commit()
                 res3 = await import_outline(slug, bundle=b, log=lambda *_: None)
                 assert res3["stats"].get("quizzes updated") == 1 and "quizzes new" not in res3["stats"]
+                assert res3["stats"].get("old extra questions removed") == 1
                 c = await _structure(db, slug)
                 assert len(c.lab_attachments) == 1
                 # the published course's lesson is untouched
@@ -246,6 +257,12 @@ async def _legacy(db, admin, slug):
     db.add(lab)
     await db.flush()
     db.add(CourseLabAttachment(course_id=c.id, lab_id=lab.id, section_id=s.id, order=3))
+    from app.models.course import LessonResource, LessonResourceType, QuizResource
+    from app.models.lab import LabResource, LabResourceType
+
+    db.add(LessonResource(lesson_id=old[0], title="Slides", type=LessonResourceType.EXTERNAL_LINK, url="https://example.com/slides.pdf"))
+    db.add(QuizResource(quiz_id=q.id, title="Quiz ref", type=LessonResourceType.EXTERNAL_LINK, url="https://example.com/q"))
+    db.add(LabResource(lab_id=lab.id, title="Lab ref", type=LabResourceType.EXTERNAL_LINK, url="https://example.com/l"))
     await db.commit()
     return {"lessons": old + [stale.id], "quiz": q.id, "lab": lab.id}
 
@@ -289,6 +306,53 @@ def test_replace_refuses_when_learners_have_progress(blob):
     run(go)
 
 
+def test_replace_refuses_when_a_lesson_has_a_video_track(blob):
+    async def go():
+        from app.database import AsyncSessionLocal
+        from app.models.course import LessonVideoTrack
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            try:
+                old = await _legacy(db, admin, slug)
+                db.add(LessonVideoTrack(lesson_id=old["lessons"][1], lang="hi", video_url="https://example.com/hi.mp4"))
+                await db.commit()
+                with pytest.raises(SystemExit, match="1 lesson video tracks"):
+                    await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
+                assert blob == {}
+            finally:
+                await _cleanup(db, admin)
+
+    run(go)
+
+
+def test_replace_aborts_with_nothing_changed_when_the_backup_fails(blob, monkeypatch):
+    async def go():
+        from app.database import AsyncSessionLocal
+        from app.scripts import import_course_outline as imp
+
+        def boom(*_):
+            raise RuntimeError("blob down")
+
+        monkeypatch.setattr(imp, "upload_bytes", boom)
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            try:
+                await _legacy(db, admin, slug)
+                with pytest.raises(RuntimeError, match="blob down"):
+                    await imp.import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
+                c = await _structure(db, slug)
+                assert [s.title for s in c.sections] == ["Introduction", "Start here"]
+                assert sum(len(s.lesson_links) for s in c.sections) == 3 and len(c.lab_attachments) == 1
+            finally:
+                await _cleanup(db, admin)
+
+    run(go)
+
+
 def test_replace_backs_up_then_removes_old_structure(blob):
     async def go():
         from sqlalchemy import select
@@ -315,6 +379,14 @@ def test_replace_backs_up_then_removes_old_structure(blob):
                 assert name.startswith(f"course-backups/{slug}-") and name.endswith(".json")
                 snap = json.loads(data)
                 assert [s["title"] for s in snap["sections"]] == ["Introduction", "Start here"]
+                # every column and the attached rows are in the backup
+                assert snap["course"]["price"] is not None and snap["course"]["id"]
+                first = snap["sections"][0]["lessons"][0]
+                assert first["body_content"] == "<p>Application Release Overview</p>" and first["created_at"]
+                assert first["resources"][0]["url"] == "https://example.com/slides.pdf"
+                assert snap["sections"][0]["quizzes"][0]["resources"][0]["title"] == "Quiz ref"
+                assert snap["labs"][0]["resources"][0]["title"] == "Lab ref"
+                assert snap["labs"][0]["attachment"]["order"] == 3
                 assert snap["sections"][0]["quizzes"][0]["questions"][0]["prompt"] == "Old?"
                 assert snap["labs"][0]["title"] == "Old lab"
                 assert res["stats"]["removed lessons"] == 3 and res["stats"]["removed sections"] == 1

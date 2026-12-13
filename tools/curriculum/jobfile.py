@@ -8,6 +8,7 @@ are always right and can be rewritten for every course that reuses a shared less
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -123,7 +124,9 @@ def validate_with_renderer(job: dict) -> list[str]:
         except OutlineError as e:
             return [str(e)]
         try:
-            res = subprocess.run(["node", "src/cli.js", "validate-jobs", "--strict", str(f)], cwd=renderer_dir(), capture_output=True, text=True, timeout=120)
+            # the renderer is another repository's code: it never sees the API key
+            env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+            res = subprocess.run(["node", "src/cli.js", "validate-jobs", "--strict", str(f)], cwd=renderer_dir(), capture_output=True, text=True, timeout=120, env=env)
         except FileNotFoundError:
             return ["node is not installed: cannot run validate-jobs"]
         lines = [l.strip() for l in res.stdout.splitlines() if l.strip().startswith(("error:", "warning:"))]
