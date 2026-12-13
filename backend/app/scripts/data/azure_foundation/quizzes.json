@@ -1,0 +1,1682 @@
+{
+ "Start here": [
+  {
+   "prompt": "Your team runs a website on an Azure virtual machine. Who is responsible for installing operating system updates inside that machine?",
+   "options": [
+    "Microsoft, because Azure manages all software on its hardware",
+    "Your team, because a VM is infrastructure as a service, so the guest OS is yours",
+    "Microsoft, but only if the VM is in an availability zone",
+    "The team that owns the load balancer in front of the VM"
+   ],
+   "correct": 1,
+   "explanation": "With a VM, Microsoft looks after the physical host, but the guest operating system is yours to patch. Platform services such as App Service move that job to Microsoft."
+  },
+  {
+   "prompt": "You want your application to keep running if one datacenter in a region fails. What should you use?",
+   "options": [
+    "A second resource group",
+    "A larger virtual machine size",
+    "Availability zones, spread across the region",
+    "A second subscription"
+   ],
+   "correct": 2,
+   "explanation": "Each zone is a physically separate location with its own power, cooling and networking, so the other zones keep serving. A resource group is only a logical container and gives no protection."
+  },
+  {
+   "prompt": "A team wants to deploy only its app code and data, and let Azure run the operating system and runtime. Which service model is this?",
+   "options": [
+    "Infrastructure as a service, such as a virtual machine",
+    "Software as a service, such as Microsoft 365",
+    "A private cloud built in your own datacenter",
+    "Platform as a service, such as App Service or Azure SQL Database"
+   ],
+   "correct": 3,
+   "explanation": "With platform as a service, Azure runs the OS and runtime and you bring the app and data. SaaS is a finished product you only use."
+  },
+  {
+   "prompt": "You delete a resource group that contains a virtual machine, its disk and a network interface. What happens to those resources?",
+   "options": [
+    "Only the virtual machine is deleted",
+    "Every resource inside is deleted",
+    "They move to the default resource group",
+    "They stay running but lose their tags"
+   ],
+   "correct": 1,
+   "explanation": "Deleting a resource group deletes everything inside it. That makes clean-up easy, and it is also why you must be careful with it."
+  },
+  {
+   "prompt": "A resource group is created in Central India. A teammate wants to put a storage account in it that lives in West Europe. What is true?",
+   "options": [
+    "It is blocked, because every resource must match its group's region",
+    "It is allowed, as the group's location only holds metadata",
+    "It is allowed only if both regions are paired",
+    "It is blocked unless you create a second subscription"
+   ],
+   "correct": 1,
+   "explanation": "The resource group location holds the group's metadata. The resources inside can sit in other regions."
+  },
+  {
+   "prompt": "A team creates virtual machines from the portal, the Azure CLI and a Bicep template. Why do the same permissions and activity logs apply to all three?",
+   "options": [
+    "Every request goes through Azure Resource Manager",
+    "Each tool copies the rules from the Azure portal",
+    "Entra ID applies a separate policy for each tool",
+    "The virtual machine checks permissions after it is created"
+   ],
+   "correct": 0,
+   "explanation": "Azure Resource Manager is the single control plane. It authenticates the request, checks role-based access control and passes it to the owning service, whichever tool sent it."
+  },
+  {
+   "prompt": "The production resource group must be protected so nobody, not even an owner, can delete it by mistake, but people can still change resources. What do you add?",
+   "options": [
+    "A ReadOnly lock",
+    "A Reader role assignment",
+    "A budget with an alert",
+    "A CanNotDelete lock"
+   ],
+   "correct": 3,
+   "explanation": "A CanNotDelete lock blocks deletion but allows changes, and it applies to everyone including owners. A ReadOnly lock would also block changes, and a budget only sends notifications."
+  },
+  {
+   "prompt": "Which statement about cloud spending is correct?",
+   "options": [
+    "Cloud is mostly capital expenditure paid up front for hardware",
+    "Cloud costs stay fixed whatever you use",
+    "Cloud is mostly operating expenditure that tracks usage",
+    "Cloud billing begins only after one year"
+   ],
+   "correct": 2,
+   "explanation": "Buying servers is capital expenditure based on a guess. Cloud is mostly operating expenditure, a smaller ongoing bill that follows what you consume."
+  },
+  {
+   "prompt": "A company must keep customer data inside India. Which decision helps you meet this requirement?",
+   "options": [
+    "Choosing the region and geography for the data",
+    "Choosing a larger virtual machine size",
+    "Choosing the Premium tier of each service",
+    "Choosing a naming convention for resource groups"
+   ],
+   "correct": 0,
+   "explanation": "Region choice decides where data is stored, and a geography keeps data inside a compliance boundary such as a country. Always check that the services you need exist in that region."
+  },
+  {
+   "prompt": "What do region pairs give you?",
+   "options": [
+    "Automatic protection from a failure of a single datacenter",
+    "Free data transfer between any two regions",
+    "A single resource group that spans both regions",
+    "Staggered updates, and geo-replication for some services"
+   ],
+   "correct": 3,
+   "explanation": "Updates roll out to one region of a pair at a time, and services such as geo-redundant storage replicate to the pair. Protection from one datacenter failing comes from availability zones instead."
+  }
+ ],
+ "Identity and access": [
+  {
+   "prompt": "A contractor from another company needs access to one of your applications, using her own company sign-in. Which type of user do you create?",
+   "options": [
+    "A member user",
+    "A service principal",
+    "A managed identity",
+    "A guest user"
+   ],
+   "correct": 3,
+   "explanation": "Guest users are external collaborators who keep their own credentials and appear in your directory with limited default access. Members are your own people."
+  },
+  {
+   "prompt": "Twelve developers need the same access, and people join and leave often. What is the best way to manage their permissions?",
+   "options": [
+    "Assign the role to every developer separately, one by one",
+    "Share one account between all of them",
+    "Make each developer an owner of the subscription",
+    "Put them in a security group and assign the role to it"
+   ],
+   "correct": 3,
+   "explanation": "Give permissions to groups, not individuals. When someone joins or leaves, you change the group and not dozens of separate assignments."
+  },
+  {
+   "prompt": "A colleague must create and manage virtual machines in a resource group, but must not be able to give other people access. Which role fits?",
+   "options": [
+    "Contributor",
+    "Owner",
+    "User Access Administrator",
+    "Reader"
+   ],
+   "correct": 0,
+   "explanation": "Contributor can create and manage resources but cannot assign roles. Owner could also grant access to others, which breaks the requirement."
+  },
+  {
+   "prompt": "You assign Reader to a group on a subscription. What does the group get?",
+   "options": [
+    "Read access to the subscription object and nothing else",
+    "Read access to everything inside the subscription",
+    "Read access to one resource group of your choice",
+    "Read access to other subscriptions in the tenant"
+   ],
+   "correct": 1,
+   "explanation": "Role assignments are inherited downward through scope, so Reader on a subscription means Reader on everything inside it."
+  },
+  {
+   "prompt": "A user holds the Global Administrator role in Microsoft Entra ID. What does that automatically give them on your Azure subscription?",
+   "options": [
+    "Owner on every subscription in the whole tenant automatically",
+    "Nothing, because the two role systems are separate",
+    "Contributor on every resource group",
+    "Reader on every resource"
+   ],
+   "correct": 1,
+   "explanation": "Entra roles control the directory, such as users and passwords. Azure roles control Azure resources. A Global Administrator can raise their own access, but it is not automatic."
+  },
+  {
+   "prompt": "A virtual machine in Azure must read a blob from a storage account, and you do not want any credentials stored on the machine. What do you use?",
+   "options": [
+    "A managed identity with a data role on the account",
+    "A storage account key in a config file",
+    "A client secret kept in an environment variable on the VM",
+    "A guest user account for the application"
+   ],
+   "correct": 0,
+   "explanation": "A managed identity gets its tokens from Azure, so there is nothing to store or rotate. You then grant it a role such as Storage Blob Data Reader."
+  },
+  {
+   "prompt": "A GitHub Actions workflow must deploy to Azure, and you want no secret stored in GitHub. What is the modern recommendation?",
+   "options": [
+    "A service principal with a client secret that never expires",
+    "A system-assigned managed identity on the workflow",
+    "A service principal with a federated credential for the workflow",
+    "A guest user with a saved password"
+   ],
+   "correct": 2,
+   "explanation": "A federated credential trusts a token from the external system, so no secret is stored. Managed identities only exist for resources running in Azure, so they do not suit a GitHub-hosted workflow."
+  },
+  {
+   "prompt": "What happens to a system-assigned managed identity when its virtual machine is deleted?",
+   "options": [
+    "The identity is deleted together with the machine it belongs to",
+    "The identity stays and can be reused as is",
+    "The identity moves to the resource group",
+    "The identity is converted to a service principal secret"
+   ],
+   "correct": 0,
+   "explanation": "A system-assigned identity is tied to one resource and shares its lifecycle. A user-assigned identity is a standalone resource that lives on."
+  },
+  {
+   "prompt": "Three web servers need exactly the same access to a storage account. Which option is the simplest to manage?",
+   "options": [
+    "A separate system-assigned identity with its own role on each",
+    "A shared client secret copied to each server",
+    "One user-assigned managed identity attached to all three",
+    "The storage account key in each server's config"
+   ],
+   "correct": 2,
+   "explanation": "A user-assigned identity can be attached to many resources, so you grant the role once. Per-server system-assigned identities also work, but need three role assignments."
+  },
+  {
+   "prompt": "How does Microsoft Entra ID differ from Windows Server Active Directory?",
+   "options": [
+    "Entra ID uses Kerberos and LDAP inside your network",
+    "Entra ID can only hold guest users",
+    "Entra ID is a cloud directory using OAuth and SAML",
+    "Entra ID is the same product running on a virtual machine"
+   ],
+   "correct": 2,
+   "explanation": "Entra ID is a flat cloud directory that uses web protocols. Kerberos and LDAP belong to Windows Server Active Directory, and Entra Connect can sync the two."
+  }
+ ],
+ "Networking": [
+  {
+   "prompt": "You plan to connect two virtual networks later, by peering or by a VPN. What must be true of their address spaces?",
+   "options": [
+    "The ranges must not overlap with each other",
+    "They must use the same address range",
+    "They must both use a slash 16 prefix",
+    "They must be in the same subscription"
+   ],
+   "correct": 0,
+   "explanation": "Overlapping ranges cannot be peered or joined by a VPN, so plan ranges across your whole organization before you build."
+  },
+  {
+   "prompt": "You create a subnet with a /29 range. Why do you get fewer usable addresses than you expect?",
+   "options": [
+    "Azure reserves half of every subnet for routing",
+    "The first subnet in a VNet is always blocked",
+    "Only the network security group can use spare addresses",
+    "Azure reserves five addresses in every subnet"
+   ],
+   "correct": 3,
+   "explanation": "Azure reserves five addresses in each subnet, which is why very small subnets have few usable addresses."
+  },
+  {
+   "prompt": "Servers in a private subnet need to download updates, and a partner needs to allow-list one fixed outbound address. What do you attach to the subnet?",
+   "options": [
+    "A Basic public IP on each server",
+    "An internal load balancer with an empty backend pool",
+    "An application security group",
+    "A NAT Gateway with a Standard public IP"
+   ],
+   "correct": 3,
+   "explanation": "NAT Gateway gives a whole subnet outbound access from predictable addresses and never accepts inbound connections. Basic public IPs are retired."
+  },
+  {
+   "prompt": "Administrators must reach Linux servers over SSH, with no public IP on the servers and no management port open to the internet. What do you use?",
+   "options": [
+    "Azure Bastion",
+    "A public IP and a rule allowing port 22",
+    "NAT Gateway",
+    "A service endpoint on the subnet"
+   ],
+   "correct": 0,
+   "explanation": "Bastion gives an SSH or RDP session in the browser over TLS. It needs a subnet named AzureBastionSubnet and bills while it runs."
+  },
+  {
+   "prompt": "Traffic to 10.10.2.5 matches both a system route for 10.10.0.0/16 and your user-defined route for 10.10.2.0/24. Which route does Azure use?",
+   "options": [
+    "The system route, because Azure's own routes always win",
+    "Your /24 route, because the most specific prefix wins",
+    "Neither, because overlapping routes are blocked",
+    "Whichever route was created first"
+   ],
+   "correct": 1,
+   "explanation": "When routes overlap, the most specific prefix wins, so a user-defined route can override a system route for the same range."
+  },
+  {
+   "prompt": "Two rules match the same inbound traffic. Allow has priority 300 and Deny has priority 200. What happens?",
+   "options": [
+    "The traffic is allowed",
+    "The traffic is denied, because the lower number is checked first",
+    "The traffic is allowed after a delay",
+    "Both rules are skipped and the default rule applies"
+   ],
+   "correct": 1,
+   "explanation": "A lower priority number is checked first, and Azure stops at the first match. Here the Deny rule at 200 matches first."
+  },
+  {
+   "prompt": "You want the database tier to accept traffic only from the app servers, without listing and maintaining IP addresses. What do you use in the rule?",
+   "options": [
+    "A user-defined route that points at the app subnet range",
+    "An application security group for the app servers",
+    "A public IP prefix",
+    "A Standard load balancer rule"
+   ],
+   "correct": 1,
+   "explanation": "Application security groups let you group network interfaces by role and write rules against the group. A new server joins the group, and the rule stays the same."
+  },
+  {
+   "prompt": "Network A is peered with B, and B is peered with C. Can resources in A reach C through B?",
+   "options": [
+    "Yes, because B passes the traffic on",
+    "Yes, but only in the same region",
+    "No, because peering allows only two networks per region",
+    "No, because peering is not transitive"
+   ],
+   "correct": 3,
+   "explanation": "Peering is not transitive. Peer A and C directly, or use a hub with a gateway or routing appliance."
+  },
+  {
+   "prompt": "A storage account must be reachable only from inside your network, and its usual name must resolve to a private address. What combination do you use?",
+   "options": [
+    "A service endpoint with a public DNS record",
+    "A VPN Gateway with a Basic public IP",
+    "A private endpoint with a private DNS zone",
+    "Network peering with a NAT Gateway"
+   ],
+   "correct": 2,
+   "explanation": "A private endpoint gives the service a private IP in your subnet. The private DNS zone makes the normal name resolve to it. Without that, clients keep reaching the public address."
+  },
+  {
+   "prompt": "A company needs a private, dedicated link from its office to Azure that does not cross the public internet. Which service fits?",
+   "options": [
+    "Point-to-site VPN",
+    "VNet peering",
+    "ExpressRoute",
+    "Azure Bastion"
+   ],
+   "correct": 2,
+   "explanation": "ExpressRoute is a private provider-based connection, with more predictable latency. It is not encrypted by default. A VPN Gateway uses encrypted tunnels over the internet instead."
+  }
+ ],
+ "Compute": [
+  {
+   "prompt": "You shut down a virtual machine from inside its operating system. What happens to compute billing?",
+   "options": [
+    "It continues, as the VM still holds its allocation",
+    "It stops as soon as the guest operating system halts",
+    "It drops to half the normal rate",
+    "It continues only for the first hour"
+   ],
+   "correct": 0,
+   "explanation": "Only deallocating the VM from Azure releases compute. Disks and public IPs are still billed even after deallocation."
+  },
+  {
+   "prompt": "A new Linux web server must install nginx on first boot without anyone logging in. What do you pass when you create the VM?",
+   "options": [
+    "A VM extension created after first boot",
+    "A snapshot of the OS disk",
+    "A cloud-init file as custom data",
+    "A Standard SSD data disk"
+   ],
+   "correct": 2,
+   "explanation": "Cloud-init runs at first boot only and configures the server automatically. Extensions are installed after the VM exists, so they are a different tool."
+  },
+  {
+   "prompt": "Several web VMs need to read and write the same folder of product images. What should you use?",
+   "options": [
+    "A Premium SSD attached to every VM",
+    "An Azure Files share",
+    "The temporary disk on each VM",
+    "An incremental snapshot"
+   ],
+   "correct": 1,
+   "explanation": "A managed disk normally attaches to one VM at a time. Azure Files gives an SMB share, and NFS on some tiers, that many VMs can mount."
+  },
+  {
+   "prompt": "A team stores uploaded photos on a VM's temporary disk. What is the risk?",
+   "options": [
+    "The disk is limited to read-only access",
+    "The photos become visible to every subscription in the tenant",
+    "The contents can be lost when the VM is redeployed",
+    "The disk is deleted whenever the VM restarts"
+   ],
+   "correct": 2,
+   "explanation": "The temporary disk is local to the host and is not persistent. Use a managed data disk or Azure Files for data that matters."
+  },
+  {
+   "prompt": "Before a release, a team wants to be able to roll back an OS disk quickly. What do they take?",
+   "options": [
+    "A snapshot of the OS disk",
+    "A second network security group",
+    "A new public IP",
+    "A scale set model"
+   ],
+   "correct": 0,
+   "explanation": "A snapshot is a read-only point-in-time copy from which you can create a new disk. For scheduled protection with retention rules, use Azure Backup."
+  },
+  {
+   "prompt": "A shop needs requests for /api sent to different servers than requests for /images. Which service fits?",
+   "options": [
+    "Azure Load Balancer",
+    "NAT Gateway",
+    "Azure Bastion",
+    "Application Gateway"
+   ],
+   "correct": 3,
+   "explanation": "Application Gateway works at layer 7, so it can route by URL path. A load balancer only sees IP addresses and ports."
+  },
+  {
+   "prompt": "You need to balance non-HTTP TCP traffic between the web tier and the app tier, with no public address. What do you choose?",
+   "options": [
+    "A public Application Gateway with a WAF",
+    "A NAT Gateway",
+    "An internal Standard Load Balancer",
+    "A Basic public load balancer"
+   ],
+   "correct": 2,
+   "explanation": "An internal load balancer has a private frontend and works at layer 4 for any TCP or UDP service. Basic load balancers are retired."
+  },
+  {
+   "prompt": "Which orchestration mode is recommended for a new Virtual Machine Scale Set?",
+   "options": [
+    "Uniform",
+    "Flexible",
+    "Burstable",
+    "Spot"
+   ],
+   "correct": 1,
+   "explanation": "Flexible is recommended for new work. Its instances are regular VMs that you can manage one at a time, and it spreads across zones and fault domains."
+  },
+  {
+   "prompt": "Which design keeps a storefront available if one datacenter in the region fails?",
+   "options": [
+    "A scale set in one zone behind a Standard load balancer, with Premium disks",
+    "Two VMs in one availability set",
+    "One VM with a Premium SSD",
+    "A scale set across three zones behind a Standard load balancer"
+   ],
+   "correct": 3,
+   "explanation": "Instances in three zones mean losing one zone leaves two serving traffic. An availability set only spreads machines inside a single datacenter."
+  },
+  {
+   "prompt": "A test VM has low average CPU with occasional short peaks. Which VM size family suits it best?",
+   "options": [
+    "B-series, which is burstable and cheap at low load",
+    "E-series, which is memory optimized",
+    "N-series, which has GPUs",
+    "L-series, which has high storage throughput"
+   ],
+   "correct": 0,
+   "explanation": "The B family is burstable, for low average CPU with occasional peaks. E suits databases and caches, and N is for GPU workloads."
+  }
+ ],
+ "App Service": [
+  {
+   "prompt": "You want to release a new version of an app, test it on a private URL, and roll back quickly if needed. Which feature do you use?",
+   "options": [
+    "A bigger App Service plan",
+    "An availability set",
+    "A manual file copy to the server",
+    "A deployment slot with a staging swap"
+   ],
+   "correct": 3,
+   "explanation": "You deploy to a staging slot, swap it into production, and swap again to roll back. Azure warms up the instances before the swap."
+  },
+  {
+   "prompt": "Three small apps run in one App Service plan. What do you pay for?",
+   "options": [
+    "The plan, once, not each app",
+    "Each app separately",
+    "Only the apps that receive traffic",
+    "The first app only"
+   ],
+   "correct": 0,
+   "explanation": "The plan is the compute, and you pay for it. Several apps can share one plan and its cost."
+  },
+  {
+   "prompt": "A team wants deployment slots and autoscale. What is the lowest tier that offers both?",
+   "options": [
+    "Free tier, on shared compute",
+    "Standard tier, on dedicated instances",
+    "Shared tier, on shared compute",
+    "Basic tier, with dedicated instances only"
+   ],
+   "correct": 1,
+   "explanation": "Standard adds autoscale and deployment slots. Basic gives dedicated instances but not those features, and Free and Shared are for learning on shared compute."
+  },
+  {
+   "prompt": "Traffic is growing and you want more instances of the app to share the load. What is this called?",
+   "options": [
+    "Scaling up",
+    "Scaling out",
+    "Swapping",
+    "Slot pinning"
+   ],
+   "correct": 1,
+   "explanation": "Scaling out adds instances, and autoscale controls it. Scaling up moves the plan to a bigger size or higher tier."
+  },
+  {
+   "prompt": "An app saves customer uploads to local disk. The plan scales out to three instances. What is the likely problem?",
+   "options": [
+    "The load balancer blocks file writes",
+    "The instances share one disk and overwrite each other's files",
+    "Uploads are disabled on Standard plans",
+    "Each instance holds different files, so it is not stateless"
+   ],
+   "correct": 3,
+   "explanation": "A stateless app lets any instance serve any request. Keep uploads and sessions in storage or a database, not on local disk."
+  },
+  {
+   "prompt": "After swapping staging into production, the production app must keep using the production database, not the test one. What do you configure?",
+   "options": [
+    "Copy the connection string by hand after each swap",
+    "Use a separate App Service plan for each slot",
+    "Mark the connection string as a slot setting",
+    "Turn off autoscale before the swap"
+   ],
+   "correct": 2,
+   "explanation": "Slot settings stay with the slot and do not move with the code during a swap."
+  },
+  {
+   "prompt": "You want to try a new version on a small share of real customers first. What can you do with slots?",
+   "options": [
+    "Route some production traffic to the staging slot",
+    "Create a second subscription to host the test copy",
+    "Switch the plan to Free for the test",
+    "Disable the production slot for an hour"
+   ],
+   "correct": 0,
+   "explanation": "App Service can send a small percentage of production traffic to a slot, so you can check a change before swapping it fully."
+  },
+  {
+   "prompt": "Heavy load testing runs in the staging slot, and production slows down. Why?",
+   "options": [
+    "Staging traffic is routed to production by default",
+    "Slots share the compute of the same plan",
+    "Slots share a single database",
+    "Swapping locks the production slot"
+   ],
+   "correct": 1,
+   "explanation": "Slots run in the same plan, so they share its compute. Keep tests light, or test in a separate plan."
+  },
+  {
+   "prompt": "A web app must call Azure Storage without any stored secret. Which App Service feature helps?",
+   "options": [
+    "A custom domain with a certificate",
+    "A staging slot with its own settings",
+    "A Free tier plan",
+    "A managed identity"
+   ],
+   "correct": 3,
+   "explanation": "App Service has a built-in managed identity. You give it a role such as Storage Blob Data Reader and no secret is stored."
+  },
+  {
+   "prompt": "What does App Service do for you compared with running the app on a VM?",
+   "options": [
+    "You patch the operating system on a schedule",
+    "You manage the runtime version on each instance",
+    "Azure runs and patches the servers underneath",
+    "You must build your own load balancer"
+   ],
+   "correct": 2,
+   "explanation": "App Service is a platform service. You bring the code, and you trade some control for convenience."
+  }
+ ],
+ "Storage": [
+  {
+   "prompt": "A shop keeps old invoices that are almost never read, but must be kept for years at the lowest storage cost. Which tier fits?",
+   "options": [
+    "Hot, with the lowest access cost",
+    "Archive, which is cheapest but offline",
+    "Cool, with a 30 day minimum stay",
+    "Cold, with a 90 day minimum stay"
+   ],
+   "correct": 1,
+   "explanation": "Archive has the cheapest storage, and the trade-off is that a blob must be rehydrated, which takes hours, before it can be read."
+  },
+  {
+   "prompt": "A blob in the Archive tier must be read today. What do you have to do first?",
+   "options": [
+    "Add a SAS token to the blob",
+    "Enable the hierarchical namespace",
+    "Change the account to Premium",
+    "Rehydrate it to Hot or Cool"
+   ],
+   "correct": 3,
+   "explanation": "Archive is offline. Rehydration moves the blob to an online tier and takes hours."
+  },
+  {
+   "prompt": "Product images must stay available if one availability zone in the region fails. Which redundancy option fits?",
+   "options": [
+    "Locally redundant storage",
+    "Zone-redundant storage",
+    "A second storage account in the same datacenter",
+    "Archive tier"
+   ],
+   "correct": 1,
+   "explanation": "Zone-redundant storage spreads copies across three zones in the region. Locally redundant storage keeps three copies in one datacenter, so a zone failure can stop it."
+  },
+  {
+   "prompt": "An application must be able to read data from the secondary region even before any failover. Which redundancy do you choose?",
+   "options": [
+    "Read-access geo-redundant storage",
+    "Geo-redundant storage, with no read access",
+    "Zone-redundant storage",
+    "Locally redundant storage"
+   ],
+   "correct": 0,
+   "explanation": "Read-access versions let you read from the secondary region. With plain geo-redundant storage, the secondary copy waits for a failover."
+  },
+  {
+   "prompt": "You want blobs under a prefix to move to Cool after 30 days and be deleted after a year, without writing scripts. What do you configure?",
+   "options": [
+    "A scheduled Azure Function",
+    "A blob versioning rule",
+    "A lifecycle management policy",
+    "An access policy on the container"
+   ],
+   "correct": 2,
+   "explanation": "Lifecycle management moves blobs between tiers and deletes them on a schedule that Azure manages, based on age or last access."
+  },
+  {
+   "prompt": "A website must let one customer download one invoice for the next ten minutes, with no account keys involved. What do you use?",
+   "options": [
+    "A user delegation SAS signed with Entra credentials",
+    "An account key",
+    "Anonymous access on the container",
+    "An account SAS with a one-year expiry"
+   ],
+   "correct": 0,
+   "explanation": "A user delegation SAS is narrow, short-lived and signed with Entra credentials, so no account key is exposed."
+  },
+  {
+   "prompt": "A user is an Owner of a storage account but cannot read a blob using Entra ID. What is the usual reason?",
+   "options": [
+    "Owner roles stop working on data after seven days",
+    "Blobs can only be read with account keys, never roles",
+    "Owner is a management role, and blob data needs a data role",
+    "The storage firewall blocks every Owner by default"
+   ],
+   "correct": 2,
+   "explanation": "Owner and Contributor control the account itself. Reading blob data needs a data role such as Storage Blob Data Reader."
+  },
+  {
+   "prompt": "Account keys give full access to everything in an account. What is the best practice?",
+   "options": [
+    "Share one key with every developer",
+    "Keep the keys in the application config files in each repo",
+    "Use only the first key and never rotate it",
+    "Prefer Entra ID, and consider disabling shared key access"
+   ],
+   "correct": 3,
+   "explanation": "Keys cannot be tied to a user and give full control. Entra ID with RBAC is auditable and has no secret. If you must use keys, rotate them and keep them in Key Vault."
+  },
+  {
+   "prompt": "Storefront files sit in a storage account static website, and customers on another continent find the site slow. What helps most?",
+   "options": [
+    "Change the account default tier to Archive for older files",
+    "Turn on append blobs for the product images",
+    "Put Azure Front Door in front to cache the files",
+    "Create a second container"
+   ],
+   "correct": 2,
+   "explanation": "Front Door serves cached content from edge locations close to customers, so most requests never travel to the origin."
+  },
+  {
+   "prompt": "You want a storage account reachable only from your own network, with the public endpoint off. What do you create?",
+   "options": [
+    "A private endpoint, with public access turned off",
+    "A SAS token with a short expiry and read permission",
+    "A second account key",
+    "A lifecycle management rule"
+   ],
+   "correct": 0,
+   "explanation": "A private endpoint gives the account a private address in your virtual network. You can then disable the public endpoint. A firewall rule alone still leaves the public endpoint in place."
+  }
+ ],
+ "Databases": [
+  {
+   "prompt": "A development database is used a few hours a day, and the team wants to pay for compute only while it is in use. What fits best?",
+   "options": [
+    "A provisioned Business Critical database",
+    "Azure SQL Database serverless compute",
+    "An elastic pool with fixed capacity",
+    "Hyperscale with the maximum cores"
+   ],
+   "correct": 1,
+   "explanation": "Serverless scales with demand and can auto-pause when idle, so you pay only for storage while it is paused."
+  },
+  {
+   "prompt": "Someone deleted the wrong rows from an Azure SQL database at 2 p.m. How do you recover them?",
+   "options": [
+    "Restore the backup over the original database in place",
+    "Run a point-in-time restore to a new database",
+    "Fail over to the secondary region",
+    "Ask Microsoft to roll back the server"
+   ],
+   "correct": 1,
+   "explanation": "A restore always creates a new database. You can compare it with the original and copy back the rows you need."
+  },
+  {
+   "prompt": "A production PostgreSQL flexible server must survive the loss of an availability zone, with automatic failover. What do you configure?",
+   "options": [
+    "A read replica in another availability zone",
+    "Zone-redundant high availability",
+    "A Burstable compute tier",
+    "Same-zone high availability"
+   ],
+   "correct": 1,
+   "explanation": "Zone-redundant high availability keeps a synchronous standby in another zone and fails over automatically. A read replica is asynchronous and is not a failover standby."
+  },
+  {
+   "prompt": "What is the purpose of a read replica in Azure Database for PostgreSQL?",
+   "options": [
+    "To act as the automatic synchronous failover standby",
+    "To replace backups",
+    "To store the transaction log for restore",
+    "To scale reads with an asynchronous copy"
+   ],
+   "correct": 3,
+   "explanation": "Read replicas scale reads and can live in another region. The high availability standby is a separate feature, and it cannot be queried."
+  },
+  {
+   "prompt": "You are creating a Cosmos DB container for shopping carts. Which partition key is the best choice?",
+   "options": [
+    "/country",
+    "/cartCreatedYear",
+    "/currency",
+    "/customerId"
+   ],
+   "correct": 3,
+   "explanation": "customerId has many distinct values and matches how carts are read, one customer at a time. A key with few values creates a hot partition."
+  },
+  {
+   "prompt": "A shopper adds an item to the cart and must see it straight away, without paying for the strongest consistency. Which Cosmos DB level fits?",
+   "options": [
+    "Strong",
+    "Eventual",
+    "Session consistency, the default level",
+    "Consistent prefix"
+   ],
+   "correct": 2,
+   "explanation": "Session is the default. Within a session you always see your own writes. Strong costs more latency, and eventual gives no such guarantee."
+  },
+  {
+   "prompt": "What can you not change after creating a Cosmos DB account or container?",
+   "options": [
+    "The default consistency level of the Cosmos DB account",
+    "The throughput of a container",
+    "The account's API, and a container's partition key",
+    "The regions the account replicates to"
+   ],
+   "correct": 2,
+   "explanation": "You choose the API when you create the account, and the partition key path when you create the container. Neither can be changed later."
+  },
+  {
+   "prompt": "ShopKart's product pages are slow because the same data is read from the database over and over. What is the best fix?",
+   "options": [
+    "A larger OS disk and more memory on the web servers",
+    "A second database that holds a copy of the same data",
+    "Moving the pages to Archive storage",
+    "Azure Cache for Redis, using cache-aside with a TTL on items"
+   ],
+   "correct": 3,
+   "explanation": "The app checks the cache first and reads the database only on a miss. A TTL means a changed price does not stay wrong for ever."
+  },
+  {
+   "prompt": "Orders and payments need joins and transactions. Which service fits that data best?",
+   "options": [
+    "Azure SQL Database",
+    "Azure Cache for Redis",
+    "Blob Storage",
+    "Cosmos DB with eventual consistency"
+   ],
+   "correct": 0,
+   "explanation": "Relational data with joins and transactions fits Azure SQL Database, or PostgreSQL and MySQL. Redis is a fast cache and not durable storage."
+  },
+  {
+   "prompt": "An Azure SQL database must be recoverable if a whole region fails, behind a stable connection endpoint. What do you configure?",
+   "options": [
+    "An auto-failover group with a regional secondary",
+    "Zone redundancy across all three zones of the region",
+    "A longer point-in-time retention",
+    "A read-only elastic pool"
+   ],
+   "correct": 0,
+   "explanation": "Failover groups keep a secondary in another region behind a stable endpoint. Zone redundancy protects against a zone failure, not a whole region."
+  }
+ ],
+ "DNS and global delivery": [
+  {
+   "prompt": "You need the bare domain of a site to point at an Azure resource, and a CNAME is not allowed there. What do you use?",
+   "options": [
+    "An MX record",
+    "An alias record",
+    "A TXT record",
+    "A private DNS zone"
+   ],
+   "correct": 1,
+   "explanation": "An alias record points a name at an Azure resource, follows it if its address changes, and works at the zone apex."
+  },
+  {
+   "prompt": "You bought a domain from an outside registrar and created a zone in Azure DNS. What must you do so the internet uses it?",
+   "options": [
+    "Move the domain registration over to Azure DNS itself",
+    "Create a Traffic Manager profile",
+    "Set the zone's name servers at your registrar",
+    "Link the zone to a virtual network"
+   ],
+   "correct": 2,
+   "explanation": "Azure DNS hosts zones but is not a registrar. Delegating means setting the zone's name servers at the registrar."
+  },
+  {
+   "prompt": "You want all traffic to go to the primary region, and move to a standby region only if the primary is unhealthy. Which Traffic Manager method fits?",
+   "options": [
+    "Priority",
+    "Weighted",
+    "Geographic",
+    "Multivalue"
+   ],
+   "correct": 0,
+   "explanation": "Priority sends everything to the first healthy endpoint, which suits active and standby."
+  },
+  {
+   "prompt": "You want to send 10 percent of users to a new version first. Which Traffic Manager method fits?",
+   "options": [
+    "Performance",
+    "Priority",
+    "Weighted",
+    "Subnet"
+   ],
+   "correct": 2,
+   "explanation": "Weighted spreads traffic by weights you set, which suits gradual rollouts."
+  },
+  {
+   "prompt": "Shoppers on two continents should reach the region with the lowest latency for them. Which method do you choose?",
+   "options": [
+    "Weighted",
+    "Priority",
+    "Performance",
+    "Geographic"
+   ],
+   "correct": 2,
+   "explanation": "Performance sends users to the endpoint with the lowest latency. Geographic routes by location for residency rules, not by speed."
+  },
+  {
+   "prompt": "Why is Traffic Manager described as a signpost, not a proxy?",
+   "options": [
+    "It answers DNS queries, then clients connect directly",
+    "It forwards every request and caches the responses at the edge",
+    "It ends TLS at the edge",
+    "It inspects HTTP headers before forwarding"
+   ],
+   "correct": 0,
+   "explanation": "Traffic Manager never sees the traffic, so it works with any protocol but cannot cache or end TLS. Failover speed also depends on the DNS TTL."
+  },
+  {
+   "prompt": "ShopKart needs global routing for a web app, with caching at the edge and a web application firewall. Which service fits?",
+   "options": [
+    "Azure Front Door",
+    "Traffic Manager",
+    "Azure Load Balancer",
+    "Azure DNS"
+   ],
+   "correct": 0,
+   "explanation": "Front Door is a global layer 7 reverse proxy with caching and firewall features. Traffic Manager works only at the DNS layer."
+  },
+  {
+   "prompt": "You need global routing for a non-HTTP service. Which service can help?",
+   "options": [
+    "Application Gateway",
+    "Front Door",
+    "A WAF policy",
+    "Traffic Manager"
+   ],
+   "correct": 3,
+   "explanation": "Traffic Manager is DNS-based, so it works with any protocol. Front Door and Application Gateway are for HTTP and HTTPS."
+  },
+  {
+   "prompt": "What is a common architecture for a web app in several regions?",
+   "options": [
+    "Traffic Manager at the edge, with a NAT Gateway in each region",
+    "Front Door at the edge, Application Gateway in each region",
+    "Azure DNS in front of Azure Bastion",
+    "A global peering link in front of each web server"
+   ],
+   "correct": 1,
+   "explanation": "Front Door handles global routing, caching and a firewall, and a regional gateway or load balancer sits in front of each region's web tier."
+  },
+  {
+   "prompt": "A team wants managed rule sets and bot protection for the WAF on Front Door. Which tier do they need?",
+   "options": [
+    "Standard",
+    "Classic",
+    "Basic",
+    "Premium"
+   ],
+   "correct": 3,
+   "explanation": "Premium adds managed rule sets, bot protection and Private Link to origins. Standard supports custom rules. The classic tier is retired."
+  }
+ ],
+ "Containers and serverless": [
+  {
+   "prompt": "A team wants to run containers with an HTTPS endpoint that can scale to zero, without managing Kubernetes. Which service fits?",
+   "options": [
+    "Azure Kubernetes Service",
+    "A virtual machine scale set",
+    "Azure Container Registry",
+    "Azure Container Apps"
+   ],
+   "correct": 3,
+   "explanation": "Container Apps is serverless containers with ingress and scale to zero. AKS would need you to manage node pools. A registry only stores images."
+  },
+  {
+   "prompt": "An app on Container Apps must pull images from your private registry with no password stored. What do you do?",
+   "options": [
+    "Use a managed identity with the AcrPull role",
+    "Turn on the registry admin user",
+    "Put the registry password in the app settings",
+    "Make the registry public"
+   ],
+   "correct": 0,
+   "explanation": "Prefer identity over passwords. The app's managed identity needs the AcrPull role on the registry."
+  },
+  {
+   "prompt": "A company already runs Kubernetes elsewhere and needs the full Kubernetes API and custom networking. Which Azure service fits?",
+   "options": [
+    "Azure Container Instances",
+    "Azure Kubernetes Service",
+    "Azure Container Apps",
+    "App Service"
+   ],
+   "correct": 1,
+   "explanation": "AKS gives the full Kubernetes API, with Azure running the control plane. It also means the most to learn and operate."
+  },
+  {
+   "prompt": "You want to send a small share of traffic to a new version of a container app before releasing it fully. What feature helps?",
+   "options": [
+    "Scale to zero when the app is idle",
+    "Revisions with traffic splitting between them",
+    "A private registry with geo-replication",
+    "A bigger environment"
+   ],
+   "correct": 1,
+   "explanation": "Every template change creates an immutable revision, and you can split traffic between revisions for gradual rollouts."
+  },
+  {
+   "prompt": "ShopKart needs a job that runs every night at a set time. Which Functions trigger do you use?",
+   "options": [
+    "An HTTP trigger",
+    "A blob trigger",
+    "A timer trigger",
+    "A queue trigger"
+   ],
+   "correct": 2,
+   "explanation": "A timer trigger runs the function on a schedule. An HTTP trigger waits for a web request, and a blob trigger waits for a file."
+  },
+  {
+   "prompt": "How many triggers can a single Azure Function have?",
+   "options": [
+    "Up to three",
+    "As many as you like",
+    "None, because bindings start it",
+    "Exactly one"
+   ],
+   "correct": 3,
+   "explanation": "Every function has exactly one trigger. Bindings are separate, and a function can have any number of them."
+  },
+  {
+   "prompt": "A function app must avoid cold starts after sitting idle. Which plan helps?",
+   "options": [
+    "Free",
+    "Basic App Service with one instance",
+    "A plan that scales to zero when idle",
+    "Premium, which keeps pre-warmed instances ready"
+   ],
+   "correct": 3,
+   "explanation": "Premium keeps pre-warmed instances. A plan that scales to zero means the first request waits for an instance to start."
+  },
+  {
+   "prompt": "A service is busy all day and needs consistently low latency. Which hosting choice is usually the better fit?",
+   "options": [
+    "Pay-per-execution serverless functions",
+    "A timer-triggered function",
+    "Provisioned compute, such as Container Apps or VMs",
+    "A function app that scales to zero when idle"
+   ],
+   "correct": 2,
+   "explanation": "Pay-per-execution serverless suits spiky work. For steady, latency-sensitive load, provisioned compute can cost less and avoids cold starts."
+  },
+  {
+   "prompt": "Partner shops must call ShopKart's API with their own keys and a lower rate limit than internal callers. What do you use?",
+   "options": [
+    "API Management, using products, keys and rate limits",
+    "A load balancer with a health probe for each partner",
+    "A storage queue for each partner",
+    "A network security group rule per partner"
+   ],
+   "correct": 0,
+   "explanation": "A product bundles APIs with its own terms, a subscription gives a caller a key, and a policy enforces limits."
+  },
+  {
+   "prompt": "Which part of API Management lets callers read documentation, try requests and get their own keys?",
+   "options": [
+    "The gateway",
+    "The developer portal",
+    "The management plane for APIs",
+    "A backend pool"
+   ],
+   "correct": 1,
+   "explanation": "The gateway applies policies and forwards calls, and the management plane is where you define APIs. The developer portal is the website callers use."
+  }
+ ],
+ "Decoupling and integration": [
+  {
+   "prompt": "Each new order must reach three separate services, and each service should get its own copy. What do you use?",
+   "options": [
+    "A Service Bus queue with three competing consumers",
+    "A Service Bus topic with a subscription for each",
+    "A Storage Queue with three consumers",
+    "An Event Hub with one partition"
+   ],
+   "correct": 1,
+   "explanation": "A queue gives each message to only one consumer. In a topic, every subscription receives its own copy, and Storage Queues have no topics."
+  },
+  {
+   "prompt": "A team needs a simple, low-cost queue for very large numbers of background jobs, with no ordering needs. What fits?",
+   "options": [
+    "A Storage Queue",
+    "A Service Bus Premium topic",
+    "Event Grid",
+    "A Logic App"
+   ],
+   "correct": 0,
+   "explanation": "Storage Queues live in a storage account, handle very large volumes through a small HTTPS API and are cheap. Choose Service Bus when you need more behavior around messages."
+  },
+  {
+   "prompt": "Some messages keep failing, and you want to set them aside to inspect later. Which Service Bus feature helps?",
+   "options": [
+    "A session",
+    "A topic filter on the subscription",
+    "The dead-letter queue on the Service Bus entity",
+    "A visibility timeout on the lock"
+   ],
+   "correct": 2,
+   "explanation": "Service Bus adds a dead-letter queue for messages that keep failing. Storage Queues have no built-in dead-letter queue."
+  },
+  {
+   "prompt": "What is the main benefit of placing a queue between a producer and a consumer?",
+   "options": [
+    "Messages are always delivered exactly once",
+    "Both sides must be deployed together",
+    "A traffic spike fills the queue instead of the workers",
+    "The producer waits for each message to finish"
+   ],
+   "correct": 2,
+   "explanation": "The producer adds a message and carries on, and the consumer works at its own pace. Each side can scale and be deployed separately."
+  },
+  {
+   "prompt": "A consumer reads a Storage Queue message, then crashes before deleting it. What happens?",
+   "options": [
+    "The message is lost for good",
+    "The message moves to a dead-letter queue straight away",
+    "The message is deleted automatically",
+    "The message reappears after the visibility timeout"
+   ],
+   "correct": 3,
+   "explanation": "That behavior gives at-least-once delivery. Your code must cope with seeing the same message twice."
+  },
+  {
+   "prompt": "What is the difference between an event and a message?",
+   "options": [
+    "An event is larger than a message",
+    "A message needs no consumer, while an event needs exactly one",
+    "An event reports a fact, and a message requests work",
+    "An event is always delivered in order"
+   ],
+   "correct": 2,
+   "explanation": "The event sender does not care who listens. A message is a request for a particular consumer to do some work."
+  },
+  {
+   "prompt": "ShopKart wants to react whenever a new blob lands in a container, with no servers to run. Which service routes that event?",
+   "options": [
+    "Event Grid",
+    "Event Hubs",
+    "Logic Apps",
+    "Service Bus Premium"
+   ],
+   "correct": 0,
+   "explanation": "Event Grid routes discrete events from a source such as Blob Storage to a handler. Event Hubs is for high-volume streams, and Logic Apps is a workflow tool."
+  },
+  {
+   "prompt": "Page views from a shop must go to an analytics team that can replay them and read the stream independently of other readers. What fits?",
+   "options": [
+    "Event Grid with a web hook handler",
+    "A Storage Queue",
+    "A Logic App with a recurrence trigger",
+    "Event Hubs with a consumer group for each reader"
+   ],
+   "correct": 3,
+   "explanation": "Event Hubs holds a stream in partitions, keeps events for a retention period so readers can go back, and consumer groups let each application read the whole stream."
+  },
+  {
+   "prompt": "A team wants a low-code workflow that posts a message in Teams when a large order needs review. Which service fits?",
+   "options": [
+    "Event Hubs",
+    "Logic Apps",
+    "A Storage Queue",
+    "Azure Bastion"
+   ],
+   "correct": 1,
+   "explanation": "Logic Apps uses a visual designer, a trigger and actions, with connectors to services such as Teams and Outlook."
+  },
+  {
+   "prompt": "A team needs topics in Service Bus. What is the lowest tier that offers them?",
+   "options": [
+    "Standard",
+    "Basic",
+    "Free",
+    "Consumption"
+   ],
+   "correct": 0,
+   "explanation": "Basic has queues only. Standard adds topics, and Premium gives dedicated capacity and private endpoints."
+  }
+ ],
+ "Monitoring and governance": [
+  {
+   "prompt": "You want a storage account's resource logs in Log Analytics so you can query them with KQL. What do you need to create?",
+   "options": [
+    "A budget",
+    "A diagnostic setting",
+    "A resource lock on the account",
+    "A custom role with log permissions"
+   ],
+   "correct": 1,
+   "explanation": "Resource logs are not collected until you create a diagnostic setting, which names the workspace they go to."
+  },
+  {
+   "prompt": "What is the main difference between metrics and logs in Azure Monitor?",
+   "options": [
+    "Metrics are numbers in near real time, and logs are rich records",
+    "Metrics need a Log Analytics workspace, and logs do not need one",
+    "Metrics are only for virtual machines, and logs only for storage",
+    "Metrics are kept forever, and logs are never stored anywhere"
+   ],
+   "correct": 0,
+   "explanation": "Platform metrics are collected automatically and charted in Metrics Explorer. Logs arrive a little later and carry far more detail."
+  },
+  {
+   "prompt": "When an alert fires, you want the on-call engineer emailed and a webhook called. What do you attach to the alert rule?",
+   "options": [
+    "A diagnostic setting",
+    "An action group with email and webhook actions",
+    "A Policy assignment",
+    "A workbook"
+   ],
+   "correct": 1,
+   "explanation": "An action group is a reusable list of actions such as email, SMS or a webhook. Several alert rules can share it."
+  },
+  {
+   "prompt": "Someone deleted a resource on Friday evening. Where do you find who did it and when?",
+   "options": [
+    "Azure Advisor",
+    "A workbook",
+    "Defender for Cloud secure score",
+    "The Activity Log"
+   ],
+   "correct": 3,
+   "explanation": "The Activity Log records control plane operations such as create, change and delete, and who made them. It is kept for about 90 days unless you export it."
+  },
+  {
+   "prompt": "You want the platform to refuse any resource created outside approved regions, whoever tries. What do you use?",
+   "options": [
+    "A Reader role assignment on the subscription",
+    "Azure Policy assigned with the Deny effect for locations",
+    "A budget with an action group at the subscription",
+    "An Activity Log alert"
+   ],
+   "correct": 1,
+   "explanation": "RBAC controls who can act, but it cannot say which locations are allowed. Policy controls what the result may look like. An alert only reports after the fact."
+  },
+  {
+   "prompt": "You need a list of all virtual machines and public IPs across many subscriptions, in seconds. Which service fits?",
+   "options": [
+    "The Activity Log",
+    "Azure Monitor metrics",
+    "Azure Automation",
+    "Azure Resource Graph"
+   ],
+   "correct": 3,
+   "explanation": "Resource Graph is a fast query service over resource properties across subscriptions. It does not query log data."
+  },
+  {
+   "prompt": "You want a diagnostic setting created automatically on any new resource that lacks one. Which Policy effect do you use?",
+   "options": [
+    "Audit, which only flags non-compliance",
+    "Deny, which blocks the request",
+    "DeployIfNotExists, which creates the missing resource",
+    "Disabled, which switches the rule off"
+   ],
+   "correct": 2,
+   "explanation": "DeployIfNotExists creates a related resource when it is missing. Audit only flags non-compliance, and Deny blocks the request."
+  },
+  {
+   "prompt": "Your office has Linux servers that are not in Azure, and you want to patch them with Update Manager. What makes that possible?",
+   "options": [
+    "Azure Bastion",
+    "A NAT Gateway",
+    "A scale set",
+    "Azure Arc"
+   ],
+   "correct": 3,
+   "explanation": "Installing the Connected Machine agent makes the server appear in Azure as an Arc-enabled server. Arc brings the management to the machine and does not move the workload."
+  },
+  {
+   "prompt": "Every VM with the tag patch-group set to weekend must be patched on Saturday night, and new tagged VMs should join automatically. What do you use?",
+   "options": [
+    "A one-time update deployment run on each tagged VM",
+    "A budget alert on the tag",
+    "A maintenance configuration with a dynamic scope",
+    "A Log Analytics query"
+   ],
+   "correct": 2,
+   "explanation": "A maintenance configuration is a recurring window, and a dynamic scope picks machines by subscription, region or tag, so new machines join on their own."
+  },
+  {
+   "prompt": "Test VMs must stop every evening and start every morning. Which service runs that on a schedule?",
+   "options": [
+    "An Azure Automation runbook on a daily schedule",
+    "A Resource Graph query on a schedule",
+    "A Policy initiative with a Modify effect",
+    "A Log Analytics workbook with alerts"
+   ],
+   "correct": 0,
+   "explanation": "Runbooks written in PowerShell or Python start from a schedule, a webhook or by hand, and sign in with a managed identity."
+  }
+ ],
+ "Security services": [
+  {
+   "prompt": "A web app must read one secret from Key Vault, and you do not want to store any credential in the app. What is the best approach?",
+   "options": [
+    "Store a vault access key in the app's configuration settings",
+    "Give the app the Owner role on the subscription",
+    "Put the secret in an environment variable",
+    "Give the app a managed identity and a Secrets User role"
+   ],
+   "correct": 3,
+   "explanation": "A managed identity needs no stored password, and Key Vault Secrets User is the smallest role that lets the app read secrets."
+  },
+  {
+   "prompt": "You created a vault with RBAC authorization. As its creator, you cannot read a secret you stored. Why?",
+   "options": [
+    "Creating a vault gives you no data plane access by itself",
+    "Secrets can only be read by Microsoft support staff",
+    "The vault must be in a different region",
+    "Soft delete blocks every read for the first 24 hours"
+   ],
+   "correct": 0,
+   "explanation": "The control plane and the data plane are separate. You need a data role such as Key Vault Secrets Officer to manage secrets."
+  },
+  {
+   "prompt": "You want to make sure nobody, not even an administrator, can permanently delete a vault object during the retention period. What do you turn on?",
+   "options": [
+    "Purge protection with a retention period",
+    "Soft delete, which is optional",
+    "A resource lock set to ReadOnly",
+    "A diagnostic setting"
+   ],
+   "correct": 0,
+   "explanation": "Soft delete is always on and keeps deleted objects recoverable. Purge protection is optional, and it blocks permanent deletion until the retention period ends."
+  },
+  {
+   "prompt": "Spoke subnets must send their outbound traffic through a hub firewall. What do you add to each spoke subnet?",
+   "options": [
+    "A NAT Gateway",
+    "A user-defined route with the firewall as next hop",
+    "An application security group for the firewall",
+    "A service endpoint pointing at the firewall's subnet"
+   ],
+   "correct": 1,
+   "explanation": "A user-defined route with a next hop of the firewall's private IP sends the traffic through it."
+  },
+  {
+   "prompt": "ShopKart wants to allow outbound traffic only to one payment provider's domain name. Which service can filter by domain name?",
+   "options": [
+    "Azure Firewall, using an application rule",
+    "A network security group with an outbound rule",
+    "A Basic public IP",
+    "Azure Bastion"
+   ],
+   "correct": 0,
+   "explanation": "An NSG filters by address, port and protocol, and does not understand domain names. Azure Firewall application rules filter by domain."
+  },
+  {
+   "prompt": "You want to block SQL injection and cross-site scripting against a regional web app. What do you attach to Application Gateway?",
+   "options": [
+    "A DDoS plan",
+    "An Azure Firewall policy",
+    "A WAF policy",
+    "A NAT Gateway"
+   ],
+   "correct": 2,
+   "explanation": "A WAF works at layer 7 and reads HTTP requests. You attach a WAF policy to Application Gateway or to Front Door, and you do not deploy a WAF on its own."
+  },
+  {
+   "prompt": "You switch on a new WAF policy for a busy site. What is the safe way to start?",
+   "options": [
+    "Start in Prevention mode, and fix problems as soon as customers complain",
+    "Keep it in Detection mode for ever",
+    "Use Detection first, review the logs, then switch to Prevention",
+    "Delete all managed rules before switching it on"
+   ],
+   "correct": 2,
+   "explanation": "Detection only logs matches. Reviewing the logs and adding exclusions first avoids blocking legitimate customers."
+  },
+  {
+   "prompt": "Which statement about DDoS Protection and a WAF is correct?",
+   "options": [
+    "A WAF protects against volumetric attacks on public IPs at layer 4",
+    "DDoS Protection works at layers 3 and 4, and a WAF at layer 7",
+    "DDoS Protection reads HTTP requests for SQL injection",
+    "Both only protect traffic inside a virtual network"
+   ],
+   "correct": 1,
+   "explanation": "They complement each other. Basic infrastructure protection is on by default for Azure services, and paid DDoS plans add tuning, metrics and support."
+  },
+  {
+   "prompt": "You need a list of misconfigurations in your subscription and a score that improves as you fix them. Which service fits?",
+   "options": [
+    "Microsoft Sentinel",
+    "Azure Monitor workbooks and dashboards",
+    "Azure Firewall",
+    "Microsoft Defender for Cloud"
+   ],
+   "correct": 3,
+   "explanation": "Defender for Cloud covers posture with recommendations and the secure score. Sentinel is for collecting signals and investigating incidents."
+  },
+  {
+   "prompt": "A security team wants to collect sign-in logs and alerts from many sources, group them into incidents and run automated responses. What do they use?",
+   "options": [
+    "Defender for Cloud secure score",
+    "Azure Policy",
+    "Microsoft Sentinel",
+    "Azure Advisor"
+   ],
+   "correct": 2,
+   "explanation": "Sentinel is a cloud-native SIEM and SOAR. Analytics rules raise incidents, and playbooks built on Logic Apps automate the response."
+  }
+ ],
+ "Infrastructure as code on Azure": [
+  {
+   "prompt": "You want to see what a Bicep deployment would change before you run it. What do you use?",
+   "options": [
+    "what-if, which previews the changes",
+    "Complete mode",
+    "decompile",
+    "A parameter file"
+   ],
+   "correct": 0,
+   "explanation": "what-if previews the changes without making any. Complete mode would actually delete resources, and decompile converts an ARM template into Bicep."
+  },
+  {
+   "prompt": "A Bicep file is deployed in complete mode to a resource group. What happens to resources in the group that are not in the file?",
+   "options": [
+    "They are left alone",
+    "They are moved to another group",
+    "They are tagged as unmanaged",
+    "They are deleted from the resource group"
+   ],
+   "correct": 3,
+   "explanation": "Incremental mode, the default, adds and updates what is in the file. Complete mode also deletes anything that is not in the file, so use it with care."
+  },
+  {
+   "prompt": "What is the relationship between Bicep and ARM templates?",
+   "options": [
+    "Bicep compiles to an ARM template that Resource Manager deploys",
+    "Bicep replaces Azure Resource Manager as the control plane",
+    "Bicep is only used for Terraform state",
+    "ARM templates are converted to Terraform first"
+   ],
+   "correct": 0,
+   "explanation": "Both end up as the same ARM deployment. Bicep has a shorter, cleaner syntax and editor support."
+  },
+  {
+   "prompt": "You deploy the same declarative file twice and nothing changes the second time. What is this property called?",
+   "options": [
+    "Drift",
+    "Incremental mode",
+    "Rehydration",
+    "Idempotency"
+   ],
+   "correct": 3,
+   "explanation": "Declarative files state the end result, so deploying again with no changes does nothing. Drift is when someone changes a setting by hand."
+  },
+  {
+   "prompt": "Production needs a larger SKU than development, using the same Bicep file. What do you use?",
+   "options": [
+    "A full copy of the Bicep file for each environment",
+    "A separate parameter file for each environment",
+    "A different resource group name only",
+    "An output value"
+   ],
+   "correct": 1,
+   "explanation": "Parameters take values at deployment time, and a parameter file supplies different values for each environment."
+  },
+  {
+   "prompt": "You want to reuse the same pattern, such as a standard storage account, across several projects. Which Bicep building block helps?",
+   "options": [
+    "An output",
+    "A variable",
+    "A what-if run",
+    "A module"
+   ],
+   "correct": 3,
+   "explanation": "Modules let one file call another, so you can reuse a pattern across projects."
+  },
+  {
+   "prompt": "A Bicep file needs a database administrator password. What is the right approach?",
+   "options": [
+    "Write it into the Bicep file as a plain variable value",
+    "Commit it to Git in a separate text file",
+    "Use a secure parameter, or read it from Key Vault",
+    "Put it in a tag on the resource group"
+   ],
+   "correct": 2,
+   "explanation": "Secrets never go in the files. Secure parameters keep the value out of logs and deployment history, or you can reference Key Vault."
+  },
+  {
+   "prompt": "Where should a team keep Terraform state for Azure resources?",
+   "options": [
+    "On one engineer's laptop, in the project folder",
+    "In a remote backend, such as a blob container",
+    "In the Git repository, next to the code it describes",
+    "In a resource tag on each deployed resource"
+   ],
+   "correct": 1,
+   "explanation": "State can hold sensitive values and must be shared safely. A blob container supports locking, so two people cannot apply at once."
+  },
+  {
+   "prompt": "A team works only in Azure, wants the fastest support for new features and does not want to manage a state file. What fits?",
+   "options": [
+    "Terraform with the azurerm provider",
+    "Portal clicks only",
+    "Bicep",
+    "ARM templates written by hand"
+   ],
+   "correct": 2,
+   "explanation": "Bicep is Azure only and has no state file, because Resource Manager already knows what was deployed. It is usually first to support new features."
+  },
+  {
+   "prompt": "A team also manages an outside DNS provider and a third-party monitoring service in the same workflow. Which tool fits?",
+   "options": [
+    "Bicep",
+    "Terraform, with providers for many platforms",
+    "Azure CLI scripts only",
+    "Cloud Shell"
+   ],
+   "correct": 1,
+   "explanation": "Terraform uses providers to talk to many platforms. Its preview command is terraform plan, which is like what-if in Bicep."
+  }
+ ],
+ "Cost, reliability and the Well-Architected way": [
+  {
+   "prompt": "You want a discount on compute, but your team may change VM sizes and regions over the next year. Which option fits best?",
+   "options": [
+    "A reservation for one VM size",
+    "Spot virtual machines",
+    "A savings plan on hourly compute spend",
+    "Pay as you go"
+   ],
+   "correct": 2,
+   "explanation": "A savings plan commits to hourly spend and applies across eligible compute, sizes and regions. A reservation is tied to one resource type, size and region."
+  },
+  {
+   "prompt": "A company owns Windows Server licenses with Software Assurance. How can it lower the cost of Azure VMs?",
+   "options": [
+    "A Spot VM for the database",
+    "A larger VM size with more cores",
+    "Standard public IPs on every VM",
+    "Azure Hybrid Benefit for existing licenses"
+   ],
+   "correct": 3,
+   "explanation": "Hybrid Benefit lets you reuse licenses you already own, so you stop paying for the license part of the price. You can combine it with reservations or savings plans."
+  },
+  {
+   "prompt": "Which workload is a good fit for Spot virtual machines?",
+   "options": [
+    "The checkout service during a sale",
+    "A production database for orders",
+    "A batch job that can be interrupted",
+    "A domain controller for the whole office"
+   ],
+   "correct": 2,
+   "explanation": "Spot uses spare capacity at a steep discount, but Azure can evict the VM. Never use it for checkout."
+  },
+  {
+   "prompt": "You deallocate a VM. Which costs continue?",
+   "options": [
+    "The compute charges for the VM and its size",
+    "The disks and the public IP address",
+    "Nothing, because everything stops once it is deallocated",
+    "Only the Azure Monitor charges"
+   ],
+   "correct": 1,
+   "explanation": "Deallocating stops compute charges. Disks and public IPs are still billed, so delete what you do not need."
+  },
+  {
+   "prompt": "A budget reaches 100 percent of its amount. What happens to your resources by default?",
+   "options": [
+    "Nothing, as a budget only sends notifications",
+    "They are stopped automatically once the limit is hit",
+    "They are deleted",
+    "New resources are blocked by Policy"
+   ],
+   "correct": 0,
+   "explanation": "A budget only notifies unless you connect an action group to automation. Azure Policy is what enforces configuration."
+  },
+  {
+   "prompt": "Cost analysis cannot tell which team owns spending. Resource groups have the right tags, but the resources inside do not. What is the likely cause, and what helps?",
+   "options": [
+    "Tags are not inherited, so use Policy to copy them",
+    "Tags are inherited, so wait a few hours for the sync",
+    "Cost analysis ignores all tags",
+    "Tags work only on subscriptions, so move the resources"
+   ],
+   "correct": 0,
+   "explanation": "A tag on a resource group does not appear on its resources automatically. Policy can require a tag or copy it down."
+  },
+  {
+   "prompt": "What do RPO and RTO mean?",
+   "options": [
+    "RPO is acceptable downtime, and RTO is acceptable data loss",
+    "RPO is the size of the backup, and RTO is the retention period",
+    "RPO is acceptable data loss, and RTO is acceptable downtime",
+    "RPO is the recovery region, and RTO is the vault name"
+   ],
+   "correct": 2,
+   "explanation": "Shorter targets cost more, so the business should set them for each workload before you choose any tool."
+  },
+  {
+   "prompt": "An engineer accidentally deletes data on a VM that is replicated to another region. Which feature lets you get the data back?",
+   "options": [
+    "Site Recovery replication alone",
+    "Azure Backup",
+    "Availability zones",
+    "A zone-redundant load balancer"
+   ],
+   "correct": 1,
+   "explanation": "Replication copies the deletion everywhere. Backup keeps earlier recovery points that you can go back to."
+  },
+  {
+   "prompt": "A whole region is unavailable, and the checkout tier must come up in another region. Which service replicates running VMs for this?",
+   "options": [
+    "Azure Backup with geo-redundant storage",
+    "Availability sets in the primary region",
+    "Update Manager with a maintenance window",
+    "Azure Site Recovery, with a recovery plan in the second region"
+   ],
+   "correct": 3,
+   "explanation": "Site Recovery replicates VMs to another region continuously. Rehearse with a test failover in an isolated network, because an untested plan is only a hope."
+  },
+  {
+   "prompt": "Which list contains the five pillars of the Well-Architected Framework?",
+   "options": [
+    "Reliability, security, cost optimization, operational excellence, performance efficiency",
+    "Availability, security, cost management, governance, performance efficiency",
+    "Compute, storage, networking, identity, monitoring",
+    "Reliability, scalability, compliance, support, operations, performance"
+   ],
+   "correct": 0,
+   "explanation": "The pillars are used as a checklist before a big release. Every design trades them against each other, for example a multi-region design raises reliability and cost together."
+  }
+ ],
+ "Capstone project": [
+  {
+   "prompt": "A small team wants to run ShopKart's web app with the least operational work and no VMs to patch. Which option fits best?",
+   "options": [
+    "Virtual machines in a scale set",
+    "Azure Kubernetes Service",
+    "Azure Firewall",
+    "Azure Container Apps, with scale rules and ingress"
+   ],
+   "correct": 3,
+   "explanation": "The platform manages servers and scaling. VMs leave patching to you, and AKS adds cluster operations."
+  },
+  {
+   "prompt": "ShopKart's steady web tier runs all day, but thumbnail creation and receipts come in bursts. What is a sensible mix?",
+   "options": [
+    "Containers or VMs for the core, Functions for bursts",
+    "Everything on Functions, including the steady web tier",
+    "Everything on one large VM in a single zone",
+    "Everything on AKS with no scaling"
+   ],
+   "correct": 0,
+   "explanation": "Real systems mix them. Functions suit event-driven, spiky work, and a steady core often costs less on provisioned compute."
+  },
+  {
+   "prompt": "The VM version of ShopKart must keep serving if one datacenter fails. What design do you use?",
+   "options": [
+    "A scale set across three zones behind a Standard Load Balancer",
+    "Two VMs in a single zone behind a Standard load balancer, with backups",
+    "One large VM with a Premium SSD",
+    "A single zone with a snapshot"
+   ],
+   "correct": 0,
+   "explanation": "Zones protect against a datacenter failure. Keep enough capacity so two zones can carry the full load."
+  },
+  {
+   "prompt": "The VM version needs path routing for /api and a web application firewall in the region. What do you use instead of a plain load balancer?",
+   "options": [
+    "NAT Gateway on the web subnet",
+    "Traffic Manager with Weighted routing",
+    "Azure DNS with an alias record",
+    "Application Gateway with path rules and a WAF"
+   ],
+   "correct": 3,
+   "explanation": "Application Gateway works at layer 7 with path routing, TLS termination and a WAF. Load Balancer sees only IPs and ports."
+  },
+  {
+   "prompt": "Administrators need to manage ShopKart's VMs, which have no public IP. What gives them access without opening port 22 to the internet?",
+   "options": [
+    "A NAT Gateway",
+    "A public load balancer rule",
+    "A service endpoint",
+    "Azure Bastion"
+   ],
+   "correct": 3,
+   "explanation": "Bastion gives browser-based SSH and RDP over TLS. NAT Gateway handles outbound traffic only."
+  },
+  {
+   "prompt": "ShopKart's web app needs a database password and a payment key. How do you give it access without storing credentials in code?",
+   "options": [
+    "Put them in the Bicep file as plain parameters",
+    "Store them in Key Vault, and give the app a managed identity",
+    "Keep them in the app settings as plain text values, per environment",
+    "Email them to the team and paste them in at each deploy"
+   ],
+   "correct": 1,
+   "explanation": "No password is stored anywhere. The identity gets the smallest role that works, scoped to one vault."
+  },
+  {
+   "prompt": "ShopKart's database must be reachable only from the virtual network. What do you set up?",
+   "options": [
+    "A public endpoint with a long password",
+    "A private endpoint, a private DNS zone, public access off",
+    "A NAT Gateway for the data subnet",
+    "A Basic public IP with an NSG allowing only office addresses"
+   ],
+   "correct": 1,
+   "explanation": "A private endpoint puts the service on a private IP, and the DNS zone makes its normal name resolve to it."
+  },
+  {
+   "prompt": "Shoppers on two continents say pages are slow, and the team also wants a firewall at the edge. What do they add?",
+   "options": [
+    "Traffic Manager with the Priority method",
+    "An internal load balancer",
+    "Azure Front Door with a WAF policy",
+    "A larger OS disk"
+   ],
+   "correct": 2,
+   "explanation": "Front Door is a global layer 7 entry point with caching, a WAF and fast failover. Traffic Manager works only at the DNS layer."
+  },
+  {
+   "prompt": "When an order is placed, inventory, email and analytics must each receive it, and checkout must not wait. What do you use?",
+   "options": [
+    "A single Storage Queue shared by all three services",
+    "A Service Bus topic with a subscription for each",
+    "A shared database table",
+    "A timer-triggered function"
+   ],
+   "correct": 1,
+   "explanation": "A topic gives each subscription its own copy of the message, and checkout carries on at once."
+  },
+  {
+   "prompt": "The platform team wants every resource to carry a cost center tag and sit in approved regions. What do they use?",
+   "options": [
+    "A budget on each resource group with alerts",
+    "A Reader role assignment",
+    "Azure Policy at subscription level",
+    "An Activity Log alert"
+   ],
+   "correct": 2,
+   "explanation": "RBAC controls who can act. Policy controls what resources may look like, and it can require or copy tags and restrict locations."
+  }
+ ]
+}
