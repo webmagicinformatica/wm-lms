@@ -755,10 +755,10 @@
     "A larger OS disk and more memory on the web servers",
     "A second database that holds a copy of the same data",
     "Moving the pages to Archive storage",
-    "Azure Cache for Redis, using cache-aside with a TTL on items"
+    "Azure Managed Redis, using cache-aside with a TTL on items"
    ],
    "correct": 3,
-   "explanation": "The app checks the cache first and reads the database only on a miss. A TTL means a changed price does not stay wrong for ever."
+   "explanation": "The app checks the cache first and reads the database only on a miss. A TTL means a changed price does not stay wrong forever."
   },
   {
    "prompt": "Orders and payments need joins and transactions. Which service fits that data best?",
@@ -887,12 +887,12 @@
    "prompt": "A team wants managed rule sets and bot protection for the WAF on Front Door. Which tier do they need?",
    "options": [
     "Standard",
-    "Classic",
+    "Any tier, because all tiers include the same WAF features",
     "Basic",
     "Premium"
    ],
    "correct": 3,
-   "explanation": "Premium adds managed rule sets, bot protection and Private Link to origins. Standard supports custom rules. The classic tier is retired."
+   "explanation": "Premium adds managed rule sets, bot protection and Private Link to origins. Standard supports custom rules. Front Door (classic) no longer accepts new profiles and retires in March 2027."
   }
  ],
  "Containers and serverless": [
@@ -1302,7 +1302,7 @@
    "prompt": "You switch on a new WAF policy for a busy site. What is the safe way to start?",
    "options": [
     "Start in Prevention mode, and fix problems as soon as customers complain",
-    "Keep it in Detection mode for ever",
+    "Keep it in Detection mode forever",
     "Use Detection first, review the logs, then switch to Prevention",
     "Delete all managed rules before switching it on"
    ],

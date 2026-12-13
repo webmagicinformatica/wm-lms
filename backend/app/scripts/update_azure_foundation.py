@@ -105,18 +105,45 @@ async def main() -> None:
         stats = {"quizzes": 0, "questions": 0, "labs new": 0, "labs updated": 0}
         owner_id = course.instructor_id
 
-        # One quiz per section, after the lessons.
+        # Guided labs, after each section's lessons.
+        existing = {a.lab.title: a for a in course.lab_attachments}
+        lab_orders: dict = {}
+        for a in course.lab_attachments:
+            if a.section_id:
+                lab_orders.setdefault(a.section_id, []).append(a.order)
+        for title, items in labs.items():
+            section = by_title[title]
+            start = max((link.order for link in section.lesson_links), default=-1) + 1
+            for i, spec in enumerate(items):
+                attachment = existing.get(spec["title"])
+                if attachment is None:
+                    lab = Lab(instructor_id=owner_id, title=spec["title"])
+                    db.add(lab)
+                    await db.flush()
+                    db.add(CourseLabAttachment(course_id=course.id, lab_id=lab.id, section_id=section.id, order=start + i))
+                    lab_orders.setdefault(section.id, []).append(start + i)
+                    stats["labs new"] += 1
+                else:
+                    lab = attachment.lab
+                    stats["labs updated"] += 1
+                lab.description = spec["html"]
+                lab.duration_seconds = spec["minutes"] * 60
+                lab.is_preview = spec.get("key") == "setup"
+
+        # One quiz per section, last in the section (after the lessons and the lab).
         for title, qs in quizzes.items():
             section = by_title[title]
             quiz_title = f"{title}: Section Quiz"
             link = next((q for q in section.quiz_links if q.quiz.title == quiz_title), None)
+            last = max([ll.order for ll in section.lesson_links] + lab_orders.get(section.id, [-1]), default=-1)
             if link is None:
                 quiz = Quiz(instructor_id=owner_id, title=quiz_title)
                 db.add(quiz)
                 await db.flush()
-                db.add(SectionQuiz(section_id=section.id, quiz_id=quiz.id, order=len(section.quiz_links)))
+                db.add(SectionQuiz(section_id=section.id, quiz_id=quiz.id, order=last + 1))
             else:
                 quiz = link.quiz
+                link.order = last + 1
             quiz.description = f"Ten questions on “{title}”, each answer explained."
             quiz.duration_seconds = 15 * 60
             old = sorted((await db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id))).all(), key=lambda q: q.order)
@@ -131,26 +158,6 @@ async def main() -> None:
                     db.add(row)
                 stats["questions"] += 1
             stats["quizzes"] += 1
-
-        # Guided labs, after each section's lessons.
-        existing = {a.lab.title: a for a in course.lab_attachments}
-        for title, items in labs.items():
-            section = by_title[title]
-            start = max((link.order for link in section.lesson_links), default=-1) + 1
-            for i, spec in enumerate(items):
-                attachment = existing.get(spec["title"])
-                if attachment is None:
-                    lab = Lab(instructor_id=owner_id, title=spec["title"])
-                    db.add(lab)
-                    await db.flush()
-                    db.add(CourseLabAttachment(course_id=course.id, lab_id=lab.id, section_id=section.id, order=start + i))
-                    stats["labs new"] += 1
-                else:
-                    lab = attachment.lab
-                    stats["labs updated"] += 1
-                lab.description = spec["html"]
-                lab.duration_seconds = spec["minutes"] * 60
-                lab.is_preview = spec.get("key") == "setup"
 
         await db.commit()
         print(f"{SLUG}: page copy, {len(page['tools'])} tools, cover, preview lesson; " + ", ".join(f"{v} {k}" for k, v in stats.items()))
