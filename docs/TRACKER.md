@@ -135,7 +135,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | P9-01 | done | Remove every "free videos on YouTube" promotion from the site: instructor card link (course page, lesson/quiz/lab sidebars), first-lesson and certificate prompts, Certificates page and dashboard cards, the "Free lessons on YouTube" button on the courses-paused home, and the admin YouTube link field | Frontend | Claude (#155) |
-| P9-02 | todo | Premium includes every course; individual courses stay on sale; a "Premium is better value" pop-up before buying one course (plan to come, owner decisions first) | Full stack | Claude |
+| P9-00 | done | Decisions (owner, 13 Dec): Premium includes every course at ₹499/month (auto-pay or 30-day pass) and ₹2,999/year; the plan is called just "Premium" (not "Premium Career"), with its benefits on the homepage; Hindi narration in Hinglish with the free Kokoro Hindi voice; streamlining starts with a review page the owner ticks | Decision | You |
+| P9-06 | done | Menu: "Premium" becomes a plain "Pricing" item (no highlight) for everyone while Premium is sold; Mock tests leaves the top menu (it stays under Learn → Certifications) | Frontend | Claude (#156) |
+| P9-02 | todo | Premium includes every course (prices ₹499 / ₹2,999, rename to "Premium" everywhere incl. emails and the plan name, homepage benefits section, /premium and course page copy); individual courses stay on sale with a "Premium is better value" pop-up before buying one | Full stack | Claude |
 | P9-03 | todo | Video player: captions off by default; renderer stops burning captions into the picture; re-render the videos that have them | Full stack | Claude |
 | P9-04 | todo | English + Hindi narration and captions per lesson, with a language picker in the player | Full stack | Claude |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
