@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireRole } from "@/lib/dal";
 import { apiFetch } from "@/lib/api-client";
 import { isCourseAILive, lessonBadge, type CourseAI, type LessonBadge } from "@/lib/course-studio";
@@ -21,13 +22,29 @@ import { ConfirmSubmitButton } from "@/components/ui/confirm-submit-button";
  * tool: studio off, not allowed, or the endpoint failing must never break
  * the editor itself.
  */
-async function loadCourseAI(courseId: string): Promise<CourseAI | null> {
+async function loadCourseAI(courseId: string): Promise<{ ai: CourseAI | null; off: boolean }> {
   try {
     const ai = await apiFetch<CourseAI>(`/api/admin/course-studio/courses/${courseId}/ai`);
-    return ai?.enabled ? ai : null;
+    // Studio switched off: the tools stay hidden, but the admin is told where to turn them on.
+    return ai?.enabled ? { ai, off: false } : { ai: null, off: true };
   } catch {
-    return null;
+    return { ai: null, off: false };
   }
+}
+
+/** Shown to admins in the curriculum while the AI course studio is switched off. */
+function AIOffCard() {
+  return (
+    <div className="flex min-w-0 flex-col gap-1.5 rounded-lg border border-dashed border-accent/40 bg-accent/5 p-3 text-sm">
+      <p className="font-medium">AI tools are switched off</p>
+      <p className="text-xs text-muted">
+        Turn on the AI course studio to fill empty lessons, add sections and make videos with AI from here.
+      </p>
+      <Link href="/admin/course-studio/settings" className="inline-flex min-h-10 w-fit items-center text-sm font-medium text-accent hover:text-accent-hover">
+        Turn it on in Settings →
+      </Link>
+    </div>
+  );
 }
 
 export default async function EditCoursePage({
@@ -40,15 +57,16 @@ export default async function EditCoursePage({
   const session = await requireRole("ADMIN", "INSTRUCTOR");
   const { id } = await params;
   const { error, item } = await searchParams;
-  const [course, categories, libraryLessons, libraryLabs, libraryQuizzes, analytics, ai] = await Promise.all([
+  const [course, categories, libraryLessons, libraryLabs, libraryQuizzes, analytics, aiState] = await Promise.all([
     apiFetch<CourseDetail>(`/api/courses/${id}`),
     apiFetch<Category[]>("/api/catalog/categories"),
     apiFetch<LibraryLesson[]>("/api/content/lessons"),
     apiFetch<LibraryLab[]>("/api/content/labs"),
     apiFetch<LibraryQuiz[]>("/api/content/quizzes"),
     apiFetch<CourseAnalytics>(`/api/courses/${id}/analytics`),
-    session.role === "ADMIN" ? loadCourseAI(id) : Promise.resolve(null),
+    session.role === "ADMIN" ? loadCourseAI(id) : Promise.resolve({ ai: null, off: false }),
   ]);
+  const ai = aiState.ai;
 
   const editPath = `/instructor/courses/${course.id}/edit`;
   const tree = buildCurriculumTree(course);
@@ -169,6 +187,8 @@ export default async function EditCoursePage({
                         addSectionHref={`${editPath}?tab=curriculum&item=ai-section`}
                         addSectionSelected={aiSection}
                       />
+                    ) : aiState.off ? (
+                      <AIOffCard />
                     ) : undefined
                   }
                 />

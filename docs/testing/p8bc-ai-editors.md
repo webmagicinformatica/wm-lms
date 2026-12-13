@@ -72,3 +72,10 @@ tests (3 new assertions), 49 passed / 18 skipped in the full suite, tsc, eslint 
 
 These fixes change little on screen. The screenshots in this folder were taken before them; the visible changes are
 the outline list on New course and the readable description in Improve with AI.
+
+## Follow-up: AI tools off (P8-17)
+
+While the studio was off, the editor hid every AI tool without saying why, and the owner couldn't find them. Admins now
+see an "AI tools are switched off" card in the curriculum, linking to Settings. Instructors see nothing new.
+Checks: tsc and eslint are clean. Playwright at 1366 and 375 px shows no horizontal scroll, no console errors and a
+40 px tap target (`desktop-editor-aioff.png`, `phone-editor-aioff.png`).

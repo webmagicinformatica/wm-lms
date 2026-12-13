@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 130 | 1 | 5 | 19 |
+| 131 | 1 | 5 | 19 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -146,6 +146,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-14 | done | 8c backend: path/certification proposals (goal → courses + copy + missing courses; improve; domain map) on the studio engine (PR #149) | Backend | Claude |
 | P8-15 | done | 8c UI: Start with AI on new path/certification, proposal review, Create missing course with AI, Improve with Keep/Discard, domain coverage map (PR #149) | Frontend | Claude |
 | P8-16 | done | 8b/8c docs, tests, screenshots, independent review (PR #149) | Docs | Claude |
+| P8-17 | done | Owner request (13 Dec): "can't find any of the AI settings" in the course editor. While the studio is off, admins now see an "AI tools are switched off · Turn it on in Settings" card in the curriculum (PR #150) | Frontend | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
 
