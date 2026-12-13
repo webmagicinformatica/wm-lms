@@ -66,7 +66,9 @@ export default async function EditCoursePage({
       for (const lesson of section.lessons) {
         const badge = lessonBadge(ai.lessons[lesson.id]);
         if (badge) badges[`lesson:${lesson.id}`] = badge;
-        if (empty.has(lesson.id) && !emptyLessons.some((l) => l.id === lesson.id)) {
+        // Lessons the AI is already writing aren't offered again.
+        const busy = ["queued", "running"].includes(ai.lessons[lesson.id]?.status ?? "");
+        if (empty.has(lesson.id) && !busy && !emptyLessons.some((l) => l.id === lesson.id)) {
           emptyLessons.push({ id: lesson.id, title: lesson.title });
         }
       }

@@ -31,7 +31,7 @@ export function NewWithAiLayout({
     <AdminPage
       title={`New ${meta.noun}`}
       description={
-        <Link href={meta.adminBase} className="text-accent hover:text-accent-hover">
+        <Link href={meta.adminBase} className="inline-flex min-h-10 items-center text-accent hover:text-accent-hover sm:min-h-0">
           ← All {kind === "path" ? "learning paths" : "certifications"}
         </Link>
       }

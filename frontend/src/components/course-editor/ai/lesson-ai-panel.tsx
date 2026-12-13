@@ -176,7 +176,7 @@ export function LessonAIPanel({
               {ai?.render_status === "done" && seconds ? ` · ${seconds}` : ""}
             </span>
             {rendering && ai?.render_run_url && (
-              <a href={ai.render_run_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-accent hover:text-accent-hover">
+              <a href={ai.render_run_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-1 text-accent hover:text-accent-hover">
                 Watch the render <ExternalLinkIcon className="h-3 w-3" />
               </a>
             )}

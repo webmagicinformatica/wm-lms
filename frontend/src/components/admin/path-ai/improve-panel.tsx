@@ -317,10 +317,10 @@ export function ImprovePanel({
           )}
 
           <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:flex-row sm:items-center sm:px-8">
-            <p className="text-sm text-muted sm:mr-auto" aria-live="polite">
+            <p className="min-w-0 flex-1 text-sm text-muted" aria-live="polite">
               {keptCount === 0 ? "Nothing ticked to keep." : `${keptCount} ${keptCount === 1 ? "change" : "changes"} will be saved.`}
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex shrink-0 gap-2">
               <button
                 type="button"
                 className={`${BTN_SECONDARY} flex-1 sm:flex-none`}

@@ -77,8 +77,8 @@ function AddSection({ domain, courses }: { domain: string; courses: CourseChoice
 function DomainRow({ d, courses }: { d: MappedDomain; courses: CourseChoice[] }) {
   return (
     <li
-      className={`grid min-w-0 grid-cols-1 gap-3 border-b border-border px-4 py-3 last:border-b-0 md:grid-cols-[minmax(0,1fr)_5rem_minmax(0,1.4fr)] md:items-start ${
-        d.uncovered ? "border-l-4 border-l-warning bg-warning/5" : ""
+      className={`grid min-w-0 grid-cols-1 gap-3 border-b border-border px-4 py-3 last:border-b-0 md:grid-cols-[minmax(0,1fr)_5rem_minmax(0,1.4fr)] md:items-start border-l-4 ${
+        d.uncovered ? "border-l-warning bg-warning/5" : "border-l-transparent"
       }`}
     >
       <div className="flex min-w-0 flex-wrap items-baseline gap-2">
@@ -272,7 +272,7 @@ export function DomainsPanel({
           </div>
 
           <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-surface">
-            <div className="hidden grid-cols-[minmax(0,1fr)_5rem_minmax(0,1.4fr)] gap-3 border-b border-border bg-background px-4 py-2 text-xs font-semibold uppercase tracking-wide text-muted md:grid">
+            <div className="hidden grid-cols-[minmax(0,1fr)_5rem_minmax(0,1.4fr)] gap-3 border-b border-l-4 border-border border-l-transparent bg-background px-4 py-2 text-xs font-semibold uppercase tracking-wide text-muted md:grid">
               <span>Domain</span>
               <span className="text-right">Weight</span>
               <span>Covered by</span>
@@ -289,12 +289,12 @@ export function DomainsPanel({
           </div>
 
           <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:flex-row sm:items-center sm:px-8">
-            <p className="text-sm text-muted sm:mr-auto">
+            <p className="min-w-0 flex-1 text-sm text-muted">
               {current.length > 0
-                ? `Saving replaces the ${current.length} domains saved on Exam details.`
+                ? `Saving replaces the ${current.length === 1 ? "domain" : `${current.length} domains`} saved on Exam details.`
                 : "Saving adds these domains to Exam details."}
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex shrink-0 gap-2">
               <button
                 type="button"
                 className={`${BTN_SECONDARY} flex-1 sm:flex-none`}

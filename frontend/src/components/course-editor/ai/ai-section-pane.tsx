@@ -117,7 +117,7 @@ export function AISectionPane({ courseId, jobs, perLesson }: { courseId: string;
       ))}
 
       {waiting ? (
-        <details className={`${card} group`}>
+        <details className="min-w-0 rounded-lg border border-border bg-surface px-4 py-2 shadow-sm open:pb-4">
           <summary className="flex min-h-10 cursor-pointer items-center text-sm font-semibold marker:text-muted">
             Start another section with AI
           </summary>

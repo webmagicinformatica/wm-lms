@@ -481,12 +481,12 @@ export function BuildReview({
       </div>
 
       <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:flex-row sm:items-center sm:px-8">
-        <p className="text-sm text-muted sm:mr-auto">
+        <p className="min-w-0 flex-1 text-sm text-muted">
           Creates a <strong className="font-medium text-foreground">draft</strong> {meta.noun} with {included.length}{" "}
           {included.length === 1 ? "course" : "courses"}. Nothing is published.
           {kind === "path" && " It starts as a Technology path; switch it to a Career Track on Details if it is one."}
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex shrink-0 gap-2">
           <button type="button" className={`${BTN_SECONDARY} flex-1 sm:flex-none`} onClick={() => setDiscardOpen(true)} disabled={creating}>
             Discard
           </button>
