@@ -163,14 +163,23 @@ async def _start(
     with the course row locked; the caller commits."""
     item = await _lesson_item(db, course.id, lesson.id, lock=True)
     feedback = (feedback or "").strip() or None
-    if item is not None and item.status == "running":
-        raise _conflict("AI is working on this lesson right now. Try again when the current step finishes.")
-    if item is not None and item.status == "queued":
-        if item.mode != mode:
-            raise _conflict(f"This lesson is already queued for {MODE_NAMES.get(item.mode, item.mode)}. Wait for it to finish.")
-        if feedback:
-            item.feedback = feedback
-        return item  # already queued for this
+    job = None
+    if item is not None:
+        job = await db.scalar(
+            select(CourseGenJob).where(CourseGenJob.id == item.job_id).with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        stopped = job.status in STOPPED_STATUSES  # its queued work will never run
+        if item.status == "running" and not stopped:
+            raise _conflict("AI is working on this lesson right now. Try again when the current step finishes.")
+        if item.status == "queued" and not stopped:
+            if item.mode != mode:
+                raise _conflict(
+                    f"This lesson is already queued for {MODE_NAMES.get(item.mode, item.mode)}. Wait for it to finish."
+                )
+            if feedback:
+                item.feedback = feedback
+            return item  # already queued for this
     if mode == "fill" and not lesson_is_empty(lesson):
         raise _conflict("This lesson already has content. Use Improve to change it.")
     if mode in ("video", "improve") and not lesson_text(lesson).strip():
@@ -188,19 +197,15 @@ async def _start(
             title=lesson.title[:255], goals=[], lesson_id=lesson.id,
         )
         db.add(item)
-    else:
-        job = await db.scalar(
-            select(CourseGenJob).where(CourseGenJob.id == item.job_id).with_for_update()
-            .execution_options(populate_existing=True)
-        )
-        if job.status in STOPPED_STATUSES:
-            # A render in flight finds its blobs by the item's job, so it stays put.
-            if render.render_in_flight(item):
-                raise _conflict("This lesson's video is being rendered. Wait for it to finish.")
-            job = await _editor_job(db, course, admin)
-            item.job_id = job.id
-            item.section_index = 0
-            item.position = await _next_position(db, job)
+    elif job.status in STOPPED_STATUSES:
+        # Move the item into the editor job. A render in flight finds its
+        # blobs by the item's job, so then it stays put.
+        if render.render_in_flight(item):
+            raise _conflict("This lesson's video is being rendered. Wait for it to finish.")
+        job = await _editor_job(db, course, admin)
+        item.job_id = job.id
+        item.section_index = 0
+        item.position = await _next_position(db, job)
     _reopen(job)
     item.mode = mode
     item.step = steps_for(item.kind, mode)[0]
@@ -366,7 +371,9 @@ async def fill_empty(course_id: UUID, admin: User = Admin, db: AsyncSession = De
                 continue
             item = await _lesson_item(db, course.id, lesson.id)
             if item is not None and item.status in ("queued", "running"):
-                continue
+                job_status = await db.scalar(select(CourseGenJob.status).where(CourseGenJob.id == item.job_id))
+                if job_status not in STOPPED_STATUSES:
+                    continue  # already has work on the way
             try:
                 await _start(db, course, lesson, "fill", None, admin)
             except HTTPException:
