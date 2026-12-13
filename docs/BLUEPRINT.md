@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 15** · 13 Dec 2026
+**Version 16** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -467,6 +467,51 @@ spends from the same studio limits.
   - Course matching uses titles, descriptions and section/lesson titles, so the model never invents course ids:
     ids are checked against the database before anything is saved.
 
+### Phase 8d · Autopilot: daily videos and YouTube upload · improved before building (v16)
+
+Owner (13 Dec): "For all the courses on the website, create the necessary outline and schedule the jobs in GitHub for
+rendering and uploading to YouTube … 9 lessons per day … upload to YouTube with titles and content … link back to
+the website." Answers: only fill gaps, every upload unlisted, outlines approved automatically, start at a daily
+number that's a setting.
+
+- **Facts checked (13 Dec, Google's revision history):**
+  - Since 1 Jun 2026, `videos.insert` has its own quota bucket: 100 uploads a day, at 1 unit each.
+  - Since 2 Nov 2026, uploads from unverified projects are no longer locked to private.
+  - So 9 a day, or even 30, needs no quota request. `captions.insert` (400 units) comes from the normal 10,000-unit pool, so our
+    `.vtt` captions go up too.
+- **Autopilot** (off by default; Settings → AI course studio → Autopilot):
+  - It runs from the studio worker, once per IST day plus top-ups during the day, within the studio's spend limits.
+  - **Outlines:** each draft course with no lessons gets one course job (topic = title, notes = description).
+    With **approve automatically** on, the outline is approved as soon as it's ready.
+  - **Fill:** up to *N* empty lessons a day get Write with AI, in curriculum order, published courses first.
+  - **Videos:** up to *N* renders are started a day (*N* = **videos per day**, default 30, at most 100; the owner on 13 Dec: "If it's 100 a day, why limit ourselves to 9". The studio's daily spend limit still stops it, at roughly 60 lessons a day). Candidates are lessons
+    with no video, in curriculum order, published courses first.
+    - If the lesson's item already has a script and scene plan, the render is sent straight away (no AI cost).
+    - Otherwise video mode runs: script, review, scene plan, then the render.
+    - Lessons that already have a video are never touched.
+  - An item that has failed to render twice is skipped until an admin retries it.
+- **YouTube** (in the renderer's GitHub Action, after the MP4 and `.vtt` reach Blob storage):
+  - It uploads with the channel's OAuth refresh token, held as GitHub secrets on the renderer repository, never in
+    the LMS.
+    - **Title:** "Lesson | Course", at most 100 characters.
+    - **Description:** a summary from the lesson text, a link back to the course page, and the brand line.
+    - **Also:** course tags, Education category, not made for kids, and privacy from settings (default unlisted).
+    - The captions are uploaded as well.
+  - The callback reports the video id and the privacy YouTube actually set.
+  - If the video isn't private, the lesson switches to the YouTube video and the Blob MP4 and `.vtt` are deleted.
+    A private result keeps the MP4 playing on the site and is flagged.
+  - A failed upload (quota, network) is retried the next day in **upload mode**: the workflow downloads the MP4
+    through a short read link and uploads it, with no re-render. Lessons rendered before YouTube was set up are
+    uploaded the same way.
+- **Admin view:** the Autopilot card shows today's outlines, fills, renders and uploads, the next run, and a setup
+  checklist. Lesson AI panels show the YouTube link and status.
+- **Data:**
+  - Settings: `autopilot_enabled`, `autopilot_auto_approve`, `videos_per_day`, `youtube_enabled`, `youtube_privacy`.
+  - Items: `youtube_status`, `youtube_error`, `youtube_uploaded_at`, `render_attempts` (`youtube_video_id` exists).
+- **Owner setup:** Y-24 (studio on), Y-25 (render token and secret), and Y-21. Y-21 means a Google Cloud project
+  with the YouTube Data API enabled, an OAuth client with the consent screen in production (test-mode tokens expire
+  in 7 days), a refresh token from the renderer's `youtube-auth` helper, and three GitHub secrets.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
@@ -497,6 +542,7 @@ spends from the same studio limits.
 | 12 Dec | AI course studio: text on Azure AI Foundry (owner's credit, capped in the LMS); videos from scene templates with Kokoro `am_fenrir` narration (no cloned voice), rendered on GitHub Actions in the public repo `webmagicinformatica/wm-course-renderer`; WebMagic Informatica branding on the dabeer.ai YouTube channel; Blob copy deleted once YouTube has the video. |
 | 13 Dec | All AI course text runs on models the **Azure credit pays for** (no card spend): **GPT-5.5** in Foundry. Claude is out because Foundry sells it through Marketplace (card). Course generation gets a monthly cap so the website keeps its share (~₹4,500/month). Each step's model stays a setting. |
 | 13 Dec | The AI tools live **inside the existing editors** (course editor, new course, paths and certifications), not on a separate studio page. For existing courses: fill empty lessons, make videos, add sections, improve lessons (each change kept only when the admin chooses). |
+| 13 Dec | **Autopilot (8d):** every course gets its gaps filled and lesson videos made at **30 a day** by default (a setting up to 100, owner: "why limit ourselves to 9"; the daily spend limit still applies). Each video is uploaded to the dabeer.ai YouTube channel as **unlisted** with a title, description and link back to the course, then the lesson plays the YouTube video. Outlines for empty draft courses are **approved automatically**. Lessons that already have a video are left alone. |
 | 13 Dec | AI for **learning paths and certification tracks**: build from a goal using existing courses, create the missing courses with the studio, improve an existing path or certification, and map exam domains to the lessons that cover them. |
 
 ## 4. How we work
