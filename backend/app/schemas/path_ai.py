@@ -35,10 +35,47 @@ class ProposalOut(BaseModel):
     proposal: dict | None
 
 
+class CopyFaq(BaseModel):
+    question: str = Field(max_length=500)
+    answer: str = Field(max_length=5000)
+
+
+class CopyDomain(BaseModel):
+    name: str = Field(max_length=300)
+    weight: int | None = Field(default=None, ge=0, le=100)
+
+
+class CopyCertification(BaseModel):
+    exam_duration: str | None = Field(default=None, max_length=100)
+    exam_questions: str | None = Field(default=None, max_length=150)
+    exam_fee: str | None = Field(default=None, max_length=100)
+    exam_delivery: str | None = Field(default=None, max_length=150)
+    official_url: str | None = Field(default=None, max_length=1024)
+    exam_domains: list[CopyDomain] | None = None
+
+
+class ApplyCopy(BaseModel):
+    """The admin's edits on the build review screen; given values replace
+    the proposal's. description is Markdown or plain text."""
+
+    title: str | None = Field(default=None, min_length=1, max_length=255)
+    description: str | None = Field(default=None, max_length=20000)
+    audience: str | None = Field(default=None, max_length=5000)
+    prerequisites: str | None = Field(default=None, max_length=5000)
+    outcomes: list[str] | None = None
+    faqs: list[CopyFaq] | None = None
+    certification: CopyCertification | None = None
+    stages: dict[str, str | None] | None = None  # course id -> stage label
+
+
 class ApplyIn(BaseModel):
     keep: list[str] | None = None
     order: bool = False
     course_ids: list[UUID] | None = None
+    # "copy" on the wire (the name would shadow BaseModel.copy).
+    copy_: ApplyCopy | None = Field(default=None, alias="copy")
+
+    model_config = {"populate_by_name": True}
 
 
 class ApplyOut(BaseModel):

@@ -32,6 +32,7 @@ class FakeAI:
         self.calls: list[dict] = []
         self.replies: dict[str, object] = {}
         self.bad: dict[str, int] = {}  # step -> how many non-JSON replies to give next
+        self.stop: dict[str, str] = {}  # step -> stop reason to reply with once ("max_tokens")
 
     @staticmethod
     def _step(system: str) -> str:
@@ -54,7 +55,7 @@ class FakeAI:
             return Completion("not json at all", "end", 900, 100, 0)
         reply = self.replies[step]
         data = reply(user) if callable(reply) else reply
-        return Completion(json.dumps(data), "end", 3000, 0, 1500)
+        return Completion(json.dumps(data), self.stop.pop(step, "end"), 3000, 0, 1500)
 
 
 @pytest.fixture
@@ -212,7 +213,7 @@ async def _make_path(db, title, course_stages, kind="path"):
 
     tag = uuid.uuid4().hex[:6]
     if kind == "path":
-        t = LearningPath(title=title, slug=f"pa-path-{tag}", description="Old description.", audience="Old audience.", outcomes=["Old outcome"], faqs=[])
+        t = LearningPath(title=title, slug=f"pa-path-{tag}", description="<p>Old <strong>description</strong>.</p>", audience="Old audience.", outcomes=["Old outcome"], faqs=[])
     else:
         t = Certification(title=title, slug=f"pa-cert-{tag}", description="Old cert description.", exam_domains=[])
     db.add(t)
@@ -242,7 +243,7 @@ async def _items(db, kind, target_id):
 
 def _build_reply(c, missing=None):
     return {
-        "title": "DevOps Engineer Path", "description": "From Linux to containers.", "audience": "New engineers.",
+        "title": "DevOps Engineer Path", "description": "From **Linux** to containers.", "audience": "New engineers.",
         "prerequisites": "Basic computer use.", "outcomes": ["Ship a container", " ", "Run Linux servers"],
         "faqs": [{"question": "How long?", "answer": "About three months."}],
         "courses": [
@@ -329,7 +330,7 @@ def test_build_path_and_certification(env):
                     path = await db.get(LearningPath, uuid.UUID(out["target_id"]))
                     assert path.status == LearningPathStatus.DRAFT and path.title == "DevOps Engineer Path"
                     assert path.slug.startswith("devops-engineer-path")
-                    assert path.description == "From Linux to containers." and path.outcomes == ["Ship a container", "Run Linux servers"]
+                    assert path.description == "<p>From <strong>Linux</strong> to containers.</p>" and path.outcomes == ["Ship a container", "Run Linux servers"]
                     assert path.audience is None and path.faqs == []  # not kept
                     assert await _items(db, "path", out["target_id"]) == [(c["linux"]["id"], "Foundations"), (c["docker"]["id"], "Containers")]
                     p = (await client.get(f"{BASE}/proposals/{p['id']}", headers=auth)).json()
@@ -420,10 +421,11 @@ def test_improve_and_domains(env):
                     assert prop["gaps"] == [{"title": "Monitoring", "reason": "No course covers it."}]
                     # The target's own draft course is offered (it's on the path) with the current copy.
                     assert c["draft"]["id"] in fake.calls[-1]["user"] and "Old description." in fake.calls[-1]["user"]
+                    assert "<strong>" not in fake.calls[-1]["user"]  # current copy goes as plain text
                     r = await client.post(f"{BASE}/proposals/{p['id']}/apply", headers=auth, json={"keep": ["audience"], "order": True})
                     assert r.status_code == 200, r.text
                     path = await db.get(LearningPath, uuid.UUID(path_id), populate_existing=True)
-                    assert path.audience == "Career switchers." and path.description == "Old description." and path.outcomes == ["Old outcome"]
+                    assert path.audience == "Career switchers." and path.description == "<p>Old <strong>description</strong>.</p>" and path.outcomes == ["Old outcome"]
                     assert await _items(db, "path", path_id) == [
                         (c["docker"]["id"], "Containers"), (c["k8s"]["id"], "Orchestration"), (c["linux"]["id"], "Foundations"),
                         (c["draft"]["id"], None),  # left out by the suggestion: kept, at the end
@@ -435,8 +437,18 @@ def test_improve_and_domains(env):
                     r = await client.post(f"{BASE}/proposals/{r.json()['id']}/apply", headers=auth, json={"keep": ["description"]})
                     assert r.status_code == 200
                     await db.refresh(path)
-                    assert path.description == "New description."
+                    assert path.description == "<p>New description.</p>"
                     assert [x[0] for x in await _items(db, "path", path_id)][0] == c["docker"]["id"]
+
+                    # Empty suggestions aren't suggestions: they never wipe a field.
+                    fake.replies["improve"] = {"fields": {"description": "  ", "audience": "", "outcomes": [], "faqs": []}, "order": [], "gaps": []}
+                    r = await client.post(f"{BASE}/proposals", headers=auth, json={"kind": "path", "action": "improve", "target_id": path_id})
+                    assert await run_once()
+                    ep = (await client.get(f"{BASE}/proposals/{r.json()['id']}", headers=auth)).json()
+                    assert ep["proposal"]["fields"] == {}
+                    assert (await client.post(f"{BASE}/proposals/{ep['id']}/apply", headers=auth, json={})).status_code == 200
+                    await db.refresh(path)
+                    assert path.audience == "Career switchers." and path.description == "<p>New description.</p>"
 
                     # Exam domains for a certification.
                     cert_id = await _make_path(db, "AWS SAA", [(c["linux"]["id"], None), (c["docker"]["id"], None)], kind="certification")
@@ -467,6 +479,8 @@ def test_improve_and_domains(env):
                     assert d3["covered_by"][0]["lesson_id"] is None and d3["covered_by"][0]["course_id"] == c["docker"]["id"]
                     call = fake.calls[-1]
                     assert "Linux Fundamentals lesson 2" in call["user"]  # lesson titles go to the model
+                    # ...but only for the track's courses and close title matches.
+                    assert c["k8s"]["id"] in call["user"] and "Kubernetes Basics lesson 1" not in call["user"]
                     r = await client.post(f"{BASE}/proposals/{dp['id']}/apply", headers=auth)
                     assert r.status_code == 200, r.text
                     cert = await db.get(Certification, uuid.UUID(cert_id), populate_existing=True)
@@ -476,6 +490,15 @@ def test_improve_and_domains(env):
                         {"name": "Cost design", "weight_percent": 20, "course_id": c["docker"]["id"]},
                     ]
                     assert cert.facts_checked_on is None and cert.official_url is None
+
+                    # A map with no domains can't be applied (it would wipe them).
+                    fake.replies["domains"] = {"source_url": None, "domains": []}
+                    r = await client.post(f"{BASE}/proposals", headers=auth, json={"kind": "certification", "action": "domains", "target_id": cert_id})
+                    assert await run_once()
+                    r = await client.post(f"{BASE}/proposals/{r.json()['id']}/apply", headers=auth)
+                    assert r.status_code == 409 and "no exam domains" in r.json()["detail"]
+                    await db.refresh(cert)
+                    assert len(cert.exam_domains) == 3
 
                     # A path can't have a domain map; a bad reply is retried, then fails.
                     r = await client.post(f"{BASE}/proposals", headers=auth, json={"kind": "path", "action": "domains", "target_id": path_id})
@@ -619,6 +642,129 @@ def test_spend_stop_leaves_proposal_queued(env):
                         paths.PAUSE_RETRY_SECONDS = 60
                     p = (await client.get(f"{BASE}/proposals/{p['id']}", headers=auth)).json()
                     assert p["status"] == "ready" and p["error"] is None and len(fake.calls) == 1
+            finally:
+                await _cleanup(db, *ids)
+
+    run(scenario)
+
+
+def test_apply_with_admin_copy_sanitising_and_costs(env):
+    fake = env
+
+    async def scenario():
+        from app.database import AsyncSessionLocal
+        from app.models.certification import Certification
+        from app.models.learning_path import LearningPath
+        from app.services.course_studio import paths
+        from app.services.course_studio.worker import run_once
+
+        async with AsyncSessionLocal() as db:
+            admin, student, auth, student_auth, c = await _setup(db)
+            ids = (admin.id, student.id)
+            try:
+                async with _client() as client:
+                    # Model HTML is never stored raw: descriptions are Markdown, rendered and cleaned.
+                    fake.replies["build_path"] = {**_build_reply(c), "description": 'Hi <script>alert(1)</script> <img src=x onerror="y">'}
+                    p = (await client.post(f"{BASE}/proposals", headers=auth, json={"kind": "path", "action": "build", "goal": "DevOps"})).json()
+                    assert await run_once()
+                    r = await client.post(f"{BASE}/proposals/{p['id']}/apply", headers=auth, json={})
+                    path = await db.get(LearningPath, uuid.UUID(r.json()["target_id"]))
+                    assert "<script" not in path.description and "<img" not in path.description
+
+                    # The review screen's edits in one call: copy replaces the proposal's
+                    # values (and counts as kept), stages override, course_ids order.
+                    fake.replies["build_path"] = _build_reply(c)
+                    p = (await client.post(f"{BASE}/proposals", headers=auth, json={"kind": "path", "action": "build", "goal": "DevOps"})).json()
+                    assert await run_once()
+                    r = await client.post(f"{BASE}/proposals/{p['id']}/apply", headers=auth, json={
+                        "keep": ["faqs"], "course_ids": [c["linux"]["id"], c["docker"]["id"]],
+                        "copy": {
+                            "title": "My Own Path", "description": "Line one.\n\n- first\n- second", "audience": "Edited audience.",
+                            "outcomes": ["Edited outcome", " "], "stages": {c["linux"]["id"]: "Base camp"},
+                        },
+                    })
+                    assert r.status_code == 200, r.text
+                    path = await db.get(LearningPath, uuid.UUID(r.json()["target_id"]))
+                    assert path.title == "My Own Path" and path.slug.startswith("my-own-path")
+                    assert path.description == "<p>Line one.</p>\n<ul>\n<li>first</li>\n<li>second</li>\n</ul>"
+                    assert path.audience == "Edited audience." and path.outcomes == ["Edited outcome"]
+                    assert path.faqs == [{"question": "How long?", "answer": "About three months."}] and path.prerequisites is None
+                    assert await _items(db, "path", str(path.id)) == [(c["linux"]["id"], "Base camp"), (c["docker"]["id"], "Containers")]
+
+                    # Certification copy: exam facts merged, domains replaced; a bad link is refused.
+                    fake.replies["build_cert"] = {**_build_reply(c, missing=[]), "title": "AWS SAA-C03", "certification": {
+                        "exam_duration": "130 minutes", "official_url": "https://aws.amazon.com/x",
+                        "exam_domains": [{"name": "Old", "weight": 10}]}}
+                    cp = (await client.post(f"{BASE}/proposals", headers=auth, json={"kind": "certification", "action": "build", "goal": "SAA"})).json()
+                    assert await run_once()
+                    bad = {"copy": {"certification": {"official_url": "ftp://nope"}}}
+                    assert (await client.post(f"{BASE}/proposals/{cp['id']}/apply", headers=auth, json=bad)).status_code == 422
+                    r = await client.post(f"{BASE}/proposals/{cp['id']}/apply", headers=auth, json={"copy": {"certification": {
+                        "exam_fee": "USD 150", "exam_domains": [{"name": "Secure design", "weight": 30}]}}})
+                    assert r.status_code == 200, r.text
+                    cert = await db.get(Certification, uuid.UUID(r.json()["target_id"]))
+                    assert cert.exam_duration == "130 minutes" and cert.exam_fee == "USD 150"
+                    assert cert.exam_domains == [{"name": "Secure design", "weight_percent": 30, "course_id": None}]
+
+                    # Two applies picking the same free slug: the second retries with a new suffix.
+                    p = (await client.post(f"{BASE}/proposals", headers=auth, json={"kind": "path", "action": "build", "goal": "DevOps"})).json()
+                    assert await run_once()
+                    real = paths._unique_slug
+
+                    async def taken(db_, model, title, fallback):
+                        return path.slug  # already used by "My Own Path"
+
+                    paths._unique_slug = taken
+                    try:
+                        r = await client.post(f"{BASE}/proposals/{p['id']}/apply", headers=auth, json={"copy": {"title": "My Own Path"}})
+                    finally:
+                        paths._unique_slug = real
+                    assert r.status_code == 200, r.text
+                    other = await db.get(LearningPath, uuid.UUID(r.json()["target_id"]))
+                    assert other.slug.startswith(path.slug + "-") and other.id != path.id
+
+                    # A reply cut off (max tokens) still adds its cost to the proposal.
+                    fake.stop["build_path"] = "max_tokens"
+                    p = (await client.post(f"{BASE}/proposals", headers=auth, json={"kind": "path", "action": "build", "goal": "DevOps"})).json()
+                    assert await run_once()
+                    p = (await client.get(f"{BASE}/proposals/{p['id']}", headers=auth)).json()
+                    assert p["status"] == "queued" and "cut off" in p["error"] and p["cost_inr"] > 0
+                    assert not fake.errors, fake.errors
+            finally:
+                await _cleanup(db, *ids)
+
+    run(scenario)
+
+
+def test_admin_description_is_sanitised(env):
+    async def scenario():
+        from app.database import AsyncSessionLocal
+
+        async with AsyncSessionLocal() as db:
+            admin, student, auth, student_auth, c = await _setup(db)
+            ids = (admin.id, student.id)
+            try:
+                dirty = (
+                    '<h2>Plan</h2><p onclick="x">Hi <u>u</u> <s>s</s><script>alert(1)</script>'
+                    '<span style="color: rgb(255, 0, 0); position: fixed">red</span> <a href="javascript:y">j</a></p><img src=x>'
+                )
+                async with _client() as client:
+                    for route in ("learning-paths", "certifications"):
+                        r = await client.post(f"/api/admin/{route}", headers=auth, json={"title": f"Safe {route} {uuid.uuid4().hex[:6]}", "description": dirty})
+                        assert r.status_code == 201, r.text
+                        created = r.json()
+                        r = await client.patch(f"/api/admin/{route}/{created['id']}", headers=auth, json={"description": dirty})
+                        assert r.status_code == 200, r.text
+                        for desc in (created["description"], r.json()["description"]):
+                            # The editor's formatting stays; anything that runs code goes.
+                            assert "<h2>Plan</h2>" in desc and "<u>u</u>" in desc and "<s>s</s>" in desc
+                            assert '<span style="color:rgb(255, 0, 0)">red</span>' in desc
+                            assert "script" not in desc and "onclick" not in desc and "<img" not in desc and "javascript" not in desc
+                        # Clean these up with the rest (made by the admin, no courses).
+                        await db.execute(__import__("sqlalchemy").text(
+                            f"delete from {'learning_paths' if route == 'learning-paths' else 'certifications'} where id = :i"
+                        ), {"i": created["id"]})
+                    await db.commit()
             finally:
                 await _cleanup(db, *ids)
 

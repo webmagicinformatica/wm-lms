@@ -70,6 +70,8 @@ def ai(env, monkeypatch):  # noqa: F811
         else:
             return await fake(cfg, system, user, **kw)
         assert kw.get("max_retries") == 0
+        if getattr(fake, "before_reply", None):
+            await fake.before_reply()
         title = next((ln.split(": ", 1)[1] for ln in user.splitlines() if ln.startswith("This lesson: ")), "")
         fake.calls.append({"step": step, "model": kw.get("model"), "user": user, "title": title})
         text = {
@@ -287,7 +289,7 @@ def test_fill_improve_video_and_fill_empty(ai):
 
                     # Fill empty lessons: only the near-empty one is left (the video lesson isn't empty).
                     r = await client.post(f"{c}/ai/fill-empty", headers=auth)
-                    assert r.json() == {"queued": 1, "lesson_ids": [str(near_empty.id)]}
+                    assert r.json() == {"queued": 1, "lesson_ids": [str(near_empty.id)], "remaining": 0}
                     assert (await client.post(f"{c}/ai/fill-empty", headers=auth)).json()["queued"] == 0
                     state = (await client.get(f"{c}/ai", headers=auth)).json()
                     assert state["lessons"][str(near_empty.id)]["status"] == "queued"
@@ -417,6 +419,200 @@ def test_section_job_on_published_course(ai):
                     state = (await client.get(f"{c}/ai", headers=auth)).json()
                     assert state["section_jobs"] == []
                     assert {str(ls.id) for ls in lessons} <= set(state["lessons"])
+                    assert not fake.errors, fake.errors
+            finally:
+                await _cleanup(db, admin)
+
+    run(scenario)
+
+
+def test_html_text_and_empty_rules():
+    from app.models.course import Lesson, LessonType
+    from app.services.course_studio.html import html_to_text
+    from app.services.course_studio.pipeline import (
+        improve_problem,
+        lesson_is_empty,
+        unwrap_fence,
+    )
+
+    def lesson(body):
+        return Lesson(title="t", type=LessonType.TEXT, body_content=body)
+
+    assert lesson_is_empty(lesson(None)) and lesson_is_empty(lesson("<p>TBD</p>"))
+    for body in ('<p><img src="a.png"></p>', '<iframe src="https://x"></iframe>', "<video src=x></video>",
+                 "<pre><code>ls</code></pre>", "<table><tr><td>a</td></tr></table>", '<embed src="x">'):
+        assert not lesson_is_empty(lesson(body)), body
+    # Links keep their URL; code keeps its fence and indentation.
+    text = html_to_text('<p>See <a href="https://x.io/a?b=1&amp;c=2">the <b>docs</b></a>.</p><pre><code>if x:\n    y()</code></pre>')
+    assert "[the docs](https://x.io/a?b=1&c=2)" in text and "```\nif x:\n    y()\n```" in text
+    # Improve refuses what it would lose.
+    assert "images" in improve_problem(lesson("<p>" + "word " * 100 + '</p><img src="a.png">'))
+    assert "longer than" in improve_problem(lesson("<p>" + "word " * 6001 + "</p>"))
+    assert improve_problem(lesson("<p>" + "word " * 100 + "</p>")) is None
+    # Only a fence around the WHOLE reply is removed.
+    assert unwrap_fence("```markdown\n## A\ntext\n```") == "## A\ntext"
+    both = "```bash\nls\n```\nmiddle\n```bash\npwd\n```"
+    assert unwrap_fence(both) == both
+
+
+def test_review_fixes(ai):
+    """Running items, stale step results, fill racing an edit, cancelled
+    editor jobs, admin pause, fill-empty limit and quiz order."""
+    fake = ai
+
+    async def scenario():
+        import httpx2 as httpx
+        from sqlalchemy import select, update
+
+        from app.database import AsyncSessionLocal
+        from app.main import app
+        from app.models.course import (
+            CourseStatus,
+            Lesson,
+            LessonType,
+            SectionLesson,
+            SectionQuiz,
+        )
+        from app.models.course_studio import CourseGenItem, CourseGenJob
+        from app.services.course_studio.worker import run_once
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _setup(db)
+            try:
+                course, (empty, full, near_empty, _video) = await _course(db, admin, CourseStatus.DRAFT)
+                transport = httpx.ASGITransport(app=app)
+                async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+                    c = f"{BASE}/courses/{course.id}"
+
+                    def url(ls):
+                        return f"{c}/lessons/{ls.id}/ai"
+
+                    async def item_of(r):
+                        it = await db.get(CourseGenItem, uuid.UUID(r.json()["item_id"]))
+                        await db.refresh(it)
+                        return it
+
+                    # (8) fill-empty: limit and remaining; bad limits are refused.
+                    for bad in (0, 101):
+                        assert (await client.post(f"{c}/ai/fill-empty", headers=auth, json={"limit": bad})).status_code == 422
+                    r = await client.post(f"{c}/ai/fill-empty", headers=auth, json={"limit": 1})
+                    assert r.json() == {"queued": 1, "lesson_ids": [str(empty.id)], "remaining": 1}
+                    r = await client.post(f"{c}/ai/fill-empty", headers=auth)
+                    assert r.json() == {"queued": 1, "lesson_ids": [str(near_empty.id)], "remaining": 0}
+
+                    # (3) Fill on a lesson someone writes before the first step: fails, nothing overwritten.
+                    written = "<p>" + "Hand written text about names. " * 10 + "</p>"
+                    near_empty.body_content = written
+                    await db.commit()
+                    n = len(fake.calls)
+                    await _drain()
+                    it2 = await item_of(await client.post(url(near_empty), headers=auth, json={"action": "improve"}))
+                    # ...the improve above reused the failed fill item.
+                    rows = list(await db.scalars(select(CourseGenItem).where(CourseGenItem.lesson_id == near_empty.id)))
+                    assert len(rows) == 1 and rows[0].id == it2.id
+                    assert not [x for x in fake.calls[n:] if x["step"] == "script" and x["title"] == "Records"]
+                    await db.refresh(near_empty)
+                    assert near_empty.body_content == written
+                    await _drain()
+
+                    # (3) ...and at the write step.
+                    second = Lesson(instructor_id=admin.id, title="Zones", type=LessonType.TEXT, body_content=None)
+                    db.add(second)
+                    await db.flush()
+                    link = await db.scalar(select(SectionLesson).where(SectionLesson.lesson_id == empty.id))
+                    db.add(SectionLesson(section_id=link.section_id, lesson_id=second.id, order=10))
+                    await db.commit()
+                    it = await item_of(await client.post(url(second), headers=auth, json={"action": "write"}))
+                    for _ in range(10):
+                        await db.refresh(it)
+                        if it.step == "write":
+                            break
+                        assert await run_once()
+                    second.body_content = written
+                    await db.commit()
+                    await _drain()
+                    await db.refresh(it)
+                    await db.refresh(second)
+                    assert it.status == "failed" and "has content now" in it.error and second.body_content == written
+
+                    # (10) A quiz written right after a lesson doesn't tie with the next item: it moves down.
+                    glue = Lesson(instructor_id=admin.id, title="Glue records", type=LessonType.TEXT, body_content=None)
+                    tail = Lesson(instructor_id=admin.id, title="Tail", type=LessonType.TEXT, body_content=written)
+                    db.add_all([glue, tail])
+                    await db.flush()
+                    db.add(SectionLesson(section_id=link.section_id, lesson_id=glue.id, order=11))
+                    db.add(SectionLesson(section_id=link.section_id, lesson_id=tail.id, order=12))
+                    await db.commit()
+                    gitem = await item_of(await client.post(url(glue), headers=auth, json={"action": "write"}))
+                    await _drain()
+                    await db.refresh(gitem)
+                    assert gitem.status == "done" and gitem.quiz_id
+                    q = await db.scalar(select(SectionQuiz).where(SectionQuiz.quiz_id == gitem.quiz_id))
+                    tail_link = await db.scalar(select(SectionLesson).where(SectionLesson.lesson_id == tail.id))
+                    await db.refresh(tail_link)
+                    assert q.order == 12 and tail_link.order == 13
+                    orders = [o for (o,) in (await db.execute(
+                        select(SectionLesson.order).where(SectionLesson.section_id == link.section_id)
+                    )).all()] + [o for (o,) in (await db.execute(
+                        select(SectionQuiz.order).where(SectionQuiz.section_id == link.section_id)
+                    )).all()]
+                    assert len(orders) == len(set(orders))
+
+                    # (1a) A running item is never reused, even in a cancelled job.
+                    fitem = await item_of(await client.post(url(full), headers=auth, json={"action": "improve"}))
+                    fitem.status = "running"
+                    await db.commit()
+                    await client.post(f"{BASE}/jobs/{fitem.job_id}/cancel", headers=auth)
+                    r = await client.post(url(full), headers=auth, json={"action": "video"})
+                    assert r.status_code == 409 and "right now" in r.json()["detail"]
+
+                    # (6) A new action after the editor job is cancelled gets a fresh editor job; the
+                    # cancelled job's other queued items stay stopped.
+                    fitem.status = "queued"
+                    await db.commit()
+                    old_job = fitem.job_id
+                    other = await db.scalar(select(CourseGenItem).where(CourseGenItem.lesson_id == empty.id))
+                    await db.execute(update(CourseGenItem).where(CourseGenItem.id == other.id).values(status="queued", job_id=old_job))
+                    await db.commit()
+                    r = await client.post(url(full), headers=auth, json={"action": "improve"})
+                    assert r.status_code == 200 and r.json()["job_id"] != str(old_job)
+                    assert (await db.get(CourseGenJob, old_job)).status == "cancelled"
+                    await _drain()
+                    await db.refresh(other)
+                    assert other.status == "queued" and other.job_id == old_job  # not revived
+                    new_job = uuid.UUID(r.json()["job_id"])
+
+                    # (11) Paused by an admin: new actions are refused.
+                    await db.execute(update(CourseGenJob).where(CourseGenJob.id == new_job).values(
+                        status="paused", pause_kind="admin", pause_reason="Paused by an admin", resume_status="building"))
+                    await db.commit()
+                    r = await client.post(url(full), headers=auth, json={"action": "video"})
+                    assert r.status_code == 409 and "paused" in r.json()["detail"]
+                    assert (await client.post(f"{c}/ai/fill-empty", headers=auth)).status_code == 409
+                    await client.post(f"{BASE}/jobs/{new_job}/resume", headers=auth)
+
+                    # (1b) The item changed while its step's AI call ran: the result is thrown away.
+                    vitem = await item_of(await client.post(url(full), headers=auth, json={"action": "video"}))
+
+                    async def change_midway():
+                        async with AsyncSessionLocal() as other_db:
+                            await other_db.execute(update(CourseGenItem).where(CourseGenItem.id == vitem.id).values(
+                                mode="improve", step="improve", status="queued"))
+                            await other_db.commit()
+
+                    fake.before_reply = change_midway
+                    assert await run_once()
+                    fake.before_reply = None
+                    await db.refresh(vitem)
+                    assert (vitem.mode, vitem.step, vitem.status, vitem.script) == ("improve", "improve", "queued", None)
+
+                    # (1c) A step that doesn't belong to the mode fails the item (no exception, no AI call).
+                    await db.execute(update(CourseGenItem).where(CourseGenItem.id == vitem.id).values(mode="video", step="quiz"))
+                    await db.commit()
+                    n = len(fake.calls)
+                    assert await run_once()
+                    await db.refresh(vitem)
+                    assert vitem.status == "failed" and "doesn't belong" in vitem.error and len(fake.calls) == n
                     assert not fake.errors, fake.errors
             finally:
                 await _cleanup(db, admin)

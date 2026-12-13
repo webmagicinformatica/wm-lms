@@ -119,8 +119,15 @@ Admin only, and only when the studio is on. All routes are under `/api/admin/cou
   - On approve, items are created with `lesson_id = null`. `step_write` creates the Section (appended at the
     end) on first write, and each Lesson plus SectionLesson (order = item position) when that lesson is
     written. So a published course never shows empty lessons.
-- **"Empty" lesson:** no `video_url`, and the text of `body_content` with tags stripped is under 200
-  characters.
+- **"Empty" lesson:** no `video_url`, no images, video, embeds, code blocks or tables, and the text of
+  `body_content` with tags stripped is under 200 characters. Fill checks this again before its first AI step
+  and before writing; if the lesson has content by then, the item fails ("This lesson has content now; use
+  Improve instead").
+- **Improve** is refused (409) when the lesson has images, video or embeds, or more than 6,000 words, since
+  Keep replaces the whole body. Links reach the model as `[text](url)`.
+- A `running` item is never reused (409). If the course's editor job is paused by an admin, new actions get
+  409 "AI work on this course is paused; resume it first". A cancelled editor job is left as it is and a new
+  one is made.
 
 ### API
 
@@ -141,7 +148,9 @@ POST /courses/{course_id}/lessons/{lesson_id}/ai   { action: "write"|"improve"|"
 GET  /courses/{course_id}/lessons/{lesson_id}/ai/proposal   → { html, current_html, notes|null }
 POST /courses/{course_id}/lessons/{lesson_id}/ai/proposal/keep     → LessonAI   # writes sanitized HTML
 POST /courses/{course_id}/lessons/{lesson_id}/ai/proposal/discard  → LessonAI
-POST /courses/{course_id}/ai/fill-empty   → { queued: int, lesson_ids: [uuid] }
+POST /courses/{course_id}/ai/fill-empty   { limit?: int (1–100, default 50) }
+                                          → { queued: int, lesson_ids: [uuid], remaining: int }
+                                          # remaining = empty lessons still left unqueued
 POST /courses/{course_id}/ai/sections     { brief: str (3–500), lessons: 2–12, include_lab: bool,
                                             minutes?: 3–20 }  → JobDetail (kind "section", status "outlining")
 # Section outline edit/approve and pause/resume/cancel reuse /jobs/{id}/outline, /approve, /pause, /resume, /cancel.

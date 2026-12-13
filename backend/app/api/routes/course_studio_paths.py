@@ -120,7 +120,10 @@ async def apply(
     payload = payload or ApplyIn()
     p = await _proposal(db, proposal_id, lock=True)
     try:
-        target_id = await apply_proposal(db, p, keep=payload.keep, order=payload.order, course_ids=payload.course_ids)
+        edits = payload.copy_.model_dump(exclude_unset=True) if payload.copy_ else None
+        target_id = await apply_proposal(
+            db, p, keep=payload.keep, order=payload.order, course_ids=payload.course_ids, edits=edits
+        )
     except PathAIError as exc:
         await db.rollback()
         raise _http(exc) from exc

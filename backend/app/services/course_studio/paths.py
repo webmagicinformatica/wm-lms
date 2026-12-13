@@ -23,7 +23,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
 from pydantic import BaseModel, Field, ValidationError, field_validator
-from sqlalchemy import or_, select, update
+from sqlalchemy import func, or_, select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -33,7 +34,7 @@ from app.models.certification import (
     CertificationStatus,
 )
 from app.models.course import Course, CourseStatus, Section, SectionLesson
-from app.models.course_studio import CourseGenJob, CourseStudioSettings
+from app.models.course_studio import AIUsageLog, CourseGenJob, CourseStudioSettings
 from app.models.learning_path import (
     LearningPath,
     LearningPathCourse,
@@ -44,8 +45,8 @@ from app.models.path_ai import AIPathProposal
 from app.models.user import User
 from app.services.ai_providers import AIProviderError
 from app.services.course_studio import prompts
-from app.services.course_studio.costs import call_cost
 from app.services.course_studio.engine import BudgetPaused, CallSpec, studio_call
+from app.services.course_studio.html import html_to_text, markdown_to_html
 from app.services.course_studio.outputs import StepError, parse
 
 logger = logging.getLogger(__name__)
@@ -68,6 +69,11 @@ PATH_FIELDS = ("description", "audience", "prerequisites", "outcomes", "faqs")
 CERT_FIELDS = ("description", "faqs")
 FACT_LIMITS = {"exam_duration": 100, "exam_questions": 150, "exam_fee": 100, "exam_delivery": 150, "official_url": 1024}
 MAX_LESSONS_PER_COURSE = 80
+# Domain map prompt: lesson titles only for the track's own courses and the
+# few others whose titles are closest to the exam, within a total cap.
+NEAR_COURSES = 5
+MAX_PROMPT_LESSONS = 400
+_STOP_WORDS = {"the", "and", "for", "with", "from", "course", "basics", "fundamentals", "introduction", "zero", "pro"}
 
 
 class PathAIError(Exception):
@@ -332,17 +338,44 @@ async def course_catalog(db: AsyncSession, extra_ids: list[uuid.UUID] | tuple = 
     return out
 
 
-def _catalog_text(catalog: dict[str, CourseInfo], with_lessons: bool) -> str:
+def _catalog_text(catalog: dict[str, CourseInfo], lessons_for: list[str] = ()) -> str:
+    """One JSON line per course; lesson titles only for `lessons_for` (in
+    that order of priority) and at most MAX_PROMPT_LESSONS in all."""
+    budget = MAX_PROMPT_LESSONS
+    with_lessons: dict[str, list[dict]] = {}
+    for cid in lessons_for:
+        course = catalog.get(cid)
+        if course is None or budget <= 0:
+            continue
+        take = list(course.lessons.items())[: min(MAX_LESSONS_PER_COURSE, budget)]
+        with_lessons[cid] = [{"id": i, "title": t} for i, t in take]
+        budget -= len(take)
     rows = []
     for c in catalog.values():
         row = {
             "id": c.id, "title": c.title, "status": c.status.lower(), "description": c.description,
             "sections": c.sections,
         }
-        if with_lessons:
-            row["lessons"] = [{"id": i, "title": t} for i, t in list(c.lessons.items())[:MAX_LESSONS_PER_COURSE]]
+        if c.id in with_lessons:
+            row["lessons"] = with_lessons[c.id]
         rows.append(json.dumps(row, ensure_ascii=False))
     return "\n".join(rows) or "(no courses yet)"
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 1 and w not in _STOP_WORDS}
+
+
+def lesson_courses(target: Certification, catalog: dict[str, CourseInfo], exams: list[str]) -> list[str]:
+    """The track's own courses, then up to NEAR_COURSES others sharing the
+    most title words with the certification and its exams."""
+    own = [str(i.course_id) for i in _items(target)]
+    words = _words(" ".join([target.title, *exams]))
+    scored = sorted(
+        ((len(words & _words(c.title)), c.title, c.id) for c in catalog.values() if c.id not in own),
+        key=lambda x: (-x[0], x[1]),
+    )
+    return own + [cid for score, _, cid in scored if score > 0][:NEAR_COURSES]
 
 
 # --- Targets ---
@@ -368,7 +401,8 @@ def _items(target) -> list:
 
 
 def _current_copy(kind: str, target) -> dict:
-    data = {"title": target.title, "description": target.description or "", "faqs": target.faqs or []}
+    # Plain text, not the stored HTML: the model answers in Markdown.
+    data = {"title": target.title, "description": html_to_text(target.description), "faqs": target.faqs or []}
     if kind == "path":
         data |= {
             "audience": target.audience or "", "prerequisites": target.prerequisites or "",
@@ -388,7 +422,7 @@ COURSE_RULES = (
 )
 
 BUILD_PATH_SHAPE = """Reply with one JSON object only, exactly this shape:
-{"title": str, "description": str (2 or 3 short paragraphs, plain text), "audience": str (one or two sentences),
+{"title": str, "description": str (2 or 3 short paragraphs, Markdown), "audience": str (one or two sentences),
  "prerequisites": str (one or two sentences), "outcomes": [str] (4 to 8 "you will be able to" lines),
  "faqs": [{"question": str, "answer": str}] (3 to 6),
  "courses": [{"course_id": id from the list, "title": str, "stage": str (short stage label such as "Foundations"), "reason": str (one sentence)}],
@@ -397,7 +431,7 @@ BUILD_PATH_SHAPE = """Reply with one JSON object only, exactly this shape:
 Order "courses" the way a learner should take them; consecutive courses share a stage label."""
 
 BUILD_CERT_SHAPE = """Reply with one JSON object only, exactly this shape:
-{"title": str (the certification's name with its exam code), "description": str (2 or 3 short paragraphs, plain text),
+{"title": str (the certification's name with its exam code), "description": str (2 or 3 short paragraphs, Markdown),
  "audience": "", "prerequisites": "", "outcomes": [],
  "faqs": [{"question": str, "answer": str}] (3 to 6, about the exam and how to prepare),
  "courses": [{"course_id": id from the list, "title": str, "stage": str (short step label such as "Foundations" or "Exam prep"), "reason": str}],
@@ -438,7 +472,7 @@ def build_prompts(s: CourseStudioSettings, p: AIPathProposal, catalog: dict[str,
         f"{'Certification' if is_cert else 'Goal'}: {p.goal}",
         f"Audience: {p.audience or 'working professionals and students'}",
         f"Level: {p.level or 'beginner to job-ready'}",
-        "Courses you can use (one JSON object per line):\n" + _catalog_text(catalog, with_lessons=False),
+        "Courses you can use (one JSON object per line):\n" + _catalog_text(catalog),
     ]
     return system, "\n\n".join(user)
 
@@ -449,7 +483,7 @@ def improve_prompts(
     is_cert = p.kind == "certification"
     names = CERT_FIELDS if is_cert else PATH_FIELDS
     shapes = {
-        "description": '"description"?: str', "audience": '"audience"?: str', "prerequisites": '"prerequisites"?: str',
+        "description": '"description"?: str (Markdown)', "audience": '"audience"?: str', "prerequisites": '"prerequisites"?: str',
         "outcomes": '"outcomes"?: [str]', "faqs": '"faqs"?: [{"question": str, "answer": str}]',
     }
     system = prompts.system_prompt(
@@ -461,7 +495,7 @@ def improve_prompts(
     user = [
         f"The current {'certification track' if is_cert else 'learning path'}:\n"
         + json.dumps(_current_copy(p.kind, target), ensure_ascii=False),
-        "Courses you can use (one JSON object per line):\n" + _catalog_text(catalog, with_lessons=False),
+        "Courses you can use (one JSON object per line):\n" + _catalog_text(catalog),
     ]
     if p.goal:
         user.insert(1, f"What the admin wants from this pass:\n{p.goal}")
@@ -476,13 +510,14 @@ def domains_prompts(s: CourseStudioSettings, target: Certification, catalog: dic
     )
     exams = [f"{t.name} ({t.exam_code})" if t.exam_code else t.name for t in target.cert_items]
     own = [str(i.course_id) for i in _items(target)]
+    lessons_for = lesson_courses(target, catalog, exams)
     user = [
         f"Certification track: {target.title}",
         f"Exam: {', '.join(exams)}" if exams else "",
         f"Official exam guide on file: {target.official_url}" if target.official_url else "",
         "Current domains on file: " + json.dumps(target.exam_domains or [], ensure_ascii=False, default=str),
         "This track's own courses (ids): " + json.dumps(own),
-        "Courses and their lessons (one JSON object per line):\n" + _catalog_text(catalog, with_lessons=True),
+        "Courses and their lessons (one JSON object per line):\n" + _catalog_text(catalog, lessons_for),
     ]
     return system, "\n\n".join(x for x in user if x)
 
@@ -522,6 +557,8 @@ def match_improve(kind: str, out: ImproveOut, catalog: dict[str, CourseInfo]) ->
             fields[k] = fields[k].strip()
     if "outcomes" in fields:
         fields["outcomes"] = _lines(fields["outcomes"])
+    # An empty suggestion would wipe the field on apply: it isn't one.
+    fields = {k: v for k, v in fields.items() if v not in ("", [])}
     seen: set[str] = set()
     order = []
     for o in out.order:
@@ -573,14 +610,13 @@ async def run_proposal(db: AsyncSession, s: CourseStudioSettings, p: AIPathPropo
     else:
         system, user = domains_prompts(s, target, catalog)
     spec = SPECS[p.action]
-    result = await studio_call(db, s, spec, system, user, job_id=None, item_id=None)
-    # The call is paid for whatever happens next: add it to the proposal now.
-    cost = call_cost(s, s.main_model, result.input_tokens or 0, result.cached_tokens or 0, result.output_tokens or 0)
-    await db.execute(
-        update(AIPathProposal).where(AIPathProposal.id == p.id)
-        .values(cost_inr=AIPathProposal.cost_inr + cost).execution_options(synchronize_session=False)
-    )
-    await db.commit()
+    started = datetime.now(timezone.utc)
+    try:
+        result = await studio_call(db, s, spec, system, user, job_id=None, item_id=None)
+    finally:
+        # Paid for whatever happens next (also a cut-off, refused or lost
+        # reply): add what the usage log recorded to the proposal.
+        await _add_logged_cost(db, p, spec, started)
     if p.action == "build":
         data = match_build(p.kind, parse(BuildOut, result.text, "proposal"), catalog)
     elif p.action == "improve":
@@ -594,6 +630,25 @@ async def run_proposal(db: AsyncSession, s: CourseStudioSettings, p: AIPathPropo
     p.status = "ready"
     p.error = None
     p.attempts = 0
+    await db.commit()
+
+
+async def _add_logged_cost(db: AsyncSession, p: AIPathProposal, spec: CallSpec, since: datetime) -> None:
+    """Usage rows have no proposal id; this worker makes one call at a time
+    (advisory lock), so the rows for this purpose since the call began are
+    this proposal's."""
+    await db.rollback()
+    cost = await db.scalar(
+        select(func.coalesce(func.sum(AIUsageLog.cost_inr), 0)).where(
+            AIUsageLog.created_at >= since, AIUsageLog.job_id.is_(None),
+            AIUsageLog.purpose.in_((spec.purpose, f"{spec.purpose} (no reply)"[:40])),
+        )
+    )
+    if cost:
+        await db.execute(
+            update(AIPathProposal).where(AIPathProposal.id == p.id)
+            .values(cost_inr=AIPathProposal.cost_inr + cost).execution_options(synchronize_session=False)
+        )
     await db.commit()
 
 
@@ -687,6 +742,10 @@ def _validated_copy(kind: str, values: dict) -> dict:
     from app.schemas.learning_path import LearningPathUpdate
 
     schema = CertificationUpdate if kind == "certification" else LearningPathUpdate
+    if "description" in values:
+        # The model (and the review form) write Markdown; pages render HTML.
+        text = (values["description"] or "").strip()
+        values = {**values, "description": markdown_to_html(text).strip() if text else None}
     try:
         clean = schema.model_validate(values).model_dump(exclude_unset=True, mode="json")
     except ValidationError as exc:
@@ -735,11 +794,53 @@ def _uuid(v) -> uuid.UUID | None:
         return None
 
 
+def _with_admin_copy(data: dict, edits: dict | None) -> dict:
+    """The proposal with the admin's edits from the review screen on top:
+    copy fields replace the proposal's, certification facts are merged,
+    `stages` overrides the stage per course."""
+    if not edits:
+        return data
+    data = copy.deepcopy(data)
+    for k in ("title", "description", "audience", "prerequisites", "outcomes", "faqs"):
+        if k in edits and edits[k] is not None:
+            data[k] = edits[k]
+    if edits.get("certification"):
+        data["certification"] = {**(data.get("certification") or {}), **edits["certification"]}
+    stages = edits.get("stages") or {}
+    for c in data.get("courses") or []:
+        if c["course_id"] in stages:
+            c["stage"] = (stages[c["course_id"]] or "").strip()[:120] or None
+    data["_stages"] = {k: (v or "").strip()[:120] or None for k, v in stages.items()}
+    return data
+
+
+async def _add_with_unique_slug(db: AsyncSession, make, model, title: str, fallback: str):
+    """Adds the new path / certification. Two applies at once can pick the
+    same free slug: the loser retries once with a fresh suffix."""
+    for attempt in range(2):
+        slug = await _unique_slug(db, model, title, fallback)
+        if attempt:
+            slug = f"{slug}-{uuid.uuid4().hex[:6]}"
+        target = make(slug)
+        try:
+            async with db.begin_nested():
+                db.add(target)
+                await db.flush()
+            return target
+        except IntegrityError:
+            if attempt:
+                raise PathAIError(409, "Couldn't pick a free web address (slug). Try again.") from None
+    raise AssertionError("unreachable")
+
+
 async def apply_build(
-    db: AsyncSession, p: AIPathProposal, keep: list[str] | None, course_ids: list[uuid.UUID] | None
+    db: AsyncSession, p: AIPathProposal, keep: list[str] | None, course_ids: list[uuid.UUID] | None,
+    edits: dict | None = None,
 ) -> uuid.UUID:
-    data = p.proposal or {}
+    data = _with_admin_copy(p.proposal or {}, edits)
     kept = set(keep) if keep is not None else {"description", "audience", "prerequisites", "outcomes", "faqs", "certification"}
+    # Fields the admin edited are saved whatever `keep` says.
+    kept |= {k for k, v in (edits or {}).items() if v is not None and k != "stages"}
     names = CERT_FIELDS if p.kind == "certification" else PATH_FIELDS
     values = {k: data.get(k) for k in names if k in kept}
     if p.kind == "certification" and "certification" in kept and data.get("certification"):
@@ -752,7 +853,7 @@ async def apply_build(
     clean = _validated_copy(p.kind, values)
     title = (data.get("title") or p.goal or "Untitled").strip()[:255]
 
-    stages = {c["course_id"]: c.get("stage") for c in data.get("courses") or []}
+    stages = {c["course_id"]: c.get("stage") for c in data.get("courses") or []} | data.get("_stages", {})
     if course_ids is None:
         chosen = [(c["course_id"], c.get("stage")) for c in data.get("courses") or []]
     else:
@@ -764,20 +865,19 @@ async def apply_build(
         raise PathAIError(422, "Some of the chosen courses no longer exist.")
     chosen = [(c, st) for c, st in chosen if uuid.UUID(c) in found]
 
+    def make(slug: str):
+        if p.kind == "certification":
+            target = Certification(title=title, slug=slug, status=CertificationStatus.DRAFT)
+        else:
+            target = LearningPath(title=title, slug=slug, status=LearningPathStatus.DRAFT, kind=LearningPathKind.TECHNOLOGY)
+        for k, v in clean.items():
+            setattr(target, k, v)
+        return target
+
     if p.kind == "certification":
-        target = Certification(
-            title=title, slug=await _unique_slug(db, Certification, title, "certification"),
-            status=CertificationStatus.DRAFT,
-        )
+        target = await _add_with_unique_slug(db, make, Certification, title, "certification")
     else:
-        target = LearningPath(
-            title=title, slug=await _unique_slug(db, LearningPath, title, "learning-path"),
-            status=LearningPathStatus.DRAFT, kind=LearningPathKind.TECHNOLOGY,
-        )
-    for k, v in clean.items():
-        setattr(target, k, v)
-    db.add(target)
-    await db.flush()
+        target = await _add_with_unique_slug(db, make, LearningPath, title, "learning-path")
     for order, (cid, stage) in enumerate(chosen):
         db.add(_new_item(p.kind, target.id, uuid.UUID(cid), order, stage))
     return target.id
@@ -831,6 +931,8 @@ async def apply_domains(db: AsyncSession, p: AIPathProposal, target: Certificati
     for that domain name, else the first covering course that is one of the
     track's courses. facts_checked_on is left for the admin to confirm."""
     data = p.proposal or {}
+    if not data.get("domains"):
+        raise PathAIError(409, "This map has no exam domains, so there is nothing to save. Run Map with AI again.")
     own = {str(i.course_id) for i in target.items}
     on_file = {
         str(d.get("name", "")).strip().lower(): d.get("course_id") for d in target.exam_domains or [] if d.get("course_id")
@@ -846,14 +948,15 @@ async def apply_domains(db: AsyncSession, p: AIPathProposal, target: Certificati
 
 
 async def apply_proposal(
-    db: AsyncSession, p: AIPathProposal, *, keep: list[str] | None, order: bool, course_ids: list[uuid.UUID] | None
+    db: AsyncSession, p: AIPathProposal, *, keep: list[str] | None, order: bool, course_ids: list[uuid.UUID] | None,
+    edits: dict | None = None,
 ) -> uuid.UUID:
     """Applies a ready proposal (p should be row-locked); returns the target
     id. Commits."""
     if p.status != "ready" or not p.proposal:
         raise PathAIError(409, "Only a ready proposal can be applied.")
     if p.action == "build":
-        p.target_id = await apply_build(db, p, keep, course_ids)
+        p.target_id = await apply_build(db, p, keep, course_ids, edits)
     else:
         target = await load_target(db, p.kind, p.target_id) if p.target_id else None
         if target is None:
@@ -945,7 +1048,14 @@ async def add_course_from_job(db: AsyncSession, job: CourseGenJob, course: Cours
     if kind not in ("path", "certification"):
         return
     target_id = _uuid(link.get("target_id"))
-    proposal = await db.get(AIPathProposal, _uuid(link.get("proposal_id"))) if _uuid(link.get("proposal_id")) else None
+    proposal_id = _uuid(link.get("proposal_id"))
+    proposal = None
+    if proposal_id is not None:
+        # Locked: an apply or another approve may be changing it too.
+        proposal = await db.scalar(
+            select(AIPathProposal).where(AIPathProposal.id == proposal_id).with_for_update()
+            .execution_options(populate_existing=True)
+        )
     if proposal is not None:
         if target_id is None and proposal.status == "applied":
             target_id = proposal.target_id

@@ -30,6 +30,7 @@ from app.schemas.course_studio import (
     CourseAIActive,
     CourseAIEstimate,
     CourseAIOut,
+    FillEmptyIn,
     FillEmptyOut,
     JobDetail,
     LessonAI,
@@ -43,6 +44,7 @@ from app.services.course_studio.html import markdown_to_html
 from app.services.course_studio.pipeline import (
     course_curriculum,
     estimate_mode_inr,
+    improve_problem,
     lesson_is_empty,
     lesson_text,
     split_proposal,
@@ -118,36 +120,46 @@ async def _lesson_item(db: AsyncSession, course_id: UUID, lesson_id: UUID, *, lo
 
 
 async def _editor_job(db: AsyncSession, course: Course, admin: User) -> CourseGenJob:
-    """The course's editor job (created already approved). Call with the
-    course row locked."""
+    """The course's editor job (created already approved). A cancelled one
+    is left alone (its queued items stay stopped) and a fresh one is made.
+    Call with the course row locked."""
     job = await db.scalar(
         select(CourseGenJob)
-        .where(CourseGenJob.course_id == course.id, CourseGenJob.kind == "editor")
-        .order_by(CourseGenJob.created_at)
+        .where(CourseGenJob.course_id == course.id, CourseGenJob.kind == "editor", CourseGenJob.status != "cancelled")
+        .order_by(CourseGenJob.created_at.desc())
         .limit(1)
         .with_for_update()
         .execution_options(populate_existing=True)
     )
-    now = datetime.now(timezone.utc)
     if job is None:
         job = CourseGenJob(
-            kind="editor", topic=course.title[:200], course_id=course.id, status="done", approved_at=now,
-            created_by=admin.id, target_lessons=0,
+            kind="editor", topic=course.title[:200], course_id=course.id, status="done",
+            approved_at=datetime.now(timezone.utc), created_by=admin.id, target_lessons=0,
         )
         db.add(job)
         await db.flush()
     return job
 
 
-def _reopen(job: CourseGenJob) -> None:
-    """New work in a finished job. For the editor job approved_at marks the
-    start of this batch, so the progress banner counts only its items."""
-    if job.status in ("done", "cancelled", "failed"):
-        if job.kind == "editor":
-            job.approved_at = datetime.now(timezone.utc)
-        job.status = "building"
-        job.error = None
-        job.pause_reason = job.pause_kind = job.resume_status = None
+def _check_not_paused(job: CourseGenJob) -> None:
+    if job.status == "paused" and job.pause_kind == "admin":
+        raise _conflict("AI work on this course is paused; resume it first.")
+
+
+def _activate(job: CourseGenJob) -> None:
+    """New work queued in a job: it is building again (the row is always
+    written, so a finish_jobs racing this commit can't leave it done). A job
+    paused by a spend stop stays paused and resumes by itself. For the
+    editor job approved_at marks the start of this batch, so the progress
+    banner counts only its items."""
+    if job.status == "paused":
+        return
+    now = datetime.now(timezone.utc)
+    if job.status != "building" and job.kind == "editor":
+        job.approved_at = now
+    job.status = "building"
+    job.error = None
+    job.updated_at = now
 
 
 async def _next_position(db: AsyncSession, job: CourseGenJob) -> int:
@@ -159,54 +171,61 @@ async def _start(
     db: AsyncSession, course: Course, lesson: Lesson, mode: str, feedback: str | None, admin: User
 ) -> CourseGenItem:
     """Queues `mode` on the lesson's item (creating it in the editor job if
-    there is none). Raises 409 with a readable reason when not allowed. Call
-    with the course row locked; the caller commits."""
+    there is none). Raises 409 with a readable reason when not allowed;
+    every check comes before any change. Call with the course row locked;
+    the caller commits."""
     item = await _lesson_item(db, course.id, lesson.id, lock=True)
     feedback = (feedback or "").strip() or None
     job = None
     if item is not None:
+        if item.status == "running":
+            raise _conflict("AI is working on this lesson right now. Try again when the current step finishes.")
         job = await db.scalar(
             select(CourseGenJob).where(CourseGenJob.id == item.job_id).with_for_update()
             .execution_options(populate_existing=True)
         )
         stopped = job.status in STOPPED_STATUSES  # its queued work will never run
-        if item.status == "running" and not stopped:
-            raise _conflict("AI is working on this lesson right now. Try again when the current step finishes.")
         if item.status == "queued" and not stopped:
             if item.mode != mode:
                 raise _conflict(
                     f"This lesson is already queued for {MODE_NAMES.get(item.mode, item.mode)}. Wait for it to finish."
                 )
+            _check_not_paused(job)
             if feedback:
                 item.feedback = feedback
             return item  # already queued for this
     if mode == "fill" and not lesson_is_empty(lesson):
         raise _conflict("This lesson already has content. Use Improve to change it.")
-    if mode in ("video", "improve") and not lesson_text(lesson).strip():
+    if mode == "video" and not lesson_text(lesson).strip():
         raise _conflict("This lesson has no text yet. Use Write with AI first.")
+    if mode == "improve":
+        problem = improve_problem(lesson)
+        if problem:
+            raise _conflict(problem)
     if mode == "video" and item is not None:
         if item.kind == "lab":
             raise _conflict("Labs don't get a video.")
         if render.render_in_flight(item):
             raise _conflict("This lesson's video is being rendered. Wait for it to finish.")
+    move = item is None or job.status in STOPPED_STATUSES
+    if move and item is not None and render.render_in_flight(item):
+        # A render in flight finds its blobs by the item's job, so it stays put.
+        raise _conflict("This lesson's video is being rendered. Wait for it to finish.")
+    if move:
+        job = await _editor_job(db, course, admin)
+    _check_not_paused(job)
 
     if item is None:
-        job = await _editor_job(db, course, admin)
         item = CourseGenItem(
             job_id=job.id, section_index=0, position=await _next_position(db, job), kind="lesson",
             title=lesson.title[:255], goals=[], lesson_id=lesson.id,
         )
         db.add(item)
-    elif job.status in STOPPED_STATUSES:
-        # Move the item into the editor job. A render in flight finds its
-        # blobs by the item's job, so then it stays put.
-        if render.render_in_flight(item):
-            raise _conflict("This lesson's video is being rendered. Wait for it to finish.")
-        job = await _editor_job(db, course, admin)
+    elif move:
         item.job_id = job.id
         item.section_index = 0
         item.position = await _next_position(db, job)
-    _reopen(job)
+    _activate(job)
     item.mode = mode
     item.step = steps_for(item.kind, mode)[0]
     item.status = "queued"
@@ -249,7 +268,9 @@ async def course_ai(course_id: UUID, _: User = Admin, db: AsyncSession = Depends
         job_items = list(await db.scalars(select(CourseGenItem).where(CourseGenItem.job_id == job.id)))
         if job.kind == "editor" and job.approved_at is not None:
             # The editor job lives on: count only this batch's items and spend.
-            job_items = [i for i in job_items if i.status != "done" or i.updated_at >= job.approved_at]
+            job_items = [
+                i for i in job_items if i.status in ("queued", "running") or i.updated_at >= job.approved_at
+            ]
             spent = await db.scalar(
                 select(func.coalesce(func.sum(AIUsageLog.cost_inr), 0)).where(
                     AIUsageLog.job_id == job.id, AIUsageLog.created_at >= job.approved_at
@@ -359,28 +380,49 @@ async def discard_proposal(course_id: UUID, lesson_id: UUID, _: User = Admin, db
 
 
 @router.post("/courses/{course_id}/ai/fill-empty", response_model=FillEmptyOut)
-async def fill_empty(course_id: UUID, admin: User = Admin, db: AsyncSession = Depends(get_db)) -> FillEmptyOut:
-    """Queues Write with AI on every empty lesson (no video, almost no text)
-    that has no AI work queued or running."""
+async def fill_empty(
+    course_id: UUID, payload: FillEmptyIn | None = None, admin: User = Admin, db: AsyncSession = Depends(get_db)
+) -> FillEmptyOut:
+    """Queues Write with AI on up to `limit` empty lessons (no video, almost
+    no text), in course order, skipping those with AI work on the way.
+    `remaining` is how many empty lessons are still left unqueued."""
     await _studio_on(db)
+    limit = payload.limit if payload else FillEmptyIn().limit
     course = await _course(db, course_id, lock=True)
+    paused = await db.scalar(
+        select(CourseGenJob.id).where(
+            CourseGenJob.course_id == course.id, CourseGenJob.kind == "editor",
+            CourseGenJob.status == "paused", CourseGenJob.pause_kind == "admin",
+        ).limit(1)
+    )
+    if paused:
+        raise _conflict("AI work on this course is paused; resume it first.")
     queued: list[UUID] = []
+    remaining = 0
+    seen: set[UUID] = set()
     for _, lessons in await course_curriculum(db, course.id):
         for lesson in lessons:
-            if lesson.id in queued or not lesson_is_empty(lesson):
+            if lesson.id in seen or not lesson_is_empty(lesson):
                 continue
+            seen.add(lesson.id)
             item = await _lesson_item(db, course.id, lesson.id)
-            if item is not None and item.status in ("queued", "running"):
+            if item is not None and item.status == "running":
+                continue  # already has work on the way
+            if item is not None and item.status == "queued":
                 job_status = await db.scalar(select(CourseGenJob.status).where(CourseGenJob.id == item.job_id))
                 if job_status not in STOPPED_STATUSES:
-                    continue  # already has work on the way
+                    continue
+            if len(queued) >= limit:
+                remaining += 1
+                continue
             try:
                 await _start(db, course, lesson, "fill", None, admin)
             except HTTPException:
-                continue  # e.g. its video is still rendering
+                remaining += 1  # e.g. its video is still rendering
+                continue
             queued.append(lesson.id)
     await db.commit()
-    return FillEmptyOut(queued=len(queued), lesson_ids=queued)
+    return FillEmptyOut(queued=len(queued), lesson_ids=queued, remaining=remaining)
 
 
 @router.post("/courses/{course_id}/ai/sections", response_model=JobDetail, status_code=201)

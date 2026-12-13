@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.slugify import slugify
@@ -30,7 +30,13 @@ from app.models.user import User
 from app.services.course_studio import prompts, render
 from app.services.course_studio.costs import call_cost
 from app.services.course_studio.engine import CallSpec, studio_call
-from app.services.course_studio.html import html_to_text, markdown_to_html
+from app.services.course_studio.html import (
+    has_content_tags,
+    has_media,
+    html_to_text,
+    markdown_to_html,
+    word_count,
+)
 from app.services.course_studio.outputs import (
     Outline,
     QuizOut,
@@ -105,8 +111,30 @@ def lesson_text(lesson: Lesson, max_words: int | None = None) -> str:
 
 
 def lesson_is_empty(lesson: Lesson) -> bool:
-    """No video and (almost) no text: Fill with AI writes it from scratch."""
-    return not lesson.video_url and len(lesson_text(lesson)) < EMPTY_TEXT_CHARS
+    """No video, no pictures, embeds, code blocks or tables, and (almost) no
+    text: Fill with AI writes it from scratch."""
+    return (
+        not lesson.video_url
+        and not has_content_tags(lesson.body_content)
+        and len(lesson_text(lesson)) < EMPTY_TEXT_CHARS
+    )
+
+
+FILLED_NOW = "This lesson has content now; use Improve instead."
+
+
+def improve_problem(lesson: Lesson) -> str | None:
+    """Why Improve can't work on this lesson, or None. Improve sees the text
+    only and Keep replaces the whole body, so anything the text can't carry
+    (pictures, video, embeds) or past the context limit would be lost."""
+    if has_media(lesson.body_content):
+        return "This lesson has images, video or embeds, which Improve would lose. Edit it by hand instead."
+    text = lesson_text(lesson)
+    if not text.strip():
+        return "This lesson has no text yet. Use Write with AI first."
+    if word_count(text) > CONTEXT_WORDS:
+        return f"This lesson is longer than {CONTEXT_WORDS:,} words, too long for Improve. Split it first."
+    return None
 
 
 # Typical tokens (input, output incl. reasoning) per step, for the estimates
@@ -381,8 +409,20 @@ def _need(value, what: str):
     return value
 
 
+async def _still_empty(ctx: ItemContext) -> None:
+    """Fill writes over the lesson: stop if someone wrote it meanwhile."""
+    if ctx.item.mode != "fill":
+        return
+    lesson = await ctx.db.get(Lesson, ctx.item.lesson_id) if ctx.item.lesson_id else None
+    if lesson is not None:
+        await ctx.db.refresh(lesson)
+        if not lesson_is_empty(lesson):
+            raise StepError(FILLED_NOW)
+
+
 async def step_script(ctx: ItemContext) -> None:
     it = ctx.item
+    await _still_empty(ctx)
     system, user = prompts.script_prompts(
         brand_name=ctx.s.brand_name, style_notes=ctx.s.style_notes, course_title=ctx.course_title,
         section_title=ctx.section_title, item_title=it.title, goals=it.goals or [],
@@ -455,6 +495,7 @@ async def step_quiz(ctx: ItemContext) -> None:
 
 async def step_lab_md(ctx: ItemContext) -> None:
     it = ctx.item
+    await _still_empty(ctx)
     system, user = prompts.lab_prompts(
         brand_name=ctx.s.brand_name, style_notes=ctx.s.style_notes, course_title=ctx.course_title,
         section_title=ctx.section_title, item_title=it.title, goals=it.goals or [],
@@ -474,6 +515,19 @@ async def step_lab_review(ctx: ItemContext) -> None:
     it.review_notes = reviewed.notes or None
 
 
+_WHOLE_FENCE = re.compile(r"```(?:markdown|md)?[ \t]*\n(.*)\n```", re.DOTALL)
+
+
+def unwrap_fence(text: str) -> str:
+    """Removes a ``` fence only when it wraps the WHOLE reply (a code block
+    at the start or end of the lesson stays)."""
+    text = text.strip()
+    m = _WHOLE_FENCE.fullmatch(text)
+    if m and not re.search(r"^```", m.group(1), re.MULTILINE):
+        return m.group(1).strip()
+    return text
+
+
 def split_proposal(md: str | None) -> tuple[str, str | None]:
     """An Improve reply: (the lesson text, the model's notes on what changed)."""
     body, _, notes = (md or "").partition(prompts.IMPROVE_NOTES_MARK)
@@ -483,15 +537,16 @@ def split_proposal(md: str | None) -> tuple[str, str | None]:
 async def step_improve(ctx: ItemContext) -> None:
     """Improve mode: a proposal only. The lesson changes when the admin keeps it."""
     it = ctx.item
-    if not ctx.lesson_text.strip():
-        raise StepError("The lesson has no text to improve yet. Use Write with AI instead.")
+    lesson = await ctx.db.get(Lesson, it.lesson_id)
+    problem = improve_problem(lesson)
+    if problem:
+        raise StepError(problem)
     system, user = prompts.improve_prompts(
         brand_name=ctx.s.brand_name, style_notes=ctx.s.style_notes, course_title=ctx.course_title,
         section_title=ctx.section_title, item_title=it.title, lesson_text=ctx.lesson_text,
         previous_titles=ctx.previous_titles, later_titles=ctx.later_titles, note=it.feedback,
     )
-    text = (await _call(ctx, "improve", system, user)).text or ""
-    text = re.sub(r"^```(?:markdown|md)?\s*|\s*```$", "", text.strip()).strip()
+    text = unwrap_fence((await _call(ctx, "improve", system, user)).text or "")
     body, notes = split_proposal(text)
     if len(body) < 100:
         raise StepError(f"The improved lesson was too short ({len(body)} characters).")
@@ -557,6 +612,23 @@ async def _new_section_lesson(ctx: ItemContext) -> Lesson:
     return lesson
 
 
+async def _make_room(db: AsyncSession, section_id, order: int) -> None:
+    """Frees `order` in a section (lessons and quizzes share one order
+    space): if anything sits there, everything from it on moves down one."""
+    taken = await db.scalar(
+        select(SectionLesson.id).where(SectionLesson.section_id == section_id, SectionLesson.order == order).limit(1)
+    ) or await db.scalar(
+        select(SectionQuiz.id).where(SectionQuiz.section_id == section_id, SectionQuiz.order == order).limit(1)
+    )
+    if not taken:
+        return
+    for model in (SectionLesson, SectionQuiz):
+        await db.execute(
+            update(model).where(model.section_id == section_id, model.order >= order)
+            .values(order=model.order + 1).execution_options(synchronize_session=False)
+        )
+
+
 async def step_write(ctx: ItemContext) -> None:
     """Writes the lesson (and its quiz): the placeholder of a new course, an
     existing empty lesson (fill), or a new lesson of a section job."""
@@ -567,6 +639,10 @@ async def step_write(ctx: ItemContext) -> None:
         lesson = await db.get(Lesson, it.lesson_id) if it.lesson_id else None
     if lesson is None:
         raise StepError("This item's lesson was deleted from the course.")
+    if it.mode == "fill":
+        await db.refresh(lesson)
+        if not lesson_is_empty(lesson):
+            raise StepError(FILLED_NOW)
     if it.kind == "lab":
         lesson.body_content = markdown_to_html(_need(it.lab_md, "lab guide"))
         if lesson.type == LessonType.TEXT:
@@ -587,6 +663,7 @@ async def step_write(ctx: ItemContext) -> None:
         await db.flush()
         link = await _lesson_link(db, job, lesson.id)
         if link is not None:
+            await _make_room(db, link.section_id, link.order + 1)
             db.add(SectionQuiz(section_id=link.section_id, quiz_id=quiz.id, order=link.order + 1))
         it.quiz_id = quiz.id
     else:

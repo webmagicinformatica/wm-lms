@@ -253,9 +253,14 @@ class ProposalOut(BaseModel):
     notes: str | None
 
 
+class FillEmptyIn(BaseModel):
+    limit: int = Field(default=50, ge=1, le=100)
+
+
 class FillEmptyOut(BaseModel):
     queued: int
     lesson_ids: list[UUID]
+    remaining: int  # empty lessons still left unqueued (over the limit or refused)
 
 
 class SectionJobCreate(BaseModel):

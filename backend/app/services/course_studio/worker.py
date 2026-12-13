@@ -34,6 +34,7 @@ from app.services.course_studio.pipeline import (
     item_context,
     next_step,
     run_outline,
+    steps_for,
 )
 from app.services.course_studio.settings import get_studio_settings
 from app.services.error_log import record_error
@@ -112,6 +113,17 @@ async def sweep(db: AsyncSession) -> None:
         )
         .execution_options(synchronize_session=False)
     )
+    # A job finished just as new work was queued in it (an editor action
+    # racing finish_jobs) goes back to building.
+    await db.execute(
+        update(CourseGenJob)
+        .where(
+            CourseGenJob.status == "done",
+            exists().where(CourseGenItem.job_id == CourseGenJob.id, CourseGenItem.status == "queued"),
+        )
+        .values(status="building")
+        .execution_options(synchronize_session=False)
+    )
     await db.commit()
 
 
@@ -160,17 +172,41 @@ async def _outline_failed(db: AsyncSession, job: CourseGenJob, error: str) -> No
 async def _item_unit(db: AsyncSession, s: CourseStudioSettings, job: CourseGenJob, item: CourseGenItem) -> None:
     item.status = "running"
     await db.commit()
-    step = item.step
+    # What this unit was started for; if an admin changes it while the AI
+    # call runs, the result belongs to old work and is thrown away.
+    step, mode, job_id = item.step, item.mode, item.job_id
+    if step not in steps_for(item.kind, mode):
+        item.status = "failed"
+        item.attempts = MAX_ATTEMPTS
+        item.error = f"This item is at a step ({step}) that doesn't belong to its {mode} work. Start it again."
+        await db.commit()
+        return
     try:
         ctx = await item_context(db, s, job, item)
         await STEP_FUNCS[step](ctx)
+        now = (
+            await db.execute(
+                select(CourseGenItem.step, CourseGenItem.mode, CourseGenItem.job_id)
+                .where(CourseGenItem.id == item.id)
+                .with_for_update()
+            )
+        ).first()
+        if now is None or tuple(now) != (step, mode, job_id):
+            await db.rollback()
+            return
+        item.step = next_step(item.kind, step, mode)
+        item.status = "done" if item.step == DONE_STEP else "queued"
+        item.attempts = 0
+        item.error = None
+        if item.step == DONE_STEP:
+            item.feedback = None
+        await db.commit()
     except BudgetPaused as exc:
         await db.rollback()
         await db.refresh(item)
         item.status = "queued"
         await db.commit()
         await pause_job(db, job, exc.reason, "limit")
-        return
     except Exception as exc:
         expected = isinstance(exc, (AIProviderError, StepError))
         if not expected:
@@ -178,18 +214,12 @@ async def _item_unit(db: AsyncSession, s: CourseStudioSettings, job: CourseGenJo
             await record_error(exc, source="course_studio", path=f"step:{step}")
         await db.rollback()
         await db.refresh(item)
+        if (item.step, item.mode, item.job_id) != (step, mode, job_id):
+            return  # changed meanwhile: this failure is about old work
         item.attempts += 1
         item.error = _err(exc) if expected else f"Unexpected error in step {step} (see Admin → Errors)."
         item.status = "failed" if item.attempts >= MAX_ATTEMPTS else "queued"
         await db.commit()
-        return
-    item.step = next_step(item.kind, step, item.mode)
-    item.status = "done" if item.step == DONE_STEP else "queued"
-    item.attempts = 0
-    item.error = None
-    if item.step == DONE_STEP:
-        item.feedback = None
-    await db.commit()
 
 
 async def run_once() -> bool:
