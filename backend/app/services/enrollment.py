@@ -1,7 +1,10 @@
 import logging
 from uuid import UUID
 
+from datetime import datetime, timezone
+
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -25,7 +28,7 @@ async def send_purchase_confirmation(db: AsyncSession, order: Order) -> None:
     api/routes/payments.py, the only three places an Order reaches PAID."""
     user = await db.get(User, order.user_id)
     if order.premium_days:
-        item_title = f"Premium Career ({'1 year' if order.premium_days >= 365 else f'{order.premium_days} days'})"
+        item_title = f"Premium ({'1 year' if order.premium_days >= 365 else f'{order.premium_days} days'})"
     elif order.mock_test_pack_id is not None:
         from app.models.mock_test import MockTestPack
 
@@ -81,29 +84,60 @@ async def enroll_user(
     *,
     award_rewards: bool = True,
 ) -> Enrollment:
-    """Idempotent: returns the existing ACTIVE enrollment if one already exists.
+    """Idempotent: returns the existing owned ACTIVE enrollment if one exists.
+    A PREMIUM row (a course started on Premium) or a REVOKED row is turned
+    into this owned enrollment in place (same row, so progress is kept and the
+    unique user+course constraint is never hit); it then gets the same side
+    effects as a fresh enrollment. If a PREMIUM row is inserted concurrently
+    (a lesson view during payment verification), the insert's conflict is
+    caught and the row is upgraded instead, so a paid order never fails here.
 
     ``award_rewards=False`` skips the post-enrollment milestone sweep; callers
     enrolling into several courses at once (classrooms, carts) pass it and run
     one sweep after the loop via award_rewards_after_enrollment."""
-    existing = await db.scalar(
-        select(Enrollment).where(
-            Enrollment.user_id == user_id,
-            Enrollment.course_id == course_id,
-            Enrollment.status == EnrollmentStatus.ACTIVE,
-        )
-    )
-    if existing is not None:
-        return existing
 
-    enrollment = Enrollment(
-        user_id=user_id,
-        course_id=course_id,
-        source=source,
-        order_id=order_id,
-        classroom_batch_id=classroom_batch_id,
-    )
-    db.add(enrollment)
+    async def _current() -> Enrollment | None:
+        return await db.scalar(
+            select(Enrollment).where(Enrollment.user_id == user_id, Enrollment.course_id == course_id)
+        )
+
+    def _owned(row: Enrollment) -> bool:
+        return row.status == EnrollmentStatus.ACTIVE and (
+            row.source != EnrollmentSource.PREMIUM or source == EnrollmentSource.PREMIUM
+        )
+
+    def _upgrade(row: Enrollment) -> None:
+        row.source = source
+        row.status = EnrollmentStatus.ACTIVE
+        row.order_id = order_id
+        # The day it became theirs, so reports count the purchase as new.
+        row.enrolled_at = datetime.now(timezone.utc)
+        if classroom_batch_id is not None:
+            row.classroom_batch_id = classroom_batch_id
+
+    enrollment = await _current()
+    if enrollment is not None and _owned(enrollment):
+        return enrollment
+    if enrollment is not None:
+        _upgrade(enrollment)
+    else:
+        try:
+            async with db.begin_nested():
+                enrollment = Enrollment(
+                    user_id=user_id,
+                    course_id=course_id,
+                    source=source,
+                    order_id=order_id,
+                    classroom_batch_id=classroom_batch_id,
+                )
+                db.add(enrollment)
+        except IntegrityError:
+            enrollment = await _current()
+            if enrollment is None:
+                raise
+            if _owned(enrollment):
+                return enrollment
+            _upgrade(enrollment)
     # Enrolled students also get our email updates (new courses etc.).
     student = await db.get(User, user_id)
     if student is not None and student.email:
@@ -198,3 +232,35 @@ async def fulfill_order(db: AsyncSession, order: Order) -> None:
         )
 
     await send_purchase_confirmation(db, order)
+
+
+async def ensure_premium_enrollment(db: AsyncSession, user: User, course: Course) -> bool:
+    """Lists a course a subscriber opens in My Learning (Phase 9a): a PREMIUM
+    enrollment, only for learners, only for courses included in Premium, only
+    while a Premium pass is live, and only when they don't already have an
+    enrollment row for it. It grants nothing by itself (core/access.py).
+    Returns True when the learner has the course in My Learning afterwards.
+    Never sends an email or awards rewards; safe to call on every progress save."""
+    from sqlalchemy.dialects.postgresql import insert
+
+    from app.models.user import Role
+    from app.services.premium import has_premium
+
+    if user.role != Role.STUDENT or not course.included_in_subscription:
+        return False
+    row = await db.scalar(
+        select(Enrollment.status).where(Enrollment.user_id == user.id, Enrollment.course_id == course.id)
+    )
+    if row is not None:
+        return row == EnrollmentStatus.ACTIVE
+    # A live Premium pass, not an old Trial/Standard plan: those still open
+    # included courses (has_course_access) but are not labelled "Premium".
+    if not await has_premium(db, user):
+        return False
+    await db.execute(
+        insert(Enrollment)
+        .values(user_id=user.id, course_id=course.id, source=EnrollmentSource.PREMIUM, status=EnrollmentStatus.ACTIVE)
+        .on_conflict_do_nothing(constraint="uq_enrollment_user_course")
+    )
+    await db.commit()
+    return True

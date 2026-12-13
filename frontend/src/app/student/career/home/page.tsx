@@ -392,7 +392,7 @@ async function LockedPreview() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Career home</h1>
         <p className="mt-1 text-sm text-muted">
-          With Premium Career this is your job search on one page: best matches, CV score, next mock interview and applications.
+          With Premium this is your job search on one page: best matches, CV score, next mock interview and applications.
         </p>
       </div>
       <CareerSnapshot mode="locked" matches={matches} applications={null} interviews={null} price={premium ? rupees(premium.monthly_price) : null} />

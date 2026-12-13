@@ -312,17 +312,17 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         "meeting_url": "https://meet.google.com/abc-defg-hij",
         "slot_time": "Sat, 21 Nov 2026, 7:00 PM IST",
         "meet_link": "https://meet.google.com/abc-defg-hij",
-        # Premium Career triggers (app/services/premium_notifications.py)
+        # Premium triggers (app/services/premium_notifications.py)
         "plan_period": "30 days",
-        "amount_paid": "₹399",
+        "amount_paid": "₹499",
         "paid_on": "29 Nov 2026",
         "valid_until": "29 Dec 2026",
         "order_ref": "Order WM-3F2A9C4E",
-        "receipt_lines": "<strong>Plan:</strong> Premium Career, 30 days<br><strong>Amount paid:</strong> ₹399<br>"
+        "receipt_lines": "<strong>Plan:</strong> Premium, 30 days<br><strong>Amount paid:</strong> ₹499<br>"
         "<strong>Paid on:</strong> 29 Nov 2026<br><strong>Valid until:</strong> 29 Dec 2026",
         "closing_note": "Order WM-3F2A9C4E. Your pass does not renew by itself, so nothing more will be charged; "
         "we'll remind you before it ends. Questions? Just reply to this email.",
-        "welcome_heading": "Welcome to Premium Career",
+        "welcome_heading": "Welcome to Premium",
         "welcome_line": "thank you for joining. Your pass is active and everything is ready for you.",
         "first_steps": "<h2>3 first steps</h2><p><strong>1. Finish your setup.</strong> About 3 minutes. Tell us the "
         f'role you want, so job matches, CV tailoring and the AI coach fit you.</p><a class="btn" href="{site}/student/onboarding">'
@@ -332,13 +332,13 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         f'<a href="{site}/student/career">Run an ATS check</a></p><p>Your <a href="{site}/student/career/home">Career home</a> '
         "keeps it all on one page: your best job matches, CV score, next mock interview and applications.</p>",
         "renewed_heading": "Thank you for renewing",
-        "renewed_line": "thank you. Your Premium Career pass has been extended. The new time starts where your old "
+        "renewed_line": "thank you. Your Premium pass has been extended. The new time starts where your old "
         "pass ended, so you lose nothing.",
         "match_reason": "86% match with your skills",
         "published_on": "28 Nov 2026",
-        "expired_subject": "Your Premium Career pass has ended",
+        "expired_subject": "Your Premium pass has ended",
         "expired_heading": "Your Premium pass has ended",
-        "expired_intro": "your Premium Career pass ended on 2 Dec 2026. Your CV, applications and interview history "
+        "expired_intro": "your Premium pass ended on 2 Dec 2026. Your CV, applications and interview history "
         "are saved, and your courses carry on as before. Renew any time to pick up where you left off.",
         "features_list": "<li><strong>Job matches</strong>: roles picked for your skills and goals</li>"
         "<li><strong>CV builder and ATS check</strong>: a clean CV, checked against real job posts</li>"
@@ -358,11 +358,11 @@ async def send_trigger_test(trigger_key: str, to_email: str, db) -> None:
         "applied_on": "22 Nov 2026",
         "days_left_text": "3 days",
         "end_date": "2 Dec 2026",
-        "monthly_price": "₹399",
-        "yearly_price": "₹1,999",
-        "yearly_saving": "₹2,789",
-        "yearly_offer": "<p>Planning a longer job search? The 1-year pass is <strong>₹1,999</strong>, "
-        "which saves you ₹2,789 compared with twelve 30-day passes.</p>",
+        "monthly_price": "₹499",
+        "yearly_price": "₹2,999",
+        "yearly_saving": "₹2,989",
+        "yearly_offer": "<p>Planning a longer job search? The 1-year pass is <strong>₹2,999</strong>, "
+        "which saves you ₹2,989 compared with twelve 30-day passes.</p>",
         # server_error_alert (app/services/error_log.py)
         "error_type": "KeyError",
         "code_location": "api/routes/courses.py:get_course",

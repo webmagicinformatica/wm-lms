@@ -1,4 +1,4 @@
-"""AI-generated readiness assessment for a job (Premium Career).
+"""AI-generated readiness assessment for a job (Premium).
 
 When a job is published, an assessment is generated from its title,
 description and required skills: a short skills test (multiple choice with

@@ -42,7 +42,7 @@ class Order(Base):
     mock_test_pack_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("mock_test_packs.id"), nullable=True, index=True
     )
-    # Premium Career pass: days of Premium this order buys (30 or 365).
+    # Premium pass: days of Premium this order buys (30 or 365).
     premium_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     # A mock-test pack unlocked with a referral reward credit (free order).
     referral_credit: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")

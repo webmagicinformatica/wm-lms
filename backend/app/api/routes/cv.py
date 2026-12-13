@@ -1,4 +1,4 @@
-"""CV upload + CV maker (Premium Career; app/services/cv.py).
+"""CV upload + CV maker (Premium; app/services/cv.py).
 
 GET  /api/cv              the learner's CV (or a starter built from their profile), theme, platform-verified extras
 POST /api/cv/parse        upload a PDF/DOCX -> AI-extracted sections to review (nothing is saved)

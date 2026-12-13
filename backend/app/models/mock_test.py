@@ -2,7 +2,7 @@
 
 A MockTestPack belongs to one Certification and holds several full-length
 MockExams of MockQuestions. Since Phase 2e the full exams are part of
-Premium Career; packs are no longer sold one by one while Premium is on.
+Premium; packs are no longer sold one by one while Premium is on.
 A PAID Order with mock_test_pack_id set (bought before, or while Premium is
 switched off) still grants every exam in the pack for good. Each run is a
 MockAttempt: answers and flags are saved as the learner goes, and the

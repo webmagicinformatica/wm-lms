@@ -123,7 +123,7 @@ async def _setup(db, emails):
     plan = await db.scalar(select(SubscriptionPlanDefinition).where(SubscriptionPlanDefinition.plan == "PREMIUM"))
     if plan is None:
         plan = SubscriptionPlanDefinition(
-            plan="PREMIUM", name="Premium Career", price=Decimal("399"), yearly_price=Decimal("1999"),
+            plan="PREMIUM", name="Premium", price=Decimal("399"), yearly_price=Decimal("1999"),
             currency="INR", features=[], feature_flags={},
         )
         db.add(plan)

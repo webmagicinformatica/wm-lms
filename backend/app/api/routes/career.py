@@ -1,11 +1,11 @@
-"""Premium Career: skills profile and job matching (app/services/skills.py).
+"""Premium: skills profile and job matching (app/services/skills.py).
 
 GET /api/career/skills                  the caller's verified + self-declared skills (free)
 GET /api/career/matches                 jobs ranked by match score; a count-only teaser without Premium
 GET /api/courses/{course_id}/career     jobs that use this course's skills (count free, list Premium)
 GET /api/catalog/courses/{slug}/career  public: skills a course teaches + a teaser of jobs using them
 
-Everything returns 404 while Premium Career is switched off.
+Everything returns 404 while Premium is switched off.
 """
 
 from uuid import UUID

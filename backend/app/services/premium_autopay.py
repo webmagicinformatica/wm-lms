@@ -1,4 +1,4 @@
-"""Premium Career monthly auto-pay (P7): a Razorpay subscription that pays
+"""Premium monthly auto-pay (P7): a Razorpay subscription that pays
 for Premium one month at a time, next to the one-time 30-day and 1-year
 passes (app/services/premium.py).
 
@@ -825,7 +825,7 @@ async def _send_receipt(db: AsyncSession, charge: Charge) -> None:
         next_date = pn.india_date(charge.next_charge_at) if charge.next_charge_at else ""
         order_ref = "Order WM-" + str(charge.order_id)[:8].upper()
         lines = [
-            f"<strong>{'Plan' if charge.first else 'Added'}:</strong> Premium Career, monthly auto-pay"
+            f"<strong>{'Plan' if charge.first else 'Added'}:</strong> Premium, monthly auto-pay"
             + ("" if charge.first else " (1 month)"),
             f"<strong>Amount paid:</strong> {e(money)}",
             f"<strong>Paid on:</strong> {e(pn.india_date(charge.paid_on))}",

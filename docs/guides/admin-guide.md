@@ -136,7 +136,7 @@ with that word); locations; include remote roles; AI reviews per day (keeps AI s
 
 ## Premium
 
-Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`), on three tabs:
+Everything about Premium is in **Revenue → Premium** (`/admin/premium`), on three tabs:
 
 - **Members**: one row per learner who has or had a pass: status (active, expiring within 7 days,
   expired, cancelled), period (30-day, 1-year or custom), start and end dates, days left, source (paid or
@@ -154,6 +154,10 @@ Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`)
 - **Plan & prices**: sell Premium on/off, the 30-day and 1-year prices, the feature list shown on
   `/premium`. The older Trial/Standard monthly plans appear here under **Legacy plans** only while
   Subscriptions is switched on in **Settings → Site features**.
+- **Which courses Premium includes**: each course's **Included in Premium** tick in the course editor (on by
+  default). Untick it to sell a course only on its own. Members who open an included course get it in My Learning
+  marked Premium; that isn't a sale, so it doesn't appear in Orders or course revenue. A member who later buys the
+  course keeps their progress and owns it for good.
 - **Revenue**: Premium pass sales from paid orders (this month, last month, last 12 months by month,
   30-day vs 1-year mix), active members, expiring in the next 7 days, repeat buyers. Passes don't renew, so
   this is sales, not monthly recurring revenue (no MRR). Mock tests are part of Premium, so they count here;
@@ -161,7 +165,7 @@ Everything about Premium Career is in **Revenue → Premium** (`/admin/premium`)
 
 The old addresses (`/admin/subscriptions`, `/admin/subscription-plans`) redirect here.
 
-**Monthly auto-pay** (P7). Learners can pay ₹399/month (the 30-day price) by **auto-pay**, a Razorpay
+**Monthly auto-pay** (P7). Learners can pay ₹499/month (the 30-day price) by **auto-pay**, a Razorpay
 subscription they approve once by UPI AutoPay, card or bank e-mandate; it's the highlighted choice on `/premium`,
 next to the 30-day and 1-year passes. Where you see it:
 
@@ -173,7 +177,7 @@ next to the 30-day and 1-year passes. Where you see it:
 - **Plan & prices**: the 30-day price is also the monthly auto-pay price. The card shows the Razorpay plan auto-pay
   charges on. Changing the price creates a new Razorpay plan on the next sign-up; members already on auto-pay keep
   the price they signed up at.
-- **Revenue** and **Orders**: every monthly payment is a paid order (Premium Career, 30 days), so it counts in sales;
+- **Revenue** and **Orders**: every monthly payment is a paid order (Premium, 30 days), so it counts in sales;
   the mix shows **Monthly auto-pay** next to the passes and the monthly table has an Auto-pay column.
 - **Daily report** and the **Premium funnel** (Analytics) count auto-pay starts, renewals and cancellations.
 - Emails (editable in **Email triggers**): `premium_autopay_started` (receipt + welcome), `premium_autopay_renewed`

@@ -54,6 +54,13 @@ import type { PublicCourseCareer } from "@/lib/career";
 import { getPremiumStatus, rupees, shouldUpsell } from "@/lib/premium-status";
 import type { MockPracticeCard } from "@/lib/mock-tests";
 import { PracticeCard } from "@/components/mock-tests/practice-card";
+import { PremiumChoiceGate, type PremiumOffer } from "@/components/premium/premium-choice-gate";
+
+/** A live old-style plan (Trial/Standard): ACTIVE and not past its end. */
+function oldPlanLive(sub: Subscription | null): boolean {
+  if (!sub || sub.plan === "PREMIUM" || sub.status !== "ACTIVE") return false;
+  return !sub.current_period_end || new Date(sub.current_period_end).getTime() > new Date().getTime();
+}
 
 const FEATURES = [
   { icon: <BroadcastIcon />, label: "Live Instructor Sessions" },
@@ -95,6 +102,7 @@ export default async function CourseDetailPage({
   const live = features.live_training_enabled;
 
   let isEnrolled = false;
+  let viaPremium = false;
   let subscription: Subscription | null = null;
   if (session && (session.role === "STUDENT" || session.role === "ADMIN")) {
     const [enrollment, mySubscription] = await Promise.all([
@@ -102,16 +110,19 @@ export default async function CourseDetailPage({
       apiFetch<Subscription | null>("/api/subscriptions/me"),
     ]);
     isEnrolled = enrollment.enrolled;
+    viaPremium = enrollment.via_premium === true;
     subscription = mySubscription;
   }
-  // Mirrors _has_active_subscription() + Course.included_in_subscription in
-  // backend/app/api/routes/catalog.py: an active subscription only unlocks
-  // this course if the instructor hasn't excluded it from the bundle.
+  // Mirrors has_course_access() in backend/app/core/access.py: a live
+  // subscription opens courses marked "Included in Premium". Premium comes
+  // from the Premium status API (admin or a live pass, expiry checked); an
+  // old Trial/Standard plan from the latest subscription row.
+  const premiumStatus = session ? await getPremiumStatus() : null;
   const unlockedBySubscription =
-    course.included_in_subscription && subscription?.status === "ACTIVE";
+    course.included_in_subscription && (Boolean(premiumStatus?.active) || oldPlanLive(subscription));
   const firstLessonId = course.sections[0]?.lessons[0]?.id;
 
-  // Phase 2c/2d (Premium Career): skills + jobs teaser, and the course
+  // Phase 2c/2d (Premium): skills + jobs teaser, and the course
   // completion upgrade moment. Hidden entirely while Premium is off.
   const [courseCareer, premium] = features.premium_enabled
     ? await Promise.all([
@@ -164,6 +175,7 @@ export default async function CourseDetailPage({
   let cheapestPlan: SubscriptionPlanDefinition | null = null;
   if (
     features.subscriptions_enabled &&
+    !features.premium_enabled &&
     course.included_in_subscription &&
     !isEnrolled &&
     !unlockedBySubscription
@@ -181,6 +193,21 @@ export default async function CourseDetailPage({
   }
 
   const isFree = effectivePrice(course.price, features) === 0;
+  // Phase 9a: Premium includes every course. Offer it next to the one-time
+  // price, and ask once (pop-up) before someone buys just this course.
+  const premiumOffer: PremiumOffer | null =
+    upsell && premium && course.included_in_subscription && !isFree && !isEnrolled
+      ? {
+          monthly: rupees(premium.monthly_price),
+          yearly: rupees(premium.yearly_price),
+          courseCount: premium.course_count ?? 0,
+          coursePrice: formatMoney(course.price, course.currency),
+          courseTitle: course.title,
+          href: "/premium?from=course-buy-dialog",
+        }
+      : null;
+  const gateBuy = (node: React.ReactNode) =>
+    premiumOffer ? <PremiumChoiceGate offer={premiumOffer}>{node}</PremiumChoiceGate> : node;
   const comingSoon = course.coming_soon === true;
   const heroFeatures = live
     ? FEATURES
@@ -308,7 +335,7 @@ export default async function CourseDetailPage({
       ) : unlockedBySubscription ? (
         <>
           <p className="rounded-md bg-accent/10 px-3 py-2 text-center text-xs font-medium text-accent">
-            Included in your {subscription?.plan === "PREMIUM" ? "Premium" : "Standard"} plan
+            Included in your {premiumStatus?.active ? "Premium" : "Standard"} plan
           </p>
           {firstLessonId && (
             <Link
@@ -321,6 +348,20 @@ export default async function CourseDetailPage({
         </>
       ) : (
         <div className="flex flex-col gap-3">
+          {viaPremium && features.premium_enabled && (
+            <div className="flex flex-col gap-2 rounded-lg border border-accent/40 bg-accent/5 p-3">
+              <p className="text-sm font-medium text-foreground">Your Premium has ended</p>
+              <p className="text-xs text-muted">
+                Renew to pick up where you left off (your progress is saved), or buy this course to keep it for good.
+              </p>
+              <Link
+                href="/premium?from=course-renew"
+                className="block rounded-md bg-accent px-4 py-2 text-center text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+              >
+                Renew Premium
+              </Link>
+            </div>
+          )}
           <div className="flex flex-col gap-2 rounded-lg border border-border bg-background p-3">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
               {isFree ? "Free course" : "Buy just this course"}
@@ -339,16 +380,45 @@ export default async function CourseDetailPage({
                 {isFree ? "Log in to enroll for free" : "Log in to enroll"}
               </Link>
             ) : (
-              <>
-                <BuyCourseButton
-                  courseId={course.id}
-                  courseTitle={course.title}
-                  isFree={isFree}
-                />
-                {!isFree && <AddToCartButton target={{ courseId: course.id }} />}
-              </>
+              gateBuy(
+                <>
+                  <BuyCourseButton
+                    courseId={course.id}
+                    courseTitle={course.title}
+                    isFree={isFree}
+                  />
+                  {!isFree && <AddToCartButton target={{ courseId: course.id }} />}
+                </>,
+              )
             )}
           </div>
+
+          {upsell && premium && course.included_in_subscription && !isFree && (
+            <>
+              <div className="flex items-center gap-3">
+                <div className="h-px flex-1 bg-border" />
+                <span className="text-[11px] font-semibold text-muted">OR</span>
+                <div className="h-px flex-1 bg-border" />
+              </div>
+              <div className="flex flex-col gap-2 rounded-lg border border-accent/30 bg-accent/5 p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-accent">Every course with Premium</p>
+                <p className="text-lg font-bold text-foreground">
+                  {rupees(premium.monthly_price)}
+                  <span className="text-xs font-normal text-muted"> / month</span>
+                </p>
+                <p className="text-xs text-muted">
+                  {(premium.course_count ?? 0) > 1 ? `All ${premium.course_count} courses` : "Every course"}, plus mock
+                  tests, jobs, CV tools and AI interviews · or {rupees(premium.yearly_price)} a year
+                </p>
+                <Link
+                  href="/premium?from=course-premium"
+                  className="block w-full rounded-md border border-accent px-4 py-2 text-center text-sm font-medium text-accent transition-colors hover:bg-accent/10"
+                >
+                  See Premium
+                </Link>
+              </div>
+            </>
+          )}
 
           {!isFree && course.included_in_subscription && cheapestPlan && (
             <>
@@ -838,7 +908,7 @@ export default async function CourseDetailPage({
                 {isFree ? "Enroll for free" : "Log in to enroll"}
               </Link>
             ) : (
-              <BuyCourseButton courseId={course.id} courseTitle={course.title} isFree={isFree} />
+              gateBuy(<BuyCourseButton courseId={course.id} courseTitle={course.title} isFree={isFree} />)
             )}
           </div>
         </div>

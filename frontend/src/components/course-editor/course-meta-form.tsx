@@ -219,7 +219,7 @@ export function CourseMetaForm({ course, categories }: { course: Course; categor
             </div>
             <p className="text-xs text-muted">Set the price to 0 for a free course.</p>
           </FieldGroup>
-          <FieldGroup title="Subscription">
+          <FieldGroup title="Premium">
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"
@@ -227,10 +227,10 @@ export function CourseMetaForm({ course, categories }: { course: Course; categor
                 defaultChecked={course.included_in_subscription}
                 className="h-4 w-4 rounded border-border"
               />
-              Include in subscription catalog
+              Included in Premium
             </label>
             <p className="text-xs text-muted">
-              When unchecked, this course always requires a separate purchase, even for subscribers.
+              Premium members can take this course while their Premium is active. Untick to sell it only on its own.
             </p>
           </FieldGroup>
         </div>

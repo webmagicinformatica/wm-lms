@@ -16,7 +16,7 @@ function day(iso: string | null | undefined): string {
     : "";
 }
 
-/** Account & security → Premium Career (P7-04): the member's plan, monthly
+/** Account & security → Premium (P7-04): the member's plan, monthly
  * auto-pay (renewal date, amount, Cancel auto-pay) or their one-time pass. */
 export function PremiumSection({ premium }: { premium: PremiumStatus }) {
   const autopay = premium.autopay ?? null;
@@ -135,7 +135,7 @@ export function PremiumSection({ premium }: { premium: PremiumStatus }) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <h2 id="premium-plan-heading" className="text-lg font-semibold">
-          {premium.name || "Premium Career"}
+          {premium.name || "Premium"}
         </h2>
         {pill && <span className={`${PILL} ${pill.tone}`}>{pill.label}</span>}
       </div>

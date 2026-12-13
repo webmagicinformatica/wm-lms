@@ -1071,7 +1071,7 @@ export type ClassroomCatalogDetail = {
 
 // --- Enrollment ---
 
-export type EnrollmentSource = "FREE" | "MANUAL" | "PAID";
+export type EnrollmentSource = "FREE" | "MANUAL" | "PAID" | "PREMIUM";
 export type EnrollmentStatus = "ACTIVE" | "REVOKED";
 
 export type Enrollment = {
@@ -1514,7 +1514,7 @@ export type SubscriptionPlanDefinition = {
   plan: SubscriptionPlan;
   name: string;
   price: string;
-  /** Premium Career's 365-day pass (PREMIUM only). */
+  /** Premium's 365-day pass (PREMIUM only). */
   yearly_price: string | null;
   currency: string;
   features: string[];
@@ -2079,6 +2079,8 @@ export type CourseWaitlistEntry = {
 export type StudentEnrollmentSummary = {
   enrollment_id: string;
   course_id: string;
+  /** In My Learning through Premium (Phase 9a). */
+  via_premium?: boolean;
   slug: string;
   title: string;
   thumbnail_url: string | null;
@@ -2099,7 +2101,10 @@ export type StudentEnrollmentSummary = {
 /** GET /api/student/courses/{course_id}/enrollment */
 export type EnrollmentCheck = {
   course_id: string;
+  /** Owns the course: bought, free or granted. */
   enrolled: boolean;
+  /** In My Learning through Premium (Phase 9a): opens only while Premium is live. */
+  via_premium?: boolean;
 };
 
 /** GET /api/student/courses/{course_id}/up-next */
@@ -2161,7 +2166,7 @@ export type NotificationPreferences = {
   reminders_email: boolean;
   new_courses_push: boolean;
   announcements_push: boolean;
-  /** Premium Career members (backend services/premium_notifications.py). */
+  /** Premium members (backend services/premium_notifications.py). */
   premium_tips_email: boolean;
   premium_value_alerts: boolean;
   premium_expiry_reminders: boolean;

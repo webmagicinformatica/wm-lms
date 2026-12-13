@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Certificate, StudentEnrollmentSummary } from "@/lib/types";
 import { formatDuration, formatRelativeDate } from "@/lib/format";
 import { CourseBanner } from "@/components/course-banner";
-import { CheckCircleIcon, ClockIcon, DownloadIcon } from "@/components/ui/icons";
+import { CheckCircleIcon, ClockIcon, DownloadIcon, SparkleIcon } from "@/components/ui/icons";
 
 const ctaBase =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
@@ -50,14 +50,25 @@ export function MyCourseCard({
       </Link>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <span
-          className={`inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-foreground ${
-            completed ? "bg-success/15" : "bg-background"
-          }`}
-        >
-          {completed && <CheckCircleIcon className="h-3.5 w-3.5 text-success" />}
-          {status}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-foreground ${
+              completed ? "bg-success/15" : "bg-background"
+            }`}
+          >
+            {completed && <CheckCircleIcon className="h-3.5 w-3.5 text-success" />}
+            {status}
+          </span>
+          {enrollment.via_premium && (
+            <span
+              title="Included in Premium: open while your Premium is active"
+              className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent"
+            >
+              <SparkleIcon className="h-3.5 w-3.5" />
+              Premium
+            </span>
+          )}
+        </div>
 
         <h2 id={titleId} className="text-base font-semibold leading-snug">
           <Link href={courseHref} className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">

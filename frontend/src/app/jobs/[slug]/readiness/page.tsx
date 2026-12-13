@@ -332,7 +332,7 @@ export default async function JobReadinessPage({ params }: { params: Promise<{ s
                 />
               ) : (
                 <p className="rounded-2xl border border-border bg-surface p-5 text-sm text-muted">
-                  The full readiness check for this job is part of Premium Career.{" "}
+                  The full readiness check for this job is part of Premium.{" "}
                   <Link href="/premium?from=job-readiness" className="font-semibold text-accent hover:text-accent-hover">Learn more →</Link>
                 </p>
               )

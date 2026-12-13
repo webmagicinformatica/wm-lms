@@ -19,6 +19,12 @@ const SOURCE_META: Record<string, { varClass: string; varName: string; label: st
     label: "Manual",
   },
   PAID: { varClass: "[--source-paid:#eda100] dark:[--source-paid:#c98500]", varName: "--source-paid", label: "Paid" },
+  // Courses Premium members started (not sales).
+  PREMIUM: {
+    varClass: "[--source-premium:#8b5cf6] dark:[--source-premium:#a78bfa]",
+    varName: "--source-premium",
+    label: "Premium",
+  },
 };
 const FALLBACK = {
   varClass: "[--source-fallback:#94a3b8] dark:[--source-fallback:#64748b]",

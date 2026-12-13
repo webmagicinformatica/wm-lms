@@ -231,7 +231,7 @@ export default async function LessonPage({
         ),
       });
     }
-    // Premium Career: jobs that use this course's skills, and adding those
+    // Premium: jobs that use this course's skills, and adding those
     // skills to the CV (so the tab shows even before any job matches).
     const [career, careerOverview, practice] =
       signedInWithAccess && siteFeatures.premium_enabled

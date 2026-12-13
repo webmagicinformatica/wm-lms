@@ -35,7 +35,7 @@ export const SETTINGS_HUB: SettingsHubCard[] = [
       {
         label: "Site features",
         href: "/admin/site-features",
-        text: "Premium Career, AI assistant, free courses, lesson discussions and the switched-off areas.",
+        text: "Premium, AI assistant, free courses, lesson discussions and the switched-off areas.",
       },
       { label: "Courses per page", href: "/admin/courses/settings", text: "How many courses each page of the public catalog shows." },
     ],

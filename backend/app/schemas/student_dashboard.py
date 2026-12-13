@@ -15,6 +15,8 @@ class StudentEnrollmentSummary(BaseModel):
 
     enrollment_id: UUID
     course_id: UUID
+    # In My Learning through Premium (Phase 9a): opens only while Premium is live.
+    via_premium: bool = False
     slug: str
     title: str
     thumbnail_url: str | None
@@ -34,7 +36,15 @@ class StudentEnrollmentSummary(BaseModel):
 
 class EnrollmentCheck(BaseModel):
     course_id: UUID
+    # Owns the course: bought, free or granted (not a PREMIUM enrollment).
     enrolled: bool
+    # In My Learning through Premium (Phase 9a); opens only while Premium is live.
+    via_premium: bool = False
+
+
+class StartCourseOut(BaseModel):
+    course_id: UUID
+    in_my_learning: bool
 
 
 class UpNextLesson(BaseModel):

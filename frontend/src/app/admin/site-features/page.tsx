@@ -47,14 +47,14 @@ const SWITCHES: Switch[] = [
     name: "ai_assistant_enabled",
     title: "AI course assistant",
     whenOn:
-      "Enrolled learners get an \"Ask AI\" tab on lesson pages that answers questions from the course's own lessons, labs and quizzes, with links to the source lesson (20 questions per learner per day). Uses the active connection in Admin > AI Models (Claude, OpenAI, Gemini and others); each answer is billed by that provider. While Premium Career is on, only Premium members can ask; other learners see a locked \"Ask AI 🔒\" tab with a sample answer and an Unlock with Premium button (no AI cost).",
+      "Enrolled learners get an \"Ask AI\" tab on lesson pages that answers questions from the course's own lessons, labs and quizzes, with links to the source lesson (20 questions per learner per day). Uses the active connection in Admin > AI Models (Claude, OpenAI, Gemini and others); each answer is billed by that provider. While Premium is on, only Premium members can ask; other learners see a locked \"Ask AI 🔒\" tab with a sample answer and an Unlock with Premium button (no AI cost).",
     whenOff: "No AI assistant anywhere on the site, and no locked Ask AI tab either.",
   },
   {
     name: "premium_enabled",
-    title: "Premium Career",
+    title: "Premium",
     whenOn:
-      "Learners can buy Premium Career (30-day or 1-year pass; prices in Revenue → Premium → Plan & prices). Premium unlocks every mock-test pack (full exams, AI tutor and a study plan; packs aren't sold one by one) and the AI assistant, plus the career tools: job matching, CV builder, ATS check and cover letters, application tracker with weekly job alerts, and AI mock interviews.",
+      "Learners can buy Premium (30-day or 1-year pass; prices in Revenue → Premium → Plan & prices). Premium unlocks every mock-test pack (full exams, AI tutor and a study plan; packs aren't sold one by one) and the AI assistant, plus the career tools: job matching, CV builder, ATS check and cover letters, application tracker with weekly job alerts, and AI mock interviews.",
     whenOff: "Premium is hidden and can't be bought. Mock tests are sold per exam again (at each pack's price) and the AI assistant follows its own switch.",
   },
   {
@@ -142,7 +142,7 @@ export default async function AdminSiteFeaturesPage({
         })}
 
         <p className="text-xs text-muted">
-          Premium Career&apos;s prices and feature list are in{" "}
+          Premium&apos;s prices and feature list are in{" "}
           <Link href="/admin/premium/plan" className="text-accent underline">Premium → Plan &amp; prices</Link>.
         </p>
 

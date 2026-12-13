@@ -34,7 +34,7 @@ export function EnrolledCourseView({
   course: CourseCatalogDetail;
   slug: string;
   sidebar: React.ReactNode;
-  /** Shown under the progress header: the completion nudge and skills/jobs teaser (Premium Career). */
+  /** Shown under the progress header: the completion nudge and skills/jobs teaser (Premium). */
   extra?: React.ReactNode;
 }) {
   const lessons = course.sections.flatMap((s) => s.lessons);

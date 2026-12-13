@@ -45,7 +45,7 @@ def _item_title_expr():
         Course.title,
         Classroom.title,
         MockTestPack.exam_code + " mock tests",
-        case((Order.premium_days.is_not(None), "Premium Career pass"), else_=None),
+        case((Order.premium_days.is_not(None), "Premium pass"), else_=None),
     )
 
 

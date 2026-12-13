@@ -23,7 +23,7 @@ export async function OnboardingNudge({ showExtras = true }: { showExtras?: bool
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-accent/50 bg-accent/5 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="font-semibold text-foreground">Finish setting up Premium Career</p>
+        <p className="font-semibold text-foreground">Finish setting up Premium</p>
         <p className="text-sm text-muted">
           Tell us your target role and add your CV (a few minutes) so job matches, CV tailoring and the AI coach fit you.
         </p>

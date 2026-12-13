@@ -80,7 +80,7 @@ async def _check(db: AsyncSession, course_id: UUID, user: User) -> Course:
     features = await get_site_features(db)
     if not features.ai_assistant_enabled or await active_provider(db) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="The course assistant is not available.")
-    # Once Premium Career is launched, the assistant is a Premium feature.
+    # Once Premium is launched, the assistant is a Premium feature.
     if features.premium_enabled and not await has_premium(db, user):
         raise _PremiumRequired()
     course = await db.get(Course, course_id)

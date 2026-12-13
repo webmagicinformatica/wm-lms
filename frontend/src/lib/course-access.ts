@@ -22,8 +22,10 @@ export const canAccessWholeCourse = cache(async (course: CourseCatalogDetail): P
       ? apiFetch<Subscription | null>("/api/subscriptions/me").catch(() => null)
       : Promise.resolve(null),
   ]);
-  return (
-    enrollment?.enrolled === true ||
-    subscription?.status === "ACTIVE"
-  );
+  // Same rule as the backend: an owned enrollment, or a live (not expired)
+  // subscription, a Premium pass included, for an included course.
+  const subscriptionLive =
+    subscription?.status === "ACTIVE" &&
+    (!subscription.current_period_end || new Date(subscription.current_period_end).getTime() > Date.now());
+  return enrollment?.enrolled === true || subscriptionLive;
 });

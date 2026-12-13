@@ -2,6 +2,19 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 13 Dec 2026 (Premium includes every course)
+
+- **Premium now includes every course** (P9-02). Members can open any course marked "Included in Premium" (all of
+  them by default); it shows in My Learning with a Premium tag and keeps progress. When Premium ends those courses
+  lock until renewal; buying the course keeps it for good, with progress kept. PR #158.
+- **"Premium is better value" before buying a course** (P9-08). Buy or Add to cart on a course page first shows the
+  course price next to Premium, with "Buy just this course" or "Get Premium". The course page also has an "Every
+  course with Premium" card, and a "Renew Premium" box if a member's Premium has ended. PR #158.
+- **Plan renamed "Premium", new prices** (P9-07): ₹499 a month and ₹2,999 a year (existing passes keep their dates).
+  The Premium page no longer offers the 30-day pass when monthly auto-pay is available. PR #158.
+- **Premium explained properly** (P9-09). The Premium page has a "Premium includes" list led by "Every course
+  included", and the homepage Premium section leads with the courses. Prices show as ₹2,999 everywhere. PR #158.
+
 ## 13 Dec 2026 (captions)
 
 - **Captions start off** (P9-03). The video player's CC is off until a learner turns it on, and that choice is

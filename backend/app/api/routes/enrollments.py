@@ -305,6 +305,11 @@ async def create_enrollment(
     _admin: User = Depends(require_role(Role.ADMIN)),
     db: AsyncSession = Depends(get_db),
 ) -> Enrollment:
+    if payload.source == EnrollmentSource.PREMIUM:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="PREMIUM is set automatically for Premium members; choose Manual, Free or Paid.",
+        )
     if payload.user_id is not None:
         target_user_id = payload.user_id
     else:
@@ -337,6 +342,11 @@ async def update_enrollment(
 
     if payload.course_id is not None:
         enrollment.course_id = payload.course_id
+    if payload.source == EnrollmentSource.PREMIUM and enrollment.source != EnrollmentSource.PREMIUM:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="PREMIUM is set automatically for Premium members; choose Manual, Free or Paid.",
+        )
     if payload.source is not None:
         enrollment.source = payload.source
     if payload.status is not None:

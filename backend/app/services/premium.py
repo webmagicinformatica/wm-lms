@@ -1,4 +1,4 @@
-"""Premium Career: prepaid passes (30 or 365 days) bought as one-time
+"""Premium: prepaid passes (30 or 365 days) bought as one-time
 Razorpay orders (orders.premium_days). A paid pass creates or extends a
 PREMIUM Subscription row, so admins can also grant Premium manually from
 Admin > Premium > Members. Everything is hidden while
@@ -35,11 +35,11 @@ from app.models.subscription_plan import SubscriptionPlanDefinition
 from app.models.user import Role, User
 
 PERIODS = {"monthly": 30, "yearly": 365}
-DEFAULT_PRICES = {"monthly": Decimal("399"), "yearly": Decimal("1999")}
+DEFAULT_PRICES = {"monthly": Decimal("499"), "yearly": Decimal("2999")}
 
 
 async def premium_plan(db: AsyncSession) -> SubscriptionPlanDefinition | None:
-    """Premium Career's name, prices and feature list: the PREMIUM plan
+    """Premium's name, prices and feature list: the PREMIUM plan
     (Admin > Premium > Plan & prices)."""
     return await db.scalar(select(SubscriptionPlanDefinition).where(SubscriptionPlanDefinition.plan == SubscriptionPlan.PREMIUM))
 
@@ -146,7 +146,7 @@ async def grant_premium_days(db: AsyncSession, order: Order) -> Subscription:
             amount=order.amount,
             currency=order.currency,
             current_period_end=now + days,
-            note=f"Premium Career pass ({order.premium_days} days), order {order.id}",
+            note=f"Premium pass ({order.premium_days} days), order {order.id}",
         )
         db.add(sub)
     await db.commit()

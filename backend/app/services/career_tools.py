@@ -1,4 +1,4 @@
-"""Premium Career tools around applying (models in app/models/career_tools.py).
+"""Premium tools around applying (models in app/models/career_tools.py).
 
 - ats_check(): CV vs one job. Rule-based checks an applicant tracking system
   cares about (contact details, sections, bullet length, numbers) plus the

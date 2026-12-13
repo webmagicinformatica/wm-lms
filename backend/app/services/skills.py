@@ -1,4 +1,4 @@
-"""Verified skills and job matching (Premium Career).
+"""Verified skills and job matching (Premium).
 
 A learner's skills come from:
 - courses they completed (a course certificate was issued): the course's

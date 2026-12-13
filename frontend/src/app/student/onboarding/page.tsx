@@ -29,7 +29,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
     <main className="flex w-full flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <div className="mx-auto w-full max-w-2xl">
         <h1 className="text-2xl font-bold tracking-tight">
-          {extrasOnly ? "Complete your profile" : editOnly ? "Your situation and goal" : "Welcome to Premium Career"}
+          {extrasOnly ? "Complete your profile" : editOnly ? "Your situation and goal" : "Welcome to Premium"}
         </h1>
         <p className="mt-1 text-sm text-muted">
           {editOnly

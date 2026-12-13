@@ -62,7 +62,7 @@ function PremiumCareerCard({
           </label>
           <label className="flex flex-col gap-1 text-sm">
             1-year pass (₹)
-            <input name="yearly_price" type="number" min="1" step="1" defaultValue={Number(plan.yearly_price ?? 1999)} required className={field} />
+            <input name="yearly_price" type="number" min="1" step="1" defaultValue={Number(plan.yearly_price ?? 2999)} required className={field} />
           </label>
         </div>
         <AutopayPlanInfo plan={plan} />
@@ -249,7 +249,7 @@ export default async function AdminPremiumPlanPage({
   return (
     <AdminPage
       title="Premium"
-      description="The Premium Career plan learners buy: on/off, the 30-day and 1-year pass prices, and what's included."
+      description="The Premium plan learners buy: on/off, the 30-day and 1-year pass prices, and what's included."
       tabs={<AdminPageTabs tabs={PREMIUM_TABS} />}
     >
       {saved === "legacy" && <AdminNotice tone="success">Plan saved.</AdminNotice>}

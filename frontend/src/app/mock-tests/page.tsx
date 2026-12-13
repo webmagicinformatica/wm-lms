@@ -33,7 +33,7 @@ export default async function MockTestsPage() {
               <SparkleIcon className="h-4 w-4 shrink-0 text-accent" />
               Every mock test is included in{" "}
               <Link href="/premium?from=mock-catalog" className="font-semibold text-accent hover:text-accent-hover">
-                Premium Career
+                Premium
               </Link>
             </p>
           )}

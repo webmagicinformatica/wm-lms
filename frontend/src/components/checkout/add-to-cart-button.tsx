@@ -30,6 +30,7 @@ export function AddToCartButton({ target }: { target: Target }) {
   if (added) {
     return (
       <button
+        data-no-premium-gate
         onClick={() => router.push("/cart")}
         className="flex w-full items-center justify-center gap-2 rounded-md border border-accent px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent/10"
       >

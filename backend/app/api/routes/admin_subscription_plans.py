@@ -56,7 +56,7 @@ async def update_plan_definition(
     updates = payload.model_dump(exclude_unset=True)
 
     new_price = updates.get("price")
-    # Premium Career (PREMIUM) is sold as one-time passes, not a Razorpay
+    # Premium (PREMIUM) is sold as one-time passes, not a Razorpay
     # recurring plan, so its price changes need no Razorpay Plan.
     if plan != SubscriptionPlan.PREMIUM and new_price is not None and new_price != plan_def.price:
         new_name = updates.get("name", plan_def.name)

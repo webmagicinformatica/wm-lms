@@ -24,7 +24,7 @@ export function UpgradeNudge({
   text?: string;
   /** Up to 3 short perk lines shown as a checklist. */
   perks?: string[];
-  /** e.g. "₹399 / 30 days" */
+  /** e.g. "₹499 / 30 days" */
   price?: string;
   cta?: string;
   from: string;
@@ -53,7 +53,7 @@ export function UpgradeNudge({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-col gap-2">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
-            <SparkleIcon className="h-4 w-4" /> Premium Career
+            <SparkleIcon className="h-4 w-4" /> Premium
           </p>
           <Heading className="text-lg font-semibold leading-snug text-foreground">{title}</Heading>
           {text && <p className="text-sm text-muted">{text}</p>}

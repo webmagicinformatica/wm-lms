@@ -76,10 +76,10 @@ export default async function AdminPremiumMembersPage({ searchParams }: { search
       title="Premium"
       description={
         <>
-          Everyone with a Premium Career pass: when it ends, how they got it and whether they finished onboarding.
+          Everyone with a Premium pass: when it ends, how they got it and whether they finished onboarding.
           {!features.premium_enabled && (
             <>
-              {" "}Premium Career is <strong className="text-foreground">off</strong> right now, so nobody can buy it:{" "}
+              {" "}Premium is <strong className="text-foreground">off</strong> right now, so nobody can buy it:{" "}
               <Link href="/admin/premium/plan" className="text-accent underline">switch it on in Plan &amp; prices</Link>.
             </>
           )}
@@ -212,7 +212,7 @@ export default async function AdminPremiumMembersPage({ searchParams }: { search
         {data.items.length === 0 ? (
           <EmptyState icon={<SparkleIcon />} title={counts.all === 0 ? "No Premium members yet" : "Nobody here"}>
             {counts.all === 0
-              ? "When a learner buys a Premium Career pass, or you give them one above, they show up here."
+              ? "When a learner buys a Premium pass, or you give them one above, they show up here."
               : "No member matches this filter or search."}
           </EmptyState>
         ) : (

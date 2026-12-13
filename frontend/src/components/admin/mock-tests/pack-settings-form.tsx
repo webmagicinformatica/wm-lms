@@ -65,7 +65,7 @@ export function PackSettingsForm({ pack }: { pack: MockPackDetail }) {
       </div>
       {pack.premium_enabled && (
         <p className="col-span-2 text-xs text-muted sm:col-span-4">
-          Mock tests are part of Premium Career, so they aren&apos;t sold one by one. Everyone signed in gets the free
+          Mock tests are part of Premium, so they aren&apos;t sold one by one. Everyone signed in gets the free
           15-question readiness check. If Premium is switched off in Site features, the pack is sold again at its old
           price.
         </p>

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 17** · 13 Dec 2026
+**Version 18** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -541,6 +541,52 @@ the website." This replaces the YouTube half of 8d.
   - An admin-only API switches each lesson to its Blob file.
   - YouTube-link lessons keep the YouTube player until they are moved.
 
+### Phase 9 · One subscription, bilingual videos, a simpler site · improved before building (v18)
+
+Owner (13 Dec): Premium should include the courses, individual courses stay on sale with a pop-up that explains
+why Premium is better value, call it just "Premium" and show its benefits on the homepage; Pricing (not a
+highlighted Premium) in the menu and no Mock tests item; no "free on YouTube"; captions off by default and never
+burned into the picture; narration and captions in English and Hindi with a language picker; then streamline.
+
+**9a · Premium includes every course (P9-02)**
+- **Access.** A live Premium pass (or paid auto-pay) already opens every course marked "included in
+  subscription" (`has_course_access`; default on). The flag stays as the admin's way to keep a course out, now
+  labelled "Included in Premium".
+- **Learning a course on Premium.** "Start learning" on a course creates an enrollment with a new source
+  `PREMIUM`. It puts the course in My Learning and keeps progress and certificates like any enrollment, but it
+  opens the course **only while Premium is live**: `has_course_access` ignores `PREMIUM` enrollments without a
+  live pass. When Premium ends, the course shows "Renew Premium to continue" and progress is kept; certificates
+  already earned stay. Buying the course later turns it into a paid enrollment (yours for good).
+- **Course page (not owned).** Two choices side by side: "Buy this course" (one-time price, yours forever) and
+  "Every course with Premium" (monthly price, course count). The course page asks the Premium status API
+  (`has_premium`), not the latest subscription row, so an unpaid checkout or an old row can't hide access.
+- **The pop-up.** Clicking Buy (or Add to cart) on a course opens a dialog first: this course ₹X once, or Premium
+  ₹499/month for all N courses plus mock tests, jobs, CV and ATS tools and AI interviews; buttons "Get Premium"
+  (`/premium?from=course-buy-dialog`) and "Buy just this course" (continues the purchase). Shown only while
+  Premium is on and only to learners and visitors without Premium; once per course per session if dismissed.
+- **Prices and name.** PREMIUM row: ₹499 (30 days and monthly auto-pay) and ₹2,999 (year), set by a migration only
+  where today's ₹399 / ₹1,999 are still in place; `DEFAULT_PRICES` follow. Members already on auto-pay keep
+  their Razorpay plan and price (₹399) until they cancel; a new sign-up gets a new Razorpay plan
+  (`ensure_autopay_plan` already does this on a price change). The plan name and every learner-facing text say
+  **Premium**, not "Premium Career": UI strings, the plan's stored name and feature list ("Every course
+  included" first), and the seeded email triggers (a migration replaces the phrase only in rows that still
+  contain it, so admin edits elsewhere are kept).
+- **Homepage.** A Premium section for visitors and free learners while Premium is on: what it includes (every
+  course, every mock test, jobs matched to your skills, CV builder and ATS check, AI mock interviews), the two
+  prices, and Get Premium (`?from=home-premium`, added to the funnel's known sources).
+- **Checks.** Unit tests for the access rule (paid, free, PREMIUM with and without a live pass), migration up/down,
+  screenshots of course page, dialog, /premium and homepage on desktop and phone, an independent review.
+
+**9b · Captions (P9-03, shipped):** player starts with captions off (remembered when turned on); the renderer no
+longer draws captions; Azure Foundation re-made in one run.
+
+**9c · English and Hindi (P9-04)**, after 9a. Hinglish scripts (Hindi sentences, technical terms in English),
+Kokoro Hindi voice (free), a separate Hindi render per lesson (timing differs), Hindi `.vtt` captions and
+chapters, and a language picker in the player that keeps the position. Plan detailed before it is built.
+
+**9d · Streamlining review (P9-05):** a review page of every learner and admin area with what to cut, merge or
+hide (the old `/pricing` page selling Trial/Standard is the first item); the owner ticks, then it is built.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
@@ -575,6 +621,7 @@ the website." This replaces the YouTube half of 8d.
 | 13 Dec | AI for **learning paths and certification tracks**: build from a goal using existing courses, create the missing courses with the studio, improve an existing path or certification, and map exam domains to the lessons that cover them. |
 | 13 Dec | **No YouTube (8e).** Videos stay in our Blob storage and play in the site's own player: core controls, chapters, phone gestures and picture-in-picture, and an email watermark. The 9 Azure lessons on YouTube are re-rendered into Blob, then deleted from YouTube. The old courses' YouTube videos move to Blob through a Google Takeout export. |
 | 13 Dec | **No watermark** on the video player (owner: "I don't like it"). Removed. |
+| 13 Dec | **Phase 9:** Premium includes every course at **₹499 / month** (auto-pay or 30-day pass) and **₹2,999 / year**; single courses stay on sale with a "Premium is better value" pop-up; the plan is called just **Premium**, with its benefits on the homepage; the menu shows a plain **Pricing** item and no Mock tests item; no "free on YouTube" promotions; captions off by default and never in the picture; Hindi narration in **Hinglish** with the free **Kokoro Hindi** voice; streamlining starts with a review page the owner ticks. |
 
 ## 4. How we work
 

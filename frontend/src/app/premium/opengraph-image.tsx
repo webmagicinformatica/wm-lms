@@ -12,7 +12,7 @@ import { publicFetch } from "@/lib/public-fetch";
  * The page's metadata points og:image here.
  */
 
-export const alt = "Premium Career on WebMagic Informatica";
+export const alt = "Premium on WebMagic Informatica";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -50,8 +50,8 @@ export default async function Image() {
   ]);
   const inr = (v: string | undefined, fallback: string) =>
     v && Number(v) > 0 ? `₹${Math.round(Number(v)).toLocaleString("en-IN")}` : fallback;
-  const monthly = inr(prices?.monthly_price, "₹399");
-  const yearly = inr(prices?.yearly_price, "₹1,999");
+  const monthly = inr(prices?.monthly_price, "₹499");
+  const yearly = inr(prices?.yearly_price, "₹2,999");
   const chips = ["Job matches", "AI CV & cover letters", "Mock interviews", "Certification mock tests"];
 
   return new ImageResponse(
