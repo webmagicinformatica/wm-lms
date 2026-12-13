@@ -81,7 +81,7 @@ export function PlayerMenu({
         align === "right" ? "right-0" : "left-0"
       }`}
     >
-      <p className="px-2.5 pt-1 pb-1.5 text-[11px] font-semibold tracking-wide text-white/60 uppercase">{label}</p>
+      <p className="sticky -top-1.5 z-10 -mx-1.5 -mt-1.5 rounded-t-xl bg-[#0b1120]/95 px-4 pt-2.5 pb-1.5 text-[11px] font-semibold tracking-wide text-white/60 uppercase">{label}</p>
       {items.map((item) => (
         <button
           key={item.key}

@@ -62,6 +62,22 @@ The dashboard itself, top to bottom (the same order on a phone):
 
 ## Videos in lessons and articles
 
+Lesson videos play in our own player.
+
+- **Pick up where you left off:** come back to a lesson and the video starts where you stopped, with a small
+  "Resumed at 2:31 · Start over" note. Press **Start over** to go back to the beginning.
+- **Chapters:** when a video has chapters you'll see small marks on the progress bar. Point at the bar to see the
+  chapter name, or press the list button to jump to a chapter.
+- **Speed and captions:** the **1×** button changes the speed (0.75× to 2×) and **CC** turns captions on or off.
+  The player remembers your choice.
+- **On your phone:** tap the video to show or hide the controls, and double-tap the left or right side to go back
+  or forward 10 seconds. The picture-in-picture button keeps the video playing in a small window while you use other
+  apps (on phones and browsers that support it), and your lock screen shows the lesson with play and pause.
+- **Keyboard shortcuts** (click the video first): Space or K play/pause, J / L back/forward 10 s, ← / → 5 s,
+  ↑ / ↓ volume, F full screen, C captions, M mute, Shift + < / > slower/faster.
+- Your email appears faintly over the video. It's there to discourage people from recording and sharing paid
+  lessons.
+
 Some lessons and blog articles have a **related video** from our YouTube channel under the text. Press the play
 button to watch it right there. Nothing from YouTube loads until you press play.
 

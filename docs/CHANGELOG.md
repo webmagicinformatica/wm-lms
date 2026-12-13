@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 13 Dec 2026 (video player)
+
+- **Our own video player** (P8-25). Lesson videos stored on our servers now play in a player built for the site
+  instead of the browser's plain one: a progress bar with chapters, speed, captions, picture-in-picture, keyboard
+  shortcuts, double-tap to skip on phones, and it remembers where you stopped. The learner's email shows faintly over
+  the video and there's no download button. The video pipeline can now upload a chapters file with each video.
+  YouTube lessons are unchanged. PR pending.
+
 ## 13 Dec 2026 (video pipeline)
 
 - **Video pipeline** (Phase 8d). **Settings → AI course studio → Video pipeline** creates a token for an outside

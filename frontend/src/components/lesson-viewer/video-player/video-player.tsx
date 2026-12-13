@@ -621,10 +621,11 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
         <div
           data-captions=""
           className={`pointer-events-none absolute inset-x-0 z-[6] flex justify-center px-[6%] transition-[bottom] duration-200 motion-reduce:transition-none ${
-            shown ? "bottom-[5.25rem]" : "bottom-[6%]"
+            // Phone-sized player: the big centre buttons take the middle while controls show.
+            shown ? "bottom-[5.25rem] @max-2xl:hidden" : "bottom-[6%]"
           }`}
         >
-          <p className="max-w-full rounded-md bg-black/75 px-[0.6em] py-[0.2em] text-center text-[clamp(13px,3.2cqw,30px)] leading-snug font-medium whitespace-pre-line text-white [box-decoration-break:clone]">
+          <p className="max-w-full rounded-md bg-black/75 px-[0.6em] py-[0.2em] text-center text-[clamp(13px,2.6cqw,28px)] leading-snug font-medium whitespace-pre-line text-white [box-decoration-break:clone]">
             {cue}
           </p>
         </div>
@@ -723,8 +724,8 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
 
       {/* Control bar */}
       <div
-        className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-1.5 pt-12 pb-1 transition-opacity duration-200 motion-reduce:transition-none @2xl:px-3 @2xl:pb-1.5 ${
-          shown ? "opacity-100" : "pointer-events-none opacity-0"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-1.5 pt-12 pb-1 transition-opacity duration-200 motion-reduce:transition-none @2xl:px-3 @2xl:pb-1.5 ${
+          shown ? "opacity-100 [&>*]:pointer-events-auto" : "opacity-0"
         }`}
       >
         <div className="px-2">
