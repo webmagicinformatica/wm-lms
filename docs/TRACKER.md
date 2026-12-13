@@ -140,12 +140,12 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P8-08 | done | Docs: HANDOFF, admin guide, CHANGELOG, testing report (`testing/p8-course-studio.md`) (#148) | Docs | Claude |
 | P8-09 | todo | Move DB backups (and certificates) out of `lms-files`: that container allows anonymous blob reads, so they rely on unguessable names only | Backend | Claude |
 | P8-10 | done | Decision (13 Dec): AI tools inside the existing editors; for existing courses fill / video / add section / improve | Decision | You |
-| P8-11 | done | 8b backend: editor job per course, item modes (fill, video, improve), section jobs with lazy lesson creation, course AI API (PR #TBD) | Backend | Claude |
-| P8-12 | done | 8b UI: AI panel in the lesson pane, Fill empty lessons and Add section with AI in the curriculum, progress banner and badges, Start with AI on New course; studio settings under Settings; old studio pages redirect (PR #TBD) | Frontend | Claude |
+| P8-11 | done | 8b backend: editor job per course, item modes (fill, video, improve), section jobs with lazy lesson creation, course AI API (PR #149) | Backend | Claude |
+| P8-12 | done | 8b UI: AI panel in the lesson pane, Fill empty lessons and Add section with AI in the curriculum, progress banner and badges, Start with AI on New course; studio settings under Settings; old studio pages redirect (PR #149) | Frontend | Claude |
 | P8-13 | done | Decision (13 Dec): AI for learning paths and certification tracks: build from a goal, create missing courses, improve existing, map exam domains | Decision | You |
-| P8-14 | done | 8c backend: path/certification proposals (goal → courses + copy + missing courses; improve; domain map) on the studio engine (PR #TBD) | Backend | Claude |
-| P8-15 | done | 8c UI: Start with AI on new path/certification, proposal review, Create missing course with AI, Improve with Keep/Discard, domain coverage map (PR #TBD) | Frontend | Claude |
-| P8-16 | done | 8b/8c docs, tests, screenshots, independent review (PR #TBD) | Docs | Claude |
+| P8-14 | done | 8c backend: path/certification proposals (goal → courses + copy + missing courses; improve; domain map) on the studio engine (PR #149) | Backend | Claude |
+| P8-15 | done | 8c UI: Start with AI on new path/certification, proposal review, Create missing course with AI, Improve with Keep/Discard, domain coverage map (PR #149) | Frontend | Claude |
+| P8-16 | done | 8b/8c docs, tests, screenshots, independent review (PR #149) | Docs | Claude |
 
 ## Phase 7 · Premium monthly auto-pay (owner: "e-mandate, recurring automatically")
 
