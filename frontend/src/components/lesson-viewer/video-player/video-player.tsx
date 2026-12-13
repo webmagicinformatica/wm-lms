@@ -464,6 +464,17 @@ export function VideoPlayer({ src, captionsUrl, chaptersUrl, lessonId, title, co
     }
   }
 
+  // The video can load its metadata before React hydrates and attaches the
+  // handlers above (preload="metadata", cached file): catch up once on mount.
+  const onMetadataRef = useRef(onLoadedMetadata);
+  useEffect(() => {
+    onMetadataRef.current = onLoadedMetadata;
+  });
+  useEffect(() => {
+    const v = video.current;
+    if (v && v.readyState >= 1) onMetadataRef.current();
+  }, []);
+
   function onTimeUpdate() {
     const v = video.current;
     if (!v) return;
