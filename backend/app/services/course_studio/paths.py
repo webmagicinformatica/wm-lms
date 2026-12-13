@@ -827,7 +827,10 @@ async def _add_with_unique_slug(db: AsyncSession, make, model, title: str, fallb
                 db.add(target)
                 await db.flush()
             return target
-        except IntegrityError:
+        except IntegrityError as exc:
+            # Only a slug clash is worth a retry; anything else is a real error.
+            if "slug" not in str(exc.orig):
+                raise
             if attempt:
                 raise PathAIError(409, "Couldn't pick a free web address (slug). Try again.") from None
     raise AssertionError("unreachable")

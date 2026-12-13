@@ -307,7 +307,8 @@ things to avoid).
   - **Create with AI** on a missing course starts that course's outline. Once you approve it, the new draft
     course joins the path at its stage.
 - **Improve with AI** (tab on an existing path or certification): the current and suggested text are shown
-  side by side, field by field. Tick **Keep** for what you want, and optionally use the suggested course order.
+  side by side, field by field. Tick **Keep** for what you want, and optionally use the suggested course order. A kept description keeps
+  headings, lists and links but not text colours.
 - **Exam domains** (certifications): **Map with AI** lists the exam's domains and weights with the source to
   check, shows the course or lesson covering each one, and flags uncovered domains. From an uncovered domain,
   **Add section with AI** opens a course you choose. **Save domains** doesn't set "Facts last checked on"; set it

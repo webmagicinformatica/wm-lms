@@ -542,6 +542,14 @@ def test_review_fixes(ai):
                     await db.flush()
                     db.add(SectionLesson(section_id=link.section_id, lesson_id=glue.id, order=11))
                     db.add(SectionLesson(section_id=link.section_id, lesson_id=tail.id, order=12))
+                    # A lab shares the order space: it must move down too.
+                    from app.models.lab import CourseLabAttachment, Lab
+
+                    lab = Lab(instructor_id=admin.id, title="DNS lab")
+                    db.add(lab)
+                    await db.flush()
+                    lab_link = CourseLabAttachment(course_id=course.id, section_id=link.section_id, lab_id=lab.id, order=13)
+                    db.add(lab_link)
                     await db.commit()
                     gitem = await item_of(await client.post(url(glue), headers=auth, json={"action": "write"}))
                     await _drain()
@@ -550,7 +558,8 @@ def test_review_fixes(ai):
                     q = await db.scalar(select(SectionQuiz).where(SectionQuiz.quiz_id == gitem.quiz_id))
                     tail_link = await db.scalar(select(SectionLesson).where(SectionLesson.lesson_id == tail.id))
                     await db.refresh(tail_link)
-                    assert q.order == 12 and tail_link.order == 13
+                    await db.refresh(lab_link)
+                    assert q.order == 12 and tail_link.order == 13 and lab_link.order == 14
                     orders = [o for (o,) in (await db.execute(
                         select(SectionLesson.order).where(SectionLesson.section_id == link.section_id)
                     )).all()] + [o for (o,) in (await db.execute(

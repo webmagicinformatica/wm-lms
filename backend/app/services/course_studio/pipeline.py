@@ -26,6 +26,7 @@ from app.models.course import (
     SectionQuiz,
 )
 from app.models.course_studio import CourseGenItem, CourseGenJob, CourseStudioSettings
+from app.models.lab import CourseLabAttachment
 from app.models.user import User
 from app.services.course_studio import prompts, render
 from app.services.course_studio.costs import call_cost
@@ -613,16 +614,18 @@ async def _new_section_lesson(ctx: ItemContext) -> Lesson:
 
 
 async def _make_room(db: AsyncSession, section_id, order: int) -> None:
-    """Frees `order` in a section (lessons and quizzes share one order
+    """Frees `order` in a section (lessons, quizzes and labs share one order
     space): if anything sits there, everything from it on moves down one."""
-    taken = await db.scalar(
-        select(SectionLesson.id).where(SectionLesson.section_id == section_id, SectionLesson.order == order).limit(1)
-    ) or await db.scalar(
-        select(SectionQuiz.id).where(SectionQuiz.section_id == section_id, SectionQuiz.order == order).limit(1)
-    )
-    if not taken:
+    models = (SectionLesson, SectionQuiz, CourseLabAttachment)
+    for model in models:
+        taken = await db.scalar(
+            select(model.id).where(model.section_id == section_id, model.order == order).limit(1)
+        )
+        if taken:
+            break
+    else:
         return
-    for model in (SectionLesson, SectionQuiz):
+    for model in models:
         await db.execute(
             update(model).where(model.section_id == section_id, model.order >= order)
             .values(order=model.order + 1).execution_options(synchronize_session=False)

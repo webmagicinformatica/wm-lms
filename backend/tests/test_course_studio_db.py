@@ -179,6 +179,7 @@ async def _cleanup(db, admin):
     from sqlalchemy import delete, select
 
     from app.models.course import Course, Lesson, Quiz, QuizQuestion, Section, SectionLesson, SectionQuiz
+    from app.models.lab import CourseLabAttachment, Lab
     from app.models.user import User
 
     admin_id = admin.__dict__.get("id") or admin.id
@@ -188,6 +189,8 @@ async def _cleanup(db, admin):
     course_ids = list(await db.scalars(select(Course.id).where(Course.instructor_id == admin.id)))
     section_ids = list(await db.scalars(select(Section.id).where(Section.course_id.in_(course_ids))))
     quiz_ids = list(await db.scalars(select(Quiz.id).where(Quiz.instructor_id == admin.id)))
+    await db.execute(delete(CourseLabAttachment).where(CourseLabAttachment.course_id.in_(course_ids)))
+    await db.execute(delete(Lab).where(Lab.instructor_id == admin.id))
     await db.execute(delete(SectionQuiz).where(SectionQuiz.section_id.in_(section_ids)))
     await db.execute(delete(SectionLesson).where(SectionLesson.section_id.in_(section_ids)))
     await db.execute(delete(QuizQuestion).where(QuizQuestion.quiz_id.in_(quiz_ids)))
