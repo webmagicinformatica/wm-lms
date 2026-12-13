@@ -1,0 +1,212 @@
+{
+ "slug": "google-cloud-associate-cloud-engineer",
+ "title": "Google Cloud Associate Cloud Engineer Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the Google Cloud Associate Cloud Engineer exam: the official exam domains, the gaps not covered in Google Cloud Foundation, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Getting Started with ACE",
+   "lessons": [
+    "Google Workspace Overview",
+    "[LAB] Buying a Domain from BigRock",
+    "[LAB] Creating Google Workspace Account",
+    "Google Cloud Identity Overview",
+    "[LAB] Enabling Free Cloud Identity License",
+    "[LAB] Creating User in Cloud Identity",
+    "[LAB] Assigning Permission to User",
+    "[LAB] Creating Group in Cloud Identity"
+   ]
+  },
+  {
+   "title": "Cloud Computing & Google Cloud Fundamentals",
+   "lessons": [
+    "Understanding Cloud Computing",
+    "Google Cloud Global Infrastructure: Regions & Zones",
+    "Methods to Access Google Cloud & its Service",
+    "[LAB] Accessing Google Cloud Console",
+    "[LAB] Installing gCloud",
+    "[LAB] Cloudshell Walk-through",
+    "Billing Accounts",
+    "[LAB] Creating a Billing Account",
+    "Understanding Resource Hierarchy: Org, Folders & Projects",
+    "[LAB] Creating Environment Based Resource Hierarchy",
+    "[LAB] Understanding & Enabling Google Cloud Service APIs",
+    "Can we do Labs with Gmail Account?"
+   ]
+  },
+  {
+   "title": "Identity & Access Management",
+   "lessons": [
+    "Google Cloud Identity and Access Management",
+    "[LAB] Assigning Permission to Users & Groups on Google Cloud",
+    "Understanding Service Accounts",
+    "[LAB] Creating a Service Account",
+    "[LAB] Audit logging for IAM Activities"
+   ]
+  },
+  {
+   "title": "Virtual Machine",
+   "lessons": [
+    "Google Cloud Compute Engine",
+    "[LAB] Creating & Connecting to your First Compute Engine VM Instance",
+    "Compute Engine Instance Types",
+    "[LAB] Exploring Instance Types for VM",
+    "[LAB] Running Webserver on Compute Engine Instance",
+    "[LAB] Exploring Different OS Image",
+    "[LAB] Creating a Windows Compute Engine VM Instance",
+    "[LAB] Creating a Custom Image",
+    "Compute Engine Networking",
+    "[LAB] Exploring Internal IP, External IP, NIC & Static IP",
+    "Compute Engine Storage",
+    "[LAB] Adding Persistent Volume to VM",
+    "[LAB] Creating Snapshot of Persistent Volume",
+    "Compute Engine Pricing",
+    "[LAB] Using SSH Keys in Compute Engine Instance",
+    "[LAB] Startup Script & Bootstrap",
+    "Managed Instance Group",
+    "[LAB] Configuring Stateful Managed Instance Group",
+    "[LAB] Working with Auto-scaling in Managed Instance Group"
+   ]
+  },
+  {
+   "title": "Storage",
+   "lessons": [
+    "Google Cloud Storage",
+    "[LAB] Exploring Cloud Storage: Buckets & Objects",
+    "Understanding Permissions in Cloud Storage",
+    "[LAB] Working with Object ACL",
+    "[LAB] Working with Uniform Bucket Level Permission",
+    "Storage Class",
+    "[LAB] Exploring Storage Class",
+    "[LAB] Creating Lifecycle Rule for Moving files across Storage Classes",
+    "Object Versioning",
+    "[LAB] Enabling & Playing with Versioning",
+    "Immutable Storage",
+    "[LAB] Creating Object Lock",
+    "Bucket Replication",
+    "[LAB] Configuring Bucket Replication",
+    "gsutil for Cloud Storage",
+    "[LAB] Playing gsutil for Cloud Storage CLI Operations"
+   ]
+  },
+  {
+   "title": "Load Balancing",
+   "lessons": [
+    "Google Cloud Load Balancer",
+    "[LAB] Configuring HTTP Load Balancer",
+    "[LAB] Configuring TPC/UDP Load Balancer"
+   ]
+  },
+  {
+   "title": "Networking",
+   "lessons": [
+    "Google Cloud VPC Network",
+    "[LAB] Creating Standalone VPC Network",
+    "[LAB] Creating Shared VPC Network",
+    "VPC Firewall",
+    "[LAB] Creating Firewall Rules",
+    "VPC Peering",
+    "[LAB] Creating VPC Peering",
+    "Cloud VPN",
+    "[LAB] Configuring HA VPN between Google Cloud & AWS",
+    "Cloud DNS",
+    "[LAB] Configuring Public Zone in Cloud DNS"
+   ]
+  },
+  {
+   "title": "App Engine",
+   "lessons": [
+    "Google Cloud App Engine",
+    "[LAB] Deploy a Python App in App Engine",
+    "[LAB] Configuring Scaling Option"
+   ]
+  },
+  {
+   "title": "Google Kubernetes Engine",
+   "lessons": [
+    "Google Kubernetes Engine",
+    "[LAB] Creating Standard GKE Cluster",
+    "[LAB] Creating Pod, Deployment & Service in GKE Cluster",
+    "[LAB] Exploring Kubernetes Object in Google Cloud Console",
+    "Google Cloud Artifact Registry",
+    "[LAB] Pushing Container Image to Artifact Registry",
+    "[LAB] Creating Pod, Deployment & Service in GKE Cluster with Image from Artifact Register"
+   ]
+  },
+  {
+   "title": "Cloud Run",
+   "lessons": [
+    "Google Cloud Run",
+    "[LAB] Creating Cloud Run Container"
+   ]
+  },
+  {
+   "title": "Cloud Function",
+   "lessons": [
+    "Google Cloud Function",
+    "[LAB] Deploying Cloud Function with HTTP Trigger",
+    "[LAB] Deploying Cloud Function with GCS Trigger"
+   ]
+  },
+  {
+   "title": "Databases & Data Warehouses",
+   "lessons": [
+    "Google Cloud Database",
+    "Google Cloud SQL",
+    "[LAB] Creating & Connecting a Cloud SQL – MySQL Database",
+    "[LAB] Configuring High Availability Option in Cloud SQL",
+    "[LAB] Import & Export Feature of Cloud SQL",
+    "[LAB] Private Connectivity for Cloud SQL",
+    "Google Cloud Spanner",
+    "[LAB] Creating a Spanner Cluster",
+    "Google Cloud Firestore",
+    "[LAB] Exploring Firestore in Cloud Console",
+    "Google Cloud Bigtable",
+    "[LAB] Creating a Bigtable Instance",
+    "Google Cloud Memorystore",
+    "[LAB] Creating a MemoryStore Instance",
+    "Google Cloud BigQuery",
+    "[LAB] Exploring BigQuery using Public Datasets",
+    "[LAB] Creating Dataset, Table & Loading Data to BigQuery"
+   ]
+  },
+  {
+   "title": "Messaging Service",
+   "lessons": [
+    "Google Cloud PubSub",
+    "[LAB] Creating a PubSub Topic & Subscription",
+    "[LAB] Consuming Messages from PubSub"
+   ]
+  },
+  {
+   "title": "Monitoring & Logging",
+   "lessons": [
+    "Google Cloud Operations",
+    "Google Cloud Monitoring",
+    "[LAB] Exploring Monitoring Dashboard",
+    "[LAB] Configuring Monitoring Agent",
+    "[LAB] Exploring Monitoring Metric",
+    "[LAB] Creating Monitoring Dashboard",
+    "[LAB] Configuring Notification Channels",
+    "[LAB] Creating Alert for Metrics",
+    "[LAB] Creating Uptime Checks",
+    "Google Cloud Logging",
+    "[LAB] Using Log Explorer",
+    "Log Storage & Log Sinks Overview",
+    "[LAB] Creating a Log Storage Bucket",
+    "[LAB] Creating a Log Sink"
+   ]
+  },
+  {
+   "title": "Other Services",
+   "lessons": [
+    "Data Engineering in Google Cloud",
+    "Google Cloud Marketplace"
+   ]
+  },
+  {
+   "title": "Practice Exam",
+   "lessons": []
+  }
+ ]
+}

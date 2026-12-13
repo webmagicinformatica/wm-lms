@@ -1,0 +1,128 @@
+{
+ "slug": "ai-builder",
+ "title": "AI Builder: From AI Demo to Real Product",
+ "status": "published",
+ "description": "<p><strong>AI Builder</strong> is the free intermediate course by WebMagic Informatica: go from a working AI demo to a real product. One project all course long, the <strong>ShopKart Support Copilot</strong>: it answers from real documents, takes actions safely, gets measured, and goes live.</p><p>11 modules and about 89 detailed lessons and labs: professional setup, LLM APIs in depth, prompt and context engineering, production RAG, evaluation, agents, MCP and skills, multimodal and document AI, deployment and observability, security and governance, open models and fine-tuning, and three capstone projects. Provider-neutral, with Claude and OpenAI side by side.</p><p>New lessons are added as they are released.</p>",
+ "sections": [
+  {
+   "title": "Set up like a professional",
+   "lessons": [
+    "AI Demo vs Real AI Product: The 6 Gaps Nobody Teaches",
+    "Set Up Python for AI Like a Pro: uv, Git and API Keys",
+    "Avoid Surprise AI API Bills: Cost Guardrails for AI Apps"
+   ]
+  },
+  {
+   "title": "LLM APIs in depth",
+   "lessons": [
+    "Which LLM Should You Use? Choosing a Model for Quality, Speed and Cost",
+    "Why Your AI App Feels Slow: Streaming LLM Responses",
+    "Structured Outputs Done Right: JSON Schema, Pydantic and Validation",
+    "LLM API Errors, Rate Limits and Retries (429, 529, Backoff)",
+    "Cut Your LLM API Bill in Half: Prompt Caching, Batching and Token Budgets"
+   ]
+  },
+  {
+   "title": "Prompt and context engineering",
+   "lessons": [
+    "System Prompts as Specifications: Role, Rules, Format and Examples",
+    "Context Engineering: What Goes Into the LLM Context Window, and in What Order",
+    "Prompt Chaining: Split One Big Prompt into Reliable Steps",
+    "Managing Prompts Like Code: Templates, Versions and Reviews"
+   ]
+  },
+  {
+   "title": "Production RAG",
+   "lessons": [
+    "Why Beginner RAG Fails in Production: The 5 Common Failures",
+    "Parsing Real Documents for RAG: PDFs, Tables, Scans and Messy Formatting",
+    "Chunking Strategies That Keep Meaning: Structure, Overlap, Parent-Child",
+    "Better Retrieval, Part 1: Hybrid Search and Metadata Filters",
+    "Better Retrieval, Part 2: Reranking (Cross-Encoders, Rerank APIs, LLM Rerankers)",
+    "Answers You Can Trust: Citations, \"I Don't Know\" and Grounding Checks",
+    "Keeping the RAG Index Fresh: Updates, Deletes and Per-User Access Control"
+   ]
+  },
+  {
+   "title": "Evaluation: know if it actually works",
+   "lessons": [
+    "Why \"Looks Fine\" Isn't Testing: Building a Golden Test Set",
+    "Measuring RAG: Retrieval Hit Rate vs Answer Faithfulness",
+    "LLM as Judge: Grading AI Answers with a Model, and When Not to Trust It",
+    "Regression Testing for LLM Apps: Catch It Before a Prompt Change Breaks Things",
+    "Error Analysis for LLM Apps: Reading Eval Results and Deciding What to Fix"
+   ]
+  },
+  {
+   "title": "Agents in depth",
+   "lessons": [
+    "Workflows vs Agents: When You Need an Agent, and When You Don't",
+    "The 5 Workflow Patterns, Part 1: Chaining, Routing and Parallel LLM Calls",
+    "The 5 Workflow Patterns, Part 2: Orchestrator-Workers and Evaluator-Optimizer",
+    "The Agent Loop from Scratch, Part 1: The Loop and Tool Calls",
+    "The Agent Loop from Scratch, Part 2: Stopping, Errors and Budgets",
+    "Designing Good Tools for AI Agents: Names, Descriptions, Inputs and Errors",
+    "Memory and State for AI Agents: Short-Term, Long-Term, and What to Forget",
+    "Human-in-the-Loop for AI Agents: Approvals, Stopping Conditions and Spending Limits"
+   ]
+  },
+  {
+   "title": "MCP, skills and integrations",
+   "lessons": [
+    "MCP Beyond the Basics: Resources, Prompts and Tools in One Server",
+    "Remote MCP Servers: Hosting, OAuth Authentication and Least-Privilege Permissions",
+    "Agent Skills Explained: SKILL.md, Progressive Disclosure and Skills vs MCP",
+    "Coding Agents for Builders: Using Claude Code (and Others) Safely in a Real Repo"
+   ]
+  },
+  {
+   "title": "Multimodal and document AI",
+   "lessons": [
+    "Vision for Business Documents: Invoices, Forms, Screenshots and Charts",
+    "AI Document Extraction Pipelines: Document to Validated JSON to Database",
+    "Speech AI: Transcription In, Voice Out (Calls, Meetings, Voice Bots)",
+    "Specialist Models vs General Models: How to Choose"
+   ]
+  },
+  {
+   "title": "Ship it: from notebook to production",
+   "lessons": [
+    "FastAPI for AI Apps: Endpoints, Async and Streaming (SSE)",
+    "A Simple Front End People Will Actually Use: Streamlit, React and Chat UX",
+    "Packaging with Docker: Images, Layers, Secrets and Compose",
+    "Deploying to the Cloud, Part 1: Containers on AWS with ECS Express Mode",
+    "Deploying to the Cloud, Part 2: Serverless with AWS Lambda (and Google Cloud Run)",
+    "Observability for LLM Apps: Tracing, Cost and Latency Dashboards",
+    "Running Costs in Production: Caching, Per-User Limits, Model Routing"
+   ]
+  },
+  {
+   "title": "Security, privacy and governance",
+   "lessons": [
+    "Prompt Injection, Part 1: How Attacks Get In (Inputs, Documents, Tools)",
+    "Prompt Injection Defence in Depth, Part 2: Permissions, Output Checks and Isolation",
+    "Protecting Data in AI Apps: PII Redaction, Data Residency, Logs That Don't Leak",
+    "Least Privilege for Agents: Scoped Keys, Sandboxes, Audit Trails",
+    "Rules You Must Know: India's DPDP Act, EU AI Act Basics, Company AI Policies"
+   ]
+  },
+  {
+   "title": "Beyond APIs: open models and fine-tuning",
+   "lessons": [
+    "Open-Weight Models: When Running Your Own Makes Sense",
+    "Run AI Models Locally with Ollama: Commands, Hardware, OpenAI-Compatible API",
+    "Prompting vs RAG vs Fine-Tuning: The Decision Guide",
+    "Fine-tuning in Practice, Part 1: LoRA and Preparing a Small Dataset",
+    "Fine-tuning in Practice, Part 2: Training and Evaluating the Result (LoRA, evals)"
+   ]
+  },
+  {
+   "title": "Capstone projects",
+   "lessons": [
+    "Capstone Review: A RAG Document Assistant, Real Eval Numbers and What Broke",
+    "Capstone Review: An Action Agent with Human Approval, the Model Solution",
+    "Capstone Review: An AI App in Production, Real Numbers and What Broke"
+   ]
+  }
+ ]
+}

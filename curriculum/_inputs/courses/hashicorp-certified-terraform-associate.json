@@ -1,0 +1,98 @@
+{
+ "slug": "hashicorp-certified-terraform-associate",
+ "title": "HashiCorp Terraform Associate Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the HashiCorp Terraform Associate exam: the official exam domains, the gaps not covered in Terraform: Zero to Pro, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Understand Infrastructure-as-Code (IaC) Concepts",
+   "lessons": [
+    "Explain What IaC Is",
+    "Describe Advantages of IaC Patterns"
+   ]
+  },
+  {
+   "title": "Understand Terraform’s Purpose (vs Other IaC)",
+   "lessons": [
+    "Multi-Cloud and Provider-Agnostic Benefits",
+    "Benefits of State"
+   ]
+  },
+  {
+   "title": "Understand Terraform Basics",
+   "lessons": [
+    "Handle Terraform and Provider Installation and Versioning",
+    "Describing Plugin Based Architecture",
+    "Using Multiple Providers",
+    "How Terraform Finds and Fetches Providers",
+    "When to Use and Not Use Provisioners and When to Use Local-Exec or Remote-Exec"
+   ]
+  },
+  {
+   "title": "Use the Terraform CLI (Outside of Core Workflow)",
+   "lessons": [
+    "Understand the Help Command",
+    "Use Terraform FMT to Format Code",
+    "Use Terraform TAINT to Taint Terraform Resources",
+    "Use Terraform IMPORT to Import Existing Infrastructure into your Terraform State",
+    "Use Terraform WORKSPACE to Create Workspaces",
+    "Use Terraform STATE to View Terraform State",
+    "Enable Verbose Logging and What the Outcome/Value Is"
+   ]
+  },
+  {
+   "title": "Interact with Terraform Modules",
+   "lessons": [
+    "Contrast Module Source Options",
+    "Interact with Module Inputs and Outputs",
+    "Variable Scope Within Modules/Child Modules",
+    "Discover Modules from the Public Module Registry",
+    "Defining Module Version"
+   ]
+  },
+  {
+   "title": "Navigate Terraform Workflow",
+   "lessons": [
+    "Terraform workflow",
+    "Initialize a Terraform Working Directory",
+    "Validate a Terraform Configuration",
+    "Generate and Review an Execution Plan for Terraform",
+    "Execute Changes to Infrastructure",
+    "Destroy Terraform Managed Infrastructure"
+   ]
+  },
+  {
+   "title": "Implement and Maintain State",
+   "lessons": [
+    "Describe Default Local Backend",
+    "Outline State Locking",
+    "Handle Backend Authentication Methods",
+    "Remote State Storage Mechanisms and Supported Standard Backends",
+    "Effect of Terraform Refresh on State",
+    "Backend Block in Configuration and Best Practices for Partial Configurations",
+    "Understand Secret Management in State Files"
+   ]
+  },
+  {
+   "title": "Read, Generate, and Modify Configuration",
+   "lessons": [
+    "Demonstrate Use of Variables and Outputs",
+    "Secure Secret Injection Best Practice",
+    "Use of Collection and Structural Types",
+    "Create and Differentiate Resource and Data Configuration",
+    "Use Resource Addressing and Resource Parameters to Connect Resources Together",
+    "Use Terraform Built-In Functions to Write Configuration",
+    "Configure Resource Using a Dynamic Block",
+    "Built-In Dependency Management"
+   ]
+  },
+  {
+   "title": "Understand Terraform Enterprise Capabilities",
+   "lessons": [
+    "Benefits of Sentinel, Registry, and Workspaces",
+    "Differentiate OSS and TFE Workspaces",
+    "Summarize Features of Terraform Cloud"
+   ]
+  }
+ ]
+}

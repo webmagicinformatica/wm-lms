@@ -1,7 +1,7 @@
 """Tests for app/scripts/import_course_outline.py (P9-21) against Postgres: creating a coming-soon course
 from a bundle, idempotent re-runs that keep ids, quizzes only once written, recorded lessons linked from
 their published course, lessons with a video kept, --replace (backup, removal, refusal when learner records
-point at old lessons), published courses protected, --dry-run, and the committed pilot bundle.
+point at old lessons), published courses protected, and --dry-run (the bundle checks are in test_import_course_outline_bundle.py).
 
 Needs a disposable, migrated database (never the real one):
     TEST_DATABASE_URL=postgresql+asyncpg://lms:lms@127.0.0.1:5433/lms_test \\
@@ -9,7 +9,6 @@ Needs a disposable, migrated database (never the real one):
 Skipped when TEST_DATABASE_URL isn't set. Blob Storage is faked.
 """
 
-import copy
 import json
 import os
 import uuid
@@ -333,22 +332,6 @@ def test_replace_backs_up_then_removes_old_structure(blob):
                 await _cleanup(db, admin)
 
     run(go)
-
-
-def test_bundle_checks_and_the_committed_pilot_bundle():
-    from app.scripts.import_course_outline import check_bundle, load_bundle
-
-    slug = "devops-continuous-integration-and-deployment"
-    b = load_bundle(slug)
-    assert len(b["sections"]) == 12
-    assert sum(len(s["lessons"]) for s in b["sections"]) == 62
-    assert sum(len(s["labs"]) for s in b["sections"]) == 12
-    bad = copy.deepcopy(b)
-    bad["sections"][0]["lessons"][1]["title"] = bad["sections"][0]["lessons"][0]["title"]
-    bad["sections"][1]["quiz"] = {"questions": [{"prompt": "x", "options": ["a", "a", "b", "c"], "correct": 5, "explanation": "y"}]}
-    errs = "\n".join(check_bundle(bad, slug))
-    assert "duplicate title" in errs and "10 questions" in errs and "4 different" in errs and "correct must be" in errs
-    assert check_bundle(b, "other-slug")
 
 
 def test_lessons_and_labs_used_by_another_course_are_not_edited(blob):

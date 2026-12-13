@@ -1,0 +1,125 @@
+{
+ "slug": "azure-foundation",
+ "title": "Azure Foundation",
+ "status": "published",
+ "description": "<p>Learn Microsoft Azure the way a cloud engineer uses it at work. You start with what the cloud really is and how Azure is organised (regions, subscriptions, resource groups and Resource Manager), then build up the core of every real Azure setup: identity with <strong>Microsoft Entra ID</strong> and RBAC, private networks with <strong>VNets</strong>, compute with virtual machines, scale sets and <strong>App Service</strong>, storage, and databases from <strong>Azure SQL</strong> to <strong>Cosmos DB</strong>.</p><p>From there you go further: DNS and global delivery, containers with Container Apps and AKS, serverless with Azure Functions, queues and events, monitoring and governance, Key Vault and the security services, infrastructure as code with Bicep and Terraform, and how to keep costs and reliability under control. The capstone puts it together by running <strong>ShopKart</strong>, a small online store, on Azure three ways.</p><p>Every section ends with a quiz, and the guided labs run in <strong>your own free Azure account</strong> in Cloud Shell, with a cost note and a clean-up step in each, so nothing keeps running and charging you.</p>",
+ "sections": [
+  {
+   "title": "Start here",
+   "lessons": [
+    "What the cloud really is, the Azure way",
+    "Azure global infrastructure: regions, availability zones and region pairs",
+    "Set up your Azure account safely: tenants, subscriptions and resource groups",
+    "Azure Resource Manager: the portal, Azure CLI and Cloud Shell"
+   ]
+  },
+  {
+   "title": "Identity and access",
+   "lessons": [
+    "Microsoft Entra ID: tenants, users and groups",
+    "Azure RBAC: roles, scopes and least privilege",
+    "Managed identities and service principals"
+   ]
+  },
+  {
+   "title": "Networking",
+   "lessons": [
+    "Your own network in Azure: VNets, address spaces, subnets and routes",
+    "Public vs private: public IPs, NAT Gateway and Azure Bastion",
+    "Network security groups and application security groups",
+    "Connecting networks: peering, private endpoints, VPN Gateway and ExpressRoute"
+   ]
+  },
+  {
+   "title": "Compute",
+   "lessons": [
+    "Azure Virtual Machines in depth: sizes, images, extensions and cloud-init",
+    "Disks for VMs: managed disks, snapshots and Azure Files",
+    "Load balancing: Azure Load Balancer vs Application Gateway",
+    "Virtual Machine Scale Sets and zone-redundant high availability"
+   ]
+  },
+  {
+   "title": "App Service",
+   "lessons": [
+    "App Service: plans, deployment slots and autoscale"
+   ]
+  },
+  {
+   "title": "Storage",
+   "lessons": [
+    "Storage accounts: blobs, access tiers, redundancy and lifecycle",
+    "Storage security: keys, SAS, RBAC, firewalls and encryption",
+    "Serving content fast: static websites and Azure Front Door"
+   ]
+  },
+  {
+   "title": "Databases",
+   "lessons": [
+    "Azure SQL Database: purchasing models, high availability and backups",
+    "Azure Database for PostgreSQL and MySQL: flexible server",
+    "Azure Cosmos DB: APIs, partition keys and consistency levels",
+    "Caching with Azure Cache for Redis, and choosing the right database"
+   ]
+  },
+  {
+   "title": "DNS and global delivery",
+   "lessons": [
+    "Azure DNS and Traffic Manager routing methods",
+    "Going global: Front Door vs Traffic Manager vs Application Gateway"
+   ]
+  },
+  {
+   "title": "Containers and serverless",
+   "lessons": [
+    "Containers on Azure: Container Registry, Container Apps and AKS",
+    "Serverless with Azure Functions",
+    "APIs with API Management, and when serverless is the wrong choice"
+   ]
+  },
+  {
+   "title": "Decoupling and integration",
+   "lessons": [
+    "Queues and topics: Storage Queues and Service Bus",
+    "Events and workflows: Event Grid, Event Hubs and Logic Apps"
+   ]
+  },
+  {
+   "title": "Monitoring and governance",
+   "lessons": [
+    "Azure Monitor: metrics, Log Analytics, alerts and workbooks",
+    "Who did what: Activity Log, Azure Policy and Resource Graph",
+    "Operating fleets: Update Manager, Automation and Azure Arc"
+   ]
+  },
+  {
+   "title": "Security services",
+   "lessons": [
+    "Secrets and encryption: Azure Key Vault",
+    "Protecting the edge: Azure Firewall, WAF and DDoS Protection",
+    "Detecting threats: Microsoft Defender for Cloud and Microsoft Sentinel"
+   ]
+  },
+  {
+   "title": "Infrastructure as code on Azure",
+   "lessons": [
+    "Why IaC, and ARM templates with Bicep",
+    "Bicep vs Terraform on Azure"
+   ]
+  },
+  {
+   "title": "Cost, reliability and the Well-Architected way",
+   "lessons": [
+    "How Azure charges you: pricing, reservations, savings plans and Hybrid Benefit",
+    "Keeping costs under control: Cost Management, budgets and tags",
+    "Designing for failure: Azure Backup, Site Recovery and the Well-Architected Framework"
+   ]
+  },
+  {
+   "title": "Capstone project",
+   "lessons": [
+    "Capstone: ShopKart on Azure three ways"
+   ]
+  }
+ ]
+}

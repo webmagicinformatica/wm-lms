@@ -8,10 +8,11 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   planned length, labs and quizzes. On every course page, lessons and labs now show their length and each section says what's inside
   ("5 lessons · 1 lab"); and the "This course includes" list counts planned lessons instead of calling them
   readings. (P9-21)
-- **New admin script `import_course_outline`** (P9-21): puts a course written by the renderer's new Curriculum
-  workflow on the site as Coming soon, with its full outline, notes, quizzes and labs. Safe to re-run; never
+- **New admin script `import_course_outline`** (P9-21): puts a course written by the new Curriculum workflow
+  (the Claude API course generator, which lives in this private repository) on the site as Coming soon, with its full outline, notes, quizzes and labs. Safe to re-run; never
   changes a published course's status; `--replace` backs up first and refuses when learners have progress on what
   it would remove.
+- Repository tidy-up: 150 Python wheel files committed to the root by mistake in #162 are removed.
 
 ## 13 Dec 2026 (Azure Foundation, complete course page)
 

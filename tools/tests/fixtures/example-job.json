@@ -1,0 +1,83 @@
+{
+  "lesson_id": "3f6c2a1e-8b4d-4c7a-9e2f-5a1b7c9d0e42",
+  "course_slug": "networking-fundamentals",
+  "course_url": "https://webmagicinformatica.com/courses/networking-fundamentals",
+  "lesson_title": "How DNS Turns a Name into an Address",
+  "course_title": "Networking Fundamentals",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "How DNS Turns a Name into an Address | Networking Fundamentals",
+    "description": "When you type a web address, your computer first has to find the server's IP address. This lesson follows one DNS lookup from your browser to the resolver, the root servers, the top level domain servers and the authoritative server. You will also see how TTL-based caching keeps lookups fast, and how to check a record yourself with dig.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/networking-fundamentals\n\nBrand: WebMagic Informatica\n\n#DNS #Networking #WebMagicInformatica",
+    "tags": ["DNS", "Domain Name System", "DNS resolver", "authoritative DNS server", "TTL", "dig command", "networking basics", "networking fundamentals", "WebMagic Informatica"]
+  },
+  "script": {
+    "id": "networking-fundamentals-dns-lookup",
+    "title": "How DNS Turns a Name into an Address",
+    "subtitle": "From a name you type to an address your computer can reach",
+    "lines": [
+      { "id": "t1", "scene": "title", "emo": "warm", "text": "You type a web address, press enter, and a page appears in under a second. But your computer has no idea where that name lives." },
+      { "id": "t2", "scene": "title", "emo": "warm", "text": "In the next few minutes, you'll follow one lookup from start to finish, and see how a system called DNS finds the answer." },
+
+      { "id": "w1", "scene": "why", "emo": "calm", "text": "Computers on a network find each other by numbers called IP addresses.", "say": "Computers on a network find each other by numbers called I P addresses." },
+      { "id": "w2", "scene": "why", "emo": "calm", "text": "Names like example dot com are for people. They're easy to remember, but a network can't route them.", "cap": "Names like example.com are for people. They're easy to remember, but a network can't route them." },
+      { "id": "w3", "scene": "why", "emo": "calm", "text": "So before any page can load, something has to translate the name into an address. That something is the Domain Name System." },
+      { "id": "w4", "scene": "why", "emo": "calm", "text": "Think of it as the internet's phone book, except that no single place holds the whole book." },
+
+      { "id": "s1", "scene": "lookup", "emo": "calm", "text": "Here's what happens on a first visit. Your browser asks the operating system, and the operating system asks a resolver, usually run by your network or internet provider." },
+      { "id": "s2", "scene": "lookup", "emo": "calm", "text": "The resolver doesn't know the answer yet, so it starts at the top. It asks a root server, which points it to the servers for dot com.", "cap": "The resolver doesn't know the answer yet, so it starts at the top. It asks a root server, which points it to the servers for .com." },
+      { "id": "s3", "scene": "lookup", "emo": "calm", "text": "Those servers point it to the authoritative server for example dot com. That server holds the real record, and it answers with the address.", "cap": "Those servers point it to the authoritative server for example.com. That server holds the real record, and it answers with the address." },
+      { "id": "s4", "scene": "lookup", "emo": "calm", "text": "The resolver passes the address back, and only then does your browser connect to the website." },
+      { "id": "s5", "scene": "lookup", "emo": "calm", "text": "The whole chain usually takes a few dozen milliseconds. And most of the time, it doesn't happen at all, as you're about to see." },
+
+      { "id": "c1", "scene": "cache", "emo": "calm", "text": "That sounds like a lot of work for every click. It would be, except that every answer comes with a time to live, or TTL.", "say": "That sounds like a lot of work for every click. It would be, except that every answer comes with a time to live, or T T L." },
+      { "id": "c2", "scene": "cache", "emo": "calm", "text": "The TTL says how many seconds the answer may be reused. Until it runs out, your browser, your operating system and the resolver can all answer from memory.", "say": "The T T L says how many seconds the answer may be reused. Until it runs out, your browser, your operating system and the resolver can all answer from memory." },
+      { "id": "c3", "scene": "cache", "emo": "calm", "text": "That's why a second visit feels instant, and why a change to a DNS record can take a while to reach everyone." },
+
+      { "id": "k1", "scene": "dig", "emo": "calm", "text": "You can watch this yourself with a command line tool called dig. Ask it for the A record of a name, the record that holds an IPv4 address.", "say": "You can watch this yourself with a command line tool called dig. Ask it for the A record of a name, the record that holds an I P v four address." },
+      { "id": "k2", "scene": "dig", "emo": "calm", "text": "The answer comes back as one line: the name, the TTL in seconds, the record type, and finally the address.", "say": "The answer comes back as one line: the name, the T T L in seconds, the record type, and finally the address." },
+      { "id": "k3", "scene": "dig", "emo": "calm", "text": "Run it twice and watch the TTL. On the second run it's lower, because the resolver is counting down its cached copy.", "say": "Run it twice and watch the T T L. On the second run it's lower, because the resolver is counting down its cached copy." },
+
+      { "id": "m1", "scene": "servers", "emo": "calm", "text": "It helps to keep the two main kinds of server apart. A resolver asks questions on your behalf, and caches what it learns." },
+      { "id": "m2", "scene": "servers", "emo": "calm", "text": "An authoritative server holds the real records, answers only for its own domains, and is run by whoever owns or hosts the domain." },
+      { "id": "m3", "scene": "servers", "emo": "calm", "text": "When something breaks, this split tells you where to look. A stale answer points to a cache, and a wrong answer points to the record itself." },
+
+      { "id": "q1", "scene": "quiz", "emo": "warm", "text": "Quick question. You change the address in a DNS record that has a TTL of one hour, and some visitors still reach the old server for a while. Why?", "say": "Quick question. You change the address in a D N S record that has a T T L of one hour, and some visitors still reach the old server for a while. Why?" },
+      { "id": "q2", "scene": "quiz", "emo": "warm", "text": "Resolvers are still using their cached answers. Once the TTL runs out, they ask again and get the new address.", "say": "Resolvers are still using their cached answers. Once the T T L runs out, they ask again and get the new address." },
+
+      { "id": "r1", "scene": "recap", "emo": "calm", "text": "So, machines find each other by IP address, and DNS translates names into those addresses.", "say": "So, machines find each other by I P address, and D N S translates names into those addresses." },
+      { "id": "r2", "scene": "recap", "emo": "calm", "text": "A resolver does the asking: first the root, then the top level domain, then the authoritative server." },
+      { "id": "r3", "scene": "recap", "emo": "calm", "text": "And caching, controlled by the TTL, keeps it all fast.", "say": "And caching, controlled by the T T L, keeps it all fast." },
+
+      { "id": "o1", "scene": "outro", "emo": "warm", "text": "Next, we'll look at the different DNS record types, and what each one is for." }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      { "id": "title", "template": "title", "title": "How DNS Turns a Name into an Address", "cues": [] },
+      { "id": "why", "template": "bullets", "title": "Why names need a lookup",
+        "items": ["Machines use **IP addresses**", "People use **names**", "DNS **translates** one into the other"],
+        "cues": [{ "line": "w1", "keyword": "IP", "action": "show" }, { "line": "w2", "keyword": "Names", "action": "show" }, { "line": "w3", "keyword": "translate", "action": "show" }] },
+      { "id": "lookup", "template": "diagram", "title": "One lookup, step by step",
+        "items": ["Browser -> Resolver: example.com?", "Resolver -> Root server", "Resolver -> .com servers", "Resolver -> Authoritative server: the address", "Browser -> Website: connect"],
+        "cues": [{ "line": "s1", "keyword": "resolver", "action": "show" }, { "line": "s2", "keyword": "root", "action": "show" }, { "line": "s3", "keyword": "point", "action": "show" }, { "line": "s3", "keyword": "authoritative", "action": "show" }, { "line": "s4", "keyword": "connect", "action": "show" }] },
+      { "id": "cache", "template": "bullets", "title": "Caching makes it fast",
+        "items": ["Every answer has a **TTL**", "Until it runs out, answers come from **cache**", "Record changes spread as caches **expire**"],
+        "cues": [{ "line": "c1", "keyword": "TTL", "action": "show" }, { "line": "c2", "keyword": "memory", "action": "show" }, { "line": "c3", "keyword": "change", "action": "show" }] },
+      { "id": "dig", "template": "code", "title": "Look it up yourself", "language": "bash",
+        "code": "$ dig example.com A +noall +answer\n\nexample.com.   3600   IN   A   203.0.113.10",
+        "items": ["**A** record: name to IPv4 address", "**3600**: the TTL in seconds"],
+        "cues": [{ "line": "k1", "keyword": "dig", "action": "show" }, { "line": "k2", "keyword": "answer", "action": "show" }] },
+      { "id": "servers", "template": "compare", "title": "Two kinds of DNS server",
+        "items": ["Resolver | Authoritative server", "Asks on your behalf | Holds the real records", "Caches what it learns | Answers for its own domains", "Run by your network or provider | Run by the domain's owner or host"],
+        "cues": [{ "line": "m1", "keyword": "asks", "action": "show" }, { "line": "m1", "keyword": "caches", "action": "show" }, { "line": "m2", "keyword": "run", "action": "show" }] },
+      { "id": "quiz", "template": "quiz", "title": "You changed a DNS record with a one hour TTL. Why do some visitors still reach the old server?",
+        "items": ["The authoritative server is offline", "Resolvers are still using cached answers", "Browsers ignore DNS for an hour"], "answer": "B",
+        "cues": [{ "line": "q2", "keyword": "Resolvers", "action": "answer" }] },
+      { "id": "recap", "template": "recap", "title": "Quick recap",
+        "items": ["DNS turns **names** into **IP addresses**", "A resolver asks root, then TLD, then authoritative", "The **TTL** controls how long answers are cached"],
+        "cues": [{ "line": "r1", "keyword": "translates", "action": "show" }, { "line": "r2", "keyword": "resolver", "action": "show" }, { "line": "r3", "keyword": "caching", "action": "show" }] },
+      { "id": "outro", "template": "outro", "title": "Thanks for learning with us", "items": ["Next: DNS record types"], "cues": [] }
+    ]
+  }
+}

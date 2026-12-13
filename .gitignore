@@ -10,3 +10,11 @@ rzp-test-key.csv
 # editors
 .vscode/
 .idea/
+
+# curriculum generator (P9-21)
+curriculum/*/_dry-run/
+.renderer/
+
+# Python wheels (150 were committed by mistake in #162 and removed in #165)
+*.whl
+__pycache__/

@@ -1,0 +1,91 @@
+{
+ "slug": "ai-for-beginners",
+ "title": "AI for Beginners",
+ "status": "published",
+ "description": "<p>A free, hands-on course that takes you from zero to building with AI. Start in your browser with ChatGPT, Claude and Gemini: how AI actually works, prompting that works, and using AI for real everyday work. Then build no-code assistants and automations, and, with ready-made Google Colab notebooks, call AI APIs in Python, chat with your own documents (RAG), and build simple agents with tools and MCP. Short video lessons, a hands-on lab with most of them, and a quiz after every section. No maths, and no coding needed to start.</p>",
+ "sections": [
+  {
+   "title": "Getting started",
+   "lessons": [
+    "Learn AI From Zero, No Coding Needed: Free Course Intro",
+    "The Only 4 AI Tools You Need to Start"
+   ]
+  },
+  {
+   "title": "How AI actually works",
+   "lessons": [
+    "AI vs ML vs Deep Learning vs Generative AI, Explained Simply",
+    "How ChatGPT Actually Writes Answers (It's Guessing)",
+    "Tokens and Context Windows: Why AI Forgets Your Chat",
+    "Does ChatGPT Learn From Your Chats? Training vs Inference",
+    "Why AI Makes Things Up (Hallucinations) and How to Catch It"
+   ]
+  },
+  {
+   "title": "Prompting that works",
+   "lessons": [
+    "The 4-Part Prompt Formula That Fixes Bad AI Answers",
+    "Few-Shot Prompting: Show AI Examples, Get Better Results",
+    "\"Think Step by Step\": The Prompt Trick That Boosts AI Accuracy",
+    "Get Tables and JSON From ChatGPT Every Time",
+    "Stop Saying \"Make It Better\": How Pros Iterate With AI"
+   ]
+  },
+  {
+   "title": "AI for everyday work",
+   "lessons": [
+    "Summarise a 60-Page Report in Minutes With AI (and Check It)",
+    "Write Better Emails and Reports With AI",
+    "Analyse Excel Spreadsheets With AI (and Check the Numbers)",
+    "Use AI on Images and Screenshots: Read, Extract, Explain",
+    "AI Research With Real Sources (and How to Spot Fake Links)"
+   ]
+  },
+  {
+   "title": "No-code assistants and automation",
+   "lessons": [
+    "Build a Custom AI Assistant With Your Own Files (No Code)",
+    "How to Write Instructions for a Custom GPT or AI Assistant",
+    "Automate Your Inbox With AI and n8n (No Code)",
+    "No-Code vs Code for AI: When to Switch"
+   ]
+  },
+  {
+   "title": "Python and AI APIs",
+   "lessons": [
+    "Python in 10 Minutes for AI Beginners",
+    "What Is an API Key? (and How Not to Leak It)",
+    "Your First AI API Call in Python (OpenAI and Claude)",
+    "System Prompts, Temperature and Cost: AI API Basics",
+    "Get Clean JSON From AI in Python (Invoice Example)"
+   ]
+  },
+  {
+   "title": "Chat with your documents (RAG)",
+   "lessons": [
+    "Why You Can't Paste Everything Into ChatGPT (Intro to RAG)",
+    "Embeddings Explained Simply: Meaning as Numbers",
+    "Chunking and Vector Search Explained for Beginners",
+    "RAG Explained: Chat With Your Own Documents"
+   ]
+  },
+  {
+   "title": "AI agents, tools and MCP",
+   "lessons": [
+    "From Chatbot to AI Agent: How Agents Actually Work",
+    "AI Tool Calling Explained Step by Step",
+    "MCP (Model Context Protocol) Explained Simply",
+    "Build Your Own MCP Server in Python",
+    "Keep AI Agents Safe: Rules Before You Give Them Access"
+   ]
+  },
+  {
+   "title": "Responsible AI, careers and your capstone",
+   "lessons": [
+    "AI Privacy, Bias and Copyright: What Not to Share",
+    "Prompt Injection: The Hidden AI Hack Explained",
+    "AI Careers: Build a Portfolio That Gets Noticed"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "slug": "devsecops-secure-the-pipeline",
+ "title": "DevSecOps: Secure the Pipeline",
+ "status": "coming_soon",
+ "description": "Secrets management, code and dependency scanning, image scanning and signing, SBOMs, supply-chain security, policy as code, and Kubernetes and cloud security basics.",
+ "sections": []
+}

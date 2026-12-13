@@ -1,0 +1,7 @@
+{
+ "slug": "platform-engineering-and-sre",
+ "title": "Platform Engineering and SRE",
+ "status": "coming_soon",
+ "description": "Internal developer platforms, golden paths, Backstage basics, incident response and postmortems, capacity planning and FinOps basics.",
+ "sections": []
+}

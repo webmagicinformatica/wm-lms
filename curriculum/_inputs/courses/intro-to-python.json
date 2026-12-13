@@ -1,0 +1,36 @@
+{
+ "slug": "intro-to-python",
+ "title": "Python for Cloud, DevOps and AI",
+ "status": "coming_soon",
+ "description": "Python with uv, JSON and YAML, HTTP APIs, command-line tools, cloud SDK basics and tests, ending with a packaged automation tool.",
+ "sections": [
+  {
+   "title": "Playwright Section",
+   "lessons": [
+    "Playwright Lesson",
+    "Playwright Lesson"
+   ]
+  },
+  {
+   "title": "Playwright Section",
+   "lessons": []
+  },
+  {
+   "title": "Getting Started",
+   "lessons": [
+    "Welcome to the course",
+    "Installing Python"
+   ]
+  },
+  {
+   "title": "Playwright Section",
+   "lessons": []
+  },
+  {
+   "title": "Core Concepts",
+   "lessons": [
+    "Variables and Types"
+   ]
+  }
+ ]
+}

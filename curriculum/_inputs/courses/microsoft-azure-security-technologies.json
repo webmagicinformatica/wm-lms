@@ -1,0 +1,74 @@
+{
+ "slug": "microsoft-azure-security-technologies",
+ "title": "Cloud and AI Security Engineer (SC-500) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the Cloud and AI Security Engineer Associate (SC-500), which replaced AZ-500, exam: the official exam domains, the gaps not covered in DevSecOps and Azure Foundation, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Manage Identity and Access",
+   "lessons": [
+    "Microsoft Entra ID (Azure AD) Deep Dive",
+    "Managing Users, Groups, and Administrative Units",
+    "Conditional Access Policies",
+    "Multi-Factor Authentication",
+    "Azure AD Identity Protection",
+    "Privileged Identity Management (PIM)",
+    "Hybrid Identity with Azure AD Connect",
+    "Azure RBAC for Access Governance",
+    "Enterprise Governance: Management Groups and Policy",
+    "External Identities and B2B/B2C Collaboration",
+    "Device Identity and Management with Intune",
+    "Self-Service Password Reset and Password Protection",
+    "App Registrations, Enterprise Apps, and Service Principals",
+    "Access Reviews and Entitlement Management"
+   ]
+  },
+  {
+   "title": "Implement Platform Protection",
+   "lessons": [
+    "Network Security Groups and Application Security Groups",
+    "Azure Firewall",
+    "Web Application Firewall (WAF)",
+    "Azure DDoS Protection",
+    "Securing Hybrid Connectivity: VPN and ExpressRoute",
+    "Host Security: Endpoint Protection and JIT VM Access",
+    "Azure Bastion for Secure Remote Access",
+    "Network Segmentation, Service Endpoints, and Private Link",
+    "Container Security: AKS and Container Registry",
+    "Securing PaaS Compute: App Service and Function Security"
+   ]
+  },
+  {
+   "title": "Secure Data and Applications",
+   "lessons": [
+    "Azure Key Vault Deep Dive",
+    "Managed Identities for Azure Resources",
+    "Application Security for Web Apps and APIs",
+    "Storage Account Security",
+    "Database Security: TDE, Dynamic Data Masking, Always Encrypted",
+    "Secure Application Configuration and Secrets",
+    "Data Classification and Governance with Microsoft Purview",
+    "API Management Security",
+    "Azure Information Protection and Encryption at Rest/Transit"
+   ]
+  },
+  {
+   "title": "Manage Security Operations",
+   "lessons": [
+    "Azure Monitor and Log Analytics Deep Dive",
+    "Kusto Query Language (KQL) for Security Investigation",
+    "Microsoft Defender for Cloud: Secure Score and Recommendations",
+    "Defender for Cloud Workload Protections",
+    "Microsoft Sentinel: SIEM and SOAR Fundamentals",
+    "Sentinel Analytics Rules and Automated Playbooks",
+    "Security Incident Response and Automation",
+    "Backup and Disaster Recovery Security",
+    "Security Baselines and Automation with Azure Automation/DSC"
+   ]
+  },
+  {
+   "title": "Practice Exams",
+   "lessons": []
+  }
+ ]
+}

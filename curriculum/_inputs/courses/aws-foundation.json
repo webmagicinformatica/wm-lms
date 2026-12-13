@@ -1,0 +1,116 @@
+{
+ "slug": "aws-foundation",
+ "title": "AWS Foundation",
+ "status": "published",
+ "description": "<p>A free, hands-on AWS course by dabeer.ai: from your first AWS account to Associate level, with a real app deployed three ways. You'll learn how AWS really works (Regions and zones, IAM, networking, compute, storage, databases, serverless, security, monitoring and cost) with short animated lessons, and then do it yourself in follow-along console and CloudShell labs.</p><p>All course long you build one project, ShopKart, an online shop: first on EC2 behind a load balancer, then on ECS Fargate, then partly serverless. Every lab ends with a clean-up step, so you learn on AWS without surprise bills.</p>",
+ "sections": [
+  {
+   "title": "Start here",
+   "lessons": [
+    "What the cloud really is",
+    "AWS global infrastructure: Regions, Availability Zones and the edge",
+    "Set up your AWS account safely"
+   ]
+  },
+  {
+   "title": "Identity and access (IAM)",
+   "lessons": [
+    "Users, groups, roles and policies",
+    "How AWS decides: policy evaluation and least privilege",
+    "Roles for services and other accounts"
+   ]
+  },
+  {
+   "title": "Networking (VPC)",
+   "lessons": [
+    "Your own network in the cloud: VPC, CIDR, subnets and routes",
+    "Public vs private subnets, and NAT",
+    "Security groups vs network ACLs",
+    "Connecting networks: endpoints, peering, Transit Gateway, VPN and Direct Connect"
+   ]
+  },
+  {
+   "title": "Compute (EC2)",
+   "lessons": [
+    "EC2 in depth: instance types, AMIs, Session Manager and user data",
+    "Storage for servers: EBS, snapshots, instance store and EFS",
+    "Load balancing: ALB vs NLB, target groups, health checks and HTTPS",
+    "Auto Scaling and multi-AZ high availability"
+   ]
+  },
+  {
+   "title": "Storage (S3)",
+   "lessons": [
+    "S3 fundamentals: buckets, objects, storage classes and lifecycle",
+    "S3 security: Block Public Access, policies, encryption and versioning",
+    "Serving content fast: static websites and CloudFront"
+   ]
+  },
+  {
+   "title": "Databases",
+   "lessons": [
+    "Amazon RDS: Multi-AZ, read replicas and backups",
+    "Amazon Aurora: what's different",
+    "DynamoDB: keys, capacity and indexes",
+    "Caching with ElastiCache, and choosing the right database"
+   ]
+  },
+  {
+   "title": "DNS and global delivery",
+   "lessons": [
+    "Route 53: hosted zones, records and routing policies",
+    "Going global: CloudFront vs Global Accelerator"
+   ]
+  },
+  {
+   "title": "Containers and serverless",
+   "lessons": [
+    "Containers on AWS: ECR, ECS on Fargate and EKS",
+    "Serverless with Lambda",
+    "APIs with API Gateway, and when serverless is the wrong choice"
+   ]
+  },
+  {
+   "title": "Decoupling and integration",
+   "lessons": [
+    "Queues and topics: SQS and SNS",
+    "Events and workflows: EventBridge, Step Functions and Kinesis"
+   ]
+  },
+  {
+   "title": "Monitoring and operations",
+   "lessons": [
+    "CloudWatch: metrics, logs, alarms and dashboards",
+    "Who did what: CloudTrail and AWS Config",
+    "Operating fleets with Systems Manager"
+   ]
+  },
+  {
+   "title": "Security services",
+   "lessons": [
+    "Encryption and secrets: KMS and Secrets Manager",
+    "Protecting the edge: WAF, Shield and Firewall Manager",
+    "Detecting threats: GuardDuty, Security Hub, Inspector and Macie"
+   ]
+  },
+  {
+   "title": "Infrastructure as code on AWS",
+   "lessons": [
+    "Why IaC, and CloudFormation basics",
+    "CloudFormation vs CDK vs Terraform"
+   ]
+  },
+  {
+   "title": "Cost, reliability and the Well-Architected way",
+   "lessons": [
+    "How AWS charges you: pricing models and data transfer",
+    "Keeping costs under control: Budgets, Cost Explorer and tags",
+    "Designing for failure: disaster recovery and the Well-Architected Framework"
+   ]
+  },
+  {
+   "title": "Capstone project",
+   "lessons": []
+  }
+ ]
+}

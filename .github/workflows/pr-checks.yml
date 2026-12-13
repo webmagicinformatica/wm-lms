@@ -1,10 +1,11 @@
 name: PR checks
 
-# Runs on every pull request to main (P6-01). Two jobs in parallel, each a few
+# Runs on every pull request to main (P6-01). Three jobs in parallel, each a few
 # minutes: "Frontend" (typecheck, lint, a full production build with no API
-# reachable, the way the deploy image is built) and "Backend" (import, one
+# reachable, the way the deploy image is built), "Backend" (import, one
 # Alembic head, migrations up/down/up on a throwaway Postgres 16, mock-test
-# pack validation, unit tests). Merge only when both are green; see
+# pack validation, unit tests) and "Curriculum generator" (tools/curriculum
+# unit tests with the public renderer's validate-jobs; no API key, P9-21). Merge only when both are green; see
 # docs/HANDOFF.md "PR checks" for how to read a failure.
 
 on:
@@ -148,3 +149,32 @@ jobs:
 
       - name: Unit tests
         run: python -m pytest -q tests
+
+  curriculum:
+    name: Curriculum generator
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Renderer (read-only, for the script guide and validate-jobs)
+        uses: actions/checkout@v6
+        with:
+          repository: webmagicinformatica/wm-course-renderer
+          ref: main
+          path: .renderer
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r tools/curriculum/requirements.txt
+
+      - name: Unit tests (no API calls)
+        run: python -m unittest discover -s tools/tests -t . -v

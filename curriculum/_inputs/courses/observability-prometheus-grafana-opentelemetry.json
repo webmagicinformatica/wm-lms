@@ -1,0 +1,7 @@
+{
+ "slug": "observability-prometheus-grafana-opentelemetry",
+ "title": "Observability: Prometheus, Grafana and OpenTelemetry",
+ "status": "coming_soon",
+ "description": "Metrics, logs and traces, PromQL, dashboards, alerting and on-call, SLOs and error budgets, and instrumenting a real app with OpenTelemetry.",
+ "sections": []
+}

@@ -356,11 +356,10 @@ courses gets the video in all of them; lessons also used in an archived course a
 
 ### Courses written with the Claude API (Coming soon)
 
-New courses can be written in full by the Claude API in the renderer repository (GitHub → `wm-course-renderer` →
-Actions → **Curriculum**). Always start with **dry run** ticked: it shows what would be written and what it would
+New courses can be written in full by the Claude API (GitHub → `wm-lms` → Actions → **Curriculum**). Always start with **dry run** ticked: it shows what would be written and what it would
 cost, without spending anything. A real run opens a pull request with the course for you to review.
 
-To put a reviewed course on the site, Claude copies its file into this repository, then you (or Claude) run
+To put a reviewed course on the site, merge that pull request, then you (or Claude) run
 **Actions → Run a course setup script → `import_course_outline`** with args `<course-slug> --dry-run`, read the
 log, and run it again with just `<course-slug>`. The course appears as **Coming soon** with its full outline
 (sections, lessons, labs and quizzes) and a Notify me form. Running it again updates the same lessons; a course

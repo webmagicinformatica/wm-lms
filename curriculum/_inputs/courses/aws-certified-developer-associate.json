@@ -1,0 +1,65 @@
+{
+ "slug": "aws-certified-developer-associate",
+ "title": "AWS Certified Developer – Associate (DVA-C03) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the AWS Certified Developer – Associate (DVA-C03) exam: the official exam domains, the gaps not covered in AWS Foundation and CI/CD with GitHub Actions, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Getting Started",
+   "lessons": [
+    "Welcome to AWS Certified Developer - Associate",
+    "Understanding the DVA-C02 Exam Format and Scoring"
+   ]
+  },
+  {
+   "title": "Development with AWS Services",
+   "lessons": [
+    "Building Serverless Functions with AWS Lambda",
+    "Lambda Layers and Environment Configuration",
+    "Working with Amazon DynamoDB",
+    "DynamoDB Indexes and Query Patterns",
+    "Amazon S3 for Application Data",
+    "Building APIs with Amazon API Gateway",
+    "Amazon SQS and SNS for Decoupled Applications",
+    "AWS Step Functions for Workflow Orchestration"
+   ]
+  },
+  {
+   "title": "Security",
+   "lessons": [
+    "IAM Roles and Policies for Applications",
+    "Authenticating Users with Amazon Cognito",
+    "Encrypting Data with AWS KMS",
+    "Managing Secrets with AWS Secrets Manager",
+    "SSM Parameter Store vs. Secrets Manager",
+    "Securing APIs with Authorizers"
+   ]
+  },
+  {
+   "title": "Deployment",
+   "lessons": [
+    "Infrastructure as Code with AWS CloudFormation",
+    "Serverless Deployment with AWS SAM",
+    "CI/CD with AWS CodePipeline and CodeBuild",
+    "Deployment Strategies with AWS CodeDeploy",
+    "Deploying with Elastic Beanstalk",
+    "Containerized Deployment with ECS and Fargate"
+   ]
+  },
+  {
+   "title": "Troubleshooting and Optimization",
+   "lessons": [
+    "Monitoring Applications with Amazon CloudWatch",
+    "Distributed Tracing with AWS X-Ray",
+    "Caching Strategies with Amazon ElastiCache",
+    "Optimizing Lambda Performance"
+   ]
+  },
+  {
+   "title": "Practice Exams",
+   "lessons": [
+    "DVA-C02 Exam Tips and Study Strategy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "slug": "google-cloud-digital-leader",
+ "title": "Google Cloud Digital Leader Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the Google Cloud Digital Leader exam: the official exam domains, the gaps not covered in Cloud Computing Fundamentals, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Course Introduction",
+   "lessons": [
+    "Welcome to Google Cloud Digital Leader",
+    "Exam Overview: Format, Domains, and How to Prepare"
+   ]
+  },
+  {
+   "title": "Cloud Computing Fundamentals",
+   "lessons": [
+    "What Is Cloud Computing? Public, Private, and Hybrid Cloud",
+    "Cloud Service Models: IaaS, PaaS, and SaaS"
+   ]
+  },
+  {
+   "title": "Cloud Economics and Google's Global Infrastructure",
+   "lessons": [
+    "Cloud Economics: CapEx vs OpEx and the Business Case for Cloud",
+    "Google Cloud's Global Infrastructure: Regions, Zones, and Points of Presence"
+   ]
+  },
+  {
+   "title": "Understanding Digital Transformation",
+   "lessons": [
+    "What Is Digital Transformation and Why It Matters",
+    "Google Cloud's Approach to Digital Transformation"
+   ]
+  },
+  {
+   "title": "Transformation Strategy, Use Cases, and Economics",
+   "lessons": [
+    "Common Digital Transformation Use Cases and Industry Examples",
+    "Choosing the Right Cloud Adoption Strategy: Lift-and-Shift vs Modernization",
+    "Total Cost of Ownership (TCO) and Google Cloud's Pricing Philosophy"
+   ]
+  },
+  {
+   "title": "Data Fundamentals and Storage on Google Cloud",
+   "lessons": [
+    "The Data Lifecycle: Ingest, Store, Process, Analyze",
+    "Google Cloud Storage Options Overview: Cloud Storage, Cloud SQL, Firestore, Bigtable, Spanner",
+    "Choosing the Right Database: Relational vs Non-Relational"
+   ]
+  },
+  {
+   "title": "Big Data, Analytics, and Business Intelligence",
+   "lessons": [
+    "Big Data and Analytics with BigQuery",
+    "Data Pipelines with Dataflow and Pub/Sub",
+    "Business Intelligence with Looker and Looker Studio"
+   ]
+  },
+  {
+   "title": "AI, Machine Learning, and Responsible Data",
+   "lessons": [
+    "Artificial Intelligence and Machine Learning on Google Cloud",
+    "Generative AI and Vertex AI Fundamentals",
+    "Data Governance and Responsible AI Principles"
+   ]
+  },
+  {
+   "title": "Compute Options and Containers",
+   "lessons": [
+    "Compute Options Overview: Compute Engine, App Engine, Cloud Run, GKE",
+    "Choosing the Right Compute Option for Your Workload",
+    "Containers and Kubernetes Fundamentals"
+   ]
+  },
+  {
+   "title": "Serverless, Networking, and Hybrid Cloud",
+   "lessons": [
+    "Serverless Computing Concepts",
+    "Networking Fundamentals: VPC, Load Balancing, Cloud CDN",
+    "Hybrid and Multi-Cloud with Google Distributed Cloud and Anthos"
+   ]
+  },
+  {
+   "title": "APIs and Application Modernization",
+   "lessons": [
+    "APIs and Application Integration with Apigee",
+    "Modernizing Legacy Applications: Strategies and Patterns"
+   ]
+  },
+  {
+   "title": "Security Fundamentals on Google Cloud",
+   "lessons": [
+    "The Shared Responsibility Model in the Cloud",
+    "Identity and Access Management (IAM) Fundamentals",
+    "Data Security and Encryption on Google Cloud"
+   ]
+  },
+  {
+   "title": "Compliance, Operations, and Cost Governance",
+   "lessons": [
+    "Compliance, Trust, and Google Cloud's Security Certifications",
+    "Monitoring and Operations with Google Cloud Observability",
+    "Cost Management and Governance Tools"
+   ]
+  },
+  {
+   "title": "Customer Care, Support, and Sustainability",
+   "lessons": [
+    "Google Cloud Customer Care: Support Options Explained",
+    "The Support Case Lifecycle: From Filing to Resolution",
+    "Cloud Sustainability: Why It Matters for Business Decisions"
+   ]
+  },
+  {
+   "title": "Course Review and Exam Readiness",
+   "lessons": [
+    "Quick Review: Compute Services in Google Cloud",
+    "Quick Review: Storage and Database Services in Google Cloud",
+    "Quick Review: Data, Analytics, and Migration Services",
+    "Get Ready: Final Exam Preparation Checklist",
+    "Congratulations and Your Next Steps After Certification"
+   ]
+  },
+  {
+   "title": "Practice Exams",
+   "lessons": []
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "slug": "networking-for-cloud-and-devops",
+ "title": "Networking for Cloud and DevOps",
+ "status": "coming_soon",
+ "description": "IP and CIDR, DNS, HTTP and TLS, load balancers, NAT, firewalls and security groups, VPNs and troubleshooting, mapped to AWS, Azure and Google Cloud networks.",
+ "sections": []
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "kubernetes-essentials-cka-ckad",
+ "title": "Kubernetes Essentials for CKA and CKAD",
+ "status": "coming_soon",
+ "description": "<p>A free, self-paced course that prepares you for the <strong>Certified Kubernetes Administrator (CKA)</strong> and the <strong>Certified Kubernetes Application Developer (CKAD)</strong> exams in one place. The two exams share a lot of ground, so the course covers the official domains of both: cluster architecture and installation, workloads and scheduling, services and networking, storage and troubleshooting for the CKA, and application design, deployment, observability, configuration and security for the CKAD.</p><p>Both exams are hands-on and timed, so every lesson is built around real <code>kubectl</code> commands and YAML you could type in the exam, with exam tips and the traps that cost marks. Each domain ends with a five-question quiz with explained answers, and the course closes with exam-day technique and a free readiness check.</p>",
+ "sections": [
+  {
+   "title": "Cluster Architecture, Installation and Configuration",
+   "lessons": [
+    "Control plane and node components",
+    "Building a cluster with kubeadm",
+    "Upgrading a kubeadm cluster",
+    "Backing up and restoring etcd",
+    "RBAC, kubeconfig and cluster extensions"
+   ]
+  },
+  {
+   "title": "Workloads and Scheduling",
+   "lessons": [
+    "Deployments, rolling updates and rollbacks",
+    "ConfigMaps and Secrets for workloads",
+    "Scheduling: selectors, affinity, taints and tolerations",
+    "Requests, limits, quality of service and autoscaling"
+   ]
+  },
+  {
+   "title": "Services and Networking",
+   "lessons": [
+    "Pod networking, CNI and cluster DNS",
+    "Services: ClusterIP, NodePort, LoadBalancer and headless",
+    "Ingress and the Gateway API",
+    "NetworkPolicies"
+   ]
+  },
+  {
+   "title": "Storage",
+   "lessons": [
+    "Volumes, PersistentVolumes and PersistentVolumeClaims",
+    "StorageClasses, dynamic provisioning, access modes and reclaim policy",
+    "Storage in practice: StatefulSets and fixing a Pending claim"
+   ]
+  },
+  {
+   "title": "Troubleshooting",
+   "lessons": [
+    "A troubleshooting method and the kubectl toolbox",
+    "Pod problems: Pending, ImagePullBackOff, CrashLoopBackOff and OOMKilled",
+    "Nodes and the control plane",
+    "Services, DNS and networking problems"
+   ]
+  },
+  {
+   "title": "Application Design and Build",
+   "lessons": [
+    "Building and managing container images",
+    "Multi-container Pods: init containers and sidecars",
+    "Jobs, CronJobs and choosing the right workload resource"
+   ]
+  },
+  {
+   "title": "Application Deployment",
+   "lessons": [
+    "Deployment strategies: rolling, blue/green and canary",
+    "Helm: installing and managing packaged applications",
+    "Kustomize: overlays without templates"
+   ]
+  },
+  {
+   "title": "Application Observability and Maintenance",
+   "lessons": [
+    "Probes: liveness, readiness and startup",
+    "Logs, metrics and debugging running applications",
+    "API versions and deprecations"
+   ]
+  },
+  {
+   "title": "Application Environment, Configuration and Security",
+   "lessons": [
+    "Configuring applications with ConfigMaps and Secrets",
+    "ServiceAccounts and RBAC for applications",
+    "Security contexts and Pod Security Standards",
+    "Resource management, CRDs and operators"
+   ]
+  },
+  {
+   "title": "Check your readiness",
+   "lessons": [
+    "Exam-day technique for the CKA and CKAD",
+    "Check your readiness"
+   ]
+  }
+ ]
+}

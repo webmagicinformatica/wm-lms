@@ -1,0 +1,64 @@
+{
+ "slug": "ansible-for-beginners",
+ "title": "Ansible: Zero to Pro",
+ "status": "coming_soon",
+ "description": "Inventory, playbooks, modules, variables and facts, handlers, roles, Vault, Galaxy and Ansible in CI.",
+ "sections": [
+  {
+   "title": "Introduction",
+   "lessons": [
+    "What is Configuration Management",
+    "Ansible Overview",
+    "Ansible Architecture"
+   ]
+  },
+  {
+   "title": "Setting Up Ansible",
+   "lessons": [
+    "Installing Ansible on a Control Machine",
+    "Configuring Inventory File",
+    "Configuring Ansible Configuration File",
+    "Ansible Module Overview",
+    "Working with Ansible Module & Ad Hoc Command"
+   ]
+  },
+  {
+   "title": "Ansible Playbook",
+   "lessons": [
+    "Ansible Playbook Overview",
+    "Writing & Running Ansible Playbook",
+    "Installing Apache Web Server & PHP using Playbook",
+    "Configuring PHP & Application using Playbook",
+    "Jinja2 Overview",
+    "Configuring HTTPD Load Balancer with Dynamic Configuring",
+    "Congregating Ansible Playbook"
+   ]
+  },
+  {
+   "title": "Handler, Tags & Variables",
+   "lessons": [
+    "Service Handlers Overview",
+    "Using Service Handlers in Playbook",
+    "Variables Overview",
+    "Using Variables in Playbook",
+    "Working with Check Mode",
+    "Working with Tags",
+    "Working with Prompts"
+   ]
+  },
+  {
+   "title": "Ansible Vault",
+   "lessons": [
+    "Ansible Vault Overview",
+    "Working with Ansible Vault"
+   ]
+  },
+  {
+   "title": "Ansible Roles",
+   "lessons": [
+    "Ansibles Roles Overview",
+    "Configuring MySQL on a Linux Machine using Roles"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1096 @@
+{
+ "version": "1.0",
+ "date": "2026-12-13",
+ "courses": [
+  {
+   "slug": "ai-for-beginners",
+   "title": "AI for Beginners",
+   "decision": "keep",
+   "domain": "ai",
+   "kind": "foundation",
+   "why": "Published, 38 lessons; its 'How AI works', RAG, agents and responsible-AI lessons become core-ai and core-ai-risk and are reused by AIF-C01, AI-901, Generative AI Leader and GitHub Copilot preps.",
+   "reuses": [
+    "core-ai",
+    "core-ai-risk",
+    "core-python"
+   ]
+  },
+  {
+   "slug": "ai-builder",
+   "title": "AI Builder: From AI Demo to Real Product",
+   "decision": "keep",
+   "domain": "ai",
+   "kind": "zero-to-pro",
+   "why": "Published, 60 lessons; source of ai-rag, ai-eval, ai-agents, ai-mcp, ai-ship and ai-sec domain modules reused by AIP-C01, AI-103, Agentic Architect, LLMOps and Bedrock.",
+   "reuses": [
+    "core-ai",
+    "core-ai-risk",
+    "core-git"
+   ]
+  },
+  {
+   "slug": "ai-at-work-prompting-for-professionals",
+   "title": "Prompting for Professionals",
+   "decision": "keep",
+   "domain": "ai",
+   "kind": "skills",
+   "why": "Published, 12 lessons; 'The method' section becomes ai-prompting module reused by Generative AI Leader, GitHub Copilot and AI Coding Assistants.",
+   "reuses": [
+    "core-ai-risk"
+   ]
+  },
+  {
+   "slug": "ai-automation-with-n8n",
+   "title": "AI Automation With n8n (No Code)",
+   "decision": "keep",
+   "domain": "ai",
+   "kind": "skills",
+   "why": "Clear no-code demand from the AI-powered-professional path; extends the single n8n lesson in AI for Beginners. Build after the exam preps.",
+   "reuses": [
+    "core-ai",
+    "core-data"
+   ]
+  },
+  {
+   "slug": "ai-coding-assistants-for-engineers",
+   "title": "AI Coding Assistants for Engineers",
+   "decision": "keep",
+   "domain": "ai",
+   "kind": "skills",
+   "why": "High demand, and the backbone of the new GitHub Copilot (GH-300) prep; reuses AI Builder's coding-agents lesson.",
+   "reuses": [
+    "core-ai",
+    "core-ai-risk",
+    "core-git",
+    "ai-agents"
+   ]
+  },
+  {
+   "slug": "llmops-running-ai-in-production",
+   "title": "LLMOps: Running AI in Production",
+   "decision": "keep",
+   "domain": "ai",
+   "kind": "skills",
+   "why": "Advanced follow-on to AI Builder; reuses ai-ship and ai-eval plus core-obs and Kubernetes. Lower priority than exam preps.",
+   "reuses": [
+    "core-obs",
+    "core-cicd",
+    "ai-ship",
+    "ai-eval",
+    "k8s-workloads"
+   ]
+  },
+  {
+   "slug": "working-with-customers-fde-playbook",
+   "title": "Working With Customers: The Forward Deployed Engineer's Playbook",
+   "decision": "keep",
+   "domain": "career",
+   "kind": "skills",
+   "why": "Unique to the FDE path and cheap (mostly talking-head lessons); no exam, no labs beyond case exercises.",
+   "reuses": [
+    "core-ai"
+   ]
+  },
+  {
+   "slug": "generative-ai-on-aws-bedrock",
+   "title": "Generative AI on AWS: Amazon Bedrock in Practice",
+   "decision": "keep",
+   "domain": "aws",
+   "kind": "skills",
+   "why": "Hands-on AWS AI course that feeds AIF-C01 and AIP-C01; reuses ai-rag/ai-agents concepts and swaps in Bedrock labs.",
+   "reuses": [
+    "core-ai",
+    "core-ai-risk",
+    "aws-ai",
+    "ai-rag",
+    "ai-agents"
+   ]
+  },
+  {
+   "slug": "aws-certified-ai-practitioner-exam-prep",
+   "title": "AWS Certified AI Practitioner (AIF-C01) Exam Prep",
+   "decision": "keep",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "why": "Popular entry AI cert; ~70% references to core-ai, core-ai-risk and aws-ai.",
+   "reuses": [
+    "core-ai",
+    "core-ai-risk",
+    "aws-ai",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "aws-generative-ai-developer-professional-exam-prep",
+   "title": "AWS Certified Generative AI Developer - Professional (AIP-C01) Exam Prep",
+   "decision": "keep",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "why": "New professional AI cert; mostly references to AI Builder and Bedrock modules plus exam drills. Confirm AIP-C01 is out of beta and the domain weights before recording.",
+   "reuses": [
+    "ai-rag",
+    "ai-eval",
+    "ai-agents",
+    "ai-sec",
+    "aws-ai",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "azure-ai-fundamentals-ai-901-exam-prep",
+   "title": "Azure AI Fundamentals (AI-901) Exam Prep",
+   "decision": "keep",
+   "domain": "azure",
+   "kind": "exam-prep",
+   "why": "Replaced AI-900; mostly core-ai plus az-ai (Foundry) lessons. Verify AI-901 domains.",
+   "reuses": [
+    "core-ai",
+    "core-ai-risk",
+    "az-ai",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "azure-ai-apps-and-agents-developer-ai-103-exam-prep",
+   "title": "Microsoft Azure AI Apps and Agents Developer (AI-103) Exam Prep",
+   "decision": "keep",
+   "domain": "azure",
+   "kind": "exam-prep",
+   "why": "Successor to AI-102; reuses AI Builder agents/RAG/eval modules with Foundry labs. Verify AI-103 domains.",
+   "reuses": [
+    "ai-rag",
+    "ai-agents",
+    "ai-eval",
+    "az-ai",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "google-cloud-generative-ai-leader-exam-prep",
+   "title": "Google Cloud Generative AI Leader Exam Prep",
+   "decision": "keep",
+   "domain": "gcp",
+   "kind": "exam-prep",
+   "why": "Non-technical AI cert; almost entirely core-ai, core-ai-risk and Prompting for Professionals plus gcp-ai offerings.",
+   "reuses": [
+    "core-ai",
+    "core-ai-risk",
+    "ai-prompting",
+    "gcp-ai",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "google-cloud-professional-agentic-architect-exam-prep",
+   "title": "Google Cloud Professional Agentic Architect Exam Prep",
+   "decision": "keep",
+   "domain": "gcp",
+   "kind": "exam-prep",
+   "why": "Reuses AI Builder agents/MCP modules and Google Cloud Foundation. Doubt: confirm this exam's exact name, status (beta?) and guide before building.",
+   "reuses": [
+    "ai-agents",
+    "ai-mcp",
+    "ai-eval",
+    "gcp-ai",
+    "gcp-foundation-modules",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "aws-foundation",
+   "title": "AWS Foundation",
+   "decision": "keep",
+   "domain": "aws",
+   "kind": "foundation",
+   "why": "Published, 39 lessons; split into aws-* domain modules that CLF-C02, SAA, SOA, DVA, SAP, DOP and Security Specialty reference verbatim.",
+   "reuses": [
+    "core-cloud",
+    "core-net",
+    "core-security",
+    "core-arch"
+   ]
+  },
+  {
+   "slug": "aws-certified-cloud-practitioner",
+   "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Prep",
+   "decision": "keep",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "why": "Canonical CLF-C02 course (linked from the cert page and AWS path). Rebuild on the 4 official domains using core-cloud + aws-* refs; drop the 130 old imported lessons.",
+   "reuses": [
+    "core-cloud",
+    "core-security",
+    "aws-iam",
+    "aws-compute",
+    "aws-storage",
+    "aws-cost",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "aws-cloud-practitioner-clf-c02-prep",
+   "title": "AWS Cloud Practitioner (CLF-C02) Prep",
+   "decision": "merge-into:aws-certified-cloud-practitioner",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "why": "Duplicate CLF-C02 course. Its domain-by-domain structure and 18 newer exam-focused lessons become the exam-specific lessons of the canonical course; redirect the slug."
+  },
+  {
+   "slug": "aws-certified-solutions-architect-associate",
+   "title": "AWS Certified Solutions Architect – Associate (SAA-C03) Exam Prep",
+   "decision": "keep",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "why": "Flagship cert. Replace 191 legacy lessons (Media Services, WorkSpaces, Directory Services) with refs to AWS Foundation + core-arch + core-net and scenario drills per domain.",
+   "reuses": [
+    "aws-*",
+    "core-arch",
+    "core-net",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "aws-certified-sysops-administrator",
+   "title": "AWS Certified CloudOps Engineer – Associate (SOA-C03) Exam Prep",
+   "decision": "keep",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "why": "Title already updated; keep slug for links. Reuses aws-ops, core-obs, core-iac and Terraform. Verify SOA-C03 domains and whether labs are still in the exam.",
+   "reuses": [
+    "aws-ops",
+    "aws-net",
+    "core-obs",
+    "core-iac",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "aws-certified-developer-associate",
+   "title": "AWS Certified Developer – Associate (DVA-C03) Exam Prep",
+   "decision": "keep",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "why": "Reuses aws-serverless, aws-integration, core-cicd and GitHub Actions. Doubt: confirm DVA-C03 is live (vs DVA-C02) and its weights.",
+   "reuses": [
+    "aws-serverless",
+    "aws-integration",
+    "aws-security",
+    "core-cicd",
+    "gh-actions",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "aws-solutions-architect-professional-exam-prep",
+   "title": "AWS Certified Solutions Architect – Professional (SAP-C02) Exam Prep",
+   "decision": "rename:AWS Certified Solutions Architect – Professional (SAP-C02) Exam Prep",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "why": "Add the exam code to the title like the other preps. Mostly refs to SAA prep + aws-org/multi-account and migration lessons.",
+   "reuses": [
+    "aws-*",
+    "core-arch",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "aws-devops-engineer-professional-exam-prep",
+   "title": "AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep",
+   "decision": "rename:AWS Certified DevOps Engineer – Professional (DOP-C02) Exam Prep",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "why": "Add the exam code. Reuses aws-ops, core-cicd, core-iac, Terraform and gh-actions plus AWS CodePipeline-specific lessons.",
+   "reuses": [
+    "aws-ops",
+    "aws-iac",
+    "core-cicd",
+    "core-iac",
+    "core-obs",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "azure-foundation",
+   "title": "Azure Foundation",
+   "decision": "keep",
+   "domain": "azure",
+   "kind": "foundation",
+   "why": "Published, 42 lessons; split into az-* domain modules reused by AZ-900, AZ-104, AZ-305, SC-500, AI-200 and AZ-400.",
+   "reuses": [
+    "core-cloud",
+    "core-net",
+    "core-security",
+    "core-arch"
+   ]
+  },
+  {
+   "slug": "microsoft-azure-fundamentals",
+   "title": "Azure Fundamentals (AZ-900) Exam Prep",
+   "decision": "keep",
+   "domain": "azure",
+   "kind": "exam-prep",
+   "why": "Canonical AZ-900 course (cert page and Azure path). Rebuild on the 3 official domains from core-cloud + az-* refs; drop old imported lessons.",
+   "reuses": [
+    "core-cloud",
+    "az-identity",
+    "az-gov",
+    "az-cost",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "azure-fundamentals-az-900-prep",
+   "title": "Azure Fundamentals (AZ-900) Prep",
+   "decision": "merge-into:microsoft-azure-fundamentals",
+   "domain": "azure",
+   "kind": "exam-prep",
+   "why": "Duplicate AZ-900 course; its 16 domain-aligned lessons become the exam-specific lessons of the canonical course; redirect the slug."
+  },
+  {
+   "slug": "microsoft-certified-azure-administrator-associate",
+   "title": "Azure Administrator (AZ-104) Exam Prep",
+   "decision": "keep",
+   "domain": "azure",
+   "kind": "exam-prep",
+   "why": "High-demand admin cert; ~60% refs to Azure Foundation, plus admin gaps (Entra admin, backup, monitor queries).",
+   "reuses": [
+    "az-*",
+    "core-net",
+    "core-linux",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "microsoft-azure-architect-design",
+   "title": "Azure Solutions Architect Expert (AZ-305) Exam Prep",
+   "decision": "keep",
+   "domain": "azure",
+   "kind": "exam-prep",
+   "why": "Reuses core-arch and Azure Foundation; exam-specific design-scenario drills.",
+   "reuses": [
+    "az-*",
+    "core-arch",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "microsoft-azure-security-technologies",
+   "title": "Cloud and AI Security Engineer (SC-500) Exam Prep",
+   "decision": "keep",
+   "domain": "azure",
+   "kind": "exam-prep",
+   "why": "Replaced AZ-500; reuses core-security, core-ai-risk, az-security and DevSecOps. Verify SC-500 domains (AI security share).",
+   "reuses": [
+    "core-security",
+    "core-ai-risk",
+    "az-security",
+    "az-identity",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "microsoft-certified-azure-developer-associate",
+   "title": "Azure AI Cloud Developer (AI-200) Exam Prep",
+   "decision": "keep",
+   "domain": "azure",
+   "kind": "exam-prep",
+   "why": "AZ-204 successor; reuses az-serverless, az-integration, az-ai, core-cicd. Verify AI-200 domains; slug keeps old name for links.",
+   "reuses": [
+    "az-serverless",
+    "az-integration",
+    "az-ai",
+    "core-cicd",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "designing-and-implementing-microsoft-devops-solutions",
+   "title": "DevOps Engineer Expert (AZ-400) Exam Prep",
+   "decision": "keep",
+   "domain": "azure",
+   "kind": "exam-prep",
+   "why": "Reuses core-cicd, gh-actions, gh-security, core-iac and core-obs; add Azure Pipelines/Boards-specific lessons. Drop 109 legacy lessons.",
+   "reuses": [
+    "core-cicd",
+    "gh-actions",
+    "gh-security",
+    "core-iac",
+    "core-obs",
+    "core-git",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "google-cloud-foundation",
+   "title": "Google Cloud Foundation",
+   "decision": "keep",
+   "domain": "gcp",
+   "kind": "foundation",
+   "why": "Missing keystone: three GCP exam preps depend on it. Build it on the AWS/Azure Foundation template with core-* refs, so only Google-specific lessons are new.",
+   "reuses": [
+    "core-cloud",
+    "core-net",
+    "core-security",
+    "core-arch",
+    "core-containers"
+   ]
+  },
+  {
+   "slug": "google-cloud-digital-leader",
+   "title": "Google Cloud Digital Leader Exam Prep",
+   "decision": "keep",
+   "domain": "gcp",
+   "kind": "exam-prep",
+   "why": "Entry cert; mostly core-cloud, core-ai and gcp overview refs.",
+   "reuses": [
+    "core-cloud",
+    "core-ai",
+    "gcp-*",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "google-cloud-associate-cloud-engineer",
+   "title": "Google Cloud Associate Cloud Engineer Exam Prep",
+   "decision": "keep",
+   "domain": "gcp",
+   "kind": "exam-prep",
+   "why": "Reuses Google Cloud Foundation modules; replace 125 legacy lessons (App Engine-heavy) with current domains.",
+   "reuses": [
+    "gcp-*",
+    "core-net",
+    "core-linux",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "google-cloud-professional-cloud-architect",
+   "title": "Google Cloud Professional Cloud Architect Exam Prep",
+   "decision": "keep",
+   "domain": "gcp",
+   "kind": "exam-prep",
+   "why": "Reuses core-arch and gcp modules; case-study drills are the exam-specific part.",
+   "reuses": [
+    "gcp-*",
+    "core-arch",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "kubernetes-for-beginners",
+   "title": "Kubernetes: Zero to Pro",
+   "decision": "keep",
+   "domain": "k8s",
+   "kind": "zero-to-pro",
+   "why": "Keystone for KCNA/CKA/CKAD/CKS; build as k8s-* modules so the four preps reference them.",
+   "reuses": [
+    "core-containers",
+    "core-linux",
+    "core-net",
+    "core-data"
+   ]
+  },
+  {
+   "slug": "kubernetes-essentials-cka-ckad",
+   "title": "Kubernetes Essentials for CKA and CKAD",
+   "decision": "merge-into:cka-exam-prep",
+   "domain": "k8s",
+   "kind": "exam-prep",
+   "why": "Overlaps cka-exam-prep and ckad-exam-prep. Split it: admin sections to CKA, app sections to CKAD; shared lessons become k8s-* modules both reference."
+  },
+  {
+   "slug": "kcna-exam-prep",
+   "title": "KCNA: Kubernetes and Cloud Native Associate Exam Prep",
+   "decision": "keep",
+   "domain": "k8s",
+   "kind": "exam-prep",
+   "why": "Cheap: concepts only, nearly all refs to core-containers, core-obs, core-cicd and k8s-*.",
+   "reuses": [
+    "core-containers",
+    "k8s-*",
+    "core-obs",
+    "core-cicd",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "cka-exam-prep",
+   "title": "CKA: Certified Kubernetes Administrator Exam Prep",
+   "decision": "keep",
+   "domain": "k8s",
+   "kind": "exam-prep",
+   "why": "Top-demand hands-on cert; refs to k8s-* plus timed killer-style drills.",
+   "reuses": [
+    "k8s-*",
+    "core-linux",
+    "core-net",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "ckad-exam-prep",
+   "title": "CKAD: Certified Kubernetes Application Developer Exam Prep",
+   "decision": "keep",
+   "domain": "k8s",
+   "kind": "exam-prep",
+   "why": "Shares most lessons with CKA via k8s-*; app-design drills are new.",
+   "reuses": [
+    "k8s-*",
+    "core-containers",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "cks-exam-prep",
+   "title": "CKS: Certified Kubernetes Security Specialist Exam Prep",
+   "decision": "keep",
+   "domain": "k8s",
+   "kind": "exam-prep",
+   "why": "Reuses core-security, DevSecOps and container security lessons.",
+   "reuses": [
+    "k8s-security",
+    "core-security",
+    "core-containers",
+    "devsecops modules",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "docker-zero-to-pro",
+   "title": "Docker: Zero to Pro",
+   "decision": "keep",
+   "domain": "devops-tools",
+   "kind": "zero-to-pro",
+   "why": "Published, 39 lessons; 7 lessons become core-containers, the rest the docker-* module used by K8s, CI/CD and AI Builder.",
+   "reuses": [
+    "core-containers",
+    "core-linux",
+    "core-cicd"
+   ]
+  },
+  {
+   "slug": "linux-for-beginners",
+   "title": "Linux: Zero to Pro",
+   "decision": "keep",
+   "domain": "core",
+   "kind": "zero-to-pro",
+   "why": "Built almost entirely from core-linux + core-shell + core-net troubleshooting; feeds the new LFCS prep.",
+   "reuses": [
+    "core-linux",
+    "core-shell",
+    "core-net",
+    "core-security"
+   ]
+  },
+  {
+   "slug": "intro-to-python",
+   "title": "Python for Cloud, DevOps and AI",
+   "decision": "keep",
+   "domain": "core",
+   "kind": "zero-to-pro",
+   "why": "Built from core-python + core-data. Current imported content is broken (repeated 'Playwright Section'); rebuild from scratch.",
+   "reuses": [
+    "core-python",
+    "core-data",
+    "core-git"
+   ]
+  },
+  {
+   "slug": "networking-for-cloud-and-devops",
+   "title": "Networking for Cloud and DevOps",
+   "decision": "keep",
+   "domain": "core",
+   "kind": "foundation",
+   "why": "Becomes the core-net module plus cloud mapping lessons and labs; referenced by every associate exam prep.",
+   "reuses": [
+    "core-net",
+    "aws-net",
+    "az-net"
+   ]
+  },
+  {
+   "slug": "cloud-computing-fundamentals",
+   "title": "Cloud Computing Fundamentals",
+   "decision": "keep",
+   "domain": "core",
+   "kind": "foundation",
+   "why": "Becomes core-cloud + core-arch intro + AWS/Azure/GCP mapping; the shared first step of CLF-C02, AZ-900 and Digital Leader.",
+   "reuses": [
+    "core-cloud",
+    "core-arch",
+    "core-security"
+   ]
+  },
+  {
+   "slug": "git-for-beginners",
+   "title": "Git and GitHub: Zero to Pro",
+   "decision": "keep",
+   "domain": "github",
+   "kind": "zero-to-pro",
+   "why": "Built from core-git + gh-* modules; directly feeds GitHub Foundations (GH-900).",
+   "reuses": [
+    "core-git",
+    "gh-platform",
+    "gh-collab"
+   ]
+  },
+  {
+   "slug": "devops-continuous-integration-and-deployment",
+   "title": "CI/CD with GitHub Actions",
+   "decision": "keep",
+   "domain": "github",
+   "kind": "zero-to-pro",
+   "why": "Title is right; content is a legacy 165-lesson DevOps bootcamp. Rebuild around Actions only (other sections now live in Docker, K8s, Terraform, Ansible courses). Becomes gh-actions module, which the GH-200 prep references.",
+   "reuses": [
+    "core-cicd",
+    "gh-actions",
+    "core-containers",
+    "core-iac"
+   ]
+  },
+  {
+   "slug": "terraform-for-beginners",
+   "title": "Terraform: Zero to Pro",
+   "decision": "keep",
+   "domain": "devops-tools",
+   "kind": "zero-to-pro",
+   "why": "Keystone for Terraform Associate and the IaC parts of SOA/DOP/AZ-400; build as tf-* modules.",
+   "reuses": [
+    "core-iac",
+    "core-git",
+    "core-cicd"
+   ]
+  },
+  {
+   "slug": "hashicorp-certified-terraform-associate",
+   "title": "HashiCorp Terraform Associate (004) Exam Prep",
+   "decision": "rename:HashiCorp Terraform Associate (004) Exam Prep",
+   "domain": "devops-tools",
+   "kind": "exam-prep",
+   "why": "Canonical Terraform cert course (cert page link); rename to show the current 004 code. Mostly refs to tf-*.",
+   "reuses": [
+    "tf-*",
+    "core-iac",
+    "core-exam"
+   ]
+  },
+  {
+   "slug": "terraform-associate-004-prep",
+   "title": "Terraform Associate (004) Prep",
+   "decision": "merge-into:hashicorp-certified-terraform-associate",
+   "domain": "devops-tools",
+   "kind": "exam-prep",
+   "why": "Duplicate Terraform Associate course; its 004 domain structure and 29 lessons become the exam-specific part of the canonical course."
+  },
+  {
+   "slug": "ansible-for-beginners",
+   "title": "Ansible: Zero to Pro",
+   "decision": "keep",
+   "domain": "devops-tools",
+   "kind": "zero-to-pro",
+   "why": "Title already 'Zero to Pro'; still requested for config management. Reuses core-linux, core-shell, core-data (YAML), core-iac.",
+   "reuses": [
+    "core-linux",
+    "core-data",
+    "core-iac"
+   ]
+  },
+  {
+   "slug": "gitops-with-argo-cd",
+   "title": "GitOps with Argo CD",
+   "decision": "keep",
+   "domain": "devops-tools",
+   "kind": "skills",
+   "why": "Feeds the new CAPA prep; reuses k8s-* and core-cicd.",
+   "reuses": [
+    "k8s-*",
+    "core-cicd",
+    "core-git"
+   ]
+  },
+  {
+   "slug": "observability-prometheus-grafana-opentelemetry",
+   "title": "Observability: Prometheus, Grafana and OpenTelemetry",
+   "decision": "keep",
+   "domain": "devops-tools",
+   "kind": "zero-to-pro",
+   "why": "Built on core-obs; feeds the new Prometheus Certified Associate prep and SOA-C03.",
+   "reuses": [
+    "core-obs",
+    "k8s-*",
+    "core-containers"
+   ]
+  },
+  {
+   "slug": "devsecops-secure-the-pipeline",
+   "title": "DevSecOps: Secure the Pipeline",
+   "decision": "keep",
+   "domain": "devops-tools",
+   "kind": "skills",
+   "why": "Built on core-security; its gh-security module is shared with GitHub Advanced Security, SC-500, AZ-400 and CKS.",
+   "reuses": [
+    "core-security",
+    "core-cicd",
+    "core-containers",
+    "gh-security"
+   ]
+  },
+  {
+   "slug": "platform-engineering-and-sre",
+   "title": "Platform Engineering and SRE",
+   "decision": "keep",
+   "domain": "devops-tools",
+   "kind": "skills",
+   "why": "Capstone of the platform/SRE path; reuses core-obs SLO lessons. Lowest priority of the DevOps skills courses.",
+   "reuses": [
+    "core-obs",
+    "core-cicd",
+    "core-iac"
+   ]
+  }
+ ],
+ "domain_modules": {
+  "aws": [
+   "aws-start: account setup, global infrastructure mapping (refs core-cloud)",
+   "aws-iam: users, roles, policies, Organizations and SCPs",
+   "aws-net: VPC, subnets, NAT, SG vs NACL, hybrid connectivity",
+   "aws-compute: EC2, EBS/EFS, ELB, Auto Scaling",
+   "aws-storage: S3, CloudFront, storage classes",
+   "aws-db: RDS, Aurora, DynamoDB, ElastiCache",
+   "aws-serverless: Lambda, API Gateway, ECS/Fargate, EKS",
+   "aws-integration: SQS, SNS, EventBridge, Step Functions, Kinesis",
+   "aws-ops: CloudWatch, CloudTrail, Config, Systems Manager",
+   "aws-security: KMS, Secrets Manager, WAF, GuardDuty, Security Hub",
+   "aws-iac: CloudFormation, CDK",
+   "aws-cost: pricing, Budgets, Cost Explorer, Well-Architected",
+   "aws-ai: Bedrock, SageMaker AI, Q, AI services (Rekognition, Textract, Comprehend)",
+   "aws-migration: 7 Rs, DMS, MGN, Snow family (SAP/CLF gap)"
+  ],
+  "azure": [
+   "az-start: tenants, subscriptions, resource groups, ARM, CLI",
+   "az-identity: Entra ID, RBAC, managed identities, PIM, Conditional Access",
+   "az-net: VNets, NSG/ASG, Bastion, peering, private endpoints, VPN/ExpressRoute",
+   "az-compute: VMs, disks, VMSS, App Service",
+   "az-storage: storage accounts, SAS, redundancy, Front Door",
+   "az-db: Azure SQL, PostgreSQL/MySQL flexible, Cosmos DB, Redis",
+   "az-serverless: Container Apps, AKS, Functions, API Management",
+   "az-integration: Service Bus, Event Grid, Event Hubs, Logic Apps",
+   "az-gov: Monitor, Log Analytics/KQL, Policy, Resource Graph, Arc",
+   "az-security: Key Vault, Firewall, WAF, Defender for Cloud, Sentinel",
+   "az-iac: ARM, Bicep",
+   "az-cost: pricing, reservations, Cost Management, Backup and Site Recovery",
+   "az-ai: Microsoft Foundry, Azure OpenAI models, AI Search, AI services",
+   "az-devops: Azure Boards, Repos, Pipelines, Artifacts (AZ-400 gap)"
+  ],
+  "gcp": [
+   "gcp-start: resource hierarchy, projects, billing, Cloud Shell, gcloud",
+   "gcp-iam: IAM roles, service accounts, workload identity federation",
+   "gcp-net: VPC (global), firewall rules, Cloud NAT, load balancing, Interconnect",
+   "gcp-compute: Compute Engine, MIGs, GKE, Cloud Run, Cloud Run functions",
+   "gcp-storage: Cloud Storage, Filestore",
+   "gcp-data: Cloud SQL, Spanner, Firestore, Bigtable, BigQuery, Pub/Sub",
+   "gcp-ops: Cloud Monitoring, Logging, Cloud Build, Deploy, Terraform on GCP",
+   "gcp-security: KMS, Secret Manager, Security Command Center, VPC Service Controls",
+   "gcp-ai: Vertex AI, Gemini models, Agent Builder, Model Garden"
+  ],
+  "k8s": [
+   "k8s-arch: control plane, nodes, kubectl, kubeadm, upgrades, etcd backup",
+   "k8s-workloads: pods, deployments, jobs, daemonsets, probes, resources",
+   "k8s-config: ConfigMaps, Secrets, ServiceAccounts",
+   "k8s-net: Services, DNS, Ingress, Gateway API, NetworkPolicy, CNI",
+   "k8s-storage: PV, PVC, StorageClasses",
+   "k8s-ops: Helm, Kustomize, autoscaling, rollouts, troubleshooting",
+   "k8s-security: RBAC, Pod Security, admission, runtime security, supply chain (CKS)",
+   "k8s-managed: EKS, AKS, GKE side by side"
+  ],
+  "devops-tools": [
+   "docker-run/build/compose/prod: published Docker: Zero to Pro sections",
+   "tf-basics: HCL, providers, plan/apply, variables, outputs",
+   "tf-state: state, backends, locking, import, drift",
+   "tf-modules: modules, registry, workspaces, testing",
+   "tf-ops: Terraform in CI, HCP Terraform, policy",
+   "ansible-*: inventory, playbooks, roles, Vault, Ansible in CI",
+   "obs-prometheus: scraping, PromQL, alerting rules, exporters",
+   "obs-grafana: dashboards, Loki, Tempo",
+   "obs-otel: instrumenting an app with OpenTelemetry",
+   "gitops-argo: Argo CD apps, sync, ApplicationSets, Rollouts",
+   "sre-practice: incident response, postmortems, capacity, FinOps basics"
+  ],
+  "github": [
+   "gh-platform: repos, orgs, teams, permissions, Codespaces, GitHub CLI, Markdown",
+   "gh-collab: issues, PRs, reviews, branch protection and rulesets, CODEOWNERS, releases",
+   "gh-projects: Projects, Discussions, wikis, Pages (GH-900)",
+   "gh-actions: workflows, triggers, runners, caching, matrix, reusable workflows, environments, OIDC, custom actions",
+   "gh-security: Dependabot, code scanning (CodeQL), secret scanning, push protection, security overview",
+   "gh-admin: enterprise accounts, SSO/SAML, SCIM, audit log, policies, billing (GH-100)",
+   "gh-copilot: Copilot features, plans, policies, content exclusions, responsible use (GH-300)"
+  ],
+  "ai": [
+   "ai-prompting: the method (Prompting for Professionals) plus prompt patterns",
+   "ai-apis: LLM APIs, streaming, structured outputs, rate limits, cost",
+   "ai-rag: production RAG (parsing, chunking, hybrid search, reranking, grounding)",
+   "ai-eval: golden sets, RAG metrics, LLM-as-judge, regression tests",
+   "ai-agents: workflow patterns, agent loop, tools, memory, human-in-the-loop",
+   "ai-mcp: MCP servers, remote MCP and OAuth, skills",
+   "ai-ship: FastAPI, Docker, cloud deploy, observability, cost in production",
+   "ai-sec: prompt injection, PII, least privilege for agents",
+   "ai-open: open-weight models, Ollama, fine-tuning"
+  ],
+  "core": [
+   "see library.json: core-cloud, core-arch, core-net, core-linux, core-shell, core-git, core-data, core-python, core-containers, core-security, core-obs, core-cicd, core-iac, core-ai, core-ai-risk, core-exam"
+  ],
+  "career": [
+   "career-portfolio: turning capstones into portfolio projects and GitHub profiles",
+   "career-interview: resume, scenario interviews, system design for cloud roles",
+   "fde-practice: discovery, scoping, demos, handover (FDE playbook)"
+  ]
+ },
+ "new_courses": [
+  {
+   "slug": "github-foundations-gh-900-exam-prep",
+   "title": "GitHub Foundations (GH-900) Exam Prep",
+   "decision": "new",
+   "domain": "github",
+   "kind": "exam-prep",
+   "rank": 1,
+   "why": "Owner-planned; entry GitHub cert with wide appeal (students and freshers), cheapest to build: ~75% refs to Git and GitHub: Zero to Pro.",
+   "reuses": [
+    "core-git",
+    "gh-platform",
+    "gh-collab",
+    "gh-projects",
+    "gh-copilot (intro)",
+    "core-security.02",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 8
+  },
+  {
+   "slug": "github-actions-gh-200-exam-prep",
+   "title": "GitHub Actions (GH-200) Exam Prep",
+   "decision": "new",
+   "domain": "github",
+   "kind": "exam-prep",
+   "rank": 2,
+   "why": "Owner-planned; most job-relevant GitHub cert for the DevOps audience; ~70% refs to CI/CD with GitHub Actions.",
+   "reuses": [
+    "core-cicd",
+    "gh-actions",
+    "core-security.04 (OIDC)",
+    "core-containers",
+    "docker-zero-to-pro: Docker in CI with GitHub Actions",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 10
+  },
+  {
+   "slug": "github-copilot-gh-300-exam-prep",
+   "title": "GitHub Copilot (GH-300) Exam Prep",
+   "decision": "new",
+   "domain": "github",
+   "kind": "exam-prep",
+   "rank": 3,
+   "why": "Owner-planned; AI demand is highest; reuses AI Coding Assistants, core-ai and the prompting method.",
+   "reuses": [
+    "core-ai",
+    "core-ai-risk",
+    "ai-prompting",
+    "ai-coding-assistants modules",
+    "gh-platform",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 10
+  },
+  {
+   "slug": "aws-certified-security-specialty-exam-prep",
+   "title": "AWS Certified Security – Specialty Exam Prep",
+   "decision": "new",
+   "domain": "aws",
+   "kind": "exam-prep",
+   "rank": 4,
+   "why": "High-demand, well-paid AWS cert; the Cloud Security Engineer path has no AWS security cert today. Reuses AWS Foundation security/IAM lessons, core-security and DevSecOps.",
+   "reuses": [
+    "core-security",
+    "aws-iam",
+    "aws-security",
+    "aws-net",
+    "aws-ops",
+    "devsecops modules",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 16,
+   "notes": "Confirm the current code (SCS-C02 vs SCS-C03) and domain weights."
+  },
+  {
+   "slug": "lfcs-exam-prep",
+   "title": "Linux Foundation Certified System Administrator (LFCS) Exam Prep",
+   "decision": "new",
+   "domain": "devops-tools",
+   "kind": "exam-prep",
+   "rank": 5,
+   "why": "Hands-on Linux cert valued by employers; almost free once Linux: Zero to Pro exists; fits the in-browser terminal labs.",
+   "reuses": [
+    "core-linux",
+    "core-shell",
+    "core-net",
+    "core-security",
+    "core-exam.05"
+   ],
+   "new_lessons_estimate": 12,
+   "notes": "Verify the current LFCS domains (storage, networking, users, essential commands, operations)."
+  },
+  {
+   "slug": "github-advanced-security-gh-500-exam-prep",
+   "title": "GitHub Advanced Security (GH-500) Exam Prep",
+   "decision": "new",
+   "domain": "github",
+   "kind": "exam-prep",
+   "rank": 6,
+   "why": "Owner-planned; pairs with DevSecOps (code scanning, secret scanning, Dependabot are already in gh-security).",
+   "reuses": [
+    "core-security",
+    "gh-security",
+    "devsecops modules",
+    "gh-actions",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 10
+  },
+  {
+   "slug": "cloud-devops-interview-prep",
+   "title": "Cloud and DevOps Interview Prep: Resume, Projects and Interviews",
+   "decision": "new",
+   "domain": "career",
+   "kind": "skills",
+   "rank": 7,
+   "why": "Indian learners buy courses to get jobs; turns capstones into portfolio stories and covers scenario interview questions. Mostly new but cheap talking-head lessons; no exam.",
+   "reuses": [
+    "core-exam.08",
+    "ai-for-beginners: AI Careers: Build a Portfolio That Gets Noticed",
+    "capstones of Foundation/Zero-to-Pro courses"
+   ],
+   "new_lessons_estimate": 10
+  },
+  {
+   "slug": "prometheus-certified-associate-pca-exam-prep",
+   "title": "Prometheus Certified Associate (PCA) Exam Prep",
+   "decision": "new",
+   "domain": "devops-tools",
+   "kind": "exam-prep",
+   "rank": 8,
+   "why": "Cheap CNCF cert on top of the Observability course; strengthens the Platform/SRE path.",
+   "reuses": [
+    "core-obs",
+    "obs-prometheus",
+    "obs-grafana",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 6
+  },
+  {
+   "slug": "github-administration-gh-100-exam-prep",
+   "title": "GitHub Administration (GH-100) Exam Prep",
+   "decision": "new",
+   "domain": "github",
+   "kind": "exam-prep",
+   "rank": 9,
+   "why": "Owner-planned; smaller audience (enterprise admins), so after the other GitHub preps; enterprise/org settings are new material.",
+   "reuses": [
+    "gh-platform",
+    "gh-collab",
+    "gh-security",
+    "core-security.02",
+    "gh-actions (runners)",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 14
+  },
+  {
+   "slug": "capa-argo-exam-prep",
+   "title": "Certified Argo Project Associate (CAPA) Exam Prep",
+   "decision": "new",
+   "domain": "k8s",
+   "kind": "exam-prep",
+   "rank": 10,
+   "why": "Cheap add-on to GitOps with Argo CD; adds Argo Workflows/Rollouts/Events gaps.",
+   "reuses": [
+    "gitops-with-argo-cd modules",
+    "k8s-*",
+    "core-cicd.05",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 8
+  },
+  {
+   "slug": "hashicorp-vault-associate-exam-prep",
+   "title": "HashiCorp Vault Associate Exam Prep",
+   "decision": "new",
+   "domain": "devops-tools",
+   "kind": "exam-prep",
+   "rank": 11,
+   "why": "Secrets management is a common job requirement; reuses core-security secrets/encryption lessons and Terraform setup.",
+   "reuses": [
+    "core-security.05",
+    "core-security.06",
+    "core-security.04",
+    "tf-*",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 14,
+   "notes": "Confirm the current Vault Associate version (003) and domains. Consider building only after the GitHub and Linux preps."
+  },
+  {
+   "slug": "google-cloud-professional-cloud-devops-engineer-exam-prep",
+   "title": "Google Cloud Professional Cloud DevOps Engineer Exam Prep",
+   "decision": "new",
+   "domain": "gcp",
+   "kind": "exam-prep",
+   "rank": 12,
+   "why": "Completes the Google path for DevOps learners; SRE content reuses core-obs and Platform Engineering and SRE.",
+   "reuses": [
+    "gcp-*",
+    "core-obs",
+    "core-cicd",
+    "core-iac",
+    "k8s-*",
+    "core-exam"
+   ],
+   "new_lessons_estimate": 14
+  }
+ ],
+ "considered_not_recommended": [
+  {
+   "title": "Docker Certified Associate (DCA)",
+   "why": "Mirantis-owned, low employer demand now; Docker: Zero to Pro already covers the skills."
+  },
+  {
+   "title": "Istio (ICA) and Cilium (CCA) certifications",
+   "why": "Niche service-mesh/CNI audience; revisit after CKA/CKS sell."
+  },
+  {
+   "title": "OpenTelemetry Certified Associate (OTCA)",
+   "why": "Small audience; cover OTel inside Observability and PCA instead."
+  },
+  {
+   "title": "Terraform Authoring and Operations Professional",
+   "why": "Small audience and lab-heavy exam; Associate covers most learners."
+  },
+  {
+   "title": "Azure Network Engineer (AZ-700)",
+   "why": "Medium demand; AZ-104 and AZ-305 already cover most of it with az-net refs. Revisit later."
+  },
+  {
+   "title": "AWS Machine Learning Engineer – Associate (MLA-C01)",
+   "why": "Data-science leaning; the site's AI audience is served by AIF-C01 and AIP-C01."
+  },
+  {
+   "title": "CompTIA Security+ / CISSP",
+   "why": "Generic security, off the Cloud/DevOps/AI focus and competitive market."
+  },
+  {
+   "title": "FinOps Certified Practitioner",
+   "why": "Niche; FinOps basics fit inside Platform Engineering and SRE and aws/az cost modules."
+  }
+ ],
+ "notes": "rename and merge decisions keep the canonical slug that the cert pages and learning paths already link to; merged slugs should 301 to the canonical course. Exam codes AI-103, AI-200, AI-901, SC-500, SOA-C03, DVA-C03, AIP-C01, Terraform 004 and the Google Agentic Architect exam need a check against the live exam guides before recording."
+}

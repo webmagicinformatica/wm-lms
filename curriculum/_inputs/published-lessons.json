@@ -1,0 +1,1182 @@
+{
+ "azure-foundation": {
+  "title": "Azure Foundation",
+  "lessons": [
+   {
+    "title": "What the cloud really is, the Azure way",
+    "minutes": 5,
+    "section": "Start here"
+   },
+   {
+    "title": "Azure global infrastructure: regions, availability zones and region pairs",
+    "minutes": 5,
+    "section": "Start here"
+   },
+   {
+    "title": "Set up your Azure account safely: tenants, subscriptions and resource groups",
+    "minutes": 5,
+    "section": "Start here"
+   },
+   {
+    "title": "Azure Resource Manager: the portal, Azure CLI and Cloud Shell",
+    "minutes": 5,
+    "section": "Start here"
+   },
+   {
+    "title": "Microsoft Entra ID: tenants, users and groups",
+    "minutes": 5,
+    "section": "Identity and access"
+   },
+   {
+    "title": "Azure RBAC: roles, scopes and least privilege",
+    "minutes": 5,
+    "section": "Identity and access"
+   },
+   {
+    "title": "Managed identities and service principals",
+    "minutes": 5,
+    "section": "Identity and access"
+   },
+   {
+    "title": "Your own network in Azure: VNets, address spaces, subnets and routes",
+    "minutes": 5,
+    "section": "Networking"
+   },
+   {
+    "title": "Public vs private: public IPs, NAT Gateway and Azure Bastion",
+    "minutes": 5,
+    "section": "Networking"
+   },
+   {
+    "title": "Network security groups and application security groups",
+    "minutes": 5,
+    "section": "Networking"
+   },
+   {
+    "title": "Connecting networks: peering, private endpoints, VPN Gateway and ExpressRoute",
+    "minutes": 5,
+    "section": "Networking"
+   },
+   {
+    "title": "Azure Virtual Machines in depth: sizes, images, extensions and cloud-init",
+    "minutes": 5,
+    "section": "Compute"
+   },
+   {
+    "title": "Disks for VMs: managed disks, snapshots and Azure Files",
+    "minutes": 5,
+    "section": "Compute"
+   },
+   {
+    "title": "Load balancing: Azure Load Balancer vs Application Gateway",
+    "minutes": 5,
+    "section": "Compute"
+   },
+   {
+    "title": "Virtual Machine Scale Sets and zone-redundant high availability",
+    "minutes": 5,
+    "section": "Compute"
+   },
+   {
+    "title": "App Service: plans, deployment slots and autoscale",
+    "minutes": 5,
+    "section": "App Service"
+   },
+   {
+    "title": "Storage accounts: blobs, access tiers, redundancy and lifecycle",
+    "minutes": 5,
+    "section": "Storage"
+   },
+   {
+    "title": "Storage security: keys, SAS, RBAC, firewalls and encryption",
+    "minutes": 5,
+    "section": "Storage"
+   },
+   {
+    "title": "Serving content fast: static websites and Azure Front Door",
+    "minutes": 5,
+    "section": "Storage"
+   },
+   {
+    "title": "Azure SQL Database: purchasing models, high availability and backups",
+    "minutes": 5,
+    "section": "Databases"
+   },
+   {
+    "title": "Azure Database for PostgreSQL and MySQL: flexible server",
+    "minutes": 5,
+    "section": "Databases"
+   },
+   {
+    "title": "Azure Cosmos DB: APIs, partition keys and consistency levels",
+    "minutes": 5,
+    "section": "Databases"
+   },
+   {
+    "title": "Caching with Azure Cache for Redis, and choosing the right database",
+    "minutes": 5,
+    "section": "Databases"
+   },
+   {
+    "title": "Azure DNS and Traffic Manager routing methods",
+    "minutes": 5,
+    "section": "DNS and global delivery"
+   },
+   {
+    "title": "Going global: Front Door vs Traffic Manager vs Application Gateway",
+    "minutes": 5,
+    "section": "DNS and global delivery"
+   },
+   {
+    "title": "Containers on Azure: Container Registry, Container Apps and AKS",
+    "minutes": 5,
+    "section": "Containers and serverless"
+   },
+   {
+    "title": "Serverless with Azure Functions",
+    "minutes": 5,
+    "section": "Containers and serverless"
+   },
+   {
+    "title": "APIs with API Management, and when serverless is the wrong choice",
+    "minutes": 5,
+    "section": "Containers and serverless"
+   },
+   {
+    "title": "Queues and topics: Storage Queues and Service Bus",
+    "minutes": 5,
+    "section": "Decoupling and integration"
+   },
+   {
+    "title": "Events and workflows: Event Grid, Event Hubs and Logic Apps",
+    "minutes": 5,
+    "section": "Decoupling and integration"
+   },
+   {
+    "title": "Azure Monitor: metrics, Log Analytics, alerts and workbooks",
+    "minutes": 5,
+    "section": "Monitoring and governance"
+   },
+   {
+    "title": "Who did what: Activity Log, Azure Policy and Resource Graph",
+    "minutes": 5,
+    "section": "Monitoring and governance"
+   },
+   {
+    "title": "Operating fleets: Update Manager, Automation and Azure Arc",
+    "minutes": 5,
+    "section": "Monitoring and governance"
+   },
+   {
+    "title": "Secrets and encryption: Azure Key Vault",
+    "minutes": 5,
+    "section": "Security services"
+   },
+   {
+    "title": "Protecting the edge: Azure Firewall, WAF and DDoS Protection",
+    "minutes": 5,
+    "section": "Security services"
+   },
+   {
+    "title": "Detecting threats: Microsoft Defender for Cloud and Microsoft Sentinel",
+    "minutes": 5,
+    "section": "Security services"
+   },
+   {
+    "title": "Why IaC, and ARM templates with Bicep",
+    "minutes": 5,
+    "section": "Infrastructure as code on Azure"
+   },
+   {
+    "title": "Bicep vs Terraform on Azure",
+    "minutes": 5,
+    "section": "Infrastructure as code on Azure"
+   },
+   {
+    "title": "How Azure charges you: pricing, reservations, savings plans and Hybrid Benefit",
+    "minutes": 5,
+    "section": "Cost, reliability and the Well-Architected way"
+   },
+   {
+    "title": "Keeping costs under control: Cost Management, budgets and tags",
+    "minutes": 5,
+    "section": "Cost, reliability and the Well-Architected way"
+   },
+   {
+    "title": "Designing for failure: Azure Backup, Site Recovery and the Well-Architected Framework",
+    "minutes": 5,
+    "section": "Cost, reliability and the Well-Architected way"
+   },
+   {
+    "title": "Capstone: ShopKart on Azure three ways",
+    "minutes": 5,
+    "section": "Capstone project"
+   }
+  ]
+ },
+ "docker-zero-to-pro": {
+  "title": "Docker: Zero to Pro",
+  "lessons": [
+   {
+    "title": "Why Containers? Works on My Machine, Containers vs VMs, What Docker Is",
+    "minutes": 8,
+    "section": "Getting started"
+   },
+   {
+    "title": "How Docker Works Inside: Engine, Images, Containers, Namespaces and cgroups",
+    "minutes": 8,
+    "section": "Getting started"
+   },
+   {
+    "title": "How to Install Docker: Desktop (Windows, Mac), Engine (Ubuntu) or Codespaces",
+    "minutes": 9,
+    "section": "Getting started"
+   },
+   {
+    "title": "docker run Explained: Images, Tags, -d, -p, --name, --rm and -e",
+    "minutes": 8,
+    "section": "Containers in practice"
+   },
+   {
+    "title": "Docker Container Lifecycle: stop vs kill, Exit Codes (137) and Restart Policies",
+    "minutes": 9,
+    "section": "Containers in practice"
+   },
+   {
+    "title": "Looking Inside a Docker Container: logs, exec, inspect, top, stats",
+    "minutes": 8,
+    "section": "Containers in practice"
+   },
+   {
+    "title": "Docker Limits and Clean-up: Memory, CPU, docker system df and prune",
+    "minutes": 9,
+    "section": "Containers in practice"
+   },
+   {
+    "title": "What Is a Docker Image Really? Layers, Build Cache, Tags vs Digests",
+    "minutes": 9,
+    "section": "Building images with Dockerfiles"
+   },
+   {
+    "title": "Your First Dockerfile: FROM, WORKDIR, COPY, RUN, CMD (Containerize FastAPI)",
+    "minutes": 8,
+    "section": "Building images with Dockerfiles"
+   },
+   {
+    "title": "Fast Docker Builds: Layer Cache, Instruction Order and .dockerignore",
+    "minutes": 8,
+    "section": "Building images with Dockerfiles"
+   },
+   {
+    "title": "Dockerfile CMD vs ENTRYPOINT, ARG vs ENV, EXPOSE and HEALTHCHECK Explained",
+    "minutes": 9,
+    "section": "Building images with Dockerfiles"
+   },
+   {
+    "title": "Docker Registries Explained: Docker Hub, GHCR, Tags and the latest Trap",
+    "minutes": 9,
+    "section": "Registries: tag, push and pull"
+   },
+   {
+    "title": "docker login Safely: Tokens, --password-stdin, Private Images, Digest Pins",
+    "minutes": 9,
+    "section": "Registries: tag, push and pull"
+   },
+   {
+    "title": "Docker Networking Explained: Bridge, Host, None and Publishing Ports",
+    "minutes": 9,
+    "section": "Networking and storage"
+   },
+   {
+    "title": "Docker Networks by Name: User-Defined Networks, Container DNS and 127.0.0.11",
+    "minutes": 8,
+    "section": "Networking and storage"
+   },
+   {
+    "title": "Why Docker Containers Forget Your Data: The Writable Layer Explained",
+    "minutes": 8,
+    "section": "Networking and storage"
+   },
+   {
+    "title": "Docker Volumes vs Bind Mounts vs tmpfs: Which One When",
+    "minutes": 9,
+    "section": "Networking and storage"
+   },
+   {
+    "title": "Why Docker Compose: From Five docker run Commands to One compose.yaml",
+    "minutes": 8,
+    "section": "The full stack with Docker Compose"
+   },
+   {
+    "title": "Writing compose.yaml: Services, Networks, Volumes, depends_on + Healthchecks",
+    "minutes": 8,
+    "section": "The full stack with Docker Compose"
+   },
+   {
+    "title": "The Docker Compose Workflow: up, down, logs, exec, scale and profiles",
+    "minutes": 8,
+    "section": "The full stack with Docker Compose"
+   },
+   {
+    "title": "Docker Compose for Development: Override Files, Bind Mounts and compose watch",
+    "minutes": 8,
+    "section": "The full stack with Docker Compose"
+   },
+   {
+    "title": "Docker Environment Variables: -e, --env-file, env_file and .env Explained",
+    "minutes": 8,
+    "section": "Configuration and secrets"
+   },
+   {
+    "title": "Docker Secrets Done Right: Build Secrets and Compose Secrets",
+    "minutes": 8,
+    "section": "Configuration and secrets"
+   },
+   {
+    "title": "Multi-stage Builds: Build Tools Out, App In (COPY --from, --target)",
+    "minutes": 8,
+    "section": "Smaller, faster images"
+   },
+   {
+    "title": "Docker Base Images: Full vs Slim vs Alpine vs Distroless vs Scratch",
+    "minutes": 8,
+    "section": "Smaller, faster images"
+   },
+   {
+    "title": "Docker BuildKit: Cache Mounts, Secret Mounts, Parallel Stages and buildx",
+    "minutes": 7,
+    "section": "Smaller, faster images"
+   },
+   {
+    "title": "Databases in Containers: Init Scripts, POSTGRES_* and When Not To",
+    "minutes": 7,
+    "section": "Data: back up, restore, migrate"
+   },
+   {
+    "title": "Docker Volume Backup and Restore: pg_dump vs Tarballs, Moving Data",
+    "minutes": 8,
+    "section": "Data: back up, restore, migrate"
+   },
+   {
+    "title": "Container Security Basics: Non-root, Read-only, cap_drop, no-new-privileges",
+    "minutes": 8,
+    "section": "Security: scan and harden"
+   },
+   {
+    "title": "Image Scanning and Supply Chain: CVEs, Trivy, Docker Scout, SBOMs and cosign",
+    "minutes": 8,
+    "section": "Security: scan and harden"
+   },
+   {
+    "title": "The Docker Socket Risk, Rootless Docker and userns-remap",
+    "minutes": 7,
+    "section": "Security: scan and harden"
+   },
+   {
+    "title": "Docker Logging, Health Checks and Restart Policies: Log Drivers, Rotation",
+    "minutes": 9,
+    "section": "Production habits"
+   },
+   {
+    "title": "Docker Resource Limits: CPU Throttling, OOM Kills, PIDs and docker stats",
+    "minutes": 9,
+    "section": "Production habits"
+   },
+   {
+    "title": "Debugging Docker Containers Like a Pro: docker debug, netshoot, nsenter, events",
+    "minutes": 8,
+    "section": "Production habits"
+   },
+   {
+    "title": "Multi-platform Docker Images: amd64 + arm64 with buildx, QEMU, Cross-compile",
+    "minutes": 9,
+    "section": "Production habits"
+   },
+   {
+    "title": "Docker in CI with GitHub Actions: Build, Test, Scan, Push to GHCR + Caching",
+    "minutes": 8,
+    "section": "CI/CD with Docker"
+   },
+   {
+    "title": "Deploy Docker Containers: Compose on a Server, Rollbacks, Managed Services",
+    "minutes": 9,
+    "section": "CI/CD with Docker"
+   },
+   {
+    "title": "Where Next After Docker: Swarm, Kubernetes, OCI, containerd and Podman",
+    "minutes": 8,
+    "section": "CI/CD with Docker"
+   },
+   {
+    "title": "Docker Capstone Review: Reference Solution, Common Mistakes and Rubric",
+    "minutes": 10,
+    "section": "Capstone: containerize and ship a full app"
+   }
+  ]
+ },
+ "aws-foundation": {
+  "title": "AWS Foundation",
+  "lessons": [
+   {
+    "title": "What the cloud really is",
+    "minutes": 7,
+    "section": "Start here"
+   },
+   {
+    "title": "AWS global infrastructure: Regions, Availability Zones and the edge",
+    "minutes": 6,
+    "section": "Start here"
+   },
+   {
+    "title": "Set up your AWS account safely",
+    "minutes": 5,
+    "section": "Start here"
+   },
+   {
+    "title": "Users, groups, roles and policies",
+    "minutes": 6,
+    "section": "Identity and access (IAM)"
+   },
+   {
+    "title": "How AWS decides: policy evaluation and least privilege",
+    "minutes": 5,
+    "section": "Identity and access (IAM)"
+   },
+   {
+    "title": "Roles for services and other accounts",
+    "minutes": 6,
+    "section": "Identity and access (IAM)"
+   },
+   {
+    "title": "Your own network in the cloud: VPC, CIDR, subnets and routes",
+    "minutes": 5,
+    "section": "Networking (VPC)"
+   },
+   {
+    "title": "Public vs private subnets, and NAT",
+    "minutes": 5,
+    "section": "Networking (VPC)"
+   },
+   {
+    "title": "Security groups vs network ACLs",
+    "minutes": 5,
+    "section": "Networking (VPC)"
+   },
+   {
+    "title": "Connecting networks: endpoints, peering, Transit Gateway, VPN and Direct Connect",
+    "minutes": 5,
+    "section": "Networking (VPC)"
+   },
+   {
+    "title": "EC2 in depth: instance types, AMIs, Session Manager and user data",
+    "minutes": 5,
+    "section": "Compute (EC2)"
+   },
+   {
+    "title": "Storage for servers: EBS, snapshots, instance store and EFS",
+    "minutes": 5,
+    "section": "Compute (EC2)"
+   },
+   {
+    "title": "Load balancing: ALB vs NLB, target groups, health checks and HTTPS",
+    "minutes": 5,
+    "section": "Compute (EC2)"
+   },
+   {
+    "title": "Auto Scaling and multi-AZ high availability",
+    "minutes": 5,
+    "section": "Compute (EC2)"
+   },
+   {
+    "title": "S3 fundamentals: buckets, objects, storage classes and lifecycle",
+    "minutes": 5,
+    "section": "Storage (S3)"
+   },
+   {
+    "title": "S3 security: Block Public Access, policies, encryption and versioning",
+    "minutes": 5,
+    "section": "Storage (S3)"
+   },
+   {
+    "title": "Serving content fast: static websites and CloudFront",
+    "minutes": 5,
+    "section": "Storage (S3)"
+   },
+   {
+    "title": "Amazon RDS: Multi-AZ, read replicas and backups",
+    "minutes": 5,
+    "section": "Databases"
+   },
+   {
+    "title": "Amazon Aurora: what's different",
+    "minutes": 5,
+    "section": "Databases"
+   },
+   {
+    "title": "DynamoDB: keys, capacity and indexes",
+    "minutes": 5,
+    "section": "Databases"
+   },
+   {
+    "title": "Caching with ElastiCache, and choosing the right database",
+    "minutes": 5,
+    "section": "Databases"
+   },
+   {
+    "title": "Route 53: hosted zones, records and routing policies",
+    "minutes": 5,
+    "section": "DNS and global delivery"
+   },
+   {
+    "title": "Going global: CloudFront vs Global Accelerator",
+    "minutes": 5,
+    "section": "DNS and global delivery"
+   },
+   {
+    "title": "Containers on AWS: ECR, ECS on Fargate and EKS",
+    "minutes": 5,
+    "section": "Containers and serverless"
+   },
+   {
+    "title": "Serverless with Lambda",
+    "minutes": 5,
+    "section": "Containers and serverless"
+   },
+   {
+    "title": "APIs with API Gateway, and when serverless is the wrong choice",
+    "minutes": 4,
+    "section": "Containers and serverless"
+   },
+   {
+    "title": "Queues and topics: SQS and SNS",
+    "minutes": 5,
+    "section": "Decoupling and integration"
+   },
+   {
+    "title": "Events and workflows: EventBridge, Step Functions and Kinesis",
+    "minutes": 5,
+    "section": "Decoupling and integration"
+   },
+   {
+    "title": "CloudWatch: metrics, logs, alarms and dashboards",
+    "minutes": 5,
+    "section": "Monitoring and operations"
+   },
+   {
+    "title": "Who did what: CloudTrail and AWS Config",
+    "minutes": 5,
+    "section": "Monitoring and operations"
+   },
+   {
+    "title": "Operating fleets with Systems Manager",
+    "minutes": 5,
+    "section": "Monitoring and operations"
+   },
+   {
+    "title": "Encryption and secrets: KMS and Secrets Manager",
+    "minutes": 5,
+    "section": "Security services"
+   },
+   {
+    "title": "Protecting the edge: WAF, Shield and Firewall Manager",
+    "minutes": 5,
+    "section": "Security services"
+   },
+   {
+    "title": "Detecting threats: GuardDuty, Security Hub, Inspector and Macie",
+    "minutes": 5,
+    "section": "Security services"
+   },
+   {
+    "title": "Why IaC, and CloudFormation basics",
+    "minutes": 5,
+    "section": "Infrastructure as code on AWS"
+   },
+   {
+    "title": "CloudFormation vs CDK vs Terraform",
+    "minutes": 5,
+    "section": "Infrastructure as code on AWS"
+   },
+   {
+    "title": "How AWS charges you: pricing models and data transfer",
+    "minutes": 5,
+    "section": "Cost, reliability and the Well-Architected way"
+   },
+   {
+    "title": "Keeping costs under control: Budgets, Cost Explorer and tags",
+    "minutes": 5,
+    "section": "Cost, reliability and the Well-Architected way"
+   },
+   {
+    "title": "Designing for failure: disaster recovery and the Well-Architected Framework",
+    "minutes": 5,
+    "section": "Cost, reliability and the Well-Architected way"
+   }
+  ]
+ },
+ "ai-for-beginners": {
+  "title": "AI for Beginners",
+  "lessons": [
+   {
+    "title": "Learn AI From Zero, No Coding Needed: Free Course Intro",
+    "minutes": 4,
+    "section": "Getting started"
+   },
+   {
+    "title": "The Only 4 AI Tools You Need to Start",
+    "minutes": 4,
+    "section": "Getting started"
+   },
+   {
+    "title": "AI vs ML vs Deep Learning vs Generative AI, Explained Simply",
+    "minutes": 4,
+    "section": "How AI actually works"
+   },
+   {
+    "title": "How ChatGPT Actually Writes Answers (It's Guessing)",
+    "minutes": 4,
+    "section": "How AI actually works"
+   },
+   {
+    "title": "Tokens and Context Windows: Why AI Forgets Your Chat",
+    "minutes": 4,
+    "section": "How AI actually works"
+   },
+   {
+    "title": "Does ChatGPT Learn From Your Chats? Training vs Inference",
+    "minutes": 3,
+    "section": "How AI actually works"
+   },
+   {
+    "title": "Why AI Makes Things Up (Hallucinations) and How to Catch It",
+    "minutes": 3,
+    "section": "How AI actually works"
+   },
+   {
+    "title": "The 4-Part Prompt Formula That Fixes Bad AI Answers",
+    "minutes": 3,
+    "section": "Prompting that works"
+   },
+   {
+    "title": "Few-Shot Prompting: Show AI Examples, Get Better Results",
+    "minutes": 3,
+    "section": "Prompting that works"
+   },
+   {
+    "title": "\"Think Step by Step\": The Prompt Trick That Boosts AI Accuracy",
+    "minutes": 3,
+    "section": "Prompting that works"
+   },
+   {
+    "title": "Get Tables and JSON From ChatGPT Every Time",
+    "minutes": 3,
+    "section": "Prompting that works"
+   },
+   {
+    "title": "Stop Saying \"Make It Better\": How Pros Iterate With AI",
+    "minutes": 3,
+    "section": "Prompting that works"
+   },
+   {
+    "title": "Summarise a 60-Page Report in Minutes With AI (and Check It)",
+    "minutes": 4,
+    "section": "AI for everyday work"
+   },
+   {
+    "title": "Write Better Emails and Reports With AI",
+    "minutes": 4,
+    "section": "AI for everyday work"
+   },
+   {
+    "title": "Analyse Excel Spreadsheets With AI (and Check the Numbers)",
+    "minutes": 3,
+    "section": "AI for everyday work"
+   },
+   {
+    "title": "Use AI on Images and Screenshots: Read, Extract, Explain",
+    "minutes": 3,
+    "section": "AI for everyday work"
+   },
+   {
+    "title": "AI Research With Real Sources (and How to Spot Fake Links)",
+    "minutes": 3,
+    "section": "AI for everyday work"
+   },
+   {
+    "title": "Build a Custom AI Assistant With Your Own Files (No Code)",
+    "minutes": 4,
+    "section": "No-code assistants and automation"
+   },
+   {
+    "title": "How to Write Instructions for a Custom GPT or AI Assistant",
+    "minutes": 4,
+    "section": "No-code assistants and automation"
+   },
+   {
+    "title": "Automate Your Inbox With AI and n8n (No Code)",
+    "minutes": 4,
+    "section": "No-code assistants and automation"
+   },
+   {
+    "title": "No-Code vs Code for AI: When to Switch",
+    "minutes": 3,
+    "section": "No-code assistants and automation"
+   },
+   {
+    "title": "Python in 10 Minutes for AI Beginners",
+    "minutes": 4,
+    "section": "Python and AI APIs"
+   },
+   {
+    "title": "What Is an API Key? (and How Not to Leak It)",
+    "minutes": 4,
+    "section": "Python and AI APIs"
+   },
+   {
+    "title": "Your First AI API Call in Python (OpenAI and Claude)",
+    "minutes": 3,
+    "section": "Python and AI APIs"
+   },
+   {
+    "title": "System Prompts, Temperature and Cost: AI API Basics",
+    "minutes": 4,
+    "section": "Python and AI APIs"
+   },
+   {
+    "title": "Get Clean JSON From AI in Python (Invoice Example)",
+    "minutes": 3,
+    "section": "Python and AI APIs"
+   },
+   {
+    "title": "Why You Can't Paste Everything Into ChatGPT (Intro to RAG)",
+    "minutes": 4,
+    "section": "Chat with your documents (RAG)"
+   },
+   {
+    "title": "Embeddings Explained Simply: Meaning as Numbers",
+    "minutes": 4,
+    "section": "Chat with your documents (RAG)"
+   },
+   {
+    "title": "Chunking and Vector Search Explained for Beginners",
+    "minutes": 4,
+    "section": "Chat with your documents (RAG)"
+   },
+   {
+    "title": "RAG Explained: Chat With Your Own Documents",
+    "minutes": 4,
+    "section": "Chat with your documents (RAG)"
+   },
+   {
+    "title": "From Chatbot to AI Agent: How Agents Actually Work",
+    "minutes": 4,
+    "section": "AI agents, tools and MCP"
+   },
+   {
+    "title": "AI Tool Calling Explained Step by Step",
+    "minutes": 3,
+    "section": "AI agents, tools and MCP"
+   },
+   {
+    "title": "MCP (Model Context Protocol) Explained Simply",
+    "minutes": 5,
+    "section": "AI agents, tools and MCP"
+   },
+   {
+    "title": "Build Your Own MCP Server in Python",
+    "minutes": 4,
+    "section": "AI agents, tools and MCP"
+   },
+   {
+    "title": "Keep AI Agents Safe: Rules Before You Give Them Access",
+    "minutes": 4,
+    "section": "AI agents, tools and MCP"
+   },
+   {
+    "title": "AI Privacy, Bias and Copyright: What Not to Share",
+    "minutes": 4,
+    "section": "Responsible AI, careers and your capstone"
+   },
+   {
+    "title": "Prompt Injection: The Hidden AI Hack Explained",
+    "minutes": 4,
+    "section": "Responsible AI, careers and your capstone"
+   },
+   {
+    "title": "AI Careers: Build a Portfolio That Gets Noticed",
+    "minutes": 4,
+    "section": "Responsible AI, careers and your capstone"
+   }
+  ]
+ },
+ "ai-builder": {
+  "title": "AI Builder: From AI Demo to Real Product",
+  "lessons": [
+   {
+    "title": "AI Demo vs Real AI Product: The 6 Gaps Nobody Teaches",
+    "minutes": 7,
+    "section": "Set up like a professional"
+   },
+   {
+    "title": "Set Up Python for AI Like a Pro: uv, Git and API Keys",
+    "minutes": 8,
+    "section": "Set up like a professional"
+   },
+   {
+    "title": "Avoid Surprise AI API Bills: Cost Guardrails for AI Apps",
+    "minutes": 7,
+    "section": "Set up like a professional"
+   },
+   {
+    "title": "Which LLM Should You Use? Choosing a Model for Quality, Speed and Cost",
+    "minutes": 8,
+    "section": "LLM APIs in depth"
+   },
+   {
+    "title": "Why Your AI App Feels Slow: Streaming LLM Responses",
+    "minutes": 8,
+    "section": "LLM APIs in depth"
+   },
+   {
+    "title": "Structured Outputs Done Right: JSON Schema, Pydantic and Validation",
+    "minutes": 8,
+    "section": "LLM APIs in depth"
+   },
+   {
+    "title": "LLM API Errors, Rate Limits and Retries (429, 529, Backoff)",
+    "minutes": 8,
+    "section": "LLM APIs in depth"
+   },
+   {
+    "title": "Cut Your LLM API Bill in Half: Prompt Caching, Batching and Token Budgets",
+    "minutes": 8,
+    "section": "LLM APIs in depth"
+   },
+   {
+    "title": "System Prompts as Specifications: Role, Rules, Format and Examples",
+    "minutes": 8,
+    "section": "Prompt and context engineering"
+   },
+   {
+    "title": "Context Engineering: What Goes Into the LLM Context Window, and in What Order",
+    "minutes": 8,
+    "section": "Prompt and context engineering"
+   },
+   {
+    "title": "Prompt Chaining: Split One Big Prompt into Reliable Steps",
+    "minutes": 7,
+    "section": "Prompt and context engineering"
+   },
+   {
+    "title": "Managing Prompts Like Code: Templates, Versions and Reviews",
+    "minutes": 8,
+    "section": "Prompt and context engineering"
+   },
+   {
+    "title": "Why Beginner RAG Fails in Production: The 5 Common Failures",
+    "minutes": 8,
+    "section": "Production RAG"
+   },
+   {
+    "title": "Parsing Real Documents for RAG: PDFs, Tables, Scans and Messy Formatting",
+    "minutes": 9,
+    "section": "Production RAG"
+   },
+   {
+    "title": "Chunking Strategies That Keep Meaning: Structure, Overlap, Parent-Child",
+    "minutes": 9,
+    "section": "Production RAG"
+   },
+   {
+    "title": "Better Retrieval, Part 1: Hybrid Search and Metadata Filters",
+    "minutes": 9,
+    "section": "Production RAG"
+   },
+   {
+    "title": "Better Retrieval, Part 2: Reranking (Cross-Encoders, Rerank APIs, LLM Rerankers)",
+    "minutes": 8,
+    "section": "Production RAG"
+   },
+   {
+    "title": "Answers You Can Trust: Citations, \"I Don't Know\" and Grounding Checks",
+    "minutes": 9,
+    "section": "Production RAG"
+   },
+   {
+    "title": "Keeping the RAG Index Fresh: Updates, Deletes and Per-User Access Control",
+    "minutes": 9,
+    "section": "Production RAG"
+   },
+   {
+    "title": "Why \"Looks Fine\" Isn't Testing: Building a Golden Test Set",
+    "minutes": 9,
+    "section": "Evaluation: know if it actually works"
+   },
+   {
+    "title": "Measuring RAG: Retrieval Hit Rate vs Answer Faithfulness",
+    "minutes": 8,
+    "section": "Evaluation: know if it actually works"
+   },
+   {
+    "title": "LLM as Judge: Grading AI Answers with a Model, and When Not to Trust It",
+    "minutes": 9,
+    "section": "Evaluation: know if it actually works"
+   },
+   {
+    "title": "Regression Testing for LLM Apps: Catch It Before a Prompt Change Breaks Things",
+    "minutes": 9,
+    "section": "Evaluation: know if it actually works"
+   },
+   {
+    "title": "Error Analysis for LLM Apps: Reading Eval Results and Deciding What to Fix",
+    "minutes": 8,
+    "section": "Evaluation: know if it actually works"
+   },
+   {
+    "title": "Workflows vs Agents: When You Need an Agent, and When You Don't",
+    "minutes": 7,
+    "section": "Agents in depth"
+   },
+   {
+    "title": "The 5 Workflow Patterns, Part 1: Chaining, Routing and Parallel LLM Calls",
+    "minutes": 9,
+    "section": "Agents in depth"
+   },
+   {
+    "title": "The 5 Workflow Patterns, Part 2: Orchestrator-Workers and Evaluator-Optimizer",
+    "minutes": 8,
+    "section": "Agents in depth"
+   },
+   {
+    "title": "The Agent Loop from Scratch, Part 1: The Loop and Tool Calls",
+    "minutes": 8,
+    "section": "Agents in depth"
+   },
+   {
+    "title": "The Agent Loop from Scratch, Part 2: Stopping, Errors and Budgets",
+    "minutes": 9,
+    "section": "Agents in depth"
+   },
+   {
+    "title": "Designing Good Tools for AI Agents: Names, Descriptions, Inputs and Errors",
+    "minutes": 9,
+    "section": "Agents in depth"
+   },
+   {
+    "title": "Memory and State for AI Agents: Short-Term, Long-Term, and What to Forget",
+    "minutes": 9,
+    "section": "Agents in depth"
+   },
+   {
+    "title": "Human-in-the-Loop for AI Agents: Approvals, Stopping Conditions and Spending Limits",
+    "minutes": 10,
+    "section": "Agents in depth"
+   },
+   {
+    "title": "MCP Beyond the Basics: Resources, Prompts and Tools in One Server",
+    "minutes": 9,
+    "section": "MCP, skills and integrations"
+   },
+   {
+    "title": "Remote MCP Servers: Hosting, OAuth Authentication and Least-Privilege Permissions",
+    "minutes": 9,
+    "section": "MCP, skills and integrations"
+   },
+   {
+    "title": "Agent Skills Explained: SKILL.md, Progressive Disclosure and Skills vs MCP",
+    "minutes": 9,
+    "section": "MCP, skills and integrations"
+   },
+   {
+    "title": "Coding Agents for Builders: Using Claude Code (and Others) Safely in a Real Repo",
+    "minutes": 9,
+    "section": "MCP, skills and integrations"
+   },
+   {
+    "title": "Vision for Business Documents: Invoices, Forms, Screenshots and Charts",
+    "minutes": 9,
+    "section": "Multimodal and document AI"
+   },
+   {
+    "title": "AI Document Extraction Pipelines: Document to Validated JSON to Database",
+    "minutes": 10,
+    "section": "Multimodal and document AI"
+   },
+   {
+    "title": "Speech AI: Transcription In, Voice Out (Calls, Meetings, Voice Bots)",
+    "minutes": 9,
+    "section": "Multimodal and document AI"
+   },
+   {
+    "title": "Specialist Models vs General Models: How to Choose",
+    "minutes": 9,
+    "section": "Multimodal and document AI"
+   },
+   {
+    "title": "FastAPI for AI Apps: Endpoints, Async and Streaming (SSE)",
+    "minutes": 8,
+    "section": "Ship it: from notebook to production"
+   },
+   {
+    "title": "A Simple Front End People Will Actually Use: Streamlit, React and Chat UX",
+    "minutes": 8,
+    "section": "Ship it: from notebook to production"
+   },
+   {
+    "title": "Packaging with Docker: Images, Layers, Secrets and Compose",
+    "minutes": 9,
+    "section": "Ship it: from notebook to production"
+   },
+   {
+    "title": "Deploying to the Cloud, Part 1: Containers on AWS with ECS Express Mode",
+    "minutes": 9,
+    "section": "Ship it: from notebook to production"
+   },
+   {
+    "title": "Deploying to the Cloud, Part 2: Serverless with AWS Lambda (and Google Cloud Run)",
+    "minutes": 9,
+    "section": "Ship it: from notebook to production"
+   },
+   {
+    "title": "Observability for LLM Apps: Tracing, Cost and Latency Dashboards",
+    "minutes": 9,
+    "section": "Ship it: from notebook to production"
+   },
+   {
+    "title": "Running Costs in Production: Caching, Per-User Limits, Model Routing",
+    "minutes": 10,
+    "section": "Ship it: from notebook to production"
+   },
+   {
+    "title": "Prompt Injection, Part 1: How Attacks Get In (Inputs, Documents, Tools)",
+    "minutes": 9,
+    "section": "Security, privacy and governance"
+   },
+   {
+    "title": "Prompt Injection Defence in Depth, Part 2: Permissions, Output Checks and Isolation",
+    "minutes": 10,
+    "section": "Security, privacy and governance"
+   },
+   {
+    "title": "Protecting Data in AI Apps: PII Redaction, Data Residency, Logs That Don't Leak",
+    "minutes": 10,
+    "section": "Security, privacy and governance"
+   },
+   {
+    "title": "Least Privilege for Agents: Scoped Keys, Sandboxes, Audit Trails",
+    "minutes": 9,
+    "section": "Security, privacy and governance"
+   },
+   {
+    "title": "Rules You Must Know: India's DPDP Act, EU AI Act Basics, Company AI Policies",
+    "minutes": 10,
+    "section": "Security, privacy and governance"
+   },
+   {
+    "title": "Open-Weight Models: When Running Your Own Makes Sense",
+    "minutes": 10,
+    "section": "Beyond APIs: open models and fine-tuning"
+   },
+   {
+    "title": "Run AI Models Locally with Ollama: Commands, Hardware, OpenAI-Compatible API",
+    "minutes": 9,
+    "section": "Beyond APIs: open models and fine-tuning"
+   },
+   {
+    "title": "Prompting vs RAG vs Fine-Tuning: The Decision Guide",
+    "minutes": 9,
+    "section": "Beyond APIs: open models and fine-tuning"
+   },
+   {
+    "title": "Fine-tuning in Practice, Part 1: LoRA and Preparing a Small Dataset",
+    "minutes": 10,
+    "section": "Beyond APIs: open models and fine-tuning"
+   },
+   {
+    "title": "Fine-tuning in Practice, Part 2: Training and Evaluating the Result (LoRA, evals)",
+    "minutes": 9,
+    "section": "Beyond APIs: open models and fine-tuning"
+   },
+   {
+    "title": "Capstone Review: A RAG Document Assistant, Real Eval Numbers and What Broke",
+    "minutes": 9,
+    "section": "Capstone projects"
+   },
+   {
+    "title": "Capstone Review: An Action Agent with Human Approval, the Model Solution",
+    "minutes": 10,
+    "section": "Capstone projects"
+   },
+   {
+    "title": "Capstone Review: An AI App in Production, Real Numbers and What Broke",
+    "minutes": 9,
+    "section": "Capstone projects"
+   }
+  ]
+ },
+ "ai-at-work-prompting-for-professionals": {
+  "title": "Prompting for Professionals",
+  "lessons": [
+   {
+    "title": "Why AI Gives You Generic Answers (and How to Fix It)",
+    "minutes": 4,
+    "section": "The method"
+   },
+   {
+    "title": "How to Brief AI Like a New Colleague",
+    "minutes": 4,
+    "section": "The method"
+   },
+   {
+    "title": "Show AI What Good Looks Like: Examples, Templates, Formats",
+    "minutes": 4,
+    "section": "The method"
+   },
+   {
+    "title": "Let AI Interview You, Then Edit Together",
+    "minutes": 4,
+    "section": "The method"
+   },
+   {
+    "title": "Check AI's Work Before You Send It",
+    "minutes": 4,
+    "section": "The method"
+   },
+   {
+    "title": "AI for Managers and Team Leads: Notes, Updates, Tough Messages",
+    "minutes": 4,
+    "section": "AI for your role"
+   },
+   {
+    "title": "AI for Sales and Marketing: Research, Outreach, Campaigns",
+    "minutes": 4,
+    "section": "AI for your role"
+   },
+   {
+    "title": "AI for HR and Recruiting: Job Posts, Interviews, Policies",
+    "minutes": 4,
+    "section": "AI for your role"
+   },
+   {
+    "title": "AI for Finance and Analysts: Explain, Comment, Check",
+    "minutes": 4,
+    "section": "AI for your role"
+   },
+   {
+    "title": "AI for Teachers and Trainers: Lesson Plans and Quizzes",
+    "minutes": 4,
+    "section": "AI for your role"
+   },
+   {
+    "title": "AI for Customer Support: Calm Replies, Done Safely",
+    "minutes": 4,
+    "section": "AI for your role"
+   },
+   {
+    "title": "Build Your Personal Prompt Kit and Use AI Safely at Work",
+    "minutes": 5,
+    "section": "Your prompt kit"
+   }
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "linux-for-beginners",
+ "title": "Linux: Zero to Pro",
+ "status": "coming_soon",
+ "description": "Shell and files, permissions, users, packages, processes and systemd, logs, networking tools, SSH, bash scripting and cron, ending with hardening a real server.",
+ "sections": [
+  {
+   "title": "Introduction",
+   "lessons": [
+    "What is Linux?",
+    "Various Options to Run Linux",
+    "Install WSL & Ubuntu on Windows 11",
+    "Creating Ubuntu Server on Cloud"
+   ]
+  },
+  {
+   "title": "The Command Line",
+   "lessons": [
+    "Introduction to the Shell",
+    "Getting Started with Shell",
+    "Getting help with commands"
+   ]
+  },
+  {
+   "title": "File Permissions and Ownership",
+   "lessons": [
+    "File System Overview",
+    "Working with Linux File System Permission",
+    "Working with Vim"
+   ]
+  },
+  {
+   "title": "Software & System Management",
+   "lessons": [
+    "Software Management in Linux",
+    "Installing software from repositories",
+    "Checking and Adding Repositories",
+    "Installing an Application from a Downloaded Package",
+    "Working on System Configuration and Maintenance",
+    "Working with Cron Jobs"
+   ]
+  },
+  {
+   "title": "Networking & Security Basics",
+   "lessons": [
+    "Networking in the Linux",
+    "Configuring Network Interfaces",
+    "Working with Network Security",
+    "Remote Access with SSH",
+    "File Transfer over the Network",
+    "Downloading files in Linux",
+    "Key-based Authentication for SSH"
+   ]
+  },
+  {
+   "title": "Scripting",
+   "lessons": [
+    "Introduction to Shell Scripting",
+    "Writing Basic Shell Scripts"
+   ]
+  }
+ ]
+}

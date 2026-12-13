@@ -1,0 +1,233 @@
+{
+ "slug": "devops-continuous-integration-and-deployment",
+ "title": "CI/CD with GitHub Actions",
+ "status": "coming_soon",
+ "description": "Workflows, runners, caching, matrix builds, secrets and OIDC to clouds, reusable workflows, environments and approvals, and deploying containers and Terraform securely.",
+ "sections": [
+  {
+   "title": "Introduction",
+   "lessons": [
+    "Application Release Overview",
+    "DevOps Overview"
+   ]
+  },
+  {
+   "title": "Planning, Documentation & Communication",
+   "lessons": [
+    "DevOps Success",
+    "Planning Overview",
+    "Scrum Fundamentals",
+    "Setting-up Atlassian Jira",
+    "Creating Product Backlog & Other Scrum Artifacts",
+    "Creating & Working with Sprints",
+    "Exploring Kanban Board",
+    "Reporting in Jira",
+    "Documentation Overview",
+    "Setting-up Atlassian Confluence",
+    "Creating Document in Confluence",
+    "Communication Overview",
+    "Setting-up Slack Account & Workspace",
+    "Integration Slack with Jira"
+   ]
+  },
+  {
+   "title": "Source Code Management",
+   "lessons": [
+    "Overview Of Version Control Systems",
+    "Introduction To Git",
+    "Installing Git on different platforms",
+    "Configuring Git and setting up user information",
+    "Understanding the Git workflow",
+    "Creating a new Git repository",
+    "Tracking changes with Git: staging and committing",
+    "Ignoring files with .gitignore",
+    "Introduction to Branches and Their Importance",
+    "Creating and switching branches",
+    "Merging branches",
+    "Resolving merge conflicts",
+    "Introduction To Remote Repo",
+    "Doing Changes to Remote Repo",
+    "Git tags: creating and managing releases",
+    "Git stash: Temporarily Saving Changes",
+    "Git Rebase: Rewriting Commit History",
+    "Git cherry-pick: Selecting Specific Commits",
+    "Undoing changes with Git"
+   ]
+  },
+  {
+   "title": "Containerization",
+   "lessons": [
+    "Container Overview",
+    "Installing Docker on Linux",
+    "Other Options To Do Labs",
+    "Docker Architecture",
+    "Running your first container",
+    "Inspect & Debugging Command",
+    "Run Commands",
+    "Helpful Commands",
+    "Docker Image Overview",
+    "Writing Dockerfile & Building Container Image",
+    "Pushing image to Docker Hub",
+    "Best Practice To Build Image",
+    "Docker Network Overview",
+    "Network Commands",
+    "Docker Storage Overview",
+    "Storage Commands",
+    "What is Docker Compose",
+    "Using Docker Compose To Build Application",
+    "Reference Links"
+   ]
+  },
+  {
+   "title": "Container Orchestration",
+   "lessons": [
+    "Container Orchestration Overview",
+    "What is Docker Swarm",
+    "Docker Swarm Architecture",
+    "Setting up a Docker Swarm Cluster",
+    "Understanding Services & Task",
+    "Creating Docker Services for Applications",
+    "Scaling and Scheduling services",
+    "Service Discovery and Networking in Swarm",
+    "Docker Compose for Swarm",
+    "Kubernetes Architecture",
+    "Kubernetes Cluster Setup Options",
+    "Creating a Local kubernetes using Minikube",
+    "Deploying a EKS Cluster",
+    "Deploying a AKS Cluster",
+    "Deploying a GKE Cluster",
+    "Play with Kubernetes",
+    "Connecting to Kubernetes Cluster using Kubectl",
+    "Workload Overview",
+    "Creating a Pod",
+    "Creating a Pod with YAML",
+    "Workload Management In Kubernetes",
+    "Creating a Deployment",
+    "Scaling Pods with Deployment",
+    "Rolling Update & Rolling Back with Deployment",
+    "Creating a StatefulSet",
+    "Creating a DaemonSet",
+    "Creating a Job & CronJob",
+    "Namespaces Overview",
+    "Working with Namespaces",
+    "ConfigMaps & Secrets Overview",
+    "Working with ConfigMaps",
+    "Working with Secrets",
+    "Kubernetes Networks Basics",
+    "Creating a ClusterIP",
+    "Exposing Workload using NodePort",
+    "Exposing Workload using LoadBalancer",
+    "Kubernetes Storage Basics",
+    "Creating Storage for Workload",
+    "Reference Links"
+   ]
+  },
+  {
+   "title": "Infrastructure As Code",
+   "lessons": [
+    "What is Infrastructure as Code",
+    "Introduction to Terraform",
+    "Installation and setup of Terraform on Amazon Linux",
+    "Installation and setup of Terraform on Windows",
+    "Write Terraform Configuration",
+    "Getting started: Creating EC2 with Terraform",
+    "Terraform variables",
+    "Working with Variables",
+    "Managing Resources using Terraform",
+    "Destroying Resource using Terraform",
+    "Understanding Terraform state",
+    "Working with Terraform State",
+    "Understanding Terraform Module",
+    "Creating a Terraform Module",
+    "Using a Terraform Module",
+    "Understanding workspaces",
+    "Creating and managing workspaces",
+    "Reference Links"
+   ]
+  },
+  {
+   "title": "Configuration Management",
+   "lessons": [
+    "What is Configuration Management",
+    "Ansible Overview",
+    "Ansible Architecture",
+    "Installing Ansible on a Control Machine",
+    "Configuring Inventory File",
+    "Configuring Ansible Configuration File",
+    "Ansible Module Overview",
+    "Working with Ansible Module & Ad Hoc Command",
+    "Ansible Playbook Overview",
+    "Writing & Running Ansible Playbook",
+    "Installing Apache Web Server & PHP using Playbook",
+    "Configuring PHP & Application using Playbook",
+    "What is Jinja2",
+    "Configuring HTTPD Load Balancer with Dynamic Configuring using Playbook",
+    "Congregating Ansible Playbook",
+    "What are Service Handlers",
+    "Using Service Handlers in Playbook",
+    "What are Variables",
+    "Using Variables in Playbook",
+    "Working with Check Mode",
+    "Working with Tags",
+    "Working with Prompts",
+    "What is Ansible Vault",
+    "Working with Ansible Vault",
+    "What are Ansibles Roles",
+    "Configuring MySQL on a Linux Machine using Roles",
+    "Reference Links"
+   ]
+  },
+  {
+   "title": "Build & Testing Application",
+   "lessons": [
+    "Application Build Overview",
+    "Install Maven on CentOS 8",
+    "Building Java Application using Maven",
+    "Software Testing Overview",
+    "Unit Testing Java Application using Maven",
+    "Code Coverage for Java Application using JaCoCo",
+    "Static Code Analysis for Java Application using Maven & SonarQube",
+    "Artifact Management Overview",
+    "Publishing Java Artifact to Nexus using Maven"
+   ]
+  },
+  {
+   "title": "CICD",
+   "lessons": [
+    "Continuous Integration Overview",
+    "Continuous Delivery / Continuous Deployment Overview"
+   ]
+  },
+  {
+   "title": "Continuous Monitoring",
+   "lessons": [
+    "What is Continuous Monitoring",
+    "Prometheus Overview",
+    "Installing & Configuring Prometheus Server",
+    "Installing and configuring Prometheus Node Exporter",
+    "Configuring cAdvisor & Prometheus for Container Monitoring",
+    "Working with Metrics & PromQL",
+    "Installing & Configuring Alert Manager",
+    "Slack Integration with Alert Manager",
+    "Grafana Overview",
+    "Working with Grafana",
+    "Lab Guide"
+   ]
+  },
+  {
+   "title": "Projects",
+   "lessons": [
+    "CI/CD for Golang Application using Jenkins, Ansible, SonarQube & Docker",
+    "Parameterized Jenkins CI/CD Pipeline for AWS IaC using Terraform",
+    "Deploy 2048 Game (React & TypeScript) on Kubernetes with Jenkins CI/CD Pipelines",
+    "Deploy AWS Lambda Serverless Application using Jenkins CI/CD Pipeline"
+   ]
+  },
+  {
+   "title": "Miscellaneous",
+   "lessons": [
+    "Generate DevOps Course Completion Certificate"
+   ]
+  }
+ ]
+}

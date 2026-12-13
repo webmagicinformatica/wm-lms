@@ -1,0 +1,103 @@
+{
+ "slug": "microsoft-azure-fundamentals",
+ "title": "Azure Fundamentals (AZ-900) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the Azure Fundamentals (AZ-900) exam: the official exam domains, the gaps not covered in Cloud Computing Fundamentals and Azure Foundation, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Getting Started",
+   "lessons": [
+    "Welcome to AZ-900: Azure Fundamentals",
+    "Understanding the AZ-900 Exam Format and Scoring"
+   ]
+  },
+  {
+   "title": "Cloud Concepts",
+   "lessons": [
+    "What Is Cloud Computing?",
+    "CapEx vs. OpEx and Economies of Scale",
+    "High Availability and Fault Tolerance",
+    "Scalability vs. Elasticity",
+    "Agility and Disaster Recovery",
+    "IaaS, PaaS, and SaaS Explained",
+    "The Shared Responsibility Model",
+    "Public vs. Private Cloud",
+    "Hybrid Cloud and Multicloud"
+   ]
+  },
+  {
+   "title": "Azure Architecture and Physical Infrastructure",
+   "lessons": [
+    "Azure Regions and Geographies",
+    "Region Pairs and Sovereign Regions",
+    "Availability Zones",
+    "Datacenters and the Physical Hierarchy",
+    "Subscriptions and Management Groups",
+    "Resource Groups",
+    "Azure Resource Manager (ARM)",
+    "ARM Templates and Tags"
+   ]
+  },
+  {
+   "title": "Core Azure Compute, Networking, and Storage Services",
+   "lessons": [
+    "Virtual Machines",
+    "Virtual Machine Scale Sets",
+    "Containers and Azure Container Instances",
+    "Azure Kubernetes Service (AKS)",
+    "Azure App Service",
+    "Azure Functions and Serverless Computing",
+    "Virtual Networks and Subnets",
+    "VNet Peering",
+    "VPN Gateway vs. ExpressRoute",
+    "Network Security Groups and Azure DNS",
+    "Azure Storage Accounts Overview",
+    "Blob, File, Disk, Queue, and Table Storage",
+    "Blob Storage Access Tiers",
+    "Storage Redundancy: LRS, ZRS, GRS, and RA-GRS"
+   ]
+  },
+  {
+   "title": "Identity, Access, and Security",
+   "lessons": [
+    "Microsoft Entra ID Fundamentals",
+    "Authentication vs. Authorization",
+    "Multi-Factor Authentication and Single Sign-On",
+    "Role-Based Access Control (RBAC)",
+    "The Zero Trust Model",
+    "Defense in Depth",
+    "Microsoft Defender for Cloud and Secure Score"
+   ]
+  },
+  {
+   "title": "Cost Management and Governance",
+   "lessons": [
+    "Factors That Affect Azure Costs",
+    "Pricing Calculator vs. TCO Calculator",
+    "Azure Cost Management and Budgets",
+    "Using Tags for Cost Allocation",
+    "Azure Policy",
+    "Resource Locks",
+    "Azure Blueprints",
+    "Microsoft Purview"
+   ]
+  },
+  {
+   "title": "Managing and Monitoring Azure",
+   "lessons": [
+    "Azure Portal and Cloud Shell",
+    "Azure CLI and PowerShell",
+    "Infrastructure as Code with ARM Templates and Bicep",
+    "Azure Advisor",
+    "Azure Service Health",
+    "Azure Monitor"
+   ]
+  },
+  {
+   "title": "Practice Exams",
+   "lessons": [
+    "AZ-900 Exam Tips and Study Strategy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "slug": "microsoft-azure-architect-design",
+ "title": "Azure Solutions Architect Expert (AZ-305) Exam Prep",
+ "status": "coming_soon",
+ "description": "Prepare for the Azure Solutions Architect Expert (AZ-305) exam: the official exam domains, the gaps not covered in Azure Foundation and Networking, practice questions and exam tips.",
+ "sections": [
+  {
+   "title": "Design a Compute Solution",
+   "lessons": [
+    "Choose an Azure Compute Service",
+    "Determine Appropriate Compute Technologies",
+    "Recommend a Solution for Containers",
+    "Provisioning Solutions for Azure Compute Infrastructure"
+   ]
+  },
+  {
+   "title": "Design a Network Solution",
+   "lessons": [
+    "Plan Virtual Networks",
+    "Recommend a Solution for Network Addressing and Name Resolution",
+    "Recommend Solutions for Network Security",
+    "Recommendation for Hybrid Networks",
+    "Implement a Secure Hybrid Network"
+   ]
+  },
+  {
+   "title": "Design for Migration",
+   "lessons": [
+    "Planning Azure Migration",
+    "Assessment using Azure Migrate",
+    "Migrate Servers with Azure Migrate",
+    "Migrate Databases with Azure Database Migration Service"
+   ]
+  },
+  {
+   "title": "Design Authentication and Authorization",
+   "lessons": [
+    "Tips for Identity and Access Management",
+    "Recommend a Solution for Multi Factor Authentication",
+    "Five Steps for Securing Identity Infrastructure",
+    "Recommend a Solution for Single Sign On (SSO)",
+    "Recommend a Solution for a Hybrid Identity",
+    "Recommend a Solution for B2B Integration",
+    "Recommend a Hierarchical Structure"
+   ]
+  },
+  {
+   "title": "Design Governance",
+   "lessons": [
+    "Governance",
+    "Recommend a Solution for using Azure Policy",
+    "Recommend a Solution for using Azure Blueprint"
+   ]
+  },
+  {
+   "title": "Design a Solution for Databases",
+   "lessons": [
+    "Select an Appropriate Data Platform Based on Requirements",
+    "Overview of Azure Data Storage",
+    "Recommend Database Service Tier Sizing",
+    "Dynamically Scale Azure SQL Database and Azure SQL Managed Instances",
+    "Recommend a Solution for Encrypting Data at Rest, Transmission, and In Use"
+   ]
+  },
+  {
+   "title": "Select an Appropriate Storage Account",
+   "lessons": [
+    "Choose Between Storage Tiers",
+    "Recommend Storage Management Tools"
+   ]
+  },
+  {
+   "title": "Design Data Integration",
+   "lessons": [
+    "Azure Data Platform End-to-End",
+    "Recommend a Solution for Data Integration",
+    "Recommend a Solution for Data Warehousing and Big Data Analytics Integration"
+   ]
+  },
+  {
+   "title": "Design a Solution for Logging and Monitoring",
+   "lessons": [
+    "Monitoring",
+    "Azure Monitor"
+   ]
+  },
+  {
+   "title": "Design a Solution for Backup and Recovery",
+   "lessons": [
+    "Architectural Best Practices for Reliability",
+    "Recommend an Azure Site Recovery Solution",
+    "Design a Solution for Data Archiving and Retention"
+   ]
+  },
+  {
+   "title": "Design for High Availability",
+   "lessons": [
+    "High Availability",
+    "Applications in Multiple Azure Regions for High Availability",
+    "Design HA Applications to Handle Disaster Recovery"
+   ]
+  },
+  {
+   "title": "Design for Cost Optimization",
+   "lessons": [
+    "Recommend Solutions for Cost Management",
+    "Recommendations for Minimizing Costs",
+    "Cost Optimization Checklists"
+   ]
+  },
+  {
+   "title": "Design an Application Architecture",
+   "lessons": [
+    "Recommend Event-Based Cloud Automation on Azure",
+    "Microservices Architecture on Azure",
+    "Designing APIs for Microservices"
+   ]
+  },
+  {
+   "title": "Design Security for Applications",
+   "lessons": [
+    "Security for Applications and Services",
+    "Recommend a Solution using Key Vault",
+    "Recommend Solutions using Azure AD Managed Identities"
+   ]
+  },
+  {
+   "title": "Additional Material",
+   "lessons": [
+    "Practice Exam"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1540 @@
+{
+  "slug": "devops-continuous-integration-and-deployment",
+  "title": "CI/CD with GitHub Actions",
+  "sections": [
+    {
+      "title": "Why CI/CD, and your first workflow",
+      "lessons": [
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Welcome: what you will automate, and how this course maps to GH-200",
+          "minutes": 3,
+          "after": "Know the path through the course, how the labs are set up and how the lessons map to the GH-200 exam",
+          "covers": [
+            "the pipeline we build by the end (test, build, image, deploy)",
+            "free GitHub account limits for Actions minutes"
+          ],
+          "show": "the finished capstone pipeline running.",
+          "exam": []
+        },
+        {
+          "ref": "core-cicd.01",
+          "kind": "reuse",
+          "title": "What CI and CD really mean",
+          "minutes": 5,
+          "after": "Explain integration, delivery and deployment and what each automates.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "core-cicd.02",
+          "kind": "reuse",
+          "title": "Anatomy of a pipeline: triggers, jobs, stages, runners and artifacts",
+          "minutes": 6,
+          "after": "Read any pipeline file and say what runs where.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-actions.01",
+          "kind": "new",
+          "title": "How GitHub Actions works: events, workflows, jobs, steps, runners",
+          "minutes": 6,
+          "after": "Map a YAML file to what runs where.",
+          "covers": [
+            "`.github/workflows/`",
+            "an event triggers a workflow, which has jobs, each job runs on a runner, and each job has steps",
+            "an action vs a `run:` step",
+            "minutes and billing on hosted runners (free for public repos, included minutes for private repos)"
+          ],
+          "show": "an animated diagram of event, workflow, jobs on runners, and steps.",
+          "exam": [
+            "D1"
+          ],
+          "analogy": "a restaurant kitchen. The order is the event, the recipe card is the workflow, and the cooks at their stations are the runners."
+        },
+        {
+          "ref": "gh-actions.02",
+          "kind": "new",
+          "title": "Your first workflow from a starter template, in the browser",
+          "minutes": 8,
+          "after": "Create, run and read a workflow without leaving GitHub.",
+          "covers": [
+            "Actions tab, then \"New workflow\", then a starter workflow (Node.js CI)",
+            "the web editor with schema help",
+            "commit",
+            "the run page with its job graph, logs and timings",
+            "the status badge"
+          ],
+          "show": "a real screen recording.",
+          "exam": [
+            "D1",
+            "D2"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Which folder holds workflow files",
+          "Event vs workflow vs job vs step",
+          "What a runner is",
+          "Action vs `run:` step",
+          "Billing for public vs private repos",
+          "Where to find a run's logs",
+          "What a starter workflow gives you",
+          "A job that runs in parallel vs in sequence by default",
+          "CI vs continuous delivery vs continuous deployment",
+          "Reading a simple workflow and predicting what it does"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Your first CI workflow from a starter template",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 25,
+          "setup": "GitHub web UI 90%, 25 min",
+          "steps": [
+            "Fork the course sample app (a small Node.js API with tests).",
+            "Actions tab: enable workflows on the fork.",
+            "New workflow: choose \"Node.js\", read each line, commit to `main`.",
+            "Open the run: expand the steps and find the test output.",
+            "Break a test in the web editor, commit, and watch the run fail; read the failing line.",
+            "Fix it and see the run turn green.",
+            "Add the status badge to the README."
+          ],
+          "done_when": "the README shows a passing badge and the run history shows one red and one green run.",
+          "cleanup": "none (the free tier covers it)."
+        }
+      ]
+    },
+    {
+      "title": "Triggers and events",
+      "lessons": [
+        {
+          "ref": "gh-actions.03",
+          "kind": "new",
+          "title": "Repository events: push, pull_request and filters",
+          "minutes": 6,
+          "after": "Trigger only on the branches and paths that matter.",
+          "covers": [
+            "`push` and `pull_request` with `branches`, `paths` and `tags` filters, including the `-ignore` forms",
+            "activity `types`",
+            "why a PR from a fork runs with a read-only token"
+          ],
+          "show": "the same commit triggering one workflow but not another.",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.04",
+          "kind": "new",
+          "title": "Scheduled and manual runs: schedule and workflow_dispatch inputs",
+          "minutes": 6,
+          "after": "Build a nightly job and a \"Run workflow\" button with typed inputs.",
+          "covers": [
+            "cron syntax in UTC",
+            "delays at busy times",
+            "scheduled workflows are disabled in a repo with no activity for 60 days",
+            "`workflow_dispatch` inputs (`string`, `boolean`, `choice`, `environment`, `number`), `required` and `default`",
+            "validating inputs"
+          ],
+          "show": "the Run workflow form in the UI.",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.05",
+          "kind": "new",
+          "title": "Webhook and cross-workflow events: repository_dispatch, workflow_run, issues, release",
+          "minutes": 5,
+          "after": "Chain workflows and react to events outside code.",
+          "covers": [
+            "`repository_dispatch` from an API call",
+            "`workflow_run` to run after another workflow",
+            "issue, comment and release events"
+          ],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.06",
+          "kind": "new",
+          "title": "pull_request vs pull_request_target, and choosing the right event safely",
+          "minutes": 6,
+          "after": "Avoid the classic fork-PR secret leak.",
+          "covers": [
+            "the context and token each event gets",
+            "why `pull_request_target` plus checking out the PR's code is dangerous",
+            "safe patterns"
+          ],
+          "show": "",
+          "exam": [
+            "D1",
+            "D5"
+          ]
+        },
+        {
+          "ref": "gh-actions.07",
+          "kind": "new",
+          "title": "Workflow-level settings: permissions, concurrency, defaults and run-name",
+          "minutes": 6,
+          "after": "Stop duplicate runs and set least-privilege defaults.",
+          "covers": [
+            "`concurrency` groups with `cancel-in-progress`",
+            "`defaults.run.shell`",
+            "`run-name`",
+            "the top-level `permissions` block"
+          ],
+          "show": "",
+          "exam": [
+            "D1",
+            "D5"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "A path filter that skips docs-only changes",
+          "Cron in UTC",
+          "Scheduled workflows in inactive repos",
+          "Input types for `workflow_dispatch`",
+          "When to use `repository_dispatch`",
+          "`workflow_run` use case",
+          "`pull_request` vs `pull_request_target` token rights",
+          "Concurrency that cancels older runs",
+          "A tag-triggered release workflow",
+          "Reading the triggers of a given YAML file"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Triggers that fit a real team",
+          "env": "github-ui",
+          "where": "UI",
+          "ui_share": "75%",
+          "minutes": 30,
+          "setup": "UI 75%, YAML 25%, 30 min",
+          "steps": [
+            "Add a `paths-ignore` filter so README edits don't run CI.",
+            "Prove it with two commits.",
+            "Add a `workflow_dispatch` \"Manual smoke test\" with a `choice` input (environment) and a `boolean` (verbose).",
+            "Add a nightly `schedule`.",
+            "Add `concurrency` so a new push cancels the running one.",
+            "Run the manual workflow from the UI with each input."
+          ],
+          "done_when": "the run list shows a skipped README push, a cancelled run and a manual run named from its inputs via `run-name`.",
+          "cleanup": "None"
+        }
+      ]
+    },
+    {
+      "title": "Workflow structure: jobs, steps, conditions and expressions",
+      "lessons": [
+        {
+          "ref": "gh-actions.08",
+          "kind": "new",
+          "title": "Jobs and dependencies with needs",
+          "minutes": 5,
+          "after": "Design test, then build, then deploy job graphs, with fan-out and fan-in.",
+          "covers": [
+            "`needs`",
+            "what happens to downstream jobs when one fails"
+          ],
+          "show": "the job graph in the UI.",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.09",
+          "kind": "new",
+          "title": "Contexts: github, env, vars, secrets, inputs, needs, matrix, job, steps, runner",
+          "minutes": 7,
+          "after": "Find any piece of run metadata.",
+          "covers": [
+            "what each context holds and where it is available",
+            "dumping contexts with `toJSON` for debugging (and the risk of doing that with secrets)"
+          ],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.10",
+          "kind": "new",
+          "title": "Expressions and conditions: ${{ }}, if, status functions",
+          "minutes": 7,
+          "after": "Run a step only when it should.",
+          "covers": [
+            "operators",
+            "`contains`, `startsWith`, `format`, `fromJSON` and `hashFiles`",
+            "`success()`, `failure()`, `always()` and `cancelled()`",
+            "parse-time vs runtime evaluation",
+            "why `if:` can omit `${{ }}`"
+          ],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.11",
+          "kind": "new",
+          "title": "Variables and environment: env, configuration variables (vars) and defaults",
+          "minutes": 5,
+          "after": "Choose between `env:` at workflow, job or step level and repo or org `vars`.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1",
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.12",
+          "kind": "new",
+          "title": "Service containers for databases and queues",
+          "minutes": 6,
+          "after": "Run integration tests against Postgres or Redis.",
+          "covers": [
+            "`services:` with image, ports, `options` health checks",
+            "job-in-container vs runner-host networking"
+          ],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.13",
+          "kind": "new",
+          "title": "YAML anchors and aliases, and editor tooling",
+          "minutes": 6,
+          "after": "Reuse a block within one file and read merged mappings.",
+          "covers": [
+            "`&anchor`, `*alias` and `<<` merge",
+            "expanding them when reading a workflow",
+            "the VS Code GitHub Actions extension (schema completion, validation, run view)"
+          ],
+          "show": "",
+          "exam": [
+            "D1",
+            "D2"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Job order with `needs`",
+          "Which context holds a matrix value",
+          "`if: failure()` vs `always()`",
+          "`hashFiles` use",
+          "`vars` vs `secrets`",
+          "Parse-time vs runtime expressions",
+          "Service container networking",
+          "Health-check options",
+          "Expanding a YAML anchor",
+          "Fixing a wrong `if` condition"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: An integration-test pipeline with a database",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "60%",
+          "minutes": 35,
+          "setup": "Codespaces 60% UI, 40% YAML, 35 min",
+          "steps": [
+            "Open the sample app in a Codespace.",
+            "Add a `test` job with a Postgres service container and a health check.",
+            "Add `lint` in parallel, and `build` that `needs` both.",
+            "Add a step that runs only on `main` (`if:`).",
+            "Add a notify step that runs `if: failure()`.",
+            "Reuse the setup steps with a YAML anchor.",
+            "Push and read the graph."
+          ],
+          "done_when": "the graph shows lint and test in parallel, build after both, and the failure step running only on a deliberately broken commit.",
+          "cleanup": "stop the Codespace."
+        }
+      ]
+    },
+    {
+      "title": "Passing data: outputs, artifacts, caching and summaries",
+      "lessons": [
+        {
+          "ref": "gh-actions.14",
+          "kind": "new",
+          "title": "Step and job outputs with GITHUB_OUTPUT and GITHUB_ENV",
+          "minutes": 6,
+          "after": "Pass a version number from one job to the next.",
+          "covers": [
+            "environment files (`GITHUB_OUTPUT`, `GITHUB_ENV`, `GITHUB_PATH`)",
+            "job `outputs`",
+            "multi-line values"
+          ],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.15",
+          "kind": "new",
+          "title": "Artifacts: upload, download, retention",
+          "minutes": 6,
+          "after": "Keep a build output and test reports.",
+          "covers": [
+            "`upload-artifact` and `download-artifact`",
+            "artifacts are immutable once uploaded",
+            "retention days (default 90, set per repo or org)",
+            "downloading from the UI, with `gh run download` and through the REST API"
+          ],
+          "show": "",
+          "exam": [
+            "D1",
+            "D2"
+          ]
+        },
+        {
+          "ref": "gh-actions.16",
+          "kind": "new",
+          "title": "Caching dependencies the right way",
+          "minutes": 6,
+          "after": "Cut install time without stale caches.",
+          "covers": [
+            "`actions/cache` keys and `restore-keys`",
+            "`hashFiles` on lock files",
+            "built-in caching in `setup-node` and `setup-python`",
+            "cache scope by branch",
+            "cache vs artifact"
+          ],
+          "show": "run time before and after.",
+          "exam": [
+            "D1",
+            "D5"
+          ]
+        },
+        {
+          "ref": "gh-actions.17",
+          "kind": "new",
+          "title": "Job summaries and status badges",
+          "minutes": 5,
+          "after": "Write a Markdown report to the run page.",
+          "covers": [
+            "`GITHUB_STEP_SUMMARY` (tables of test results and links)",
+            "badges per workflow, branch and event"
+          ],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.18",
+          "kind": "new",
+          "title": "Workflow commands: annotations, masking, groups",
+          "minutes": 6,
+          "after": "Surface errors on the exact file line and hide sensitive values.",
+          "covers": [
+            "`::error file=,line=::`, `::warning::`, `::notice::`, `::group::` and `::add-mask::`",
+            "the debug log via `ACTIONS_STEP_DEBUG`"
+          ],
+          "show": "",
+          "exam": [
+            "D1",
+            "D3"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Writing an output correctly",
+          "Job outputs to `needs.<job>.outputs`",
+          "Artifact vs cache",
+          "Default artifact retention",
+          "A good cache key",
+          "`restore-keys` fallback",
+          "What appears in a step summary",
+          "Masking a value",
+          "Creating an annotation",
+          "Downloading artifacts with the CLI"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Faster, more readable CI",
+          "env": "github-ui",
+          "where": "UI",
+          "ui_share": "70%",
+          "minutes": 30,
+          "setup": "UI 70%, YAML 30%, 30 min",
+          "steps": [
+            "Time a cold run.",
+            "Add dependency caching and time a warm run.",
+            "Compute an app version in one job and pass it as a job output to the build job.",
+            "Upload the test report as an artifact with 7-day retention.",
+            "Write a test summary table to `GITHUB_STEP_SUMMARY`.",
+            "Make a lint failure appear as an annotation on the file."
+          ],
+          "done_when": "the warm run is faster, the summary table shows, the artifact downloads from the UI, and the annotation points to the right line.",
+          "cleanup": "None"
+        }
+      ]
+    },
+    {
+      "title": "Matrix builds and runners",
+      "lessons": [
+        {
+          "ref": "gh-actions.19",
+          "kind": "new",
+          "title": "Matrix strategy: versions and operating systems",
+          "minutes": 6,
+          "after": "Test on 3 versions × 2 OSes in one job definition.",
+          "covers": [
+            "`strategy.matrix`",
+            "`include` and `exclude`",
+            "`fail-fast`",
+            "`max-parallel`",
+            "job names from matrix axes",
+            "the matrix limit per run",
+            "keeping the matrix small for cost"
+          ],
+          "show": "",
+          "exam": [
+            "D1",
+            "D2"
+          ]
+        },
+        {
+          "ref": "gh-actions.20",
+          "kind": "new",
+          "title": "Reading and re-running matrix failures",
+          "minutes": 5,
+          "after": "Find which variant failed and re-run only that job.",
+          "covers": [
+            "correlating job names to axes",
+            "\"Re-run failed jobs\" vs a single job",
+            "re-running with debug logging"
+          ],
+          "show": "",
+          "exam": [
+            "D2"
+          ]
+        },
+        {
+          "ref": "gh-actions.21",
+          "kind": "new",
+          "title": "GitHub-hosted runners: images, preinstalled tools and setup-* actions",
+          "minutes": 6,
+          "after": "Check what is installed and pin what matters.",
+          "covers": [
+            "`ubuntu-latest`, `windows-latest` and `macos-latest` labels and what \"latest\" moves to (image release notes; the Ubuntu 20.04 retirement; `windows-latest` moving to Windows Server 2025)",
+            "the toolcache",
+            "`setup-*` actions",
+            "installing extra software at runtime",
+            "larger runners"
+          ],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.22",
+          "kind": "new",
+          "title": "Self-hosted runners: when, how, and the risks",
+          "minutes": 6,
+          "after": "Register a runner and decide if it is safe to use.",
+          "covers": [
+            "registering at repo, org or enterprise level",
+            "labels",
+            "ephemeral runners",
+            "why self-hosted runners must not run public-repo fork PRs",
+            "autoscaling with Actions Runner Controller on Kubernetes (concept only)"
+          ],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.23",
+          "kind": "new",
+          "title": "Runner groups, networking and IP allow lists",
+          "minutes": 5,
+          "after": "Control which repos use which runners.",
+          "covers": [
+            "runner groups and repo access",
+            "IP allow lists and hosted-runner networking",
+            "troubleshooting a runner that is offline or has jobs stuck in the queue"
+          ],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.24",
+          "kind": "new",
+          "title": "Running jobs in containers",
+          "minutes": 6,
+          "after": "Use `container:` for a reproducible toolchain.",
+          "covers": [
+            "job containers vs service containers",
+            "Docker-only on Linux runners"
+          ],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "How many jobs a given matrix creates",
+          "`include` adding a variant",
+          "`fail-fast: false` effect",
+          "`max-parallel`",
+          "What `-latest` means for images",
+          "Where to see preinstalled tools",
+          "Self-hosted runner risk with public repos",
+          "Ephemeral runners",
+          "Runner group purpose",
+          "A job stuck in \"Queued\""
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Cross-platform matrix and your own runner",
+          "env": "github-ui",
+          "where": "UI",
+          "ui_share": "65%",
+          "minutes": 40,
+          "setup": "UI 65%, CLI 35%, 40 min",
+          "steps": [
+            "Convert CI into a matrix of Node 20, 22 and 24 on Ubuntu and Windows; exclude one pair.",
+            "Break one combination on purpose and re-run only that job from the UI.",
+            "Settings, then Actions, then Runners: add a self-hosted runner in a Codespace (the commands are copied from the UI page).",
+            "Label it `lab`, run one job on it, then remove the runner."
+          ],
+          "done_when": "5 matrix jobs run, one re-run shows on its own, and a run log shows the self-hosted runner name.",
+          "cleanup": "remove the runner from Settings and stop the Codespace."
+        }
+      ]
+    },
+    {
+      "title": "Reuse: Marketplace actions, reusable workflows and templates",
+      "lessons": [
+        {
+          "ref": "gh-actions.25",
+          "kind": "new",
+          "title": "Using Marketplace actions safely: verified creators, versions, SHA pinning",
+          "minutes": 6,
+          "after": "Pick an action and pin it correctly.",
+          "covers": [
+            "verified badge",
+            "reading `action.yml` and the source",
+            "`@v4` vs a full commit SHA (and why)",
+            "immutable actions on hosted runners",
+            "Dependabot keeping pinned SHAs updated"
+          ],
+          "show": "",
+          "exam": [
+            "D3",
+            "D5"
+          ]
+        },
+        {
+          "ref": "gh-actions.26",
+          "kind": "new",
+          "title": "Reusable workflows with workflow_call: inputs, secrets, outputs",
+          "minutes": 7,
+          "after": "Call one central CI workflow from many repos.",
+          "covers": [
+            "`on: workflow_call`",
+            "typed inputs",
+            "`secrets: inherit` vs explicit mapping",
+            "outputs",
+            "calling with `uses: org/repo/.github/workflows/x.yml@ref`",
+            "nesting limits"
+          ],
+          "show": "",
+          "exam": [
+            "D1",
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.27",
+          "kind": "new",
+          "title": "Starter workflows and organization templates",
+          "minutes": 5,
+          "after": "Publish templates in the org's `.github` repo and use non-public ones.",
+          "covers": [
+            "the `workflow-templates/` folder with its metadata file",
+            "private templates for org members"
+          ],
+          "show": "",
+          "exam": [
+            "D2",
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.28",
+          "kind": "new",
+          "title": "Starter workflow vs reusable workflow vs composite action: which one, when",
+          "minutes": 5,
+          "after": "Answer the classic exam comparison.",
+          "covers": [
+            "copy vs call vs encapsulated steps",
+            "versioning and update behaviour of each"
+          ],
+          "show": "one table.",
+          "exam": [
+            "D2"
+          ]
+        },
+        {
+          "ref": "gh-actions.29",
+          "kind": "new",
+          "title": "Managing workflows: disable vs delete, and run history",
+          "minutes": 5,
+          "after": "Pause a workflow safely.",
+          "covers": [
+            "disabling in the UI or with `gh workflow disable`",
+            "deleting the file vs deleting runs",
+            "finding workflows and runs with the API"
+          ],
+          "show": "",
+          "exam": [
+            "D2"
+          ]
+        },
+        {
+          "ref": "gh-actions.30",
+          "kind": "new",
+          "title": "Calling the Actions REST API and gh CLI",
+          "minutes": 6,
+          "after": "List runs, download logs and set retention by API.",
+          "covers": [
+            "`gh run list`, `gh run view --log` and `gh run rerun`",
+            "REST endpoints for artifacts, logs and retention"
+          ],
+          "show": "",
+          "exam": [
+            "D2",
+            "D4"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Why pin to a SHA",
+          "Verified creator meaning",
+          "`workflow_call` secrets mapping",
+          "Reusable workflow outputs",
+          "Where org templates live",
+          "Starter vs reusable vs composite",
+          "Disable vs delete",
+          "`secrets: inherit`",
+          "A `gh` command to re-run a failed run",
+          "Reading a caller workflow"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: One CI for many repos",
+          "env": "github-ui",
+          "where": "UI",
+          "ui_share": "70%",
+          "minutes": 35,
+          "setup": "UI 70%, YAML 30%, 35 min",
+          "steps": [
+            "Create a free org (or use a second repo).",
+            "Move the test-and-build logic into a reusable workflow with inputs (node version) and an output (artifact name).",
+            "Call it from two repos.",
+            "Add an org workflow template and create a new workflow from it in a third repo.",
+            "Pin every third-party action to a SHA."
+          ],
+          "done_when": "both caller repos show runs that use the central workflow, and the template appears in \"New workflow\".",
+          "cleanup": "None"
+        }
+      ]
+    },
+    {
+      "title": "Building your own actions",
+      "lessons": [
+        {
+          "ref": "gh-actions.31",
+          "kind": "new",
+          "title": "Action types: JavaScript, Docker container and composite",
+          "minutes": 5,
+          "after": "Choose the right type for a task.",
+          "covers": [
+            "speed, OS support and dependencies of each type"
+          ],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-actions.32",
+          "kind": "new",
+          "title": "action.yml metadata and folder structure",
+          "minutes": 6,
+          "after": "Write valid metadata.",
+          "covers": [
+            "`name`, `description`, `inputs`, `outputs`, `runs` (`using: node20` / `docker` / `composite`) and `branding`",
+            "where the action lives (its own repo vs `.github/actions/` in the same repo)"
+          ],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-actions.33",
+          "kind": "new",
+          "title": "Build a composite action",
+          "minutes": 6,
+          "after": "Package repeated setup steps.",
+          "covers": [
+            "inputs passed into steps",
+            "`shell` is required on `run` steps",
+            "outputs"
+          ],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-actions.34",
+          "kind": "new",
+          "title": "Build a JavaScript action with the toolkit",
+          "minutes": 6,
+          "after": "Read inputs, set outputs and fail cleanly.",
+          "covers": [
+            "`@actions/core` and `@actions/github`",
+            "bundling",
+            "workflow commands from code"
+          ],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-actions.35",
+          "kind": "new",
+          "title": "Build a Docker container action",
+          "minutes": 5,
+          "after": "Ship an action with its own toolchain.",
+          "covers": [
+            "Dockerfile, entrypoint, args",
+            "Linux-only"
+          ],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-actions.36",
+          "kind": "new",
+          "title": "Versioning, releases and publishing to the Marketplace",
+          "minutes": 6,
+          "after": "Release v1.0.0 and keep a moving `v1` tag.",
+          "covers": [
+            "semantic versions",
+            "major tags",
+            "release notes",
+            "Marketplace listing requirements",
+            "public vs private vs internal distribution",
+            "troubleshooting a failing action with debug logs"
+          ],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Which action type runs on all OSes",
+          "A required `action.yml` field",
+          "`shell` in composite actions",
+          "Setting an output from JS",
+          "Docker action OS limit",
+          "Major version tags",
+          "Marketplace publishing requirements",
+          "Private action sharing",
+          "Debugging an action",
+          "Choosing a type for a scenario"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Write and publish a composite action",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "50%",
+          "minutes": 40,
+          "setup": "Codespaces 50% UI, 50% code, 40 min",
+          "steps": [
+            "Create a `setup-and-test` composite action with an input for the Node version and an output for the test count.",
+            "Use it from the sample app via a local path.",
+            "Move it to its own public repo, tag `v1.0.0` and `v1`, and create a release (draft Marketplace listing; publishing is optional).",
+            "Switch the sample app to `uses: <you>/setup-and-test@v1`."
+          ],
+          "done_when": "a run shows the action's output in the summary.",
+          "cleanup": "None"
+        }
+      ]
+    },
+    {
+      "title": "Secrets, tokens and security",
+      "lessons": [
+        {
+          "ref": "gh-actions.37",
+          "kind": "new",
+          "title": "Secrets and variables at repo, environment and org level",
+          "minutes": 6,
+          "after": "Store and scope a secret correctly.",
+          "covers": [
+            "precedence",
+            "org secrets with selected-repo access",
+            "environment secrets",
+            "secrets are masked in logs but not in files you print",
+            "managing them with `gh secret set` and the REST API"
+          ],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.38",
+          "kind": "new",
+          "title": "GITHUB_TOKEN vs personal access tokens, and least-privilege permissions",
+          "minutes": 6,
+          "after": "Grant only the scopes a job needs.",
+          "covers": [
+            "the token is created per job and expires when the job ends",
+            "default read-only setting",
+            "the `permissions:` block per job",
+            "a fine-grained PAT or a GitHub App when you must cross repos"
+          ],
+          "show": "",
+          "exam": [
+            "D5"
+          ]
+        },
+        {
+          "ref": "core-cicd.06",
+          "kind": "reuse",
+          "title": "Secrets and cloud access from pipelines: OIDC instead of keys",
+          "minutes": 6,
+          "after": "Let a pipeline deploy without stored cloud keys.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-actions.39",
+          "kind": "new",
+          "title": "OIDC to Azure and AWS in practice",
+          "minutes": 7,
+          "after": "Deploy with no stored cloud keys.",
+          "covers": [
+            "`id-token: write`",
+            "the federated credential in Entra ID",
+            "the AWS IAM role trust policy",
+            "subject claims tied to a branch or environment"
+          ],
+          "show": "portal screens for Azure and console screens for AWS.",
+          "exam": [
+            "D5"
+          ]
+        },
+        {
+          "ref": "gh-actions.40",
+          "kind": "new",
+          "title": "Script injection and untrusted input",
+          "minutes": 6,
+          "after": "Spot and fix an injectable workflow.",
+          "covers": [
+            "why `${{ github.event.issue.title }}` inside `run:` is dangerous",
+            "passing it through `env:` instead",
+            "quoting",
+            "preferring vetted actions"
+          ],
+          "show": "a live demo of the attack on a test repo.",
+          "exam": [
+            "D5"
+          ]
+        },
+        {
+          "ref": "gh-actions.41",
+          "kind": "new",
+          "title": "Environments, approvals and artifact attestations",
+          "minutes": 7,
+          "after": "Gate production and prove where a build came from.",
+          "covers": [
+            "required reviewers, wait timers and deployment branch rules",
+            "environment secrets",
+            "`actions/attest-build-provenance` and `gh attestation verify`",
+            "the SLSA idea in one minute"
+          ],
+          "show": "",
+          "exam": [
+            "D1",
+            "D5"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Secret precedence",
+          "Masking limits",
+          "`GITHUB_TOKEN` lifetime",
+          "A `permissions` block for a release job",
+          "PAT vs GitHub App",
+          "`id-token: write`",
+          "OIDC subject claim",
+          "Fixing a script-injection line",
+          "Environment required reviewers",
+          "Verifying an attestation"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Deploy to Azure with OIDC and an approval gate",
+          "env": "portal",
+          "where": "Azure portal plus GitHub UI",
+          "ui_share": "80%",
+          "minutes": 45,
+          "setup": "Azure portal plus GitHub UI 80%, CLI 20%, 45 min",
+          "steps": [
+            "In the Azure portal create an App Service (free F1 tier).",
+            "In Entra ID, add an app registration with a federated credential for the `production` environment.",
+            "In GitHub, create the `production` environment with yourself as required reviewer, and add the three IDs (client, tenant, subscription) as variables, with no secret.",
+            "Write the deploy job with `azure/login` using OIDC.",
+            "Approve the deployment from the run page.",
+            "Add an attestation and verify it with `gh attestation verify`."
+          ],
+          "done_when": "the app URL serves the new version, the run shows the approval, and verification passes.",
+          "cleanup": "delete the resource group and the app registration.",
+          "notes": [
+            "An AWS variant uses an IAM role and S3 static site; it is an optional follow-up lab."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Real pipelines: containers, IaC and releases",
+      "lessons": [
+        {
+          "ref": null,
+          "kind": "recorded",
+          "title": "Docker in CI with GitHub Actions: Build, Test, Scan, Push to GHCR + Caching",
+          "minutes": 8,
+          "after": "",
+          "exam": [],
+          "reuse_from": {
+            "course": "docker-zero-to-pro",
+            "title": "Docker in CI with GitHub Actions: Build, Test, Scan, Push to GHCR + Caching"
+          }
+        },
+        {
+          "ref": "gh-actions.42",
+          "kind": "new",
+          "title": "Build and push images to GitHub Container Registry",
+          "minutes": 6,
+          "after": "Tag images by SHA and semver and push with `GITHUB_TOKEN`.",
+          "covers": [
+            "`docker/build-push-action`",
+            "build cache",
+            "`packages: write`"
+          ],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-actions.43",
+          "kind": "new",
+          "title": "Terraform plan on pull request, apply on merge",
+          "minutes": 7,
+          "after": "Review infrastructure changes in a PR comment.",
+          "covers": [
+            "plan output as a PR comment",
+            "apply gated by an environment",
+            "remote state (reuses the Terraform course's state lessons)"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "core-cicd.05",
+          "kind": "reuse",
+          "title": "Deployment strategies: rolling, blue/green, canary and feature flags",
+          "minutes": 6,
+          "after": "Choose a rollout strategy and plan the rollback.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-actions.44",
+          "kind": "new",
+          "title": "Automated releases: tags, changelogs and GitHub Releases",
+          "minutes": 6,
+          "after": "Cut a release from a tag with notes and assets.",
+          "covers": [
+            "generated release notes",
+            "uploading assets",
+            "`gh release create`"
+          ],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Image tag strategy",
+          "`packages: write`",
+          "GHCR auth with `GITHUB_TOKEN`",
+          "Plan-in-PR flow",
+          "Why gate apply",
+          "Blue/green vs canary",
+          "Rollback plan",
+          "Release from tag trigger",
+          "Generated release notes",
+          "Ordering a full pipeline's jobs"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Container pipeline to GHCR with a release",
+          "env": "github-ui",
+          "where": "UI",
+          "ui_share": "70%",
+          "minutes": 35,
+          "setup": "UI 70%, YAML 30%, 35 min",
+          "steps": [
+            "Build the sample app image on PR (no push).",
+            "On merge, push it to GHCR tagged with the SHA.",
+            "On a `v*` tag, push the semver tag and create a GitHub Release with generated notes.",
+            "Make the package public, pull it in a Codespace and run it."
+          ],
+          "done_when": "the package page shows both tags and the release lists its notes.",
+          "cleanup": "None"
+        }
+      ]
+    },
+    {
+      "title": "Troubleshooting, performance and cost",
+      "lessons": [
+        {
+          "ref": "gh-actions.45",
+          "kind": "new",
+          "title": "Diagnosing failed runs: logs, debug logging and re-runs",
+          "minutes": 6,
+          "after": "Go from a red X to the cause in minutes.",
+          "covers": [
+            "reading logs top-down",
+            "runner diagnostic logs",
+            "`ACTIONS_STEP_DEBUG` and `ACTIONS_RUNNER_DEBUG`",
+            "re-run with debug",
+            "common errors (permissions, missing secrets, YAML indentation, wrong `needs`)"
+          ],
+          "show": "",
+          "exam": [
+            "D2"
+          ]
+        },
+        {
+          "ref": "gh-actions.46",
+          "kind": "new",
+          "title": "Ten mistakes that make workflows slow or expensive",
+          "minutes": 6,
+          "after": "Halve minutes on a real repo.",
+          "covers": [
+            "missing caches",
+            "over-wide matrices",
+            "no path filters",
+            "no concurrency cancel",
+            "long artifact retention",
+            "macOS and Windows minute multipliers",
+            "timeouts (`timeout-minutes`)"
+          ],
+          "show": "",
+          "exam": [
+            "D5"
+          ]
+        },
+        {
+          "ref": "gh-actions.47",
+          "kind": "new",
+          "title": "Retention and housekeeping with the REST API",
+          "minutes": 5,
+          "after": "Set retention for logs, artifacts and runs at org and repo level and clean up old runs.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D2",
+            "D5"
+          ]
+        },
+        {
+          "ref": "gh-actions.48",
+          "kind": "new",
+          "title": "Scaling workflows for a growing team",
+          "minutes": 6,
+          "after": "Recommend a scaling plan.",
+          "covers": [
+            "reusable workflows, larger runners, self-hosted autoscaling, merge queues, splitting monorepo workflows by path"
+          ],
+          "show": "",
+          "exam": [
+            "D5"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Enabling step debug logs",
+          "A permissions error message",
+          "YAML indentation failure",
+          "Minute multipliers",
+          "`timeout-minutes`",
+          "Retention via API",
+          "Cheapest fix for slow installs",
+          "Concurrency cancel saving minutes",
+          "Merge queue purpose",
+          "Diagnosing a given failed log excerpt"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Fix the broken pipeline",
+          "env": "github-ui",
+          "where": "UI",
+          "ui_share": "85%",
+          "minutes": 50,
+          "setup": "UI 85%, 50 min",
+          "steps": [
+            "The learner gets a repo with five planted faults: a wrong `needs`, a missing permission, a bad cache key, an injectable `run:` and a matrix that is too wide.",
+            "Using logs and debug re-runs only, they find and fix each one."
+          ],
+          "done_when": "the pipeline is green, it runs under a target time, and a checklist in the repo is ticked.",
+          "cleanup": "None"
+        }
+      ]
+    },
+    {
+      "title": "GitHub Actions for the organization and enterprise",
+      "lessons": [
+        {
+          "ref": "gh-actions.49",
+          "kind": "new",
+          "title": "Actions policies: allow and deny lists, and required reviewers for actions",
+          "minutes": 6,
+          "after": "Restrict which actions and reusable workflows run.",
+          "covers": [
+            "enterprise, org and repo policy levels",
+            "allowing GitHub-created and verified actions, or listed patterns",
+            "requiring SHA pinning",
+            "fork PR approval settings"
+          ],
+          "show": "",
+          "exam": [
+            "D4",
+            "D5"
+          ]
+        },
+        {
+          "ref": "gh-actions.50",
+          "kind": "new",
+          "title": "Governing workflows at scale: rulesets and required workflows",
+          "minutes": 6,
+          "after": "Enforce a security scan on every repo.",
+          "covers": [
+            "repository rulesets requiring workflows to pass",
+            "org-wide templates",
+            "internal repos sharing actions"
+          ],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.51",
+          "kind": "new",
+          "title": "Managing runners, secrets and variables across an organization",
+          "minutes": 6,
+          "after": "Run Actions for 50 repos.",
+          "covers": [
+            "runner groups by team",
+            "org secrets with selected repos",
+            "the REST API for secrets and variables",
+            "monitoring usage and billing"
+          ],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.52",
+          "kind": "new",
+          "title": "Monitoring and auditing Actions",
+          "minutes": 6,
+          "after": "Answer \"who changed this workflow and what ran\".",
+          "covers": [
+            "the audit log events for Actions",
+            "usage reports",
+            "the Actions performance metrics view"
+          ],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Policy levels",
+          "Allowing only verified actions",
+          "Requiring SHA pinning",
+          "Ruleset required workflow",
+          "Sharing actions from an internal repo",
+          "Runner group per team",
+          "Org secret repo access",
+          "Managing secrets via API",
+          "Audit log for workflow changes",
+          "Fork PR approval setting"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Govern a small organization",
+          "env": "github-ui",
+          "where": "GitHub UI",
+          "ui_share": "90%",
+          "minutes": 30,
+          "setup": "GitHub UI 90%, 30 min",
+          "steps": [
+            "In your free org, set the Actions policy to allow only GitHub-created actions and listed ones.",
+            "Watch a workflow that uses an unlisted action fail.",
+            "Add it to the list.",
+            "Create an org secret shared with two repos.",
+            "Add a ruleset that requires the CI workflow before merge.",
+            "Find the policy change in the audit log."
+          ],
+          "done_when": "the blocked run shows a policy error and the PR shows the required check.",
+          "cleanup": "None"
+        }
+      ]
+    },
+    {
+      "title": "Capstone and next steps",
+      "lessons": [
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Capstone brief: from commit to production",
+          "minutes": 4,
+          "after": "Plan the full capstone pipeline and know what each stage must prove",
+          "covers": [
+            "PR checks: lint, tests with a database, a matrix",
+            "image to GHCR",
+            "Terraform plan in the PR",
+            "OIDC deploy with an approval",
+            "attestation",
+            "release on a tag"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Capstone walk-through: the reference solution",
+          "minutes": 10,
+          "after": "Compare your pipeline with a reference solution and explain each design choice",
+          "covers": [
+            "the reference workflows file by file",
+            "why each permission, trigger and gate is there",
+            "common mistakes seen in submissions"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Interview questions on GitHub Actions",
+          "minutes": 5,
+          "after": "Answer ten common DevOps interview questions on GitHub Actions clearly and briefly",
+          "covers": [
+            "ten questions asked in DevOps interviews, with short model answers"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "What next: the GH-200 exam, AZ-400, and DevSecOps",
+          "minutes": 3,
+          "after": "Choose a next step: the GH-200 exam, AZ-400, or DevSecOps",
+          "covers": [
+            "how the GH-200 prep course builds on these lessons",
+            "where AZ-400 and DevSecOps go further"
+          ],
+          "show": "",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Choosing the right trigger for a scenario",
+          "Ordering a full pipeline's jobs with needs",
+          "Artifact vs cache in a given pipeline",
+          "Reading a matrix and predicting the jobs it creates",
+          "Starter workflow vs reusable workflow vs composite action",
+          "The permissions block a release job needs",
+          "OIDC instead of stored cloud keys",
+          "Spotting a script-injection risk",
+          "Gating production with an environment",
+          "Diagnosing a failed run from a log excerpt"
+        ],
+        "mixed": true
+      },
+      "labs": [
+        {
+          "title": "Capstone lab: Ship the sample app end to end",
+          "env": "github-ui",
+          "where": "UI",
+          "ui_share": "70%",
+          "minutes": 90,
+          "setup": "UI 70%, YAML and CLI 30%, about 90 min",
+          "steps": [
+            "Read the 12-item pass/fail checklist in the capstone repository.",
+            "Build the pull request checks: lint, tests with a Postgres service, and a small matrix.",
+            "On merge, build the image and push it to GitHub Container Registry tagged with the commit SHA.",
+            "Add a Terraform plan that comments on the pull request, and an apply gated by an environment.",
+            "Deploy with OIDC behind a required reviewer, then attest the build and verify the attestation.",
+            "Cut a release from a version tag with generated notes.",
+            "Tick each checklist item with evidence: a run link or a screenshot."
+          ],
+          "done_when": "All 12 checklist items are ticked, each with a run link or screenshot as evidence.",
+          "cleanup": "Delete the Azure resource group and app registration if you deployed to Azure, remove any self-hosted runner, and stop your Codespace."
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "code": "GH-200",
+    "domains": [
+      {
+        "tag": "D1",
+        "name": "Author and manage workflows",
+        "weight": "20-25%"
+      },
+      {
+        "tag": "D2",
+        "name": "Consume and troubleshoot workflows",
+        "weight": "15-20%"
+      },
+      {
+        "tag": "D3",
+        "name": "Author and maintain actions",
+        "weight": "15-20%"
+      },
+      {
+        "tag": "D4",
+        "name": "Manage GitHub Actions for the enterprise",
+        "weight": "20-25%"
+      },
+      {
+        "tag": "D5",
+        "name": "Secure and optimize automation",
+        "weight": "10-15%"
+      }
+    ]
+  },
+  "notes": [
+    "Exam domains: taken from Microsoft's official GH-200 study guide (page updated 30 Nov 2026, \"skills measured as of January 2026\", pass mark 700). Re-check before recording, because GitHub updates this guide often.",
+    "Fast-changing limits: the matrix job limit, reusable-workflow nesting limits and cache size limits change over time. The videos should point to the docs rather than state exact numbers, except the stable defaults (artifact retention 90 days).",
+    "Who pays for labs: All labs fit a free GitHub account. Lab 8 needs a free Azure account, the same one as in Azure Foundation. Codespaces' free monthly hours cover the course."
+  ],
+  "level": "beginner to intermediate",
+  "prerequisite_text": "Git and GitHub: Zero to Pro (basic commits and pull requests).",
+  "size": "12 sections, 62 lessons, about 5 hours of video, 12 quizzes (120 questions) and 11 labs (about 6.5 hours).",
+  "subtitle": "Automate build, test, release and deploy with GitHub Actions, and prepare for the GH-200 exam",
+  "project": "A small Node.js API with tests (the course sample app), taken from a first CI run to a container image on GitHub Container Registry and an approved, keyless deploy to Azure App Service",
+  "prerequisites": [
+    "git-for-beginners"
+  ],
+  "page": {
+    "description": "<p>Build real CI/CD pipelines with <strong>GitHub Actions</strong>, from your first workflow to a production deploy with approvals and no stored cloud keys. You start in the browser with a starter workflow, then learn triggers, jobs and expressions, outputs, artifacts and caching, matrix builds, hosted and self-hosted runners, reusable workflows and your own actions.</p><p>Security runs through the whole course: least-privilege tokens, OIDC to Azure and AWS, script injection, environments with approvals and artifact attestations. You finish with containers on GitHub Container Registry, Terraform plans in pull requests, automated releases, troubleshooting and cost, and the organization policies that keep many repositories safe. Every lesson is tagged with the GH-200 exam domain it covers.</p>",
+    "highlights": [
+      "Covers every skill in the GitHub Actions (GH-200) study guide",
+      "Short video lessons, each with written notes",
+      "A 10-question quiz with explained answers after every section",
+      "Guided labs in your own free GitHub account, mostly in the browser",
+      "Security first: least-privilege tokens, OIDC and safe triggers",
+      "A capstone pipeline from commit to production"
+    ],
+    "who_this_is_for": [
+      "Developers who want their tests, builds and deploys to run on every push",
+      "DevOps and platform engineers standardising CI/CD across many repositories",
+      "Anyone preparing for the GitHub Actions (GH-200) certification"
+    ],
+    "prerequisites": [
+      "Basic Git and GitHub: commits, branches and pull requests",
+      "Comfort with a terminal; no prior CI/CD experience needed",
+      "A free GitHub account (a free Azure account for one optional deploy lab)"
+    ],
+    "learning_outcomes": [
+      "Write workflows with the right triggers, jobs, conditions and expressions",
+      "Pass data between steps and jobs with outputs, artifacts and caches",
+      "Test across versions and operating systems with matrix builds",
+      "Choose and manage GitHub-hosted and self-hosted runners",
+      "Reuse automation with reusable workflows, templates and your own actions",
+      "Secure pipelines with least-privilege tokens, OIDC, environments and attestations",
+      "Ship container images, Terraform changes and releases from a pipeline",
+      "Troubleshoot failed runs, cut minutes and govern Actions across an organization"
+    ],
+    "seo_title": "CI/CD with GitHub Actions | Course and GH-200 Prep",
+    "seo_description": "Learn GitHub Actions from your first workflow to secure production deploys: triggers, matrix builds, runners, reusable workflows, custom actions, OIDC, environments and GH-200 exam tips.",
+    "tools": [
+      "GitHub Actions",
+      "GitHub",
+      "YAML",
+      "Docker",
+      "Terraform"
+    ]
+  },
+  "source": "approved sample SAMPLE-devops-continuous-integration-and-deployment.md (converted without an API call)"
+}

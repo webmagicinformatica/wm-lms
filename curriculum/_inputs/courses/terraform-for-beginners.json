@@ -1,0 +1,59 @@
+{
+ "slug": "terraform-for-beginners",
+ "title": "Terraform: Zero to Pro",
+ "status": "coming_soon",
+ "description": "HCL, providers, plan and apply, state and remote backends, modules, environments, import, testing, Terraform in CI and policy, on AWS, Azure and Google Cloud.",
+ "sections": [
+  {
+   "title": "Introduction",
+   "lessons": [
+    "What is Infrastructure as Code",
+    "Introduction to Terraform",
+    "Installation and setup of Terraform on Amazon Linux",
+    "Installation and setup of Terraform on Windows"
+   ]
+  },
+  {
+   "title": "Understanding Terraform Basics",
+   "lessons": [
+    "Write Terraform Configuration",
+    "Getting started: Creating EC2 with Terraform",
+    "Terraform variables",
+    "Working with Variables",
+    "Managing Resources using Terraform",
+    "Destroying Resource using Terraform"
+   ]
+  },
+  {
+   "title": "Terraform State Management",
+   "lessons": [
+    "Understanding Terraform state",
+    "Working with Terraform State"
+   ]
+  },
+  {
+   "title": "Terraform Modules",
+   "lessons": [
+    "Understanding Terraform Module",
+    "Creating a Terraform Module",
+    "Using a Terraform Module"
+   ]
+  },
+  {
+   "title": "Terraform Workspaces",
+   "lessons": [
+    "Understanding workspaces",
+    "Creating and managing workspaces"
+   ]
+  },
+  {
+   "title": "Real-world Examples and Case Studies",
+   "lessons": [
+    "Deploy serverless applications with AWS Lambda and API Gateway",
+    "Provision an EKS cluster",
+    "Manage Azure Virtual Machine Scale Sets with Terraform",
+    "Write a Review"
+   ]
+  }
+ ]
+}

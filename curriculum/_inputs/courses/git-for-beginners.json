@@ -1,0 +1,50 @@
+{
+ "slug": "git-for-beginners",
+ "title": "Git and GitHub: Zero to Pro",
+ "status": "coming_soon",
+ "description": "Commits, branches, merge and rebase, conflicts, pull requests and reviews, releases, keeping secrets out of Git, Codespaces and the GitHub CLI.",
+ "sections": [
+  {
+   "title": "Introduction to Version Control Systems and Git",
+   "lessons": [
+    "Overview Of Version Control Systems",
+    "Introduction To Git",
+    "Installing Git on different platforms",
+    "Configuring Git and setting up user information"
+   ]
+  },
+  {
+   "title": "Git Basics",
+   "lessons": [
+    "Understanding the Git workflow",
+    "Creating a new Git repository",
+    "Tracking changes with Git: staging and committing",
+    "Ignoring files with .gitignore"
+   ]
+  },
+  {
+   "title": "Working with Branches",
+   "lessons": [
+    "Introduction to Branches and Their Importance",
+    "Creating and switching branches",
+    "Merging branches",
+    "Resolving merge conflicts"
+   ]
+  },
+  {
+   "title": "Collaborating with Git",
+   "lessons": [
+    "Introduction To Remote Repo",
+    "Pushing Changes to Remote Repo"
+   ]
+  },
+  {
+   "title": "Advanced Git Concepts",
+   "lessons": [
+    "Git tags: creating and managing releases",
+    "Git stash: temporarily saving changes",
+    "Undoing changes with Git"
+   ]
+  }
+ ]
+}

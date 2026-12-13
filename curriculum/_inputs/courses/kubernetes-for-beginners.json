@@ -1,0 +1,70 @@
+{
+ "slug": "kubernetes-for-beginners",
+ "title": "Kubernetes: Zero to Pro",
+ "status": "coming_soon",
+ "description": "Architecture, kubectl, workloads, config and secrets, storage, ingress and Gateway API, Helm and Kustomize, autoscaling, RBAC, rollouts, troubleshooting and a managed cluster.",
+ "sections": [
+  {
+   "title": "Introduction",
+   "lessons": [
+    "Container Overview",
+    "Container Orchestration Overview",
+    "Kubernetes Architecture"
+   ]
+  },
+  {
+   "title": "Setting Up a Kubernetes Cluster",
+   "lessons": [
+    "Kubernetes Cluster Setup Options",
+    "Creating a Local Kubernetes Using Minikube",
+    "Deploying an EKS Cluster",
+    "Deploying an AKS Cluster",
+    "Deploying a GKE Cluster",
+    "Play with Kubernetes",
+    "Connecting to Kubernetes Cluster Using Kubectl"
+   ]
+  },
+  {
+   "title": "Kubernetes Workload Core Concepts",
+   "lessons": [
+    "Workload Overview",
+    "Creating a Pod",
+    "Creating a Pod with YAML",
+    "Workload Management in Kubernetes",
+    "Creating a Deployment",
+    "Scaling Pods with Deployment",
+    "Rolling Update & Rolling Back with Deployment",
+    "Creating a StatefulSet",
+    "Creating a DaemonSet",
+    "Creating a Job & CronJob",
+    "Namespaces Overview",
+    "Working with Namespaces",
+    "ConfigMaps & Secrets Overview",
+    "Working with ConfigMaps",
+    "Working with Secrets"
+   ]
+  },
+  {
+   "title": "Kubernetes Networking Core Concepts",
+   "lessons": [
+    "Kubernetes Networks Basics",
+    "Creating a ClusterIP",
+    "Exposing Workload Using NodePort",
+    "Exposing Workload Using LoadBalancer"
+   ]
+  },
+  {
+   "title": "Kubernetes Storage Core Concepts",
+   "lessons": [
+    "Kubernetes Storage Basics",
+    "Creating Storage for Workload"
+   ]
+  },
+  {
+   "title": "Real-World Examples and Case Studies",
+   "lessons": [
+    "Deploying WordPress and MySQL with Persistent Volumes"
+   ]
+  }
+ ]
+}
