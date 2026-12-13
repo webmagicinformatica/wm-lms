@@ -1,0 +1,279 @@
+"""The external video pipeline talking to the LMS (Phase 8d,
+docs/course-studio.md "Video pipeline (8d)").
+
+No user login: every request carries the pipeline token in X-Pipeline-Token
+(only its sha256 is stored, on the course studio settings row). The token can
+only claim lessons that need a video, get Blob upload links for them, attach
+a Blob or YouTube video to a lesson that has no other video, list empty
+coming-soon/draft courses and import an outline into one. It can't publish
+anything or change a lesson that already has a video. Works whether or not
+the AI course studio is switched on, and never calls an AI model.
+"""
+
+import asyncio
+import hmac
+import logging
+import uuid
+from datetime import datetime, timezone
+
+from fastapi import APIRouter, Body, Depends, Header, HTTPException, status
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+from app.core.rate_limit import rate_limit
+from app.database import get_db
+from app.models.course import Course, Lesson, LessonType, Section, SectionLesson, VideoProvider
+from app.models.course_studio import VideoPipelineLesson
+from app.schemas.video_pipeline import (
+    AttachBlob,
+    AttachIn,
+    AttachOut,
+    ClaimedLesson,
+    ClaimIn,
+    ClaimOut,
+    EmptyCourse,
+    OutlineIn,
+    OutlineOut,
+    OutlineSectionOut,
+    PipelineStatus,
+    ReleaseOut,
+    UploadOut,
+)
+from app.services import storage
+from app.services import video_pipeline as vp
+from app.services.course_studio.html import html_to_text, markdown_to_html
+from app.services.course_studio.settings import get_studio_settings
+
+log = logging.getLogger(__name__)
+
+_UNAUTHORISED = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Bad pipeline token")
+HAS_VIDEO = "This lesson already has a video."
+
+
+async def require_pipeline_token(
+    x_pipeline_token: str | None = Header(default=None), db: AsyncSession = Depends(get_db)
+) -> None:
+    if not x_pipeline_token:
+        raise _UNAUTHORISED
+    s = await get_studio_settings(db)
+    if not s.pipeline_token_hash:
+        raise _UNAUTHORISED
+    if not hmac.compare_digest(vp.hash_token(x_pipeline_token), s.pipeline_token_hash):
+        raise _UNAUTHORISED
+
+
+router = APIRouter(
+    prefix="/api/video-pipeline",
+    tags=["video-pipeline"],
+    dependencies=[Depends(rate_limit("video-pipeline", 3000, 3600)), Depends(require_pipeline_token)],
+)
+
+
+def _limit(scope: str, n: int):
+    return [Depends(rate_limit(f"video-pipeline-{scope}", n, 3600))]
+
+
+def _conflict(detail: str) -> HTTPException:
+    return HTTPException(status_code=status.HTTP_409_CONFLICT, detail=detail)
+
+
+async def _locked_lesson(db: AsyncSession, lesson_id: uuid.UUID) -> Lesson:
+    """The lesson, its row locked until the commit (claims skip it meanwhile)."""
+    lesson = await db.scalar(
+        select(Lesson).where(Lesson.id == lesson_id).with_for_update().execution_options(populate_existing=True)
+    )
+    if lesson is None:
+        raise HTTPException(status_code=404, detail="Lesson not found")
+    return lesson
+
+
+def _own_blob(lesson: Lesson) -> str | None:
+    """The lesson's current video when it is this lesson's pipeline Blob upload."""
+    return storage.pipeline_video_blob(lesson.video_url, lesson.id)
+
+
+def _check_can_attach(lesson: Lesson) -> str | None:
+    """409 unless the lesson has no video or its video is our own Blob upload;
+    returns that upload's blob name, if any."""
+    own = _own_blob(lesson)
+    if (lesson.video_url or "").strip() and own is None:
+        raise _conflict(HAS_VIDEO)
+    return own
+
+
+async def _row(db: AsyncSession, lesson_id: uuid.UUID) -> VideoPipelineLesson | None:
+    return await db.scalar(
+        select(VideoPipelineLesson).where(VideoPipelineLesson.lesson_id == lesson_id)
+        .execution_options(populate_existing=True)
+    )
+
+
+async def _delete_blobs(names: list[str]) -> None:
+    """Deletes blobs after the commit; a missing blob (or any storage
+    error) never undoes the attach."""
+    from azure.core.exceptions import ResourceNotFoundError
+
+    for name in dict.fromkeys(names):
+        try:
+            await asyncio.to_thread(storage.delete_blob, name)
+        except ResourceNotFoundError:
+            pass
+        except Exception as exc:  # noqa: BLE001
+            log.warning("video pipeline: couldn't delete blob %s: %s", name, exc)
+
+
+@router.post("/claim", response_model=ClaimOut, dependencies=_limit("claim", 120))
+async def claim(payload: ClaimIn | None = None, db: AsyncSession = Depends(get_db)) -> ClaimOut:
+    payload = payload or ClaimIn()
+    s = await get_studio_settings(db)
+    lessons = await vp.claim_lessons(db, s, payload.limit, payload.course_id)
+    return ClaimOut(lessons=[ClaimedLesson(**ls) for ls in lessons])
+
+
+@router.post("/lessons/{lesson_id}/release", response_model=ReleaseOut, dependencies=_limit("release", 600))
+async def release(lesson_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> ReleaseOut:
+    lesson = await _locked_lesson(db, lesson_id)
+    row = await _row(db, lesson_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="This lesson was never claimed.")
+    if row.status in ("blob", "youtube") and (lesson.video_url or "").strip():
+        raise _conflict("This lesson already has its video attached.")
+    row.status = "released"
+    await db.commit()
+    return ReleaseOut(released=True)
+
+
+@router.post("/lessons/{lesson_id}/upload", response_model=UploadOut, dependencies=_limit("upload", 600))
+async def upload(lesson_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> UploadOut:
+    lesson = await _locked_lesson(db, lesson_id)
+    _check_can_attach(lesson)
+    upload_id = uuid.uuid4()
+    video_blob, captions_blob = storage.pipeline_blob_names(lesson.id, upload_id)
+    try:
+        video_put_url = storage.blob_write_sas_url(video_blob, vp.UPLOAD_TTL)
+        captions_put_url = storage.blob_write_sas_url(captions_blob, vp.UPLOAD_TTL)
+    except (KeyError, ValueError) as exc:
+        log.error("video pipeline: storage not configured: %s", exc)
+        raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
+    now = datetime.now(timezone.utc)
+    row = await _row(db, lesson_id)
+    if row is None:
+        row = VideoPipelineLesson(lesson_id=lesson.id, claimed_at=now, status="claimed")
+        db.add(row)
+    row.upload_id = upload_id
+    row.updated_at = now
+    await db.commit()
+    return UploadOut(
+        upload_id=upload_id, video_put_url=video_put_url, captions_put_url=captions_put_url,
+        expires_at=now + vp.UPLOAD_TTL,
+    )
+
+
+@router.post("/lessons/{lesson_id}/attach", response_model=AttachOut, dependencies=_limit("attach", 600))
+async def attach(lesson_id: uuid.UUID, payload: AttachIn = Body(...), db: AsyncSession = Depends(get_db)) -> AttachOut:
+    lesson = await _locked_lesson(db, lesson_id)
+    own = _check_can_attach(lesson)
+    row = await _row(db, lesson_id)
+    now = datetime.now(timezone.utc)
+    to_delete: list[str] = []
+    if isinstance(payload, AttachBlob):
+        if row is None or row.upload_id != payload.upload_id:
+            raise _conflict("That upload_id isn't this lesson's latest upload. Ask for a new upload link.")
+        video_blob, _ = storage.pipeline_blob_names(lesson.id, payload.upload_id)
+        try:
+            video_url = storage.blob_public_url(video_blob)
+        except (KeyError, ValueError) as exc:
+            raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
+        if own and own != video_blob:  # an earlier upload this one replaces
+            to_delete += [own, own[:-4] + ".vtt"]
+        lesson.video_provider = VideoProvider.S3
+        row.status = "blob"
+    else:
+        video_url = f"https://www.youtube.com/watch?v={payload.youtube_id}"
+        if own:
+            to_delete += [own, own[:-4] + ".vtt"]
+        if row is not None and row.upload_id:
+            to_delete += list(storage.pipeline_blob_names(lesson.id, row.upload_id))
+        if row is None:
+            row = VideoPipelineLesson(lesson_id=lesson.id, claimed_at=now)
+            db.add(row)
+        lesson.video_provider = VideoProvider.YOUTUBE
+        row.status = "youtube"
+        row.youtube_id = payload.youtube_id
+    lesson.type = LessonType.VIDEO
+    lesson.video_url = video_url
+    if payload.duration_seconds is not None:
+        lesson.duration_seconds = payload.duration_seconds
+    row.attached_at = now
+    row.updated_at = now
+    await db.commit()
+    if to_delete:
+        await _delete_blobs(to_delete)
+    return AttachOut(attached=True, video_url=video_url)
+
+
+@router.get("/courses/empty", response_model=list[EmptyCourse], dependencies=_limit("courses", 120))
+async def empty_courses(db: AsyncSession = Depends(get_db)) -> list[EmptyCourse]:
+    courses = await db.scalars(
+        vp.empty_courses_query()
+        .options(selectinload(Course.tags), selectinload(Course.category))
+        .order_by(Course.created_at, Course.id)
+    )
+    return [
+        EmptyCourse(
+            course_id=c.id, title=c.title, slug=c.slug, status=c.status.value,
+            description=html_to_text(c.description), who_this_is_for=list(c.who_this_is_for or []),
+            prerequisites=list(c.prerequisites or []), learning_outcomes=list(c.learning_outcomes or []),
+            tags=[t.name for t in c.tags], category=c.category.name if c.category else None,
+        )
+        for c in courses
+    ]
+
+
+_NOT_EMPTY = "An outline can only be imported into a coming-soon or draft course that has no sections."
+
+
+@router.post(
+    "/courses/{course_id}/outline", response_model=OutlineOut, status_code=201, dependencies=_limit("outline", 60)
+)
+async def import_outline(course_id: uuid.UUID, payload: OutlineIn, db: AsyncSession = Depends(get_db)) -> OutlineOut:
+    course = await db.scalar(
+        select(Course).where(Course.id == course_id).with_for_update().execution_options(populate_existing=True)
+    )
+    if course is None:
+        raise HTTPException(status_code=404, detail="Course not found")
+    if course.status not in vp.OUTLINE_STATUSES:
+        raise _conflict(_NOT_EMPTY)
+    if await db.scalar(select(func.count()).select_from(Section).where(Section.course_id == course.id)):
+        raise _conflict(_NOT_EMPTY)
+    out: list[OutlineSectionOut] = []
+    for si, sec in enumerate(payload.sections):
+        section = Section(course_id=course.id, title=sec.title, order=si)
+        db.add(section)
+        await db.flush()
+        lesson_ids: list[uuid.UUID] = []
+        for pi, it in enumerate(sec.lessons):
+            lesson = Lesson(
+                instructor_id=course.instructor_id, title=it.title, type=LessonType.TEXT,
+                body_content=markdown_to_html(it.body_markdown).strip() or None,
+                duration_seconds=it.minutes * 60 if it.minutes else None,
+            )
+            db.add(lesson)
+            await db.flush()
+            # Lessons and quizzes share one order space in a section; even
+            # slots for lessons leave the odd one after each for a quiz.
+            db.add(SectionLesson(section_id=section.id, lesson_id=lesson.id, order=pi * 2))
+            lesson_ids.append(lesson.id)
+        out.append(OutlineSectionOut(id=section.id, title=section.title, lesson_ids=lesson_ids))
+    description = (payload.description_markdown or "").strip()
+    if description and not html_to_text(course.description).strip():
+        course.description = markdown_to_html(description).strip()
+    await db.commit()
+    return OutlineOut(sections=out)
+
+
+@router.get("/status", response_model=PipelineStatus, dependencies=_limit("status", 600))
+async def pipeline_status(db: AsyncSession = Depends(get_db)) -> PipelineStatus:
+    counts, _ = await vp.status_counts(db, await get_studio_settings(db))
+    return PipelineStatus(**counts)

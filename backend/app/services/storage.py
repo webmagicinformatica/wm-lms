@@ -151,13 +151,21 @@ VIDEO_READ_TTL = timedelta(hours=6)
 
 
 _UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
-# Only course studio renders are ever signed for playback: the container also
+# Only course studio renders and video pipeline uploads are ever signed for playback: the container also
 # holds backups and certificates, and lesson video URLs can be set by staff.
 _STUDIO_VIDEO = re.compile(rf"course-studio/{_UUID}/{_UUID}/{_UUID}\.mp4")
+# Phase 8d video pipeline uploads: video-pipeline/{lesson_id}/{upload_id}.mp4.
+_PIPELINE_VIDEO = re.compile(rf"video-pipeline/({_UUID})/{_UUID}\.mp4")
 
 
-def _studio_video_blob(url: str) -> str | None:
-    """The blob name of an unsigned course studio render in our container, else None."""
+def pipeline_blob_names(lesson_id: uuid.UUID | str, upload_id: uuid.UUID | str) -> tuple[str, str]:
+    """(video, captions) blob names of one video pipeline upload."""
+    base = f"video-pipeline/{uuid.UUID(str(lesson_id))}/{uuid.UUID(str(upload_id))}"
+    return f"{base}.mp4", f"{base}.vtt"
+
+
+def _own_blob_name(url: str) -> str | None:
+    """The blob name of an unsigned URL in our own container, else None."""
     if "?" in url or "#" in url:
         return None
     try:
@@ -167,12 +175,34 @@ def _studio_video_blob(url: str) -> str | None:
     prefix = f"{account_url}/{container}/"
     if not url.startswith(prefix):
         return None
-    name = url[len(prefix):]
-    return name if _STUDIO_VIDEO.fullmatch(name) else None
+    return url[len(prefix):]
+
+
+def pipeline_video_blob(url: str | None, lesson_id: uuid.UUID | str | None = None) -> str | None:
+    """The blob name of an unsigned video pipeline upload in our container
+    (for `lesson_id` only, when given), else None."""
+    name = _own_blob_name(url) if url else None
+    if name is None:
+        return None
+    m = _PIPELINE_VIDEO.fullmatch(name)
+    if m is None:
+        return None
+    if lesson_id is not None and m.group(1) != str(lesson_id).lower():
+        return None
+    return name
+
+
+def _studio_video_blob(url: str) -> str | None:
+    """The blob name of an unsigned course studio render or video pipeline
+    upload in our container, else None."""
+    name = _own_blob_name(url)
+    if name is None:
+        return None
+    return name if (_STUDIO_VIDEO.fullmatch(name) or _PIPELINE_VIDEO.fullmatch(name)) else None
 
 
 def playable_video_url(url: str | None) -> str | None:
-    """For a course studio render in our own container (video_provider S3),
+    """For a course studio render or video pipeline upload in our own container (video_provider S3),
     a read SAS URL the browser can play; any other URL
     (YouTube, Vimeo, external hosts, already-signed links) is returned as is.
     Never raises: without storage settings the URL comes back unchanged."""
@@ -188,9 +218,10 @@ def playable_video_url(url: str | None) -> str | None:
 
 
 def playable_captions_url(url: str | None) -> str | None:
-    """Read link for the WebVTT captions the course studio renderer uploads
-    next to a rendered lesson video (same blob name, .vtt instead of .mp4).
-    None for anything that isn't a course studio render in our own container."""
+    """Read link for the WebVTT captions the course studio renderer (or the
+    video pipeline) uploads next to a lesson video (same blob name, .vtt
+    instead of .mp4). None for anything that isn't a course studio render or
+    video pipeline upload in our own container."""
     name = _studio_video_blob(url) if url else None
     if name is None:
         return None

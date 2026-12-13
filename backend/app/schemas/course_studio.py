@@ -33,6 +33,10 @@ class StudioSettingsRead(BaseModel):
     render_enabled: bool
     has_github_token: bool
     has_render_secret: bool
+    # Phase 8d video pipeline (read-only token state; the token is never returned here).
+    has_pipeline_token: bool = False
+    pipeline_token_hint: str | None = None
+    pipeline_course_ids: list[UUID] = []
 
 
 class StudioSettingsWrite(BaseModel):
@@ -52,6 +56,8 @@ class StudioSettingsWrite(BaseModel):
     render_enabled: bool = False
     # Write-only. Omitted or null keeps the saved token; "" clears it.
     github_token: str | None = Field(default=None, max_length=500)
+    # Video pipeline priority (course ids, first = first). Omitted or null keeps the saved list.
+    pipeline_course_ids: list[UUID] | None = Field(default=None, max_length=200)
 
     @field_validator("main_model", "light_model", "brand_name")
     @classmethod
@@ -64,6 +70,10 @@ class StudioSettingsWrite(BaseModel):
 
 class RenderSecretOut(BaseModel):
     secret: str
+
+
+class PipelineTokenOut(BaseModel):
+    token: str
 
 
 class UsageByModel(BaseModel):

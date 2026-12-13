@@ -26,6 +26,7 @@ from app.schemas.course_studio import (
     JobDetail,
     JobListItem,
     OutlineUpdate,
+    PipelineTokenOut,
     RenderRequest,
     RenderSecretOut,
     StudioSettingsRead,
@@ -34,6 +35,8 @@ from app.schemas.course_studio import (
     UsageOut,
     UsageRecent,
 )
+from app.schemas.video_pipeline import AdminPipelineStatus, PipelineCourse
+from app.services import video_pipeline
 from app.services.course_studio import render
 from app.services.course_studio.costs import current_spend
 from app.services.course_studio.outputs import Outline, StepError, parse
@@ -68,6 +71,8 @@ async def _settings_read(db: AsyncSession, s: CourseStudioSettings) -> StudioSet
         brand_name=s.brand_name, style_notes=s.style_notes,
         render_repo=s.render_repo, render_workflow=s.render_workflow, render_enabled=s.render_enabled,
         has_github_token=bool(s.encrypted_github_token), has_render_secret=bool(s.encrypted_render_secret),
+        has_pipeline_token=bool(s.pipeline_token_hash), pipeline_token_hint=s.pipeline_token_hint if s.pipeline_token_hash else None,
+        pipeline_course_ids=video_pipeline.priority_ids(s),
     )
 
 
@@ -81,6 +86,12 @@ async def put_settings(payload: StudioSettingsWrite, _: User = Admin, db: AsyncS
     s = await get_studio_settings(db)
     if payload.provider_id is not None and await db.get(AIProvider, payload.provider_id) is None:
         raise HTTPException(status_code=422, detail="That AI connection no longer exists.")
+    if payload.pipeline_course_ids is not None:
+        ids = list(dict.fromkeys(payload.pipeline_course_ids))
+        found = set(await db.scalars(select(Course.id).where(Course.id.in_(ids)))) if ids else set()
+        if len(found) != len(ids):
+            raise HTTPException(status_code=422, detail="One of the video pipeline priority courses no longer exists.")
+        s.pipeline_course_ids = [str(i) for i in ids]
     s.enabled = payload.enabled
     s.provider_id = payload.provider_id
     s.main_model = payload.main_model
@@ -111,6 +122,35 @@ async def new_render_secret(_: User = Admin, db: AsyncSession = Depends(get_db))
     s.encrypted_render_secret = encrypt_secret(secret)
     await db.commit()
     return RenderSecretOut(secret=secret)
+
+
+# --- Video pipeline (Phase 8d) ---
+
+
+@router.post("/pipeline-token", response_model=PipelineTokenOut)
+async def new_pipeline_token(_: User = Admin, db: AsyncSession = Depends(get_db)) -> PipelineTokenOut:
+    """A new video pipeline token, shown once. Only its sha256 is kept; the
+    old token stops working straight away."""
+    s = await get_studio_settings(db)
+    token = video_pipeline.new_token()
+    s.pipeline_token_hash = video_pipeline.hash_token(token)
+    s.pipeline_token_hint = token[-4:]
+    await db.commit()
+    return PipelineTokenOut(token=token)
+
+
+@router.delete("/pipeline-token", status_code=204)
+async def revoke_pipeline_token(_: User = Admin, db: AsyncSession = Depends(get_db)) -> None:
+    s = await get_studio_settings(db)
+    s.pipeline_token_hash = None
+    s.pipeline_token_hint = None
+    await db.commit()
+
+
+@router.get("/pipeline-status", response_model=AdminPipelineStatus)
+async def pipeline_status(_: User = Admin, db: AsyncSession = Depends(get_db)) -> AdminPipelineStatus:
+    counts, courses = await video_pipeline.status_counts(db, await get_studio_settings(db))
+    return AdminPipelineStatus(**counts, courses=[PipelineCourse(**c) for c in courses])
 
 
 # --- Usage ---

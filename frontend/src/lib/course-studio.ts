@@ -27,11 +27,33 @@ export type StudioSettings = {
   render_enabled: boolean;
   has_github_token: boolean;
   has_render_secret: boolean;
+  /** Video pipeline (8d): whether a pipeline token is set, and its last 4 characters. */
+  has_pipeline_token: boolean;
+  pipeline_token_hint: string | null;
+  /** Courses whose lessons get videos first, in order. */
+  pipeline_course_ids: string[];
 };
 
-export type StudioSettingsInput = Omit<StudioSettings, "provider_name" | "has_github_token" | "has_render_secret"> & {
+export type StudioSettingsInput = Omit<
+  StudioSettings,
+  "provider_name" | "has_github_token" | "has_render_secret" | "has_pipeline_token" | "pipeline_token_hint" | "pipeline_course_ids"
+> & {
   /** Write-only: omit to keep the saved token, "" to clear it. */
   github_token?: string;
+  /** Omit to keep the saved priority list. */
+  pipeline_course_ids?: string[];
+};
+
+export type PipelineCourse = { id: string; title: string; status: string; remaining_lessons: number };
+
+/** GET /api/admin/course-studio/pipeline-status: the same numbers as the pipeline's /status, plus its courses. */
+export type PipelineStatus = {
+  claimed: number;
+  attached_blob: number;
+  attached_youtube: number;
+  remaining_lessons: number;
+  empty_courses: number;
+  courses: PipelineCourse[];
 };
 
 export type StudioUsage = {

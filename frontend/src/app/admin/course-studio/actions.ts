@@ -141,6 +141,55 @@ export async function saveStudioSettingsAction(input: StudioSettingsInput): Prom
   }
 }
 
+export async function generatePipelineTokenAction(): Promise<ActionResult<string>> {
+  try {
+    const r = await post<{ token: string }>("/pipeline-token");
+    refresh();
+    return { ok: true, data: r.token };
+  } catch (err) {
+    return handleActionError(err, "Couldn't generate the pipeline token.");
+  }
+}
+
+export async function revokePipelineTokenAction(): Promise<ActionResult> {
+  try {
+    await apiFetch(`${BASE}/pipeline-token`, { method: "DELETE" });
+    refresh();
+    return { ok: true, data: undefined };
+  } catch (err) {
+    return handleActionError(err, "Couldn't revoke the pipeline token.");
+  }
+}
+
+/** Saves only the video pipeline's course order: the other settings are sent back as they are saved now. */
+export async function savePipelineCoursesAction(courseIds: string[]): Promise<ActionResult<StudioSettings>> {
+  try {
+    const c = await apiFetch<StudioSettings>(`${BASE}/settings`);
+    const input: StudioSettingsInput = {
+      enabled: c.enabled,
+      provider_id: c.provider_id,
+      main_model: c.main_model,
+      light_model: c.light_model,
+      period_cap_inr: c.period_cap_inr,
+      daily_cap_inr: c.daily_cap_inr,
+      billing_day: c.billing_day,
+      usd_inr: c.usd_inr,
+      prices: c.prices,
+      brand_name: c.brand_name,
+      style_notes: c.style_notes,
+      render_repo: c.render_repo,
+      render_workflow: c.render_workflow,
+      render_enabled: c.render_enabled,
+      pipeline_course_ids: courseIds,
+    };
+    const s = await apiFetch<StudioSettings>(`${BASE}/settings`, { method: "PUT", body: JSON.stringify(input) });
+    refresh();
+    return { ok: true, data: s };
+  } catch (err) {
+    return handleActionError(err, "Couldn't save the course order.");
+  }
+}
+
 export async function generateRenderSecretAction(): Promise<ActionResult<string>> {
   try {
     const r = await post<{ secret: string }>("/settings/render-secret");
