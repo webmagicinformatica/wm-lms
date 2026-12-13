@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 140 | 2 | 3 | 21 |
+| 142 | 3 | 3 | 20 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -39,7 +39,6 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| P9-13 | **Listen to the Hindi sample** (Azure Foundation lesson 001, sent in chat 13 Dec): say OK, or the word and time of anything off. On OK it goes live and Claude writes Hindi for the other 41 lessons | Chat |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
 | Y-26 | **Export the old YouTube videos** (P8-27): takeout.google.com → deselect all → tick **YouTube and YouTube Music** → "All YouTube data included" → keep only **videos** → export once as .zip → put the download link (or the zip) where Claude can fetch it | Google Takeout |
@@ -147,8 +146,10 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P9-04 | in_progress | English + Hindi narration and captions per lesson, with a language picker in the player (plan: BLUEPRINT v19 9c) | Full stack | Claude |
 | P9-11 | done | 9c renderer: Hindi script files, `hm_psi` voice, Hindi uploads to the lesson's Hindi track, `only`/`dry_run` sample runs (renderer #9) | Pipeline | Claude |
 | P9-12 | done | 9c LMS: `lesson_video_tracks`, pipeline track upload/attach, `video_tracks` in lesson content, player language picker (#160) | Full stack | Claude |
-| P9-13 | blocked | 9c sample: Azure Foundation lesson 001 in Hindi, owner approves voice and Hinglish (sent 13 Dec; held from publishing by `"hold": true` until approved) | Review | You |
+| P9-13 | done | 9c sample: Azure Foundation lesson 001 in Hindi, owner approved (13 Dec); published by renderer run 49100761608 (renderer #11) | Review | You |
 | P9-14 | todo | 9c Hindi scripts for the other 41 Azure Foundation lessons, rendered by the daily run | Content | Claude |
+| P9-15 | in_progress | 9e Azure Foundation course page complete: copy, tools with icons, cover image, free preview, 15 quizzes × 10, guided labs in the learner's own Azure account (BLUEPRINT v20 9e) | Content | Claude |
+| P9-16 | done | Decision (owner, 13 Dec): Azure labs in the learner's own free Azure account; 10 questions per section quiz | Decision | You |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
 
 ## Phase 8 · AI course studio (owner: "click New course, it creates everything")
