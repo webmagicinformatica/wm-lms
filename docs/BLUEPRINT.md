@@ -593,6 +593,8 @@ longer draws captions; Azure Foundation re-made in one run.
 - **LMS.** `lesson_video_tracks` (lesson, lang, video, duration). The pipeline uploads to
   `…/lessons/{id}/tracks/hi/upload` and `…/tracks/hi/attach`, only next to the lesson's own pipeline video; a re-render
   replaces it and deletes the old files. Lesson content lists `video_tracks` with signed links.
+  Unlike English, a Hindi track needs no claim and has no 3-day lock: the daily run only renders a language once per
+  lesson (state `published.json`), so a replacement only happens when someone re-runs that file on purpose.
 - **Player.** An **EN / हि** button (only when a lesson has Hindi) opens a Language menu. Switching keeps the place:
   same chapter, same share of it (the two videos differ in length). The choice is remembered across lessons, and each
   language keeps its own resume point.

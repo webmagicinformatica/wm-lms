@@ -162,7 +162,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
     media.others.find((o) => o.lang === lang) ?? { ...media.en, lang: "en", label: "English" };
   const { src, captionsUrl, chaptersUrl } = active;
   const hasLanguages = media.others.length > 0;
-  const posKey = lessonId ? (lang === "en" ? resumeKey(lessonId) : `${resumeKey(lessonId)}:${lang}`) : null;
+  // With other languages, the file is only set after hydration, once the remembered language is known: otherwise
+  // the English file starts loading (and resuming) and is then thrown away.
+  const hydrated = useSyncExternalStore(noop, () => true, () => false);
+  const posKey = lessonId ? (active.lang === "en" ? resumeKey(lessonId) : `${resumeKey(lessonId)}:${active.lang}`) : null;
 
   const video = useRef<HTMLVideoElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -170,7 +173,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const restoreAt = useRef<{ t: number; play: boolean } | null>(null);
   const hideTimer = useRef<number | undefined>(undefined);
   const lastSaved = useRef(0);
-  const resumed = useRef(false);
+  // The resume key (language) the saved place was applied for: each language resumes once.
+  const resumedFor = useRef<string | null>(null);
   const pointerType = useRef<string>("mouse");
   const lastTap = useRef<{ time: number; zone: "left" | "mid" | "right"; idleBefore: boolean } | null>(null);
   const flashSeq = useRef(0);
@@ -389,7 +393,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     writeStore(PREF.lang, to);
     const v = video.current;
     if (!v || !started || !Number.isFinite(v.duration) || v.duration <= 0) {
-      resumed.current = false; // not started yet: that language's own saved place, if any
+      restoreAt.current = null; // not started yet: that language's own saved place, if any
       queueMicrotask(() => !cancelled && setLang(to));
       return () => {
         cancelled = true;
@@ -596,7 +600,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
       // A negative value is a share of the video (a language switch without chapters to map by).
       const t = restoreAt.current.t < 0 ? -restoreAt.current.t * v.duration : restoreAt.current.t;
       restoreAt.current = null;
-      resumed.current = true;
+      resumedFor.current = posKey;
       if (t > 0 && t < v.duration) {
         v.currentTime = t;
         setCurrent(t);
@@ -605,8 +609,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
       return;
     }
     // Resume where the learner stopped.
-    if (!resumed.current && posKey) {
-      resumed.current = true;
+    if (posKey && resumedFor.current !== posKey) {
+      resumedFor.current = posKey;
       const saved = Number(readStore(posKey));
       if (Number.isFinite(saved) && saved >= RESUME_MIN_S && saved < v.duration - RESUME_END_GAP_S) {
         v.currentTime = saved;
@@ -651,7 +655,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const v = video.current;
     const saved = posKey ? Number(readStore(posKey)) : NaN;
     const at = v && v.currentTime > 0 ? v.currentTime : Number.isFinite(saved) ? saved : 0;
-    restoreAt.current = { t: at, play: started };
+    // A language switch in progress keeps its mapped place.
+    restoreAt.current ??= { t: at, play: started };
     setFailure(null);
     setRecovering(true);
     router.refresh();
@@ -741,7 +746,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     >
       <video
         ref={video}
-        src={src}
+        src={hasLanguages && !hydrated ? undefined : src}
         playsInline
         preload="metadata"
         controlsList="nodownload noremoteplayback"
@@ -1008,7 +1013,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
               expanded={menu === "language"}
               controls={`${menuId}-menu`}
             >
-              <span className="min-w-[2.25rem] text-center text-[13px] font-bold">{active.lang === "en" ? "EN" : active.lang === "hi" ? "हि" : active.lang.toUpperCase()}</span>
+              <span lang={active.lang} className="min-w-[2.25rem] text-center text-[13px] font-bold">{active.lang === "en" ? "EN" : active.lang === "hi" ? "हि" : active.lang.toUpperCase()}</span>
             </CtrlButton>
           )}
           {captionsOk && (
@@ -1067,6 +1072,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
               items={[{ lang: "en", label: "English" }, ...media.others].map((o) => ({
                 key: o.lang,
                 label: o.label,
+                lang: o.lang,
                 hint: o.lang === "en" ? undefined : "Voice and captions",
                 checked: active.lang === o.lang,
                 onSelect: () => {

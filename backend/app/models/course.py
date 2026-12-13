@@ -177,7 +177,8 @@ class Lesson(Base):
     )
     # Other-language versions of video_url (Phase 9c: Hindi), loaded with the lesson.
     video_tracks: Mapped[list["LessonVideoTrack"]] = relationship(
-        back_populates="lesson", cascade="all, delete-orphan", lazy="selectin", order_by="LessonVideoTrack.lang"
+        back_populates="lesson", cascade="all, delete-orphan", passive_deletes=True, lazy="selectin",
+        order_by="LessonVideoTrack.lang",
     )
 
 

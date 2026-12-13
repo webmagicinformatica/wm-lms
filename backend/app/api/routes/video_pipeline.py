@@ -147,7 +147,7 @@ async def _row(db: AsyncSession, lesson_id: uuid.UUID) -> VideoPipelineLesson | 
 
 async def _delete_blobs(db: AsyncSession, names: list[str]) -> None:
     """Deletes pipeline blobs after the commit. Skips any file whose video a
-    lesson still points at; a missing blob (or any storage error) never
+    lesson or a language track still points at; a missing blob (or any storage error) never
     undoes the request."""
     from azure.core.exceptions import ResourceNotFoundError
 
@@ -158,6 +158,8 @@ async def _delete_blobs(db: AsyncSession, names: list[str]) -> None:
         except (KeyError, ValueError):
             return
         if await db.scalar(select(Lesson.id).where(Lesson.video_url == url).limit(1)):
+            continue
+        if await db.scalar(select(LessonVideoTrack.id).where(LessonVideoTrack.video_url == url).limit(1)):
             continue
         try:
             await asyncio.to_thread(storage.delete_blob, name)
