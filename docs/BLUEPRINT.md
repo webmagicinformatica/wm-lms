@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 22** · 13 Dec 2026
+**Version 23** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -616,6 +616,41 @@ are recorded once; also evaluate what to add (cloud certifications, the GitHub c
 - **Order:** core library and catalog decisions first, then domain outlines in parallel, then a cross-check
   for duplicates and exam-guide coverage, then the owner reviews before any recording.
 
+**9f · Courses written with the Claude API, shown as Coming soon (P9-21).** Improved before building (v23). Owner
+(13 Dec): each course gets a detailed outline, then for every lesson a narration script (renderer job) and written
+notes, every section quiz with **10 real questions**, every lab with full steps; written with the **Anthropic API,
+`claude-opus-5-5`, on the owner's key**; courses go on the site as **Coming soon with the full outline** before any
+video exists. Pilot first: `devops-continuous-integration-and-deployment` ("CI/CD with GitHub Actions", the approved
+sample); nothing runs on other courses until the owner says go.
+- **Where it runs.** A generator in the renderer repo (`tools/curriculum/`, Python + the `anthropic` SDK), run by
+  hand from its "Curriculum" GitHub workflow (inputs: course, stage `outline` / `content` / `all`, `dry_run` on by
+  default, `only`). It commits to a branch `curriculum/<slug>` and opens a PR; it never pushes to `main`. The key is
+  only the Actions secret `ANTHROPIC_API_KEY`: no key, a clear stop; a dry run prints the prompts and a token and
+  cost estimate without calling the API (pilot content ≈ US$21, or ≈ US$10.50 with the Batch API).
+- **Reuse.** Shared lessons (library ids such as `core-cicd.01`) are written once in `curriculum/_lessons/<id>/`
+  and reused by every course that lists them; course-only lessons are `<slug>.<nn>`; lessons already recorded in a
+  published course are linked, not rewritten. Cached prompts keep the writer guide and course outline cheap to resend.
+- **Quality gates before saving.** Renderer `validate-jobs --strict`, word counts, no "!", quiz rules (10
+  questions, 4 different options, no "all/none of the above", no letter references, correct answers spread evenly,
+  the longest option is not usually right), lab sections (before you start, steps, check your work, clean up).
+  A failed item is retried once with the problems listed, then reported in `REPORT.md`.
+- **Into the LMS.** `build-lms-bundle` writes one JSON file per course (page copy, sections, lessons with notes as
+  HTML, quizzes once written, labs). It is copied to `backend/app/scripts/data/outlines/<slug>.json` and imported by
+  the admin script `import_course_outline <slug> [--dry-run] [--replace]` from "Run a course setup script":
+  - New course → **COMING_SOON**; a DRAFT/ARCHIVED course becomes COMING_SOON; **a PUBLISHED status is never
+    changed**. Idempotent: sections by title, lessons by title inside their section, labs by title, the section
+    quiz by its title; re-runs update in place and keep ids. Lessons that already have a video keep it.
+  - `--replace` removes old sections, lessons, quizzes and labs that are not in the bundle, after a JSON backup
+    of the whole structure to Blob (`course-backups/`). It is refused for published courses, and refused (nothing
+    changed) when learner records (progress, bookmarks, notes, ratings, quiz attempts, community posts, video
+    pipeline rows) still point at what it would delete.
+- **Videos later.** After the import, the renderer's `assign-ids <slug>` matches lessons by title on the public
+  catalog API and writes `jobs/<slug>/<nnn>-<real id>.json` with `"hold": true`, which the daily render skips until
+  the owner approves (then the hold is removed and the lesson is claimed as usual).
+- **Course page.** A coming-soon course shows its full outline: every section with lessons, labs and quizzes, a
+  "what the course will include" strip (sections and lessons, planned length, labs, quizzes and questions) and
+  lesson lengths; the sidebar lists planned lessons rather than "readings".
+
 **9d · Streamlining review (P9-05):** a review page of every learner and admin area with what to cut, merge or
 hide (the old `/pricing` page selling Trial/Standard is the first item); the owner ticks, then it is built.
 
@@ -648,6 +683,7 @@ reference course:
 
 | Date | Decision |
 |---|---|
+| 13 Dec | **Course writing on the Anthropic API** (P9-21): `claude-opus-5-5` on the owner's own API key writes outlines, lesson scripts and notes, 10-question section quizzes and full labs, in the renderer's "Curriculum" workflow (dry run by default, output as a PR). This is a separate path from the studio's Azure-credit rule above. Courses go live as **Coming soon with the full outline**; pilot `devops-continuous-integration-and-deployment` first, other courses only when the owner says go. |
 | 13 Dec | Azure labs are UI-driven (70–80% portal, 20–30% CLI); Claude records them in the portal with identity blurred, and the steps follow the recordings. |
 | 13 Dec | Azure Foundation: guided labs in the learner's own free Azure account (Cloud Shell), and one 10-question quiz per section. |
 | 29 Nov | Jobs come only from companies' official public job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workable). No LinkedIn scraping, no Adzuna. Admin approves every job before it's published. |

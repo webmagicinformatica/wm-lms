@@ -1,0 +1,591 @@
+"""Imports a generated course outline bundle as a "Coming soon" course (P9-21).
+
+The bundle is written by the renderer's curriculum generator (`python -m tools.curriculum build-lms-bundle
+<slug>` in wm-course-renderer) and committed here as data/outlines/<slug>.json. It holds the course-page copy
+and every section with its lessons (notes as HTML, or an outline summary until the notes are written), the
+section quiz (10 questions, once written) and the labs (full guide, or the outline steps until written).
+
+What it does:
+- Creates the course, or updates it, with status COMING_SOON. A PUBLISHED course keeps its status, and its
+  structure is never replaced.
+- Sections are matched by title, lessons by section + lesson title, labs by title within the course, quizzes
+  by "<section>: Section Quiz" and their questions by position, so re-running updates everything in place and
+  keeps ids (and so learner progress). Lesson order: lessons, then labs, then the quiz.
+- A lesson that already has a video keeps its video, type and length; only its notes are updated (and only
+  when the bundle has real notes for it). A lesson marked "recorded" in the bundle (reused from a published
+  course) is linked to that course's existing lesson, not copied.
+- A quiz is only created once the bundle has its 10 questions.
+- Prints the lesson key -> lesson id mapping (the lesson model has no field for it; the renderer's
+  `assign-ids` matches lessons by title and keeps the mapping in curriculum/<slug>/ids.json).
+
+--replace (for coming-soon courses with old imported content): first writes a full JSON backup of the
+course's current structure to Blob (course-backups/...), then removes the sections, lessons, quizzes and
+labs that are not in the bundle. It refuses, changing nothing, when any learner record points at something
+it would remove (lesson progress, bookmarks, notes, ratings, community posts, quiz attempts, achievements,
+reference documents, video pipeline rows). Lessons or labs that are also used by another course are only
+unlinked from this one.
+
+--dry-run does everything in a transaction and rolls it back, printing what would change.
+
+Usage: python -m app.scripts.import_course_outline <slug> [--replace] [--dry-run]
+"""
+
+from __future__ import annotations
+
+import asyncio
+import datetime as dt
+import json
+import pathlib
+import secrets
+import sys
+from collections import Counter
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import selectinload
+
+from app.database import AsyncSessionLocal
+from app.models.achievement import Achievement
+from app.models.community import CommunityPost
+from app.models.course import (
+    Course,
+    CourseStatus,
+    Lesson,
+    LessonType,
+    Quiz,
+    QuizQuestion,
+    QuizQuestionType,
+    Section,
+    SectionLesson,
+    SectionQuiz,
+)
+from app.models.course_studio import VideoPipelineLesson
+from app.models.lab import CourseLabAttachment, Lab
+from app.models.lesson_bookmark import LessonBookmark
+from app.models.lesson_note import LessonNote
+from app.models.lesson_progress import LessonProgress
+from app.models.lesson_rating import LessonRating
+from app.models.quiz_attempt import QuizAttempt
+from app.models.reference_document import CourseReferenceDocAttachment
+from app.models.user import Role, User
+from app.services.storage import upload_bytes
+from app.services.taxonomy import update_mixed_tools
+
+DATA = pathlib.Path(__file__).parent / "data" / "outlines"
+PAGE_KEYS = ("description", "highlights", "who_this_is_for", "prerequisites", "learning_outcomes", "seo_title", "seo_description")
+
+
+class BundleError(ValueError):
+    pass
+
+
+def load_bundle(slug: str, path: pathlib.Path | None = None) -> dict:
+    path = path or DATA / f"{slug}.json"
+    if not path.exists():
+        raise BundleError(f"no bundle at {path}")
+    bundle = json.loads(path.read_text(encoding="utf-8"))
+    problems = check_bundle(bundle, slug)
+    if problems:
+        raise BundleError("bundle problems:\n  " + "\n  ".join(problems))
+    return bundle
+
+
+def check_bundle(b: dict, slug: str) -> list[str]:
+    errs: list[str] = []
+    if b.get("version") != 1:
+        errs.append("version must be 1")
+    if b.get("slug") != slug:
+        errs.append(f"slug is {b.get('slug')!r}, expected {slug!r}")
+    if not str(b.get("title", "")).strip() or len(b["title"]) > 255:
+        errs.append("title missing or longer than 255 characters")
+    sections = b.get("sections")
+    if not isinstance(sections, list) or not sections:
+        return errs + ["no sections"]
+    seen_sections: set[str] = set()
+    lab_titles: set[str] = set()
+    for si, s in enumerate(sections, start=1):
+        t = str(s.get("title", "")).strip()
+        if not t or len(t) > 255:
+            errs.append(f"section {si}: title missing or too long")
+        if t in seen_sections:
+            errs.append(f"section {si}: duplicate title {t!r}")
+        seen_sections.add(t)
+        seen: set[str] = set()
+        if not s.get("lessons"):
+            errs.append(f"section {si}: no lessons")
+        for li, l in enumerate(s.get("lessons", []), start=1):
+            lt = str(l.get("title", "")).strip()
+            if not lt or len(lt) > 255:
+                errs.append(f"section {si} lesson {li}: title missing or too long")
+            if lt in seen:
+                errs.append(f"section {si} lesson {li}: duplicate title {lt!r}")
+            seen.add(lt)
+            if not isinstance(l.get("minutes"), int) or not 1 <= l["minutes"] <= 60:
+                errs.append(f"section {si} lesson {li}: minutes must be 1 to 60")
+            if not str(l.get("html", "")).strip():
+                errs.append(f"section {si} lesson {li}: html is empty")
+            rf = l.get("reuse_from")
+            if rf is not None and not (rf.get("course") and rf.get("title")):
+                errs.append(f"section {si} lesson {li}: reuse_from needs course and title")
+        q = s.get("quiz")
+        if q is not None:
+            qs = q.get("questions") or []
+            if len(qs) != 10:
+                errs.append(f"section {si}: the quiz must have 10 questions")
+            for qi, x in enumerate(qs, start=1):
+                opts = x.get("options") or []
+                if len(opts) != 4 or len({o.strip() for o in opts}) != 4:
+                    errs.append(f"section {si} quiz question {qi}: needs 4 different options")
+                if not isinstance(x.get("correct"), int) or not 0 <= x["correct"] < 4:
+                    errs.append(f"section {si} quiz question {qi}: correct must be 0 to 3")
+                if not str(x.get("prompt", "")).strip() or not str(x.get("explanation", "")).strip():
+                    errs.append(f"section {si} quiz question {qi}: prompt and explanation are required")
+        for ki, lab in enumerate(s.get("labs", []), start=1):
+            lt = str(lab.get("title", "")).strip()
+            if not lt or len(lt) > 255 or not str(lab.get("html", "")).strip():
+                errs.append(f"section {si} lab {ki}: title and html are required")
+            if lt in lab_titles:
+                errs.append(f"section {si} lab {ki}: lab titles must be unique in the course")
+            lab_titles.add(lt)
+            if not isinstance(lab.get("minutes"), int) or not 5 <= lab["minutes"] <= 180:
+                errs.append(f"section {si} lab {ki}: minutes must be 5 to 180")
+    return errs
+
+
+def has_video(lesson: Lesson) -> bool:
+    return bool(lesson.video_url) or lesson.type == LessonType.VIDEO
+
+
+def quiz_title(section_title: str) -> str:
+    return f"{section_title}: Section Quiz"[:255]
+
+
+async def _load_course(db, slug: str) -> Course | None:
+    return await db.scalar(
+        select(Course)
+        .where(Course.slug == slug)
+        .options(
+            selectinload(Course.tools),
+            selectinload(Course.sections).selectinload(Section.lesson_links).selectinload(SectionLesson.lesson),
+            selectinload(Course.sections).selectinload(Section.quiz_links).selectinload(SectionQuiz.quiz).selectinload(Quiz.questions),
+            selectinload(Course.lab_attachments).selectinload(CourseLabAttachment.lab),
+        )
+        .execution_options(populate_existing=True)
+    )
+
+
+# ---------------------------------------------------------------------------------------------
+# --replace: what goes, who still needs it, and the backup
+# ---------------------------------------------------------------------------------------------
+
+
+def removal_plan(course: Course, bundle: dict) -> dict:
+    """What --replace would remove: sections not in the bundle (with everything in them), and in kept sections
+    the lessons, quizzes and labs that are not in the bundle."""
+    keep_sections = {s["title"]: s for s in bundle["sections"]}
+    keep_labs = {lab["title"] for s in bundle["sections"] for lab in s.get("labs", [])}
+    plan = {"sections": [], "lesson_links": [], "quiz_links": [], "lab_attachments": []}
+    for section in course.sections:
+        spec = keep_sections.get(section.title)
+        if spec is None:
+            plan["sections"].append(section)
+            plan["lesson_links"] += list(section.lesson_links)
+            plan["quiz_links"] += list(section.quiz_links)
+            continue
+        titles = {l["title"] for l in spec["lessons"]}
+        plan["lesson_links"] += [link for link in section.lesson_links if link.lesson.title not in titles]
+        qt = quiz_title(spec["title"])
+        plan["quiz_links"] += [link for link in section.quiz_links if link.quiz.title != qt]
+    plan["lab_attachments"] = [a for a in course.lab_attachments if a.lab.title not in keep_labs]
+    return plan
+
+
+async def learner_refs(db, lesson_ids: list, quiz_ids: list, section_ids: list) -> Counter:
+    """Learner (and other) records that point at things --replace would delete."""
+    found: Counter = Counter()
+    checks = [
+        ("lesson progress", LessonProgress, LessonProgress.lesson_id, lesson_ids),
+        ("lesson bookmarks", LessonBookmark, LessonBookmark.lesson_id, lesson_ids),
+        ("lesson notes", LessonNote, LessonNote.lesson_id, lesson_ids),
+        ("lesson ratings", LessonRating, LessonRating.lesson_id, lesson_ids),
+        ("community posts", CommunityPost, CommunityPost.lesson_id, lesson_ids),
+        ("video pipeline rows", VideoPipelineLesson, VideoPipelineLesson.lesson_id, lesson_ids),
+        ("quiz attempts", QuizAttempt, QuizAttempt.quiz_id, quiz_ids),
+        ("achievements", Achievement, Achievement.quiz_id, quiz_ids),
+        ("reference document attachments", CourseReferenceDocAttachment, CourseReferenceDocAttachment.section_id, section_ids),
+    ]
+    for name, model, col, ids in checks:
+        if ids:
+            n = await db.scalar(select(func.count()).select_from(model).where(col.in_(ids)))
+            if n:
+                found[name] = n
+    return found
+
+
+def snapshot(course: Course) -> dict:
+    """The course's whole structure as JSON (for the backup before --replace)."""
+
+    def lesson(l: Lesson) -> dict:
+        return {
+            "id": str(l.id), "title": l.title, "type": l.type.value, "video_url": l.video_url,
+            "video_provider": l.video_provider.value if l.video_provider else None, "youtube_url": l.youtube_url,
+            "body_content": l.body_content, "duration_seconds": l.duration_seconds, "is_preview": l.is_preview,
+        }
+
+    return {
+        "course": {"id": str(course.id), "slug": course.slug, "title": course.title, "status": course.status.value,
+                   **{k: getattr(course, k) for k in PAGE_KEYS}},
+        "sections": [
+            {
+                "id": str(s.id), "title": s.title, "order": s.order,
+                "lessons": [{"order": link.order, **lesson(link.lesson)} for link in sorted(s.lesson_links, key=lambda x: x.order)],
+                "quizzes": [
+                    {"order": link.order, "id": str(link.quiz.id), "title": link.quiz.title, "description": link.quiz.description,
+                     "questions": [{"type": q.type.value, "prompt": q.prompt, "data": q.data, "explanation": q.explanation, "order": q.order}
+                                   for q in sorted(link.quiz.questions, key=lambda x: x.order)]}
+                    for link in sorted(s.quiz_links, key=lambda x: x.order)
+                ],
+            }
+            for s in sorted(course.sections, key=lambda x: x.order)
+        ],
+        "labs": [
+            {"id": str(a.lab.id), "section_id": str(a.section_id) if a.section_id else None, "order": a.order, "title": a.lab.title,
+             "description": a.lab.description, "duration_seconds": a.lab.duration_seconds}
+            for a in course.lab_attachments
+        ],
+        "taken": dt.datetime.now(dt.UTC).isoformat(),
+    }
+
+
+async def backup(course: Course) -> str:
+    data = json.dumps(snapshot(course), ensure_ascii=False, indent=1).encode("utf-8")
+    stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
+    name = f"course-backups/{course.slug}-{stamp}-{secrets.token_hex(6)}.json"
+    await asyncio.to_thread(upload_bytes, name, data, "application/json")
+    return name
+
+
+async def _used_elsewhere(db, model, col, ids: list, keep_ids: set) -> set:
+    """Ids (lesson or lab) that are linked from rows other than `keep_ids` (i.e. another course or section)."""
+    if not ids:
+        return set()
+    rows = await db.execute(select(col, model.id).where(col.in_(ids)))
+    return {ref for ref, row_id in rows.all() if row_id not in keep_ids}
+
+
+async def apply_removals(db, plan: dict) -> Counter:
+    removed: Counter = Counter()
+    link_ids = {link.id for link in plan["lesson_links"]}
+    lesson_ids = list({link.lesson_id for link in plan["lesson_links"]})
+    shared_lessons = await _used_elsewhere(db, SectionLesson, SectionLesson.lesson_id, lesson_ids, link_ids)
+    for link in plan["lesson_links"]:
+        await db.delete(link)
+        removed["lesson links"] += 1
+    await db.flush()
+    for lid in lesson_ids:
+        if lid in shared_lessons:
+            continue
+        lesson = await db.get(Lesson, lid, options=(selectinload(Lesson.section_links), selectinload(Lesson.resources)))
+        if lesson is not None:
+            await db.delete(lesson)
+            removed["lessons"] += 1
+
+    qlink_ids = {link.id for link in plan["quiz_links"]}
+    quiz_ids = list({link.quiz_id for link in plan["quiz_links"]})
+    shared_quizzes = await _used_elsewhere(db, SectionQuiz, SectionQuiz.quiz_id, quiz_ids, qlink_ids)
+    for link in plan["quiz_links"]:
+        await db.delete(link)
+    await db.flush()
+    for qid in quiz_ids:
+        if qid in shared_quizzes:
+            continue
+        quiz = await db.get(Quiz, qid, options=(selectinload(Quiz.questions), selectinload(Quiz.section_links), selectinload(Quiz.resources)))
+        if quiz is not None:
+            await db.delete(quiz)
+            removed["quizzes"] += 1
+
+    att_ids = {a.id for a in plan["lab_attachments"]}
+    lab_ids = list({a.lab_id for a in plan["lab_attachments"]})
+    shared_labs = await _used_elsewhere(db, CourseLabAttachment, CourseLabAttachment.lab_id, lab_ids, att_ids)
+    for a in plan["lab_attachments"]:
+        await db.delete(a)
+        removed["lab attachments"] += 1
+    await db.flush()
+    for lab_id in lab_ids:
+        if lab_id in shared_labs:
+            continue
+        lab = await db.get(Lab, lab_id, options=(selectinload(Lab.course_links), selectinload(Lab.resources)))
+        if lab is not None:
+            await db.delete(lab)
+            removed["labs"] += 1
+
+    # labs the bundle keeps but that sit in a section that goes: detach from the section first (the import
+    # puts them back in the right one)
+    gone = {s.id for s in plan["sections"]}
+    for a in await db.scalars(select(CourseLabAttachment).where(CourseLabAttachment.section_id.in_(gone))) if gone else []:
+        a.section_id = None
+    await db.flush()
+    for s in plan["sections"]:
+        # reload so the cascade sees the links as they are now (the old ones were deleted above)
+        s = await db.get(Section, s.id, options=(selectinload(Section.lesson_links), selectinload(Section.quiz_links)), populate_existing=True)
+        await db.delete(s)
+        removed["sections"] += 1
+    await db.flush()
+    return removed
+
+
+# ---------------------------------------------------------------------------------------------
+# Import
+# ---------------------------------------------------------------------------------------------
+
+
+async def _owner_id(db, course: Course | None):
+    if course is not None:
+        return course.instructor_id
+    ref = await db.scalar(select(Course).where(Course.slug == "ai-for-beginners"))
+    if ref is not None:
+        return ref.instructor_id
+    owner = await db.scalar(select(User.id).where(User.role == Role.ADMIN).limit(1))
+    if owner is None:
+        raise SystemExit("no admin user found to own the course; run the seed first")
+    return owner
+
+
+async def _find_recorded(db, rf: dict) -> Lesson | None:
+    return await db.scalar(
+        select(Lesson)
+        .join(SectionLesson, SectionLesson.lesson_id == Lesson.id)
+        .join(Section, Section.id == SectionLesson.section_id)
+        .join(Course, Course.id == Section.course_id)
+        .where(Course.slug == rf["course"], Lesson.title == rf["title"])
+        .limit(1)
+    )
+
+
+async def import_outline(slug: str, *, replace: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print) -> dict:
+    bundle = bundle if bundle is not None else load_bundle(slug)
+    problems = check_bundle(bundle, slug)
+    if problems:
+        raise BundleError("bundle problems:\n  " + "\n  ".join(problems))
+    stats: Counter = Counter()
+    mapping: dict[str, str] = {}
+    async with AsyncSessionLocal() as db:
+        course = await _load_course(db, slug)
+        owner_id = await _owner_id(db, course)
+
+        if course is not None and course.status == CourseStatus.PUBLISHED and replace:
+            raise SystemExit(f"{slug} is PUBLISHED: --replace is refused for published courses (nothing changed)")
+
+        if replace and course is not None:
+            plan = removal_plan(course, bundle)
+            lesson_ids = list({link.lesson_id for link in plan["lesson_links"]})
+            quiz_ids = list({link.quiz_id for link in plan["quiz_links"]})
+            section_ids = [s.id for s in plan["sections"]]
+            refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids)
+            if refs:
+                detail = ", ".join(f"{n} {name}" for name, n in refs.most_common())
+                raise SystemExit(
+                    f"refused: --replace would remove {len(lesson_ids)} lessons, {len(quiz_ids)} quizzes and {len(section_ids)} sections "
+                    f"that learner records still point at ({detail}). Nothing changed."
+                )
+            if dry_run:
+                log(f"dry run: would back up the current structure ({len(course.sections)} sections) to Blob first")
+            else:
+                name = await backup(course)
+                log(f"backup: {name}")
+            removed = await apply_removals(db, plan)
+            stats.update({f"removed {k}": v for k, v in removed.items()})
+            await db.flush()
+            course = await _load_course(db, slug)
+
+        created = course is None
+        if created:
+            course = Course(title=bundle["title"], slug=slug, instructor_id=owner_id, status=CourseStatus.COMING_SOON,
+                            included_in_subscription=True, certificate_enabled=True, highlights=[], includes=[],
+                            who_this_is_for=[], prerequisites=[], learning_outcomes=[])
+            db.add(course)
+            await db.flush()
+            await db.refresh(course, attribute_names=["tools", "sections", "lab_attachments"])
+            stats["course created"] += 1
+        course.title = bundle["title"]
+        if course.status != CourseStatus.PUBLISHED and course.status != CourseStatus.COMING_SOON:
+            log(f"status {course.status.value} -> COMING_SOON")
+            course.status = CourseStatus.COMING_SOON
+        page = bundle.get("page") or {}
+        for key in PAGE_KEYS:
+            if page.get(key):
+                setattr(course, key, page[key])
+        if page.get("tools"):
+            tools = await update_mixed_tools(db, list(course.tools), page["tools"], None)
+            if tools is not None:
+                course.tools = tools
+
+        sections_by_title = {s.title: s for s in course.sections}
+        shared_lessons, shared_labs = await _shared_with_other_courses(db, course)
+        labs_by_title = {a.lab.title: a for a in course.lab_attachments}
+        labs_seen_before = set(labs_by_title)
+        n_sections = len(bundle["sections"])
+        for s_order, spec in enumerate(bundle["sections"]):
+            section = sections_by_title.pop(spec["title"], None)
+            if section is None:
+                section = Section(course_id=course.id, title=spec["title"], order=s_order)
+                db.add(section)
+                await db.flush()
+                await db.refresh(section, attribute_names=["lesson_links", "quiz_links"])
+                stats["sections new"] += 1
+            section.order = s_order
+            links = {link.lesson.title: link for link in section.lesson_links}
+            order = 0
+            for lspec in spec["lessons"]:
+                link = links.pop(lspec["title"], None)
+                rf = lspec.get("reuse_from")
+                if link is None:
+                    lesson = await _find_recorded(db, rf) if rf else None
+                    if lesson is not None:
+                        stats["lessons linked from " + rf["course"]] += 1
+                    else:
+                        if rf:
+                            log(f"warning: {lspec['title']!r} was not found in {rf['course']}; added as a new lesson instead")
+                            stats["recorded lessons not found (added as new)"] += 1
+                        lesson = Lesson(instructor_id=owner_id, title=lspec["title"], type=LessonType.TEXT, is_preview=False)
+                        db.add(lesson)
+                        await db.flush()
+                        stats["lessons new"] += 1
+                        _fill_lesson(lesson, lspec)
+                    link = SectionLesson(section_id=section.id, lesson_id=lesson.id, order=order)
+                    db.add(link)
+                else:
+                    lesson = link.lesson
+                    if rf or lesson.id in shared_lessons:
+                        # a lesson linked from (or also used by) another course: never edited from here
+                        stats["shared lessons left as they are"] += 1
+                    elif has_video(lesson):
+                        if lspec.get("notes"):
+                            lesson.body_content = lspec["html"]
+                        stats["lessons with a video kept"] += 1
+                    else:
+                        _fill_lesson(lesson, lspec)
+                        stats["lessons updated"] += 1
+                link.order = order
+                order += 1
+                if lspec.get("key"):
+                    mapping[lspec["key"]] = str(lesson.id)
+            for title, link in links.items():
+                link.order = order
+                order += 1
+                stats["lessons not in the bundle (left in place)"] += 1
+                log(f"note: lesson {spec['title']!r} / {title!r} is not in the bundle; left in place (use --replace to remove it)")
+
+            for lab_spec in spec.get("labs", []):
+                attachment = labs_by_title.get(lab_spec["title"])
+                if attachment is None:
+                    lab = Lab(instructor_id=owner_id, title=lab_spec["title"])
+                    db.add(lab)
+                    await db.flush()
+                    attachment = CourseLabAttachment(course_id=course.id, lab_id=lab.id, section_id=section.id, order=order)
+                    db.add(attachment)
+                    labs_by_title[lab_spec["title"]] = attachment
+                    stats["labs new"] += 1
+                else:
+                    lab = attachment.lab
+                if lab.id in shared_labs:
+                    stats["shared labs left as they are"] += 1
+                else:
+                    if lab_spec["title"] in labs_seen_before:
+                        stats["labs updated"] += 1
+                    lab.description = lab_spec["html"]
+                    lab.duration_seconds = lab_spec["minutes"] * 60
+                attachment.section_id = section.id
+                attachment.order = order
+                order += 1
+
+            qspec = spec.get("quiz")
+            if qspec:
+                qt = qspec.get("title") or quiz_title(spec["title"])
+                qlink = next((q for q in section.quiz_links if q.quiz.title == qt), None)
+                if qlink is None:
+                    quiz = Quiz(instructor_id=owner_id, title=qt)
+                    db.add(quiz)
+                    await db.flush()
+                    qlink = SectionQuiz(section_id=section.id, quiz_id=quiz.id, order=order)
+                    db.add(qlink)
+                    stats["quizzes new"] += 1
+                else:
+                    quiz = qlink.quiz
+                    stats["quizzes updated"] += 1
+                qlink.order = order
+                order += 1
+                quiz.description = f"Ten questions on “{spec['title']}”, each answer explained."
+                quiz.duration_seconds = 15 * 60
+                old = sorted((await db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id))).all(), key=lambda q: q.order)
+                for q_order, q in enumerate(qspec["questions"]):
+                    row = old[q_order] if q_order < len(old) else QuizQuestion(quiz_id=quiz.id)
+                    row.type = QuizQuestionType.MCQ
+                    row.prompt = q["prompt"]
+                    row.data = {"options": q["options"], "correct_index": q["correct"]}
+                    row.explanation = q["explanation"]
+                    row.order = q_order
+                    if q_order >= len(old):
+                        db.add(row)
+                    stats["questions"] += 1
+            for qlink in section.quiz_links:
+                if qlink.order < order and (not qspec or qlink.quiz.title != (qspec.get("title") or quiz_title(spec["title"]))):
+                    qlink.order = order  # an older quiz in the section goes last
+                    order += 1
+        for i, (title, section) in enumerate(sections_by_title.items()):
+            section.order = n_sections + i
+            stats["sections not in the bundle (left in place)"] += 1
+            log(f"note: section {title!r} is not in the bundle; left in place (use --replace to remove it)")
+
+        await db.flush()
+        status_name = course.status.value
+        if dry_run:
+            await db.rollback()
+        else:
+            await db.commit()
+    log(json.dumps({"lesson_ids": dict(sorted(mapping.items()))}, ensure_ascii=False))
+    verb = "would import" if dry_run else ("created" if created else "updated")
+    log(f"{verb} {slug} ({status_name}): " + ", ".join(f"{v} {k}" for k, v in sorted(stats.items())))
+    log(f"page: /courses/{slug}")
+    return {"stats": dict(stats), "mapping": mapping, "created": created}
+
+
+async def _shared_with_other_courses(db, course: Course) -> tuple[set, set]:
+    """Lesson and lab ids of this course that another course also uses (editing them would change that course)."""
+    lesson_ids = [link.lesson_id for s in course.sections for link in s.lesson_links]
+    lab_ids = [a.lab_id for a in course.lab_attachments]
+    lessons: set = set()
+    labs: set = set()
+    if lesson_ids:
+        rows = await db.execute(
+            select(SectionLesson.lesson_id).join(Section, Section.id == SectionLesson.section_id)
+            .where(SectionLesson.lesson_id.in_(lesson_ids), Section.course_id != course.id)
+        )
+        lessons = {r[0] for r in rows.all()}
+    if lab_ids:
+        rows = await db.execute(
+            select(CourseLabAttachment.lab_id).where(CourseLabAttachment.lab_id.in_(lab_ids), CourseLabAttachment.course_id != course.id)
+        )
+        labs = {r[0] for r in rows.all()}
+    return lessons, labs
+
+
+def _fill_lesson(lesson: Lesson, spec: dict) -> None:
+    lesson.type = LessonType.TEXT
+    lesson.body_content = spec["html"]
+    lesson.duration_seconds = spec["minutes"] * 60
+
+
+def main(argv: list[str]) -> None:
+    args = [a for a in argv if not a.startswith("--")]
+    flags = {a for a in argv if a.startswith("--")}
+    unknown = flags - {"--replace", "--dry-run"}
+    if len(args) != 1 or unknown:
+        raise SystemExit("usage: python -m app.scripts.import_course_outline <slug> [--replace] [--dry-run]")
+    try:
+        asyncio.run(import_outline(args[0], replace="--replace" in flags, dry_run="--dry-run" in flags))
+    except BundleError as e:
+        raise SystemExit(str(e)) from e
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

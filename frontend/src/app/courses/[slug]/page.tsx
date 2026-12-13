@@ -17,7 +17,7 @@ import { ReviewStack } from "@/components/reviews/review-stack";
 import { TalkToAdvisorCard } from "@/components/talk-to-advisor-card";
 import { InstructorCard } from "@/components/brand/instructor-card";
 import { getHomepageSettings } from "@/lib/homepage-settings";
-import { formatDuration } from "@/lib/format";
+import { formatCompactDuration, formatDuration } from "@/lib/format";
 import {
   BeakerIcon,
   BroadcastIcon,
@@ -243,6 +243,8 @@ export default async function CourseDetailPage({
   }
 
   const includesList: { icon: React.ReactNode; label: string }[] = [];
+  // Coming-soon courses: what is planned, so the full outline reads as a real course before launch.
+  const plannedStrip: { icon: React.ReactNode; label: string; value: string }[] = [];
   const videoLessons = course.sections.reduce((sum, s) => sum + s.lessons.filter((l) => l.type === "VIDEO").length, 0);
   const readings = totalLessons - videoLessons;
   const quizCount = course.sections.reduce((sum, s) => sum + s.quizzes.length, 0);
@@ -250,11 +252,25 @@ export default async function CourseDetailPage({
     (sum, s) => sum + s.lessons.reduce((t, l) => t + (l.type === "VIDEO" ? (l.duration_seconds ?? 0) : 0), 0),
     0,
   );
-  if (videoLessons > 0) {
+  const lessonSeconds = course.sections.reduce(
+    (sum, s) => sum + s.lessons.reduce((t, l) => t + (l.duration_seconds ?? 0), 0),
+    0,
+  );
+  const labCount = course.labs.length;
+  const questionCount = course.sections.reduce(
+    (sum, s) => sum + s.quizzes.reduce((t, q) => t + q.question_count, 0),
+    0,
+  );
+  if (comingSoon && totalLessons > 0) {
+    // A coming-soon course lists its planned lessons (most aren't recorded yet), so don't call them readings.
+    const time = lessonSeconds >= 1800 ? ` (about ${formatDuration(lessonSeconds)})` : "";
+    includesList.push({ icon: <PlayCircleIcon />, label: `${totalLessons} lesson${totalLessons === 1 ? "" : "s"}${time}` });
+  }
+  if (!comingSoon && videoLessons > 0) {
     const hours = videoSeconds >= 1800 ? ` (${formatDuration(videoSeconds)})` : "";
     includesList.push({ icon: <PlayCircleIcon />, label: `${videoLessons} video lesson${videoLessons === 1 ? "" : "s"}${hours}` });
   }
-  if (readings > 0) {
+  if (!comingSoon && readings > 0) {
     includesList.push({ icon: <LayersIcon />, label: `${readings} reading${readings === 1 ? "" : "s"}` });
   }
   const practiceLabs = course.labs.filter(isPracticeLab).length;
@@ -269,13 +285,32 @@ export default async function CourseDetailPage({
     });
   }
   if (quizCount > 0) {
-    includesList.push({ icon: <QuizIcon />, label: `${quizCount} quiz${quizCount === 1 ? "" : "zes"}` });
+    const questions = questionCount > 0 ? ` (${questionCount} questions)` : "";
+    includesList.push({ icon: <QuizIcon />, label: `${quizCount} quiz${quizCount === 1 ? "" : "zes"}${questions}` });
   }
   if (course.reference_documents.length > 0) {
     includesList.push({
       icon: <LayersIcon />,
       label: `${course.reference_documents.length} reference document${course.reference_documents.length === 1 ? "" : "s"}`,
     });
+  }
+  if (comingSoon && totalLessons > 0) {
+    plannedStrip.push({
+      icon: <LayersIcon />,
+      label: "Curriculum",
+      value: `${course.sections.length} section${course.sections.length === 1 ? "" : "s"} · ${totalLessons} lesson${totalLessons === 1 ? "" : "s"}`,
+    });
+    if (duration) plannedStrip.push({ icon: <ClockIcon />, label: "Planned length", value: `About ${duration}` });
+    if (labCount > 0) {
+      plannedStrip.push({ icon: <BeakerIcon />, label: "Hands-on", value: `${labCount} lab${labCount === 1 ? "" : "s"}` });
+    }
+    if (quizCount > 0) {
+      plannedStrip.push({
+        icon: <QuizIcon />,
+        label: "Quizzes",
+        value: `${quizCount} · ${questionCount} question${questionCount === 1 ? "" : "s"}`,
+      });
+    }
   }
   // Extra bullets from the course editor (Course details > This course includes).
   for (const extra of course.includes ?? []) {
@@ -616,6 +651,27 @@ export default async function CourseDetailPage({
               </div>
             )}
 
+            {comingSoon && plannedStrip.length > 0 && (
+              <section
+                aria-label="What the course will include"
+                className={`grid grid-cols-2 gap-3 rounded-2xl border border-border bg-surface p-3 shadow-sm sm:p-4 ${
+                  plannedStrip.length >= 4 ? "sm:grid-cols-4" : plannedStrip.length === 3 ? "sm:grid-cols-3" : ""
+                }`}
+              >
+                {plannedStrip.map((item) => (
+                  <div key={item.label} className="flex min-w-0 items-center gap-3">
+                    <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent sm:flex">
+                      {item.icon}
+                    </span>
+                    <div className="flex min-w-0 flex-col leading-tight">
+                      <span className="text-xs text-muted">{item.label}</span>
+                      <span className="text-sm font-semibold text-foreground">{item.value}</span>
+                    </div>
+                  </div>
+                ))}
+              </section>
+            )}
+
             {(course.tools.length > 0 || course.certs.length > 0) && (
               <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:flex-row sm:gap-8">
                 {course.tools.length > 0 && (
@@ -736,7 +792,18 @@ export default async function CourseDetailPage({
                           <span className="truncate">{section.title}</span>
                         </span>
                         <span className="shrink-0 text-xs text-muted">
-                          {rowCount} item{rowCount === 1 ? "" : "s"}
+                          <span className="sm:hidden">
+                            {rowCount} item{rowCount === 1 ? "" : "s"}
+                          </span>
+                          <span className="hidden sm:inline">
+                            {[
+                              `${section.lessons.length} lesson${section.lessons.length === 1 ? "" : "s"}`,
+                              sectionLabs.length > 0 && `${sectionLabs.length} lab${sectionLabs.length === 1 ? "" : "s"}`,
+                              section.quizzes.length > 0 && `${section.quizzes.length} quiz${section.quizzes.length === 1 ? "" : "zes"}`,
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </span>
                         </span>
                       </summary>
                       <ul className="flex flex-col divide-y divide-border border-t border-border">
@@ -773,13 +840,20 @@ export default async function CourseDetailPage({
                                   </span>
                                   {entry.kind === "lab" && isPracticeLab(entry.item) && <PracticeBadge />}
                                 </span>
-                                {entry.item.is_preview ? (
-                                  <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
-                                    Free preview
-                                  </span>
-                                ) : (
-                                  <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
-                                )}
+                                <span className="flex shrink-0 items-center gap-2">
+                                  {entry.kind !== "quiz" && entry.item.duration_seconds ? (
+                                    <span className="text-xs tabular-nums text-muted">
+                                      {formatCompactDuration(entry.item.duration_seconds)}
+                                    </span>
+                                  ) : null}
+                                  {entry.item.is_preview ? (
+                                    <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
+                                      Free preview
+                                    </span>
+                                  ) : (
+                                    <LockIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                                  )}
+                                </span>
                               </Link>
                             </li>
                           );
