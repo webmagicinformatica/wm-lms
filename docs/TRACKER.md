@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 143 | 2 | 3 | 20 |
+| 144 | 5 | 2 | 22 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -39,6 +39,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
 | Y-26 | **Export the old YouTube videos** (P8-27): takeout.google.com → deselect all → tick **YouTube and YouTube Music** → "All YouTube data included" → keep only **videos** → export once as .zip → put the download link (or the zip) where Claude can fetch it | Google Takeout |
@@ -147,9 +148,13 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P9-11 | done | 9c renderer: Hindi script files, `hm_psi` voice, Hindi uploads to the lesson's Hindi track, `only`/`dry_run` sample runs (renderer #9) | Pipeline | Claude |
 | P9-12 | done | 9c LMS: `lesson_video_tracks`, pipeline track upload/attach, `video_tracks` in lesson content, player language picker (#160) | Full stack | Claude |
 | P9-13 | done | 9c sample: Azure Foundation lesson 001 in Hindi, owner approved (13 Dec); published by renderer run 49100761608 (renderer #11) | Review | You |
-| P9-14 | todo | 9c Hindi scripts for the other 41 Azure Foundation lessons, rendered by the daily run | Content | Claude |
+| P9-14 | in_progress | 9c Hindi scripts for the other 41 Azure Foundation lessons, rendered by the daily run | Content | Claude |
 | P9-15 | done | 9e Azure Foundation course page complete: copy, tools with icons, cover image, free preview, 15 quizzes × 10, guided labs in the learner's own Azure account (BLUEPRINT v20 9e) (#162; live 13 Dec via run-course-script run 49122413317) | Content | Claude |
 | P9-16 | done | Decision (owner, 13 Dec): Azure labs in the learner's own free Azure account; 10 questions per section quiz | Decision | You |
+| P9-17 | done | Decision (owner, 13 Dec): Azure labs are UI-driven, about 70–80% portal and 20–30% CLI; Claude records each lab in the portal (identity blurred) and the written steps follow the recording; the portal-first rewrite goes live now | Decision | You |
+| P9-18 | in_progress | 9e Azure labs rewritten portal-first (16 labs, same titles, updated in place by `update_azure_foundation`) | Content | Claude |
+| P9-19 | blocked | 9e Record the 16 Azure labs in the portal (GitHub workflow, Playwright, identity blurred), then align the steps with the recordings. Waits on Y-28 | Content | Claude |
+| P9-20 | in_progress | 9f Curriculum plan: outlines with quizzes and labs for all 55 courses plus recommended new ones (GitHub and other certifications), a shared lesson library and a reuse report (BLUEPRINT v22 9f) | Content | Claude |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
 
 ## Phase 8 · AI course studio (owner: "click New course, it creates everything")

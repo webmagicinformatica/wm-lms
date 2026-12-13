@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 20** · 13 Dec 2026
+**Version 22** · 13 Dec 2026
 
 ## 1. What we're building
 
@@ -600,6 +600,22 @@ longer draws captions; Azure Foundation re-made in one run.
   language keeps its own resume point.
 - **Order.** Sample lesson (Azure Foundation 001) for the owner; on approval, Hindi scripts for the rest of the course.
 
+**9f · Curriculum plan for every course, built for reuse (P9-20).** Improved before building (v22). Owner (13 Dec):
+outline every course on the site with quizzes and labs before recording more, so lessons that repeat across courses
+are recorded once; also evaluate what to add (cloud certifications, the GitHub certifications, others).
+- **Inventory:** 55 courses: 6 published, 28 coming soon with old imported content, 21 only a title; several
+  duplicates (two AZ-900, two Terraform Associate, two CLF-C02, CKA/CKAD twice).
+- **Reuse model:** lessons get stable ids (`<module>.<nn>`). `core-*` modules hold vendor-neutral fundamentals
+  (Linux, networking, Git, YAML, Python, security, CI/CD, IaC, AI basics, exam skills); domain modules hold lessons
+  shared inside a domain (an AWS Foundation IAM lesson is reused by CLF-C02, SAA-C03 and SOA-C03). A course outline
+  points at shared lessons or adds its own. Exam preps = shared lessons + exam-specific lessons + mock tests.
+  Lessons are written to stand alone (no "in this course", no numbering), with per-course intros and outros.
+- **Every section** ends with a 10-question quiz; labs per section where hands-on helps (cloud labs 70–80% portal).
+- **Output:** a library file, one outline per course (renderer repo `docs/curriculum/`), a catalog plan
+  (keep / merge / rename / new / retire) and a reuse report: how many unique lessons to record vs total placements.
+- **Order:** core library and catalog decisions first, then domain outlines in parallel, then a cross-check
+  for duplicates and exam-guide coverage, then the owner reviews before any recording.
+
 **9d · Streamlining review (P9-05):** a review page of every learner and admin area with what to cut, merge or
 hide (the old `/pricing` page selling Trial/Standard is the first item); the owner ticks, then it is built.
 
@@ -621,11 +637,18 @@ reference course:
 - **How:** an idempotent admin script `update_azure_foundation` (data in `scripts/data/azure_foundation/`), run
   from the "Run a course setup script" workflow; it matches quizzes and labs by title, so re-running updates in
   place; then `set_course_images azure-foundation`.
+- **Update (v21, owner 13 Dec): UI-driven labs.** Labs are about 70–80% **portal** and 20–30% CLI (checks, bulk
+  steps, "the same in one command"). Claude records each lab in the portal: a GitHub workflow signs in to a separate
+  lab subscription (user, password and TOTP seed as Actions secrets; budget alert on the subscription), drives the
+  portal with Playwright, blurs name, email, avatar, tenant and subscription IDs before recording, and frame-checks
+  the result. The written steps are then aligned with the recording. Until then, a portal-first rewrite from
+  Microsoft's docs is live.
 
 ## 3. Decisions agreed
 
 | Date | Decision |
 |---|---|
+| 13 Dec | Azure labs are UI-driven (70–80% portal, 20–30% CLI); Claude records them in the portal with identity blurred, and the steps follow the recordings. |
 | 13 Dec | Azure Foundation: guided labs in the learner's own free Azure account (Cloud Shell), and one 10-question quiz per section. |
 | 29 Nov | Jobs come only from companies' official public job boards (Greenhouse, Lever, Ashby, SmartRecruiters, Workable). No LinkedIn scraping, no Adzuna. Admin approves every job before it's published. |
 | 29 Nov | AI runs on Azure OpenAI `gpt-4.1-mini` on the owner's credits; daily caps keep spend predictable. |
