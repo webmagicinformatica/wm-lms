@@ -127,7 +127,7 @@ export default async function LabPage({
       <main className="flex flex-1 flex-col bg-background">
         <LessonLayout
           wide={!!simulator}
-          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={wholeCourseUnlocked} footer={<InstructorCard settings={await getHomepageSettings()} variant="compact" placement="lesson" />} />}
+          sidebar={<LessonSidebar slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={wholeCourseUnlocked} footer={<InstructorCard settings={await getHomepageSettings()} variant="compact" />} />}
           rail={<LessonRail slug={slug} sections={course.sections} labs={course.labs} currentLabId={labId} unlocked={wholeCourseUnlocked} />}
         >
           <>

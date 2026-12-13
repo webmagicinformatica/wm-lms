@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 
 import { OnboardingNudge } from "@/components/onboarding/onboarding-nudge";
-import { YouTubePrompt } from "@/components/youtube-prompt";
 import { CareerSnapshot } from "@/components/student/dashboard/career-snapshot";
 import { AllDoneCard, ContinueCard, CoursesUnavailableCard } from "@/components/student/dashboard/continue-card";
 import { DashboardHeader, type PlanBadge } from "@/components/student/dashboard/dashboard-header";
@@ -107,12 +106,6 @@ export default async function StudentDashboard() {
   const bottomCards = [
     data.bookmarks ? <SavedLessons key="saved" bookmarks={data.bookmarks} /> : null,
     data.liveTraining && data.events ? <LiveSessions key="live" events={data.events} timeZone={timeZone} /> : null,
-    <YouTubePrompt
-      key="yt"
-      from="dashboard"
-      variant="card"
-      text="New lessons, labs and exam tips every week on the free WebMagic YouTube channel."
-    />,
   ].filter(Boolean);
 
   return (

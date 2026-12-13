@@ -33,7 +33,6 @@ export async function updateHomepageSettingsAction(formData: FormData) {
     testimonials_heading: text("testimonials_heading"),
     instructor_bio: text("instructor_bio"),
     instructor_logo_url: text("instructor_logo_url"),
-    instructor_youtube_url: text("instructor_youtube_url"),
   };
   try {
     await apiFetch<unknown>("/api/admin/homepage-settings", { method: "PUT", body: JSON.stringify(payload) });
