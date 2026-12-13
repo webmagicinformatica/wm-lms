@@ -244,7 +244,12 @@ async def attach(lesson_id: uuid.UUID, payload: AttachIn = Body(...), db: AsyncS
         lesson.video_provider = VideoProvider.S3
         row.status = "blob"
     else:
-        own = _replaceable_own_blob(lesson, row, now)
+        if row is not None and row.status == "blob" and _own_blob(lesson) is not None:
+            # The one switch from the pipeline's own Blob video to YouTube is
+            # allowed at any age: the Blob copy was the stand-in until YouTube.
+            own = _own_blob(lesson)
+        else:
+            own = _replaceable_own_blob(lesson, row, now)
         if row is None or row.status not in ("claimed", "blob"):
             raise _conflict(NOT_CLAIMED)
         video_url = f"https://www.youtube.com/watch?v={payload.youtube_id}"

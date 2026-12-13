@@ -132,7 +132,7 @@ export function VideoPipelineCard({
           Gives lessons that only have text a narrated video. A scheduled Claude session writes the scripts from each
           lesson&apos;s own text, GitHub renders the videos, and they go on the lesson (and to YouTube once it&apos;s set up).
           It never uses the Azure credit and works while the studio is off. It only adds a video to a lesson that has
-          none (and may redo its own video for 3 days after adding it), and the video shows everywhere that lesson is
+          none (it may redo its own video for 3 days after adding it, and move it to YouTube once), and the video shows everywhere that lesson is
           used. It can&apos;t publish anything or change a video someone else added.
         </p>
       </div>

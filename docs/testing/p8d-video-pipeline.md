@@ -41,8 +41,9 @@ Review fixes (M1–M4, L5–L7, L9), each with tests:
   attach needs a "claimed" or "blob" row (released, lapsed, missing claims and archived/orphan lessons → 409).
 - Blob attach checks the .mp4 (missing, empty, wrong content type → 409 "The video wasn't uploaded.", lesson
   unchanged); read links force `rsct=video/mp4` / `text/vtt`.
-- The pipeline's own Blob video is replaceable only within 3 days of attaching (or while claimed): upload, Blob and
-  YouTube attach → 409 after that; a lesson with a video is never claimed again.
+- The pipeline's own Blob video is replaceable only within 3 days of attaching (or while claimed): upload and Blob
+  attach → 409 after that. The one switch to YouTube works at any age; a second YouTube attach → 409. A lesson with
+  a video is never claimed again.
 - Claims skip lessons also used in an archived course; a renewed claim clears upload_id; a new upload deletes the
   previous unattached upload's files but never a file a lesson's video still points at; write links last 2 h;
   outlines over 300 lessons → 422.

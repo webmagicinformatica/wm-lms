@@ -267,8 +267,8 @@ is set up) uploads to YouTube and switches the lesson over. **No AI calls anywhe
 or not the studio's `enabled` setting is on.
 
 What the token can do, exactly: claim lessons that have no video and are used only in coming-soon, draft or published
-courses; upload and attach a video to a lesson it holds a live claim on; replace its own Blob video (re-render, or
-switch to YouTube) for 3 days after attaching it; list empty coming-soon/draft courses and import an outline into
+courses; upload and attach a video to a lesson it holds a live claim on; re-render its own Blob video for 3 days after
+attaching it, and switch that Blob video to YouTube once, at any age; list empty coming-soon/draft courses and import an outline into
 one. It can't publish anything, change course status, or touch a lesson whose video someone else added. A video is
 attached to the **lesson**, so it shows everywhere that lesson is used (the claim skips lessons that are also used
 in an archived course).
@@ -326,8 +326,9 @@ Claim rules for upload and attach ("live claim" = row status "claimed" with clai
   - No video on the lesson: upload and Blob attach need a live claim and the lesson used only in coming-soon, draft
     or published courses; YouTube attach needs row status "claimed" or "blob". Otherwise 409 "Claim this lesson
     first: …" or 409 "This lesson isn't only in coming-soon, draft or published courses, …".
-  - The lesson's video is its own pipeline Blob: replaceable (new upload, Blob or YouTube attach) only while the row
-    was attached within the last 3 days, or is still a live claim; otherwise 409 "…attached more than 3 days ago…".
+  - The lesson's video is its own pipeline Blob: a new upload or Blob attach only while the row was attached within
+    the last 3 days, or is still a live claim; otherwise 409 "…attached more than 3 days ago…". The YouTube attach
+    that replaces it is allowed at any age, once: after it the row is `youtube` and further attaches get 409.
   - Any other video: 409 "This lesson already has a video."
 
 POST /lessons/{lesson_id}/upload  → 200 {upload_id, video_put_url, captions_put_url, expires_at}

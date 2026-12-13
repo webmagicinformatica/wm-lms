@@ -736,13 +736,25 @@ def test_claim_rules_shared_lessons_and_replace_window(pipe):
                     for path, body in (
                         ("upload", None),
                         ("attach", {"source": "blob", "upload_id": str(row.upload_id)}),
-                        ("attach", {"source": "youtube", "youtube_id": "ddddddddddd"}),
                     ):
                         r = await client.post(f"{BASE}/lessons/{y}/{path}", headers=tok, json=body)
                         assert r.status_code == 409 and "more than 3 days ago" in r.json()["detail"], (path, r.text)
                     lesson = await db.get(Lesson, y)
                     await db.refresh(lesson)
                     assert lesson.video_url == video_url
+                    # The one switch from our Blob video to YouTube works at any age, once.
+                    r = await client.post(
+                        f"{BASE}/lessons/{y}/attach", headers=tok, json={"source": "youtube", "youtube_id": "ddddddddddd"}
+                    )
+                    assert r.status_code == 200, r.text
+                    await db.refresh(lesson)
+                    assert lesson.video_url == "https://www.youtube.com/watch?v=ddddddddddd"
+                    r = await client.post(
+                        f"{BASE}/lessons/{y}/attach", headers=tok, json={"source": "youtube", "youtube_id": "eeeeeeeeeee"}
+                    )
+                    assert r.status_code == 409, r.text
+                    await db.refresh(lesson)
+                    assert lesson.video_url == "https://www.youtube.com/watch?v=ddddddddddd"
                     # And a lesson with a video is never claimed again.
                     r = await client.post(f"{BASE}/claim", headers=tok, json={"course_id": str(course.id)})
                     assert [ls["title"] for ls in r.json()["lessons"]] == []
