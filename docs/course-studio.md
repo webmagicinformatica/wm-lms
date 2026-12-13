@@ -409,7 +409,8 @@ titles; the lab page passes the same minus captions/chapters (resume key `lab-<i
 - **Phones:** tap shows/hides controls, double-tap the left/right third skips ∓10 s with a ripple.
 - **Resume:** `localStorage["wm-video-resume:<lessonId>"]` (whole seconds), saved every 5 s, on pause and when the
   page hides. Not restored under 5 s or within the last 10 s; cleared at the end and by **Start over**. Speed,
-  volume, mute and captions on/off are remembered across lessons (`wm-player-*`).
+  volume, mute and captions on/off are remembered across lessons (`wm-player-*`). Captions start **off** until the
+  learner turns them on (owner, 13 Dec); the renderer no longer draws captions into the picture.
 - **Refresh-safe:** the first signed URLs are kept for the lesson, so a `router.refresh()` (e.g. marking the
   lesson done) doesn't restart playback; new URLs are taken only when the file path changes or after an error.
 - **Errors:** an expired link (SAS `se=` passed) shows "This video link has expired" with **Reload**

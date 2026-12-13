@@ -139,7 +139,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const [volume, setVolumeState] = useState(1);
   const [muted, setMuted] = useState(false);
   const [rate, setRateState] = useState(1);
-  const [captionsOn, setCaptionsOn] = useState(true);
+  // Off until the learner turns them on (owner, 13 Dec); their choice is remembered.
+  const [captionsOn, setCaptionsOn] = useState(false);
   const [captionsOk, setCaptionsOk] = useState(Boolean(captionsUrl));
   const [cue, setCue] = useState("");
   const [chapters, setChapters] = useState<Chapter[]>([]);
@@ -234,7 +235,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const onIosEnter = () => {
       setFullscreen(true);
       const track = trackEl.current?.track;
-      if (track && readStore(PREF.captions) !== "off") track.mode = "showing"; // native captions in iOS fullscreen
+      if (track && readStore(PREF.captions) === "on") track.mode = "showing"; // native captions in iOS fullscreen
     };
     const onIosExit = () => {
       setFullscreen(false);
@@ -485,7 +486,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const vol = Number(readStore(PREF.volume) ?? "1");
     if (Number.isFinite(vol) && vol >= 0 && vol <= 1) v.volume = vol;
     v.muted = readStore(PREF.muted) === "1";
-    if (readStore(PREF.captions) === "off") setCaptionsOn(false);
+    if (readStore(PREF.captions) === "on") setCaptionsOn(true);
     setVolumeState(v.volume);
     setMuted(v.muted);
     setRateState(v.playbackRate);
