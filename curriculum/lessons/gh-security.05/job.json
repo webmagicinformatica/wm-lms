@@ -1,0 +1,505 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-625f411b94c3",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "CodeQL in depth: default vs advanced setup, query suites and triaging alerts",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "CodeQL in depth: default vs advanced setup, query suites and triaging alerts",
+    "description": "You will learn when to use CodeQL default setup and when to switch to an advanced setup workflow, how build modes work for compiled languages, and what the default, security-extended and security-and-quality query suites add. You will also read an SQL injection alert's data-flow path from source to sink, dismiss alerts with a clear reason, and review Copilot Autofix suggestions before merging.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#CodeQL #DevSecOps #GitHubSecurity #WebMagicInformatica",
+    "tags": [
+      "CodeQL default setup vs advanced setup",
+      "CodeQL query suites",
+      "security-extended",
+      "CodeQL build mode",
+      "code scanning alert triage",
+      "Copilot Autofix",
+      "GitHub code scanning",
+      "static analysis",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-codeql-in-depth",
+    "title": "CodeQL in depth: default vs advanced setup, query suites and triaging alerts",
+    "subtitle": "Choose a setup, pick the queries and handle every alert the same way",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A code scanning run has just finished, and you have twelve new alerts. One looks like a real SQL injection, one is in a test file, and a teammate asks if you're running the right queries at all."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how to choose between default and advanced setup, pick a query suite, read a data-flow path, and triage alerts the same way every time."
+      },
+      {
+        "id": "s1",
+        "scene": "setups",
+        "emo": "calm",
+        "text": "CodeQL builds a database from your code, then runs queries against it. Every match becomes an alert on the Security tab. You can run it in two ways.",
+        "say": "Code Q L builds a database from your code, then runs queries against it. Every match becomes an alert on the Security tab. You can run it in two ways."
+      },
+      {
+        "id": "s2",
+        "scene": "setups",
+        "emo": "calm",
+        "text": "Default setup is turned on from the repository's code security settings. There's no file to maintain."
+      },
+      {
+        "id": "s3",
+        "scene": "setups",
+        "emo": "calm",
+        "text": "GitHub detects the languages, picks the query suite, and runs on pushes and pull requests to the default branch, plus a weekly schedule."
+      },
+      {
+        "id": "s4",
+        "scene": "setups",
+        "emo": "calm",
+        "text": "Advanced setup is a workflow file in your repository. You choose the languages, triggers, build steps and queries, and you review changes to it like any other code."
+      },
+      {
+        "id": "s5",
+        "scene": "setups",
+        "emo": "calm",
+        "text": "Start with default setup. Switch to advanced when you need a custom build, extra queries or special triggers. Only one setup can be active at a time."
+      },
+      {
+        "id": "b1",
+        "scene": "buildmodes",
+        "emo": "calm",
+        "text": "Interpreted languages such as JavaScript and Python are simple. CodeQL reads the source directly.",
+        "say": "Interpreted languages such as JavaScript and Python are simple. Code Q L reads the source directly."
+      },
+      {
+        "id": "b2",
+        "scene": "buildmodes",
+        "emo": "calm",
+        "text": "Compiled languages need more care, so advanced setup has a build mode setting."
+      },
+      {
+        "id": "b3",
+        "scene": "buildmodes",
+        "emo": "calm",
+        "text": "Build mode none creates the database from source without building. It's available for some compiled languages, such as Java and C sharp.",
+        "cap": "Build mode none creates the database from source without building. It's available for some compiled languages, such as Java and C#."
+      },
+      {
+        "id": "b4",
+        "scene": "buildmodes",
+        "emo": "calm",
+        "text": "Autobuild lets CodeQL detect and run your build. Manual means you add your own build commands between the init and analyze steps.",
+        "say": "Autobuild lets Code Q L detect and run your build. Manual means you add your own build commands between the init and analyze steps."
+      },
+      {
+        "id": "b5",
+        "scene": "buildmodes",
+        "emo": "calm",
+        "text": "If the build fails or the results look thin, move to manual. The documentation lists which modes each language supports."
+      },
+      {
+        "id": "u1",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "The next choice is which queries run. CodeQL groups them into suites.",
+        "say": "The next choice is which queries run. Code Q L groups them into suites."
+      },
+      {
+        "id": "u2",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "The default suite holds high-precision security queries, so you see few false positives."
+      },
+      {
+        "id": "u3",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "Security extended adds more security queries, some with lower precision or severity. You find more, with a little more noise."
+      },
+      {
+        "id": "u4",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "Security and quality adds queries about maintainability and reliability on top of that."
+      },
+      {
+        "id": "u5",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "In default setup, you choose Default or Extended in the configuration. In a workflow, you set the queries input."
+      },
+      {
+        "id": "w1",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "Here's a small advanced setup workflow. It runs on pull requests to main, and once a week on a schedule."
+      },
+      {
+        "id": "w2",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "The job needs permission to write security events. That's how the results reach the Security tab."
+      },
+      {
+        "id": "w3",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "The init step sets the language, the build mode and the query suite. Then analyze runs the queries and uploads the alerts."
+      },
+      {
+        "id": "p1",
+        "scene": "path",
+        "emo": "calm",
+        "text": "Now a real alert. An Express handler gets the title, database query built from user-controlled sources. Click show paths to see why."
+      },
+      {
+        "id": "p2",
+        "scene": "path",
+        "emo": "calm",
+        "text": "The source is where untrusted data enters. Here, it's the customer value from the request's query string."
+      },
+      {
+        "id": "p3",
+        "scene": "path",
+        "emo": "calm",
+        "text": "The path follows that value into an SQL string built with plain concatenation, and on to the sink: the call that sends it to the database."
+      },
+      {
+        "id": "p4",
+        "scene": "path",
+        "emo": "calm",
+        "text": "The fix is to send the value as a bound parameter, so the database treats it as data, not code."
+      },
+      {
+        "id": "p5",
+        "scene": "path",
+        "emo": "calm",
+        "text": "Each step in the path links to a line of code, so you can check the reasoning before you decide anything."
+      },
+      {
+        "id": "r1",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "Then you triage. If you fix the code, the alert closes as fixed after the next analysis."
+      },
+      {
+        "id": "r2",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "If you don't fix it, dismiss it with a reason: false positive, used in tests, or won't fix, plus a short comment. That record helps the next person."
+      },
+      {
+        "id": "r3",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "In a pull request, new alerts appear as annotations on the changed lines. The check fails above a severity threshold, and a ruleset can require it before merge."
+      },
+      {
+        "id": "r4",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "Copilot Autofix can suggest a change for many alerts. Treat it like any pull request: check it fixes the cause, run the tests, and let CodeQL scan again.",
+        "say": "Copilot Autofix can suggest a change for many alerts. Treat it like any pull request: check it fixes the cause, run the tests, and let Code Q L scan again."
+      },
+      {
+        "id": "r5",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "Whether Autofix is available depends on your plan and repository visibility, so check the current documentation."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You want more security findings from default setup, and you can accept a little more noise. What do you change?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Choose the extended query suite. It adds more security queries with slightly lower precision. A build mode changes how code is read, not which queries run."
+      },
+      {
+        "id": "rc1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, default setup suits most repositories, and advanced setup gives you a workflow file you control."
+      },
+      {
+        "id": "rc2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Compiled languages need a build mode: none, autobuild or manual. Suites decide which queries run."
+      },
+      {
+        "id": "rc3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Read the path from source to sink, dismiss with a reason, and review every suggested fix before you merge."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a small public repository: turn on default setup, open one alert, and read its path from source to sink before you decide what to do."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "CodeQL in depth: setup, query suites and triage",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "setups",
+        "template": "bullets",
+        "title": "Two ways to run CodeQL",
+        "items": [
+          "**Default setup**: turned on in settings, no file",
+          "GitHub picks languages, suite and **triggers**",
+          "**Advanced setup**: a workflow file you own",
+          "Only **one** setup active at a time"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "Default",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "detects",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "Advanced",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "Only",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "buildmodes",
+        "template": "bullets",
+        "title": "Build modes for compiled languages",
+        "items": [
+          "`none`: read source, **no build**",
+          "`autobuild`: CodeQL **tries** to build",
+          "`manual`: **you** run the build steps"
+        ],
+        "cues": [
+          {
+            "line": "b3",
+            "keyword": "none",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "Autobuild",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "Manual",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "suites",
+        "template": "bullets",
+        "title": "Three query suites",
+        "items": [
+          "`default`: high **precision**, low noise",
+          "`security-extended`: **more** security queries",
+          "`security-and-quality`: adds **quality** queries"
+        ],
+        "cues": [
+          {
+            "line": "u2",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "extended",
+            "action": "show"
+          },
+          {
+            "line": "u4",
+            "keyword": "quality",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "workflow",
+        "template": "code",
+        "title": "An advanced setup workflow",
+        "items": [
+          "`security-events: write` uploads results",
+          "`queries` picks the **suite**"
+        ],
+        "code": "on:\n  pull_request:\n    branches: [main]\n  schedule:\n    - cron: '30 2 * * 1'\n\njobs:\n  analyze:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      security-events: write\n\n    steps:\n      - uses: actions/checkout@v5\n      - uses: github/codeql-action/init@v4\n        with:\n          languages: javascript-typescript\n          build-mode: none\n          queries: security-extended\n      - uses: github/codeql-action/analyze@v4",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "permission",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "init",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "path",
+        "template": "diagram",
+        "title": "Reading a path from source to sink",
+        "items": [
+          "req.query.customer -> String concatenation: source",
+          "String concatenation -> pool.query: sink",
+          "Bound parameter -> pool.query: the fix"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "source",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "sink",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "bound",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "triage",
+        "template": "bullets",
+        "title": "Triaging alerts",
+        "items": [
+          "Fix: the alert closes after the next **analysis**",
+          "Dismiss with a **reason** and a comment",
+          "Pull requests: **annotations** and a check",
+          "**Copilot Autofix**: a suggestion you review"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "closes",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "dismiss",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "annotations",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Autofix",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You want more security findings from default setup and accept a little more noise. What do you change?",
+        "items": [
+          "Switch the query suite to Extended",
+          "Change the build mode to manual",
+          "Add a weekly schedule trigger",
+          "Turn on Copilot Autofix suggestions"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "extended",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Default setup for most repos, **advanced** for control",
+          "Build modes: `none`, `autobuild`, `manual`",
+          "Suites decide **which queries** run",
+          "Read the **path** from source to sink",
+          "Dismiss with a **reason**, review every fix"
+        ],
+        "cues": [
+          {
+            "line": "rc1",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "none",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "Suites",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "path",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "dismiss",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

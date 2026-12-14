@@ -1,0 +1,486 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-3a4488d5fdcc",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Smaller attack surface: multi-stage builds, distroless and hardened base images",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Smaller attack surface: multi-stage builds, distroless and hardened base images",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-smaller-attack-surface",
+    "title": "Smaller attack surface: multi-stage builds, distroless and hardened base images",
+    "subtitle": "Ship only what your app needs to run",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You scan the container image for a small Node.js API, and the report scrolls on for pages. Most of the findings are in packages your app never uses."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how to rebuild that image so it carries only what the app needs to run, and how to prove the difference."
+      },
+      {
+        "id": "c1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Attack surface means everything in the image that an attacker could use, or that could contain a flaw. Every package you ship adds to it."
+      },
+      {
+        "id": "c2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Each package also brings its own known vulnerabilities, listed as CVEs. Your scanner reports them even if your app never calls that code, so someone still has to triage them.",
+        "say": "Each package also brings its own known vulnerabilities, listed as C V Es. Your scanner reports them even if your app never calls that code, so someone still has to triage them."
+      },
+      {
+        "id": "c3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Tools like a shell, a package manager or curl are useful when you debug. If an attacker gets code running in the container, they are just as useful to the attacker."
+      },
+      {
+        "id": "c4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Think of moving house and taking only what you use. There is less to lose, and less to check."
+      },
+      {
+        "id": "b1",
+        "scene": "stages",
+        "emo": "calm",
+        "text": "A multi-stage build is one Dockerfile with more than one FROM line, and each FROM starts a new stage. Your source code goes into the first one, the build stage."
+      },
+      {
+        "id": "b2",
+        "scene": "stages",
+        "emo": "calm",
+        "text": "The build stage has everything needed to build: a full base image, npm, compilers and a shell. It installs dependencies and produces the app files."
+      },
+      {
+        "id": "b3",
+        "scene": "stages",
+        "emo": "calm",
+        "text": "The final stage starts fresh from a minimal base image. It copies in only the finished app files, using COPY with the from flag."
+      },
+      {
+        "id": "b4",
+        "scene": "stages",
+        "emo": "calm",
+        "text": "Only the final stage becomes the image you ship. The build tools stay behind in the build stage and never reach production."
+      },
+      {
+        "id": "m1",
+        "scene": "base",
+        "emo": "calm",
+        "text": "Distroless images contain your language runtime and the few files it needs, and almost nothing else. There is no shell and no package manager.",
+        "say": "Distro less images contain your language runtime and the few files it needs, and almost nothing else. There is no shell and no package manager."
+      },
+      {
+        "id": "m2",
+        "scene": "base",
+        "emo": "calm",
+        "text": "Hardened minimal images, from vendors such as Chainguard and Docker, follow the same idea and are rebuilt often to pick up fixes. Check each vendor's documentation for what is free."
+      },
+      {
+        "id": "m3",
+        "scene": "base",
+        "emo": "calm",
+        "text": "Whatever base you choose, run as a non-root user. Distroless offers a nonroot tag with a user called nonroot already set up.",
+        "say": "Whatever base you choose, run as a non root user. Distro less offers a non root tag with a user called non root already set up."
+      },
+      {
+        "id": "m4",
+        "scene": "base",
+        "emo": "calm",
+        "text": "With no shell, a CMD written in shell form can't run. Use the exec form, a JSON list of strings, so the runtime starts directly.",
+        "say": "With no shell, a command line written in shell form can't run. Use the exec form, a Jason list of strings, so the runtime starts directly."
+      },
+      {
+        "id": "k1",
+        "scene": "dockerfile",
+        "emo": "calm",
+        "text": "Here is the sample API's Dockerfile. The build stage starts from the full Node image, runs npm ci without dev dependencies, and copies in the source."
+      },
+      {
+        "id": "k2",
+        "scene": "dockerfile",
+        "emo": "calm",
+        "text": "The final stage starts from the distroless Node.js image with the nonroot tag. It copies the app folder from the build stage and sets the user.",
+        "say": "The final stage starts from the distro less Node.js image with the non root tag. It copies the app folder from the build stage and sets the user."
+      },
+      {
+        "id": "k3",
+        "scene": "dockerfile",
+        "emo": "calm",
+        "text": "The distroless Node image already uses node as its entrypoint, so CMD only names the script to run.",
+        "say": "The distro less Node image already uses node as its entrypoint, so the command line only names the script to run."
+      },
+      {
+        "id": "k4",
+        "scene": "dockerfile",
+        "emo": "calm",
+        "text": "Before you ship, pin both base images by digest rather than by tag, so every build uses exactly the same base."
+      },
+      {
+        "id": "x1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Now scan both versions with Trivy, filtering to high and critical findings. The full image carries a shell, a package manager and compilers, and the new one carries the runtime and your app.",
+        "say": "Now scan both versions with Trivvy, filtering to high and critical findings. The full image carries a shell, a package manager and compilers, and the new one carries the runtime and your app."
+      },
+      {
+        "id": "x2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "The official Node image runs as root unless you set a user, while the new image runs as nonroot.",
+        "say": "The official Node image runs as root unless you set a user, while the new image runs as non root."
+      },
+      {
+        "id": "x3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "The scan count and the image size usually drop sharply. Your exact numbers will differ, so record yours before and after. That comparison is your evidence."
+      },
+      {
+        "id": "d1",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "The cost is debugging. You can't exec into a container that has no shell, so plan another way in."
+      },
+      {
+        "id": "d2",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "Distroless publishes debug tags that add a busybox shell. Use them on your laptop or in test, never as the image you ship.",
+        "say": "Distro less publishes debug tags that add a busybox shell. Use them on your laptop or in test, never as the image you ship."
+      },
+      {
+        "id": "d3",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "Or run a separate tools container that shares the target's process and network namespaces. You get a shell beside the app, not inside its image."
+      },
+      {
+        "id": "d4",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "On Kubernetes, kubectl debug does the same by adding an ephemeral container to a running pod.",
+        "say": "On Kubernetes, cube control debug does the same by adding an ephemeral container to a running pod."
+      },
+      {
+        "id": "d5",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "And docker cp can copy files out of a container so you can inspect them, with no shell needed.",
+        "say": "And docker C P can copy files out of a container so you can inspect them, with no shell needed."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A teammate needs to look around inside a running distroless container in a test environment. What should they do?",
+        "say": "Quick question. A teammate needs to look around inside a running distro less container in a test environment. What should they do?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Attach a debug container that shares its namespaces. They get their tools beside the app, and the image you ship stays small, with no shell for an attacker."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, build tools stay in the build stage, and only the app files reach the final stage."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Start the final stage from a distroless or hardened minimal base, run as non-root, and use the exec form for CMD.",
+        "say": "Start the final stage from a distro less or hardened minimal base, run as non root, and use the exec form for the command line."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Compare size and CVE count before and after, and debug with a separate container, not a shell in the image.",
+        "say": "Compare size and C V E count before and after, and debug with a separate container, not a shell in the image."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll build, test, scan and push images to GHCR from GitHub Actions, with caching.",
+        "say": "Next, we'll build, test, scan and push images to G H C R from GitHub Actions, with caching."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Smaller attack surface: multi-stage builds, distroless and hardened base images",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why smaller is safer",
+        "items": [
+          "Every package adds **attack surface**",
+          "Unused packages still bring **CVEs**",
+          "A **shell** helps attackers too",
+          "Pack only what you **use**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "Attack",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "vulnerabilities",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "shell",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "moving",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "stages",
+        "template": "diagram",
+        "title": "How a multi-stage build works",
+        "items": [
+          "Source code -> Build stage",
+          "Build stage -> App files: npm ci and build",
+          "Minimal base -> Final stage",
+          "App files -> Final stage: COPY --from",
+          "Final stage -> Shipped image"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "source",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "produces",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "minimal",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "copies",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "ship",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "base",
+        "template": "bullets",
+        "title": "Choosing the final base",
+        "items": [
+          "**Distroless**: runtime only, no shell",
+          "**Hardened** minimal images, rebuilt often",
+          "Run as a **non-root** `USER`",
+          "Use the **exec form** for `CMD`"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "Distroless",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Hardened",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "user",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "exec",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "dockerfile",
+        "template": "code",
+        "title": "The sample API, rebuilt",
+        "items": [
+          "Build tools stay in **build**",
+          "`nonroot` user, exec-form `CMD`",
+          "Pin base images by **digest**"
+        ],
+        "code": "FROM node:22-bookworm AS build\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci --omit=dev\nCOPY src/ ./src/\n\nFROM gcr.io/distroless/nodejs22-debian12:nonroot\nWORKDIR /app\nCOPY --from=build /app /app\nUSER nonroot\nEXPOSE 3000\nCMD [\"src/server.js\"]",
+        "language": "dockerfile",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "build",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "final",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Full base vs distroless",
+        "items": [
+          "Full base image | Distroless image",
+          "Shell, package manager, compilers | Runtime and app only",
+          "Runs as root by default | Runs as nonroot",
+          "Long CVE list to triage | Far fewer packages to scan"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "carries",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "root",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "scan",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "debug",
+        "template": "bullets",
+        "title": "Debugging with no shell",
+        "items": [
+          "**Debug** tags add busybox, test only",
+          "A separate **tools** container shares namespaces",
+          "`kubectl debug` adds an **ephemeral** container",
+          "`docker cp` to **copy** files out"
+        ],
+        "cues": [
+          {
+            "line": "d2",
+            "keyword": "debug",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "tools",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "ephemeral",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "copy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate needs to look inside a running distroless container in test. What should they do?",
+        "items": [
+          "Add bash to the final stage for good",
+          "Attach a debug container sharing its namespaces",
+          "Switch production to the full base image",
+          "Run docker exec with sh inside it"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Attach",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Build tools stay in the **build stage**",
+          "**Distroless** or hardened base, non-root, exec form",
+          "Compare **size and CVEs**, debug from outside"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "build",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "distroless",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Compare",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Docker in CI with GitHub Actions"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

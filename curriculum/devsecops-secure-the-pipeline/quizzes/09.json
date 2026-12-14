@@ -1,0 +1,116 @@
+{
+  "section": "Infrastructure as code and policy as code",
+  "title": "Infrastructure as code and policy as code: Section Quiz",
+  "questions": [
+    {
+      "question": "Checkov scans the Terraform in a pull request before apply. Which finding is the kind of misconfiguration it is built to catch?",
+      "options": [
+        "A security group that allows SSH from 0.0.0.0/0",
+        "A SQL query built by joining user input",
+        "A Node.js package version with a known CVE",
+        "A third-party action pinned to a version tag"
+      ],
+      "correct_index": 0,
+      "explanation": "IaC scanners such as Checkov look for risky infrastructure settings, like a security group open to the whole internet, a public bucket or missing encryption. A vulnerable package version is a dependency (SCA) finding, not an infrastructure misconfiguration."
+    },
+    {
+      "question": "Your bucket's encryption setting comes from a variable set in a tfvars file and passed through a module. Why might scanning the plan JSON catch a problem that scanning the raw .tf files misses?",
+      "options": [
+        "The plan drops comments, so stale inline suppressions are gone",
+        "The plan shows values after variables and modules are resolved",
+        "A plan scan runs after apply, so it sees the real resources",
+        "The plan is the only format Checkov can read without plugins"
+      ],
+      "correct_index": 1,
+      "explanation": "A plan contains the final values Terraform intends to use, after variables and modules are evaluated, so the scanner sees what will really be created. A plan is produced before apply, not after, so it does not reflect resources that already exist from that change."
+    },
+    {
+      "question": "An older pipeline runs tfsec on Terraform files. You want to keep the same kind of checks with a maintained tool. Where do those checks live now?",
+      "options": [
+        "In terraform validate, as built-in rules",
+        "In Checkov, as its built-in Terraform checks",
+        "In Trivy, as part of its config scanning",
+        "In CodeQL, as part of security-extended"
+      ],
+      "correct_index": 2,
+      "explanation": "The former tfsec checks are now part of Trivy's config (misconfiguration) scanning. Checkov is a separate scanner with its own checks; it did not absorb tfsec."
+    },
+    {
+      "question": "Your CI job sends a Terraform plan to OPA as input, together with a Rego policy. What does OPA give back?",
+      "options": [
+        "A blocked apply, because OPA stops Terraform on its own",
+        "A decision, such as deny messages, that the caller acts on",
+        "A list of CVEs matched against the plan's providers",
+        "A corrected copy of the input with every violation fixed"
+      ],
+      "correct_index": 1,
+      "explanation": "OPA evaluates input against policy and returns a decision; the tool that called it, such as a CI step, decides whether to fail. OPA does not change the input or stop Terraform by itself."
+    },
+    {
+      "question": "A Rego rule reads: deny contains msg if { some r in input.resource_changes; not r.change.after.tags.owner; msg := sprintf(\"%s has no owner tag\", [r.address]) }. A plan has three resources and only one lacks an owner tag. What is the result?",
+      "options": [
+        "One deny message naming the untagged resource",
+        "Three deny messages, one for each resource",
+        "An error, because the rule has no allow branch",
+        "No messages, because most resources comply"
+      ],
+      "correct_index": 0,
+      "explanation": "The rule adds a message for each resource where the owner tag is missing, so only the untagged resource produces a deny message. Tagged resources do not match the body, so they add nothing, and no allow rule is needed."
+    },
+    {
+      "question": "You change the tagging rule and want proof that it still denies a resource without an owner tag and allows a tagged one, without running Terraform. What do you do?",
+      "options": [
+        "Run terraform apply in a sandbox and wait for Conftest to fail",
+        "Run conftest test with every warning raised to a failure",
+        "Write test rules with sample inputs and run opa test on them",
+        "Upload the policy as SARIF and read the code scanning alerts"
+      ],
+      "correct_index": 2,
+      "explanation": "opa test runs unit tests for policies: test rules feed sample inputs to the policy and check the decision. Applying real infrastructure to test a policy is slow and risky, and it is not a unit test."
+    },
+    {
+      "question": "Your pipeline runs terraform plan -out=tfplan. What must you do before Conftest can check that saved plan?",
+      "options": [
+        "Upload the plan to OPA as a policy bundle before the scan",
+        "Pass the binary tfplan file directly with the HCL2 parser",
+        "Run terraform validate, which writes an input for Conftest",
+        "Export it with terraform show -json and pass the JSON file"
+      ],
+      "correct_index": 3,
+      "explanation": "Conftest reads the plan as JSON, so you convert the saved plan with terraform show -json and pass that file. The HCL2 parser is for the .tf source files, not the binary plan."
+    },
+    {
+      "question": "Five teams each copied the tagging policy into their own repositories, and the copies now differ. What approach does policy as code suggest?",
+      "options": [
+        "Ask the security team to run Conftest by hand before releases",
+        "Paste the rules into each team's Terraform modules as comments",
+        "Let each team edit its own copy and compare them each quarter",
+        "Keep one shared, tested policy repo that every pipeline pulls"
+      ],
+      "correct_index": 3,
+      "explanation": "A single shared policy repository means every team is checked against the same tested rules, and Terraform and Kubernetes files can use the same repo. Separate copies drift apart, which is the problem in the scenario."
+    },
+    {
+      "question": "A reviewer approves an exception for a scanner finding. What should every exception record so it does not become a permanent blind spot?",
+      "options": [
+        "A reason, an owner and an expiry date",
+        "The scanner version, rule id and commit SHA",
+        "The team name, pull request link and a screenshot",
+        "The severity, CVSS score and file path"
+      ],
+      "correct_index": 0,
+      "explanation": "A reason explains why the risk is accepted, an owner is accountable for it, and an expiry date forces a new review. Details like the rule id or file path help locate the finding but do not stop the exception from living forever."
+    },
+    {
+      "question": "Checkov flags a bucket that must be public because it hosts a static website. What is the responsible way to handle this finding?",
+      "options": [
+        "Move the bucket into a folder that the scanner is told to ignore",
+        "Suppress that check on that resource only, with a reason and expiry",
+        "Skip that check across the whole repository with a CLI flag",
+        "Set the scan job to soft-fail so the finding shows only in logs"
+      ],
+      "correct_index": 1,
+      "explanation": "A narrow inline suppression on the one resource, with a reason and expiry date, accepts this risk while every other bucket is still checked. Skipping the check repository-wide would hide future public buckets that are mistakes."
+    }
+  ]
+}

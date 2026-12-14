@@ -1,0 +1,116 @@
+{
+  "section": "Container image security",
+  "title": "Container image security: Section Quiz",
+  "questions": [
+    {
+      "question": "Your Dockerfile starts with `FROM node:22-slim`. A week later, the same Dockerfile builds a different image, even though nobody changed it. What is the most likely cause, and how do you make the base fixed?",
+      "options": [
+        "The tag now points to a newer image; pin the base by digest",
+        "The Dockerfile was reparsed; add a LABEL with the build date",
+        "The registry recompressed the layers; switch to a slim tag instead",
+        "An old layer was cached; clear the build cache before each build"
+      ],
+      "correct_index": 0,
+      "explanation": "A tag is a movable name, so the publisher can point it at a new image at any time. A digest identifies one exact image and never changes. A cached layer would make the build repeat the old result, not produce a new one."
+    },
+    {
+      "question": "You build the sample Node.js API in a first stage that has compilers and dev dependencies. Then you copy only the built app into a final stage. What does this multi-stage build leave out of the final image?",
+      "options": [
+        "Compilers and dev dependencies used only in the build stage",
+        "The runtime packages the API needs each time it starts up",
+        "Image metadata such as the labels, the user and the entrypoint",
+        "Every layer that came from the final stage's base image"
+      ],
+      "correct_index": 0,
+      "explanation": "Only what you copy into the final stage ships, so build tools and dev dependencies stay behind in the build stage. Runtime dependencies are still copied, because the app needs them to start."
+    },
+    {
+      "question": "Your app runs on a distroless image and starts failing. You run `docker exec -it app sh` to look inside, and the command fails. Why?",
+      "options": [
+        "Exec works only on images that were pulled by tag, not by digest",
+        "Distroless images block exec unless the container runs as root",
+        "The container must be restarted in privileged mode before exec",
+        "The image has no shell, so you need another way to debug it"
+      ],
+      "correct_index": 3,
+      "explanation": "Distroless images leave out the shell and most tools to shrink the attack surface, so there is nothing for exec to start. Running as root would not help, because the shell binary is not in the image at all."
+    },
+    {
+      "question": "You want a CI step that runs Trivy on the sample image to fail the job only when it finds critical vulnerabilities. Which flags do this?",
+      "options": [
+        "`--format table --severity CRITICAL`",
+        "`--ignore-unfixed --exit-code 0`",
+        "`--severity CRITICAL --format sarif`",
+        "`--severity CRITICAL --exit-code 1`"
+      ],
+      "correct_index": 3,
+      "explanation": "`--severity` limits which findings count, and `--exit-code 1` makes Trivy return a failure when any of them are found. Without `--exit-code`, Trivy reports critical findings but still exits successfully, whatever the output format."
+    },
+    {
+      "question": "Your Trivy gate fails on a critical CVE in an OS package. The advisory lists no patched version yet, and your team agrees to block only on findings they can fix now. What does adding `--ignore-unfixed` change?",
+      "options": [
+        "Skips every finding below the chosen severity threshold",
+        "Drops findings that have no fixed version available yet",
+        "Removes findings already listed in the .trivyignore file",
+        "Ignores findings in packages the app never imports"
+      ],
+      "correct_index": 1,
+      "explanation": "`--ignore-unfixed` hides vulnerabilities that have no patched version, so the gate blocks only on things you can act on. Filtering by severity is the job of `--severity`, a different flag."
+    },
+    {
+      "question": "Trivy reports a CVE in a library inside your image. Your team has confirmed the vulnerable code is never used by the app. What is a VEX document for in this situation?",
+      "options": [
+        "Raise the CVE's severity so that it blocks every future build",
+        "Sign the image so the scanner trusts it and skips the CVE",
+        "Record that the CVE does not affect your image, and why",
+        "Upgrade the vulnerable library to a patched version for you"
+      ],
+      "correct_index": 2,
+      "explanation": "A VEX statement says whether a product is affected by a vulnerability, so you can state that this CVE does not affect you and give the reason. It changes no code or packages, so it is not a way to upgrade the library."
+    },
+    {
+      "question": "hadolint reports a warning on the line `FROM node:latest` in your Dockerfile. What is the right fix?",
+      "options": [
+        "Add an inline ignore comment so the warning stops showing",
+        "Change the tag from latest to stable so it is more reliable",
+        "Pin the base image to a specific version tag or a digest",
+        "Move the FROM line below the first COPY in the Dockerfile"
+      ],
+      "correct_index": 2,
+      "explanation": "The `latest` tag can point at a different image on every build, so the fix is to pin an explicit version or a digest. A tag such as `stable` still floats in the same way, and an inline ignore only hides the risk."
+    },
+    {
+      "question": "A Dockerfile uses `ARG NPM_TOKEN` and `ENV NPM_TOKEN=$NPM_TOKEN` so it can install private packages. Why do Dockerfile checks flag this?",
+      "options": [
+        "ENV variables break the layer cache for every later instruction",
+        "Anyone who pulls the image can read the value back",
+        "Registries refuse to store images that declare build arguments",
+        "ARG values are cleared before a RUN step is able to use them"
+      ],
+      "correct_index": 1,
+      "explanation": "ENV values are stored in the image config and ARG values can appear in the image history, so the token ships with the image. The build works as written, so the problem is exposure, not a failed RUN step."
+    },
+    {
+      "question": "Your Dockerfile pins its base as `node:22-slim` plus a `@sha256:` digest, and you add Dependabot with `package-ecosystem: \"docker\"`. What happens when a new image is published for that tag?",
+      "options": [
+        "It only raises an alert, because a pinned digest never changes",
+        "It opens a pull request that updates the pinned digest",
+        "It rebuilds your image and pushes it to the registry",
+        "It removes the digest so that the tag can float again"
+      ],
+      "correct_index": 1,
+      "explanation": "Dependabot for Docker proposes the new digest in a pull request, so you get updates and keep builds reproducible. The digest you pinned never changes, but Dependabot can still offer a newer one to replace it."
+    },
+    {
+      "question": "The sample app's code has not changed in two months, so no build has run. A scheduled rescan of the image in the registry now shows OS package CVEs that have fixes. Why does a scheduled rebuild help here?",
+      "options": [
+        "It pulls in OS and package patches released since the last build",
+        "It moves the tag so that older digests are no longer vulnerable",
+        "It resets the CVE count, because scanners only check new images",
+        "It deletes older images from the registry once they have been scanned"
+      ],
+      "correct_index": 0,
+      "explanation": "An image stays frozen at the moment it was built, so it only gets OS and package patches when it is rebuilt, ideally on an updated base digest. Moving a tag does not change the contents of the old image, so its vulnerabilities remain."
+    }
+  ]
+}

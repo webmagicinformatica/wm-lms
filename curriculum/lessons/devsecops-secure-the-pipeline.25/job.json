@@ -1,0 +1,522 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-0c9302b32984",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Keyless signing with Sigstore cosign: Fulcio, Rekor and identities",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Keyless signing with Sigstore cosign: Fulcio, Rekor and identities | DevSecOps: Secure the Pipeline",
+    "description": "See how Sigstore cosign signs a container image from a GitHub Actions workflow without any stored private key. You will follow the workflow's OIDC identity through Fulcio, which issues a short-lived certificate, and Rekor, the public transparency log. You will also learn why you always sign by digest and where the signature is stored in the registry.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #Sigstore #SupplyChainSecurity #WebMagicInformatica",
+    "tags": [
+      "cosign keyless signing",
+      "Sigstore cosign",
+      "Fulcio certificate authority",
+      "Rekor transparency log",
+      "sign container image GitHub Actions",
+      "OIDC identity signing",
+      "container image signing",
+      "software supply chain security",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-keyless-signing-cosign",
+    "title": "Keyless signing with Sigstore cosign: Fulcio, Rekor and identities",
+    "subtitle": "How a workflow signs an image with its identity instead of a stored key",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Someone on your team pulls the octo-app image from the registry. How do they know your pipeline built it, and nobody pushed it from a laptop under the same name?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The usual answer is a signature. Here you'll see how a workflow can sign an image without you owning or guarding a single private key."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "With classic signing, you create a private key, store it as a secret, and rotate it. If it ever leaks, an attacker can sign anything as you."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Sigstore is an open source project that removes that burden. Its tool, cosign, makes a fresh key pair in memory, uses it once, and throws the private key away.",
+        "say": "Sigstore is an open source project that removes that burden. Its tool, co-sign, makes a fresh key pair in memory, uses it once, and throws the private key away."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "So keyless does not mean no keys. It means no long-lived key that you have to manage. What ties the signature to you is your identity."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Think of a notary. The notary checks your ID, stamps the document, and records the stamp in a public ledger that anyone can read.",
+        "say": "Think of a notary. The notary checks your I D, stamps the document, and records the stamp in a public ledger that anyone can read."
+      },
+      {
+        "id": "b1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here's what happens when cosign runs in a workflow. First, it asks GitHub for an OIDC token, a signed statement of which repository and workflow are running.",
+        "say": "Here's what happens when co-sign runs in a workflow. First, it asks GitHub for an O I D C token, a signed statement of which repository and workflow are running."
+      },
+      {
+        "id": "b2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "It sends that token and the new public key to Fulcio, Sigstore's certificate authority."
+      },
+      {
+        "id": "b3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Fulcio checks the token and issues a certificate that binds the public key to your workflow's identity. The certificate is valid for only a few minutes."
+      },
+      {
+        "id": "b4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Then cosign signs the image digest with the private key and discards the key. It records the signature and certificate in Rekor, the public transparency log.",
+        "say": "Then co-sign signs the image digest with the private key and discards the key. It records the signature and certificate in Rekor, the public transparency log."
+      },
+      {
+        "id": "b5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Rekor returns proof of when the entry was made. Finally, cosign pushes the signature to the registry, next to the image.",
+        "say": "Rekor returns proof of when the entry was made. Finally, co-sign pushes the signature to the registry, next to the image."
+      },
+      {
+        "id": "b6",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "By the time anyone verifies the image, the certificate has expired, and that's expected. A verifier checks that the signature was logged in Rekor while the certificate was still valid."
+      },
+      {
+        "id": "i1",
+        "scene": "identity",
+        "emo": "calm",
+        "text": "So what does the certificate actually say? The issuer is GitHub's OIDC token service for Actions.",
+        "say": "So what does the certificate actually say? The issuer is GitHub's O I D C token service for Actions."
+      },
+      {
+        "id": "i2",
+        "scene": "identity",
+        "emo": "calm",
+        "text": "The identity is the workflow file and the Git ref it ran from, written as a URL. For example, the build workflow on the main branch of my-org slash octo-app.",
+        "cap": "The identity is the workflow file and the Git ref it ran from, written as a URL. For example, the build workflow on the main branch of my-org/octo-app."
+      },
+      {
+        "id": "i3",
+        "scene": "identity",
+        "emo": "calm",
+        "text": "Fulcio also copies extra details from the token into the certificate, such as the repository and the commit."
+      },
+      {
+        "id": "i4",
+        "scene": "identity",
+        "emo": "calm",
+        "text": "When someone verifies the image, they pin both the identity and the issuer. That proves which workflow signed it, not only that someone did."
+      },
+      {
+        "id": "k1",
+        "scene": "code",
+        "emo": "calm",
+        "text": "Here is the sign step. The job needs three permissions: read the code, write packages to push the signature, and id-token write to request the OIDC token.",
+        "say": "Here is the sign step. The job needs three permissions: read the code, write packages to push the signature, and I D token write to request the O I D C token."
+      },
+      {
+        "id": "k2",
+        "scene": "code",
+        "emo": "calm",
+        "text": "Next, the cosign installer action puts the cosign tool on the runner.",
+        "say": "Next, the co-sign installer action puts the co-sign tool on the runner."
+      },
+      {
+        "id": "k3",
+        "scene": "code",
+        "emo": "calm",
+        "text": "Then cosign sign runs against the image name plus its digest, taken from the build step's output. The yes flag skips the prompt about uploading to the public log.",
+        "say": "Then co-sign sign runs against the image name plus its digest, taken from the build step's output. The yes flag skips the prompt about uploading to the public log."
+      },
+      {
+        "id": "k4",
+        "scene": "code",
+        "emo": "calm",
+        "text": "In the job log, cosign reports a transparency log entry with an index number. Search for that index on Sigstore's Rekor search page, and you'll see your certificate and workflow identity in public.",
+        "say": "In the job log, co-sign reports a transparency log entry with an index number. Search for that index on Sigstore's Rekor search page, and you'll see your certificate and workflow identity in public."
+      },
+      {
+        "id": "d1",
+        "scene": "digest",
+        "emo": "calm",
+        "text": "Notice the digest. A tag like v1 or latest is just a pointer, and anyone with push rights can move it to another image.",
+        "say": "Notice the digest. A tag like v one or latest is just a pointer, and anyone with push rights can move it to another image."
+      },
+      {
+        "id": "d2",
+        "scene": "digest",
+        "emo": "calm",
+        "text": "A digest is a hash of the image content, so it always means exactly the image you built. The signature itself always covers a digest."
+      },
+      {
+        "id": "d3",
+        "scene": "digest",
+        "emo": "calm",
+        "text": "If you pass a tag, cosign resolves it to whatever the tag points to at that moment and warns you. Sign by digest so there is no gap.",
+        "say": "If you pass a tag, co-sign resolves it to whatever the tag points to at that moment and warns you. Sign by digest so there is no gap."
+      },
+      {
+        "id": "s1",
+        "scene": "storage",
+        "emo": "calm",
+        "text": "Where does the signature end up? In the same registry repository as the image, so it travels with the image."
+      },
+      {
+        "id": "s2",
+        "scene": "storage",
+        "emo": "calm",
+        "text": "Older cosign versions store it under a separate tag built from the digest and ending in dot sig.",
+        "cap": "Older cosign versions store it under a separate tag built from the digest and ending in .sig.",
+        "say": "Older co-sign versions store it under a separate tag built from the digest and ending in dot sig."
+      },
+      {
+        "id": "s3",
+        "scene": "storage",
+        "emo": "calm",
+        "text": "Newer versions can store a Sigstore bundle linked to the image through the OCI referrers feature. Check the cosign documentation for the default in your version.",
+        "say": "Newer versions can store a Sigstore bundle linked to the image through the O C I referrers feature. Check the co-sign documentation for the default in your version."
+      },
+      {
+        "id": "s4",
+        "scene": "storage",
+        "emo": "calm",
+        "text": "And remember that the Rekor entry is public and cannot be deleted. If you sign from a private repository, its name appears in that public log."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your sign step fails because cosign cannot get an OIDC token from GitHub. What is most likely missing?",
+        "say": "Quick question. Your sign step fails because co-sign cannot get an O I D C token from GitHub. What is most likely missing?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The job is missing the id-token write permission. Without it, the workflow cannot request the token that Fulcio needs to issue a certificate.",
+        "say": "The job is missing the I D token write permission. Without it, the workflow cannot request the token that Fulcio needs to issue a certificate."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, keyless signing uses a one-time key, and your workflow's OIDC identity takes the place of a stored secret.",
+        "say": "So, keyless signing uses a one-time key, and your workflow's O I D C identity takes the place of a stored secret."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Fulcio turns that identity into a short-lived certificate, and Rekor records the signature in a public log."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Always sign by digest, and the signature is stored next to the image in the registry."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at environments, approvals and artifact attestations, and how they prove where a build came from."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Keyless signing with Sigstore cosign: Fulcio, Rekor and identities",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "Signing without a key to guard",
+        "items": [
+          "Classic signing needs a **long-lived key**",
+          "**cosign** signs with a one-time key",
+          "Your **identity** replaces the stored key",
+          "Like a **notary** with a public ledger"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "private",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "cosign",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "identity",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "notary",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "One keyless signing, step by step",
+        "items": [
+          "Workflow -> GitHub OIDC: request a token",
+          "Workflow -> Fulcio: token + public key",
+          "Fulcio -> Workflow: short-lived certificate",
+          "Workflow -> Rekor: signature + certificate",
+          "Workflow -> Registry: signature"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "asks",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "Fulcio",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "issues",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "Rekor",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "registry",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "identity",
+        "template": "bullets",
+        "title": "What the certificate says",
+        "items": [
+          "**Issuer**: GitHub Actions OIDC",
+          "**Identity**: workflow file and Git ref",
+          "Extra details: **repository** and commit",
+          "Verifiers **pin** identity and issuer"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "issuer",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "identity",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "repository",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "pin",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "code",
+        "template": "code",
+        "title": "The sign step in a workflow",
+        "items": [
+          "`id-token: write` requests the token",
+          "**Digest** comes from the build step",
+          "The log shows the **Rekor** index"
+        ],
+        "code": "permissions:\n  contents: read\n  packages: write\n  id-token: write\n\n- uses: sigstore/cosign-installer@v3\n\n- name: Sign the image by digest\n  env:\n    DIGEST: ${{ steps.build.outputs.digest }}\n  run: cosign sign --yes \"ghcr.io/my-org/octo-app@${DIGEST}\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "permissions",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "installer",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "runs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "digest",
+        "template": "compare",
+        "title": "Sign by digest, never by tag",
+        "items": [
+          "Sign by tag | Sign by digest",
+          "A pointer that can move | A hash of the content",
+          "Resolved at signing time | Exactly the image you built",
+          "cosign warns you | The safe default"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "pointer",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "hash",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "warns",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "storage",
+        "template": "bullets",
+        "title": "Where the signature lives",
+        "items": [
+          "In the **same repository** as the image",
+          "Older versions: a **.sig** tag from the digest",
+          "Newer versions: **bundles** via OCI referrers",
+          "**Rekor** entries are public and permanent"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "same",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "tag",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "bundle",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "public",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "cosign cannot get an OIDC token in your sign step. What is most likely missing?",
+        "items": [
+          "The `id-token: write` permission",
+          "The `packages: write` permission",
+          "A signing key stored as a secret",
+          "A Rekor account for the repository"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "missing",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Keyless: a **one-time key** plus your **identity**",
+          "**Fulcio** issues a short-lived certificate",
+          "**Rekor** logs the signature in public",
+          "Always sign by **digest**",
+          "The signature sits **next to the image**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "keyless",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Fulcio",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Rekor",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "digest",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "stored",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: environments, approvals and artifact attestations"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-4c1fd866cfbc",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Auditing workflows with actionlint and zizmor",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Auditing workflows with actionlint and zizmor | DevSecOps: Secure the Pipeline",
+    "description": "actionlint checks that a GitHub Actions workflow is valid and will run as written. zizmor audits the same files for security weaknesses such as template injection, unpinned actions, excessive permissions, dangerous triggers and persisted credentials. You will fix a vulnerable workflow, run both tools in CI with SARIF results in code scanning, and learn when to fix and when to suppress a finding.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #GitHubActions #WebMagicInformatica",
+    "tags": [
+      "zizmor",
+      "actionlint",
+      "GitHub Actions security audit",
+      "workflow template injection",
+      "unpinned actions SHA pinning",
+      "SARIF code scanning upload",
+      "GitHub Actions hardening",
+      "CI/CD security",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-auditing-workflows-actionlint-zizmor",
+    "title": "Auditing workflows with actionlint and zizmor",
+    "subtitle": "Let tools find injection, unpinned actions and broad permissions in your YAML",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You open a pull request that changes a workflow file. It is forty lines of YAML, and somewhere in it there could be an injection, an unpinned action or a token with far too much power."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Reading every line by eye does not scale. Two free tools can do that reading for you: actionlint and zizmor.",
+        "say": "Reading every line by eye does not scale. Two free tools can do that reading for you: action lint and zizmor."
+      },
+      {
+        "id": "c1",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "actionlint is a static checker for workflow files. It catches broken syntax, wrong expressions and unknown runner labels. With shellcheck installed, it also checks your run scripts.",
+        "say": "action lint is a static checker for workflow files. It catches broken syntax, wrong expressions and unknown runner labels. With shell check installed, it also checks your run scripts."
+      },
+      {
+        "id": "c2",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "It answers one question: will this workflow run the way I think it will?"
+      },
+      {
+        "id": "c3",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "zizmor is a security auditor. It reads the same files and asks a different question: how could an attacker abuse this workflow?"
+      },
+      {
+        "id": "c4",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "You run both on your own machine while you edit, and again in CI on every pull request. The zizmor results go to code scanning."
+      },
+      {
+        "id": "b1",
+        "scene": "audits",
+        "emo": "calm",
+        "text": "zizmor groups its checks into audits. Each finding names its audit, with a severity and a confidence. Five audits matter most here."
+      },
+      {
+        "id": "b2",
+        "scene": "audits",
+        "emo": "calm",
+        "text": "Template injection means an attacker-controlled value, like a pull request title, is pasted straight into a shell script with the dollar and double braces syntax."
+      },
+      {
+        "id": "b3",
+        "scene": "audits",
+        "emo": "calm",
+        "text": "Unpinned uses means an action is referenced by a branch or tag that someone could move, instead of a full commit SHA."
+      },
+      {
+        "id": "b4",
+        "scene": "audits",
+        "emo": "calm",
+        "text": "Excessive permissions means the job's token has more scopes than it needs, often because there is no permissions block at all."
+      },
+      {
+        "id": "b5",
+        "scene": "audits",
+        "emo": "calm",
+        "text": "Dangerous triggers flags events like pull request target, which run with the base repository's secrets and token.",
+        "cap": "Dangerous triggers flags events like pull_request_target, which run with the base repository's secrets and token."
+      },
+      {
+        "id": "b6",
+        "scene": "audits",
+        "emo": "calm",
+        "text": "And artipacked flags a checkout step that leaves the token on disk, because persist credentials was not set to false.",
+        "cap": "And artipacked flags a checkout step that leaves the token on disk, because persist-credentials was not set to false.",
+        "say": "And arti-packed flags a checkout step that leaves the token on disk, because persist credentials was not set to false."
+      },
+      {
+        "id": "e1",
+        "scene": "vulnerable",
+        "emo": "calm",
+        "text": "Here is a small greeting workflow. It runs on pull request target, so it has the base repository's secrets and token.",
+        "cap": "Here is a small greeting workflow. It runs on pull_request_target, so it has the base repository's secrets and token."
+      },
+      {
+        "id": "e2",
+        "scene": "vulnerable",
+        "emo": "calm",
+        "text": "It checks out the pull request's own code. Then it echoes the title straight into a run step, so a title containing a semicolon and a command would run that command."
+      },
+      {
+        "id": "e3",
+        "scene": "vulnerable",
+        "emo": "calm",
+        "text": "Run zizmor on this file and it reports all five audits. Dangerous triggers and artipacked come first, then template injection. Unpinned uses comes from the branch reference, and excessive permissions from the missing permissions block.",
+        "say": "Run zizmor on this file and it reports all five audits. Dangerous triggers and arti-packed come first, then template injection. Unpinned uses comes from the branch reference, and excessive permissions from the missing permissions block."
+      },
+      {
+        "id": "e4",
+        "scene": "vulnerable",
+        "emo": "calm",
+        "text": "Each finding shows the file, the line, the severity and a link to the audit's documentation, so you know exactly what to change."
+      },
+      {
+        "id": "f1",
+        "scene": "fixed",
+        "emo": "calm",
+        "text": "Now the fixed version. The trigger becomes plain pull request, and the token gets no permissions at the top of the file."
+      },
+      {
+        "id": "f2",
+        "scene": "fixed",
+        "emo": "calm",
+        "text": "The job asks only for read access to contents. Checkout sets persist credentials to false, and you pin the action to a full commit SHA, with the version kept in a comment.",
+        "cap": "The job asks only for read access to contents. Checkout sets persist-credentials to false, and you pin the action to a full commit SHA, with the version kept in a comment."
+      },
+      {
+        "id": "f3",
+        "scene": "fixed",
+        "emo": "calm",
+        "text": "The title now goes into an environment variable, and the script reads it as a quoted shell variable. The shell treats it as data, never as code."
+      },
+      {
+        "id": "f4",
+        "scene": "fixed",
+        "emo": "calm",
+        "text": "Run zizmor again, and the findings you fixed are gone. That clean run is what you want to see before you merge."
+      },
+      {
+        "id": "p1",
+        "scene": "ci",
+        "emo": "calm",
+        "text": "In CI, a workflow runs on pull requests that touch your workflow files. One job runs actionlint and fails on any error.",
+        "say": "In C I, a workflow runs on pull requests that touch your workflow files. One job runs action lint and fails on any error."
+      },
+      {
+        "id": "p2",
+        "scene": "ci",
+        "emo": "calm",
+        "text": "Another job runs zizmor with the output format set to SARIF, the standard results format that code scanning understands."
+      },
+      {
+        "id": "p3",
+        "scene": "ci",
+        "emo": "calm",
+        "text": "The upload SARIF action from the CodeQL action sends the file to code scanning. The job needs the security events write permission, and a category keeps these alerts apart from other tools.",
+        "say": "The upload SARIF action from the Code Q L action sends the file to code scanning. The job needs the security events write permission, and a category keeps these alerts apart from other tools."
+      },
+      {
+        "id": "p4",
+        "scene": "ci",
+        "emo": "calm",
+        "text": "The alerts then appear in the Security tab beside CodeQL. They close on their own when a later run no longer finds them.",
+        "say": "The alerts then appear in the Security tab beside Code Q L. They close on their own when a later run no longer finds them."
+      },
+      {
+        "id": "s1",
+        "scene": "fixsuppress",
+        "emo": "calm",
+        "text": "Your default should be to fix the finding. A fix removes the risk, and the alert closes as fixed on the next run."
+      },
+      {
+        "id": "s2",
+        "scene": "fixsuppress",
+        "emo": "calm",
+        "text": "Suppress only a false positive or a risk you have decided to accept. Add an ignore comment on the line that names the audit, and write the reason next to it."
+      },
+      {
+        "id": "s3",
+        "scene": "fixsuppress",
+        "emo": "calm",
+        "text": "Because your workflow folder has code owners, a reviewer sees every suppression and its reason in the pull request."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. zizmor reports template injection on a run step that echoes the pull request title. What is the right fix?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Pass the title through an environment variable and quote it in the script. Pinning or suppressing would leave the injection in place."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, actionlint checks that a workflow is valid and will run as written, including shell errors in run steps.",
+        "say": "So, action lint checks that a workflow is valid and will run as written, including shell errors in run steps."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "zizmor audits for security weaknesses: injection, unpinned actions, excessive permissions, dangerous triggers and persisted credentials."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Run both locally and in CI, and send zizmor's SARIF to code scanning. And always fix first, then suppress only with a reason."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at actions policies: allow and deny lists, and required reviewers for actions."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Auditing workflows with actionlint and zizmor",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "tools",
+        "template": "bullets",
+        "title": "Two tools, two questions",
+        "items": [
+          "**actionlint**: syntax, expressions, shell errors",
+          "**zizmor**: how an attacker could abuse it",
+          "Run both **locally** and in CI",
+          "zizmor results go to **code scanning**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "static",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "auditor",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "machine",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "scanning",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "audits",
+        "template": "bullets",
+        "title": "Five zizmor audits that matter",
+        "items": [
+          "`template-injection`: untrusted input in a script",
+          "`unpinned-uses`: not pinned to a commit SHA",
+          "`excessive-permissions`: broad token scopes",
+          "`dangerous-triggers`: `pull_request_target`",
+          "`artipacked`: token left by checkout"
+        ],
+        "cues": [
+          {
+            "line": "b2",
+            "keyword": "injection",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "Unpinned",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "Excessive",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "Dangerous",
+            "action": "show"
+          },
+          {
+            "line": "b6",
+            "keyword": "artipacked",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "vulnerable",
+        "template": "code",
+        "title": "A vulnerable workflow",
+        "items": [
+          "**Five** zizmor findings",
+          "Each with file, line and **severity**"
+        ],
+        "code": "on:\n  pull_request_target:\n\njobs:\n  greet:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n\n      - run: echo \"Title: ${{ github.event.pull_request.title }}\"\n      - uses: my-org/label-action@main",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "target",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "checks",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "echoes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fixed",
+        "template": "code",
+        "title": "The fixed workflow",
+        "items": [
+          "`permissions: {}`, then **contents: read**",
+          "Pin actions to a full **SHA**",
+          "Untrusted input via **env**"
+        ],
+        "code": "on:\n  pull_request:\npermissions: {}\n\njobs:\n  greet:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v5\n        with:\n          persist-credentials: false\n\n      - env:\n          PR_TITLE: ${{ github.event.pull_request.title }}\n        run: echo \"Title: $PR_TITLE\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "trigger",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "Checkout",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "environment",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "ci",
+        "template": "diagram",
+        "title": "Running the audit in CI",
+        "items": [
+          "Pull request -> actionlint",
+          "Pull request -> zizmor",
+          "zizmor -> SARIF file: --format sarif",
+          "SARIF file -> Code scanning: upload-sarif",
+          "Code scanning -> Security tab"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "fails",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "zizmor",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "SARIF",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "upload",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "Security",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fixsuppress",
+        "template": "compare",
+        "title": "Fix or suppress",
+        "items": [
+          "Fix | Suppress",
+          "The default choice | False positive or accepted risk",
+          "Removes the risk | Leaves the risk, documented",
+          "Alert closes as fixed | `# zizmor: ignore[audit]` plus reason",
+          "Change the YAML | A code owner reviews the reason"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "s1",
+            "keyword": "removes",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "ignore",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "reviewer",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "zizmor flags template injection on a run step that echoes the PR title. What is the right fix?",
+        "items": [
+          "Pin the step to a full commit SHA",
+          "Pass the title through env and quote it",
+          "Add a zizmor ignore comment to the line",
+          "Switch the trigger to pull_request_target"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Pass",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**actionlint**: valid syntax, expressions and scripts",
+          "**zizmor**: security audits on every workflow",
+          "Run **locally** and in CI, SARIF to code scanning",
+          "**Fix** first, suppress only with a reason"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "valid",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "audits",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "locally",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "fix",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Actions policies, allow and deny lists"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

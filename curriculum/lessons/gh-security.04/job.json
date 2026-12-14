@@ -1,0 +1,503 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-7e68449f5a15",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Custom secret patterns, validity checks and push protection bypass control",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Custom secret patterns, validity checks and push protection bypass control",
+    "description": "Secret scanning only knows the token formats it has been taught. You will see how to write and dry-run a custom pattern for your own tokens, use validity checks to judge how urgent a leak is, and require reviewers to approve push protection bypasses. You will also learn the alert states and which repositories get these features.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#GitHubSecurity #SecretScanning #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "custom secret scanning patterns",
+      "secret scanning validity checks",
+      "push protection delegated bypass",
+      "GitHub Secret Protection",
+      "secret scanning alerts",
+      "GitHub Advanced Security",
+      "secret scanning",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-custom-patterns-validity-bypass",
+    "title": "Custom secret patterns, validity checks and push protection bypass control",
+    "subtitle": "Teach secret scanning your own formats and decide who may push past a block",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your team issues its own internal tokens, and one of them just turned up in a commit. Secret scanning stays quiet, because it has never seen that format."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll teach secret scanning your own formats, check whether a leaked secret still works, and decide who may push past a block."
+      },
+      {
+        "id": "c1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Secret scanning already knows the token formats of many service providers. These are called partner patterns, and GitHub maintains them for you."
+      },
+      {
+        "id": "c2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Your own formats are different. An internal API key, a licence key or a token from a homegrown service looks like random text to GitHub."
+      },
+      {
+        "id": "c3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "A custom pattern fixes that. It's a regular expression, or regex, that describes what your secret looks like."
+      },
+      {
+        "id": "c4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "You can define it on one repository, or once on an organization, so you don't copy it into every repository."
+      },
+      {
+        "id": "c5",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Once published, matches raise alerts like any other secret, and you can also turn on push protection for the pattern."
+      },
+      {
+        "id": "b1",
+        "scene": "build",
+        "emo": "calm",
+        "text": "You start in the repository or organization settings, under secret scanning, by adding a new custom pattern and writing the regex."
+      },
+      {
+        "id": "b2",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Paste a sample secret into the test string box. The page highlights the part your pattern matches, so you see mistakes straight away."
+      },
+      {
+        "id": "b3",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Then start a dry run. GitHub scans the existing code with your pattern and lists the matches, without creating any alerts."
+      },
+      {
+        "id": "b4",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Review the matches. If you see placeholders or sample data, tighten the pattern and try again. A noisy pattern trains people to ignore alerts."
+      },
+      {
+        "id": "b5",
+        "scene": "build",
+        "emo": "calm",
+        "text": "When the results look right, you publish the pattern. Only then does it raise real alerts, and you can enable push protection for it."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Say your company issues tokens that start with octo underscore live underscore, followed by thirty-two letters or digits.",
+        "cap": "Say your company issues tokens that start with octo_live_, followed by 32 letters or digits."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The secret format is that prefix plus a character class with a length of thirty-two. A clear prefix is what keeps the pattern precise.",
+        "cap": "The secret format is that prefix plus a character class with a length of 32. A clear prefix is what keeps the pattern precise."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Under more options, a must match rule asks for at least one digit. That skips placeholders made only of letters, like a row of x characters in a README.",
+        "say": "Under more options, a must match rule asks for at least one digit. That skips placeholders made only of letters, like a row of x characters in a read me file."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The fake test string confirms the match, and the dry run then shows every place this format already appears."
+      },
+      {
+        "id": "d1",
+        "scene": "bypass",
+        "emo": "calm",
+        "text": "By default, anyone with write access who is blocked by push protection can bypass it on their own, by picking a reason."
+      },
+      {
+        "id": "d2",
+        "scene": "bypass",
+        "emo": "calm",
+        "text": "Delegated bypass changes that. You choose specific roles or teams as reviewers, and everyone else has to send a request."
+      },
+      {
+        "id": "d3",
+        "scene": "bypass",
+        "emo": "calm",
+        "text": "The developer writes a comment explaining why. The reviewers see it, then approve or deny it."
+      },
+      {
+        "id": "d4",
+        "scene": "bypass",
+        "emo": "calm",
+        "text": "Only after approval can the developer push the commit. Every request and decision is recorded, so you can see who allowed what."
+      },
+      {
+        "id": "v1",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "When an alert arrives, validity checks help you judge it. For supported partner tokens, GitHub asks the provider whether the secret still works."
+      },
+      {
+        "id": "v2",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "The answer is active, inactive or unknown. Custom patterns don't get validity checks, because there is no provider to ask."
+      },
+      {
+        "id": "v3",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "A working secret is a live risk. Revoke it with the provider first. Deleting the commit doesn't stop anyone who already copied it."
+      },
+      {
+        "id": "v4",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "Every alert starts as open, and it stays that way until someone revokes the secret or closes the alert with a reason."
+      },
+      {
+        "id": "v5",
+        "scene": "triage",
+        "emo": "calm",
+        "text": "The reasons are revoked, false positive, used in tests and won't fix. Pick the honest one, because it tells the next reader what really happened."
+      },
+      {
+        "id": "a1",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "Availability depends on the repository. On public repositories, secret scanning is free, and many of its features are included."
+      },
+      {
+        "id": "a2",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "For private and internal repositories, you need GitHub Secret Protection, which adds features such as custom patterns, validity checks and delegated bypass."
+      },
+      {
+        "id": "a3",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "What each plan includes changes, so check the current documentation and pricing page before you rely on a feature."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A secret scanning alert says a leaked token is active, and a teammate has already deleted the commit. What should you do first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Revoke the token with its provider. Deleting the commit doesn't stop anyone who already copied it. Once it's revoked, close the alert as revoked."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, custom patterns use a regex to catch your own token formats, and a dry run lets you test them before they raise alerts."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Validity checks tell you whether a partner secret still works, and an active one gets revoked first."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Delegated bypass makes people ask before pushing past a block, and every alert closes with an honest reason."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a test repository: write one pattern for a token format you know, and read its dry run results before you publish."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Custom secret patterns, validity checks and push protection bypass control",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What custom patterns add",
+        "items": [
+          "Built-in patterns cover **partner** formats",
+          "**Custom patterns** describe your own formats",
+          "A **regex** on a repo or an organization",
+          "Matches raise alerts and can feed **push protection**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "partner",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "custom",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "organization",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "push",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "template": "diagram",
+        "title": "From regex to protection",
+        "items": [
+          "Write regex -> Test string",
+          "Test string -> Dry run: scan existing code",
+          "Dry run -> Review matches",
+          "Review matches -> Publish",
+          "Publish -> Push protection: optional"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "regex",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "dry",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "Review",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "publish",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "enable",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A pattern for an internal token",
+        "items": [
+          "Fixed **prefix**, then 32 characters",
+          "**Must match** filters out placeholders"
+        ],
+        "code": "Pattern name:   Octo internal token\nSecret format:  octo_live_[A-Za-z0-9]{32}\n\nMust match:     [0-9]\nTest string:    octo_live_4fK9qZ2mB7xT1rW8nY3pL6vD0sH5jC2a",
+        "language": "text",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "tokens",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "must",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "bypass",
+        "template": "diagram",
+        "title": "Delegated bypass",
+        "items": [
+          "Developer -> Push blocked",
+          "Push blocked -> Bypass request: with a reason",
+          "Bypass request -> Reviewers: approve or deny",
+          "Reviewers -> Push allowed: if approved"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "blocked",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "request",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "reviewers",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "approval",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "triage",
+        "template": "bullets",
+        "title": "Triage: validity and alert states",
+        "items": [
+          "**Validity**: active, inactive or unknown",
+          "Active means **revoke** it first",
+          "Every alert starts **open**",
+          "Close as **revoked**, false positive, used in tests or won't fix"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "validity",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "Revoke",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "open",
+            "action": "show"
+          },
+          {
+            "line": "v5",
+            "keyword": "reasons",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "plans",
+        "template": "compare",
+        "title": "Which repositories get what",
+        "items": [
+          "Public repositories | Private and internal repositories",
+          "Secret scanning is **free** | Needs **GitHub Secret Protection**",
+          "Many features included | Custom patterns, validity, delegated bypass",
+          "Check the docs per feature | Check the pricing page"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "free",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "custom",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "documentation",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A leaked token shows as active and the commit is already deleted. What comes first?",
+        "items": [
+          "Close the alert as a false positive",
+          "Revoke the token with its provider",
+          "Rewrite history to remove the commit",
+          "Wait for the next validity check"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Revoke",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Custom patterns** catch your own token formats",
+          "**Dry run** before you publish",
+          "**Validity** shows if a secret still works",
+          "**Delegated bypass** puts reviewers on the block",
+          "Close alerts with an **honest** reason"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "custom",
+            "action": "show"
+          },
+          {
+            "line": "r1",
+            "keyword": "dry",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Validity",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Delegated",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "honest",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

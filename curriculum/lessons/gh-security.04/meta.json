@@ -1,0 +1,27 @@
+{
+  "key": "gh-security.04",
+  "title": "Custom secret patterns, validity checks and push protection bypass control",
+  "shared": true,
+  "first_course": "devsecops-secure-the-pipeline",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "Secret scanning only knows the token formats it has been taught. You will see how to write and dry-run a custom pattern for your own tokens, use validity checks to judge how urgent a leak is, and require reviewers to approve push protection bypasses. You will also learn the alert states and which repositories get these features.",
+    "hashtags": [
+      "GitHubSecurity",
+      "SecretScanning",
+      "DevSecOps"
+    ],
+    "tags": [
+      "custom secret scanning patterns",
+      "secret scanning validity checks",
+      "push protection delegated bypass",
+      "GitHub Secret Protection",
+      "secret scanning alerts",
+      "GitHub Advanced Security",
+      "secret scanning",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  }
+}

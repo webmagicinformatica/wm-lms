@@ -1,0 +1,480 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-63eb6c2852fa",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Verify before you deploy: cosign verify, gh attestation verify and failing closed",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Verify before you deploy: cosign verify, gh attestation verify and failing closed",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-verify-before-deploy",
+    "title": "Verify before you deploy: cosign verify, gh attestation verify and failing closed",
+    "subtitle": "No valid signature from the right workflow, no deploy",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A teammate builds an image on their laptop and pushes it to your registry with the same tag as the real one. Your deploy job pulls by tag. What stops it reaching production?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Signing only helps if something checks the signature before the deploy. Here you'll see how to verify an image, and how to make the pipeline stop when verification fails."
+      },
+      {
+        "id": "c1",
+        "scene": "trust",
+        "emo": "calm",
+        "text": "Here is the trap. With keyless signing, anyone with an OIDC identity can sign an image, including a person on a laptop.",
+        "say": "Here is the trap. With keyless signing, anyone with an O I D C identity can sign an image, including a person on a laptop."
+      },
+      {
+        "id": "c2",
+        "scene": "trust",
+        "emo": "calm",
+        "text": "So the question is never only whether a signature exists. Verification has to check who signed, and which identity provider vouched for them."
+      },
+      {
+        "id": "c3",
+        "scene": "trust",
+        "emo": "calm",
+        "text": "For an image built in GitHub Actions, the identity is the workflow file and the ref it ran from, and the issuer is GitHub's token service."
+      },
+      {
+        "id": "c4",
+        "scene": "trust",
+        "emo": "calm",
+        "text": "And you always verify by digest, the hash of the image content, because a tag can be moved to point at something else."
+      },
+      {
+        "id": "k1",
+        "scene": "cosign",
+        "emo": "calm",
+        "text": "The first tool is cosign verify. Put the image name and its digest into variables, so the same value is used to verify and to deploy.",
+        "say": "The first tool is co-sign verify. Put the image name and its digest into variables, so the same value is used to verify and to deploy."
+      },
+      {
+        "id": "k2",
+        "scene": "cosign",
+        "emo": "calm",
+        "text": "Then pass two flags. Certificate OIDC issuer names who issued the identity, and certificate identity names the exact workflow and branch that must have signed.",
+        "say": "Then pass two flags. Certificate O I D C issuer names who issued the identity, and certificate identity names the exact workflow and branch that must have signed."
+      },
+      {
+        "id": "k3",
+        "scene": "cosign",
+        "emo": "calm",
+        "text": "If both match, cosign checks the certificate and the transparency log entry, lists what it checked, and exits with zero. Anything else is a non-zero exit.",
+        "say": "If both match, co-sign checks the certificate and the transparency log entry, lists what it checked, and exits with zero. Anything else is a non-zero exit."
+      },
+      {
+        "id": "g1",
+        "scene": "ghverify",
+        "emo": "calm",
+        "text": "The second tool is gh attestation verify, from the GitHub CLI. It checks the attestations your build workflow created, such as build provenance.",
+        "say": "The second tool is G H attestation verify, from the GitHub CLI. It checks the attestations your build workflow created, such as build provenance."
+      },
+      {
+        "id": "g2",
+        "scene": "ghverify",
+        "emo": "calm",
+        "text": "With owner, you accept attestations from any repository in your organization. With repo and signer workflow, you narrow it to one repository and one workflow file."
+      },
+      {
+        "id": "g3",
+        "scene": "ghverify",
+        "emo": "calm",
+        "text": "The same command verifies an SBOM attestation. Set the predicate type to the CycloneDX value, and it checks that a signed SBOM exists for this exact digest.",
+        "say": "The same command verifies an S-bom attestation. Set the predicate type to the Cyclone D X value, and it checks that a signed S-bom exists for this exact digest."
+      },
+      {
+        "id": "g4",
+        "scene": "ghverify",
+        "emo": "calm",
+        "text": "Without a predicate type, the command looks for SLSA build provenance, which is the default.",
+        "say": "Without a predicate type, the command looks for salsa build provenance, which is the default."
+      },
+      {
+        "id": "m1",
+        "scene": "lookalike",
+        "emo": "calm",
+        "text": "Here's how that plays out side by side. The real image was built by the build workflow on main, and the look-alike was pushed from a laptop with the same tag."
+      },
+      {
+        "id": "m2",
+        "scene": "lookalike",
+        "emo": "calm",
+        "text": "The real image carries a signature from the workflow identity. The look-alike is either unsigned, or signed by a person's own account."
+      },
+      {
+        "id": "m3",
+        "scene": "lookalike",
+        "emo": "calm",
+        "text": "So cosign verify passes for the real one and reports no matching signatures for the other. And gh attestation verify finds no attestation for the look-alike's digest.",
+        "say": "So co-sign verify passes for the real one and reports no matching signatures for the other. And G H attestation verify finds no attestation for the look-alike's digest."
+      },
+      {
+        "id": "f1",
+        "scene": "failclosed",
+        "emo": "calm",
+        "text": "Failing closed means one simple rule. If there is no valid signature, there is no deploy, even when the reason is a network error or a missing tool."
+      },
+      {
+        "id": "f2",
+        "scene": "failclosed",
+        "emo": "calm",
+        "text": "In a workflow, put the checks in a verify job, and make the deploy job need it. A non-zero exit then stops everything after it."
+      },
+      {
+        "id": "f3",
+        "scene": "failclosed",
+        "emo": "calm",
+        "text": "Deploy the same digest you verified, not the tag. A tag could move between the check and the deploy."
+      },
+      {
+        "id": "f4",
+        "scene": "failclosed",
+        "emo": "calm",
+        "text": "And watch for anything that hides a failure, like continue on error set to true, or a command that ends with or true.",
+        "cap": "And watch for anything that hides a failure, like continue-on-error: true, or a command that ends with || true."
+      },
+      {
+        "id": "p1",
+        "scene": "placement",
+        "emo": "calm",
+        "text": "Verification belongs in two places. The first is a step in the pipeline, right before deploy, where it gives fast and clear feedback."
+      },
+      {
+        "id": "p2",
+        "scene": "placement",
+        "emo": "calm",
+        "text": "But a pipeline check only covers deploys that go through the pipeline. Someone with cluster access can still apply a manifest from a laptop."
+      },
+      {
+        "id": "p3",
+        "scene": "placement",
+        "emo": "calm",
+        "text": "So the second place is the cluster itself. An admission policy, for example with Kyverno, checks the signature again for every pod, whatever route it took.",
+        "say": "So the second place is the cluster itself. An admission policy, for example with Kai-verno, checks the signature again for every pod, whatever route it took."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A workflow in someone else's repository signed a look-alike image, and your cosign verify still accepts it. Which setting is too loose?",
+        "say": "Quick question. A workflow in someone else's repository signed a look-alike image, and your co-sign verify still accepts it. Which setting is too loose?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The certificate identity. Both workflows get their identity from the same issuer, GitHub's token service, so only the exact workflow path and ref tells them apart."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a signature on its own proves little. Verification checks who signed, and always by digest."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "cosign verify pins the identity and the issuer, and gh attestation verify checks provenance and SBOM attestations by repo and signer workflow.",
+        "say": "co-sign verify pins the identity and the issuer, and G H attestation verify checks provenance and S-bom attestations by repo and signer workflow."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Fail closed: no valid signature, no deploy. And verify both in the pipeline and at cluster admission."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at infrastructure as code in a pipeline: plan, review, apply and policy."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Verify before you deploy",
+        "items": [
+          "No valid signature from the right workflow, no deploy"
+        ],
+        "cues": []
+      },
+      {
+        "id": "trust",
+        "template": "bullets",
+        "title": "Signed is not the same as trusted",
+        "items": [
+          "A signature proves **someone** signed",
+          "Verification checks **who** signed",
+          "Pin the **identity** and the **issuer**",
+          "Always check the image by **digest**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "anyone",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "who",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "issuer",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "digest",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "cosign",
+        "template": "code",
+        "title": "cosign verify: pin the signer",
+        "items": [
+          "`--certificate-oidc-issuer`: who issued the identity",
+          "`--certificate-identity`: exact workflow and ref"
+        ],
+        "code": "IMAGE=ghcr.io/my-org/octo-app\nDIGEST=\"$1\"   # sha256 digest from the build job\n\ncosign verify \"$IMAGE@$DIGEST\" \\\n  --certificate-oidc-issuer \\\n    https://token.actions.githubusercontent.com \\\n  --certificate-identity \\\n    https://github.com/my-org/octo-app/.github/workflows/build.yml@refs/heads/main",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "variables",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "flags",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "ghverify",
+        "template": "code",
+        "title": "gh attestation verify: provenance and SBOM",
+        "items": [
+          "`--owner`: any repo in the org",
+          "`--signer-workflow`: one workflow file",
+          "`--predicate-type`: which attestation"
+        ],
+        "code": "gh attestation verify \"oci://$IMAGE@$DIGEST\" --owner my-org\n\ngh attestation verify \"oci://$IMAGE@$DIGEST\" \\\n  --repo my-org/octo-app \\\n  --signer-workflow my-org/octo-app/.github/workflows/build.yml\n\ngh attestation verify \"oci://$IMAGE@$DIGEST\" \\\n  --repo my-org/octo-app \\\n  --predicate-type https://cyclonedx.org/bom",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "owner",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "narrow",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "predicate",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "lookalike",
+        "template": "compare",
+        "title": "Real image vs look-alike",
+        "items": [
+          "Real image | Look-alike",
+          "Built by build.yml on main | Pushed from a laptop",
+          "Signed by the workflow identity | Unsigned or signed by a person",
+          "cosign verify passes | No matching signatures",
+          "Provenance attestation found | No attestation for this digest"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "laptop",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "signature",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "cosign",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "finds",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "failclosed",
+        "template": "bullets",
+        "title": "Fail closed",
+        "items": [
+          "Verification failure **stops** the job",
+          "Deploy job **needs** the verify job",
+          "Deploy the **verified digest**, not the tag",
+          "No `continue-on-error` or `|| true`"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "rule",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "need",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "digest",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "hides",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "placement",
+        "template": "diagram",
+        "title": "Where verification belongs",
+        "items": [
+          "Build workflow -> Registry: signed image",
+          "Registry -> Verify step: by digest",
+          "Verify step -> Cluster: deploy",
+          "Laptop -> Cluster: kubectl apply",
+          "Cluster -> Admission check: verify again"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "p1",
+            "keyword": "step",
+            "action": "show"
+          },
+          {
+            "line": "p1",
+            "keyword": "deploy",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "laptop",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "admission",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Another repo's workflow signed a look-alike image and your cosign verify accepts it. Which setting is too loose?",
+        "items": [
+          "The certificate identity",
+          "The OIDC issuer",
+          "The image tag",
+          "The transparency log"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "certificate",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Verify **who** signed, by digest",
+          "`cosign verify` pins identity and issuer",
+          "`gh attestation verify` checks provenance and SBOM",
+          "No valid signature, **no deploy**",
+          "Verify in the **pipeline** and at **admission**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "who",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "cosign",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "checks",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "closed",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "both",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: IaC in a pipeline"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

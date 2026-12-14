@@ -1,0 +1,116 @@
+{
+  "section": "Capstone and next steps",
+  "title": "Capstone and next steps: Section Quiz",
+  "questions": [
+    {
+      "question": "A pull request in the sample app bumps a package in package.json to a version with a published high-severity advisory. Which scanner is designed to catch this?",
+      "options": [
+        "Static analysis of your own code, such as CodeQL",
+        "Dependency scanning (SCA), such as dependency review",
+        "A passive DAST scan of the running app with ZAP",
+        "Infrastructure scanning of the Terraform files with Checkov"
+      ],
+      "correct_index": 1,
+      "explanation": "Software composition analysis checks your dependencies against known advisories, and dependency review can block the pull request that adds the vulnerable version. CodeQL is tempting, but SAST reads your own code, not the known vulnerabilities in packages you import."
+    },
+    {
+      "question": "After a merge, your pipeline must build the image, create an SBOM, sign it, verify the signature and deploy to the cluster. Which order matches a hardened pipeline?",
+      "options": [
+        "Create SBOM, build and push, deploy, then sign by digest",
+        "Build and push, create SBOM, sign by digest, verify, deploy",
+        "Sign the source, build and push, deploy, then verify",
+        "Build, deploy to the cluster, create SBOM, then sign and verify"
+      ],
+      "correct_index": 1,
+      "explanation": "You can only sign by digest after the image is pushed, and verification must pass before the deploy so the pipeline fails closed. The orders that deploy first and sign or verify later let an unverified image run."
+    },
+    {
+      "question": "A workflow step runs `echo \"Title: ${{ github.event.pull_request.title }}\"`. How do you fix the script injection?",
+      "options": [
+        "Pin the checkout action to a full commit SHA with a version comment",
+        "Wrap the whole expression in single quotes on the run line",
+        "Switch the workflow trigger to `pull_request_target`",
+        "Pass the title through `env:` and use `\"$PR_TITLE\"` in the script"
+      ],
+      "correct_index": 3,
+      "explanation": "Moving the untrusted value into an environment variable means the shell treats it as data, and quoting the variable keeps it as one value. Single quotes do not help, because the expression is expanded into the script text before the shell runs, so a title that contains a quote can still break out."
+    },
+    {
+      "question": "An AWS role trusts GitHub's OIDC provider, checks that the audience is `sts.amazonaws.com`, and allows any `sub` that matches `repo:*`. What is wrong with it?",
+      "options": [
+        "Workflows still need a stored access key to assume the role",
+        "A workflow in any GitHub repository could assume the role",
+        "The audience value is wrong, so no workflow can assume the role",
+        "Only the default branch of your repository can assume the role"
+      ],
+      "correct_index": 1,
+      "explanation": "With a wildcard subject, the only check left is the audience, which any GitHub workflow can request, so a workflow in any repository could assume the role. Pin `sub` to your repository and environment, for example `repo:my-org/octo-app:environment:production`; the audience value itself is correct for AWS."
+    },
+    {
+      "question": "You turn on CodeQL for an older repository and it reports a large backlog of existing alerts. Which gate will developers accept while it still blocks real risk?",
+      "options": [
+        "Block every pull request until all the existing alerts are fixed",
+        "Block on low-severity findings since they are quick to fix",
+        "Block new high and critical findings; plan the backlog separately",
+        "Only warn on findings and never block any pull request"
+      ],
+      "correct_index": 2,
+      "explanation": "Blocking only the serious findings a pull request adds keeps feedback fair and fast, while the existing backlog is planned and fixed over time. Blocking every pull request on the whole backlog stops the team for problems the change did not create."
+    },
+    {
+      "question": "Someone pushes a look-alike image to your registry from a laptop and signs it keylessly with their own account. Why does your deploy step's `cosign verify` reject it?",
+      "options": [
+        "It pins the signer to your workflow identity and OIDC issuer",
+        "Rekor refuses to record signatures from personal accounts",
+        "The registry blocks any image that was not built on a runner",
+        "Fulcio only issues certificates to GitHub organization owners"
+      ],
+      "correct_index": 0,
+      "explanation": "`--certificate-identity` and `--certificate-oidc-issuer` require the certificate to name your build workflow, so a valid signature from any other identity still fails. Rekor records signatures in a public log; it does not decide who is allowed to sign, and because you sign by digest, retagging cannot carry your signature onto other content."
+    },
+    {
+      "question": "A new advisory says a logging library is affected below version 2.3.1. Your image's SBOM lists that library at 2.2.0 as a transitive dependency. What do you conclude?",
+      "options": [
+        "The image is safe, because the Trivy gate passed when it was built",
+        "The image is safe, because transitive dependencies are never loaded",
+        "The image has an affected version; assess reachability and fix it",
+        "You cannot tell until the SBOM is converted from CycloneDX to SPDX"
+      ],
+      "correct_index": 2,
+      "explanation": "The SBOM shows an affected version is inside the image, so you check whether it is reachable and exploitable and plan the fix, often by updating the direct dependency that pulls it in. A scan that passed at build time only reflects the advisories that were known then."
+    },
+    {
+      "question": "A Rego policy has a `deny` rule that fires when a resource has no `owner` tag. Conftest runs it on a pull request that adds a bucket tagged only with `cost-center`. What happens?",
+      "options": [
+        "The check passes with a warning that the policy is in audit mode",
+        "OPA adds an `owner` tag to the bucket and the check passes",
+        "The check passes because the bucket has at least one tag",
+        "The check fails and the pull request shows the deny message"
+      ],
+      "correct_index": 3,
+      "explanation": "OPA returns a decision, here a deny with its message, and Conftest fails the check and prints that message. A Rego deny rule never changes the resource; adding missing values is what a Kyverno mutate policy does."
+    },
+    {
+      "question": "Checkov flags a public S3 bucket that is meant to serve public static files. How should you handle the finding?",
+      "options": [
+        "Suppress it with a reason, an owner and an expiry date",
+        "Remove the finding from the SARIF file before it is uploaded",
+        "Turn off that Checkov check for every repository in the organization",
+        "Add a suppression comment with no date so it never returns"
+      ],
+      "correct_index": 0,
+      "explanation": "A justified exception should record why it exists, who owns it and when it expires, so it is reviewed again instead of forgotten. A suppression with no date hides the risk forever, even if the bucket later starts holding private data."
+    },
+    {
+      "question": "You learn that a third-party action your workflows use was retagged to a malicious commit that prints secrets to logs. What do you do first?",
+      "options": [
+        "Disable affected workflows and block the action by policy",
+        "Rewrite Git history to remove the action from old commits",
+        "Begin by writing the post-incident report for the whole team",
+        "Wait for the maintainer's fix, then move to the new tag"
+      ],
+      "correct_index": 0,
+      "explanation": "Containment comes first: stop the workflows and block the action so it cannot run again, then rotate every secret those workflows could reach and investigate the logs. The write-up comes at the end, after the incident is contained and the missing control is added."
+    }
+  ]
+}

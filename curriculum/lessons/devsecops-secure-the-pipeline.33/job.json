@@ -1,0 +1,521 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-4829e7182524",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Security gates developers accept: thresholds, new-code-only and warn vs block",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Security gates developers accept: thresholds, new-code-only and warn vs block",
+    "description": "Security gates fail when they block developers for old findings, low-risk issues or slow scans. You will learn to block only on new high and critical findings, warn on the rest, split fast pull request checks from nightly scans, write failure messages that say how to fix, and enforce the gate with GitHub rulesets and code scanning merge protection.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #GitHubActions #WebMagicInformatica",
+    "tags": [
+      "security gates in CI",
+      "new code only scanning",
+      "warn vs block security checks",
+      "code scanning merge protection",
+      "GitHub rulesets",
+      "dependency review action",
+      "security thresholds pull request",
+      "DevSecOps pipeline",
+      "CI/CD security",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-security-gates-developers-accept",
+    "title": "Security gates developers accept: thresholds, new-code-only and warn vs block",
+    "subtitle": "Block real risk without stopping the team",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your team adds a security scanner to every pull request. On day one, it fails every build, because it finds three hundred problems that were already in the code.",
+        "cap": "Your team adds a security scanner to every pull request. On day one, it fails every build, because it finds 300 problems that were already in the code."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Within a week, people are clicking past it or turning it off. Here you'll see how to design gates that block real risk and still let the team ship."
+      },
+      {
+        "id": "c1",
+        "scene": "fair",
+        "emo": "calm",
+        "text": "A security gate is a check that can stop a merge. If it stops too much, developers stop trusting it, and a gate nobody trusts gets bypassed."
+      },
+      {
+        "id": "c2",
+        "scene": "fair",
+        "emo": "calm",
+        "text": "The first rule is simple. Block only on new findings that are high or critical, the ones worth stopping a release for."
+      },
+      {
+        "id": "c3",
+        "scene": "fair",
+        "emo": "calm",
+        "text": "Everything else still gets reported, but as a warning that does not stop the merge."
+      },
+      {
+        "id": "c4",
+        "scene": "fair",
+        "emo": "calm",
+        "text": "Second, match the check to the moment. Fast checks run on every pull request, and slow, deep scans run nightly."
+      },
+      {
+        "id": "c5",
+        "scene": "fair",
+        "emo": "calm",
+        "text": "And third, every failure tells the developer what is wrong and how to fix it, with a pointer to the next step."
+      },
+      {
+        "id": "b1",
+        "scene": "blockwarn",
+        "emo": "calm",
+        "text": "How do you decide which side a finding falls on? Start with where it came from. A finding the pull request introduces can block, and one that was already there goes to the backlog."
+      },
+      {
+        "id": "b2",
+        "scene": "blockwarn",
+        "emo": "calm",
+        "text": "Then look at severity. High and critical findings block, and medium and low findings warn."
+      },
+      {
+        "id": "b3",
+        "scene": "blockwarn",
+        "emo": "calm",
+        "text": "Finally, ask whether the developer can act. If there is a known fix, block. If there is no fix yet, or the rule is noisy, warn and track it."
+      },
+      {
+        "id": "n1",
+        "scene": "newcode",
+        "emo": "calm",
+        "text": "Here's how new-code-only works. The scanner looks at the pull request and compares its results with the base branch."
+      },
+      {
+        "id": "n2",
+        "scene": "newcode",
+        "emo": "calm",
+        "text": "Findings that only appear on the pull request branch are new. Those belong to the author, who can fix them while the code is fresh in their mind."
+      },
+      {
+        "id": "n3",
+        "scene": "newcode",
+        "emo": "calm",
+        "text": "Findings that exist on both branches are the backlog. Blocking on them would punish someone for code they never touched."
+      },
+      {
+        "id": "n4",
+        "scene": "newcode",
+        "emo": "calm",
+        "text": "So the backlog gets its own process: a list of findings, an owner for each, and a target date, fixed over time instead of at the merge."
+      },
+      {
+        "id": "n5",
+        "scene": "newcode",
+        "emo": "calm",
+        "text": "Several tools work this way already. Code scanning shows the alerts a pull request introduces, and dependency review only looks at the dependencies a pull request changes."
+      },
+      {
+        "id": "f1",
+        "scene": "speed",
+        "emo": "calm",
+        "text": "Speed matters too. A pull request check that takes an hour teaches people to batch their changes and stop waiting for feedback."
+      },
+      {
+        "id": "f2",
+        "scene": "speed",
+        "emo": "calm",
+        "text": "So on every pull request, run the checks that finish in minutes, such as secret scanning, dependency review, linting and a scan of the code that changed."
+      },
+      {
+        "id": "f3",
+        "scene": "speed",
+        "emo": "calm",
+        "text": "Move the slow work to a schedule. A full active scan of a test environment, or a rescan of every image in the registry, can run nightly."
+      },
+      {
+        "id": "f4",
+        "scene": "speed",
+        "emo": "calm",
+        "text": "In GitHub Actions, a schedule trigger uses cron syntax, runs in UTC, and runs on the default branch.",
+        "say": "In GitHub Actions, a schedule trigger uses cron syntax, runs in U T C, and runs on the default branch."
+      },
+      {
+        "id": "f5",
+        "scene": "speed",
+        "emo": "calm",
+        "text": "Nightly results should open issues or alerts for the owning team, not fail someone's unrelated pull request."
+      },
+      {
+        "id": "k1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a worked example with dependency review. The workflow runs on pull requests, with read-only permissions."
+      },
+      {
+        "id": "k2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The first step fails the job when a new dependency has a high or critical advisory. That's the blocking part."
+      },
+      {
+        "id": "k3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The second step runs even if the first one failed. With warn-only set to true, it reports every severity but never fails the job."
+      },
+      {
+        "id": "k4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The last step runs only on failure, and prints an error annotation that says what to do, with a pointer to your team's fix guide."
+      },
+      {
+        "id": "k5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "On the pull request, the developer sees one blocking check and a set of warnings, and each one says how to fix it."
+      },
+      {
+        "id": "g1",
+        "scene": "rulesets",
+        "emo": "calm",
+        "text": "A failing check only matters if it can stop the merge. In GitHub, you enforce that with a ruleset on your default branch."
+      },
+      {
+        "id": "g2",
+        "scene": "rulesets",
+        "emo": "calm",
+        "text": "Add the rule called require code scanning results. It blocks a merge when code scanning reports problems on the pull request."
+      },
+      {
+        "id": "g3",
+        "scene": "rulesets",
+        "emo": "calm",
+        "text": "Choose the tool it applies to, such as CodeQL, and set the threshold for security alerts, for example high or higher.",
+        "say": "Choose the tool it applies to, such as code Q L, and set the threshold for security alerts, for example high or higher."
+      },
+      {
+        "id": "g4",
+        "scene": "rulesets",
+        "emo": "calm",
+        "text": "For gates that are not code scanning, like the dependency review job, add the job to required status checks in the same ruleset."
+      },
+      {
+        "id": "g5",
+        "scene": "rulesets",
+        "emo": "calm",
+        "text": "Keep the bypass list short, and check the current documentation for which plans and repository types support each rule."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A new scanner finds two hundred old high findings and one new high finding in a pull request. What should the gate do?",
+        "cap": "Quick question. A new scanner finds 200 old high findings and 1 new high finding in a pull request. What should the gate do?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Block on the one new finding, and send the old ones to a tracked backlog. Blocking on all of them punishes the author for code they never touched."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, block on new high and critical findings, and warn on everything else."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Keep the existing backlog out of the merge, and give it an owner and a target date."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Run fast checks on every pull request and deep scans nightly, and let a ruleset enforce the gate, with messages that say how to fix."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at governing workflows at scale with rulesets and required workflows."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Security gates developers accept",
+        "items": [
+          "Thresholds, new-code-only and warn vs block"
+        ],
+        "cues": []
+      },
+      {
+        "id": "fair",
+        "template": "bullets",
+        "title": "What makes a gate fair",
+        "items": [
+          "Block only on **new** high and critical findings",
+          "**Warn** on everything else",
+          "Fast checks per pull request, deep scans **nightly**",
+          "Every message says **how to fix**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "Block",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "warning",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "nightly",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "fix",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "blockwarn",
+        "template": "compare",
+        "title": "Block or warn",
+        "items": [
+          "Block | Warn",
+          "New in this pull request | Already in the backlog",
+          "High or critical severity | Medium or low severity",
+          "Fix is known | No fix yet, or a noisy rule"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "introduces",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "severity",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "known",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "newcode",
+        "template": "diagram",
+        "title": "New code vs the backlog",
+        "items": [
+          "Pull request -> Scanner: compare with base",
+          "Scanner -> New findings: block or warn",
+          "Scanner -> Existing findings: backlog",
+          "Existing findings -> Fix plan: owner and date"
+        ],
+        "cues": [
+          {
+            "line": "n1",
+            "keyword": "compares",
+            "action": "show"
+          },
+          {
+            "line": "n2",
+            "keyword": "new",
+            "action": "show"
+          },
+          {
+            "line": "n3",
+            "keyword": "backlog",
+            "action": "show"
+          },
+          {
+            "line": "n4",
+            "keyword": "owner",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "speed",
+        "template": "bullets",
+        "title": "Fast every time, deep every night",
+        "items": [
+          "**Every pull request**: checks that finish in minutes",
+          "**Nightly**: full active scans and image rescans",
+          "Schedules use **cron**, in UTC, on the default branch",
+          "Nightly findings open **issues**, not failed merges"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "minutes",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "nightly",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "cron",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "issues",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "One gate that blocks and warns",
+        "items": [
+          "`fail-on-severity: high` blocks",
+          "`warn-only: true` reports only",
+          "`if: failure()` explains the fix"
+        ],
+        "code": "on: pull_request\npermissions:\n  contents: read\njobs:\n  deps:\n    runs-on: ubuntu-latest\n    steps:\n\n      - uses: actions/dependency-review-action@v4\n        with:\n          fail-on-severity: high\n\n      - if: always()\n        uses: actions/dependency-review-action@v4\n        with:\n          fail-on-severity: low\n          warn-only: true\n\n      - if: failure()\n        run: echo \"::error::New high or critical dependency. See docs/security-gates.md\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "workflow",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "fails",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "second",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "last",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rulesets",
+        "template": "bullets",
+        "title": "Merge protection with rulesets",
+        "items": [
+          "Rule: **Require code scanning results**",
+          "Pick the **tool**, for example CodeQL",
+          "Set the **security alert** threshold",
+          "Other gates: **required status checks**"
+        ],
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "require",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "tool",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "threshold",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "required",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "200 old high findings and 1 new high finding in a pull request. What should the gate do?",
+        "items": [
+          "Block until all 201 findings are fixed",
+          "Block on the new one, track the old ones",
+          "Warn on all of them and block nothing",
+          "Turn the scanner off until the backlog is clear"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Block",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Block on **new** high and critical findings, warn on the rest",
+          "Track the **backlog** with an owner and a date",
+          "Fast checks per pull request, deep scans **nightly**",
+          "Enforce with **rulesets** and clear fix messages"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "block",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "backlog",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "nightly",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "ruleset",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: rulesets and required workflows"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

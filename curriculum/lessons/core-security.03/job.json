@@ -1,0 +1,480 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-a80ae7ec6acd",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Least privilege and role-based access",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Least privilege and role-based access | DevSecOps: Secure the Pipeline",
+    "description": "Least privilege means an identity gets only the actions and resources its task needs, for only as long as it needs them. You will see how role-based access combines an identity, a role and a scope, how clouds evaluate a request with default deny and explicit deny, and how to build a minimal permission set for a read-only job.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#LeastPrivilege #CloudSecurity #RBAC #WebMagicInformatica",
+    "tags": [
+      "least privilege",
+      "role based access control",
+      "RBAC explained",
+      "cloud policy evaluation",
+      "explicit deny",
+      "minimal IAM policy",
+      "cloud permissions",
+      "cloud security basics",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-security-least-privilege-rbac",
+    "title": "Least privilege and role-based access",
+    "subtitle": "Grant only what a task needs, and know how the cloud decides",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Picture a build job that only needs to read one storage bucket. Someone gave its credentials full admin rights, because that was quicker than working out what it needed."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "If those credentials leak, the attacker gets everything the job could do. Least privilege is how you make that damage small, and role-based access is how you manage it."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Least privilege means an identity can perform only the actions its task needs, and nothing more. An identity is anything that signs in: a person, a pipeline or a service."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It can perform those actions only on the resources it actually touches. Reading one bucket is very different from reading every bucket in the account."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It holds those rights only for as long as it needs them. Short-lived access leaves less to steal."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "And everything you did not grant is denied. You start from nothing and add, rather than starting from everything and taking away."
+      },
+      {
+        "id": "r1",
+        "scene": "rbac",
+        "emo": "calm",
+        "text": "Granting permissions to every identity one by one does not scale. Role-based access control, or RBAC, groups related permissions into a role.",
+        "say": "Granting permissions to every identity one by one does not scale. Role-based access control, or R B A C, groups related permissions into a role."
+      },
+      {
+        "id": "r2",
+        "scene": "rbac",
+        "emo": "calm",
+        "text": "You then assign the role to an identity, such as a developer, a group or a deployment pipeline."
+      },
+      {
+        "id": "r3",
+        "scene": "rbac",
+        "emo": "calm",
+        "text": "Each assignment also has a scope: an account, a resource group, a project or a single resource. The narrower the scope, the smaller the reach."
+      },
+      {
+        "id": "r4",
+        "scene": "rbac",
+        "emo": "calm",
+        "text": "So access is always three things together: who, which role, and where. Change any one of them and you change what the identity can do."
+      },
+      {
+        "id": "e1",
+        "scene": "eval",
+        "emo": "calm",
+        "text": "When a request arrives, the cloud checks it against every policy that applies. Most clouds start from an implicit deny: if nothing matches, the answer is no."
+      },
+      {
+        "id": "e2",
+        "scene": "eval",
+        "emo": "calm",
+        "text": "If any applicable policy explicitly denies the action, the request is refused, even when another policy allows it."
+      },
+      {
+        "id": "e3",
+        "scene": "eval",
+        "emo": "calm",
+        "text": "If there is no deny, at least one policy must allow the action on that resource. Allows from different roles add together."
+      },
+      {
+        "id": "e4",
+        "scene": "eval",
+        "emo": "calm",
+        "text": "Many clouds also have guardrails, such as organization policies or permission boundaries. They cap what can be granted, so the final answer is what every layer allows."
+      },
+      {
+        "id": "e5",
+        "scene": "eval",
+        "emo": "calm",
+        "text": "The exact order differs by provider, so check your cloud's documentation on policy evaluation."
+      },
+      {
+        "id": "b1",
+        "scene": "build",
+        "emo": "calm",
+        "text": "To build a minimal set, start by listing what the identity actually does. For example, a reporting job reads files under one folder in one bucket."
+      },
+      {
+        "id": "b2",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Map each task to the specific actions it needs. Avoid wildcards like star, which also grant actions the provider adds later."
+      },
+      {
+        "id": "b3",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Then narrow the resources to exact names or paths, and add conditions where the cloud supports them."
+      },
+      {
+        "id": "b4",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Finally, test the job with the new policy, and review it later against what the identity really used. Access logs and analyzer tools help with that review."
+      },
+      {
+        "id": "p1",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "Here is that reporting job's policy, written in the JSON policy language that AWS uses. The first statement allows only reading objects under the reports folder.",
+        "say": "Here is that reporting job's policy, written in the Jason policy language that A W S uses. The first statement allows only reading objects under the reports folder."
+      },
+      {
+        "id": "p2",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "The second statement lets the job list the bucket, but a condition limits the listing to the same prefix."
+      },
+      {
+        "id": "p3",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "There is no write, no delete and no other bucket. If these credentials leak, the attacker can read one folder of reports, and that is all."
+      },
+      {
+        "id": "x1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Here is the difference side by side. A broad grant gives admin on the whole account, often with wildcard actions."
+      },
+      {
+        "id": "x2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "A least privilege grant names its actions, uses short-lived access, and is reviewed."
+      },
+      {
+        "id": "x3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "The real test is a leak. With a broad grant, a leak exposes everything. With least privilege, it exposes very little."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. One policy allows every storage action on a bucket. Another policy on the same identity explicitly denies deleting objects. Can the identity delete an object?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "No. An explicit deny always wins over an allow, no matter how broad the allow is."
+      },
+      {
+        "id": "rc1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, least privilege means only the actions and resources a task needs, for only as long as it needs them."
+      },
+      {
+        "id": "rc2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Role-based access combines who, which role and which scope."
+      },
+      {
+        "id": "rc3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Clouds deny by default, an explicit deny always wins, and an allow must match for anything else."
+      },
+      {
+        "id": "rc4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And you build a minimal set from real tasks, then test it and review it."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try this today: pick one identity you manage, and compare what it can do with what it actually needs."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Least privilege and role-based access",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What least privilege means",
+        "items": [
+          "Only the **actions** the task needs",
+          "Only on the **resources** it touches",
+          "Only for as **long** as needed",
+          "Everything else is **denied**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "actions",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "resources",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "long",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "denied",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rbac",
+        "template": "diagram",
+        "title": "Role-based access control",
+        "items": [
+          "Permissions -> Role: grouped into",
+          "Identity -> Role: assigned",
+          "Role -> Scope: applies at"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "groups",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "assign",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "scope",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "eval",
+        "template": "bullets",
+        "title": "How a request is evaluated",
+        "items": [
+          "No match means **deny**",
+          "An explicit **deny** always wins",
+          "Otherwise an **allow** must match",
+          "**Guardrails** must also allow"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "implicit",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "explicitly",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "allow",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "guardrails",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "template": "bullets",
+        "title": "Building a minimal permission set",
+        "items": [
+          "List the **tasks** it performs",
+          "Map each task to named **actions**",
+          "Narrow **resources**, add conditions",
+          "**Test**, then review against real use"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "listing",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "specific",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "narrow",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "test",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "policy",
+        "template": "code",
+        "title": "A read-only reporting job",
+        "items": [
+          "`s3:GetObject` only",
+          "**Condition** narrows the listing",
+          "No write or **delete**"
+        ],
+        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    { \"Effect\": \"Allow\",\n      \"Action\": \"s3:GetObject\",\n      \"Resource\": \"arn:aws:s3:::example-reports/reports/*\" },\n\n    { \"Effect\": \"Allow\",\n      \"Action\": \"s3:ListBucket\",\n      \"Resource\": \"arn:aws:s3:::example-reports\",\n      \"Condition\": { \"StringLike\": { \"s3:prefix\": \"reports/*\" } } }\n  ]\n}",
+        "language": "json",
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "second",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Broad grant vs least privilege",
+        "items": [
+          "Broad grant | Least privilege",
+          "Admin on the account | Read one bucket path",
+          "Wildcard actions | Named actions",
+          "Permanent access | Short-lived, reviewed",
+          "A leak exposes everything | A leak exposes little"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "admin",
+            "action": "show"
+          },
+          {
+            "line": "x1",
+            "keyword": "wildcard",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "short",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "leak",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "One policy allows all storage actions, another explicitly denies delete. Can the identity delete?",
+        "items": [
+          "Yes, allows from both policies add up",
+          "No, the explicit deny wins",
+          "Yes, the broader allow takes priority",
+          "Only if the role is at account scope"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "explicit",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Only needed **actions**, **resources** and time",
+          "**RBAC**: who, which role, which scope",
+          "Default deny; explicit **deny** wins",
+          "Build from tasks, then **test** and review"
+        ],
+        "cues": [
+          {
+            "line": "rc1",
+            "keyword": "least",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "Role",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "deny",
+            "action": "show"
+          },
+          {
+            "line": "rc4",
+            "keyword": "build",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

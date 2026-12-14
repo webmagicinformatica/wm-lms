@@ -1,0 +1,494 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-6c94d9c7f95c",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Scanning Terraform for misconfigurations: Checkov and Trivy config",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Scanning Terraform for misconfigurations: Checkov and Trivy config | DevSecOps: Secure the Pipeline",
+    "description": "You will see the most common Terraform misconfigurations, such as public buckets, security groups open to any address and missing encryption, and how Checkov and Trivy config find them before apply. You will also learn when to scan files and when to scan a plan, how to suppress a finding with a reason, and how to send results to GitHub code scanning as SARIF.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #Terraform #IaC #WebMagicInformatica",
+    "tags": [
+      "Checkov Terraform scan",
+      "Trivy config Terraform",
+      "tfsec checks in Trivy",
+      "Terraform misconfiguration scanning",
+      "Checkov skip comment",
+      "SARIF upload code scanning",
+      "IaC security scanning",
+      "infrastructure as code security",
+      "DevSecOps pipeline",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-iac-scanning",
+    "title": "Scanning Terraform for misconfigurations: Checkov and Trivy config",
+    "subtitle": "Catch public buckets, open ports and missing encryption before apply",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You open a pull request that changes three lines of Terraform. It looks harmless, but one of those lines makes a storage bucket readable by anyone on the internet."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A scanner can catch that before anything is applied. Here you'll see how Checkov and Trivy read your Terraform, and what to do with their findings."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Infrastructure as code, or IaC, means your cloud resources are described in files. That is good for review, but a mistake in a file becomes a mistake in every environment.",
+        "say": "Infrastructure as code, or I A C, means your cloud resources are described in files. That is good for review, but a mistake in a file becomes a mistake in every environment."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The first common mistake is a public bucket, where an access setting lets anyone read the files inside."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The second is a security group that allows traffic from zero dot zero dot zero dot zero slash zero, which means any address, often on an admin port such as SSH.",
+        "cap": "The second is a security group that allows traffic from 0.0.0.0/0, which means any address, often on an admin port such as SSH.",
+        "say": "The second is a security group that allows traffic from zero dot zero dot zero dot zero slash zero, which means any address, often on an admin port such as S S H."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The third is storage with encryption turned off or never set, such as a database or a disk. The fourth is missing logging and versioning, so you can't see or undo what happened."
+      },
+      {
+        "id": "k1",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Two open source tools cover this well. Checkov is a scanner with a large library of built-in checks for Terraform and other formats."
+      },
+      {
+        "id": "k2",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Trivy is best known for scanning images, but its config command scans infrastructure files too. The checks from the older tool tfsec now live in Trivy.",
+        "say": "Trivy is best known for scanning images, but its config command scans infrastructure files too. The checks from the older tool T F sec now live in Trivy."
+      },
+      {
+        "id": "k3",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Each finding names a check ID, the resource, and the file and line numbers. That tells you exactly what to fix."
+      },
+      {
+        "id": "k4",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "One difference matters in a pipeline. Checkov fails the step when any check fails. Trivy reports findings, but fails the step only when you pass exit code one.",
+        "cap": "One difference matters in a pipeline. Checkov fails the step when any check fails. Trivy reports findings, but fails the step only when you pass --exit-code 1."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here is the sample Terraform. The bucket ACL is set to public read, and that is the line you want the scanner to catch.",
+        "say": "Here is the sample Terraform. The bucket A C L is set to public read, and that is the line you want the scanner to catch."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "You run checkov dash d terraform. It parses every Terraform file in that folder, with no cloud credentials and no Terraform state.",
+        "cap": "You run checkov -d terraform. It parses every Terraform file in that folder, with no cloud credentials and no Terraform state."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The result is a failed check for that resource, with the check ID, the file and the line numbers. A summary at the top counts passed, failed and skipped checks."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Run Trivy config on the same folder and you get a similar list, with a severity for each finding, such as low, medium, high or critical."
+      },
+      {
+        "id": "s1",
+        "scene": "suppress",
+        "emo": "calm",
+        "text": "Sometimes a finding is expected. Imagine this bucket really does serve public product images."
+      },
+      {
+        "id": "s2",
+        "scene": "suppress",
+        "emo": "calm",
+        "text": "You can suppress the check inside the resource with a checkov skip comment: the check ID, a colon, then the reason in plain words."
+      },
+      {
+        "id": "s3",
+        "scene": "suppress",
+        "emo": "calm",
+        "text": "On the next run the check shows as skipped, and the reason is printed with it, so a reviewer can see what was decided and why."
+      },
+      {
+        "id": "s4",
+        "scene": "suppress",
+        "emo": "calm",
+        "text": "Trivy uses its own ignore comment on the line above the resource. Either way, never suppress without a reason. When we look at exceptions and waivers, you'll add an owner and an expiry date as well."
+      },
+      {
+        "id": "f1",
+        "scene": "filesplan",
+        "emo": "calm",
+        "text": "You can point a scanner at your files or at a plan. A file scan is fast and needs no credentials, so it can run on every commit."
+      },
+      {
+        "id": "f2",
+        "scene": "filesplan",
+        "emo": "calm",
+        "text": "But a file scan can't see values that only exist at plan time, such as a variable the pipeline passes in."
+      },
+      {
+        "id": "f3",
+        "scene": "filesplan",
+        "emo": "calm",
+        "text": "A plan scan sees the resolved values. You run terraform plan, convert it with terraform show dash json, and scan that file. The cost is that a plan usually needs credentials and access to state.",
+        "cap": "A plan scan sees the resolved values. You run terraform plan, convert it with terraform show -json, and scan that file. The cost is that a plan usually needs credentials and access to state."
+      },
+      {
+        "id": "f4",
+        "scene": "filesplan",
+        "emo": "calm",
+        "text": "Many teams do both: a file scan on every pull request, and a plan scan in the job that already runs terraform plan."
+      },
+      {
+        "id": "r1",
+        "scene": "sarif",
+        "emo": "calm",
+        "text": "Findings that sit in a log are easy to miss. SARIF is a standard JSON format for scanner results, and GitHub code scanning can read it."
+      },
+      {
+        "id": "r2",
+        "scene": "sarif",
+        "emo": "calm",
+        "text": "The job needs permission to write security events, plus read access to the code."
+      },
+      {
+        "id": "r3",
+        "scene": "sarif",
+        "emo": "calm",
+        "text": "Checkov writes two outputs: normal text to the console, and a SARIF file called results dot sarif.",
+        "cap": "Checkov writes two outputs: normal text to the console, and a SARIF file called results.sarif."
+      },
+      {
+        "id": "r4",
+        "scene": "sarif",
+        "emo": "calm",
+        "text": "Then the upload SARIF action sends that file to code scanning. It runs even when the scan fails, and the category keeps Checkov results apart from another tool such as Trivy."
+      },
+      {
+        "id": "r5",
+        "scene": "sarif",
+        "emo": "calm",
+        "text": "The findings then appear in the Security tab and as annotations on the pull request."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A security setting in your Terraform comes from a variable that the pipeline passes in at plan time. Which scan sees the real value?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is a scan of the plan JSON. The plan holds the resolved values, while a file scan only sees what is written in the files."
+      },
+      {
+        "id": "c1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, scanners catch public buckets, open security groups and missing encryption before anything is applied."
+      },
+      {
+        "id": "c2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Checkov and Trivy config both read Terraform, and Trivy now carries the old tfsec checks.",
+        "say": "Checkov and Trivy config both read Terraform, and Trivy now carries the old T F sec checks."
+      },
+      {
+        "id": "c3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "File scans are fast, while plan scans see the resolved values."
+      },
+      {
+        "id": "c4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Every suppression needs a reason, and SARIF puts the findings where your team already reviews code."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at policy as code with OPA and Rego, so you can write rules of your own.",
+        "say": "Next, we'll look at policy as code with O P A and Rego, so you can write rules of your own."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Scanning Terraform for misconfigurations",
+        "items": [
+          "Catch public buckets, open ports and missing encryption before apply"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Common IaC misconfigurations",
+        "items": [
+          "**Public** storage buckets",
+          "Security groups open to **0.0.0.0/0**",
+          "**Encryption** off or not set",
+          "No **logging** or versioning"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "security",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "encryption",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "logging",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "tools",
+        "template": "bullets",
+        "title": "Two scanners: Checkov and Trivy config",
+        "items": [
+          "**Checkov**: open source IaC scanner",
+          "**Trivy config** now holds the **tfsec** checks",
+          "Findings name a **check ID**, resource and line",
+          "Trivy fails only with `--exit-code 1`"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "Checkov",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "config",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "names",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "exit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Checkov finds a public bucket",
+        "items": [
+          "Check ID, **resource** and **line**",
+          "No credentials or state needed"
+        ],
+        "code": "resource \"aws_s3_bucket_acl\" \"reports\" {\n  bucket = aws_s3_bucket.reports.id\n  acl    = \"public-read\"\n}\n\n$ checkov -d terraform\n\nCheck: CKV_AWS_20: \"S3 Bucket has an ACL defined which allows public READ access.\"\n  FAILED for resource: aws_s3_bucket_acl.reports\n  File: /main.tf:5-8",
+        "language": "hcl",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "sample",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "run",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "failed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "suppress",
+        "template": "code",
+        "title": "Suppress with a reason",
+        "items": [
+          "Reason after the **colon**",
+          "Trivy: ignore comment **above** the resource"
+        ],
+        "code": "resource \"aws_s3_bucket_acl\" \"reports\" {\n  #checkov:skip=CKV_AWS_20:Public product images, approved by the security team\n  bucket = aws_s3_bucket.reports.id\n  acl    = \"public-read\"\n}\n\nCheck: CKV_AWS_20: \"S3 Bucket has an ACL defined which allows public READ access.\"\n  SKIPPED for resource: aws_s3_bucket_acl.reports\n  Suppress comment: Public product images, approved by the security team",
+        "language": "hcl",
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "suppress",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "skipped",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "filesplan",
+        "template": "compare",
+        "title": "Scanning files vs scanning a plan",
+        "items": [
+          "Files | Plan JSON",
+          "Fast, no credentials | Needs init, plan, credentials",
+          "Runs on every commit | Runs where plan already runs",
+          "Misses plan-time values | Sees resolved values"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "fast",
+            "action": "show"
+          },
+          {
+            "line": "f1",
+            "keyword": "every",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "values",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sarif",
+        "template": "code",
+        "title": "Send results to code scanning",
+        "items": [
+          "Needs `security-events: write`",
+          "**category** keeps tools apart"
+        ],
+        "code": "permissions:\n  contents: read\n  security-events: write\n\nsteps:\n  - run: checkov -d terraform -o cli -o sarif --output-file-path console,results.sarif\n\n  - uses: github/codeql-action/upload-sarif@v4\n    if: success() || failure()\n    with:\n      sarif_file: results.sarif\n      category: checkov",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "r2",
+            "keyword": "permission",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "writes",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "upload",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A setting comes from a variable passed in at plan time. Which scan sees the real value?",
+        "items": [
+          "A file scan on every commit",
+          "A scan of the plan JSON",
+          "A Trivy image scan",
+          "A SARIF upload step"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "plan",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Catch **public** access, open ports, no **encryption**",
+          "**Checkov** and **Trivy config** (with the tfsec checks)",
+          "Files are fast; **plans** see resolved values",
+          "Suppress with a **reason**; upload **SARIF**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "Checkov",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "File",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "suppression",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Policy as code with OPA and Rego"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

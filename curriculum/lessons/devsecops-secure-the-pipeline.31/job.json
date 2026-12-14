@@ -1,0 +1,534 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-4c372497ddcc",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Cloud security posture in one picture: Security Hub, Defender for Cloud and Security Command Center",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Cloud security posture in one picture: Security Hub, Defender for Cloud and Security Command Center",
+    "description": "Cloud security posture management tools check the configuration of your live cloud resources against rules, all the time. You will see how AWS Security Hub, Microsoft Defender for Cloud and Google Security Command Center report the same public bucket, what drift is, and how a recurring finding becomes a Rego policy that runs in every pull request.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#CloudSecurity #DevSecOps #CSPM #WebMagicInformatica",
+    "tags": [
+      "cloud security posture management",
+      "CSPM explained",
+      "AWS Security Hub",
+      "Microsoft Defender for Cloud",
+      "Google Security Command Center",
+      "configuration drift",
+      "Conftest Rego policy",
+      "policy as code",
+      "DevSecOps pipeline",
+      "cloud security",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-cspm-in-one-picture",
+    "title": "Cloud security posture in one picture: Security Hub, Defender for Cloud and Security Command Center",
+    "subtitle": "Checking live cloud resources and feeding what you find back into the pipeline",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your pipeline blocks public storage buckets in every pull request. Then, on a busy afternoon, someone opens the cloud console and makes a bucket public to share one file."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "There is no pull request, no scanner and no review. So who notices? And how does what you learn flow back into the pipeline?"
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "The tools that notice are called cloud security posture management, or CSPM. Posture simply means how your cloud is configured right now.",
+        "say": "The tools that notice are called cloud security posture management, or C S P M. Posture simply means how your cloud is configured right now."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A CSPM tool reads the configuration of your live resources through the cloud's own APIs, and compares it with a set of rules, often a published benchmark.",
+        "say": "A C S P M tool reads the configuration of your live resources through the cloud's own A P Is, and compares it with a set of rules, often a published benchmark."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It runs continuously, not once per pull request. So it sees changes made in the console, by scripts, or by tools that never touch your repository."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Each problem becomes a finding: the resource, the rule it broke, a severity, and how to fix it. Many tools also roll results up into a score."
+      },
+      {
+        "id": "s1",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Each major cloud has a native CSPM. On AWS, it's Security Hub. Its posture checks, which current AWS docs call Security Hub CSPM, rely on AWS Config to record how resources are set up.",
+        "say": "Each major cloud has a native C S P M. On A W S, it's Security Hub. Its posture checks, which current A W S docs call Security Hub C S P M, rely on A W S Config to record how resources are set up."
+      },
+      {
+        "id": "s2",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "On Azure, it's Microsoft Defender for Cloud. It presents recommendations based on the Microsoft cloud security benchmark, and gives you a secure score."
+      },
+      {
+        "id": "s3",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "On Google Cloud, it's Security Command Center. Its Security Health Analytics service detects misconfigurations and lists them as findings."
+      },
+      {
+        "id": "s4",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Now take one public bucket. AWS shows a failed control about blocking public access, Azure recommends disallowing public access on the storage account, and Google raises a public bucket finding.",
+        "say": "Now take one public bucket. A W S shows a failed control about blocking public access, Azure recommends disallowing public access on the storage account, and Google raises a public bucket finding."
+      },
+      {
+        "id": "s5",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "The names and screens differ, and what each plan or tier includes changes, so check the current documentation. But the shape is the same everywhere: resource, rule, severity, fix."
+      },
+      {
+        "id": "d1",
+        "scene": "drift",
+        "emo": "calm",
+        "text": "That console change has a name: drift. Drift is when live resources no longer match the code that is supposed to describe them."
+      },
+      {
+        "id": "d2",
+        "scene": "drift",
+        "emo": "calm",
+        "text": "It comes from console clicks, emergency fixes, one-off scripts, or a second tool managing the same resource."
+      },
+      {
+        "id": "d3",
+        "scene": "drift",
+        "emo": "calm",
+        "text": "Your pipeline scanners, like Checkov and Conftest, only read code. They can't see drift, because nothing changed in the repository."
+      },
+      {
+        "id": "d4",
+        "scene": "drift",
+        "emo": "calm",
+        "text": "Terraform can show drift for the resources it manages, with terraform plan dash refresh only. CSPM goes further, because it also sees resources that were never in code.",
+        "cap": "Terraform can show drift for the resources it manages, with terraform plan -refresh-only. CSPM goes further, because it also sees resources that were never in code.",
+        "say": "Terraform can show drift for the resources it manages, with terraform plan dash refresh only. C S P M goes further, because it also sees resources that were never in code."
+      },
+      {
+        "id": "d5",
+        "scene": "drift",
+        "emo": "calm",
+        "text": "When you find drift, decide: bring the change into code through a pull request, or re-apply the code to put things back."
+      },
+      {
+        "id": "l1",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Posture findings are most useful when they change the pipeline. Start by grouping findings by rule, and look for the ones that keep coming back."
+      },
+      {
+        "id": "l2",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "For each recurring finding, ask where the resource came from. If Terraform created it, your code allowed it, so the fix is a policy that checks the code."
+      },
+      {
+        "id": "l3",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "If people create it by hand, add an organization guardrail instead, such as an AWS service control policy, Azure Policy, or a Google Cloud organization policy.",
+        "say": "If people create it by hand, add an organization guardrail instead, such as an A W S service control policy, Azure Policy, or a Google Cloud organization policy."
+      },
+      {
+        "id": "l4",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "The new policy runs as a pull request check, so the next bad change is stopped before it reaches the cloud."
+      },
+      {
+        "id": "l5",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Then watch the finding count for that rule. If the loop works, it falls, and the posture tool becomes a safety net, not a to-do list."
+      },
+      {
+        "id": "k1",
+        "scene": "rego",
+        "emo": "calm",
+        "text": "Here is the public bucket finding turned into a rule. It is written in Rego, the policy language of Open Policy Agent, and Conftest runs it against a Terraform plan saved as JSON.",
+        "say": "Here is the public bucket finding turned into a rule. It is written in ray go, the policy language of Open Policy Agent, and Conftest runs it against a Terraform plan saved as Jason."
+      },
+      {
+        "id": "k2",
+        "scene": "rego",
+        "emo": "calm",
+        "text": "The rule walks through every resource change in the plan, and keeps the ones that set S3 public access block settings.",
+        "say": "The rule walks through every resource change in the plan, and keeps the ones that set S three public access block settings."
+      },
+      {
+        "id": "k3",
+        "scene": "rego",
+        "emo": "calm",
+        "text": "If any of the four settings is not true, the rule adds a deny message that names the resource and the setting."
+      },
+      {
+        "id": "k4",
+        "scene": "rego",
+        "emo": "calm",
+        "text": "In your workflow, you save the plan as JSON and run conftest test on it. A deny fails the check, and the message tells the author what to fix."
+      },
+      {
+        "id": "k5",
+        "scene": "rego",
+        "emo": "calm",
+        "text": "One limit to remember: this rule only checks settings that exist. A bucket with no public access block at all needs another check, which a scanner like Checkov covers."
+      },
+      {
+        "id": "p1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "It helps to keep the two apart. Pipeline scanners read code before anything is applied, on every pull request, and give the author fast feedback."
+      },
+      {
+        "id": "p2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Posture tools read live resources, all the time. They catch drift and hand-made changes, but only after the problem already exists in the cloud."
+      },
+      {
+        "id": "p3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "So you need both. The pipeline prevents, and posture management detects what slipped past and tells you which rule to add next."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your posture tool keeps flagging public buckets, and every one was created by Terraform. What is the best long-term fix?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Add a pipeline policy that denies the setting. The code allowed the problem, so the check belongs in the pull request. Fixing buckets by hand only creates drift."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, CSPM tools check the configuration of live cloud resources against rules, continuously.",
+        "say": "So, C S P M tools check the configuration of live cloud resources against rules, continuously."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Security Hub, Defender for Cloud and Security Command Center look different, but each finding names a resource, a rule, a severity and a fix."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Drift is when live resources stop matching code, and only a check of the live cloud can see it."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And a recurring finding should become a pipeline policy or an organization guardrail."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at DAST in the pipeline, running an OWASP ZAP baseline scan against a test copy of your app.",
+        "say": "Next, we'll look at dast in the pipeline, running an oh wasp zap baseline scan against a test copy of your app."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Cloud security posture in one picture",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What posture management checks",
+        "items": [
+          "Checks **live** cloud resources",
+          "Compares config with a **benchmark**",
+          "Runs **continuously**, sees every change",
+          "Each problem is a **finding**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "live",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "benchmark",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "continuously",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "finding",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "tools",
+        "template": "bullets",
+        "title": "Three clouds, one idea",
+        "items": [
+          "AWS: **Security Hub**",
+          "Azure: **Defender for Cloud**",
+          "Google Cloud: **Security Command Center**",
+          "Same shape: resource, rule, severity, **fix**"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "Hub",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "Defender",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "Command",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "shape",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "drift",
+        "template": "bullets",
+        "title": "Drift: when live stops matching code",
+        "items": [
+          "Live config **differs** from code",
+          "Causes: console, scripts, other tools",
+          "Pipeline scanners only **read code**",
+          "`terraform plan -refresh-only` shows drift",
+          "Fix: update the code or **re-apply**"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "match",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "console",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "read",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "refresh",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "bring",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "loop",
+        "template": "diagram",
+        "title": "From finding to pipeline policy",
+        "items": [
+          "Recurring finding -> Root cause",
+          "Root cause -> Policy as code: made by Terraform",
+          "Root cause -> Org guardrail: made by hand",
+          "Policy as code -> Pull request check",
+          "Pull request check -> Fewer findings"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "keep",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "policy",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "guardrail",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "l5",
+            "keyword": "falls",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rego",
+        "template": "code",
+        "title": "A recurring finding as a Rego rule",
+        "items": [
+          "Input: Terraform plan as **JSON**",
+          "A **deny** fails the check",
+          "No block at all needs another check"
+        ],
+        "code": "package main\nimport rego.v1\n\ndeny contains msg if {\n  some rc in input.resource_changes\n  rc.type == \"aws_s3_bucket_public_access_block\"\n  some s in [\"block_public_acls\", \"block_public_policy\", \"ignore_public_acls\", \"restrict_public_buckets\"]\n  rc.change.after[s] != true\n  msg := sprintf(\"%s: %s must be true\", [rc.address, s])\n}",
+        "language": "rego",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "Rego",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "walks",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Pipeline scanning vs posture management",
+        "items": [
+          "Pipeline scanning | Posture management",
+          "Reads code before apply | Reads live resources",
+          "Runs on each pull request | Runs continuously",
+          "Fast feedback to the author | Catches drift and hand changes",
+          "Can't see the live cloud | Finds problems after they exist"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "code",
+            "action": "show"
+          },
+          {
+            "line": "p1",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "p1",
+            "keyword": "fast",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "after",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Terraform keeps creating public buckets that your posture tool flags. What is the best long-term fix?",
+        "items": [
+          "Fix each bucket by hand in the console",
+          "Add a pipeline policy that denies the setting",
+          "Turn off the public bucket rule in the tool",
+          "Run the posture scan more often"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Add",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "CSPM checks **live** cloud configuration continuously",
+          "Every finding: resource, rule, severity, fix",
+          "**Drift**: live resources stop matching code",
+          "Recurring findings become **pipeline policy** or guardrails"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "check",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "finding",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Drift",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "recurring",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: DAST with OWASP ZAP baseline scans"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

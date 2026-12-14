@@ -1,0 +1,116 @@
+{
+  "section": "Hardening the workflows, actions and runners",
+  "title": "Hardening the workflows, actions and runners: Section Quiz",
+  "questions": [
+    {
+      "question": "A workflow triggered by pull_request_target checks out the pull request's head commit and runs npm install and the tests. Someone you don't know opens a pull request from a fork. What is the main risk?",
+      "options": [
+        "Code from the fork runs with the base repository's secrets and a write token",
+        "Nothing serious, because secrets are always masked before any step can read them",
+        "The workflow never starts for forks, since this event skips fork pull requests",
+        "Only the base branch code is tested, so the pull request changes are ignored"
+      ],
+      "correct_index": 0,
+      "explanation": "pull_request_target runs in the context of the base repository, with its secrets and a token that can write. Checking out and running the fork's code hands both to untrusted code. Masking only hides values in logs; it does not stop code from reading or sending them."
+    },
+    {
+      "question": "A step runs `echo \"Checking ${{ github.event.pull_request.title }}\"`. Which change removes the script injection risk?",
+      "options": [
+        "Add an if condition so the step only runs when the title is not empty",
+        "Pass the title through env: as TITLE and use \"$TITLE\" in the script",
+        "Wrap the expression in single quotes so the shell treats the title as text",
+        "Set shell: bash on the step so the expression is checked before it runs"
+      ],
+      "correct_index": 1,
+      "explanation": "The ${{ }} expression is replaced with the raw title before the shell sees the script, so a crafted title can close any quotes you add and append its own commands. An environment variable reaches the shell as data, not as part of the script."
+    },
+    {
+      "question": "An attacker takes over an action's repository and moves its release tags to malicious code. Which way of referencing the action keeps your workflow on the code you reviewed?",
+      "options": [
+        "A major version tag, such as v4, so you still get the latest fixes",
+        "A full commit SHA, with the version written in a trailing comment",
+        "The default branch, such as main, so fixes reach you straight away",
+        "An exact release tag, such as v4.2.1, copied from the release page"
+      ],
+      "correct_index": 1,
+      "explanation": "A full commit SHA always points at the same code. Any tag, even an exact version tag like v4.2.1, can be moved to a different commit by whoever controls the repository."
+    },
+    {
+      "question": "Your repository has a CODEOWNERS line `.github/workflows/ @my-org/platform-security`, and the branch rule requires review from code owners. What happens when a developer opens a pull request that edits a workflow file?",
+      "options": [
+        "The pull request is closed, because only that team may change those files",
+        "The edited workflow is scanned by the team's tools before anyone reviews it",
+        "The workflow is disabled until a member of that team runs it by hand once",
+        "The merge waits until someone from the platform-security team approves it"
+      ],
+      "correct_index": 3,
+      "explanation": "CODEOWNERS requests review from the named team for matching paths. With code owner review required, the pull request cannot merge without that team's approval. Anyone can still propose a change; CODEOWNERS controls who must approve it."
+    },
+    {
+      "question": "You have pinned every action to a full commit SHA and added a dependabot.yml entry with `package-ecosystem: \"github-actions\"`. One pinned action publishes a new release. What does Dependabot do?",
+      "options": [
+        "Opens a pull request that updates the SHA and its version comment",
+        "Nothing, because SHA pins are fixed and cannot be updated by tools",
+        "Rewrites the pin to the new release tag directly on the main branch",
+        "Merges the new SHA by itself once the action's own tests have passed"
+      ],
+      "correct_index": 0,
+      "explanation": "Dependabot understands SHA pins for github-actions and proposes a pull request with the new SHA and an updated version comment, so you still review the change. Pinning by SHA does not block updates; it makes each update visible and reviewable."
+    },
+    {
+      "question": "An open source maintainer wants to add a self-hosted runner on their own server to speed up builds for a public repository. Why is this risky?",
+      "options": [
+        "Self-hosted runners cannot be registered to public repositories at all",
+        "A fork pull request can run code on the server, and changes may persist",
+        "Self-hosted runners have no network access, so dependency installs fail",
+        "Every job on a self-hosted runner is billed per minute to the repo owner"
+      ],
+      "correct_index": 1,
+      "explanation": "Workflows triggered by pull requests from forks can run on the repository's runners, so outsiders could run code on the server, and a non-ephemeral runner keeps state between jobs. Registering a runner to a public repository is possible, which is exactly why the risk matters."
+    },
+    {
+      "question": "A job on your persistent self-hosted runner is compromised, and the attacker leaves a modified tool in the runner's cache. How would an ephemeral runner have limited this?",
+      "options": [
+        "It blocks all outbound network traffic from every job by default",
+        "It gives the GITHUB_TOKEN read-only permissions for every job",
+        "It scans each workflow file for injection before the job starts",
+        "It handles one job and is then destroyed, so nothing carries over"
+      ],
+      "correct_index": 3,
+      "explanation": "An ephemeral runner takes a single job and is then removed, so a tampered tool or leftover credential cannot reach later jobs. Blocking outbound traffic is a separate control, egress filtering, which ephemeral runners do not provide by themselves."
+    },
+    {
+      "question": "Why does adding `persist-credentials: false` to actions/checkout reduce risk in a job that later runs third-party build steps?",
+      "options": [
+        "It makes the GITHUB_TOKEN read-only for the rest of the workflow run",
+        "It removes all repository secrets from the environment of later steps",
+        "The token is not saved in the Git config for later steps to read",
+        "It stops the checkout from fetching any code from private repositories"
+      ],
+      "correct_index": 2,
+      "explanation": "By default checkout saves the token in the workspace's Git configuration so later Git commands can use it, which also lets any later step read it. The token's permissions come from the permissions block, not from this checkout setting."
+    },
+    {
+      "question": "zizmor reports an excessive permissions finding on a workflow that sets `permissions: write-all` at the top level. Most jobs only read code, and one job comments on pull requests. What is the right fix?",
+      "options": [
+        "Replace GITHUB_TOKEN with a personal access token stored as a secret",
+        "Move the workflow to a self-hosted runner so the token stays private",
+        "Set permissions: {} at the top, then grant each job only what it needs",
+        "Add an ignore comment for the finding, since the jobs need write access"
+      ],
+      "correct_index": 2,
+      "explanation": "Empty top-level permissions with per-job grants, such as contents: read and pull-requests: write only for the commenting job, removes the excess access. Suppressing the finding hides a real problem rather than fixing it."
+    },
+    {
+      "question": "Your organization's Actions policy allows only actions created by GitHub and Marketplace actions from verified creators. A workflow uses an action from an unverified creator that is not on the allow list. What happens when it runs?",
+      "options": [
+        "The run fails, because the policy does not allow that action",
+        "It runs normally, with a warning annotation on the workflow summary",
+        "It runs once, then the repository admin must approve every later run",
+        "GitHub swaps in a verified action that does the same job automatically"
+      ],
+      "correct_index": 0,
+      "explanation": "Actions policies are enforced at run time, so a workflow that uses an action outside the policy fails with an error. The policy does not just warn; an admin must add the action to the allow list before it can be used."
+    }
+  ]
+}

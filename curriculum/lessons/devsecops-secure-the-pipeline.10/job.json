@@ -1,0 +1,504 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-12085602a5c6",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Auditing pipeline identities: CloudTrail, Entra sign-in logs and token permissions",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Auditing pipeline identities: CloudTrail, Entra sign-in logs and token permissions",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-auditing-pipeline-identities",
+    "title": "Auditing pipeline identities: CloudTrail, Entra sign-in logs and token permissions",
+    "subtitle": "Trace a cloud role to one workflow run, and find access nobody uses",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A deploy role in your AWS account was used in the middle of the night. Was that your nightly workflow, a pull request from someone else, or a person with stolen access?",
+        "say": "A deploy role in your A W S account was used in the middle of the night. Was that your nightly workflow, a pull request from someone else, or a person with stolen access?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll trace a cloud role back to the exact workflow run that used it, and spot pipeline identities that hold more access than they use."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Keyless access with OIDC removes stored cloud keys, but it does not remove the need to check what your pipeline identities do. An audit answers two questions.",
+        "say": "Keyless access with O I D C removes stored cloud keys, but it does not remove the need to check what your pipeline identities do. An audit answers two questions."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "First, who used this identity? You want the repository, the environment and, ideally, the single workflow run."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Second, does the identity hold more access than it actually uses? Unused permissions add risk and give no benefit."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The evidence lives in two places: the cloud provider's logs, and the workflow files and run logs in GitHub."
+      },
+      {
+        "id": "s1",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "Here's the path. When a job runs, it asks GitHub for a short-lived OIDC token that describes the repository, the environment and the workflow.",
+        "say": "Here's the path. When a job runs, it asks GitHub for a short-lived O I D C token that describes the repository, the environment and the workflow."
+      },
+      {
+        "id": "s2",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "The job sends that token to AWS STS, the security token service, in a call named AssumeRoleWithWebIdentity.",
+        "say": "The job sends that token to A W S S T S, the security token service, in a call named assume role with web identity."
+      },
+      {
+        "id": "s3",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "CloudTrail records that call as an event, including the token's subject claim, so you can see which repository and environment asked."
+      },
+      {
+        "id": "s4",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "STS then returns credentials for a role session. Its name is whatever the workflow asked for, and that name is your link to a specific run.",
+        "say": "S T S then returns credentials for a role session. Its name is whatever the workflow asked for, and that name is your link to a specific run."
+      },
+      {
+        "id": "s5",
+        "scene": "trace",
+        "emo": "calm",
+        "text": "Every later call made with those credentials carries the same session name, so one name ties the run's activity together."
+      },
+      {
+        "id": "e1",
+        "scene": "event",
+        "emo": "calm",
+        "text": "Here's a trimmed event for the sample app. The event name is AssumeRoleWithWebIdentity, and the user name holds the subject claim: the octo-app repository and the production environment.",
+        "say": "Here's a trimmed event for the sample app. The event name is assume role with web identity, and the user name holds the subject claim: the octo app repository and the production environment."
+      },
+      {
+        "id": "e2",
+        "scene": "event",
+        "emo": "calm",
+        "text": "Below that are the role that was assumed and the session name, which starts with gh and ends with the run id.",
+        "say": "Below that are the role that was assumed and the session name, which starts with G H and ends with the run I D."
+      },
+      {
+        "id": "e3",
+        "scene": "event",
+        "emo": "calm",
+        "text": "The workflow set that name with the role session name input of the AWS credentials action, using the run id from the github context.",
+        "say": "The workflow set that name with the role session name input of the A W S credentials action, using the run I D from the github context."
+      },
+      {
+        "id": "e4",
+        "scene": "event",
+        "emo": "calm",
+        "text": "Open that run id in your repository's Actions pages, and you see the exact run, its commit and the person who triggered it.",
+        "say": "Open that run I D in your repository's Actions pages, and you see the exact run, its commit and the person who triggered it."
+      },
+      {
+        "id": "a1",
+        "scene": "entra",
+        "emo": "calm",
+        "text": "On Azure, a workflow that uses a federated credential signs in as an app registration or a managed identity in Microsoft Entra ID.",
+        "say": "On Azure, a workflow that uses a federated credential signs in as an app registration or a managed identity in Microsoft Entra I D."
+      },
+      {
+        "id": "a2",
+        "scene": "entra",
+        "emo": "calm",
+        "text": "Those sign-ins appear in the Entra sign-in logs, on the service principal sign-ins tab, not with user sign-ins."
+      },
+      {
+        "id": "a3",
+        "scene": "entra",
+        "emo": "calm",
+        "text": "If you federated a managed identity instead, look on the managed identity sign-ins tab."
+      },
+      {
+        "id": "a4",
+        "scene": "entra",
+        "emo": "calm",
+        "text": "Then use the Azure activity log to see what that identity changed. Retention and details depend on your licence, so check the current documentation."
+      },
+      {
+        "id": "u1",
+        "scene": "unused",
+        "emo": "calm",
+        "text": "The second question is about access the identity holds but never uses. In the IAM console, each role has a Last accessed tab."
+      },
+      {
+        "id": "u2",
+        "scene": "unused",
+        "emo": "calm",
+        "text": "It shows which services the role has used and when. For a single deploy role, that is often enough."
+      },
+      {
+        "id": "u3",
+        "scene": "unused",
+        "emo": "calm",
+        "text": "For many roles at once, IAM Access Analyzer can run an unused access analysis. It reports unused roles and unused permissions over a tracking period you choose."
+      },
+      {
+        "id": "u4",
+        "scene": "unused",
+        "emo": "calm",
+        "text": "Unlike the Last accessed data, this analysis is charged, so check the current pricing page before you turn it on."
+      },
+      {
+        "id": "u5",
+        "scene": "unused",
+        "emo": "calm",
+        "text": "When a permission went unused for the whole period, remove it, then watch the next runs for access denied errors."
+      },
+      {
+        "id": "p1",
+        "scene": "perms",
+        "emo": "calm",
+        "text": "On the GitHub side, review the permissions blocks in your workflow files. Code search across your organization finds every workflow that asks for id-token write or write-all.",
+        "say": "On the GitHub side, review the permissions blocks in your workflow files. Code search across your organization finds every workflow that asks for I D token write or write all."
+      },
+      {
+        "id": "p2",
+        "scene": "perms",
+        "emo": "calm",
+        "text": "Workflows with no permissions block at all are harder to spot, because they silently get the default token permissions."
+      },
+      {
+        "id": "p3",
+        "scene": "perms",
+        "emo": "calm",
+        "text": "Set that default to read in the organization or repository Actions settings, then grant more per job only where it's needed."
+      },
+      {
+        "id": "p4",
+        "scene": "perms",
+        "emo": "calm",
+        "text": "To check what a real run received, open its Set up job step. The log lists the GITHUB_TOKEN permissions for that job.",
+        "say": "To check what a real run received, open its Set up job step. The log lists the GitHub token permissions for that job."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. CloudTrail shows your deploy role was assumed overnight. What lets you go straight to the exact workflow run?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The session name. When the workflow sets it from the run id, it points to one run. The Last accessed tab shows when a service was used, not by which run.",
+        "say": "The session name. When the workflow sets it from the run I D, it points to one run. The Last accessed tab shows when a service was used, not by which run."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, CloudTrail's AssumeRoleWithWebIdentity event shows which repository and environment assumed the role, and a run id session name ties later calls to one run.",
+        "say": "So, CloudTrail's assume role with web identity event shows which repository and environment assumed the role, and a run I D session name ties later calls to one run."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "In Entra ID, look at service principal and managed identity sign-ins.",
+        "say": "In Entra I D, look at service principal and managed identity sign-ins."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Use the Last accessed tab and Access Analyzer to find unused access, and review permissions blocks and the default token setting across your repositories."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at pull request versus pull request target, and how to choose the right event safely."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Auditing pipeline identities",
+        "items": [
+          "Trace a cloud role to one run, and find access nobody uses"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Two audit questions",
+        "items": [
+          "**Who** used this identity, and from which run?",
+          "Does it hold **more access** than it uses?",
+          "Evidence lives in **cloud logs** and in GitHub"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "who",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "more",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "cloud",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "trace",
+        "template": "diagram",
+        "title": "From workflow run to cloud log",
+        "items": [
+          "Workflow run -> OIDC token: requests",
+          "OIDC token -> AWS STS: AssumeRoleWithWebIdentity",
+          "AWS STS -> CloudTrail: logs the subject",
+          "AWS STS -> Role session: named from run id",
+          "Role session -> API calls: same session name"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "token",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "AssumeRoleWithWebIdentity",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "records",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "session",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "later",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "event",
+        "template": "code",
+        "title": "Reading the CloudTrail event",
+        "items": [
+          "**userName**: the token's subject",
+          "**roleSessionName**: set from the run id"
+        ],
+        "code": "{\n  \"eventName\": \"AssumeRoleWithWebIdentity\",\n  \"userIdentity\": {\n    \"type\": \"WebIdentityUser\",\n    \"userName\": \"repo:my-org/octo-app:environment:production\"\n  },\n\n  \"requestParameters\": {\n    \"roleArn\": \"arn:aws:iam::111122223333:role/octo-app-deploy\",\n    \"roleSessionName\": \"gh-1234567890\"\n  }\n}",
+        "language": "json",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "trimmed",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "session",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "entra",
+        "template": "bullets",
+        "title": "The same question in Entra ID",
+        "items": [
+          "**Sign-in logs**: service principal sign-ins",
+          "**Managed identity** sign-ins for federated identities",
+          "**Activity log**: what the identity changed"
+        ],
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "service",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "managed",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "activity",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "unused",
+        "template": "bullets",
+        "title": "Finding unused access",
+        "items": [
+          "IAM **Last accessed** tab: free, per role",
+          "Access Analyzer **unused access** findings",
+          "That analysis is **paid**: check pricing",
+          "**Remove** what went unused all period"
+        ],
+        "cues": [
+          {
+            "line": "u1",
+            "keyword": "Last",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "unused",
+            "action": "show"
+          },
+          {
+            "line": "u4",
+            "keyword": "charged",
+            "action": "show"
+          },
+          {
+            "line": "u5",
+            "keyword": "remove",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "perms",
+        "template": "bullets",
+        "title": "Reviewing permissions blocks",
+        "items": [
+          "Code search for **id-token: write** and **write-all**",
+          "No block means the **default** permissions",
+          "Set the default to **read**, grant per job",
+          "**Set up job** log lists token permissions"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "search",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "read",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "lists",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "CloudTrail shows your deploy role was assumed overnight. What leads you to the exact workflow run?",
+        "items": [
+          "Read the source IP address of the event",
+          "Match the session name to the run id",
+          "Check the role's Last accessed tab",
+          "Search the role name in workflow files"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "session",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**AssumeRoleWithWebIdentity** shows repo and environment",
+          "A run id **session name** links calls to one run",
+          "Entra: **service principal** and managed identity sign-ins",
+          "**Last accessed** and Access Analyzer find unused access",
+          "Review **permissions** blocks and the default setting"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "CloudTrail",
+            "action": "show"
+          },
+          {
+            "line": "r1",
+            "keyword": "session",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Entra",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Last",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "review",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: pull_request vs pull_request_target"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

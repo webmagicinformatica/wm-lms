@@ -1,0 +1,116 @@
+{
+  "section": "Gates, DAST and running DevSecOps at scale",
+  "title": "Gates, DAST and running DevSecOps at scale: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team wants a DAST scan on every pull request against a test instance of the sample app, without sending any attack payloads. Which OWASP ZAP scan fits?",
+      "options": [
+        "A full scan limited to the login page to keep the run short",
+        "A baseline scan that crawls the app and only observes responses",
+        "A full scan, which sends active attack requests to every page found",
+        "A full scan run against production so results reflect real traffic"
+      ],
+      "correct_index": 1,
+      "explanation": "A baseline scan is passive: it crawls the app and checks the responses it gets, so it is safe and quick enough for every pull request. A full scan is active and sends attack requests, which is slower, and you should never run one against systems you do not own."
+    },
+    {
+      "question": "In a CI pipeline, where should the sample app be running while the ZAP baseline scan tests it?",
+      "options": [
+        "On a developer laptop exposed to the runner through a public tunnel",
+        "As a container started inside the same job, scanned on the runner",
+        "Nowhere, because ZAP reads the source code from the repository",
+        "On the live production site, so the scan sees real configuration"
+      ],
+      "correct_index": 1,
+      "explanation": "The job starts the app as a container and ZAP scans that test instance, so nothing outside the job is touched. DAST tests a running app, not source code, and scanning production risks harming a live system."
+    },
+    {
+      "question": "A pull request adds one new high-severity SQL injection alert and two new low-severity findings. How should a well-designed security gate respond?",
+      "options": [
+        "Block the merge until all three findings are fixed or dismissed",
+        "Warn on all three and leave the merge decision to the author",
+        "Pass the check and send all three findings to a nightly report",
+        "Block on the high alert and show the two low ones as warnings"
+      ],
+      "correct_index": 3,
+      "explanation": "Gates that developers accept block on new high and critical findings and warn on the rest. Blocking on every low finding adds friction without matching real risk, so teams start to ignore or bypass the gate."
+    },
+    {
+      "question": "A developer changes one line in an old file that already has 25 open medium-severity alerts. The pull request introduces no new findings. What should the security gate do?",
+      "options": [
+        "Pass, because it judges only findings this PR introduces",
+        "Pass only after a security reviewer dismisses every old alert",
+        "Fail, because the file still contains open alerts",
+        "Fail until the 25 alerts are fixed in this same pull request"
+      ],
+      "correct_index": 0,
+      "explanation": "A pull request gate should judge new findings only, and the existing backlog is handled separately with its own plan. Failing on old alerts punishes the developer for code they did not write and teaches teams to avoid touching old files."
+    },
+    {
+      "question": "Your ruleset requires code scanning results from CodeQL and blocks on high or more severe security alerts. A pull request introduces a new high-severity CodeQL alert. What happens?",
+      "options": [
+        "The pull request is closed automatically by the ruleset",
+        "The merge goes ahead and the alert joins the existing backlog",
+        "The merge is blocked until the alert is fixed or dismissed",
+        "CodeQL is skipped for that pull request to avoid a conflict"
+      ],
+      "correct_index": 2,
+      "explanation": "Code scanning merge protection in a ruleset stops the merge while a new alert at or above the chosen severity is open on the pull request. The ruleset does not close the pull request; it only prevents merging until the alert is resolved."
+    },
+    {
+      "question": "Your organization wants its security scan workflow to run on pull requests in every repository, even if a team edits its own workflow files. What do you set up?",
+      "options": [
+        "A CODEOWNERS entry naming the security team in every repository",
+        "A copy of the security workflow committed into every repository",
+        "An organization ruleset requiring the central security workflow",
+        "An Actions policy allowing only actions from verified creators"
+      ],
+      "correct_index": 2,
+      "explanation": "A ruleset with a required workflow runs the central workflow on pull requests in the target repositories, and teams cannot remove it by editing their own files. Copies in each repository can be changed or deleted by anyone with write access to that repository."
+    },
+    {
+      "question": "You need a list of repositories in your organization that do not yet have code scanning or Dependabot alerts turned on. Where do you look?",
+      "options": [
+        "The Actions tab and latest workflow run of each repository",
+        "The organization audit log filtered to failed workflow runs",
+        "The dependency graph of the organization's largest repository",
+        "The coverage view in the organization's security overview"
+      ],
+      "correct_index": 3,
+      "explanation": "The coverage view in security overview shows which security features are enabled on each repository, so gaps stand out. The Actions tab shows runs for one repository at a time and says nothing about which features are turned on."
+    },
+    {
+      "question": "A third-party action used in several of your workflows is reported as compromised and printing secrets to logs. What should you do first?",
+      "options": [
+        "Disable the affected workflows and block the action by policy",
+        "Write up the incident and add the missing control",
+        "Read every recent run log to find out which secrets were printed",
+        "Rebuild and redeploy every image built during the window"
+      ],
+      "correct_index": 0,
+      "explanation": "The first step is to contain: stop the affected workflows from running and block the action so no new run can leak more. Investigating the logs comes after containment and rotation, because every minute the action still runs it can expose more secrets."
+    },
+    {
+      "question": "An attacker's code ran on a runner during a build job. Which secrets should you rotate?",
+      "options": [
+        "Every secret the affected workflows could reach, printed or not",
+        "None, because GitHub masks secret values in workflow logs",
+        "Only the repository secrets, since environment secrets stay hidden",
+        "Only the secrets that appear in plain text in the run logs"
+      ],
+      "correct_index": 0,
+      "explanation": "Code running on the runner could read any secret the job had access to and send it out without printing it, so every reachable secret must be rotated. Rotating only what appears in the logs leaves secrets that were stolen quietly still valid."
+    },
+    {
+      "question": "Your security lead wants one metric that shows whether teams are getting faster at fixing real problems. Which is most useful?",
+      "options": [
+        "Number of security tools installed in each team's pipelines",
+        "Mean time to remediate, tracked separately for each severity",
+        "Total number of scanner findings opened across all repositories",
+        "Count of developers whose pull requests caused the most alerts"
+      ],
+      "correct_index": 1,
+      "explanation": "Mean time to remediate by severity shows directly whether important findings are being fixed faster. A raw count of findings mostly reflects how many scanners run, and counting alerts per developer encourages blame rather than improvement."
+    }
+  ]
+}

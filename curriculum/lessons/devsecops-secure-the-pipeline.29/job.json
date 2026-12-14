@@ -1,0 +1,510 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-ed24d126090e",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Testing Terraform plans and manifests with Conftest in CI",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Testing Terraform plans and manifests with Conftest in CI | DevSecOps: Secure the Pipeline",
+    "description": "Learn how to run your Rego policies on every pull request with Conftest, against Terraform plan JSON, Terraform source files and Kubernetes manifests. You will see why plan JSON and source files need different rules, how to share one pinned policy repository across teams, and which output format suits people, annotations or a comment bot.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #PolicyAsCode #Terraform #WebMagicInformatica",
+    "tags": [
+      "conftest terraform plan json",
+      "conftest kubernetes manifests",
+      "conftest github actions",
+      "rego policy pull request",
+      "open policy agent conftest",
+      "policy as code ci",
+      "terraform tag policy",
+      "infrastructure as code security",
+      "devsecops pipeline",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-conftest-in-ci",
+    "title": "Testing Terraform plans and manifests with Conftest in CI",
+    "subtitle": "Run your Rego policies on every pull request",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A pull request adds a new storage bucket with no owner tag and no cost center tag. Nobody notices until the bill arrives, and no one knows whose bucket it is."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You may already have a Rego rule for this. Now you'll see how to run it on every pull request, against Terraform plans and Kubernetes manifests, with a tool called Conftest."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Conftest is a small command line tool built on the Open Policy Agent. It takes your Rego policies and runs them against configuration files."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It picks a parser from the file extension: YAML for manifests, JSON for a Terraform plan, and HCL2 for Terraform source files.",
+        "say": "It picks a parser from the file extension: yammel for manifests, Jason for a Terraform plan, and H C L two for Terraform source files."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Rules named deny fail the check. Rules named warn only report, unless you add the fail on warn flag.",
+        "cap": "Rules named deny fail the check. Rules named warn only report, unless you add the --fail-on-warn flag."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "When anything fails, Conftest exits with a non-zero code, and that is what turns a pipeline job red."
+      },
+      {
+        "id": "c5",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "By default it reads policies from a folder named policy, in a package named main. You can change both with flags."
+      },
+      {
+        "id": "b1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here is the flow in a pull request. The workflow runs terraform plan and saves the plan to a file."
+      },
+      {
+        "id": "b2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Then terraform show with the JSON flag turns that saved plan into JSON. This is the full list of changes Terraform intends to make."
+      },
+      {
+        "id": "b3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Conftest reads the plan JSON and evaluates your policies against it."
+      },
+      {
+        "id": "b4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "If any deny rule matches, the job fails, and the pull request shows a failed check with your message."
+      },
+      {
+        "id": "b5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Because a plan reads real state, this job needs cloud access. Use a read-only role through OIDC rather than stored keys.",
+        "say": "Because a plan reads real state, this job needs cloud access. Use a read-only role through O I D C rather than stored keys."
+      },
+      {
+        "id": "e1",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "Here is a tag rule written for the plan. The package name, terraform, is the namespace you select when you run it."
+      },
+      {
+        "id": "e2",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "The required tags are a set: owner and cost center."
+      },
+      {
+        "id": "e3",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "The deny rule walks the resource changes, skips data sources and deletions, and looks at the values each resource will have after apply."
+      },
+      {
+        "id": "e4",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "For every required tag that is missing, it returns a message with the resource address, so the author knows exactly what to fix."
+      },
+      {
+        "id": "e5",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "This simple version checks every managed resource. A real policy usually limits it to resource types that support tags."
+      },
+      {
+        "id": "k1",
+        "scene": "run",
+        "emo": "calm",
+        "text": "In the job, you save the plan, convert it to JSON, and run Conftest. Here it runs from its official container image, with the repository mounted inside."
+      },
+      {
+        "id": "k2",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Each problem prints one line: the word FAIL, the file, the namespace and your message. A summary count follows."
+      },
+      {
+        "id": "k3",
+        "scene": "run",
+        "emo": "calm",
+        "text": "The output flag decides who can read the result. The default and table formats are for people reading the log."
+      },
+      {
+        "id": "k4",
+        "scene": "run",
+        "emo": "calm",
+        "text": "The github format turns each failure into an annotation on the run. JSON suits a bot that posts a pull request comment, and JUnit feeds test report tools.",
+        "say": "The github format turns each failure into an annotation on the run. Jason suits a bot that posts a pull request comment, and J unit feeds test report tools."
+      },
+      {
+        "id": "s1",
+        "scene": "share",
+        "emo": "calm",
+        "text": "The same policy repository can hold rules for Terraform and for Kubernetes. Put each set in its own package, such as terraform and kubernetes."
+      },
+      {
+        "id": "s2",
+        "scene": "share",
+        "emo": "calm",
+        "text": "When you run Conftest, the namespace flag picks which package applies, so manifest rules never run against a plan."
+      },
+      {
+        "id": "s3",
+        "scene": "share",
+        "emo": "calm",
+        "text": "Other repositories fetch the policies with conftest pull, from a Git URL or an OCI registry. Pin it to a tag, so a policy change is a reviewed release, not a surprise.",
+        "say": "Other repositories fetch the policies with conftest pull, from a Git U R L or an O C I registry. Pin it to a tag, so a policy change is a reviewed release, not a surprise."
+      },
+      {
+        "id": "s4",
+        "scene": "share",
+        "emo": "calm",
+        "text": "The policy repository runs its own unit tests with conftest verify, the same idea as opa test, before each release.",
+        "say": "The policy repository runs its own unit tests with conftest verify, the same idea as opa test, before each release."
+      },
+      {
+        "id": "m1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "You can also point Conftest straight at the dot t f files. It needs no credentials, so it runs fast on any pull request.",
+        "cap": "You can also point Conftest straight at the .tf files. It needs no credentials, so it runs fast on any pull request.",
+        "say": "You can also point Conftest straight at the dot T F files. It needs no credentials, so it runs fast on any pull request."
+      },
+      {
+        "id": "m2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "But it sees only what the author wrote. The plan sees final values, with variables filled in and modules expanded."
+      },
+      {
+        "id": "m3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "The two inputs have different shapes, so a rule written for one does not match the other. Run conftest parse on a file to see the exact input your rule reads."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your tag policy reads input dot resource changes. A teammate runs it against the dot t f files instead, and it passes every time, even with no tags. Why?",
+        "cap": "Quick question. Your tag policy reads input.resource_changes. A teammate runs it against the .tf files instead, and it passes every time, even with no tags. Why?",
+        "say": "Quick question. Your tag policy reads input dot resource changes. A teammate runs it against the dot T F files instead, and it passes every time, even with no tags. Why?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The source file input has a different shape. It has no resource changes, so the deny rule never matches, and nothing fails."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, Conftest runs your Rego policies against config files, and any deny rule that matches fails the job."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Plan JSON shows final values, source files need no credentials, and each input has its own shape."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "One policy repository serves every team, with a package per target, pulled at a pinned version."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And the output format decides whether people, the pull request or a bot reads the result."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at exceptions: how to allow a justified one with a reason, an owner and an expiry date, without hiding the risk."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Testing Terraform plans and manifests with Conftest in CI",
+        "items": [
+          "Run your Rego policies on every pull request"
+        ],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "Conftest: Rego for config files",
+        "items": [
+          "Runs **Rego** policies against config files",
+          "Picks a **parser** from the file type",
+          "`deny` fails, `warn` only reports",
+          "Any failure gives a **non-zero** exit code"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "Rego",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "parser",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "deny",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "exits",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "The check in a pull request",
+        "items": [
+          "Pull request -> Terraform plan",
+          "Terraform plan -> Plan JSON: terraform show -json",
+          "Plan JSON -> Conftest",
+          "Conftest -> Check result: pass or fail"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "runs",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "show",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "evaluates",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "fails",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "policy",
+        "template": "code",
+        "title": "A tag rule for the plan",
+        "items": [
+          "`resource_changes`: one entry per change",
+          "`change.after`: values after apply"
+        ],
+        "code": "package terraform\nimport rego.v1\n\nrequired_tags := {\"owner\", \"cost-center\"}\n\ndeny contains msg if {\n    some r in input.resource_changes\n    r.mode == \"managed\"\n    not \"delete\" in r.change.actions\n    some tag in required_tags\n    not r.change.after.tags[tag]\n    msg := sprintf(\"%s is missing the %s tag\", [r.address, tag])\n}",
+        "language": "rego",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "package",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "required",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "walks",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "template": "code",
+        "title": "Run it and report it",
+        "items": [
+          "`--output github`: annotations on the run",
+          "`--output json`: input for a comment bot",
+          "`--output junit`: test report tools"
+        ],
+        "code": "terraform plan -out=tfplan\nterraform show -json tfplan > tfplan.json\n\ndocker run --rm -v \"$PWD\":/project openpolicyagent/conftest \\\n  test --policy policy --namespace terraform tfplan.json\n\n# FAIL - tfplan.json - terraform - aws_s3_bucket.logs is missing the cost-center tag",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "save",
+            "action": "show"
+          },
+          {
+            "line": "k1",
+            "keyword": "container",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "FAIL",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "share",
+        "template": "bullets",
+        "title": "One policy repo for every team",
+        "items": [
+          "One package per target: **terraform**, **kubernetes**",
+          "Choose rules with `--namespace`",
+          "Share with **conftest pull**, pinned to a tag",
+          "Test the policies with **conftest verify**"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "own",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "namespace",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "verify",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Source files or the plan",
+        "items": [
+          "Source files (HCL2) | Plan JSON",
+          "No cloud access needed | Needs cloud access to plan",
+          "Sees what the author wrote | Sees final values",
+          "Shape follows your blocks | Shape uses resource_changes"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "credentials",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "final",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "shapes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your plan policy passes every time on .tf files, even with no tags. Why?",
+        "items": [
+          "Conftest skips .tf files by default",
+          "The .tf input has a different shape",
+          "Deny rules fire only with --fail-on-warn",
+          "Plan policies must use package main"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "different",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Conftest runs **Rego** on config files; `deny` fails the job",
+          "Plan JSON shows **final values**; source files need no credentials",
+          "One policy repo, a package per target, **pinned** when pulled",
+          "The **output** format matches who reads the result"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "runs",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "final",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "repository",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "output",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: exceptions without blind spots"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}
