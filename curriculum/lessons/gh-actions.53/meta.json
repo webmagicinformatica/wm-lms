@@ -1,0 +1,27 @@
+{
+  "key": "gh-actions.53",
+  "title": "Step and job control: continue-on-error, timeout-minutes, shells and exit codes",
+  "shared": true,
+  "first_course": "github-actions-gh-200-exam-prep",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "You will learn how exit codes decide whether a GitHub Actions step, job and workflow run pass or fail, and why the default bash shell differs from an explicit shell: bash with pipefail. You will also see how continue-on-error, timeout-minutes, working-directory and custom shells change that behaviour, and how a step's outcome differs from its conclusion.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps"
+    ],
+    "tags": [
+      "steps outcome vs conclusion",
+      "continue-on-error GitHub Actions",
+      "timeout-minutes GitHub Actions",
+      "GitHub Actions shell pipefail",
+      "GitHub Actions exit codes",
+      "GitHub Actions working-directory",
+      "GH-200 exam prep",
+      "GitHub Actions workflow syntax",
+      "GitHub Actions",
+      "CI/CD pipelines"
+    ]
+  }
+}

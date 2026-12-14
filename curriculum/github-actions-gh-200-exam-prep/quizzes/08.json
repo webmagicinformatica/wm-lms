@@ -1,0 +1,116 @@
+{
+  "section": "Domain 4: Reuse and governance across the organization",
+  "title": "Domain 4: Reuse and governance across the organization: Section Quiz",
+  "questions": [
+    {
+      "question": "Your enterprise policy allows only actions and reusable workflows from inside the enterprise. An organization owner tries to set the organization's Actions policy to allow all actions. What happens?",
+      "options": [
+        "The organization setting wins because it is set closer to the repositories",
+        "The enterprise policy still applies, and the organization cannot loosen it",
+        "Each repository picks the policy it prefers from the two levels",
+        "The more recent of the two settings is the one that takes effect"
+      ],
+      "correct_index": 1,
+      "explanation": "Actions policies flow downwards: an organization can only be as strict as the enterprise or stricter, never looser. The setting closer to the repository does not override a stricter enterprise policy."
+    },
+    {
+      "question": "Your organization wants workflows to use only actions made by GitHub or by Marketplace verified creators, plus actions from its own repositories. Which Actions policy setting do you choose?",
+      "options": [
+        "Disable Actions for the organization and enable it repository by repository",
+        "Allow all actions and reusable workflows, then rely on code review",
+        "Allow the organization's own actions and reusable workflows only",
+        "Allow the organization's actions, plus selected actions, with the GitHub-created and verified creator boxes ticked"
+      ],
+      "correct_index": 3,
+      "explanation": "The selected-actions option lets you allow your organization's actions and then tick boxes for actions created by GitHub and by Marketplace verified creators. Allowing only the organization's own actions would block GitHub-created actions such as actions/checkout."
+    },
+    {
+      "question": "An organization owner turns on the Actions policy that requires actions to be pinned to a full-length commit SHA. A workflow in one repository still uses `actions/checkout@v4`. What happens on the next run?",
+      "options": [
+        "The run succeeds, and a warning suggests pinning the action",
+        "The run succeeds because actions created by GitHub are exempt",
+        "Dependabot rewrites the reference to a SHA before the job starts",
+        "The run fails because the action is not pinned to a full commit SHA"
+      ],
+      "correct_index": 3,
+      "explanation": "With SHA pinning required, a reference to a tag such as `@v4` is not allowed, so the workflow fails until the action is pinned to a full commit SHA. Dependabot can keep pinned SHAs updated, but it does not rewrite references during a run."
+    },
+    {
+      "question": "A caller workflow uses a central reusable workflow for deployment. The security team wants the called workflow to receive only the `DEPLOY_TOKEN` secret and nothing else. What should the caller do?",
+      "options": [
+        "Map the secret explicitly under `secrets:`, declared in the called workflow's `workflow_call`",
+        "Use `secrets: inherit` so the called workflow can pick the one it needs",
+        "Store the secret as a configuration variable and pass it with `with:`",
+        "Set the secret as a job-level `env:` value in the caller workflow"
+      ],
+      "correct_index": 0,
+      "explanation": "Explicit mapping passes only the named secrets, and the called workflow declares them under `on.workflow_call.secrets`. `secrets: inherit` passes every secret the caller can access, which is broader than the team wants."
+    },
+    {
+      "question": "A caller job named `call-build` uses a reusable workflow that defines an output called `image-tag`. A later job in the caller has `needs: call-build`. How does that later job read the value?",
+      "options": [
+        "`${{ inputs.call-build.image-tag }}`",
+        "`${{ jobs.call-build.outputs.image-tag }}`",
+        "`${{ needs.call-build.outputs.image-tag }}`",
+        "`${{ steps.call-build.outputs.image-tag }}`"
+      ],
+      "correct_index": 2,
+      "explanation": "The reusable workflow maps a job output to `on.workflow_call.outputs`, and the caller reads it like any job output through the `needs` context. The `jobs` context is used inside the called workflow to build the output value, not in the caller."
+    },
+    {
+      "question": "An organization secret `DEPLOY_KEY` has its repository access set to selected repositories, and `octo-app` is not in the list. A workflow in `octo-app` references `${{ secrets.DEPLOY_KEY }}`. What does it get?",
+      "options": [
+        "An empty value, because the repository has no access to the secret",
+        "A masked placeholder that still works for authentication",
+        "The secret value, because all organization members can read it",
+        "An error that stops the workflow before any job starts"
+      ],
+      "correct_index": 0,
+      "explanation": "Only repositories in the selected list can use the organization secret; for any other repository the reference resolves to an empty value. Organization membership of the people involved does not grant a repository access to the secret."
+    },
+    {
+      "question": "A secret named `API_KEY` exists at organization, repository and `production` environment level, each with a different value. A job with `environment: production` reads `secrets.API_KEY`. Which value does it get?",
+      "options": [
+        "The environment value",
+        "The repository value",
+        "The organization value",
+        "The value created most recently"
+      ],
+      "correct_index": 0,
+      "explanation": "When names clash, the most specific level wins: environment over repository, and repository over organization. The repository value would only be used if the job did not reference the environment that defines the secret."
+    },
+    {
+      "question": "The security team wants one central workflow to run and pass on every pull request to the default branch in all repositories of the organization, without editing each repository. What is the best way to enforce this?",
+      "options": [
+        "Publish the workflow as an organization template in the `.github` repository",
+        "Create an organization ruleset with a rule that requires the workflow to pass before merging",
+        "Add a CODEOWNERS entry so the security team reviews every pull request",
+        "Add the workflow as a required status check in each repository's branch protection"
+      ],
+      "correct_index": 1,
+      "explanation": "An organization ruleset can require a workflow to pass before merging across many repositories from one place. An organization template only gives teams a starting file to copy; it does not enforce anything."
+    },
+    {
+      "question": "Your team keeps a composite action in an internal repository. A workflow in another repository of the same enterprise fails because it cannot find the action. What should you change?",
+      "options": [
+        "Store a personal access token as a secret in every repository that uses the action",
+        "Copy the action folder into each repository under `.github/actions/`",
+        "In the action repository's Actions settings, allow access from other repositories",
+        "Make the action repository public so every workflow can download it"
+      ],
+      "correct_index": 2,
+      "explanation": "Internal repositories can share actions once the action repository's Actions access setting allows other repositories in the organization or enterprise to use them. Making it public also works but exposes the action to everyone, which is not needed."
+    },
+    {
+      "question": "Last week someone changed the organization's Actions policy from selected actions to allow all actions. You need to find out who made the change and when. Where do you look?",
+      "options": [
+        "The Actions usage report in the organization billing pages",
+        "The organization audit log, filtered by event type or actor",
+        "The run history on the Actions tab of each repository",
+        "The job summaries of the most recent workflow runs"
+      ],
+      "correct_index": 1,
+      "explanation": "Policy and secret changes are recorded as events in the organization audit log, with the actor and time. The usage report shows minutes and spending, not who changed a setting."
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-1cf2ff7c86e1",
+  "course_slug": "github-actions-gh-200-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep",
+  "lesson_title": "Exam drill: read a workflow and predict what happens",
+  "course_title": "GitHub Actions (GH-200) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Exam drill: read a workflow and predict what happens | GitHub Actions (GH-200) Exam Prep",
+    "description": "Exam questions often show a GitHub Actions workflow and ask what happens when it runs. You will learn a four-question routine (trigger, job order, conditions, outputs) and the rules that decide skipped jobs, then apply it to path filters, a skipped job chain and a reusable workflow call. You will also see how to predict the artifacts, caches and job summaries a run leaves behind.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubActions #GH200 #WebMagicInformatica",
+    "tags": [
+      "GH-200 exam drill",
+      "read a GitHub Actions workflow",
+      "skipped jobs needs and if",
+      "GitHub Actions path filters",
+      "reusable workflow call",
+      "GitHub Actions artifacts and caches",
+      "GitHub Actions exam prep",
+      "GH-200",
+      "GitHub Actions",
+      "CI/CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-actions-gh-200-exam-prep-read-workflow-drill",
+    "title": "Exam drill: read a workflow and predict what happens",
+    "subtitle": "A four-question routine for exam-style workflow questions",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "An exam question shows you twenty lines of YAML and asks one thing. A developer opens a pull request against main, so which jobs run?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You can't run the workflow. You have to read it and predict. A fixed routine makes that reliable, and four short drills will help you practise it."
+      },
+      {
+        "id": "rt1",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "Use the same four questions on every workflow, and always in the same order."
+      },
+      {
+        "id": "rt2",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "First, the trigger. Read the on block: the events, then each event's own filters for branches, paths and tags. When an event has both branch and path filters, both must match."
+      },
+      {
+        "id": "rt3",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "Second, job order. Jobs without a needs list start in parallel. The rest wait, so draw the graph from each needs list."
+      },
+      {
+        "id": "rt4",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "Third, conditions. Check every if, at job level and then at step level, against the event and the results you were given."
+      },
+      {
+        "id": "rt5",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "Fourth, outputs. Ask what the run leaves behind: artifacts, caches, a job summary, or values passed to later jobs."
+      },
+      {
+        "id": "sk1",
+        "scene": "skips",
+        "emo": "calm",
+        "text": "A job with no if condition behaves as if it had success. It runs only when every job in its needs list succeeded."
+      },
+      {
+        "id": "sk2",
+        "scene": "skips",
+        "emo": "calm",
+        "text": "So if a needed job fails or is skipped, every job that depends on it is skipped too. Skips travel down the chain."
+      },
+      {
+        "id": "sk3",
+        "scene": "skips",
+        "emo": "calm",
+        "text": "A status function changes that. With always, the job runs whatever happened upstream. With failure, it runs only when something upstream failed."
+      },
+      {
+        "id": "sk4",
+        "scene": "skips",
+        "emo": "calm",
+        "text": "One more trap. On a pull request, github.ref points to a merge ref under refs/pull, never to refs/heads/main.",
+        "say": "One more trap. On a pull request, github dot ref points to a merge ref under refs slash pull, never to refs slash heads slash main."
+      },
+      {
+        "id": "lv1",
+        "scene": "leaves",
+        "emo": "calm",
+        "text": "Artifacts come from an upload artifact step. They stay with the run for ninety days by default, unless retention days says otherwise.",
+        "cap": "Artifacts come from an upload artifact step. They stay with the run for 90 days by default, unless retention-days says otherwise."
+      },
+      {
+        "id": "lv2",
+        "scene": "leaves",
+        "emo": "calm",
+        "text": "A cache step restores when it runs. If its key wasn't found, it saves a new cache at the end of the job, and by default only when the job succeeded."
+      },
+      {
+        "id": "lv3",
+        "scene": "leaves",
+        "emo": "calm",
+        "text": "Anything your steps write to the step summary file appears on the run's summary page."
+      },
+      {
+        "id": "lv4",
+        "scene": "leaves",
+        "emo": "calm",
+        "text": "Job outputs are values, not files, and a later job reads them through needs. A skipped job leaves nothing behind at all."
+      },
+      {
+        "id": "e1a",
+        "scene": "drill1",
+        "emo": "calm",
+        "text": "First drill. Someone pushes a commit to main that changes only README.md. Then they open a pull request to main with the same change. What runs?",
+        "say": "First drill. Someone pushes a commit to main that changes only README dot M D. Then they open a pull request to main with the same change. What runs?"
+      },
+      {
+        "id": "e1b",
+        "scene": "drill1",
+        "emo": "calm",
+        "text": "The push starts nothing, because every changed file matches the paths-ignore filter.",
+        "say": "The push starts nothing, because every changed file matches the paths ignore filter."
+      },
+      {
+        "id": "e1c",
+        "scene": "drill1",
+        "emo": "calm",
+        "text": "But the pull request does start a run. That event has no path filter of its own, so opening the pull request against main triggers it."
+      },
+      {
+        "id": "e2a",
+        "scene": "drill2",
+        "emo": "calm",
+        "text": "Second drill. This workflow runs only on pull requests. Which of the three jobs run?"
+      },
+      {
+        "id": "e2b",
+        "scene": "drill2",
+        "emo": "calm",
+        "text": "Test runs and passes. Deploy is skipped, because on a pull request github.ref is never refs/heads/main.",
+        "say": "Test runs and passes. Deploy is skipped, because on a pull request github dot ref is never refs slash heads slash main."
+      },
+      {
+        "id": "e2c",
+        "scene": "drill2",
+        "emo": "calm",
+        "text": "And notify is skipped too. It has no if of its own, so it needs deploy to succeed, and a skipped job never succeeds."
+      },
+      {
+        "id": "e2d",
+        "scene": "drill2",
+        "emo": "calm",
+        "text": "Notice that the answer for this file never changes. With this trigger, deploy and notify can never run."
+      },
+      {
+        "id": "e3a",
+        "scene": "drill3",
+        "emo": "calm",
+        "text": "Third drill. A push to main, and the ci job has no steps. It has uses, pointing at a workflow in another repository.",
+        "say": "Third drill. A push to main, and the C I job has no steps. It has uses, pointing at a workflow in another repository."
+      },
+      {
+        "id": "e3b",
+        "scene": "drill3",
+        "emo": "calm",
+        "text": "That's a reusable workflow call. The jobs inside node-ci.yml, at the v1 tag, run as part of this run, with the node version input set to twenty-two, and every secret the caller can see.",
+        "cap": "That's a reusable workflow call. The jobs inside node-ci.yml, at the v1 tag, run as part of this run, with the node-version input set to 22, and every secret the caller can see.",
+        "say": "That's a reusable workflow call. The jobs inside node C I dot yammel, at the v one tag, run as part of this run, with the node version input set to twenty-two, and every secret the caller can see."
+      },
+      {
+        "id": "e3c",
+        "scene": "drill3",
+        "emo": "calm",
+        "text": "Then release runs after it and reads the version output. The called workflow must declare that output under its workflow call outputs."
+      },
+      {
+        "id": "e3d",
+        "scene": "drill3",
+        "emo": "calm",
+        "text": "On the run page, the called jobs appear grouped under the caller's job name."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Your turn. In one job, npm test fails. A later step in that job has if failure. A second job needs the first one and has if always. What runs?",
+        "cap": "Your turn. In one job, npm test fails. A later step in that job has if: failure(). A second job needs the first one and has if: always(). What runs?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Both of them. The failure step runs because an earlier step failed, and always lets the second job run even though the job it needs failed."
+      },
+      {
+        "id": "rc1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Read every workflow with the same four questions: trigger, job order, conditions and outputs."
+      },
+      {
+        "id": "rc2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Skips travel down the needs chain, unless a status function such as always says otherwise."
+      },
+      {
+        "id": "rc3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And a reusable workflow call runs the called jobs inside the caller's run, with the inputs, secrets and ref the caller file gives it."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at action types: JavaScript, Docker container and composite."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Exam drill: read a workflow and predict what happens",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "routine",
+        "template": "bullets",
+        "title": "A four-question routine",
+        "items": [
+          "**Trigger**: what starts it?",
+          "**Job order**: what does `needs` say?",
+          "**Conditions**: which `if:` is true?",
+          "**Outputs**: what is left behind?"
+        ],
+        "cues": [
+          {
+            "line": "rt2",
+            "keyword": "trigger",
+            "action": "show"
+          },
+          {
+            "line": "rt3",
+            "keyword": "order",
+            "action": "show"
+          },
+          {
+            "line": "rt4",
+            "keyword": "conditions",
+            "action": "show"
+          },
+          {
+            "line": "rt5",
+            "keyword": "outputs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "skips",
+        "template": "bullets",
+        "title": "Spotting skipped jobs",
+        "items": [
+          "No `if:` means an implicit **success()**",
+          "A failed or skipped need **skips** dependents",
+          "**always()** lets a job run anyway",
+          "On a pull request, `github.ref` is a **merge** ref"
+        ],
+        "cues": [
+          {
+            "line": "sk1",
+            "keyword": "success",
+            "action": "show"
+          },
+          {
+            "line": "sk2",
+            "keyword": "skipped",
+            "action": "show"
+          },
+          {
+            "line": "sk3",
+            "keyword": "always",
+            "action": "show"
+          },
+          {
+            "line": "sk4",
+            "keyword": "merge",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "leaves",
+        "template": "bullets",
+        "title": "What a run leaves behind",
+        "items": [
+          "**Artifacts**: kept 90 days by default",
+          "**Caches**: saved on a miss, if the job succeeds",
+          "**Job summary**: shown on the run page",
+          "**Job outputs**: read through `needs`"
+        ],
+        "cues": [
+          {
+            "line": "lv1",
+            "keyword": "Artifacts",
+            "action": "show"
+          },
+          {
+            "line": "lv2",
+            "keyword": "cache",
+            "action": "show"
+          },
+          {
+            "line": "lv3",
+            "keyword": "summary",
+            "action": "show"
+          },
+          {
+            "line": "lv4",
+            "keyword": "outputs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "drill1",
+        "template": "code",
+        "title": "Drill: filters belong to one event",
+        "items": [
+          "`paths-ignore` applies to **push** only",
+          "`pull_request` has **no** path filter"
+        ],
+        "code": "on:\n  push:\n    branches: [main]\n    paths-ignore: ['docs/**', '**.md']\n\n  pull_request:\n    branches: [main]",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1a",
+            "keyword": "pushes",
+            "action": "show"
+          },
+          {
+            "line": "e1c",
+            "keyword": "pull",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "drill2",
+        "template": "code",
+        "title": "Drill: a skipped chain",
+        "items": [
+          "`deploy`: **skipped** by its `if:`",
+          "`notify`: skipped because `deploy` was"
+        ],
+        "code": "on: pull_request\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Running tests\"\n\n  deploy:\n    needs: test\n    if: github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Deploying\"\n\n  notify:\n    needs: deploy\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Deployed\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e2a",
+            "keyword": "workflow",
+            "action": "show"
+          },
+          {
+            "line": "e2b",
+            "keyword": "Deploy",
+            "action": "show"
+          },
+          {
+            "line": "e2c",
+            "keyword": "notify",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "drill3",
+        "template": "code",
+        "title": "Drill: a reusable workflow call",
+        "items": [
+          "Called jobs run at **v1**",
+          "`secrets: inherit` passes **all** secrets",
+          "Output read via `needs.ci.outputs`"
+        ],
+        "code": "on:\n  push:\n    branches: [main]\n\njobs:\n  ci:\n    uses: my-org/shared-workflows/.github/workflows/node-ci.yml@v1\n    with:\n      node-version: '22'\n    secrets: inherit\n\n  release:\n    needs: ci\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Version ${{ needs.ci.outputs.version }}\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e3a",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "e3b",
+            "keyword": "reusable",
+            "action": "show"
+          },
+          {
+            "line": "e3c",
+            "keyword": "release",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "npm test fails. A later step has if: failure(). A second job needs this one with if: always(). What runs?",
+        "items": [
+          "Neither of them",
+          "Only the failure step",
+          "Both of them",
+          "Only the second job"
+        ],
+        "answer": "C",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Both",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Ask: **trigger**, **job order**, **conditions**, **outputs**",
+          "**Skips** travel down the `needs` chain",
+          "A **reusable** call runs inside the caller's run"
+        ],
+        "cues": [
+          {
+            "line": "rc1",
+            "keyword": "four",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "Skips",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "reusable",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: action types"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

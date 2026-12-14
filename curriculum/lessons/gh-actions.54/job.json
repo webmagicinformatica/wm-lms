@@ -1,0 +1,523 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-fd910f914eb2",
+  "course_slug": "github-actions-gh-200-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep",
+  "lesson_title": "The runner filesystem and default environment variables",
+  "course_title": "GitHub Actions (GH-200) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "The runner filesystem and default environment variables | GitHub Actions (GH-200) Exam Prep",
+    "description": "Learn where a GitHub Actions runner keeps your code, temporary files and tools, and which default environment variables point to each folder. You will see how actions/checkout fills the workspace, how Docker container actions see it at /github/workspace, and how default variables such as GITHUB_SHA and GITHUB_REF differ from contexts such as github.sha.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #WebMagicInformatica",
+    "tags": [
+      "GITHUB_WORKSPACE",
+      "RUNNER_TEMP",
+      "GitHub Actions default environment variables",
+      "github context vs environment variables",
+      "Docker container action workspace",
+      "GitHub Actions runner filesystem",
+      "GitHub Actions",
+      "CI/CD",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-runner-filesystem-default-variables",
+    "title": "The runner filesystem and default environment variables",
+    "subtitle": "Where code, tools and temporary files live, and the variables that point to them",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A step writes a report to a file, and the next step can't find it. Or a script works on your laptop, then breaks on the runner because a path is hard-coded."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "To fix both, you need to know where things live on a runner, and which default variable gives you each path."
+      },
+      {
+        "id": "f1",
+        "scene": "folders",
+        "emo": "calm",
+        "text": "Every job gets a working folder on the runner, called the workspace. Its path is in GITHUB_WORKSPACE, and run steps start there by default.",
+        "say": "Every job gets a working folder on the runner, called the workspace. Its path is in GitHub workspace, and run steps start there by default."
+      },
+      {
+        "id": "f2",
+        "scene": "folders",
+        "emo": "calm",
+        "text": "For scratch files, use RUNNER_TEMP. It points to a temporary folder that is emptied at the start and end of every job.",
+        "say": "For scratch files, use runner temp. It points to a temporary folder that is emptied at the start and end of every job."
+      },
+      {
+        "id": "f3",
+        "scene": "folders",
+        "emo": "calm",
+        "text": "RUNNER_TOOL_CACHE points to the folder of preinstalled tool versions on GitHub-hosted runners.",
+        "say": "Runner tool cache points to the folder of preinstalled tool versions on GitHub-hosted runners."
+      },
+      {
+        "id": "f4",
+        "scene": "folders",
+        "emo": "calm",
+        "text": "HOME is the runner user's home directory, where many tools keep their own settings."
+      },
+      {
+        "id": "f5",
+        "scene": "folders",
+        "emo": "calm",
+        "text": "The exact paths differ between operating systems, and between hosted and self-hosted runners. So read the variables instead of hard-coding paths."
+      },
+      {
+        "id": "c1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here's how those folders fill up. The checkout action clones your repository into the workspace by default."
+      },
+      {
+        "id": "c2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "On a GitHub-hosted Ubuntu runner, that path looks like slash home slash runner slash work, slash my-repo, slash my-repo. The repository name appears twice.",
+        "cap": "On a GitHub-hosted Ubuntu runner, that path looks like /home/runner/work/my-repo/my-repo. The repository name appears twice.",
+        "say": "On a GitHub-hosted Ubuntu runner, that path looks like slash home slash runner slash work, slash my repo, slash my repo. The repository name appears twice."
+      },
+      {
+        "id": "c3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Setup actions such as setup-node use the tool cache to find or store a version, then add it to the PATH for later steps."
+      },
+      {
+        "id": "c4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Docker container actions work differently. The runner mounts the workspace into the container at slash github slash workspace, and makes it the working directory.",
+        "cap": "Docker container actions work differently. The runner mounts the workspace into the container at /github/workspace, and makes it the working directory."
+      },
+      {
+        "id": "c5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "So a file that an earlier step wrote to the workspace is already there inside the container."
+      },
+      {
+        "id": "d1",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "The runner also sets default environment variables that describe the run. GITHUB_SHA is the commit that triggered the workflow.",
+        "say": "The runner also sets default environment variables that describe the run. GitHub S H A is the commit that triggered the workflow."
+      },
+      {
+        "id": "d2",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "GITHUB_REF is the full ref, for example refs slash heads slash main after a push to main.",
+        "cap": "GITHUB_REF is the full ref, for example refs/heads/main after a push to main.",
+        "say": "GitHub ref is the full ref, for example refs slash heads slash main after a push to main."
+      },
+      {
+        "id": "d3",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "GITHUB_REPOSITORY gives the owner and name, like my-org slash octo-app.",
+        "cap": "GITHUB_REPOSITORY gives the owner and name, like my-org/octo-app.",
+        "say": "GitHub repository gives the owner and name, like my org slash octo app."
+      },
+      {
+        "id": "d4",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "GITHUB_RUN_ID is a unique number for the run, and it stays the same when you re-run it.",
+        "say": "GitHub run I D is a unique number for the run, and it stays the same when you re-run it."
+      },
+      {
+        "id": "d5",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "And CI is always set to true, so test tools can tell they are running in automation.",
+        "say": "And C I is always set to true, so test tools can tell they are running in automation."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a worked example. The first step prints values with shell variables, read from the runner's environment."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The second step prints the same values from contexts: github dot workspace, runner dot temp and github dot sha.",
+        "cap": "The second step prints the same values from contexts: github.workspace, runner.temp and github.sha.",
+        "say": "The second step prints the same values from contexts: github dot workspace, runner dot temp and github dot S H A."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Run it, and the log shows matching pairs. The values agree. What differs is when, and where, each one is read."
+      },
+      {
+        "id": "m1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Default environment variables are read by the shell, on the runner, while the step runs."
+      },
+      {
+        "id": "m2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Contexts are read in expressions. GitHub can evaluate them before the job reaches a runner, for example in a job-level if condition."
+      },
+      {
+        "id": "m3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Most default variables have a matching context property, such as GITHUB_REF and github dot ref.",
+        "cap": "Most default variables have a matching context property, such as GITHUB_REF and github.ref.",
+        "say": "Most default variables have a matching context property, such as the GitHub ref variable and github dot ref."
+      },
+      {
+        "id": "m4",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Watch the shell syntax, though. Bash reads dollar GITHUB_REF, but PowerShell needs dollar env colon GITHUB_REF.",
+        "cap": "Watch the shell syntax, though. Bash reads $GITHUB_REF, but PowerShell needs $env:GITHUB_REF.",
+        "say": "Watch the shell syntax, though. Bash reads dollar GitHub ref, but PowerShell needs dollar env colon GitHub ref."
+      },
+      {
+        "id": "p1",
+        "scene": "reserved",
+        "emo": "calm",
+        "text": "One rule surprises people. The GITHUB_ prefix is reserved. If you set GITHUB_SHA yourself in env, the assignment is ignored, and the same goes for RUNNER_ names.",
+        "say": "One rule surprises people. The GitHub underscore prefix is reserved. If you set GitHub S H A yourself in env, the assignment is ignored, and the same goes for runner underscore names."
+      },
+      {
+        "id": "p2",
+        "scene": "reserved",
+        "emo": "calm",
+        "text": "Configuration variables and secrets can't start with GITHUB_ either.",
+        "say": "Configuration variables and secrets can't start with GitHub underscore either."
+      },
+      {
+        "id": "p3",
+        "scene": "reserved",
+        "emo": "calm",
+        "text": "So give your own variables a different prefix, such as APP_, and the defaults stay trustworthy.",
+        "say": "So give your own variables a different prefix, such as app underscore, and the defaults stay trustworthy."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A Docker container action needs a file that an earlier step wrote to the workspace. Which path does it read inside the container?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It's slash github slash workspace. The runner mounts the workspace there, so the earlier step's file is waiting for it.",
+        "cap": "It's /github/workspace. The runner mounts the workspace there, so the earlier step's file is waiting for it."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, your code lands in the workspace, scratch files go in RUNNER_TEMP, and tools live in the tool cache.",
+        "say": "So, your code lands in the workspace, scratch files go in runner temp, and tools live in the tool cache."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Default variables like GITHUB_SHA are read by the shell, and contexts like github dot sha are read in expressions.",
+        "cap": "Default variables like GITHUB_SHA are read by the shell, and contexts like github.sha are read in expressions.",
+        "say": "Default variables like GitHub S H A are read by the shell, and contexts like github dot S H A are read in expressions."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Docker actions see the workspace at slash github slash workspace.",
+        "cap": "Docker actions see the workspace at /github/workspace."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And the GITHUB_ prefix is reserved, so choose your own prefix for your variables.",
+        "say": "And the GitHub underscore prefix is reserved, so choose your own prefix for your variables."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it yourself: add one step that prints these paths, and keep it as a quick check whenever a file seems to go missing."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "The runner filesystem and default environment variables",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "folders",
+        "template": "bullets",
+        "title": "Four folders on every runner",
+        "items": [
+          "`GITHUB_WORKSPACE`: the job's **working folder**",
+          "`RUNNER_TEMP`: **temporary** files, emptied every job",
+          "`RUNNER_TOOL_CACHE`: **preinstalled** tool versions",
+          "`HOME`: the runner user's **home** directory"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "workspace",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "temporary",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "preinstalled",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "HOME",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "How the folders fill up",
+        "items": [
+          "Repository -> actions/checkout",
+          "actions/checkout -> GITHUB_WORKSPACE: your code",
+          "setup-node -> RUNNER_TOOL_CACHE: tool versions",
+          "Docker action -> /github/workspace: workspace, mounted"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "checkout",
+            "action": "show"
+          },
+          {
+            "line": "c1",
+            "keyword": "clones",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "cache",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "mounts",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "defaults",
+        "template": "bullets",
+        "title": "Variables that describe the run",
+        "items": [
+          "`GITHUB_SHA`: the **commit** that triggered it",
+          "`GITHUB_REF`: the **full ref**, like `refs/heads/main`",
+          "`GITHUB_REPOSITORY`: **owner** and name",
+          "`GITHUB_RUN_ID`: **unique** per run, same on re-run",
+          "`CI`: always **true**"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "full",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "owner",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "unique",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "always",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Print them side by side",
+        "items": [
+          "`$NAME`: read by the **shell**",
+          "`${{ }}`: filled in **before** the step runs"
+        ],
+        "code": "- name: Paths and default variables\n  run: |\n    echo \"Workspace: $GITHUB_WORKSPACE\"\n    echo \"Temp:      $RUNNER_TEMP\"\n    echo \"Commit:    $GITHUB_SHA\"\n\n- name: The same values from contexts\n  run: |\n    echo \"Workspace: ${{ github.workspace }}\"\n    echo \"Temp:      ${{ runner.temp }}\"\n    echo \"Commit:    ${{ github.sha }}\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "prints",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "second",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Default variables vs contexts",
+        "items": [
+          "Default variables | Contexts",
+          "Read by the shell on the runner | Read in `${{ }}` expressions",
+          "Exist only on the runner | Usable before the job reaches it",
+          "`$GITHUB_REF` | `github.ref`",
+          "Syntax depends on the shell | Same syntax in every workflow"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "shell",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "before",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "matching",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "PowerShell",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "reserved",
+        "template": "bullets",
+        "title": "The reserved prefix",
+        "items": [
+          "Overriding `GITHUB_*` or `RUNNER_*` is **ignored**",
+          "Variable and **secret** names can't start with `GITHUB_`",
+          "Use your **own prefix**, such as `APP_`"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "ignored",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "different",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A Docker container action needs a file an earlier step wrote to the workspace. Which path does it read?",
+        "items": [
+          "/home/runner/work inside the container",
+          "/github/workspace inside the container",
+          "The folder given by RUNNER_TEMP",
+          "The folder given by RUNNER_TOOL_CACHE"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "mounts",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Code in the **workspace**, scratch in `RUNNER_TEMP`, tools in the tool cache",
+          "Default variables: **shell**. Contexts: **expressions**",
+          "Docker actions see `/github/workspace`",
+          "The `GITHUB_` prefix is **reserved**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "workspace",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "shell",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Docker",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "reserved",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

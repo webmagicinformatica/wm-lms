@@ -1,0 +1,116 @@
+{
+  "section": "Domain 5: Optimize and ship",
+  "title": "Domain 5: Optimize and ship: Section Quiz",
+  "questions": [
+    {
+      "question": "Your CI job spends several minutes on `npm ci` in every run, even though the lock file rarely changes. What is the cheapest way to cut that time?",
+      "options": [
+        "Move the install job to a larger hosted runner",
+        "Cache dependencies keyed on a hash of the lock file",
+        "Run the install in a separate job that others `need`",
+        "Upload `node_modules` as an artifact on each run"
+      ],
+      "correct_index": 1,
+      "explanation": "A cache keyed on the lock-file hash restores dependencies on most runs and only rebuilds when the lock file changes, at no extra cost. A larger runner may speed up the install a little, but it costs more and still downloads everything on every run."
+    },
+    {
+      "question": "A team moves a test job from an Ubuntu runner to macOS and Windows runners. Each job takes about the same time as before, but the team's minute usage rises sharply. What is the most likely reason?",
+      "options": [
+        "macOS and Windows jobs cannot use dependency caching",
+        "Non-Linux runners also bill for time spent queued",
+        "macOS and Windows minutes count at a higher rate",
+        "Each operating system needs its own paid runner group"
+      ],
+      "correct_index": 2,
+      "explanation": "GitHub-hosted macOS and Windows runners use minutes at a higher rate than Linux runners, so the same run time uses more of your allowance; check the current billing documentation for the exact rates. Caching works on all three operating systems, so that is not the cause."
+    },
+    {
+      "question": "A test sometimes hangs, and the job then keeps running for hours until the default job timeout of 360 minutes stops it. What change stops these runaway jobs sooner?",
+      "options": [
+        "Set job `timeout-minutes` just above its normal run time",
+        "Add `continue-on-error: true` to the test step",
+        "Set `fail-fast: false` in the job's matrix strategy",
+        "Add a concurrency group with `cancel-in-progress: true`"
+      ],
+      "correct_index": 0,
+      "explanation": "`timeout-minutes` cancels the job once the limit you set is reached, so a hang can only waste that many minutes. `continue-on-error` lets the job carry on after a step fails, but it does nothing to stop a step that never finishes."
+    },
+    {
+      "question": "A developer pushes four commits to a feature branch within a few minutes. Each push starts a full CI run, but only the result for the newest commit matters. Which change saves the most minutes?",
+      "options": [
+        "Use a concurrency group per ref with `cancel-in-progress`",
+        "Lower `timeout-minutes` so each of the runs stops sooner",
+        "Add a `paths-ignore` filter listing the branch's changed files",
+        "Set `max-parallel: 1` so the runs queue one after another"
+      ],
+      "correct_index": 0,
+      "explanation": "A concurrency group keyed on the branch with `cancel-in-progress: true` cancels the older runs as soon as a newer one starts, so only the latest commit uses minutes. Queuing the runs one after another still runs all four of them in full."
+    },
+    {
+      "question": "Your repository keeps artifacts and logs for the default 90 days. An admin wants new artifacts and logs from every workflow kept for only 7 days, set once from a script and without editing any workflow files. What should the script do?",
+      "options": [
+        "Add `retention-days: 7` to every `upload-artifact` step",
+        "Use the REST API to set the repo's retention to 7 days",
+        "Use the REST API to delete all of the repo's old runs",
+        "Run `gh workflow disable` on every workflow in the repo"
+      ],
+      "correct_index": 1,
+      "explanation": "The REST API can set the repository's artifact and log retention period, which applies to every workflow without touching the files. Setting `retention-days` on each upload also works, but it means editing every workflow, which the scenario rules out."
+    },
+    {
+      "question": "On a busy `main` branch, pull requests pass their checks one by one, but `main` sometimes breaks after several are merged, because each was tested against an older `main`. What addresses this?",
+      "options": [
+        "Require reviewers on the `production` deployment environment",
+        "Add `cancel-in-progress` to a concurrency group on `main`",
+        "Run CI on `main` every night with a `schedule` trigger",
+        "Use a merge queue to test PRs against the latest `main`"
+      ],
+      "correct_index": 3,
+      "explanation": "A merge queue tests each pull request combined with the latest `main` and the changes queued ahead of it before it merges, so incompatible changes are caught before they land. A nightly scheduled run only finds the break after `main` is already broken."
+    },
+    {
+      "question": "A job pushes an image to `ghcr.io/my-org/octo-app` using `GITHUB_TOKEN`. The repository's default token permission is read-only, and the push fails with a permission error. What fixes it?",
+      "options": [
+        "Add `packages: write` to the job's `permissions` block",
+        "Add `id-token: write` to the job's `permissions` block",
+        "Add `actions: write` to the job's `permissions` block",
+        "Add `contents: write` to the job's `permissions` block"
+      ],
+      "correct_index": 0,
+      "explanation": "Pushing to GitHub Container Registry with `GITHUB_TOKEN` needs the `packages: write` permission. `contents: write` covers repository contents such as commits and releases, not container packages."
+    },
+    {
+      "question": "A deploy of `ghcr.io/my-org/octo-app:latest` breaks production. Nobody can tell which commit is inside the running image, and `latest` has since moved. Which tagging change prevents this next time?",
+      "options": [
+        "Tag images with the branch name, such as `main`",
+        "Rebuild `latest` with no layer cache each time",
+        "Push only `latest` and delete the older images",
+        "Also tag each image with `${{ github.sha }}`"
+      ],
+      "correct_index": 3,
+      "explanation": "A commit SHA tag ties each image to the exact commit it was built from, and it never moves, so you can see what is running and redeploy a known good image. A branch name tag moves with every build, just like `latest`."
+    },
+    {
+      "question": "You want pushing a tag such as `v1.4.0` to build the release assets and then create the GitHub Release with generated notes. Which trigger should the workflow use?",
+      "options": [
+        "`on: release` with `types: [published]`",
+        "`on: push` with `branches: ['v*']`",
+        "`on: push` with `tags: ['v*']`",
+        "`on: workflow_dispatch` with a `tag` input"
+      ],
+      "correct_index": 2,
+      "explanation": "A `push` trigger with a `tags` filter runs when a matching tag is pushed, and the workflow can then create the release, for example with `gh release create`. The `release` event only fires after a release already exists, so it cannot be the step that creates it."
+    },
+    {
+      "question": "A small team's build job is slow because it is limited by CPU and memory on the standard hosted runner. It needs only public internet access, and nobody on the team has time to patch or scale servers. Which option fits best?",
+      "options": [
+        "Register one large self-hosted VM that runs all jobs",
+        "Move the build to a GitHub-hosted larger runner",
+        "Run Actions Runner Controller on a Kubernetes cluster",
+        "Raise `max-parallel` in the build job's matrix strategy"
+      ],
+      "correct_index": 1,
+      "explanation": "Larger runners give more CPU and memory while GitHub manages the machines, which suits a team with no time for servers. Self-hosted autoscaling with Actions Runner Controller fits needs such as private network access, but the team would have to run and maintain the cluster."
+    }
+  ]
+}

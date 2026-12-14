@@ -1,0 +1,116 @@
+{
+  "section": "Domain 1: Jobs, contexts, expressions and matrix",
+  "title": "Domain 1: Jobs, contexts, expressions and matrix: Section Quiz",
+  "questions": [
+    {
+      "question": "Your workflow has three jobs: `build`, `test` with `needs: build`, and `deploy` with `needs: test`. None of them has an `if:` condition. The `build` job fails. What happens to `test` and `deploy`?",
+      "options": [
+        "Test and deploy are skipped because a job they need failed",
+        "Test and deploy still run, and the run is marked as failed",
+        "Test runs, and deploy is skipped because test has no input",
+        "Test and deploy stay queued until build is re-run"
+      ],
+      "correct_index": 0,
+      "explanation": "A job with `needs` runs only when the jobs it depends on succeed, unless it has a condition such as `if: always()`. So `test` is skipped, and `deploy` is skipped in turn. Nothing waits in the queue for a re-run."
+    },
+    {
+      "question": "A job defines `strategy.matrix.node: [20, 22]`. In a step, you want to pass the current Node version to `actions/setup-node`. Which expression gives you that value?",
+      "options": [
+        "`${{ env.node }}`",
+        "`${{ job.matrix.node }}`",
+        "`${{ matrix.node }}`",
+        "`${{ strategy.node }}`"
+      ],
+      "correct_index": 2,
+      "explanation": "The values of the current matrix combination are in the `matrix` context. The `strategy` context holds settings about the matrix, such as `fail-fast`, not the values of the combination that is running."
+    },
+    {
+      "question": "A step uploads debug logs. It must run whether the earlier steps succeed or fail, and even if the run is cancelled. Which condition do you give it?",
+      "options": [
+        "`if: always()`",
+        "`if: success()`",
+        "`if: cancelled()`",
+        "`if: failure()`"
+      ],
+      "correct_index": 0,
+      "explanation": "`always()` is true whatever the status of earlier steps, including after a cancellation. `failure()` is true only when an earlier step has failed, so the step would be skipped on a successful run."
+    },
+    {
+      "question": "A cache step uses `key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}`. On the same runner operating system, when does this key change?",
+      "options": [
+        "Only when the runner image gets a new version",
+        "Every time a new commit is pushed to the branch",
+        "When the last-modified date of the lock file changes",
+        "When the content of a matched lock file changes"
+      ],
+      "correct_index": 3,
+      "explanation": "`hashFiles` returns a hash of the contents of the matching files, so the key changes only when a lock file's content changes. A new commit that does not touch the lock file keeps the same key, so the cache is reused."
+    },
+    {
+      "question": "Your organization stores a non-sensitive deployment region as a configuration variable named `DEPLOY_REGION`. How does a workflow step read it?",
+      "options": [
+        "`${{ secrets.DEPLOY_REGION }}`",
+        "`${{ env.DEPLOY_REGION }}`",
+        "`${{ vars.DEPLOY_REGION }}`",
+        "`${{ github.DEPLOY_REGION }}`"
+      ],
+      "correct_index": 2,
+      "explanation": "Configuration variables at repository, environment and organization level are read through the `vars` context. The `secrets` context holds only encrypted secrets, so a configuration variable is not found there."
+    },
+    {
+      "question": "You add a Postgres service container to a job, and tests sometimes fail because the database is not ready yet. How do you fix this in the service definition?",
+      "options": [
+        "Add `wait-for: healthy` under the service's `ports` mapping",
+        "Add Docker flags such as `--health-cmd pg_isready` under `options`",
+        "Set `timeout-minutes` on the service so it waits for Postgres",
+        "Add a `healthcheck:` mapping with `test` and `interval` keys"
+      ],
+      "correct_index": 1,
+      "explanation": "Service containers take Docker health-check flags such as `--health-cmd`, `--health-interval` and `--health-retries` under `options`, and the runner waits until the service is healthy before the steps start. A `healthcheck:` mapping is Docker Compose style and is not part of the `services:` syntax."
+    },
+    {
+      "question": "A matrix has `os: [ubuntu-latest, windows-latest]` and `node: [20, 22, 24]`. It excludes `{os: windows-latest, node: 20}` and includes `{os: macos-latest, node: 22}`. How many jobs run?",
+      "options": [
+        "8 jobs",
+        "6 jobs",
+        "7 jobs",
+        "5 jobs"
+      ],
+      "correct_index": 1,
+      "explanation": "Two operating systems times three versions gives 6 combinations, and the exclude removes one, leaving 5. The include cannot be added to an existing combination without changing its `os` value, so it becomes a new combination, giving 6 jobs."
+    },
+    {
+      "question": "A matrix creates six test jobs and sets `fail-fast: false`. The Windows job fails after one minute while the others are still running. What happens to the other jobs?",
+      "options": [
+        "They stop, and the run is marked as cancelled",
+        "The failed Windows job is retried once automatically",
+        "They are cancelled as soon as the Windows job fails",
+        "They keep running until each one finishes"
+      ],
+      "correct_index": 3,
+      "explanation": "With `fail-fast: false`, one failing matrix job does not affect the others, so they run to completion. Cancelling the remaining jobs is the default behaviour when `fail-fast` is left at `true`."
+    },
+    {
+      "question": "A step with `id: flaky` has `continue-on-error: true`, and it fails. A later step should run only when the flaky step really failed. Which condition works?",
+      "options": [
+        "`if: steps.flaky.outcome == 'failure'`",
+        "`if: steps.flaky.conclusion == 'failure'`",
+        "`if: steps.flaky.result == 'failure'`",
+        "`if: failure()`"
+      ],
+      "correct_index": 0,
+      "explanation": "With `continue-on-error`, the step's `outcome` is `failure` but its `conclusion` is `success`, so only the `outcome` check is true. `failure()` stays false because the step is counted as a success for the job status."
+    },
+    {
+      "question": "A step sets `shell: bash` and runs `npm test | tee test.log` on a Linux runner. The tests fail, but `tee` succeeds. What happens to the step?",
+      "options": [
+        "The step passes, but the log shows a warning annotation for npm",
+        "The step fails, because pipefail passes on the npm test exit code",
+        "The step passes, because only the last command's exit code counts",
+        "The step fails only if tee cannot write to the test.log file"
+      ],
+      "correct_index": 1,
+      "explanation": "With `shell: bash`, the runner starts bash with `-e` and `-o pipefail`, so the pipeline returns the non-zero exit code of `npm test` and the step fails. Without `pipefail`, the pipeline would return the exit code of `tee`, which is the tempting wrong answer."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "section": "Domain 4: Runners for the enterprise",
+  "title": "Domain 4: Runners for the enterprise: Section Quiz",
+  "questions": [
+    {
+      "question": "Your workflow has used `runs-on: ubuntu-latest` for months. One morning a build fails because a preinstalled tool now has a different version, and you changed nothing in the repository. What is the most likely explanation?",
+      "options": [
+        "The label now picks whichever image version has the shortest queue",
+        "GitHub moved the label to a newer Ubuntu image version",
+        "Your repository was switched to a self-hosted Ubuntu runner",
+        "The runner downloaded the newest Ubuntu daily build at job start"
+      ],
+      "correct_index": 1,
+      "explanation": "`ubuntu-latest` is a moving label that GitHub points to a newer Ubuntu image over time, so preinstalled tool versions can change without any change on your side. Pin a specific version label or use a `setup-*` action for tools that matter. Hosted runners use GitHub's maintained images, not daily builds."
+    },
+    {
+      "question": "A teammate asks which version of a tool was preinstalled on the GitHub-hosted runner that ran yesterday's job. Where can you find this quickly?",
+      "options": [
+        "The repository's Settings page under Actions and then Runners",
+        "The Marketplace listing page for the actions/checkout action",
+        "The Usage section of the workflow run's summary page",
+        "The Set up job log, linking to the image's software list"
+      ],
+      "correct_index": 3,
+      "explanation": "The Set up job section of the run log shows the runner image version and links to that image's included software list in the `actions/runner-images` repository. The repository's Runners settings page lists runners, not the tools installed on hosted images."
+    },
+    {
+      "question": "An open-source project in a public repository wants to run pull requests from forks on a self-hosted runner in the team's office network. What is the main risk?",
+      "options": [
+        "Public repositories pay per minute when they use self-hosted runners",
+        "Fork pull requests could run untrusted code on your machine",
+        "Fork pull requests always skip self-hosted runners for hosted ones",
+        "Self-hosted runners cannot check out code from public repositories"
+      ],
+      "correct_index": 1,
+      "explanation": "Anyone can open a pull request from a fork, so their code could run on your runner, reach your network and leave something behind for later jobs. That is why self-hosted runners should not run fork pull requests from public repositories. Billing is not the issue, because self-hosted runners do not use GitHub-hosted minutes."
+    },
+    {
+      "question": "On a long-lived self-hosted runner, files left by one job sometimes affect the next, and the security team worries that a compromised job could persist. What does registering the runner as ephemeral change?",
+      "options": [
+        "The runner sends every job to a GitHub-hosted machine",
+        "The runner clears its workspace but stays registered",
+        "The runner takes one job and is then unregistered",
+        "The runner restarts its service after every finished job"
+      ],
+      "correct_index": 2,
+      "explanation": "An ephemeral runner accepts a single job and is then removed, so each job gets a fresh runner and nothing carries over from earlier jobs. Only clearing the workspace would leave the same machine registered, so other leftover state or a compromise could still persist."
+    },
+    {
+      "question": "Your organization has three self-hosted runners. Runner A has the labels `self-hosted, linux, x64`. Runner B has `self-hosted, linux, x64, gpu`. Runner C has `self-hosted, windows, gpu`. A job uses `runs-on: [self-hosted, linux, gpu]`. Which runners can pick it up?",
+      "options": [
+        "Only runner B",
+        "Runners A, B and C",
+        "Runners B and C",
+        "Runners A and B"
+      ],
+      "correct_index": 0,
+      "explanation": "When `runs-on` lists several labels, a runner must have all of them, and only runner B has `self-hosted`, `linux` and `gpu`. Runner C has `gpu` but not `linux`, so it does not match."
+    },
+    {
+      "question": "An organization runner group called `build-team` is limited to the repositories `api` and `web`. A workflow in the `docs` repository uses `runs-on` labels that match the runners in that group. What happens to the job?",
+      "options": [
+        "The job moves to a GitHub-hosted runner with the same labels",
+        "The job runs, because matching labels override group access",
+        "The job stays queued; docs has no access to that group",
+        "The job runs once, and docs is then added to the group's list"
+      ],
+      "correct_index": 2,
+      "explanation": "Runner groups control which repositories may use their runners, so a job from a repository outside the group's access list waits in the queue even when the labels match. Labels only choose among runners the repository is allowed to use; they do not override group access."
+    },
+    {
+      "question": "A self-hosted runner in a corporate network cannot reach GitHub because all outbound web traffic must go through a proxy at `http://proxy.example.com:8080`. What should you do?",
+      "options": [
+        "Set `https_proxy` and `no_proxy` for the runner, then restart it",
+        "Add the proxy address to the job's `runs-on` labels in YAML",
+        "Open inbound port 443 on the runner so GitHub can push jobs to it",
+        "Add the proxy address to the organization IP allow list"
+      ],
+      "correct_index": 0,
+      "explanation": "The runner reads proxy environment variables such as `https_proxy`, with `no_proxy` for hosts that should bypass the proxy, and picks them up after a restart. Opening an inbound port does not help, because the runner makes outbound connections to GitHub to ask for jobs."
+    },
+    {
+      "question": "A job with `runs-on: [self-hosted, lab]` has been Queued for a long time. The Runners settings page shows your only runner as Idle with the labels `self-hosted, linux`. What is the most likely cause?",
+      "options": [
+        "The runner must be restarted before it accepts any job",
+        "No online runner has the lab label, so none matches",
+        "Idle runners accept jobs only from scheduled workflows",
+        "The job waits until the hosted-runner minutes run out"
+      ],
+      "correct_index": 1,
+      "explanation": "A job only goes to a runner that has every label in `runs-on`, and the idle runner is missing `lab`, so nothing can pick the job up. Idle means the runner is online and ready, so a restart would not change the label mismatch."
+    },
+    {
+      "question": "A self-hosted runner shows as online, but it never seems to pick up jobs, and you want to read its own logs on the machine. Where do you look?",
+      "options": [
+        "The `_diag` folder in the runner's install directory",
+        "The `.github/workflows` folder of the target repository",
+        "The `_work` folder for the repository the job checked out",
+        "The Artifacts section of the workflow run's summary page"
+      ],
+      "correct_index": 0,
+      "explanation": "The runner writes its diagnostic logs, for both the runner process and the jobs it runs, to the `_diag` folder in its installation directory. The `_work` folder holds checked-out code and job files, not the runner's diagnostic logs."
+    },
+    {
+      "question": "Your test job must run every step inside a Node.js image with a fixed toolchain, and the tests also need a Postgres database running next to them. How should you configure the job?",
+      "options": [
+        "Postgres in `container`, toolchain image in `services`",
+        "Both images in `services`, with steps run on the host",
+        "Both images listed together under `container`",
+        "Toolchain image in `container`, Postgres in `services`"
+      ],
+      "correct_index": 3,
+      "explanation": "A job container set with `container:` is where the job's steps run, while `services:` start extra containers such as databases alongside the job. Putting both images under `services` would leave the steps running on the runner host instead of in your toolchain image."
+    }
+  ]
+}

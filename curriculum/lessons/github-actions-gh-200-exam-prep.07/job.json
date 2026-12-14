@@ -1,0 +1,511 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-d1fd55dbfd47",
+  "course_slug": "github-actions-gh-200-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep",
+  "lesson_title": "Mock exam walk-through: 20 questions explained",
+  "course_title": "GitHub Actions (GH-200) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Mock exam walk-through: 20 questions explained | GitHub Actions (GH-200) Exam Prep",
+    "description": "Work through 20 exam-style GitHub Actions questions spread across the five GH-200 domains in line with the exam guide weights. You will see how to find the deciding keyword in each scenario, why the most tempting wrong option fails, and how to turn your misses into a gap list for focused study.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubActions #GH200 #DevOps #WebMagicInformatica",
+    "tags": [
+      "GH-200 mock exam",
+      "GH-200 practice questions",
+      "GitHub Actions exam questions",
+      "GitHub Actions certification",
+      "GitHub Actions matrix",
+      "script injection GitHub Actions",
+      "self-hosted runner groups",
+      "GitHub Actions exam prep",
+      "DevOps certification",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-actions-gh-200-exam-prep-mock-exam-walkthrough",
+    "title": "Mock exam walk-through: 20 questions explained",
+    "subtitle": "Find the deciding keyword, strike each distractor and build a gap list",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've studied all five domains. Now a question gives you four options, and two of them look right. What decides which one you pick?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You'll work through exam-style questions the way you would on the day: find the deciding keyword, remove the options that fail it, and write down what you missed."
+      },
+      {
+        "id": "m1",
+        "scene": "method",
+        "emo": "calm",
+        "text": "Every question has a scenario and an ask. Read both before you look at the options."
+      },
+      {
+        "id": "m2",
+        "scene": "method",
+        "emo": "calm",
+        "text": "Then find the deciding keyword. It's the word or phrase that rules out every option but one, such as only, temporarily, or without stored keys."
+      },
+      {
+        "id": "m3",
+        "scene": "method",
+        "emo": "calm",
+        "text": "Next, strike out each wrong option and say why it fails. A distractor usually solves a nearby problem, not the one in front of you."
+      },
+      {
+        "id": "m4",
+        "scene": "method",
+        "emo": "calm",
+        "text": "If two options still look right, reread the ask. One of them usually answers a slightly different question."
+      },
+      {
+        "id": "m5",
+        "scene": "method",
+        "emo": "calm",
+        "text": "Finally, every question you miss or guess goes into a gap list, with the topic and the fact you lacked."
+      },
+      {
+        "id": "w1",
+        "scene": "weights",
+        "emo": "calm",
+        "text": "The full set in the lesson notes has twenty questions, spread the way the exam guide weights the five domains."
+      },
+      {
+        "id": "w2",
+        "scene": "weights",
+        "emo": "calm",
+        "text": "Authoring workflows and managing Actions for the enterprise carry the most weight, so each gets five questions."
+      },
+      {
+        "id": "w3",
+        "scene": "weights",
+        "emo": "calm",
+        "text": "Consuming and troubleshooting workflows gets four. Writing actions, and securing and optimizing automation, get three each."
+      },
+      {
+        "id": "w4",
+        "scene": "weights",
+        "emo": "calm",
+        "text": "Weights change from time to time, so check the official GH-200 page on Microsoft Learn before you plan your final week.",
+        "say": "Weights change from time to time, so check the official G H two hundred page on Microsoft Learn before you plan your final week."
+      },
+      {
+        "id": "p1",
+        "scene": "quiz-paths",
+        "emo": "warm",
+        "text": "First question. Pushes that change only files in the docs folder must not start CI. What do you add to the push trigger?",
+        "say": "First question. Pushes that change only files in the docs folder must not start C I. What do you add to the push trigger?"
+      },
+      {
+        "id": "p2",
+        "scene": "quiz-paths",
+        "emo": "warm",
+        "text": "The answer is B: paths ignore, with the docs folder pattern. The deciding keyword is only docs, which is about files, not branches.",
+        "cap": "The answer is B: paths-ignore, with the docs folder pattern. The deciding keyword is only docs, which is about files, not branches."
+      },
+      {
+        "id": "p3",
+        "scene": "quiz-paths",
+        "emo": "warm",
+        "text": "Branches ignore filters by branch name. An if condition on a step still starts the run and uses minutes. And push has no activity types at all.",
+        "cap": "branches-ignore filters by branch name. An if: condition on a step still starts the run and uses minutes. And push has no activity types at all."
+      },
+      {
+        "id": "k1",
+        "scene": "matrix",
+        "emo": "calm",
+        "text": "Some questions give you a file. How many jobs does this matrix create? Start with the base: two operating systems times two Node versions makes four."
+      },
+      {
+        "id": "k2",
+        "scene": "matrix",
+        "emo": "calm",
+        "text": "The exclude entry removes one combination, Windows with Node twenty. That leaves three.",
+        "cap": "The exclude entry removes one combination, Windows with Node 20. That leaves three."
+      },
+      {
+        "id": "k3",
+        "scene": "matrix",
+        "emo": "calm",
+        "text": "The include entry asks for Node twenty four, a value that isn't in the matrix. It can't merge into an existing combination, so it adds a new one.",
+        "cap": "The include entry asks for Node 24, a value that isn't in the matrix. It can't merge into an existing combination, so it adds a new one."
+      },
+      {
+        "id": "k4",
+        "scene": "matrix",
+        "emo": "calm",
+        "text": "So the answer is four jobs. Five forgets the exclude, and three treats the include as a change to an existing job."
+      },
+      {
+        "id": "n1",
+        "scene": "quiz-runners",
+        "emo": "warm",
+        "text": "Next question. In your organization, only the payments team's repositories may use a new set of self-hosted runners. What do you configure?"
+      },
+      {
+        "id": "n2",
+        "scene": "quiz-runners",
+        "emo": "warm",
+        "text": "The answer is C: a runner group with access limited to selected repositories. The deciding keyword is may, so this is about access, not targeting."
+      },
+      {
+        "id": "n3",
+        "scene": "quiz-runners",
+        "emo": "warm",
+        "text": "A label is the tempting option, but a label only targets a runner. It doesn't limit which repositories can use it."
+      },
+      {
+        "id": "i1",
+        "scene": "quiz-inject",
+        "emo": "warm",
+        "text": "Last one. A workflow that runs on new issues echoes the issue title straight from an expression inside a run step. What is the safe fix?"
+      },
+      {
+        "id": "i2",
+        "scene": "quiz-inject",
+        "emo": "warm",
+        "text": "The answer is A. Pass the title through env as a variable, then use that variable in quotes in the script. The shell then treats the title as data, not as part of the command.",
+        "say": "The answer is A. Pass the title through the E N V block as a variable, then use that variable in quotes in the script. The shell then treats the title as data, not as part of the command."
+      },
+      {
+        "id": "i3",
+        "scene": "quiz-inject",
+        "emo": "warm",
+        "text": "Quotes alone don't help, because the expression is filled in before the shell runs. A read-only token limits the damage, but the injection is still there."
+      },
+      {
+        "id": "g1",
+        "scene": "gaplist",
+        "emo": "calm",
+        "text": "Each time you miss or guess, write one line in your gap list: the question number and the answer you chose."
+      },
+      {
+        "id": "g2",
+        "scene": "gaplist",
+        "emo": "calm",
+        "text": "Add the topic and the exact fact you lacked. For example, an include with a new value adds a new combination."
+      },
+      {
+        "id": "g3",
+        "scene": "gaplist",
+        "emo": "calm",
+        "text": "Tag each line with its domain. When one domain collects several lines, that's where your next study hours go."
+      },
+      {
+        "id": "g4",
+        "scene": "gaplist",
+        "emo": "calm",
+        "text": "Then go back to the lesson on that topic, redo its lab step if it has one, and try the question again."
+      },
+      {
+        "id": "g5",
+        "scene": "gaplist",
+        "emo": "calm",
+        "text": "Use the set twice: once cold, to find your gaps, and once after you've re-studied, to check they're closed."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, read the scenario and the ask, then find the deciding keyword."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Strike every distractor with a reason. Most solve a nearby problem, not this one."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The twenty questions follow the domain weights, so the heaviest domains get the most practice."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And every miss or guess goes into a gap list, tagged by domain."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at using mock tests well: reviewing your answers, working your gap list and planning a retake if you need one."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Mock exam walk-through: 20 questions explained",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "method",
+        "template": "bullets",
+        "title": "How to work each question",
+        "items": [
+          "Read the **scenario** and the ask",
+          "Find the **deciding keyword**",
+          "Strike each **distractor** with a reason",
+          "Still torn? **Reread** the ask",
+          "Log misses in a **gap list**"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "scenario",
+            "action": "show",
+            "item": 0
+          },
+          {
+            "line": "m2",
+            "keyword": "keyword",
+            "action": "show",
+            "item": 1
+          },
+          {
+            "line": "m3",
+            "keyword": "strike",
+            "action": "show",
+            "item": 2
+          },
+          {
+            "line": "m4",
+            "keyword": "reread",
+            "action": "show",
+            "item": 3
+          },
+          {
+            "line": "m5",
+            "keyword": "gap",
+            "action": "show",
+            "item": 4
+          }
+        ]
+      },
+      {
+        "id": "weights",
+        "template": "bullets",
+        "title": "Twenty questions, weighted by domain",
+        "items": [
+          "Author and manage workflows: **5**",
+          "Consume and troubleshoot: **4**",
+          "Author and maintain actions: **3**",
+          "Manage for the enterprise: **5**",
+          "Secure and optimize: **3**"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "Authoring",
+            "action": "show",
+            "item": 0
+          },
+          {
+            "line": "w2",
+            "keyword": "enterprise",
+            "action": "show",
+            "item": 3
+          },
+          {
+            "line": "w3",
+            "keyword": "Consuming",
+            "action": "show",
+            "item": 1
+          },
+          {
+            "line": "w3",
+            "keyword": "Writing",
+            "action": "show",
+            "item": 2
+          },
+          {
+            "line": "w3",
+            "keyword": "securing",
+            "action": "show",
+            "item": 4
+          }
+        ]
+      },
+      {
+        "id": "quiz-paths",
+        "template": "quiz",
+        "title": "Pushes that change only files in docs/ must not start CI. What do you add to the push trigger?",
+        "items": [
+          "`branches-ignore` for the docs branch",
+          "`paths-ignore` with `docs/**`",
+          "An `if:` on the first step",
+          "`types: [docs]` under push"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "answer",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "matrix",
+        "template": "code",
+        "title": "Worked example: count the matrix jobs",
+        "items": [
+          "Base: 2 x 2 = **4**",
+          "exclude: **-1**",
+          "include with a new value: **+1**"
+        ],
+        "code": "strategy:\n  matrix:\n    os: [ubuntu-latest, windows-latest]\n    node: [20, 22]\n\n    exclude:\n      - os: windows-latest\n        node: 20\n\n    include:\n      - os: ubuntu-latest\n        node: 24",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "base",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "exclude",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "include",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz-runners",
+        "template": "quiz",
+        "title": "Only the payments team's repositories may use a new set of self-hosted runners. What do you configure?",
+        "items": [
+          "A unique label on the runners",
+          "A ruleset on the payments repositories",
+          "A runner group with selected repositories",
+          "An organization secret for payments"
+        ],
+        "answer": "C",
+        "cues": [
+          {
+            "line": "n2",
+            "keyword": "group",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "quiz-inject",
+        "template": "quiz",
+        "title": "An issue workflow runs `echo \"${{ github.event.issue.title }}\"`. What is the safe fix?",
+        "items": [
+          "Pass the title through `env:` as `TITLE`",
+          "Wrap the expression in single quotes",
+          "Set `GITHUB_TOKEN` to read-only",
+          "Move the step into a composite action"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "i2",
+            "keyword": "Pass",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "gaplist",
+        "template": "bullets",
+        "title": "Build your gap list",
+        "items": [
+          "Note the **question** and your answer",
+          "Name the **topic** and the missed fact",
+          "**Tag** each line with its domain",
+          "Re-study, then try it **again**"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "question",
+            "action": "show",
+            "item": 0
+          },
+          {
+            "line": "g2",
+            "keyword": "topic",
+            "action": "show",
+            "item": 1
+          },
+          {
+            "line": "g3",
+            "keyword": "Tag",
+            "action": "show",
+            "item": 2
+          },
+          {
+            "line": "g4",
+            "keyword": "again",
+            "action": "show",
+            "item": 3
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Find the **deciding keyword**",
+          "Strike each **distractor** with a reason",
+          "Practice follows the **domain weights**",
+          "Log misses and guesses in a **gap list**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "deciding",
+            "action": "show",
+            "item": 0
+          },
+          {
+            "line": "r2",
+            "keyword": "Strike",
+            "action": "show",
+            "item": 1
+          },
+          {
+            "line": "r3",
+            "keyword": "weights",
+            "action": "show",
+            "item": 2
+          },
+          {
+            "line": "r4",
+            "keyword": "gap",
+            "action": "show",
+            "item": 3
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: using mock tests well"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

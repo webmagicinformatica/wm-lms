@@ -1,0 +1,116 @@
+{
+  "section": "Final review and mock exam",
+  "title": "Final review and mock exam: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team wants a deploy workflow to start automatically each time the CI workflow finishes on `main`. Nobody is allowed to edit the CI workflow file. Which trigger should the deploy workflow use?",
+      "options": [
+        "`workflow_run` naming the CI workflow, with type `completed`",
+        "`repository_dispatch` sent by a final step in the CI workflow",
+        "`workflow_dispatch` with a choice input naming the environment",
+        "`push` on `main` with a `paths` filter for the CI file"
+      ],
+      "correct_index": 0,
+      "explanation": "`workflow_run` starts one workflow when another workflow completes, and it needs no change to the first workflow. `repository_dispatch` could also chain them, but only if someone adds an API call to the CI workflow, and that file cannot be edited here."
+    },
+    {
+      "question": "A workflow has four jobs: `build`; `test` with `needs: build`; `deploy` with `needs: test`; and `report` with `needs: test` and `if: failure()`. `build` passes and `test` fails. What happens to the other jobs?",
+      "options": [
+        "`deploy` is skipped and `report` runs",
+        "`report` runs and `deploy` stays queued",
+        "`deploy` and `report` are both skipped",
+        "`deploy` and `report` both run after `test`"
+      ],
+      "correct_index": 0,
+      "explanation": "A job whose `needs` dependency fails is skipped unless its `if:` uses a status function, so `deploy` is skipped. `report` uses `failure()`, which is true here, so it runs instead of being skipped."
+    },
+    {
+      "question": "A `build` job works out a version string such as `1.4.2`. The `deploy` job in the same run needs that string. What is the most suitable way to pass it?",
+      "options": [
+        "A text file uploaded as an artifact and downloaded in deploy",
+        "A job output, read in deploy through `needs.build.outputs`",
+        "An environment variable written to `GITHUB_ENV` in build",
+        "A cache entry saved with a key based on the commit SHA"
+      ],
+      "correct_index": 1,
+      "explanation": "Job outputs are made for small values passed between jobs: write the value to `GITHUB_OUTPUT`, map it in `outputs`, and read it with `needs.build.outputs`. `GITHUB_ENV` only sets variables for later steps in the same job, so `deploy` would never see the value."
+    },
+    {
+      "question": "You are writing the `action.yml` file for a new composite action. Which top-level fields are required?",
+      "options": [
+        "`name`, `inputs` and `outputs`",
+        "`name`, `description` and `runs`",
+        "`name`, `runs` and `branding`",
+        "`description`, `runs` and `author`"
+      ],
+      "correct_index": 1,
+      "explanation": "Action metadata must have `name`, `description` and `runs`. For a composite action, `runs` uses `using: composite` and lists the steps. `inputs`, `outputs`, `branding` and `author` are optional, even though most published actions include some of them."
+    },
+    {
+      "question": "You need a custom action that reads inputs, calls the GitHub API and starts quickly. It must work on Linux, Windows and macOS runners. Which option fits?",
+      "options": [
+        "A JavaScript action that uses the `@actions/core` toolkit",
+        "A composite action whose only step uses a Docker container action",
+        "A Docker container action that pulls a prebuilt registry image",
+        "A Docker container action built from its own Dockerfile in the repo"
+      ],
+      "correct_index": 0,
+      "explanation": "JavaScript actions run directly on the runner, so they work on all three operating systems and start quickly. Docker container actions run only on Linux runners, and that is still true when a composite action wraps one."
+    },
+    {
+      "question": "Your organization has self-hosted runners for the payments team. Only the `payments-api` and `payments-web` repositories should be able to send jobs to them. What should you do?",
+      "options": [
+        "Give the runners a `payments` label that only those two repositories use in `runs-on`",
+        "Register the runners at enterprise level and share them with every organization",
+        "Add the runners to a runner group limited to those two repositories",
+        "Save the runner registration token as an organization secret for those two repositories"
+      ],
+      "correct_index": 2,
+      "explanation": "Runner groups control which repositories can use the runners in them, so a group limited to two repositories enforces the rule. A label only helps jobs choose a runner. Any repository that can see the runner could still target the label."
+    },
+    {
+      "question": "Your security team wants workflows in the organization to run only actions created by GitHub or by verified Marketplace creators, plus one internal action from `my-org/deploy-tools`. What should you configure?",
+      "options": [
+        "Add an organization ruleset that requires the CI workflow to pass before any merge",
+        "Turn on Dependabot version updates for the `github-actions` ecosystem in every repository",
+        "Limit the org Actions policy to GitHub-created and verified actions plus one listed pattern",
+        "Add a CODEOWNERS rule for `.github/workflows/` so a named team reviews every new action"
+      ],
+      "correct_index": 2,
+      "explanation": "The organization Actions policy can allow GitHub-created actions and verified-creator actions and add listed patterns. A run that uses any other action then fails with a policy error. CODEOWNERS adds human review of workflow changes, but it does not stop an unverified action from running."
+    },
+    {
+      "question": "A release job runs `gh release create` to publish a GitHub Release with assets. The repository's default `GITHUB_TOKEN` permission is read-only. Following least privilege, which permission should the job's `permissions` block grant?",
+      "options": [
+        "`id-token: write`",
+        "`contents: write`",
+        "`pull-requests: write`",
+        "`packages: write`"
+      ],
+      "correct_index": 1,
+      "explanation": "Creating releases and uploading release assets needs write access to repository contents, so `contents: write` is the least the job needs. `packages: write` is for pushing to GitHub Packages such as GHCR, not for creating releases."
+    },
+    {
+      "question": "A deploy job should sign in to Azure through OIDC with no stored client secret. The run fails because the job cannot request an identity token. What is most likely missing?",
+      "options": [
+        "A client secret saved as a `production` environment secret",
+        "`contents: write` in the job's `permissions` block",
+        "A self-hosted runner placed inside the Azure network",
+        "`id-token: write` in the job's `permissions` block"
+      ],
+      "correct_index": 3,
+      "explanation": "A job can only request an OIDC token from GitHub when it has the `id-token: write` permission. Adding a client secret would bring back exactly the stored long-lived credential that OIDC is meant to replace."
+    },
+    {
+      "question": "A workflow triggered by `issues: opened` has this step: `run: echo \"New issue: ${{ github.event.issue.title }}\"`. Which change removes the script-injection risk?",
+      "options": [
+        "Set the job's `GITHUB_TOKEN` permissions to `contents: read` only",
+        "Wrap the expression in single quotes inside the `run:` line",
+        "Move the step into a separate job that has no secrets",
+        "Pass the title through `env:` and use `\"$TITLE\"` in the script"
+      ],
+      "correct_index": 3,
+      "explanation": "The expression is pasted into the script before the shell runs. An attacker's title can therefore close the quotes and add commands. Passing the title through `env:` makes the shell treat it as plain data. Read-only permissions limit the damage, but the injected commands still run."
+    }
+  ]
+}

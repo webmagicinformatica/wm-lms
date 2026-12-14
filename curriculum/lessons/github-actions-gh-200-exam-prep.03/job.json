@@ -1,0 +1,507 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-a77eacff4f0c",
+  "course_slug": "github-actions-gh-200-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep",
+  "lesson_title": "Set up your practice environment: account, free organization and Codespaces",
+  "course_title": "GitHub Actions (GH-200) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Set up your practice environment: account, free organization and Codespaces",
+    "description": "Before any GitHub Actions lab, you need a fork of the sample app with workflows enabled, a free organization for organization-level settings, and a Codespace you know how to stop. You will see why a fork starts with workflows disabled, which labs need an organization, and how core hours, idle timeouts and public repositories keep your practice inside the free allowances.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubActions #GH200 #Codespaces #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions practice environment",
+      "enable Actions on a fork",
+      "GitHub free organization",
+      "GitHub Codespaces free core hours",
+      "stop a GitHub Codespace",
+      "GitHub Actions free minutes",
+      "GH-200 exam prep",
+      "GitHub Actions",
+      "DevOps certification",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-actions-gh-200-exam-prep-practice-environment",
+    "title": "Set up your practice environment: account, free organization and Codespaces",
+    "subtitle": "A fork, a free organization and a Codespace, all inside free allowances",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Imagine you reach a lab on runner groups, open your settings, and the option you need is not there. That happens when you practise only in a personal account."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "So before any lab, you'll set up three things: a fork of the sample app, a free organization, and a Codespace you know how to stop."
+      },
+      {
+        "id": "p1",
+        "scene": "pieces",
+        "emo": "calm",
+        "text": "Your practice environment has four parts, and none of them needs a paid plan."
+      },
+      {
+        "id": "p2",
+        "scene": "pieces",
+        "emo": "calm",
+        "text": "First, a fork. A fork is your own copy of someone else's repository, so you can change it and run workflows freely."
+      },
+      {
+        "id": "p3",
+        "scene": "pieces",
+        "emo": "calm",
+        "text": "Second, an organization. That's a shared account that owns repositories and holds settings for many of them at once."
+      },
+      {
+        "id": "p4",
+        "scene": "pieces",
+        "emo": "calm",
+        "text": "Third, a Codespace. That's a cloud development environment that opens in your browser, with an editor and a terminal."
+      },
+      {
+        "id": "p5",
+        "scene": "pieces",
+        "emo": "calm",
+        "text": "And fourth, a habit: keep every lab inside the free allowances for Actions and Codespaces."
+      },
+      {
+        "id": "f1",
+        "scene": "fork",
+        "emo": "calm",
+        "text": "Open the sample app repository from the link in the description, and select Fork. Choose your personal account as the owner, then create the fork."
+      },
+      {
+        "id": "f2",
+        "scene": "fork",
+        "emo": "calm",
+        "text": "Now open the Actions tab on your fork. GitHub disables workflows on a new fork, so you'll see a warning instead of a list."
+      },
+      {
+        "id": "f3",
+        "scene": "fork",
+        "emo": "calm",
+        "text": "That protects you from running someone else's workflows before you've read them. Select the button that says you understand your workflows, and enable them."
+      },
+      {
+        "id": "f4",
+        "scene": "fork",
+        "emo": "calm",
+        "text": "From now on, a push to your fork can start a run. If nothing ever runs, that button is the first thing to check."
+      },
+      {
+        "id": "o1",
+        "scene": "org",
+        "emo": "calm",
+        "text": "Some labs need settings that only exist at organization level. Actions policies, which control which actions may run, are one example."
+      },
+      {
+        "id": "o2",
+        "scene": "org",
+        "emo": "calm",
+        "text": "Organization workflow templates are another. They live in a special repository called dot github inside the organization.",
+        "cap": "Organization workflow templates are another. They live in a special repository called .github inside the organization."
+      },
+      {
+        "id": "o3",
+        "scene": "org",
+        "emo": "calm",
+        "text": "Runner groups and organization secrets are the third. They decide which repositories can use a runner or a secret."
+      },
+      {
+        "id": "o4",
+        "scene": "org",
+        "emo": "calm",
+        "text": "To create one, open your profile menu, choose Your organizations, then New organization, and pick the Free plan. You need a unique name and a contact email."
+      },
+      {
+        "id": "o5",
+        "scene": "org",
+        "emo": "calm",
+        "text": "Keep the lab repositories in it public. Some organization features depend on your plan and on repository visibility, so check the documentation if a setting is missing."
+      },
+      {
+        "id": "c1",
+        "scene": "codespaces",
+        "emo": "calm",
+        "text": "To start a Codespace, open your fork, select Code, then the Codespaces tab, and create a codespace on main."
+      },
+      {
+        "id": "c2",
+        "scene": "codespaces",
+        "emo": "calm",
+        "text": "Personal accounts get a monthly free amount of compute, measured in core hours, plus some storage. Check the current billing documentation for the exact amounts."
+      },
+      {
+        "id": "c3",
+        "scene": "codespaces",
+        "emo": "calm",
+        "text": "Core hours count every processor core, so a two core machine lasts twice as long as a four core one. Choose the smallest machine type.",
+        "cap": "Core hours count every processor core, so a 2-core machine lasts twice as long as a 4-core one. Choose the smallest machine type."
+      },
+      {
+        "id": "c4",
+        "scene": "codespaces",
+        "emo": "calm",
+        "text": "Closing the browser tab doesn't stop a Codespace. It keeps running until an idle timeout stops it."
+      },
+      {
+        "id": "c5",
+        "scene": "codespaces",
+        "emo": "calm",
+        "text": "So stop it yourself after every lab. A stopped Codespace uses no compute, but its storage still counts until you delete it."
+      },
+      {
+        "id": "k1",
+        "scene": "cli",
+        "emo": "calm",
+        "text": "You can do the same from any terminal with the GitHub CLI. First, list your codespaces and their state."
+      },
+      {
+        "id": "k2",
+        "scene": "cli",
+        "emo": "calm",
+        "text": "Then run the stop command. It shows your codespaces and asks which one to stop."
+      },
+      {
+        "id": "k3",
+        "scene": "cli",
+        "emo": "calm",
+        "text": "When your work is pushed and you no longer need that codespace, delete it to free the storage."
+      },
+      {
+        "id": "m1",
+        "scene": "minutes",
+        "emo": "calm",
+        "text": "Actions minutes work differently for public and private repositories. In public repositories, standard GitHub-hosted runners are free."
+      },
+      {
+        "id": "m2",
+        "scene": "minutes",
+        "emo": "calm",
+        "text": "Private repositories use the plan's included monthly minutes, and Windows and macOS runners use them faster than Linux.",
+        "say": "Private repositories use the plan's included monthly minutes, and Windows and mac O S runners use them faster than Linux."
+      },
+      {
+        "id": "m3",
+        "scene": "minutes",
+        "emo": "calm",
+        "text": "So keep your fork and lab repositories public, use Linux runners, and cancel any run that hangs. You can check usage in your billing settings."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You finish a lab, push your work and close the browser tab. What happens to your Codespace?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It keeps running until the idle timeout stops it. Closing the tab is not the same as stopping, so stop it yourself."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, fork the sample app into your personal account, and enable workflows on the Actions tab."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Create a free organization for the policy, template and runner group labs."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Use the smallest Codespace machine and stop it after every lab."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And keep your lab repositories public, so standard hosted runners stay free."
+      },
+      {
+        "id": "e1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at how GitHub Actions works: events, workflows, jobs, steps and runners."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Set up your practice environment",
+        "items": [
+          "A fork, a free organization and a Codespace"
+        ],
+        "cues": []
+      },
+      {
+        "id": "pieces",
+        "template": "bullets",
+        "title": "Four parts, no paid plan",
+        "items": [
+          "A **fork** of the sample Node.js API",
+          "A free **organization**",
+          "A **Codespace** in your browser",
+          "Stay inside the **free** allowances"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "fork",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "organization",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "Codespace",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "free",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fork",
+        "template": "diagram",
+        "title": "Fork and enable Actions",
+        "items": [
+          "Sample app -> Your fork: Fork",
+          "Your fork -> Actions tab",
+          "Actions tab -> Workflows enabled",
+          "Workflows enabled -> First run: push"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "Fork",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "Actions",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "enable",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "push",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "org",
+        "template": "bullets",
+        "title": "Why a free organization",
+        "items": [
+          "Actions **policies** for allowed actions",
+          "Organization **workflow templates**",
+          "**Runner groups** and org secrets",
+          "Create it on the **Free** plan",
+          "Keep lab repositories **public**"
+        ],
+        "cues": [
+          {
+            "line": "o1",
+            "keyword": "policies",
+            "action": "show"
+          },
+          {
+            "line": "o2",
+            "keyword": "templates",
+            "action": "show"
+          },
+          {
+            "line": "o3",
+            "keyword": "Runner",
+            "action": "show"
+          },
+          {
+            "line": "o4",
+            "keyword": "Free",
+            "action": "show"
+          },
+          {
+            "line": "o5",
+            "keyword": "public",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "codespaces",
+        "template": "bullets",
+        "title": "Codespaces and free hours",
+        "items": [
+          "Free monthly **core hours** and storage",
+          "Pick the **smallest** machine type",
+          "Closing the tab does **not** stop it",
+          "**Stop** after every lab"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "core",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "smallest",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "Closing",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "stop",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "cli",
+        "template": "code",
+        "title": "Manage codespaces from a terminal",
+        "items": [
+          "`list` shows each codespace's **state**",
+          "Stopped still uses **storage**"
+        ],
+        "code": "# See your codespaces and their state\ngh codespace list\n\n# Stop one (you choose it from a list)\ngh codespace stop\n\n# Delete one you no longer need\ngh codespace delete",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "list",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "stop",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "delete",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "minutes",
+        "template": "compare",
+        "title": "Staying inside free Actions minutes",
+        "items": [
+          "Public repository | Private repository",
+          "Standard hosted runners are free | Included monthly minutes",
+          "Best choice for the labs | Windows and macOS use more",
+          "Cancel runs that hang | Check usage in billing"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "standard",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Windows",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "cancel",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You push your work and close the browser tab. What happens to your Codespace?",
+        "items": [
+          "It is deleted with all its files",
+          "It keeps running until the idle timeout",
+          "It stops the moment the tab closes",
+          "It keeps running until the month ends"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "running",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Fork** the sample app and enable Actions",
+          "Create a **free organization** for org-level labs",
+          "Smallest Codespace, and **stop** it after labs",
+          "Keep lab repositories **public**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "fork",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "organization",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "stop",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "public",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: how GitHub Actions works"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

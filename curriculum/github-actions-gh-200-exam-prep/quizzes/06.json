@@ -1,0 +1,116 @@
+{
+  "section": "Domain 3: Author and maintain actions",
+  "title": "Domain 3: Author and maintain actions: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team wants a custom action, written in Node.js, that runs directly on the runner. The same action must work in jobs on `ubuntu-latest`, `windows-latest` and `macos-latest`. Which action type fits?",
+      "options": [
+        "A Docker container action built from a Dockerfile",
+        "A Docker container action with a Windows base image",
+        "A JavaScript action that runs on the runner itself",
+        "A Docker container action that uses a public image"
+      ],
+      "correct_index": 2,
+      "explanation": "JavaScript actions run directly on the runner, so they work on Linux, Windows and macOS runners. Every Docker container option fails the requirement, because Docker container actions run only on Linux runners."
+    },
+    {
+      "question": "An `action.yml` file contains `name`, `description`, `inputs` and `branding`, but the action fails to load. Which missing key is required in every action metadata file?",
+      "options": [
+        "`branding.icon`",
+        "`runs`",
+        "`author`",
+        "`outputs`"
+      ],
+      "correct_index": 1,
+      "explanation": "`runs` is required because it tells GitHub how to execute the action: a JavaScript runtime, Docker or composite. `outputs`, `author` and `branding` are optional, so leaving them out does not make the file invalid."
+    },
+    {
+      "question": "A composite action has a step with `run: npm test` and nothing else. The calling workflow sets `defaults.run.shell: bash`, but the action still fails to load. What fixes it?",
+      "options": [
+        "Add `shell: bash` to that step in `action.yml`",
+        "Set `runs.using: bash` in the action metadata",
+        "Move `defaults.run.shell: bash` to the job level",
+        "Add a `defaults` block at the top of `action.yml`"
+      ],
+      "correct_index": 0,
+      "explanation": "Every `run` step in a composite action must declare its own `shell`. The calling workflow's `defaults.run.shell` does not apply inside a composite action, so moving it to the job level changes nothing."
+    },
+    {
+      "question": "Your JavaScript action counts tests and must expose the count as an output named `test-count` for later steps. Which toolkit call should it make?",
+      "options": [
+        "`core.exportVariable('test-count', count)`",
+        "`core.setOutput('test-count', count)`",
+        "`core.saveState('test-count', count)`",
+        "`core.setSecret('test-count', count)`"
+      ],
+      "correct_index": 1,
+      "explanation": "`core.setOutput` from `@actions/core` sets a step output that later steps read through `steps.<id>.outputs`. `core.exportVariable` sets an environment variable for later steps, which is not an output."
+    },
+    {
+      "question": "A job with `runs-on: windows-latest` uses a Docker container action, and the step fails before the action's code starts. What is the most likely reason?",
+      "options": [
+        "Docker actions must be pinned to a full commit SHA",
+        "The action has no `branding` section in its metadata",
+        "Windows runners need a larger runner to pull images",
+        "Docker container actions run only on Linux runners"
+      ],
+      "correct_index": 3,
+      "explanation": "Docker container actions are supported only on Linux runners, so a Windows job cannot run one. Pinning to a SHA is a security practice and has nothing to do with which operating system can run the action."
+    },
+    {
+      "question": "A lint step should show an error annotation on line 12 of `src/app.js` in the pull request's changed files. Which command creates it?",
+      "options": [
+        "`echo \"::error file=src/app.js,line=12::Lint failed\"`",
+        "`echo \"::group file=src/app.js,line=12::Lint failed\"`",
+        "`echo \"::warning file=src/app.js,line=12::Lint failed\"`",
+        "`echo \"::error::src/app.js line 12 Lint failed\"`"
+      ],
+      "correct_index": 0,
+      "explanation": "The `::error` command with `file` and `line` parameters ties the annotation to that line of the file. Putting the path inside the message text still creates an error, but GitHub does not link it to the file line."
+    },
+    {
+      "question": "Your JavaScript action catches an upload exception, calls `core.error('Upload failed')` and then returns normally. What does the step show in the run?",
+      "options": [
+        "It succeeds, because the process exits with code 0",
+        "It shows as cancelled instead of failed",
+        "It fails, but only when step debug logging is on",
+        "It fails, because an error annotation was written"
+      ],
+      "correct_index": 0,
+      "explanation": "An action fails only when it exits with a non-zero code. `core.error` just writes an annotation, so the step succeeds; call `core.setFailed` to report the failure, which sets the exit code to 1."
+    },
+    {
+      "question": "A job's first step is `uses: ./.github/actions/setup-and-test`, and the run fails because GitHub cannot find `action.yml` for that path. The file exists in the repository. What is wrong?",
+      "options": [
+        "Local actions need a version ref such as `@v1`",
+        "Local actions must live in their own repository",
+        "The path must be absolute, starting at `/github`",
+        "The repository was not checked out before that step"
+      ],
+      "correct_index": 3,
+      "explanation": "A local action is read from the runner's workspace, so `actions/checkout` must run before the step that uses it. Local paths do not take a version ref; the ref belongs to actions used from another repository."
+    },
+    {
+      "question": "You maintain a public action, and most users reference it as `@v1`. You release a bug fix as `v1.2.1`. What should you do so those users get the fix?",
+      "options": [
+        "Ask users to switch their reference to `@main`",
+        "Publish the fix as a new major version `v2`",
+        "Move the `v1` tag to the commit tagged `v1.2.1`",
+        "Create only the `v1.2.1` tag and leave `v1` alone"
+      ],
+      "correct_index": 2,
+      "explanation": "A major version tag such as `v1` is meant to move to the latest compatible release, so users on `@v1` pick up the fix automatically. Creating only `v1.2.1` leaves `v1` on the old commit, so those users keep the bug."
+    },
+    {
+      "question": "Your action lives in a private repository in your organization. Other private repositories in the same organization fail when they try to use it. What should you change?",
+      "options": [
+        "Copy the action folder into each calling repository's workflows folder",
+        "In the action repository's Actions settings, allow access from organization repositories",
+        "Store a personal access token as a secret in every calling repository",
+        "Publish the action to the GitHub Marketplace"
+      ],
+      "correct_index": 1,
+      "explanation": "A private action repository can be shared through its Actions access setting, which allows other repositories in the same organization to use it. Marketplace publishing is not an option here, because the Marketplace lists only actions from public repositories."
+    }
+  ]
+}

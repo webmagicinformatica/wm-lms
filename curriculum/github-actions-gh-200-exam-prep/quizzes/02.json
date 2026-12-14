@@ -1,0 +1,116 @@
+{
+  "section": "Domain 1: Triggers and workflow settings",
+  "title": "Domain 1: Triggers and workflow settings: Section Quiz",
+  "questions": [
+    {
+      "question": "Your CI workflow runs on every push. Pushes that change only files in the `docs/` folder or Markdown files should start no run, and any other change should still run CI. Which filter under `on: push:` does this?",
+      "options": [
+        "`paths-ignore: ['docs/**', '**.md']`",
+        "`paths: ['docs/**', '**.md']`",
+        "`branches-ignore: ['docs/**', '**.md']`",
+        "`tags-ignore: ['docs/**', '**.md']`"
+      ],
+      "correct_index": 0,
+      "explanation": "`paths-ignore` skips the run only when every changed file matches the patterns, so a commit that touches docs and code still runs CI. `paths` does the opposite: the workflow would run only when docs or Markdown files change."
+    },
+    {
+      "question": "A workflow has `on: push:` with `branches: [main]` and `paths: ['src/**']`. Which push starts it?",
+      "options": [
+        "A push to `main` that changes only `README.md`",
+        "A push to `feature/login` that changes `src/app.js`",
+        "A push to `main` that changes `src/app.js`",
+        "A push to `feature/login` that changes only `README.md`"
+      ],
+      "correct_index": 2,
+      "explanation": "When an event has both `branches` and `paths` filters, both must match for the workflow to run. A push to another branch that changes `src/app.js` matches the path filter but not the branch filter, so it starts nothing."
+    },
+    {
+      "question": "Your team works in India (UTC+5:30). You add `schedule:` with `cron: '0 2 * * *'`, expecting a run at 2 AM India time. When does it actually run?",
+      "options": [
+        "At 02:00 in the time zone of the default runner region",
+        "At 02:00 UTC, which is 07:30 India time",
+        "At 02:00 India time, from the runner's local clock",
+        "At 02:00 in the time zone set on your GitHub profile"
+      ],
+      "correct_index": 1,
+      "explanation": "Cron schedules in GitHub Actions are evaluated in UTC, so for 2 AM India time you would write `'30 20 * * *'`. The runner's local clock plays no part in when a scheduled run starts."
+    },
+    {
+      "question": "A nightly scheduled workflow in a public repository ran well for months. Then nobody touched the repository for over two months, and the nightly runs stopped. What is the most likely cause?",
+      "options": [
+        "The runner image was retired, so the job waits in the queue",
+        "The free plan allows a workflow only 60 scheduled runs in total",
+        "GitHub disabled the schedule after 60 days with no repo activity",
+        "Cron expressions expire and must be rewritten every 60 days"
+      ],
+      "correct_index": 2,
+      "explanation": "In a public repository, GitHub automatically disables scheduled workflows after 60 days with no repository activity, and you can enable the workflow again from the Actions tab. The cron expression itself never expires."
+    },
+    {
+      "question": "You want the Run workflow form to show a dropdown with exactly two values, `staging` and `production`. Which `workflow_dispatch` input definition does this?",
+      "options": [
+        "`type: string` with an `allowed:` list of the two values",
+        "`type: choice` with an `options:` list of the two values",
+        "`type: enum` with a `values:` list of the two values",
+        "`type: select` with an `items:` list of the two values"
+      ],
+      "correct_index": 1,
+      "explanation": "The valid input types are `string`, `boolean`, `number`, `choice` and `environment`, and `choice` with an `options` list renders a dropdown. A `string` input is a free text box and has no `allowed` key."
+    },
+    {
+      "question": "Your Deploy workflow must start automatically every time the CI workflow in the same repository completes. You cannot edit the CI workflow or make API calls. What do you add to Deploy?",
+      "options": [
+        "Add `repository_dispatch` with `types: [ci-completed]` to Deploy",
+        "Add `needs: CI` at the top level of the Deploy workflow file",
+        "Add `workflow_dispatch` and name CI as the default of an input",
+        "Add `workflow_run` with `workflows: [CI]` and `types: [completed]`"
+      ],
+      "correct_index": 3,
+      "explanation": "`workflow_run` starts a workflow when another named workflow runs or completes, with no extra calls. `repository_dispatch` only fires when something, usually an outside system, sends an API request with that event type, so it would never fire on its own here."
+    },
+    {
+      "question": "A contributor opens a pull request from a fork. Two workflows react to it: one triggered by `pull_request` and one by `pull_request_target`. Which one can read the base repository's secrets?",
+      "options": [
+        "Only the `pull_request_target` one, as it runs in the base context",
+        "Neither, because fork pull requests never get any secrets",
+        "Both, because secrets belong to the base repository either way",
+        "Only the `pull_request` one, because it runs the fork's own code"
+      ],
+      "correct_index": 0,
+      "explanation": "For a fork pull request, `pull_request` gets a read-only `GITHUB_TOKEN` and no secrets, while `pull_request_target` runs in the base repository's context with access to secrets. This is why checking out and running the pull request's code under `pull_request_target` is dangerous."
+    },
+    {
+      "question": "Your workflow sets a concurrency group of `ci-${{ github.ref }}` with `cancel-in-progress: true`. You push two commits to the same branch a few seconds apart. What happens?",
+      "options": [
+        "Both runs carry on in parallel, as they are different commits",
+        "The first run is cancelled and the second run carries on",
+        "The first run finishes, then the second one starts from pending",
+        "The second run is cancelled so that the first one can finish"
+      ],
+      "correct_index": 1,
+      "explanation": "Both runs share the same group because they are on the same ref, and `cancel-in-progress: true` cancels the run already in progress so the newest one continues. Without `cancel-in-progress`, the new run would wait as pending until the first one finished."
+    },
+    {
+      "question": "A `workflow_dispatch` workflow has a `choice` input named `environment`. You want each run in the run list to have a title such as \"Deploy to staging\". Which top-level line does this?",
+      "options": [
+        "`run-name: Deploy to ${{ matrix.environment }}`",
+        "`run-name: Deploy to ${{ env.environment }}`",
+        "`run-name: Deploy to $environment`",
+        "`run-name: Deploy to ${{ inputs.environment }}`"
+      ],
+      "correct_index": 3,
+      "explanation": "`run-name` is evaluated before any job runs and can read the `github` and `inputs` contexts, so `inputs.environment` gives the chosen value. The `env` context is not available in `run-name`, and `$environment` is shell syntax that is never expanded there."
+    },
+    {
+      "question": "A workflow has `on: { push: { branches: [main] }, pull_request: { types: [opened, synchronize] }, workflow_dispatch: {} }`. Which of these starts it?",
+      "options": [
+        "Clicking Run workflow on the Actions tab",
+        "Reopening a closed pull request into `main`",
+        "Publishing a new release in the repository",
+        "Pushing a commit to a branch named `release`"
+      ],
+      "correct_index": 0,
+      "explanation": "`workflow_dispatch` adds the Run workflow button, so a manual run starts it. Reopening a pull request does not, because the `types` list replaces the defaults and leaves out `reopened`."
+    }
+  ]
+}

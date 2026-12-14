@@ -1,0 +1,552 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-2eba605b61c6",
+  "course_slug": "github-actions-gh-200-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep",
+  "lesson_title": "The GH-200 exam guide, domain by domain",
+  "course_title": "GitHub Actions (GH-200) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "The GH-200 exam guide, domain by domain | GitHub Actions (GH-200) Exam Prep",
+    "description": "The GH-200 exam guide groups its skills into five domains with different weights. You will see what each domain asks you to do, how to tell recall skills from scenario skills, where domains overlap, and why runner management and action metadata deserve extra study time.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubActions #GH200 #DevOps #WebMagicInformatica",
+    "tags": [
+      "GH-200 exam guide",
+      "GH-200 skills measured",
+      "GH-200 domains",
+      "GitHub Actions certification",
+      "GitHub Actions exam prep",
+      "GitHub certification study",
+      "self-hosted runners",
+      "action metadata",
+      "DevOps certification",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-actions-gh-200-exam-prep-exam-guide-domains",
+    "title": "The GH-200 exam guide, domain by domain",
+    "subtitle": "What each domain asks, where they overlap and what to study most",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You open the official skills list for the GH-200 exam, and it's pages of short bullet points. Some are a single YAML key. Others describe a whole situation.",
+        "say": "You open the official skills list for the G H two hundred exam, and it's pages of short bullet points. Some are a single YAML key. Others describe a whole situation."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "In the next few minutes, you'll go through the five domains, see what each one really asks you to do, and find the skills people most often skip."
+      },
+      {
+        "id": "d1",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "The guide groups every skill into five domains, and each domain has a weight range. The weight tells you roughly how much of the exam that domain covers."
+      },
+      {
+        "id": "d2",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "Domain one, author and manage workflows, is one of the two heaviest. It covers triggers, jobs, contexts, expressions, matrices, outputs, artifacts and caching."
+      },
+      {
+        "id": "d3",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "Domain two, consume and troubleshoot workflows, is about reading logs, turning on debug logging, re-running jobs, and reading a workflow you didn't write."
+      },
+      {
+        "id": "d4",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "Domain three, author and maintain actions, asks you to build your own actions, with their metadata files, versions and releases."
+      },
+      {
+        "id": "d5",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "Domain four, manage GitHub Actions for the enterprise, is the other heavy one: runners, runner groups, organization policies, reusable workflows, secrets at scale and auditing."
+      },
+      {
+        "id": "d6",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "Domain five, secure and optimize automation, has the smallest weight. It covers token permissions, OIDC, script injection, approvals, and cutting wasted minutes.",
+        "say": "Domain five, secure and optimize automation, has the smallest weight. It covers token permissions, O I D C, script injection, approvals, and cutting wasted minutes."
+      },
+      {
+        "id": "d7",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "GitHub updates the guide often, and the weights can shift. Check the official exam page before you book."
+      },
+      {
+        "id": "c1",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "As you read each skill, sort it into one of two kinds. A recall skill has one right fact you can memorise. A scenario skill asks for the best choice in a situation."
+      },
+      {
+        "id": "c2",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "Recall skills are syntax and defaults. Artifacts are kept for ninety days by default, cron schedules run in UTC, and an if condition can leave out the dollar and curly brace wrapper.",
+        "cap": "Recall skills are syntax and defaults. Artifacts are kept for 90 days by default, cron schedules run in UTC, and an if condition can leave out the ${{ }} wrapper.",
+        "say": "Recall skills are syntax and defaults. Artifacts are kept for ninety days by default, cron schedules run in U T C, and an if condition can leave out the dollar and curly brace wrapper."
+      },
+      {
+        "id": "c3",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "Scenario skills ask you to weigh trade-offs. Which trigger fits this need? Should a team share a composite action or a reusable workflow?"
+      },
+      {
+        "id": "c4",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "The two kinds need different study. Recall sticks with flashcards and the docs reference pages. Judgement comes from labs, and from explaining why each wrong option fails."
+      },
+      {
+        "id": "o1",
+        "scene": "overlaps",
+        "emo": "calm",
+        "text": "Domains overlap, so one question can draw on more than one. Take secrets. Domain four asks you to store and scope them, for example an organization secret shared with selected repositories."
+      },
+      {
+        "id": "o2",
+        "scene": "overlaps",
+        "emo": "calm",
+        "text": "Domain five asks you to keep them safe, with least-privilege tokens, OIDC instead of stored keys, and no leaks in logs.",
+        "say": "Domain five asks you to keep them safe, with least-privilege tokens, O I D C instead of stored keys, and no leaks in logs."
+      },
+      {
+        "id": "o3",
+        "scene": "overlaps",
+        "emo": "calm",
+        "text": "Templates work the same way. Domain two asks you to use a starter workflow, and domain four asks you to publish one in the organization's dot github repository.",
+        "cap": "Templates work the same way. Domain two asks you to use a starter workflow, and domain four asks you to publish one in the organization's .github repository."
+      },
+      {
+        "id": "o4",
+        "scene": "overlaps",
+        "emo": "calm",
+        "text": "Runners appear twice too. You set them up for the enterprise in domain four, and you troubleshoot stuck jobs in domain two."
+      },
+      {
+        "id": "u1",
+        "scene": "understudied",
+        "emo": "calm",
+        "text": "Two areas catch many candidates. The first is enterprise runner management. Plenty of people write workflows every day but have never looked after a runner."
+      },
+      {
+        "id": "u2",
+        "scene": "understudied",
+        "emo": "calm",
+        "text": "So study runner groups and which repositories can use them, labels in runs-on, and ephemeral runners that take one job and are removed."
+      },
+      {
+        "id": "u3",
+        "scene": "understudied",
+        "emo": "calm",
+        "text": "Then the operations side: proxy settings, automatic updates, and the diag folder of logs on the runner machine.",
+        "cap": "Then the operations side: proxy settings, automatic updates, and the _diag folder of logs on the runner machine."
+      },
+      {
+        "id": "u4",
+        "scene": "understudied",
+        "emo": "calm",
+        "text": "The second area is action metadata. Know the fields in an action dot yml file, and the values that runs dot using accepts.",
+        "cap": "The second area is action metadata. Know the fields in an action.yml file, and the values that runs.using accepts.",
+        "say": "The second area is action metadata. Know the fields in an action dot yammel file, and the values that runs dot using accepts."
+      },
+      {
+        "id": "u5",
+        "scene": "understudied",
+        "emo": "calm",
+        "text": "Know how inputs and outputs are declared, and what the branding field is for. These are recall questions, and easy points to lose."
+      },
+      {
+        "id": "w1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's how the overlap plays out. A job targets a self-hosted runner with the label lab. The runner shows as idle, yet the job sits in Queued."
+      },
+      {
+        "id": "w2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "First, a domain four check. Is the repository allowed to use the runner group that holds this runner?"
+      },
+      {
+        "id": "w3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Next, do the labels in runs-on match the runner's labels exactly? The job needs a runner that has every label it lists."
+      },
+      {
+        "id": "w4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "If both look right, you move to domain two and read the runner's diag logs, to see whether the job was ever offered.",
+        "cap": "If both look right, you move to domain two and read the runner's _diag logs, to see whether the job was ever offered."
+      },
+      {
+        "id": "w5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The question sits in one domain, but you needed facts from two. That's why the overlaps matter."
+      },
+      {
+        "id": "b1",
+        "scene": "bookmarks",
+        "emo": "calm",
+        "text": "Last, set up your bookmarks on docs dot github dot com. Page titles change from time to time, so search by topic if one moves.",
+        "cap": "Last, set up your bookmarks on docs.github.com. Page titles change from time to time, so search by topic if one moves."
+      },
+      {
+        "id": "b2",
+        "scene": "bookmarks",
+        "emo": "calm",
+        "text": "For domain one, keep the workflow syntax reference, the events that trigger workflows, and the contexts and expressions pages."
+      },
+      {
+        "id": "b3",
+        "scene": "bookmarks",
+        "emo": "calm",
+        "text": "For domain two, the monitoring and troubleshooting pages. For domain three, the metadata syntax reference and the workflow commands page."
+      },
+      {
+        "id": "b4",
+        "scene": "bookmarks",
+        "emo": "calm",
+        "text": "For domain four, the self-hosted runner and runner group pages, plus organization policies. For domain five, the security guides, OIDC and token permissions.",
+        "say": "For domain four, the self-hosted runner and runner group pages, plus organization policies. For domain five, the security guides, O I D C and token permissions."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You write workflows every day, but you've never edited an action dot yml file or managed a runner. Where should extra study time go?",
+        "cap": "Quick question. You write workflows every day, but you've never edited an action.yml file or managed a runner. Where should extra study time go?",
+        "say": "Quick question. You write workflows every day, but you've never edited an action dot yammel file or managed a runner. Where should extra study time go?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Action metadata and runner management. Your daily work already covers workflow topics, and these two areas are the ones candidates most often under-study."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the guide has five domains, and authoring workflows and enterprise management carry the most weight."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Sort each skill as recall or scenario, and study the two kinds differently."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Watch the overlaps, like secrets and templates, and give extra time to runners and action metadata."
+      },
+      {
+        "id": "e1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll turn this map of the domains into a thirty-day study plan you can follow.",
+        "cap": "Next, we'll turn this map of the domains into a 30-day study plan you can follow."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "The GH-200 exam guide, domain by domain",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "domains",
+        "template": "bullets",
+        "title": "Five domains, five weights",
+        "items": [
+          "D1 **Author** and manage workflows: 20-25%",
+          "D2 Consume and **troubleshoot**: 15-20%",
+          "D3 Author and **maintain** actions: 15-20%",
+          "D4 Manage for the **enterprise**: 20-25%",
+          "D5 **Secure** and optimize: 10-15%"
+        ],
+        "cues": [
+          {
+            "line": "d2",
+            "keyword": "author",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "troubleshoot",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "maintain",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "enterprise",
+            "action": "show"
+          },
+          {
+            "line": "d6",
+            "keyword": "secure",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "kinds",
+        "template": "compare",
+        "title": "Recall skills and scenario skills",
+        "items": [
+          "Recall | Scenario",
+          "One right fact | Best choice for a situation",
+          "Syntax and defaults | Trade-offs between options",
+          "Study with flashcards | Study with labs"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "memorise",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "defaults",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "flashcards",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "overlaps",
+        "template": "diagram",
+        "title": "Where the domains overlap",
+        "items": [
+          "Secrets -> D4: scope and share",
+          "Secrets -> D5: least privilege",
+          "Templates -> D2: use a starter",
+          "Templates -> D4: publish in .github",
+          "Runners -> D4: set up",
+          "Runners -> D2: troubleshoot"
+        ],
+        "cues": [
+          {
+            "line": "o1",
+            "keyword": "scope",
+            "action": "show"
+          },
+          {
+            "line": "o2",
+            "keyword": "safe",
+            "action": "show"
+          },
+          {
+            "line": "o3",
+            "keyword": "use",
+            "action": "show"
+          },
+          {
+            "line": "o3",
+            "keyword": "publish",
+            "action": "show"
+          },
+          {
+            "line": "o4",
+            "keyword": "set",
+            "action": "show"
+          },
+          {
+            "line": "o4",
+            "keyword": "troubleshoot",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "understudied",
+        "template": "bullets",
+        "title": "Skills people often under-study",
+        "items": [
+          "**Runner groups** and repository access",
+          "Proxies, updates and **_diag** logs",
+          "`action.yml` fields and **runs.using**",
+          "Inputs, outputs and **branding**"
+        ],
+        "cues": [
+          {
+            "line": "u2",
+            "keyword": "groups",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "proxy",
+            "action": "show"
+          },
+          {
+            "line": "u4",
+            "keyword": "metadata",
+            "action": "show"
+          },
+          {
+            "line": "u5",
+            "keyword": "branding",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "diagram",
+        "title": "One question, two domains",
+        "items": [
+          "Queued job",
+          "Queued job -> Group access: repo allowed?",
+          "Group access -> Labels: match runs-on?",
+          "Labels -> _diag log: job offered?"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "Queued",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "allowed",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "labels",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "logs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "bookmarks",
+        "template": "bullets",
+        "title": "Docs pages to bookmark",
+        "items": [
+          "D1: **Workflow syntax**, events, contexts",
+          "D2: **Monitoring** and troubleshooting",
+          "D3: **Metadata syntax**, workflow commands",
+          "D4: **Runners**, runner groups, policies",
+          "D5: **Security** guides, OIDC, permissions"
+        ],
+        "cues": [
+          {
+            "line": "b2",
+            "keyword": "syntax",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "monitoring",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "metadata",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "runner",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "security",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You write workflows daily but have never edited action.yml or managed a runner. Where should extra study go?",
+        "items": [
+          "Trigger filters and activity types",
+          "Action metadata and runner management",
+          "Job summaries and status badges",
+          "Matrix include and exclude rules"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Action",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Five domains; **D1** and **D4** weigh most",
+          "Sort skills: **recall** or **scenario**",
+          "Watch **overlaps**; study runners and action metadata"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "five",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "recall",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "overlaps",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: A 30-day study plan that works"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

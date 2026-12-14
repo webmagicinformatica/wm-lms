@@ -1,0 +1,116 @@
+{
+  "section": "Getting ready for GH-200",
+  "title": "Getting ready for GH-200: Section Quiz",
+  "questions": [
+    {
+      "question": "A practice question asks you to read a failed run's logs, turn on debug logging and re-run only the failed jobs. Which GH-200 domain is this question testing?",
+      "options": [
+        "Consume and troubleshoot workflows",
+        "Secure and optimize automation",
+        "Author and maintain actions",
+        "Author and manage workflows"
+      ],
+      "correct_index": 0,
+      "explanation": "Reading logs, debug logging and re-runs belong to Consume and troubleshoot workflows. Author and manage workflows is about writing triggers, jobs and expressions, not diagnosing a run that already failed."
+    },
+    {
+      "question": "You have limited study time and want to start with the two domains that carry the most weight on GH-200. Which two do you pick?",
+      "options": [
+        "Workflow authoring and enterprise management",
+        "Workflow authoring and secure automation",
+        "Troubleshooting workflows and action authoring",
+        "Action authoring and secure automation"
+      ],
+      "correct_index": 0,
+      "explanation": "Author and manage workflows and Manage GitHub Actions for the enterprise are each weighted 20 to 25 percent. Secure and optimize automation is the lowest-weighted domain at 10 to 15 percent, so pairing it with workflow authoring is wrong."
+    },
+    {
+      "question": "A friend tells you that the GH-200 pass mark of 700 means you must answer 70 percent of the questions correctly. What is the more accurate description?",
+      "options": [
+        "It is a percentile, so you must beat 70 percent of candidates",
+        "It is a raw count, with one point awarded for every question",
+        "It is a scaled score, so it does not map directly to a percentage",
+        "It means exactly 70 percent of the questions must be correct"
+      ],
+      "correct_index": 2,
+      "explanation": "700 is a scaled score: raw results are converted to a scale, so it does not translate directly into a fixed percentage of correct answers. Reading it as exactly 70 percent correct is the common mistake."
+    },
+    {
+      "question": "You live in a shared flat with a busy household and your home internet connection often drops. Which delivery option suits you better for GH-200, and why?",
+      "options": [
+        "A test centre, because it gives extra time for the exam",
+        "A test centre, because it provides the room and computer",
+        "Online proctored, because breaks let you fix the connection",
+        "Online proctored, because room rules apply only at centres"
+      ],
+      "correct_index": 1,
+      "explanation": "A test centre supplies a controlled room, the computer and the connection, so your home setup does not matter. Online proctoring depends on a quiet private room and a stable connection, which is exactly what you lack here."
+    },
+    {
+      "question": "An exam question asks how to limit which repositories in an organization can send jobs to a set of self-hosted runners. Which domain does this belong to?",
+      "options": [
+        "Secure and optimize automation",
+        "Manage GitHub Actions for the enterprise",
+        "Consume and troubleshoot workflows",
+        "Author and manage workflows"
+      ],
+      "correct_index": 1,
+      "explanation": "Runner groups and their repository access are part of Manage GitHub Actions for the enterprise. It can feel like a security topic, but the exam guide places runner management in the enterprise domain."
+    },
+    {
+      "question": "You are asked to write an action.yml file that declares inputs, outputs and the runs section for a new action. Which domain does this skill sit in?",
+      "options": [
+        "Author and maintain actions",
+        "Author and manage workflows",
+        "Consume and troubleshoot workflows",
+        "Manage GitHub Actions for the enterprise"
+      ],
+      "correct_index": 0,
+      "explanation": "Action metadata files are covered by Author and maintain actions. Author and manage workflows is about workflow files in .github/workflows, not the metadata that defines an action."
+    },
+    {
+      "question": "A question asks you to replace stored cloud keys with OIDC and to set a least-privilege permissions block for GITHUB_TOKEN. Which domain is being tested?",
+      "options": [
+        "Author and maintain actions",
+        "Consume and troubleshoot workflows",
+        "Manage GitHub Actions for the enterprise",
+        "Secure and optimize automation"
+      ],
+      "correct_index": 3,
+      "explanation": "OIDC and token permissions are core skills in Secure and optimize automation. Secrets also appear in the enterprise domain, which is why that option is tempting, but OIDC and least-privilege tokens are listed under security."
+    },
+    {
+      "question": "You have about 40 hours to study. Author and manage workflows is weighted 20 to 25 percent and Secure and optimize automation 10 to 15 percent. What is a sensible starting split for these two domains?",
+      "options": [
+        "No hours on security, since its weight is too low to matter",
+        "Eight hours for each, since every domain is tested equally",
+        "Most hours on security, since lower weight means harder questions",
+        "About 8 to 10 hours and 4 to 6 hours, then adjust for weak areas"
+      ],
+      "correct_index": 3,
+      "explanation": "Scaling the weights to 40 hours gives roughly 8 to 10 hours and 4 to 6 hours, which you then adjust for your own weak spots. The domains are not weighted equally, so an even split ignores the exam guide."
+    },
+    {
+      "question": "You failed your first GH-200 attempt. The score report shows strong results in the workflow authoring and troubleshooting domains, but weak results in the enterprise domain. How should you plan the retake?",
+      "options": [
+        "Focus on workflow authoring again, as it has the top weight",
+        "Put most study time into the enterprise domain and its labs",
+        "Book the retake at once, since the questions will be different",
+        "Re-read every lesson with equal time on each domain"
+      ],
+      "correct_index": 1,
+      "explanation": "The score report shows where you lost marks, so the enterprise domain, which is also highly weighted, deserves most of your retake time. Repeating a domain you already did well in wastes time that could close the real gap."
+    },
+    {
+      "question": "Why do the labs ask you to create a free GitHub organization as well as using your personal account?",
+      "options": [
+        "Personal accounts cannot run GitHub Actions workflows at all",
+        "Forked repositories must belong to an organization to use Actions",
+        "Runner groups, org policies and templates need an organization",
+        "Codespaces free hours are only available inside an organization"
+      ],
+      "correct_index": 2,
+      "explanation": "Features such as runner groups, organization Actions policies, organization secrets and workflow templates only exist at organization level. Personal accounts can run workflows perfectly well, so that option is wrong."
+    }
+  ]
+}

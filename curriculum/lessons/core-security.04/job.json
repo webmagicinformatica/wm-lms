@@ -1,0 +1,482 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-cd6ae3d3d3c6",
+  "course_slug": "github-actions-gh-200-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep",
+  "lesson_title": "Workload identity: roles, managed identities and OIDC federation",
+  "course_title": "GitHub Actions (GH-200) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Workload identity: roles, managed identities and OIDC federation | GitHub Actions (GH-200) Exam Prep",
+    "description": "Long-lived cloud keys get copied, are rarely rotated and work from anywhere when they leak. This lesson explains workload identity: roles and managed identities for code inside the cloud, and OIDC federation for pipelines and clusters outside it. You will also see what an OIDC token's issuer, audience and subject claims mean and how to write a narrow trust.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep\n\nBrand: WebMagic Informatica\n\n#WorkloadIdentity #OIDC #CloudSecurity #WebMagicInformatica",
+    "tags": [
+      "workload identity federation",
+      "OIDC federation",
+      "managed identity",
+      "IAM roles temporary credentials",
+      "short-lived credentials",
+      "OIDC token claims",
+      "GitHub Actions OIDC",
+      "GH-200 exam prep",
+      "cloud security basics",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-security-workload-identity",
+    "title": "Workload identity: roles, managed identities and OIDC federation",
+    "subtitle": "Replace long-lived keys with short-lived credentials",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A deployment pipeline needs to reach your cloud account. The quick fix is to create an access key and paste it into the pipeline's secret store. Months later, nobody remembers who has a copy."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "There is a better way. Your workload can prove who it is and receive a credential that expires on its own, with no stored key at all."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "A long-lived key is a secret that works until someone revokes it. Think of a cloud access key, a client secret, or a service account key file."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Keys get copied. They end up on laptops and in logs, old scripts and backups, and every copy is a way in."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Rotation is manual, so it is often skipped. And when a key leaks, an attacker can use it from anywhere, for as long as it stays valid."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Workload identity means giving software its own identity, the same way people have user accounts. A workload is any running code: a virtual machine, a container, a function or a pipeline job."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "The workload never holds a permanent secret. Instead it proves who it is, and the platform gives it a credential that expires soon."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "You will meet three patterns. Roles that a workload assumes, managed identities for code inside the cloud, and OIDC federation for code outside it.",
+        "say": "You will meet three patterns. Roles that a workload assumes, managed identities for code inside the cloud, and O I D C federation for code outside it."
+      },
+      {
+        "id": "i1",
+        "scene": "inside",
+        "emo": "calm",
+        "text": "A role is a set of permissions that has no password of its own. A workload assumes the role and receives temporary credentials with an expiry time."
+      },
+      {
+        "id": "i2",
+        "scene": "inside",
+        "emo": "calm",
+        "text": "In AWS, for example, a virtual machine gets a role through an instance profile, and the security token service hands out temporary keys.",
+        "say": "In A W S, for example, a virtual machine gets a role through an instance profile, and the security token service hands out temporary keys."
+      },
+      {
+        "id": "i3",
+        "scene": "inside",
+        "emo": "calm",
+        "text": "In Azure, a managed identity does a similar job. The platform creates and rotates the credentials, and your code asks a local endpoint for a token."
+      },
+      {
+        "id": "i4",
+        "scene": "inside",
+        "emo": "calm",
+        "text": "A system-assigned identity lives and dies with one resource. A user-assigned identity is a separate resource that you can attach to several workloads."
+      },
+      {
+        "id": "f1",
+        "scene": "federation",
+        "emo": "calm",
+        "text": "The automatic credentials of a managed identity only reach code running on that cloud platform. A hosted CI pipeline, or a cluster in another cloud, needs a different answer."
+      },
+      {
+        "id": "f2",
+        "scene": "federation",
+        "emo": "calm",
+        "text": "That answer is OIDC federation. OpenID Connect is a standard way for an identity provider to issue signed tokens about who someone, or something, is.",
+        "say": "That answer is O I D C federation. Open I D Connect is a standard way for an identity provider to issue signed tokens about who someone, or something, is."
+      },
+      {
+        "id": "f3",
+        "scene": "federation",
+        "emo": "calm",
+        "text": "Your CI system runs its own token issuer. When a job starts, it can ask for a signed token, called a JWT, that describes the job.",
+        "say": "Your C I system runs its own token issuer. When a job starts, it can ask for a signed token, called a J W T, that describes the job."
+      },
+      {
+        "id": "f4",
+        "scene": "federation",
+        "emo": "calm",
+        "text": "The job sends this token to the cloud's token service. The cloud checks the signature and the claims against a trust you configured in advance."
+      },
+      {
+        "id": "f5",
+        "scene": "federation",
+        "emo": "calm",
+        "text": "If everything matches, the cloud returns short-lived credentials for one role, and the job uses them to deploy. Nothing secret was ever stored."
+      },
+      {
+        "id": "k1",
+        "scene": "claims",
+        "emo": "calm",
+        "text": "Here is the body of one such token, issued by GitHub Actions for a deploy job. The issuer claim says who signed it, and the audience claim says which service it is meant for."
+      },
+      {
+        "id": "k2",
+        "scene": "claims",
+        "emo": "calm",
+        "text": "The subject claim describes the job itself: which repository, and here, which deployment environment. This is the claim your trust rule should check most carefully."
+      },
+      {
+        "id": "k3",
+        "scene": "claims",
+        "emo": "calm",
+        "text": "The token also carries a short expiry time, so a stolen copy stops working soon after."
+      },
+      {
+        "id": "s1",
+        "scene": "trust",
+        "emo": "calm",
+        "text": "The trust is where federation succeeds or fails. First, match the issuer and the audience exactly."
+      },
+      {
+        "id": "s2",
+        "scene": "trust",
+        "emo": "calm",
+        "text": "Then pin the subject to one repository and one branch or environment. A broad wildcard can let other repositories from the same issuer use your role."
+      },
+      {
+        "id": "s3",
+        "scene": "trust",
+        "emo": "calm",
+        "text": "Give the role only the permissions the job needs, and use separate roles for test and production."
+      },
+      {
+        "id": "s4",
+        "scene": "trust",
+        "emo": "calm",
+        "text": "In GitHub Actions, the job also needs the id-token write permission before it can ask for a token. That permission alone grants nothing in the cloud.",
+        "say": "In GitHub Actions, the job also needs the I D token write permission before it can ask for a token. That permission alone grants nothing in the cloud."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A build pipeline runs on a hosted CI service, outside your cloud. You must deploy without storing any cloud secret. Which approach fits?",
+        "say": "Quick question. A build pipeline runs on a hosted C I service, outside your cloud. You must deploy without storing any cloud secret. Which approach fits?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Federate the pipeline's OIDC token with a role. A rotated key is still a stored secret, and a system-assigned identity only works for resources inside the cloud.",
+        "say": "Federate the pipeline's O I D C token with a role. A rotated key is still a stored secret, and a system-assigned identity only works for resources inside the cloud."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Long-lived keys get copied, are rarely rotated, and work from anywhere when they leak."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Workload identity gives software its own identity, and credentials that expire on their own."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Inside the cloud, use roles and managed identities. Outside it, use OIDC federation.",
+        "say": "Inside the cloud, use roles and managed identities. Outside it, use O I D C federation."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And keep the trust narrow: exact issuer and audience, a pinned subject, and a least-privilege role."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you create your next access key, ask whether a role, a managed identity or a federated token could do the job instead."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Workload identity: roles, managed identities and OIDC federation",
+        "items": [
+          "Replace long-lived keys with short-lived credentials"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "The trouble with long-lived keys",
+        "items": [
+          "Valid until someone **revokes** it",
+          "Gets **copied** into many places",
+          "**Rotation** is manual and often skipped",
+          "A leaked key works **from anywhere**"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "revokes",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "copied",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "Rotation",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "anywhere",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "Workload identity in three patterns",
+        "items": [
+          "Software gets its **own identity**",
+          "Proves who it is, gets a **short-lived** credential",
+          "**Roles**, **managed identities**, **federation**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "software",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "credential",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Roles",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "inside",
+        "template": "bullets",
+        "title": "Inside the cloud: roles and managed identities",
+        "items": [
+          "A **role**: permissions with no password",
+          "AWS: a role through an **instance profile**",
+          "Azure: **managed identity**, token from a local endpoint",
+          "**System-assigned** vs **user-assigned**"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "role",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "instance",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "managed",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "system",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "federation",
+        "template": "diagram",
+        "title": "Outside the cloud: OIDC federation",
+        "items": [
+          "Token issuer -> CI job: signed token",
+          "CI job -> Trust check: present token",
+          "Trust check -> Cloud credentials: if claims match",
+          "Cloud credentials -> Cloud resource: deploy"
+        ],
+        "cues": [
+          {
+            "line": "f3",
+            "keyword": "issuer",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "sends",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "matches",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "deploy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "claims",
+        "template": "code",
+        "title": "What the token says",
+        "items": [
+          "`iss`: who signed the token",
+          "`aud`: who it is for",
+          "`sub`: which repo and environment"
+        ],
+        "code": "{\n  \"iss\": \"https://token.actions.githubusercontent.com\",\n  \"aud\": \"sts.amazonaws.com\",\n\n  \"sub\": \"repo:my-org/octo-app:environment:production\"\n}",
+        "language": "json",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "issuer",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "subject",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "trust",
+        "template": "bullets",
+        "title": "Writing a safe trust",
+        "items": [
+          "Match **issuer** and **audience** exactly",
+          "Pin the **subject** to a repo and branch or environment",
+          "**Least privilege**, one role per environment",
+          "GitHub Actions: `id-token: write` to request a token"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "issuer",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "subject",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "permissions",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "write",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A pipeline on a hosted CI service must deploy with no stored cloud secret. Which approach fits?",
+        "items": [
+          "Store an access key and rotate it often",
+          "Federate the pipeline's OIDC token with a role",
+          "Give the CI runner a system-assigned identity",
+          "Use the CI system's own repository token"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Federate",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Long-lived keys **leak** and linger",
+          "Workload identity: credentials that **expire**",
+          "Inside: **roles** and **managed identities**; outside: **OIDC federation**",
+          "Keep the **trust** narrow"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "keys",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Workload",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Inside",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "trust",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}
