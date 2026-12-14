@@ -251,8 +251,11 @@ def validate_outline(outline: dict) -> list[str]:
                 errs.append(f"{kw}: minutes must be a whole number from 5 to 180")
             if "after_lesson" in lab:
                 n_lessons = len(s.get("lessons", []))
-                if not isinstance(lab["after_lesson"], int) or not 1 <= lab["after_lesson"] <= max(n_lessons, 1):
+                a = lab["after_lesson"]
+                if isinstance(a, bool) or not isinstance(a, int) or not 1 <= a <= n_lessons:
                     errs.append(f"{kw}: after_lesson must be the number (1 to {n_lessons}) of the lesson it follows")
+                elif ki > 1 and isinstance(labs[ki - 2].get("after_lesson"), int) and a < labs[ki - 2]["after_lesson"]:
+                    errs.append(f"{kw}: after_lesson must not be lower than the previous lab's (labs are listed in course order)")
             if not isinstance(lab.get("steps"), list) or not lab["steps"]:
                 errs.append(f"{kw}: steps must be a non-empty list")
             if not str(lab.get("done_when", "")).strip():

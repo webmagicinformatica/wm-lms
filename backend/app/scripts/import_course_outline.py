@@ -421,7 +421,7 @@ def _section_slots(spec: dict) -> dict[tuple[str, int], int]:
     after = []
     for lab in labs:
         a = lab.get("after_lesson")
-        after.append(a if isinstance(a, int) and 1 <= a <= n else n)
+        after.append(a if isinstance(a, int) and not isinstance(a, bool) and 1 <= a <= n else n)
     seq: list[tuple[str, int]] = [("lab", j) for j, a in enumerate(after) if a == 0]
     for i in range(n):
         seq.append(("lesson", i))
@@ -568,11 +568,9 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 stats["lessons not in the bundle (left in place)"] += 1
                 log(f"note: lesson {spec['title']!r} / {title!r} is not in the bundle; left in place (use --replace to remove it)")
 
-            after_extra = order
+            bundle_labs = {lab_spec["title"] for lab_spec in spec.get("labs", [])}
             for ki, lab_spec in enumerate(spec.get("labs", [])):
-                # a lab sits right after the lesson it practises (after_lesson); lessons not in the bundle come
-                # after all of them
-                order = slots[("lab", ki)] if after_extra == len(slots) else after_extra + ki
+                # a lab sits right after the lesson it practises (after_lesson)
                 attachment = labs_by_title.get(lab_spec["title"])
                 if attachment is None:
                     lab = Lab(instructor_id=owner_id, title=lab_spec["title"])
@@ -592,8 +590,14 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     lab.description = lab_spec["html"]
                     lab.duration_seconds = lab_spec["minutes"] * 60
                 attachment.section_id = section.id
-                attachment.order = order
-            order = len(slots) if after_extra == len(slots) else after_extra + len(spec.get("labs", []))
+                attachment.order = slots[("lab", ki)]
+            # labs of this section that are not in the bundle (renamed or dropped): after everything, before the quiz
+            for title, attachment in sorted(labs_by_title.items(), key=lambda kv: kv[1].order):
+                if attachment.section_id == section.id and title not in bundle_labs:
+                    attachment.order = order
+                    order += 1
+                    stats["labs not in the bundle (left in place)"] += 1
+                    log(f"note: lab {spec['title']!r} / {title!r} is not in the bundle; left in place (use --replace to remove it)")
 
             qspec = spec.get("quiz")
             if qspec:

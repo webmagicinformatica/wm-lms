@@ -536,6 +536,20 @@ def test_short_labs_sit_after_the_lesson_they_practise(blob):
                 assert [t for _, t in sorted(items)] == [
                     "Welcome", "Lab: After welcome", "What CI and CD really mean", "Third", "Lab: After third", "quiz"]
                 assert len({o for o, _ in items}) == len(items)  # no two items share an order
+
+                # re-import without --replace after a lab was renamed: the old lab moves after everything, before the quiz
+                s1["labs"][0]["title"] = "Lab: Renamed"
+                logs: list[str] = []
+                await import_outline(slug, bundle=b, log=logs.append)
+                c = await _structure(db, slug)
+                s = c.sections[0]
+                items = [(link.order, link.lesson.title) for link in s.lesson_links]
+                items += [(a.order, a.lab.title) for a in c.lab_attachments if a.section_id == s.id]
+                items += [(q.order, "quiz") for q in s.quiz_links]
+                assert [t for _, t in sorted(items)] == [
+                    "Welcome", "Lab: Renamed", "What CI and CD really mean", "Third", "Lab: After third", "Lab: After welcome", "quiz"]
+                assert len({o for o, _ in items}) == len(items)
+                assert any("Lab: After welcome" in line and "not in the bundle" in line for line in logs)
             finally:
                 await _cleanup(db, admin)
 
