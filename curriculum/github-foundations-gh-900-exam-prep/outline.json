@@ -279,18 +279,65 @@
       },
       "labs": [
         {
-          "title": "Lab: Your first repository, branch and merge",
+          "title": "Lab: Create your repository and make your first commits",
           "env": "codespaces",
           "where": "Codespaces terminal and GitHub UI",
-          "ui_share": "40%",
-          "minutes": 30,
+          "ui_share": "30%",
+          "minutes": 12,
+          "after_lesson": 3,
           "steps": [
             "On github.com create a public repository named gh900-portfolio with a README.",
-            "Open it in a Codespace from the Code button.",
-            "Add about.md, stage it, commit it and read git log and git diff.",
-            "Create a branch feature/skills, commit a change, switch back to main and merge it.",
-            "Create two branches that edit the same line, merge both and resolve the conflict.",
-            "Push to GitHub and compare the commit history and branch list in the UI."
+            "Open it in a codespace from the Code button and check git config.",
+            "Add about.md, stage it and commit it, reading git status and git log.",
+            "Change the file, compare git diff and git diff --staged, and commit again."
+          ],
+          "done_when": "git log --oneline shows the two new commits above Initial commit and the working tree is clean.",
+          "cleanup": "keep the repository and the codespace for the next lab; stop the codespace if you take a break."
+        },
+        {
+          "title": "Lab: Create a branch and merge it into main",
+          "env": "codespaces",
+          "where": "Codespaces terminal and GitHub UI",
+          "ui_share": "20%",
+          "minutes": 8,
+          "after_lesson": 4,
+          "steps": [
+            "Create and switch to the branch feature/skills.",
+            "Add skills.md in two commits.",
+            "Switch back to main and see skills.md is missing.",
+            "Merge feature/skills (a fast-forward) and read git log --graph."
+          ],
+          "done_when": "main contains skills.md and both feature commits.",
+          "cleanup": "keep the codespace and the feature/skills branch for the next labs."
+        },
+        {
+          "title": "Lab: Create and resolve a merge conflict",
+          "env": "codespaces",
+          "where": "Codespaces terminal and GitHub UI",
+          "ui_share": "30%",
+          "minutes": 10,
+          "after_lesson": 5,
+          "steps": [
+            "Create intro-practice and intro-labs from main, each rewording the same line of about.md.",
+            "Merge both into main; the second merge stops with a conflict.",
+            "Read the conflict markers and resolve them in the editor.",
+            "Commit the merge and read the graph."
+          ],
+          "done_when": "git log --oneline --merges shows exactly one merge commit, Merge branch 'intro-labs'.",
+          "cleanup": "keep the codespace and all four branches; the next lab pushes them."
+        },
+        {
+          "title": "Lab: Push your branches and compare with GitHub",
+          "env": "codespaces",
+          "where": "Codespaces terminal and GitHub UI",
+          "ui_share": "60%",
+          "minutes": 10,
+          "after_lesson": 6,
+          "steps": [
+            "Push main and the three other branches to GitHub.",
+            "Compare git branch -a with the branch list in the UI.",
+            "Compare git log with the Commits page and open the merge commit with 2 parents.",
+            "Optional: view Insights > Network."
           ],
           "done_when": "the commit history on GitHub shows the merged feature commits and the conflict-resolution merge commit.",
           "cleanup": "stop and delete the Codespace; keep the repository for later labs."
@@ -392,21 +439,36 @@
       },
       "labs": [
         {
-          "title": "Lab: Secure your account and write GitHub Markdown",
+          "title": "Lab: Turn on 2FA and create a read-only token",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "90%",
-          "minutes": 25,
+          "minutes": 12,
+          "after_lesson": 2,
           "steps": [
             "Settings, then Password and authentication: confirm two-factor authentication is on, or turn it on with an authenticator app.",
+            "Save your recovery codes outside your phone.",
+            "Create a fine-grained personal access token limited to gh900-portfolio, read-only, with a 7-day expiry.",
+            "Optional: test a read (200) and a refused write with curl."
+          ],
+          "done_when": "2FA shows as enabled and the read-only token was created for one repository with a 7-day expiry.",
+          "cleanup": "delete the test personal access token; keep 2FA on."
+        },
+        {
+          "title": "Lab: Write a Markdown README and a linked issue",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 15,
+          "after_lesson": 4,
+          "steps": [
             "In gh900-portfolio edit the README in the web editor: headings, a table, a fenced code block with a language and a task list.",
             "Use the Preview tab, then commit.",
             "Open an issue that mentions a commit SHA and @mentions yourself, and see both auto-link.",
-            "Create a fine-grained personal access token limited to one repository, read-only, with a 7-day expiry.",
-            "Optional: install GitHub Mobile, sign in and find the issue notification."
+            "Optional: install GitHub Mobile, sign in and find the issue."
           ],
-          "done_when": "the README renders the table, highlighted code and task list, the issue shows the linked commit, and 2FA shows as enabled.",
-          "cleanup": "delete the test personal access token."
+          "done_when": "the README renders the table, highlighted code and task list, and the issue shows the linked commit.",
+          "cleanup": "none; keep the README and the issue for later labs."
         }
       ]
     },
@@ -520,22 +582,52 @@
       },
       "labs": [
         {
-          "title": "Lab: Make your repository easy to use",
+          "title": "Lab: Describe, license and template your repository",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "95%",
-          "minutes": 30,
+          "minutes": 13,
+          "after_lesson": 2,
           "steps": [
             "In gh900-portfolio set a description, website and three topics in the About panel.",
             "Add a LICENSE from the license picker and a .gitignore from a template.",
-            "Add CONTRIBUTING.md and an issue template from Settings.",
             "Mark the repository as a template and create a second repository from it.",
-            "Set Watch to Custom (issues and releases); star a public repository and add it to a list.",
-            "Create tag v0.1.0 and a release with generated notes.",
+            "Compare the copy's single commit with how a fork works."
+          ],
+          "done_when": "the About panel shows the description, topics and MIT license, and the copy says it was generated from gh900-portfolio.",
+          "cleanup": "delete the repository created from the template."
+        },
+        {
+          "title": "Lab: Add a contributing guide and an issue template",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "Add CONTRIBUTING.md from Community standards.",
+            "Add a feature request issue template from Settings.",
+            "Check the template chooser on New issue.",
             "Open Insights and check Contributors and Community standards."
           ],
-          "done_when": "Community standards shows the README, license, contributing guide and issue template as done, and release v0.1.0 is listed.",
-          "cleanup": "delete the repository created from the template."
+          "done_when": "Community standards shows the README, license, contributing guide and issue template as done.",
+          "cleanup": "none; keep the files for later labs."
+        },
+        {
+          "title": "Lab: Watch, star and publish release v0.1.0",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 10,
+          "after_lesson": 6,
+          "steps": [
+            "Set Watch to Custom (issues and releases).",
+            "Star a public repository and add it to a list.",
+            "Create tag v0.1.0 and a release with generated notes.",
+            "See the tag on the Tags tab."
+          ],
+          "done_when": "release v0.1.0 is listed and the star list contains the starred repository.",
+          "cleanup": "none; keep the release, star and list."
         }
       ]
     },
@@ -652,22 +744,50 @@
       },
       "labs": [
         {
-          "title": "Lab: GitHub flow from issue to merged pull request",
+          "title": "Lab: Plan the work in an issue and create a linked branch",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "95%",
-          "minutes": 30,
+          "minutes": 10,
+          "after_lesson": 1,
           "steps": [
-            "Create an issue \"Add a skills section\" with a label and a milestone, and assign yourself.",
-            "From the issue's Development panel create a branch.",
-            "Edit skills.md on that branch and open a pull request whose description says \"Closes #N\".",
-            "In Files changed, add a review comment with a suggestion block and commit the suggestion.",
-            "Add a .github/CODEOWNERS file naming yourself.",
+            "Create a milestone Portfolio v1.",
+            "Create an issue \"Add a skills section\" with a label and the milestone, and assign yourself.",
+            "From the issue's Development panel create a branch."
+          ],
+          "done_when": "the issue is open with label, assignee and milestone, and its Development panel lists the linked branch.",
+          "cleanup": "none; keep the issue and branch for the next lab."
+        },
+        {
+          "title": "Lab: Open a pull request and review it with a suggestion",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 12,
+          "after_lesson": 3,
+          "steps": [
+            "Edit skills.md on the issue branch.",
+            "Open a pull request whose description says \"Closes #N\".",
+            "In Files changed, add a review comment with a suggestion block.",
+            "Commit the suggestion from the comment."
+          ],
+          "done_when": "the pull request is open, links the issue, and has two commits including the committed suggestion.",
+          "cleanup": "none; keep the pull request open for the next lab."
+        },
+        {
+          "title": "Lab: Add CODEOWNERS, use a saved reply and squash merge",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 12,
+          "after_lesson": 7,
+          "steps": [
+            "Add a .github/CODEOWNERS file naming yourself on the pull request branch.",
             "Create a saved reply and use it in a comment.",
             "Squash and merge, then delete the branch."
           ],
           "done_when": "the issue is closed by the merged pull request and main shows one squashed commit.",
-          "cleanup": "none."
+          "cleanup": "none; the branch is deleted on merge."
         }
       ]
     },
@@ -751,21 +871,52 @@
       },
       "labs": [
         {
-          "title": "Lab: Discussions, a wiki, a gist and a Pages site",
+          "title": "Lab: Turn on Discussions and start a wiki",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "95%",
-          "minutes": 30,
+          "minutes": 14,
+          "after_lesson": 1,
           "steps": [
             "Settings, then Features: enable Discussions and the wiki.",
             "Post in the Q&A category, reply, and mark the reply as the answer.",
             "Convert an open issue to a discussion.",
-            "Create a wiki Home page and one linked page.",
-            "Create a secret gist, edit it once and view its revisions.",
-            "Settings, then Pages: publish from main, add index.md and open the site URL."
+            "Create a wiki Home page and one linked page."
           ],
-          "done_when": "the Pages site is live, the Q&A discussion shows a marked answer and the gist shows two revisions.",
-          "cleanup": "delete the secret gist; optionally unpublish the Pages site."
+          "done_when": "the Q&A discussion shows a marked answer and the wiki Home page links to Setup notes.",
+          "cleanup": "none; keep Discussions and the wiki."
+        },
+        {
+          "title": "Lab: Create a secret gist and read its revisions",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 7,
+          "after_lesson": 2,
+          "steps": [
+            "Create a secret gist with a Markdown cheat sheet.",
+            "Edit it once.",
+            "View its two revisions.",
+            "Optional: clone the gist with git."
+          ],
+          "done_when": "the gist shows two revisions.",
+          "cleanup": "delete the secret gist."
+        },
+        {
+          "title": "Lab: Publish a GitHub Pages site",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 8,
+          "after_lesson": 3,
+          "steps": [
+            "Settings, then Pages: publish from main.",
+            "Add index.md with front matter.",
+            "Watch the pages build and deployment run.",
+            "Open the site URL."
+          ],
+          "done_when": "the Pages site is live and shows index.md.",
+          "cleanup": "optionally unpublish the Pages site; keep Discussions and the wiki."
         }
       ]
     },
@@ -874,17 +1025,61 @@
       },
       "labs": [
         {
-          "title": "Lab: github.dev, a codespace, a workflow and Copilot",
+          "title": "Lab: Add the starter Simple workflow and read its run",
+          "env": "codespaces",
+          "where": "github.dev, Codespaces and Actions tab",
+          "ui_share": "90%",
+          "minutes": 8,
+          "after_lesson": 3,
+          "steps": [
+            "In the Actions tab add the starter \"Simple workflow\" as simple.yml.",
+            "Read its trigger events, job, runner and steps.",
+            "Commit it to main and open the run.",
+            "Optional: start a manual run."
+          ],
+          "done_when": "the CI workflow run is green and prints Hello, world.",
+          "cleanup": "none; keep the workflow."
+        },
+        {
+          "title": "Lab: Edit in github.dev and open a codespace",
           "env": "codespaces",
           "where": "github.dev, Codespaces and Actions tab",
           "ui_share": "70%",
-          "minutes": 35,
+          "minutes": 10,
+          "after_lesson": 4,
           "steps": [
             "Press . on gh900-portfolio to open github.dev, edit a file and commit; note there is no terminal.",
             "Open a codespace from the Code button.",
-            "Add a dev container configuration from the command palette with a Node feature, rebuild and commit it.",
-            "In the Actions tab add the starter \"Simple workflow\", commit it and open the run.",
+            "Run git status, git log and node --version in its terminal."
+          ],
+          "done_when": "the github.dev commit is on main and a codespace is running.",
+          "cleanup": "keep the codespace for the next lab; stop it if you take a break."
+        },
+        {
+          "title": "Lab: Add a dev container configuration with Node",
+          "env": "codespaces",
+          "where": "github.dev, Codespaces and Actions tab",
+          "ui_share": "50%",
+          "minutes": 12,
+          "after_lesson": 5,
+          "steps": [
+            "Add a dev container configuration from the command palette with a Node feature.",
+            "Rebuild the container and check node --version.",
+            "Commit and push devcontainer.json to main."
+          ],
+          "done_when": "devcontainer.json with the Node feature is committed to main.",
+          "cleanup": "keep the codespace for the next lab."
+        },
+        {
+          "title": "Lab: Ask Copilot about the workflow and retire the codespace",
+          "env": "codespaces",
+          "where": "github.dev, Codespaces and Actions tab",
+          "ui_share": "70%",
+          "minutes": 8,
+          "after_lesson": 6,
+          "steps": [
             "If Copilot Free is available, ask Copilot Chat to explain the workflow file.",
+            "Check the answer against your own reading.",
             "Stop the codespace and find it on the codespaces page."
           ],
           "done_when": "the workflow run is green and devcontainer.json is committed to main.",
@@ -961,21 +1156,35 @@
       },
       "labs": [
         {
-          "title": "Lab: Plan a mini sprint in GitHub Projects",
+          "title": "Lab: Build a project with custom fields and three views",
           "env": "github-ui",
           "where": "GitHub Projects UI",
           "ui_share": "95%",
-          "minutes": 30,
+          "minutes": 18,
+          "after_lesson": 1,
           "steps": [
             "Create a project from the Board template on your account.",
             "Add fields: Priority (single select), Estimate (number) and Iteration (two weeks).",
             "Add existing gh900-portfolio issues, create two draft issues and convert one to an issue.",
-            "Save three views: board by Status, table grouped by Priority, roadmap by Iteration.",
+            "Save three views: board by Status, table grouped by Priority, roadmap by Iteration."
+          ],
+          "done_when": "three saved views exist and every item has a Priority and an Iteration.",
+          "cleanup": "none; keep the project for the next lab."
+        },
+        {
+          "title": "Lab: Automate the project with workflows and insights",
+          "env": "github-ui",
+          "where": "GitHub Projects UI",
+          "ui_share": "95%",
+          "minutes": 10,
+          "after_lesson": 2,
+          "steps": [
             "Enable the auto-add workflow for the repository and the item-closed workflow.",
+            "Create an issue and see it added automatically.",
             "Close an issue and watch it move to Done.",
             "Open Insights and add a status chart."
           ],
-          "done_when": "three saved views exist and the closed issue moved to Done automatically.",
+          "done_when": "the closed issue moved to Done automatically and Insights shows an Items by status chart.",
           "cleanup": "none; close the project if you no longer need it."
         }
       ]
@@ -1100,19 +1309,62 @@
       },
       "labs": [
         {
-          "title": "Lab: Lock down your repository and a small organization",
+          "title": "Lab: Check 2FA and set up a small organization",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "95%",
-          "minutes": 35,
+          "minutes": 15,
+          "after_lesson": 3,
           "steps": [
             "Confirm 2FA is on and store your recovery codes safely.",
-            "Create a free organization, set base permission to Read, add a team and give it Triage on a test repository.",
+            "Create a free organization and set base permission to Read.",
+            "Add a test repository and a team, and give the team Triage on it."
+          ],
+          "done_when": "2FA is enabled, the organization's base permission is Read and the team has Triage on the test repository.",
+          "cleanup": "delete the test organization if you do not need it; the next labs do not use it."
+        },
+        {
+          "title": "Lab: Protect main with a branch ruleset",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "Add hello.py to main for later code scanning.",
             "On gh900-portfolio add a branch ruleset for main: require a pull request (0 approvals, so you can merge alone) and block force pushes.",
-            "Enable Dependabot alerts and security updates, secret scanning and push protection.",
-            "Enable code scanning with CodeQL default setup.",
-            "Add SECURITY.md and turn on private vulnerability reporting.",
             "Try to commit straight to main in the web editor and see it offer only a pull request."
+          ],
+          "done_when": "the ruleset is active and a direct edit to main is redirected to a pull request.",
+          "cleanup": "none; keep the ruleset."
+        },
+        {
+          "title": "Lab: Turn on Dependabot, secret scanning and push protection",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 7,
+          "after_lesson": 6,
+          "steps": [
+            "Open Settings, then Advanced Security.",
+            "Enable the dependency graph, Dependabot alerts and security updates.",
+            "Enable secret scanning and push protection."
+          ],
+          "done_when": "Advanced Security shows Dependabot alerts, secret scanning and push protection enabled.",
+          "cleanup": "none; keep the features on."
+        },
+        {
+          "title": "Lab: Enable CodeQL and publish a security policy",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 12,
+          "after_lesson": 7,
+          "steps": [
+            "Enable code scanning with CodeQL default setup.",
+            "Turn on private vulnerability reporting.",
+            "Add SECURITY.md through a pull request and merge it.",
+            "Check the Security tab."
           ],
           "done_when": "the Security tab shows CodeQL and Dependabot enabled, and a direct edit to main is redirected to a pull request.",
           "cleanup": "delete the test organization if you do not need it; keep the ruleset."
@@ -1190,22 +1442,36 @@
       },
       "labs": [
         {
-          "title": "Lab: A profile and a first open source contribution",
+          "title": "Lab: Fork the guestbook and open a pull request upstream",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "95%",
-          "minutes": 30,
+          "minutes": 15,
+          "after_lesson": 1,
+          "steps": [
+            "Fork the course practice guestbook repository.",
+            "On a new branch in your fork add your name, following CONTRIBUTING.md.",
+            "Open a pull request upstream.",
+            "Use Sync fork to bring your fork up to date."
+          ],
+          "done_when": "your pull request is open (or merged) on the practice repository.",
+          "cleanup": "delete the fork after the pull request is merged or closed."
+        },
+        {
+          "title": "Lab: Build your profile and find projects to follow",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 15,
+          "after_lesson": 3,
           "steps": [
             "Create the repository named after your username and write a short profile README.",
             "Pin gh900-portfolio on your profile.",
-            "Fork the course practice guestbook repository.",
-            "On a new branch in your fork add your name, then open a pull request upstream following CONTRIBUTING.md.",
-            "Use Sync fork to bring your fork up to date.",
             "Search the good-first-issue topic, star one project and add it to a list.",
             "Open a Marketplace action and check its verified creator badge."
           ],
-          "done_when": "the profile README shows on your profile and your pull request is open on the practice repository.",
-          "cleanup": "delete the fork after the pull request is merged or closed."
+          "done_when": "the profile README shows on your profile and the star list contains one project.",
+          "cleanup": "none; delete the guestbook fork once its pull request is merged or closed."
         }
       ]
     },
