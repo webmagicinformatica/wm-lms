@@ -30,7 +30,11 @@ have a video (run --dry-run first to see them).
 
 --dry-run does everything in a transaction and rolls it back, printing what would change.
 
-Usage: python -m app.scripts.import_course_outline <slug> [--replace] [--dry-run]
+Usage: python -m app.scripts.import_course_outline <slug> [--replace [--clear-progress]] [--dry-run]
+
+--clear-progress (with --replace; owner decision 14 Dec 2026): learner *lesson progress* on removed lessons no
+longer blocks the replace; those rows are saved in the backup and deleted. Every other learner record
+(notes, bookmarks, ratings, quiz attempts, video tracks...) still refuses the run.
 """
 
 from __future__ import annotations
@@ -43,7 +47,7 @@ import secrets
 import sys
 from collections import Counter
 
-from sqlalchemy import func, inspect, select
+from sqlalchemy import delete, func, inspect, select
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
@@ -288,8 +292,13 @@ async def snapshot(db, course: Course) -> dict:
     }
 
 
-async def backup(db, course: Course) -> str:
-    data = json.dumps(await snapshot(db, course), ensure_ascii=False, indent=1).encode("utf-8")
+async def backup(db, course: Course, progress_lesson_ids: list | None = None) -> str:
+    snap = await snapshot(db, course)
+    if progress_lesson_ids:
+        # --clear-progress: the learner progress rows that are about to be deleted, so they can be restored
+        rows = (await db.scalars(select(LessonProgress).where(LessonProgress.lesson_id.in_(progress_lesson_ids)))).all()
+        snap["lesson_progress"] = [_row(r) for r in rows]
+    data = json.dumps(snap, ensure_ascii=False, indent=1).encode("utf-8")
     stamp = dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%SZ")
     name = f"course-backups/{course.slug}-{stamp}-{secrets.token_hex(6)}.json"
     await asyncio.to_thread(upload_bytes, name, data, "application/json")
@@ -403,7 +412,7 @@ async def _find_recorded(db, rf: dict) -> Lesson | None:
     )
 
 
-async def import_outline(slug: str, *, replace: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print) -> dict:
+async def import_outline(slug: str, *, replace: bool = False, clear_progress: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print) -> dict:
     bundle = bundle if bundle is not None else load_bundle(slug)
     problems = check_bundle(bundle, slug)
     if problems:
@@ -424,6 +433,7 @@ async def import_outline(slug: str, *, replace: bool = False, dry_run: bool = Fa
             section_ids = [s.id for s in plan["sections"]]
             await _lock(db, lesson_ids, quiz_ids, section_ids)
             refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids)
+            progress_n = refs.pop("lesson progress", 0) if clear_progress else 0
             if refs:
                 detail = ", ".join(f"{n} {name}" for name, n in refs.most_common())
                 raise SystemExit(
@@ -436,11 +446,17 @@ async def import_outline(slug: str, *, replace: bool = False, dry_run: bool = Fa
                     + "; ".join(with_video[:20]) + (" ..." if len(with_video) > 20 else ""))
             if dry_run:
                 log(f"dry run: would back up the current structure ({len(course.sections)} sections) to Blob first")
+                if progress_n:
+                    log(f"dry run: would back up and delete {progress_n} lesson progress rows on removed lessons")
             else:
                 # written before anything is removed; if the upload fails the exception aborts the run and
                 # the transaction is rolled back with nothing changed
-                name = await backup(db, course)
+                name = await backup(db, course, lesson_ids if progress_n else None)
                 log(f"backup: {name}")
+            if progress_n:
+                res = await db.execute(delete(LessonProgress).where(LessonProgress.lesson_id.in_(lesson_ids)))
+                log(f"cleared {res.rowcount} lesson progress rows on removed lessons (they are in the backup)")
+                stats["cleared lesson progress"] = res.rowcount
             removed = await apply_removals(db, plan)
             stats.update({f"removed {k}": v for k, v in removed.items()})
             await db.flush()
@@ -636,11 +652,14 @@ def _fill_lesson(lesson: Lesson, spec: dict) -> None:
 def main(argv: list[str]) -> None:
     args = [a for a in argv if not a.startswith("--")]
     flags = {a for a in argv if a.startswith("--")}
-    unknown = flags - {"--replace", "--dry-run"}
+    unknown = flags - {"--replace", "--clear-progress", "--dry-run"}
     if len(args) != 1 or unknown:
-        raise SystemExit("usage: python -m app.scripts.import_course_outline <slug> [--replace] [--dry-run]")
+        raise SystemExit("usage: python -m app.scripts.import_course_outline <slug> [--replace [--clear-progress]] [--dry-run]")
+    if "--clear-progress" in flags and "--replace" not in flags:
+        raise SystemExit("--clear-progress only works with --replace")
     try:
-        asyncio.run(import_outline(args[0], replace="--replace" in flags, dry_run="--dry-run" in flags))
+        asyncio.run(import_outline(args[0], replace="--replace" in flags, clear_progress="--clear-progress" in flags,
+                                   dry_run="--dry-run" in flags))
     except BundleError as e:
         raise SystemExit(str(e)) from e
 

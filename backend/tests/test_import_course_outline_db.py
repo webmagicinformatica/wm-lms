@@ -306,6 +306,55 @@ def test_replace_refuses_when_learners_have_progress(blob):
     run(go)
 
 
+def test_clear_progress_backs_up_then_deletes_progress_and_replaces(blob):
+    async def go():
+        import json
+
+        from sqlalchemy import delete, func, select
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import Lesson
+        from app.models.lesson_progress import LessonProgress
+        from app.models.user import Role, User
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            learner = User(name="Learner", email=f"l-{uuid.uuid4().hex[:8]}@example.com", role=Role.STUDENT)
+            db.add(learner)
+            await db.commit()
+            learner_id = learner.id
+            try:
+                old = await _legacy(db, admin, slug)
+                db.add(LessonProgress(user_id=learner_id, lesson_id=old["lessons"][0]))
+                await db.commit()
+                # a dry run changes nothing
+                await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True, dry_run=True,
+                                     log=lambda *_: None)
+                assert blob == {}
+                assert await db.scalar(select(func.count()).select_from(LessonProgress)
+                                       .where(LessonProgress.user_id == learner_id)) == 1
+                stats = await import_outline(slug, bundle=_bundle(slug), replace=True, clear_progress=True,
+                                             log=lambda *_: None)
+                assert stats["stats"].get("cleared lesson progress") == 1
+                (name, data), = blob.items()
+                saved = json.loads(data)["lesson_progress"]
+                assert [r["lesson_id"] for r in saved] == [str(old["lessons"][0])]
+                assert [r["user_id"] for r in saved] == [str(learner_id)]
+                assert await db.scalar(select(func.count()).select_from(LessonProgress)
+                                       .where(LessonProgress.user_id == learner_id)) == 0
+                assert await db.scalar(select(Lesson).where(Lesson.id == old["lessons"][0])) is None
+            finally:
+                await db.rollback()
+                await db.execute(delete(LessonProgress).where(LessonProgress.user_id == learner_id))
+                await db.execute(delete(User).where(User.id == learner_id))
+                await db.commit()
+                await _cleanup(db, admin)
+
+    run(go)
+
+
 def test_replace_refuses_when_a_lesson_has_a_video_track(blob):
     async def go():
         from app.database import AsyncSessionLocal
