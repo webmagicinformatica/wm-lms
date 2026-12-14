@@ -33,7 +33,8 @@ have a video (run --dry-run first to see them).
 Usage: python -m app.scripts.import_course_outline <slug> [--replace [--clear-progress]] [--dry-run]
 
 --clear-progress (with --replace; owner decision 14 Dec 2026): learner *lesson progress* on removed lessons no
-longer blocks the replace; those rows are saved in the backup and deleted. Every other learner record
+longer blocks the replace; those rows are saved in the backup and deleted (progress on a lesson that is also
+linked from another course stays, like the lesson). Every other learner record
 (notes, bookmarks, ratings, quiz attempts, video tracks...) still refuses the run.
 """
 
@@ -433,7 +434,17 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
             section_ids = [s.id for s in plan["sections"]]
             await _lock(db, lesson_ids, quiz_ids, section_ids)
             refs = await learner_refs(db, lesson_ids, quiz_ids, section_ids)
-            progress_n = refs.pop("lesson progress", 0) if clear_progress else 0
+            progress_ids: list = []
+            progress_n = 0
+            if clear_progress and refs.pop("lesson progress", 0):
+                # only lessons that are really deleted: a lesson also linked from another course stays, and so
+                # does its progress (it still counts there)
+                shared = await _used_elsewhere(db, SectionLesson, SectionLesson.lesson_id, lesson_ids,
+                                               {link.id for link in plan["lesson_links"]})
+                progress_ids = [lid for lid in lesson_ids if lid not in shared]
+                if progress_ids:
+                    progress_n = await db.scalar(select(func.count()).select_from(LessonProgress)
+                                                 .where(LessonProgress.lesson_id.in_(progress_ids)))
             if refs:
                 detail = ", ".join(f"{n} {name}" for name, n in refs.most_common())
                 raise SystemExit(
@@ -451,10 +462,10 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
             else:
                 # written before anything is removed; if the upload fails the exception aborts the run and
                 # the transaction is rolled back with nothing changed
-                name = await backup(db, course, lesson_ids if progress_n else None)
+                name = await backup(db, course, progress_ids if progress_n else None)
                 log(f"backup: {name}")
             if progress_n:
-                res = await db.execute(delete(LessonProgress).where(LessonProgress.lesson_id.in_(lesson_ids)))
+                res = await db.execute(delete(LessonProgress).where(LessonProgress.lesson_id.in_(progress_ids)))
                 log(f"cleared {res.rowcount} lesson progress rows on removed lessons (they are in the backup)")
                 stats["cleared lesson progress"] = res.rowcount
             removed = await apply_removals(db, plan)

@@ -7,7 +7,8 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - **`import_course_outline --replace --clear-progress`** (P9-25): when an old course is replaced by a newly
   generated one, learner lesson progress on lessons that no longer exist is saved in the backup and then
   cleared, instead of blocking the import. Notes, bookmarks, quiz attempts and other learner records still
-  block it. Used for CI/CD with GitHub Actions, where 17 progress rows pointed at the old bootcamp lessons.
+  block it. Progress on a lesson that is also linked from another course is kept, like the lesson. Used for
+  CI/CD with GitHub Actions, where 17 progress rows pointed at the old bootcamp lessons.
 
 ## 13 Dec 2026 (Coming-soon courses show their full plan)
 
