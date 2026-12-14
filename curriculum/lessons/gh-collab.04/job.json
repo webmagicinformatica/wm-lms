@@ -1,0 +1,502 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-65205bc41b6d",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Forks and contributing to open source",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Forks and contributing to open source | Git and GitHub: Zero to Pro",
+    "description": "You will understand what a fork is, how it differs from a branch, and how to contribute to a GitHub repository you cannot push to. The lesson walks through forking, cloning, adding an upstream remote, keeping your fork in sync with the Sync fork button or git fetch upstream, and opening a pull request from your fork. You will also see how CONTRIBUTING files, codes of conduct and good first issue labels help you start well.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #OpenSource #Git #WebMagicInformatica",
+    "tags": [
+      "GitHub fork",
+      "sync a fork on GitHub",
+      "git upstream remote",
+      "pull request from a fork",
+      "contributing to open source",
+      "good first issue",
+      "fork vs branch",
+      "GitHub collaboration",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-collab-forks-and-contributing",
+    "title": "Forks and contributing to open source",
+    "subtitle": "Contribute to a repository you can't push to, and keep your copy up to date",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You find a typo in the documentation of an open source tool you use every day. You'd like to fix it, but you can't push to that repository."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Over the next few minutes, you'll see how forks let you contribute anyway, and how to keep your copy up to date while you work."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A fork is your own copy of someone else's repository, stored on GitHub under your account. You can change it freely, because it's yours."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Think of it as a photocopy of a recipe book. You scribble in your copy, then send the author a neat suggestion, and the author decides whether to use it."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Your fork remembers where it came from. That original repository is called the upstream, and GitHub keeps the link between the two."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "So how is a fork different from a branch? A branch lives inside the same repository, so you need write access to push it. A fork is a separate repository, so you don't."
+      },
+      {
+        "id": "c5",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Your changes travel back like any other proposal, as a pull request. The maintainers, the people who look after the project, review it and then merge it or close it."
+      },
+      {
+        "id": "w1",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "Here's the whole workflow. First, on the upstream repository's page, you click Fork, check the owner and the name, and create the fork."
+      },
+      {
+        "id": "w2",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "Next, you clone your fork, not the original, to your computer or a Codespace. Your fork becomes the remote called origin."
+      },
+      {
+        "id": "w3",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "You make your change on a new branch, and push that branch to origin, which is your fork."
+      },
+      {
+        "id": "w4",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "Finally, you open a pull request from your fork's branch to the upstream repository. Nothing in the original changes until a maintainer merges it."
+      },
+      {
+        "id": "s1",
+        "scene": "setup",
+        "emo": "calm",
+        "text": "On the command line, the first step is an ordinary clone of your fork. Here, your username stands for your own GitHub account.",
+        "cap": "On the command line, the first step is an ordinary clone of your fork. Here, your-username stands for your own GitHub account."
+      },
+      {
+        "id": "s2",
+        "scene": "setup",
+        "emo": "calm",
+        "text": "Then you add a second remote called upstream that points at the original repository, here octo org slash octo app.",
+        "cap": "Then you add a second remote called upstream that points at the original repository, here octo-org/octo-app."
+      },
+      {
+        "id": "s3",
+        "scene": "setup",
+        "emo": "calm",
+        "text": "Run git remote dash v, and you'll see two remotes: origin for your fork, and upstream for the project you're contributing to.",
+        "cap": "Run git remote -v, and you'll see two remotes: origin for your fork, and upstream for the project you're contributing to."
+      },
+      {
+        "id": "s4",
+        "scene": "setup",
+        "emo": "calm",
+        "text": "If you use the GitHub CLI, gh repo fork with the clone option does all of this for you, including the upstream remote.",
+        "cap": "If you use the GitHub CLI, gh repo fork --clone does all of this for you, including the upstream remote.",
+        "say": "If you use the GitHub C L I, G H repo fork with the clone option does all of this for you, including the upstream remote."
+      },
+      {
+        "id": "y1",
+        "scene": "sync",
+        "emo": "calm",
+        "text": "While you work, the upstream project keeps moving. Your fork does not update itself, so you need to sync it."
+      },
+      {
+        "id": "y2",
+        "scene": "sync",
+        "emo": "calm",
+        "text": "The quickest way is on your fork's page on GitHub. Click Sync fork, then Update branch, and GitHub brings your fork's branch up to date with upstream."
+      },
+      {
+        "id": "y3",
+        "scene": "sync",
+        "emo": "calm",
+        "text": "From the terminal, fetch from upstream, switch to main, and merge upstream main with fast forward only.",
+        "cap": "From the terminal, fetch from upstream, switch to main, and merge upstream/main with --ff-only."
+      },
+      {
+        "id": "y4",
+        "scene": "sync",
+        "emo": "calm",
+        "text": "Then push main to origin, so your fork on GitHub matches too, and start each new piece of work on a fresh branch."
+      },
+      {
+        "id": "y5",
+        "scene": "sync",
+        "emo": "calm",
+        "text": "The fast forward only flag is a safety net. It works because you never commit to your fork's main, so main is only ever behind upstream, never different.",
+        "cap": "The --ff-only flag is a safety net. It works because you never commit to your fork's main, so main is only ever behind upstream, never different."
+      },
+      {
+        "id": "p1",
+        "scene": "pr",
+        "emo": "calm",
+        "text": "When your branch is ready, push it to origin. GitHub usually shows a banner offering to compare and open a pull request."
+      },
+      {
+        "id": "p2",
+        "scene": "pr",
+        "emo": "calm",
+        "text": "Check the top of the form. The base repository should be the upstream project and its main branch, and the head should be your fork and your branch."
+      },
+      {
+        "id": "p3",
+        "scene": "pr",
+        "emo": "calm",
+        "text": "Make sure the option that allows edits by maintainers is ticked. It lets maintainers push small fixes to your branch instead of asking you for every change."
+      },
+      {
+        "id": "p4",
+        "scene": "pr",
+        "emo": "calm",
+        "text": "Then respond to review comments. Any new commits you push to the same branch appear in the pull request automatically."
+      },
+      {
+        "id": "h1",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Before you write any code, read the project's house rules. The contributing guide explains how to set up, how to name branches and what a good pull request looks like."
+      },
+      {
+        "id": "h2",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "The code of conduct describes how people are expected to treat each other, and how to report problems."
+      },
+      {
+        "id": "h3",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "To find a place to start, look for issues with the good first issue label. Maintainers use it for small, well described tasks."
+      },
+      {
+        "id": "h4",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "And leave a comment on the issue before you start, so two people don't fix the same thing."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You forked a project a month ago, and its main branch has moved on. You never committed to your fork's main. What's the simplest way to bring it up to date?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Click Sync fork on your fork's page. Pushing to upstream would fail, because you don't have write access there, and pulling from origin only brings back your own stale copy."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a fork is your own copy of a repository, linked to its upstream, and you don't need write access to make one."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You clone your fork as origin, and add the original as upstream."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You sync with the Sync fork button, or fetch upstream and fast forward main."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And your work goes back as a pull request from a branch, after you've read the contributing guide."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before your next contribution, read the contributing guide first, and keep your fork's main branch clean."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Forks and contributing to open source",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "A fork is your own copy",
+        "items": [
+          "A **fork** is your own copy on GitHub",
+          "It stays linked to its **upstream**",
+          "A branch needs **write access**; a fork does not",
+          "Changes go back as a **pull request**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "copy",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "upstream",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "write",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "pull",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "workflow",
+        "template": "diagram",
+        "title": "The fork workflow",
+        "items": [
+          "Upstream repo -> Your fork: Fork",
+          "Your fork -> Your computer: clone",
+          "Your computer -> Your fork: push a branch",
+          "Your fork -> Upstream repo: pull request"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "Fork",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "clone",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "open",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "setup",
+        "template": "code",
+        "title": "Clone your fork and add upstream",
+        "items": [
+          "`origin`: your fork, you can push",
+          "`upstream`: the original project"
+        ],
+        "code": "git clone https://github.com/your-username/octo-app.git\ncd octo-app\n\ngit remote add upstream https://github.com/octo-org/octo-app.git\ngit remote -v",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "clone",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "second",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sync",
+        "template": "code",
+        "title": "Keep your fork in sync",
+        "items": [
+          "Or click **Sync fork** on your fork's page",
+          "Never commit to your fork's **main**"
+        ],
+        "code": "git fetch upstream\ngit switch main\ngit merge --ff-only upstream/main\n\ngit push origin main\n\ngit switch -c fix-readme-typo",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "y3",
+            "keyword": "fetch",
+            "action": "show"
+          },
+          {
+            "line": "y4",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "y4",
+            "keyword": "fresh",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "pr",
+        "template": "bullets",
+        "title": "Opening the pull request",
+        "items": [
+          "Push your branch to **origin**",
+          "Base: upstream `main`; head: your branch",
+          "Tick **allow edits by maintainers**",
+          "Answer **review** comments with new commits"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "base",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "allows",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "review",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rules",
+        "template": "bullets",
+        "title": "Read the house rules first",
+        "items": [
+          "`CONTRIBUTING.md`: how to help",
+          "`CODE_OF_CONDUCT.md`: how to behave",
+          "**good first issue** marks starter tasks",
+          "**Comment** on the issue before you start"
+        ],
+        "cues": [
+          {
+            "line": "h1",
+            "keyword": "contributing",
+            "action": "show"
+          },
+          {
+            "line": "h2",
+            "keyword": "conduct",
+            "action": "show"
+          },
+          {
+            "line": "h3",
+            "keyword": "good",
+            "action": "show"
+          },
+          {
+            "line": "h4",
+            "keyword": "comment",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your fork's main is a month behind upstream. What's the simplest way to update it?",
+        "items": [
+          "Delete the fork and create it again",
+          "Click Sync fork on your fork's page",
+          "Push your fork's main to upstream",
+          "Run git pull origin main in your clone"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Click",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A **fork** is your copy, linked to **upstream**",
+          "Clone the fork as `origin`, add `upstream`",
+          "Sync with the button, or fetch and fast-forward",
+          "Contribute with a **pull request** from a branch"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "fork",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "clone",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "sync",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "pull",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

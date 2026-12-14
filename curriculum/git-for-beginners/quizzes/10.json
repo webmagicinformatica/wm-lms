@@ -1,0 +1,116 @@
+{
+  "section": "Planning and publishing: Projects, Discussions, wikis and Pages",
+  "title": "Planning and publishing: Projects, Discussions, wikis and Pages: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team wants to see which issues are planned for each upcoming iteration, laid out along a timeline. Which Projects view fits best?",
+      "options": [
+        "Table view sorted by the priority field",
+        "Roadmap view laid out by iteration",
+        "Board view with columns grouped by assignee",
+        "Board view with columns grouped by status"
+      ],
+      "correct_index": 1,
+      "explanation": "A roadmap view places items on a timeline using date or iteration fields, so you see when work is planned. A board grouped by status shows how far each item has progressed, but it does not show when the work is scheduled."
+    },
+    {
+      "question": "You want to plan project work in repeating two-week cycles, and you want the current and next cycle to be easy to filter. Which custom field type fits?",
+      "options": [
+        "A single select field with one option per week",
+        "A number field counting weeks from the start",
+        "A date field set on every item by hand",
+        "An iteration field with a two-week duration"
+      ],
+      "correct_index": 3,
+      "explanation": "An iteration field is made for repeating time blocks of a set length. You can filter and group by the current or next iteration. A single select field can hold week names, but it does not understand dates, so you would have to keep the options up to date by hand."
+    },
+    {
+      "question": "You want every new issue opened in `my-site` to appear on your project without you adding it by hand. What should you turn on?",
+      "options": [
+        "The auto-add workflow with a filter for my-site issues",
+        "The built-in workflow that sets status when an item is closed",
+        "A milestone on my-site that is linked to the project",
+        "The project's roadmap view with my-site as the source"
+      ],
+      "correct_index": 0,
+      "explanation": "The auto-add built-in workflow adds new items from a repository that match its filter to the project. The workflow that sets status on close only updates items that are already on the project. It never adds new ones."
+    },
+    {
+      "question": "Someone opens an issue asking for opinions on which colour scheme the site should use. Nothing is broken and there is no agreed task yet. What is the better home for this conversation?",
+      "options": [
+        "Move the conversation onto a new wiki page",
+        "Convert it to a discussion for open conversation",
+        "Label it as a bug so a maintainer looks at it",
+        "Keep it as an issue and add it to the project board"
+      ],
+      "correct_index": 1,
+      "explanation": "Discussions are for open-ended conversation, questions and ideas. Issues are for concrete work that someone can act on and close. Keeping it as an issue would fill your project board with something that is not yet a task."
+    },
+    {
+      "question": "The wiki for `my-org/octo-app` has many pages, and you want to edit them locally with Git. Which command gets you a copy?",
+      "options": [
+        "git clone https://github.com/my-org/octo-app.wiki.git",
+        "git clone --branch wiki https://github.com/my-org/octo-app.git",
+        "git clone https://github.com/my-org/octo-app-wiki.git",
+        "git clone --wiki https://github.com/my-org/octo-app.git"
+      ],
+      "correct_index": 0,
+      "explanation": "A wiki is stored in its own Git repository, and its address is the main repository address ending in `.wiki.git`. The wiki is not a branch of the main repository, so cloning with `--branch wiki` does not work."
+    },
+    {
+      "question": "Your GitHub username is `octo-dev`, and you turn on Pages for your project repository `my-site`. At which address will the site be served?",
+      "options": [
+        "https://pages.github.com/octo-dev/my-site/",
+        "https://my-site.github.io/octo-dev/",
+        "https://octo-dev.github.io/",
+        "https://octo-dev.github.io/my-site/"
+      ],
+      "correct_index": 3,
+      "explanation": "A project site is served under your user address, followed by the repository name as a path. The bare `octo-dev.github.io` address is kept for a user site, which is published from a repository named `octo-dev.github.io`."
+    },
+    {
+      "question": "Your site is built with `npm run build`, which writes the finished pages to a `dist` folder that you do not commit. How should you publish it with Pages?",
+      "options": [
+        "Use GitHub Actions as the source and deploy the build",
+        "Deploy from the main branch root with Jekyll turned off",
+        "Deploy from the main branch and pick the /dist folder",
+        "Deploy from a branch and choose the /docs folder"
+      ],
+      "correct_index": 0,
+      "explanation": "With GitHub Actions as the source, a workflow can run the build step and then deploy its output. Deploying from a branch only publishes files that are already committed, and it only offers the root or the /docs folder, so it cannot publish a build output that you do not commit."
+    },
+    {
+      "question": "In Settings > Pages you add the custom domain `www.example.com`, but the Enforce HTTPS option stays unavailable. What is the most likely reason?",
+      "options": [
+        "HTTPS for custom domains needs a paid GitHub plan first",
+        "DNS isn't set up yet, or the certificate isn't issued yet",
+        "You must first upload your own TLS certificate in Settings",
+        "Pages serves custom domains over plain HTTP only, by design"
+      ],
+      "correct_index": 1,
+      "explanation": "GitHub provides the certificate for a custom domain itself, but only after the domain's DNS record points to Pages. Until that certificate is ready, you cannot turn on Enforce HTTPS. You do not need to upload a certificate of your own."
+    },
+    {
+      "question": "You want security researchers to report vulnerabilities privately, instead of opening public issues. Which file should explain how to do this?",
+      "options": [
+        "CONTRIBUTING.md",
+        "SUPPORT.md",
+        "SECURITY.md",
+        "CODE_OF_CONDUCT.md"
+      ],
+      "correct_index": 2,
+      "explanation": "SECURITY.md is the community health file that tells people how to report vulnerabilities. CONTRIBUTING.md explains how to contribute code and open pull requests, not how to report security problems privately."
+    },
+    {
+      "question": "The organization `my-org` wants one CODE_OF_CONDUCT.md file to apply to all its repositories, without copying the file into each one. Where should the file go?",
+      "options": [
+        "In the organization's Settings under Member privileges",
+        "In a .github folder inside every repository in my-org",
+        "In a public repository named .github owned by my-org",
+        "In the organization profile README on the my-org page"
+      ],
+      "correct_index": 2,
+      "explanation": "Default community health files go in a public repository named `.github` in the organization. Any repository that has no file of its own uses these defaults. Putting a `.github` folder in every repository works, but it means copying the file into each one, which is what the organization wants to avoid."
+    }
+  ]
+}

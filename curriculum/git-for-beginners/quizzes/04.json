@@ -1,0 +1,116 @@
+{
+  "section": "Working with GitHub: remotes, authentication and repositories",
+  "title": "Working with GitHub: remotes, authentication and repositories: Section Quiz",
+  "questions": [
+    {
+      "question": "You clone `my-site` over HTTPS on a new laptop that has no credential helper. When you push, Git asks for a username and password, and GitHub rejects your account password. What is the most likely reason?",
+      "options": [
+        "Your account password is wrong, so you should reset it on github.com",
+        "Two-factor authentication blocks every push made from a terminal",
+        "HTTPS remotes are read-only, so every push has to use SSH instead",
+        "GitHub no longer accepts account passwords for Git over HTTPS"
+      ],
+      "correct_index": 3,
+      "explanation": "GitHub stopped accepting account passwords for Git operations over HTTPS. You sign in through Git Credential Manager or use a personal access token instead. HTTPS remotes can still push once you authenticate this way, so switching to SSH is not required."
+    },
+    {
+      "question": "You have generated an ed25519 key pair with `ssh-keygen`. Which file's contents do you paste into Settings > SSH and GPG keys on GitHub?",
+      "options": [
+        "`~/.ssh/id_ed25519.pub`, the public key",
+        "`~/.ssh/id_ed25519`, the private key",
+        "`~/.ssh/known_hosts`, the trusted hosts list",
+        "`~/.ssh/config`, the client settings file"
+      ],
+      "correct_index": 0,
+      "explanation": "GitHub needs only the public key, the file ending in `.pub`. The private key without the extension must never leave your machine, because anyone who has it can sign in as you."
+    },
+    {
+      "question": "You run `ssh -T git@github.com`. The reply greets you by your username and says GitHub does not provide shell access. What does this tell you?",
+      "options": [
+        "Your SSH key works and GitHub knows which account you are",
+        "Your key is valid but must still be approved in your account settings",
+        "You need to add the `-v` flag to finish the authentication step",
+        "The connection failed because GitHub refused to open a shell session"
+      ],
+      "correct_index": 0,
+      "explanation": "This greeting is the success message: GitHub accepted your key and matched it to your account. The line about shell access only means GitHub does not give you a remote shell. Git operations over SSH will still work."
+    },
+    {
+      "question": "A teammate cloned `my-site` and asks what `origin` means in `git push origin main`. What is the best answer?",
+      "options": [
+        "A protected copy of the repository that GitHub keeps as a backup",
+        "The default name Git gives the remote URL you cloned from",
+        "The default branch on GitHub, which is usually called main",
+        "The first commit in the repository, which every branch starts from"
+      ],
+      "correct_index": 1,
+      "explanation": "`origin` is a short name for the remote repository's URL. Git creates it when you clone, and `git remote -v` shows it. It is not a branch: in this command, `main` is the branch."
+    },
+    {
+      "question": "You create the branch `feature/footer` locally and run `git push -u origin feature/footer`. What does `-u` add compared with a plain push?",
+      "options": [
+        "It makes the new branch the default branch of the GitHub repository",
+        "It forces the push even when the remote branch has newer commits",
+        "It uploads untracked files in the folder along with your commits",
+        "It sets an upstream so a plain `git push` or `git pull` works later"
+      ],
+      "correct_index": 3,
+      "explanation": "`-u` sets `origin/feature/footer` as the upstream (tracking) branch. After that, `git push` and `git pull` need no arguments, and `git status` shows ahead and behind counts. Forcing a push is a different option, `--force`."
+    },
+    {
+      "question": "You want to see what teammates pushed to main before anything changes in your own branch. Which statement about `git fetch` and `git pull` is correct?",
+      "options": [
+        "Fetch and pull do the same thing; pull is just an older command name",
+        "Fetch updates only `origin/main`; pull also merges into your branch",
+        "Fetch works only over SSH, while pull works over both SSH and HTTPS",
+        "Fetch downloads and merges remote commits; pull only downloads them"
+      ],
+      "correct_index": 1,
+      "explanation": "Fetch downloads new commits and updates remote-tracking branches such as `origin/main`, without touching your local branch or working tree. You can inspect them first. Pull is a fetch followed by a merge or rebase, so the first option has the two commands the wrong way round."
+    },
+    {
+      "question": "You commit locally and run `git push`, but GitHub rejects it as a non-fast-forward update. A teammate pushed to main a few minutes ago. What should you do?",
+      "options": [
+        "Push again with `--force` so your version replaces the remote branch",
+        "Integrate their commits with `git pull --rebase`, then push again",
+        "Delete your local clone and clone the repository again from GitHub",
+        "Rename your local branch so it no longer clashes with origin/main"
+      ],
+      "correct_index": 1,
+      "explanation": "The remote branch has commits that your branch does not have. You need to bring those commits in first, then push. A force push would throw away your teammate's work, which is why it is the wrong fix here."
+    },
+    {
+      "question": "Your local main has two new commits, and origin/main has one commit that you don't have. What does `git pull --rebase` do?",
+      "options": [
+        "Creates a merge commit with two parents that joins both lines of work",
+        "Pushes your two commits first, then downloads the remote commit",
+        "Replays your two commits after the remote one, giving a straight line",
+        "Discards your two local commits and resets main to match origin/main"
+      ],
+      "correct_index": 2,
+      "explanation": "With `--rebase`, Git fetches the remote commit and then replays your local commits on top of it. The history stays linear, with no merge commit, and your replayed commits get new hashes. A plain `git pull` with the default merge behaviour is what would create a merge commit."
+    },
+    {
+      "question": "You are creating a repository for a portfolio website. You want anyone to be able to read the code and reuse it with few restrictions. Which setup fits?",
+      "options": [
+        "Public visibility with the MIT License added at creation",
+        "Private visibility with the MIT License added at creation",
+        "Public visibility with no license, since public code is free to reuse",
+        "Internal visibility with a README and a .gitignore template"
+      ],
+      "correct_index": 0,
+      "explanation": "Public visibility lets anyone read the code, and a permissive license such as MIT gives them permission to reuse it. Public code with no license is still under default copyright, so others can view it but have no permission to reuse it."
+    },
+    {
+      "question": "In an issue comment, you want an unchecked task list item that links to issue 12. Which Markdown does that?",
+      "options": [
+        "`[ ] Update footer (see issue:12)`",
+        "`* [x] Update footer (see #12)`",
+        "`- [ ] Update footer (see #12)`",
+        "`- ( ) Update footer (see @12)`"
+      ],
+      "correct_index": 2,
+      "explanation": "A list marker followed by `[ ]` creates an unchecked task list item, and `#12` links automatically to issue 12. `[x]` would show the box already ticked, and `@` mentions a person, not an issue."
+    }
+  ]
+}

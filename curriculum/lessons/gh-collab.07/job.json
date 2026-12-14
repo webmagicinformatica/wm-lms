@@ -1,0 +1,500 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-0a84bd6386a7",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "CODEOWNERS and required reviews",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "CODEOWNERS and required reviews | Git and GitHub: Zero to Pro",
+    "description": "A CODEOWNERS file tells GitHub who owns which paths, so the right people are asked to review every pull request automatically. You will see where the file can live, how its patterns and the last-match-wins rule work, and why teams make better owners than individuals. You will also learn how a ruleset makes code owner review required and why dismissing stale approvals matters.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #CodeReview #WebMagicInformatica",
+    "tags": [
+      "CODEOWNERS file",
+      "GitHub code owners",
+      "require review from code owners",
+      "dismiss stale pull request approvals",
+      "GitHub rulesets",
+      "pull request reviews",
+      "GitHub branch protection",
+      "GitHub collaboration",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-collab-codeowners-required-reviews",
+    "title": "CODEOWNERS and required reviews",
+    "subtitle": "Send every change to the right reviewers, and make their approval count",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A pull request changes the payment code in your repository. It gets approved and merged, but the person who knows that code best never saw it."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You can prevent that. A small file tells GitHub who owns which paths, and a rule makes their review count before anything merges."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A code owners file is a plain text file in your repository. Each line pairs a path pattern with one or more owners.",
+        "cap": "A CODEOWNERS file is a plain text file in your repository. Each line pairs a path pattern with one or more owners."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "When someone opens a pull request, GitHub looks at the changed files and automatically requests a review from their owners."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "For a draft pull request, the request waits until the author marks it ready for review."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "On its own, this is only a request. To make an owner's approval required before merging, you add a rule, as you'll see shortly."
+      },
+      {
+        "id": "l1",
+        "scene": "where",
+        "emo": "calm",
+        "text": "The file is always called code owners, in capital letters, and it can live in one of three places.",
+        "cap": "The file is always called CODEOWNERS, in capital letters, and it can live in one of three places."
+      },
+      {
+        "id": "l2",
+        "scene": "where",
+        "emo": "calm",
+        "text": "In the dot github folder, at the root of the repository, or in the docs folder. GitHub uses the first one it finds, in that order.",
+        "cap": "In the .github folder, at the root of the repository, or in the docs folder. GitHub uses the first one it finds, in that order."
+      },
+      {
+        "id": "l3",
+        "scene": "where",
+        "emo": "calm",
+        "text": "One detail catches many people. The file must be on the base branch, the branch the pull request will merge into."
+      },
+      {
+        "id": "l4",
+        "scene": "where",
+        "emo": "calm",
+        "text": "So a code owners file that exists only on a feature branch does nothing until it's merged into main.",
+        "cap": "So a CODEOWNERS file that exists only on a feature branch does nothing until it's merged into main."
+      },
+      {
+        "id": "k1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a file for an organization called my org. The star on the first line matches every file, so the web team owns anything that no later line matches.",
+        "cap": "Here's a file for an organization called my-org. The star on the first line matches every file, so the web team owns anything that no later line matches."
+      },
+      {
+        "id": "k2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The next lines give the docs folder to the docs team and the API folder to the API team. A leading slash means the folder at the repository root."
+      },
+      {
+        "id": "k3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The last line gives the payments folder to the security team. That works because of one simple rule: when several lines match a file, the last match wins."
+      },
+      {
+        "id": "k4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Patterns follow most gitignore rules, but not all. Negation with an exclamation mark and character ranges in square brackets don't work here.",
+        "say": "Patterns follow most git ignore rules, but not all. Negation with an exclamation mark and character ranges in square brackets don't work here."
+      },
+      {
+        "id": "m1",
+        "scene": "lastmatch",
+        "emo": "calm",
+        "text": "Take a file called charge dot js inside the payments folder. The API line matches it.",
+        "cap": "Take a file called charge.js inside the payments folder. The API line matches it."
+      },
+      {
+        "id": "m2",
+        "scene": "lastmatch",
+        "emo": "calm",
+        "text": "The payments line matches it too, and because that line comes later in the file, it wins."
+      },
+      {
+        "id": "m3",
+        "scene": "lastmatch",
+        "emo": "calm",
+        "text": "So the security team is requested, not the API team. Put general rules at the top and specific ones below them, or the general rule silently takes over."
+      },
+      {
+        "id": "e1",
+        "scene": "teams",
+        "emo": "calm",
+        "text": "Owners can be individual users, but in an organization a team is usually better. People change roles. The team name stays the same."
+      },
+      {
+        "id": "e2",
+        "scene": "teams",
+        "emo": "calm",
+        "text": "Both users and teams must have write access to the repository, and a team must be visible. Otherwise, GitHub ignores that owner."
+      },
+      {
+        "id": "e3",
+        "scene": "teams",
+        "emo": "calm",
+        "text": "When a team owns a path, its members see the request, and an approval from any one member counts as the code owner's approval."
+      },
+      {
+        "id": "e4",
+        "scene": "teams",
+        "emo": "calm",
+        "text": "If a line has invalid syntax, GitHub skips it. Open the file on github dot com and any errors are highlighted.",
+        "cap": "If a line has invalid syntax, GitHub skips it. Open the file on github.com and any errors are highlighted."
+      },
+      {
+        "id": "s1",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "To turn the request into a requirement, open your repository's settings, then Rules, then Rulesets, and edit the ruleset that targets your main branch."
+      },
+      {
+        "id": "s2",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "Turn on require a pull request before merging, and expand its options."
+      },
+      {
+        "id": "s3",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "Tick require review from code owners. Now a pull request that changes owned files can't merge until an owner of those files approves.",
+        "cap": "Tick Require review from Code Owners. Now a pull request that changes owned files can't merge until an owner of those files approves."
+      },
+      {
+        "id": "s4",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "If it changes files with different owners, it needs an approval from an owner of each."
+      },
+      {
+        "id": "s5",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "Then tick dismiss stale pull request approvals when new commits are pushed. Without it, someone can get an approval and then push a different change on top.",
+        "cap": "Then tick Dismiss stale pull request approvals when new commits are pushed. Without it, someone can get an approval and then push a different change on top."
+      },
+      {
+        "id": "s6",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "With it, a new push clears the old approval, and the owners review again. Classic branch protection rules offer the same two options."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Near the top of your file, the payments folder belongs to the security team. Further down, the API folder belongs to the API team. Who owns charge dot js in the payments folder?",
+        "cap": "Quick question. Near the top of your file, the payments folder belongs to the security team. Further down, the API folder belongs to the API team. Who owns charge.js in the payments folder?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The API team. Both lines match, and the API line comes last, so it wins. To fix it, move the payments line below the API line."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a code owners file maps paths to owners, and GitHub requests their review automatically.",
+        "cap": "So, a CODEOWNERS file maps paths to owners, and GitHub requests their review automatically."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "It lives in the dot github folder, the root or the docs folder, on the branch you merge into, and the last matching line wins.",
+        "cap": "It lives in the .github folder, the root or the docs folder, on the branch you merge into, and the last matching line wins."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A ruleset makes code owner review required, and dismissing stale approvals means every new push gets reviewed again."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "When you write your own file, put the broad rules first and the specific ones last, then open it on GitHub to check for errors."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "CODEOWNERS and required reviews",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What a CODEOWNERS file does",
+        "items": [
+          "Maps **paths** to owners",
+          "Owners are **requested** automatically",
+          "A **rule** makes their approval required"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "pairs",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "automatically",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "rule",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "where",
+        "template": "bullets",
+        "title": "Where the file lives",
+        "items": [
+          "`.github/CODEOWNERS`",
+          "`CODEOWNERS` at the root",
+          "`docs/CODEOWNERS`",
+          "Must be on the **base branch**"
+        ],
+        "cues": [
+          {
+            "line": "l2",
+            "keyword": "dot",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "root",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "docs",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "base",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "An example file",
+        "items": [
+          "Owners: **@user** or **@org/team**",
+          "The **last** matching line wins"
+        ],
+        "code": "# Default owners for everything\n*                @my-org/web-team\n\n# Folders at the repository root\n/docs/           @my-org/docs-team\n/api/            @my-org/api-team\n\n# A more specific path, listed last\n/api/payments/   @my-org/security-team",
+        "language": "text",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "star",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "docs",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "payments",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "lastmatch",
+        "template": "diagram",
+        "title": "Order matters: the last match wins",
+        "items": [
+          "api/payments/charge.js -> /api/: matches",
+          "api/payments/charge.js -> /api/payments/: matches, listed last",
+          "/api/payments/ -> security team: owner"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "matches",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "payments",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "security",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "teams",
+        "template": "bullets",
+        "title": "Teams as owners",
+        "items": [
+          "Use **@org/team** instead of people",
+          "Owners need **write** access",
+          "Any one member's **approval** counts",
+          "Invalid lines are **skipped**"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "team",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "write",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "member",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "skips",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rule",
+        "template": "bullets",
+        "title": "Make the review required",
+        "items": [
+          "Settings > Rules > **Rulesets**",
+          "Require a **pull request** before merging",
+          "Require review from **Code Owners**",
+          "**Dismiss stale** approvals on new pushes"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "Rulesets",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "owners",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "stale",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "/api/payments/ (security team) is above /api/ (API team). Who owns api/payments/charge.js?",
+        "items": [
+          "The security team only",
+          "The API team only",
+          "Both teams, and both must approve",
+          "No one, because the lines conflict"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "API",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "CODEOWNERS maps **paths** to owners",
+          "It lives in `.github/`, the root or `docs/` on the **base branch**",
+          "The **last** matching line wins",
+          "A ruleset makes owner review **required**",
+          "Dismiss **stale** approvals on new pushes"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "maps",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "lives",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "last",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "ruleset",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "stale",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

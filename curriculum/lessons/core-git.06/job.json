@@ -1,0 +1,463 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-295c260b9603",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Pull requests and code review",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Pull requests and code review | Git and GitHub: Zero to Pro",
+    "description": "A pull request asks to merge one branch into another and gives your team a place to discuss, review and check the change before it lands. You will follow the full flow from pushing a branch to merging, learn the three review states, and see how a merge commit differs from squash and merge.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #Git #CodeReview #WebMagicInformatica",
+    "tags": [
+      "GitHub pull request",
+      "how to open a pull request",
+      "code review on GitHub",
+      "approve or request changes",
+      "squash and merge",
+      "merge commit vs squash",
+      "Git branches",
+      "GitHub collaboration",
+      "Git and GitHub basics",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-git-pull-requests-code-review",
+    "title": "Pull requests and code review",
+    "subtitle": "Open a pull request, review it and merge it with a clear history",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've fixed a bug on your own branch, and it works on your machine. But before it reaches the main branch, how does anyone else see it, discuss it and agree that it's ready?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "On GitHub, the answer is a pull request. Here's how you open one, review one and merge it with a clear history."
+      },
+      {
+        "id": "w1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "A pull request is a request to merge the commits on one branch into another branch, usually main."
+      },
+      {
+        "id": "w2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "The branch with your work is called the compare branch, or head. The branch you want to change is called the base."
+      },
+      {
+        "id": "w3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Around that request, your team gets a page to discuss the change, comment on single lines and approve it."
+      },
+      {
+        "id": "w4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Automated checks, such as tests, can run on the same page, so problems show up before anything is merged."
+      },
+      {
+        "id": "w5",
+        "scene": "what",
+        "emo": "calm",
+        "text": "And afterwards, the pull request stays as a record of what changed and why. Git itself has no pull requests. They're a feature of the hosting service, and GitLab calls the same idea a merge request."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here's the usual flow. You create a branch, make small commits, and push the branch to GitHub."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "GitHub then offers to compare and open a pull request. You choose the base branch, write a title, and explain what you changed and why."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Reviewers read the changes and leave comments."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "If they ask for a fix, you don't open a new pull request. You push more commits to the same branch, and the pull request updates itself."
+      },
+      {
+        "id": "f5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Once the review is approved and the checks pass, someone merges it, and the branch can be deleted."
+      },
+      {
+        "id": "f6",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Every step is visible on the pull request page, on tabs called Conversation, Commits, Checks and Files changed."
+      },
+      {
+        "id": "v1",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Reviewing happens on the Files changed tab. You can click any line to comment on it, and gather your comments into one review."
+      },
+      {
+        "id": "v2",
+        "scene": "review",
+        "emo": "calm",
+        "text": "When you submit the review, you pick one of three states. Comment gives feedback without a decision."
+      },
+      {
+        "id": "v3",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Approve says the change is ready to merge. Request changes says something must be fixed first."
+      },
+      {
+        "id": "v4",
+        "scene": "review",
+        "emo": "calm",
+        "text": "One rule surprises people: you can't approve your own pull request. You can comment on it, but approval has to come from someone else."
+      },
+      {
+        "id": "v5",
+        "scene": "review",
+        "emo": "calm",
+        "text": "If you're the author, reply to each comment, push your fixes, and ask the reviewer to look again."
+      },
+      {
+        "id": "v6",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Good reviews are about the code, not the person. Be specific, ask questions rather than give orders, and keep each pull request small enough to read in one sitting."
+      },
+      {
+        "id": "k1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a small example. You create a branch called fix slash footer link, stage the file you changed, and commit it with a clear message.",
+        "cap": "Here's a small example. You create a branch called fix/footer-link, stage the file you changed, and commit it with a clear message."
+      },
+      {
+        "id": "k2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then you push the branch and set its upstream, so Git knows where it lives on GitHub."
+      },
+      {
+        "id": "k3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Finally, you open the pull request. You can use the green button on GitHub, or the GitHub CLI, as shown here."
+      },
+      {
+        "id": "k4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The body says Closes number twelve. When this pull request is merged into the default branch, issue twelve closes by itself.",
+        "cap": "The body says Closes #12. When this pull request is merged into the default branch, issue #12 closes by itself."
+      },
+      {
+        "id": "m1",
+        "scene": "methods",
+        "emo": "calm",
+        "text": "When you merge, GitHub asks how. Create a merge commit keeps every commit from the branch and adds a merge commit that joins the two."
+      },
+      {
+        "id": "m2",
+        "scene": "methods",
+        "emo": "calm",
+        "text": "Squash and merge combines all the branch's commits into one new commit on main. Many teams like it, because main then reads as one clean line per change."
+      },
+      {
+        "id": "m3",
+        "scene": "methods",
+        "emo": "calm",
+        "text": "There's also rebase and merge, which replays each commit on top of main without a merge commit. The repository settings decide which options your team can use."
+      },
+      {
+        "id": "m4",
+        "scene": "methods",
+        "emo": "calm",
+        "text": "Whichever method you use, delete the branch once it's merged. The pull request page keeps the full conversation, so nothing is lost."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A reviewer asks you to fix a typo in your open pull request. What should you do?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Push a new commit to the same branch. The pull request follows the branch, so it updates itself, and the reviewer sees the new commit."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a pull request asks to merge your branch into a base branch, with a page for discussion and checks."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Reviewers comment, approve or request changes, and authors can't approve their own work."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Fixes go to the same branch, and squash and merge keeps main to one clean commit per change."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a test repository: open one small pull request, review it line by line, and merge it with squash."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Pull requests and code review",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What a pull request is",
+        "items": [
+          "A request to merge **one branch** into another",
+          "A place to **discuss** and review the change",
+          "Runs **checks** before anything merges",
+          "Leaves a **record** of why it changed"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "commits",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "discuss",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "checks",
+            "action": "show"
+          },
+          {
+            "line": "w5",
+            "keyword": "record",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "From branch to merge",
+        "items": [
+          "Branch -> Push: commits",
+          "Push -> Pull request: open",
+          "Pull request -> Review: comments",
+          "Review -> Pull request: new commits",
+          "Review -> Merge: approved"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "open",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "Reviewers",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "same",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "merges",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "template": "bullets",
+        "title": "Three ways to finish a review",
+        "items": [
+          "**Comment**: feedback, no decision",
+          "**Approve**: ready to merge",
+          "**Request changes**: fix before merging",
+          "Authors **cannot approve** their own pull request"
+        ],
+        "cues": [
+          {
+            "line": "v2",
+            "keyword": "Comment",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "Approve",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "Request",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "approve",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Open a pull request",
+        "items": [
+          "`Closes #12` links and closes the issue",
+          "Push more commits to update the PR"
+        ],
+        "code": "git switch -c fix/footer-link\ngit add footer.html\ngit commit -m \"Fix broken link in footer\"\n\ngit push -u origin fix/footer-link\n\ngh pr create --base main --title \"Fix broken link in footer\" --body \"Closes #12\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "open",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "methods",
+        "template": "compare",
+        "title": "Merge commit vs squash and merge",
+        "items": [
+          "Merge commit | Squash and merge",
+          "Keeps every commit | Combines into one commit",
+          "Adds a merge commit | Adds one new commit on main",
+          "Full detail of the branch | One clean line per change"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "keeps",
+            "action": "show"
+          },
+          {
+            "line": "m1",
+            "keyword": "adds",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "clean",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A reviewer asks you to fix a typo in your open pull request. What should you do?",
+        "items": [
+          "Open a new pull request for the fix",
+          "Push a new commit to the same branch",
+          "Commit the fix directly to main",
+          "Close the pull request and reopen it"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Push",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A pull request asks to merge **head** into **base**",
+          "Reviewers **comment**, **approve** or **request changes**",
+          "Fixes go to the **same branch**",
+          "**Squash** gives one clean commit per change"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "merge",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Reviewers",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Fixes",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "squash",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

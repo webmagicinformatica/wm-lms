@@ -1,0 +1,448 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-91d83d75cb21",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Merge conflicts, calmly",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Merge conflicts, calmly | Git and GitHub: Zero to Pro",
+    "description": "A merge conflict happens when two branches change the same lines in different ways, and Git stops so you can decide what the file should say. You will learn to read the conflict markers, resolve the file, mark it with git add and finish the merge with git commit. You will also see how to check for leftover markers with git diff --check and how to back out safely with git merge --abort.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #VersionControl #WebMagicInformatica",
+    "tags": [
+      "git merge conflict",
+      "resolve merge conflict",
+      "git conflict markers",
+      "git merge abort",
+      "git diff check",
+      "git branches and merging",
+      "git tutorial for beginners",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-git-merge-conflicts",
+    "title": "Merge conflicts, calmly",
+    "subtitle": "Why Git stops, how to read the markers, and how to finish safely",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You merge a branch, and instead of the usual quiet success, Git prints the word conflict and stops. Your file now contains strange arrows and equals signs."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "It looks alarming, but nothing is broken. In the next few minutes, you'll see why this happens, how to read what Git is telling you, and how to finish the merge and check your work."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "A merge conflict happens when two branches change the same lines of the same file, in different ways, since the point where they split."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "If the changes touch different lines, even in the same file, Git combines them automatically. It only stops when it can't know which version you want."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Another common case is when one branch edits a file and the other branch deletes it. Git can't guess whether the file should stay."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Conflicts only happen in a three-way merge. A fast-forward just moves the branch pointer, so there is nothing to combine and nothing to conflict."
+      },
+      {
+        "id": "w5",
+        "scene": "why",
+        "emo": "calm",
+        "text": "So Git is not failing here. It's being careful, and handing the decision to you, because only you know what the file should say."
+      },
+      {
+        "id": "s1",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "When a merge stops, Git has already done as much as it can. Every file it could combine is staged, and the merge is left in progress."
+      },
+      {
+        "id": "s2",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Run git status first. Under Unmerged paths, it lists each conflicted file as both modified."
+      },
+      {
+        "id": "s3",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Open each file, find the conflict markers, and edit the text until it says what you really want. Then delete the marker lines themselves."
+      },
+      {
+        "id": "s4",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Next, run git add on the file. For a conflict, this doesn't just stage it. It tells Git the conflict is resolved."
+      },
+      {
+        "id": "s5",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "If several files conflict, repeat the edit and add steps for each one. Git status shows you which ones are still unmerged."
+      },
+      {
+        "id": "s6",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Finally, run git commit. Git has already prepared a merge message for you, so you can usually accept it and save."
+      },
+      {
+        "id": "k1",
+        "scene": "markers",
+        "emo": "calm",
+        "text": "Here's an example. On main, the heading of README dot md was changed to Team Handbook. On a branch called feature rename, the same heading became Project Guide.",
+        "cap": "Here's an example. On main, the heading of README.md was changed to Team Handbook. On a branch called feature/rename, the same heading became Project Guide.",
+        "say": "Here's an example. On main, the heading of read me dot M D was changed to Team Handbook. On a branch called feature rename, the same heading became Project Guide."
+      },
+      {
+        "id": "k2",
+        "scene": "markers",
+        "emo": "calm",
+        "text": "When you merge that branch into main, Git reports a content conflict in README dot md and stops.",
+        "cap": "When you merge that branch into main, Git reports a content conflict in README.md and stops.",
+        "say": "When you merge that branch into main, Git reports a content conflict in read me dot M D and stops."
+      },
+      {
+        "id": "k3",
+        "scene": "markers",
+        "emo": "calm",
+        "text": "Open the file and you'll see three markers. The line of less-than signs starts your side, labelled HEAD, which is the branch you're on."
+      },
+      {
+        "id": "k4",
+        "scene": "markers",
+        "emo": "calm",
+        "text": "The line of equals signs divides the two versions. Below it is the incoming side, and the line of greater-than signs ends it, with the other branch's name."
+      },
+      {
+        "id": "k5",
+        "scene": "markers",
+        "emo": "calm",
+        "text": "To resolve it, you might keep one side, keep both, or write something new, such as Team Guide. What matters is that the markers are gone and the result makes sense."
+      },
+      {
+        "id": "f1",
+        "scene": "finish",
+        "emo": "calm",
+        "text": "Before you stage anything, check your work. Two quick commands help."
+      },
+      {
+        "id": "f2",
+        "scene": "finish",
+        "emo": "calm",
+        "text": "Git diff dash dash check warns about leftover conflict markers, and git grep searches the files for the marker text. No output from either is good news.",
+        "cap": "git diff --check warns about leftover conflict markers, and git grep searches the files for the marker text. No output from either is good news."
+      },
+      {
+        "id": "f3",
+        "scene": "finish",
+        "emo": "calm",
+        "text": "Then stage the file and commit. The dash dash no edit option accepts the merge message Git prepared.",
+        "cap": "Then stage the file and commit. The --no-edit option accepts the merge message Git prepared."
+      },
+      {
+        "id": "f4",
+        "scene": "finish",
+        "emo": "calm",
+        "text": "Finally, look at the graph. You should see a merge commit with two parents. If the project has tests or a page to open, run them before you push."
+      },
+      {
+        "id": "c1",
+        "scene": "choice",
+        "emo": "calm",
+        "text": "You always have a second choice. If the conflict is bigger than you expected, run git merge dash dash abort.",
+        "cap": "You always have a second choice. If the conflict is bigger than you expected, run git merge --abort."
+      },
+      {
+        "id": "c2",
+        "scene": "choice",
+        "emo": "calm",
+        "text": "That puts your branch back exactly as it was before the merge started, so you can talk to a teammate and try again later."
+      },
+      {
+        "id": "c3",
+        "scene": "choice",
+        "emo": "calm",
+        "text": "If you do understand both changes, finishing is usually quick. Edit, add and commit, and the merge is complete."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You edit a conflicted file, run git add and git commit, but you forgot to delete the conflict markers. What happens?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The markers are committed as part of the file. Git trusts git add as your signal that a file is resolved, which is why you run git diff dash dash check before you stage.",
+        "cap": "The markers are committed as part of the file. Git trusts git add as your signal that a file is resolved, which is why you run git diff --check before you stage."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a conflict means both branches changed the same lines, and Git wants you to decide."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The markers show your side under HEAD, then the incoming side after the equals signs."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "To finish, edit the file, remove the markers, run git add, then git commit."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Check for leftover markers before you stage, and remember that git merge dash dash abort lets you back out.",
+        "cap": "Check for leftover markers before you stage, and remember that git merge --abort lets you back out."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it yourself: make the same line different on two branches in a small practice repository, then do one merge you finish and one you abort."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Merge conflicts, calmly",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why a conflict happens",
+        "items": [
+          "Both branches changed the **same lines**",
+          "Git merges **different lines** on its own",
+          "One side **edited**, the other **deleted**",
+          "A **fast-forward** never conflicts"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "same",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "different",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "deletes",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "moves",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "steps",
+        "template": "diagram",
+        "title": "What to do, step by step",
+        "items": [
+          "Merge stops -> git status: find the files",
+          "git status -> Edit file: remove markers",
+          "Edit file -> git add: mark resolved",
+          "git add -> git commit: finish the merge"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "status",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "edit",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "add",
+            "action": "show"
+          },
+          {
+            "line": "s6",
+            "keyword": "commit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "markers",
+        "template": "code",
+        "title": "Reading the conflict markers",
+        "items": [
+          "`HEAD`: the branch you are on",
+          "After `=======`: the **incoming** branch"
+        ],
+        "code": "$ git merge feature/rename\nCONFLICT (content): Merge conflict in README.md\n\n<<<<<<< HEAD\n# Team Handbook\n=======\n# Project Guide\n>>>>>>> feature/rename",
+        "language": "text",
+        "cues": [
+          {
+            "line": "k2",
+            "keyword": "reports",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "markers",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "finish",
+        "template": "code",
+        "title": "Finish and verify",
+        "items": [
+          "No output means **no markers** left",
+          "`--no-edit` keeps the merge message",
+          "Look for a **merge commit**"
+        ],
+        "code": "$ git diff --check\n$ git grep -n '<<<<<<<'\n\n$ git add README.md\n$ git commit --no-edit\n\n$ git log --oneline --graph",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "check",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "stage",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "graph",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "choice",
+        "template": "compare",
+        "title": "Finish or back out",
+        "items": [
+          "Finish the merge | Back out",
+          "Edit, then `git add` | Run `git merge --abort`",
+          "`git commit` records the result | Branch is as it was before",
+          "You understand both sides | You need to ask first"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "abort",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "back",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "understand",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You committed a resolved file but left the conflict markers in. What happens?",
+        "items": [
+          "Git refuses to commit until they are gone",
+          "The markers are committed as part of the file",
+          "Git removes the markers automatically",
+          "The merge is aborted and the file restored"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "markers",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Conflicts come from **same-line** changes on both branches",
+          "`HEAD` is your side; the incoming side follows `=======`",
+          "Edit, remove markers, `git add`, `git commit`",
+          "Check with `git diff --check`; back out with `git merge --abort`"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "conflict",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "markers",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "finish",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "leftover",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

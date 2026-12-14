@@ -1,0 +1,540 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-7ea837e3473d",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Interactive rebase: squash, reword, reorder and fixup",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Interactive rebase: squash, reword, reorder and fixup | Git and GitHub: Zero to Pro",
+    "description": "Learn how to use git rebase -i to turn a messy branch into a few clear commits before review. You will see how the todo list works, what pick, reword, squash, fixup and drop do, and how git commit --fixup with --autosquash places fixes automatically. You will also learn how to continue or abort a rebase when it stops on a conflict.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitRebase #WebMagicInformatica",
+    "tags": [
+      "git rebase interactive",
+      "git squash commits",
+      "git fixup autosquash",
+      "git reword commit message",
+      "git rebase continue abort",
+      "clean git history",
+      "git rebase tutorial",
+      "git for beginners",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-interactive-rebase",
+    "title": "Interactive rebase: squash, reword, reorder and fixup",
+    "subtitle": "Turn a messy branch into a few clear commits before review",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your contact page works, and your branch has eight commits. Their messages say wip, fix typo, forgot a file, and fix typo again."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Before anyone reviews it, you can turn those eight commits into three clear ones. The tool for that is interactive rebase."
+      },
+      {
+        "id": "c1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "A reviewer reads your commits as well as your code. Small, clear commits tell the story of a change, and messy ones hide it."
+      },
+      {
+        "id": "c2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Think of tidying a photo album before you share it. You remove the blurry shots, merge the duplicates and fix the captions."
+      },
+      {
+        "id": "c3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Interactive rebase does the same for commits. It replays them one by one, and every commit it touches comes out with a new hash."
+      },
+      {
+        "id": "c4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "That is why you tidy before others have copies. Once a teammate has built on your commits, rewriting them causes trouble for that teammate."
+      },
+      {
+        "id": "d1",
+        "scene": "todo",
+        "emo": "calm",
+        "text": "You start with git rebase dash i, followed by HEAD tilde eight. That means the last eight commits on your current branch.",
+        "cap": "You start with git rebase -i, followed by HEAD~8. That means the last eight commits on your current branch.",
+        "say": "You start with git rebase dash i, followed by head tilde eight. That means the last eight commits on your current branch."
+      },
+      {
+        "id": "d2",
+        "scene": "todo",
+        "emo": "calm",
+        "text": "Git opens a file called the to-do list in your editor. It has one line per commit, with the oldest at the top, which is the reverse of git log.",
+        "cap": "Git opens a file called the todo list in your editor. It has one line per commit, with the oldest at the top, which is the reverse of git log."
+      },
+      {
+        "id": "d3",
+        "scene": "todo",
+        "emo": "calm",
+        "text": "Each line starts with a command, then the short hash and the subject. You change the commands, and you can move lines up or down."
+      },
+      {
+        "id": "d4",
+        "scene": "todo",
+        "emo": "calm",
+        "text": "When you save and close the file, Git replays the commits from top to bottom, applying each command as it goes."
+      },
+      {
+        "id": "m1",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Pick keeps a commit exactly as it is. Every line starts as pick, so saving the list unchanged leaves your commits as they were."
+      },
+      {
+        "id": "m2",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Reword keeps the changes, but stops so you can edit the commit message."
+      },
+      {
+        "id": "m3",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Squash melds a commit into the one above it, and opens the editor so you can combine the two messages."
+      },
+      {
+        "id": "m4",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Fixup also melds a commit into the one above it, but it throws away its own message and keeps the earlier one."
+      },
+      {
+        "id": "m5",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Drop removes a commit completely. And to reorder commits, you simply move their lines in the file."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here is the contact page branch with its eight messy commits. You run the command, and the to-do list appears.",
+        "cap": "Here is the contact page branch with its eight messy commits. You run the command, and the todo list appears."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The first three become one. The wip commit stays as pick, the next one is squashed into it, and the typo fix joins them as a fixup."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The validation commit stays as pick, and the forgotten file joins it with a fixup, so no editor opens for it."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "For the styling work, reword lets you replace a vague subject, and the two small fixes after it become fixups."
+      },
+      {
+        "id": "e5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Save and close. Git asks for the combined message of the squash, then the new subject for the reword. Your eight commits are now three."
+      },
+      {
+        "id": "f1",
+        "scene": "autosquash",
+        "emo": "calm",
+        "text": "Sometimes you spot a problem after you have committed more work on top. Say the validation commit missed a check."
+      },
+      {
+        "id": "f2",
+        "scene": "autosquash",
+        "emo": "calm",
+        "text": "Stage the fix, then run git commit with the fixup option and the hash of the commit it belongs to. Git marks the new commit as a fixup for that target.",
+        "cap": "Stage the fix, then run git commit --fixup with the hash of the commit it belongs to. Git marks the new commit as a fixup for that target."
+      },
+      {
+        "id": "f3",
+        "scene": "autosquash",
+        "emo": "calm",
+        "text": "Later, run interactive rebase with the autosquash option. Git moves each fixup commit under its target and sets its command to fixup for you."
+      },
+      {
+        "id": "f4",
+        "scene": "autosquash",
+        "emo": "calm",
+        "text": "You only check the list, save and close. To make this the default, set rebase dot autoSquash to true in your Git config.",
+        "cap": "You only check the list, save and close. To make this the default, set rebase.autoSquash to true in your Git config.",
+        "say": "You only check the list, save and close. To make this the default, set rebase dot auto squash to true in your Git config."
+      },
+      {
+        "id": "k1",
+        "scene": "conflicts",
+        "emo": "calm",
+        "text": "Because Git replays commits one at a time, a squash or a reorder can conflict. When that happens, the rebase stops at that commit."
+      },
+      {
+        "id": "k2",
+        "scene": "conflicts",
+        "emo": "calm",
+        "text": "Open the conflicted files, fix the markers just as you would in a merge, and stage them with git add."
+      },
+      {
+        "id": "k3",
+        "scene": "conflicts",
+        "emo": "calm",
+        "text": "Then run git rebase continue, and Git carries on with the rest of the list.",
+        "cap": "Then run git rebase --continue, and Git carries on with the rest of the list."
+      },
+      {
+        "id": "k4",
+        "scene": "conflicts",
+        "emo": "calm",
+        "text": "If it all goes wrong, git rebase abort puts the branch back exactly as it was before you started.",
+        "cap": "If it all goes wrong, git rebase --abort puts the branch back exactly as it was before you started."
+      },
+      {
+        "id": "k5",
+        "scene": "conflicts",
+        "emo": "calm",
+        "text": "And even after a finished rebase, git reflog still lists your old commits, so you can always get back to them.",
+        "say": "And even after a finished rebase, git ref log still lists your old commits, so you can always get back to them."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. In the to-do list, you want a typo fix folded into the commit above it, keeping only the earlier message and with no editor opening. Which command do you use?",
+        "cap": "Quick question. In the todo list, you want a typo fix folded into the commit above it, keeping only the earlier message and with no editor opening. Which command do you use?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is fixup. It melds the commit into the one above and discards its own message. Squash would also meld it, but it opens the editor to combine both messages."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, git rebase dash i opens a to-do list of your recent commits, oldest first.",
+        "cap": "So, git rebase -i opens a todo list of your recent commits, oldest first."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Squash and fixup meld commits together, reword fixes a message, drop removes one, and moving lines reorders them."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Commit later fixes with the fixup option, and autosquash puts them in place for you."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "When a conflict stops the rebase, fix it and continue, or abort to start again."
+      },
+      {
+        "id": "r5",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And tidy only commits that nobody else has yet, because every rewritten commit gets a new hash."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at merge versus rebase, and how to force-push a rewritten branch safely."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Interactive rebase: squash, reword, reorder and fixup",
+        "items": [
+          "Turn a messy branch into a few clear commits"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Tidy before you share",
+        "items": [
+          "Clear history is easier to **review**",
+          "Like tidying a **photo album**",
+          "Rewritten commits get **new hashes**",
+          "Only rewrite what you **haven't shared**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "reviewer",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "album",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "hash",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "copies",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "todo",
+        "template": "diagram",
+        "title": "How the todo list works",
+        "items": [
+          "git rebase -i HEAD~8 -> Todo list: opens in your editor",
+          "Todo list -> Edit commands: oldest at the top",
+          "Edit commands -> Save and close",
+          "Save and close -> New commits: Git replays"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "rebase",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "change",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "save",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "replays",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "commands",
+        "template": "bullets",
+        "title": "The commands you will use",
+        "items": [
+          "`pick`: keep the commit as it is",
+          "`reword`: keep it, edit the **message**",
+          "`squash`: meld into the one above, **combine** messages",
+          "`fixup`: meld into the one above, keep the **earlier** message",
+          "`drop`: remove it; move lines to **reorder**"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "Pick",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Reword",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "Squash",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "Fixup",
+            "action": "show"
+          },
+          {
+            "line": "m5",
+            "keyword": "Drop",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Eight commits into three",
+        "items": [
+          "Oldest commit at the **top**",
+          "Result: **three** clear commits"
+        ],
+        "code": "$ git rebase -i HEAD~8\n\npick 1a2b3c4 wip contact\nsquash 2b3c4d5 Add contact page\nfixup 3c4d5e6 Fix typo\n\npick 4d5e6f7 Add form validation\nfixup 5e6f7a8 Forgot a file\n\nreword 6f7a8b9 style form\nfixup 7a8b9c0 wip\nfixup 8b9c0d1 Fix typo again",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "command",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "squashed",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "validation",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "styling",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "autosquash",
+        "template": "code",
+        "title": "Fix it later with fixup and autosquash",
+        "items": [
+          "`--fixup=<hash>` marks the **target**",
+          "`--autosquash` lines it up for you"
+        ],
+        "code": "$ git add contact.js\n$ git commit --fixup=0d1e2f3\n\n$ git rebase -i --autosquash HEAD~3",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "Stage",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "autosquash",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "conflicts",
+        "template": "bullets",
+        "title": "When a rebase stops",
+        "items": [
+          "Git **stops** at the commit that conflicts",
+          "Fix the files, then `git add`",
+          "`git rebase --continue` to carry on",
+          "`git rebase --abort` to go back to the start"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "stops",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "stage",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "continue",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "abort",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Which command folds a typo fix into the commit above and keeps only the earlier message?",
+        "items": [
+          "`squash`",
+          "`fixup`",
+          "`reword`",
+          "`drop`"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "fixup",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`git rebase -i HEAD~n` opens the **todo list**",
+          "Squash and fixup **meld**; reword fixes messages",
+          "`--fixup` plus `--autosquash` places fixes for you",
+          "On a conflict: `--continue` or `--abort`",
+          "Only rewrite commits you **haven't shared**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "opens",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Squash",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "autosquash",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "conflict",
+            "action": "show"
+          },
+          {
+            "line": "r5",
+            "keyword": "tidy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: merge vs rebase, and force-pushing safely"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

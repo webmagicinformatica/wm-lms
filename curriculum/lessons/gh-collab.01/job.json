@@ -1,0 +1,491 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-b80879ec386f",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Issues: labels, assignees, milestones and templates",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Issues: labels, assignees, milestones and templates | Git and GitHub: Zero to Pro",
+    "description": "A good GitHub issue lets someone start work without asking you questions. You will see what to put in an issue, how labels, assignees and milestones organise work, and how issue forms in the .github/ISSUE_TEMPLATE folder make good reports the default. You will also learn how closing keywords such as Closes #12 close an issue when the fix reaches the default branch.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #Git #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub issue forms",
+      "GitHub issue templates",
+      "GitHub closing keywords",
+      "GitHub labels and milestones",
+      "GitHub issues tutorial",
+      "GitHub collaboration",
+      "Git and GitHub for beginners",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-collab-issues-labels-templates",
+    "title": "Issues: labels, assignees, milestones and templates",
+    "subtitle": "Write issues people can act on, and keep them organised",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A teammate opens an issue that just says: the page is broken. Which page? Broken how? Who should look at it, and by when?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how to write issues people can act on, organise them with labels, assignees and milestones, and close them automatically when the fix is merged."
+      },
+      {
+        "id": "g1",
+        "scene": "good",
+        "emo": "calm",
+        "text": "An issue is a tracked item in a repository: a bug, a feature request, a task or a question. It has a title, a description, comments and a state, open or closed."
+      },
+      {
+        "id": "g2",
+        "scene": "good",
+        "emo": "calm",
+        "text": "A good issue lets someone start work without asking you anything. It starts with a specific title, such as: contact form shows an error on submit."
+      },
+      {
+        "id": "g3",
+        "scene": "good",
+        "emo": "calm",
+        "text": "The description gives steps to reproduce, what you expected to happen and what actually happened. Add the environment too, such as the browser, operating system or version."
+      },
+      {
+        "id": "g4",
+        "scene": "good",
+        "emo": "calm",
+        "text": "Keep to one problem per issue, so each one can be closed on its own. And search existing issues first, so you don't open a duplicate."
+      },
+      {
+        "id": "o1",
+        "scene": "organise",
+        "emo": "calm",
+        "text": "Once issues pile up, you need a way to sort them. Labels are coloured tags such as bug, documentation or good first issue. New repositories come with a default set, and you can add your own."
+      },
+      {
+        "id": "o2",
+        "scene": "organise",
+        "emo": "calm",
+        "text": "Assignees show who is working on an issue. You can assign yourself or someone with access to the repository, and more than one person if needed."
+      },
+      {
+        "id": "o3",
+        "scene": "organise",
+        "emo": "calm",
+        "text": "A milestone groups issues and pull requests toward a goal, such as a release. It can have a due date, and GitHub shows its progress as the share of items that are closed."
+      },
+      {
+        "id": "o4",
+        "scene": "organise",
+        "emo": "calm",
+        "text": "Together, they make the issue list searchable. A filter like label colon bug, is colon open, shows every open bug in one view.",
+        "cap": "Together, they make the issue list searchable. A filter like label:bug is:open shows every open bug in one view."
+      },
+      {
+        "id": "m1",
+        "scene": "templates",
+        "emo": "calm",
+        "text": "You can make good issues the default with templates. They live in a folder called issue template, inside the dot github folder of your repository.",
+        "cap": "You can make good issues the default with templates. They live in the .github/ISSUE_TEMPLATE folder of your repository."
+      },
+      {
+        "id": "m2",
+        "scene": "templates",
+        "emo": "calm",
+        "text": "A Markdown template is a dot M D file with pre-filled text that the reporter edits. It's simple, but people can delete the headings and ignore them.",
+        "cap": "A Markdown template is a .md file with pre-filled text that the reporter edits. It's simple, but people can delete the headings and ignore them."
+      },
+      {
+        "id": "m3",
+        "scene": "templates",
+        "emo": "calm",
+        "text": "An issue form is a YAML file that GitHub turns into a web form, with text fields, dropdowns and checkboxes. You can mark fields as required, so every report has what you need."
+      },
+      {
+        "id": "m4",
+        "scene": "templates",
+        "emo": "calm",
+        "text": "A file called config dot Y M L in the same folder can turn off blank issues and add contact links, for example to send questions to a help page.",
+        "cap": "A file called config.yml in the same folder can turn off blank issues and add contact links, for example to send questions to a help page."
+      },
+      {
+        "id": "f1",
+        "scene": "form",
+        "emo": "calm",
+        "text": "Here's a small bug report form, saved as bug report dot Y M L in that folder.",
+        "cap": "Here's a small bug report form, saved as bug_report.yml in that folder."
+      },
+      {
+        "id": "f2",
+        "scene": "form",
+        "emo": "calm",
+        "text": "The top part names the template and describes it in the template chooser. It also pre-fills the title and adds the bug label to every issue created from it."
+      },
+      {
+        "id": "f3",
+        "scene": "form",
+        "emo": "calm",
+        "text": "The body lists the fields. The textarea asks what happened, and it's required. The dropdown asks which browser, so you never have to ask in a comment."
+      },
+      {
+        "id": "f4",
+        "scene": "form",
+        "emo": "calm",
+        "text": "Commit the file to the default branch, then click New issue. The template chooser now offers Bug report, and the form appears."
+      },
+      {
+        "id": "c1",
+        "scene": "close",
+        "emo": "calm",
+        "text": "Now the part that saves the most clicks. Say issue number twelve is a bug. You create a branch for it, locally or from the Development section of the issue's sidebar.",
+        "cap": "Now the part that saves the most clicks. Say issue #12 is a bug. You create a branch for it, locally or from the Development section of the issue's sidebar."
+      },
+      {
+        "id": "c2",
+        "scene": "close",
+        "emo": "calm",
+        "text": "In the pull request description, you write Closes, then hash twelve. Closes is a closing keyword. Fixes and Resolves work too, as do forms such as Fixed and Resolved.",
+        "cap": "In the pull request description, you write Closes #12. Closes is a closing keyword. Fixes and Resolves work too, as do forms such as Fixed and Resolved."
+      },
+      {
+        "id": "c3",
+        "scene": "close",
+        "emo": "calm",
+        "text": "When the pull request is merged into the default branch, GitHub closes issue number twelve and links the two. A merge into any other branch doesn't close it.",
+        "cap": "When the pull request is merged into the default branch, GitHub closes issue #12 and links the two. A merge into any other branch doesn't close it."
+      },
+      {
+        "id": "c4",
+        "scene": "close",
+        "emo": "calm",
+        "text": "The same keyword works in a commit message, once that commit reaches the default branch. Each issue needs its own keyword, so you'd write Closes hash ten, closes hash twelve.",
+        "cap": "The same keyword works in a commit message, once that commit reaches the default branch. Each issue needs its own keyword: Closes #10, closes #12."
+      },
+      {
+        "id": "b1",
+        "scene": "bigger",
+        "emo": "calm",
+        "text": "For larger pieces of work, you can add sub-issues to a parent issue, and the parent shows progress as its sub-issues close."
+      },
+      {
+        "id": "b2",
+        "scene": "bigger",
+        "emo": "calm",
+        "text": "Organizations can also define issue types, such as bug, feature or task. Availability depends on your account and plan, so check the current documentation."
+      },
+      {
+        "id": "b3",
+        "scene": "bigger",
+        "emo": "calm",
+        "text": "Then there's housekeeping. Pin a few important issues so they appear at the top of the list, and lock a conversation that is off topic or too heated."
+      },
+      {
+        "id": "b4",
+        "scene": "bigger",
+        "emo": "calm",
+        "text": "If an issue was opened in the wrong place, transfer it to another repository. You need write access to both, and the comments move with the issue."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A pull request description says Fixes, hash forty-two. It's merged into a branch called develop, which is not the default branch. What happens to issue forty-two?",
+        "cap": "Quick question. A pull request description says Fixes #42. It's merged into a branch called develop, which is not the default branch. What happens to issue #42?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It stays open. Closing keywords only take effect when the change reaches the default branch, so a merge into develop doesn't close anything."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a good issue has a specific title, clear steps, the expected and actual results, and one problem."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Labels, assignees and milestones organise the work, and issue forms make good reports the default."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And a closing keyword in a pull request or commit closes the issue when the change reaches the default branch."
+      },
+      {
+        "id": "x1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a practice repository: add one issue form, open an issue from it, and close it with a pull request that says Closes."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Issues: labels, assignees, milestones and templates",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "good",
+        "template": "bullets",
+        "title": "What makes a good issue",
+        "items": [
+          "A **specific** title",
+          "Steps, **expected** and actual result",
+          "The **environment**: browser, OS, version",
+          "**One** problem per issue"
+        ],
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "specific",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "expected",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "environment",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "one",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "organise",
+        "template": "bullets",
+        "title": "Labels, assignees and milestones",
+        "items": [
+          "**Labels**: what kind of work",
+          "**Assignees**: who is working on it",
+          "**Milestones**: a goal with progress",
+          "Filter: `label:bug is:open`"
+        ],
+        "cues": [
+          {
+            "line": "o1",
+            "keyword": "Labels",
+            "action": "show"
+          },
+          {
+            "line": "o2",
+            "keyword": "Assignees",
+            "action": "show"
+          },
+          {
+            "line": "o3",
+            "keyword": "milestone",
+            "action": "show"
+          },
+          {
+            "line": "o4",
+            "keyword": "filter",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "templates",
+        "template": "compare",
+        "title": "Markdown templates vs issue forms",
+        "items": [
+          "Markdown template | Issue form",
+          "A `.md` file | A `.yml` file",
+          "Pre-filled text to edit | Fields, dropdowns, checkboxes",
+          "Easy to ignore | Fields can be required"
+        ],
+        "cues": [
+          {
+            "line": "m2",
+            "keyword": "Markdown",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "fields",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "required",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "form",
+        "template": "code",
+        "title": "A bug report form",
+        "items": [
+          "File: `.github/ISSUE_TEMPLATE/bug_report.yml`",
+          "`required: true` must be filled in"
+        ],
+        "code": "name: Bug report\ndescription: Report something that is not working\ntitle: \"[Bug]: \"\nlabels: [\"bug\"]\n\nbody:\n  - type: textarea\n    attributes:\n      label: What happened?\n    validations:\n      required: true\n  - type: dropdown\n    attributes:\n      label: Browser\n      options: [Chrome, Firefox, Safari, Other]",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "saved",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "body",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "close",
+        "template": "diagram",
+        "title": "From issue to closed, automatically",
+        "items": [
+          "Issue #12 -> Branch",
+          "Branch -> Pull request: Closes #12",
+          "Pull request -> Default branch: merged",
+          "Default branch -> Issue closed"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "Closes",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "merged",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "closes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "bigger",
+        "template": "bullets",
+        "title": "Larger work and housekeeping",
+        "items": [
+          "**Sub-issues** under a parent issue",
+          "**Issue types** set by an organization",
+          "**Pin** important issues to the top",
+          "**Lock** an off-topic conversation",
+          "**Transfer** to another repository"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "parent",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "types",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "Pin",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "lock",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "transfer",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A PR says Fixes #42 and is merged into develop, not the default branch. What happens to issue #42?",
+        "items": [
+          "It closes when the PR merges",
+          "It stays open",
+          "It is closed and locked",
+          "It moves to the develop branch"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "stays",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Good issues: **specific**, reproducible, one problem",
+          "**Labels**, assignees and milestones organise work",
+          "**Issue forms** make good reports the default",
+          "**Closes #n** acts on merge to the default branch"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "good",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Labels",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "forms",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "closing",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

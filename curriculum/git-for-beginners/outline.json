@@ -1,0 +1,1419 @@
+{
+  "slug": "git-for-beginners",
+  "title": "Git and GitHub: Zero to Pro",
+  "subtitle": "Version control from your first commit to team workflows on GitHub: branches, pull requests, clean history, releases and automation",
+  "level": "beginner to intermediate",
+  "project": "A small static website (the course sample repo, created from a template as `my-site`) taken from a first local commit to a protected GitHub repository with issues, reviewed pull requests, a required CI check, tagged releases and a live GitHub Pages site",
+  "prerequisites": [],
+  "exam": null,
+  "page": {
+    "description": "<p>Learn <strong>Git and GitHub</strong> from the first command to the way professional teams work every day. You start by setting up Git and a free GitHub account, then learn the three areas of Git, good commits, branches, merges and conflicts, remotes and authentication, and how to read and repair history with rebase, reset, revert, reflog and bisect.</p><p>On GitHub you work the way teams do: issues, pull requests and reviews, forks, branch strategies, rulesets and CODEOWNERS that protect <code>main</code>, secret scanning and Dependabot, tags and releases, the GitHub CLI and Codespaces. You add a required GitHub Actions check, plan work in Projects and publish your site with GitHub Pages. A capstone ties it together, and the shared lessons prepare you for the GitHub Foundations course.</p>",
+    "highlights": [
+      "Starts from zero: no prior Git, terminal or programming experience needed",
+      "Short video lessons, each with written notes",
+      "A 10-question quiz with explained answers after every section",
+      "Hands-on labs in GitHub Codespaces and the GitHub web UI on a free account",
+      "Team workflows: issues, pull requests, reviews, rulesets and CODEOWNERS",
+      "A capstone project you can keep as a portfolio repository"
+    ],
+    "who_this_is_for": [
+      "Beginners, students and career changers who need Git for any tech role",
+      "Developers, testers and cloud or DevOps learners who use Git but want to understand it properly",
+      "Anyone heading towards the GitHub Foundations course or CI/CD with GitHub Actions"
+    ],
+    "prerequisites": [
+      "No prior Git or programming experience needed",
+      "A computer with a modern browser (Windows, macOS or Linux)",
+      "A free GitHub account (you create it in the first lab)"
+    ],
+    "learning_outcomes": [
+      "Install and configure Git and work confidently with the working tree, staging area and history",
+      "Write clear commits, use branches and resolve merge conflicts calmly",
+      "Connect to GitHub with SSH or HTTPS and keep local and remote repositories in sync",
+      "Collaborate through issues, pull requests, reviews and forks",
+      "Clean up and repair history with interactive rebase, reset, revert, reflog, cherry-pick and bisect",
+      "Protect main with rulesets, CODEOWNERS, required checks, secret scanning and Dependabot",
+      "Ship tagged releases with the GitHub CLI and publish a site with GitHub Pages",
+      "Diagnose and fix common Git problems, from detached HEAD to large files"
+    ],
+    "seo_title": "Git and GitHub: Zero to Pro | Beginner Course",
+    "seo_description": "Learn Git and GitHub from your first commit to pull request reviews, protected branches, rebasing, releases, Actions and Pages, with hands-on labs.",
+    "tools": [
+      "Git",
+      "GitHub",
+      "GitHub CLI",
+      "GitHub Codespaces",
+      "VS Code",
+      "GitHub Actions"
+    ]
+  },
+  "sections": [
+    {
+      "title": "Why version control, and getting set up",
+      "lessons": [
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Welcome: what you will build, and how this course works",
+          "minutes": 3,
+          "after": "Know the path through the course, the sample project and how labs and quizzes work.",
+          "covers": [
+            "the sample website repo we take from first commit to a published, protected project",
+            "what Git does vs what GitHub adds",
+            "labs in Codespaces and the GitHub web UI, all on a free account",
+            "how this course feeds GitHub Foundations (GH-900) and CI/CD with GitHub Actions"
+          ],
+          "show": "the finished capstone repository: history graph, a reviewed pull request, a release and the live Pages site.",
+          "exam": []
+        },
+        {
+          "ref": "core-git.01",
+          "kind": "reuse",
+          "title": "Why version control, and how Git thinks: snapshots, not diffs",
+          "minutes": 6,
+          "after": "Explain commits, the working tree, the staging area and the repository.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-platform.01",
+          "kind": "new",
+          "title": "Git vs GitHub, and a tour of github.com",
+          "minutes": 5,
+          "after": "Tell what Git does on your machine from what GitHub adds, and find your way around a repository page.",
+          "covers": [
+            "Git is a local tool; GitHub hosts repositories and adds collaboration",
+            "other hosts (GitLab, Bitbucket, Azure Repos) in one line",
+            "a repository page: Code, Issues, Pull requests, Actions, Settings",
+            "profiles, stars, forks and watching",
+            "personal accounts vs organizations"
+          ],
+          "show": "a guided screen tour of a popular open-source repository.",
+          "exam": [],
+          "analogy": "Git is the camera that takes the snapshots; GitHub is the shared album where the team keeps, comments on and organises them."
+        },
+        {
+          "ref": "gh-platform.02",
+          "kind": "new",
+          "title": "Install and configure Git on Windows, macOS, Linux and in Codespaces",
+          "minutes": 7,
+          "after": "Install Git anywhere and set the identity and defaults every repository will use.",
+          "covers": [
+            "installing with Git for Windows, Homebrew or Xcode tools, and apt or dnf",
+            "Codespaces has Git preinstalled",
+            "`git config --global user.name` and `user.email`, and using the GitHub noreply address",
+            "`init.defaultBranch main` and `core.editor` set to VS Code",
+            "line endings: `core.autocrlf` and `.gitattributes`",
+            "config levels (system, global, local) and `git config --list --show-origin`"
+          ],
+          "show": "installs on all three systems side by side, then the same config commands in a Codespace.",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Just enough terminal for Git",
+          "minutes": 5,
+          "after": "Move between folders, list hidden files and open files from a terminal so every Git lesson is easy to follow.",
+          "covers": [
+            "`pwd`, `ls -la` (and why `.git` is hidden), `cd`, `mkdir`",
+            "opening files in VS Code with `code`",
+            "tab completion and command history",
+            "Git Bash vs PowerShell vs macOS and Linux terminals"
+          ],
+          "show": "a Codespace terminal with a folder tree drawn next to it.",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Git vs GitHub",
+          "What a version control system stores",
+          "Centralised vs distributed version control",
+          "Which config level wins when values clash",
+          "Why use the GitHub noreply email",
+          "Setting the default branch name",
+          "Line endings across Windows and Linux",
+          "What the `.git` folder is and what deleting it does",
+          "What a Codespace gives you",
+          "Reading `git config --list --show-origin` output"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Set up your accounts and your Git environment",
+          "env": "codespaces",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "60%",
+          "minutes": 25,
+          "steps": [
+            "Create a free GitHub account (or sign in) and turn on two-factor authentication.",
+            "Settings, then Emails: turn on \"Keep my email addresses private\" and copy your noreply address.",
+            "Create your own `my-site` repository from the course template repository.",
+            "Open `my-site` in a Codespace from the green Code button.",
+            "In the terminal, set `user.name`, `user.email` (noreply), `init.defaultBranch` and `core.editor`.",
+            "Run `git config --list --show-origin` and find where each value lives.",
+            "Run `ls -la` and find the `.git` folder."
+          ],
+          "done_when": "`git config --global --list` shows your name, noreply email and default branch, and your account security page shows 2FA enabled.",
+          "cleanup": "stop the Codespace (github.com/codespaces, then Stop)."
+        }
+      ]
+    },
+    {
+      "title": "Git basics: your first repository",
+      "lessons": [
+        {
+          "ref": "core-git.02",
+          "kind": "reuse",
+          "title": "First repository: init, add, commit, log, diff",
+          "minutes": 6,
+          "after": "Record and inspect changes from the command line.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "The three areas in practice: status, add, restore and diff --staged",
+          "minutes": 6,
+          "after": "Stage exactly the changes you mean to commit and read `git status` at any moment.",
+          "covers": [
+            "working tree, staging area and repository with `git status` and `git status -s`",
+            "`git add` for a file vs `.` vs `-p` for parts of a file",
+            "`git diff` vs `git diff --staged`",
+            "`git restore` and `git restore --staged`",
+            "removing and renaming with `git rm` and `git mv`"
+          ],
+          "show": "a split screen: the terminal on one side and an animated three-box diagram updating with each command.",
+          "exam": [],
+          "analogy": "packing a parcel: the desk is the working tree, the open box is the staging area, and sealing and labelling the box is the commit."
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Writing good commits: size, messages and Conventional Commits",
+          "minutes": 5,
+          "after": "Write small, focused commits with messages a teammate understands a year later.",
+          "covers": [
+            "one logical change per commit",
+            "a short imperative subject line and a body that explains why",
+            "Conventional Commits prefixes (`feat`, `fix`, `docs`) as an option",
+            "referencing issues such as `Fixes #12`",
+            "writing in the editor vs `-m`"
+          ],
+          "show": "a messy history and a clean history of the same work compared.",
+          "exam": []
+        },
+        {
+          "ref": "core-git.08",
+          "kind": "reuse",
+          "title": "Keeping secrets out of Git, and .gitignore",
+          "minutes": 5,
+          "after": "Prevent, detect and clean up a leaked secret.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Reading history: log, show and blame",
+          "minutes": 6,
+          "after": "Find when, why and by whom any line changed.",
+          "covers": [
+            "`git log --oneline --graph --all`",
+            "filtering by author, date, path and `-S` text search",
+            "`git show <commit>`",
+            "full and short hashes, `HEAD~1` and `HEAD^`",
+            "`git blame` and the blame view on GitHub"
+          ],
+          "show": "the sample repo history explored in the terminal and on GitHub.",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Fix the last commit with --amend, and when not to",
+          "minutes": 4,
+          "after": "Correct the last commit's message or add a forgotten file safely.",
+          "covers": [
+            "`git commit --amend` for the message and for a forgotten file",
+            "amend creates a new commit with a new hash",
+            "never amend a commit others already pulled (preview of the history section)"
+          ],
+          "show": "the hash changing before and after an amend.",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Working tree vs staging area vs repository",
+          "What `git add -p` does",
+          "`git diff` vs `git diff --staged`",
+          "Unstaging a file",
+          "A good commit subject line",
+          "A .gitignore pattern for a folder",
+          "Why .gitignore does not untrack an already committed file",
+          "Finding who changed a line",
+          "What `HEAD~2` means",
+          "When not to amend"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Build a clean history for the sample website",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 30,
+          "steps": [
+            "In your Codespace, run `git status` on `my-site` and read every line.",
+            "Create `about.html`, change two parts of `index.html`, and stage only one of them with `git add -p`.",
+            "Commit with a clear message, then commit the rest separately.",
+            "Add a .gitignore for `node_modules/`, `.env` and `.DS_Store`; create a fake `.env` and confirm `git status` ignores it.",
+            "Make two more commits and amend the last one to fix a typo in its message.",
+            "Explore with `git log --oneline --graph`, `git show HEAD~1` and `git blame index.html`.",
+            "Open the Source Control view in VS Code and compare it with the terminal."
+          ],
+          "done_when": "`git log --oneline` shows at least five clear commits, `.env` never appears in `git status`, and `git diff --staged` is empty.",
+          "cleanup": "stop the Codespace."
+        }
+      ]
+    },
+    {
+      "title": "Branches and merging",
+      "lessons": [
+        {
+          "ref": "core-git.03",
+          "kind": "reuse",
+          "title": "Branches and merging",
+          "minutes": 6,
+          "after": "Create a branch, merge it and read the history graph.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "HEAD and branch pointers: what a branch really is",
+          "minutes": 5,
+          "after": "Predict what happens to pointers when you create, switch and delete branches.",
+          "covers": [
+            "a branch is a movable pointer to a commit",
+            "HEAD points to the current branch",
+            "`git switch` and `git switch -c` (and the older `checkout`)",
+            "listing and deleting branches: `-d` vs `-D`",
+            "naming conventions such as `feature/` and `fix/`"
+          ],
+          "show": "an animated commit graph with pointers moving as commands run.",
+          "exam": [],
+          "analogy": "a branch is a sticky note on a commit, and HEAD is the \"you are here\" marker on the map."
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Fast-forward vs three-way merges",
+          "minutes": 5,
+          "after": "Tell in advance whether a merge will fast-forward or create a merge commit.",
+          "covers": [
+            "when Git can just move the pointer",
+            "merge commits with two parents",
+            "`--no-ff` to keep a record of the branch",
+            "reading the graph afterwards",
+            "`git branch --merged`"
+          ],
+          "show": "both merge types drawn as graphs, then run in the terminal.",
+          "exam": []
+        },
+        {
+          "ref": "core-git.04",
+          "kind": "reuse",
+          "title": "Merge conflicts, calmly",
+          "minutes": 5,
+          "after": "Resolve a conflict and verify the result.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Resolving conflicts in VS Code and on GitHub",
+          "minutes": 6,
+          "after": "Resolve a conflict with the right tool and back out safely if needed.",
+          "covers": [
+            "reading conflict markers",
+            "the VS Code merge editor: accept current, incoming or both",
+            "`git merge --abort`",
+            "the GitHub web conflict editor for simple conflicts",
+            "preventing conflicts with small, short-lived branches"
+          ],
+          "show": "the same conflict resolved in the terminal, in VS Code and on GitHub.",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "git stash: park unfinished work",
+          "minutes": 5,
+          "after": "Set aside half-done work, fix something urgent and bring the work back.",
+          "covers": [
+            "`git stash push -m`, `list`, `pop` vs `apply`, `drop`",
+            "stashing untracked files with `-u`",
+            "stash conflicts on pop",
+            "when a WIP commit on a branch is the better choice"
+          ],
+          "show": "",
+          "exam": [],
+          "analogy": "a \"come back later\" tray on your desk."
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "What a branch is",
+          "What HEAD points to",
+          "`switch` vs `checkout`",
+          "When a merge fast-forwards",
+          "What `--no-ff` adds",
+          "Reading conflict markers",
+          "Aborting a merge",
+          "`branch -d` vs `branch -D`",
+          "`stash pop` vs `stash apply`",
+          "Stashing untracked files"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Branch, merge and resolve a conflict",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 30,
+          "steps": [
+            "Create `feature/contact-page` with `git switch -c` and add a page in two commits.",
+            "Switch to main, merge and confirm it fast-forwards.",
+            "Create two branches that each change the same heading in `index.html`.",
+            "Merge the first, then the second, and hit a conflict.",
+            "Resolve it in the VS Code merge editor, commit and read `git log --graph`.",
+            "Start a change, stash it, fix a typo on main, then pop the stash back.",
+            "Delete merged branches with `git branch -d`."
+          ],
+          "done_when": "the graph shows one fast-forward and one merge commit, `git grep '<<<<<<<'` finds nothing, and `git stash list` is empty.",
+          "cleanup": "stop the Codespace."
+        }
+      ]
+    },
+    {
+      "title": "Working with GitHub: remotes, authentication and repositories",
+      "lessons": [
+        {
+          "ref": "gh-platform.03",
+          "kind": "new",
+          "title": "Authenticate to GitHub: HTTPS tokens, SSH keys and gh auth login",
+          "minutes": 7,
+          "after": "Push and pull from any machine with SSH or HTTPS and no password prompts.",
+          "covers": [
+            "why account passwords no longer work for Git over HTTPS",
+            "Git Credential Manager and fine-grained personal access tokens",
+            "generating an ed25519 SSH key, adding it to GitHub and testing with `ssh -T git@github.com`",
+            "`gh auth login` setting up Git credentials",
+            "Codespaces handles authentication for you",
+            "signed commits and the Verified badge, in brief"
+          ],
+          "show": "both methods end to end on a laptop, then the same in a Codespace.",
+          "exam": []
+        },
+        {
+          "ref": "core-git.05",
+          "kind": "reuse",
+          "title": "Remotes and GitHub: clone, push, pull and fetch",
+          "minutes": 6,
+          "after": "Connect a local repo to GitHub and sync it.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Tracking branches, fetch vs pull, and pull --rebase",
+          "minutes": 6,
+          "after": "Read ahead and behind counts and fix a rejected push without a mess.",
+          "covers": [
+            "`origin` and `git remote -v`",
+            "upstream tracking with `push -u` and `git branch -vv`",
+            "ahead and behind in `git status`",
+            "fetch then inspect vs pull",
+            "`pull.rebase` and why many teams prefer a linear history",
+            "rejected non-fast-forward pushes and what to do"
+          ],
+          "show": "two clones of the same repo side by side drifting apart and syncing.",
+          "exam": [],
+          "analogy": "fetch is collecting the post and reading it; pull is collecting it and acting on it straight away."
+        },
+        {
+          "ref": "gh-platform.04",
+          "kind": "new",
+          "title": "Create and configure a repository on GitHub",
+          "minutes": 6,
+          "after": "Create a repository with the right visibility, license and settings, and know how to rename, transfer or archive it.",
+          "covers": [
+            "public vs private (and internal on enterprise plans)",
+            "README, .gitignore template and license at creation",
+            "choosing a license in one minute",
+            "settings: default branch, features (issues, wiki, discussions), merge buttons",
+            "template repositories",
+            "renaming, transferring, archiving and deleting"
+          ],
+          "show": "a real screen recording of the create-repository and Settings pages.",
+          "exam": []
+        },
+        {
+          "ref": "gh-platform.05",
+          "kind": "new",
+          "title": "Markdown on GitHub: READMEs, issues and comments",
+          "minutes": 5,
+          "after": "Write a clear README and well-formatted issues and comments.",
+          "covers": [
+            "headings, lists, links and images",
+            "code blocks with syntax highlighting",
+            "tables and task lists",
+            "mentions and issue or PR references",
+            "alerts such as `> [!NOTE]`",
+            "where READMEs display, including a profile README"
+          ],
+          "show": "a README written live with the preview pane open.",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Why passwords fail for Git over HTTPS",
+          "Adding an SSH key to GitHub",
+          "Testing SSH authentication",
+          "What `origin` means",
+          "Setting an upstream with `push -u`",
+          "Fetch vs pull",
+          "A rejected non-fast-forward push",
+          "What `pull --rebase` does to history",
+          "Choosing visibility and a license",
+          "Markdown task lists and issue references"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Two developers, one GitHub repository",
+          "env": "codespaces",
+          "where": "Codespaces and GitHub UI",
+          "ui_share": "50%",
+          "minutes": 35,
+          "steps": [
+            "In your Codespace, generate an ed25519 SSH key and add the public key in GitHub Settings, SSH and GPG keys.",
+            "Test with `ssh -T git@github.com`, then clone `my-site` over SSH into `~/teammate`.",
+            "Run `git remote -v` and `git branch -vv` in both folders and compare.",
+            "Commit and push a change from the original folder; in `~/teammate` run `git fetch` and read `git status`.",
+            "Edit README.md on github.com with a heading, a task list and a code block, and commit in the browser.",
+            "Commit a different change in `~/teammate`, watch the push get rejected, then `git pull --rebase` and push."
+          ],
+          "done_when": "the GitHub history shows all three commits in a straight line and both folders report \"up to date with origin/main\".",
+          "cleanup": "delete the SSH key from your GitHub settings and stop the Codespace."
+        }
+      ]
+    },
+    {
+      "title": "Collaborating: issues, pull requests and reviews",
+      "lessons": [
+        {
+          "ref": "gh-collab.01",
+          "kind": "new",
+          "title": "Issues: labels, assignees, milestones and templates",
+          "minutes": 6,
+          "after": "Write and organise issues a team can act on.",
+          "covers": [
+            "what makes a good issue",
+            "labels, assignees and milestones",
+            "issue templates and forms in `.github/ISSUE_TEMPLATE`",
+            "sub-issues and issue types where available",
+            "closing with keywords from PRs and commits",
+            "pinning, locking and transferring issues"
+          ],
+          "show": "an issue created from a form template and closed by a PR.",
+          "exam": []
+        },
+        {
+          "ref": "core-git.06",
+          "kind": "reuse",
+          "title": "Pull requests and code review",
+          "minutes": 6,
+          "after": "Open a PR, review one and merge with a clear history.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-collab.02",
+          "kind": "new",
+          "title": "Pull requests in depth: drafts, reviewers, suggestions and checks",
+          "minutes": 7,
+          "after": "Run a pull request from draft to approved, using suggestions and checks well.",
+          "covers": [
+            "draft PRs and marking ready for review",
+            "linking issues with `Closes #`",
+            "PR templates",
+            "requesting reviewers and review states (comment, approve, request changes)",
+            "suggested changes and committing them in a batch",
+            "the Files changed view and viewed checkboxes",
+            "the checks area and re-requesting review"
+          ],
+          "show": "one PR taken through two review rounds.",
+          "exam": []
+        },
+        {
+          "ref": "gh-collab.03",
+          "kind": "new",
+          "title": "Merge methods: merge commit, squash and rebase",
+          "minutes": 5,
+          "after": "Pick the merge method that gives your team the history it wants.",
+          "covers": [
+            "what each method does to history",
+            "enabling or disabling methods in Settings",
+            "automatically deleting head branches",
+            "merge queues in one sentence",
+            "choosing one default for a team"
+          ],
+          "show": "the same PR merged three ways and the resulting graphs.",
+          "exam": []
+        },
+        {
+          "ref": "gh-collab.04",
+          "kind": "new",
+          "title": "Forks and contributing to open source",
+          "minutes": 6,
+          "after": "Contribute to a repository you cannot push to and keep your fork in sync.",
+          "covers": [
+            "fork vs branch",
+            "the fork workflow: fork, clone, add an `upstream` remote",
+            "the Sync fork button and `git fetch upstream`",
+            "opening a PR from a fork and allowing maintainer edits",
+            "CONTRIBUTING, CODE_OF_CONDUCT and good-first-issue labels"
+          ],
+          "show": "a full contribution to the course practice repository.",
+          "exam": [],
+          "analogy": "a fork is your own photocopy of a recipe book: you can scribble in it freely, then send the author a neat suggestion."
+        },
+        {
+          "ref": "gh-collab.05",
+          "kind": "new",
+          "title": "Branching strategies: GitHub flow, trunk-based and Git flow",
+          "minutes": 6,
+          "after": "Recommend a branching strategy for a team's size and release pace.",
+          "covers": [
+            "GitHub flow step by step",
+            "trunk-based development with short branches and feature flags",
+            "Git flow release and hotfix branches, and when it still fits",
+            "branch naming conventions",
+            "matching the strategy to team size and release cadence"
+          ],
+          "show": "three branch diagrams side by side.",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Issue closing keywords",
+          "Where issue templates live",
+          "What a draft PR is for",
+          "Review states",
+          "Suggested changes",
+          "Squash vs rebase vs merge commit history",
+          "Fork vs branch",
+          "Syncing a fork with upstream",
+          "The steps of GitHub flow",
+          "Choosing a branching strategy for a scenario"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: From issue to merged pull request",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 35,
+          "steps": [
+            "In `my-site`, add a bug-report issue form from Settings, Features, Issues, Set up templates.",
+            "Open an issue \"Add a footer\" with a label and a milestone.",
+            "Create a branch from the issue sidebar, edit in the web editor, and open a draft PR that says `Closes #<n>`.",
+            "Mark it ready and leave a suggested change in the Files changed view (you cannot approve your own PR; a classmate or second account can).",
+            "Commit the suggestion, then squash and merge, and check the issue closed itself.",
+            "Fork the course practice repository, add your name to the guestbook file and open a PR to it."
+          ],
+          "done_when": "the issue is closed by the merged PR, main shows one squashed commit, and your guestbook PR is open on the practice repository.",
+          "cleanup": "none."
+        }
+      ]
+    },
+    {
+      "title": "Rewriting history safely",
+      "lessons": [
+        {
+          "ref": "core-git.07",
+          "kind": "reuse",
+          "title": "Rebase, reset, revert and recovering mistakes",
+          "minutes": 7,
+          "after": "Undo the right way for local vs shared history, and recover with reflog.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Interactive rebase: squash, reword, reorder and fixup",
+          "minutes": 7,
+          "after": "Turn a messy branch into a few clear commits before review.",
+          "covers": [
+            "`git rebase -i HEAD~n` and the todo list",
+            "pick, squash, fixup, reword, drop and reordering",
+            "`git commit --fixup` with `--autosquash`",
+            "conflicts during a rebase: `--continue` and `--abort`"
+          ],
+          "show": "an eight-commit branch cleaned into three commits.",
+          "exam": [],
+          "analogy": "tidying a photo album before you share it: remove the blurry ones, merge duplicates and fix the captions, but only before others have copies."
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Merge vs rebase, and force-pushing safely",
+          "minutes": 6,
+          "after": "Choose merge or rebase for a situation and update a pushed branch without destroying a teammate's work.",
+          "covers": [
+            "the golden rule: do not rebase history others have built on",
+            "rebasing a feature branch onto the latest main before a PR",
+            "`--force` vs `--force-with-lease`",
+            "rulesets that block force pushes on main"
+          ],
+          "show": "a force push overwriting a teammate's commit, then the same with `--force-with-lease` refusing.",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Cherry-pick: copy a fix to another branch",
+          "minutes": 4,
+          "after": "Backport a single fix to a release branch and record where it came from.",
+          "covers": [
+            "`git cherry-pick <sha>` and ranges",
+            "`-x` to record the original commit",
+            "resolving cherry-pick conflicts",
+            "backporting hotfixes to a release branch"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Find the commit that broke it with git bisect",
+          "minutes": 5,
+          "after": "Locate the commit that introduced a bug in a few steps, by hand or with a script.",
+          "covers": [
+            "`git bisect start`, `good` and `bad`",
+            "`git bisect run` with a test script",
+            "`git bisect reset`",
+            "why small commits make bisect useful"
+          ],
+          "show": "bisect narrowing 64 commits to one.",
+          "exam": [],
+          "analogy": "guessing a number between 1 and 100 by always halving the range."
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "`reset --soft` vs `--mixed` vs `--hard`",
+          "Revert vs reset on a shared branch",
+          "Recovering commits with reflog",
+          "Squash vs fixup",
+          "The golden rule of rebasing",
+          "`--force` vs `--force-with-lease`",
+          "Rebasing onto main before a PR",
+          "What `cherry-pick -x` records",
+          "How bisect narrows the search",
+          "Continuing a rebase after a conflict"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Clean up and repair history",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 35,
+          "steps": [
+            "Run the course script that creates a branch with eight messy commits.",
+            "Use `git rebase -i` to squash them into three clear commits with good messages.",
+            "Rebase the branch onto the latest main, resolve the conflict, and push with `--force-with-lease`.",
+            "Run `git reset --hard HEAD~2` on purpose, then recover the commits with `git reflog`.",
+            "Cherry-pick a fix onto a `release-1.0` branch with `-x`.",
+            "Use `git bisect run ./check.sh` to find the commit that broke the page title.",
+            "Revert that commit on main and push."
+          ],
+          "done_when": "the branch has three clean commits, `release-1.0` holds the fix with its \"cherry picked from\" line, bisect names the bad commit and main contains a revert of it.",
+          "cleanup": "stop the Codespace."
+        }
+      ]
+    },
+    {
+      "title": "Protecting main: permissions, rulesets and security",
+      "lessons": [
+        {
+          "ref": "gh-platform.06",
+          "kind": "new",
+          "title": "Organizations, teams and repository roles",
+          "minutes": 6,
+          "after": "Give each person the least access they need to a repository.",
+          "covers": [
+            "personal vs organization repositories, and free organizations",
+            "teams and nested teams",
+            "repository roles: read, triage, write, maintain, admin",
+            "outside collaborators and base permissions",
+            "inviting collaborators to a personal repository"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-collab.06",
+          "kind": "new",
+          "title": "Branch protection rules and rulesets",
+          "minutes": 7,
+          "after": "Protect main so every change arrives through a reviewed, checked pull request.",
+          "covers": [
+            "require a PR, approvals and status checks",
+            "require linear history or signed commits",
+            "block force pushes and deletions",
+            "rulesets vs classic branch protection: layering, evaluate mode, bypass lists",
+            "tag rulesets and org-level rulesets (plan-dependent)",
+            "what a blocked push looks like"
+          ],
+          "show": "a ruleset built in Settings, then a push rejected by it.",
+          "exam": []
+        },
+        {
+          "ref": "gh-collab.07",
+          "kind": "new",
+          "title": "CODEOWNERS and required reviews",
+          "minutes": 5,
+          "after": "Route every change to the right reviewers automatically.",
+          "covers": [
+            "where the CODEOWNERS file can live",
+            "pattern syntax and last-match-wins",
+            "teams as owners",
+            "requiring code owner review in a ruleset",
+            "dismissing stale approvals on new pushes"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-security.01",
+          "kind": "new",
+          "title": "Secret scanning and push protection",
+          "minutes": 5,
+          "after": "Know what GitHub does when a secret reaches a repository and what you must do next.",
+          "covers": [
+            "what secret scanning finds and partner alerts",
+            "push protection blocking a push and the bypass flow",
+            "the security alerts tab",
+            "rotate the secret first, then clean history",
+            "availability for public repositories and free accounts"
+          ],
+          "show": "a blocked push with the push protection message.",
+          "exam": []
+        },
+        {
+          "ref": "gh-security.02",
+          "kind": "new",
+          "title": "Dependabot alerts, security updates and version updates",
+          "minutes": 6,
+          "after": "Keep dependencies patched with Dependabot without drowning in pull requests.",
+          "covers": [
+            "the dependency graph",
+            "alerts and severity",
+            "security update PRs",
+            "`dependabot.yml` version updates, schedules and grouping",
+            "SECURITY.md and private vulnerability reporting in brief"
+          ],
+          "show": "",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Repository roles and what each allows",
+          "What an outside collaborator is",
+          "Ruleset vs classic branch protection rule",
+          "Bypass lists",
+          "Requiring status checks before merge",
+          "CODEOWNERS last-match rule",
+          "Where a CODEOWNERS file can live",
+          "What push protection does",
+          "The first action after a leaked secret",
+          "Dependabot security updates vs version updates"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Lock down main and turn on security features",
+          "env": "github-ui",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "85%",
+          "minutes": 30,
+          "steps": [
+            "Settings, Rules, Rulesets: create a branch ruleset for main requiring a PR with one approval, blocking force pushes and requiring linear history.",
+            "Add yourself to the bypass list for pull requests only, so you can still merge alone.",
+            "Add a CODEOWNERS file making you owner of `*.html` and require code owner review in the ruleset.",
+            "From a Codespace, try to push directly to main and read the rejection.",
+            "Enable Dependabot alerts and security updates, and add a `dependabot.yml` for npm.",
+            "Confirm secret scanning and push protection are on under Settings, Advanced Security."
+          ],
+          "done_when": "a direct push to main is rejected, a new PR shows the code owner review requirement, and Dependabot has opened at least one PR.",
+          "cleanup": "keep the ruleset for the capstone; close Dependabot PRs you do not want."
+        }
+      ]
+    },
+    {
+      "title": "Releases, the GitHub CLI and Codespaces",
+      "lessons": [
+        {
+          "ref": "gh-collab.08",
+          "kind": "new",
+          "title": "Tags and GitHub Releases",
+          "minutes": 6,
+          "after": "Tag a version and publish a release with notes and assets.",
+          "covers": [
+            "lightweight vs annotated tags and `git tag -a v1.0.0 -m`",
+            "pushing one tag vs `--tags`",
+            "semantic versioning",
+            "creating a release from a tag, with generated release notes",
+            "assets, pre-releases and the latest release",
+            "deleting or moving a tag, and why to avoid it"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-platform.07",
+          "kind": "new",
+          "title": "The GitHub CLI: repos, issues and pull requests from the terminal",
+          "minutes": 6,
+          "after": "Do everyday GitHub tasks without leaving the terminal.",
+          "covers": [
+            "`gh repo clone` and `gh repo create`",
+            "`gh issue list` and `gh issue create`",
+            "`gh pr create --fill`, `gh pr checkout`, `gh pr review` and `gh pr merge`",
+            "`gh release create` and `gh browse`",
+            "`gh alias` and `gh api` in one minute"
+          ],
+          "show": "a full issue-to-merge cycle in the terminal only.",
+          "exam": []
+        },
+        {
+          "ref": "gh-platform.08",
+          "kind": "new",
+          "title": "Codespaces and github.dev",
+          "minutes": 6,
+          "after": "Choose between github.dev and Codespaces and configure a repeatable dev environment.",
+          "covers": [
+            "pressing `.` to open github.dev",
+            "Codespaces machine types and the free monthly usage",
+            "`devcontainer.json` and extensions",
+            "prebuilds",
+            "idle timeout, stopping and deleting Codespaces",
+            "Codespaces secrets"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Git aliases and settings that save time",
+          "minutes": 4,
+          "after": "Set a handful of aliases and defaults that remove daily friction.",
+          "covers": [
+            "`git config alias.lg` and `alias.st`",
+            "`push.autoSetupRemote`, `fetch.prune` and `rerere.enabled`",
+            "`commit.verbose` and `help.autocorrect`",
+            "a shell prompt that shows the current branch"
+          ],
+          "show": "",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Lightweight vs annotated tags",
+          "Pushing a tag to GitHub",
+          "The semver bump for a breaking change",
+          "Generated release notes",
+          "What a pre-release is",
+          "What `gh pr checkout` does",
+          "`gh pr create --fill`",
+          "github.dev vs Codespaces",
+          "What `devcontainer.json` controls",
+          "Codespaces idle timeout and cost"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Ship a release from the terminal",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 30,
+          "steps": [
+            "Add `.devcontainer/devcontainer.json` with a Markdown linter extension and rebuild the Codespace.",
+            "Add the aliases `lg` and `st` and set `push.autoSetupRemote`.",
+            "Use `gh issue create`, then `gh pr create --fill` for a small fix that closes it.",
+            "Merge with `gh pr merge --squash`.",
+            "Create the annotated tag `v1.0.0` and push it.",
+            "Run `gh release create v1.0.0 --generate-notes` and attach a zip of the site.",
+            "Press `.` on the repository page and check the release from github.dev."
+          ],
+          "done_when": "the Releases page shows v1.0.0 with generated notes and an asset, and the Codespace opens with your dev container settings.",
+          "cleanup": "stop the Codespace and delete unused ones at github.com/codespaces."
+        }
+      ]
+    },
+    {
+      "title": "Automate checks with GitHub Actions",
+      "lessons": [
+        {
+          "ref": "core-cicd.01",
+          "kind": "reuse",
+          "title": "What CI and CD really mean",
+          "minutes": 5,
+          "after": "Explain integration, delivery and deployment and what each automates.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-actions.01",
+          "kind": "reuse",
+          "title": "How GitHub Actions works: events, workflows, jobs, steps, runners",
+          "minutes": 6,
+          "after": "Map a YAML file to what runs where.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-actions.02",
+          "kind": "reuse",
+          "title": "Your first workflow from a starter template, in the browser",
+          "minutes": 8,
+          "after": "Create, run and read a workflow without leaving GitHub.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-actions.03",
+          "kind": "reuse",
+          "title": "Repository events: push, pull_request and filters",
+          "minutes": 6,
+          "after": "Trigger only on the branches and paths that matter.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Make CI a required check before merge",
+          "minutes": 5,
+          "after": "Block merges until the CI check passes, and handle a failed check.",
+          "covers": [
+            "adding a status check to the main ruleset",
+            "choosing the right check name",
+            "what a blocked merge box looks like",
+            "re-running a failed check",
+            "why required checks plus reviews protect main"
+          ],
+          "show": "a PR blocked by a red check, then merged after the fix.",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "CI vs continuous delivery",
+          "Event vs workflow vs job vs step",
+          "Where workflow files live",
+          "What a runner is",
+          "`push` vs `pull_request` triggers",
+          "Path filters",
+          "Finding the failing line in a run log",
+          "What a required status check does",
+          "Re-running a failed job",
+          "Adding a status badge"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: A required site check on every pull request",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "80%",
+          "minutes": 30,
+          "steps": [
+            "Actions tab: set up a workflow yourself and paste the course's `site-check.yml`, which runs the HTML and link checks on push and pull_request to main.",
+            "Commit it and watch the first run go green.",
+            "Open a PR that adds a broken link and read the failing log line.",
+            "Add the check to the main ruleset as a required status check.",
+            "Confirm the merge box is blocked, fix the link, and merge once the check passes.",
+            "Add the workflow status badge to the README."
+          ],
+          "done_when": "the PR timeline shows a failed check blocking merge, then a passing check, and the README shows the badge.",
+          "cleanup": "none."
+        }
+      ]
+    },
+    {
+      "title": "Planning and publishing: Projects, Discussions, wikis and Pages",
+      "lessons": [
+        {
+          "ref": "gh-projects.01",
+          "kind": "new",
+          "title": "GitHub Projects: tables, boards, roadmaps and custom fields",
+          "minutes": 7,
+          "after": "Plan and track work across issues and PRs in a project.",
+          "covers": [
+            "creating a project at user or org level",
+            "adding issues and PRs",
+            "table, board and roadmap views",
+            "custom fields: status, priority, iteration and dates",
+            "built-in workflows such as auto-add and set status on close",
+            "insights charts"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-projects.02",
+          "kind": "new",
+          "title": "Discussions and wikis",
+          "minutes": 5,
+          "after": "Decide what belongs in Discussions, issues or a wiki.",
+          "covers": [
+            "Discussions vs issues",
+            "categories, Q&A with marked answers, polls",
+            "converting an issue to a discussion",
+            "wiki pages, sidebar and cloning the wiki repo",
+            "wiki availability by plan and visibility"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "gh-projects.03",
+          "kind": "new",
+          "title": "GitHub Pages: publish a site from a repository",
+          "minutes": 6,
+          "after": "Publish a static site from a repository with HTTPS.",
+          "covers": [
+            "user or org site vs project site URLs",
+            "deploy from a branch vs with GitHub Actions",
+            "custom domains and enforcing HTTPS",
+            "Jekyll in one sentence",
+            "Pages from private repositories needs a paid plan"
+          ],
+          "show": "the sample site going live at a github.io URL.",
+          "exam": []
+        },
+        {
+          "ref": "gh-collab.09",
+          "kind": "new",
+          "title": "Community health files and repository insights",
+          "minutes": 5,
+          "after": "Make a repository easy to use and contribute to, and read its activity.",
+          "covers": [
+            "README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY and SUPPORT",
+            "org-wide defaults in the `.github` repository",
+            "the Community standards checklist",
+            "Insights: contributors, traffic, commits, dependency graph",
+            "topics and the About section"
+          ],
+          "show": "",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Project views and when to use each",
+          "Custom fields in Projects",
+          "The auto-add built-in workflow",
+          "Issues vs Discussions",
+          "How to clone a wiki",
+          "User site vs project site URLs",
+          "Branch deploy vs Actions deploy for Pages",
+          "Custom domains and HTTPS",
+          "Community health files",
+          "Where org-wide default health files live"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Plan the capstone and publish the site",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 30,
+          "steps": [
+            "Create a user-level project with Board and Roadmap views and Status, Priority and Iteration fields.",
+            "Turn on the auto-add workflow for `my-site` issues and add three capstone issues.",
+            "Enable Discussions and post a Q&A question, then mark an answer.",
+            "Add CONTRIBUTING.md and SECURITY.md and check Insights, Community standards.",
+            "Settings, Pages: deploy from the main branch root.",
+            "Open the live URL and add it to the repository's About section."
+          ],
+          "done_when": "the site loads at your github.io URL, the board shows three issues, and Community standards ticks the files you added.",
+          "cleanup": "none (Pages from a public repo is free); unpublish from Settings, Pages if you prefer."
+        }
+      ]
+    },
+    {
+      "title": "Pro Git: internals, big repos and troubleshooting",
+      "lessons": [
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Git internals: blobs, trees, commits and refs",
+          "minutes": 7,
+          "after": "Explain what Git stores and why commands behave as they do.",
+          "covers": [
+            "a tour of the `.git` folder",
+            "objects addressed by hash: blob, tree, commit, tag",
+            "`git cat-file -t` and `-p`",
+            "refs as files that hold a hash",
+            "packfiles and `git gc`",
+            "SHA-1 and SHA-256 in brief"
+          ],
+          "show": "walking from `HEAD` to a file's contents with `cat-file`.",
+          "exam": [],
+          "analogy": "a library catalogue: blobs are the books, trees are shelf lists, commits are dated snapshots of the catalogue and refs are bookmarks to a snapshot."
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Detached HEAD, wrong branch and other common rescues",
+          "minutes": 6,
+          "after": "Fix the Git situations that make beginners panic.",
+          "covers": [
+            "detached HEAD and saving work with a new branch",
+            "committed on the wrong branch: branch then reset (before pushing)",
+            "diverged branches after a rebase",
+            "`git clean -n` before `-f`",
+            "`git restore --source` to bring back one file",
+            "undoing a bad merge"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Hooks and pre-commit checks",
+          "minutes": 5,
+          "after": "Run checks automatically before a commit and know their limits.",
+          "covers": [
+            "`.git/hooks` and the sample hooks",
+            "pre-commit and commit-msg hooks",
+            "hooks are not shared by clone; `core.hooksPath` and the pre-commit framework",
+            "server-side enforcement belongs to CI and rulesets"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Large files and big repositories: Git LFS, partial clones and sparse checkout",
+          "minutes": 6,
+          "after": "Handle large files and huge repositories without slow clones.",
+          "covers": [
+            "GitHub file size limits (warning and block)",
+            "`git lfs track`, pointer files and storage quotas",
+            "shallow clones with `--depth 1`",
+            "partial clones with `--filter=blob:none`",
+            "`git sparse-checkout`",
+            "`git maintenance`"
+          ],
+          "show": "clone size and time compared for each option.",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Submodules, subtrees and monorepos",
+          "minutes": 5,
+          "after": "Choose how to combine code from several repositories.",
+          "covers": [
+            "adding and updating a submodule",
+            "`clone --recurse-submodules`",
+            "subtrees as an alternative",
+            "when one monorepo is simpler"
+          ],
+          "show": "",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Blob vs tree vs commit",
+          "What a ref file contains",
+          "What detached HEAD means",
+          "Saving work made in detached HEAD",
+          "Moving a commit off the wrong branch",
+          "Why run `git clean -n` first",
+          "Why hooks are not shared on clone",
+          "What a Git LFS pointer is",
+          "Shallow vs partial clone",
+          "Submodule vs subtree"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Look inside Git and rescue a repository",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 35,
+          "steps": [
+            "Run `git cat-file -p HEAD`, follow the tree and reach the blob for `index.html`.",
+            "Check out an old commit, commit a change in detached HEAD, then save it with `git switch -c rescue`.",
+            "Commit to main by mistake, then move the commit to a new branch and reset main (before pushing).",
+            "Add a commit-msg hook that rejects messages under 10 characters and test it.",
+            "Track `*.png` with Git LFS, commit an image and look at the pointer with `git show`.",
+            "Make a partial, sparse clone of a large public repository and compare its size with `du -sh`."
+          ],
+          "done_when": "`cat-file` reaches the blob of `index.html`, the rescue branch holds the detached commit, the hook blocks a short message and `git lfs ls-files` lists your image.",
+          "cleanup": "delete the partial clone folder and stop the Codespace."
+        }
+      ]
+    },
+    {
+      "title": "Capstone and next steps",
+      "lessons": [
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Capstone brief: a team release, end to end",
+          "minutes": 4,
+          "after": "Plan the capstone and know what each checklist item must prove.",
+          "covers": [
+            "three features planned as issues on the project board",
+            "clean branches and commits, one tidied with interactive rebase",
+            "PRs that close issues, pass the required check and get code owner review",
+            "a planted conflict to resolve",
+            "tag, release and the updated Pages site"
+          ],
+          "show": "the 12-item checklist and the starting repository.",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Capstone walk-through: the reference solution",
+          "minutes": 10,
+          "after": "Compare your work with a reference solution and explain each choice.",
+          "covers": [
+            "the reference history and PRs step by step",
+            "why each ruleset setting, review and check is there",
+            "common mistakes seen in submissions"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Interview questions on Git and GitHub",
+          "minutes": 5,
+          "after": "Answer ten common interview questions on Git and GitHub clearly and briefly.",
+          "covers": [
+            "ten questions asked in developer and DevOps interviews, with short model answers"
+          ],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "What next: GitHub Foundations, CI/CD with GitHub Actions and beyond",
+          "minutes": 3,
+          "after": "Choose a next step: the GitHub Foundations course, CI/CD with GitHub Actions, or Terraform.",
+          "covers": [
+            "how the GitHub Foundations (GH-900) course builds on these shared lessons",
+            "where CI/CD with GitHub Actions goes further",
+            "turning the capstone into a portfolio project"
+          ],
+          "show": "",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Choosing between merge, squash and rebase for a scenario",
+          "Reading a history graph and naming the merge type",
+          "Fixing a rejected push",
+          "Recovering a lost commit",
+          "Resolving a conflict and verifying the result",
+          "Setting up a ruleset for a given team rule",
+          "CODEOWNERS for a given folder layout",
+          "Responding to a leaked secret",
+          "Tagging and releasing a version",
+          "Picking the right undo command for local vs shared history"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Capstone lab: Ship version 2.0 of the site as a team would",
+          "env": "github-ui",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "60%",
+          "minutes": 90,
+          "steps": [
+            "Read the 12-item pass/fail checklist in the capstone brief and copy it into an issue.",
+            "Plan three features as issues on your project board, each with a label and the milestone `v2.0.0`.",
+            "Build each feature on its own branch with clear commits; tidy one branch with interactive rebase before its PR.",
+            "Open a PR per feature that closes its issue, passes the required site check and gets a code owner review (a classmate, a second account, or the PR bypass, noted in the checklist).",
+            "Resolve the planted conflict between two feature branches and squash-merge.",
+            "Tag `v2.0.0`, publish a release with generated notes and confirm the Pages site shows the new version.",
+            "Tick each checklist item with evidence: a PR link, a run link or a screenshot."
+          ],
+          "done_when": "all 12 checklist items are ticked with evidence, and the live site and release v2.0.0 match the merged main.",
+          "cleanup": "stop and delete your Codespaces; keep the repository as a portfolio project."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Size: 12 sections, 60 lessons, about 5.7 hours of video, 12 quizzes (120 questions) and 12 labs (about 7 hours).",
+    "No exam: this is a zero-to-pro course, so exam_code and exam_domains are empty and lessons carry no domain tags. Many gh-platform, gh-collab, gh-projects and gh-security lessons will be reused by the GitHub Foundations (GH-900) prep course; confirm the current GH-900 skills outline when that course is designed and add any missing lessons there.",
+    "New shared lessons: this course is the first to need lessons in gh-platform (.01 to .08), gh-collab (.01 to .09), gh-security (.01 to .02) and gh-projects (.01 to .03), so numbering starts at 01. Pure Git depth (stash, interactive rebase, bisect, internals, LFS) is kept as course-only lessons; move any of them into a shared module if a later course needs the same video.",
+    "core-git.09 (uv, Git and API keys) is not used because it is Python-specific; core-linux.02 was not reused because a short Git-focused terminal lesson fits beginners better.",
+    "Old course mapping: every old lesson is covered (installation and config in gh-platform.02, workflow and staging in section 2, .gitignore in core-git.08, branches and conflicts in section 3, remotes in section 4, tags in gh-collab.08, stash in section 3, undoing changes in section 6).",
+    "Fast-changing items to re-check before recording: Codespaces free monthly hours and machine types; ruleset features available on free plans (org-level rulesets, push rulesets); secret scanning and push protection availability for free and private repositories; issue types and sub-issues rollout; Git LFS free storage and bandwidth; Pages from private repositories requiring a paid plan; the Settings menu names (for example Advanced Security). Videos should point to the docs for limits rather than state exact numbers, except the stable file size limits (warning above 50 MB, block above 100 MB).",
+    "Solo learners cannot approve their own pull requests. Labs use a ruleset bypass for pull requests only, and recommend a classmate or a second account for real reviews.",
+    "The fork lab needs a maintained course practice repository (guestbook) with someone to merge or close PRs, and a code of conduct; plan who owns it.",
+    "Who pays for labs: everything fits a free GitHub account and Codespaces' free monthly usage if learners stop Codespaces after each lab. No cloud account is needed.",
+    "GitHub Copilot is not covered; it belongs in the separate Copilot course."
+  ],
+  "source": "generated by claude-opus-5-5"
+}

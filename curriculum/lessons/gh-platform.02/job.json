@@ -1,0 +1,497 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-16b70d4d5dd6",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Install and configure Git on Windows, macOS, Linux and in Codespaces",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Install and configure Git on Windows, macOS, Linux and in Codespaces | Git and GitHub: Zero to Pro",
+    "description": "Install Git on Windows, macOS or Linux, or use the copy already in GitHub Codespaces, then give it the settings every repository relies on. You will set your name, a private GitHub noreply email, the default branch and your editor, and handle line endings with core.autocrlf and .gitattributes. You will also see how system, global and local config levels decide which value wins, and how to check them with git config --list --show-origin.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #WebMagicInformatica",
+    "tags": [
+      "git config user.email",
+      "GitHub noreply email",
+      "git config levels",
+      "git core.autocrlf",
+      "install Git on Windows",
+      "install Git on macOS",
+      "install Git on Linux",
+      "GitHub Codespaces",
+      "Git setup",
+      "Git for beginners",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-platform-install-configure-git",
+    "title": "Install and configure Git on Windows, macOS, Linux and in Codespaces",
+    "subtitle": "Set your identity and defaults once, for every repository",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You open a new laptop, or a fresh cloud workspace, and make your first commit. Later you notice it shows the wrong author, or a personal email address that anyone can read."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A few minutes of setup prevents that. You'll install Git on any system, then set the identity and defaults that every repository on that machine will use."
+      },
+      {
+        "id": "i1",
+        "scene": "install",
+        "emo": "calm",
+        "text": "Start with Windows. Install Git for Windows from git-scm dot com, or with winget. It also gives you Git Bash, a terminal for running Git commands.",
+        "cap": "Start with Windows. Install Git for Windows from git-scm.com, or with winget. It also gives you Git Bash, a terminal for running Git commands.",
+        "say": "Start with Windows. Install Git for Windows from git S C M dot com, or with win get. It also gives you Git Bash, a terminal for running Git commands."
+      },
+      {
+        "id": "i2",
+        "scene": "install",
+        "emo": "calm",
+        "text": "On macOS, run xcode-select dash dash install to get the Xcode command line tools, which include Git. Or, if you use Homebrew, run brew install git.",
+        "cap": "On macOS, run xcode-select --install to get the Xcode command line tools, which include Git. Or, if you use Homebrew, run brew install git.",
+        "say": "On mac O S, run X code select dash dash install to get the X code command line tools, which include Git. Or, if you use Homebrew, run brew install git."
+      },
+      {
+        "id": "i3",
+        "scene": "install",
+        "emo": "calm",
+        "text": "On Linux, use your distribution's package manager: sudo apt install git on Debian and Ubuntu, or sudo dnf install git on Fedora and Red Hat.",
+        "say": "On Linux, use your distribution's package manager: sudo apt install git on Debian and Ubuntu, or sudo D N F install git on Fedora and Red Hat."
+      },
+      {
+        "id": "i4",
+        "scene": "install",
+        "emo": "calm",
+        "text": "In GitHub Codespaces, a development environment that runs in the cloud and opens in your browser, Git is already installed. There's nothing to download."
+      },
+      {
+        "id": "i5",
+        "scene": "install",
+        "emo": "calm",
+        "text": "Whichever way you install it, check with git dash dash version. If it prints a version number, you're ready.",
+        "cap": "Whichever way you install it, check with git --version. If it prints a version number, you're ready."
+      },
+      {
+        "id": "n1",
+        "scene": "identity",
+        "emo": "calm",
+        "text": "Every commit records an author name and email. Without them, Git either stops and asks you to set them, or guesses from your computer's details."
+      },
+      {
+        "id": "n2",
+        "scene": "identity",
+        "emo": "calm",
+        "text": "So set them once with git config dash dash global. The name can be anything you like, often the name on your GitHub profile.",
+        "cap": "So set them once with git config --global. The name can be anything you like, often the name on your GitHub profile."
+      },
+      {
+        "id": "n3",
+        "scene": "identity",
+        "emo": "calm",
+        "text": "The email matters more. It is stored in every commit, and anyone who can see the repository can read it."
+      },
+      {
+        "id": "n4",
+        "scene": "identity",
+        "emo": "calm",
+        "text": "GitHub gives you a private noreply address for this. Under Settings, Emails, turn on Keep my email addresses private, and copy the address it shows.",
+        "say": "GitHub gives you a private no reply address for this. Under Settings, Emails, turn on Keep my email addresses private, and copy the address it shows."
+      },
+      {
+        "id": "n5",
+        "scene": "identity",
+        "emo": "calm",
+        "text": "In a Codespace, your name and email may already be filled in from your GitHub account. Check them anyway, by running the same command with no value."
+      },
+      {
+        "id": "d1",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "Two more defaults save trouble later. init dot default branch names the first branch in every new repository. Set it to main, which matches GitHub.",
+        "cap": "Two more defaults save trouble later. init.defaultBranch names the first branch in every new repository. Set it to main, which matches GitHub."
+      },
+      {
+        "id": "d2",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "Then core dot editor picks the editor Git opens for commit messages. code dash dash wait opens VS Code, and makes Git wait until you close the file.",
+        "cap": "Then core.editor picks the editor Git opens for commit messages. code --wait opens VS Code, and makes Git wait until you close the file.",
+        "say": "Then core dot editor picks the editor Git opens for commit messages. code dash dash wait opens V S Code, and makes Git wait until you close the file."
+      },
+      {
+        "id": "d3",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "Without the wait flag, the command returns at once. Git finds an empty message and stops the commit."
+      },
+      {
+        "id": "l1",
+        "scene": "endings",
+        "emo": "calm",
+        "text": "Now a quieter problem. Windows ends each line of text with two characters, carriage return and line feed, or CRLF. macOS and Linux use just the line feed, or LF.",
+        "say": "Now a quieter problem. Windows ends each line of text with two characters, carriage return and line feed, or C R L F. mac O S and Linux use just the line feed, or L F."
+      },
+      {
+        "id": "l2",
+        "scene": "endings",
+        "emo": "calm",
+        "text": "When a team mixes systems without care, every line of a file can look changed in a diff, even though nobody touched it."
+      },
+      {
+        "id": "l3",
+        "scene": "endings",
+        "emo": "calm",
+        "text": "The core dot autocrlf setting handles this on your own machine. Set it to true on Windows, and to input on macOS and Linux.",
+        "cap": "The core.autocrlf setting handles this on your own machine. Set it to true on Windows, and to input on macOS and Linux.",
+        "say": "The core dot auto C R L F setting handles this on your own machine. Set it to true on Windows, and to input on mac O S and Linux."
+      },
+      {
+        "id": "l4",
+        "scene": "endings",
+        "emo": "calm",
+        "text": "A dot gitattributes file goes further. You commit it with the project, so its rules, such as star text equals auto, apply to everyone who clones it.",
+        "cap": "A .gitattributes file goes further. You commit it with the project, so its rules, such as * text=auto, apply to everyone who clones it.",
+        "say": "A dot git attributes file goes further. You commit it with the project, so its rules, such as star text equals auto, apply to everyone who clones it."
+      },
+      {
+        "id": "v1",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "So far you've used dash dash global, but Git reads settings from three levels.",
+        "cap": "So far you've used --global, but Git reads settings from three levels."
+      },
+      {
+        "id": "v2",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "System settings apply to every user on the computer. Global settings live in your home folder and apply to all your repositories."
+      },
+      {
+        "id": "v3",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "Local settings live in the dot git slash config file inside one repository, and apply only there.",
+        "cap": "Local settings live in the .git/config file inside one repository, and apply only there."
+      },
+      {
+        "id": "v4",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "When a setting appears at more than one level, the most specific one wins. Local beats global, and global beats system."
+      },
+      {
+        "id": "v5",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "That's useful when one repository needs a work email, while everything else uses your personal one."
+      },
+      {
+        "id": "e1",
+        "scene": "origin",
+        "emo": "calm",
+        "text": "To see every setting and where it comes from, run git config dash dash list dash dash show origin. Here it is inside a Codespace.",
+        "cap": "To see every setting and where it comes from, run git config --list --show-origin. Here it is inside a Codespace."
+      },
+      {
+        "id": "e2",
+        "scene": "origin",
+        "emo": "calm",
+        "text": "Each line starts with the file that holds the setting, then the name and value. Values from the dot gitconfig file in your home folder are global.",
+        "cap": "Each line starts with the file that holds the setting, then the name and value. Values from the .gitconfig file in your home folder are global.",
+        "say": "Each line starts with the file that holds the setting, then the name and value. Values from the dot git config file in your home folder are global."
+      },
+      {
+        "id": "e3",
+        "scene": "origin",
+        "emo": "calm",
+        "text": "Values from dot git slash config are local to this repository. Git prints names in lowercase, and a Codespace may add extra lines, such as a credential helper.",
+        "cap": "Values from .git/config are local to this repository. Git prints names in lowercase, and a Codespace may add extra lines, such as a credential helper."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your global config sets a personal email, but one repository's local config sets a work email. Which email do new commits in that repository use?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The work email, from the local config. The most specific level wins, so the local value overrides the global one for that repository only."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, install Git with your system's usual tool, or use a Codespace, where it's already there."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Set your name, your noreply email, main as the default branch, and your editor, once, with dash dash global.",
+        "cap": "Set your name, your noreply email, main as the default branch, and your editor, once, with --global.",
+        "say": "Set your name, your no reply email, main as the default branch, and your editor, once, with dash dash global."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Handle line endings with core dot autocrlf and a dot gitattributes file. And remember, local beats global, which beats system.",
+        "cap": "Handle line endings with core.autocrlf and a .gitattributes file. And remember, local beats global, which beats system.",
+        "say": "Handle line endings with core dot auto C R L F and a dot git attributes file. And remember, local beats global, which beats system."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before your first commit on a new machine, run git config dash dash list dash dash show origin, and check that the name and email are the ones you want people to see.",
+        "cap": "Before your first commit on a new machine, run git config --list --show-origin, and check that the name and email are the ones you want people to see."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Install and configure Git on Windows, macOS, Linux and in Codespaces",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "install",
+        "template": "bullets",
+        "title": "Getting Git on your machine",
+        "items": [
+          "**Windows**: Git for Windows or `winget`",
+          "**macOS**: Xcode command line tools or Homebrew",
+          "**Linux**: `apt` or `dnf`",
+          "**Codespaces**: already installed"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "Windows",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "macOS",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "Linux",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "Codespaces",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "identity",
+        "template": "code",
+        "title": "Tell Git who you are",
+        "items": [
+          "**Name**: free text",
+          "**Email**: your noreply address",
+          "Find it in Settings > Emails"
+        ],
+        "code": "git config --global user.name \"Asha Rao\"\n\ngit config --global user.email \"12345678+octo-dev@users.noreply.github.com\"\n\ngit config --global user.name\ngit config --global user.email",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "n2",
+            "keyword": "name",
+            "action": "show"
+          },
+          {
+            "line": "n4",
+            "keyword": "noreply",
+            "action": "show"
+          },
+          {
+            "line": "n5",
+            "keyword": "Check",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "defaults",
+        "template": "code",
+        "title": "Default branch and editor",
+        "items": [
+          "`main` matches GitHub",
+          "`--wait` keeps Git waiting for you"
+        ],
+        "code": "git config --global init.defaultBranch main\n\ngit config --global core.editor \"code --wait\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "main",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "picks",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "endings",
+        "template": "compare",
+        "title": "Line endings: CRLF and LF",
+        "items": [
+          "core.autocrlf | .gitattributes",
+          "Set on your machine | Committed with the repository",
+          "true on Windows, input elsewhere | Rules per file pattern",
+          "Each person must set it | Same rules for everyone"
+        ],
+        "cues": [
+          {
+            "line": "l3",
+            "keyword": "machine",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "true",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "everyone",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "levels",
+        "template": "diagram",
+        "title": "Three config levels",
+        "items": [
+          "System (all users)",
+          "System (all users) -> Global (your user): more specific",
+          "Global (your user) -> Local (one repository): more specific",
+          "Local (one repository) -> Setting Git uses: wins"
+        ],
+        "cues": [
+          {
+            "line": "v2",
+            "keyword": "System",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "Global",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "Local",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "wins",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "origin",
+        "template": "code",
+        "title": "Where each value comes from",
+        "items": [
+          "File first, then **name=value**",
+          "Names print in **lowercase**"
+        ],
+        "code": "$ git config --list --show-origin\n\nfile:/home/codespace/.gitconfig   user.name=Asha Rao\nfile:/home/codespace/.gitconfig   init.defaultbranch=main\nfile:.git/config                  core.bare=false",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "run",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "file",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Global config has a personal email, local config has a work email. Which do commits in that repository use?",
+        "items": [
+          "The personal email from global config",
+          "The work email from local config",
+          "Whichever email was set most recently",
+          "Git asks you to choose at each commit"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "work",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Install with your system's tool, or use a **Codespace**",
+          "Set **name**, **noreply** email, branch and editor",
+          "Line endings: **autocrlf** and **.gitattributes**",
+          "Local beats global beats system"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "install",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "noreply",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "autocrlf",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "remember",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

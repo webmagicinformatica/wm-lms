@@ -1,0 +1,485 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-89cb9cf5d011",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Large files and big repositories: Git LFS, partial clones and sparse checkout",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Large files and big repositories: Git LFS, partial clones and sparse checkout",
+    "description": "Git keeps every version of every file, so large binaries and long histories make repositories slow to clone and hard to push. You will see GitHub's file size limits, how Git LFS replaces big files with small pointers, and how shallow clones, partial clones and sparse checkout download only what you need. You will also see how git maintenance keeps a big repository fast over time.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitLFS #GitHub #WebMagicInformatica",
+    "tags": [
+      "git lfs track",
+      "git partial clone filter blob none",
+      "git sparse-checkout",
+      "git shallow clone depth 1",
+      "GitHub file size limit",
+      "git maintenance",
+      "large git repository",
+      "Git LFS tutorial",
+      "Git tutorial",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-large-files-big-repos",
+    "title": "Large files and big repositories: Git LFS, partial clones and sparse checkout",
+    "subtitle": "Keep large files and long histories from slowing you down",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You start a clone of a big project and wait. The progress bar crawls, your disk fills up, and most of what arrives is old history you will never read."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Next, you'll see how to keep large files out of normal Git history, and how to clone only the parts of a big repository you actually need."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Git stores every version of every file you commit. That is the point of version control, but it also means a repository only grows."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Text files like code compress well and change a few lines at a time. Binary files, such as images, videos and design files, don't. A small edit can add a whole new copy."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "GitHub also checks file sizes when you push. It warns you about any file larger than fifty megabytes, and it blocks any file larger than one hundred megabytes.",
+        "cap": "GitHub also checks file sizes when you push. It warns you about any file larger than 50 MB, and it blocks any file larger than 100 MB."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "And even when every file is small, a project with years of commits can take a long time to clone and use a lot of disk."
+      },
+      {
+        "id": "l1",
+        "scene": "lfs",
+        "emo": "calm",
+        "text": "Git Large File Storage, or Git LFS, is an extension that keeps big files outside normal Git history. You choose which files it manages with git lfs track.",
+        "say": "Git Large File Storage, or Git L F S, is an extension that keeps big files outside normal Git history. You choose which files it manages with git L F S track."
+      },
+      {
+        "id": "l2",
+        "scene": "lfs",
+        "emo": "calm",
+        "text": "When you commit a tracked file, Git stores a small text file called a pointer instead. The pointer holds a version line, a hash of the content and the file size."
+      },
+      {
+        "id": "l3",
+        "scene": "lfs",
+        "emo": "calm",
+        "text": "The real content goes to separate LFS storage on the server. GitHub gives each account storage and bandwidth quotas, so check the current documentation for the amounts.",
+        "say": "The real content goes to separate L F S storage on the server. GitHub gives each account storage and bandwidth quotas, so check the current documentation for the amounts."
+      },
+      {
+        "id": "l4",
+        "scene": "lfs",
+        "emo": "calm",
+        "text": "When someone clones or checks out, Git LFS downloads the real files for that commit only, not every old version of every big file.",
+        "say": "When someone clones or checks out, Git L F S downloads the real files for that commit only, not every old version of every big file."
+      },
+      {
+        "id": "k1",
+        "scene": "lfs-code",
+        "emo": "calm",
+        "text": "First, run git lfs install once on your machine. Then run git lfs track with a quoted pattern, here every PNG file, and commit the dot gitattributes file it writes.",
+        "cap": "First, run git lfs install once on your machine. Then run git lfs track with a quoted pattern, here every PNG file, and commit the .gitattributes file it writes.",
+        "say": "First, run git L F S install once on your machine. Then run git L F S track with a quoted pattern, here every P N G file, and commit the dot git attributes file it writes."
+      },
+      {
+        "id": "k2",
+        "scene": "lfs-code",
+        "emo": "calm",
+        "text": "Now add and commit images as usual. Your daily Git commands don't change at all."
+      },
+      {
+        "id": "k3",
+        "scene": "lfs-code",
+        "emo": "calm",
+        "text": "To see what Git really stored, show the file from the latest commit. Instead of image data, you get the three line pointer."
+      },
+      {
+        "id": "k4",
+        "scene": "lfs-code",
+        "emo": "calm",
+        "text": "One catch: tracking only affects new commits. Files already in history stay there unless you run git lfs migrate, which rewrites history.",
+        "say": "One catch: tracking only affects new commits. Files already in history stay there unless you run git L F S migrate, which rewrites history."
+      },
+      {
+        "id": "c1",
+        "scene": "clones",
+        "emo": "calm",
+        "text": "For big histories, you have two clone options. A shallow clone, with the depth option set to one, downloads only the latest commit, so it is small and fast."
+      },
+      {
+        "id": "c2",
+        "scene": "clones",
+        "emo": "calm",
+        "text": "The trade-off is that git log shows a single commit, so blame and bisect have nothing to work with. If you need the rest later, run git fetch with the unshallow option."
+      },
+      {
+        "id": "c3",
+        "scene": "clones",
+        "emo": "calm",
+        "text": "That suits build servers that only need today's files. The GitHub Actions checkout action fetches a depth of one by default."
+      },
+      {
+        "id": "c4",
+        "scene": "clones",
+        "emo": "calm",
+        "text": "A partial clone, with the filter option set to blob none, downloads every commit and folder listing. A blob is Git's name for a file's contents, and Git fetches those on demand."
+      },
+      {
+        "id": "c5",
+        "scene": "clones",
+        "emo": "calm",
+        "text": "So git log works across the whole history, and older file contents download from the server when a command such as blame needs them."
+      },
+      {
+        "id": "s1",
+        "scene": "sparse",
+        "emo": "calm",
+        "text": "A partial clone still checks out every file in the latest commit. Add the sparse option, and the first checkout holds only the files at the top level."
+      },
+      {
+        "id": "s2",
+        "scene": "sparse",
+        "emo": "calm",
+        "text": "Then git sparse-checkout set names the folders you want, here docs and web. Git fills in just those folders and leaves the rest out of your working tree.",
+        "say": "Then git sparse checkout set names the folders you want, here docs and web. Git fills in just those folders and leaves the rest out of your working tree."
+      },
+      {
+        "id": "s3",
+        "scene": "sparse",
+        "emo": "calm",
+        "text": "Run list to see your current folders, add another with the add command, or run disable to get every file back."
+      },
+      {
+        "id": "m1",
+        "scene": "maintenance",
+        "emo": "calm",
+        "text": "Large repositories also need housekeeping. Running git maintenance start registers the repository and schedules background tasks."
+      },
+      {
+        "id": "m2",
+        "scene": "maintenance",
+        "emo": "calm",
+        "text": "Tasks such as prefetching new commits, updating the commit graph and repacking objects keep everyday commands like log and fetch quick."
+      },
+      {
+        "id": "m3",
+        "scene": "maintenance",
+        "emo": "calm",
+        "text": "It uses your operating system's scheduler, so the work happens in the background. Run git maintenance run to do it once, right now."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A teammate clones a repository that uses Git LFS, but they have not installed Git LFS. What do they find where the images should be?",
+        "say": "Quick question. A teammate clones a repository that uses Git L F S, but they have not installed Git L F S. What do they find where the images should be?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Small text pointer files. The clone works, but Git checks out exactly what it stored. After installing Git LFS, running git lfs pull downloads the real images.",
+        "say": "Small text pointer files. The clone works, but Git checks out exactly what it stored. After installing Git L F S, running git L F S pull downloads the real images."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, GitHub warns above fifty megabytes and blocks above one hundred, and Git LFS keeps large files out of normal history using small pointers.",
+        "cap": "So, GitHub warns above 50 MB and blocks above 100 MB, and Git LFS keeps large files out of normal history using small pointers.",
+        "say": "So, GitHub warns above fifty megabytes and blocks above one hundred, and Git L F S keeps large files out of normal history using small pointers."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A shallow clone skips history, while a partial clone keeps the history but skips file contents until you need them."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Sparse checkout limits which folders you see, and git maintenance keeps a big repository fast over time."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at submodules, subtrees and monorepos, and how to combine code from several repositories."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Large files and big repositories",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why repositories get heavy",
+        "items": [
+          "Git keeps **every version** of every file",
+          "Binary files don't **compress** or diff well",
+          "GitHub warns above **50 MB**, blocks above **100 MB**",
+          "Long history means **slow clones**"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "version",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "Binary",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "warns",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "clone",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "lfs",
+        "template": "diagram",
+        "title": "How Git LFS works",
+        "items": [
+          "Large file -> Git LFS: git lfs track",
+          "Git LFS -> Pointer file: committed to Git",
+          "Git LFS -> LFS storage: real content",
+          "Checkout -> Real file: downloaded for that commit"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "track",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "pointer",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "storage",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "downloads",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "lfs-code",
+        "template": "code",
+        "title": "Track images with Git LFS",
+        "items": [
+          "`.gitattributes` holds the **tracking rule**",
+          "Tracking only affects **new commits**"
+        ],
+        "code": "git lfs install\ngit lfs track \"*.png\"\ngit add .gitattributes\n\ngit add images/hero.png\ngit commit -m \"Add hero image\"\n\ngit show HEAD:images/hero.png",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "install",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "show",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "clones",
+        "template": "compare",
+        "title": "Shallow vs partial clone",
+        "items": [
+          "Shallow clone | Partial clone",
+          "Latest commit only | Every commit and folder listing",
+          "One commit in git log | Full history, contents on demand",
+          "Suits CI builds | Suits daily work on big repos",
+          "`--depth 1` | `--filter=blob:none`"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "latest",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "single",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "build",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "filter",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sparse",
+        "template": "code",
+        "title": "Check out only the folders you need",
+        "items": [
+          "Blobless plus sparse: contents only for **your folders**"
+        ],
+        "code": "git clone --filter=blob:none --sparse https://github.com/my-org/big-repo.git\ncd big-repo\n\ngit sparse-checkout set docs web\n\ngit sparse-checkout list",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "sparse",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "names",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "list",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "maintenance",
+        "template": "bullets",
+        "title": "Keep big repositories fast",
+        "items": [
+          "`git maintenance start` **registers** the repo",
+          "Tasks like **prefetch** and **repacking**",
+          "Runs on your system's **scheduler**"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "registers",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "prefetching",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "scheduler",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate clones a Git LFS repository without Git LFS installed. What do they find in place of the images?",
+        "items": [
+          "Small text pointer files",
+          "The full images, as usual",
+          "An error, and no clone at all",
+          "Empty files of zero bytes"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Small",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "GitHub warns above **50 MB**, blocks above **100 MB**",
+          "**Git LFS** stores large files as pointers",
+          "Shallow skips **history**, partial skips **contents**",
+          "Sparse checkout and `git maintenance` keep big repos fast"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "warns",
+            "action": "show"
+          },
+          {
+            "line": "r1",
+            "keyword": "keeps",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "shallow",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Sparse",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: submodules, subtrees and monorepos"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

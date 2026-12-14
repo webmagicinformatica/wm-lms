@@ -1,0 +1,116 @@
+{
+  "section": "Why version control, and getting set up",
+  "title": "Why version control, and getting set up: Section Quiz",
+  "questions": [
+    {
+      "question": "You are on a train with no internet connection, working on a project on your laptop. Which of these can you still do?",
+      "options": [
+        "Commit changes to your local repository",
+        "Invite a collaborator to your repository",
+        "Create an issue for a bug you found",
+        "Open a pull request on your repository"
+      ],
+      "correct_index": 0,
+      "explanation": "Git is a local tool, so committing works without a network connection. Pull requests, issues and collaborators are features that GitHub adds on its website, so they need you to be online."
+    },
+    {
+      "question": "You make a commit that changes one file in a project of fifty files. How does Git record that commit?",
+      "options": [
+        "A record of the commands you ran in the terminal",
+        "A full snapshot, reusing files that did not change",
+        "A compressed copy of only the files you edited",
+        "A list of the line-by-line changes since the previous commit"
+      ],
+      "correct_index": 1,
+      "explanation": "Git thinks in snapshots. Each commit records the state of the whole project, and unchanged files are reused rather than stored again. It does not store a chain of line differences, even though tools can show you a diff."
+    },
+    {
+      "question": "Your team's main Git server is offline for a day. What can you still do in your own clone of the repository?",
+      "options": [
+        "Nothing, because the history is kept on the server",
+        "Commit and browse full history, then push later",
+        "Commit, but only see history from today onward",
+        "Only read files, because commits need the server"
+      ],
+      "correct_index": 1,
+      "explanation": "Git is distributed, so every clone holds the full history and can make commits on its own. You push your commits once the server is back. Needing the server for history or commits describes a centralised system."
+    },
+    {
+      "question": "Your global config sets user.email to a personal address. Inside one work repository, the local config sets a work address. Which address goes into the commits you make in that repository?",
+      "options": [
+        "The global address, because it was set first",
+        "Whichever of the two was set most recently",
+        "The local one, as the most specific level wins",
+        "The system address, because it covers all users"
+      ],
+      "correct_index": 2,
+      "explanation": "When the same setting appears at several levels, the most specific level wins: local beats global, and global beats system. The order in which you set the values does not matter."
+    },
+    {
+      "question": "You set user.email to the noreply address that GitHub gives you. What is the main benefit?",
+      "options": [
+        "GitHub stops sending notification emails to your inbox",
+        "Commits link to you without exposing your real email",
+        "Your commits automatically show a Verified badge on GitHub",
+        "Git uses it to authenticate your pushes to GitHub"
+      ],
+      "correct_index": 1,
+      "explanation": "The email address is stored in every commit and is visible to anyone who can see the history. The noreply address still links commits to your GitHub account while keeping your real address private. It has nothing to do with authentication or the Verified badge, which comes from signed commits."
+    },
+    {
+      "question": "You want every new repository you create with `git init` on this machine to start on a branch called main. What should you run?",
+      "options": [
+        "`git branch -M main` in your home folder",
+        "`git init -b main` once in any folder",
+        "`git config --global init.defaultBranch main`",
+        "`git config --global core.defaultBranch main`"
+      ],
+      "correct_index": 2,
+      "explanation": "The `init.defaultBranch` setting at the global level applies to every new repository you create. `git init -b main` only names the branch for that one repository, and `core.defaultBranch` is not the right setting name."
+    },
+    {
+      "question": "A teammate on Windows and a teammate on Linux edit the same files. Diffs now show every line as changed, even though the text looks identical. What is the best fix?",
+      "options": [
+        "Ask everyone to set the same user.name and user.email",
+        "Set init.defaultBranch to main on both machines",
+        "Delete the .git folder and clone the repository again",
+        "Add a .gitattributes file to normalise line endings"
+      ],
+      "correct_index": 3,
+      "explanation": "Windows ends lines with CRLF and Linux uses LF, so the same text can look fully changed. A committed .gitattributes file tells Git how to handle line endings for everyone who clones the repository, while `core.autocrlf` only fixes one machine. Identity settings and a fresh clone do not touch line endings."
+    },
+    {
+      "question": "In a project folder, you delete the hidden .git folder. What happens?",
+      "options": [
+        "History stays, but the link to the remote is removed",
+        "Nothing changes, because Git keeps history in your home folder",
+        "Your files are deleted too, because Git owns the folder",
+        "Your files remain, but local history and settings are gone"
+      ],
+      "correct_index": 3,
+      "explanation": "The .git folder is the repository itself: it holds every commit, branch and local setting. Deleting it leaves your working files in place, but the folder is no longer a Git repository and its local history is lost. Git does not keep a backup copy of the history anywhere else on your machine."
+    },
+    {
+      "question": "You are on a shared computer where you cannot install software. What does opening your repository in a Codespace give you?",
+      "options": [
+        "A cloud dev environment in the browser with Git ready",
+        "A web server that publishes the repository as a site",
+        "A read-only page for browsing the repository's files",
+        "A copy of Git installed onto the shared computer"
+      ],
+      "correct_index": 0,
+      "explanation": "A Codespace is a development environment that runs in the cloud and opens in your browser with an editor, a terminal and Git already installed. Nothing is installed on the local computer. Publishing a site is a job for GitHub Pages, not Codespaces."
+    },
+    {
+      "question": "You run `git config --list --show-origin` and see the line `file:.git/config    core.editor=nano`. What does this line tell you?",
+      "options": [
+        "nano is set in this repository's local config file",
+        "nano was set system-wide for all users on the machine",
+        "nano is a default built into Git for all users",
+        "nano is your global editor for every repository"
+      ],
+      "correct_index": 0,
+      "explanation": "The first column shows which file a value comes from, and `.git/config` is the local config of the current repository. A global value would come from the .gitconfig file in your home folder, and a system value would come from the system-wide config file."
+    }
+  ]
+}

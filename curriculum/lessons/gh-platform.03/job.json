@@ -1,0 +1,535 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-aaafdc46be3b",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Authenticate to GitHub: HTTPS tokens, SSH keys and gh auth login",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Authenticate to GitHub: HTTPS tokens, SSH keys and gh auth login | Git and GitHub: Zero to Pro",
+    "description": "GitHub no longer accepts account passwords for Git, so you need another way to push and pull. You will see how HTTPS works with Git Credential Manager or a fine-grained personal access token, how to create and test an ed25519 SSH key, and how gh auth login and Codespaces handle the setup for you. You will also learn what signed commits and the Verified badge prove.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #Git #SSH #WebMagicInformatica",
+    "tags": [
+      "GitHub SSH key setup",
+      "gh auth login",
+      "fine-grained personal access token",
+      "Git Credential Manager",
+      "ed25519 SSH key",
+      "GitHub signed commits",
+      "Git over HTTPS",
+      "GitHub authentication",
+      "Git and GitHub tutorial",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-platform-authenticate-github",
+    "title": "Authenticate to GitHub: HTTPS tokens, SSH keys and gh auth login",
+    "subtitle": "Push and pull from any machine without a password prompt",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You clone a repository, make a change and run git push. Git asks for your username and password, you type them carefully, and GitHub still says authentication failed."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "It isn't a typo. Over the next few minutes, you'll see why passwords don't work, and how to set up HTTPS or SSH so you can push from any machine without a prompt.",
+        "say": "It isn't a typo. Over the next few minutes, you'll see why passwords don't work, and how to set up H T T P S or S S H so you can push from any machine without a prompt."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "GitHub no longer accepts your account password for Git operations over HTTPS. A password is simply too powerful for this job."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "If it leaks from a script or a shared machine, someone gets your whole account. And it can't be limited to one repository, or set to expire."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "So GitHub asks for something narrower. Over HTTPS, that's a token, or a browser sign-in handled by a credential helper."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Over SSH, it's a key pair that lives on your machine. Both work well, and you'll set up each one next.",
+        "say": "Over S S H, it's a key pair that lives on your machine. Both work well, and you'll set up each one next."
+      },
+      {
+        "id": "h1",
+        "scene": "https",
+        "emo": "calm",
+        "text": "Start with HTTPS. Git doesn't store logins itself. It hands that job to a credential helper, a small program that supplies a login whenever Git needs one."
+      },
+      {
+        "id": "h2",
+        "scene": "https",
+        "emo": "calm",
+        "text": "Git Credential Manager is a common choice. It comes with Git for Windows and can be installed on macOS and Linux. On your first push, it opens a browser so you can sign in to GitHub.",
+        "say": "Git Credential Manager is a common choice. It comes with Git for Windows and can be installed on mac O S and Linux. On your first push, it opens a browser so you can sign in to GitHub."
+      },
+      {
+        "id": "h3",
+        "scene": "https",
+        "emo": "calm",
+        "text": "It then saves the result in your operating system's credential store, such as the macOS keychain. After that, pushes just work.",
+        "say": "It then saves the result in your operating system's credential store, such as the mac O S keychain. After that, pushes just work."
+      },
+      {
+        "id": "h4",
+        "scene": "https",
+        "emo": "calm",
+        "text": "On a server with no browser, use a fine-grained personal access token instead. You choose which repositories it can reach, what it may do, and when it expires."
+      },
+      {
+        "id": "h5",
+        "scene": "https",
+        "emo": "calm",
+        "text": "To push code, give it read and write access to repository contents. Paste it where Git asks for a password, and guard it like one."
+      },
+      {
+        "id": "s1",
+        "scene": "ssh",
+        "emo": "calm",
+        "text": "Now SSH. First you create a key pair with the ssh-keygen command. The ed25519 type is short, fast and widely recommended. The comment is only a label, often your email.",
+        "say": "Now S S H. First you create a key pair with the S S H keygen command. The E D two five five one nine type is short, fast and widely recommended. The comment is only a label, often your email."
+      },
+      {
+        "id": "s2",
+        "scene": "ssh",
+        "emo": "calm",
+        "text": "This gives you two files. The private key never leaves your machine. The public key ends in dot pub, and that is the one you share.",
+        "cap": "This gives you two files. The private key never leaves your machine. The public key ends in .pub, and that is the one you share."
+      },
+      {
+        "id": "s3",
+        "scene": "ssh",
+        "emo": "calm",
+        "text": "Copy the public key. On GitHub, open Settings, then SSH and GPG keys, then New SSH key. Add a title, keep the type as Authentication Key, and paste it.",
+        "say": "Copy the public key. On GitHub, open Settings, then S S H and G P G keys, then New S S H key. Add a title, keep the type as Authentication Key, and paste it."
+      },
+      {
+        "id": "s4",
+        "scene": "ssh",
+        "emo": "calm",
+        "text": "Then test it with ssh dash T git at github dot com. The first time, check and accept GitHub's host fingerprint, and you should see a greeting with your username.",
+        "cap": "Then test it with ssh -T git@github.com. The first time, check and accept GitHub's host fingerprint, and you should see a greeting with your username.",
+        "say": "Then test it with S S H dash T, git at github dot com. The first time, check and accept GitHub's host fingerprint, and you should see a greeting with your username."
+      },
+      {
+        "id": "s5",
+        "scene": "ssh",
+        "emo": "calm",
+        "text": "One more thing. SSH is only used when the remote URL starts with git at github dot com. If it starts with https, switch it with git remote set-url.",
+        "cap": "One more thing. SSH is only used when the remote URL starts with git@github.com. If it starts with https://, switch it with git remote set-url.",
+        "say": "One more thing. S S H is only used when the remote U R L starts with git at github dot com. If it starts with H T T P S, switch it with git remote set U R L."
+      },
+      {
+        "id": "g1",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "If you'd rather not do these steps by hand, the GitHub CLI can do them. Run gh auth login and answer a few questions.",
+        "say": "If you'd rather not do these steps by hand, the GitHub C L I can do them. Run G H auth login and answer a few questions."
+      },
+      {
+        "id": "g2",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Choose GitHub dot com, then your preferred protocol, HTTPS or SSH. Say yes when it offers to authenticate Git with your GitHub credentials.",
+        "cap": "Choose GitHub.com, then your preferred protocol, HTTPS or SSH. Say yes when it offers to authenticate Git with your GitHub credentials.",
+        "say": "Choose GitHub dot com, then your preferred protocol, H T T P S or S S H. Say yes when it offers to authenticate Git with your GitHub credentials."
+      },
+      {
+        "id": "g3",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Then you sign in through the browser with a one-time code. For HTTPS, gh becomes Git's credential helper. For SSH, it can create and upload a key for you.",
+        "say": "Then you sign in through the browser with a one-time code. For H T T P S, G H becomes Git's credential helper. For S S H, it can create and upload a key for you."
+      },
+      {
+        "id": "g4",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Run gh auth status at any time to check which account you're signed in as.",
+        "say": "Run G H auth status at any time to check which account you're signed in as."
+      },
+      {
+        "id": "g5",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "In a GitHub Codespace, you can skip all of this. It comes with a token already set up, by default scoped to the repository you opened it from, so git push just works."
+      },
+      {
+        "id": "v1",
+        "scene": "signing",
+        "emo": "calm",
+        "text": "Authentication proves who pushed. It doesn't prove who wrote each commit, because anyone can set any name and email in Git."
+      },
+      {
+        "id": "v2",
+        "scene": "signing",
+        "emo": "calm",
+        "text": "A signed commit carries a cryptographic signature. When GitHub can check it against a key on your account, it shows a Verified badge next to the commit."
+      },
+      {
+        "id": "v3",
+        "scene": "signing",
+        "emo": "calm",
+        "text": "You can sign with a GPG key or an SSH key. For SSH, add the same public key on GitHub again, this time as a Signing Key, and tell Git to sign commits.",
+        "say": "You can sign with a G P G key or an S S H key. For S S H, add the same public key on GitHub again, this time as a Signing Key, and tell Git to sign commits."
+      },
+      {
+        "id": "v4",
+        "scene": "signing",
+        "emo": "calm",
+        "text": "Commits you make in the GitHub web editor are signed by GitHub, so they show Verified too."
+      },
+      {
+        "id": "c1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "So which should you choose? With HTTPS, you sign in through the browser or paste a token. With SSH, you set up a key pair on each machine.",
+        "say": "So which should you choose? With H T T P S, you sign in through the browser or paste a token. With S S H, you set up a key pair on each machine."
+      },
+      {
+        "id": "c2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "HTTPS works on almost any network. SSH uses its own port, which some company networks block.",
+        "say": "H T T P S works on almost any network. S S H uses its own port, which some company networks block."
+      },
+      {
+        "id": "c3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "A token may expire and need replacing, while an SSH key has no expiry date to track. Either way, you never type your account password.",
+        "say": "A token may expire and need replacing, while an S S H key has no expiry date to track. Either way, you never type your account password."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You've added an SSH key to GitHub, but git push still asks for a username and password. What's the most likely cause?",
+        "say": "Quick question. You've added an S S H key to GitHub, but git push still asks for a username and password. What's the most likely cause?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The remote URL still uses HTTPS. SSH is only used for git at github dot com URLs, so switch the remote with git remote set-url.",
+        "cap": "The remote URL still uses HTTPS. SSH is only used for git@github.com URLs, so switch the remote with git remote set-url.",
+        "say": "The remote U R L still uses H T T P S. S S H is only used for git at github dot com U R Ls, so switch the remote with git remote set U R L."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, GitHub rejects account passwords for Git over HTTPS. Use a credential helper or a fine-grained token instead."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "For SSH, create an ed25519 key, add the public half to GitHub, and test with ssh dash T.",
+        "cap": "For SSH, create an ed25519 key, add the public half to GitHub, and test with ssh -T.",
+        "say": "For S S H, create an E D two five five one nine key, add the public half to GitHub, and test with S S H dash T."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "gh auth login can set up either one for you, and Codespaces come ready to push.",
+        "say": "G H auth login can set up either one for you, and Codespaces come ready to push."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And signed commits earn the Verified badge, which shows who really made a commit."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you move on, push one small change from your own machine with no password prompt. That's how you know your setup works."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Authenticate to GitHub: HTTPS tokens, SSH keys and gh auth login",
+        "items": [
+          "Push and pull from any machine without a password prompt"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why your password stops working",
+        "items": [
+          "Account passwords are **rejected** for Git",
+          "A leaked password exposes the **whole account**",
+          "HTTPS: a **token** or browser sign-in",
+          "SSH: a **key pair** on your machine"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "longer",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "leaks",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "token",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "key",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "https",
+        "template": "diagram",
+        "title": "HTTPS with a credential helper",
+        "items": [
+          "git push -> Credential helper: needs a login",
+          "Credential helper -> Browser sign-in",
+          "Credential helper -> OS credential store: saves it",
+          "Fine-grained token -> Credential helper: pasted once"
+        ],
+        "cues": [
+          {
+            "line": "h1",
+            "keyword": "helper",
+            "action": "show"
+          },
+          {
+            "line": "h2",
+            "keyword": "browser",
+            "action": "show"
+          },
+          {
+            "line": "h3",
+            "keyword": "saves",
+            "action": "show"
+          },
+          {
+            "line": "h4",
+            "keyword": "token",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "ssh",
+        "template": "code",
+        "title": "Set up an SSH key",
+        "items": [
+          "Private key **stays** on your machine",
+          "Add the **.pub** key under Settings > SSH and GPG keys",
+          "SSH remotes start with `git@github.com:`"
+        ],
+        "code": "ssh-keygen -t ed25519 -C \"you@example.com\"\n\ncat ~/.ssh/id_ed25519.pub\n\nssh -T git@github.com\n\ngit remote set-url origin git@github.com:my-org/octo-app.git",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "create",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "share",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "test",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "switch",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "tools",
+        "template": "bullets",
+        "title": "Let tools do the setup",
+        "items": [
+          "`gh auth login`: choose **HTTPS** or **SSH**",
+          "Browser sign-in with a **one-time code**",
+          "`gh auth status` shows your account",
+          "**Codespaces**: authentication already set up"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "login",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "code",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "status",
+            "action": "show"
+          },
+          {
+            "line": "g5",
+            "keyword": "Codespace",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "signing",
+        "template": "bullets",
+        "title": "Signed commits, in brief",
+        "items": [
+          "Anyone can set any **name and email**",
+          "Signature plus matching key: **Verified** badge",
+          "Sign with **GPG** or **SSH** keys",
+          "Web editor commits are signed by **GitHub**"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "email",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "Verified",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "GPG",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "editor",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "HTTPS or SSH",
+        "items": [
+          "HTTPS | SSH",
+          "Browser sign-in or a token | A key pair per machine",
+          "Works on most networks | Some networks block it",
+          "Tokens may expire | No expiry date to track"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "sign",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "network",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "expire",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You added an SSH key, but git push still asks for a password. Why?",
+        "items": [
+          "The key has no passphrase",
+          "The remote URL still uses HTTPS",
+          "The key must be RSA, not ed25519",
+          "You uploaded the public key"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "remote",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Passwords out: **credential helper** or **fine-grained token**",
+          "SSH: an **ed25519** key, public half on GitHub, `ssh -T`",
+          "`gh auth login` sets it up; **Codespaces** come ready",
+          "Signed commits earn the **Verified** badge"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "helper",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "ed25519",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Codespaces",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Verified",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

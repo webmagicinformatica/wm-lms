@@ -1,0 +1,462 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-8ff30ef57cc7",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Capstone brief: a team release, end to end",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Capstone brief: a team release, end to end | Git and GitHub: Zero to Pro",
+    "description": "The capstone takes a small website through one team release: three features planned as issues, built on clean branches, reviewed in pull requests that pass a required check, then tagged, released and published to GitHub Pages. You will understand what each of the 12 checklist items must prove, which evidence counts, and how to handle code review when you work alone.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #WebMagicInformatica",
+    "tags": [
+      "Git capstone project",
+      "GitHub team release workflow",
+      "pull request checklist",
+      "GitHub release v2.0.0",
+      "interactive rebase before pull request",
+      "merge conflict practice",
+      "GitHub Pages project",
+      "Git and GitHub project",
+      "learn Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-capstone-brief",
+    "title": "Capstone brief: a team release, end to end",
+    "subtitle": "Three features, reviewed pull requests, a tag, a release and a live site",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Imagine your team lead says version two of the website ships this week. Three features, every change reviewed, nothing pushed straight to main, and a live site that matches the release."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "That is the capstone. Over the next few minutes, you'll see what you start with, what you build, and what each item on the checklist must prove."
+      },
+      {
+        "id": "s1",
+        "scene": "start",
+        "emo": "calm",
+        "text": "You start from the my-site repository you have built up so far. Main is protected by a ruleset: changes arrive through a pull request with one approval, force pushes are blocked, and history must stay linear.",
+        "say": "You start from the my site repository you have built up so far. Main is protected by a ruleset: changes arrive through a pull request with one approval, force pushes are blocked, and history must stay linear."
+      },
+      {
+        "id": "s2",
+        "scene": "start",
+        "emo": "calm",
+        "text": "A CODEOWNERS file makes you the owner of every HTML file, and the site check workflow must pass before anything merges.",
+        "say": "A code owners file makes you the owner of every H T M L file, and the site check workflow must pass before anything merges."
+      },
+      {
+        "id": "s3",
+        "scene": "start",
+        "emo": "calm",
+        "text": "You also have a project board, and a GitHub Pages site that publishes from main. Everything you need is already in place."
+      },
+      {
+        "id": "s4",
+        "scene": "start",
+        "emo": "calm",
+        "text": "The capstone does not teach new commands. It asks you to use the ones you know, in the right order, the way a real team would."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here is the path every feature follows. You open an issue, then create a branch for it. The brief suggests a navigation bar, a projects page, and a version label in the footer."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "On the branch, you make small, clear commits. Then you open a pull request whose description says Closes, followed by the issue number."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "When the check is green and the review is done, you squash and merge into main, and the issue closes itself."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "After all three features are merged, you create the annotated tag v two point zero point zero, and publish a release from it with generated notes.",
+        "cap": "After all three features are merged, you create the annotated tag v2.0.0, and publish a release from it with generated notes."
+      },
+      {
+        "id": "f5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Finally, you check that the Pages site shows the new version, because the site publishes from main."
+      },
+      {
+        "id": "c1",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "The brief gives you twelve pass or fail checks. It helps to read them in five groups."
+      },
+      {
+        "id": "c2",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Plan: copy the checklist into a tracking issue, then create three feature issues, each with a label and the milestone v two point zero point zero.",
+        "cap": "Plan: copy the checklist into a tracking issue, then create three feature issues, each with a label and the milestone v2.0.0."
+      },
+      {
+        "id": "c3",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Build: each feature gets its own branch and clear commits, and you tidy one branch with interactive rebase before you open its pull request."
+      },
+      {
+        "id": "c4",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Review: every pull request closes its issue, passes the required site check, and gets a code owner review."
+      },
+      {
+        "id": "c5",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Merge: two of the features change the same lines in the page header. That is the planted conflict. You resolve it, check that no markers remain, and squash merge."
+      },
+      {
+        "id": "c6",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Ship: the tag, the release with generated notes, and a Pages site that matches the merged main."
+      },
+      {
+        "id": "k1",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Most of the commands are ones you already know. To tidy a branch, you rebase it interactively onto main, then update the pushed branch with force with lease."
+      },
+      {
+        "id": "k2",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "After resolving the conflict, search for leftover conflict markers. If git grep prints nothing, the files are clean."
+      },
+      {
+        "id": "k3",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "To ship, update main, create and push the annotated tag, then let the GitHub CLI create the release with generated notes."
+      },
+      {
+        "id": "k4",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Notice that there is no force push to main anywhere. The ruleset would reject it, and that is the point."
+      },
+      {
+        "id": "e1",
+        "scene": "evidence",
+        "emo": "calm",
+        "text": "Every tick needs evidence: a link to a pull request, a link to a workflow run, or a screenshot."
+      },
+      {
+        "id": "e2",
+        "scene": "evidence",
+        "emo": "calm",
+        "text": "A pass means the system did the work. The pull request closed the issue, and the check was green before merge. Closing the issue by hand, or merging over a red check, is a fail."
+      },
+      {
+        "id": "e3",
+        "scene": "evidence",
+        "emo": "calm",
+        "text": "If you work alone, you can't approve your own pull request. Ask a classmate, use a second account, or use the pull request bypass, and note which one in the checklist."
+      },
+      {
+        "id": "e4",
+        "scene": "evidence",
+        "emo": "calm",
+        "text": "And the version on the live site must match the tag. An old page means Pages hasn't caught up yet, or something didn't reach main."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You're doing the capstone alone, and the ruleset needs one approval on every pull request. What should you do?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. Get a classmate or a second account to review, or use the pull request bypass and note it. Removing the ruleset would skip the very thing the capstone checks."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, every feature follows the same path: issue, branch, commits, pull request, review, squash merge."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The twelve checks fall into five groups: plan, build, review, merge and ship."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Each tick needs evidence, a noted bypass if you work alone, and a live site that matches the v two point zero point zero release.",
+        "cap": "Each tick needs evidence, a noted bypass if you work alone, and a live site that matches the v2.0.0 release."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at the reference solution, step by step, and why each choice was made."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Capstone brief: a team release, end to end",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "start",
+        "template": "bullets",
+        "title": "Where you start",
+        "items": [
+          "`my-site` with a **ruleset** on main",
+          "**CODEOWNERS** and a required site check",
+          "A **project board** and a live Pages site"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "ruleset",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "CODEOWNERS",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "board",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "One feature, from issue to release",
+        "items": [
+          "Issue -> Branch",
+          "Branch -> Pull request: Closes #n",
+          "Pull request -> Main: squash merge",
+          "Main -> Tag v2.0.0",
+          "Tag v2.0.0 -> Release",
+          "Main -> Pages site"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "squash",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "tag",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "release",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "Pages",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "template": "bullets",
+        "title": "Twelve checks in five groups",
+        "items": [
+          "**Plan**: tracking issue, three issues, milestone",
+          "**Build**: own branches, clear commits, one rebase",
+          "**Review**: close issues, pass the check, get a review",
+          "**Merge**: planted conflict resolved, squash merges",
+          "**Ship**: tag, release and an updated Pages site"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "Plan",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Build",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "Review",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "Merge",
+            "action": "show"
+          },
+          {
+            "line": "c6",
+            "keyword": "Ship",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "commands",
+        "template": "code",
+        "title": "Commands you will use",
+        "items": [
+          "`--force-with-lease` protects others' work",
+          "No output from `git grep` means clean"
+        ],
+        "code": "git switch feature/nav-bar\ngit rebase -i main\ngit push --force-with-lease\n\ngit grep '<<<<<<<'\n\ngit switch main\ngit pull\ngit tag -a v2.0.0 -m \"Version 2.0.0\"\ngit push origin v2.0.0\ngh release create v2.0.0 --generate-notes",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "tidy",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "markers",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "ship",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "evidence",
+        "template": "compare",
+        "title": "What passes and what fails",
+        "items": [
+          "Pass | Fail",
+          "PR closes the issue | Issue closed by hand",
+          "Check green before merge | Merged over a red check",
+          "Review, or bypass noted | Bypass used silently",
+          "Live site shows v2.0.0 | Live site shows an old version"
+        ],
+        "cues": [
+          {
+            "line": "e2",
+            "keyword": "closed",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "green",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "note",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "version",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You do the capstone alone and the ruleset needs one approval. What should you do?",
+        "items": [
+          "Remove the ruleset until the release is done",
+          "Get a second reviewer or use the noted PR bypass",
+          "Approve your own pull request from the PR page",
+          "Leave the review item unticked and move on"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "answer",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Issue, branch, commits, **PR**, review, squash merge",
+          "Twelve checks: plan, build, review, merge, ship",
+          "**Evidence** for every tick; live site matches v2.0.0"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "path",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "twelve",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "evidence",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: the capstone reference solution"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

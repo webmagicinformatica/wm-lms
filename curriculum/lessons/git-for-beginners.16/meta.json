@@ -1,0 +1,27 @@
+{
+  "key": "git-for-beginners.16",
+  "title": "Git aliases and settings that save time",
+  "shared": false,
+  "first_course": "git-for-beginners",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "You will set up two Git aliases, lg and st, that turn long log and status commands into a few letters. You will also see how push.autoSetupRemote, fetch.prune, rerere, commit.verbose and help.autocorrect remove everyday friction, and how to show your current branch in a bash prompt.",
+    "hashtags": [
+      "Git",
+      "GitHub"
+    ],
+    "tags": [
+      "git aliases",
+      "git config global settings",
+      "push.autoSetupRemote",
+      "git fetch prune",
+      "git rerere",
+      "git commit verbose",
+      "git prompt current branch",
+      "git productivity tips",
+      "git tutorial for beginners",
+      "Git and GitHub"
+    ]
+  }
+}

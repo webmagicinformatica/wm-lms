@@ -1,0 +1,495 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-68b75d08a98e",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Hooks and pre-commit checks",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Hooks and pre-commit checks | Git and GitHub: Zero to Pro",
+    "description": "Git hooks are scripts that Git runs automatically at set moments, such as before a commit or a push, and a non-zero exit code stops the action. You will see how to turn on the sample pre-commit hook, why hooks are not copied when a repository is cloned, and how to share them with core.hooksPath or the pre-commit framework. You will also learn why real enforcement belongs in CI required checks and rulesets.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHooks #DevOps #WebMagicInformatica",
+    "tags": [
+      "git pre-commit hook",
+      "git commit-msg hook",
+      "git hooks tutorial",
+      "core.hooksPath",
+      "pre-commit framework",
+      "git no-verify",
+      "required status checks",
+      "git for beginners",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-hooks-pre-commit",
+    "title": "Hooks and pre-commit checks",
+    "subtitle": "Run checks before every commit, share them, and know where they stop",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You open a pull request and a reviewer finds trailing spaces, a leftover debug file and a commit message that just says fix. You could have caught all of that before the commit was even made."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Git can run a small script for you at exactly that moment. These scripts are called hooks, and you'll see how they work, how to share them, and where they stop being enough."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A hook is a script that Git runs automatically when something happens in your repository, such as a commit or a push."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Hooks live in the hooks folder inside dot git. Every new repository gets sample files there, each ending in dot sample, so none of them run yet.",
+        "cap": "Hooks live in the hooks folder inside .git. Every new repository gets sample files there, each ending in .sample, so none of them run yet."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "To turn one on, the file needs the exact hook name, with no extension, and it must be executable. You can write it in any language your machine can run, such as shell or Python."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "The exit code is what matters. If a hook that runs before an action ends with a non-zero code, Git stops the action."
+      },
+      {
+        "id": "b1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here's the order for a commit. When you run git commit, Git first starts the pre-commit hook, before you even write the message."
+      },
+      {
+        "id": "b2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "That hook usually checks the staged files: formatting, trailing whitespace, a linter, or a quick scan for text that looks like a secret."
+      },
+      {
+        "id": "b3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Next comes the commit-msg hook. Git passes it the path to a file holding your message, so it can check the length or the format.",
+        "say": "Next comes the commit message hook. Git passes it the path to a file holding your message, so it can check the length or the format."
+      },
+      {
+        "id": "b4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "If both exit with zero, the commit is created. If either exits with a non-zero code, the commit is aborted and your changes stay staged."
+      },
+      {
+        "id": "b5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Other hooks follow the same pattern. The pre-push hook runs before a push and can stop it. The post-commit hook runs afterwards, so it can only report."
+      },
+      {
+        "id": "e1",
+        "scene": "sample",
+        "emo": "calm",
+        "text": "Let's try the simplest case. List the hooks folder and you'll see the samples, including one called pre-commit dot sample.",
+        "cap": "Let's try the simplest case. List the hooks folder and you'll see the samples, including one called pre-commit.sample."
+      },
+      {
+        "id": "e2",
+        "scene": "sample",
+        "emo": "calm",
+        "text": "Copy it to a file named just pre-commit. In most setups the copy stays executable. This sample checks your staged changes for whitespace errors."
+      },
+      {
+        "id": "e3",
+        "scene": "sample",
+        "emo": "calm",
+        "text": "Now stage a file with trailing spaces and commit. Git prints the file name, the line number and the words trailing whitespace, and no commit is made."
+      },
+      {
+        "id": "e4",
+        "scene": "sample",
+        "emo": "calm",
+        "text": "Fix the line, stage it again, and the commit goes through."
+      },
+      {
+        "id": "s1",
+        "scene": "share",
+        "emo": "calm",
+        "text": "Here's the catch. When someone clones your repository, the hooks inside dot git are not copied. Each clone starts with only the samples.",
+        "cap": "Here's the catch. When someone clones your repository, the hooks inside .git are not copied. Each clone starts with only the samples."
+      },
+      {
+        "id": "s2",
+        "scene": "share",
+        "emo": "calm",
+        "text": "One fix is to commit your hooks to a normal folder, such as dot githooks, and point Git at it with git config core dot hooks path.",
+        "cap": "One fix is to commit your hooks to a normal folder, such as .githooks, and point Git at it with git config core.hooksPath.",
+        "say": "One fix is to commit your hooks to a normal folder, such as dot git hooks, and point Git at it with git config core dot hooks path."
+      },
+      {
+        "id": "s3",
+        "scene": "share",
+        "emo": "calm",
+        "text": "Every teammate still runs that config command once. Git never turns on hooks for you, because a hook can run any code on your machine."
+      },
+      {
+        "id": "s4",
+        "scene": "share",
+        "emo": "calm",
+        "text": "Another popular option is the pre-commit framework, a separate open source tool. You list checks in a YAML file, and it installs and runs them for you."
+      },
+      {
+        "id": "f1",
+        "scene": "framework",
+        "emo": "calm",
+        "text": "Here's a small config file at the root of the repository. It points at a public repository of ready-made checks and pins one release tag."
+      },
+      {
+        "id": "f2",
+        "scene": "framework",
+        "emo": "calm",
+        "text": "Below that, you choose the checks: trailing whitespace, a missing newline at the end of files, and valid YAML."
+      },
+      {
+        "id": "f3",
+        "scene": "framework",
+        "emo": "calm",
+        "text": "Each person installs the tool, then runs pre-commit install once. That writes a small hook into their own dot git folder.",
+        "cap": "Each person installs the tool, then runs pre-commit install once. That writes a small hook into their own .git folder."
+      },
+      {
+        "id": "f4",
+        "scene": "framework",
+        "emo": "calm",
+        "text": "The config file is committed, so everyone runs the same checks at the same versions. For the current release tag, check the project's releases page."
+      },
+      {
+        "id": "m1",
+        "scene": "limits",
+        "emo": "calm",
+        "text": "Now the limits. Local hooks run only on each developer's laptop, and only if that person set them up."
+      },
+      {
+        "id": "m2",
+        "scene": "limits",
+        "emo": "calm",
+        "text": "Anyone can skip the pre-commit and commit-msg hooks with the no verify flag.",
+        "cap": "Anyone can skip the pre-commit and commit-msg hooks with the --no-verify flag.",
+        "say": "Anyone can skip the pre-commit and commit message hooks with the no verify flag."
+      },
+      {
+        "id": "m3",
+        "scene": "limits",
+        "emo": "calm",
+        "text": "Real enforcement belongs on the server. On GitHub, that means a CI workflow as a required status check, plus a ruleset that requires pull requests and blocks direct pushes to main."
+      },
+      {
+        "id": "m4",
+        "scene": "limits",
+        "emo": "calm",
+        "text": "So run the same checks in both places. The hook catches problems in seconds, and CI catches anything the hook missed."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You add a pre-commit hook to dot git slash hooks. A teammate clones the repository, and the hook never runs for them. Why?",
+        "cap": "Quick question. You add a pre-commit hook to .git/hooks. A teammate clones the repository, and the hook never runs for them. Why?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. Clone does not copy the hooks folder, so share hooks with core dot hooks path or the pre-commit framework instead.",
+        "cap": "The answer is B. Clone does not copy the hooks folder, so share hooks with core.hooksPath or the pre-commit framework instead."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a hook is a script Git runs at a set moment, and a non-zero exit from pre-commit or commit-msg stops the commit.",
+        "say": "So, a hook is a script Git runs at a set moment, and a non-zero exit from pre-commit or commit message stops the commit."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Samples live in dot git slash hooks. Hooks are not copied on clone, so share them with core dot hooks path or the pre-commit framework.",
+        "cap": "Samples live in .git/hooks. Hooks are not copied on clone, so share them with core.hooksPath or the pre-commit framework."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And because hooks are easy to skip, real enforcement belongs in CI and rulesets."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at large files and big repositories, with Git LFS, partial clones and sparse checkout.",
+        "say": "Next, we'll look at large files and big repositories, with Git L F S, partial clones and sparse checkout."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Hooks and pre-commit checks",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What a Git hook is",
+        "items": [
+          "A **script** Git runs on an event",
+          "Lives in `.git/hooks`",
+          "Samples end in **.sample** and do not run",
+          "Exact name, **executable**, any language",
+          "A non-zero **exit** stops the action"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "script",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "folder",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "sample",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "executable",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "exit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "Hooks around a commit",
+        "items": [
+          "git commit -> pre-commit hook: staged files",
+          "pre-commit hook -> commit-msg hook: message file",
+          "commit-msg hook -> Commit created: exit 0",
+          "pre-commit hook -> Commit aborted: non-zero exit"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "passes",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "created",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "aborted",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sample",
+        "template": "code",
+        "title": "Turn on the sample pre-commit hook",
+        "items": [
+          "The sample checks **whitespace** errors",
+          "Fix, stage again, commit again"
+        ],
+        "code": "# See the sample hooks\nls .git/hooks\n\n# Turn on the sample pre-commit hook\ncp .git/hooks/pre-commit.sample .git/hooks/pre-commit\n\n# A staged file with trailing spaces now blocks the commit\ngit commit -m \"Add notes page\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "List",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "Copy",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "stage",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "share",
+        "template": "bullets",
+        "title": "Hooks do not travel with a clone",
+        "items": [
+          "Clone does **not** copy `.git/hooks`",
+          "Commit a folder and set `core.hooksPath`",
+          "Each person **opts in** once",
+          "Or use the **pre-commit** framework"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "clones",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "teammate",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "framework",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "framework",
+        "template": "code",
+        "title": "Shared checks with the pre-commit framework",
+        "items": [
+          "Install with `pip install pre-commit`",
+          "`pre-commit install` adds the hook",
+          "Check releases for the current **rev**"
+        ],
+        "code": "# .pre-commit-config.yaml\nrepos:\n  - repo: https://github.com/pre-commit/pre-commit-hooks\n    rev: v5.0.0\n\n    hooks:\n      - id: trailing-whitespace\n      - id: end-of-file-fixer\n      - id: check-yaml",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "points",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "choose",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "template": "compare",
+        "title": "Local hooks vs server-side checks",
+        "items": [
+          "Local hooks | CI and rulesets",
+          "Run on each laptop | Run on GitHub for every PR",
+          "Easy to skip | Enforced by the server",
+          "Convenience | Enforcement"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "laptop",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "skip",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "enforcement",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate clones your repo and your pre-commit hook never runs for them. Why?",
+        "items": [
+          "Hooks run only on the main branch",
+          "Clone does not copy the hooks folder",
+          "Hooks need a push before they run",
+          "Their Git disables hooks by default"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Clone",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A non-zero **exit** stops the commit",
+          "Share hooks with `core.hooksPath` or **pre-commit**",
+          "Enforce with **CI** and **rulesets**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "script",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Samples",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "skip",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Large files and big repositories"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

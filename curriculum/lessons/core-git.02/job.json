@@ -1,0 +1,473 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-a98a3191b776",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "First repository: init, add, commit, log, diff",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "First repository: init, add, commit, log, diff | Git and GitHub: Zero to Pro",
+    "description": "You will create a Git repository with git init, check its state with git status, and record snapshots with git add and git commit. You will also learn to read your history with git log and see line-by-line changes with git diff, including why git diff goes quiet after you stage a change.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #VersionControl #WebMagicInformatica",
+    "tags": [
+      "git init add commit",
+      "git log oneline",
+      "git diff explained",
+      "git status vs git diff",
+      "first git repository",
+      "git staging area",
+      "git basics for beginners",
+      "git commands",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-git-first-repository",
+    "title": "First repository: init, add, commit, log, diff",
+    "subtitle": "Record your first snapshots and look back at what changed",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You change a few files, something stops working, and you cannot remember what they looked like this morning. Copying the folder to a backup with a date in its name only helps for a while."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll create your first Git repository, record two snapshots, and then look back at what changed, using a handful of everyday commands."
+      },
+      {
+        "id": "c1",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "A repository is a project folder that Git is watching. Git keeps the history in a hidden folder called dot git, inside your project.",
+        "cap": "A repository is a project folder that Git is watching. Git keeps the history in a hidden folder called .git, inside your project."
+      },
+      {
+        "id": "c2",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "You create that hidden folder once, with git init. After that, git status is the question you ask most often: what has changed?"
+      },
+      {
+        "id": "c3",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Recording a snapshot takes two steps. First, git add puts the changes you want into the staging area, a waiting room for your next commit."
+      },
+      {
+        "id": "c4",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Then git commit saves everything in the staging area as one snapshot, called a commit, with a message that says what you did."
+      },
+      {
+        "id": "c5",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Finally, git log lists your commits, and git diff shows exactly which lines changed."
+      },
+      {
+        "id": "b1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Think of three places. Your working folder holds the files you edit, exactly as you see them in your editor."
+      },
+      {
+        "id": "b2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "When you run git add, Git copies the current version of a file into the staging area. Nothing is saved in history yet."
+      },
+      {
+        "id": "b3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "When you run git commit, everything staged becomes a permanent snapshot in the repository, with your name, the date and a unique ID called a hash."
+      },
+      {
+        "id": "b4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "And git log reads that history back to you, newest commit first."
+      },
+      {
+        "id": "e1",
+        "scene": "start",
+        "emo": "calm",
+        "text": "Let's try it. Make a new folder called hello git, move into it, and run git init.",
+        "cap": "Let's try it. Make a new folder called hello-git, move into it, and run git init."
+      },
+      {
+        "id": "e2",
+        "scene": "start",
+        "emo": "calm",
+        "text": "Git replies that it initialized an empty repository, and the hidden dot git folder now exists. Depending on your settings, your first branch is called main or master.",
+        "cap": "Git replies that it initialized an empty repository, and the hidden .git folder now exists. Depending on your settings, your first branch is called main or master."
+      },
+      {
+        "id": "e3",
+        "scene": "start",
+        "emo": "calm",
+        "text": "Now create a file called hello dot t x t, and run git status.",
+        "cap": "Now create a file called hello.txt, and run git status."
+      },
+      {
+        "id": "e4",
+        "scene": "start",
+        "emo": "calm",
+        "text": "Git says there are no commits yet, and lists hello dot t x t under untracked files. Untracked means Git can see the file but is not recording it.",
+        "cap": "Git says there are no commits yet, and lists hello.txt under untracked files. Untracked means Git can see the file but is not recording it."
+      },
+      {
+        "id": "f1",
+        "scene": "commit",
+        "emo": "calm",
+        "text": "Stage the file with git add hello dot t x t. Then commit it with git commit, dash m, and a short message in quotes.",
+        "cap": "Stage the file with git add hello.txt. Then commit it with git commit -m and a short message in quotes."
+      },
+      {
+        "id": "f2",
+        "scene": "commit",
+        "emo": "calm",
+        "text": "Git prints the branch, a short form of the hash and your message, plus a summary: one file changed, one insertion."
+      },
+      {
+        "id": "f3",
+        "scene": "commit",
+        "emo": "calm",
+        "text": "If Git stops and asks who you are, your name and email are not set yet. Set them once with git config, then commit again."
+      },
+      {
+        "id": "f4",
+        "scene": "commit",
+        "emo": "calm",
+        "text": "Now run git log. You'll see the full hash, the author, the date and the message. The oneline option squeezes each commit onto one line."
+      },
+      {
+        "id": "f5",
+        "scene": "commit",
+        "emo": "calm",
+        "text": "If the log is longer than the screen, Git shows it one page at a time. Press q to leave.",
+        "say": "If the log is longer than the screen, Git shows it one page at a time. Press the letter Q to leave."
+      },
+      {
+        "id": "d1",
+        "scene": "diff",
+        "emo": "calm",
+        "text": "Now change the file. Add a second line to hello dot t x t, and run git diff.",
+        "cap": "Now change the file. Add a second line to hello.txt, and run git diff."
+      },
+      {
+        "id": "d2",
+        "scene": "diff",
+        "emo": "calm",
+        "text": "The output names the file, and each added line starts with a plus sign. Removed lines would start with a minus sign."
+      },
+      {
+        "id": "d3",
+        "scene": "diff",
+        "emo": "calm",
+        "text": "When it looks right, stage and commit again. Now git log with the oneline option shows two commits, with the newest at the top."
+      },
+      {
+        "id": "m1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Two commands are easy to mix up: git status and git diff. Status tells you which files changed, and diff tells you which lines changed inside them."
+      },
+      {
+        "id": "m2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Status also lists brand new untracked files. Diff ignores them until you add them."
+      },
+      {
+        "id": "m3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "And by default, git diff only shows changes you have not staged yet, so it goes quiet after git add. To see staged changes, use git diff with the staged option."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You edit a file, run git add, and then git diff shows nothing at all. What happened?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The changes are staged. Plain git diff compares your working folder with the staging area, so use git diff with the staged option, or simply commit."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, git init turns a folder into a repository by creating the hidden dot git folder.",
+        "cap": "So, git init turns a folder into a repository by creating the hidden .git folder."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Then git add stages your changes, and git commit records them as a snapshot with a message."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Finally, git log lists your commits, newest first, and git diff shows exactly which lines changed."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it in a fresh folder: make three small commits, and run git status after every command until its output feels familiar."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "First repository: init, add, commit, log, diff",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "loop",
+        "template": "bullets",
+        "title": "Five commands, one loop",
+        "items": [
+          "`git init` starts a **repository**",
+          "`git status` shows what **changed**",
+          "`git add` **stages** changes",
+          "`git commit` records a **snapshot**",
+          "`git log` and `git diff` let you **look back**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "repository",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "status",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "add",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "log",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "Where each command moves your work",
+        "items": [
+          "Working folder",
+          "Working folder -> Staging area: git add",
+          "Staging area -> Repository: git commit",
+          "Repository -> Commit history: git log"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "working",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "staging",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "permanent",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "history",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "start",
+        "template": "code",
+        "title": "Start a repository",
+        "items": [
+          "Creates the hidden **.git** folder",
+          "New files start as **untracked**"
+        ],
+        "code": "mkdir hello-git\ncd hello-git\ngit init\n\necho \"Hello, Git\" > hello.txt\ngit status",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "init",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "create",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "commit",
+        "template": "code",
+        "title": "Your first commit",
+        "items": [
+          "`-m` gives the **message**",
+          "`--oneline`: short hash and message",
+          "Press **q** to leave the log"
+        ],
+        "code": "git add hello.txt\ngit commit -m \"Add hello file\"\n\ngit log\ngit log --oneline",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "Stage",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "log",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "diff",
+        "template": "code",
+        "title": "See what changed",
+        "items": [
+          "**+** marks an added line",
+          "**-** marks a removed line"
+        ],
+        "code": "echo \"Second line\" >> hello.txt\ngit diff\n\ngit add hello.txt\ngit commit -m \"Add a second line\"\ngit log --oneline",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "diff",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "stage",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "git status vs git diff",
+        "items": [
+          "git status | git diff",
+          "Which files changed | Which lines changed",
+          "Lists untracked files | Ignores untracked files",
+          "Shows staged and unstaged | Shows unstaged by default"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "lines",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "untracked",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "default",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You ran git add after an edit, and now git diff shows nothing. Why?",
+        "items": [
+          "Git discarded the edit when you ran git add",
+          "The changes are staged, and plain git diff skips them",
+          "git add committed the change automatically",
+          "The file was added to the ignore list"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "staged",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`git init` creates the hidden **.git** folder",
+          "`git add` stages, `git commit` records a **snapshot**",
+          "`git log` lists commits, newest first",
+          "`git diff` shows changed **lines**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "init",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "stages",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "log",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "diff",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

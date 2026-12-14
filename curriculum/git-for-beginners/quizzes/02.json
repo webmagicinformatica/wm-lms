@@ -1,0 +1,116 @@
+{
+  "section": "Git basics: your first repository",
+  "title": "Git basics: your first repository: Section Quiz",
+  "questions": [
+    {
+      "question": "You edit `index.html`, run `git add index.html`, then edit the same file again before running `git commit`. What does the commit record?",
+      "options": [
+        "Only the later edit, because it replaces what you had staged",
+        "The staged version; the later edit stays in the working tree",
+        "Nothing, because the file changed after you staged it",
+        "Both edits, because a commit always reads files from the working tree"
+      ],
+      "correct_index": 1,
+      "explanation": "A commit records what is in the staging area, so the second edit stays as an unstaged change in the working tree. Commit does not read the working tree directly, which is why the first edit alone is saved."
+    },
+    {
+      "question": "You changed two separate parts of `index.html`, but you want only one of those changes in your next commit. What should you run?",
+      "options": [
+        "`git commit index.html` with the line numbers you want to include",
+        "`git add .`, then a commit message that names only one change",
+        "`git add index.html`, which asks which part of the file to stage",
+        "`git add -p index.html`, staging one hunk and skipping the other"
+      ],
+      "correct_index": 3,
+      "explanation": "`git add -p` walks through each changed hunk and lets you choose which ones to stage. Plain `git add index.html` stages the whole file without asking."
+    },
+    {
+      "question": "You staged all your changes, and now `git diff` shows nothing. You want to review exactly what the next commit will contain. Which command shows it?",
+      "options": [
+        "`git log -p`",
+        "`git diff --staged`",
+        "`git status -s`",
+        "`git show HEAD`"
+      ],
+      "correct_index": 1,
+      "explanation": "`git diff --staged` compares the staging area with the last commit, which is what the next commit will contain. Plain `git diff` compares the working tree with the staging area, so it is empty once everything is staged."
+    },
+    {
+      "question": "You staged `config.local.js` by mistake. You want to keep your edits to the file but take it out of the staging area. What should you run?",
+      "options": [
+        "`git restore --staged config.local.js`",
+        "`git restore --source=HEAD config.local.js`",
+        "`git restore config.local.js`",
+        "`git rm config.local.js`"
+      ],
+      "correct_index": 0,
+      "explanation": "`git restore --staged` unstages the file and leaves your edits in the working tree. Plain `git restore` does the opposite job: it discards the working tree changes, so your edits would be lost."
+    },
+    {
+      "question": "Which of these is the best subject line for a commit that repairs a broken link in the site footer?",
+      "options": [
+        "Update index.html, about.html and style.css files",
+        "Fixed the broken footer link that users reported",
+        "Misc fixes and small changes before the weekend",
+        "Fix broken link in footer navigation"
+      ],
+      "correct_index": 3,
+      "explanation": "A good subject line is short, written in the imperative mood and describes one logical change. The past-tense option is close, but the reason for the change belongs in the commit body, not the subject."
+    },
+    {
+      "question": "You want Git to ignore the `node_modules` folder and everything inside it. Which line should you add to `.gitignore`?",
+      "options": [
+        "`*.node_modules`",
+        "`node_modules/`",
+        "`#node_modules`",
+        "`node_modules.*`"
+      ],
+      "correct_index": 1,
+      "explanation": "A pattern ending in a slash matches a folder, so `node_modules/` ignores the folder and all its contents. A line starting with `#` is a comment, so it ignores nothing."
+    },
+    {
+      "question": "You committed `.env` last week. Today you add `.env` to `.gitignore`, but `git status` still shows changes to `.env`. Why?",
+      "options": [
+        "Git still tracks the file; .gitignore only applies to untracked files",
+        "The pattern needs a leading slash before Git will match it",
+        ".gitignore changes only take effect after your next push",
+        ".gitignore must be committed before any of its rules apply"
+      ],
+      "correct_index": 0,
+      "explanation": ".gitignore only stops untracked files from being added; a file already committed stays tracked until you run `git rm --cached .env`. Pushing has nothing to do with it, because .gitignore works locally."
+    },
+    {
+      "question": "A heading in `index.html` looks wrong, and you want to know which commit and which author last changed that line. Which command answers this directly?",
+      "options": [
+        "`git log --oneline index.html`",
+        "`git diff --staged index.html`",
+        "`git blame index.html`",
+        "`git status -s index.html`"
+      ],
+      "correct_index": 2,
+      "explanation": "`git blame` shows, for every line, the commit, author and date of the last change. `git log --oneline` for the file lists commits that touched it, but does not tell you which one changed that particular line."
+    },
+    {
+      "question": "You run `git show HEAD~2`. Which commit does it display?",
+      "options": [
+        "The second branch that points at the current commit",
+        "The commit you made two hours before the current one",
+        "The commit two steps back from HEAD, the parent of its parent",
+        "The two most recent commits, shown together as a range"
+      ],
+      "correct_index": 2,
+      "explanation": "`HEAD~2` means go back two parents from the current commit, so it is the grandparent of HEAD. It names a single commit, not a range of two commits."
+    },
+    {
+      "question": "You pushed a commit to a shared branch, and a teammate has already pulled it. You now spot a typo in its message. Why should you avoid `git commit --amend` here?",
+      "options": [
+        "Amend makes a new commit with a new hash, so the histories diverge",
+        "Amend only works on commits whose files are still staged",
+        "Amend can change the files in a commit but not its message",
+        "Amend deletes the commit from your teammate's clone as well"
+      ],
+      "correct_index": 0,
+      "explanation": "Amending replaces the commit with a new one that has a different hash, so your history no longer matches the one your teammate built on. It cannot touch your teammate's clone, which is exactly why the two copies drift apart."
+    }
+  ]
+}

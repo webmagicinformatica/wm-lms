@@ -1,0 +1,25 @@
+{
+  "key": "git-for-beginners.02",
+  "title": "Just enough terminal for Git",
+  "shared": false,
+  "first_course": "git-for-beginners",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "You will learn the few terminal commands every Git user needs: pwd to see where you are, ls -la to list everything including the hidden .git folder, cd and mkdir to move and create folders, and code to open files in VS Code. You will also see how tab completion and command history save typing, and how Git Bash, PowerShell, macOS and Linux terminals differ.",
+    "hashtags": [
+      "Git",
+      "CommandLine"
+    ],
+    "tags": [
+      "terminal for Git beginners",
+      "ls -la hidden .git folder",
+      "pwd cd mkdir commands",
+      "Git Bash vs PowerShell",
+      "tab completion and command history",
+      "open files with code command",
+      "command line basics",
+      "Git for beginners"
+    ]
+  }
+}

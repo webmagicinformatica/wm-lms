@@ -1,0 +1,502 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-6617ccd1cac0",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Submodules, subtrees and monorepos",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Submodules, subtrees and monorepos | Git and GitHub: Zero to Pro",
+    "description": "Learn three ways to combine code from several repositories: Git submodules that pin another repository at one exact commit, subtrees that copy its files into your own history, and a single monorepo. You will see how to add, clone and update a submodule, how subtree add and pull work, and how to choose the right approach for your team.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #WebMagicInformatica",
+    "tags": [
+      "git submodule",
+      "git subtree",
+      "git clone recurse submodules",
+      "git submodule update",
+      "submodule vs subtree",
+      "monorepo vs multiple repositories",
+      "combine git repositories",
+      "git tutorial",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-submodules-subtrees-monorepos",
+    "title": "Submodules, subtrees and monorepos",
+    "subtitle": "Three ways to combine code from several repositories",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your website needs a set of shared styles that live in a repository of their own. You copy the files across by hand, and a few weeks later the two copies no longer match."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Git has cleaner answers. In the next few minutes, you'll see how submodules, subtrees and monorepos combine code from several repositories, and how to choose between them."
+      },
+      {
+        "id": "c1",
+        "scene": "options",
+        "emo": "calm",
+        "text": "Each option answers the same question. Which version of the shared code is my project using?"
+      },
+      {
+        "id": "c2",
+        "scene": "options",
+        "emo": "calm",
+        "text": "A submodule keeps the other repository separate. Your project stores only a pointer to one exact commit in it."
+      },
+      {
+        "id": "c3",
+        "scene": "options",
+        "emo": "calm",
+        "text": "A subtree copies the other repository's files into a folder of your project, so they become part of your own history."
+      },
+      {
+        "id": "c4",
+        "scene": "options",
+        "emo": "calm",
+        "text": "A monorepo skips the question by keeping all the projects in one repository."
+      },
+      {
+        "id": "c5",
+        "scene": "options",
+        "emo": "calm",
+        "text": "Which one fits depends mostly on how often the shared code changes, and who changes it."
+      },
+      {
+        "id": "d1",
+        "scene": "how-submodule",
+        "emo": "calm",
+        "text": "When you add a submodule, Git writes a small file called dot git modules. It records the folder path and the URL of the other repository.",
+        "cap": "When you add a submodule, Git writes a small file called .gitmodules. It records the folder path and the URL of the other repository."
+      },
+      {
+        "id": "d2",
+        "scene": "how-submodule",
+        "emo": "calm",
+        "text": "In the folder itself, your repository stores a special entry called a gitlink. It holds one commit hash, not a branch name and not any files.",
+        "say": "In the folder itself, your repository stores a special entry called a git link. It holds one commit hash, not a branch name and not any files."
+      },
+      {
+        "id": "d3",
+        "scene": "how-submodule",
+        "emo": "calm",
+        "text": "That pins the shared code to an exact commit. New commits in the shared repository change nothing for you until you deliberately update the pointer and commit."
+      },
+      {
+        "id": "d4",
+        "scene": "how-submodule",
+        "emo": "calm",
+        "text": "One catch surprises many people. A plain clone of your project leaves the submodule folder empty, because Git does not fetch submodules unless you ask."
+      },
+      {
+        "id": "k1",
+        "scene": "submodule-commands",
+        "emo": "calm",
+        "text": "To add one, run git submodule add with the URL and a folder path. Git stages the dot git modules file and the gitlink together, so you just commit.",
+        "cap": "To add one, run git submodule add with the URL and a folder path. Git stages the .gitmodules file and the gitlink together, so you just commit.",
+        "say": "To add one, run git submodule add with the U R L and a folder path. Git stages the dot git modules file and the git link together, so you just commit."
+      },
+      {
+        "id": "k2",
+        "scene": "submodule-commands",
+        "emo": "calm",
+        "text": "To clone a project that uses submodules, add the recurse submodules flag. If you already cloned without it, run git submodule update with init and recursive to fill in the folders."
+      },
+      {
+        "id": "k3",
+        "scene": "submodule-commands",
+        "emo": "calm",
+        "text": "To move to a newer version, git submodule update with remote fetches the latest commit of the submodule's branch. Then you add the folder and commit, which moves the pointer for everyone."
+      },
+      {
+        "id": "k4",
+        "scene": "submodule-commands",
+        "emo": "calm",
+        "text": "Inside the submodule you are now on a detached HEAD. If you want to edit the shared code there, switch to a branch first.",
+        "say": "Inside the submodule you are now on a detached head. If you want to edit the shared code there, switch to a branch first."
+      },
+      {
+        "id": "s1",
+        "scene": "subtree",
+        "emo": "calm",
+        "text": "A subtree takes the opposite approach. Git subtree add copies the other repository's files into a folder, and with the squash option, their history arrives as one commit."
+      },
+      {
+        "id": "s2",
+        "scene": "subtree",
+        "emo": "calm",
+        "text": "Anyone who clones your project gets those files straight away. There is no extra command and no empty folder, and teammates don't need to know a subtree exists."
+      },
+      {
+        "id": "s3",
+        "scene": "subtree",
+        "emo": "calm",
+        "text": "To take in upstream changes later, run git subtree pull with the same prefix and URL."
+      },
+      {
+        "id": "s4",
+        "scene": "subtree",
+        "emo": "calm",
+        "text": "Git subtree push can send your own fixes back, but that is more manual than with a submodule. And subtree commands need a clean working tree."
+      },
+      {
+        "id": "m1",
+        "scene": "monorepo",
+        "emo": "calm",
+        "text": "Sometimes the best answer is to stop splitting. If the same small team changes the site and the shared styles together, one repository is often simpler."
+      },
+      {
+        "id": "m2",
+        "scene": "monorepo",
+        "emo": "calm",
+        "text": "A change that touches several projects lands in one commit and one pull request, so nothing gets out of step."
+      },
+      {
+        "id": "m3",
+        "scene": "monorepo",
+        "emo": "calm",
+        "text": "You also get one place to run CI and review code."
+      },
+      {
+        "id": "m4",
+        "scene": "monorepo",
+        "emo": "calm",
+        "text": "Path filters in your workflows run only the checks a folder needs, and CODEOWNERS sends each folder to its own reviewers.",
+        "say": "Path filters in your workflows run only the checks a folder needs, and code owners sends each folder to its own reviewers."
+      },
+      {
+        "id": "m5",
+        "scene": "monorepo",
+        "emo": "calm",
+        "text": "As the repository grows, sparse checkout and partial clones keep everyday work fast. But access is set per repository, so code that needs different permissions belongs in its own."
+      },
+      {
+        "id": "x1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Here is the difference side by side. A submodule stores a pointer, while a subtree stores the files themselves."
+      },
+      {
+        "id": "x2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "So every clone of a submodule project needs the extra flag, while a subtree project works with a plain clone."
+      },
+      {
+        "id": "x3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "On the other hand, a submodule is a full repository, so pushing a fix back upstream is easy. With a subtree, it takes more manual steps."
+      },
+      {
+        "id": "x4",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "As a simple guide, use a submodule for separately versioned code that several projects pin, and a subtree for code you take in and rarely change."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A teammate clones your project, which uses a submodule for shared styles, and the submodule folder is empty. What should they run?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B, git submodule update with init and recursive. A plain clone doesn't fetch submodules, and a subtree pull doesn't apply because this project uses a submodule."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a submodule pins another repository at one exact commit, and you update it by committing a new pointer."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Clone with the recurse submodules flag, or run submodule update with init afterwards. A subtree copies the files in, so a plain clone just works."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And when one team changes everything together, a single monorepo is often the simplest choice."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at the capstone brief, and plan a team release from start to finish."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Submodules, subtrees and monorepos",
+        "items": [
+          "Three ways to combine code from several repositories"
+        ],
+        "cues": []
+      },
+      {
+        "id": "options",
+        "template": "bullets",
+        "title": "Three ways to combine repositories",
+        "items": [
+          "**Submodule**: a pointer to one commit",
+          "**Subtree**: a copy of the other repo's files",
+          "**Monorepo**: everything in one repository",
+          "Choose by how often the shared code **changes**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "submodule",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "subtree",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "monorepo",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "depends",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "how-submodule",
+        "template": "diagram",
+        "title": "How a submodule works",
+        "items": [
+          "my-site -> .gitmodules: path and URL",
+          "my-site -> Gitlink entry: one commit hash",
+          "Gitlink entry -> shared-styles: pinned commit",
+          "Plain clone -> Empty folder: not fetched"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "records",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "gitlink",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "pins",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "plain",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "submodule-commands",
+        "template": "code",
+        "title": "Add, clone and update a submodule",
+        "items": [
+          "`.gitmodules` and gitlink staged together",
+          "`update --init --recursive` after a plain clone",
+          "Updating means committing a **new pointer**"
+        ],
+        "code": "git submodule add https://github.com/my-org/shared-styles.git vendor/shared-styles\ngit commit -m \"Add shared-styles submodule\"\n\ngit clone --recurse-submodules https://github.com/my-org/my-site.git\n\ngit submodule update --remote vendor/shared-styles\ngit add vendor/shared-styles\ngit commit -m \"Update shared-styles\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "run",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "clone",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "newer",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "subtree",
+        "template": "code",
+        "title": "Subtrees: copy the code in",
+        "items": [
+          "Files live in **your** history",
+          "A plain clone **just works**",
+          "`--squash` brings history in as one commit"
+        ],
+        "code": "git subtree add --prefix=vendor/shared-styles \\\n  https://github.com/my-org/shared-styles.git main --squash\n\ngit subtree pull --prefix=vendor/shared-styles \\\n  https://github.com/my-org/shared-styles.git main --squash",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "copies",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "pull",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "monorepo",
+        "template": "bullets",
+        "title": "When one monorepo is simpler",
+        "items": [
+          "Change several projects in **one commit**",
+          "One place for **CI** and reviews",
+          "**Path filters** and **CODEOWNERS** per folder",
+          "**Sparse checkout** keeps big repos fast"
+        ],
+        "cues": [
+          {
+            "line": "m2",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "place",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "filters",
+            "action": "show"
+          },
+          {
+            "line": "m5",
+            "keyword": "sparse",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Submodule or subtree",
+        "items": [
+          "Submodule | Subtree",
+          "Pointer to one commit | Files copied into your repo",
+          "Clone needs an extra flag | A plain clone just works",
+          "Easy to push fixes upstream | Pushing back is more manual",
+          "Separately versioned code | Code you rarely change"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "pointer",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "flag",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "upstream",
+            "action": "show"
+          },
+          {
+            "line": "x4",
+            "keyword": "separately",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate clones your project and the submodule folder is empty. What should they run?",
+        "items": [
+          "`git pull origin main` again",
+          "`git submodule update --init --recursive`",
+          "`git subtree pull` with the folder prefix",
+          "Delete `.gitmodules` and clone again"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "answer",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A submodule **pins** one commit; updating means a new pointer",
+          "Clone with `--recurse-submodules`",
+          "A subtree **copies** the files into your repo",
+          "A **monorepo** is simpler when one team changes it all"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "pins",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "recurse",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "subtree",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "monorepo",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Capstone brief, a team release end to end"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

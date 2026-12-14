@@ -1,0 +1,116 @@
+{
+  "section": "Pro Git: internals, big repos and troubleshooting",
+  "title": "Pro Git: internals, big repos and troubleshooting: Section Quiz",
+  "questions": [
+    {
+      "question": "You run `git cat-file -p` on a commit, follow the tree hash it lists, and keep going until you reach `index.html`. Which type of object holds the actual contents of that file?",
+      "options": [
+        "A commit, which stores each file's contents and author",
+        "A ref, which stores the contents for the current branch",
+        "A tree, which stores the file's name and its contents",
+        "A blob, which stores the contents but not the name"
+      ],
+      "correct_index": 3,
+      "explanation": "A blob holds only a file's contents, addressed by its hash. The file's name lives in the tree that points to the blob, which is why the tree option is tempting but wrong."
+    },
+    {
+      "question": "You open `.git/refs/heads/main` in a text editor. What do you expect to find inside?",
+      "options": [
+        "A list of every commit ever made on the branch",
+        "The hash of the commit the branch points to",
+        "The branch name and its upstream remote",
+        "A compressed copy of the latest snapshot"
+      ],
+      "correct_index": 1,
+      "explanation": "A ref is a small file that holds one commit hash, so a branch is just a bookmark to a commit. Git finds the rest of the history by following parent links from that commit, not from a list stored in the ref."
+    },
+    {
+      "question": "After checking out an old commit to look around, `git status` says `HEAD detached at 3f2a1c9`. What does this mean?",
+      "options": [
+        "HEAD points directly at a commit, not a branch",
+        "HEAD points at a new branch with no commits yet",
+        "The local repository has lost its link to origin",
+        "Your current branch was deleted on the remote"
+      ],
+      "correct_index": 0,
+      "explanation": "Normally HEAD points to a branch, and the branch points to a commit. In detached HEAD, HEAD points straight at a commit, so new commits are not recorded on any branch. It has nothing to do with the remote."
+    },
+    {
+      "question": "While in detached HEAD, you made two commits that you want to keep. What is the safest next step?",
+      "options": [
+        "Run `git commit --amend` to attach them to main",
+        "Run `git switch -c rescue` to put a branch on them",
+        "Run `git switch main`, and the commits move with you",
+        "Run `git stash` to carry the commits over to main"
+      ],
+      "correct_index": 1,
+      "explanation": "Creating a branch with `git switch -c` gives the new commits a ref, so they stay reachable. Switching to main without a branch leaves them with nothing pointing at them, and you would need the reflog to find them again."
+    },
+    {
+      "question": "You committed a new feature to main by mistake. You have not pushed, and your working tree is clean. Which sequence moves the commit to a new branch and puts main back where it was?",
+      "options": [
+        "`git branch feature`, then `git reset --hard HEAD~1`",
+        "`git switch -c feature`, then `git push --force`",
+        "`git revert HEAD`, then `git switch -c feature`",
+        "`git reset --hard HEAD~1`, then `git switch -c feature`"
+      ],
+      "correct_index": 0,
+      "explanation": "Creating the branch first keeps a pointer on the commit, and the reset then moves main back one commit. Resetting first moves main away before any branch points at the commit, so the new branch would not contain it."
+    },
+    {
+      "question": "Your working tree is full of build output and test files, and you plan to run `git clean -f`. Why should you run `git clean -n` first?",
+      "options": [
+        "It deletes files but keeps copies in the reflog",
+        "It stashes untracked files so you can restore them",
+        "It lists what would be deleted without deleting it",
+        "It deletes only files that .gitignore already lists"
+      ],
+      "correct_index": 2,
+      "explanation": "`-n` is a dry run that shows the untracked files `-f` would remove. Git never tracked those files, so once `git clean -f` deletes them there is no stash or reflog copy to bring them back."
+    },
+    {
+      "question": "You add a commit-msg hook in `.git/hooks` and push your branch. A teammate clones the repository, but the hook never runs for them. Why?",
+      "options": [
+        "Files in .git/hooks are not copied by a clone",
+        "Hooks run only after the repository's first push",
+        "Git turns hooks off in repositories cloned over SSH",
+        "Hooks run only on the server, not on a developer laptop"
+      ],
+      "correct_index": 0,
+      "explanation": "The `.git/hooks` folder is local and is not part of the commits a clone downloads. Teams share hooks with a committed folder and `core.hooksPath` or the pre-commit framework, and enforce rules on the server side with CI and rulesets."
+    },
+    {
+      "question": "You run `git lfs track \"*.png\"`, commit `logo.png` and then look at that file in the commit with `git show`. What does Git store for it?",
+      "options": [
+        "The full image, compressed into a Git packfile",
+        "An empty file that LFS fills in on the next push",
+        "A link to the image's page on github.com",
+        "A small text file with the object's ID and size"
+      ],
+      "correct_index": 3,
+      "explanation": "With Git LFS, the repository stores a pointer file that identifies the real file by ID and size, while the image itself goes to LFS storage. Keeping the full image in packfiles is exactly what LFS avoids."
+    },
+    {
+      "question": "You need the full commit history of a very large repository so you can search it with `git log`, but you don't want to download every version of every file up front. Which option fits best?",
+      "options": [
+        "A shallow clone with `--depth 1`",
+        "A sparse checkout with `git sparse-checkout set`",
+        "A partial clone with `--filter=blob:none`",
+        "A recursive clone with `--recurse-submodules`"
+      ],
+      "correct_index": 2,
+      "explanation": "A partial clone with `--filter=blob:none` downloads all commits and trees but fetches file contents only when needed. A shallow clone with `--depth 1` cuts the history down to the latest commit, so `git log` would show almost nothing."
+    },
+    {
+      "question": "Your app needs code from a shared library repository. You want a plain `git clone` of the app to include the library's files, with no extra commands for newcomers. Which approach fits?",
+      "options": [
+        "A Git LFS pointer that tracks the whole library folder",
+        "A subtree, which stores the library's files in your repo",
+        "A shallow clone of the library inside your working tree",
+        "A submodule, which records the library at one exact commit"
+      ],
+      "correct_index": 1,
+      "explanation": "A subtree copies the library's files into your repository's own history, so a normal clone gets everything. A submodule only records which commit of the other repository to use, so cloners need `--recurse-submodules` or an extra submodule command to get the files."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "section": "Branches and merging",
+  "title": "Branches and merging: Section Quiz",
+  "questions": [
+    {
+      "question": "You run `git branch feature/contact-page` in a repository that already has 200 commits. What does Git actually create?",
+      "options": [
+        "A movable pointer that names the current commit",
+        "A separate working folder that holds the new files",
+        "A duplicate of all 200 commits under a new name",
+        "A full copy of every file in the working tree"
+      ],
+      "correct_index": 0,
+      "explanation": "A branch is only a small, movable pointer to a commit, which is why creating one is instant. No files or commits are copied, so the idea of a duplicate of the history is wrong."
+    },
+    {
+      "question": "You are on `main` and run `git switch feature/footer`. What happens to HEAD?",
+      "options": [
+        "It moves `main` forward to the tip of `feature/footer`",
+        "It points to `feature/footer`, your current branch",
+        "It points to the first commit made on `feature/footer`",
+        "It stays on `main` until you make your next commit"
+      ],
+      "correct_index": 1,
+      "explanation": "HEAD points to the branch you are on, so switching moves HEAD to `feature/footer`, which in turn points to that branch's latest commit. Switching does not move the `main` pointer at all."
+    },
+    {
+      "question": "A teammate creates and moves to a new branch with `git checkout -b fix/typo`. You prefer the newer `switch` command. Which command does the same thing?",
+      "options": [
+        "`git branch -D fix/typo`",
+        "`git merge fix/typo`",
+        "`git switch -c fix/typo`",
+        "`git switch fix/typo`"
+      ],
+      "correct_index": 2,
+      "explanation": "`git switch -c` creates a branch and switches to it, just like `git checkout -b`. Plain `git switch fix/typo` only moves to a branch that already exists, so it fails when the branch is new."
+    },
+    {
+      "question": "You branch `feature` from `main`, make two commits on `feature`, and nobody commits to `main` in the meantime. On `main` you run `git merge feature`. What happens?",
+      "options": [
+        "Git creates a new merge commit with two parents",
+        "Git copies both commits onto `main` with new hashes",
+        "Git just moves `main` forward to the feature tip",
+        "Git stops and asks you to resolve a conflict"
+      ],
+      "correct_index": 2,
+      "explanation": "Because `main` has not moved since the branch started, Git can fast-forward by simply moving the `main` pointer to the tip of `feature`. A merge commit with two parents is only needed when both branches have new commits, or when you ask for one."
+    },
+    {
+      "question": "Your team wants the history to show that a feature branch existed, even when a merge could fast-forward. What does `git merge --no-ff feature` add?",
+      "options": [
+        "A backup copy of the branch before it is deleted",
+        "A merge commit, even when a fast-forward was possible",
+        "A squashed single commit in place of the branch's commits",
+        "A tag on the last commit of the feature branch"
+      ],
+      "correct_index": 1,
+      "explanation": "`--no-ff` tells Git to create a merge commit instead of just moving the pointer, so the graph keeps a record of the branch. It does not squash the branch's commits; they stay as they are."
+    },
+    {
+      "question": "While merging `feature/heading` into your current branch, `index.html` shows `<<<<<<< HEAD`, then `<h1>Welcome</h1>`, then `=======`, then `<h1>Hello</h1>`, then `>>>>>>> feature/heading`. How do you read this?",
+      "options": [
+        "The top part is your current branch, the bottom is `feature/heading`",
+        "The top part is `feature/heading`, the bottom is your current branch",
+        "Git has already kept the top part and saved the bottom as a backup",
+        "Both lines will be kept automatically when you commit the file"
+      ],
+      "correct_index": 0,
+      "explanation": "The section after `<<<<<<< HEAD` is the version on your current branch, and the section after `=======` comes from the branch named on the `>>>>>>>` line. Git keeps nothing for you: you edit the file to the result you want and remove the markers."
+    },
+    {
+      "question": "Halfway through resolving conflicts in five files, you realise you merged the wrong branch. What is the safest way to get back to where you were before the merge started?",
+      "options": [
+        "`git merge --continue`",
+        "`git merge --abort`",
+        "`git switch -c undo-merge`",
+        "`git stash pop`"
+      ],
+      "correct_index": 1,
+      "explanation": "`git merge --abort` stops the merge and returns your branch and files to their state before the merge began. `git merge --continue` does the opposite: it finishes the merge with whatever you have resolved so far."
+    },
+    {
+      "question": "You run `git branch -d experiment` and Git refuses because the branch is not fully merged. You are sure you want to throw that work away. What do you do?",
+      "options": [
+        "Run `git branch -d experiment` again with it checked out",
+        "Run `git merge --abort` and then repeat the same command",
+        "Run `git stash` first so `-d` sees no unmerged work",
+        "Run `git branch -D experiment` to force the delete"
+      ],
+      "correct_index": 3,
+      "explanation": "`-d` is the safe delete that refuses to remove unmerged work, while `-D` forces the delete anyway. Stashing does not help, because the warning is about commits on the branch, not about changes in your working tree."
+    },
+    {
+      "question": "You stashed a change and want to apply the same stash to two different branches, one after the other. Which approach fits?",
+      "options": [
+        "Use `git stash pop`, which applies it to every branch",
+        "Use `git stash pop`, which keeps the stash in the list",
+        "Use `git stash drop`, which reapplies it and then removes it",
+        "Use `git stash apply`, which keeps the stash in the list"
+      ],
+      "correct_index": 3,
+      "explanation": "`git stash apply` brings the changes back but leaves the stash in the list, so you can apply it again elsewhere. `git stash pop` applies the stash and then removes it, so it would be gone after the first branch."
+    },
+    {
+      "question": "You edited the tracked file `index.html` and created a new file `contact.html` that you never added. You run `git stash push -m \"wip\"`. What does `git status` show now?",
+      "options": [
+        "`index.html` is clean, but `contact.html` stays as untracked",
+        "`contact.html` is deleted from disk and cannot be recovered",
+        "Nothing is stashed, because one of the files is untracked",
+        "Both files are stashed and your working tree is fully clean"
+      ],
+      "correct_index": 0,
+      "explanation": "By default, a stash saves changes to tracked files only, so the untracked `contact.html` stays where it is. To stash untracked files as well, you add `-u`, for example `git stash push -u -m \"wip\"`."
+    }
+  ]
+}
