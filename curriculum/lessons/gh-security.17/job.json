@@ -1,0 +1,508 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-13d683fbacac",
+  "course_slug": "github-advanced-security-gh-500-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep",
+  "lesson_title": "Code scanning in pull requests: checks, severity, merge protection and Copilot Autofix",
+  "course_title": "GitHub Advanced Security (GH-500) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Code scanning in pull requests: checks, severity, merge protection and Copilot Autofix",
+    "description": "Code scanning results reach a pull request as line annotations and a Code scanning results check, and each alert carries a severity and often a security severity. You will see how alerts are tracked per branch, how a ruleset with Require code scanning results actually blocks a merge, and how to review a Copilot Autofix suggestion or dismiss an alert with a reason.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHub #CodeQL #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "code scanning pull request",
+      "Require code scanning results",
+      "CodeQL merge protection",
+      "Copilot Autofix",
+      "code scanning security severity",
+      "dismiss code scanning alert",
+      "GitHub rulesets",
+      "GitHub Advanced Security",
+      "GitHub code scanning",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-code-scanning-pull-requests",
+    "title": "Code scanning in pull requests: checks, severity, merge protection and Copilot Autofix",
+    "subtitle": "Read the result, judge it, and decide what may merge",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A teammate opens a pull request, and a small warning appears next to one changed line. It says a database query is built from user input."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You'll see how to read that result, judge how serious it is, block the merge when it matters, and use a suggested fix without trusting it blindly."
+      },
+      {
+        "id": "p1",
+        "scene": "results",
+        "emo": "calm",
+        "text": "When code scanning runs on a pull request, the results come back in two places. The first is an annotation, a note attached to the exact line in the Files changed tab."
+      },
+      {
+        "id": "p2",
+        "scene": "results",
+        "emo": "calm",
+        "text": "Annotations appear on lines that the pull request changed, so the reviewer sees the problem right where it was written."
+      },
+      {
+        "id": "p3",
+        "scene": "results",
+        "emo": "calm",
+        "text": "The second is a check called Code scanning results, listed with the other checks. It summarises the new alerts the pull request would add."
+      },
+      {
+        "id": "p4",
+        "scene": "results",
+        "emo": "calm",
+        "text": "From either place you can open the alert itself. It shows the rule that fired, an explanation and, for many queries, the path the data took."
+      },
+      {
+        "id": "p5",
+        "scene": "results",
+        "emo": "calm",
+        "text": "One detail surprises many teams. A failing check is information only. On its own, it stops nothing until a rule requires it."
+      },
+      {
+        "id": "s1",
+        "scene": "severity",
+        "emo": "calm",
+        "text": "Every code scanning alert has a severity. It is one of three levels: error, warning or note."
+      },
+      {
+        "id": "s2",
+        "scene": "severity",
+        "emo": "calm",
+        "text": "Alerts from security queries also carry a security severity: critical, high, medium or low. It comes from a score in the query, on the same scale as CVSS.",
+        "say": "Alerts from security queries also carry a security severity: critical, high, medium or low. It comes from a score in the query, on the same scale as C V S S."
+      },
+      {
+        "id": "s3",
+        "scene": "severity",
+        "emo": "calm",
+        "text": "When an alert has a security severity, GitHub shows that label in preference to the plain severity. Each scale also gets its own threshold when you protect a branch."
+      },
+      {
+        "id": "b1",
+        "scene": "branches",
+        "emo": "calm",
+        "text": "Code scanning tracks alerts per branch. The Security tab shows the default branch unless you filter for another one."
+      },
+      {
+        "id": "b2",
+        "scene": "branches",
+        "emo": "calm",
+        "text": "An alert that a pull request introduces belongs to that pull request. If you fix it before merging, it never reaches the default branch."
+      },
+      {
+        "id": "b3",
+        "scene": "branches",
+        "emo": "calm",
+        "text": "Now the reverse case. An alert is already open on the default branch, and you fix it in a feature branch. The alert page shows it as fixed in that branch."
+      },
+      {
+        "id": "b4",
+        "scene": "branches",
+        "emo": "calm",
+        "text": "It stays open on the default branch until the fix is merged and the next scan there confirms the problem is gone."
+      },
+      {
+        "id": "m1",
+        "scene": "protect",
+        "emo": "calm",
+        "text": "To turn results into a gate, you use a branch ruleset. In the repository settings, under Rules, you create a ruleset that targets your default branch."
+      },
+      {
+        "id": "m2",
+        "scene": "protect",
+        "emo": "calm",
+        "text": "Inside it, you turn on the rule called Require code scanning results, and choose the tool it applies to, such as CodeQL.",
+        "say": "Inside it, you turn on the rule called Require code scanning results, and choose the tool it applies to, such as code Q L."
+      },
+      {
+        "id": "m3",
+        "scene": "protect",
+        "emo": "calm",
+        "text": "Then you set two thresholds. Security alerts uses the security severity scale, for example high or higher. Alerts uses the plain severity scale, for example errors."
+      },
+      {
+        "id": "m4",
+        "scene": "protect",
+        "emo": "calm",
+        "text": "Now a pull request cannot merge until the tool has reported results, and every alert at or above a threshold is fixed or dismissed."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a generic example. A pull request adds an endpoint that builds a SQL statement by joining text with a value from the request."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "CodeQL flags that line as SQL injection with a high security severity. The annotation appears, the check fails, and the ruleset blocks the merge.",
+        "say": "Code Q L flags that line as sequel injection with a high security severity. The annotation appears, the check fails, and the ruleset blocks the merge."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Copilot Autofix can propose a change: a parameterized query, where the value travels separately from the SQL text, with a short explanation."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "You can commit the suggestion, edit it first, or ignore it. After the next scan finds no alert, the check passes and the merge is allowed."
+      },
+      {
+        "id": "a1",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Autofix uses a large language model to suggest a fix and explain it. Which languages and queries it supports changes over time, so check the current documentation."
+      },
+      {
+        "id": "a2",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Treat it like a suggestion from a colleague. It can miss a case, change behaviour, or patch one place and leave the cause elsewhere, so read it and run your tests."
+      },
+      {
+        "id": "a3",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Sometimes the right answer is not a code change. From the annotation, someone with write access can dismiss the alert and choose a reason: false positive, used in tests, or won't fix."
+      },
+      {
+        "id": "a4",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Add a comment that says why. The reason and comment stay on the alert's timeline, and a dismissed alert no longer blocks the merge."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A pull request shows a failing Code scanning results check, but the merge button is still available. What is the most likely reason?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "No rule requires code scanning results. A failing check is information only; the Require code scanning results rule in a ruleset is what blocks a merge."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, code scanning results appear as annotations on changed lines and as a check on the pull request."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Every alert has a severity, and security alerts also have a security severity, which GitHub shows first."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Alerts are tracked per branch, and a fix closes the alert on the default branch only after it is merged and scanned."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A ruleset with Require code scanning results is what actually blocks a merge."
+      },
+      {
+        "id": "r5",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And Autofix suggestions and dismissals both need a human decision, with a reason you can explain later."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time a check fails on a pull request, open the alert, read its severity and its path, then decide: fix it, or dismiss it with a reason you can defend."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Code scanning in pull requests",
+        "items": [
+          "Checks, severity, merge protection and Copilot Autofix"
+        ],
+        "cues": []
+      },
+      {
+        "id": "results",
+        "template": "bullets",
+        "title": "Where results show up",
+        "items": [
+          "**Annotations** on changed lines",
+          "A **check**: Code scanning results",
+          "The **alert** page: rule, explanation, path",
+          "A failing check alone **stops nothing**"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "annotation",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "check",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "alert",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "stops",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "severity",
+        "template": "compare",
+        "title": "Severity vs security severity",
+        "items": [
+          "Severity | Security severity",
+          "Every alert | Security alerts only",
+          "Error, warning, note | Critical, high, medium, low",
+          "Alerts threshold | Security alerts threshold"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "Every",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "critical",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "threshold",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "branches",
+        "template": "diagram",
+        "title": "Alerts follow branches",
+        "items": [
+          "Security tab -> Default branch: shown by default",
+          "Feature branch -> Fix commit: fixed in branch",
+          "Fix commit -> Merge",
+          "Merge -> Default branch: closed after scan"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "Security",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "fixed",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "merged",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "confirms",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "protect",
+        "template": "bullets",
+        "title": "Block merges with a ruleset",
+        "items": [
+          "Rule: **Require code scanning results**",
+          "Choose the **tool**, such as CodeQL",
+          "**Security alerts** threshold, such as High or higher",
+          "**Alerts** threshold, such as Errors",
+          "Merge waits for **results**, fixes or dismissals"
+        ],
+        "cues": [
+          {
+            "line": "m2",
+            "keyword": "Require",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "tool",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "Security",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "plain",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "dismissed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A blocked pull request",
+        "items": [
+          "Annotation on the **changed line**",
+          "Check fails, **merge blocked**",
+          "Autofix suggests a fix to **review**"
+        ],
+        "code": "// Flagged: SQL injection, security severity High\nconst sql = \"SELECT * FROM users WHERE id = \" + req.query.id;\ndb.query(sql, (err, rows) => res.json(rows));\n\n// Suggested fix: a parameterized query\ndb.query(\"SELECT * FROM users WHERE id = ?\", [req.query.id],\n  (err, rows) => res.json(rows));",
+        "language": "javascript",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "joining",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "parameterized",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "template": "bullets",
+        "title": "Autofix and dismissals: your call",
+        "items": [
+          "Autofix is a **suggestion**, not a verdict",
+          "Read the fix, then **run your tests**",
+          "Dismiss with a **reason**: false positive, used in tests, won't fix",
+          "Add a **comment** for reviewers and auditors"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "suggest",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "tests",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "reason",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "comment",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "The Code scanning results check fails, but the pull request can still merge. Why?",
+        "items": [
+          "No rule requires code scanning results",
+          "The alert has a severity of note",
+          "Copilot Autofix already fixed the code",
+          "Alerts only count on the default branch"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "rule",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Results appear as **annotations** and a **check**",
+          "**Severity** for all alerts, **security severity** for security alerts",
+          "Alerts are **tracked per branch**",
+          "A **ruleset** is what blocks the merge",
+          "Autofix and dismissals need a **human decision**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "annotations",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "severity",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "tracked",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "ruleset",
+            "action": "show"
+          },
+          {
+            "line": "r5",
+            "keyword": "Autofix",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

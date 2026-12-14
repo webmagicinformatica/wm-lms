@@ -1,0 +1,116 @@
+{
+  "section": "Code scanning: setup, results and pull requests",
+  "title": "Code scanning: setup, results and pull requests: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team's C++ repository needs custom build commands, and you want CodeQL to run a set of queries your security team wrote. Which approach fits?",
+      "options": [
+        "Keep default setup and choose the extended query suite",
+        "Upload a SARIF file by hand from the Security tab each week",
+        "Keep default setup and commit a codeql-config.yml file",
+        "Use advanced setup and edit the generated workflow"
+      ],
+      "correct_index": 3,
+      "explanation": "Advanced setup gives you a workflow file you control, so you can add build steps and a config file with custom queries. Default setup lets you choose between built-in query suites, but it does not read your own workflow or config file."
+    },
+    {
+      "question": "An advanced setup workflow runs CodeQL successfully, but the analyze step fails when it tries to send results to GitHub. Which permission is most likely missing from the job?",
+      "options": [
+        "`security-events: write`",
+        "`checks: write`",
+        "`contents: write`",
+        "`actions: write`"
+      ],
+      "correct_index": 0,
+      "explanation": "Uploading code scanning results needs `security-events: write`. The other permissions in a typical CodeQL workflow, such as `contents: read` and `actions: read`, only need read access, so granting `contents: write` does not fix the upload."
+    },
+    {
+      "question": "Your Java project uses a custom build script that `autobuild` cannot detect, and you want CodeQL to see the code exactly as your build compiles it. Which build mode should you use?",
+      "options": [
+        "`autobuild`, with the language removed from the matrix",
+        "`none`, so CodeQL extracts the code without compiling it",
+        "`manual`, with your build commands between init and analyze",
+        "`autobuild`, with a longer timeout on the job"
+      ],
+      "correct_index": 2,
+      "explanation": "In `manual` mode you run your own build commands after the init step, so CodeQL observes the real compilation. `none` skips the build, which avoids the failure but does not follow your actual build."
+    },
+    {
+      "question": "Your CodeQL workflow already runs on `push` and `pull_request`. What do you gain by also adding a `schedule` trigger?",
+      "options": [
+        "Pull requests from forks get scanned before they are opened",
+        "Pull request checks finish faster because results are cached",
+        "Third-party SARIF files are uploaded on a regular timetable",
+        "The default branch is rescanned even when no new code is pushed"
+      ],
+      "correct_index": 3,
+      "explanation": "A scheduled run rescans the default branch with the latest queries, so newly found kinds of vulnerability are detected in code that has not changed. It has nothing to do with fork pull requests, SARIF uploads or check speed."
+    },
+    {
+      "question": "In a monorepo, two jobs analyze JavaScript in `frontend/` and `backend/`. Each time the backend job uploads, the frontend alerts disappear. What fixes this?",
+      "options": [
+        "Give each analyze step its own `category` value",
+        "Add `paths-ignore` for `frontend/` to the backend job",
+        "Make the backend job depend on the frontend job with `needs`",
+        "Run each job on a runner with a different label"
+      ],
+      "correct_index": 0,
+      "explanation": "Without distinct categories, the second upload for the same language and tool replaces the first. A unique `category` keeps each analysis as its own set of results; changing job order or runners does not stop the replacement."
+    },
+    {
+      "question": "A ruleset should block pull requests with security findings rated high or above. Which scale does the word high belong to?",
+      "options": [
+        "Alert priority, chosen by a repository admin for each alert",
+        "Security severity, used by security queries: critical, high, medium, low",
+        "Severity, used by every query: error, warning, note and high",
+        "CVSS score, set by Dependabot for each vulnerable package"
+      ],
+      "correct_index": 1,
+      "explanation": "Security severity (critical, high, medium, low) applies to security queries. Severity is a separate scale with only error, warning and note, so it has no high level."
+    },
+    {
+      "question": "A ruleset on `main` uses the code scanning merge protection rule with the security alert threshold set to high or higher. A pull request adds one new medium security severity alert. What happens?",
+      "options": [
+        "The alert is dismissed automatically as below the threshold",
+        "The pull request can merge, and the alert is still reported",
+        "The code scanning check is skipped for this pull request",
+        "The merge is blocked until the medium alert is fixed"
+      ],
+      "correct_index": 1,
+      "explanation": "Only new alerts at or above the threshold block the merge, so a medium alert does not stop it. The alert still appears as an annotation and in the alert list; nothing dismisses it automatically."
+    },
+    {
+      "question": "Copilot Autofix proposes a change for a SQL injection alert on your pull request. What is the right next step?",
+      "options": [
+        "Dismiss the alert, because Autofix will close it for you",
+        "Commit it at once, because CodeQL has already verified it",
+        "Review and test it like any other change before committing",
+        "Ignore it, because Autofix only works on the default branch"
+      ],
+      "correct_index": 2,
+      "explanation": "Autofix suggestions can be incomplete or wrong, so you review and test them before you commit. The suggestion is not proven correct in advance, and the alert closes only when a fix is committed and scanned."
+    },
+    {
+      "question": "A third-party scanner in your workflow writes its findings to `results.sarif`. How do you make those findings appear as code scanning alerts?",
+      "options": [
+        "Add a step using `github/codeql-action/upload-sarif` that points to the file",
+        "Add the scanner's name to the language matrix of the CodeQL job",
+        "Commit the file into the `.github/` folder of the default branch",
+        "Save the file as a workflow artifact with `actions/upload-artifact`"
+      ],
+      "correct_index": 0,
+      "explanation": "The `upload-sarif` action sends a SARIF file to code scanning, where its alerts appear next to CodeQL's. A workflow artifact is only stored for download and does not create any alerts."
+    },
+    {
+      "question": "A CodeQL alert reports a data flow to a database call, but the value passes through your own validation function that CodeQL does not recognize, so the code is not vulnerable. Which dismissal reason fits?",
+      "options": [
+        "Revoked",
+        "False positive",
+        "Won't fix",
+        "Used in tests"
+      ],
+      "correct_index": 1,
+      "explanation": "False positive records that the alert is wrong because the code is not actually vulnerable. Won't fix means the problem is real but you choose not to fix it, and revoked is a secret scanning reason, not a code scanning one."
+    }
+  ]
+}

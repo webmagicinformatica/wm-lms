@@ -1,0 +1,513 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-dc0773376154",
+  "course_slug": "github-advanced-security-gh-500-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep",
+  "lesson_title": "Final review: GHAS on one page",
+  "course_title": "GitHub Advanced Security (GH-500) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Final review: GHAS on one page | GitHub Advanced Security (GH-500) Exam Prep",
+    "description": "This final review puts GitHub Advanced Security on one page: what each feature finds, when it acts and where it is configured. You will recall the key files, which roles can view and dismiss alerts, which features are free or licensed, and what organizations and GitHub Enterprise Server need for the GH-500 exam.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubAdvancedSecurity #GH500 #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "GH-500 final review",
+      "GitHub Advanced Security summary",
+      "GHAS exam prep",
+      "secret scanning and push protection",
+      "Dependabot and dependency review",
+      "CodeQL code scanning",
+      "GitHub Secret Protection",
+      "GitHub Code Security",
+      "GitHub security certification",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-advanced-security-gh-500-exam-prep-ghas-one-page",
+    "title": "Final review: GHAS on one page",
+    "subtitle": "Every feature, file, role and plan on one sheet",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Exam day is close, and your notes are spread across secret scanning, Dependabot, CodeQL and enterprise settings. That's a lot to hold in your head at once.",
+        "say": "Exam day is close, and your notes are spread across secret scanning, Dependabot, code Q L and enterprise settings. That's a lot to hold in your head at once."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here, you'll fold all of it into one page: each feature, the file or setting behind it, who can act on it, and which plan includes it."
+      },
+      {
+        "id": "s1",
+        "scene": "sheet",
+        "emo": "calm",
+        "text": "Build the sheet with the same four questions for every feature. First, what does it find? A secret, a vulnerable package, or a flaw in your own code."
+      },
+      {
+        "id": "s2",
+        "scene": "sheet",
+        "emo": "calm",
+        "text": "Second, when does it act? At push time, on a pull request, or on the default branch and its history."
+      },
+      {
+        "id": "s3",
+        "scene": "sheet",
+        "emo": "calm",
+        "text": "Third, where is it configured? In repository settings, in a file in the repository, or at organization level."
+      },
+      {
+        "id": "s4",
+        "scene": "sheet",
+        "emo": "calm",
+        "text": "And fourth, who can see and dismiss its alerts, and which plan includes it. Most exam questions test one of these four columns."
+      },
+      {
+        "id": "d1",
+        "scene": "timeline",
+        "emo": "calm",
+        "text": "Now place each feature on the path your code takes. Push protection acts first. It blocks a known secret before the push lands, on the command line or in the web editor."
+      },
+      {
+        "id": "d2",
+        "scene": "timeline",
+        "emo": "calm",
+        "text": "On the pull request, dependency review shows which packages are added or changed, and code scanning adds its check and annotations."
+      },
+      {
+        "id": "d3",
+        "scene": "timeline",
+        "emo": "calm",
+        "text": "On the default branch, secret scanning searches the full Git history, plus issues, pull request text, discussions and wikis. Dependabot alerts come from the GitHub Advisory Database."
+      },
+      {
+        "id": "d4",
+        "scene": "timeline",
+        "emo": "calm",
+        "text": "And scheduled scans matter because new vulnerabilities are found in code that hasn't changed. Keep the three ideas apart: prevention, detection and remediation."
+      },
+      {
+        "id": "f1",
+        "scene": "files",
+        "emo": "calm",
+        "text": "Next, the files. Secret scanning exclusions live in dot github slash secret scanning dot yml, under paths ignore.",
+        "cap": "Next, the files. Secret scanning exclusions live in .github/secret_scanning.yml, under paths-ignore.",
+        "say": "Next, the files. Secret scanning exclusions live in dot github slash secret scanning dot yammel, under paths ignore."
+      },
+      {
+        "id": "f2",
+        "scene": "files",
+        "emo": "calm",
+        "text": "Dependabot version updates live in dot github slash dependabot dot yml: version two, then one entry per package ecosystem, with a directory and a schedule.",
+        "cap": "Dependabot version updates live in .github/dependabot.yml: version 2, then one entry per package ecosystem, with a directory and a schedule.",
+        "say": "Dependabot version updates live in dot github slash dependabot dot yammel: version two, then one entry per package ecosystem, with a directory and a schedule."
+      },
+      {
+        "id": "f3",
+        "scene": "files",
+        "emo": "calm",
+        "text": "An advanced setup CodeQL workflow needs the security events write permission to upload results. Default setup has no workflow file at all.",
+        "cap": "An advanced setup CodeQL workflow needs the security-events: write permission to upload results. Default setup has no workflow file at all.",
+        "say": "An advanced setup code Q L workflow needs the security events write permission to upload results. Default setup has no workflow file at all."
+      },
+      {
+        "id": "f4",
+        "scene": "files",
+        "emo": "calm",
+        "text": "Two more to remember. SECURITY.md holds your security policy, and a CodeQL config file chooses query suites, packs and paths to ignore.",
+        "say": "Two more to remember. Security dot M D holds your security policy, and a code Q L config file chooses query suites, packs and paths to ignore."
+      },
+      {
+        "id": "a1",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Now the roles. People with the write role and above can view and dismiss code scanning and Dependabot alerts. The read role cannot dismiss them."
+      },
+      {
+        "id": "a2",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Secret scanning alerts are narrower. By default, repository admins see them and can grant access to others, and the commit author is notified about their own secret."
+      },
+      {
+        "id": "a3",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "At organization level, the security manager role gives read access to every repository, plus the right to manage security alerts and settings."
+      },
+      {
+        "id": "a4",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Each feature has its own dismissal reasons. Secrets close as revoked, false positive, used in tests, or won't fix. Code scanning offers false positive, used in tests, and won't fix."
+      },
+      {
+        "id": "p1",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "Plan questions come next. On public repositories, the core features are free: secret scanning, push protection, code scanning, the dependency graph, Dependabot and dependency review."
+      },
+      {
+        "id": "p2",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "For private and internal repositories, GitHub sells two products, though the exam may still say GHAS. Secret Protection covers secret scanning, push protection, custom patterns and validity checks.",
+        "say": "For private and internal repositories, GitHub sells two products, though the exam may still say G H A S. Secret Protection covers secret scanning, push protection, custom patterns and validity checks."
+      },
+      {
+        "id": "p3",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "Code Security covers CodeQL code scanning, Copilot Autofix, dependency review and security campaigns.",
+        "say": "Code Security covers code Q L code scanning, Copilot Autofix, dependency review and security campaigns."
+      },
+      {
+        "id": "p4",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "Both are licensed per active committer, on GitHub Team or GitHub Enterprise. Dependabot alerts and updates are available on every repository. Check the current pricing page before you plan."
+      },
+      {
+        "id": "e1",
+        "scene": "enterprise",
+        "emo": "calm",
+        "text": "For organizations, security configurations apply one baseline to all, selected or new repositories. Use the GitHub-recommended one, or build your own."
+      },
+      {
+        "id": "e2",
+        "scene": "enterprise",
+        "emo": "calm",
+        "text": "Turn on enforcement, and repository admins can no longer change those settings. Check the licence impact before you apply."
+      },
+      {
+        "id": "e3",
+        "scene": "enterprise",
+        "emo": "calm",
+        "text": "On GitHub Enterprise Server, a site administrator enables GHAS in the Management Console, using a licence.",
+        "say": "On GitHub Enterprise Server, a site administrator enables G H A S in the Management Console, using a licence."
+      },
+      {
+        "id": "e4",
+        "scene": "enterprise",
+        "emo": "calm",
+        "text": "Code scanning there needs GitHub Actions, self-hosted runners and the CodeQL action on the server. Dependabot needs GitHub Connect and the advisory database sync.",
+        "say": "Code scanning there needs GitHub Actions, self-hosted runners and the code Q L action on the server. Dependabot needs GitHub Connect and the advisory database sync."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A team wants secret scanning to stop raising alerts for fake tokens in their docs folder. Where do they set this?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "In dot github slash secret scanning dot yml, with a paths ignore entry for docs. The Dependabot file controls updates, not secret alerts.",
+        "cap": "In .github/secret_scanning.yml, with a paths-ignore entry for docs. The Dependabot file controls updates, not secret alerts.",
+        "say": "In dot github slash secret scanning dot yammel, with a paths ignore entry for docs. The Dependabot file controls updates, not secret alerts."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, for every feature, ask what it finds, when it acts, where it is configured, and who can act on it."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Remember the files: secret scanning dot yml, dependabot dot yml, SECURITY.md, and the CodeQL workflow and config file.",
+        "cap": "Remember the files: secret_scanning.yml, dependabot.yml, SECURITY.md, and the CodeQL workflow and config file.",
+        "say": "Remember the files: secret scanning dot yammel, dependabot dot yammel, security dot M D, and the code Q L workflow and config file."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Public repositories get the core features free, private ones need Secret Protection or Code Security, and security configurations roll them out at scale."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at using mock tests well: reviewing every answer, building a gap list, and planning a retake."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Final review: GHAS on one page",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "sheet",
+        "template": "bullets",
+        "title": "Four columns for every feature",
+        "items": [
+          "**What** it finds",
+          "**When** it acts",
+          "**Where** it is configured",
+          "**Who** can act, and on which **plan**"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "find",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "act",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "configured",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "dismiss",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "timeline",
+        "template": "diagram",
+        "title": "Where each feature acts",
+        "items": [
+          "Developer -> Push: push protection",
+          "Push -> Pull request: dependency review, code scanning",
+          "Pull request -> Default branch: secret scanning, Dependabot",
+          "Default branch -> Scheduled scans: new advisories"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "blocks",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "review",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "history",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "scheduled",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "files",
+        "template": "code",
+        "title": "The files behind the features",
+        "items": [
+          "`SECURITY.md`: the security policy",
+          "CodeQL config: **suites**, packs, paths"
+        ],
+        "code": "# .github/secret_scanning.yml\npaths-ignore:\n  - \"docs/**\"\n\n# .github/dependabot.yml\nversion: 2\nupdates:\n  - package-ecosystem: \"npm\"\n    directory: \"/\"\n    schedule:\n      interval: \"weekly\"\n\n# .github/workflows/codeql.yml (excerpt)\npermissions:\n  security-events: write\n  contents: read",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "exclusions",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "Dependabot",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "permission",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "roles",
+        "template": "bullets",
+        "title": "Who can act on alerts",
+        "items": [
+          "**Write** and up: code scanning and Dependabot alerts",
+          "Secret alerts: **admins** and people granted access",
+          "**Security manager**: alerts and settings org-wide",
+          "Each feature has its own **dismissal reasons**"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "write",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "admins",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "manager",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "reasons",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "plans",
+        "template": "compare",
+        "title": "Licensed products for private repositories",
+        "items": [
+          "Secret Protection | Code Security",
+          "Secret scanning | CodeQL code scanning",
+          "Push protection | Copilot Autofix",
+          "Custom patterns | Dependency review",
+          "Validity checks | Security campaigns"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "covers",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "dependency",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "campaigns",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "enterprise",
+        "template": "bullets",
+        "title": "At scale and on GitHub Enterprise Server",
+        "items": [
+          "**Security configurations** apply one baseline",
+          "**Enforce** so repository admins cannot change it",
+          "GHES: enable in the **Management Console**",
+          "Code scanning needs **Actions** and runners",
+          "Dependabot needs **GitHub Connect**"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "baseline",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "enforcement",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "Management",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "Actions",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "Connect",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Secret scanning alerts on fake tokens in docs/. Where do you exclude that folder?",
+        "items": [
+          ".github/dependabot.yml",
+          ".github/secret_scanning.yml",
+          "SECURITY.md",
+          "The CodeQL config file"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "secret",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Ask **what**, **when**, **where** and **who**",
+          "Know the **files** behind each feature",
+          "Public is free; private needs **Secret Protection** or **Code Security**",
+          "**Security configurations** roll it out at scale"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "feature",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "files",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Public",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "configurations",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: using mock tests well"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

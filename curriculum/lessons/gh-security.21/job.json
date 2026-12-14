@@ -1,0 +1,516 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-435949a1939d",
+  "course_slug": "github-advanced-security-gh-500-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep",
+  "lesson_title": "Triage and remediation across GHAS: severity, dismissals, APIs and metrics",
+  "course_title": "GitHub Advanced Security (GH-500) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Triage and remediation across GHAS: severity, dismissals, APIs and metrics",
+    "description": "You will learn how to rank GitHub Advanced Security alerts using CVSS-based severity for Dependabot, security severity for CodeQL, validity checks for secrets and EPSS for exploit likelihood. You will see when to fix, dismiss or accept the risk, which dismissal reason fits each case and why it matters in an audit. You will also see how to list and dismiss alerts with gh api, send alert events to a SIEM with webhooks and track mean time to remediate.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubAdvancedSecurity #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "GHAS alert triage",
+      "Dependabot dismissal reasons",
+      "CodeQL security severity",
+      "secret scanning validity checks",
+      "EPSS and CVSS",
+      "gh api code scanning alerts",
+      "security alert webhooks",
+      "mean time to remediate",
+      "GitHub Advanced Security",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-triage-remediation",
+    "title": "Triage and remediation across GHAS: severity, dismissals, APIs and metrics",
+    "subtitle": "Rank alerts, record honest decisions and work with alerts at scale",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "On a Monday morning, your repository shows forty open security alerts: leaked secrets, vulnerable packages and code scanning findings. You can't fix them all today, so which one comes first?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here, you'll see how to rank alerts across features, record each decision so it holds up later, and work with alerts through the API."
+      },
+      {
+        "id": "s1",
+        "scene": "signals",
+        "emo": "calm",
+        "text": "Each feature gives you a different signal, so start by learning to read all three."
+      },
+      {
+        "id": "s2",
+        "scene": "signals",
+        "emo": "calm",
+        "text": "Dependabot alerts take their severity from the security advisory, which is based on CVSS, the Common Vulnerability Scoring System. It scores the impact of a flaw from zero to ten.",
+        "say": "Dependabot alerts take their severity from the security advisory, which is based on C V S S, the Common Vulnerability Scoring System. It scores the impact of a flaw from zero to ten."
+      },
+      {
+        "id": "s3",
+        "scene": "signals",
+        "emo": "calm",
+        "text": "CodeQL alerts carry a security severity of critical, high, medium or low. It comes from a score in the query's metadata, separate from the plain error, warning or note severity.",
+        "say": "Code Q L alerts carry a security severity of critical, high, medium or low. It comes from a score in the query's metadata, separate from the plain error, warning or note severity."
+      },
+      {
+        "id": "s4",
+        "scene": "signals",
+        "emo": "calm",
+        "text": "Secret scanning adds a validity check where the provider supports it. An active secret works right now, so it outranks almost anything else."
+      },
+      {
+        "id": "s5",
+        "scene": "signals",
+        "emo": "calm",
+        "text": "Severity tells you how bad a flaw would be. EPSS, the Exploit Prediction Scoring System, estimates how likely it is to be exploited soon. GitHub shows it for many advisories.",
+        "say": "Severity tells you how bad a flaw would be. E P S S, the Exploit Prediction Scoring System, estimates how likely it is to be exploited soon. GitHub shows it for many advisories."
+      },
+      {
+        "id": "d1",
+        "scene": "decide",
+        "emo": "calm",
+        "text": "Once you know what matters most, every alert ends in one of three decisions."
+      },
+      {
+        "id": "d2",
+        "scene": "decide",
+        "emo": "calm",
+        "text": "Fix means you change the code, update the package, or revoke the secret. The alert then closes as fixed, or as revoked for a secret."
+      },
+      {
+        "id": "d3",
+        "scene": "decide",
+        "emo": "calm",
+        "text": "Dismiss means the alert is wrong or does not apply, for example a false positive, or code that only runs in tests."
+      },
+      {
+        "id": "d4",
+        "scene": "decide",
+        "emo": "calm",
+        "text": "Accepting the risk means the problem is real, but you decide not to fix it now. That is a business decision, so someone with authority should own it."
+      },
+      {
+        "id": "d5",
+        "scene": "decide",
+        "emo": "calm",
+        "text": "Whichever you choose, record a reason and a short comment. Next year an auditor or a new teammate will read it, and you may not be there to explain."
+      },
+      {
+        "id": "e1",
+        "scene": "reasons",
+        "emo": "calm",
+        "text": "Each feature has its own list of reasons. Code scanning offers false positive, used in tests, and won't fix."
+      },
+      {
+        "id": "e2",
+        "scene": "reasons",
+        "emo": "calm",
+        "text": "Dependabot asks in more detail: a fix has already started, the risk is tolerable, the vulnerable code is not actually used, the alert is inaccurate, or there is no bandwidth to fix it."
+      },
+      {
+        "id": "e3",
+        "scene": "reasons",
+        "emo": "calm",
+        "text": "For secrets, you close the alert rather than dismiss it, with revoked, false positive, used in tests, or won't fix."
+      },
+      {
+        "id": "e4",
+        "scene": "reasons",
+        "emo": "calm",
+        "text": "Choose honestly. A risk you accepted but labelled as a false positive looks like a scanner error, and no one will review it again."
+      },
+      {
+        "id": "x1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here are three alerts from one repository, triaged in the Security tab. The first is a cloud access token that secret scanning reports as active."
+      },
+      {
+        "id": "x2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "It goes first. You revoke the token at the provider, issue a new one, update whatever used it, and then close the alert as revoked."
+      },
+      {
+        "id": "x3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The second is a Dependabot alert: a critical vulnerability with a high EPSS score, in a direct dependency. You merge the security update pull request, and the alert closes as fixed.",
+        "say": "The second is a Dependabot alert: a critical vulnerability with a high E P S S score, in a direct dependency. You merge the security update pull request, and the alert closes as fixed."
+      },
+      {
+        "id": "x4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The third is a high CodeQL alert in a test fixture that never ships. You dismiss it as used in tests, with a comment that says why.",
+        "say": "The third is a high Code Q L alert in a test fixture that never ships. You dismiss it as used in tests, with a comment that says why."
+      },
+      {
+        "id": "a1",
+        "scene": "api",
+        "emo": "calm",
+        "text": "You can do the same work from a terminal with the GitHub CLI. The gh api command calls the REST API with your login.",
+        "say": "You can do the same work from a terminal with the GitHub C L I. The G H A P I command calls the REST A P I with your login."
+      },
+      {
+        "id": "a2",
+        "scene": "api",
+        "emo": "calm",
+        "text": "The first call lists open Dependabot alerts at critical or high severity, and jq turns each one into a CSV row of number, severity and package.",
+        "say": "The first call lists open Dependabot alerts at critical or high severity, and J Q turns each one into a C S V row of number, severity and package."
+      },
+      {
+        "id": "a3",
+        "scene": "api",
+        "emo": "calm",
+        "text": "The second lists open secret scanning alerts with their validity, so active secrets stand out."
+      },
+      {
+        "id": "a4",
+        "scene": "api",
+        "emo": "calm",
+        "text": "The third dismisses the code scanning alert with a PATCH request. The reason and the comment appear on the alert, exactly as if you had used the web page."
+      },
+      {
+        "id": "a5",
+        "scene": "api",
+        "emo": "calm",
+        "text": "The paginate flag fetches every page when a repository has more alerts than fit on one page."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Polling the API works well for reports. For events as they happen, use webhooks: there are separate events for code scanning, Dependabot and secret scanning alerts."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "A small service or an integration can forward those events to your SIEM, the security information and event management system your security team already watches.",
+        "say": "A small service or an integration can forward those events to your seem, the security information and event management system your security team already watches."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Then measure how you are doing. Mean time to remediate is the average time from an alert opening to it being fixed."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Watch it next to the number of old open alerts and the share closed by dismissal. A falling fix time with rising dismissals may mean alerts are being hidden, not fixed."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A high CodeQL alert sits in a test helper that is never deployed. You want the decision to make sense to an auditor next year. What should you do?",
+        "say": "Quick question. A high Code Q L alert sits in a test helper that is never deployed. You want the decision to make sense to an auditor next year. What should you do?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Dismiss it as used in tests, and add a comment. The code really does what the query says, so false positive would mislead, and the comment explains the decision later."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, read each feature's signal: CVSS for packages, security severity for code, validity for secrets, and EPSS for likelihood.",
+        "say": "So, read each feature's signal: C V S S for packages, security severity for code, validity for secrets, and E P S S for likelihood."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Every alert ends in a fix, a dismissal, or an accepted risk, with an honest reason and a comment."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Use the API and webhooks when the numbers grow, and measure your mean time to remediate."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on one repository: list its open alerts with the API, pick the top three, and write down why you chose them."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Triage and remediation across GHAS",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "signals",
+        "template": "bullets",
+        "title": "One signal per feature",
+        "items": [
+          "Dependabot: severity based on **CVSS**",
+          "Code scanning: **security severity**",
+          "Secret scanning: **validity** check",
+          "**EPSS**: how likely an exploit is"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "CVSS",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "critical",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "validity",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "EPSS",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "template": "bullets",
+        "title": "Fix, dismiss or accept the risk",
+        "items": [
+          "**Fix**: change code, update or revoke",
+          "**Dismiss**: wrong or does not apply",
+          "**Accept the risk**: real, not fixed now",
+          "Always record a **reason** and comment"
+        ],
+        "cues": [
+          {
+            "line": "d2",
+            "keyword": "Fix",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "Dismiss",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "Accepting",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "reason",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "reasons",
+        "template": "bullets",
+        "title": "Dismissal reasons per feature",
+        "items": [
+          "Code scanning: **false positive**, used in tests, won't fix",
+          "Dependabot: fix started, **tolerable risk**, not used, inaccurate, no bandwidth",
+          "Secret scanning: **revoked**, false positive, used in tests, won't fix",
+          "Pick the **honest** reason; it is read later"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "Code",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "Dependabot",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "honestly",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "diagram",
+        "title": "Three alerts, three decisions",
+        "items": [
+          "Secret, active -> Revoke and rotate: first",
+          "Package, critical -> Merge security update: second",
+          "CodeQL, test only -> Dismiss as used in tests: third"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "active",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "critical",
+            "action": "show"
+          },
+          {
+            "line": "x4",
+            "keyword": "dismiss",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "template": "code",
+        "title": "The same triage with the API",
+        "items": [
+          "`--jq` shapes each alert into a **CSV** row",
+          "`PATCH` records the **reason** and comment"
+        ],
+        "code": "gh api --paginate \"repos/my-org/octo-app/dependabot/alerts?state=open&severity=critical,high\" \\\n  --jq '.[] | [.number, .security_advisory.severity, .dependency.package.name] | @csv'\n\ngh api --paginate \"repos/my-org/octo-app/secret-scanning/alerts?state=open\" \\\n  --jq '.[] | [.number, .secret_type, .validity] | @csv'\n\ngh api --method PATCH repos/my-org/octo-app/code-scanning/alerts/7 \\\n  -f state=dismissed -f dismissed_reason=\"used in tests\" \\\n  -f dismissed_comment=\"Test fixture only, never deployed\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "Dependabot",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "second",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "PATCH",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "bullets",
+        "title": "Feeding alerts out and measuring",
+        "items": [
+          "**Webhooks** for each alert type",
+          "Forward events to a **SIEM**",
+          "**Mean time** to remediate",
+          "Watch old alerts and **dismissals**"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "webhooks",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "SIEM",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "remediate",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "old",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A high CodeQL alert is in a test helper that is never deployed. What should you do?",
+        "items": [
+          "Dismiss as a false positive, with no comment",
+          "Dismiss as used in tests, with a comment",
+          "Turn off the query that found it",
+          "Leave it open so no one forgets it"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "used",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Rank by **severity**, **validity** and **EPSS**",
+          "Every alert ends in **fix**, **dismiss** or **accept**",
+          "Record an honest **reason** and comment",
+          "Use the **API** and webhooks at scale",
+          "Measure **time to remediate**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "signal",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "fix",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "honest",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "webhooks",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "remediate",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

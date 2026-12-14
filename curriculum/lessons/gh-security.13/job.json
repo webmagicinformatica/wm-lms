@@ -1,0 +1,510 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-adb8461044bb",
+  "course_slug": "github-advanced-security-gh-500-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep",
+  "lesson_title": "Secret scanning alerts in practice: alert types, exclusions, remediation and closing reasons",
+  "course_title": "GitHub Advanced Security (GH-500) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Secret scanning alerts in practice: alert types, exclusions, remediation and closing reasons",
+    "description": "Follow one leaked secret from the moment secret scanning raises an alert to the moment the alert is closed. You will understand provider, non-provider and Copilot detection, where scanning looks, partner alerts versus user alerts, and how to exclude test folders with secret_scanning.yml. You will also learn the right remediation order, the four closing reasons and how to manage alerts with the REST API, webhooks and the audit log.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep\n\nBrand: WebMagic Informatica\n\n#SecretScanning #GitHubSecurity #GH500 #WebMagicInformatica",
+    "tags": [
+      "secret scanning alerts",
+      "secret_scanning.yml paths-ignore",
+      "partner alerts vs user alerts",
+      "revoke and rotate leaked secret",
+      "secret scanning closing reasons",
+      "secret scanning REST API",
+      "GitHub Secret Protection",
+      "GitHub Advanced Security",
+      "GH-500 exam prep",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-secret-scanning-alerts-in-practice",
+    "title": "Secret scanning alerts in practice: alert types, exclusions, remediation and closing reasons",
+    "subtitle": "From a detected secret to a closed alert, in the right order",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A developer pastes a cloud access key into a config file, commits it, and pushes. A few minutes later, an alert appears in the repository's Security tab."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "What you do next matters more than the alert itself. You'll see which kinds of alert exist, where scanning looks, and how to fix a leak and close the alert with the right reason."
+      },
+      {
+        "id": "k1",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "Secret scanning matches text against patterns. The main group is provider patterns: token formats issued by specific services, such as cloud platforms and payment providers."
+      },
+      {
+        "id": "k2",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "Non-provider patterns cover generic secrets with no single issuer, like private keys and connection strings. You turn these on as a separate setting."
+      },
+      {
+        "id": "k3",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "Copilot secret scanning goes further. It uses AI to find generic passwords that no fixed pattern could describe. Check the current documentation for which plans include it."
+      },
+      {
+        "id": "k4",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "Scanning doesn't only read the latest code. It looks through the full Git history on every branch, so a secret deleted last month is still found."
+      },
+      {
+        "id": "k5",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "It also reads issues, pull request titles, descriptions and comments, discussions and wikis. A token pasted into a bug report is still a leak."
+      },
+      {
+        "id": "p1",
+        "scene": "partner",
+        "emo": "calm",
+        "text": "Not every alert lands in your repository. When a partner's token appears in public content, GitHub sends a partner alert straight to the provider that issued it."
+      },
+      {
+        "id": "p2",
+        "scene": "partner",
+        "emo": "calm",
+        "text": "The provider decides what to do. Some revoke the token automatically. You may never see a partner alert yourself, so don't rely on one."
+      },
+      {
+        "id": "p3",
+        "scene": "partner",
+        "emo": "calm",
+        "text": "A user alert is different. It appears in the Security tab of a repository where secret scanning is enabled, and your team has to act on it."
+      },
+      {
+        "id": "e1",
+        "scene": "exclude",
+        "emo": "calm",
+        "text": "Some folders hold fake secrets on purpose, such as test fixtures or documentation samples. Alerts from those folders are just noise."
+      },
+      {
+        "id": "e2",
+        "scene": "exclude",
+        "emo": "calm",
+        "text": "To skip them, commit a file called secret_scanning.yml in the dot github folder, with a paths-ignore list of glob patterns.",
+        "cap": "To skip them, commit a file called secret_scanning.yml in the .github folder, with a paths-ignore list of glob patterns.",
+        "say": "To skip them, commit a file called secret scanning dot yammel in the dot github folder, with a paths ignore list of glob patterns."
+      },
+      {
+        "id": "e3",
+        "scene": "exclude",
+        "emo": "calm",
+        "text": "This example ignores everything under docs and under test fixtures. Use it sparingly, because a real secret committed to an ignored folder raises no alert either."
+      },
+      {
+        "id": "r1",
+        "scene": "remediate",
+        "emo": "calm",
+        "text": "Now follow one alert from start to finish. A secret is pushed, and secret scanning opens an alert with the secret type, the file and the commit."
+      },
+      {
+        "id": "r2",
+        "scene": "remediate",
+        "emo": "calm",
+        "text": "Think of a lost house key. You change the lock first. Finding the key later doesn't make the house safe."
+      },
+      {
+        "id": "r3",
+        "scene": "remediate",
+        "emo": "calm",
+        "text": "So the first step is to revoke the secret at the provider. Deleting the file doesn't help, because the secret is already in history and maybe in someone's clone."
+      },
+      {
+        "id": "r4",
+        "scene": "remediate",
+        "emo": "calm",
+        "text": "Next, rotate. Create a new credential, store it in a secrets manager, update every app that used the old one, and check the provider's logs for use you don't recognise."
+      },
+      {
+        "id": "r5",
+        "scene": "remediate",
+        "emo": "calm",
+        "text": "Only then, if your policy needs it, clean the history with a tool such as git filter-repo. That rewrites history for everyone, and it's optional once the secret no longer works.",
+        "say": "Only then, if your policy needs it, clean the history with a tool such as git filter repo. That rewrites history for everyone, and it's optional once the secret no longer works."
+      },
+      {
+        "id": "r6",
+        "scene": "remediate",
+        "emo": "calm",
+        "text": "Finally, close the alert. Removing the secret doesn't close it for you, so you choose a reason and add a comment. Both stay on the alert's timeline."
+      },
+      {
+        "id": "c1",
+        "scene": "close",
+        "emo": "calm",
+        "text": "There are four closing reasons. Revoked means the secret no longer works. It's the right reason for most real leaks."
+      },
+      {
+        "id": "c2",
+        "scene": "close",
+        "emo": "calm",
+        "text": "False positive means the match isn't a secret at all, for example a random string that only looks like a token."
+      },
+      {
+        "id": "c3",
+        "scene": "close",
+        "emo": "calm",
+        "text": "Used in tests means a test-only value that grants no access to anything."
+      },
+      {
+        "id": "c4",
+        "scene": "close",
+        "emo": "calm",
+        "text": "Won't fix means you accept the risk and decide not to act. If you choose it, write a comment that says why."
+      },
+      {
+        "id": "c5",
+        "scene": "close",
+        "emo": "calm",
+        "text": "These reasons matter later. Someone reviewing the alert, such as an auditor, should see what you decided and why."
+      },
+      {
+        "id": "a1",
+        "scene": "api",
+        "emo": "calm",
+        "text": "You don't have to manage alerts only by hand. The REST API lists secret scanning alerts for a repository or a whole organization."
+      },
+      {
+        "id": "a2",
+        "scene": "api",
+        "emo": "calm",
+        "text": "This command uses the GitHub CLI to list open alerts, and shows each alert's number, secret type and state."
+      },
+      {
+        "id": "a3",
+        "scene": "api",
+        "emo": "calm",
+        "text": "The second command closes alert number three as revoked, with a comment. The same four reasons from the web page are available here."
+      },
+      {
+        "id": "a4",
+        "scene": "api",
+        "emo": "calm",
+        "text": "For automation, the secret scanning alert webhook fires when alerts are created, resolved or reopened, so you can feed them into ticketing or a security monitoring system."
+      },
+      {
+        "id": "a5",
+        "scene": "api",
+        "emo": "calm",
+        "text": "And the organization audit log records security events such as push protection bypasses. Check the documentation for the exact event names."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A working cloud key was pushed an hour ago and an alert is open. What should you do first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Revoke the key at the provider. Deleting the file or rewriting history still leaves a key that works, and anyone who copied it can use it."
+      },
+      {
+        "id": "rc1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, provider patterns, non-provider patterns and Copilot find secrets across history, issues, pull requests, discussions and wikis."
+      },
+      {
+        "id": "rc2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Partner alerts go to the provider. User alerts appear in your repository, and a secret_scanning.yml file can exclude test folders.",
+        "say": "Partner alerts go to the provider. User alerts appear in your repository, and a secret scanning dot yammel file can exclude test folders."
+      },
+      {
+        "id": "rc3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Remediate in order: revoke, rotate, clean history if needed, then close with a reason that tells the truth."
+      },
+      {
+        "id": "rc4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And the API, webhooks and the audit log let you track all of it at scale."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "When you next see a secret alert, remember the house key: change the lock first, then tidy up."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Secret scanning alerts in practice",
+        "items": [
+          "Alert types, exclusions, remediation and closing reasons"
+        ],
+        "cues": []
+      },
+      {
+        "id": "kinds",
+        "template": "bullets",
+        "title": "What scanning finds, and where",
+        "items": [
+          "**Provider** patterns: known token formats",
+          "**Non-provider** patterns: keys, connection strings",
+          "**Copilot** finds generic passwords",
+          "Full Git **history**, every branch",
+          "**Issues**, pull requests, discussions, wikis"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "provider",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "generic",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "Copilot",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "history",
+            "action": "show"
+          },
+          {
+            "line": "k5",
+            "keyword": "issues",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "partner",
+        "template": "compare",
+        "title": "Partner alerts vs user alerts",
+        "items": [
+          "Partner alert | User alert",
+          "Sent to the provider | Shown in the Security tab",
+          "Provider decides the action | Your team must act",
+          "Found in public content | Where scanning is enabled"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "sends",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "decides",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "enabled",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "exclude",
+        "template": "code",
+        "title": "Excluding paths from alerts",
+        "items": [
+          "Commit to `.github/secret_scanning.yml`",
+          "Ignored paths raise **no alerts**"
+        ],
+        "code": "# .github/secret_scanning.yml\n\npaths-ignore:\n  - \"docs/**\"\n  - \"test/fixtures/**\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e2",
+            "keyword": "file",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "ignores",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "remediate",
+        "template": "diagram",
+        "title": "One alert, from detection to closed",
+        "items": [
+          "Push -> Alert: detected",
+          "Alert -> Revoke",
+          "Revoke -> Rotate",
+          "Rotate -> Clean history: if needed",
+          "Clean history -> Close alert"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "opens",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "revoke",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "rotate",
+            "action": "show"
+          },
+          {
+            "line": "r5",
+            "keyword": "clean",
+            "action": "show"
+          },
+          {
+            "line": "r6",
+            "keyword": "close",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "close",
+        "template": "bullets",
+        "title": "Choosing a closing reason",
+        "items": [
+          "**Revoked**: the secret no longer works",
+          "**False positive**: not a secret",
+          "**Used in tests**: test-only value",
+          "**Won't fix**: risk accepted, say why"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "Revoked",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "False",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "tests",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "accept",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "template": "code",
+        "title": "Alerts outside the web page",
+        "items": [
+          "Webhook: `secret_scanning_alert`",
+          "**Audit log**: push protection bypasses"
+        ],
+        "code": "gh api \"repos/my-org/octo-app/secret-scanning/alerts?state=open\" \\\n  --jq '.[] | {number, secret_type, state}'\n\ngh api --method PATCH repos/my-org/octo-app/secret-scanning/alerts/3 \\\n  -f state=resolved -f resolution=revoked \\\n  -f resolution_comment=\"Revoked and rotated\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "lists",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "second",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A working cloud key was pushed an hour ago and an alert is open. What should you do first?",
+        "items": [
+          "Delete the file and push again",
+          "Revoke the key at the provider",
+          "Rewrite history with git filter-repo",
+          "Close the alert as won't fix"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Revoke",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Scanning covers **history**, issues, pull requests, discussions, wikis",
+          "**Partner** alerts go to the provider; `secret_scanning.yml` excludes paths",
+          "Revoke, rotate, clean history if needed, then **close**",
+          "API, webhooks and audit log track alerts at scale"
+        ],
+        "cues": [
+          {
+            "line": "rc1",
+            "keyword": "provider",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "Partner",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "Remediate",
+            "action": "show"
+          },
+          {
+            "line": "rc4",
+            "keyword": "API",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

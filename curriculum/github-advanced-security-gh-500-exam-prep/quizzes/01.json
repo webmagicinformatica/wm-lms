@@ -1,0 +1,116 @@
+{
+  "section": "Exam orientation and study plan",
+  "title": "Exam orientation and study plan: Section Quiz",
+  "questions": [
+    {
+      "question": "You see one domain weighted at 15-20% and another at 10-15% in an exam study guide. How should these weights shape your study time?",
+      "options": [
+        "Start with the lightest domain, since weights show which topics are hardest to learn",
+        "Spend about equal hours on every domain, since weights only affect how scores are reported",
+        "Study only the heavier domains, since lighter ones are too small to change the result",
+        "Give more time to the heavier domain, but still cover the lighter one, as it carries questions too"
+      ],
+      "correct_index": 3,
+      "explanation": "A weight shows roughly what share of the questions comes from a domain, so it guides how you split your time. Skipping a lighter domain is a mistake because those questions still count toward your score."
+    },
+    {
+      "question": "Based on the published GH-500 study guide (check the official page for the current version), which statement about its domain weights is accurate?",
+      "options": [
+        "Best practices and enterprise configuration weigh a little less than the other five",
+        "CodeQL is weighted lowest, as it is covered inside the code scanning domain",
+        "All seven domains carry exactly the same weight on the exam",
+        "Secret scanning alone carries about half of the exam's questions"
+      ],
+      "correct_index": 0,
+      "explanation": "In the study guide the five feature domains are listed at 15-20% each, while best practices and enterprise configuration are listed at 10-15%. No single domain dominates, and CodeQL has its own domain at the higher weight."
+    },
+    {
+      "question": "A question ends with the instruction \"Choose two.\" What should you do?",
+      "options": [
+        "Choose every option that seems partly true, to raise your chance of credit",
+        "Select exactly two options, as the question states how many answers it needs",
+        "Choose the single best option, since only one can be fully correct",
+        "Skip it for now, as multiple-select questions do not count toward the score"
+      ],
+      "correct_index": 1,
+      "explanation": "A multiple-select question tells you how many options to choose, so you select that number. Picking one, or picking every option that looks partly right, ignores what the question asks for."
+    },
+    {
+      "question": "After your exam, the score report shows 720. A friend says this means you answered 72% of the questions correctly. Why is that not accurate?",
+      "options": [
+        "The number is a scaled score, adjusted for question difficulty, not a raw percentage",
+        "The number is a percentile that compares you with others who took the exam that week",
+        "The number counts only multiple-select questions, while the rest are scored apart",
+        "The number shows minutes spent, and correct answers are reported somewhere else"
+      ],
+      "correct_index": 0,
+      "explanation": "Certification exams report a scaled score, which converts your raw result onto a fixed scale so different exam forms can be compared fairly. It is not the share of questions you answered correctly, and it is not a ranking against other candidates."
+    },
+    {
+      "question": "Ravi shares a busy flat in which people often walk through his room, and his home internet drops a few times a week. Which way of taking the exam suits him best?",
+      "options": [
+        "Online proctored from a café, as a public network is often more stable",
+        "At a test centre, which provides a quiet room and working equipment",
+        "Online proctored from home, as the proctor allows short interruptions",
+        "Online proctored with his camera turned off, to keep the room private"
+      ],
+      "correct_index": 1,
+      "explanation": "Online proctoring needs a private, quiet room and a stable connection, and it requires room and system checks that Ravi is likely to fail. A test centre takes care of the room and the equipment for him."
+    },
+    {
+      "question": "You fail the exam on your first try and want to book again. What should you do before booking?",
+      "options": [
+        "Contact support to erase the failed attempt so it does not count",
+        "Buy a new account, since a failed attempt locks your profile for good",
+        "Read the current retake policy, as it sets a wait before you may try again",
+        "Rebook at once for the next free slot, as retakes have no waiting rules"
+      ],
+      "correct_index": 2,
+      "explanation": "Exam providers set a waiting period before a retake, and the wait can grow after repeated failures, so you check the current official policy before booking. Rebooking straight away assumes there is no waiting period, which is not the case."
+    },
+    {
+      "question": "You are turning the study guide objective \"Configure and use secret scanning\" into practice work. Which lab task matches it best?",
+      "options": [
+        "Create a custom pattern, test it, then push a fake token to see it blocked",
+        "Read the secret scanning overview page twice and write a summary",
+        "Memorise the list of closing reasons for alerts using flash cards",
+        "Watch a demo of the Security tab, then move on to the next domain"
+      ],
+      "correct_index": 0,
+      "explanation": "An objective that starts with \"configure and use\" asks you to do the task, so a hands-on lab that sets up and triggers the feature matches it. Reading and memorising help, but they do not practise configuring and using the feature."
+    },
+    {
+      "question": "A lesson says a feature's plan availability changes often. When you check GitHub Docs, the page describes it differently from your notes. What is the best way to handle this?",
+      "options": [
+        "Ignore the feature, as anything that changes is left out of the exam",
+        "Average the two descriptions and learn that as the most likely answer",
+        "Keep your notes, as documentation pages tend to fall behind the product",
+        "Trust the current GitHub Docs page and update your notes to match it"
+      ],
+      "correct_index": 3,
+      "explanation": "GitHub Docs are the source of truth for fast-changing details such as plan availability, so you update your notes from them. Assuming the docs are out of date gets this the wrong way round."
+    },
+    {
+      "question": "Meera works full time. She has about an hour on weekdays and a longer block on Saturday. Which 30-day plan fits her best?",
+      "options": [
+        "Watch every lesson in the first week, then take the exam in week two",
+        "Short lessons on weekdays, labs on Saturday, then mock tests near the end",
+        "Mock tests every day from day one, with lessons only for failed topics",
+        "Weekend labs only, with no lessons, so her weekdays stay free for work"
+      ],
+      "correct_index": 1,
+      "explanation": "A plan built around a job puts short lessons in the small weekday slots and longer labs in the weekend block, working week by week, with mock tests near the end to find gaps. Cramming every lesson into one week leaves no time for labs or review."
+    },
+    {
+      "question": "You do the labs in your own public repository and a free organization. Which step is most likely to need a 30-day Enterprise Cloud trial or the recorded demo?",
+      "options": [
+        "Turning on secret scanning and push protection",
+        "Enabling Dependabot alerts and the dependency graph",
+        "Setting up delegated bypass for push protection",
+        "Starting CodeQL default setup for the first scan"
+      ],
+      "correct_index": 2,
+      "explanation": "Secret scanning, push protection, code scanning, the dependency graph and Dependabot are free on public repositories. Some steps, such as delegated bypass, may need a licence, so you use a trial or follow the demo for them."
+    }
+  ]
+}
