@@ -249,6 +249,10 @@ def validate_outline(outline: dict) -> list[str]:
                 errs.append(f"{kw}: title is missing")
             if not isinstance(lab.get("minutes"), int) or not 5 <= lab["minutes"] <= 180:
                 errs.append(f"{kw}: minutes must be a whole number from 5 to 180")
+            if "after_lesson" in lab:
+                n_lessons = len(s.get("lessons", []))
+                if not isinstance(lab["after_lesson"], int) or not 1 <= lab["after_lesson"] <= max(n_lessons, 1):
+                    errs.append(f"{kw}: after_lesson must be the number (1 to {n_lessons}) of the lesson it follows")
             if not isinstance(lab.get("steps"), list) or not lab["steps"]:
                 errs.append(f"{kw}: steps must be a non-empty list")
             if not str(lab.get("done_when", "")).strip():

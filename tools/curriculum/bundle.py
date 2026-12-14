@@ -118,6 +118,7 @@ def build_bundle(slug: str) -> dict:
                 "key": f"{si:02d}-{ki}",
                 "title": lab["title"],
                 "minutes": lab["minutes"],
+                "after_lesson": lab.get("after_lesson"),
                 "html": md_to_html(lp.read_text(encoding="utf-8")) if full else lab_outline_html(lab),
                 "full": full,
             })
