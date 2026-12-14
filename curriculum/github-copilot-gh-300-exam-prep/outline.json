@@ -190,22 +190,36 @@
       },
       "labs": [
         {
-          "title": "Lab: Turn on Copilot and get your first suggestions",
+          "title": "Lab: Turn on Copilot Free and open the sample app in a Codespace",
           "env": "codespaces",
           "where": "GitHub settings and Codespaces",
-          "ui_share": "80%",
-          "minutes": 20,
+          "ui_share": "90%",
+          "minutes": 10,
+          "after_lesson": 6,
           "steps": [
             "On github.com open Settings, then Copilot, and enable Copilot Free (or confirm your existing plan).",
-            "Fork the course sample app (a small Python FastAPI to-do API) and open it in a Codespace.",
-            "Check the Copilot status icon in the status bar and sign in if prompted.",
-            "In `app/utils.py`, type a function name and a docstring, accept the suggestion with Tab and view the alternatives.",
+            "Fork the course sample app (a small Python FastAPI to-do API).",
+            "Open your fork in a Codespace and wait for VS Code to load in the browser.",
+            "Check the Copilot status icon in the status bar and sign in if prompted."
+          ],
+          "done_when": "Copilot Free (or another plan) is active, your fork is open in a Codespace and the Copilot status menu shows you signed in.",
+          "cleanup": "nothing to remove; keep the Codespace and the fork for the next lab, and stop the Codespace if you take a break."
+        },
+        {
+          "title": "Lab: First suggestions, a chat question and a commit",
+          "env": "codespaces",
+          "where": "GitHub settings and Codespaces",
+          "ui_share": "75%",
+          "minutes": 11,
+          "after_lesson": 7,
+          "steps": [
+            "In `app/utils.py`, type a function name and a docstring, view the alternatives and accept a suggestion with Tab.",
             "Open the Chat view and ask what the project does and how it is structured.",
             "Turn completions off for Markdown from the status icon menu, confirm no suggestions appear in the README, then turn them back on.",
-            "Commit the new function."
+            "Commit and push the new function."
           ],
           "done_when": "a function written from a Copilot suggestion is committed and Chat has described the project structure.",
-          "cleanup": "stop the Codespace."
+          "cleanup": "stop the Codespace; keep the fork and Copilot Free."
         }
       ]
     },
@@ -670,19 +684,65 @@
       },
       "labs": [
         {
-          "title": "Lab: Completions, chat and agent mode on the sample app",
+          "title": "Lab: Accept a completion word by word and add type hints with inline chat",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "70%",
-          "minutes": 40,
+          "minutes": 13,
+          "after_lesson": 2,
           "steps": [
+            "Open the sample app in a Codespace, install dependencies and record a pytest baseline.",
             "Write a `validate_title` function from a comment and accept the completion word by word.",
-            "Use inline chat to add type hints to `app/models.py` and review the diff.",
-            "Select a route and run /explain, then run /fix on the planted off-by-one bug in pagination.",
-            "In edit mode, add a `priority` field across the model, the route and the schema.",
-            "In agent mode, ask for a `GET /todos/overdue` endpoint with tests; approve each terminal command and let it run pytest.",
+            "Cycle through alternatives and check the function in the terminal.",
+            "Use inline chat to add type hints to `app/models.py` and review the diff."
+          ],
+          "done_when": "`validate_title` works, `app/models.py` has type hints and pytest matches the baseline.",
+          "cleanup": "keep the Codespace and the uncommitted changes for the next lab."
+        },
+        {
+          "title": "Lab: Explain a route with /explain and fix a bug with /fix",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "70%",
+          "minutes": 10,
+          "after_lesson": 3,
+          "steps": [
+            "Select the route that lists to-dos and run /explain.",
+            "Run /fix in inline chat on the planted off-by-one bug in pagination and review the diff.",
+            "Run pytest and optionally check the list endpoint on the /docs page.",
+            "Commit only the pagination fix."
+          ],
+          "done_when": "pytest shows no pagination failure and the fix is its own commit.",
+          "cleanup": "keep the Codespace, the commit and the uncommitted changes for the next lab."
+        },
+        {
+          "title": "Lab: Add a priority field across files in edit mode",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "70%",
+          "minutes": 8,
+          "after_lesson": 4,
+          "steps": [
+            "Switch the chat view to edit mode and attach the model, routes and schema files.",
+            "Ask for a `priority` field (low, medium, high; default medium) across the model, the schema and the routes.",
+            "Review each file's diff, keep what you agree with and run pytest."
+          ],
+          "done_when": "the `priority` field is consistent in every file and pytest passes.",
+          "cleanup": "keep the Codespace and the uncommitted changes for the next lab."
+        },
+        {
+          "title": "Lab: Build an endpoint with agent mode and approve each command",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "70%",
+          "minutes": 15,
+          "after_lesson": 5,
+          "steps": [
+            "In agent mode, ask for a `GET /todos/overdue` endpoint with tests.",
+            "Approve each terminal command one at a time and let the agent run pytest.",
+            "Check that the overdue route is declared before `GET /todos/{id}`.",
             "Undo one agent change you disagree with and keep the rest.",
-            "Commit the work."
+            "Commit and push the work."
           ],
           "done_when": "the new endpoint exists, pytest passes, and the commit history shows the pagination fix.",
           "cleanup": "stop the Codespace."
@@ -803,21 +863,50 @@
       },
       "labs": [
         {
-          "title": "Lab: Copilot on GitHub.com, from chat to a reviewed pull request",
+          "title": "Lab: Chat on your fork, a pull request summary and a Copilot review",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "90%",
-          "minutes": 30,
+          "minutes": 14,
+          "after_lesson": 2,
           "steps": [
             "Open Copilot Chat on your fork and ask how the routes are organised; open the referenced file.",
             "Edit the README on a new branch in the web editor and open a pull request; generate its summary with Copilot.",
-            "Request Copilot as a reviewer (if your plan includes code review) and apply or dismiss each comment with a reason.",
-            "Create an issue \"Add a health check endpoint\" with clear acceptance criteria.",
-            "If your plan includes the coding agent, assign the issue to Copilot, read the session log and leave one review comment on its pull request.",
-            "Create a Copilot Space with the README and `app/main.py` and ask it how to add a new route."
+            "Request Copilot as a reviewer (if your plan includes code review) and apply or dismiss each comment with a reason."
           ],
-          "done_when": "your pull request has a generated summary, each Copilot review comment is resolved, and the Space answers with references to its files.",
-          "cleanup": "close the agent's pull request and delete its branch if you do not want to merge it; delete the Space if you no longer need it."
+          "done_when": "your pull request has a generated summary and each Copilot review comment is resolved.",
+          "cleanup": "merge or close the README pull request and delete its branch."
+        },
+        {
+          "title": "Lab: Write an issue and hand it to the Copilot coding agent",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 12,
+          "after_lesson": 3,
+          "steps": [
+            "Turn on Issues and Actions for your fork.",
+            "Create an issue \"Add a health check endpoint\" with clear acceptance criteria.",
+            "If your plan includes the coding agent, assign the issue to Copilot and read the session log.",
+            "Leave one review comment for the agent on its pull request."
+          ],
+          "done_when": "the issue exists with acceptance criteria and, if you used the agent, its pull request has your review comment.",
+          "cleanup": "close the agent's pull request and delete its branch if you do not want to merge it; close the issue."
+        },
+        {
+          "title": "Lab: Build a Copilot Space from your repository files",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 7,
+          "after_lesson": 4,
+          "steps": [
+            "Create a Copilot Space named `todo-api-guide`.",
+            "Add the README and `app/main.py` as sources, with an optional instruction.",
+            "Ask it how to add a new route and check the references."
+          ],
+          "done_when": "the Space answers with references to its files.",
+          "cleanup": "delete the Space if you no longer need it and stop any Codespace you used."
         }
       ]
     },
@@ -927,22 +1016,66 @@
       },
       "labs": [
         {
-          "title": "Lab: Instructions and prompt files for the sample app",
+          "title": "Lab: Turn a vague prompt into a structured one",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "65%",
-          "minutes": 35,
+          "minutes": 12,
+          "after_lesson": 2,
           "steps": [
+            "Open the sample app in a Codespace and run the tests as a baseline.",
             "Ask chat \"add validation\" and save the answer for comparison.",
-            "Rewrite the prompt with goal, context, constraints and one example input and output; compare the answers.",
-            "Close unrelated tabs, select the create route and ask again using #selection and #file for the schema.",
-            "Create `.github/copilot-instructions.md` with the project rules: pytest, type hints, snake_case and FastAPI dependency injection.",
-            "Ask for a new route and confirm the instructions file appears in the answer's references.",
-            "Create `.github/prompts/new-endpoint.prompt.md` that asks for a route, schema and tests, and run it for a `PATCH /todos/{id}` endpoint.",
-            "Commit both files and the generated endpoint after review."
+            "Rewrite the prompt with goal, context, constraints and one example input and output.",
+            "Compare the two answers in a table."
           ],
-          "done_when": "the instructions and prompt files are committed, and a chat answer lists the instructions file in its references.",
-          "cleanup": "stop the Codespace."
+          "done_when": "both answers are saved side by side and compared.",
+          "cleanup": "keep the Codespace and the unsaved comparison editor for the next lab."
+        },
+        {
+          "title": "Lab: Narrow the context with #selection and #file",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "65%",
+          "minutes": 7,
+          "after_lesson": 3,
+          "steps": [
+            "Close unrelated tabs and open only the routes file and the schema file.",
+            "Select the create route and ask again using #selection and #file for the schema.",
+            "Confirm the references list and compare the third answer with the first two."
+          ],
+          "done_when": "the answer's references list your selection and the schema file, and it uses the real names from your code.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Write repository custom instructions and check they are used",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "65%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "Create `.github/copilot-instructions.md` with the project rules: pytest, type hints, snake_case and FastAPI dependency injection.",
+            "Ask for a new route in a fresh chat.",
+            "Confirm the instructions file appears in the answer's references and the answer follows the rules."
+          ],
+          "done_when": "a chat answer lists the instructions file in its references.",
+          "cleanup": "keep the Codespace and the uncommitted instructions file for the next lab."
+        },
+        {
+          "title": "Lab: Create a prompt file and use it to add PATCH /todos/{id}",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "65%",
+          "minutes": 13,
+          "after_lesson": 5,
+          "steps": [
+            "Create `.github/prompts/new-endpoint.prompt.md` that asks for a route, schema and tests.",
+            "Run it in agent mode for a `PATCH /todos/{id}` endpoint and approve each command.",
+            "Review every change and run pytest.",
+            "Commit both files and the generated endpoint."
+          ],
+          "done_when": "the instructions and prompt files are committed and the PATCH endpoint tests pass.",
+          "cleanup": "close the comparison editor without saving and stop the Codespace."
         }
       ]
     },
@@ -1072,19 +1205,48 @@
       },
       "labs": [
         {
-          "title": "Lab: Tests, fixes and docs with Copilot",
+          "title": "Lab: Measure coverage and generate tests with /tests",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "70%",
-          "minutes": 40,
+          "minutes": 15,
+          "after_lesson": 3,
           "steps": [
             "Run pytest with coverage and note the baseline.",
             "Use /tests on `app/services.py`, run the tests and fix any assertion you disagree with.",
-            "Ask for edge-case tests (empty title, duplicate id, past due date) and add the useful ones.",
-            "Use a failing test and the stack trace to find and fix the planted date-comparison bug with chat.",
-            "Ask Copilot to review `app/search.py` for security issues; replace the string-built SQL with a parameterised query.",
+            "Ask for edge-case tests (empty title, duplicate id, past due date) and add the useful ones."
+          ],
+          "done_when": "the baseline is noted and reviewed unit and edge-case tests are in `tests/test_services.py`.",
+          "cleanup": "keep the Codespace and the uncommitted tests for the next lab."
+        },
+        {
+          "title": "Lab: Fix a date bug and an SQL injection with Copilot",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "70%",
+          "minutes": 15,
+          "after_lesson": 4,
+          "steps": [
+            "Use a failing test and the stack trace to find and fix the planted date-comparison bug with /fix.",
+            "Ask Copilot to review `app/search.py` for security issues.",
+            "Replace the string-built SQL with a parameterised query.",
+            "Add a test that proves the injection is fixed."
+          ],
+          "done_when": "the date test and the injection test pass.",
+          "cleanup": "keep the Codespace and the uncommitted changes for the next lab."
+        },
+        {
+          "title": "Lab: Refactor, document and commit with Copilot",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "70%",
+          "minutes": 12,
+          "after_lesson": 5,
+          "steps": [
             "Refactor the longest function with inline chat and confirm all tests still pass.",
-            "Generate docstrings and a README \"Running tests\" section, review them and commit."
+            "Generate docstrings and a README \"Running tests\" section and review them.",
+            "Measure coverage again and compare it with the baseline.",
+            "Commit and push the work."
           ],
           "done_when": "pytest passes, coverage is higher than the baseline, and the date bug and the SQL injection are fixed.",
           "cleanup": "stop the Codespace."
@@ -1200,22 +1362,66 @@
       },
       "labs": [
         {
-          "title": "Lab: Govern Copilot for a small organization",
+          "title": "Lab: Review your Copilot settings and create a free organization",
           "env": "github-ui",
           "where": "GitHub web UI and Codespaces",
-          "ui_share": "85%",
-          "minutes": 35,
+          "ui_share": "95%",
+          "minutes": 10,
+          "after_lesson": 1,
           "steps": [
             "In your personal Copilot settings, review the public code matching option, the model options and the product-improvement data setting.",
-            "Create a free organization and transfer or fork the sample app into it.",
-            "Start a Copilot Business trial for the organization (optional; see notes) and assign yourself a seat.",
-            "Set organization policies: block public code matches, choose the enabled models and decide on the coding agent and MCP.",
-            "In the repository settings, add content exclusions for `config/secrets.py` and `*.env`.",
-            "Reopen the repository in a Codespace after a short wait and confirm Copilot is disabled in the excluded file.",
-            "Find the policy and exclusion changes in the organization audit log."
+            "Create a free organization.",
+            "Fork or transfer the sample app into it.",
+            "Add `config/secrets.py` and `config/local.env` with fake values."
           ],
-          "done_when": "the excluded file shows Copilot as disabled and the audit log lists your policy changes.",
-          "cleanup": "cancel the Copilot Business trial, remove the seat and stop the Codespace."
+          "done_when": "the organization exists and its repository has the two fake secret files.",
+          "cleanup": "nothing to remove; keep the organization for the next lab."
+        },
+        {
+          "title": "Lab: Assign a Copilot Business seat and set organization policies",
+          "env": "github-ui",
+          "where": "GitHub web UI and Codespaces",
+          "ui_share": "95%",
+          "minutes": 12,
+          "after_lesson": 2,
+          "steps": [
+            "Start a Copilot Business trial for the organization (optional; see notes) and assign yourself a seat.",
+            "Set organization policies: block public code matches and disable the coding agent and MCP.",
+            "Choose the enabled models.",
+            "Check that your personal settings now show the organization policy."
+          ],
+          "done_when": "you have a seat and the policies are set.",
+          "cleanup": "keep the trial, the seat and the policies for the next lab; note the trial end date."
+        },
+        {
+          "title": "Lab: Exclude sensitive files from Copilot and prove it in a Codespace",
+          "env": "github-ui",
+          "where": "GitHub web UI and Codespaces",
+          "ui_share": "60%",
+          "minutes": 12,
+          "after_lesson": 3,
+          "steps": [
+            "In the repository settings, add content exclusions for `config/secrets.py` and `*.env`.",
+            "Open the repository in a Codespace after a short wait.",
+            "Confirm Copilot is disabled in the excluded files and still suggests code in `app/main.py`."
+          ],
+          "done_when": "the excluded file shows Copilot as disabled.",
+          "cleanup": "stop the Codespace; keep the organization, trial, seat and exclusions."
+        },
+        {
+          "title": "Lab: Find your Copilot changes in the audit log",
+          "env": "github-ui",
+          "where": "GitHub web UI and Codespaces",
+          "ui_share": "100%",
+          "minutes": 8,
+          "after_lesson": 5,
+          "steps": [
+            "Open the organization audit log and filter with `action:copilot`.",
+            "Find the seat assignment, the policy changes and the content exclusion change.",
+            "Clean up in order: Codespace, seat, then the trial."
+          ],
+          "done_when": "the audit log lists your policy changes, seat assignment and content exclusion change.",
+          "cleanup": "remove the seat, cancel the Copilot Business trial and stop or delete the Codespace."
         }
       ]
     },
