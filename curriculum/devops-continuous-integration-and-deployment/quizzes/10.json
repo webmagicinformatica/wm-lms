@@ -1,0 +1,116 @@
+{
+  "section": "Troubleshooting, performance and cost",
+  "title": "Troubleshooting, performance and cost: Section Quiz",
+  "questions": [
+    {
+      "question": "A step in your workflow fails with a vague error, and the normal log does not show enough detail. You want extra step-level debug output on the next run. What do you do?",
+      "options": [
+        "Add set -x to the failing step, then choose Re-run failed jobs",
+        "Create a secret or variable named ACTIONS_RUNNER_DEBUG with the value true, then re-run",
+        "Create a secret or variable named ACTIONS_STEP_DEBUG with the value true, then re-run",
+        "Add a top-level key debug: true to the workflow file, then push again"
+      ],
+      "correct_index": 2,
+      "explanation": "Setting ACTIONS_STEP_DEBUG to true, or ticking \"Enable debug logging\" when you re-run, adds detailed step debug messages to the log. ACTIONS_RUNNER_DEBUG produces the runner diagnostic logs instead, not the step debug output."
+    },
+    {
+      "question": "A job uses GITHUB_TOKEN to post a comment on a pull request. The job has `permissions: contents: read`, and the step fails with \"Resource not accessible by integration\". What is the least-privilege fix?",
+      "options": [
+        "Remove the permissions block so the job gets every permission",
+        "Add pull-requests: write to the job's permissions block",
+        "Re-run the job with debug logging so the token gets extra rights",
+        "Replace GITHUB_TOKEN with a personal access token that has full repo scope"
+      ],
+      "correct_index": 1,
+      "explanation": "This error means the token lacks a scope the API call needs, so you grant only that scope in the job's permissions block. A full-scope personal access token would work, but it gives far more access than the job needs."
+    },
+    {
+      "question": "You push a workflow file in which `runs-on:` is indented under `steps:` by mistake. What do you see on the Actions tab?",
+      "options": [
+        "The run waits in the queue until a runner with that label appears",
+        "The job starts and then fails at the step with the bad indentation",
+        "GitHub skips the badly indented key and runs the remaining steps",
+        "The run fails at once with an invalid workflow file error, and no jobs start"
+      ],
+      "correct_index": 3,
+      "explanation": "GitHub parses the whole file before it starts any job, so an indentation error makes the file invalid and the run shows the error with the line it refers to. Nothing reaches a runner, so there is no step log to read."
+    },
+    {
+      "question": "In a private repository, a lint job runs on `macos-latest`, although it only needs Node.js. Which change cuts the included minutes this job uses the most?",
+      "options": [
+        "Move the job to ubuntu-latest, because macOS minutes count at a higher rate",
+        "Keep macos-latest and lower the artifact retention to one day",
+        "Keep macos-latest and set fail-fast: false on the job",
+        "Add a matrix so the job also runs on windows-latest"
+      ],
+      "correct_index": 0,
+      "explanation": "On hosted runners for private repos, macOS and Windows minutes count against your included minutes with multipliers, while Linux counts at the base rate. Shorter artifact retention saves storage, not runner minutes."
+    },
+    {
+      "question": "An integration test sometimes hangs, and the job keeps running for hours before GitHub stops it. What should you add?",
+      "options": [
+        "concurrency with cancel-in-progress: true on the workflow",
+        "retention-days: 1 on the test report upload",
+        "strategy.fail-fast: false on the test job",
+        "timeout-minutes on the job with a sensible limit"
+      ],
+      "correct_index": 3,
+      "explanation": "timeout-minutes cancels the job once it runs longer than the limit you set, instead of waiting for the much longer default. cancel-in-progress only cancels an older run when a newer one starts in the same group, so it does not stop a single hung job."
+    },
+    {
+      "question": "An administrator wants a script to set how many days artifacts and logs are kept for one repository. Which approach does that?",
+      "options": [
+        "Send a PUT request to the repository's actions/permissions/artifact-and-log-retention endpoint with a days value",
+        "Send a DELETE request to the repository's actions/runs endpoint once a week",
+        "Add retention-days to every upload-artifact step in every workflow in the repository",
+        "Set timeout-minutes at the top of every workflow file in the repository"
+      ],
+      "correct_index": 0,
+      "explanation": "The artifact-and-log-retention endpoint sets the repository's retention period for both artifacts and logs, and a similar endpoint exists at organization level. retention-days on an upload step only affects that one artifact and does not change log retention."
+    },
+    {
+      "question": "Every run spends several minutes on npm ci, and the lock file rarely changes. What is the cheapest way to make installs faster?",
+      "options": [
+        "Upload node_modules as an artifact and download it in the next run",
+        "Turn on dependency caching keyed on the lock file, for example with cache: npm in setup-node",
+        "Register a self-hosted runner that already has the packages",
+        "Move the job to a larger hosted runner with more CPU cores"
+      ],
+      "correct_index": 1,
+      "explanation": "A cache keyed on a hash of the lock file restores dependencies on warm runs and only rebuilds when the lock file changes, at no extra runner cost. Artifacts are meant for build outputs and reports, not for reusing dependencies between runs."
+    },
+    {
+      "question": "A workflow has `concurrency: group: ci-${{ github.ref }}` with `cancel-in-progress: true`. A developer pushes three commits to the same branch within a minute. What happens?",
+      "options": [
+        "The newest run is cancelled, because a run for the branch is already in progress",
+        "The two older runs are cancelled, and only the run for the newest commit continues",
+        "All three runs finish in parallel, because each commit has its own SHA",
+        "All three runs finish, but one at a time in the order of the pushes"
+      ],
+      "correct_index": 1,
+      "explanation": "Runs in the same concurrency group with cancel-in-progress: true cancel the older in-progress run when a newer one starts, so you stop paying for results nobody needs. Without cancel-in-progress, the new run would wait as pending instead."
+    },
+    {
+      "question": "Your team merges many pull requests a day. Each one passes CI on its own, but main sometimes breaks after two of them are merged close together. What does a merge queue add?",
+      "options": [
+        "It runs every workflow in sequence so that only one runner is used",
+        "It lets one reviewer approve several pull requests in a single step",
+        "It tests each pull request together with main and the ones queued ahead of it before merging",
+        "It holds all merges until the nightly scheduled workflow has passed"
+      ],
+      "correct_index": 2,
+      "explanation": "A merge queue builds a temporary branch with the latest main plus the queued changes, runs the required checks on it (workflows need the merge_group trigger), and merges only if they pass. It is about correctness of the combined result, not about using fewer runners."
+    },
+    {
+      "question": "A step uses `password: ${{ secrets.REGISTRY_PASSWORD }}`, and its log shows \"Error: Input required and not supplied: password\". What is the most likely cause?",
+      "options": [
+        "The secret is not defined for this repository or environment, so the expression is empty",
+        "The secret value was masked in the log, so the action could not read it",
+        "The workflow file has a YAML indentation error under the with: key",
+        "The job is missing a needs entry for the job that creates the secret"
+      ],
+      "correct_index": 0,
+      "explanation": "A secret that does not exist, or whose name is misspelled, evaluates to an empty string, so the action reports that the input was not supplied. Masking only hides the value in the log output; the action still receives the real value."
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-7977d4577e06",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Your first workflow from a starter template, in the browser",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Your first workflow from a starter template, in the browser | CI/CD with GitHub Actions",
+    "description": "You will create a GitHub Actions workflow from the Node.js starter template without leaving the browser, using the web editor's suggestions and error checks. You will see how committing the file starts the first run, how to read the job graph and step logs on the run page, and how to add a status badge to your README.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #CICD #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions starter workflow",
+      "Node.js CI workflow",
+      "GitHub Actions status badge",
+      "GitHub Actions run logs",
+      "GitHub workflow editor",
+      "first GitHub Actions workflow",
+      "GH-200",
+      "GitHub Actions",
+      "CI/CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-first-workflow-starter-template",
+    "title": "Your first workflow from a starter template, in the browser",
+    "subtitle": "Create, run and read a workflow without leaving GitHub",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You have a small Node.js project, and you want its tests to run every time someone pushes code. You don't want to install anything or write YAML from a blank page.",
+        "say": "You have a small Node J S project, and you want its tests to run every time someone pushes code. You don't want to install anything or write yammel from a blank page."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Everything you need is already in your browser. You'll create a workflow from a starter template, run it, read the results, and add a status badge."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A starter workflow is a ready-made workflow file for a common kind of project, such as Node.js, Python or Docker.",
+        "say": "A starter workflow is a ready-made workflow file for a common kind of project, such as Node J S, Python or Docker."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "When you pick one, GitHub creates a YAML file in the dot github slash workflows folder of your repository.",
+        "cap": "When you pick one, GitHub creates a YAML file in the .github/workflows folder of your repository."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It's a copy, not a link. After you commit it, the file is yours, and later changes to the template don't touch it."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "You find these templates on the Actions tab of any repository you can write to."
+      },
+      {
+        "id": "b1",
+        "scene": "create",
+        "emo": "calm",
+        "text": "Open your repository and select the Actions tab. With no workflows yet, you see suggested templates straight away. Otherwise, choose New workflow."
+      },
+      {
+        "id": "b2",
+        "scene": "create",
+        "emo": "calm",
+        "text": "Search for Node.js, and on the Node.js card select Configure.",
+        "say": "Search for Node J S, and on the Node J S card select Configure."
+      },
+      {
+        "id": "b3",
+        "scene": "create",
+        "emo": "calm",
+        "text": "GitHub opens the file in the web editor, already named node dot js dot yml, with your default branch filled in.",
+        "cap": "GitHub opens the file in the web editor, already named node.js.yml, with your default branch filled in."
+      },
+      {
+        "id": "b4",
+        "scene": "create",
+        "emo": "calm",
+        "text": "When you're happy with it, select Commit changes, write a short message, and commit to your main branch."
+      },
+      {
+        "id": "b5",
+        "scene": "create",
+        "emo": "calm",
+        "text": "That commit is itself a push to main, so the new workflow runs straight away."
+      },
+      {
+        "id": "e1",
+        "scene": "editor",
+        "emo": "calm",
+        "text": "The web editor understands the workflow format. As you type, it suggests valid keys and values."
+      },
+      {
+        "id": "e2",
+        "scene": "editor",
+        "emo": "calm",
+        "text": "It also flags keys that don't belong or values of the wrong type, so you catch mistakes before you commit."
+      },
+      {
+        "id": "e3",
+        "scene": "editor",
+        "emo": "calm",
+        "text": "A side panel lets you search the Marketplace and copy an action's usage snippet into your file."
+      },
+      {
+        "id": "e4",
+        "scene": "editor",
+        "emo": "calm",
+        "text": "And when you commit, you can push to main, or create a new branch and open a pull request instead."
+      },
+      {
+        "id": "k1",
+        "scene": "starter",
+        "emo": "calm",
+        "text": "Here is the starter with its comments removed. The top names the workflow and says when it runs: on a push or a pull request to main."
+      },
+      {
+        "id": "k2",
+        "scene": "starter",
+        "emo": "calm",
+        "text": "One job, called build, runs on an Ubuntu runner hosted by GitHub. The matrix asks for one copy of the job per Node.js version.",
+        "say": "One job, called build, runs on an Ubuntu runner hosted by GitHub. The matrix asks for one copy of the job per Node J S version."
+      },
+      {
+        "id": "k3",
+        "scene": "starter",
+        "emo": "calm",
+        "text": "The steps check out your code, install Node.js with npm caching, install dependencies with npm ci, build if there is a build script, and run your tests.",
+        "say": "The steps check out your code, install Node J S with npm caching, install dependencies with npm C I, build if there is a build script, and run your tests."
+      },
+      {
+        "id": "k4",
+        "scene": "starter",
+        "emo": "calm",
+        "text": "The versions in the template change over time, so keep the ones that match your project. And npm ci needs a package-lock dot json file in your repository.",
+        "cap": "The versions in the template change over time, so keep the ones that match your project. And npm ci needs a package-lock.json file in your repository.",
+        "say": "The versions in the template change over time, so keep the ones that match your project. And npm C I needs a package lock dot Jason file in your repository."
+      },
+      {
+        "id": "r1",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Back on the Actions tab, each run appears in a list, labelled with its commit message and its status."
+      },
+      {
+        "id": "r2",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Open the run to see its summary page. The job graph shows each job as a box, with its status and how long it took."
+      },
+      {
+        "id": "r3",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Because of the matrix, you see one job per Node version, such as build twenty-two point x.",
+        "cap": "Because of the matrix, you see one job per Node version, such as build (22.x)."
+      },
+      {
+        "id": "r4",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Select a job to open its log. Each step is a section you can expand, with its own duration, and a failing step is marked in red."
+      },
+      {
+        "id": "r5",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Inside the test step you find your test runner's own output. When a run fails, look for the first error, not only the last line."
+      },
+      {
+        "id": "r6",
+        "scene": "run",
+        "emo": "calm",
+        "text": "You can also search the log, and the gear menu lets you show timestamps or download the log archive."
+      },
+      {
+        "id": "s1",
+        "scene": "badge",
+        "emo": "calm",
+        "text": "Finally, a status badge. It's a small image that shows whether the workflow is passing, and it usually sits at the top of your README.",
+        "say": "Finally, a status badge. It's a small image that shows whether the workflow is passing, and it usually sits at the top of your read me."
+      },
+      {
+        "id": "s2",
+        "scene": "badge",
+        "emo": "calm",
+        "text": "Select the workflow on the Actions tab, open its menu and choose Create status badge. GitHub gives you a Markdown line like this one."
+      },
+      {
+        "id": "s3",
+        "scene": "badge",
+        "emo": "calm",
+        "text": "By default the badge shows your default branch. Add a branch query parameter to show a different branch."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your first run shows a red cross. Where do you go to see exactly which step failed, and why?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The job's log on the run page. The failing step is marked in red, and expanding it shows the error output. The badge only shows pass or fail."
+      },
+      {
+        "id": "p1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a starter workflow gives you a copy of a ready-made file in the workflows folder, and it's yours to edit."
+      },
+      {
+        "id": "p2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You edit it in the web editor, with suggestions and error checks, and committing it to main starts the first run."
+      },
+      {
+        "id": "p3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The run page shows the job graph, and each job's log breaks down every step with its timing."
+      },
+      {
+        "id": "p4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And a status badge in your README shows the result at a glance.",
+        "say": "And a status badge in your read me shows the result at a glance."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a small repository of your own: break one test on purpose, watch the run turn red, then fix it and watch it turn green."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Your first workflow from a starter template, in the browser",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What a starter workflow gives you",
+        "items": [
+          "A ready-made **workflow file** for a common stack",
+          "Saved in `.github/workflows/`",
+          "A **copy** you own and can edit",
+          "Found on the **Actions** tab"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "starter",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "folder",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "copy",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "Actions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "create",
+        "template": "diagram",
+        "title": "From the Actions tab to a first run",
+        "items": [
+          "Actions tab -> New workflow",
+          "New workflow -> Node.js CI: Configure",
+          "Node.js CI -> Web editor",
+          "Web editor -> Commit",
+          "Commit -> First run: push to main"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "New",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "Configure",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "editor",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "Commit",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "runs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "editor",
+        "template": "bullets",
+        "title": "Help from the web editor",
+        "items": [
+          "**Suggestions** as you type",
+          "**Errors** flagged before you commit",
+          "**Marketplace** panel to find actions",
+          "Commit to main or a **new branch**"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "suggests",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "flags",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "Marketplace",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "branch",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "starter",
+        "template": "code",
+        "title": "The Node.js CI starter",
+        "items": [
+          "**matrix**: one job per version",
+          "`npm ci` needs a **lock file**"
+        ],
+        "code": "name: Node.js CI\non:\n  push:\n    branches: [ \"main\" ]\n  pull_request:\n    branches: [ \"main\" ]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        node-version: [22.x, 24.x]\n\n    steps:\n      - uses: actions/checkout@v5\n      - name: Use Node.js ${{ matrix.node-version }}\n        uses: actions/setup-node@v5\n        with:\n          node-version: ${{ matrix.node-version }}\n          cache: 'npm'\n      - run: npm ci\n      - run: npm run build --if-present\n      - run: npm test",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "names",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "build",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "steps",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "template": "diagram",
+        "title": "Reading a run",
+        "items": [
+          "Actions tab -> Run: commit message and status",
+          "Run -> Job graph",
+          "Job graph -> build (22.x)",
+          "build (22.x) -> Step logs: durations",
+          "Step logs -> Search and download"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "list",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "graph",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "such",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "log",
+            "action": "show"
+          },
+          {
+            "line": "r6",
+            "keyword": "gear",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "badge",
+        "template": "code",
+        "title": "Add a status badge",
+        "items": [
+          "Shows the **default branch** by default",
+          "`?branch=` for another branch"
+        ],
+        "code": "![Node.js CI](https://github.com/my-org/octo-app/actions/workflows/node.js.yml/badge.svg)\n\n![Node.js CI](https://github.com/my-org/octo-app/actions/workflows/node.js.yml/badge.svg?branch=main)",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "Create",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "query",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your first run shows a red cross. Where do you see which step failed, and why?",
+        "items": [
+          "The status badge in the README",
+          "The job's log on the run page",
+          "The workflow file in the web editor",
+          "The repository's Settings page"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "log",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Starter workflows are **copies** you own",
+          "Edit in the **web editor**, then commit",
+          "The run page shows the **job graph** and logs",
+          "A **badge** shows passing or failing"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "copy",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "editor",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "graph",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "badge",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

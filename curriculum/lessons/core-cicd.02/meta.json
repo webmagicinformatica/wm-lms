@@ -1,0 +1,26 @@
+{
+  "key": "core-cicd.02",
+  "title": "Anatomy of a pipeline: triggers, jobs, stages, runners and artifacts",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Every CI/CD tool is built from the same parts: a trigger that starts a run, stages that run in order, jobs made of steps, runners that do the work, and artifacts that outlive the job. You will see how a run flows from a push to a packaged build, why each job starts on a clean machine, and how to read a real pipeline file block by block.",
+    "hashtags": [
+      "CICD",
+      "DevOps"
+    ],
+    "tags": [
+      "pipeline anatomy",
+      "CI/CD pipeline stages and jobs",
+      "pipeline runners and agents",
+      "build artifacts",
+      "artifact vs cache",
+      "how to read a pipeline file",
+      "CI/CD basics",
+      "continuous integration",
+      "DevOps fundamentals"
+    ]
+  }
+}

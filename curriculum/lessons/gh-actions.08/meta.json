@@ -1,0 +1,26 @@
+{
+  "key": "gh-actions.08",
+  "title": "Jobs and dependencies with needs",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "By default, GitHub Actions starts every job in a workflow at the same time. This lesson shows how the needs keyword puts jobs in order, how fan-in and fan-out shape a test, build and deploy graph, and why a failed job causes its dependents to be skipped unless they use always().",
+    "hashtags": [
+      "GitHubActions",
+      "CICD"
+    ],
+    "tags": [
+      "GitHub Actions needs",
+      "GitHub Actions job dependencies",
+      "fan-in fan-out jobs",
+      "if always GitHub Actions",
+      "workflow job graph",
+      "GitHub Actions workflow",
+      "GH-200",
+      "CI/CD pipeline",
+      "DevOps"
+    ]
+  }
+}

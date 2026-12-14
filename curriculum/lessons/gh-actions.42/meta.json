@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.42",
+  "title": "Build and push images to GitHub Container Registry",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will see how a GitHub Actions workflow logs in to GitHub Container Registry with GITHUB_TOKEN and the packages write permission, then builds and pushes an image with docker/build-push-action. You will also learn how docker/metadata-action tags each image by commit SHA and by semantic version, and how the GitHub Actions cache reuses image layers between runs.",
+    "hashtags": [
+      "GitHubActions",
+      "Docker",
+      "DevOps"
+    ],
+    "tags": [
+      "docker build-push-action",
+      "push image to GHCR",
+      "GitHub Container Registry",
+      "docker metadata-action tags",
+      "GITHUB_TOKEN packages write",
+      "Docker layer cache GitHub Actions",
+      "container image tagging",
+      "GitHub Actions",
+      "GH-200",
+      "CI/CD"
+    ]
+  }
+}

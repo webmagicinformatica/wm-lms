@@ -1,0 +1,116 @@
+{
+  "section": "Matrix builds and runners",
+  "title": "Matrix builds and runners: Section Quiz",
+  "questions": [
+    {
+      "question": "Your workflow's matrix has `node-version: [20, 22, 24]` and `os: [ubuntu-latest, windows-latest]`, plus one `exclude` entry that removes Node 20 on Windows. How many jobs does the matrix create?",
+      "options": [
+        "5 jobs",
+        "3 jobs",
+        "4 jobs",
+        "6 jobs"
+      ],
+      "correct_index": 0,
+      "explanation": "Three versions times two operating systems gives 6 combinations, and the `exclude` entry removes one, leaving 5. Six would be right only without the `exclude` entry."
+    },
+    {
+      "question": "A matrix has `os: [ubuntu-latest, windows-latest]` and `node-version: [22, 24]`. You add an `include` entry with `os: macos-latest` and `node-version: 24`. How many jobs run?",
+      "options": [
+        "Five jobs: the four combinations plus macOS on Node 24",
+        "One job, because include replaces the original matrix",
+        "Six jobs, because macOS is added for each Node version",
+        "Four jobs, because include only adds values to existing jobs"
+      ],
+      "correct_index": 0,
+      "explanation": "An `include` entry that doesn't match an existing combination adds it as one new job, so you get the original four plus one. It does not expand macOS across every Node version."
+    },
+    {
+      "question": "A six-job matrix sets `fail-fast: false`. The Windows job on Node 22 fails two minutes in. What happens to the other jobs?",
+      "options": [
+        "GitHub cancels every queued and running job in the matrix",
+        "They run to completion, and the run shows as successful",
+        "They run to completion, and the run still shows as failed",
+        "They pause until you re-run the failed Windows job"
+      ],
+      "correct_index": 2,
+      "explanation": "With `fail-fast: false`, one failure doesn't stop the other matrix jobs, so you see every result, but the run is still marked failed. Cancelling the rest is the default behaviour when `fail-fast` is true."
+    },
+    {
+      "question": "A matrix produces 6 jobs and sets `max-parallel: 2`. Plenty of runners are free. What happens?",
+      "options": [
+        "All 6 jobs start at once, and 2 are kept as spare retries",
+        "Only the first 2 combinations run, and the other 4 are skipped",
+        "All 6 jobs run, but no more than 2 run at the same time",
+        "The matrix is split into 2 separate workflow runs of 3 jobs"
+      ],
+      "correct_index": 2,
+      "explanation": "`max-parallel` limits how many matrix jobs run at once; the others wait their turn, and all 6 still run. It never skips combinations."
+    },
+    {
+      "question": "A job uses `runs-on: ubuntu-latest`. Nothing in the repo changed, but the run log now shows a newer Ubuntu version than last week, and a tool the build relied on is missing. What explains this, and what is a fix?",
+      "options": [
+        "Free minutes ran out, so GitHub switched the job to a new image",
+        "The `-latest` label moved to a newer image; pin a version label",
+        "The setup-node action changed; remove it and use the toolcache",
+        "The dependency cache expired; delete old caches in the Actions tab"
+      ],
+      "correct_index": 1,
+      "explanation": "A `-latest` label points to whatever image GitHub currently treats as latest, and it moves to newer OS versions over time. Pinning a specific version label, and installing what you need with `setup-*` actions, avoids surprises; caches don't change the OS image."
+    },
+    {
+      "question": "Before adding an install step, you want to know whether a tool is already on the `windows-latest` hosted image. Where do you look?",
+      "options": [
+        "The workflow editor's autocomplete for the `runs-on` key",
+        "The `action.yml` file of the `actions/setup-node` action",
+        "Insights > Dependency graph for the repository",
+        "The image's software list, linked from the \"Set up job\" log step"
+      ],
+      "correct_index": 3,
+      "explanation": "The \"Set up job\" step of a run log shows the runner image version and links to that image's list of preinstalled software. The editor's autocomplete only suggests labels, not installed tools."
+    },
+    {
+      "question": "A public open source repository uses a self-hosted runner on a server inside your office network. Why is this a security risk?",
+      "options": [
+        "A fork pull request could run untrusted code on your server",
+        "Self-hosted runners ignore the `permissions` block entirely",
+        "Public repos are billed per minute on self-hosted runners",
+        "Self-hosted runners can't read secrets, so deploys will fail"
+      ],
+      "correct_index": 0,
+      "explanation": "Anyone can open a pull request from a fork, and its workflow code could run on your machine and reach your network. That is why self-hosted runners should not run fork pull requests for public repositories."
+    },
+    {
+      "question": "You want every job on your self-hosted runners to start on a clean machine, with nothing left over from earlier jobs. What do you set up?",
+      "options": [
+        "`max-parallel: 1` so jobs on one runner never overlap",
+        "Ephemeral runners, which take one job and are then removed",
+        "A unique label on each runner so jobs never share one",
+        "A runner group limited to a single repository's jobs"
+      ],
+      "correct_index": 1,
+      "explanation": "An ephemeral runner accepts a single job and is then unregistered, so the next job gets a fresh runner. Labels and `max-parallel` control where and when jobs run, not whether the machine is clean."
+    },
+    {
+      "question": "Your organization's data team added GPU self-hosted runners, but workflows in other teams' repositories keep picking them up. What is the intended way to stop that?",
+      "options": [
+        "Set `max-parallel` in every workflow that targets the runners",
+        "Put the runners in a runner group with access for the data repos",
+        "Mark the runners as ephemeral so each one runs only one job",
+        "Delete the runners' labels so other workflows can't target them"
+      ],
+      "correct_index": 1,
+      "explanation": "Runner groups control which repositories may use which self-hosted runners, so only the data team's repos can reach the GPU runners. Ephemeral runners only change how long a runner lives, not who can use it."
+    },
+    {
+      "question": "A job with `runs-on: [self-hosted, lab]` stays in \"Queued\" with the message \"Waiting for a runner to pick up this job\". What is the most likely cause?",
+      "options": [
+        "The repository has used all of its hosted runner minutes",
+        "The job's `timeout-minutes` is shorter than the queue time",
+        "A YAML error in the file is stopping the job from starting",
+        "No online runner with both labels is available to this repo"
+      ],
+      "correct_index": 3,
+      "explanation": "A queued job waits until an online runner with every requested label, and access to the repo, picks it up, so check the runner's status, labels and runner group. A YAML error would fail the workflow straight away instead of leaving the job queued."
+    }
+  ]
+}

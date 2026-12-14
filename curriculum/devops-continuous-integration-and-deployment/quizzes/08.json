@@ -1,0 +1,116 @@
+{
+  "section": "Secrets, tokens and security",
+  "title": "Secrets, tokens and security: Section Quiz",
+  "questions": [
+    {
+      "question": "Your organization has a secret named API_KEY. The octo-app repository also has a repository secret named API_KEY, and its production environment has an environment secret named API_KEY. A deploy job with `environment: production` reads `${{ secrets.API_KEY }}`. Which value does it get?",
+      "options": [
+        "The environment secret, which overrides the other two",
+        "The repository secret, which is closest to the code",
+        "None; the run fails because the name is ambiguous",
+        "The organization secret, which applies to every repo"
+      ],
+      "correct_index": 0,
+      "explanation": "When the same secret name exists at several levels, the environment secret takes precedence over the repository secret, and the repository secret takes precedence over the organization secret. The repository secret would win only if the job did not reference the environment."
+    },
+    {
+      "question": "A step writes `${{ secrets.DB_PASSWORD }}` into a file called config.json, and a later step uploads config.json as an artifact. A teammate downloads the artifact from the run page. What do they find in the file?",
+      "options": [
+        "An empty value, because secrets cannot be written to disk",
+        "The real password in plain text inside config.json",
+        "Three asterisks in place of the password",
+        "An encrypted value that only the runner can decrypt"
+      ],
+      "correct_index": 1,
+      "explanation": "Masking only replaces secret values in the log output. Files you write and artifacts you upload are not masked, so the password is stored in plain text. The asterisks appear only in logs."
+    },
+    {
+      "question": "A job saves the value of `GITHUB_TOKEN` into a cache so that a nightly scheduled workflow can reuse it. The nightly workflow restores the cache, but every API call with that token fails to authenticate. What is the most likely reason?",
+      "options": [
+        "Cached values are deleted after every workflow run",
+        "The token expired when the job that created it ended",
+        "Scheduled workflows cannot authenticate to the API",
+        "The token only works on the branch that created it"
+      ],
+      "correct_index": 1,
+      "explanation": "GitHub creates a new `GITHUB_TOKEN` for each job, and it expires when that job ends, so a saved copy is useless later. The nightly workflow should simply use its own `GITHUB_TOKEN`."
+    },
+    {
+      "question": "Your workflow sets `permissions: contents: read` at the top level. One job runs `gh release create` with `GITHUB_TOKEN` to publish a GitHub Release. Which job-level block gives that job the least privilege it needs?",
+      "options": [
+        "`permissions: { packages: write }`",
+        "`permissions: { actions: write }`",
+        "`permissions: { contents: write }`",
+        "`permissions: { releases: write }`"
+      ],
+      "correct_index": 2,
+      "explanation": "Creating a release writes to the repository's contents, so the job needs `contents: write`. There is no `releases` permission scope, and `packages: write` is for publishing packages such as container images."
+    },
+    {
+      "question": "A workflow in the octo-app repository opens pull requests in another repository in my-org. It uses a personal access token (PAT) that belongs to an engineer who is leaving the company. What is the better long-term setup?",
+      "options": [
+        "Store the engineer's PAT as an organization secret instead",
+        "Create a new classic PAT from a shared team account",
+        "Use the GITHUB_TOKEN with `contents: write` on the job",
+        "Replace the PAT with a GitHub App installed on the target repo"
+      ],
+      "correct_index": 3,
+      "explanation": "A GitHub App is not tied to a person and issues short-lived tokens scoped to the repositories it is installed on. The `GITHUB_TOKEN` cannot help here because it only grants access to the repository running the workflow."
+    },
+    {
+      "question": "A deploy job uses `azure/login` with OIDC and has `permissions: contents: read`. The login step fails with an error saying it could not fetch an OIDC token. What should you change?",
+      "options": [
+        "Add `id-token: write` to the job's permissions",
+        "Change `contents: read` to `contents: write`",
+        "Add the client secret as a repository secret",
+        "Add `actions: write` to the job's permissions"
+      ],
+      "correct_index": 0,
+      "explanation": "A job must have `id-token: write` to request an OIDC token from GitHub. Adding a client secret would bring back a stored cloud key, which is exactly what OIDC is meant to avoid."
+    },
+    {
+      "question": "In Entra ID, the app registration has one federated credential with the subject `repo:my-org/octo-app:environment:production`. A deploy job running on the main branch has no `environment:` key, and its `azure/login` step is rejected. Why?",
+      "options": [
+        "The tenant ID is wrong for jobs that run on main",
+        "The token's subject names the branch, so it does not match",
+        "The client ID variable must be stored as a secret",
+        "Federated credentials only accept tokens from tag pushes"
+      ],
+      "correct_index": 1,
+      "explanation": "Without an `environment:` key, the token's subject claim refers to the branch (for example `ref:refs/heads/main`), which does not match the credential's environment subject. Adding `environment: production` to the job makes the subject match; the client ID is not secret, so storing it as a secret changes nothing."
+    },
+    {
+      "question": "A workflow triggered by new issues contains `run: echo \"Title: ${{ github.event.issue.title }}\"`. Which change removes the script-injection risk?",
+      "options": [
+        "Wrap the expression in single quotes inside the `run:` script",
+        "Mask the title with `::add-mask::` before the echo command runs",
+        "Run the step in a job with every permission set to none",
+        "Pass the title through `env:` and use `\"$TITLE\"` in the script"
+      ],
+      "correct_index": 3,
+      "explanation": "Setting `TITLE: ${{ github.event.issue.title }}` under `env:` and reading the quoted shell variable means the title is treated as data, not pasted into the script as code. Single quotes do not help, because the expression is still expanded into the script before the shell runs, so a title containing a quote can break out."
+    },
+    {
+      "question": "A deploy job uses `environment: production`, and that environment lists you and a teammate as required reviewers. What happens when a run reaches the deploy job?",
+      "options": [
+        "The job runs without the environment's secrets until someone approves",
+        "The job is skipped unless the commit was signed by a reviewer",
+        "The job waits, and starts only after a required reviewer approves it",
+        "The job runs, and reviewers are asked to confirm the result afterwards"
+      ],
+      "correct_index": 2,
+      "explanation": "With required reviewers, the job pauses before it starts and runs only after a reviewer approves it on the run page. The job does not start early without secrets; nothing in the job runs until approval."
+    },
+    {
+      "question": "Your build job used `actions/attest-build-provenance` for octo-app.tar.gz. Later you run `gh attestation verify octo-app.tar.gz --repo my-org/octo-app` and it passes. What does this prove?",
+      "options": [
+        "The file matches a signed record of a build by that repo's workflow",
+        "Every commit in the build was reviewed in a pull request",
+        "The file has been scanned and contains no known vulnerabilities",
+        "The file was downloaded over an encrypted connection"
+      ],
+      "correct_index": 0,
+      "explanation": "Verification checks that the file's digest matches a signed provenance attestation created by a workflow in that repository, which shows where the build came from. It says nothing about vulnerabilities; that needs a separate security scan."
+    }
+  ]
+}

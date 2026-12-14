@@ -1,0 +1,26 @@
+{
+  "key": "gh-actions.22",
+  "title": "Self-hosted runners: when, how, and the risks",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will understand when a self-hosted GitHub Actions runner makes sense, how to register one at repository, organization or enterprise level, and how labels in runs-on send jobs to it. You will also see how ephemeral runners and Actions Runner Controller on Kubernetes work, and why self-hosted runners must not serve public repositories.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps"
+    ],
+    "tags": [
+      "GitHub Actions self-hosted runner",
+      "self-hosted runner security",
+      "runner labels runs-on",
+      "ephemeral runners",
+      "Actions Runner Controller",
+      "ARC Kubernetes runners",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD"
+    ]
+  }
+}

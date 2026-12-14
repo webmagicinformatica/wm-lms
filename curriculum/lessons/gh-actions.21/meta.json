@@ -1,0 +1,26 @@
+{
+  "key": "gh-actions.21",
+  "title": "GitHub-hosted runners: images, preinstalled tools and setup-* actions",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "GitHub-hosted runners start every job on a fresh machine built from an image, and the ubuntu-latest, windows-latest and macos-latest labels move to newer images over time. You will see where to find the installed software, how the toolcache and setup actions such as setup-node pin a language version, how to install extra packages at runtime, and when larger runners make sense.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps"
+    ],
+    "tags": [
+      "GitHub-hosted runners",
+      "ubuntu-latest runner image",
+      "actions runner-images",
+      "setup-node action",
+      "GitHub Actions toolcache",
+      "larger runners GitHub",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD"
+    ]
+  }
+}

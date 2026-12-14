@@ -1,0 +1,482 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-e061ad5e8f87",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Self-hosted runners: when, how, and the risks",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Self-hosted runners: when, how, and the risks | CI/CD with GitHub Actions",
+    "description": "You will understand when a self-hosted GitHub Actions runner makes sense, how to register one at repository, organization or enterprise level, and how labels in runs-on send jobs to it. You will also see how ephemeral runners and Actions Runner Controller on Kubernetes work, and why self-hosted runners must not serve public repositories.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions self-hosted runner",
+      "self-hosted runner security",
+      "runner labels runs-on",
+      "ephemeral runners",
+      "Actions Runner Controller",
+      "ARC Kubernetes runners",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-self-hosted-runners",
+    "title": "Self-hosted runners: when, how, and the risks",
+    "subtitle": "When to bring your own machine, how to register it, and how to keep it safe",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your tests need a graphics card, or a database that only lives inside your company network. A GitHub-hosted runner can't reach either one."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "So you decide to bring your own machine. You'll see how to register it, how jobs find it, and the one mistake that lets a stranger run code on it."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "A self-hosted runner is a machine you own and manage, running GitHub's open source runner application. It picks up jobs, just like a hosted runner does."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Teams choose one for a few reasons. The first is special hardware, such as a GPU or a particular processor."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The second is network access. The runner sits inside your network, so jobs can reach private servers and databases."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The third is control. You decide exactly what software is installed, and tools and caches can stay on the machine between jobs."
+      },
+      {
+        "id": "w5",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The price is responsibility. You patch it, secure it and scale it. For how self-hosted usage is billed, check the current pricing page."
+      },
+      {
+        "id": "l1",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "You can register a runner at three levels. A repository runner serves only that one repository."
+      },
+      {
+        "id": "l2",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "An organization runner can serve many repositories in the organization, and an enterprise runner can serve many organizations."
+      },
+      {
+        "id": "l3",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "To start, open the settings at the level you want, then Actions, then Runners, and choose New self-hosted runner. GitHub shows the exact commands for your operating system."
+      },
+      {
+        "id": "l4",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "Once registered, the runner connects outward to GitHub over HTTPS and waits for work. You don't need to open any inbound ports."
+      },
+      {
+        "id": "k1",
+        "scene": "labels",
+        "emo": "calm",
+        "text": "Registration runs a script called config dot sh, with your repository address and a short-lived registration token from that page. Then run dot sh starts listening for jobs.",
+        "cap": "Registration runs a script called config.sh, with your repository address and a short-lived registration token from that page. Then run.sh starts listening for jobs."
+      },
+      {
+        "id": "k2",
+        "scene": "labels",
+        "emo": "calm",
+        "text": "Every runner gets default labels: self-hosted, its operating system, such as linux, and its architecture, such as x64. The labels flag adds your own, here gpu.",
+        "say": "Every runner gets default labels: self-hosted, its operating system, such as linux, and its architecture, such as x sixty four. The labels flag adds your own, here G P U."
+      },
+      {
+        "id": "k3",
+        "scene": "labels",
+        "emo": "calm",
+        "text": "In the workflow, runs-on takes a list. The job only goes to a runner that has every label in that list, so this one lands on a Linux machine labelled gpu.",
+        "say": "In the workflow, runs on takes a list. The job only goes to a runner that has every label in that list, so this one lands on a Linux machine labelled G P U."
+      },
+      {
+        "id": "k4",
+        "scene": "labels",
+        "emo": "calm",
+        "text": "If no online runner has all the labels, the job waits in the queue. A typo in a label is a common cause."
+      },
+      {
+        "id": "e1",
+        "scene": "ephemeral",
+        "emo": "calm",
+        "text": "By default a runner is persistent. It takes job after job, and files, tools and processes left by one job can still be there for the next."
+      },
+      {
+        "id": "e2",
+        "scene": "ephemeral",
+        "emo": "calm",
+        "text": "Add the ephemeral flag when you configure it, and the runner takes exactly one job, then removes its own registration."
+      },
+      {
+        "id": "e3",
+        "scene": "ephemeral",
+        "emo": "calm",
+        "text": "That gives every job a clean start, and it is the usual pattern when machines are created and destroyed automatically."
+      },
+      {
+        "id": "p1",
+        "scene": "risk",
+        "emo": "calm",
+        "text": "Now the most important rule. GitHub recommends using self-hosted runners only with private repositories."
+      },
+      {
+        "id": "p2",
+        "scene": "risk",
+        "emo": "calm",
+        "text": "On a public repository, anyone can fork it, change the workflow file, and open a pull request. That changed workflow can run on your runner."
+      },
+      {
+        "id": "p3",
+        "scene": "risk",
+        "emo": "calm",
+        "text": "Their code then runs inside your network, with whatever the machine can reach. On a persistent runner, it can also leave something behind that watches later jobs and their secrets."
+      },
+      {
+        "id": "p4",
+        "scene": "risk",
+        "emo": "calm",
+        "text": "Approval settings for fork pull requests reduce the risk, but they depend on a person spotting malicious code. Keep self-hosted runners for private or internal repositories."
+      },
+      {
+        "id": "a1",
+        "scene": "arc",
+        "emo": "calm",
+        "text": "When one machine is not enough, you can autoscale. Actions Runner Controller, or ARC, is a Kubernetes operator that GitHub supports for this."
+      },
+      {
+        "id": "a2",
+        "scene": "arc",
+        "emo": "calm",
+        "text": "You install it into a Kubernetes cluster and define a runner scale set. ARC watches for jobs that are waiting for that scale set."
+      },
+      {
+        "id": "a3",
+        "scene": "arc",
+        "emo": "calm",
+        "text": "For each waiting job, it starts a runner pod, usually an ephemeral one. When the job ends, the pod is removed, so you only run what you need."
+      },
+      {
+        "id": "a4",
+        "scene": "arc",
+        "emo": "calm",
+        "text": "You still own the cluster, its security and its network, so the public repository rule applies here too."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A public open source repository wants faster builds, and someone suggests a self-hosted runner on the office network. What is the main risk?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. Anyone can fork the repository and open a pull request that runs their own code on your runner, inside your network."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a self-hosted runner is your own machine, chosen for hardware, network access or control, and you are responsible for it."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You register it at repository, organization or enterprise level, and jobs find it through the labels in runs-on.",
+        "say": "You register it at repository, organization or enterprise level, and jobs find it through the labels in runs on."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Ephemeral runners take one job and leave, and Actions Runner Controller scales them on Kubernetes."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And keep self-hosted runners away from public repositories."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you add a self-hosted runner, ask one question: who can push code that will run on it?"
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Self-hosted runners: when, how, and the risks",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "When your own runner makes sense",
+        "items": [
+          "**Special hardware**, such as a GPU",
+          "Access to your **private network**",
+          "Your own **software** and caches",
+          "You **patch, secure and scale** it"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "hardware",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "network",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "software",
+            "action": "show"
+          },
+          {
+            "line": "w5",
+            "keyword": "patch",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "levels",
+        "template": "bullets",
+        "title": "Where you register a runner",
+        "items": [
+          "**Repository**: one repo",
+          "**Organization**: many repos",
+          "**Enterprise**: many organizations",
+          "Runner connects **outbound** over HTTPS"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "repository",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "organization",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "enterprise",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "outward",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "labels",
+        "template": "code",
+        "title": "Register, label, target",
+        "items": [
+          "Defaults: `self-hosted`, OS, architecture",
+          "`--labels` adds your own",
+          "`runs-on` needs **every** label"
+        ],
+        "code": "./config.sh --url https://github.com/my-org/octo-app \\\n  --token \"$RUNNER_TOKEN\" --labels gpu\n./run.sh\n\njobs:\n  train:\n    runs-on: [self-hosted, linux, gpu]\n    steps:\n      - run: echo \"Running on $RUNNER_NAME\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "config",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "workflow",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "ephemeral",
+        "template": "compare",
+        "title": "Persistent vs ephemeral runners",
+        "items": [
+          "Persistent | Ephemeral",
+          "Many jobs in a row | Exactly one job",
+          "State can carry over | Clean start every time",
+          "Simple for one fixed machine | Fits autoscaling"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "takes",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "clean",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "usual",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "risk",
+        "template": "bullets",
+        "title": "The public repository risk",
+        "items": [
+          "Use only with **private** repositories",
+          "Anyone can **fork** and open a pull request",
+          "Untrusted code reaches your **network**",
+          "**Persistent** runners can be tampered with"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "private",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "fork",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "network",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "persistent",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "arc",
+        "template": "diagram",
+        "title": "Autoscaling with Actions Runner Controller",
+        "items": [
+          "GitHub -> ARC controller: jobs waiting",
+          "ARC controller -> Runner pod: one per job",
+          "Runner pod -> Removed: when the job ends"
+        ],
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "watches",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "starts",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "removed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A public repo wants a self-hosted runner on the office network. What is the main risk?",
+        "items": [
+          "Custom labels are ignored on public repositories",
+          "Fork pull requests can run untrusted code on it",
+          "The runner must accept inbound connections",
+          "Self-hosted runners cannot run Linux containers"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Anyone",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Your own machine: **hardware**, network, control",
+          "Register at repo, org or enterprise; match by **labels**",
+          "**Ephemeral** runners, scaled by ARC on Kubernetes",
+          "Never on **public** repositories"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "machine",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "register",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Ephemeral",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "public",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

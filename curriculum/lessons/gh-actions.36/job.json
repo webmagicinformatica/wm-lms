@@ -1,0 +1,529 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-b8572ad19344",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Versioning, releases and publishing to the Marketplace",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Versioning, releases and publishing to the Marketplace | CI/CD with GitHub Actions",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-versioning-releases-marketplace",
+    "title": "Versioning, releases and publishing to the Marketplace",
+    "subtitle": "Semantic versions, a moving major tag, Marketplace listing and private sharing",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've built an action, and a teammate wants to use it. What should they write after the at sign, and what happens to their workflows when you fix a bug next week?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how to version an action, cut a release, list it on the Marketplace, share it privately, and debug it when it fails."
+      },
+      {
+        "id": "s1",
+        "scene": "semver",
+        "emo": "calm",
+        "text": "Actions are versioned with Git tags, and most publishers follow semantic versioning. A version has three numbers: major, minor and patch."
+      },
+      {
+        "id": "s2",
+        "scene": "semver",
+        "emo": "calm",
+        "text": "A patch release fixes a bug and changes nothing else. A minor release adds something new, such as an optional input, and existing workflows keep working."
+      },
+      {
+        "id": "s3",
+        "scene": "semver",
+        "emo": "calm",
+        "text": "A major release is for breaking changes. You renamed or removed an input, changed an output, or switched to a different runtime. Users have to choose to move to it."
+      },
+      {
+        "id": "m1",
+        "scene": "majortag",
+        "emo": "calm",
+        "text": "Each release gets its own full tag, like v1.0.0, then v1.0.1, then v1.1.0. Once people use a full tag, it should never change.",
+        "say": "Each release gets its own full tag, like vee one point oh point oh, then vee one point oh point one, then vee one point one point oh. Once people use a full tag, it should never change."
+      },
+      {
+        "id": "m2",
+        "scene": "majortag",
+        "emo": "calm",
+        "text": "Next to them you keep a major tag, v1, and move it to the newest v1 release each time you publish one.",
+        "say": "Next to them you keep a major tag, vee one, and move it to the newest vee one release each time you publish one."
+      },
+      {
+        "id": "m3",
+        "scene": "majortag",
+        "emo": "calm",
+        "text": "Workflows that use your action at v1 get every fix and feature automatically, but never a breaking change.",
+        "say": "Workflows that use your action at vee one get every fix and feature automatically, but never a breaking change."
+      },
+      {
+        "id": "m4",
+        "scene": "majortag",
+        "emo": "calm",
+        "text": "When you do break something, you publish v2.0.0 and start a new v2 tag. People move to it when they are ready.",
+        "say": "When you do break something, you publish vee two point oh point oh and start a new vee two tag. People move to it when they are ready."
+      },
+      {
+        "id": "m5",
+        "scene": "majortag",
+        "emo": "calm",
+        "text": "For the strongest guarantee, a user can pin a full commit SHA instead. Nothing moves under them, and a tool like Dependabot can propose updates.",
+        "say": "For the strongest guarantee, a user can pin a full commit S H A instead. Nothing moves under them, and a tool like Dependabot can propose updates."
+      },
+      {
+        "id": "c1",
+        "scene": "release",
+        "emo": "calm",
+        "text": "First, create an annotated tag for the full version and push it to GitHub."
+      },
+      {
+        "id": "c2",
+        "scene": "release",
+        "emo": "calm",
+        "text": "Then create a GitHub Release from that tag with the gh command line tool. The generate notes option writes release notes from the pull requests merged since the last release.",
+        "say": "Then create a GitHub Release from that tag with the G H command line tool. The generate notes option writes release notes from the pull requests merged since the last release."
+      },
+      {
+        "id": "c3",
+        "scene": "release",
+        "emo": "calm",
+        "text": "You can edit those notes on the release page. Good notes say what changed and, for a major release, how to upgrade."
+      },
+      {
+        "id": "c4",
+        "scene": "release",
+        "emo": "calm",
+        "text": "Finally, force the v1 tag onto the same commit and force-push it. That step is what keeps the moving major tag current.",
+        "say": "Finally, force the vee one tag onto the same commit and force-push it. That step is what keeps the moving major tag current."
+      },
+      {
+        "id": "k1",
+        "scene": "marketplace",
+        "emo": "calm",
+        "text": "The Marketplace is GitHub's public catalogue of actions. Listing is optional, because anyone can already use a public action by its repository name."
+      },
+      {
+        "id": "k2",
+        "scene": "marketplace",
+        "emo": "calm",
+        "text": "To list an action, its repository must be public, hold a single action, and keep the metadata file, action dot yml, at the root.",
+        "cap": "To list an action, its repository must be public, hold a single action, and keep the metadata file, action.yml, at the root."
+      },
+      {
+        "id": "k3",
+        "scene": "marketplace",
+        "emo": "calm",
+        "text": "The name in that file must be unique on the Marketplace, and the first time you publish, you accept the Marketplace developer agreement."
+      },
+      {
+        "id": "k4",
+        "scene": "marketplace",
+        "emo": "calm",
+        "text": "Then, on the release form, you tick the option to publish the action to the Marketplace and choose a category. The form checks your metadata and flags anything missing."
+      },
+      {
+        "id": "k5",
+        "scene": "marketplace",
+        "emo": "calm",
+        "text": "The exact rules can change, so check the current publishing documentation before your first listing."
+      },
+      {
+        "id": "d1",
+        "scene": "sharing",
+        "emo": "calm",
+        "text": "Not every action belongs on the Marketplace. Where you keep it decides who can use it."
+      },
+      {
+        "id": "d2",
+        "scene": "sharing",
+        "emo": "calm",
+        "text": "An action in a public repository can be used by any workflow on GitHub."
+      },
+      {
+        "id": "d3",
+        "scene": "sharing",
+        "emo": "calm",
+        "text": "An action in a private repository can be shared with other private repositories owned by the same user or organization. You allow this under Settings, Actions, General, in the Access section."
+      },
+      {
+        "id": "d4",
+        "scene": "sharing",
+        "emo": "calm",
+        "text": "In an enterprise, an internal repository can share its action with repositories across the enterprise, through the same Access setting."
+      },
+      {
+        "id": "d5",
+        "scene": "sharing",
+        "emo": "calm",
+        "text": "And an action used by only one repository can live in a folder like dot github slash actions, called with a relative path.",
+        "cap": "And an action used by only one repository can live in a folder like .github/actions, called with a relative path."
+      },
+      {
+        "id": "g1",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "When a workflow fails inside your action, start with that step's log, then turn on step debug logging."
+      },
+      {
+        "id": "g2",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "Set a repository variable or secret named ACTIONS_STEP_DEBUG to true, and every later run writes extra debug lines.",
+        "say": "Set a repository variable or secret named actions step debug to true, and every later run writes extra debug lines."
+      },
+      {
+        "id": "g3",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "For a single run, choose Re-run jobs and tick Enable debug logging instead."
+      },
+      {
+        "id": "g4",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "Messages your code writes with core dot debug, or with the debug workflow command, only show up in that mode.",
+        "cap": "Messages your code writes with core.debug, or with the debug workflow command, only show up in that mode."
+      },
+      {
+        "id": "g5",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "Also check the basics. If the tag after the at sign was never pushed, the run can't resolve the action. If a JavaScript action's bundled file isn't committed, it can't find its code."
+      },
+      {
+        "id": "g6",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "And remember that a Docker container action only runs on Linux runners."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your action is at v1.2.0, and most users pin it at v1. You fix a small bug. What do you publish?",
+        "say": "Quick question. Your action is at vee one point two point oh, and most users pin it at vee one. You fix a small bug. What do you publish?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Tag v1.2.1 and move v1 to it. A bug fix is a patch, and moving the major tag delivers it to everyone on v1 without touching any full version tag.",
+        "say": "Tag vee one point two point one and move vee one to it. A bug fix is a patch, and moving the major tag delivers it to everyone on vee one without touching any full version tag."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, use semantic versions, and save a new major version for breaking changes."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Keep each full tag fixed, move the major tag forward on every release, and write release notes that say what changed."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "List on the Marketplace from a public repository with one action, share privately through the Access setting, and turn on step debug logging when something fails."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a test action: publish v1.0.0, move v1, then ship a patch and watch a workflow pick it up with no change to its file.",
+        "say": "Try it on a test action: publish vee one point oh point oh, move vee one, then ship a patch and watch a workflow pick it up with no change to its file."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Versioning, releases and publishing to the Marketplace",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "semver",
+        "template": "bullets",
+        "title": "Semantic versions for actions",
+        "items": [
+          "Format: **MAJOR.MINOR.PATCH**",
+          "**Patch**: a bug fix, nothing else changes",
+          "**Minor**: new feature, old workflows still work",
+          "**Major**: a breaking change"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "three",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "patch",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "minor",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "breaking",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "majortag",
+        "template": "diagram",
+        "title": "The moving major tag",
+        "items": [
+          "v1.0.0 -> v1.0.1 -> v1.1.0",
+          "v1 -> v1.1.0: moved on each release",
+          "Workflow -> v1: uses @v1",
+          "v2.0.0 -> v2: new major tag"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "full",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "major",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "Workflows",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "break",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "release",
+        "template": "code",
+        "title": "Cutting a release",
+        "items": [
+          "Full tag: **never moves**",
+          "**Generated** release notes",
+          "Major tag: **force-moved**"
+        ],
+        "code": "git tag -a v1.0.0 -m \"v1.0.0\"\ngit push origin v1.0.0\n\ngh release create v1.0.0 --title \"v1.0.0\" --generate-notes\n\ngit tag -fa v1 -m \"Update v1 tag\"\ngit push origin v1 --force",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "annotated",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "Then",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "Finally",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "marketplace",
+        "template": "bullets",
+        "title": "Listing on the Marketplace",
+        "items": [
+          "Repository is **public**",
+          "One action, `action.yml` at the **root**",
+          "A **unique** action name",
+          "Accept the developer **agreement**",
+          "Publish from the **release** form"
+        ],
+        "cues": [
+          {
+            "line": "k2",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "single",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "unique",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "agreement",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "tick",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sharing",
+        "template": "bullets",
+        "title": "Who can use your action",
+        "items": [
+          "**Public** repo: any workflow on GitHub",
+          "**Private** repo: same user or organization",
+          "**Internal** repo: across the enterprise",
+          "Same repo: `uses: ./.github/actions/name`"
+        ],
+        "cues": [
+          {
+            "line": "d2",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "private",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "internal",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "folder",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "debug",
+        "template": "bullets",
+        "title": "When an action fails",
+        "items": [
+          "Set **ACTIONS_STEP_DEBUG** to true",
+          "Or **re-run** with debug logging",
+          "`core.debug` lines show only in debug mode",
+          "Check the **tag** and the committed build"
+        ],
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "variable",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "tick",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "Messages",
+            "action": "show"
+          },
+          {
+            "line": "g5",
+            "keyword": "basics",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your action is at v1.2.0 and users pin @v1. You fix a bug. What do you publish?",
+        "items": [
+          "Tag v2.0.0 and leave v1 alone",
+          "Tag v1.2.1 and move v1 to it",
+          "Delete v1.2.0 and tag it again",
+          "Tag v1.3.0 and delete the v1 tag"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Tag",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Major** versions are for breaking changes",
+          "Full tags stay fixed; **v1** moves forward",
+          "**Release notes** say what changed",
+          "Marketplace: **public** repo, one action",
+          "Debug with **ACTIONS_STEP_DEBUG**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "semantic",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "fixed",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "notes",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Marketplace",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "debug",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

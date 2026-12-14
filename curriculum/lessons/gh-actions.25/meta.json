@@ -1,0 +1,27 @@
+{
+  "key": "gh-actions.25",
+  "title": "Using Marketplace actions safely: verified creators, versions, SHA pinning",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "Every uses line in a GitHub Actions workflow runs someone else's code with your token and secrets. You will learn what the verified creator badge does and does not tell you, what to check in action.yml and the source, and why a full commit SHA is safer than a movable tag like v4. You will also see how immutable releases fit in and how Dependabot keeps SHA-pinned actions up to date.",
+    "hashtags": [
+      "GitHubActions",
+      "DevSecOps"
+    ],
+    "tags": [
+      "pin GitHub Actions to commit SHA",
+      "GitHub Marketplace verified creator",
+      "action.yml metadata",
+      "Dependabot github-actions ecosystem",
+      "immutable actions",
+      "GitHub Actions supply chain security",
+      "GitHub Actions security",
+      "GH-200 exam",
+      "CI/CD security",
+      "GitHub Actions"
+    ]
+  }
+}

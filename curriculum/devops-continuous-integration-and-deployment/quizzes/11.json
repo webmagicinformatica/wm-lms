@@ -1,0 +1,116 @@
+{
+  "section": "GitHub Actions for the organization and enterprise",
+  "title": "GitHub Actions for the organization and enterprise: Section Quiz",
+  "questions": [
+    {
+      "question": "Your enterprise owner sets the Actions policy to allow only actions created by GitHub. An organization owner now wants one repository to use a third-party action. What happens?",
+      "options": [
+        "A repository admin can allow it in the repository's own Actions settings",
+        "The org owner can allow it, because org settings override the enterprise",
+        "The action is allowed, but only on self-hosted runners in that org",
+        "The org cannot allow it, because the enterprise policy limits the org"
+      ],
+      "correct_index": 3,
+      "explanation": "Policies flow down from enterprise to organization to repository, and a lower level can only be as strict or stricter than the level above it. Org settings do not override the enterprise policy, so the org owner cannot loosen it."
+    },
+    {
+      "question": "Your organization wants to allow actions created by GitHub and Marketplace actions from verified creators, and block every other action. Which Actions policy fits?",
+      "options": [
+        "Allow all actions and reusable workflows, then review new ones weekly",
+        "Allow only actions stored in repositories inside your own organization",
+        "Allow select actions, ticking the GitHub-created and verified options",
+        "Disable Actions for the org and enable it only in trusted repositories"
+      ],
+      "correct_index": 2,
+      "explanation": "The \"allow select actions\" policy has options for actions created by GitHub and for Marketplace actions by verified creators, and everything else is blocked unless you list it. Allowing only your own org's actions would block GitHub-created actions such as checkout."
+    },
+    {
+      "question": "Your organization turns on the policy that requires actions to be pinned to a full-length commit SHA. A workflow still uses `actions/checkout@v4`. What happens on its next run?",
+      "options": [
+        "The run succeeds, but shows a warning annotation on the `uses:` line",
+        "The run fails, because the action reference is not a full commit SHA",
+        "The run succeeds, and GitHub rewrites the tag to a SHA behind the scenes",
+        "Dependabot opens a pull request, and the run waits for it to merge"
+      ],
+      "correct_index": 1,
+      "explanation": "With SHA pinning required, any action referenced by a tag or branch is rejected and the run fails until you pin it to a full commit SHA. GitHub does not rewrite the reference for you, and the policy is enforced, not just a warning."
+    },
+    {
+      "question": "Your security team wants a scan workflow to pass before any pull request can merge, in every repository in the organization, without editing each repository. What do you use?",
+      "options": [
+        "An organization ruleset with a rule that requires the workflow to pass",
+        "An org workflow template that each team adds from New workflow",
+        "A runner group that only runs workflows containing the scan job",
+        "An org secret that each repository's workflow reads before merging"
+      ],
+      "correct_index": 0,
+      "explanation": "An organization-level ruleset can target many repositories and require a workflow to pass before merging, so it is enforced centrally. A workflow template is only a copy that teams may or may not add, so it enforces nothing."
+    },
+    {
+      "question": "Your team keeps a composite action in an internal repository. Workflows in other repositories in the organization fail because they cannot access it. What fixes this?",
+      "options": [
+        "Publish the action to the Marketplace as a private listing first",
+        "Make the action repository public so every workflow can reach it",
+        "Store a personal access token as a secret in each calling repository",
+        "Allow access from other repos in the action repo's Actions settings"
+      ],
+      "correct_index": 3,
+      "explanation": "An internal or private repository can share its actions by setting Access in its Actions settings to allow other repositories in the organization or enterprise. Making it public would work technically but exposes internal code that only needs to be shared inside the company."
+    },
+    {
+      "question": "The payments team has self-hosted runners that only the payments repositories should be able to use. What is the right control?",
+      "options": [
+        "Make the runners ephemeral so each one serves a single repository",
+        "Put the runners in a runner group limited to the payments repositories",
+        "Give the runners a `payments` label and ask the team to target it",
+        "Register the runners at enterprise level so the org cannot see them"
+      ],
+      "correct_index": 1,
+      "explanation": "Runner groups control which repositories may send jobs to the runners in them, so a group limited to the payments repositories enforces the rule. A label only helps a workflow pick a runner; it does not stop other repositories from using that label."
+    },
+    {
+      "question": "An organization secret `DEPLOY_KEY` has repository access set to selected repositories. A workflow in a newly created repository references it, and the value is empty. Why?",
+      "options": [
+        "The new repository is not in the secret's list of selected repositories",
+        "The workflow must request `secrets: write` in its permissions block",
+        "Org secrets are only available to workflows on the default branch",
+        "Org secrets can be read only by reusable workflows, not callers"
+      ],
+      "correct_index": 0,
+      "explanation": "With selected-repository access, only the repositories on the secret's list can read it, and a secret a workflow cannot access evaluates to an empty string. The `permissions` block controls the `GITHUB_TOKEN`, not access to org secrets."
+    },
+    {
+      "question": "A script creates an organization secret by calling the REST API directly, instead of using `gh secret set`. What must it do with the value before sending it?",
+      "options": [
+        "Send it as plain text, since the API call already uses HTTPS",
+        "Encode it in base64 so that GitHub can store it as a string",
+        "Encrypt it with the org's public key from the secrets API",
+        "Hash it with SHA-256 so that GitHub never stores the real value"
+      ],
+      "correct_index": 2,
+      "explanation": "The secrets API expects a value encrypted with the organization's (or repository's) public key, sent with that key's ID; `gh secret set` does this encryption for you. Hashing would not work, because the runner needs the real value back at run time."
+    },
+    {
+      "question": "A nightly scheduled workflow stopped running last week, and you suspect someone disabled it. Where do you find who did it and when?",
+      "options": [
+        "The org audit log, filtered with `action:workflows`",
+        "The Actions performance metrics view, sorted by failure rate",
+        "The Actions usage report, which lists minutes per workflow",
+        "The logs of the last scheduled run, in its final step"
+      ],
+      "correct_index": 0,
+      "explanation": "The audit log records workflow events such as disabling and enabling a workflow, with the actor and time, and you can filter it to the workflows category. Run logs only show what happened inside a run, and a disabled workflow produces no new runs to look at."
+    },
+    {
+      "question": "Your public repository uses the setting that requires approval for first-time contributors. A first-time contributor opens a pull request from a fork. What happens to its workflows?",
+      "options": [
+        "They are skipped completely until the pull request is merged",
+        "They wait until someone with write access approves the run",
+        "They run at once, but with a read-only token and no secrets",
+        "They run only on self-hosted runners picked by a maintainer"
+      ],
+      "correct_index": 1,
+      "explanation": "With this setting, workflow runs from a first-time contributor's fork pull request stay pending until a maintainer with write access approves them. Running at once with a read-only token is what happens for contributors who do not need approval, so it is not the case here."
+    }
+  ]
+}

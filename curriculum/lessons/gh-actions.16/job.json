@@ -1,0 +1,493 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-cd42e1d23eb4",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Caching dependencies the right way",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Caching dependencies the right way | CI/CD with GitHub Actions",
+    "description": "You will understand how GitHub Actions caches work: how a cache key built with hashFiles on your lock file decides when a cache is reused, and how restore-keys give a useful partial hit. You will also see the built-in caching in setup-node and setup-python, how cache access is scoped by branch, why secrets never belong in a cache, and when to use a cache instead of an artifact.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #CICD #WebMagicInformatica",
+    "tags": [
+      "actions/cache restore-keys",
+      "hashFiles cache key",
+      "setup-node cache npm",
+      "setup-python cache pip",
+      "GitHub Actions dependency caching",
+      "cache vs artifact",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD pipeline speed",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-caching-dependencies",
+    "title": "Caching dependencies the right way",
+    "subtitle": "Faster installs with good keys, and no stale caches",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your workflow passes, but every run spends a long time on one step: installing the same dependencies it installed on the last run."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Caching lets a run reuse those downloads. Done well, the install step gets much shorter. Done badly, you get stale packages, or a cache that never hits."
+      },
+      {
+        "id": "w1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "A cache is a set of files that one run saves and a later run restores, so it doesn't have to download them again."
+      },
+      {
+        "id": "w2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Each cache is stored under a key, a string you build. A later run looks for that key to find the files."
+      },
+      {
+        "id": "w3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "The cache action restores the files during the job. When the job succeeds, and there was no exact match, a post step saves the files under the key."
+      },
+      {
+        "id": "w4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "One rule matters most. A cache can be missing at any time, so your workflow must still work without it. It only makes things faster."
+      },
+      {
+        "id": "k1",
+        "scene": "keys",
+        "emo": "calm",
+        "text": "A good key changes exactly when your dependencies change. Your lock file, such as package-lock.json, records the exact versions you install.",
+        "say": "A good key changes exactly when your dependencies change. Your lock file, such as package lock dot Jason, records the exact versions you install."
+      },
+      {
+        "id": "k2",
+        "scene": "keys",
+        "emo": "calm",
+        "text": "The hashFiles function turns the contents of matching files into one hash. Add the operating system and a name, and that becomes the key.",
+        "say": "The hash files function turns the contents of matching files into one hash. Add the operating system and a name, and that becomes the key."
+      },
+      {
+        "id": "k3",
+        "scene": "keys",
+        "emo": "calm",
+        "text": "If a cache with that exact key exists, it's a cache hit. The files are restored, and the step's cache-hit output is true."
+      },
+      {
+        "id": "k4",
+        "scene": "keys",
+        "emo": "calm",
+        "text": "If not, the action tries your restore keys in order. Each one is a prefix, matched against the start of saved keys."
+      },
+      {
+        "id": "k5",
+        "scene": "keys",
+        "emo": "calm",
+        "text": "The newest match is restored. That's a partial hit: the install only fetches what changed, and a fresh cache is saved under the new key."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a cache step for an npm project. The path is npm's download folder in your home directory, not node_modules.",
+        "say": "Here's a cache step for an npm project. The path is npm's download folder in your home directory, not node modules."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The key joins the runner's operating system, the word npm, and a hash of every package-lock.json file. The restore key is the same string without the hash.",
+        "say": "The key joins the runner's operating system, the word npm, and a hash of every package lock dot Jason file. The restore key is the same string without the hash."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then npm ci installs from the lock file, reading the restored downloads instead of fetching them from the network.",
+        "say": "Then npm C I installs from the lock file, reading the restored downloads instead of fetching them from the network."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Compare the install step in a run before and after. Your exact times depend on the project, but the warm run should be clearly shorter."
+      },
+      {
+        "id": "b1",
+        "scene": "builtin",
+        "emo": "calm",
+        "text": "You often don't need a separate cache step. The setup-node action has a cache input that accepts npm, yarn or pnpm.",
+        "say": "You often don't need a separate cache step. The setup node action has a cache input that accepts npm, yarn or p n p m."
+      },
+      {
+        "id": "b2",
+        "scene": "builtin",
+        "emo": "calm",
+        "text": "The setup-python action does the same for pip, pipenv and poetry.",
+        "say": "The setup python action does the same for pip, pip env and poetry."
+      },
+      {
+        "id": "b3",
+        "scene": "builtin",
+        "emo": "calm",
+        "text": "Both build the key from your lock file for you. Use the cache action directly when you need a custom path or key."
+      },
+      {
+        "id": "s1",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "Caches are scoped by branch. A run can restore caches made on its own branch, or on the default branch, such as main."
+      },
+      {
+        "id": "s2",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "A pull request run can also restore caches from its base branch. But one feature branch can't read a cache made on another."
+      },
+      {
+        "id": "s3",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "Anyone with read access can open a pull request that restores caches. So never put secrets or tokens in a cached path."
+      },
+      {
+        "id": "s4",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "Unused caches are also removed after a while, and each repository has a size limit. Check the current documentation for the numbers."
+      },
+      {
+        "id": "c1",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "Caches and artifacts both store files, so they're easy to mix up. A cache speeds up later runs. An artifact keeps what a run produced."
+      },
+      {
+        "id": "c2",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "A cache can be evicted at any time. An artifact stays for its retention period, which defaults to ninety days.",
+        "cap": "A cache can be evicted at any time. An artifact stays for its retention period, which defaults to 90 days."
+      },
+      {
+        "id": "c3",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "So cache what you could download again. Keep builds and test reports as artifacts. And note that caches are found by key, artifacts by name."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You add a new package, so your lock file changes. Your cache step has a restore key. What happens on the next run?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. The exact key misses, so the restore key loads the newest older cache. Then a new cache is saved under the new key."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, build the key from the operating system and a hash of your lock file, so it changes only when dependencies change."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Add restore keys, so a missed key still starts from a close older cache."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Use the cache input in setup-node or setup-python when it fits. And remember: a cache makes runs faster, while an artifact keeps what you need.",
+        "say": "Use the cache input in setup node or setup python when it fits. And remember: a cache makes runs faster, while an artifact keeps what you need."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on one of your own workflows: time a cold run, add a cache, and compare the install step on the next run."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Caching dependencies the right way",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What a cache does",
+        "items": [
+          "A cache is **saved files** reused by later runs",
+          "Found by a **key** you choose",
+          "Restored in the job, **saved** at the end",
+          "A **speed-up**, never a requirement"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "saves",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "stored",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "post",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "missing",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "keys",
+        "template": "diagram",
+        "title": "How a key is matched",
+        "items": [
+          "Lock file -> hashFiles: file contents",
+          "hashFiles -> Exact key: OS + name + hash",
+          "Exact key -> Cache hit: found",
+          "Exact key -> restore-keys: not found",
+          "restore-keys -> Newest prefix match: partial hit"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "lock",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "operating",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "exists",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "tries",
+            "action": "show"
+          },
+          {
+            "line": "k5",
+            "keyword": "partial",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A cache step for npm",
+        "items": [
+          "**path**: npm's download folder",
+          "**key**: OS + lock file hash",
+          "**restore-keys**: prefix fallback"
+        ],
+        "code": "- uses: actions/cache@v4\n  id: npm-cache\n  with:\n    path: ~/.npm\n\n    key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}\n    restore-keys: |\n      ${{ runner.os }}-npm-\n\n- run: npm ci",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "path",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "joins",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "installs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "builtin",
+        "template": "bullets",
+        "title": "Built-in caching in setup actions",
+        "items": [
+          "`setup-node`: **cache: npm**, yarn or pnpm",
+          "`setup-python`: **cache: pip**, pipenv or poetry",
+          "Key built from your **lock file** for you"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "input",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "same",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "build",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "template": "bullets",
+        "title": "Who can restore which cache",
+        "items": [
+          "A run restores caches from its **own branch**",
+          "Or from the **default branch**",
+          "Pull requests can also use the **base branch**",
+          "Never cache **secrets** or tokens"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "own",
+            "action": "show"
+          },
+          {
+            "line": "s1",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "base",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "secrets",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "versus",
+        "template": "compare",
+        "title": "Cache vs artifact",
+        "items": [
+          "Cache | Artifact",
+          "Speeds up later runs | Keeps what a run produced",
+          "Can be evicted any time | Kept for a retention period",
+          "Things you can download again | Builds and test reports",
+          "Found by key | Found by name"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "speeds",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "evicted",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "download",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "key",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your lock file changed and a restore key is set. What happens on the next run?",
+        "items": [
+          "The old cache is overwritten under its old key",
+          "An older cache is restored as a partial hit",
+          "The job fails because the exact key is missing",
+          "Caching is skipped until the lock file is reverted"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "exact",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Build keys from **OS + lock file hash**",
+          "**restore-keys** give a partial hit",
+          "Use the **cache** input in setup actions",
+          "Cache to **go faster**, artifact to **keep**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "build",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "restore",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "input",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "remember",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

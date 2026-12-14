@@ -1,0 +1,116 @@
+{
+  "section": "Real pipelines: containers, IaC and releases",
+  "title": "Real pipelines: containers, IaC and releases: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team pushes every merge to main as `ghcr.io/my-org/octo-app:latest` and nothing else. Production starts failing, and nobody can tell which commit is running. Which tagging change fixes this?",
+      "options": [
+        "Tag each image with its build date and time instead of `latest`",
+        "Push the same `latest` image to a second registry as a backup",
+        "Tag each image with the commit SHA, plus a semver tag on releases",
+        "Keep only `latest`, but rebuild and push it again every night"
+      ],
+      "correct_index": 2,
+      "explanation": "A SHA tag ties every image to exactly one commit, and a semver tag marks each release, so you always know what is running. A date tag is unique too, but it does not tell you which commit the image was built from."
+    },
+    {
+      "question": "A workflow sets `permissions: contents: read` for the job. The step that pushes the image to GitHub Container Registry fails with a permission error. What is the right fix?",
+      "options": [
+        "Add `packages: write` to the job's `permissions` block",
+        "Change `contents: read` to `contents: write` for the job",
+        "Add `id-token: write` so the job can sign in to GHCR",
+        "Add `actions: write` so the workflow can upload images"
+      ],
+      "correct_index": 0,
+      "explanation": "Pushing to GHCR with `GITHUB_TOKEN` needs the `packages: write` permission. `contents: write` lets the token change repository content such as commits and releases, not packages."
+    },
+    {
+      "question": "You want a job to sign in to GitHub Container Registry without creating any secret yourself. Which `docker/login-action` settings do this?",
+      "options": [
+        "registry `ghcr.io`, username `${{ github.actor }}`, password `${{ vars.GITHUB_TOKEN }}`",
+        "registry `docker.io`, username `${{ github.actor }}`, password `${{ secrets.GITHUB_TOKEN }}`",
+        "registry `ghcr.io`, username `${{ github.repository }}`, password `${{ github.sha }}`",
+        "registry `ghcr.io`, username `${{ github.actor }}`, password `${{ secrets.GITHUB_TOKEN }}`"
+      ],
+      "correct_index": 3,
+      "explanation": "GHCR lives at `ghcr.io`, and the automatic `GITHUB_TOKEN` is read through the `secrets` context, so no extra secret is needed. Reading it from `vars` fails because the token is not a configuration variable."
+    },
+    {
+      "question": "A teammate opens a pull request that changes Terraform files. In a plan-on-PR, apply-on-merge setup, what should the pipeline do on that pull request?",
+      "options": [
+        "Run `terraform plan` and post its output as a comment on the PR",
+        "Run `terraform fmt` and commit the formatted files back to the PR",
+        "Run `terraform apply` at once so reviewers can check the live result",
+        "Skip Terraform on the PR and run plan and apply together after merge"
+      ],
+      "correct_index": 0,
+      "explanation": "Posting the plan as a PR comment lets reviewers see exactly what will change before anything is applied. Running apply on the PR would change real infrastructure before the change is reviewed and merged."
+    },
+    {
+      "question": "Your Terraform apply job runs on merge to main. Your lead asks you to put it behind a `production` environment with a required reviewer. What does this gate add?",
+      "options": [
+        "A person must approve before the change touches real infrastructure",
+        "Terraform gets permission to read the remote state file from storage",
+        "The apply job can run without needing any cloud credentials at all",
+        "The plan is recomputed on a larger runner so it is more accurate"
+      ],
+      "correct_index": 0,
+      "explanation": "A required reviewer pauses the job until someone approves, so a merged change cannot alter live infrastructure without a final human check. Access to remote state comes from the job's credentials, not from the approval gate."
+    },
+    {
+      "question": "Your team wants about one in twenty users to get the new version first, and to widen it only if error rates stay low. Which deployment strategy fits?",
+      "options": [
+        "Blue/green: keep two full environments and switch all traffic at once",
+        "Rolling: replace servers in batches until every one runs the new version",
+        "Canary: send a small share of traffic to the new version, then grow it",
+        "Manual: deploy to every server at once and watch the dashboards closely"
+      ],
+      "correct_index": 2,
+      "explanation": "A canary release exposes a small share of real traffic to the new version and increases it as metrics stay healthy. Blue/green also lowers risk, but it moves all traffic in one switch rather than gradually."
+    },
+    {
+      "question": "You use blue/green deployment. Minutes after switching traffic to green, you find a serious bug. What is the fastest safe rollback?",
+      "options": [
+        "Ask users to clear their caches while you hotfix the green environment",
+        "Revert the commit, rebuild the image and wait for the full pipeline to redeploy",
+        "Delete the green environment and restore blue from last night's backup",
+        "Point traffic back to blue, which is still running the previous version"
+      ],
+      "correct_index": 3,
+      "explanation": "In blue/green, the old environment stays running, so switching traffic back is quick and needs no rebuild. Reverting and redeploying also works, but it is much slower while users are hitting the bug."
+    },
+    {
+      "question": "You want a workflow that pushes the semver image and creates a GitHub Release whenever someone pushes a tag such as `v1.2.0`. Which trigger fits?",
+      "options": [
+        "`on: pull_request` with `tags: ['v*']`",
+        "`on: push` with `tags: ['v*']`",
+        "`on: push` with `branches: ['v*']`",
+        "`on: release` with `types: [published]`"
+      ],
+      "correct_index": 1,
+      "explanation": "A `push` event with a `tags` filter runs when a matching tag is pushed. The `release` trigger only fires after a release already exists, but this workflow is the one that creates the release."
+    },
+    {
+      "question": "A release job runs `gh release create v1.2.0 --generate-notes`. What will the generated release notes contain?",
+      "options": [
+        "The complete diff of every file changed since the previous tag",
+        "Merged pull requests and new contributors since the previous release",
+        "The text of the README file as it stood at the tagged commit",
+        "The logs of the workflow run that built and published the release"
+      ],
+      "correct_index": 1,
+      "explanation": "Generated release notes summarise the pull requests merged and the contributors since the previous release. They are a readable summary, not a full file diff."
+    },
+    {
+      "question": "On merge to main, your pipeline must run the tests, then build and push the image, then deploy behind an approval. Which `needs` layout is right?",
+      "options": [
+        "`test` first, then `deploy` needing test, then `build` needing deploy",
+        "`test` first, then `build` needing test, then `deploy` needing build",
+        "`build`, `test` and `deploy` all in parallel with no `needs` at all",
+        "`deploy` first, then `test` needing deploy, then `build` needing test"
+      ],
+      "correct_index": 1,
+      "explanation": "Each job should depend on the one before it, so nothing is built from failing code and nothing is deployed before the image exists. Without `needs`, jobs run in parallel, so deploy could start before the tests finish."
+    }
+  ]
+}

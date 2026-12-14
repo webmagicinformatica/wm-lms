@@ -1,0 +1,452 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-ed7aa58a5774",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "GitHub-hosted runners: images, preinstalled tools and setup-* actions",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "GitHub-hosted runners: images, preinstalled tools and setup-* actions | CI/CD with GitHub Actions",
+    "description": "GitHub-hosted runners start every job on a fresh machine built from an image, and the ubuntu-latest, windows-latest and macos-latest labels move to newer images over time. You will see where to find the installed software, how the toolcache and setup actions such as setup-node pin a language version, how to install extra packages at runtime, and when larger runners make sense.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub-hosted runners",
+      "ubuntu-latest runner image",
+      "actions runner-images",
+      "setup-node action",
+      "GitHub Actions toolcache",
+      "larger runners GitHub",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-hosted-runner-images",
+    "title": "GitHub-hosted runners: images, preinstalled tools and setup-* actions",
+    "subtitle": "Know what is on the machine, and pin what matters",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your workflow passed yesterday. Today it fails, and nobody changed the code. The log says a tool is a different version than before."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Very often the cause is the machine itself. Let's look at what GitHub-hosted runners contain, how their images change, and how you pin what matters."
+      },
+      {
+        "id": "c1",
+        "scene": "labels",
+        "emo": "calm",
+        "text": "A GitHub-hosted runner is a fresh virtual machine that GitHub creates for one job and deletes afterwards. It starts from an image with many tools already installed."
+      },
+      {
+        "id": "c2",
+        "scene": "labels",
+        "emo": "calm",
+        "text": "You choose the image with the runs-on label. Labels such as ubuntu-latest, windows-latest and macos-latest point to the image GitHub currently treats as the default.",
+        "say": "You choose the image with the runs-on label. Labels such as ubuntu latest, windows latest and mac O S latest point to the image GitHub currently treats as the default."
+      },
+      {
+        "id": "c3",
+        "scene": "labels",
+        "emo": "calm",
+        "text": "That word latest does not mean a fixed version. When GitHub moves a label to a newer image, your next run gets a new operating system and new tools, with no change to your files."
+      },
+      {
+        "id": "c4",
+        "scene": "labels",
+        "emo": "calm",
+        "text": "This has happened before. The windows-latest label moved to Windows Server twenty twenty-five. And the Ubuntu twenty oh four image was retired, so jobs that still asked for it could no longer run.",
+        "cap": "This has happened before. The windows-latest label moved to Windows Server 2025. And the Ubuntu 20.04 image was retired, so jobs that still asked for it could no longer run."
+      },
+      {
+        "id": "c5",
+        "scene": "labels",
+        "emo": "calm",
+        "text": "If you need stability, pin a version label such as ubuntu twenty-four oh four. Pinned images also retire one day, so read the image release notes and announcements.",
+        "cap": "If you need stability, pin a version label such as ubuntu-24.04. Pinned images also retire one day, so read the image release notes and announcements."
+      },
+      {
+        "id": "i1",
+        "scene": "installed",
+        "emo": "calm",
+        "text": "So how do you know what is on the machine? Open any run and expand the Set up job step. It shows the image name, its version and a link to the included software."
+      },
+      {
+        "id": "i2",
+        "scene": "installed",
+        "emo": "calm",
+        "text": "The full lists live in the runner-images repository on GitHub, one per image, with release notes for every image version."
+      },
+      {
+        "id": "i3",
+        "scene": "installed",
+        "emo": "calm",
+        "text": "Language runtimes such as Node, Python, Go and Java sit in a folder called the toolcache. It holds a few versions of each, and one of them is the default.",
+        "say": "Language runtimes such as Node, Python, Go and Java sit in a folder called the tool cache. It holds a few versions of each, and one of them is the default."
+      },
+      {
+        "id": "s1",
+        "scene": "setup",
+        "emo": "calm",
+        "text": "The setup actions, such as setup-node and setup-python, let you pick a version on purpose instead of taking the default."
+      },
+      {
+        "id": "s2",
+        "scene": "setup",
+        "emo": "calm",
+        "text": "You ask for a version, for example Node twenty-two. The action looks in the toolcache first. If that version is there, it uses it straight away.",
+        "cap": "You ask for a version, for example Node 22. The action looks in the toolcache first. If that version is there, it uses it straight away.",
+        "say": "You ask for a version, for example Node twenty-two. The action looks in the tool cache first. If that version is there, it uses it straight away."
+      },
+      {
+        "id": "s3",
+        "scene": "setup",
+        "emo": "calm",
+        "text": "If it is not there, the action downloads it. Either way, it puts that version on the PATH, so every later step in the job uses it."
+      },
+      {
+        "id": "s4",
+        "scene": "setup",
+        "emo": "calm",
+        "text": "Many setup actions can also cache your dependencies. With setup-node, you set the cache input to npm."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here is a job that puts this together. It pins the image with ubuntu twenty-four oh four instead of the moving latest label.",
+        "cap": "Here is a job that puts this together. It pins the image with ubuntu-24.04 instead of the moving latest label."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Next come checkout and setup-node. The node-version input asks for Node twenty-two, and the cache input reuses npm downloads between runs.",
+        "cap": "Next come checkout and setup-node. The node-version input asks for Node 22, and the cache input reuses npm downloads between runs."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Last, a system package your tests need. Hosted Linux runners give you sudo without a password, so apt-get install works. On Windows you use choco, and on macOS, brew.",
+        "say": "Last, a system package your tests need. Hosted Linux runners give you sudo without a password, so apt get install works. On Windows you use choco, and on mac O S, brew."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Remember that each job starts on a fresh machine, so a runtime install costs time on every run. Keep it small, or move a heavy toolchain into a container image."
+      },
+      {
+        "id": "l1",
+        "scene": "larger",
+        "emo": "calm",
+        "text": "Sometimes the standard machine is simply too small or too slow for your build. That is what larger runners are for."
+      },
+      {
+        "id": "l2",
+        "scene": "larger",
+        "emo": "calm",
+        "text": "A larger runner is still hosted by GitHub, but with more CPU and memory, and options such as GPUs, Arm machines and static IP ranges.",
+        "say": "A larger runner is still hosted by GitHub, but with more CPU and memory, and options such as G P Us, Arm machines and static I P ranges."
+      },
+      {
+        "id": "l3",
+        "scene": "larger",
+        "emo": "calm",
+        "text": "They need a GitHub Team or Enterprise Cloud plan. An admin creates them and controls access with runner groups, and they are billed by the minute, even for public repositories."
+      },
+      {
+        "id": "l4",
+        "scene": "larger",
+        "emo": "calm",
+        "text": "You target one in runs-on by the name the admin gave it. For current sizes and rates, check the documentation and the pricing page."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A job on ubuntu-latest starts failing because a tool version changed, but nobody edited the workflow. What is the most likely cause?",
+        "say": "Quick question. A job on ubuntu latest starts failing because a tool version changed, but nobody edited the workflow. What is the most likely cause?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. The latest label moved to a newer image. Pinning the image label and the tool versions makes the job predictable again."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, latest labels move to newer images, and old images retire. Pin a version label when stability matters."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The Set up job log and the runner-images repository tell you exactly what is installed."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Setup actions take a version from the toolcache or download it, and put it on the PATH.",
+        "say": "Setup actions take a version from the tool cache or download it, and put it on the PATH."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Install extras with apt-get, choco or brew, and use larger runners when you need more power.",
+        "say": "Install extras with apt get, choco or brew, and use larger runners when you need more power."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you rely on a tool in a workflow, open the Set up job log once and check which image and version you really got."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "GitHub-hosted runners: images, preinstalled tools and setup-* actions",
+        "items": [
+          "Know what is on the machine, and pin what matters"
+        ],
+        "cues": []
+      },
+      {
+        "id": "labels",
+        "template": "bullets",
+        "title": "Images and the latest label",
+        "items": [
+          "A fresh **virtual machine** per job",
+          "`runs-on` picks the **image**",
+          "`-latest` labels **move** over time",
+          "Old images are **retired**",
+          "Pin a version label for **stability**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "virtual",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "choose",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "moves",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "retired",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "pin",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "installed",
+        "template": "bullets",
+        "title": "Finding what is installed",
+        "items": [
+          "**Set up job** log: image name and version",
+          "**runner-images** repo: software lists and notes",
+          "**Toolcache**: preinstalled language versions"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "expand",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "repository",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "folder",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "setup",
+        "template": "diagram",
+        "title": "How a setup action picks a version",
+        "items": [
+          "Workflow -> setup-node: node-version 22",
+          "setup-node -> Toolcache: found?",
+          "setup-node -> Download: if missing",
+          "setup-node -> PATH: add version"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "ask",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "downloads",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "PATH",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Pin the image, the runtime and the extras",
+        "items": [
+          "Pin the **image** label",
+          "**setup-node** pins the runtime",
+          "Runtime installs repeat **every run**"
+        ],
+        "code": "jobs:\n  test:\n    runs-on: ubuntu-24.04\n\n    steps:\n      - uses: actions/checkout@v5\n      - uses: actions/setup-node@v5\n        with:\n          node-version: 22\n          cache: npm\n\n      - run: sudo apt-get update && sudo apt-get install -y graphviz\n      - run: npm ci\n      - run: npm test",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "pins",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "checkout",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "package",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "larger",
+        "template": "compare",
+        "title": "Standard vs larger runners",
+        "items": [
+          "Standard runner | Larger runner",
+          "Fixed size per OS | More CPU and memory",
+          "Any account | Team or Enterprise Cloud",
+          "Free for public repos | Billed even when public",
+          "Standard labels | Name set by an admin"
+        ],
+        "cues": [
+          {
+            "line": "l2",
+            "keyword": "memory",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "Team",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "billed",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "name",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A job on ubuntu-latest fails after a tool version changed. Nobody edited the workflow. Why?",
+        "items": [
+          "The repository ran out of Actions minutes",
+          "The latest label moved to a newer image",
+          "A re-run cleared the runner's toolcache"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "answer",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`-latest` labels **move**; old images retire",
+          "**Set up job** log and runner-images show what is installed",
+          "**setup-*** actions use the toolcache or download",
+          "Install extras at runtime; use **larger runners** for power"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "latest",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "log",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Setup",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Install",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

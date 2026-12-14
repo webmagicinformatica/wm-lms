@@ -1,0 +1,485 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-4dceaca02bfc",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Starter workflow vs reusable workflow vs composite action: which one, when",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Starter workflow vs reusable workflow vs composite action: which one, when",
+    "description": "GitHub Actions offers three ways to share workflow logic: starter workflows you copy, reusable workflows you call at the job level, and composite actions that package steps. You will see where each one plugs in, how updates reach you through branches, major tags or pinned SHAs, and how to choose the right one for a scenario.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #CICD #WebMagicInformatica",
+    "tags": [
+      "starter workflow vs reusable workflow vs composite action",
+      "reusable workflow workflow_call",
+      "composite action",
+      "GitHub workflow templates",
+      "GitHub Actions reuse",
+      "GH-200 exam prep",
+      "GitHub Actions",
+      "CI/CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-starter-reusable-composite",
+    "title": "Starter workflow vs reusable workflow vs composite action: which one, when",
+    "subtitle": "Copy, call or encapsulate, and how updates reach you",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You have ten repositories, and every one of them runs the same lint and test steps. You fix a bug in one copy, and nine copies still have it."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "GitHub Actions gives you three ways to share that work. Here's how they differ, and how to pick the right one."
+      },
+      {
+        "id": "c1",
+        "scene": "three",
+        "emo": "calm",
+        "text": "A starter workflow is a template. When you pick it on the New workflow page, GitHub copies the file into your repository, and from then on it's yours."
+      },
+      {
+        "id": "c2",
+        "scene": "three",
+        "emo": "calm",
+        "text": "A reusable workflow is a workflow that other workflows call. It declares the workflow_call trigger, and its jobs run as part of the caller's run.",
+        "say": "A reusable workflow is a workflow that other workflows call. It declares the workflow call trigger, and its jobs run as part of the caller's run."
+      },
+      {
+        "id": "c3",
+        "scene": "three",
+        "emo": "calm",
+        "text": "A composite action is a set of steps packaged in an action dot yml file. Any job can use it as a single step.",
+        "cap": "A composite action is a set of steps packaged in an action.yml file. Any job can use it as a single step.",
+        "say": "A composite action is a set of steps packaged in an action dot Y M L file. Any job can use it as a single step."
+      },
+      {
+        "id": "c4",
+        "scene": "three",
+        "emo": "calm",
+        "text": "So the short version is copy, call, and encapsulate. Many questions about this topic come down to those three words."
+      },
+      {
+        "id": "l1",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "Let's place each one in a workflow. A starter workflow plugs in once, at the moment you create the file. After that, there's no link back to the template."
+      },
+      {
+        "id": "l2",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "A reusable workflow plugs in at the job level. The calling job has a uses key that points to the file, and no runs-on or steps of its own.",
+        "say": "A reusable workflow plugs in at the job level. The calling job has a uses key that points to the file, and no runs on or steps of its own."
+      },
+      {
+        "id": "l3",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "A composite action plugs in at the step level. It's one step inside a job, next to checkout or any other action."
+      },
+      {
+        "id": "l4",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "Because it's only steps, it runs on the caller's runner. A reusable workflow chooses its own runner with runs-on.",
+        "say": "Because it's only steps, it runs on the caller's runner. A reusable workflow chooses its own runner with runs on."
+      },
+      {
+        "id": "u1",
+        "scene": "updates",
+        "emo": "calm",
+        "text": "Now, when the shared version changes, a starter workflow gives you nothing. Your copy stays as it was, and over time the copies drift apart."
+      },
+      {
+        "id": "u2",
+        "scene": "updates",
+        "emo": "calm",
+        "text": "Reusable workflows and composite actions are different. You reference them with a ref after an at sign, and each run uses whatever that ref points to."
+      },
+      {
+        "id": "u3",
+        "scene": "updates",
+        "emo": "calm",
+        "text": "If the ref is a branch, or a major tag like v1 that the owner moves forward, callers get the fixes without editing anything.",
+        "say": "If the ref is a branch, or a major tag like vee one that the owner moves forward, callers get the fixes without editing anything."
+      },
+      {
+        "id": "u4",
+        "scene": "updates",
+        "emo": "calm",
+        "text": "If the ref is a full commit SHA, nothing changes until you update the pin yourself. That's slower, but it's the safest choice for code you don't control."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's one caller that uses both. The test job has no steps. Its uses line points to a reusable workflow in another repository, pinned to v1.",
+        "say": "Here's one caller that uses both. The test job has no steps. Its uses line points to a reusable workflow in another repository, pinned to vee one."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The with block passes an input, the Node version. The reusable workflow chooses the runner and runs its own jobs."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The lint job is an ordinary job with its own runner. Its second step uses a composite action, which might install tools and set up a cache in several steps."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "On the run page, the test job shows the reusable workflow's jobs, while the composite action shows as one step inside the lint job."
+      },
+      {
+        "id": "m1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "These two get mixed up the most, so put them side by side. One is called as a job, the other is used as a step, and each gets its runner differently."
+      },
+      {
+        "id": "m2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Secrets differ too. A caller passes secrets to a reusable workflow, by name or with secrets inherit. A composite action can't read secrets itself, so you pass values in as inputs."
+      },
+      {
+        "id": "m3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "And in the logs, a reusable workflow shows up as separate jobs, while a composite action shows up as a single step."
+      },
+      {
+        "id": "w1",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "So how do you choose? If teams need a good starting point that they'll change for their own needs, offer a starter workflow."
+      },
+      {
+        "id": "w2",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "If you want one pipeline that runs the same way in every repository, with its own jobs, runners and environments, call a reusable workflow."
+      },
+      {
+        "id": "w3",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "If the same few steps keep appearing inside many different jobs, package them as a composite action."
+      },
+      {
+        "id": "w4",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "And you don't have to pick only one. A reusable workflow can use composite actions inside its jobs."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your security team wants every repository to run the same scan job, and fixes should reach all of them without editing each repository. Which option fits?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is a reusable workflow pinned to a major tag. It runs whole jobs, and fixes reach callers when the tag moves. A starter workflow is copied once, so later fixes never arrive."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "To recap: a starter workflow is copied once, and later changes to the template never reach your copy."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A reusable workflow is called at the job level and chooses its own runner, while a composite action runs as steps inside your job."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Both follow the ref you pin. A branch or major tag moves forward, and a full commit SHA stays fixed."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "The next time you're about to copy a workflow into another repository, ask first: should this be copied, called, or packaged as steps?"
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Starter workflow vs reusable workflow vs composite action",
+        "items": [
+          "Copy, call or encapsulate, and how updates reach you"
+        ],
+        "cues": []
+      },
+      {
+        "id": "three",
+        "template": "bullets",
+        "title": "Three ways to reuse",
+        "items": [
+          "Starter workflow: **copy** a whole file",
+          "Reusable workflow: **call** whole jobs",
+          "Composite action: **package** steps",
+          "Short version: copy, call, **encapsulate**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "copies",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "reusable",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "composite",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "short",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "levels",
+        "template": "diagram",
+        "title": "Where each one plugs in",
+        "items": [
+          "Workflow template -> Your repo: copied once",
+          "Caller job -> Reusable workflow: called at job level",
+          "Caller step -> Composite action: one step in the job",
+          "Composite action -> Caller's runner"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "once",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "job",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "step",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "runner",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "updates",
+        "template": "bullets",
+        "title": "How changes reach you",
+        "items": [
+          "Starter: **no updates** after the copy",
+          "Others follow the **ref** you pin",
+          "Branch or major tag: **moves** forward",
+          "Full commit SHA: **stays** fixed"
+        ],
+        "cues": [
+          {
+            "line": "u1",
+            "keyword": "nothing",
+            "action": "show"
+          },
+          {
+            "line": "u2",
+            "keyword": "ref",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "u4",
+            "keyword": "full",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "One caller, two kinds of reuse",
+        "items": [
+          "`test`: calls a **reusable workflow**",
+          "`lint`: uses a **composite action** as a step"
+        ],
+        "code": "jobs:\n  test:\n    uses: my-org/ci-shared/.github/workflows/node-test.yml@v1\n    with:\n      node-version: '20'\n\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n      - uses: my-org/setup-tools@v1\n      - run: npm run lint",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "test",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "lint",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Reusable workflow vs composite action",
+        "items": [
+          "Reusable workflow | Composite action",
+          "Called as a job | Used as a step",
+          "Sets its own runner | Runs on the caller's runner",
+          "Receives secrets directly | Gets values through inputs",
+          "Shows as separate jobs | Shows as one step"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "job",
+            "action": "show"
+          },
+          {
+            "line": "m1",
+            "keyword": "runner",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Secrets",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "logs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "choose",
+        "template": "bullets",
+        "title": "Which one, when",
+        "items": [
+          "A **starting point** to customise: starter workflow",
+          "One **pipeline**, same everywhere: reusable workflow",
+          "Steps **repeated** in many jobs: composite action",
+          "They **combine** well"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "starting",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "pipeline",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "steps",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "only",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Every repo must run the same scan job, and fixes must reach all repos without edits. Which fits?",
+        "items": [
+          "A starter workflow from an org template",
+          "A reusable workflow pinned to a major tag",
+          "A composite action pinned to a full SHA",
+          "A workflow file copied into each repository"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "reusable",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Starter workflow: **copied**, no later updates",
+          "Reusable workflow: **called** at the job level",
+          "Composite action: **steps** inside your job",
+          "Branch or tag moves; a full **SHA** stays fixed"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "copied",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "reusable",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "composite",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "ref",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

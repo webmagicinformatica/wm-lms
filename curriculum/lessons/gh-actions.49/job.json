@@ -1,0 +1,509 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-766e33d48921",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Actions policies: allow and deny lists, and required reviewers for actions",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Actions policies: allow and deny lists, and required reviewers for actions",
+    "description": "Actions policies let administrators control which actions and reusable workflows can run in an enterprise, organization or repository. You will see how the three policy levels cascade, how allow and block patterns work, and why requiring SHA pinning matters. You will also see how approval for fork pull request workflows protects public repositories.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions policies",
+      "allowed actions and reusable workflows",
+      "SHA pinning GitHub Actions",
+      "fork pull request workflow approval",
+      "GitHub Actions enterprise settings",
+      "GH-200 exam",
+      "GitHub Actions security",
+      "CI/CD security",
+      "GitHub Actions",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-actions-policies",
+    "title": "Actions policies: allow and deny lists, and required reviewers for actions",
+    "subtitle": "Decide which actions run, how they are pinned, and when outsiders need approval",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A developer on your team finds a handy action online and adds one line to a workflow. That code now runs with access to your repository and its secrets, and nobody reviewed it."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Actions policies let administrators decide which actions and reusable workflows may run at all. They also decide when code from outside contributors needs a person's approval first."
+      },
+      {
+        "id": "l1",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "Policies can be set at three levels: the enterprise, the organization and the repository."
+      },
+      {
+        "id": "l2",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "An enterprise policy applies to every organization inside it. An organization admin can choose a stricter setting, but never a looser one."
+      },
+      {
+        "id": "l3",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "The same rule applies one level down. A repository admin can tighten the organization's policy for one repository, but can't open it up."
+      },
+      {
+        "id": "l4",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "In the web interface, the organization and repository settings are under Settings, then Actions, then General. For an enterprise, they're on the enterprise's Policies page, under Actions."
+      },
+      {
+        "id": "l5",
+        "scene": "levels",
+        "emo": "calm",
+        "text": "When a higher level has already decided, the lower level's setting appears locked."
+      },
+      {
+        "id": "p1",
+        "scene": "options",
+        "emo": "calm",
+        "text": "At organization level, the policy offers a short list of choices. The most open is to allow all actions and reusable workflows, from anywhere."
+      },
+      {
+        "id": "p2",
+        "scene": "options",
+        "emo": "calm",
+        "text": "The strictest useful choice allows only actions and reusable workflows stored in repositories that your own organization, or your enterprise, owns."
+      },
+      {
+        "id": "p3",
+        "scene": "options",
+        "emo": "calm",
+        "text": "The middle choice allows your own, plus selected outside ones. You can tick actions created by GitHub, actions from Marketplace verified creators, and a list of patterns."
+      },
+      {
+        "id": "p4",
+        "scene": "options",
+        "emo": "calm",
+        "text": "Actions created by GitHub are the ones in the actions and github organizations. Verified creators are publishers that GitHub has checked, shown by a badge on the Marketplace."
+      },
+      {
+        "id": "p5",
+        "scene": "options",
+        "emo": "calm",
+        "text": "And if a set of repositories shouldn't run workflows at all, you can disable Actions for them completely."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a worked example. Say the organization ticks actions created by GitHub, and adds one pattern: my-org slash star, which matches everything your organization owns.",
+        "cap": "Here's a worked example. Say the organization ticks actions created by GitHub, and adds one pattern: my-org/*, which matches everything your organization owns."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The checkout step uses an action created by GitHub, so it runs. The setup step comes from a repository in my-org, so the pattern matches and it runs too."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The lint step comes from another publisher, and nothing matches it. The run fails before the job starts, with an error naming the action that isn't allowed."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Patterns can be exact, like an owner, a repository and a tag, or use a star as a wildcard. They work for reusable workflows too, using the workflow file's path."
+      },
+      {
+        "id": "e5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "To block something, add its pattern with an exclamation mark in front. A blocked action can't run, even if another setting would otherwise allow it."
+      },
+      {
+        "id": "s1",
+        "scene": "sha",
+        "emo": "calm",
+        "text": "Tags can be moved. If an action's owner, or an attacker who takes over their repository, points v2 at new code, every workflow using v2 runs that new code."
+      },
+      {
+        "id": "s2",
+        "scene": "sha",
+        "emo": "calm",
+        "text": "A full commit SHA, the forty-character ID of one commit, always means exactly the same code.",
+        "cap": "A full commit SHA, the 40-character ID of one commit, always means exactly the same code."
+      },
+      {
+        "id": "s3",
+        "scene": "sha",
+        "emo": "calm",
+        "text": "Administrators can turn on a policy that requires actions to be pinned to a full commit SHA. With it on, a workflow that uses an action by tag or branch fails."
+      },
+      {
+        "id": "s4",
+        "scene": "sha",
+        "emo": "calm",
+        "text": "You can keep the version as a comment after the SHA, so people can still read which release it is, and tools like Dependabot can update it."
+      },
+      {
+        "id": "f1",
+        "scene": "forks",
+        "emo": "calm",
+        "text": "Now the second half of the policy page. On a public repository, anyone can fork it and open a pull request that changes your workflow files."
+      },
+      {
+        "id": "f2",
+        "scene": "forks",
+        "emo": "calm",
+        "text": "So GitHub can hold those workflow runs until someone with write access approves them. You choose who needs approval."
+      },
+      {
+        "id": "f3",
+        "scene": "forks",
+        "emo": "calm",
+        "text": "The lightest option covers only first-time contributors who are new to GitHub. The default covers all first-time contributors."
+      },
+      {
+        "id": "f4",
+        "scene": "forks",
+        "emo": "calm",
+        "text": "The strictest option asks for approval for every external contributor, every time."
+      },
+      {
+        "id": "f5",
+        "scene": "forks",
+        "emo": "calm",
+        "text": "A maintainer reviews the changes on the pull request, then selects Approve and run. Read the workflow changes first, because approving runs that code."
+      },
+      {
+        "id": "f6",
+        "scene": "forks",
+        "emo": "calm",
+        "text": "Private repositories have their own fork settings, for example whether fork runs get secrets or a write token at all."
+      },
+      {
+        "id": "c1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Don't mix this up with required reviewers on an environment. Fork approval decides whether an outsider's workflow runs at all."
+      },
+      {
+        "id": "c2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "It lives in the Actions settings and protects you from untrusted code. Environment reviewers live on the environment, and approve a job before it deploys to a target like production."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your enterprise allows only actions created by GitHub and by verified creators. An organization admin wants to allow all actions. What happens?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The organization can only choose a stricter setting. The enterprise policy sets the outer limit, so the looser option stays locked."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, policies exist at enterprise, organization and repository level, and each lower level can only tighten."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You can allow everything, only your own actions, or your own plus selected outside ones, using GitHub-created, verified creators and patterns."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A pattern with an exclamation mark in front blocks an action, and requiring SHA pinning stops a moved tag from changing what runs."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And fork pull request workflows can wait until a maintainer approves them."
+      },
+      {
+        "id": "x1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you change a real policy, list the actions your workflows already use, so a stricter rule doesn't break them by surprise."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Actions policies: allow and deny lists, and required reviewers for actions",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "levels",
+        "template": "diagram",
+        "title": "Three levels of policy",
+        "items": [
+          "Enterprise",
+          "Enterprise -> Organization: can only tighten",
+          "Organization -> Repository: can only tighten"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "enterprise",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "stricter",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "repository",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "options",
+        "template": "bullets",
+        "title": "What a policy can allow",
+        "items": [
+          "**Allow all** actions and reusable workflows",
+          "Only those in **your own** organization or enterprise",
+          "Your own, plus **selected** outside ones",
+          "**Disable** Actions for some or all repositories"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "open",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "strictest",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "middle",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "disable",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Allow and block patterns in action",
+        "items": [
+          "Ticked: actions **created by GitHub**",
+          "Pattern list: `my-org/*`",
+          "Unmatched actions **fail** the run"
+        ],
+        "code": "steps:\n  # Allowed: created by GitHub\n  - uses: actions/checkout@v5\n\n  # Allowed: matches the pattern my-org/*\n  - uses: my-org/build-tools/setup@v2\n\n  # Not allowed: no setting or pattern matches\n  - uses: octo-vendor/lint-action@v1",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "GitHub",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "setup",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "lint",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sha",
+        "template": "bullets",
+        "title": "Requiring SHA pinning",
+        "items": [
+          "A **tag** like `v2` can be moved",
+          "A full **commit SHA** never changes",
+          "With the policy on, unpinned actions **fail**",
+          "Keep the version in a **comment**"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "Tags",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "SHA",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "fails",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "comment",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "forks",
+        "template": "bullets",
+        "title": "Approval for fork pull requests",
+        "items": [
+          "First-time contributors **new to GitHub**",
+          "All **first-time** contributors (default)",
+          "All **external** contributors",
+          "Maintainer selects **Approve and run**"
+        ],
+        "cues": [
+          {
+            "line": "f3",
+            "keyword": "lightest",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "strictest",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "Approve",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Two kinds of approval",
+        "items": [
+          "Fork run approval | Environment reviewers",
+          "Before a fork's workflow runs | Before a job uses an environment",
+          "Set in Actions settings | Set on the environment",
+          "Guards against untrusted code | Guards targets like production"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "Fork",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "settings",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "production",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "The enterprise allows only GitHub-created and verified actions. An org admin wants to allow all. What happens?",
+        "items": [
+          "The org setting overrides the enterprise",
+          "The org can only choose a stricter setting",
+          "The newest policy change wins",
+          "Each repository admin decides instead"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "stricter",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Enterprise**, org and repo levels; lower levels only tighten",
+          "Allow all, your own, or your own plus **selected**",
+          "A leading exclamation mark **blocks** a pattern",
+          "Require **SHA pinning** so tags can't change your code",
+          "Fork runs can **wait for approval**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "enterprise",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "allow",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "pattern",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "requiring",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "fork",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

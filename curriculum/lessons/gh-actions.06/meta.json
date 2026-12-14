@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.06",
+  "title": "pull_request vs pull_request_target, and choosing the right event safely",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "When a pull request comes from a fork, the trigger you choose decides which code runs and whether it can reach your secrets. You will compare the pull_request and pull_request_target events in GitHub Actions, see how checking out a pull request's code under pull_request_target exposes secrets, and learn safe patterns such as splitting privileged work with workflow_run.",
+    "hashtags": [
+      "GitHubActions",
+      "DevSecOps",
+      "CICD"
+    ],
+    "tags": [
+      "pull_request vs pull_request_target",
+      "pull_request_target security",
+      "fork pull request secrets",
+      "GitHub Actions pwn request",
+      "GITHUB_TOKEN permissions",
+      "workflow_run artifacts",
+      "GitHub Actions security",
+      "GitHub Actions triggers",
+      "GH-200 exam",
+      "CI/CD security"
+    ]
+  }
+}

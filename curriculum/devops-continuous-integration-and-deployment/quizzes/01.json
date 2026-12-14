@@ -1,0 +1,116 @@
+{
+  "section": "Why CI/CD, and your first workflow",
+  "title": "Why CI/CD, and your first workflow: Section Quiz",
+  "questions": [
+    {
+      "question": "You commit a file called ci.yml to your repository, but nothing appears on the Actions tab. Which folder must workflow files be in for GitHub Actions to find them?",
+      "options": [
+        "`.github/actions/`",
+        "`.git/hooks/`",
+        "`.github/`",
+        "`.github/workflows/`"
+      ],
+      "correct_index": 3,
+      "explanation": "GitHub Actions only reads workflow YAML files from the `.github/workflows/` folder of the repository. A file placed directly in `.github/` is ignored as a workflow, even though the folder name looks close."
+    },
+    {
+      "question": "A push to `main` starts ci.yml. That file has a job called `test`, and the job has three steps. In this description, what is the push?",
+      "options": [
+        "The step",
+        "The event",
+        "The job",
+        "The workflow"
+      ],
+      "correct_index": 1,
+      "explanation": "The push is the event that triggers the workflow (ci.yml), which contains jobs, and each job contains steps. It is tempting to call the push the workflow, but the workflow is the YAML file that the event starts."
+    },
+    {
+      "question": "A job in your workflow contains the line `runs-on: ubuntu-latest`. What does this line choose?",
+      "options": [
+        "The runner machine that executes the job",
+        "The branch the workflow may run on",
+        "The image your app is shipped in",
+        "The operating system you deploy to"
+      ],
+      "correct_index": 0,
+      "explanation": "`runs-on` picks the runner, the machine that executes the job's steps. It does not decide where your app is deployed; that would be a separate deploy step."
+    },
+    {
+      "question": "One step in a job says `uses: actions/checkout@v5` and the next says `run: npm test`. What is the difference between these two steps?",
+      "options": [
+        "`uses:` starts a new job; `run:` adds a step to the current job",
+        "`uses:` runs on GitHub's servers; `run:` runs on your laptop",
+        "`uses:` calls a packaged action; `run:` executes shell commands",
+        "`uses:` is for Windows runners; `run:` is for Linux runners"
+      ],
+      "correct_index": 2,
+      "explanation": "A `uses:` step calls a ready-made, reusable action, while a `run:` step runs shell commands directly on the runner. Both are steps inside the same job, so neither one starts a new job."
+    },
+    {
+      "question": "Your team uses GitHub-hosted runners in one public repository and one private repository. How are the Actions minutes for these runners treated?",
+      "options": [
+        "Public repos use them free; private repos use included minutes",
+        "Both repos draw equally from the account's included minutes",
+        "Both are free on any plan as long as each job is short",
+        "Private repos use them free; public repos use included minutes"
+      ],
+      "correct_index": 0,
+      "explanation": "GitHub-hosted runners are free for public repositories, while private repositories use the minutes included with the account's plan. Private repositories do not share the free treatment of public ones."
+    },
+    {
+      "question": "A CI run has failed and you want to read the output of the failing test. Where do you find it?",
+      "options": [
+        "Settings, then Actions, then General, then the job history",
+        "Actions tab, open the run, select the job, expand the step",
+        "Pull requests tab, then the Files changed view of the PR",
+        "Code tab, open the workflow file and read its comments"
+      ],
+      "correct_index": 1,
+      "explanation": "The logs live on the run page: open the Actions tab, select the run, pick the job and expand the step to see its output. The workflow file on the Code tab only shows what should run, not what happened."
+    },
+    {
+      "question": "From Actions > New workflow, you choose the Node.js starter workflow. What does it give you?",
+      "options": [
+        "A ready-made YAML file you can read, edit and commit",
+        "A paid runner that is set up with your project's secrets",
+        "A hosted Node.js server that serves your API publicly",
+        "A locked workflow that GitHub keeps updating for you"
+      ],
+      "correct_index": 0,
+      "explanation": "A starter workflow is a ready-made YAML file that opens in the web editor; you can read and change it, then commit it to your repository like any other file. It is not a locked file that GitHub keeps maintaining for you."
+    },
+    {
+      "question": "A workflow has two jobs, `lint` and `test`, and neither job uses `needs`. What happens when the workflow is triggered?",
+      "options": [
+        "`lint` runs first because it appears first",
+        "Both run in turn on one shared runner machine",
+        "Both start in parallel on separate runners",
+        "`test` waits for `lint` to finish and pass"
+      ],
+      "correct_index": 2,
+      "explanation": "By default, jobs in a workflow run in parallel, each on its own runner. The order of jobs in the file does not create a sequence; only `needs` makes one job wait for another."
+    },
+    {
+      "question": "Every merge to `main` is built, tested and packaged automatically, so it is always ready to release. A person then clicks a button to release it to production. Which practice is this?",
+      "options": [
+        "Continuous integration only",
+        "Continuous delivery",
+        "Manual deployment only",
+        "Continuous deployment"
+      ],
+      "correct_index": 1,
+      "explanation": "Continuous delivery keeps every change automatically built, tested and ready, but a person decides when to release to production. In continuous deployment, that final release to production also happens automatically, with no manual click."
+    },
+    {
+      "question": "Read this workflow:\n\n```yaml\nname: CI\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n      - run: npm ci\n      - run: npm test\n```\n\nWhat does it do?",
+      "options": [
+        "On each push, builds the app and deploys it to an Ubuntu server",
+        "Only when you click Run workflow, checks out the code and runs tests",
+        "On each push, runs the tests on Ubuntu, Windows and macOS runners",
+        "On each push, checks out the code, installs packages and runs tests"
+      ],
+      "correct_index": 3,
+      "explanation": "`on: push` triggers it on every push, and the single `test` job runs on an Ubuntu runner: it checks out the code, installs packages with `npm ci` and runs `npm test`. There is one `runs-on` value and no deploy step, so it does not run on several operating systems or deploy anything."
+    }
+  ]
+}

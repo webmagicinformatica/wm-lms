@@ -1,0 +1,484 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-592fb17ba0cf",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Using Marketplace actions safely: verified creators, versions, SHA pinning",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Using Marketplace actions safely: verified creators, versions, SHA pinning",
+    "description": "Every uses line in a GitHub Actions workflow runs someone else's code with your token and secrets. You will learn what the verified creator badge does and does not tell you, what to check in action.yml and the source, and why a full commit SHA is safer than a movable tag like v4. You will also see how immutable releases fit in and how Dependabot keeps SHA-pinned actions up to date.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "pin GitHub Actions to commit SHA",
+      "GitHub Marketplace verified creator",
+      "action.yml metadata",
+      "Dependabot github-actions ecosystem",
+      "immutable actions",
+      "GitHub Actions supply chain security",
+      "GitHub Actions security",
+      "GH-200 exam",
+      "CI/CD security",
+      "GitHub Actions",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-marketplace-actions-safely",
+    "title": "Using Marketplace actions safely: verified creators, versions, SHA pinning",
+    "subtitle": "Check who made an action, read what it does, and pin the exact code",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You need to upload a build file to cloud storage from a workflow. You search the Marketplace, find an action that looks popular, and add one uses line."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "That one line runs someone else's code with your token and your secrets. Here is how to choose an action you can trust, and pin it so it can't change under you."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "When a step says uses, the runner downloads that action's repository at the version you named, and runs its code inside your job."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "That code can read your checked-out files, call the API with the job's token, and see any secret you pass to it as an input or environment variable."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "So adding an action is a trust decision, just like adding a library to your application."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Using actions safely comes down to three habits: check who made it, read what it does, and pin exactly which code runs."
+      },
+      {
+        "id": "v1",
+        "scene": "vet",
+        "emo": "calm",
+        "text": "Start with the creator. In the Marketplace, a verified creator badge means GitHub has verified the identity of the organization that publishes the action."
+      },
+      {
+        "id": "v2",
+        "scene": "vet",
+        "emo": "calm",
+        "text": "The badge tells you who published it. It does not mean GitHub reviewed the code, so you still look inside."
+      },
+      {
+        "id": "v3",
+        "scene": "vet",
+        "emo": "calm",
+        "text": "Open action.yml at the root of the repository. Check the inputs, the outputs, and the runs section, which says whether it's a JavaScript, Docker or composite action and what it starts.",
+        "say": "Open action dot yammel at the root of the repository. Check the inputs, the outputs, and the runs section, which says whether it's a JavaScript, Docker or composite action and what it starts."
+      },
+      {
+        "id": "v4",
+        "scene": "vet",
+        "emo": "calm",
+        "text": "Then skim the source. Watch for scripts downloaded at run time, or a Docker image with a moving tag such as latest. Pinning the action doesn't freeze those."
+      },
+      {
+        "id": "p1",
+        "scene": "pin",
+        "emo": "calm",
+        "text": "Now the version. Most examples use a major tag, such as v4. A tag is only a pointer, and the owner can move it to a different commit at any time.",
+        "say": "Now the version. Most examples use a major tag, such as v four. A tag is only a pointer, and the owner can move it to a different commit at any time."
+      },
+      {
+        "id": "p2",
+        "scene": "pin",
+        "emo": "calm",
+        "text": "That's convenient, because fixes arrive without you editing anything. But if the owner's account is compromised, an attacker can move the tag to harmful code, and your next run uses it."
+      },
+      {
+        "id": "p3",
+        "scene": "pin",
+        "emo": "calm",
+        "text": "A full commit SHA, all forty characters, names one exact snapshot of the code. It can't be pointed somewhere else, so the code you reviewed is the code that runs.",
+        "cap": "A full commit SHA, all 40 characters, names one exact snapshot of the code. It can't be pointed somewhere else, so the code you reviewed is the code that runs."
+      },
+      {
+        "id": "p4",
+        "scene": "pin",
+        "emo": "calm",
+        "text": "Take the SHA from the action's own repository, not from a fork. And avoid branch names such as main, which move with every commit."
+      },
+      {
+        "id": "k1",
+        "scene": "sha",
+        "emo": "calm",
+        "text": "To find the SHA, you can copy it from the commit the tag points to on GitHub. Or you can ask the API with the GitHub CLI, once you're signed in."
+      },
+      {
+        "id": "k2",
+        "scene": "sha",
+        "emo": "calm",
+        "text": "The first command looks up the commit behind the v4 tag of actions/checkout, and stores its SHA in a variable.",
+        "say": "The first command looks up the commit behind the v four tag of actions slash checkout, and stores its SHA in a variable."
+      },
+      {
+        "id": "k3",
+        "scene": "sha",
+        "emo": "calm",
+        "text": "The second command prints the line for your workflow. The comment at the end keeps the readable version next to the long SHA."
+      },
+      {
+        "id": "k4",
+        "scene": "sha",
+        "emo": "calm",
+        "text": "That comment matters later, because tools that update your pins read it and update it too."
+      },
+      {
+        "id": "i1",
+        "scene": "immutable",
+        "emo": "calm",
+        "text": "GitHub has also been adding immutability on its own side. With immutable releases, a published release's tag and files can't be changed afterwards."
+      },
+      {
+        "id": "i2",
+        "scene": "immutable",
+        "emo": "calm",
+        "text": "Immutable actions take this further. The action is published as a package, so a version always resolves to the same code, starting with GitHub-hosted runners."
+      },
+      {
+        "id": "i3",
+        "scene": "immutable",
+        "emo": "calm",
+        "text": "These features are still evolving, including which runners and repositories use them, so check the current documentation before you rely on them."
+      },
+      {
+        "id": "i4",
+        "scene": "immutable",
+        "emo": "calm",
+        "text": "A full commit SHA works today on every runner, so it remains the safe default."
+      },
+      {
+        "id": "d1",
+        "scene": "dependabot",
+        "emo": "calm",
+        "text": "The cost of SHA pinning is that fixes stop arriving on their own. Dependabot, GitHub's dependency update tool, solves that."
+      },
+      {
+        "id": "d2",
+        "scene": "dependabot",
+        "emo": "calm",
+        "text": "Add a dependabot.yml file with the github-actions ecosystem, and Dependabot scans the actions used in your workflow files.",
+        "say": "Add a dependabot dot yammel file with the GitHub actions ecosystem, and Dependabot scans the actions used in your workflow files."
+      },
+      {
+        "id": "d3",
+        "scene": "dependabot",
+        "emo": "calm",
+        "text": "On the schedule you set, weekly here, it opens a pull request that moves each pin to the newer SHA and updates the version comment."
+      },
+      {
+        "id": "d4",
+        "scene": "dependabot",
+        "emo": "calm",
+        "text": "You read the release notes, let your checks run, and merge. Your actions stay pinned and current."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your workflow uses some-org/deploy-action@v2. The owner's account is compromised, and the v2 tag is moved to new code. What happens on your next run?",
+        "say": "Quick question. Your workflow uses some org slash deploy action at v two. The owner's account is compromised, and the v two tag is moved to new code. What happens on your next run?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It runs the new code the tag points to. A tag is only a pointer, so the run follows it. A full commit SHA would have kept the code you reviewed."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, every uses line runs third-party code inside your job, with access to your token and secrets."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A verified creator badge tells you who published an action. The action.yml file and the source tell you what it does.",
+        "say": "A verified creator badge tells you who published an action. The action dot yammel file and the source tell you what it does."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Tags can move. A full commit SHA from the action's own repository can't."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And Dependabot keeps your SHA pins current through pull requests you review."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you add your next action, open its action.yml, then pin it to a full commit SHA with the version in a comment.",
+        "say": "Before you add your next action, open its action dot yammel, then pin it to a full commit SHA with the version in a comment."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Using Marketplace actions safely",
+        "items": [
+          "Verified creators, versions and SHA pinning"
+        ],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What a uses line really does",
+        "items": [
+          "`uses:` downloads and **runs** code in your job",
+          "It can reach your **files, token and secrets**",
+          "Adding an action is a **trust** decision",
+          "Check the creator, read it, **pin** it"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "downloads",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "files",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "trust",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "habits",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "vet",
+        "template": "bullets",
+        "title": "Before you adopt an action",
+        "items": [
+          "**Verified creator** badge: who published it",
+          "The badge is not a **code review**",
+          "Read `action.yml`: inputs, outputs, `runs`",
+          "Skim the **source** for runtime downloads"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "verified",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "reviewed",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "Open",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "skim",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "pin",
+        "template": "compare",
+        "title": "Tag or commit SHA",
+        "items": [
+          "`@v4` tag | Full commit SHA",
+          "A pointer the owner can **move** | One fixed **snapshot**",
+          "Fixes arrive on their own | You choose when to update",
+          "Risk if the repo is compromised | Runs only reviewed code"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "pointer",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "fixes",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "reviewed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sha",
+        "template": "code",
+        "title": "Find the SHA behind a tag",
+        "items": [
+          "Needs `gh` signed in",
+          "Keep the **version** in a comment"
+        ],
+        "code": "# Look up the commit behind the tag\nSHA=$(gh api repos/actions/checkout/commits/v4 --jq .sha)\n\n# Print the pinned line for your workflow\necho \"      - uses: actions/checkout@${SHA} # v4\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "ask",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "prints",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "immutable",
+        "template": "bullets",
+        "title": "Immutable releases and actions",
+        "items": [
+          "**Immutable releases**: tag and files locked",
+          "**Immutable actions**: a fixed package per version",
+          "Still evolving: check the **docs**",
+          "A commit **SHA** works on every runner"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "releases",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "package",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "documentation",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "default",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "dependabot",
+        "template": "code",
+        "title": "Keep pins current with Dependabot",
+        "items": [
+          "Scans `.github/workflows`",
+          "Opens a **pull request** per update"
+        ],
+        "code": "# .github/dependabot.yml\nversion: 2\nupdates:\n  - package-ecosystem: \"github-actions\"\n    directory: \"/\"\n\n    schedule:\n      interval: \"weekly\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "d2",
+            "keyword": "ecosystem",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "schedule",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "The v2 tag of an action you use is moved to new code. What happens on your next run?",
+        "items": [
+          "It runs the new code the tag points to",
+          "It reuses the code from the last run",
+          "GitHub blocks the run as the tag moved",
+          "The run waits for your approval first"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "new",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`uses:` runs **third-party code** in your job",
+          "Badge shows **who**; `action.yml` shows **what**",
+          "Tags move; a full **commit SHA** doesn't",
+          "**Dependabot** keeps SHA pins current"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "third",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "badge",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Tags",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Dependabot",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

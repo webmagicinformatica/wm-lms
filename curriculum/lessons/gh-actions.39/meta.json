@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.39",
+  "title": "OIDC to Azure and AWS in practice",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will see the three pieces every GitHub Actions OIDC login needs: the id-token write permission, a trust rule in the cloud, and a matching subject claim. The lesson walks through a federated credential in Microsoft Entra ID and an IAM role trust policy in AWS, with the workflow YAML for each. You will also learn why adding an environment to a job changes the subject and can break a branch-based credential.",
+    "hashtags": [
+      "GitHubActions",
+      "OIDC",
+      "DevSecOps"
+    ],
+    "tags": [
+      "GitHub Actions OIDC Azure",
+      "GitHub Actions OIDC AWS",
+      "Entra ID federated credential",
+      "AWS IAM role trust policy",
+      "id-token write permission",
+      "OIDC subject claim",
+      "keyless cloud deployment",
+      "GitHub Actions security",
+      "GH-200 exam",
+      "CI/CD pipelines"
+    ]
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-5e004a09eca5",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "How GitHub Actions works: events, workflows, jobs, steps, runners",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "How GitHub Actions works: events, workflows, jobs, steps, runners | CI/CD with GitHub Actions",
+    "description": "GitHub Actions comes down to five pieces: an event triggers a workflow, the workflow's jobs each run on a runner, and each job runs its steps in order. You will learn to read a workflow YAML file and say what runs where, tell an action from a run step, and understand how hosted runner minutes are billed for public and private repositories.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #CICD #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions workflow YAML",
+      "GitHub Actions jobs and steps",
+      "GitHub Actions runners",
+      "GitHub Actions events",
+      "uses vs run step",
+      "GitHub Actions billing minutes",
+      "GH-200 exam",
+      "GitHub Actions tutorial",
+      "CI/CD basics",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-how-it-works",
+    "title": "How GitHub Actions works: events, workflows, jobs, steps, runners",
+    "subtitle": "Map a workflow file to what runs, and where",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You push a commit, and a few seconds later a small yellow dot appears next to it on GitHub. Then it turns green, or red. Something ran your tests, but what, and where?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The answer comes down to five pieces: events, workflows, jobs, steps and runners. Once you can name them, you can read a YAML file and say what runs, and on which machine."
+      },
+      {
+        "id": "k1",
+        "scene": "kitchen",
+        "emo": "calm",
+        "text": "A restaurant kitchen is a good picture of how GitHub Actions works. Nothing happens until an order comes in. In Actions, that order is an event, such as a push or a pull request."
+      },
+      {
+        "id": "k2",
+        "scene": "kitchen",
+        "emo": "calm",
+        "text": "The kitchen then follows a recipe card. That card is the workflow: a YAML file in your repository that says what to do when the event arrives."
+      },
+      {
+        "id": "k3",
+        "scene": "kitchen",
+        "emo": "calm",
+        "text": "A recipe can have several dishes, and each dish is a job. A job is a list of steps, done one after another, like the lines on the card."
+      },
+      {
+        "id": "k4",
+        "scene": "kitchen",
+        "emo": "calm",
+        "text": "Finally, someone has to cook. The cooks at their stations are the runners: the machines that actually carry out the work."
+      },
+      {
+        "id": "b1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Let's follow one push through the system. The push is an event, and GitHub looks for workflows that listen for it. Each match starts a new run."
+      },
+      {
+        "id": "b2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "This workflow has two jobs, test and lint. Unless you say otherwise, jobs run at the same time, in parallel."
+      },
+      {
+        "id": "b3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Each job gets its own runner. On a GitHub-hosted runner, that's a fresh virtual machine, created for the job and thrown away when it finishes."
+      },
+      {
+        "id": "b4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Because the runners are separate, two jobs don't share files. If one job must wait for another, you add the needs keyword to set the order."
+      },
+      {
+        "id": "b5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Inside a job, the steps run in order, on that same runner. They share its file system, so a later step can use files an earlier step created."
+      },
+      {
+        "id": "c1",
+        "scene": "yaml",
+        "emo": "calm",
+        "text": "Workflow files live in one place: the dot github slash workflows folder in your repository. GitHub treats any YAML file there as a workflow.",
+        "cap": "Workflow files live in one place: the .github/workflows folder in your repository. GitHub treats any YAML file there as a workflow."
+      },
+      {
+        "id": "c2",
+        "scene": "yaml",
+        "emo": "calm",
+        "text": "At the top, the name labels the workflow, and the on key lists the events that trigger it. Here, that's every push and every pull request."
+      },
+      {
+        "id": "c3",
+        "scene": "yaml",
+        "emo": "calm",
+        "text": "Under jobs, the test job says runs on ubuntu latest. That label picks a GitHub-hosted Linux runner. Its steps check out the code, install dependencies and run the tests.",
+        "cap": "Under jobs, the test job says runs-on: ubuntu-latest. That label picks a GitHub-hosted Linux runner. Its steps check out the code, install dependencies and run the tests."
+      },
+      {
+        "id": "c4",
+        "scene": "yaml",
+        "emo": "calm",
+        "text": "The lint job is a separate entry with its own runner, so it starts at the same time as test, and it needs its own checkout and install."
+      },
+      {
+        "id": "a1",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Look closely at the steps and you'll see two kinds. A step with uses runs an action: a packaged, reusable piece of code that someone has published."
+      },
+      {
+        "id": "a2",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Actions slash checkout is a common one. It copies your repository onto the runner. You pass settings to an action with the with key.",
+        "cap": "actions/checkout is a common one. It copies your repository onto the runner. You pass settings to an action with the with key."
+      },
+      {
+        "id": "a3",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "A step with run is simpler. It's a command you write yourself, like npm test, and it runs in the runner's shell."
+      },
+      {
+        "id": "a4",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Use an action when someone has already solved the task well. Use run for your own project's commands."
+      },
+      {
+        "id": "m1",
+        "scene": "billing",
+        "emo": "calm",
+        "text": "Runners use compute time, so it helps to know who pays. For public repositories, standard GitHub-hosted runners are free."
+      },
+      {
+        "id": "m2",
+        "scene": "billing",
+        "emo": "calm",
+        "text": "For private repositories, your account gets an amount of included minutes and storage each month, set by your plan."
+      },
+      {
+        "id": "m3",
+        "scene": "billing",
+        "emo": "calm",
+        "text": "Anything beyond that is billed, and Windows and macOS runners use up minutes faster than Linux ones.",
+        "say": "Anything beyond that is billed, and Windows and mac O S runners use up minutes faster than Linux ones."
+      },
+      {
+        "id": "m4",
+        "scene": "billing",
+        "emo": "calm",
+        "text": "The exact amounts and rates change, so check the current GitHub pricing page rather than relying on a number you saw somewhere."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A workflow has two jobs, test and lint, and neither uses needs. You push a commit. What happens?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. With no needs, the jobs run in parallel, each on its own runner, and they don't share files."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, an event like a push triggers a workflow, which is a YAML file in dot github slash workflows.",
+        "cap": "So, an event like a push triggers a workflow, which is a YAML file in .github/workflows."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A workflow has jobs. They run in parallel by default, each on its own runner."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Steps run in order inside a job, and each step either uses an action or runs a command."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Public repositories run free on standard hosted runners, and private ones use included minutes."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Remember the kitchen: the order starts it, the recipe says what to do, and the cooks at their stations do the work."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "How GitHub Actions works",
+        "items": [
+          "Events, workflows, jobs, steps and runners"
+        ],
+        "cues": []
+      },
+      {
+        "id": "kitchen",
+        "template": "bullets",
+        "title": "Think of a restaurant kitchen",
+        "items": [
+          "The order is the **event**",
+          "The recipe card is the **workflow**",
+          "Each dish is a **job**, made of steps",
+          "The cooks are the **runners**"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "event",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "workflow",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "job",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "runners",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "From event to steps",
+        "items": [
+          "Push event -> Workflow: triggers",
+          "Workflow -> Test job",
+          "Workflow -> Lint job",
+          "Test job -> Runner 1",
+          "Lint job -> Runner 2",
+          "Runner 1 -> Steps: in order"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "listen",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "test",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "lint",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "own",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "fresh",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "steps",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "yaml",
+        "template": "code",
+        "title": "A workflow file, read top to bottom",
+        "items": [
+          "Lives in `.github/workflows/`",
+          "`on:` lists the **events**",
+          "`runs-on:` picks the **runner**"
+        ],
+        "code": "# .github/workflows/ci.yml\nname: CI\non: [push, pull_request]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n      - run: npm ci\n      - run: npm test\n\n  lint:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n      - run: npm ci\n      - run: npm run lint",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "workflows",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "jobs",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "lint",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "steps",
+        "template": "compare",
+        "title": "Two kinds of step",
+        "items": [
+          "uses: an action | run: a command",
+          "Packaged, reusable code | A command you write",
+          "Example: actions/checkout | Example: npm test",
+          "Settings go under with: | Runs in the runner's shell"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "packaged",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "checkout",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "shell",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "billing",
+        "template": "bullets",
+        "title": "Who pays for the minutes",
+        "items": [
+          "Public repos: standard hosted runners are **free**",
+          "Private repos: **included minutes** each month",
+          "Beyond that: **billed**",
+          "Windows and macOS use minutes **faster**"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "private",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "billed",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "Windows",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Two jobs, test and lint, with no needs. You push. What happens?",
+        "items": [
+          "They run one after another, in file order",
+          "They run in parallel, each on its own runner",
+          "They run together on one shared runner",
+          "Only the first job in the file runs"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "answer",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "An **event** triggers a **workflow** in `.github/workflows/`",
+          "Jobs run in **parallel**, each on its own runner",
+          "Steps run **in order**: `uses:` or `run:`",
+          "Public repos free; private repos use **included minutes**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "triggers",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "parallel",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Steps",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Public",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-8d60a4fac831",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Managing workflows: disable vs delete, and run history",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Managing workflows: disable vs delete, and run history | CI/CD with GitHub Actions",
+    "description": "You will learn how to pause a GitHub Actions workflow safely by disabling it in the Actions tab or with gh workflow disable, and why that differs from deleting the workflow file. You will also see how to delete runs and their logs, and how to find workflows, their states and their runs with gh run list and the REST API.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #WebMagicInformatica",
+    "tags": [
+      "disable GitHub Actions workflow",
+      "gh workflow disable",
+      "delete workflow runs",
+      "GitHub Actions run history",
+      "workflow state disabled_inactivity",
+      "GitHub Actions REST API",
+      "gh CLI",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-managing-workflows-disable-delete",
+    "title": "Managing workflows: disable vs delete, and run history",
+    "subtitle": "Pause a workflow safely, and keep its history under control",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A scheduled job starts failing every night, because a partner service it calls is down for maintenance. You want it to stop, but you don't want to lose the file or its history."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "There are two very different ways to make a workflow stop: disable it, or delete it. Here's how each one works, and when to use which."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Disabling a workflow tells GitHub to stop starting new runs of it. The workflow file stays in the repository exactly as it is."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "That's useful when a workflow is failing for a reason outside your code, such as an external service that's down."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "It also helps when a workflow sends too many requests or notifications, or uses runner minutes you don't need right now."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Because nothing in the file changes, you need no commit and no pull request, and you keep the file and all of its run history."
+      },
+      {
+        "id": "d1",
+        "scene": "disable-ui",
+        "emo": "calm",
+        "text": "In the browser, open the repository's Actions tab, and select the workflow by name in the left sidebar."
+      },
+      {
+        "id": "d2",
+        "scene": "disable-ui",
+        "emo": "calm",
+        "text": "At the top right of the workflow's page, open the three-dot menu, and choose Disable workflow."
+      },
+      {
+        "id": "d3",
+        "scene": "disable-ui",
+        "emo": "calm",
+        "text": "The workflow is now marked as disabled, and a banner offers an Enable workflow button. Pushes, schedules and manual runs no longer start it."
+      },
+      {
+        "id": "d4",
+        "scene": "disable-ui",
+        "emo": "calm",
+        "text": "When the problem is fixed, click Enable workflow, and the next matching event starts a run as normal."
+      },
+      {
+        "id": "c1",
+        "scene": "cli",
+        "emo": "calm",
+        "text": "From a terminal, the GitHub CLI does the same. Run gh workflow list with the all flag, because by default the list leaves out disabled workflows.",
+        "say": "From a terminal, the GitHub C L I does the same. Run G H workflow list with the all flag, because by default the list leaves out disabled workflows."
+      },
+      {
+        "id": "c2",
+        "scene": "cli",
+        "emo": "calm",
+        "text": "Then run gh workflow disable, followed by the workflow's file name, its name, or its numeric ID.",
+        "say": "Then run G H workflow disable, followed by the workflow's file name, its name, or its numeric I D."
+      },
+      {
+        "id": "c3",
+        "scene": "cli",
+        "emo": "calm",
+        "text": "And gh workflow enable turns it back on. Both commands need write access to the repository.",
+        "say": "And G H workflow enable turns it back on. Both commands need write access to the repository."
+      },
+      {
+        "id": "k1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Deleting the workflow file is a different decision. It takes a commit, and the file is gone from that branch."
+      },
+      {
+        "id": "k2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "But a push-triggered workflow runs from the file in the pushed commit, so a branch that still has the file can still start runs. Disabling stops it on every branch."
+      },
+      {
+        "id": "k3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "In both cases the old runs stay. So disable to pause, and delete the file only when you're retiring the workflow for good."
+      },
+      {
+        "id": "h1",
+        "scene": "runs",
+        "emo": "calm",
+        "text": "Run history is separate from the workflow itself. To remove one run, open the three-dot menu next to it in the run list, and choose Delete workflow run."
+      },
+      {
+        "id": "h2",
+        "scene": "runs",
+        "emo": "calm",
+        "text": "From a terminal, gh run delete followed by the run ID does the same.",
+        "say": "From a terminal, G H run delete followed by the run I D does the same."
+      },
+      {
+        "id": "h3",
+        "scene": "runs",
+        "emo": "calm",
+        "text": "Deleting a run removes its logs and artifacts too, so download anything you need first."
+      },
+      {
+        "id": "h4",
+        "scene": "runs",
+        "emo": "calm",
+        "text": "And when you delete a workflow file and then delete all of its runs, the workflow disappears from the Actions sidebar."
+      },
+      {
+        "id": "a1",
+        "scene": "api",
+        "emo": "calm",
+        "text": "To find workflows and runs with the REST API, the gh api command is a quick start. This call lists every workflow in a repository with its state and file path.",
+        "say": "To find workflows and runs with the REST API, the G H A P I command is a quick start. This call lists every workflow in a repository with its state and file path."
+      },
+      {
+        "id": "a2",
+        "scene": "api",
+        "emo": "calm",
+        "text": "The state tells you why a workflow isn't running: active, disabled manually, disabled because of inactivity, disabled in a fork, or deleted."
+      },
+      {
+        "id": "a3",
+        "scene": "api",
+        "emo": "calm",
+        "text": "Inactivity is the one that surprises people. In a public repository, scheduled workflows are switched off after sixty days with no activity.",
+        "cap": "Inactivity is the one that surprises people. In a public repository, scheduled workflows are switched off after 60 days with no activity."
+      },
+      {
+        "id": "a4",
+        "scene": "api",
+        "emo": "calm",
+        "text": "To see recent runs of one workflow, gh run list with the workflow flag shows them, and the same data comes from the runs endpoint of the REST API.",
+        "say": "To see recent runs of one workflow, G H run list with the workflow flag shows them, and the same data comes from the runs endpoint of the REST API."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A nightly workflow fails while a partner API is down. You want it paused for a week, with no commit. What do you do?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Disable the workflow from the Actions tab. It's a setting, not a code change, so there's no commit, and one click on Enable workflow brings it back."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, disabling a workflow pauses new runs on every branch, and keeps the file and its history."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You can do it from the Actions tab, with gh workflow disable, or through the REST API.",
+        "say": "You can do it from the Actions tab, with G H workflow disable, or through the REST API."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Deleting the file takes a commit and is for retiring a workflow, and deleting runs removes their logs and artifacts."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "When a workflow misbehaves, reach for disable first, and keep delete for the day you retire it for good."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Managing workflows: disable vs delete, and run history",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "When to pause a workflow",
+        "items": [
+          "**Failing** for an outside reason",
+          "Too many **requests** or notifications",
+          "Uses **minutes** you don't need now",
+          "Keeps the **file** and run history"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "failing",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "requests",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "minutes",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "history",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "disable-ui",
+        "template": "diagram",
+        "title": "Disabling in the web UI",
+        "items": [
+          "Actions tab -> Select the workflow",
+          "Select the workflow -> Three-dot menu",
+          "Three-dot menu -> Disable workflow",
+          "Disable workflow -> Enable workflow: when it is fixed"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "Actions",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "three",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "Disable",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "Enable",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "cli",
+        "template": "code",
+        "title": "Disabling with the GitHub CLI",
+        "items": [
+          "`--all` includes disabled workflows",
+          "File name, name or ID all work"
+        ],
+        "code": "gh workflow list --all\n\ngh workflow disable ci.yml\n\ngh workflow enable ci.yml",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "list",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "disable",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "enable",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Disable vs delete the file",
+        "items": [
+          "Disable | Delete the file",
+          "A setting, no commit | A commit removes the file",
+          "Stops on every branch | Other branches can still run it",
+          "Old runs kept | Old runs kept until deleted",
+          "Pause, then re-enable | Retire for good"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "every",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "runs",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "retiring",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "runs",
+        "template": "bullets",
+        "title": "Cleaning up run history",
+        "items": [
+          "Run list: three-dot menu, **Delete workflow run**",
+          "`gh run delete` with the run ID",
+          "Also removes the run's **logs** and **artifacts**",
+          "No file and no runs: gone from the **sidebar**"
+        ],
+        "cues": [
+          {
+            "line": "h1",
+            "keyword": "choose",
+            "action": "show"
+          },
+          {
+            "line": "h2",
+            "keyword": "terminal",
+            "action": "show"
+          },
+          {
+            "line": "h3",
+            "keyword": "logs",
+            "action": "show"
+          },
+          {
+            "line": "h4",
+            "keyword": "sidebar",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "api",
+        "template": "code",
+        "title": "Finding workflows and runs",
+        "items": [
+          "`state` shows why a workflow isn't running",
+          "`disabled_inactivity`: quiet public repo, 60 days"
+        ],
+        "code": "gh api repos/my-org/octo-app/actions/workflows \\\n  --jq '.workflows[] | [.state, .path] | @tsv'\n\ngh run list --workflow ci.yml --limit 5",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "lists",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "recent",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A nightly workflow fails while a partner API is down. You want it paused for a week, with no commit. What do you do?",
+        "items": [
+          "Delete the workflow file from main",
+          "Disable the workflow from the Actions tab",
+          "Delete all of the workflow's past runs",
+          "Remove the schedule trigger in a pull request"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Disable",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Disable** pauses new runs and keeps the file",
+          "Use the Actions tab, `gh workflow disable` or the API",
+          "Deleting the **file** takes a commit; it retires a workflow",
+          "Deleting **runs** removes logs and artifacts"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "disabling",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Actions",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "file",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "runs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

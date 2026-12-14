@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.01",
+  "title": "How GitHub Actions works: events, workflows, jobs, steps, runners",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "GitHub Actions comes down to five pieces: an event triggers a workflow, the workflow's jobs each run on a runner, and each job runs its steps in order. You will learn to read a workflow YAML file and say what runs where, tell an action from a run step, and understand how hosted runner minutes are billed for public and private repositories.",
+    "hashtags": [
+      "GitHubActions",
+      "CICD",
+      "DevOps"
+    ],
+    "tags": [
+      "GitHub Actions workflow YAML",
+      "GitHub Actions jobs and steps",
+      "GitHub Actions runners",
+      "GitHub Actions events",
+      "uses vs run step",
+      "GitHub Actions billing minutes",
+      "GH-200 exam",
+      "GitHub Actions tutorial",
+      "CI/CD basics",
+      "WebMagic Informatica"
+    ]
+  }
+}

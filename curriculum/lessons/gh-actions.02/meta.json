@@ -1,0 +1,26 @@
+{
+  "key": "gh-actions.02",
+  "title": "Your first workflow from a starter template, in the browser",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will create a GitHub Actions workflow from the Node.js starter template without leaving the browser, using the web editor's suggestions and error checks. You will see how committing the file starts the first run, how to read the job graph and step logs on the run page, and how to add a status badge to your README.",
+    "hashtags": [
+      "GitHubActions",
+      "CICD"
+    ],
+    "tags": [
+      "GitHub Actions starter workflow",
+      "Node.js CI workflow",
+      "GitHub Actions status badge",
+      "GitHub Actions run logs",
+      "GitHub workflow editor",
+      "first GitHub Actions workflow",
+      "GH-200",
+      "GitHub Actions",
+      "CI/CD"
+    ]
+  }
+}

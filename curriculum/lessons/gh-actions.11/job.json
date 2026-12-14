@@ -1,0 +1,564 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-9b0a720e5401",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Variables and environment: env, configuration variables (vars) and defaults",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Variables and environment: env, configuration variables (vars) and defaults",
+    "description": "You will see the three places a GitHub Actions workflow gets plain-text values: the env key at workflow, job and step level, configuration variables read with the vars context, and the default variables the runner sets on every job. You will also learn which value wins when names clash, and when to use env, vars or a secret.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions vars context",
+      "GitHub Actions env variables",
+      "configuration variables",
+      "default environment variables",
+      "GITHUB_SHA",
+      "env precedence",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-variables-env-vars-defaults",
+    "title": "Variables and environment: env, configuration variables (vars) and defaults",
+    "subtitle": "Where workflow values come from, and which one wins",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your workflow needs the same region name in five places, and next month it changes. You could edit five lines in every file, or you could set the value once."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see three ways to give a workflow its values: the env key, configuration variables, and the variables every runner sets for you.",
+        "say": "Here you'll see three ways to give a workflow its values: the E N V key, configuration variables, and the variables every runner sets for you."
+      },
+      {
+        "id": "c1",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "Values reach your steps from three main places, and knowing which one to use saves you a lot of editing."
+      },
+      {
+        "id": "c2",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "The first is the env key. You write name and value pairs straight into the workflow file, and they become environment variables for your steps.",
+        "say": "The first is the E N V key. You write name and value pairs straight into the workflow file, and they become environment variables for your steps."
+      },
+      {
+        "id": "c3",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "The second is configuration variables, read through the vars context. You store them in the repository or organization settings, not in the file."
+      },
+      {
+        "id": "c4",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "The third is the default variables that the runner sets on every job, such as the commit being built and the operating system."
+      },
+      {
+        "id": "c5",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "Secrets sit beside these, but they are for sensitive values. Everything here is plain text."
+      },
+      {
+        "id": "e1",
+        "scene": "envlevels",
+        "emo": "calm",
+        "text": "You can set env at three levels. At the top of the file, a value is available to every job and every step.",
+        "say": "You can set E N V at three levels. At the top of the file, a value is available to every job and every step."
+      },
+      {
+        "id": "e2",
+        "scene": "envlevels",
+        "emo": "calm",
+        "text": "Under a job, it applies to every step in that job. Under a step, it applies to that step alone."
+      },
+      {
+        "id": "e3",
+        "scene": "envlevels",
+        "emo": "calm",
+        "text": "If the same name is set at more than one level, the most specific one wins. A step value overrides a job value, which overrides a workflow value."
+      },
+      {
+        "id": "e4",
+        "scene": "envlevels",
+        "emo": "calm",
+        "text": "Inside a run step, the shell reads it like any environment variable, for example dollar NAME in bash. In an expression, you write env dot NAME.",
+        "cap": "Inside a run step, the shell reads it like any environment variable, for example $NAME in bash. In an expression, you write env.NAME.",
+        "say": "Inside a run step, the shell reads it like any environment variable, for example dollar name in bash. In an expression, you write E N V dot name."
+      },
+      {
+        "id": "e5",
+        "scene": "envlevels",
+        "emo": "calm",
+        "text": "One catch: the env context isn't available everywhere. A job-level if can't read it, so check the context availability table in the documentation.",
+        "say": "One catch: the E N V context isn't available everywhere. A job-level if can't read it, so check the context availability table in the documentation."
+      },
+      {
+        "id": "v1",
+        "scene": "vars",
+        "emo": "calm",
+        "text": "Configuration variables live outside the file. You create them in Settings, under Secrets and variables, then Actions, on the Variables tab."
+      },
+      {
+        "id": "v2",
+        "scene": "vars",
+        "emo": "calm",
+        "text": "You can create them for a whole organization, for one repository, or for one deployment environment. An organization variable can be shared with all repositories or only selected ones."
+      },
+      {
+        "id": "v3",
+        "scene": "vars",
+        "emo": "calm",
+        "text": "In the workflow you read one with vars dot NAME, inside the double curly braces. If it isn't set, you get an empty string.",
+        "cap": "In the workflow you read one with vars.NAME, inside the double curly braces. If it isn't set, you get an empty string.",
+        "say": "In the workflow you read one with vars dot name, inside the double curly braces. If it isn't set, you get an empty string."
+      },
+      {
+        "id": "v4",
+        "scene": "vars",
+        "emo": "calm",
+        "text": "When the same name exists at several levels, the lowest level wins: environment, then repository, then organization. An environment variable is only seen by a job that names that environment."
+      },
+      {
+        "id": "v5",
+        "scene": "vars",
+        "emo": "calm",
+        "text": "Variables are not masked in logs, so never put a password or key in one. Use a secret for that."
+      },
+      {
+        "id": "v6",
+        "scene": "vars",
+        "emo": "calm",
+        "text": "Because a team can change a variable in settings without a commit, vars suit values like a region name, a feature switch or a default tool version."
+      },
+      {
+        "id": "d1",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "The runner also sets default environment variables on every job. GITHUB_SHA holds the commit, GITHUB_REF the branch or tag reference, and GITHUB_REPOSITORY the owner and repository name.",
+        "say": "The runner also sets default environment variables on every job. GitHub S H A holds the commit, GitHub ref the branch or tag reference, and GitHub repository the owner and repository name."
+      },
+      {
+        "id": "d2",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "RUNNER_OS tells you the operating system, GITHUB_WORKSPACE is the default working folder where checkout puts your code, and CI is always set to true.",
+        "say": "Runner O S tells you the operating system, GitHub workspace is the default working folder where checkout puts your code, and C I is always set to true."
+      },
+      {
+        "id": "d3",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "These are read in the shell. They are not in the env context, so in an expression you use the github or runner context instead, such as github dot sha.",
+        "cap": "These are read in the shell. They are not in the env context, so in an expression you use the github or runner context instead, such as github.sha.",
+        "say": "These are read in the shell. They are not in the E N V context, so in an expression you use the GitHub or runner context instead, such as GitHub dot S H A."
+      },
+      {
+        "id": "d4",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "And you can't overwrite variables whose names start with GITHUB_ or RUNNER_, so choose your own names without those prefixes.",
+        "say": "And you can't overwrite variables whose names start with GitHub underscore or runner underscore, so choose your own names without those prefixes."
+      },
+      {
+        "id": "x1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a small workflow that uses all three. At the top, env sets an app name and a log level of info.",
+        "say": "Here's a small workflow that uses all three. At the top, E N V sets an app name and a log level of info."
+      },
+      {
+        "id": "x2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The job sets the log level again, this time to debug. Because the job is more specific, debug is what the step sees."
+      },
+      {
+        "id": "x3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The step maps the repository variable DEPLOY_REGION into a value called REGION, then prints everything along with the commit SHA.",
+        "say": "The step maps the repository variable deploy region into a value called region, then prints everything along with the commit S H A."
+      },
+      {
+        "id": "x4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Run it, and the log shows octo-app, debug, your region, and the commit. If you never created the variable, the region is simply blank.",
+        "say": "Run it, and the log shows octo app, debug, your region, and the commit. If you never created the variable, the region is simply blank."
+      },
+      {
+        "id": "k1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "So when do you use which? Put a value in env when it belongs to one workflow, and changing it should go through a commit and a review.",
+        "say": "So when do you use which? Put a value in E N V when it belongs to one workflow, and changing it should go through a commit and a review."
+      },
+      {
+        "id": "k2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Use vars when the same value is shared by many workflows or repositories, or changes per environment, and you want to update it in one place."
+      },
+      {
+        "id": "k3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "A common pattern is to combine them: read vars at the job or step level, and pass the value into env so the shell can use it.",
+        "say": "A common pattern is to combine them: read vars at the job or step level, and pass the value into E N V so the shell can use it."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. DEPLOY_REGION is set as an organization variable, a repository variable, and a variable on the production environment. A job declares environment production. Which value does it read?",
+        "say": "Quick question. Deploy region is set as an organization variable, a repository variable, and a variable on the production environment. A job declares environment production. Which value does it read?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The production environment value. The lowest level wins, so environment beats repository, and repository beats organization."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, env values live in the file, at workflow, job or step level, and the most specific one wins.",
+        "say": "So, E N V values live in the file, at workflow, job or step level, and the most specific one wins."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Configuration variables live in settings, you read them with vars, and the environment level beats the repository and the organization."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The runner adds default variables like the commit and the operating system, and anything sensitive belongs in a secret instead."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it now: create one repository variable, read it in a workflow, and override an env value at the step level to see which one wins.",
+        "say": "Try it now: create one repository variable, read it in a workflow, and override an E N V value at the step level to see which one wins."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Variables and environment: env, configuration variables (vars) and defaults",
+        "items": [
+          "Where workflow values come from, and which one wins"
+        ],
+        "cues": []
+      },
+      {
+        "id": "sources",
+        "template": "bullets",
+        "title": "Three sources of values",
+        "items": [
+          "`env`: values written **in the workflow file**",
+          "`vars`: values stored **in settings**",
+          "Default variables: set **by the runner**",
+          "Secrets: for **sensitive** values only"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "write",
+            "action": "show",
+            "item": 0
+          },
+          {
+            "line": "c3",
+            "keyword": "store",
+            "action": "show",
+            "item": 1
+          },
+          {
+            "line": "c4",
+            "keyword": "runner",
+            "action": "show",
+            "item": 2
+          },
+          {
+            "line": "c5",
+            "keyword": "Secrets",
+            "action": "show",
+            "item": 3
+          }
+        ]
+      },
+      {
+        "id": "envlevels",
+        "template": "bullets",
+        "title": "env at three levels",
+        "items": [
+          "**Workflow** level: every job and step",
+          "**Job** level: every step in that job",
+          "**Step** level: that step only",
+          "Same name? The **most specific** wins",
+          "Shell: `$NAME`. Expression: `env.NAME`"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "top",
+            "action": "show",
+            "item": 0
+          },
+          {
+            "line": "e2",
+            "keyword": "job",
+            "action": "show",
+            "item": 1
+          },
+          {
+            "line": "e2",
+            "keyword": "alone",
+            "action": "show",
+            "item": 2
+          },
+          {
+            "line": "e3",
+            "keyword": "specific",
+            "action": "show",
+            "item": 3
+          },
+          {
+            "line": "e4",
+            "keyword": "shell",
+            "action": "show",
+            "item": 4
+          }
+        ]
+      },
+      {
+        "id": "vars",
+        "template": "bullets",
+        "title": "Configuration variables: vars",
+        "items": [
+          "Settings > Secrets and variables > Actions > **Variables**",
+          "**Organization**, **repository** or **environment** level",
+          "Read with `vars.NAME`; unset gives empty",
+          "Environment beats repo beats org",
+          "Plain text, **not masked**"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "Settings",
+            "action": "show",
+            "item": 0
+          },
+          {
+            "line": "v2",
+            "keyword": "organization",
+            "action": "show",
+            "item": 1
+          },
+          {
+            "line": "v3",
+            "keyword": "read",
+            "action": "show",
+            "item": 2
+          },
+          {
+            "line": "v4",
+            "keyword": "lowest",
+            "action": "show",
+            "item": 3
+          },
+          {
+            "line": "v5",
+            "keyword": "masked",
+            "action": "show",
+            "item": 4
+          }
+        ]
+      },
+      {
+        "id": "defaults",
+        "template": "bullets",
+        "title": "Default environment variables",
+        "items": [
+          "`GITHUB_SHA`, `GITHUB_REF`, `GITHUB_REPOSITORY`",
+          "`RUNNER_OS`, `GITHUB_WORKSPACE`, `CI`",
+          "Read in the **shell**, not the `env` context",
+          "No overwriting `GITHUB_` or `RUNNER_` names"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "commit",
+            "action": "show",
+            "item": 0
+          },
+          {
+            "line": "d2",
+            "keyword": "operating",
+            "action": "show",
+            "item": 1
+          },
+          {
+            "line": "d3",
+            "keyword": "shell",
+            "action": "show",
+            "item": 2
+          },
+          {
+            "line": "d4",
+            "keyword": "overwrite",
+            "action": "show",
+            "item": 3
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "All three in one workflow",
+        "items": [
+          "Job value overrides workflow: **debug**",
+          "Unset variable gives an **empty** value"
+        ],
+        "code": "on: workflow_dispatch\nenv:\n  APP_NAME: octo-app\n  LOG_LEVEL: info\n\njobs:\n  show:\n    runs-on: ubuntu-latest\n    env:\n      LOG_LEVEL: debug\n\n    steps:\n      - env:\n          REGION: ${{ vars.DEPLOY_REGION }}\n        run: echo \"$APP_NAME $LOG_LEVEL $REGION $GITHUB_SHA\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "top",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "job",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "step",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "env or vars",
+        "items": [
+          "env | vars",
+          "Lives in the workflow file | Lives in settings",
+          "Changed by a commit | Changed without a commit",
+          "One workflow, job or step | Shared across repos",
+          "Most specific level wins | Environment level wins"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "belongs",
+            "action": "show"
+          },
+          {
+            "line": "k1",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "shared",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "environment",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "DEPLOY_REGION exists at org, repo and production environment level. A job uses environment production. Which value does it read?",
+        "items": [
+          "The organization value",
+          "The repository value",
+          "The production environment value",
+          "Whichever was created most recently"
+        ],
+        "answer": "C",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "production",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`env` at workflow, job or step: **most specific** wins",
+          "`vars` live in settings: **environment** beats repo beats org",
+          "Default variables come **from the runner**",
+          "Sensitive values belong in **secrets**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "file",
+            "action": "show",
+            "item": 0
+          },
+          {
+            "line": "r2",
+            "keyword": "Configuration",
+            "action": "show",
+            "item": 1
+          },
+          {
+            "line": "r3",
+            "keyword": "runner",
+            "action": "show",
+            "item": 2
+          },
+          {
+            "line": "r3",
+            "keyword": "sensitive",
+            "action": "show",
+            "item": 3
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "key": "gh-actions.19",
+  "title": "Matrix strategy: versions and operating systems",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "A matrix strategy lets one GitHub Actions job definition run across several versions and operating systems. You will see how the matrix expands into jobs, how exclude and include change that list, and how fail-fast, max-parallel and job names behave. You will also learn why a small, well-chosen matrix keeps your runs fast and your minutes under control.",
+    "hashtags": [
+      "GitHubActions",
+      "CICD",
+      "DevOps"
+    ],
+    "tags": [
+      "GitHub Actions matrix strategy",
+      "strategy matrix include exclude",
+      "fail-fast max-parallel",
+      "Node version matrix",
+      "cross platform CI testing",
+      "GH-200 exam prep",
+      "GitHub Actions workflows",
+      "CI/CD pipelines",
+      "DevOps"
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "section": "Passing data: outputs, artifacts, caching and summaries",
+  "title": "Passing data: outputs, artifacts, caching and summaries: Section Quiz",
+  "questions": [
+    {
+      "question": "A step with `id: ver` must produce an output called `version` that later steps read as `${{ steps.ver.outputs.version }}`. Which line in the step's `run:` script does this correctly?",
+      "options": [
+        "`echo \"version=1.2.3\" >> \"$GITHUB_STEP_SUMMARY\"`",
+        "`echo \"version=1.2.3\" >> \"$GITHUB_OUTPUT\"`",
+        "`echo \"version=1.2.3\" >> \"$GITHUB_ENV\"`",
+        "`echo \"::set-output name=version::1.2.3\"`"
+      ],
+      "correct_index": 1,
+      "explanation": "Step outputs are written as `name=value` lines to the file whose path is in `GITHUB_OUTPUT`. Writing to `GITHUB_ENV` creates an environment variable for later steps, not a step output, and `set-output` is the older, deprecated command."
+    },
+    {
+      "question": "Job `setup` has a step `ver` that writes `version` to `GITHUB_OUTPUT`. Job `build` has `needs: setup` and reads `${{ needs.setup.outputs.version }}`, but the value is always empty. What is the most likely cause?",
+      "options": [
+        "The `setup` job has no job-level `outputs:` block mapping the step output",
+        "Outputs cannot cross jobs, so an artifact is the only way to pass them",
+        "The `build` job needs `if: always()` before it can read outputs",
+        "The step should have written the value to `GITHUB_ENV` instead"
+      ],
+      "correct_index": 0,
+      "explanation": "A step output only reaches other jobs when the job declares it, for example `outputs: version: ${{ steps.ver.outputs.version }}`. Job outputs do cross jobs through `needs.<job>.outputs`, so an artifact is not required for a short string like a version."
+    },
+    {
+      "question": "A later job in the same run needs the compiled `dist` folder, and reviewers also want to download that folder from the run page. What should you use?",
+      "options": [
+        "A Markdown link written to `GITHUB_STEP_SUMMARY`",
+        "`actions/upload-artifact` and `actions/download-artifact`",
+        "A job output written to `GITHUB_OUTPUT` in the build job",
+        "`actions/cache` with a key built from the lock file hash"
+      ],
+      "correct_index": 1,
+      "explanation": "Artifacts keep build outputs and reports, can be downloaded by later jobs and from the run page. A cache is for reusing dependencies between runs to save time; it is not a reliable way to hand over a build result and is not downloadable from the run page."
+    },
+    {
+      "question": "A workflow uploads a test report with `actions/upload-artifact` and does not set `retention-days`. Nobody has changed the repository or organization retention settings. How long is the artifact kept?",
+      "options": [
+        "Until someone deletes the workflow file",
+        "90 days",
+        "7 days",
+        "30 days"
+      ],
+      "correct_index": 1,
+      "explanation": "The default artifact retention is 90 days, and it can be changed per repository or organization or per upload with `retention-days`. Deleting a workflow file does not control how long its artifacts are kept."
+    },
+    {
+      "question": "You cache `~/.npm` for a Node.js project. Which cache key is the best choice?",
+      "options": [
+        "`${{ runner.os }}-node-${{ github.run_id }}`",
+        "`${{ runner.os }}-node-${{ github.sha }}`",
+        "`${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}`",
+        "`node-cache`"
+      ],
+      "correct_index": 2,
+      "explanation": "Hashing the lock file means the key changes only when dependencies change, so most runs get a hit and the cache never goes stale. A key based on the commit SHA or run id misses on almost every run, and a fixed key like `node-cache` keeps restoring old dependencies."
+    },
+    {
+      "question": "Your cache key is `linux-node-<lock file hash>` with `restore-keys: linux-node-`. You change a dependency, so the exact key no longer matches. What does `actions/cache` do?",
+      "options": [
+        "It restores the most recent cache whose key starts with `linux-node-`",
+        "It fails the step because the exact key was not found",
+        "It merges all caches that start with `linux-node-` into one",
+        "It deletes every cache that starts with `linux-node-`"
+      ],
+      "correct_index": 0,
+      "explanation": "`restore-keys` is a prefix fallback: on a miss, the most recently created cache matching the prefix is restored, and the install step only fetches what changed. A miss is not an error, so the step does not fail."
+    },
+    {
+      "question": "A test step runs `echo \"| Suite | Passed |\" >> \"$GITHUB_STEP_SUMMARY\"` followed by more table rows. Where does the learner see this content?",
+      "options": [
+        "Only as plain text lines inside the raw step log",
+        "Added to the repository README below the status badge",
+        "As a comment added to the pull request that started the run",
+        "As a rendered Markdown table on the workflow run's summary page"
+      ],
+      "correct_index": 3,
+      "explanation": "Markdown written to `GITHUB_STEP_SUMMARY` is rendered on the run's summary page under that job, which suits test result tables and links. It does not post a pull request comment or change the README."
+    },
+    {
+      "question": "A step fetches a short-lived token from an API at run time. It is not a stored secret, and later commands will print it in the log. How do you hide it in the log output?",
+      "options": [
+        "Wrap the commands that print it in `::group::` and `::endgroup::`",
+        "Write it to `GITHUB_ENV` so it becomes an environment variable",
+        "Run `echo \"::add-mask::$TOKEN\"` before the value is printed",
+        "Print it with `::notice::` so it shows as an annotation instead"
+      ],
+      "correct_index": 2,
+      "explanation": "`::add-mask::` registers a value so it is replaced with asterisks wherever it appears in the log after that point. Putting it in `GITHUB_ENV` does not mask it, and a group only folds log lines, it does not hide them."
+    },
+    {
+      "question": "Your lint script finds a problem on line 12 of `src/app.js`. Which command makes it show as an error annotation on that file and line?",
+      "options": [
+        "`echo \"::error file=src/app.js,line=12::Unexpected console.log\"`",
+        "`echo \"::group::src/app.js line 12 Unexpected console.log\"`",
+        "`echo \"error file=src/app.js,line=12\" >> \"$GITHUB_OUTPUT\"`",
+        "`echo \"::add-mask::src/app.js:12 Unexpected console.log\"`"
+      ],
+      "correct_index": 0,
+      "explanation": "The `::error` workflow command with `file=` and `line=` parameters creates an annotation that points at that exact line. `::group::` only starts a collapsible block in the log, and writing to `GITHUB_OUTPUT` creates a step output, not an annotation."
+    },
+    {
+      "question": "A run with id 1234567890 uploaded an artifact named `test-report`. Which GitHub CLI command saves that artifact to your machine?",
+      "options": [
+        "`gh workflow run ci.yml -f name=test-report`",
+        "`gh release download v1.0.0 --pattern '*'`",
+        "`gh run view 1234567890 --log`",
+        "`gh run download 1234567890 --name test-report`"
+      ],
+      "correct_index": 3,
+      "explanation": "`gh run download` with a run id and `--name` downloads that artifact. `gh run view --log` prints the run's logs, not its artifacts, and `gh release download` fetches release assets, which are different from workflow artifacts."
+    }
+  ]
+}

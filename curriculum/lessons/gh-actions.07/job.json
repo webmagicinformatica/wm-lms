@@ -1,0 +1,530 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-744b977b2e71",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Workflow-level settings: permissions, concurrency, defaults and run-name",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Workflow-level settings: permissions, concurrency, defaults and run-name | CI/CD with GitHub Actions",
+    "description": "Four top-level keys shape every run of a GitHub Actions workflow. You will see how permissions gives the GITHUB_TOKEN least-privilege access, how concurrency groups and cancel-in-progress stop duplicate runs, and how defaults.run and run-name keep shells consistent and run lists readable.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #CICD #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions concurrency cancel-in-progress",
+      "GitHub Actions permissions block",
+      "GITHUB_TOKEN least privilege",
+      "GitHub Actions run-name",
+      "defaults run shell",
+      "GH-200 exam",
+      "GitHub Actions workflow syntax",
+      "GitHub Actions tutorial",
+      "CI/CD",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-workflow-level-settings",
+    "title": "Workflow-level settings: permissions, concurrency, defaults and run-name",
+    "subtitle": "Least privilege, no duplicate runs and readable run names",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You push a fix, spot a typo, and push again thirty seconds later. Now two runs of the same workflow are testing the same branch, and the first one is already out of date."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Four settings at the top of a workflow file handle this and more: permissions, concurrency, defaults and run name. Here's what each one does, and how to set them safely."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "These four keys sit at the top level of the file, next to name and on. They apply to every job, unless a job sets its own value."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Permissions limits what the GITHUB_TOKEN can do. That's least privilege: give a job only the access it needs.",
+        "say": "Permissions limits what the GitHub token can do. That's least privilege: give a job only the access it needs."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Concurrency stops duplicate runs, so they don't waste runner minutes or race each other."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Defaults sets the shell and working directory for run steps. And run name gives each run a title you can actually read."
+      },
+      {
+        "id": "p1",
+        "scene": "permissions",
+        "emo": "calm",
+        "text": "Every job gets a GITHUB_TOKEN automatically. Its default access comes from a repository or organization setting, which is either permissive or read only.",
+        "say": "Every job gets a GitHub token automatically. Its default access comes from a repository or organization setting, which is either permissive or read only."
+      },
+      {
+        "id": "p2",
+        "scene": "permissions",
+        "emo": "calm",
+        "text": "A top level permissions block replaces that default. Here's the rule to remember: once you list any scope, every scope you don't list is set to none."
+      },
+      {
+        "id": "p3",
+        "scene": "permissions",
+        "emo": "calm",
+        "text": "Each scope takes read, write or none, and write includes read. An empty block removes all access, while read-all and write-all cover every scope.",
+        "say": "Each scope takes read, write or none, and write includes read. An empty block removes all access, while read all and write all cover every scope."
+      },
+      {
+        "id": "p4",
+        "scene": "permissions",
+        "emo": "calm",
+        "text": "A permissions block inside a job replaces the top level one for that job. The two are not merged."
+      },
+      {
+        "id": "p5",
+        "scene": "permissions",
+        "emo": "calm",
+        "text": "So the usual pattern is contents read at the top, and extra write access only on the one job that needs it."
+      },
+      {
+        "id": "p6",
+        "scene": "permissions",
+        "emo": "calm",
+        "text": "One limit: the block can only narrow what GitHub issues. Runs for pull requests from forks still get a read-only token."
+      },
+      {
+        "id": "k1",
+        "scene": "concurrency",
+        "emo": "calm",
+        "text": "Concurrency puts runs into a named group. Runs that share a group wait in one queue."
+      },
+      {
+        "id": "k2",
+        "scene": "concurrency",
+        "emo": "calm",
+        "text": "A group holds at most one running run and one pending run. When another run arrives, the older pending run in that group is cancelled."
+      },
+      {
+        "id": "k3",
+        "scene": "concurrency",
+        "emo": "calm",
+        "text": "Set cancel-in-progress to true, and the run that's already going is cancelled as well. The newest commit wins.",
+        "say": "Set cancel in progress to true, and the run that's already going is cancelled as well. The newest commit wins."
+      },
+      {
+        "id": "k4",
+        "scene": "concurrency",
+        "emo": "calm",
+        "text": "A common group name joins the workflow name with github.ref. Each branch, and each pull request, then gets its own queue.",
+        "say": "A common group name joins the workflow name with github dot ref. Each branch, and each pull request, then gets its own queue."
+      },
+      {
+        "id": "d1",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "The defaults.run key sets the shell and the working directory for every run step. Steps that use an action are not affected.",
+        "say": "The defaults dot run key sets the shell and the working directory for every run step. Steps that use an action are not affected."
+      },
+      {
+        "id": "d2",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "Why name a shell? With no shell named, Linux and macOS runners use bash, and Windows runners use PowerShell. Naming bash gives every runner the same shell, Git Bash on Windows."
+      },
+      {
+        "id": "d3",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "Naming bash also turns on pipefail, so a failure inside a pipe fails the step. One limit: you can't use expressions in defaults.",
+        "say": "Naming bash also turns on pipe fail, so a failure inside a pipe fails the step. One limit: you can't use expressions in defaults."
+      },
+      {
+        "id": "d4",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "Run name sets the title of each run in the Actions list. It can use the github and inputs contexts, so a deploy can say where it went and who started it."
+      },
+      {
+        "id": "d5",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "If you leave it out, GitHub uses details from the event, such as the commit message or the pull request title."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a workflow that uses all four. The run name shows the branch and the person who started the run."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Permissions gives the token read access to contents and nothing else. Concurrency groups runs by workflow and ref, and cancels the older run."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Defaults makes every run step use bash, on any runner."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The test job needs nothing extra. If a later job had to publish a release, you would give that one job contents write."
+      },
+      {
+        "id": "m1",
+        "scene": "cancel",
+        "emo": "calm",
+        "text": "So when should a run cancel? For tests and linting, cancelling the old run saves minutes, because only the newest commit matters."
+      },
+      {
+        "id": "m2",
+        "scene": "cancel",
+        "emo": "calm",
+        "text": "Deployments are different. Stopping a deploy halfway can leave an environment broken, so set cancel-in-progress to false and let deploys queue.",
+        "say": "Deployments are different. Stopping a deploy halfway can leave an environment broken, so set cancel in progress to false and let deploys queue."
+      },
+      {
+        "id": "m3",
+        "scene": "cancel",
+        "emo": "calm",
+        "text": "cancel-in-progress also accepts an expression, so one workflow can cancel pull request runs but let runs on main finish.",
+        "say": "Cancel in progress also accepts an expression, so one workflow can cancel pull request runs but let runs on main finish."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A workflow's top level permissions block lists only contents read. A step uses the GITHUB_TOKEN to comment on a pull request. What happens?",
+        "say": "Quick question. A workflow's top level permissions block lists only contents read. A step uses the GitHub token to comment on a pull request. What happens?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The call fails with a permission error. Listing contents read set every other scope, including pull requests, to none. Give that job pull requests write instead."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, workflow level settings apply to every job, unless a job sets its own."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Permissions sets the token's access, and any scope you don't list becomes none."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Concurrency allows one running run per group, and cancel-in-progress stops the older one. Leave it off for deployments.",
+        "say": "Concurrency allows one running run per group, and cancel in progress stops the older one. Leave it off for deployments."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Defaults gives run steps one shell, and run name gives each run a readable title."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try adding a permissions block and a concurrency group to one of your own workflows, then push twice and watch the first run cancel."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Workflow-level settings: permissions, concurrency, defaults and run-name",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "Four settings above the jobs",
+        "items": [
+          "`permissions`: what the **token** may do",
+          "`concurrency`: no **duplicate** runs",
+          "`defaults`: shell and directory for `run` steps",
+          "`run-name`: a readable **title**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "Permissions",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Concurrency",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "Defaults",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "title",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "permissions",
+        "template": "bullets",
+        "title": "permissions: least privilege",
+        "items": [
+          "Default access comes from **repo or org settings**",
+          "Listing one scope sets the rest to **none**",
+          "Values: `read`, `write`, `none`",
+          "A job block **replaces** the top-level one",
+          "`contents: read` at the top, **write** where needed"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "setting",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "none",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "takes",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "replaces",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "pattern",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "concurrency",
+        "template": "diagram",
+        "title": "concurrency: one queue per group",
+        "items": [
+          "New run -> CI-main group",
+          "CI-main group -> Running",
+          "CI-main group -> Pending",
+          "Older pending -> Cancelled: replaced by new run",
+          "Running -> Cancelled: if cancel-in-progress"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "group",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "running",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "pending",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "cancelled",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "already",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "defaults",
+        "template": "bullets",
+        "title": "defaults.run and run-name",
+        "items": [
+          "`defaults.run`: **shell** and working directory",
+          "Applies to `run` steps, not **actions**",
+          "Naming `bash` adds **pipefail**",
+          "`run-name`: a readable **title** per run"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "shell",
+            "action": "show"
+          },
+          {
+            "line": "d1",
+            "keyword": "action",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "pipefail",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "title",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "One file, four settings",
+        "items": [
+          "`contents: read` only",
+          "One queue per **workflow and ref**",
+          "Same **shell** on every runner"
+        ],
+        "code": "name: CI\nrun-name: CI for ${{ github.ref_name }} by @${{ github.actor }}\non: [push, pull_request]\n\npermissions:\n  contents: read\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true\n\ndefaults:\n  run:\n    shell: bash\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo \"Running on $RUNNER_OS\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "Permissions",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "Defaults",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "test",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "cancel",
+        "template": "compare",
+        "title": "Cancel, or let it finish",
+        "items": [
+          "cancel-in-progress: true | cancel-in-progress: false",
+          "Tests and lint | Deployments",
+          "Old run stops at once | Running run finishes",
+          "Newest commit matters | No half-finished deploys"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "tests",
+            "action": "show"
+          },
+          {
+            "line": "m1",
+            "keyword": "cancelling",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "halfway",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Top-level permissions list only `contents: read`. A step uses GITHUB_TOKEN to comment on a pull request. What happens?",
+        "items": [
+          "It works, because read covers comments",
+          "The call fails with a permission error",
+          "GitHub raises access for that one step",
+          "The workflow is rejected before it starts"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "fails",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Top-level settings apply to **every job**",
+          "Unlisted scopes become **none**",
+          "One run per **group**; don't cancel deploys",
+          "One **shell** and a readable **run-name**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "every",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Permissions",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Concurrency",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Defaults",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

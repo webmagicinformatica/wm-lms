@@ -1,0 +1,116 @@
+{
+  "section": "Workflow structure: jobs, steps, conditions and expressions",
+  "title": "Workflow structure: jobs, steps, conditions and expressions: Section Quiz",
+  "questions": [
+    {
+      "question": "A workflow has four jobs. `lint` and `test` have no `needs`. `build` has `needs: [lint, test]`, and `deploy` has `needs: build`. On a push, `test` fails and `lint` passes. What happens to `build` and `deploy`?",
+      "options": [
+        "`build` runs because `lint` passed, then `deploy` is skipped",
+        "Both are skipped, because a job they depend on failed",
+        "`build` waits in the queue until someone re-runs `test`",
+        "Both run, but GitHub marks them as failed in the graph"
+      ],
+      "correct_index": 1,
+      "explanation": "By default a job with `needs` runs only when every job it needs succeeds, so `build` is skipped and `deploy` is skipped in turn. `build` does not run on a partial pass: it needs both `lint` and `test` to succeed."
+    },
+    {
+      "question": "Your job sets `strategy.matrix.node: [20, 22, 24]`. A step must pass the Node.js version of the current matrix job to `setup-node`. Which expression gives that value?",
+      "options": [
+        "`${{ job.matrix.node }}`",
+        "`${{ strategy.node }}`",
+        "`${{ matrix.node }}`",
+        "`${{ env.node }}`"
+      ],
+      "correct_index": 2,
+      "explanation": "The `matrix` context holds the values for the current matrix combination, so `matrix.node` is 20, 22 or 24 depending on the job. The `strategy` context describes the strategy itself, such as `fail-fast`, not the current axis values."
+    },
+    {
+      "question": "In one job you want a notify step that runs only when an earlier step has failed, and a clean-up step that runs every time, even after a failure or a cancellation. Which conditions do you use?",
+      "options": [
+        "`always()` on the notify step and `failure()` on the clean-up step",
+        "`failure()` on the notify step and `always()` on the clean-up step",
+        "`success()` on the notify step and `cancelled()` on the clean-up step",
+        "`failure()` on both steps, so each one runs after any error"
+      ],
+      "correct_index": 1,
+      "explanation": "`failure()` is true only when an earlier step has failed, which suits a notification, and `always()` makes a step run whatever happened before, which suits clean-up. Swapping them would send a notification on every run and skip clean-up on successful runs."
+    },
+    {
+      "question": "A cache key is `${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}`. A teammate adds a dependency, so `package-lock.json` changes. What happens to the key on the next run?",
+      "options": [
+        "It changes, because `hashFiles` returns a hash of the matching files' contents",
+        "The run fails, because `hashFiles` expects the lock file to stay unchanged",
+        "It changes only after someone deletes the old cache from the UI",
+        "It stays the same, because `hashFiles` only reads the file names"
+      ],
+      "correct_index": 0,
+      "explanation": "`hashFiles` returns a hash of the contents of the files that match the pattern, so any change to the lock file gives a new key and the dependencies are not restored from a stale cache. It reads file contents, not just names, which is why it suits lock files."
+    },
+    {
+      "question": "Many workflows in a repository need a non-sensitive region name, and one job also needs a database password. How should you store each value?",
+      "options": [
+        "Both as `env:` values written at the top of each workflow file",
+        "The region as a secret, and the password as a configuration variable",
+        "Both as secrets, because secrets are the only values shared across workflows",
+        "The region as a configuration variable read with `vars`, the password as a secret"
+      ],
+      "correct_index": 3,
+      "explanation": "Configuration variables (`vars`) are for non-sensitive settings and are shown in logs as plain text, while secrets are encrypted and masked in logs, so the password belongs in `secrets`. Putting both in secrets works but hides a harmless value and makes it harder to read and debug."
+    },
+    {
+      "question": "A job-level `if:` checks `steps.check.outputs.ok == 'true'`, where `check` is a step inside that same job. What happens when you push the workflow?",
+      "options": [
+        "The workflow is rejected, as no steps exist yet when a job-level `if` is read",
+        "The job is skipped, because the missing value becomes an empty string",
+        "The job starts, waits for the check step to finish, then evaluates the condition",
+        "The job always runs, because a missing value counts as true in an `if`"
+      ],
+      "correct_index": 0,
+      "explanation": "A job-level `if` is evaluated before the job starts, when only contexts such as `github`, `needs`, `vars` and `inputs` are available, so `steps` is not recognised and the file is invalid. A job cannot wait on its own steps; pass the value from an earlier job through job outputs and `needs` instead."
+    },
+    {
+      "question": "Your test job runs directly on an `ubuntu-latest` runner, not inside a container. It has a service named `postgres` with `ports: - 5432:5432`. Which host and port should the tests use?",
+      "options": [
+        "`localhost` on a random port, because mapped ports are always random",
+        "`localhost` on port 5432, the port mapped from the service to the runner",
+        "`postgres` on port 80, the default port for every service container",
+        "`postgres` on port 5432, using the service label as the hostname"
+      ],
+      "correct_index": 1,
+      "explanation": "When the job runs on the runner host, it reaches the service through the port mapped to the host, so `localhost:5432` is right here. The service label works as a hostname only when the job itself runs in a container on the same Docker network."
+    },
+    {
+      "question": "The first test step that touches the Postgres service sometimes fails with a connection error, but a re-run passes. Which change fixes this?",
+      "options": [
+        "Add `--health-cmd` and related flags to the service's `options`",
+        "Move the database image into the job's `env:` block",
+        "Add `needs: postgres` to the job so the service starts first",
+        "Set `timeout-minutes` on the service so it has longer to start"
+      ],
+      "correct_index": 0,
+      "explanation": "Health-check flags such as `--health-cmd pg_isready`, `--health-interval` and `--health-retries` in `options` make the runner wait until the service reports healthy before the steps start. `needs` only refers to other jobs in the workflow, not to service containers."
+    },
+    {
+      "question": "The `lint` job sets `env: &common-env` with `NODE_ENV: test` and `LOG_LEVEL: debug`. The `test` job sets `env: *common-env`. After the alias is expanded, what environment does the `test` job get?",
+      "options": [
+        "No environment, because an alias cannot reach into another job",
+        "Only `NODE_ENV: test`, because an alias copies the first key",
+        "The same keys, with values read from the `lint` job at run time",
+        "`NODE_ENV: test` and `LOG_LEVEL: debug`, a full copy of the mapping"
+      ],
+      "correct_index": 3,
+      "explanation": "An alias (`*common-env`) is replaced by a full copy of the node marked with the anchor (`&common-env`) when the YAML is read, so `test` gets both keys. Expansion happens before anything runs, so it has nothing to do with what the `lint` job does at run time."
+    },
+    {
+      "question": "A step should run only on the `main` branch, but it runs on every branch. Its condition is `if: ${{ github.ref }} == 'refs/heads/main'`. Which condition fixes it?",
+      "options": [
+        "`if: github.ref = 'refs/heads/main'`",
+        "`if: github.ref == \"refs/heads/main\"`",
+        "`if: github.ref == 'refs/heads/main'`",
+        "`if: ${{ github.ref }} == ${{ 'refs/heads/main' }}`"
+      ],
+      "correct_index": 2,
+      "explanation": "Only the part inside `${{ }}` is evaluated, so the original condition becomes a non-empty string that always counts as true; writing the whole comparison as one expression fixes it, and `if:` lets you omit `${{ }}`. The double-quoted version looks close, but string literals in expressions must use single quotes."
+    }
+  ]
+}

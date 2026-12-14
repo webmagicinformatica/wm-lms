@@ -1,0 +1,466 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-3d67684ce50c",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Workflow commands: annotations, masking, groups",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Workflow commands: annotations, masking, groups | CI/CD with GitHub Actions",
+    "description": "Workflow commands are special lines a step prints so the GitHub Actions runner can create error, warning and notice annotations on the exact file and line, fold noisy output into groups, and mask values created at run time. You will also see why an error annotation does not fail a step, how to reveal debug messages with ACTIONS_STEP_DEBUG, and how commands differ from environment files such as GITHUB_OUTPUT.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions workflow commands",
+      "GitHub Actions annotations",
+      "add-mask GitHub Actions",
+      "ACTIONS_STEP_DEBUG",
+      "GitHub Actions log groups",
+      "GitHub Actions debug logging",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD pipelines",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-workflow-commands",
+    "title": "Workflow commands: annotations, masking, groups",
+    "subtitle": "Point at the exact line, fold the noise, hide what must stay hidden",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A lint check fails in your pipeline. You open the run, scroll through hundreds of log lines, and finally find the one that names the broken file."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "There's a better way. With a few special lines printed from your steps, the runner can point at the exact file and line, fold noisy output, and hide sensitive values."
+      },
+      {
+        "id": "c1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "These special lines are called workflow commands. A step writes them to standard output, usually with echo, and the runner reads them instead of just printing them."
+      },
+      {
+        "id": "c2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Every command has the same shape. Two colons, the command name, optional parameters written as key equals value, two more colons, then the message."
+      },
+      {
+        "id": "c3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "When the runner sees that pattern, it acts on it. It might create an annotation, start a section that folds away, or hide a value."
+      },
+      {
+        "id": "c4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "If you write a JavaScript action, the toolkit package actions core has functions such as core dot error and core dot set secret. They print these same commands for you.",
+        "cap": "If you write a JavaScript action, the toolkit package @actions/core has functions such as core.error and core.setSecret. They print these same commands for you."
+      },
+      {
+        "id": "a1",
+        "scene": "annotate",
+        "emo": "calm",
+        "text": "There are three annotation commands: error, warning and notice. Each one creates a message with a level, and you can attach it to a place in your code."
+      },
+      {
+        "id": "a2",
+        "scene": "annotate",
+        "emo": "calm",
+        "text": "You add parameters such as file, line and title. The runner turns the command into an annotation on the run summary page."
+      },
+      {
+        "id": "a3",
+        "scene": "annotate",
+        "emo": "calm",
+        "text": "If the run belongs to a pull request and the file is part of the change, the annotation also appears next to that line in the files changed view."
+      },
+      {
+        "id": "a4",
+        "scene": "annotate",
+        "emo": "calm",
+        "text": "One detail catches many people. An error annotation does not fail the step. The script still needs to exit with a non-zero code, for example exit one.",
+        "cap": "One detail catches many people. An error annotation does not fail the step. The script still needs to exit with a non-zero code, for example exit 1."
+      },
+      {
+        "id": "g1",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "Long setup output buries the lines you care about. Print the group command with a title, then the end group command, and the lines in between fold into one section you can expand."
+      },
+      {
+        "id": "g2",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "Masking is for values your workflow creates at run time, such as a token fetched from another service. Values from the secrets context are already masked for you."
+      },
+      {
+        "id": "g3",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "Print add-mask followed by the value. From then on, the runner replaces that exact string with three asterisks in the log.",
+        "say": "Print add mask followed by the value. From then on, the runner replaces that exact string with three asterisks in the log."
+      },
+      {
+        "id": "g4",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "Order matters. Mask the value as soon as you have it, before anything prints it, because lines already written are not changed."
+      },
+      {
+        "id": "g5",
+        "scene": "groups",
+        "emo": "calm",
+        "text": "And a mask only protects the log. If you write the value to a file or upload it as an artifact, it is not hidden there."
+      },
+      {
+        "id": "d1",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "The debug command writes a message that is hidden by default, so you can leave detailed tracing in your scripts without cluttering every run."
+      },
+      {
+        "id": "d2",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "To see those lines, create a repository secret or variable named ACTIONS_STEP_DEBUG with the value true. Many actions also print extra detail when it's on.",
+        "say": "To see those lines, create a repository secret or variable named actions step debug with the value true. Many actions also print extra detail when it's on."
+      },
+      {
+        "id": "d3",
+        "scene": "debug",
+        "emo": "calm",
+        "text": "For a one-off check, re-run the jobs from the run page and tick the option to enable debug logging. It applies to that re-run only."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's one lint script that uses all of this. The first block wraps the install output in a group, so it folds away in the log."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The second block creates a demo token, masks it, then prints it. The log shows three asterisks where the token would be."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The last block adds a warning and an error, each tied to a file and a line. Then exit one fails the step, so the run turns red with two annotations.",
+        "cap": "The last block adds a warning and an error, each tied to a file and a line. Then exit 1 fails the step, so the run turns red with two annotations."
+      },
+      {
+        "id": "m1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Don't mix workflow commands up with environment files. Commands are printed to the log. Environment files are files the runner gives you, and you append to them."
+      },
+      {
+        "id": "m2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Commands handle annotations, groups, masks and debug messages. Environment files handle step outputs, environment variables, the path and job summaries."
+      },
+      {
+        "id": "m3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "You may still see old examples that print set-output as a command. That form is deprecated. Write to the GITHUB_OUTPUT file instead.",
+        "say": "You may still see old examples that print set output as a command. That form is deprecated. Write to the GitHub output file instead."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A step prints an error command with a file and a line, then exits with code zero. What happens to the step?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It succeeds and shows an error annotation. The annotation is only a message. To fail the step, the script must exit with a non-zero code."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, workflow commands are special lines a step prints, and the runner acts on them."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Error, warning and notice create annotations that can point to a file and a line, but they don't fail the step on their own."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Group folds noisy output, add-mask hides run time values in the log, and debug lines appear when step debug logging is on.",
+        "say": "Group folds noisy output, add mask hides run time values in the log, and debug lines appear when step debug logging is on."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it in a scratch repository: print one annotation, one group and one mask, and see how each one looks on the run page."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Workflow commands: annotations, masking, groups",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What workflow commands are",
+        "items": [
+          "**Workflow commands** are lines a step prints",
+          "Shape: `::command key=value::message`",
+          "The **runner** acts on them",
+          "`@actions/core` prints them for you"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "workflow",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "shape",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "runner",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "toolkit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "annotate",
+        "template": "diagram",
+        "title": "From a printed line to an annotation",
+        "items": [
+          "Step -> Runner: ::error file=,line=::",
+          "Runner -> Run summary: annotation",
+          "Runner -> Pull request diff: on the line"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "commands",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "summary",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "pull",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "groups",
+        "template": "bullets",
+        "title": "Groups and masks",
+        "items": [
+          "`::group::` and `::endgroup::` **fold** lines",
+          "`::add-mask::` shows a value as `***`",
+          "Mask **before** anything prints it",
+          "Masks cover logs, not **files** or artifacts"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "fold",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "asterisks",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "Order",
+            "action": "show"
+          },
+          {
+            "line": "g5",
+            "keyword": "file",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "debug",
+        "template": "bullets",
+        "title": "Debug messages",
+        "items": [
+          "`::debug::` lines are **hidden** by default",
+          "Set `ACTIONS_STEP_DEBUG` to **true**",
+          "Or re-run with **Enable debug logging**"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "debug",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "value",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "option",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "One lint script, every command",
+        "items": [
+          "Log shows `Token: ***`",
+          "`exit 1` is what fails the step"
+        ],
+        "code": "echo \"::group::Install dependencies\"\nnpm ci\necho \"::endgroup::\"\n\nTOKEN=\"demo-$(date +%s)\"\necho \"::add-mask::$TOKEN\"\necho \"Token: $TOKEN\"\n\necho \"::warning file=src/app.js,line=12::Unused variable\"\necho \"::error file=src/app.js,line=30,title=Lint::Missing return\"\nexit 1",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "second",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "last",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Commands vs environment files",
+        "items": [
+          "Workflow commands | Environment files",
+          "Printed with `echo` | Appended to a file",
+          "Annotations, groups, masks | Outputs, env vars, summaries",
+          "`::set-output::` is deprecated | Write to `GITHUB_OUTPUT`"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "printed",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "annotations",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "deprecated",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A step prints an error command with a file and line, then exits with code 0. What happens?",
+        "items": [
+          "It fails, because an error was reported",
+          "It succeeds and shows an error annotation",
+          "It is skipped and marked as cancelled",
+          "It retries once and then fails"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "succeeds",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Workflow commands are **lines a step prints**",
+          "error, warning, notice create **annotations**",
+          "group folds output; add-mask hides values",
+          "`ACTIONS_STEP_DEBUG` reveals **debug** lines"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "prints",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "annotations",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "folds",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "debug",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

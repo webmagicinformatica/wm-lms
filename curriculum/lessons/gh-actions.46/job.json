@@ -1,0 +1,501 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-4cd3b00461f7",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Ten mistakes that make workflows slow or expensive",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Ten mistakes that make workflows slow or expensive | CI/CD with GitHub Actions",
+    "description": "Most slow or expensive GitHub Actions workflows waste minutes through a few small habits. You will see how Actions minutes are counted, ten common mistakes from missing caches to missing timeouts, and the short YAML change that fixes each one. You will also learn when to cancel outdated runs with concurrency and when to let them finish.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #CICD #WebMagicInformatica",
+    "tags": [
+      "GitHub Actions cost optimization",
+      "GitHub Actions minutes",
+      "concurrency cancel-in-progress",
+      "timeout-minutes",
+      "GitHub Actions caching",
+      "GitHub Actions matrix",
+      "path filters",
+      "GH-200 exam",
+      "CI/CD performance",
+      "GitHub Actions",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-slow-expensive-mistakes",
+    "title": "Ten mistakes that make workflows slow or expensive",
+    "subtitle": "Small habits that waste Actions minutes, and the fix for each",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your team's Actions bill doubled last month, and nobody added a new feature. Or your pull requests wait twenty minutes for checks that used to take five."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Most of the time, the cause is not one big problem. It's a handful of small habits. Here are ten of them, and the fix for each."
+      },
+      {
+        "id": "m1",
+        "scene": "minutes",
+        "emo": "calm",
+        "text": "First, it helps to know what you pay for. On GitHub-hosted runners, usage is measured in minutes per job, and each job is rounded up to a whole minute."
+      },
+      {
+        "id": "m2",
+        "scene": "minutes",
+        "emo": "calm",
+        "text": "Public repositories use standard hosted runners for free. Private repositories get a monthly allowance of included minutes, and usage beyond that is billed."
+      },
+      {
+        "id": "m3",
+        "scene": "minutes",
+        "emo": "calm",
+        "text": "Minutes on Windows and macOS runners count at a higher rate than Linux, and macOS is the most expensive. Check the current billing documentation for the exact multipliers.",
+        "say": "Minutes on Windows and mac O S runners count at a higher rate than Linux, and mac O S is the most expensive. Check the current billing documentation for the exact multipliers."
+      },
+      {
+        "id": "m4",
+        "scene": "minutes",
+        "emo": "calm",
+        "text": "Storage counts too. Artifacts kept for a private repository use your account's storage until they expire."
+      },
+      {
+        "id": "a1",
+        "scene": "work",
+        "emo": "calm",
+        "text": "The first group of mistakes makes your workflow do work it doesn't need to do. Mistake one is no dependency cache, so every run downloads the same packages again."
+      },
+      {
+        "id": "a2",
+        "scene": "work",
+        "emo": "calm",
+        "text": "Mistake two is a matrix that's wider than it needs to be. Three versions on three operating systems is nine jobs, on every single push."
+      },
+      {
+        "id": "a3",
+        "scene": "work",
+        "emo": "calm",
+        "text": "Mistake three is no path filters. A change to a README file or the docs folder doesn't need a full test run."
+      },
+      {
+        "id": "a4",
+        "scene": "work",
+        "emo": "calm",
+        "text": "Mistake four is duplicate triggers. If you listen to push on every branch and to pull request, one commit on a pull request branch runs the whole workflow twice."
+      },
+      {
+        "id": "a5",
+        "scene": "work",
+        "emo": "calm",
+        "text": "Mistake five is a schedule that runs too often. An hourly build on code that changes once a day spends most of its minutes testing nothing new."
+      },
+      {
+        "id": "b1",
+        "scene": "time",
+        "emo": "calm",
+        "text": "The second group makes you pay for time. Mistake six is no concurrency cancel. You push three quick fixes, and three full runs compete, though only the last one matters."
+      },
+      {
+        "id": "b2",
+        "scene": "time",
+        "emo": "calm",
+        "text": "Mistake seven is no timeout. On GitHub-hosted runners, a job with no timeout-minutes setting can hang for up to six hours, the default limit, on a stuck network call."
+      },
+      {
+        "id": "b3",
+        "scene": "time",
+        "emo": "calm",
+        "text": "Mistake eight is running on Windows or macOS when Linux would do. Keep those runners for the tests that really need that operating system.",
+        "say": "Mistake eight is running on Windows or mac O S when Linux would do. Keep those runners for the tests that really need that operating system."
+      },
+      {
+        "id": "b4",
+        "scene": "time",
+        "emo": "calm",
+        "text": "Mistake nine is keeping artifacts too long. The default retention is ninety days, but a test report from a branch build is rarely useful after a week.",
+        "cap": "Mistake nine is keeping artifacts too long. The default retention is 90 days, but a test report from a branch build is rarely useful after a week."
+      },
+      {
+        "id": "b5",
+        "scene": "time",
+        "emo": "calm",
+        "text": "Mistake ten is building the same thing in several jobs. Build once, upload the result as an artifact, and let later jobs download it."
+      },
+      {
+        "id": "c1",
+        "scene": "concurrency",
+        "emo": "calm",
+        "text": "Let's look closer at concurrency, because it saves a lot on busy branches. You give the workflow a group name, usually built from the workflow and the branch."
+      },
+      {
+        "id": "c2",
+        "scene": "concurrency",
+        "emo": "calm",
+        "text": "You push commit A, and run A starts. A minute later you push commit B to the same branch, so run B joins the same group."
+      },
+      {
+        "id": "c3",
+        "scene": "concurrency",
+        "emo": "calm",
+        "text": "With cancel in progress set to true, GitHub cancels run A and lets run B continue. Only the newest code gets tested, and you stop paying for the old run."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's how three of these fixes look in one workflow. At the top, a concurrency group per branch, with cancel in progress turned on."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "On the job, timeout-minutes is fifteen, so a hung job stops long before the six hour default.",
+        "cap": "On the job, timeout-minutes is 15, so a hung job stops long before the six hour default."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "And setup-node with cache set to npm restores your packages from a cache keyed on your lock file, so a warm run skips most of the download."
+      },
+      {
+        "id": "d1",
+        "scene": "cancel",
+        "emo": "calm",
+        "text": "One warning before you add cancel in progress everywhere. For CI on branches, cancelling old runs is exactly what you want."
+      },
+      {
+        "id": "d2",
+        "scene": "cancel",
+        "emo": "calm",
+        "text": "For a deployment, it's risky. Cancelling a deploy halfway can leave an environment half updated, so set cancel in progress to false, and the new run will queue until the current one finishes."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A test job in a private repository hangs on a stuck network call, and the job has no timeout-minutes setting. What happens?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It runs until the default limit of six hours on GitHub-hosted runners, and those minutes count. A new push only cancels it if you've set a concurrency group with cancel in progress."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, minutes are counted per job, and Windows and macOS count at a higher rate than Linux.",
+        "say": "So, minutes are counted per job, and Windows and mac O S count at a higher rate than Linux."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Don't do work you don't need: cache dependencies, keep the matrix small, and filter paths."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Cancel outdated CI runs with concurrency, but let deployments finish."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And set timeout-minutes on every job, and keep artifact retention short."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Pick one workflow you own, check it against these ten mistakes, and fix the one that costs you the most."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Ten mistakes that make workflows slow or expensive",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "minutes",
+        "template": "bullets",
+        "title": "How Actions minutes are counted",
+        "items": [
+          "Billed per **job**, rounded up to a minute",
+          "Public repos: standard runners **free**",
+          "Private repos: **included** minutes, then billed",
+          "Windows and macOS count at a **higher** rate",
+          "Artifacts use **storage** until they expire"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "rounded",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Public",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Private",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "Windows",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "Storage",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "work",
+        "template": "bullets",
+        "title": "Doing work you don't need",
+        "items": [
+          "1. No dependency **cache**",
+          "2. A matrix that's too **wide**",
+          "3. No **path filters**",
+          "4. **Duplicate** push and pull request runs",
+          "5. **Schedules** that run too often"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "cache",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "matrix",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "filters",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "duplicate",
+            "action": "show"
+          },
+          {
+            "line": "a5",
+            "keyword": "schedule",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "time",
+        "template": "bullets",
+        "title": "Paying for time you don't need",
+        "items": [
+          "6. No **concurrency** cancel",
+          "7. No **timeout-minutes**",
+          "8. **Windows** or macOS when Linux would do",
+          "9. Long artifact **retention**",
+          "10. Building the same thing **twice**"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "concurrency",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "timeout",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "Windows",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "retention",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "building",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "concurrency",
+        "template": "diagram",
+        "title": "How concurrency cancels old runs",
+        "items": [
+          "Push A -> Run A",
+          "Push B -> Run B",
+          "Run B -> Run A: cancels",
+          "Run B -> Result: newest code only"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "later",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "cancels",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "newest",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Three fixes in one workflow",
+        "items": [
+          "One run per **branch**",
+          "Stop hung jobs at **15** minutes",
+          "Cache keyed on the **lock file**"
+        ],
+        "code": "concurrency:\n  group: ci-${{ github.ref }}\n  cancel-in-progress: true\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "concurrency",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "fifteen",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "restores",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "cancel",
+        "template": "compare",
+        "title": "When to cancel, and when not to",
+        "items": [
+          "CI on branches | Production deploys",
+          "cancel-in-progress: true | cancel-in-progress: false",
+          "Old runs are no longer useful | Every run must finish",
+          "Newest commit wins | New run waits its turn"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "cancelling",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "risky",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "queue",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A job in a private repo hangs and has no timeout-minutes. What happens?",
+        "items": [
+          "It stops after one idle minute",
+          "It runs until the six hour default limit",
+          "The next push always cancels it",
+          "GitHub retries the step on a new runner"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "runs",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Minutes count per **job**; Windows and macOS cost more",
+          "**Cache**, a small matrix and path filters",
+          "**Cancel** old CI runs, let deploys finish",
+          "Set **timeout-minutes**, keep retention short"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "minutes",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "cache",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Cancel",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "timeout-minutes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

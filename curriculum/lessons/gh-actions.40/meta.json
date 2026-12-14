@@ -1,0 +1,26 @@
+{
+  "key": "gh-actions.40",
+  "title": "Script injection and untrusted input",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will see why event text such as an issue title, a comment or a branch name becomes code when you place it in an expression inside a run step of a GitHub Actions workflow. A harmless demo shows the attack, then the fix: pass the value through an environment variable and quote it. You will also learn where else to look, why vetted actions help, and how minimal permissions limit the damage.",
+    "hashtags": [
+      "GitHubActions",
+      "DevSecOps"
+    ],
+    "tags": [
+      "GitHub Actions script injection",
+      "github.event.issue.title injection",
+      "untrusted input in workflows",
+      "GitHub Actions env variable fix",
+      "GitHub Actions security",
+      "GH-200 exam",
+      "workflow security",
+      "CI/CD security",
+      "DevSecOps"
+    ]
+  }
+}

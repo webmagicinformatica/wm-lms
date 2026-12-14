@@ -1,0 +1,27 @@
+{
+  "key": "gh-actions.11",
+  "title": "Variables and environment: env, configuration variables (vars) and defaults",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will see the three places a GitHub Actions workflow gets plain-text values: the env key at workflow, job and step level, configuration variables read with the vars context, and the default variables the runner sets on every job. You will also learn which value wins when names clash, and when to use env, vars or a secret.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps"
+    ],
+    "tags": [
+      "GitHub Actions vars context",
+      "GitHub Actions env variables",
+      "configuration variables",
+      "default environment variables",
+      "GITHUB_SHA",
+      "env precedence",
+      "GH-200 exam",
+      "GitHub Actions",
+      "CI/CD",
+      "DevOps"
+    ]
+  }
+}

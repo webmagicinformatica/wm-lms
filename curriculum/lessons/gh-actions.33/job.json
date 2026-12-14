@@ -1,0 +1,512 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-1c7df42a1703",
+  "course_slug": "devops-continuous-integration-and-deployment",
+  "course_url": "https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment",
+  "lesson_title": "Build a composite action",
+  "course_title": "CI/CD with GitHub Actions",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Build a composite action | CI/CD with GitHub Actions",
+    "description": "A composite action packages repeated workflow steps into one action that any workflow can call with a single uses line. You will see how inputs reach the steps through the inputs context, why every run step needs its own shell, and how a step output becomes an action output through a value mapping.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devops-continuous-integration-and-deployment\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #WebMagicInformatica",
+    "tags": [
+      "composite action",
+      "GitHub Actions composite action",
+      "action.yml composite",
+      "GitHub Actions inputs and outputs",
+      "custom GitHub Actions",
+      "GITHUB_OUTPUT",
+      "GH-200",
+      "GitHub Actions tutorial",
+      "CI/CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-build-composite-action",
+    "title": "Build a composite action",
+    "subtitle": "Package repeated setup steps with inputs, steps and outputs",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Picture four repositories, and every workflow in them starts with the same steps: set up Node.js, install the dependencies, run the tests. When the Node version changes, you edit four files."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A composite action lets you write those steps once and call them like any other action. Here's how to build one, with inputs, steps and outputs."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A composite action is a set of ordinary workflow steps, packaged in an action dot yml file, with runs using set to composite.",
+        "cap": "A composite action is a set of ordinary workflow steps, packaged in an action.yml file, with runs.using set to composite.",
+        "say": "A composite action is a set of ordinary workflow steps, packaged in an action dot yammel file, with runs using set to composite."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Each step can be a run command or a uses line that calls another action, so you can build on actions you already trust."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "There's no extra runtime or container to manage. It works on any operating system its steps support, which makes it the simplest type of action to write."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "In the calling job, the whole action shows up as one step, and its inner steps appear inside that step's log."
+      },
+      {
+        "id": "b1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Data flows through it in three stages. First, the calling workflow passes values with the with keyword, and they arrive as the action's inputs."
+      },
+      {
+        "id": "b2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Inside the action, steps read those values through the inputs context, for example inputs dot node dash version.",
+        "cap": "Inside the action, steps read those values through the inputs context, for example inputs.node-version."
+      },
+      {
+        "id": "b3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "To produce a result, a step with an id writes a name and a value to the file named by GITHUB_OUTPUT.",
+        "say": "To produce a result, a step with an I D writes a name and a value to the file named by github output."
+      },
+      {
+        "id": "b4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Then the outputs section of action dot yml maps that step output to an action output, using a value key. The caller reads it like any other step output.",
+        "cap": "Then the outputs section of action.yml maps that step output to an action output, using a value key. The caller reads it like any other step output.",
+        "say": "Then the outputs section of action dot yammel maps that step output to an action output, using a value key. The caller reads it like any other step output."
+      },
+      {
+        "id": "k1",
+        "scene": "actionfile",
+        "emo": "calm",
+        "text": "Here's a complete action dot yml for a Node.js setup and test action. It has a name, a description, and one input, node version, with a default of twenty.",
+        "cap": "Here's a complete action.yml for a Node.js setup and test action. It has a name, a description, and one input, node-version, with a default of 20.",
+        "say": "Here's a complete action dot yammel for a Node.js setup and test action. It has a name, a description, and one input, node version, with a default of twenty."
+      },
+      {
+        "id": "k2",
+        "scene": "actionfile",
+        "emo": "calm",
+        "text": "The outputs section declares node used. Its value points at the output of the step whose id is ver.",
+        "cap": "The outputs section declares node-used. Its value points at the output of the step whose id is ver.",
+        "say": "The outputs section declares node used. Its value points at the output of the step whose I D is ver."
+      },
+      {
+        "id": "k3",
+        "scene": "actionfile",
+        "emo": "calm",
+        "text": "Under runs, using is composite, and the steps follow. The setup node step gets the input, the next step runs npm ci and npm test, and the last writes the version to the output file.",
+        "cap": "Under runs, using is composite, and the steps follow. The setup-node step gets the input, the next step runs npm ci and npm test, and the last writes the version to the output file.",
+        "say": "Under runs, using is composite, and the steps follow. The setup node step gets the input, the next step runs npm C I and npm test, and the last writes the version to the output file."
+      },
+      {
+        "id": "k4",
+        "scene": "actionfile",
+        "emo": "calm",
+        "text": "Notice that both run steps say shell, bash. In a composite action that line is required, and you'll see why shortly."
+      },
+      {
+        "id": "u1",
+        "scene": "caller",
+        "emo": "calm",
+        "text": "To call it from the same repository, check out the code first. The action's files have to be on the runner before the job can use them."
+      },
+      {
+        "id": "u2",
+        "scene": "caller",
+        "emo": "calm",
+        "text": "Then point uses at the folder with a path that starts with dot slash, give the step an id, and pass node version twenty two with the with keyword.",
+        "cap": "Then point uses at the folder with a path that starts with ./, give the step an id, and pass node-version 22 with the with keyword.",
+        "say": "Then point uses at the folder with a path that starts with dot slash, give the step an I D, and pass node version twenty two with the with keyword."
+      },
+      {
+        "id": "u3",
+        "scene": "caller",
+        "emo": "calm",
+        "text": "The last step reads steps dot ci dot outputs dot node used, and prints the version that actually ran.",
+        "cap": "The last step reads steps.ci.outputs.node-used, and prints the version that actually ran.",
+        "say": "The last step reads steps dot C I dot outputs dot node used, and prints the version that actually ran."
+      },
+      {
+        "id": "u4",
+        "scene": "caller",
+        "emo": "calm",
+        "text": "From another repository, you would write the owner, the repository name and a version tag in place of the local path."
+      },
+      {
+        "id": "r1",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "First, shell. A workflow can set a default shell, but a composite action doesn't inherit it. Every run step must name its own shell, or the action is rejected as invalid."
+      },
+      {
+        "id": "r2",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Second, a local action only exists on the runner after the checkout step, so always put checkout first."
+      },
+      {
+        "id": "r3",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Third, a composite action can't read the secrets context. If it needs a token, the caller passes it in as an input."
+      },
+      {
+        "id": "r4",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Fourth, if the action ships its own script, find it with github dot action path, which points at the action's folder.",
+        "cap": "Fourth, if the action ships its own script, find it with github.action_path, which points at the action's folder."
+      },
+      {
+        "id": "r5",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "And when a script needs an input, pass it through an environment variable, instead of pasting the expression into the command. That keeps untrusted text out of your script."
+      },
+      {
+        "id": "m1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "A run step inside a composite action looks just like one in a workflow, but a few things change. The shell can no longer come from defaults."
+      },
+      {
+        "id": "m2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Secrets aren't available directly, so they arrive as inputs instead."
+      },
+      {
+        "id": "m3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Outputs start the same way, through the output file, but they only leave the action once the outputs section maps them with a value."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You copy a run step into a composite action, but without its shell line. The calling workflow sets bash as its default shell. What happens when the job runs?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The action is rejected as invalid and the job fails. Composite actions don't inherit workflow defaults, so every run step needs its own shell."
+      },
+      {
+        "id": "rc1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a composite action packages ordinary steps in action dot yml, with using set to composite.",
+        "cap": "So, a composite action packages ordinary steps in action.yml, with using set to composite.",
+        "say": "So, a composite action packages ordinary steps in action dot yammel, with using set to composite."
+      },
+      {
+        "id": "rc2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Steps read values through the inputs context, and outputs map a step's output with a value key."
+      },
+      {
+        "id": "rc3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And every run step names its own shell."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "When you notice the same few steps in more than one workflow, try moving them into a composite action and calling it with one line."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Build a composite action",
+        "items": [
+          "Package repeated setup steps with inputs, steps and outputs"
+        ],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What a composite action is",
+        "items": [
+          "`using: composite` with a list of **steps**",
+          "Steps can be **run** commands or **uses** actions",
+          "Works on any OS its **steps** support",
+          "Shows as **one step** in the caller's log"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "packaged",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "command",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "operating",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "whole",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "Inputs in, outputs out",
+        "items": [
+          "Calling workflow -> Inputs: with",
+          "Inputs -> Steps: inputs context",
+          "Steps -> GITHUB_OUTPUT: step with an id",
+          "GITHUB_OUTPUT -> Outputs: value",
+          "Outputs -> Next step in caller"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "arrive",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "context",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "writes",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "maps",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "caller",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "actionfile",
+        "template": "code",
+        "title": "A complete action.yml",
+        "items": [
+          "Inputs are **strings**, defaults too",
+          "Output `value` maps a step output",
+          "`shell` on every **run** step"
+        ],
+        "code": "name: Node CI\ndescription: Set up Node.js, install and test\ninputs:\n  node-version:\n    description: Node.js version to use\n    default: '20'\n\noutputs:\n  node-used:\n    description: Node.js version that ran\n    value: ${{ steps.ver.outputs.node }}\n\nruns:\n  using: composite\n  steps:\n    - uses: actions/setup-node@v4\n      with:\n        node-version: ${{ inputs.node-version }}\n    - run: npm ci && npm test\n      shell: bash\n    - id: ver\n      run: echo \"node=$(node --version)\" >> \"$GITHUB_OUTPUT\"\n      shell: bash",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "complete",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "declares",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "Under",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "caller",
+        "template": "code",
+        "title": "Calling it from a workflow",
+        "items": [
+          "Check out **before** a local action",
+          "`./` path for an action in the **same repo**",
+          "Read results with `steps.<id>.outputs`"
+        ],
+        "code": "on: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - id: ci\n        uses: ./.github/actions/node-ci\n        with:\n          node-version: '22'\n\n      - run: echo \"Ran on ${{ steps.ci.outputs.node-used }}\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "u1",
+            "keyword": "check",
+            "action": "show"
+          },
+          {
+            "line": "u2",
+            "keyword": "folder",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "last",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rules",
+        "template": "bullets",
+        "title": "Rules that catch people out",
+        "items": [
+          "`shell` is **required** on every run step",
+          "Check out the repo before a **local** action",
+          "Pass **secrets** in as inputs",
+          "Use `github.action_path` for bundled **scripts**",
+          "Pass inputs to scripts through **env**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "shell",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "checkout",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "script",
+            "action": "show"
+          },
+          {
+            "line": "r5",
+            "keyword": "environment",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Workflow step vs composite step",
+        "items": [
+          "Workflow run step | Composite run step",
+          "Shell can come from defaults | Shell required on every step",
+          "Can read the secrets context | Secrets arrive as inputs",
+          "Outputs via GITHUB_OUTPUT | Same, then mapped with value"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "shell",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Secrets",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "maps",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A composite run step has no shell, and the workflow default is bash. What happens?",
+        "items": [
+          "It falls back to the workflow's default shell",
+          "The action is rejected as invalid and the job fails",
+          "It picks bash on Linux and pwsh on Windows",
+          "The step is skipped and the other steps still run"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "rejected",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A composite action bundles **steps** under `using: composite`",
+          "Steps read **inputs** through the inputs context",
+          "Outputs map a step output with **value**",
+          "Every run step needs a **shell**"
+        ],
+        "cues": [
+          {
+            "line": "rc1",
+            "keyword": "packages",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "inputs",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "outputs",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "shell",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

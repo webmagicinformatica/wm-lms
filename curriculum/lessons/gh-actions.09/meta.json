@@ -1,0 +1,29 @@
+{
+  "key": "gh-actions.09",
+  "title": "Contexts: github, env, vars, secrets, inputs, needs, matrix, job, steps, runner",
+  "shared": true,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "GitHub Actions contexts hold the facts a workflow needs: the event and commit, variables and secrets, inputs, earlier job and step outputs, the matrix combination and the runner machine. You will learn what each of the ten contexts holds, where each one is available, and how contexts differ from default environment variables. You will also see how to dump a context with toJSON for debugging without leaking secrets.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps",
+      "CICD"
+    ],
+    "tags": [
+      "GitHub Actions contexts",
+      "github context",
+      "steps context outputs",
+      "needs context",
+      "matrix context",
+      "toJSON debugging",
+      "context availability",
+      "GitHub Actions expressions",
+      "GH-200",
+      "GitHub Actions",
+      "CI/CD"
+    ]
+  }
+}

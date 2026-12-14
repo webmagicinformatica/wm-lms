@@ -1,0 +1,27 @@
+{
+  "key": "devops-continuous-integration-and-deployment.05",
+  "title": "What next: the GH-200 exam, AZ-400, and DevSecOps",
+  "shared": false,
+  "first_course": "devops-continuous-integration-and-deployment",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-13",
+  "youtube_source": {
+    "summary": "You will see how a working GitHub Actions pipeline leads to three next steps: going deeper with the GH-200 exam, wider with AZ-400, or safer with DevSecOps. The lesson explains what each path covers, how it builds on skills you already have, and how to choose the one that fits your work.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps",
+      "DevSecOps"
+    ],
+    "tags": [
+      "GH-200 exam",
+      "GitHub Actions certification",
+      "AZ-400 exam",
+      "DevOps Engineer Expert",
+      "DevSecOps learning path",
+      "DevOps certification path",
+      "CI/CD career next steps",
+      "GitHub Actions",
+      "DevOps"
+    ]
+  }
+}
