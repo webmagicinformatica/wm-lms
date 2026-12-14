@@ -1,0 +1,495 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-a7402148d216",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Testing with pytest",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Testing with pytest | GitHub Copilot (GH-300) Exam Prep",
+    "description": "You will see how pytest finds test files and test functions by name, runs them and reports results with a clear exit code. A worked example tests a small Python function with a plain assert, parametrize for many inputs and pytest.raises for error cases. You will also learn the most useful command options and how fixtures differ from parametrize.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#pytest #Python #SoftwareTesting #WebMagicInformatica",
+    "tags": [
+      "pytest tutorial",
+      "pytest parametrize",
+      "pytest fixtures",
+      "pytest raises",
+      "pytest test discovery",
+      "Python unit testing",
+      "automated testing basics",
+      "software testing",
+      "Python",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-python-testing-with-pytest",
+    "title": "Testing with pytest",
+    "subtitle": "Write small tests, run them, and know when something breaks",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You wrote a small script that parses some settings, and it works. A month later you change one line, and something else quietly breaks."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A few short tests would have caught it. Here's how to write and run them with pytest, a testing tool for Python.",
+        "say": "A few short tests would have caught it. Here's how to write and run them with pie test, a testing tool for Python."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "pytest is a testing framework. That means a tool that finds your tests, runs them and tells you which ones failed.",
+        "say": "Pie test is a testing framework. That means a tool that finds your tests, runs them and tells you which ones failed."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A test is just a Python function. You don't need a class or any special base type."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Inside it, you check results with the plain assert statement. If the condition is false, the test fails."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "You don't register tests anywhere. pytest finds them by their names, as you'll see in a moment.",
+        "say": "You don't register tests anywhere. Pie test finds them by their names, as you'll see in a moment."
+      },
+      {
+        "id": "c5",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "And when a test fails, pytest shows the failing line with the actual value next to the expected one.",
+        "say": "And when a test fails, pie test shows the failing line with the actual value next to the expected one."
+      },
+      {
+        "id": "b1",
+        "scene": "run",
+        "emo": "calm",
+        "text": "You run one command, pytest, from your project folder. It searches that folder and the folders below it for test files.",
+        "say": "You run one command, pie test, from your project folder. It searches that folder and the folders below it for test files."
+      },
+      {
+        "id": "b2",
+        "scene": "run",
+        "emo": "calm",
+        "text": "A test file is a Python file whose name starts with test underscore, or ends with underscore test.",
+        "cap": "A test file is a Python file whose name starts with test_, or ends with _test."
+      },
+      {
+        "id": "b3",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Inside those files, it collects every function whose name starts with test, and runs each one on its own."
+      },
+      {
+        "id": "b4",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Each test passes or fails, and you get a short report at the end."
+      },
+      {
+        "id": "b5",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Finally, pytest exits with code zero when every test passed, and a non-zero code when any failed. That's how a pipeline knows to stop.",
+        "say": "Finally, pie test exits with code zero when every test passed, and a non-zero code when any failed. That's how a pipeline knows to stop."
+      },
+      {
+        "id": "e1",
+        "scene": "code",
+        "emo": "calm",
+        "text": "Here's a small function you might find in an automation script. It turns a duration like five m into a number of seconds.",
+        "cap": "Here's a small function you might find in an automation script. It turns a duration like 5m into a number of seconds."
+      },
+      {
+        "id": "e2",
+        "scene": "code",
+        "emo": "calm",
+        "text": "It looks up the unit, checks that the rest is a number, and raises a value error for anything it doesn't understand.",
+        "cap": "It looks up the unit, checks that the rest is a number, and raises a ValueError for anything it doesn't understand."
+      },
+      {
+        "id": "x1",
+        "scene": "tests",
+        "emo": "calm",
+        "text": "The tests live in a file called test underscore durations dot py, and they start by importing the function.",
+        "cap": "The tests live in a file called test_durations.py, and they start by importing the function.",
+        "say": "The tests live in a file called test underscore durations dot P Y, and they start by importing the function."
+      },
+      {
+        "id": "x2",
+        "scene": "tests",
+        "emo": "calm",
+        "text": "The first test calls the function with five m, and asserts that the answer is three hundred. That's the whole test.",
+        "cap": "The first test calls the function with 5m, and asserts that the answer is 300. That's the whole test."
+      },
+      {
+        "id": "x3",
+        "scene": "tests",
+        "emo": "calm",
+        "text": "The second uses parametrize, which runs one test once for each set of inputs you list. Each case is reported on its own."
+      },
+      {
+        "id": "x4",
+        "scene": "tests",
+        "emo": "calm",
+        "text": "The third uses pytest dot raises, which passes only if the code inside raises the error you name.",
+        "cap": "The third uses pytest.raises, which passes only if the code inside raises the error you name.",
+        "say": "The third uses pie test dot raises, which passes only if the code inside raises the error you name."
+      },
+      {
+        "id": "x5",
+        "scene": "tests",
+        "emo": "calm",
+        "text": "Run pytest with dash v, and you see one line per test, then a summary: four passed.",
+        "cap": "Run pytest -v, and you see one line per test, then a summary: 4 passed.",
+        "say": "Run pie test with dash v, and you see one line per test, then a summary: four passed."
+      },
+      {
+        "id": "o1",
+        "scene": "options",
+        "emo": "calm",
+        "text": "Most of the time, you just run pytest with no options. A few options help when the number of tests grows.",
+        "say": "Most of the time, you just run pie test with no options. A few options help when the number of tests grows."
+      },
+      {
+        "id": "o2",
+        "scene": "options",
+        "emo": "calm",
+        "text": "Dash v lists every test by name. Dash x stops at the first failure, which helps while you fix one problem.",
+        "cap": "-v lists every test by name. -x stops at the first failure, which helps while you fix one problem."
+      },
+      {
+        "id": "o3",
+        "scene": "options",
+        "emo": "calm",
+        "text": "Dash k runs only tests whose names match an expression. A file name, two colons and a test name runs exactly one test.",
+        "cap": "-k runs only tests whose names match an expression. A file name, ::, and a test name runs exactly one test."
+      },
+      {
+        "id": "f1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Two features are easy to mix up. A fixture sets up something a test needs, and parametrize runs the same check with many inputs."
+      },
+      {
+        "id": "f2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "You ask for a fixture by naming it as an argument. For example, the built-in tmp_path fixture gives each test its own temporary folder.",
+        "say": "You ask for a fixture by naming it as an argument. For example, the built-in temp path fixture gives each test its own temporary folder."
+      },
+      {
+        "id": "f3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Fixtures that several test files share go in a file called conftest dot py, and pytest makes them available without an import.",
+        "cap": "Fixtures that several test files share go in a file called conftest.py, and pytest makes them available without an import.",
+        "say": "Fixtures that several test files share go in a file called conf test dot P Y, and pie test makes them available without an import."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You save your tests in a file called checks dot py and run pytest. It reports that no tests ran. What's the most likely reason?",
+        "cap": "Quick question. You save your tests in a file called checks.py and run pytest. It reports that no tests ran. What's the most likely reason?",
+        "say": "Quick question. You save your tests in a file called checks dot P Y and run pie test. It reports that no tests ran. What's the most likely reason?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The file name is the problem. pytest only collects files named test underscore something, or something underscore test, so rename it to test underscore checks.",
+        "cap": "The file name is the problem. pytest only collects files named test_*.py or *_test.py, so rename it to test_checks.py.",
+        "say": "The file name is the problem. Pie test only collects files named test underscore something, or something underscore test, so rename it to test underscore checks."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a test is a plain function whose name starts with test, with a plain assert inside."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "pytest finds tests by file and function names, and exits with code zero only when everything passed.",
+        "say": "Pie test finds tests by file and function names, and exits with code zero only when everything passed."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Use pytest dot raises for error cases, parametrize for many inputs, and fixtures for setup.",
+        "cap": "Use pytest.raises for error cases, parametrize for many inputs, and fixtures for setup.",
+        "say": "Use pie test dot raises for error cases, parametrize for many inputs, and fixtures for setup."
+      },
+      {
+        "id": "z1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on one function you already have: write three tests, run them, then break the code on purpose and watch a test catch it."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Testing with pytest",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What pytest gives you",
+        "items": [
+          "Tests are plain **functions**",
+          "Checks use plain **assert**",
+          "Tests are **found** by name",
+          "Failures show **actual vs expected**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "function",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "assert",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "finds",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "fails",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "template": "diagram",
+        "title": "How a test run works",
+        "items": [
+          "pytest -> Test files: test_*.py or *_test.py",
+          "Test files -> Test functions: names start with test",
+          "Test functions -> Report: pass or fail",
+          "Report -> Exit code: 0 means all passed"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "searches",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "collects",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "report",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "exits",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "code",
+        "template": "code",
+        "title": "The code under test",
+        "items": [
+          "File: `durations.py`",
+          "Turns `5m` into **300** seconds"
+        ],
+        "code": "def parse_duration(text):\n    units = {\"s\": 1, \"m\": 60, \"h\": 3600}\n\n    number, unit = text[:-1], text[-1:]\n    if unit not in units or not number.isdigit():\n        raise ValueError(f\"bad duration: {text}\")\n    return int(number) * units[unit]",
+        "language": "python",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "function",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "raises",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "tests",
+        "template": "code",
+        "title": "Three small tests",
+        "items": [
+          "File: `test_durations.py`",
+          "Run: `pytest -v`",
+          "Result: **4 passed**"
+        ],
+        "code": "import pytest\nfrom durations import parse_duration\n\ndef test_minutes():\n    assert parse_duration(\"5m\") == 300\n\n@pytest.mark.parametrize(\"text, expected\", [(\"30s\", 30), (\"2h\", 7200)])\ndef test_units(text, expected):\n    assert parse_duration(text) == expected\n\ndef test_bad_unit():\n    with pytest.raises(ValueError):\n        parse_duration(\"5x\")",
+        "language": "python",
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "importing",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "asserts",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "parametrize",
+            "action": "show"
+          },
+          {
+            "line": "x4",
+            "keyword": "third",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "options",
+        "template": "bullets",
+        "title": "Running only what you need",
+        "items": [
+          "`pytest -v`: one line per **test**",
+          "`pytest -x`: stop at the **first failure**",
+          "`pytest -k minutes`: match by **name**",
+          "`file.py::test_name`: run **one test**"
+        ],
+        "cues": [
+          {
+            "line": "o2",
+            "keyword": "lists",
+            "action": "show"
+          },
+          {
+            "line": "o2",
+            "keyword": "stops",
+            "action": "show"
+          },
+          {
+            "line": "o3",
+            "keyword": "match",
+            "action": "show"
+          },
+          {
+            "line": "o3",
+            "keyword": "colons",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Fixtures vs parametrize",
+        "items": [
+          "Fixtures | Parametrize",
+          "Set up what a test needs | Run one test with many inputs",
+          "Requested by argument name | Each case reported separately",
+          "Built-in `tmp_path` folder | Less copy-paste between tests"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "sets",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "argument",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "built",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your tests are in checks.py and pytest says no tests ran. Why?",
+        "items": [
+          "Test functions must be inside a class",
+          "The file name doesn't match `test_*.py`",
+          "`assert` has to be imported first",
+          "pytest needs a config file to run"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "file",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Tests are **functions** with a plain `assert`",
+          "Found by **name**; exit code 0 means all passed",
+          "`pytest.raises`, **parametrize** and **fixtures**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "function",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "finds",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "raises",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-f0f54e920324",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Custom instructions and prompt files",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Custom instructions and prompt files | GitHub Copilot (GH-300) Exam Prep",
+    "description": "You will learn how to give GitHub Copilot lasting rules with a repository instructions file, path-specific instruction files, personal and organization instructions, and AGENTS.md for agents. You will also see how prompt files turn a repeatable task into a slash command, how to confirm instructions were used through the references list, and what makes an instruction short, specific and testable.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #GH300 #PromptEngineering #WebMagicInformatica",
+    "tags": [
+      "copilot-instructions.md",
+      "GitHub Copilot custom instructions",
+      "Copilot prompt files",
+      "AGENTS.md",
+      "path-specific instructions",
+      "Copilot Chat context",
+      "GH-300 exam prep",
+      "prompt engineering",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-custom-instructions-prompt-files",
+    "title": "Custom instructions and prompt files",
+    "subtitle": "Write your rules and common tasks once, and let every chat start from them",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask Copilot Chat for a unit test, and it uses a different test framework from the one your team uses. You correct it. Tomorrow, you correct it again."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Custom instructions and prompt files let you write those rules once, in your repository, so every chat starts from them."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Think of a style guide handed to every new team member on day one. Custom instructions are that guide, written for Copilot."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Instructions are plain rules that Copilot adds to your requests automatically. You never paste them in."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Prompt files are different. Each one holds a whole task, written once, and you run it on demand when you need that task."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Both live in your repository as Markdown files, so they are reviewed and versioned like any other code."
+      },
+      {
+        "id": "c5",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "One limit to remember. Custom instructions shape chat, code review and agents, but they are not used for inline code completions."
+      },
+      {
+        "id": "r1",
+        "scene": "repo",
+        "emo": "calm",
+        "text": "Repository-wide rules go in one file: copilot instructions dot M D, inside the dot github folder at the root of your repository.",
+        "cap": "Repository-wide rules go in one file: copilot-instructions.md, inside the .github folder at the root of your repository."
+      },
+      {
+        "id": "r2",
+        "scene": "repo",
+        "emo": "calm",
+        "text": "Inside, you write short rules in Markdown. Here are two rules about code style: type hints on every function, and snake case names.",
+        "cap": "Inside, you write short rules in Markdown. Here are two rules about code style: type hints on every function, and snake_case names."
+      },
+      {
+        "id": "r3",
+        "scene": "repo",
+        "emo": "calm",
+        "text": "And two rules about tests: use pytest, and cover one error case for every new function."
+      },
+      {
+        "id": "r4",
+        "scene": "repo",
+        "emo": "calm",
+        "text": "Now start a new chat and ask for that unit test again. Expand the references list under the answer, and the instructions file is listed there."
+      },
+      {
+        "id": "r5",
+        "scene": "repo",
+        "emo": "calm",
+        "text": "That list is how you confirm the rules were used. If the file is missing, check that instruction files are enabled in your editor's Copilot settings."
+      },
+      {
+        "id": "r6",
+        "scene": "repo",
+        "emo": "calm",
+        "text": "The same file is read by Copilot Chat on GitHub dot com, by Copilot code review and by the coding agent. Supported editors change, so check the documentation.",
+        "cap": "The same file is read by Copilot Chat on GitHub.com, by Copilot code review and by the coding agent. Supported editors change, so check the documentation."
+      },
+      {
+        "id": "p1",
+        "scene": "path",
+        "emo": "calm",
+        "text": "Some rules only make sense for part of the codebase. For those, add files ending in dot instructions dot M D, inside the dot github slash instructions folder.",
+        "cap": "Some rules only make sense for part of the codebase. For those, add files ending in .instructions.md, inside the .github/instructions folder."
+      },
+      {
+        "id": "p2",
+        "scene": "path",
+        "emo": "calm",
+        "text": "Each one starts with a short front matter header. The applyTo field holds a glob pattern, here every Python file under tests.",
+        "say": "Each one starts with a short front matter header. The apply to field holds a glob pattern, here every Python file under tests."
+      },
+      {
+        "id": "p3",
+        "scene": "path",
+        "emo": "calm",
+        "text": "Below the header go the rules. When you work on a matching file, Copilot uses them as well as the repository-wide file."
+      },
+      {
+        "id": "l1",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "Instructions can also come from you and from your organization. Personal instructions are set in Copilot Chat on GitHub dot com, for your own conversations there.",
+        "cap": "Instructions can also come from you and from your organization. Personal instructions are set in Copilot Chat on GitHub.com, for your own conversations there."
+      },
+      {
+        "id": "l2",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "Repository instructions come from the files you just saw."
+      },
+      {
+        "id": "l3",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "Organization owners on Copilot Business or Enterprise can add organization instructions for their members."
+      },
+      {
+        "id": "l4",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "When several apply, Copilot receives all of them. If they conflict, personal comes first, then repository, then organization. It's better to avoid conflicts at all."
+      },
+      {
+        "id": "l5",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "Agents have one more convention. An agents dot M D file is an open format read by several AI coding agents, including the Copilot coding agent.",
+        "cap": "Agents have one more convention. An AGENTS.md file is an open format read by several AI coding agents, including the Copilot coding agent."
+      },
+      {
+        "id": "l6",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "You can place more than one in a repository. The nearest one to the files being changed takes precedence."
+      },
+      {
+        "id": "f1",
+        "scene": "prompt",
+        "emo": "calm",
+        "text": "Instructions are always on. A prompt file is a saved task you run when you choose. It lives in the dot github slash prompts folder and ends in dot prompt dot M D.",
+        "cap": "Instructions are always on. A prompt file is a saved task you run when you choose. It lives in the .github/prompts folder and ends in .prompt.md."
+      },
+      {
+        "id": "f2",
+        "scene": "prompt",
+        "emo": "calm",
+        "text": "The header holds a short description. Below it, you write the task like any good prompt: the goal, the steps and the constraints."
+      },
+      {
+        "id": "f3",
+        "scene": "prompt",
+        "emo": "calm",
+        "text": "A Markdown link points Copilot at existing code to follow, so you don't repeat that context every time."
+      },
+      {
+        "id": "f4",
+        "scene": "prompt",
+        "emo": "calm",
+        "text": "In chat, type a slash and the file name, here slash new endpoint, then add your details. Editor support varies, so check the documentation for yours.",
+        "cap": "In chat, type a slash and the file name, here /new-endpoint, then add your details. Editor support varies, so check the documentation for yours."
+      },
+      {
+        "id": "g1",
+        "scene": "good",
+        "emo": "calm",
+        "text": "Good instructions are short, specific and testable. Testable means you can read an answer and check whether the rule was followed."
+      },
+      {
+        "id": "g2",
+        "scene": "good",
+        "emo": "calm",
+        "text": "Write good code is not testable. Add type hints to every function is.",
+        "cap": "\"Write good code\" is not testable. \"Add type hints to every function\" is."
+      },
+      {
+        "id": "g3",
+        "scene": "good",
+        "emo": "calm",
+        "text": "Pointing to an outside style guide rarely works, because Copilot may not read it. Write the actual rule instead, such as snake case names.",
+        "cap": "Pointing to an outside style guide rarely works, because Copilot may not read it. Write the actual rule instead, such as snake_case names."
+      },
+      {
+        "id": "g4",
+        "scene": "good",
+        "emo": "calm",
+        "text": "And a vague wish like be thorough becomes a clear rule: cover one error case for every function.",
+        "cap": "And a vague wish like \"be thorough\" becomes a clear rule: cover one error case for every function."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your team wants every Copilot Chat answer in a repository to use pytest, for everyone who works there. Where should that rule go?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "In the copilot instructions file in the dot github folder. It applies to every chat in the repository automatically, while a prompt file only runs when someone chooses it.",
+        "cap": "In the copilot-instructions.md file in the .github folder. It applies to every chat in the repository automatically, while a prompt file only runs when someone chooses it."
+      },
+      {
+        "id": "e1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Repository rules live in the copilot instructions file, and path-specific files add rules for matching paths.",
+        "cap": "Repository rules live in copilot-instructions.md, and path-specific files add rules for matching paths."
+      },
+      {
+        "id": "e2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Personal, repository and organization instructions combine, with personal first if they conflict."
+      },
+      {
+        "id": "e3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Prompt files are saved tasks you run with a slash command, and agents also read agents dot M D.",
+        "cap": "Prompt files are saved tasks you run with a slash command, and agents also read AGENTS.md."
+      },
+      {
+        "id": "e4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Check the references list, and keep every rule short, specific and testable."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it in one repository you own: add three clear rules, ask a question, and look for the file in the references list."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Custom instructions and prompt files",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "Write the rules once",
+        "items": [
+          "Instructions: added **automatically**",
+          "Prompt files: run **on demand**",
+          "Both are **Markdown** files you commit",
+          "Not used for inline **code completions**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "automatically",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "demand",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "Markdown",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "completions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "repo",
+        "template": "code",
+        "title": "Repository-wide instructions",
+        "items": [
+          "`.github/copilot-instructions.md`",
+          "Confirm it in the **references** list"
+        ],
+        "code": "## Code style\n- Add type hints to every function signature.\n- Use snake_case for functions and variables.\n\n## Tests\n- Write tests with pytest in the tests folder.\n- Cover one error case for every new function.",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "r2",
+            "keyword": "style",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "pytest",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "path",
+        "template": "code",
+        "title": "Path-specific instructions",
+        "items": [
+          "`.github/instructions/tests.instructions.md`",
+          "Applies only to **matching** files"
+        ],
+        "code": "---\napplyTo: \"tests/**/*.py\"\n---\n\n- Use pytest fixtures for shared setup.\n- Name each test after the behaviour it checks.",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "header",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "rules",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "layers",
+        "template": "diagram",
+        "title": "Other places instructions come from",
+        "items": [
+          "Personal -> Copilot Chat: highest priority",
+          "Repository -> Copilot Chat",
+          "Organization -> Copilot Chat: lowest priority",
+          "AGENTS.md -> Coding agent"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "Personal",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "Repository",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "Organization",
+            "action": "show"
+          },
+          {
+            "line": "l5",
+            "keyword": "format",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "prompt",
+        "template": "code",
+        "title": "Prompt files for repeatable tasks",
+        "items": [
+          "`.github/prompts/new-endpoint.prompt.md`",
+          "Run it with **/new-endpoint**"
+        ],
+        "code": "---\ndescription: Add an API endpoint with tests\n---\n\nAdd the endpoint the user describes.\n- Create the route and its request and response schemas.\n- Write pytest tests, including one error case.\n- Follow the structure in [routes](../../app/routes/).",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "description",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "link",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "good",
+        "template": "compare",
+        "title": "What makes a good instruction",
+        "items": [
+          "Weak | Better",
+          "Write good code | Add type hints to every function",
+          "Follow the wiki style guide | Use snake_case for names",
+          "Be thorough with tests | Cover one error case per function"
+        ],
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "hints",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "outside",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "thorough",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Every Copilot Chat answer in a repository must use pytest, for everyone. Where does the rule go?",
+        "items": [
+          "A prompt file in `.github/prompts`",
+          "`.github/copilot-instructions.md`",
+          "Personal instructions on GitHub.com",
+          "A comment at the top of each test file"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "applies",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Repository rules in `copilot-instructions.md`; path rules use `applyTo`",
+          "Personal, then repository, then organization",
+          "**Prompt files** are tasks you run; agents read `AGENTS.md`",
+          "Check **references**; keep rules short and testable"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "Repository",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "Personal",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "Prompt",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "references",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

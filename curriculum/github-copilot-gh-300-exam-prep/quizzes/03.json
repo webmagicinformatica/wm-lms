@@ -1,0 +1,116 @@
+{
+  "section": "How Copilot works and handles data",
+  "title": "How Copilot works and handles data: Section Quiz",
+  "questions": [
+    {
+      "question": "You pause while typing inside a function in `app/services.py`, and Copilot shows ghost text. Which information does Copilot gather to build the prompt for that completion?",
+      "options": [
+        "Code around the cursor, the file name and language, and open tabs",
+        "Your recent chat history and pull request comments",
+        "Every file in the repository, read in full",
+        "Only the line the cursor is currently on"
+      ],
+      "correct_index": 0,
+      "explanation": "For a completion, Copilot gathers the code before and after the cursor, the file name and language, and related open tabs. It does not read the whole repository for each keystroke, and chat history is not part of a completion request."
+    },
+    {
+      "question": "A teammate gets better completions for the same function than you do. They have the schema and model files open in tabs, while you have only the route file open with several unrelated files. What explains the difference?",
+      "options": [
+        "Their editor has a larger model installed locally on the machine",
+        "Open tabs are a source of context, so related open files help",
+        "Closed files are sent instead, which adds noise to your prompt",
+        "Copilot ranks users by how often they accept suggestions"
+      ],
+      "correct_index": 1,
+      "explanation": "Copilot draws on open tabs when it builds a completion prompt, so related files give it useful context and unrelated ones add noise. The model is not installed locally, and acceptance history does not change suggestion quality between users."
+    },
+    {
+      "question": "Your organization blocks suggestions that match public code. The model produces a suggestion that matches code in a public repository. What happens before anything appears in your editor?",
+      "options": [
+        "The match is logged for an admin to approve later",
+        "The suggestion is shown but cannot be accepted with Tab",
+        "The suggestion is shown with a warning icon beside it",
+        "The output filter catches the match and it is not shown"
+      ],
+      "correct_index": 3,
+      "explanation": "Filters run on the output before display, and with public code matching set to block, a matching suggestion is dropped. It is not shown with a warning or held for an admin; showing matches with licence details only applies when matches are allowed."
+    },
+    {
+      "question": "How does a Copilot Chat request differ from a code completion request?",
+      "options": [
+        "Chat sends only the selected text and never any file context",
+        "Completions use a model, while chat uses fixed search rules",
+        "Chat carries your stated intent and references and can use tools",
+        "Chat requests skip the content filters that completions use"
+      ],
+      "correct_index": 2,
+      "explanation": "A chat request includes what you asked for in words, plus references such as files or selections, and in agent mode it can call tools. A completion is built automatically from the code around the cursor. Chat requests still pass through the content filters."
+    },
+    {
+      "question": "You ask a question with @workspace in a large repository and get a correct answer that cites three files you never opened. How did Copilot find them?",
+      "options": [
+        "It asked GitHub support staff to locate the files for you",
+        "It used the files listed in your last commit message",
+        "It opened every file in the repository in hidden editor tabs",
+        "It searched a code index of the repository for relevant code"
+      ],
+      "correct_index": 3,
+      "explanation": "@workspace searches a local or remote index of the repository to find relevant code, then includes it as context; the references list shows what was used. It does not open every file, and commit messages are not how it locates code."
+    },
+    {
+      "question": "In the chat model picker, you switch from a model with a multiplier of 1 to a model with a higher multiplier. What changes for your premium request allowance?",
+      "options": [
+        "Each request now uses more of your allowance than before",
+        "Nothing changes, because multipliers only affect speed",
+        "The allowance resets so the new model starts from zero",
+        "Each request now uses less of your allowance than before"
+      ],
+      "correct_index": 0,
+      "explanation": "A model's multiplier sets how many premium requests one interaction counts as, so a higher multiplier uses the allowance faster. Multipliers describe cost against the allowance, not speed, and switching models does not reset anything."
+    },
+    {
+      "question": "A security lead asks whether code from the company's Copilot Business organization is used to train GitHub's models. What is the accurate answer?",
+      "options": [
+        "No, Business and Enterprise customer code is not used for training",
+        "Yes, unless every member opts out in personal settings",
+        "Yes, but only for code in public repositories they own",
+        "No, because Copilot Business runs a model hosted on-site"
+      ],
+      "correct_index": 0,
+      "explanation": "GitHub states that it does not train models on Business and Enterprise customer code, and the Copilot Trust Center is the place to confirm the current terms. The personal product-improvement setting applies to individual plans, and Copilot Business is not an on-site model."
+    },
+    {
+      "question": "An auditor asks whether Copilot keeps prompts the same way for IDE completions and for chat. Which statement matches how retention works?",
+      "options": [
+        "Every surface keeps prompts forever for model training",
+        "Completion prompts are kept longer than chat prompts",
+        "Retention differs by surface, so check the docs for each one",
+        "Only the CLI keeps prompts, and the IDE keeps nothing"
+      ],
+      "correct_index": 2,
+      "explanation": "Retention depends on the surface, such as IDE completions, IDE chat, github.com and the CLI, and on the plan, so the current documentation and Trust Center are the source of truth. Prompts are not kept forever for training, and the IDE does not keep nothing across all features."
+    },
+    {
+      "question": "You send the same prompt in two new chats and get two different, both reasonable, functions. Why does this happen?",
+      "options": [
+        "Copilot rotates answers so you see every possible option",
+        "Model output is non-deterministic, so wording can vary",
+        "One of the two chats was routed to a broken server",
+        "Your plan limits each prompt to a single unique answer"
+      ],
+      "correct_index": 1,
+      "explanation": "Language models generate output by predicting tokens with some randomness, so the same prompt can give different answers. Varied answers are normal behaviour, not a sign of a server fault or a deliberate rotation."
+    },
+    {
+      "question": "A library you use released a new major version with renamed functions. Copilot keeps suggesting the old function names. What is the most likely cause and fix?",
+      "options": [
+        "Content exclusion is blocking the library; remove the exclusion for the package",
+        "The model's training cut-off predates the release; add current docs or examples as context",
+        "The public code filter hides new APIs; set it to allow matches with references",
+        "The context window is full of new names; close every file before asking again"
+      ],
+      "correct_index": 1,
+      "explanation": "Models only know what was in their training data up to a cut-off, so newer APIs can be missing; giving current examples or documentation in context helps, and you should check the library's docs. The public code filter does not hide new APIs, it only blocks or references suggestions that match public code."
+    }
+  ]
+}

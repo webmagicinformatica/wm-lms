@@ -1,0 +1,116 @@
+{
+  "section": "Copilot on GitHub.com and the coding agent",
+  "title": "Copilot on GitHub.com and the coding agent: Section Quiz",
+  "questions": [
+    {
+      "question": "You are on the page of your fork of the to-do API on github.com and want Copilot Chat to answer questions about that repository only. What is the simplest approach?",
+      "options": [
+        "Ask in GitHub Mobile, which limits chat to the last repository visited",
+        "Create a Copilot Space first, as github.com chat cannot read repositories",
+        "Open a pull request first, since chat reads code only through diffs",
+        "Open chat from that repository's page so it becomes the context"
+      ],
+      "correct_index": 3,
+      "explanation": "Opening Copilot Chat from a repository page scopes the conversation to that repository, and you can attach more references if needed. A Space is useful for curated shared context, but github.com chat can read a repository without one."
+    },
+    {
+      "question": "You open a pull request and use Copilot in the description field to generate a summary. What is the summary based on, and what should you do next?",
+      "options": [
+        "All your recent commits across repositories; it cannot be edited",
+        "The README file; it replaces the pull request title",
+        "The linked issue only; it is posted without any review step",
+        "The pull request's changes; review and edit it before saving"
+      ],
+      "correct_index": 3,
+      "explanation": "Copilot drafts the pull request description from the diff, and you remain responsible for checking and editing it before you save. It does not post automatically from the linked issue."
+    },
+    {
+      "question": "A branch ruleset requires one approving review before merging. Copilot reviews the pull request and finds no problems. What happens?",
+      "options": [
+        "You still need an approving review from a person with the right access",
+        "The pull request can merge, because the Copilot review counts as approval",
+        "Copilot approves it only if every one of its earlier comments was resolved",
+        "The pull request merges automatically once Copilot's review completes"
+      ],
+      "correct_index": 0,
+      "explanation": "A Copilot code review leaves comments, not an approval, so it never satisfies a required approving review. Treat it as a second pair of eyes, not a sign-off."
+    },
+    {
+      "question": "Your team wants Copilot code review to always check that new Python functions have type hints. How do you customise the review?",
+      "options": [
+        "Add a ruleset that requires two approving reviews on the branch",
+        "Pick a different model each time you request a Copilot review",
+        "Write the rule in the repository's `.github/copilot-instructions.md`",
+        "Add the rule as a step in the `copilot-setup-steps.yml` workflow"
+      ],
+      "correct_index": 2,
+      "explanation": "Copilot code review follows the repository's instruction files, so a rule written there shapes every review. `copilot-setup-steps.yml` only prepares the coding agent's environment and does not change review behaviour."
+    },
+    {
+      "question": "You assign a well-scoped issue, \"Add a health check endpoint\", to Copilot. What should you expect next?",
+      "options": [
+        "It pushes the finished change directly to the default branch for you",
+        "It opens a draft pull request from its own branch, with a session log",
+        "It merges its own pull request as soon as the tests in its branch pass",
+        "It replies on the issue with a code snippet for you to paste and commit"
+      ],
+      "correct_index": 1,
+      "explanation": "The coding agent works on its own branch, opens a draft pull request and records what it did in a session log for you to review. It cannot approve or merge its own work, and it does not push to the default branch."
+    },
+    {
+      "question": "You assign an issue to the Copilot coding agent and then close your editor. Where does the agent's work actually run?",
+      "options": [
+        "In its own environment powered by GitHub Actions",
+        "In VS Code on the machine of whoever assigned the issue",
+        "In the browser tab where you assigned the issue",
+        "In a Codespace that opens under your account"
+      ],
+      "correct_index": 0,
+      "explanation": "The coding agent runs in an environment powered by GitHub Actions, so it does not depend on your editor or laptop. A Codespace is a tempting guess, but the agent does not use your Codespace."
+    },
+    {
+      "question": "The coding agent's pull request says it could not run pytest because the project's dependencies were missing. What fixes this for future tasks?",
+      "options": [
+        "Install them in the agent's `copilot-setup-steps.yml` workflow",
+        "Run pytest locally and push the results to its branch",
+        "Enable Dependabot version updates for the repository",
+        "Approve each workflow run on the agent's pull request"
+      ],
+      "correct_index": 0,
+      "explanation": "`copilot-setup-steps.yml` defines steps that prepare the agent's Actions environment, such as installing dependencies, before it starts work. Approving workflow runs only lets CI run on the pull request; it does not change the agent's own environment."
+    },
+    {
+      "question": "Your CI workflow shows as waiting on a pull request opened by the coding agent. Why, and what do you do?",
+      "options": [
+        "The agent must approve its own workflows; ask it to in a PR comment",
+        "Its workflows need approval; someone with write access approves them",
+        "The agent is rerunning its session; wait for its next commit to start it",
+        "The workflow file is excluded from Copilot; remove the content exclusion"
+      ],
+      "correct_index": 1,
+      "explanation": "By default, workflows on the coding agent's pull requests do not run until a person with write access approves them, which keeps a human in control. The agent cannot approve its own work, so asking it to do so will not help."
+    },
+    {
+      "question": "New team members keep asking Copilot Chat how your internal API handles errors, and the answers vary because chat picks different files each time. What helps most?",
+      "options": [
+        "A content exclusion on every file that is not about error handling",
+        "A Copilot Space with the key files and notes, shared with the team",
+        "Asking each question with a different model to compare the answers",
+        "A knowledge base attached to each member's personal Copilot settings"
+      ],
+      "correct_index": 1,
+      "explanation": "A Copilot Space collects the right repositories, files, issues and notes so answers are grounded in the same sources for everyone who shares it. Knowledge bases were replaced by Spaces, and content exclusions are for keeping sensitive files away from Copilot, not for focusing answers."
+    },
+    {
+      "question": "You stage changes in VS Code and use Copilot to generate the commit message. What is it based on, and what do you do next?",
+      "options": [
+        "Your last pull request summary; it is pushed with the commit for you",
+        "The whole repository history; the text is locked once generated",
+        "The changes you are committing; read and edit it, then commit",
+        "The linked issue's title; Copilot commits as soon as it is drafted"
+      ],
+      "correct_index": 2,
+      "explanation": "Copilot drafts the commit message from the changes you are about to commit, and you should review and edit it before committing. It does not commit or push for you."
+    }
+  ]
+}

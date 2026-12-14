@@ -1,0 +1,470 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-fb6f60482f1d",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Prompting Copilot well: goal, context, constraints and examples",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Prompting Copilot well: goal, context, constraints and examples | GitHub Copilot (GH-300) Exam Prep",
+    "description": "A vague request leaves GitHub Copilot to guess, so its answers drift from what you need. You will see how to state the goal, inputs, outputs and constraints, when to add one-shot or few-shot examples, and how to break a large task into reviewed steps. You will also learn how names and docstrings steer completions, and when to follow up or start a new chat.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #PromptEngineering #GH300 #WebMagicInformatica",
+    "tags": [
+      "Copilot prompt engineering",
+      "few-shot prompting",
+      "zero-shot vs few-shot prompts",
+      "GitHub Copilot Chat prompts",
+      "GH-300 exam prep",
+      "prompt engineering for developers",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-prompting-goal-context-constraints-examples",
+    "title": "Prompting Copilot well: goal, context, constraints and examples",
+    "subtitle": "Turn a vague request into a specific prompt, then improve the answer",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask Copilot for username validation, and the answer looks reasonable. Then you notice it allows spaces, imports a package you don't use, and returns a message instead of true or false."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Copilot did what you asked. You just didn't ask for much. Here's how to turn a vague request into a specific prompt, and how to improve the answer from there."
+      },
+      {
+        "id": "p1",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "Copilot only knows what you tell it and the context it can see. When a prompt is vague, it fills the gaps with likely guesses."
+      },
+      {
+        "id": "p2",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "So a specific prompt states four things. First, the goal: what you want built or changed, in one sentence."
+      },
+      {
+        "id": "p3",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "Second, the inputs: what the code receives, with names and types. Third, the outputs: what it returns or produces."
+      },
+      {
+        "id": "p4",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "Fourth, the constraints: the rules it must follow. Things like the language version, the libraries you allow, error handling, or your naming style."
+      },
+      {
+        "id": "r1",
+        "scene": "rewrites",
+        "emo": "calm",
+        "text": "Let's watch this happen. The weak prompt is just: write username validation. You might get any language, any rules, and any return type."
+      },
+      {
+        "id": "r2",
+        "scene": "rewrites",
+        "emo": "calm",
+        "text": "In the first rewrite, you name the function, say it takes a name as a string, and say it returns true or false. Now the shape of the answer is fixed."
+      },
+      {
+        "id": "r3",
+        "scene": "rewrites",
+        "emo": "calm",
+        "text": "In the second rewrite, you add the rules. Three to twenty characters, starting with a lowercase letter, only lowercase letters, digits and underscores, and the standard library only.",
+        "cap": "In the second rewrite, you add the rules. 3 to 20 characters, starting with a lowercase letter, only lowercase letters, digits and underscores, and the standard library only."
+      },
+      {
+        "id": "r4",
+        "scene": "rewrites",
+        "emo": "calm",
+        "text": "In the third rewrite, you add a few examples: one valid name, one that starts with a digit, and one that is too short."
+      },
+      {
+        "id": "r5",
+        "scene": "rewrites",
+        "emo": "calm",
+        "text": "Each version leaves less to guess. The answer moves closer to what you wanted, and your review gets faster, because you know exactly what to check."
+      },
+      {
+        "id": "s1",
+        "scene": "shots",
+        "emo": "calm",
+        "text": "That last rewrite has a name. A prompt with instructions only is called zero-shot. It works well when the task is common and the rules are clear."
+      },
+      {
+        "id": "s2",
+        "scene": "shots",
+        "emo": "calm",
+        "text": "A one-shot prompt adds a single example of the input and output you expect. A few-shot prompt adds several."
+      },
+      {
+        "id": "s3",
+        "scene": "shots",
+        "emo": "calm",
+        "text": "Examples help most when the format matters: test data, log parsing, or a naming pattern your team uses. Two or three good examples often say more than a paragraph of rules."
+      },
+      {
+        "id": "b1",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Specific prompts also need to be small. If you ask for a whole signup feature in one prompt, you get a lot of code that's hard to review."
+      },
+      {
+        "id": "b2",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Instead, break it into steps. Ask for the data model first, then the validation, then the route that uses them."
+      },
+      {
+        "id": "b3",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Finish with the tests. Review and run each step before you ask for the next, so a mistake is caught while it's still small."
+      },
+      {
+        "id": "c1",
+        "scene": "docstring",
+        "emo": "calm",
+        "text": "Prompts aren't only for chat. For code completions, your function name, type hints, comments and docstrings are the prompt."
+      },
+      {
+        "id": "c2",
+        "scene": "docstring",
+        "emo": "calm",
+        "text": "A name like is valid username says far more than a name like check. Here, the name and the type hints give the input and the output.",
+        "cap": "A name like is_valid_username says far more than a name like check. Here, the name and the type hints give the input and the output."
+      },
+      {
+        "id": "c3",
+        "scene": "docstring",
+        "emo": "calm",
+        "text": "The docstring gives the rules, the same ones from the second rewrite."
+      },
+      {
+        "id": "c4",
+        "scene": "docstring",
+        "emo": "calm",
+        "text": "With that much in place, a completion like this regular expression check is a likely suggestion. You still review it, and test it with your examples."
+      },
+      {
+        "id": "i1",
+        "scene": "iterate",
+        "emo": "calm",
+        "text": "Your first answer is rarely the final one, so you iterate. A follow-up stays in the same chat, and Copilot uses the conversation so far as context."
+      },
+      {
+        "id": "i2",
+        "scene": "iterate",
+        "emo": "calm",
+        "text": "Use follow-ups to refine one task. For example, ask it to also reject reserved names such as admin."
+      },
+      {
+        "id": "i3",
+        "scene": "iterate",
+        "emo": "calm",
+        "text": "Start a new chat when you switch tasks, or when earlier wrong answers keep pulling the replies off course. In VS Code, the new chat button or slash clear gives you a clean start.",
+        "cap": "Start a new chat when you switch tasks, or when earlier wrong answers keep pulling the replies off course. In VS Code, the new chat button or /clear gives you a clean start."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You ask Copilot Chat for a function that formats dates, and the answers keep using a different format from the one your team needs. What should you change first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Add examples. A one-shot or few-shot prompt shows the exact format you expect, so Copilot doesn't have to guess. Repeating the same prompt just asks it to guess again."
+      },
+      {
+        "id": "rc1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a specific prompt states the goal, the inputs, the outputs and the constraints."
+      },
+      {
+        "id": "rc2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Examples turn a zero-shot prompt into a one-shot or few-shot prompt, and large tasks go better in small, reviewed steps."
+      },
+      {
+        "id": "rc3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "For completions, names, comments and docstrings are the prompt. And you refine with follow-ups, or start a new chat when the task changes."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you send your next prompt, check that it says what you want, what goes in, what comes out and the rules, and add an example when the format matters."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Prompting Copilot well: goal, context, constraints and examples",
+        "items": [
+          "Turn a vague request into a specific prompt"
+        ],
+        "cues": []
+      },
+      {
+        "id": "parts",
+        "template": "bullets",
+        "title": "What a specific prompt states",
+        "items": [
+          "**Goal**: what to build or change",
+          "**Inputs**: names and types",
+          "**Outputs**: what it returns",
+          "**Constraints**: rules it must follow"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "goal",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "inputs",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "outputs",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "constraints",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rewrites",
+        "template": "bullets",
+        "title": "One weak prompt, three rewrites",
+        "items": [
+          "Weak: `write username validation`",
+          "Rewrite 1: name the **function**, input and output",
+          "Rewrite 2: add the **rules** and standard library only",
+          "Rewrite 3: add **examples** of valid and invalid names"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "weak",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "function",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "rules",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "examples",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "shots",
+        "template": "bullets",
+        "title": "Zero-shot, one-shot, few-shot",
+        "items": [
+          "**Zero-shot**: instructions only",
+          "**One-shot**: one example",
+          "**Few-shot**: several examples"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "zero",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "single",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "several",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "steps",
+        "template": "diagram",
+        "title": "Break a large task into steps",
+        "items": [
+          "Signup feature -> Data model",
+          "Data model -> Validation",
+          "Validation -> Route",
+          "Route -> Tests"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "signup",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "validation",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "route",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "tests",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "docstring",
+        "template": "code",
+        "title": "Names and docstrings are prompts",
+        "items": [
+          "Name and **type hints**: input and output",
+          "**Docstring**: the rules",
+          "Review and **test** the suggestion"
+        ],
+        "code": "import re\ndef is_valid_username(name: str) -> bool:\n    \"\"\"Return True if name is 3 to 20 characters long,\n    starts with a lowercase letter, and contains only\n    lowercase letters, digits and underscores.\"\"\"\n\n    return re.fullmatch(r\"[a-z][a-z0-9_]{2,19}\", name) is not None",
+        "language": "python",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "function",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "completion",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "iterate",
+        "template": "compare",
+        "title": "Follow-up or new chat",
+        "items": [
+          "Follow-up | New chat",
+          "Same task: refine the answer | New task: start fresh",
+          "Keeps earlier messages as context | Clean history",
+          "Also reject names such as admin | Old wrong answers keep returning"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "same",
+            "action": "show"
+          },
+          {
+            "line": "i1",
+            "keyword": "conversation",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "reserved",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Copilot keeps returning dates in the wrong format. What should you change first?",
+        "items": [
+          "Repeat the same prompt until it changes",
+          "Add one or two input and output examples",
+          "Turn off code completions for the file",
+          "Ask Copilot for a shorter answer"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "examples",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "State the **goal**, inputs, outputs and constraints",
+          "Add **examples** when the format matters",
+          "Break large tasks into reviewed **steps**",
+          "Names and **docstrings** prompt completions",
+          "**Follow up** to refine; new chat for a new task"
+        ],
+        "cues": [
+          {
+            "line": "rc1",
+            "keyword": "goal",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "Examples",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "steps",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "names",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "refine",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

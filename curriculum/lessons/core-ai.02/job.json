@@ -1,0 +1,409 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-beacdd154d2d",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "How an LLM writes answers: next-token prediction",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "How an LLM writes answers: next-token prediction | GitHub Copilot (GH-300) Exam Prep",
+    "description": "A large language model writes by predicting the next token, adding it to the text and repeating until the answer is complete. You will see how tokens, probabilities, sampling and temperature work together, and why the same prompt can give different answers. You will also understand why fluent output can still be wrong, and why checking it is your job.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#LLM #GenerativeAI #WebMagicInformatica",
+    "tags": [
+      "next-token prediction",
+      "how LLMs generate text",
+      "LLM tokens and sampling",
+      "LLM temperature",
+      "why AI answers are confident but wrong",
+      "AI coding assistant basics",
+      "large language model",
+      "generative AI fundamentals",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-ai-next-token-prediction",
+    "title": "How an LLM writes answers: next-token prediction",
+    "subtitle": "Why a model sounds fluent and can still be wrong",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask an AI assistant a question, and it answers in clear, confident sentences. Sometimes the answer is exactly right. Sometimes it names a function that does not exist."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "To understand both results, you need to see how a large language model actually writes, one small piece at a time."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A large language model, or LLM, works with tokens. A token is a small piece of text: often a short word, part of a longer word, or a symbol."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Given the text so far, the model has one core job: predict which token is likely to come next."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It learned to do this during training, by reading a very large amount of text and code, and adjusting itself to predict the next token better and better."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Notice what is missing. When it answers, the model does not look up facts in a database. It produces text that fits the patterns it learned."
+      },
+      {
+        "id": "b1",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Here is the loop. Your prompt, plus any context the tool adds, goes into the model."
+      },
+      {
+        "id": "b2",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "It scores every token in its vocabulary and turns those scores into probabilities, so likely tokens get high values and unlikely ones get low values."
+      },
+      {
+        "id": "b3",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "One token is then chosen from those values. This step is called sampling."
+      },
+      {
+        "id": "b4",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "The chosen token is appended to the text, and the longer text goes back in to predict the next token."
+      },
+      {
+        "id": "b5",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "The loop repeats until the model produces a special stop token or reaches a length limit. A long answer is simply many of these small predictions in a row."
+      },
+      {
+        "id": "s1",
+        "scene": "sampling",
+        "emo": "calm",
+        "text": "If the model always picked the single most likely token, answers would be very repetitive. So most tools sample, which adds some controlled randomness."
+      },
+      {
+        "id": "s2",
+        "scene": "sampling",
+        "emo": "calm",
+        "text": "A setting called temperature controls how much. A low temperature stays close to the most likely tokens. A higher temperature gives more varied output."
+      },
+      {
+        "id": "s3",
+        "scene": "sampling",
+        "emo": "calm",
+        "text": "Because every token depends on the ones before it, one different choice early on can lead to a completely different answer. That is why the same question asked twice may not give the same result."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here is a small example from a code assistant. You type a function name, type hints and a docstring that says it returns true when n is even.",
+        "say": "Here is a small example from a code assistant. You type a function name, type hints and a doc string that says it returns true when n is even."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The model reads that as context. Code like this is very common in training data, so the most likely next tokens are return, n, the modulo sign, two, a double equals sign and zero."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The result is correct, but it was not calculated or looked up. It was predicted, because that sequence is what usually follows this kind of docstring.",
+        "say": "The result is correct, but it was not calculated or looked up. It was predicted, because that sequence is what usually follows this kind of doc string."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Now imagine you ask about a library function. A name that sounds right is also a likely sequence of tokens, even if that function was never written. The model has no built-in step that checks."
+      },
+      {
+        "id": "f1",
+        "scene": "fluent",
+        "emo": "calm",
+        "text": "This is why it helps to keep two ideas apart. Fluency is about how the text reads, and the model is very good at grammar, style and the shape of code."
+      },
+      {
+        "id": "f2",
+        "scene": "fluent",
+        "emo": "calm",
+        "text": "Correctness is about whether the content is true. Likely patterns often match the truth, but nothing in the prediction loop checks them against a source."
+      },
+      {
+        "id": "f3",
+        "scene": "fluent",
+        "emo": "calm",
+        "text": "The model also only knows what was in its training data, up to a cut-off date, plus whatever is in the prompt. So checking the output is your job."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. An assistant confidently suggests a library method that does not exist. What is the most likely reason?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. The model predicted a plausible name from patterns in its training data. It has no stored list of methods to check against, so the name sounded right but was never verified."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a large language model writes by predicting the next token, adding it to the text, and repeating."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Sampling, controlled by temperature, is why the same prompt can give different answers."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Fluency comes from learned patterns, not from checking facts, so a confident answer can still be wrong, and you should verify it before you use it."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time an answer sounds confident, remember that it was predicted one token at a time, and check it before you rely on it."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "How an LLM writes answers: next-token prediction",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What a language model does",
+        "items": [
+          "Text is split into **tokens**",
+          "The model **predicts** the next token",
+          "It learned patterns during **training**",
+          "It does not **look up** facts"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "tokens",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "predict",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "training",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "look",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "loop",
+        "template": "diagram",
+        "title": "One token at a time",
+        "items": [
+          "Prompt -> Model",
+          "Model -> Probabilities: every possible token",
+          "Probabilities -> Chosen token: sampling",
+          "Chosen token -> Prompt: append and repeat"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "model",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "probabilities",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "sampling",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "appended",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sampling",
+        "template": "bullets",
+        "title": "Why answers can differ",
+        "items": [
+          "**Sampling** adds controlled randomness",
+          "**Temperature**: low is predictable, high is varied",
+          "Early choices shape the **whole answer**"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "sample",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "temperature",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "early",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Worked example: a completion",
+        "items": [
+          "The **prompt**: name, types, docstring",
+          "The **completion**: predicted tokens"
+        ],
+        "code": "def is_even(n: int) -> bool:\n    \"\"\"Return True if n is even.\"\"\"\n\n    return n % 2 == 0",
+        "language": "python",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "function",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "return",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fluent",
+        "template": "compare",
+        "title": "Fluent is not the same as correct",
+        "items": [
+          "Fluent | Correct",
+          "Grammar, style, shape of code | Content that is true",
+          "Comes from likely patterns | Comes from checking sources",
+          "Built into the model | Your job to verify"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "grammar",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "patterns",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "job",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "An assistant confidently suggests a library method that does not exist. Why?",
+        "items": [
+          "Its stored list of library methods is out of date",
+          "It predicted a plausible name without checking it",
+          "Sampling was switched off for that request",
+          "The library was excluded from its context"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "predicted",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "An LLM predicts the **next token**, again and again",
+          "**Sampling** and temperature make answers vary",
+          "**Fluent** does not mean correct",
+          "**Verify** before you rely on the output"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "predicting",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Sampling",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Fluency",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "verify",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

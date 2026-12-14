@@ -1,0 +1,26 @@
+{
+  "key": "gh-copilot.07",
+  "title": "Models, premium requests and multipliers",
+  "shared": true,
+  "first_course": "github-copilot-gh-300-exam-prep",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "GitHub Copilot can answer with several models, and each prompt to a model uses premium requests according to that model's multiplier. You will see how the model picker, the monthly allowance and multipliers work together, what happens when the allowance runs out, and how administrators decide which models members can use. You will also learn to match the model to the task, from quick edits to deep reasoning.",
+    "hashtags": [
+      "GitHubCopilot",
+      "GH300"
+    ],
+    "tags": [
+      "GitHub Copilot premium requests",
+      "Copilot model multipliers",
+      "Copilot model picker",
+      "Copilot Chat models",
+      "GH-300 exam prep",
+      "GitHub Copilot certification",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "developer tools"
+    ]
+  }
+}

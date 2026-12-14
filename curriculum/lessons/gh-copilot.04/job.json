@@ -1,0 +1,479 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-3de716cfb766",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Using Copilot responsibly: review, test and own every suggestion",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Using Copilot responsibly: review, test and own every suggestion | GitHub Copilot (GH-300) Exam Prep",
+    "description": "You will understand why every Copilot suggestion you accept becomes your code, and how to review it like a colleague's pull request. You will see a routine of review, tests, linting and code scanning that keeps unchecked AI output out of your main branch, and how the responsible AI principles turn into daily habits. You will also learn when not to use an AI tool at all.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #ResponsibleAI #GH300 #WebMagicInformatica",
+    "tags": [
+      "review Copilot suggestions",
+      "Copilot responsible use",
+      "accountability for AI-generated code",
+      "testing AI-generated code",
+      "code scanning",
+      "responsible AI principles",
+      "SQL injection parameterised query",
+      "GitHub Copilot",
+      "GH-300 exam",
+      "AI coding assistant",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-responsible-use-review",
+    "title": "Using Copilot responsibly: review, test and own every suggestion",
+    "subtitle": "A review routine so no suggestion reaches main unchecked",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Copilot suggests a twenty-line function. It looks right, the names are sensible, and you're tempted to press Tab and move on."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Over the next few minutes, you'll see a simple routine that makes sure no suggestion reaches your main branch unchecked, and why you stay responsible for every line."
+      },
+      {
+        "id": "a1",
+        "scene": "own",
+        "emo": "calm",
+        "text": "Think of Copilot as a GPS. It gives useful directions, but you still watch the road, and you're the one driving.",
+        "say": "Think of Copilot as a G P S. It gives useful directions, but you still watch the road, and you're the one driving."
+      },
+      {
+        "id": "a2",
+        "scene": "own",
+        "emo": "calm",
+        "text": "When you accept a suggestion, it becomes your code. Your name is on the commit, and you answer for it in review and in production."
+      },
+      {
+        "id": "a3",
+        "scene": "own",
+        "emo": "calm",
+        "text": "So treat a suggestion the way you'd treat a pull request from a colleague. Read it, question it, and ask whether it does what you actually meant."
+      },
+      {
+        "id": "a4",
+        "scene": "own",
+        "emo": "calm",
+        "text": "Copilot predicts likely code. It doesn't know your requirements, your data or your security rules unless you check them yourself."
+      },
+      {
+        "id": "b1",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "Here's a routine you can use every time. It starts with your own review: read every line, and make sure you could explain it to someone else."
+      },
+      {
+        "id": "b2",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "Next, run the tests. If the code is new, write at least one test for the behaviour you expect, including an awkward input or two."
+      },
+      {
+        "id": "b3",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "Then let tools look for what people miss. A linter catches risky patterns and style problems, and code scanning looks for known vulnerability patterns, such as injection."
+      },
+      {
+        "id": "b4",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "Open a pull request, so a teammate reviews the change and the same checks run again. A ruleset or branch protection can require those checks to pass."
+      },
+      {
+        "id": "b5",
+        "scene": "routine",
+        "emo": "calm",
+        "text": "Only then does the code reach main. Each step catches different problems, so no single step is enough on its own."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's an example. You ask for a function that finds a user by name, and Copilot builds the query by putting the name straight into the SQL string."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Your review flags it. A name with an apostrophe breaks the query, and a crafted name can change what the query does. That's SQL injection."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The fix is a parameterised query. The database receives the name as a value, never as part of the SQL itself."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "A test proves it. Look up a name with an apostrophe, then try an injection string and check that nothing comes back. A linter rule and code scanning can flag the original pattern too."
+      },
+      {
+        "id": "p1",
+        "scene": "principles",
+        "emo": "calm",
+        "text": "This routine is how responsible AI principles turn into daily habits. Microsoft and GitHub describe six: fairness, reliability and safety, privacy and security, inclusiveness, transparency, and accountability."
+      },
+      {
+        "id": "p2",
+        "scene": "principles",
+        "emo": "calm",
+        "text": "Reliability and safety means you test generated code before you trust it. Privacy and security means you keep secrets and personal data out of prompts and out of code."
+      },
+      {
+        "id": "p3",
+        "scene": "principles",
+        "emo": "calm",
+        "text": "Fairness and inclusiveness means you check names, examples and test data for bias, and check generated interfaces for accessibility."
+      },
+      {
+        "id": "p4",
+        "scene": "principles",
+        "emo": "calm",
+        "text": "Transparency means knowing what the tool can and can't do. GitHub publishes responsible use documentation for each Copilot feature, covering its intended uses and its limitations."
+      },
+      {
+        "id": "p5",
+        "scene": "principles",
+        "emo": "calm",
+        "text": "And accountability brings you back to the start: a person, not the tool, owns the result."
+      },
+      {
+        "id": "w1",
+        "scene": "whennot",
+        "emo": "calm",
+        "text": "Some work shouldn't go to an AI tool at all. Never paste secrets such as passwords, keys or tokens into a prompt."
+      },
+      {
+        "id": "w2",
+        "scene": "whennot",
+        "emo": "calm",
+        "text": "Be careful with regulated data, such as personal, health or payment information. Follow your organization's policy, even when the tool seems harmless."
+      },
+      {
+        "id": "w3",
+        "scene": "whennot",
+        "emo": "calm",
+        "text": "And avoid generating code you can't verify. If you can't read it, test it or explain it, write it yourself or ask an expert."
+      },
+      {
+        "id": "m1",
+        "scene": "habits",
+        "emo": "calm",
+        "text": "It helps to picture two habits side by side. One developer accepts a suggestion because it looks right. The other reads every line."
+      },
+      {
+        "id": "m2",
+        "scene": "habits",
+        "emo": "calm",
+        "text": "The first developer tests later, if at all. The second writes a test before opening the pull request."
+      },
+      {
+        "id": "m3",
+        "scene": "habits",
+        "emo": "calm",
+        "text": "The difference is where problems get found: in production, or before they ever reach main."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your teammate merges code that Copilot generated, and all the tests passed. If it causes a bug in production, who is accountable?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The developers who accepted and merged it. Accepted code is your code, and passing tests only show that the cases you tested work."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, Copilot gives directions, but you're the one driving. Every line you accept is yours."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Review each suggestion like a colleague's pull request, then run tests, a linter and code scanning before it reaches main."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Keep secrets and regulated data out of prompts, and don't use code you can't verify."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you press Tab next time, ask yourself one thing: could you explain this code, and its test, to a colleague?"
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Using Copilot responsibly: review, test and own every suggestion",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "own",
+        "template": "bullets",
+        "title": "You stay accountable",
+        "items": [
+          "A suggestion is **directions**, not a decision",
+          "Accepted code is **your code**",
+          "Review it like a colleague's **pull request**",
+          "Copilot doesn't know your **requirements**"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "directions",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "accept",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "colleague",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "requirements",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "routine",
+        "template": "diagram",
+        "title": "A routine before merge",
+        "items": [
+          "Suggestion -> Your review",
+          "Your review -> Tests",
+          "Tests -> Linter and scan",
+          "Linter and scan -> Pull request: checks required",
+          "Pull request -> main"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "review",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "tests",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "linter",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "main",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "One suggestion, reviewed",
+        "items": [
+          "Review: user input inside the **SQL string**",
+          "Test: apostrophe and **injection** inputs"
+        ],
+        "code": "# Suggested\ndef find_user(conn, name):\n    sql = f\"SELECT id, name FROM users WHERE name = '{name}'\"\n    return conn.execute(sql).fetchone()\n\n# Reviewed: parameterised query\ndef find_user(conn, name):\n    sql = \"SELECT id, name FROM users WHERE name = ?\"\n    return conn.execute(sql, (name,)).fetchone()",
+        "language": "python",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "Copilot",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "parameterised",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "principles",
+        "template": "bullets",
+        "title": "Responsible AI principles in practice",
+        "items": [
+          "**Reliability and safety**: test before you trust",
+          "**Privacy and security**: no secrets in prompts",
+          "**Fairness and inclusiveness**: check bias and accessibility",
+          "**Transparency**: read the responsible use docs",
+          "**Accountability**: a person owns the result"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "Reliability",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "Privacy",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "Fairness",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "Transparency",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "accountability",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "whennot",
+        "template": "bullets",
+        "title": "When not to use AI",
+        "items": [
+          "**Secrets**: passwords, keys, tokens",
+          "**Regulated data**: personal, health, payment",
+          "Code you **can't verify**"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "regulated",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "verify",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "habits",
+        "template": "compare",
+        "title": "Accepting vs owning a suggestion",
+        "items": [
+          "Accept and move on | Review and own",
+          "Trusts that it looks right | Reads every line",
+          "Tested later, if at all | Tested before the pull request",
+          "Problems found in production | Problems found before main"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "reads",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "second",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "difference",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Copilot-generated code passed all tests, was merged and caused a bug. Who is accountable?",
+        "items": [
+          "GitHub, because Copilot wrote the code",
+          "The developers who accepted and merged it",
+          "Nobody, because all the tests passed",
+          "The provider that trained the model"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "developers",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Accepted code is **your code**",
+          "Review, **test**, lint and scan before main",
+          "No **secrets** or regulated data in prompts"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "yours",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Review",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "secrets",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

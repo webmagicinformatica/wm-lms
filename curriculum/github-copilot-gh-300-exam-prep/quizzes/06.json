@@ -1,0 +1,116 @@
+{
+  "section": "Prompt engineering and context crafting",
+  "title": "Prompt engineering and context crafting: Section Quiz",
+  "questions": [
+    {
+      "question": "Your prompt to Copilot Chat reads: \"You are a senior Python developer. Write a function that parses dates.\" Using the four-part prompt model, which two parts are still missing?",
+      "options": [
+        "The task and the format",
+        "The role and the task",
+        "The context and the format",
+        "The role and the constraints"
+      ],
+      "correct_index": 2,
+      "explanation": "The prompt already sets a role (senior Python developer) and a task (write a date-parsing function), so the context and the output format are missing. The task is not missing, because the prompt clearly says what to write."
+    },
+    {
+      "question": "You paste three log lines into chat, each followed by the exact JSON you expect for it. Then you add a fourth line and ask Copilot to convert it the same way. What kind of prompt is this?",
+      "options": [
+        "A role-based prompt",
+        "A few-shot prompt",
+        "A zero-shot prompt",
+        "A one-shot prompt"
+      ],
+      "correct_index": 1,
+      "explanation": "Giving several worked examples before the real input is few-shot prompting. A one-shot prompt would include only a single example, and a zero-shot prompt would include none."
+    },
+    {
+      "question": "You ask Copilot in one prompt to build registration, login, password reset and their tests. The answer is incomplete and the parts do not fit together. What is the best next step?",
+      "options": [
+        "Ask for one step at a time and check each result",
+        "Move the same request to quick chat for a faster reply",
+        "Repeat the same prompt until the answer is complete",
+        "Add 'complete and high quality' to the same prompt"
+      ],
+      "correct_index": 0,
+      "explanation": "Breaking a large task into smaller steps, and checking each result before moving on, gives Copilot a focused goal each time. Repeating the same oversized prompt may give a different answer, but it does not fix the missing focus."
+    },
+    {
+      "question": "You are about to write a new function in the editor and want the best possible inline completion for it. What should you write first?",
+      "options": [
+        "A long comment about the history of the project at the top of the file",
+        "A short name like `fn1`, so the suggestion is not constrained",
+        "An empty body and several presses of Tab to cycle suggestions",
+        "A descriptive function name and a docstring with inputs and output"
+      ],
+      "correct_index": 3,
+      "explanation": "For completions, names, comments and docstrings act as the prompt, so a clear name and a docstring describing inputs and output steer the suggestion. A comment about project history is text Copilot reads, but it says nothing about what this function should do."
+    },
+    {
+      "question": "You have many tabs open from an older project. In your new FastAPI file, Copilot keeps suggesting patterns from those older files. What explains this, and what should you do?",
+      "options": [
+        "Too many tabs slow Copilot down, so restarting the editor will fix it",
+        "Open tabs add context; close unrelated files and open related ones",
+        "Copilot reads only the current file, so the model itself is at fault",
+        "Open tabs are ignored, so clearing the chat history will fix it"
+      ],
+      "correct_index": 1,
+      "explanation": "Copilot gathers context from open tabs, so unrelated files add noise and related files help. Clearing chat history resets a conversation, but it does not change what open tabs feed into completions."
+    },
+    {
+      "question": "You want to know where the page-size limit is enforced in your repository, but you do not know which file contains it. Which should you use in your chat prompt?",
+      "options": [
+        "`#file`, which attaches one file you name in the prompt",
+        "`#selection`, which sends the code you have highlighted",
+        "`@terminal`, which answers questions about the integrated terminal",
+        "`@workspace`, which searches the repository for relevant code"
+      ],
+      "correct_index": 3,
+      "explanation": "`@workspace` is for repository-wide questions where you need Copilot to find the relevant code. `#selection` only works when you have already found and highlighted the code, which is not the case here."
+    },
+    {
+      "question": "Your team wants every Copilot Chat request in a repository to follow the same rules: use pytest, add type hints and use snake_case. Where should these rules go?",
+      "options": [
+        "`.github/copilot-instructions.md`",
+        "`.vscode/settings.json` at the repository root",
+        "`.github/prompts/rules.prompt.md`",
+        "`README.md` at the repository root"
+      ],
+      "correct_index": 0,
+      "explanation": "Repository-wide custom instructions live in `.github/copilot-instructions.md`, and chat applies them to requests in that repository. A `.prompt.md` file is a reusable prompt you run on demand, not a set of rules applied to every chat."
+    },
+    {
+      "question": "Your repository-wide instructions cover the application code, but your test files need extra rules about fixtures and naming. How should you add rules that apply only to the tests?",
+      "options": [
+        "Add a path-specific `.instructions.md` file that targets test files",
+        "Add a second `copilot-instructions.md` inside the `tests` folder",
+        "Put the test rules in a prompt file and run it before every chat",
+        "Add the test rules to your personal custom instructions on github.com"
+      ],
+      "correct_index": 0,
+      "explanation": "Path-specific `.instructions.md` files apply their rules only to files that match their path. The repository-wide file lives in `.github` and is not scoped by folder, so a second copy in `tests` is not the way to target test files."
+    },
+    {
+      "question": "Your team often asks Copilot for the same thing: a new route, its schema and its tests, written to a set pattern. You want a reusable way to run that request whenever it is needed. What should you create?",
+      "options": [
+        "Set a content exclusion so Copilot only reads the route files",
+        "Add the request to `copilot-instructions.md` so every chat follows it",
+        "Save it as a `.prompt.md` prompt file and run it when needed",
+        "Paste the request as a code comment above each new route"
+      ],
+      "correct_index": 2,
+      "explanation": "A `.prompt.md` prompt file stores a repeatable task that you run on demand. Putting the request in `copilot-instructions.md` would apply it to every chat, including ones that have nothing to do with new endpoints."
+    },
+    {
+      "question": "A teammate asks Copilot Chat to \"add validation\" and gets a vague answer. Which rewrite is most likely to get a useful result?",
+      "options": [
+        "You are an expert. Please validate things properly in this project so the app never accepts bad input from users.",
+        "Add input validation to `TodoCreate` in #file:app/schemas.py: reject empty titles and past due dates, and add pytest tests.",
+        "Add strong, complete, production-quality validation everywhere in the project, following all of the industry's best practices.",
+        "Add validation to the API and also refactor the routes, update the README and upgrade FastAPI."
+      ],
+      "correct_index": 1,
+      "explanation": "This rewrite names the goal, points to the exact context with a file reference, states clear constraints and says what output to include. The 'expert' version adds a role but still gives no context, constraints or testable rules."
+    }
+  ]
+}

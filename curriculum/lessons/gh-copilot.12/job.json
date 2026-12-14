@@ -1,0 +1,556 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-42f4a394cf2a",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Slash commands, chat participants and chat variables",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Slash commands, chat participants and chat variables | GitHub Copilot (GH-300) Exam Prep",
+    "description": "Copilot Chat in your editor understands three kinds of shortcut: slash commands that name a task, chat participants that choose who answers, and chat variables that choose exactly what Copilot reads. You will see the main ones, how to combine them in one prompt, how to check the references list on an answer, and why the available set differs between editors.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #GH300 #WebMagicInformatica",
+    "tags": [
+      "Copilot Chat slash commands",
+      "Copilot chat participants",
+      "Copilot chat variables",
+      "workspace participant",
+      "selection and file references",
+      "GitHub Copilot Chat",
+      "GH-300 exam prep",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-slash-commands-participants-variables",
+    "title": "Slash commands, chat participants and chat variables",
+    "subtitle": "Steer Copilot Chat: the task, who answers and what it reads",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask Copilot Chat why a test is failing, and it answers with advice about a completely different file. The question was fine. The context was not."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Three small symbols fix that. A slash picks the task, an at sign picks who answers, and a hash picks exactly what Copilot reads.",
+        "cap": "Three small symbols fix that. A / picks the task, an @ picks who answers, and a # picks exactly what Copilot reads."
+      },
+      {
+        "id": "s1",
+        "scene": "symbols",
+        "emo": "calm",
+        "text": "Every chat prompt in your editor can carry three kinds of shortcut, and each one starts with its own symbol."
+      },
+      {
+        "id": "s2",
+        "scene": "symbols",
+        "emo": "calm",
+        "text": "A slash command, like slash explain, names a common task, so you don't have to describe it in full.",
+        "cap": "A slash command, like /explain, names a common task, so you don't have to describe it in full."
+      },
+      {
+        "id": "s3",
+        "scene": "symbols",
+        "emo": "calm",
+        "text": "A chat participant, like at workspace, is a specialist that handles your question.",
+        "cap": "A chat participant, like @workspace, is a specialist that handles your question."
+      },
+      {
+        "id": "s4",
+        "scene": "symbols",
+        "emo": "calm",
+        "text": "And a chat variable, like hash selection, attaches a precise piece of context. You'll also see these called context references.",
+        "cap": "And a chat variable, like #selection, attaches a precise piece of context. You'll also see these called context references."
+      },
+      {
+        "id": "c1",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Start with slash commands. Select some code, type slash explain, and Copilot describes what that code does.",
+        "cap": "Start with slash commands. Select some code, type /explain, and Copilot describes what that code does."
+      },
+      {
+        "id": "c2",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Slash fix proposes a fix for a problem in the selected code. Slash tests writes unit tests for it.",
+        "cap": "/fix proposes a fix for a problem in the selected code. /tests writes unit tests for it."
+      },
+      {
+        "id": "c3",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Slash doc adds documentation comments, such as docstrings in Python.",
+        "cap": "/doc adds documentation comments, such as docstrings in Python."
+      },
+      {
+        "id": "c4",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Two commands are easy to mix up. Slash new scaffolds a new project or set of files. Slash clear starts a fresh chat, so the old conversation stops acting as context.",
+        "cap": "Two commands are easy to mix up. /new scaffolds a new project or set of files. /clear starts a fresh chat, so the old conversation stops acting as context."
+      },
+      {
+        "id": "c5",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Type a single slash in the chat box to see the full list. It depends on your editor, the chat mode and any extensions you have installed.",
+        "cap": "Type a single / in the chat box to see the full list. It depends on your editor, the chat mode and any extensions you have installed."
+      },
+      {
+        "id": "p1",
+        "scene": "participants",
+        "emo": "calm",
+        "text": "Next, chat participants. At workspace answers questions about the code in your open project, and it searches your files to find the relevant ones.",
+        "cap": "Next, chat participants. @workspace answers questions about the code in your open project, and it searches your files to find the relevant ones."
+      },
+      {
+        "id": "p2",
+        "scene": "participants",
+        "emo": "calm",
+        "text": "At terminal helps with the integrated terminal and shell commands.",
+        "cap": "@terminal helps with the integrated terminal and shell commands."
+      },
+      {
+        "id": "p3",
+        "scene": "participants",
+        "emo": "calm",
+        "text": "At V S Code answers questions about the editor itself, such as which setting turns a feature off.",
+        "cap": "@vscode answers questions about the editor itself, such as which setting turns a feature off."
+      },
+      {
+        "id": "p4",
+        "scene": "participants",
+        "emo": "calm",
+        "text": "At github brings in GitHub skills, such as questions about repositories, issues and pull requests.",
+        "cap": "@github brings in GitHub skills, such as questions about repositories, issues and pull requests."
+      },
+      {
+        "id": "p5",
+        "scene": "participants",
+        "emo": "calm",
+        "text": "You address one participant per prompt, and it goes at the start. Extensions can add participants of their own."
+      },
+      {
+        "id": "v1",
+        "scene": "variables",
+        "emo": "calm",
+        "text": "Chat variables are about precision. Hash file attaches a file you pick by name, even if it isn't open.",
+        "cap": "Chat variables are about precision. #file attaches a file you pick by name, even if it isn't open."
+      },
+      {
+        "id": "v2",
+        "scene": "variables",
+        "emo": "calm",
+        "text": "Hash selection sends only the code you've highlighted, which keeps a narrow question narrow.",
+        "cap": "#selection sends only the code you've highlighted, which keeps a narrow question narrow."
+      },
+      {
+        "id": "v3",
+        "scene": "variables",
+        "emo": "calm",
+        "text": "Hash codebase searches the whole codebase for relevant code and adds what it finds to your prompt.",
+        "cap": "#codebase searches the whole codebase for relevant code and adds what it finds to your prompt."
+      },
+      {
+        "id": "v4",
+        "scene": "variables",
+        "emo": "calm",
+        "text": "That sounds like at workspace. The difference is that a participant takes over the whole prompt, while a variable only adds context to it.",
+        "cap": "That sounds like @workspace. The difference is that a participant takes over the whole prompt, while a variable only adds context to it."
+      },
+      {
+        "id": "v5",
+        "scene": "variables",
+        "emo": "calm",
+        "text": "There are more, such as hash editor for the visible part of the active file, and hash terminal last command for your last terminal command and its output.",
+        "cap": "There are more, such as #editor for the visible part of the active file, and #terminalLastCommand for your last terminal command and its output."
+      },
+      {
+        "id": "v6",
+        "scene": "variables",
+        "emo": "calm",
+        "text": "Type a hash to see the list, or use the add context button, or drag a file into the chat.",
+        "cap": "Type a # to see the list, or use the Add Context button, or drag a file into the chat."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's one prompt built up piece by piece. You've selected a small function called parse date, and you want tests. Slash tests on its own works, but Copilot has to guess the scope.",
+        "cap": "Here's one prompt built up piece by piece. You've selected a small function called parse_date, and you want tests. /tests on its own works, but Copilot has to guess the scope."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Add hash selection, and the request is now tied to exactly the function you highlighted.",
+        "cap": "Add #selection, and the request is now tied to exactly the function you highlighted."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Add hash file with your shared test fixtures, so the new tests reuse what your project already has.",
+        "cap": "Add #file with your shared test fixtures, so the new tests reuse what your project already has."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Finally, add plain constraints in your own words: use pie test, and cover empty input and an invalid date.",
+        "cap": "Finally, add plain constraints in your own words: use pytest, and cover empty input and an invalid date."
+      },
+      {
+        "id": "e5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "When the answer arrives, expand the references list above it. If the fixtures file isn't listed, Copilot never read it, so attach it and ask again."
+      },
+      {
+        "id": "e6",
+        "scene": "example",
+        "emo": "calm",
+        "text": "If you need a participant, it always comes first. For example, at workspace, slash explain, then your question.",
+        "cap": "If you need a participant, it always comes first. For example, @workspace /explain, then your question."
+      },
+      {
+        "id": "i1",
+        "scene": "editors",
+        "emo": "calm",
+        "text": "One more thing to know. Not every editor has every shortcut."
+      },
+      {
+        "id": "i2",
+        "scene": "editors",
+        "emo": "calm",
+        "text": "At V S Code and at terminal belong to V S Code. Visual Studio, JetBrains, Xcode and Eclipse each have their own set.",
+        "cap": "@vscode and @terminal belong to VS Code. Visual Studio, JetBrains, Xcode and Eclipse each have their own set."
+      },
+      {
+        "id": "i3",
+        "scene": "editors",
+        "emo": "calm",
+        "text": "Some names differ between editors, and new chat features often arrive in V S Code first.",
+        "cap": "Some names differ between editors, and new chat features often arrive in VS Code first."
+      },
+      {
+        "id": "i4",
+        "scene": "editors",
+        "emo": "calm",
+        "text": "So before you rely on a shortcut in another editor, check the Copilot Chat cheat sheet in the GitHub documentation."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You want Copilot to explain only the lines you've highlighted, not your whole project. What do you add to the prompt?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Hash selection. It limits the context to your highlighted code, while at workspace would search the whole project.",
+        "cap": "#selection. It limits the context to your highlighted code, while @workspace would search the whole project."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a slash command names the task, a participant chooses who answers, and a chat variable chooses what Copilot reads."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Slash explain, fix, tests and doc work on your code. Slash new scaffolds, and slash clear starts a fresh chat.",
+        "cap": "/explain, /fix, /tests and /doc work on your code. /new scaffolds, and /clear starts a fresh chat."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Put the participant first, add your references, then check the references list on the answer."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And check the cheat sheet for your editor, because the set differs between editors."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time a chat answer misses the point, look at its references list before you rewrite the question."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Slash commands, chat participants and chat variables",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "symbols",
+        "template": "bullets",
+        "title": "Three symbols, three jobs",
+        "items": [
+          "`/` slash command: the **task**",
+          "`@` participant: **who** answers",
+          "`#` variable: **what** it reads"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "command",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "participant",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "variable",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "commands",
+        "template": "bullets",
+        "title": "Slash commands name the task",
+        "items": [
+          "`/explain` describes the code",
+          "`/fix` proposes a **fix**",
+          "`/tests` writes **unit tests**",
+          "`/doc` adds **doc comments**",
+          "`/new` scaffolds, `/clear` **resets** the chat"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "describes",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "proposes",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "writes",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "documentation",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "scaffolds",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "participants",
+        "template": "bullets",
+        "title": "Participants choose who answers",
+        "items": [
+          "`@workspace`: your **project's code**",
+          "`@terminal`: **shell** commands",
+          "`@vscode`: the **editor** itself",
+          "`@github`: repos, **issues**, pull requests"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "project",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "shell",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "editor",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "repositories",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "variables",
+        "template": "bullets",
+        "title": "Variables choose what Copilot reads",
+        "items": [
+          "`#file`: one file **by name**",
+          "`#selection`: only the **highlighted** code",
+          "`#codebase`: **search** the whole codebase",
+          "`#editor`, `#terminalLastCommand` and **more**"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "attaches",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "highlighted",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "searches",
+            "action": "show"
+          },
+          {
+            "line": "v5",
+            "keyword": "visible",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "One prompt, built up",
+        "items": [
+          "Order: **@participant**, **/command**, then text",
+          "Check the **references** list"
+        ],
+        "code": "/tests\n\n/tests #selection\n\n/tests #selection #file:conftest.py\n\n/tests #selection #file:conftest.py\nUse pytest. Cover empty input and an invalid date.",
+        "language": "text",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "scope",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "tied",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "fixtures",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "constraints",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "editors",
+        "template": "bullets",
+        "title": "Not every editor has every shortcut",
+        "items": [
+          "`@vscode`, `@terminal`: **VS Code** only",
+          "Names **differ** between editors",
+          "Check the **cheat sheet** in the docs"
+        ],
+        "cues": [
+          {
+            "line": "i2",
+            "keyword": "belong",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "differ",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "cheat",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You want Copilot to explain only the lines you highlighted. What do you add?",
+        "items": [
+          "@workspace",
+          "#selection",
+          "/clear",
+          "@terminal"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "limits",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`/` task, `@` who answers, `#` what it reads",
+          "`/new` scaffolds, `/clear` **resets**",
+          "Participant **first**, then check references",
+          "Sets **differ** between editors"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "task",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "scaffolds",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "cheat",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

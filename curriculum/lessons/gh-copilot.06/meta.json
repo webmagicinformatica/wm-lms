@@ -1,0 +1,26 @@
+{
+  "key": "gh-copilot.06",
+  "title": "Chat under the hood: workspace context, indexing and references",
+  "shared": true,
+  "first_course": "github-copilot-gh-300-exam-prep",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "Copilot Chat cannot send a whole repository to the model, so it searches a code index for the most relevant snippets and builds the prompt from those. You will understand how @workspace and #codebase search your code, when a remote or local index is used, how to read the references list on an answer, how agent mode tool calls and approval prompts work, and why the same question can give different answers.",
+    "hashtags": [
+      "GitHubCopilot",
+      "GH300",
+      "CopilotChat"
+    ],
+    "tags": [
+      "Copilot Chat references list",
+      "Copilot workspace index",
+      "Copilot codebase search",
+      "Copilot agent mode tool calls",
+      "GitHub Copilot Chat",
+      "GH-300 exam prep",
+      "GitHub Copilot",
+      "AI coding assistant"
+    ]
+  }
+}

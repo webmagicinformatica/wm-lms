@@ -1,0 +1,116 @@
+{
+  "section": "Privacy, content exclusions, safeguards and administration",
+  "title": "Privacy, content exclusions, safeguards and administration: Section Quiz",
+  "questions": [
+    {
+      "question": "Your organization is on the GitHub Team plan. It needs content exclusions and an assurance that its code is not used to train models. A colleague says you must buy Copilot Enterprise. What do you tell them?",
+      "options": [
+        "Business has both; Copilot Enterprise needs Enterprise Cloud",
+        "Copilot Business is sold only for personal accounts, not orgs",
+        "Only Copilot Enterprise lets admins set content exclusions",
+        "Only Copilot Enterprise keeps customer code out of training"
+      ],
+      "correct_index": 0,
+      "explanation": "Copilot Business already includes content exclusions, and Business customer code is not used for training. Copilot Enterprise builds on Business and requires GitHub Enterprise Cloud. Exclusions are not an Enterprise-only feature."
+    },
+    {
+      "question": "You assign Copilot seats to the `backend` team in your organization's Copilot access settings. A week later, a new developer joins that team. What happens?",
+      "options": [
+        "They get a seat through the team, and the org is billed for it",
+        "They must request a seat that an org owner approves by hand",
+        "They get no seat, as team access covers existing members only",
+        "They get a seat only after an enterprise owner reassigns it"
+      ],
+      "correct_index": 0,
+      "explanation": "When seats are assigned to a team, anyone added to the team later gets access automatically, and the organization is billed for that seat. Team assignment is not a one-time snapshot of the current members."
+    },
+    {
+      "question": "Your enterprise owner has set the Copilot coding agent policy to disabled. An organization owner in that enterprise wants to turn it on for one team. What happens?",
+      "options": [
+        "The org can turn it on only in repositories it creates afterwards",
+        "The org can turn it on if it buys extra premium requests first",
+        "The org can turn it on, because org policies override the enterprise",
+        "The enterprise setting wins, so the org owner cannot turn it on"
+      ],
+      "correct_index": 3,
+      "explanation": "When an enterprise sets a Copilot policy, its organizations cannot override it. Organizations choose for themselves only when the enterprise leaves that decision to them."
+    },
+    {
+      "question": "A security lead wants one rule that excludes `*.pem` files from Copilot in every repository across all of the company's organizations. Where should the rule go?",
+      "options": [
+        "In each developer's personal Copilot settings page",
+        "In the enterprise's Copilot content exclusion settings",
+        "In a `.gitignore` file committed to every repository",
+        "In `.github/copilot-instructions.md` in each repository"
+      ],
+      "correct_index": 1,
+      "explanation": "Content exclusions can be set at repository, organization and enterprise level, and an enterprise rule covers all of its organizations. A `.gitignore` file only controls what Git tracks; it does not tell Copilot what to skip."
+    },
+    {
+      "question": "Your organization excludes `config/secrets.py` from Copilot. A developer opens that file, then edits `app/main.py`, which imports from it. What does the exclusion do?",
+      "options": [
+        "Completions stop in every file that imports from secrets.py",
+        "The file becomes read-only for anyone without an admin role",
+        "Copilot still suggests in secrets.py but hides any secret values",
+        "No completions in secrets.py, and its content isn't used as context"
+      ],
+      "correct_index": 3,
+      "explanation": "An excluded file gets no completions, and its content is not used as context for suggestions in other files. Completions in `app/main.py` keep working. Exclusion is not access control, so it does not lock the file against people."
+    },
+    {
+      "question": "A developer says that because `config/secrets.py` is excluded, no Copilot feature in any tool can ever read it. What is the best response?",
+      "options": [
+        "Exclusions apply only to chat, so completions can still read it",
+        "Exclusions only work after the file is removed from Git history",
+        "Some features and IDEs don't apply exclusions, so check the docs",
+        "Agree, because exclusion removes the file from every Copilot feature"
+      ],
+      "correct_index": 2,
+      "explanation": "Content exclusions are not applied in every Copilot feature or IDE, and the list of supported surfaces changes, so check the current documentation before relying on them. Treating exclusion as total protection is the tempting but wrong assumption."
+    },
+    {
+      "question": "A company wants Copilot to stop showing its members any suggestion that matches public code. What should an organization owner do?",
+      "options": [
+        "Add a content exclusion that lists well-known public repositories",
+        "Add a rule against public code to `copilot-instructions.md`",
+        "Set the policy for suggestions matching public code to Block",
+        "Disable chat so that only code completions remain available"
+      ],
+      "correct_index": 2,
+      "explanation": "The public code matching filter, set to Block in the organization's Copilot policies, stops suggestions that match public code. Content exclusions only control which of your own files Copilot reads, not what it suggests."
+    },
+    {
+      "question": "Your settings allow suggestions that match public code. A developer accepts a suggestion that matches code in a public repository. What does code referencing give them?",
+      "options": [
+        "A licence header inserted at the top of the file automatically",
+        "Details of the matching public code, including its licence",
+        "A block on the suggestion until a reviewer approves it",
+        "A co-author line for the original author on the next commit"
+      ],
+      "correct_index": 1,
+      "explanation": "Code referencing shows where matching code was found and the licence that applies, for example in the IDE's Copilot log. It does not add licence headers for you, so you still do your own licence review."
+    },
+    {
+      "question": "Based on the conditions taught for GitHub's IP indemnity for Copilot, which setup meets them?",
+      "options": [
+        "Copilot Business with suggestions matching public code set to Block",
+        "Copilot Pro with content exclusions on all sensitive files",
+        "Copilot Business with public code matches allowed and referenced",
+        "Copilot Free with suggestions matching public code set to Block"
+      ],
+      "correct_index": 0,
+      "explanation": "The indemnity applies to Business and Enterprise plans when the public code matching filter is set to block; always confirm the conditions in GitHub's current product terms. Allowing matches with code referencing does not meet the condition, even on Business."
+    },
+    {
+      "question": "A developer gets Copilot suggestions in every file of a repository except `config/settings.py`, where the status icon shows Copilot is disabled. What is the most likely cause?",
+      "options": [
+        "A proxy is blocking the Copilot hostnames on their network",
+        "The file matches a content exclusion for the repository",
+        "They have reached a rate limit on their Copilot account",
+        "Their Copilot seat was removed by an organization owner"
+      ],
+      "correct_index": 1,
+      "explanation": "A problem limited to one file, with the icon showing Copilot disabled there, points to a content exclusion. A missing seat, a blocked proxy or a rate limit would stop suggestions in every file, not just one."
+    }
+  ]
+}

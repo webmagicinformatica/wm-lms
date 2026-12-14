@@ -1,0 +1,501 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-fd975477da9e",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Models, premium requests and multipliers",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Models, premium requests and multipliers | GitHub Copilot (GH-300) Exam Prep",
+    "description": "GitHub Copilot can answer with several models, and each prompt to a model uses premium requests according to that model's multiplier. You will see how the model picker, the monthly allowance and multipliers work together, what happens when the allowance runs out, and how administrators decide which models members can use. You will also learn to match the model to the task, from quick edits to deep reasoning.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #GH300 #WebMagicInformatica",
+    "tags": [
+      "GitHub Copilot premium requests",
+      "Copilot model multipliers",
+      "Copilot model picker",
+      "Copilot Chat models",
+      "GH-300 exam prep",
+      "GitHub Copilot certification",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "developer tools",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-models-premium-requests",
+    "title": "Models, premium requests and multipliers",
+    "subtitle": "Choose a model on purpose and predict what it uses",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask Copilot Chat a hard question about a slow database query, and you notice a menu under the chat box that lists several models. Which one should you pick, and does it cost anything?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The answer rests on two ideas: premium requests and model multipliers. Once you understand them, you can choose a model on purpose instead of by habit."
+      },
+      {
+        "id": "p1",
+        "scene": "picker",
+        "emo": "calm",
+        "text": "Copilot does not run on a single model. It can send your request to several large language models from different providers."
+      },
+      {
+        "id": "p2",
+        "scene": "picker",
+        "emo": "calm",
+        "text": "In Copilot Chat, a model picker sits near the chat input. If you never touch it, Copilot uses a default model."
+      },
+      {
+        "id": "p3",
+        "scene": "picker",
+        "emo": "calm",
+        "text": "Where your plan and your administrator allow it, you can also choose a model when you start a task for the Copilot coding agent."
+      },
+      {
+        "id": "p4",
+        "scene": "picker",
+        "emo": "calm",
+        "text": "Code completions, the grey ghost text in your editor, use their own model. On paid plans, they do not use premium requests."
+      },
+      {
+        "id": "p5",
+        "scene": "picker",
+        "emo": "calm",
+        "text": "The list of models changes often, so treat the picker itself, and the official documentation, as the current source of truth."
+      },
+      {
+        "id": "b1",
+        "scene": "counting",
+        "emo": "calm",
+        "text": "So what is a premium request? It's the unit GitHub uses to count your use of features such as chat, agent mode, Copilot code review and the coding agent."
+      },
+      {
+        "id": "b2",
+        "scene": "counting",
+        "emo": "calm",
+        "text": "Each paid plan includes a monthly allowance of premium requests. The size differs by plan, so check the current plans page for the numbers."
+      },
+      {
+        "id": "b3",
+        "scene": "counting",
+        "emo": "calm",
+        "text": "Each model has a multiplier. When you send a prompt, the multiplier decides how many premium requests that one prompt uses."
+      },
+      {
+        "id": "b4",
+        "scene": "counting",
+        "emo": "calm",
+        "text": "On paid plans, the included models have a multiplier of zero, so they use nothing. A multiplier of one uses one request per prompt, and the most capable models use several."
+      },
+      {
+        "id": "b5",
+        "scene": "counting",
+        "emo": "calm",
+        "text": "Your usage counts down against the allowance. You can watch it in the Copilot status menu in your editor, or in the billing section of your account settings on GitHub dot com.",
+        "cap": "Your usage counts down against the allowance. You can watch it in the Copilot status menu in your editor, or in the billing section of your account settings on GitHub.com."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's an illustrative month. The numbers are made up to show the arithmetic, not real multipliers. Say you have thirty premium requests left.",
+        "cap": "Here's an illustrative month. The numbers are made up to show the arithmetic, not real multipliers. Say you have 30 premium requests left."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "You send ten chat prompts to an included model with a multiplier of zero. That uses nothing."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then five prompts to a model with a multiplier of one use five requests, and two prompts to a heavy reasoning model at five times use ten."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "That's seventeen prompts, fifteen premium requests used, and fifteen left. The two hardest prompts used twice as much as all the other prompts together."
+      },
+      {
+        "id": "x1",
+        "scene": "runout",
+        "emo": "calm",
+        "text": "What happens when the allowance runs out? First, it resets at the start of each month, and unused requests do not carry over."
+      },
+      {
+        "id": "x2",
+        "scene": "runout",
+        "emo": "calm",
+        "text": "On a paid plan, you can keep working with the included models. Premium models stop until the reset, unless paying for extra requests has been allowed."
+      },
+      {
+        "id": "x3",
+        "scene": "runout",
+        "emo": "calm",
+        "text": "For your own account, you allow extra paid requests with a budget. For an organization, an administrator decides through policy and budgets."
+      },
+      {
+        "id": "x4",
+        "scene": "runout",
+        "emo": "calm",
+        "text": "On Copilot Free, there are monthly limits and no option to pay for extra requests. When you reach a limit, you wait for the reset or move to a paid plan."
+      },
+      {
+        "id": "a1",
+        "scene": "admins",
+        "emo": "calm",
+        "text": "In an organization, you may not see every model. Administrators can enable or disable individual models in the Copilot policies."
+      },
+      {
+        "id": "a2",
+        "scene": "admins",
+        "emo": "calm",
+        "text": "If the enterprise sets a model policy, its organizations follow it. If the enterprise leaves the choice open, each organization owner decides."
+      },
+      {
+        "id": "a3",
+        "scene": "admins",
+        "emo": "calm",
+        "text": "Members then see only the enabled models in their picker. A model missing from your list is often a policy choice, not a bug."
+      },
+      {
+        "id": "a4",
+        "scene": "admins",
+        "emo": "calm",
+        "text": "Administrators also decide whether paid premium requests beyond the allowance are allowed, and set budgets so spending stays predictable."
+      },
+      {
+        "id": "c1",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "So how do you choose? For renaming, short explanations, boilerplate and small edits, a fast included model is usually enough, and it costs nothing from your allowance."
+      },
+      {
+        "id": "c2",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "For deep reasoning, such as a tricky bug across several files, a design question or a long agent task, a more capable model can be worth its multiplier."
+      },
+      {
+        "id": "c3",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "A good habit is to start with the included model, and switch only when the answer is not good enough."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You're on a paid plan, your premium request allowance has run out for the month, and paid extra requests are not allowed. What can you still do in Copilot Chat?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Keep chatting with the included models. They have a multiplier of zero on paid plans, so they don't draw on the allowance. Premium models wait for the reset."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, Copilot Chat has a model picker with a default model, and the coding agent can use a chosen model too."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Each prompt uses premium requests equal to the model's multiplier, counted against a monthly allowance that resets and does not carry over."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "When it runs out, paid plans keep the included models, and premium models need paid usage allowed."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Administrators decide which models members can see, and you match the model to the task."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before your next hard question, check how many premium requests you have left, and pick the model on purpose."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Models, premium requests and multipliers",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "picker",
+        "template": "bullets",
+        "title": "The model picker",
+        "items": [
+          "Copilot uses **several models**",
+          "A **model picker** with a default",
+          "Choose a model for the **coding agent**",
+          "Completions use **no premium requests** on paid plans"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "several",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "picker",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "coding",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "paid",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "counting",
+        "template": "diagram",
+        "title": "How a prompt is counted",
+        "items": [
+          "Paid plan -> Monthly allowance",
+          "Your prompt -> Chosen model",
+          "Chosen model -> Multiplier: requests per prompt",
+          "Multiplier -> Monthly allowance: counts down"
+        ],
+        "cues": [
+          {
+            "line": "b2",
+            "keyword": "allowance",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "prompt",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "decides",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "counts",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "One illustrative month",
+        "items": [
+          "**x0**: included models on paid plans",
+          "Multipliers here are **made up**"
+        ],
+        "code": "# Illustrative numbers only\nLeft this month: 30\n\n10 prompts, included model   x0 = 0\n\n5 prompts, model at x1       x1 = 5\n2 prompts, model at x5       x5 = 10\n\nUsed: 15    Left: 15",
+        "language": "text",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "illustrative",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "included",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "five",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "seventeen",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "runout",
+        "template": "bullets",
+        "title": "When the allowance runs out",
+        "items": [
+          "Allowance **resets** monthly, no carry-over",
+          "Paid plans keep the **included** models",
+          "Extra requests need a **budget** or policy",
+          "Copilot Free: wait for the **reset** or upgrade"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "resets",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "included",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "budget",
+            "action": "show"
+          },
+          {
+            "line": "x4",
+            "keyword": "Free",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "admins",
+        "template": "bullets",
+        "title": "What administrators control",
+        "items": [
+          "Admins **enable or disable** models",
+          "**Enterprise** policy, when set, applies",
+          "Members see only **enabled** models",
+          "Admins control **paid usage** and budgets"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "enable",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "enterprise",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "Members",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "budgets",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "choose",
+        "template": "compare",
+        "title": "Matching the model to the task",
+        "items": [
+          "Quick edits | Deep reasoning",
+          "Rename, explain, boilerplate | Tricky multi-file bugs",
+          "Fast included model | More capable model",
+          "Uses no premium requests | Uses requests by multiplier"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "renaming",
+            "action": "show"
+          },
+          {
+            "line": "c1",
+            "keyword": "included",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "multiplier",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Paid plan, allowance used up, no paid extras allowed. What can you still do in Copilot Chat?",
+        "items": [
+          "Nothing until the allowance resets",
+          "Keep chatting with the included models",
+          "Use any premium model at half the cost",
+          "Borrow requests from next month's allowance"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Keep",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Chat has a **model picker** with a default",
+          "Requests used = prompts x **multiplier**",
+          "Allowance resets monthly; **included** models keep working",
+          "Admins choose which **models** members see"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "picker",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "multiplier",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "runs",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Administrators",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

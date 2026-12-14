@@ -1,0 +1,116 @@
+{
+  "section": "Use Copilot responsibly",
+  "title": "Use Copilot responsibly: Section Quiz",
+  "questions": [
+    {
+      "question": "Copilot suggests calling `todo.due_date.is_overdue()`, but Python's standard `date` class has no such method, so the code fails at runtime. What does this show?",
+      "options": [
+        "A hallucination: a plausible method that does not exist",
+        "Code copied from a public repository under a strict licence",
+        "A next edit suggestion predicting a change you make later",
+        "Bias in the training data toward older Python versions"
+      ],
+      "correct_index": 0,
+      "explanation": "A hallucination in code often looks like a confident, plausible API call that does not exist, so it only fails when you run it. Licensing and public code matching concern real code that matches existing code, not invented methods."
+    },
+    {
+      "question": "Copilot Chat confidently says a library function is thread-safe, but the library's documentation says it is not. Why can this happen?",
+      "options": [
+        "It reads the documentation live but sometimes opens an older version",
+        "It predicts likely next tokens, and fluency is not checked against facts",
+        "It only answers confidently when its own test run of the code passed",
+        "It lowers its confidence for syntax errors but not for behaviour claims"
+      ],
+      "correct_index": 1,
+      "explanation": "A language model writes by predicting the most likely next token, so a fluent, confident answer can still be wrong. It does not verify claims by reading documentation or running code before it answers."
+    },
+    {
+      "question": "A developer accepts a Copilot suggestion that contains a bug, and the code is merged and reaches production. Who is accountable for that code?",
+      "options": [
+        "GitHub, because the suggestion came from its Copilot service",
+        "The developer who accepted the suggestion and merged the code",
+        "The organization admin who enabled Copilot for the team",
+        "The provider that trained the model behind the suggestion"
+      ],
+      "correct_index": 1,
+      "explanation": "Copilot is a tool; the developer stays accountable for every line they accept, review and merge. Neither GitHub nor the model provider takes responsibility for code you choose to ship."
+    },
+    {
+      "question": "Copilot suggests `query = f\"SELECT * FROM todos WHERE title = '{title}'\"`, where `title` comes from the request. What is the main risk?",
+      "options": [
+        "SQL injection, because user input is built into the query string",
+        "Slow queries, because f-strings run slower than query parameters",
+        "A type error, because the title must be converted to bytes first",
+        "A licence problem, because SQL statements always match public code"
+      ],
+      "correct_index": 0,
+      "explanation": "Building SQL by inserting user input into a string lets an attacker change the query; a parameterised query fixes it. Performance is not the issue here, the security flaw is."
+    },
+    {
+      "question": "You ask Copilot for sign-up test data, and every generated user has a short English first name and a US address. What is the best description of this problem?",
+      "options": [
+        "A security flaw, because the names could help attackers guess passwords",
+        "Bias in test data, which can hide bugs for other names and regions",
+        "A hallucination, because the names do not belong to real people",
+        "A licensing issue, because sample names come from public repositories"
+      ],
+      "correct_index": 1,
+      "explanation": "Narrow, one-sided examples are a form of bias, and they can hide bugs such as names with accents or non-US address formats. Invented sample names are expected in test data, so this is not a hallucination problem."
+    },
+    {
+      "question": "You ask an agent to work on an issue. The issue body contains a hidden comment telling the agent to add a dependency from an unknown URL. What is happening, and what helps most?",
+      "options": [
+        "Public code matching; turn on the filter that blocks matching code",
+        "A hallucination; regenerate the answer until the dependency is gone",
+        "Training data bias; rewrite the issue with more neutral wording",
+        "Prompt injection; review each tool call and change before approving"
+      ],
+      "correct_index": 3,
+      "explanation": "Instructions hidden in content the agent reads, such as an issue or a file, are prompt injection. Reviewing and approving each tool call and change keeps you in control; regenerating does not remove the hidden instruction."
+    },
+    {
+      "question": "Which list gives Microsoft's six responsible AI principles, which GitHub applies to Copilot?",
+      "options": [
+        "Fairness, reliability and safety, privacy and security, inclusiveness, transparency, explainability",
+        "Fairness, reliability and performance, privacy and security, inclusiveness, transparency, accountability",
+        "Fairness, reliability and safety, privacy and security, accessibility, transparency, accountability",
+        "Fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability"
+      ],
+      "correct_index": 3,
+      "explanation": "The six principles are fairness, reliability and safety, privacy and security, inclusiveness, transparency and accountability. Accessibility is part of inclusiveness, but it is not one of the six names."
+    },
+    {
+      "question": "You are debugging a failing database connection with Copilot Chat. Which item should never be pasted into the chat?",
+      "options": [
+        "The name and version of the database driver you are using",
+        "The error message and stack trace from the failed connection",
+        "The production database password from the environment file",
+        "The function that opens the connection, with the password removed"
+      ],
+      "correct_index": 2,
+      "explanation": "Secrets such as passwords, keys and tokens should never go into an AI tool. Error messages and code with the secret removed are the kind of context that helps Copilot without exposing credentials."
+    },
+    {
+      "question": "Copilot generated a new pagination function for your pull request. Which routine best matches the checks to run before merging?",
+      "options": [
+        "Review it like a colleague's PR, then run tests, linters and code scanning",
+        "Ask Copilot to confirm the code is correct and merge if it agrees",
+        "Merge it behind a feature flag and review it once users report problems",
+        "Accept it once it compiles, since Copilot already filters out insecure code"
+      ],
+      "correct_index": 0,
+      "explanation": "Generated code gets the same review as a colleague's pull request, plus tests, linters and code scanning, before it reaches main. Copilot's filters do not guarantee secure or correct code, so compiling is not enough."
+    },
+    {
+      "question": "A team lead notices that junior developers accept Copilot suggestions they cannot explain. Which practice best reduces this over-reliance?",
+      "options": [
+        "Show more suggestions at once so juniors can compare extra options",
+        "Turn off Copilot for juniors until they are promoted to senior roles",
+        "Have them explain accepted code in review and write some code unaided",
+        "Ask Copilot to add detailed comments so juniors need not read the code"
+      ],
+      "correct_index": 2,
+      "explanation": "Asking juniors to explain what they accept, and to practise writing code without help, keeps their skills growing while they still use the tool. Comments from Copilot do not replace understanding, and banning the tool removes the chance to learn to use it well."
+    }
+  ]
+}

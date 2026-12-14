@@ -1,0 +1,116 @@
+{
+  "section": "Copilot in the IDE: completions, chat, modes and agents",
+  "title": "Copilot in the IDE: completions, chat, modes and agents: Section Quiz",
+  "questions": [
+    {
+      "question": "Copilot shows a full line of ghost text, but you only want the first few words of it. What is the best way to take just those words?",
+      "options": [
+        "Accept it word by word with the accept-next-word shortcut",
+        "Press Tab twice so only the first statement is inserted",
+        "Open the alternatives and pick one that has fewer words",
+        "Press Esc, which keeps the words shown so far as typed text"
+      ],
+      "correct_index": 0,
+      "explanation": "Copilot lets you accept a completion one word at a time, and VS Code and JetBrains both have a keyboard shortcut for this. The alternatives show different whole suggestions, so they don't let you take only part of one."
+    },
+    {
+      "question": "You rename the parameter `title` to `name` in a function signature. Next edit suggestions are turned on. What are you most likely to see?",
+      "options": [
+        "A chat panel opens and asks you to confirm the new name",
+        "A new test file is generated to check the renamed parameter",
+        "Every usage in the repository is renamed and saved at once",
+        "A suggested edit at the next place `title` is still used"
+      ],
+      "correct_index": 3,
+      "explanation": "Next edit suggestions predict the change you are likely to make next, based on your recent edit, and offer it for you to review and accept. Nothing is renamed or saved across the repository without you accepting each suggestion."
+    },
+    {
+      "question": "You want Copilot to add type hints to the function at your cursor and show the change right there in the editor. You don't need a long conversation. Which surface fits best?",
+      "options": [
+        "The chat view, so the request is saved in chat history",
+        "Inline chat, which works on the code at your cursor",
+        "Quick chat, because it is built for multi-file changes",
+        "A new session in the chat view using #codebase"
+      ],
+      "correct_index": 1,
+      "explanation": "Inline chat is made for a focused change at the cursor, shown in place so you can review it. The chat view suits longer conversations with history, which this task doesn't need."
+    },
+    {
+      "question": "You select a function in `app/services.py` that returns the wrong total. Which pair correctly describes what the /tests and /fix commands do?",
+      "options": [
+        "/tests runs the existing suite; /fix applies and commits a fix",
+        "/tests sets up a test project; /fix undoes your last edit",
+        "/tests lists which lines are covered; /fix reformats to a style",
+        "/tests writes tests for the code; /fix proposes a correction"
+      ],
+      "correct_index": 3,
+      "explanation": "/tests generates tests for the selected code, and /fix proposes a fix for problems in it, which you review before applying. Neither command runs your suite or commits anything on its own."
+    },
+    {
+      "question": "You have only `app/main.py` open and ask where to-do items are validated across the project. What does adding @workspace to the question do?",
+      "options": [
+        "Copilot answers only from the file that is currently open",
+        "Copilot asks GitHub.com for related issues and pull requests",
+        "Copilot searches the repository for relevant code to answer",
+        "Copilot runs a search command in the terminal and reads it"
+      ],
+      "correct_index": 2,
+      "explanation": "@workspace lets chat search your whole workspace for relevant code, so it can answer repository-wide questions. Questions about issues and pull requests on GitHub.com belong to @github, and terminal questions to @terminal."
+    },
+    {
+      "question": "You've highlighted six lines in `app/routes.py` and want the answer to focus on them, using the whole `app/schemas.py` file as extra context. Which references fit?",
+      "options": [
+        "#selection for the lines and #file for the schema file",
+        "#file for both the highlighted lines and the schema file",
+        "#codebase for the lines and #selection for the schema file",
+        "@workspace for the lines and #file for the schema file"
+      ],
+      "correct_index": 0,
+      "explanation": "#selection points chat at exactly the code you highlighted, and #file adds a specific whole file as context. Using #file for the highlighted lines would pull in all of `app/routes.py` instead of just those six lines."
+    },
+    {
+      "question": "You need to add a `priority` field to the model, the route and the schema. You want to pick those three files yourself, and you don't want Copilot to run any commands. Which mode fits best?",
+      "options": [
+        "Edit mode, because it changes the files you choose",
+        "Agent mode, because it plans, edits files and runs commands",
+        "Ask mode, because it answers questions without changing files",
+        "Inline chat, because it edits several files in one request"
+      ],
+      "correct_index": 0,
+      "explanation": "Edit mode makes multi-file changes in the files you choose, without running commands. Agent mode could also do the work, but it decides what to touch and can run terminal commands, which this scenario wants to avoid."
+    },
+    {
+      "question": "In agent mode, Copilot decides it needs to run `pytest` in the terminal to check its work. By default, what happens next?",
+      "options": [
+        "It runs the command at once and reports the result later",
+        "It shows the command and waits for you to approve it",
+        "It skips the command, because agents can only edit files",
+        "It copies the command so you can paste and run it yourself"
+      ],
+      "correct_index": 1,
+      "explanation": "Agent mode can run terminal commands, but it shows each one and waits for your approval before it runs. After that it reads the output and can keep iterating on errors."
+    },
+    {
+      "question": "You add the GitHub MCP server to agent mode in your IDE. What does agent mode gain?",
+      "options": [
+        "A larger context window for reading your whole repository",
+        "Extra tools it can call, such as working with issues",
+        "Permission to merge pull requests without any review",
+        "A different model trained on your organization's code"
+      ],
+      "correct_index": 1,
+      "explanation": "An MCP server exposes tools and data that agent mode can call, and you can enable or disable individual tools. It doesn't change the model or its context window, and it doesn't remove your control over what the agent does."
+    },
+    {
+      "question": "A colleague using Copilot in Eclipse can't find a chat feature you use every day in VS Code. What is the best explanation and next step?",
+      "options": [
+        "Their plan blocks the feature in Eclipse, so they must upgrade",
+        "Reinstalling the plugin turns on every VS Code feature there",
+        "Features differ by editor; check the current feature matrix",
+        "Copilot works only in VS Code, so they should switch editors"
+      ],
+      "correct_index": 2,
+      "explanation": "Copilot supports several editors, but features often reach VS Code first and support differs between editors, so the GitHub docs feature matrix is the place to check. Copilot is not limited to VS Code, and reinstalling a plugin doesn't add features that editor doesn't support yet."
+    }
+  ]
+}

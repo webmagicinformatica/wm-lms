@@ -1,0 +1,511 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-98f639ea70cd",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Set up Copilot in VS Code, Codespaces and JetBrains",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Set up Copilot in VS Code, Codespaces and JetBrains | GitHub Copilot (GH-300) Exam Prep",
+    "description": "GitHub Copilot needs three things before it suggests code: Copilot turned on for your account, the extension or plugin in your editor, and a sign-in. You will see how to do each in VS Code, Codespaces and JetBrains IDEs, how to read the Copilot status icon, and how to turn completions off for one language or one workspace.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #GH300 #VSCode #WebMagicInformatica",
+    "tags": [
+      "Copilot Free setup",
+      "GitHub Copilot VS Code extension",
+      "GitHub Copilot JetBrains plugin",
+      "Copilot in GitHub Codespaces",
+      "disable Copilot for Markdown",
+      "github.copilot.enable setting",
+      "Copilot status icon",
+      "GH-300 exam prep",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-setup-ides",
+    "title": "Set up Copilot in VS Code, Codespaces and JetBrains",
+    "subtitle": "Turn Copilot on, sign in from your editor and choose where it suggests code",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You open your editor, start typing a function, and wait for a suggestion that never comes. A teammate says Copilot writes most of their boilerplate. So what is missing on your side?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Usually it's one of three things. Copilot isn't on for your account, it isn't in your editor, or you aren't signed in. Let's fix all three, then decide where Copilot should stay quiet."
+      },
+      {
+        "id": "s1",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "GitHub Copilot is an AI coding assistant. It reads the code around your cursor and suggests what could come next."
+      },
+      {
+        "id": "s2",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Setup always follows the same path. First, Copilot must be turned on for your GitHub account."
+      },
+      {
+        "id": "s3",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Second, your editor needs Copilot installed, as an extension or a plugin."
+      },
+      {
+        "id": "s4",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "Third, you sign in from the editor, so it knows which account and which plan to use."
+      },
+      {
+        "id": "s5",
+        "scene": "steps",
+        "emo": "calm",
+        "text": "After that, you choose where suggestions appear. For example, everywhere except your Markdown notes."
+      },
+      {
+        "id": "a1",
+        "scene": "account",
+        "emo": "calm",
+        "text": "Start on github dot com. Open your profile picture menu, choose Settings, and then Copilot.",
+        "cap": "Start on github.com. Open your profile picture menu, choose Settings, and then Copilot."
+      },
+      {
+        "id": "a2",
+        "scene": "account",
+        "emo": "calm",
+        "text": "If you have no Copilot plan yet, you can turn on Copilot Free there. It has monthly limits, and the current numbers are on GitHub's plans page."
+      },
+      {
+        "id": "a3",
+        "scene": "account",
+        "emo": "calm",
+        "text": "If an organization already gives you a Copilot seat, you use that seat instead, and some options are set by the organization."
+      },
+      {
+        "id": "a4",
+        "scene": "account",
+        "emo": "calm",
+        "text": "This page also holds your personal Copilot settings. For example, whether to allow suggestions that match public code, which models you can use, and whether your data may be used for product improvement."
+      },
+      {
+        "id": "e1",
+        "scene": "editors",
+        "emo": "calm",
+        "text": "Next, the editor. In VS Code, open the Extensions view, search for GitHub Copilot and install it. Recent versions of VS Code also offer to set Copilot up for you.",
+        "say": "Next, the editor. In V S Code, open the Extensions view, search for GitHub Copilot and install it. Recent versions of V S Code also offer to set Copilot up for you."
+      },
+      {
+        "id": "e2",
+        "scene": "editors",
+        "emo": "calm",
+        "text": "In a Codespace, a cloud development environment that runs VS Code in your browser, Copilot is normally already installed. The Codespace runs as you, so it uses your GitHub sign-in.",
+        "say": "In a Codespace, a cloud development environment that runs V S Code in your browser, Copilot is normally already installed. The Codespace runs as you, so it uses your GitHub sign-in."
+      },
+      {
+        "id": "e3",
+        "scene": "editors",
+        "emo": "calm",
+        "text": "In JetBrains IDEs such as IntelliJ IDEA or PyCharm, open Settings, then Plugins. Search the Marketplace for GitHub Copilot, install it and restart the IDE.",
+        "say": "In JetBrains I D Es such as IntelliJ Idea or PyCharm, open Settings, then Plugins. Search the Marketplace for GitHub Copilot, install it and restart the I D E."
+      },
+      {
+        "id": "e4",
+        "scene": "editors",
+        "emo": "calm",
+        "text": "Visual Studio, Xcode, Eclipse, and Vim or Neovim have Copilot support too. Features differ by editor, so check the current documentation."
+      },
+      {
+        "id": "g1",
+        "scene": "signin",
+        "emo": "calm",
+        "text": "Now sign in. The editor asks you to sign in to GitHub and opens your browser."
+      },
+      {
+        "id": "g2",
+        "scene": "signin",
+        "emo": "calm",
+        "text": "In the browser, you approve access for your account. JetBrains may show a short device code that you paste into the GitHub page."
+      },
+      {
+        "id": "g3",
+        "scene": "signin",
+        "emo": "calm",
+        "text": "Then the browser hands control back to the editor, and Copilot is ready to suggest code."
+      },
+      {
+        "id": "g4",
+        "scene": "signin",
+        "emo": "calm",
+        "text": "Now look for the Copilot icon in the status bar at the bottom of the window. A normal icon means it's working. A crossed out or warning icon means it's signed out, disabled, or needs your attention."
+      },
+      {
+        "id": "g5",
+        "scene": "signin",
+        "emo": "calm",
+        "text": "Click the icon to open its menu. In VS Code it shows your status and, on Copilot Free, how much of your monthly allowance you've used.",
+        "say": "Click the icon to open its menu. In V S Code it shows your status and, on Copilot Free, how much of your monthly allowance you've used."
+      },
+      {
+        "id": "x1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Time for a first suggestion. Create a Python file, then type a function name with type hints and a docstring that says what it should do."
+      },
+      {
+        "id": "x2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "After a moment, grey text appears after the cursor. This is called ghost text. Press Tab to accept it, or Escape to dismiss it."
+      },
+      {
+        "id": "x3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Copilot can offer more than one option. Hover over the suggestion to see a small toolbar, or press Alt and the right square bracket for the next one. On a Mac, use Option instead of Alt."
+      },
+      {
+        "id": "x4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Read the suggestion before you keep it. This one is short and easy to check, but you are still the one who owns it."
+      },
+      {
+        "id": "c1",
+        "scene": "control",
+        "emo": "calm",
+        "text": "Sometimes you want Copilot quiet, for example while you write prose in Markdown. The quick way is the status icon menu, which can turn completions off for the current language or for all files."
+      },
+      {
+        "id": "c2",
+        "scene": "control",
+        "emo": "calm",
+        "text": "To make it permanent, use the github dot copilot dot enable setting in settings dot json. The star means every language is on by default.",
+        "cap": "To make it permanent, use the github.copilot.enable setting in settings.json. The star means every language is on by default.",
+        "say": "To make it permanent, use the github dot copilot dot enable setting in settings dot Jason. The star means every language is on by default."
+      },
+      {
+        "id": "c3",
+        "scene": "control",
+        "emo": "calm",
+        "text": "Then list the languages to switch off. Here, Markdown and plain text get no completions, and every other language still does."
+      },
+      {
+        "id": "c4",
+        "scene": "control",
+        "emo": "calm",
+        "text": "Put this in your user settings to apply it everywhere, or in a dot vscode folder inside a repository to apply it to that workspace only.",
+        "cap": "Put this in your user settings to apply it everywhere, or in a .vscode folder inside a repository to apply it to that workspace only.",
+        "say": "Put this in your user settings to apply it everywhere, or in a dot V S code folder inside a repository to apply it to that workspace only."
+      },
+      {
+        "id": "c5",
+        "scene": "control",
+        "emo": "calm",
+        "text": "JetBrains IDEs have a similar option in the GitHub Copilot plugin settings, where you can turn completions off for chosen languages.",
+        "say": "JetBrains I D Es have a similar option in the GitHub Copilot plugin settings, where you can turn completions off for chosen languages."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You want Copilot to stay quiet in Markdown files but keep suggesting code everywhere else. What should you change?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Disable completions for the Markdown language, from the status icon menu or the enable setting. Turning Copilot off on github dot com would stop it everywhere.",
+        "cap": "Disable completions for the Markdown language, from the status icon menu or the enable setting. Turning Copilot off on github.com would stop it everywhere."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, setup has three steps: turn Copilot on for your account, add it to your editor, and sign in."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "VS Code uses an extension, JetBrains uses a plugin, and a Codespace normally has Copilot ready.",
+        "say": "V S Code uses an extension, JetBrains uses a plugin, and a Codespace normally has Copilot ready."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The status icon tells you whether Copilot is working, and the enable setting decides where it suggests code."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Your personal Copilot settings live on github dot com, under Settings, then Copilot.",
+        "cap": "Your personal Copilot settings live on github.com, under Settings, then Copilot."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you move on, open any small project, get one suggestion, and switch it off for one language, so you know where every control lives."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Set up Copilot in VS Code, Codespaces and JetBrains",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "steps",
+        "template": "bullets",
+        "title": "Four steps to your first suggestion",
+        "items": [
+          "Turn Copilot on for your **account**",
+          "Add Copilot to your **editor**",
+          "**Sign in** from the editor",
+          "**Choose** where it suggests"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "account",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "editor",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "sign",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "choose",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "account",
+        "template": "bullets",
+        "title": "Your account on github.com",
+        "items": [
+          "Profile menu > **Settings** > Copilot",
+          "Turn on **Copilot Free** if you have no plan",
+          "An **organization** seat replaces Free",
+          "**Personal settings**: public code, models, data"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "Settings",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "Free",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "organization",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "personal",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "editors",
+        "template": "bullets",
+        "title": "Getting Copilot into your editor",
+        "items": [
+          "**VS Code**: GitHub Copilot extension",
+          "**Codespaces**: usually already installed",
+          "**JetBrains**: plugin from the Marketplace",
+          "Other editors: check the **feature list**"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "Extensions",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "Codespace",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "JetBrains",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "Features",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "signin",
+        "template": "diagram",
+        "title": "Signing in and checking the icon",
+        "items": [
+          "Editor -> Browser: sign in",
+          "Browser -> GitHub account: approve access",
+          "GitHub account -> Editor: access granted",
+          "Editor -> Status icon: check it"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "browser",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "approve",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "hands",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "status",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Your first suggestion",
+        "items": [
+          "**Tab** accepts, **Esc** dismisses",
+          "**Alt+]** shows the next option"
+        ],
+        "code": "def slugify(title: str) -> str:\n    \"\"\"Turn a title into a lowercase, hyphen-separated slug.\"\"\"\n\n    # Grey ghost text appears here. Press Tab to accept.\n    return \"-\".join(title.lower().split())",
+        "language": "python",
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "function",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "ghost",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "template": "code",
+        "title": "Choosing where Copilot suggests",
+        "items": [
+          "**Status icon**: quick on or off",
+          "**User** settings: everywhere",
+          "**Workspace** settings: one repository"
+        ],
+        "code": "{\n  \"github.copilot.enable\": {\n    \"*\": true,\n\n    \"markdown\": false,\n    \"plaintext\": false\n  }\n}",
+        "language": "json",
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "star",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Markdown",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You want no suggestions in Markdown files, but suggestions everywhere else. What do you change?",
+        "items": [
+          "Turn off Copilot in your github.com settings",
+          "Disable completions for the Markdown language",
+          "Sign out of GitHub in your editor",
+          "Uninstall the Copilot extension or plugin"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Disable",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Account, **editor**, then **sign in**",
+          "VS Code **extension**, JetBrains **plugin**, Codespaces ready",
+          "The **status icon** shows if Copilot works",
+          "Personal settings: **Settings > Copilot**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "three",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "extension",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "status",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "personal",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}
