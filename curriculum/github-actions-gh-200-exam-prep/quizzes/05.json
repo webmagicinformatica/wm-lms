@@ -1,0 +1,116 @@
+{
+  "section": "Domain 2: Consume and troubleshoot workflows",
+  "title": "Domain 2: Consume and troubleshoot workflows: Section Quiz",
+  "questions": [
+    {
+      "question": "You want every future run in a repository to include the extra step-level debug messages in its logs. What do you do?",
+      "options": [
+        "Add a repository variable `ACTIONS_RUNNER_DEBUG` set to `true`",
+        "Add a repository variable `ACTIONS_STEP_DEBUG` set to `true`",
+        "Add `debug: true` under each job in the workflow file",
+        "Set `RUNNER_DEBUG: 1` in the workflow's top-level `env:`"
+      ],
+      "correct_index": 1,
+      "explanation": "Setting `ACTIONS_STEP_DEBUG` to `true` as a repository variable or secret turns on step debug logging for later runs. `ACTIONS_RUNNER_DEBUG` is the tempting choice, but it turns on runner diagnostic logs, not step debug messages."
+    },
+    {
+      "question": "A workflow run has five jobs. Four passed, and the integration test job failed because a test server timed out. You want to try again without repeating the four jobs that passed. What should you do?",
+      "options": [
+        "Push an empty commit to start a new run",
+        "Cancel the run, then disable and enable the workflow",
+        "Choose Re-run failed jobs from the run page",
+        "Choose Re-run all jobs from the run page"
+      ],
+      "correct_index": 2,
+      "explanation": "Re-run failed jobs runs the failed job again, plus any jobs that depend on it, and keeps the results of the jobs that passed. Re-run all jobs would also repeat the four successful jobs and use more minutes."
+    },
+    {
+      "question": "A `test` job uses a matrix of two Node.js versions and two operating systems. One of the four jobs shows a red X. What is the quickest way to tell which combination failed?",
+      "options": [
+        "Read the first annotation, which always names the runner OS",
+        "Open the workflow file and count the matrix rows in order",
+        "Download the run's artifacts and see which one is missing",
+        "Read the failed job's name, which lists its matrix values"
+      ],
+      "correct_index": 3,
+      "explanation": "Matrix jobs are named after the job with their matrix values in parentheses, so the failed job's name tells you the exact version and OS. Counting rows in the file is unreliable because the job list does not follow a fixed row order you can depend on."
+    },
+    {
+      "question": "Your team wants to pause a nightly scheduled workflow during a two-week code freeze. Afterwards it should come back unchanged, with its past runs still listed. What is the best approach?",
+      "options": [
+        "Change the cron expression to a date after the freeze",
+        "Disable the workflow, then enable it after the freeze",
+        "Delete all past runs so the schedule has nothing to resume",
+        "Delete the workflow file and restore it from Git later"
+      ],
+      "correct_index": 1,
+      "explanation": "Disabling a workflow (in the UI or with `gh workflow disable`) stops new runs while the file and run history stay in place, and enabling it restores it as before. Deleting the file also stops runs, but it changes the code and you must commit the file back to restore it."
+    },
+    {
+      "question": "Which gh CLI command shows the full log of workflow run 123456 in your terminal?",
+      "options": [
+        "`gh run view 123456 --log`",
+        "`gh workflow view 123456 --log`",
+        "`gh run list 123456 --log`",
+        "`gh run download 123456`"
+      ],
+      "correct_index": 0,
+      "explanation": "`gh run view` with `--log` prints the logs of a run. `gh run download` looks close, but it downloads the run's artifacts, not its logs."
+    },
+    {
+      "question": "A script needs to list the artifacts produced by run 123456 in the `my-org/octo-app` repository. Which REST API call does that?",
+      "options": [
+        "`GET /orgs/my-org/actions/runs/123456/artifacts`",
+        "`POST /repos/my-org/octo-app/actions/runs/123456/artifacts`",
+        "`GET /repos/my-org/octo-app/actions/artifacts/runs/123456`",
+        "`GET /repos/my-org/octo-app/actions/runs/123456/artifacts`"
+      ],
+      "correct_index": 3,
+      "explanation": "Artifacts for one run are listed with a GET on the run's `artifacts` path under the repository's `actions/runs` endpoint. The organization-level path is wrong because workflow runs belong to a repository, and POST is not used for listing."
+    },
+    {
+      "question": "You want a workflow template to appear for every member of `my-org` when they create a new workflow in any of the organization's repositories. Where do you put the template?",
+      "options": [
+        "The organization's Settings page, under Actions and then Templates",
+        "`workflow-templates/` in the organization's `.github` repository",
+        "`.github/workflows/` in any repository the organization owns",
+        "`workflow-templates/` at the root of every repository that needs it"
+      ],
+      "correct_index": 1,
+      "explanation": "Organization templates live in the `workflow-templates/` folder of the organization's `.github` repository, each with a matching metadata file. Files in `.github/workflows/` are ordinary workflows that run in that repository; they are not offered as templates."
+    },
+    {
+      "question": "A platform team wants 40 repositories to run the same CI pipeline of lint, test and build jobs. When the team changes the pipeline in one place, every repository should use the new version without editing its own files. What should they use?",
+      "options": [
+        "A reusable workflow that repositories call with `workflow_call`",
+        "A starter workflow published in the organization's templates",
+        "A composite action stored in each repository's `.github/actions/`",
+        "A YAML anchor shared across the repositories' workflow files"
+      ],
+      "correct_index": 0,
+      "explanation": "A reusable workflow can hold several jobs and is called from each repository, so a change in the central file reaches every caller. A starter workflow is tempting, but it is copied into each repository once, so later changes to the template do not update the copies."
+    },
+    {
+      "question": "A workflow runs `on: [push, pull_request]`. Job `test` has no conditions, `build` has `needs: test`, and `deploy` has `needs: build` with `if: github.event_name == 'push' && github.ref == 'refs/heads/main'`. Someone opens a pull request into `main` and `test` passes. Which jobs run?",
+      "options": [
+        "`test` runs; `build` and `deploy` wait for an approval",
+        "Only `test` runs; `build` and `deploy` are both skipped",
+        "`test` and `build` run, and `deploy` is skipped",
+        "All three jobs run, because the pull request targets `main`"
+      ],
+      "correct_index": 2,
+      "explanation": "`build` only needs `test` to succeed, so it runs, but `deploy` is skipped because the event name is `pull_request`, not `push`. Targeting `main` does not help, since the condition checks the event and the ref of the run itself."
+    },
+    {
+      "question": "A job has `permissions: contents: read`. One of its steps runs `gh pr comment` using `GITHUB_TOKEN`, and the log shows `Resource not accessible by integration`. What is the most likely cause and fix?",
+      "options": [
+        "The job's token lacks write access; add `pull-requests: write`",
+        "Step debug logging is off, so the real error message is hidden",
+        "The `gh` CLI never accepts `GITHUB_TOKEN` and needs a personal token",
+        "The secret used by the step has expired and must be rotated"
+      ],
+      "correct_index": 0,
+      "explanation": "This error means the token was refused for the action it tried, and a job limited to `contents: read` cannot comment on a pull request, so granting `pull-requests: write` fixes it. `GITHUB_TOKEN` is created fresh for each job and does not expire mid-step, so rotating a secret would not help."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "key": "gh-actions.55",
+  "title": "Troubleshooting custom actions: exit codes, metadata errors and debug output",
+  "shared": true,
+  "first_course": "github-actions-gh-200-exam-prep",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "You will understand how GitHub Actions decides whether a custom action passed or failed, and why core.setFailed is the clean way to report an error from a JavaScript action. You will also learn the action.yml mistakes that break an action, the three usual reasons an action is not found, and how to see debug output with step debug logging.",
+    "hashtags": [
+      "GitHubActions",
+      "DevOps",
+      "GH200"
+    ],
+    "tags": [
+      "troubleshoot GitHub Actions custom action",
+      "core.setFailed",
+      "action.yml metadata errors",
+      "composite action shell required",
+      "GitHub Actions step debug logging",
+      "INPUT environment variables",
+      "GitHub Actions exit codes",
+      "GH-200 exam prep",
+      "GitHub Actions",
+      "CI/CD"
+    ]
+  }
+}

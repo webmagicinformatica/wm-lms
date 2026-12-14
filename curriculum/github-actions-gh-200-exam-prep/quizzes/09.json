@@ -1,0 +1,116 @@
+{
+  "section": "Domain 5: Secure automation",
+  "title": "Domain 5: Secure automation: Section Quiz",
+  "questions": [
+    {
+      "question": "A teammate suggests saving the GITHUB_TOKEN from a nightly job into an artifact, so that a script can use it the next morning to open issues. Why will this not work?",
+      "options": [
+        "It can only be used by actions from verified Marketplace creators",
+        "It expires when the job ends, so it is invalid the next morning",
+        "Artifacts strip any token values before they are uploaded",
+        "It stays valid for 7 days but can only read repository contents"
+      ],
+      "correct_index": 1,
+      "explanation": "GITHUB_TOKEN is created for each job and expires when that job ends, so a saved copy is useless later. It is not a multi-day token. Its default permissions can also be set to read-only at repository or organization level."
+    },
+    {
+      "question": "A workflow sets `permissions: contents: read` at the top level. Its release job runs `gh release create` with GITHUB_TOKEN to publish a release with assets. Which change lets the release job work while keeping least privilege?",
+      "options": [
+        "`contents: write` in the release job's own permissions block",
+        "`packages: write` in the release job's own permissions block",
+        "`id-token: write` at the top level of the workflow file",
+        "`actions: write` at the top level of the workflow file"
+      ],
+      "correct_index": 0,
+      "explanation": "Creating releases and uploading release assets needs write access to repository contents, so the release job gets `contents: write` and the other jobs stay read-only. `packages: write` is for pushing packages and container images, not for releases."
+    },
+    {
+      "question": "A workflow in `my-org/octo-app` must open pull requests in two other repositories in the organization. You want access that is not tied to one person's account and uses short-lived tokens. What should you use?",
+      "options": [
+        "The GITHUB_TOKEN with `permissions: write-all` on the job",
+        "A GitHub App installed on those repositories",
+        "An organization secret that stores the GITHUB_TOKEN value",
+        "A fine-grained PAT created by one of the repository admins"
+      ],
+      "correct_index": 1,
+      "explanation": "A GitHub App installed on the target repositories issues short-lived installation tokens and does not belong to a person. A fine-grained PAT can work but is tied to the user who created it, and GITHUB_TOKEN only covers the repository running the workflow."
+    },
+    {
+      "question": "A deploy job has `permissions: contents: read`. Its cloud login step is set up for OIDC federation, but it fails because it cannot get an ID token from GitHub. What is the fix?",
+      "options": [
+        "Add `contents: write` so the job can sign its login request",
+        "Store the cloud client secret as a repository secret instead",
+        "Add `id-token: write` so the job can request an OIDC token",
+        "Add `secrets: inherit` so the job receives the cloud token"
+      ],
+      "correct_index": 2,
+      "explanation": "A job can only request an OIDC token from GitHub when it has the `id-token: write` permission. Storing a client secret would bring back the long-lived credential that OIDC is meant to remove."
+    },
+    {
+      "question": "You configure a federated credential or role trust for `my-org/octo-app`. Only jobs that use the `production` environment should be able to get cloud access. Which subject claim should the trust match?",
+      "options": [
+        "`repo:my-org/octo-app:*` with any branch or event",
+        "`repo:my-org/octo-app:ref:refs/heads/main`",
+        "`repo:my-org/*:environment:production`",
+        "`repo:my-org/octo-app:environment:production`"
+      ],
+      "correct_index": 3,
+      "explanation": "When a job uses an environment, its subject claim takes the `repo:<owner>/<repo>:environment:<name>` form, so matching it limits trust to that environment in that one repository. The wildcard repository version would let any repository in the organization with a production environment get access."
+    },
+    {
+      "question": "A workflow runs `run: echo \"New issue: ${{ github.event.issue.title }}\"`. An attacker can put shell commands in an issue title. What is the safe fix?",
+      "options": [
+        "Add `::add-mask::` for the title before the echo command",
+        "Map the title to `env: TITLE` and use `\"$TITLE\"` in the script",
+        "Pass the title through `toJSON()` inside the `run:` script",
+        "Wrap the expression in single quotes inside the `run:` script"
+      ],
+      "correct_index": 1,
+      "explanation": "Passing the value through `env:` means the shell receives it as data in a variable, instead of having it pasted into the script text before the shell runs. Quoting the expression does not help, because an attacker can close the quotes in the title."
+    },
+    {
+      "question": "The `production` environment has a required reviewer and a deployment branch rule that allows only `main`. A developer runs the deploy workflow manually from `feature/login`. What happens to the job that uses `production`?",
+      "options": [
+        "It stays queued until the feature branch is merged into main",
+        "It waits for the reviewer, then deploys from the feature branch",
+        "It fails, because the branch is not allowed by the environment rule",
+        "It runs, but without access to the environment secrets"
+      ],
+      "correct_index": 2,
+      "explanation": "Deployment branch rules decide which branches may deploy to an environment, so a job from a branch that does not match fails. Approval from a required reviewer cannot override the branch rule."
+    },
+    {
+      "question": "Your build job uses `actions/attest-build-provenance` for `app.tgz`. A colleague downloads the file and wants to confirm it was built by a workflow in your organization. What should they do?",
+      "options": [
+        "Run `gh attestation verify app.tgz --owner my-org`",
+        "Check that the release page shows a Verified badge for it",
+        "Compare the file's SHA-256 with the hash printed in the job log",
+        "Run `gh run view` with the build's run ID and `--verify`"
+      ],
+      "correct_index": 0,
+      "explanation": "`gh attestation verify` checks the signed provenance attestation for the file against the given owner or repository. A hash copied from a log only shows that the file is unchanged, not which workflow built it."
+    },
+    {
+      "question": "Your team pins every action to a full commit SHA. You want to be told when newer versions are released, and you want pull requests that update the SHAs. What should you add?",
+      "options": [
+        "A `dependabot.yml` entry for the `github-actions` ecosystem",
+        "Change every `uses:` line back to a `@main` branch ref",
+        "An Actions policy that requires full SHA pinning everywhere",
+        "Secret scanning push protection on the repository"
+      ],
+      "correct_index": 0,
+      "explanation": "A Dependabot entry for the `github-actions` ecosystem opens pull requests that move pinned SHAs to newer releases. An Actions policy that requires SHA pinning enforces pins, but it does not update them."
+    },
+    {
+      "question": "You want every pull request that changes files in `.github/workflows/` to need approval from the platform team before it can merge into `main`. What do you need?",
+      "options": [
+        "A CODEOWNERS entry for the folder; owners are then always required",
+        "A read-only default GITHUB_TOKEN permission for the repository",
+        "A `dependabot.yml` entry for the `github-actions` ecosystem",
+        "A CODEOWNERS entry and a rule that requires code owner review"
+      ],
+      "correct_index": 3,
+      "explanation": "CODEOWNERS names the platform team as owners of the workflow folder, and a branch protection rule or ruleset that requires code owner review makes their approval mandatory. Without that rule, a CODEOWNERS entry only requests their review."
+    }
+  ]
+}

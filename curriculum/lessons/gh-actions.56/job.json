@@ -1,0 +1,506 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-25123b9cf6b9",
+  "course_slug": "github-actions-gh-200-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep",
+  "lesson_title": "Operating self-hosted runners: service mode, proxies, updates and troubleshooting",
+  "course_title": "GitHub Actions (GH-200) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Operating self-hosted runners: service mode, proxies, updates and troubleshooting",
+    "description": "Learn how to keep GitHub Actions self-hosted runners online by running them as a service on Linux and Windows, letting them reach GitHub through a proxy, and keeping them updated. You will see how job hook scripts clean up around each job, what the Idle, Active and Offline states mean, and how to use the _diag logs to find why a runner never picks up jobs.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #GH200 #WebMagicInformatica",
+    "tags": [
+      "self-hosted runner troubleshooting",
+      "GitHub Actions self-hosted runner service",
+      "self-hosted runner proxy settings",
+      "runner diag logs",
+      "job stuck in queued",
+      "GitHub Actions runners",
+      "GH-200 exam prep",
+      "GitHub Actions",
+      "CI/CD",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-operating-self-hosted-runners",
+    "title": "Operating self-hosted runners: service mode, proxies, updates and troubleshooting",
+    "subtitle": "Keep a fleet of runners online, updated and easy to debug",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A deploy job has been queued for twenty minutes. The runner showed green yesterday, and nobody changed the workflow. So where do you look first?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how to keep self-hosted runners online, updated and easy to debug, from service mode to the logs on the machine itself."
+      },
+      {
+        "id": "s1",
+        "scene": "service",
+        "emo": "calm",
+        "text": "When you first register a runner, you often start it with the run script in a terminal. That works for a test, but the runner stops as soon as the terminal closes."
+      },
+      {
+        "id": "s2",
+        "scene": "service",
+        "emo": "calm",
+        "text": "For real use, run it as a service. On Linux, the svc dot sh script in the runner folder installs a systemd service, then starts and checks it.",
+        "cap": "For real use, run it as a service. On Linux, the svc.sh script in the runner folder installs a systemd service, then starts and checks it.",
+        "say": "For real use, run it as a service. On Linux, the S V C dot S H script in the runner folder installs a system D service, then starts and checks it."
+      },
+      {
+        "id": "s3",
+        "scene": "service",
+        "emo": "calm",
+        "text": "On Windows, the configuration script asks whether to run the runner as a service. You can answer yes, or pass the run as service option."
+      },
+      {
+        "id": "s4",
+        "scene": "service",
+        "emo": "calm",
+        "text": "Either way, the operating system now starts the runner at boot, so a reboot no longer leaves it offline."
+      },
+      {
+        "id": "n1",
+        "scene": "network",
+        "emo": "calm",
+        "text": "A self-hosted runner never needs an inbound port. It opens outbound HTTPS connections to GitHub and asks for work, so your firewall must allow those connections out."
+      },
+      {
+        "id": "n2",
+        "scene": "network",
+        "emo": "calm",
+        "text": "If your network sends traffic through a proxy, set the https underscore proxy variable, and http underscore proxy if you need it.",
+        "cap": "If your network sends traffic through a proxy, set the https_proxy variable, and http_proxy if you need it.",
+        "say": "If your network sends traffic through a proxy, set the H T T P S underscore proxy variable, and H T T P underscore proxy if you need it."
+      },
+      {
+        "id": "n3",
+        "scene": "network",
+        "emo": "calm",
+        "text": "Use no underscore proxy to list hosts the runner should reach directly, such as internal servers. You can put all of these in a file named dot env in the runner folder.",
+        "cap": "Use no_proxy to list hosts the runner should reach directly, such as internal servers. You can put all of these in a file named .env in the runner folder."
+      },
+      {
+        "id": "n4",
+        "scene": "network",
+        "emo": "calm",
+        "text": "The runner reads these values only when it starts, so restart the service after any change. The exact list of GitHub domains to allow is in the current documentation."
+      },
+      {
+        "id": "u1",
+        "scene": "updates",
+        "emo": "calm",
+        "text": "By default, the runner updates itself when GitHub releases a new version. You can turn this off with the disable update option, for example when you build runner images yourself."
+      },
+      {
+        "id": "u2",
+        "scene": "updates",
+        "emo": "calm",
+        "text": "But then updating is your job. If a runner falls too far behind, GitHub stops queueing jobs to it, and it sits idle while work waits."
+      },
+      {
+        "id": "u3",
+        "scene": "updates",
+        "emo": "calm",
+        "text": "Hook scripts help keep machines clean. Point the job started hook variable at a script, and the runner runs it before every job."
+      },
+      {
+        "id": "u4",
+        "scene": "updates",
+        "emo": "calm",
+        "text": "Point the job completed hook variable at a script to tidy up afterwards. A script that exits with a non-zero code fails the job, and there's no built-in timeout, so keep them short."
+      },
+      {
+        "id": "st1",
+        "scene": "states",
+        "emo": "calm",
+        "text": "The Runners settings page shows each runner's state. Idle means it's connected and waiting for a job."
+      },
+      {
+        "id": "st2",
+        "scene": "states",
+        "emo": "calm",
+        "text": "Active means it's running a job right now. Each runner takes one job at a time, and when the job ends, it goes back to idle."
+      },
+      {
+        "id": "st3",
+        "scene": "states",
+        "emo": "calm",
+        "text": "Offline means GitHub can't hear from it. The machine is off, the service has stopped, or the network blocks it."
+      },
+      {
+        "id": "st4",
+        "scene": "states",
+        "emo": "calm",
+        "text": "If a runner stays offline long enough, GitHub removes it automatically. The period is shorter for ephemeral runners, so check the documentation for the current values."
+      },
+      {
+        "id": "k1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a Linux runner set up to last. From the runner folder, you install the service, then start it."
+      },
+      {
+        "id": "k2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Next, you add the proxy settings and a job started hook to the dot env file in the same folder.",
+        "cap": "Next, you add the proxy settings and a job started hook to the .env file in the same folder."
+      },
+      {
+        "id": "k3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then you restart the service and read the newest lines of the runner log in the underscore diag folder.",
+        "cap": "Then you restart the service and read the newest lines of the runner log in the _diag folder.",
+        "say": "Then you restart the service and read the newest lines of the runner log in the underscore die-ag folder."
+      },
+      {
+        "id": "k4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Runner files log the connection to GitHub, and a Worker file is written for each job. When a job is picked up, it appears there and on the Runners page at the same moment."
+      },
+      {
+        "id": "f1",
+        "scene": "troubleshoot",
+        "emo": "calm",
+        "text": "Now back to that queued job. First, compare the labels in runs on with the labels on the runner. Every one must match.",
+        "cap": "Now back to that queued job. First, compare the labels in runs-on with the labels on the runner. Every one must match."
+      },
+      {
+        "id": "f2",
+        "scene": "troubleshoot",
+        "emo": "calm",
+        "text": "Next, check the runner group. If the group doesn't give this repository access, the job keeps waiting."
+      },
+      {
+        "id": "f3",
+        "scene": "troubleshoot",
+        "emo": "calm",
+        "text": "Then check the state. An offline runner points to a stopped service, a blocked network or a wrong proxy, and the Runner log in the diag folder usually says which.",
+        "cap": "Then check the state. An offline runner points to a stopped service, a blocked network or a wrong proxy, and the Runner log in the _diag folder usually says which.",
+        "say": "Then check the state. An offline runner points to a stopped service, a blocked network or a wrong proxy, and the Runner log in the die-ag folder usually says which."
+      },
+      {
+        "id": "f4",
+        "scene": "troubleshoot",
+        "emo": "calm",
+        "text": "Finally, look for an outdated runner with updates turned off, or a runner that's simply busy with another job."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You add proxy settings to a running runner's dot env file, but it still can't reach GitHub. What should you do first?",
+        "cap": "Quick question. You add proxy settings to a running runner's .env file, but it still can't reach GitHub. What should you do first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Restart the runner service. The runner reads proxy settings only when it starts, and it never needs an inbound port."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, run each runner as a service, and it keeps working after logouts and reboots."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "It only connects outbound, through a proxy if needed, and those settings are read at start."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Let it update itself, and use hook scripts to clean up before and after jobs."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And when a runner won't pick up work, check labels, group, state and version, then read the diag logs.",
+        "cap": "And when a runner won't pick up work, check labels, group, state and version, then read the _diag logs.",
+        "say": "And when a runner won't pick up work, check labels, group, state and version, then read the die-ag logs."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on one runner: install the service, restart it once, and read its diag log as a job is picked up.",
+        "cap": "Try it on one runner: install the service, restart it once, and read its _diag log as a job is picked up.",
+        "say": "Try it on one runner: install the service, restart it once, and read its die-ag log as a job is picked up."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Operating self-hosted runners",
+        "items": [
+          "Service mode, proxies, updates and troubleshooting"
+        ],
+        "cues": []
+      },
+      {
+        "id": "service",
+        "template": "bullets",
+        "title": "Run the runner as a service",
+        "items": [
+          "`run.sh` in a terminal **stops** when it closes",
+          "Linux: **svc.sh** installs a systemd service",
+          "Windows: install as a **Windows service**",
+          "Starts again **after a reboot**"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "stops",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "Linux",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "Windows",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "reboot",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "network",
+        "template": "diagram",
+        "title": "Outbound only, through your proxy",
+        "items": [
+          "Runner -> GitHub: HTTPS outbound",
+          "Runner -> Proxy -> GitHub",
+          "Runner -> Internal hosts: no_proxy"
+        ],
+        "cues": [
+          {
+            "line": "n1",
+            "keyword": "outbound",
+            "action": "show"
+          },
+          {
+            "line": "n2",
+            "keyword": "proxy",
+            "action": "show"
+          },
+          {
+            "line": "n3",
+            "keyword": "directly",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "updates",
+        "template": "bullets",
+        "title": "Updates and job hooks",
+        "items": [
+          "The runner **updates itself** by default",
+          "Too far behind: **no jobs** are queued",
+          "**Job started** hook runs before each job",
+          "**Job completed** hook runs after each job"
+        ],
+        "cues": [
+          {
+            "line": "u1",
+            "keyword": "updates",
+            "action": "show"
+          },
+          {
+            "line": "u2",
+            "keyword": "stops",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "started",
+            "action": "show"
+          },
+          {
+            "line": "u4",
+            "keyword": "completed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "states",
+        "template": "diagram",
+        "title": "Runner states",
+        "items": [
+          "Idle -> Active: job assigned",
+          "Active -> Idle: job finished",
+          "Idle -> Offline: no connection"
+        ],
+        "cues": [
+          {
+            "line": "st1",
+            "keyword": "Idle",
+            "action": "show"
+          },
+          {
+            "line": "st2",
+            "keyword": "ends",
+            "action": "show"
+          },
+          {
+            "line": "st3",
+            "keyword": "Offline",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A Linux runner set up to last",
+        "items": [
+          "`svc.sh` installs a **systemd** service",
+          "`.env` is read **at start**",
+          "`_diag` holds **Runner** and **Worker** logs"
+        ],
+        "code": "# Install and start the service\ncd ~/actions-runner\nsudo ./svc.sh install\nsudo ./svc.sh start\n\n# Lines added to .env in the runner folder\nhttps_proxy=http://proxy.example.com:8080\nno_proxy=localhost,127.0.0.1,.corp.example.com\nACTIONS_RUNNER_HOOK_JOB_STARTED=/opt/runner-hooks/cleanup.sh\n\n# Restart, then read the runner log\nsudo ./svc.sh stop\nsudo ./svc.sh start\ntail -n 20 _diag/Runner_*.log",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "install",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "proxy",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "restart",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "troubleshoot",
+        "template": "bullets",
+        "title": "A runner that never picks up jobs",
+        "items": [
+          "**Labels** in `runs-on` don't match",
+          "Runner group **doesn't include** the repository",
+          "Runner **offline**: service, network or proxy",
+          "Version **too old** with updates turned off",
+          "Runner **busy** with another job"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "labels",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "group",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "offline",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "outdated",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "busy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You added proxy settings to a running runner's .env file, but it still can't reach GitHub. What do you do first?",
+        "items": [
+          "Restart the runner service",
+          "Open an inbound port on the firewall",
+          "Register the runner at organization level",
+          "Turn off automatic runner updates"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Restart",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Run runners as a **service** so they survive reboots",
+          "Traffic is **outbound** HTTPS; proxies go in `.env`",
+          "Keep runners **updated**; hooks clean up around jobs",
+          "Stuck job: labels, group, state, version, then `_diag`"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "service",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "outbound",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "update",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "labels",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

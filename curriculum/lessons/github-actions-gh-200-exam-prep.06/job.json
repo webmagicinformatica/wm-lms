@@ -1,0 +1,532 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-1dca3cbebe25",
+  "course_slug": "github-actions-gh-200-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep",
+  "lesson_title": "Rapid review, domains 3, 4 and 5: the traps",
+  "course_title": "GitHub Actions (GH-200) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Rapid review, domains 3, 4 and 5: the traps | GitHub Actions (GH-200) Exam Prep",
+    "description": "A rapid review of the traps that catch GH-200 candidates in the actions, enterprise and security domains. You will see each wrong belief next to the fact that beats it, from Docker action OS limits and required action.yml fields to runner groups, policy levels, secret precedence, token permissions, OIDC, SHA pinning and script injection.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubActions #GH200 #DevOps #WebMagicInformatica",
+    "tags": [
+      "GH-200 exam review",
+      "GitHub Actions exam traps",
+      "action.yml required fields",
+      "GitHub Actions runner groups",
+      "GITHUB_TOKEN permissions",
+      "GitHub Actions script injection",
+      "GitHub Actions security",
+      "GitHub Actions certification",
+      "GitHub Actions",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-actions-gh-200-exam-prep-rapid-review-d3-d4-d5",
+    "title": "Rapid review, domains 3, 4 and 5: the traps",
+    "subtitle": "The wrong beliefs behind exam distractors on actions, runners, governance and security",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You read an exam question about runners, and two answers look right. Most of the time, one of them rests on a belief that sounds true but isn't."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "That belief is a trap. Here you'll go through the traps that catch people most often on actions, runners, governance and security, with the fact that beats each one."
+      },
+      {
+        "id": "m1",
+        "scene": "method",
+        "emo": "calm",
+        "text": "Each trap is a wrong belief that sounds right. Distractor options on the exam are often built from exactly these beliefs."
+      },
+      {
+        "id": "m2",
+        "scene": "method",
+        "emo": "calm",
+        "text": "On screen, the trap is on the left and the fact is on the right. Pause, read the trap, and try to say the fact before you hear it."
+      },
+      {
+        "id": "m3",
+        "scene": "method",
+        "emo": "calm",
+        "text": "Give extra time to runner management and action metadata. Those are the two areas candidates most often under-study."
+      },
+      {
+        "id": "a1",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "First trap: a Docker container action runs on any runner. It doesn't. Docker container actions need Linux runners, while JavaScript actions run on Linux, Windows and macOS."
+      },
+      {
+        "id": "a2",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "Second: the author field in action.yml is required. It's optional. The fields you must have are name, description and runs.",
+        "say": "Second: the author field in action dot yammel is required. It's optional. The fields you must have are name, description and runs."
+      },
+      {
+        "id": "a3",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "Third: a run step in a composite action gets a default shell. It doesn't. Every run step in a composite action needs its own shell key."
+      },
+      {
+        "id": "a4",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "Fourth: a reference to v1 never changes. In fact, v1 is a major version tag, and the author moves it to the newest release in that major version.",
+        "say": "Fourth: a reference to vee one never changes. In fact, vee one is a major version tag, and the author moves it to the newest release in that major version."
+      },
+      {
+        "id": "a5",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "Fifth: any repository can list an action on the Marketplace. The action must be in a public repository, one action per repository, with its metadata file at the root."
+      },
+      {
+        "id": "n1",
+        "scene": "runners",
+        "emo": "calm",
+        "text": "Self-hosted runners don't belong to one repository only. You can register them at the repository, organization or enterprise level."
+      },
+      {
+        "id": "n2",
+        "scene": "runners",
+        "emo": "calm",
+        "text": "When runs-on lists several labels, such as self-hosted, linux and lab, the job waits for a runner that has every one of them.",
+        "say": "When runs on lists several labels, such as self-hosted, linux and lab, the job waits for a runner that has every one of them."
+      },
+      {
+        "id": "n3",
+        "scene": "runners",
+        "emo": "calm",
+        "text": "Runner groups don't assign labels. They control which repositories can send jobs to a set of runners."
+      },
+      {
+        "id": "n4",
+        "scene": "runners",
+        "emo": "calm",
+        "text": "The big security trap is a self-hosted runner on a public repository. A pull request from a fork could run untrusted code on your machine."
+      },
+      {
+        "id": "n5",
+        "scene": "runners",
+        "emo": "calm",
+        "text": "And a normal self-hosted runner keeps state between jobs. An ephemeral runner takes one job and is then removed, so less is left behind for the next job."
+      },
+      {
+        "id": "g1",
+        "scene": "governance",
+        "emo": "calm",
+        "text": "Actions policies flow down. The enterprise limits its organizations, the organization limits its repositories, and a repository can never allow what a higher level blocks."
+      },
+      {
+        "id": "g2",
+        "scene": "governance",
+        "emo": "calm",
+        "text": "A common policy allows actions created by GitHub, actions from verified creators, and actions that match patterns you list. Those are separate choices."
+      },
+      {
+        "id": "g3",
+        "scene": "governance",
+        "emo": "calm",
+        "text": "An organization secret isn't shared everywhere by default. Its access policy can be all repositories, private repositories, or only the repositories you select."
+      },
+      {
+        "id": "g4",
+        "scene": "governance",
+        "emo": "calm",
+        "text": "When the same secret name exists at several levels, the lowest level wins. An environment secret beats a repository secret, which beats an organization secret."
+      },
+      {
+        "id": "g5",
+        "scene": "governance",
+        "emo": "calm",
+        "text": "Organization workflow templates live in the workflow-templates folder of the organization's dot github repository, each with a matching properties file.",
+        "cap": "Organization workflow templates live in the workflow-templates folder of the organization's .github repository, each with a matching properties file."
+      },
+      {
+        "id": "s1",
+        "scene": "security",
+        "emo": "calm",
+        "text": "The GITHUB_TOKEN isn't a long-lived key. GitHub creates it for each job, and it expires when the job ends.",
+        "say": "The GitHub token isn't a long-lived key. GitHub creates it for each job, and it expires when the job ends."
+      },
+      {
+        "id": "s2",
+        "scene": "security",
+        "emo": "calm",
+        "text": "When you write a permissions block, every permission you don't list is set to none. It doesn't keep the old defaults for the rest."
+      },
+      {
+        "id": "s3",
+        "scene": "security",
+        "emo": "calm",
+        "text": "For OIDC, the job needs id-token write. That doesn't give write access to your code. It only lets the job request a token that a cloud provider can trust.",
+        "say": "For O I D C, the job needs I D token write. That doesn't give write access to your code. It only lets the job request a token that a cloud provider can trust."
+      },
+      {
+        "id": "s4",
+        "scene": "security",
+        "emo": "calm",
+        "text": "A tag like v4 can be moved to different code. Only a full-length commit SHA is immutable, and Dependabot can keep pinned SHAs up to date.",
+        "say": "A tag like vee four can be moved to different code. Only a full-length commit shah is immutable, and Dependabot can keep pinned shahs up to date."
+      },
+      {
+        "id": "s5",
+        "scene": "security",
+        "emo": "calm",
+        "text": "To create a build provenance attestation, the job needs id-token write and attestations write. You then check it with gh attestation verify.",
+        "say": "To create a build provenance attestation, the job needs I D token write and attestations write. You then check it with G H attestation verify."
+      },
+      {
+        "id": "i1",
+        "scene": "injection",
+        "emo": "calm",
+        "text": "Now one worked example. This workflow runs when an issue is opened, and its permissions block keeps the token read-only."
+      },
+      {
+        "id": "i2",
+        "scene": "injection",
+        "emo": "calm",
+        "text": "The trap is writing the issue title expression straight inside run. GitHub substitutes it before the shell starts, so a crafted title becomes shell code."
+      },
+      {
+        "id": "i3",
+        "scene": "injection",
+        "emo": "calm",
+        "text": "The fix is to pass the value through env as TITLE, and use $TITLE in the script. The shell then treats the title as data, not code.",
+        "say": "The fix is to pass the value through env as title, and use dollar title in the script. The shell then treats the title as data, not code."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A release job sets permissions to contents write and nothing else. A later step that comments on a pull request fails with a permission error. Why?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Because unlisted permissions are set to none. Once you write a permissions block, list every scope the job needs, here pull requests write as well."
+      },
+      {
+        "id": "c1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, Docker container actions need Linux, action.yml needs name, description and runs, and composite run steps need a shell.",
+        "say": "So, Docker container actions need Linux, action dot yammel needs name, description and runs, and composite run steps need a shell."
+      },
+      {
+        "id": "c2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Runners register at three levels, a job needs every label it lists, and self-hosted runners don't belong on public repositories."
+      },
+      {
+        "id": "c3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Policies flow down and the lowest-level secret wins. An unlisted permission means none, and only a full SHA is an immutable pin.",
+        "say": "Policies flow down and the lowest-level secret wins. An unlisted permission means none, and only a full shah is an immutable pin."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll work through the mock exam, with twenty questions explained one by one.",
+        "cap": "Next, we'll work through the mock exam, with 20 questions explained one by one."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Rapid review, domains 3, 4 and 5: the traps",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "method",
+        "template": "bullets",
+        "title": "How to use this review",
+        "items": [
+          "Each trap is a **wrong belief** that sounds right",
+          "Read the trap, then say the **fact**",
+          "Extra time on **runners** and **action metadata**"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "wrong",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Pause",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "runner",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "actions",
+        "template": "compare",
+        "title": "Authoring actions: the traps",
+        "items": [
+          "The trap | The fact",
+          "Docker actions run on any runner | Docker actions need **Linux**",
+          "`author` is required | Required: `name`, `description`, `runs`",
+          "Composite `run` gets a default shell | Each `run` step needs `shell`",
+          "`@v1` never changes | `v1` moves to the newest v1 release",
+          "Any repo can list on Marketplace | Public repo, one action, file at root"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "Docker",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "author",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "Third",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "Fourth",
+            "action": "show"
+          },
+          {
+            "line": "a5",
+            "keyword": "Marketplace",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "runners",
+        "template": "compare",
+        "title": "Runners: the traps",
+        "items": [
+          "The trap | The fact",
+          "Runners belong to one repo only | Repo, organization or enterprise",
+          "Any one `runs-on` label will do | The runner needs **every** label",
+          "Runner groups assign labels | Groups decide which repos get runners",
+          "Self-hosted suits public repos | Fork PRs could run code on your host",
+          "Runners start each job clean | **Ephemeral**: one job, then removed"
+        ],
+        "cues": [
+          {
+            "line": "n1",
+            "keyword": "register",
+            "action": "show"
+          },
+          {
+            "line": "n2",
+            "keyword": "every",
+            "action": "show"
+          },
+          {
+            "line": "n3",
+            "keyword": "groups",
+            "action": "show"
+          },
+          {
+            "line": "n4",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "n5",
+            "keyword": "ephemeral",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "governance",
+        "template": "compare",
+        "title": "Policies, secrets and templates",
+        "items": [
+          "The trap | The fact",
+          "A repo can loosen org policy | Higher levels limit those below",
+          "Verified means GitHub-created | Separate: GitHub, verified, listed",
+          "Org secrets reach every repo | All, private or **selected** repos",
+          "Org secret beats repo secret | **Lowest** level wins",
+          "Templates live in each repo | Org `.github` repo, `workflow-templates/`"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "flow",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "verified",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "access",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "lowest",
+            "action": "show"
+          },
+          {
+            "line": "g5",
+            "keyword": "folder",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "template": "compare",
+        "title": "Tokens, OIDC and pinning",
+        "items": [
+          "The trap | The fact",
+          "`GITHUB_TOKEN` is long-lived | Per job, expires when the job ends",
+          "One permission keeps the defaults | Unlisted permissions are **none**",
+          "`id-token: write` grants repo write | It only allows an OIDC token request",
+          "`@v4` is an immutable pin | Only a full commit **SHA** is",
+          "Attesting needs no permissions | `id-token` and `attestations` write"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "creates",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "none",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "OIDC",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "immutable",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "provenance",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "injection",
+        "template": "code",
+        "title": "Worked example: script injection",
+        "items": [
+          "Untrusted value passed through **env:**",
+          "The shell reads `$TITLE` as data",
+          "Never put `github.event` values inside `run:`"
+        ],
+        "code": "on:\n  issues:\n    types: [opened]\npermissions:\n  contents: read\n\njobs:\n  triage:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Print the issue title safely\n        env:\n          TITLE: ${{ github.event.issue.title }}\n        run: echo \"New issue: $TITLE\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "opened",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "env",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A job's permissions block lists only `contents: write`. Why does a step that comments on a pull request fail?",
+        "items": [
+          "Unlisted permissions are set to none",
+          "The token expired before the step ran",
+          "Comments always need a personal access token",
+          "Only an admin can grant write permissions"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "unlisted",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Docker actions need **Linux**; composite steps need `shell`",
+          "Runners: three levels, **every label** must match",
+          "Policies flow down; **lowest-level** secret wins",
+          "Unlisted permissions are **none**; pin to a full SHA"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "Linux",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "Runners",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Policies",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "unlisted",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: mock exam walk-through"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

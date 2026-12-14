@@ -1,0 +1,558 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-f2f22ddbff20",
+  "course_slug": "github-actions-gh-200-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep",
+  "lesson_title": "Step and job control: continue-on-error, timeout-minutes, shells and exit codes",
+  "course_title": "GitHub Actions (GH-200) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Step and job control: continue-on-error, timeout-minutes, shells and exit codes",
+    "description": "You will learn how exit codes decide whether a GitHub Actions step, job and workflow run pass or fail, and why the default bash shell differs from an explicit shell: bash with pipefail. You will also see how continue-on-error, timeout-minutes, working-directory and custom shells change that behaviour, and how a step's outcome differs from its conclusion.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-actions-gh-200-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubActions #DevOps #WebMagicInformatica",
+    "tags": [
+      "steps outcome vs conclusion",
+      "continue-on-error GitHub Actions",
+      "timeout-minutes GitHub Actions",
+      "GitHub Actions shell pipefail",
+      "GitHub Actions exit codes",
+      "GitHub Actions working-directory",
+      "GH-200 exam prep",
+      "GitHub Actions workflow syntax",
+      "GitHub Actions",
+      "CI/CD pipelines",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-actions-step-job-control",
+    "title": "Step and job control: continue-on-error, timeout-minutes, shells and exit codes",
+    "subtitle": "Predict when a step, a job and a run pass or fail",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A test step fails, yet the job shows a green check. Another job hangs for hours before anyone notices. Both come down to a few small settings on steps and jobs."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Over the next few minutes, you'll learn to predict when a step, a job and a whole run pass or fail, and how to change that on purpose."
+      },
+      {
+        "id": "e1",
+        "scene": "exit",
+        "emo": "calm",
+        "text": "Every run step is a script, and every script ends with a number called an exit code. Zero means success."
+      },
+      {
+        "id": "e2",
+        "scene": "exit",
+        "emo": "calm",
+        "text": "Any other number is a non-zero exit code, and GitHub Actions marks the step as failed."
+      },
+      {
+        "id": "e3",
+        "scene": "exit",
+        "emo": "calm",
+        "text": "By default, a failed step stops the job. The remaining steps are skipped, unless they use a status condition such as always."
+      },
+      {
+        "id": "e4",
+        "scene": "exit",
+        "emo": "calm",
+        "text": "And a failed job fails the whole workflow run, along with any jobs that need it."
+      },
+      {
+        "id": "s1",
+        "scene": "shell",
+        "emo": "calm",
+        "text": "There's one trap here. When you leave out the shell key on Linux or macOS, the step runs bash with only the dash e option.",
+        "cap": "There's one trap here. When you leave out the shell key on Linux or macOS, the step runs bash with only the -e option."
+      },
+      {
+        "id": "s2",
+        "scene": "shell",
+        "emo": "calm",
+        "text": "Dash e stops the script at the first failing command. When you write shell colon bash yourself, the same rule applies.",
+        "cap": "-e stops the script at the first failing command. When you write shell: bash yourself, the same rule applies."
+      },
+      {
+        "id": "s3",
+        "scene": "shell",
+        "emo": "calm",
+        "text": "But explicit bash also adds pipefail. Without it, a pipe such as npm test into tee reports only the last command, so failed tests can still look green.",
+        "say": "But explicit bash also adds pipe fail. Without it, a pipe such as npm test into tee reports only the last command, so failed tests can still look green."
+      },
+      {
+        "id": "s4",
+        "scene": "shell",
+        "emo": "calm",
+        "text": "On Windows runners the default is pwsh, which is PowerShell. It is set to stop on errors and returns the last exit code.",
+        "say": "On Windows runners the default is P W S H, which is PowerShell. It is set to stop on errors and returns the last exit code."
+      },
+      {
+        "id": "o1",
+        "scene": "options",
+        "emo": "calm",
+        "text": "You can choose a shell for any run step with the shell key. Common values are bash, sh, pwsh and python.",
+        "say": "You can choose a shell for any run step with the shell key. Common values are bash, S H, P W S H and python."
+      },
+      {
+        "id": "o2",
+        "scene": "options",
+        "emo": "calm",
+        "text": "You can also give a custom template, such as perl followed by curly brace zero. GitHub writes your script to a file and puts its path where the zero is.",
+        "cap": "You can also give a custom template, such as perl {0}. GitHub writes your script to a file and puts its path where the {0} is."
+      },
+      {
+        "id": "o3",
+        "scene": "options",
+        "emo": "calm",
+        "text": "To run a step in a subfolder, set working directory on that step.",
+        "cap": "To run a step in a subfolder, set working-directory on that step."
+      },
+      {
+        "id": "o4",
+        "scene": "options",
+        "emo": "calm",
+        "text": "To apply a shell or folder to every run step, put them under defaults dot run, at workflow or job level. They don't apply to steps that use an action.",
+        "cap": "To apply a shell or folder to every run step, put them under defaults.run, at workflow or job level. They don't apply to steps that use an action."
+      },
+      {
+        "id": "c1",
+        "scene": "coe",
+        "emo": "calm",
+        "text": "Sometimes a failure is expected, like an experimental check. For that, there's continue on error. Set it to true on a step, and when that step fails, the job carries on.",
+        "cap": "Sometimes a failure is expected, like an experimental check. For that, there's continue-on-error. Set it to true on a step, and when that step fails, the job carries on."
+      },
+      {
+        "id": "c2",
+        "scene": "coe",
+        "emo": "calm",
+        "text": "Set it on a job, and a failure in that job doesn't fail the workflow run."
+      },
+      {
+        "id": "c3",
+        "scene": "coe",
+        "emo": "calm",
+        "text": "Think of a smoke alarm with a hush button. The alarm still sounds, so the failure stays visible in the log, but the building isn't evacuated."
+      },
+      {
+        "id": "c4",
+        "scene": "coe",
+        "emo": "calm",
+        "text": "It also accepts an expression, so you can allow failure for only one matrix entry, such as a preview version."
+      },
+      {
+        "id": "m1",
+        "scene": "timeout",
+        "emo": "calm",
+        "text": "Now the hanging job. Every job has a time limit, and the default is three hundred and sixty minutes, which is six hours.",
+        "cap": "Now the hanging job. Every job has a time limit, and the default is 360 minutes, which is six hours."
+      },
+      {
+        "id": "m2",
+        "scene": "timeout",
+        "emo": "calm",
+        "text": "Set timeout minutes on a job to lower that limit, to something close to how long the job normally takes.",
+        "cap": "Set timeout-minutes on a job to lower that limit, to something close to how long the job normally takes."
+      },
+      {
+        "id": "m3",
+        "scene": "timeout",
+        "emo": "calm",
+        "text": "You can set it on a single step too. When the limit is reached, the work is stopped, and the step or job is not treated as a success."
+      },
+      {
+        "id": "x1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a small job that shows all three behaviours. It has a ten minute job timeout, much lower than the default."
+      },
+      {
+        "id": "x2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The first step pipes the false command, which always fails, into tee. Because the shell is explicit bash, pipefail fails the step, but continue on error lets the job go on.",
+        "say": "The first step pipes the false command, which always fails, into tee. Because the shell is explicit bash, pipe fail fails the step, but continue on error lets the job go on."
+      },
+      {
+        "id": "x3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The next step prints the outcome and the conclusion of that step. You'll see failure, then success."
+      },
+      {
+        "id": "x4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The last step sleeps for two minutes but has a one minute timeout, so it's stopped, and the job fails there."
+      },
+      {
+        "id": "r1",
+        "scene": "results",
+        "emo": "calm",
+        "text": "That gives you two values for every step with an id. The outcome is the result before continue on error is applied.",
+        "cap": "That gives you two values for every step with an id. The outcome is the result before continue-on-error is applied."
+      },
+      {
+        "id": "r2",
+        "scene": "results",
+        "emo": "calm",
+        "text": "The conclusion is the result after it. For a failed step with continue on error, the outcome is failure but the conclusion is success.",
+        "cap": "The conclusion is the result after it. For a failed step with continue-on-error, the outcome is failure but the conclusion is success."
+      },
+      {
+        "id": "r3",
+        "scene": "results",
+        "emo": "calm",
+        "text": "So to react to that hidden failure, check the outcome in an if condition, such as steps dot piped dot outcome equals failure.",
+        "cap": "So to react to that hidden failure, check the outcome in an if condition, such as steps.piped.outcome == 'failure'."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A step with continue on error set to true runs a command that exits with code one. What are the step's outcome and conclusion?",
+        "cap": "Quick question. A step with continue-on-error set to true runs a command that exits with code 1. What are the step's outcome and conclusion?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is C. The outcome records the real failure, and the conclusion is success, because continue on error is applied after the outcome.",
+        "cap": "The answer is C. The outcome records the real failure, and the conclusion is success, because continue-on-error is applied after the outcome."
+      },
+      {
+        "id": "p1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a non-zero exit code fails a step. Default bash stops at the first failing command, and explicit bash also adds pipefail.",
+        "say": "So, a non-zero exit code fails a step. Default bash stops at the first failing command, and explicit bash also adds pipe fail."
+      },
+      {
+        "id": "p2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Continue on error keeps a job or a run going, and timeout minutes stops work that runs too long, with a job default of six hours.",
+        "cap": "continue-on-error keeps a job or a run going, and timeout-minutes stops work that runs too long, with a job default of six hours."
+      },
+      {
+        "id": "p3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And outcome is the result before continue on error, while conclusion is the result after.",
+        "cap": "And outcome is the result before continue-on-error, while conclusion is the result after."
+      },
+      {
+        "id": "o9",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it yourself: add a failing step with continue on error, and print its outcome and conclusion side by side.",
+        "cap": "Try it yourself: add a failing step with continue-on-error, and print its outcome and conclusion side by side."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Step and job control: continue-on-error, timeout-minutes, shells and exit codes",
+        "items": [
+          "Predict when a step, a job and a run pass or fail"
+        ],
+        "cues": []
+      },
+      {
+        "id": "exit",
+        "template": "bullets",
+        "title": "Exit codes decide pass or fail",
+        "items": [
+          "Exit code **0** means success",
+          "Any **non-zero** code fails the step",
+          "A failed step **stops** the job",
+          "A failed job fails the **run**"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "Zero",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "failed",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "stops",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "whole",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "shell",
+        "template": "compare",
+        "title": "Default bash vs shell: bash",
+        "items": [
+          "Shell not set | `shell: bash` set",
+          "Runs `bash -e {0}` | Adds `-o pipefail`",
+          "Stops at a failing command | Also stops at a failing command",
+          "A pipe reports its last command | A pipe fails if any part fails"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "dash",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "pipe",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "options",
+        "template": "bullets",
+        "title": "Choosing a shell and a folder",
+        "items": [
+          "`bash`, `sh`, `pwsh`, `python`",
+          "Custom **template**: `perl {0}`",
+          "`working-directory` per step",
+          "Or set it once under `defaults.run`"
+        ],
+        "cues": [
+          {
+            "line": "o1",
+            "keyword": "Common",
+            "action": "show"
+          },
+          {
+            "line": "o2",
+            "keyword": "template",
+            "action": "show"
+          },
+          {
+            "line": "o3",
+            "keyword": "subfolder",
+            "action": "show"
+          },
+          {
+            "line": "o4",
+            "keyword": "every",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "coe",
+        "template": "bullets",
+        "title": "continue-on-error: a hush button",
+        "items": [
+          "Step level: the **job** carries on",
+          "Job level: the **run** does not fail",
+          "The failure stays **visible**",
+          "Accepts an **expression**, such as a matrix value"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "carries",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "workflow",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "visible",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "expression",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "timeout",
+        "template": "bullets",
+        "title": "timeout-minutes",
+        "items": [
+          "Job default: **360** minutes",
+          "Set a lower limit per **job**",
+          "Or per **step**",
+          "Stopped work is not a success"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "lower",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "single",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "stopped",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Three behaviours in one job",
+        "items": [
+          "`false` exits with code 1",
+          "outcome **failure**, conclusion **success**",
+          "Last step stopped after 1 minute"
+        ],
+        "code": "jobs:\n  demo:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n\n      - name: Pipe with explicit bash\n        id: piped\n        shell: bash\n        continue-on-error: true\n        run: false | tee out.txt\n\n      - name: Show the result\n        run: echo \"${{ steps.piped.outcome }} ${{ steps.piped.conclusion }}\"\n\n      - name: Too slow\n        timeout-minutes: 1\n        run: sleep 120",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "timeout",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "pipes",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "prints",
+            "action": "show"
+          },
+          {
+            "line": "x4",
+            "keyword": "sleeps",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "results",
+        "template": "compare",
+        "title": "outcome vs conclusion",
+        "items": [
+          "outcome | conclusion",
+          "Before continue-on-error | After continue-on-error",
+          "Failed step: `failure` | Failed step: `success`",
+          "Shows the real result | Decides the job's status"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "outcome",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "failure",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "react",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A step with continue-on-error: true exits with code 1. What are its outcome and conclusion?",
+        "items": [
+          "outcome success, conclusion success",
+          "outcome failure, conclusion failure",
+          "outcome failure, conclusion success",
+          "outcome success, conclusion failure"
+        ],
+        "answer": "C",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "answer",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A non-zero **exit code** fails the step",
+          "Default bash has `-e`; explicit bash adds `pipefail`",
+          "`continue-on-error` keeps the job or run going",
+          "`timeout-minutes`: job default **360**",
+          "**outcome** before, **conclusion** after"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "exit",
+            "action": "show"
+          },
+          {
+            "line": "p1",
+            "keyword": "Default",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "Continue",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "timeout",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "outcome",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}
