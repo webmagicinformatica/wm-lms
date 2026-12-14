@@ -1,0 +1,512 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-678432ca6d09",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Open source, InnerSource and GitHub Sponsors",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Open source, InnerSource and GitHub Sponsors | GitHub Foundations (GH-900) Exam Prep",
+    "description": "Understand what makes code open source, why the license matters, and how maintainers use good first issue labels to welcome new contributors. See how InnerSource brings the same practices inside a company with internal repositories, and how GitHub Sponsors and a FUNDING.yml file help people fund maintainers.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#OpenSource #InnerSource #GitHub #WebMagicInformatica",
+    "tags": [
+      "FUNDING.yml",
+      "GitHub Sponsors",
+      "InnerSource",
+      "good first issue",
+      "internal repositories",
+      "open source licenses",
+      "open source maintainers",
+      "GH-900",
+      "GitHub Foundations",
+      "GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-collab-open-source-innersource-sponsors",
+    "title": "Open source, InnerSource and GitHub Sponsors",
+    "subtitle": "How shared code works in public, inside companies, and how maintainers get paid",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A small library you depend on has a bug. You could wait for someone else to fix it, or you could open the code, find the problem and send the fix yourself."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "That choice exists because of open source. You'll see how it works, how companies use the same ideas internally, and how people fund the maintainers who keep projects alive."
+      },
+      {
+        "id": "o1",
+        "scene": "open",
+        "emo": "calm",
+        "text": "Open source software is code that anyone can read, use, change and share, under the terms of a license."
+      },
+      {
+        "id": "o2",
+        "scene": "open",
+        "emo": "calm",
+        "text": "Think of it as a public library that anyone can visit, and that anyone can add books to."
+      },
+      {
+        "id": "o3",
+        "scene": "open",
+        "emo": "calm",
+        "text": "The license is the important part. It is the legal permission that turns visible code into code you are allowed to reuse."
+      },
+      {
+        "id": "o4",
+        "scene": "open",
+        "emo": "calm",
+        "text": "Companies use open source so they don't rebuild common parts, like web frameworks, databases and build tools, from scratch."
+      },
+      {
+        "id": "o5",
+        "scene": "open",
+        "emo": "calm",
+        "text": "Many companies also publish their own projects. Outside users report bugs and send fixes, the company shares the maintenance work, and developers come to trust its tools."
+      },
+      {
+        "id": "l1",
+        "scene": "licenses",
+        "emo": "calm",
+        "text": "Public code on GitHub is not automatically open source. Without a license, normal copyright applies, and others have no clear permission to use, change or share it."
+      },
+      {
+        "id": "l2",
+        "scene": "licenses",
+        "emo": "calm",
+        "text": "Permissive licenses, such as MIT and Apache two point oh, let people reuse the code with few conditions, usually keeping the copyright notice.",
+        "cap": "Permissive licenses, such as MIT and Apache 2.0, let people reuse the code with few conditions, usually keeping the copyright notice.",
+        "say": "Permissive licenses, such as M I T and Apache two point oh, let people reuse the code with few conditions, usually keeping the copyright notice."
+      },
+      {
+        "id": "l3",
+        "scene": "licenses",
+        "emo": "calm",
+        "text": "Copyleft licenses, such as the GPL, ask that changed versions you distribute use the same license.",
+        "say": "Copyleft licenses, such as the G P L, ask that changed versions you distribute use the same license."
+      },
+      {
+        "id": "l4",
+        "scene": "licenses",
+        "emo": "calm",
+        "text": "When you create a repository, or add a file named LICENSE, GitHub offers a license picker with the common choices. It isn't legal advice, so check with your organization for real projects."
+      },
+      {
+        "id": "r1",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Two roles make a project run. Maintainers own the direction: they review pull requests, triage issues, publish releases and decide what gets merged."
+      },
+      {
+        "id": "r2",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Contributors are everyone else who helps, by reporting bugs, improving documentation, answering questions or sending code."
+      },
+      {
+        "id": "r3",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "To help newcomers, maintainers add a label called good first issue to small, well described tasks. GitHub creates this label by default, and uses it to help people find places to start."
+      },
+      {
+        "id": "r4",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "A newcomer picks one, reads the contributing guide, and opens a pull request. The maintainer reviews and merges it, and the newcomer is now a contributor."
+      },
+      {
+        "id": "i1",
+        "scene": "inner",
+        "emo": "calm",
+        "text": "Now picture the same library inside a company. Only staff can enter, but any member of staff can borrow books and add new ones. That's InnerSource.",
+        "say": "Now picture the same library inside a company. Only staff can enter, but any member of staff can borrow books and add new ones. That's inner source."
+      },
+      {
+        "id": "i2",
+        "scene": "inner",
+        "emo": "calm",
+        "text": "InnerSource means using open source practices inside an organization: shared code, pull requests, code review and clear contributing guides, without making the code public.",
+        "say": "Inner source means using open source practices inside an organization: shared code, pull requests, code review and clear contributing guides, without making the code public."
+      },
+      {
+        "id": "i3",
+        "scene": "inner",
+        "emo": "calm",
+        "text": "On GitHub, the usual home for it is internal repository visibility. Every member of the enterprise can see an internal repository, but outsiders cannot. It's available to organizations that belong to an enterprise account."
+      },
+      {
+        "id": "i4",
+        "scene": "inner",
+        "emo": "calm",
+        "text": "The benefits are practical. Teams reuse each other's work, anyone who finds a bug can propose a fix by pull request, and knowledge stops being locked inside one team."
+      },
+      {
+        "id": "c1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "So the difference is the audience, not the way of working. Open source code is visible to anyone, while InnerSource code stays inside the company.",
+        "say": "So the difference is the audience, not the way of working. Open source code is visible to anyone, while inner source code stays inside the company."
+      },
+      {
+        "id": "c2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Open source usually lives in public repositories, with contributors from anywhere. InnerSource uses internal or private repositories, with contributors from other teams.",
+        "say": "Open source usually lives in public repositories, with contributors from anywhere. Inner source uses internal or private repositories, with contributors from other teams."
+      },
+      {
+        "id": "c3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "And while a license sets the rules for reusing open source code, company policy sets the rules inside the company."
+      },
+      {
+        "id": "s1",
+        "scene": "sponsors",
+        "emo": "calm",
+        "text": "Open source runs on people's time, and many maintainers do this work unpaid. GitHub Sponsors lets you support developers and organizations directly, with a monthly or one-time payment."
+      },
+      {
+        "id": "s2",
+        "scene": "sponsors",
+        "emo": "calm",
+        "text": "A maintainer joins GitHub Sponsors and sets up a profile with tiers. Availability depends on the region, so check the current documentation."
+      },
+      {
+        "id": "s3",
+        "scene": "sponsors",
+        "emo": "calm",
+        "text": "To show a Sponsor button on a repository, the maintainer adds a file called FUNDING.yml to the .github folder on the default branch.",
+        "say": "To show a Sponsor button on a repository, the maintainer adds a file called funding dot yammel to the dot github folder on the default branch."
+      },
+      {
+        "id": "s4",
+        "scene": "sponsors",
+        "emo": "calm",
+        "text": "Each key names a funding platform. The github key lists a sponsored account, and the custom key adds any other link, such as a donation page."
+      },
+      {
+        "id": "s5",
+        "scene": "sponsors",
+        "emo": "calm",
+        "text": "Then, in the repository settings under Features, turn on Sponsorships. Visitors now see Sponsor at the top of the repository page."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A large company wants teams to find, reuse and improve each other's code, but the code must never be visible outside the company. What fits best?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "InnerSource with internal repositories. Everyone in the enterprise can see and contribute, and nobody outside can. Publishing as open source would expose the code to anyone.",
+        "say": "Inner source with internal repositories. Everyone in the enterprise can see and contribute, and nobody outside can. Publishing as open source would expose the code to anyone."
+      },
+      {
+        "id": "p1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, open source code can be read, used, changed and shared, and its license sets the rules. Without a license, others have no clear permission to reuse it."
+      },
+      {
+        "id": "p2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Maintainers guide a project, contributors help it, and good first issue labels show newcomers where to start."
+      },
+      {
+        "id": "p3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "InnerSource brings the same practices inside a company, and GitHub Sponsors, with a FUNDING.yml file, helps people pay maintainers.",
+        "say": "Inner source brings the same practices inside a company, and GitHub Sponsors, with a funding dot yammel file, helps people pay maintainers."
+      },
+      {
+        "id": "e1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time you use a library you rely on, open its issues and look for the good first issue label. It could be your first contribution."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Open source, InnerSource and GitHub Sponsors",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "open",
+        "template": "bullets",
+        "title": "What open source means",
+        "items": [
+          "Anyone can **read, use, change and share** it",
+          "The **license** sets the rules",
+          "Companies **use** it to avoid rebuilding",
+          "Companies **publish** it to share the work"
+        ],
+        "cues": [
+          {
+            "line": "o1",
+            "keyword": "read",
+            "action": "show"
+          },
+          {
+            "line": "o3",
+            "keyword": "license",
+            "action": "show"
+          },
+          {
+            "line": "o4",
+            "keyword": "use",
+            "action": "show"
+          },
+          {
+            "line": "o5",
+            "keyword": "publish",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "licenses",
+        "template": "bullets",
+        "title": "Licenses at a high level",
+        "items": [
+          "**No license**: no clear permission to reuse",
+          "**Permissive**, like MIT or Apache 2.0",
+          "**Copyleft**, like the GPL",
+          "Add one with the **license picker**"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "Without",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "Permissive",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "Copyleft",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "picker",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "roles",
+        "template": "diagram",
+        "title": "How a project welcomes contributors",
+        "items": [
+          "Maintainer",
+          "Contributor",
+          "Maintainer -> good first issue: labels a task",
+          "Contributor -> Pull request: follows the guide",
+          "Pull request -> Maintainer: review and merge"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "Maintainers",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Contributors",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "label",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "contributing",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "reviews",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "inner",
+        "template": "bullets",
+        "title": "InnerSource: open source inside a company",
+        "items": [
+          "Open source **practices**, kept inside",
+          "**Internal** repositories across the enterprise",
+          "Teams **reuse** code instead of rebuilding",
+          "Anyone can **propose** a fix"
+        ],
+        "cues": [
+          {
+            "line": "i2",
+            "keyword": "practices",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "internal",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "reuse",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "propose",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Open source vs InnerSource",
+        "items": [
+          "Open source | InnerSource",
+          "Anyone can see the code | Only the company sees it",
+          "Public repositories | Internal or private repositories",
+          "Contributors from anywhere | Contributors from other teams",
+          "A license sets reuse rules | Company policy sets the rules"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "visible",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "teams",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "policy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sponsors",
+        "template": "code",
+        "title": "Funding maintainers with GitHub Sponsors",
+        "items": [
+          "Lives in **.github/** on the default branch",
+          "Turn on **Sponsorships** in Settings"
+        ],
+        "code": "# .github/FUNDING.yml\ngithub: [octo-maintainer]\n\ncustom: [\"https://example.com/donate\"]",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "s3",
+            "keyword": "file",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "custom",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Teams must reuse each other's code, but it must stay inside the company. What fits best?",
+        "items": [
+          "Publish every repository as open source",
+          "Practise InnerSource with internal repositories",
+          "Keep each team's code in its own private repo",
+          "Give each team a copy of every repository"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "InnerSource",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "The **license** sets open source reuse rules",
+          "**Maintainers** lead, contributors help",
+          "**good first issue** marks a starting point",
+          "**InnerSource**: same practices, inside the company",
+          "**FUNDING.yml** adds a Sponsor button"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "license",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "Maintainers",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "good",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "InnerSource",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "Sponsors",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

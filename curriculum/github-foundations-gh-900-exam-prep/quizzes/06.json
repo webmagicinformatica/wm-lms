@@ -1,0 +1,116 @@
+{
+  "section": "Collaboration beyond code: Discussions, wikis, gists and Pages",
+  "title": "Collaboration beyond code: Discussions, wikis, gists and Pages: Section Quiz",
+  "questions": [
+    {
+      "question": "Your project's Discussions tab is full of support questions. You want each solved question to show one clearly marked reply so later readers find the fix quickly. Which category format should those questions use?",
+      "options": [
+        "Q&A",
+        "Announcement",
+        "Open-ended discussion",
+        "Poll"
+      ],
+      "correct_index": 0,
+      "explanation": "The Q&A format lets the discussion author, or someone with triage access or higher, mark one comment as the answer. Announcement categories limit who can start posts, but they have no marked answer."
+    },
+    {
+      "question": "A user opens an issue asking for opinions on future naming conventions. There is no bug to fix and no task to do. What can a maintainer with triage access do?",
+      "options": [
+        "Lock the issue so it can be read only from the Discussions tab",
+        "Close the issue and ask the user to repost it as a gist",
+        "Move the issue into the repository wiki as a new page",
+        "Convert the issue to a discussion and choose a category"
+      ],
+      "correct_index": 3,
+      "explanation": "People with triage access or higher can convert an issue to a discussion in a category they choose, and the content and comments come with it. Locking an issue only stops new comments; it does not turn the issue into a discussion."
+    },
+    {
+      "question": "Your team wants setup instructions to change in the same pull request as the code they describe, so reviewers check both together. Where should the instructions live?",
+      "options": [
+        "In the README or a docs file inside the repository",
+        "In a secret gist linked from the repository About panel",
+        "In the repository wiki, which keeps its own edit history",
+        "In a pinned discussion in the Announcements category"
+      ],
+      "correct_index": 0,
+      "explanation": "The README and other files in the repository are versioned with the code, so a pull request can change and review both together. A wiki is a separate Git repository, so its edits do not go through the project's pull requests."
+    },
+    {
+      "question": "A reader of a public repository wants to fix a typo on a wiki page but sees no way to edit it. They do not have write access to the repository. What is the most likely reason?",
+      "options": [
+        "The reader must fork the repository and enable Pages first",
+        "Wiki editing is restricted to people with write access",
+        "Wiki changes must be proposed through a pull request to main",
+        "Wikis on public repositories can be edited only by the owner"
+      ],
+      "correct_index": 1,
+      "explanation": "By default only people with write access can edit a wiki. The owner of a public repository can choose to let any GitHub user edit it. Wikis are not limited to the owner alone, because collaborators with write access can edit too."
+    },
+    {
+      "question": "You need to share a config file that contains an internal server address with one teammate only. Why is a secret gist a poor choice for this?",
+      "options": [
+        "Secret gists are deleted automatically after one week",
+        "Anyone who has the gist's URL can view its content",
+        "Secret gists are listed on your public profile page",
+        "Secret gists cannot be shared with any other user"
+      ],
+      "correct_index": 1,
+      "explanation": "A secret gist is only hidden from search and discovery, so anyone with the link can read it. A private repository with access given only to the teammate actually restricts who can see the file."
+    },
+    {
+      "question": "Your teammate wants a copy of your gist on their laptop and wants to see how it looked before your last edit. What should you tell them?",
+      "options": [
+        "Ask you to export it, because only the owner can see its revisions",
+        "Clone it with Git and open the Revisions tab for its history",
+        "Download it as a ZIP, because gists keep only the latest version",
+        "Fork it into a full repository first, because gists cannot be cloned"
+      ],
+      "correct_index": 1,
+      "explanation": "Every gist is a Git repository, so it can be cloned like any repository, and each edit is kept as a revision others can view. Gists do keep their history, so a ZIP of only the latest version is not the limit."
+    },
+    {
+      "question": "Your site is plain HTML in a docs folder on the main branch, with no build step. In Settings > Pages, what is the simplest source setting?",
+      "options": [
+        "GitHub Actions, then write a custom deploy workflow",
+        "Deploy from a release, using the latest tag",
+        "Deploy from a branch, with main and the /docs folder",
+        "Deploy from a branch, with gh-pages and the root folder"
+      ],
+      "correct_index": 2,
+      "explanation": "Deploy from a branch lets you pick a branch and either its root or its /docs folder, which matches this layout. A GitHub Actions source also works, but you only need it when the site needs a custom build."
+    },
+    {
+      "question": "The user asha-dev turns on GitHub Pages for a repository named portfolio. At which address is the site served by default?",
+      "options": [
+        "https://github.com/asha-dev/portfolio/pages",
+        "https://portfolio.github.io/asha-dev",
+        "https://asha-dev.github.io",
+        "https://asha-dev.github.io/portfolio"
+      ],
+      "correct_index": 3,
+      "explanation": "A project site is served under the owner's github.io address followed by the repository name. The bare https://asha-dev.github.io address belongs to the user site, which comes from a repository named asha-dev.github.io."
+    },
+    {
+      "question": "You are on GitHub Free and change gh900-portfolio from public to private. What does this mean for publishing it with GitHub Pages?",
+      "options": [
+        "Pages on a private repository needs a paid plan such as Pro",
+        "Pages keeps working, but only collaborators can view the site",
+        "Pages still works, but only with a GitHub Actions source",
+        "Pages keeps working once you turn on the repository wiki"
+      ],
+      "correct_index": 0,
+      "explanation": "On GitHub Free, Pages is available for public repositories. Publishing from a private repository needs a paid plan such as Pro, Team or Enterprise. Changing the publishing source does not remove this plan requirement."
+    },
+    {
+      "question": "Several users report the same crash with clear steps to reproduce it. A maintainer needs to label it, assign it and have it close when the fix merges. Where should it be tracked?",
+      "options": [
+        "A page in the repository wiki",
+        "A secret gist linked in the README",
+        "An issue in the repository",
+        "A discussion in the Q&A category"
+      ],
+      "correct_index": 2,
+      "explanation": "Issues are for actionable work. They support labels and assignees, and closing keywords in a pull request close them when the fix merges. Discussions suit open-ended conversation, not tracked tasks."
+    }
+  ]
+}

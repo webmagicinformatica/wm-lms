@@ -1,0 +1,505 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-c1fbbd539bc2",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Gists: share snippets and small files",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Gists: share snippets and small files | GitHub Foundations (GH-900) Exam Prep",
+    "description": "A gist is a quick way to share a snippet or a few small files on GitHub. You will understand the difference between public and secret gists, why secret does not mean private, and how every gist is a Git repository with revisions you can clone and fork. You will also see how to embed, star and comment on gists, and when a full repository is the better choice.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHub #GH900 #Git #WebMagicInformatica",
+    "tags": [
+      "GitHub gists",
+      "secret gist vs public gist",
+      "gist revisions",
+      "share code snippets on GitHub",
+      "gh gist create",
+      "GitHub collaboration features",
+      "GH-900 exam prep",
+      "GitHub Foundations",
+      "GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-collab-gists",
+    "title": "Gists: share snippets and small files",
+    "subtitle": "Share a snippet in seconds, and know who can see it",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A colleague asks for the short script you use to clean up old log files. Creating a whole repository feels like too much for one small file."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A gist is GitHub's lightweight answer. You'll see how to share one, who can actually see it, and how every edit is kept."
+      },
+      {
+        "id": "w1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "A gist is a small set of files, often just one, with a description and its own web address."
+      },
+      {
+        "id": "w2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "You create one at gist dot github dot com, or from the plus menu at the top of any GitHub page, by choosing New gist.",
+        "cap": "You create one at gist.github.com, or from the + menu at the top of any GitHub page, by choosing New gist."
+      },
+      {
+        "id": "w3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Give each file a name with an extension. The extension tells GitHub how to highlight the code, and Markdown files are shown formatted."
+      },
+      {
+        "id": "w4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Add a clear description too, because that's what people see in gist lists and search results."
+      },
+      {
+        "id": "w5",
+        "scene": "what",
+        "emo": "calm",
+        "text": "A useful picture is a sticky note you can hand out, with every older version kept underneath it."
+      },
+      {
+        "id": "v1",
+        "scene": "visibility",
+        "emo": "calm",
+        "text": "When you create a gist, you choose one of two buttons: create secret gist, or create public gist."
+      },
+      {
+        "id": "v2",
+        "scene": "visibility",
+        "emo": "calm",
+        "text": "A public gist is listed in Discover, the page where people browse recent gists, and it shows up in search."
+      },
+      {
+        "id": "v3",
+        "scene": "visibility",
+        "emo": "calm",
+        "text": "A secret gist stays out of Discover and search. But anyone who has the link can open it, without even signing in."
+      },
+      {
+        "id": "v4",
+        "scene": "visibility",
+        "emo": "calm",
+        "text": "So secret does not mean private. Treat the link itself as the key."
+      },
+      {
+        "id": "v5",
+        "scene": "visibility",
+        "emo": "calm",
+        "text": "Never put passwords, tokens or keys in any gist. If only named people should see something, use a private repository instead."
+      },
+      {
+        "id": "h1",
+        "scene": "history",
+        "emo": "calm",
+        "text": "Behind the scenes, every gist is a Git repository. Creating it makes the first commit, which GitHub shows as a revision."
+      },
+      {
+        "id": "h2",
+        "scene": "history",
+        "emo": "calm",
+        "text": "Each time you edit and save, GitHub records a new revision. Nothing is overwritten, so an older version is always there to read."
+      },
+      {
+        "id": "h3",
+        "scene": "history",
+        "emo": "calm",
+        "text": "The Revisions tab lists every change as a diff, so you can see exactly what changed and when."
+      },
+      {
+        "id": "h4",
+        "scene": "history",
+        "emo": "calm",
+        "text": "Because it's a repository, you can clone a gist with Git, edit it on your own machine and push changes back."
+      },
+      {
+        "id": "h5",
+        "scene": "history",
+        "emo": "calm",
+        "text": "Other people can't edit your gist. They can fork it to get their own copy to change, or leave a comment."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "You can do all of this in the browser. From a terminal, the GitHub CLI command gh gist create uploads a local file as a gist.",
+        "say": "You can do all of this in the browser. From a terminal, the GitHub CLI command G H gist create uploads a local file as a gist."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The gist is secret unless you add the public flag, and the command prints the gist's address. The ID is the last part of it."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "To work on it locally, clone it with Git, using the gist's address with dot git on the end.",
+        "cap": "To work on it locally, clone it with Git, using the gist's address with .git on the end."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then edit the file, commit and push. Refresh the gist on GitHub, and the Revisions tab shows your change as a new revision."
+      },
+      {
+        "id": "s1",
+        "scene": "share",
+        "emo": "calm",
+        "text": "The Embed option gives you a short script tag. Paste it into a blog or web page, and the gist appears there with its highlighting."
+      },
+      {
+        "id": "s2",
+        "scene": "share",
+        "emo": "calm",
+        "text": "You can star any gist you find useful. Your starred gists are listed together, and starring doesn't change the gist."
+      },
+      {
+        "id": "s3",
+        "scene": "share",
+        "emo": "calm",
+        "text": "And anyone signed in can comment on a gist, with Markdown and mentions, which suits questions about a snippet."
+      },
+      {
+        "id": "c1",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "So when does a gist beat a full repository? When you have one snippet, a config example or a few small files to share quickly."
+      },
+      {
+        "id": "c2",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "A gist holds a flat list of files with no folders, and only you can edit it. Others fork it or leave a comment."
+      },
+      {
+        "id": "c3",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "Once you need folders, collaborators, issues, pull requests or real privacy, create a repository instead."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You paste the link to a secret gist into a public chat channel. Who can open it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Anyone who has the link. A secret gist is only hidden from Discover and search, so the link itself is the key."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a gist is the quick way to share a snippet or a few small files, each with its own address."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Secret gists are unlisted, not private. Anyone with the link can open them."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Every gist is a Git repository, so edits become revisions you can compare, clone and push."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And other people can embed, star, comment or fork, but only you can edit."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it yourself: create a secret gist, edit it once, and open the Revisions tab to see your change as a diff."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Gists: share snippets and small files",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What a gist is",
+        "items": [
+          "One or more **files** with their own URL",
+          "Create at **gist.github.com** or the + menu",
+          "File **extension** sets the highlighting",
+          "A clear **description** helps people find it",
+          "Like a **sticky note** with history underneath"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "files",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "create",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "extension",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "description",
+            "action": "show"
+          },
+          {
+            "line": "w5",
+            "keyword": "sticky",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "visibility",
+        "template": "compare",
+        "title": "Public vs secret gists",
+        "items": [
+          "Public gist | Secret gist",
+          "Listed in Discover | Not listed",
+          "Shows in search | Hidden from search",
+          "Anyone can open it | Anyone with the link"
+        ],
+        "cues": [
+          {
+            "line": "v2",
+            "keyword": "Discover",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "search",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "anyone",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "history",
+        "template": "diagram",
+        "title": "Every gist is a Git repository",
+        "items": [
+          "Create gist -> First revision",
+          "First revision -> Second revision: edit",
+          "Second revision -> Revisions tab: see the diff",
+          "Second revision -> Your local clone: git clone",
+          "Second revision -> Another user's fork: fork"
+        ],
+        "cues": [
+          {
+            "line": "h1",
+            "keyword": "Creating",
+            "action": "show"
+          },
+          {
+            "line": "h2",
+            "keyword": "edit",
+            "action": "show"
+          },
+          {
+            "line": "h3",
+            "keyword": "Revisions",
+            "action": "show"
+          },
+          {
+            "line": "h4",
+            "keyword": "clone",
+            "action": "show"
+          },
+          {
+            "line": "h5",
+            "keyword": "fork",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Create, clone and push a gist",
+        "items": [
+          "Secret by **default**; add `--public`",
+          "The ID ends the gist's URL",
+          "Each push adds a **revision**"
+        ],
+        "code": "gh gist create cleanup.sh --desc \"Delete old log files\"\n\ngit clone https://gist.github.com/GIST_ID.git\ncd GIST_ID\n\necho \"# Keeps logs for 7 days\" >> cleanup.sh\ngit commit -am \"Document log retention\"\ngit push",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "uploads",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "clone",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "commit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "share",
+        "template": "bullets",
+        "title": "Embed, star and comment",
+        "items": [
+          "**Embed** a gist in a blog or web page",
+          "**Star** gists to find them later",
+          "**Comment** with Markdown and @mentions"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "Embed",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "star",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "comment",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "choose",
+        "template": "compare",
+        "title": "Gist or repository",
+        "items": [
+          "Gist | Repository",
+          "One snippet or a few files | A project with folders",
+          "Only you edit; others fork | Collaborators push directly",
+          "Comments only | Issues and pull requests",
+          "Secret is link-only | Private needs permission"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "snippet",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "edit",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "issues",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "privacy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You paste a secret gist's link into a public chat channel. Who can open it?",
+        "items": [
+          "Only you, the gist's owner",
+          "Anyone who has the link",
+          "Only members of your organization",
+          "Only people you add as collaborators"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Anyone",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A gist shares **snippets** and small files",
+          "**Secret** means unlisted, not private",
+          "Every gist is a **Git** repository with revisions",
+          "Others embed, star, comment or **fork**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "snippet",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Secret",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Git",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "embed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

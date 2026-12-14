@@ -1,0 +1,1336 @@
+{
+  "slug": "github-foundations-gh-900-exam-prep",
+  "title": "GitHub Foundations (GH-900) Exam Prep",
+  "subtitle": "Learn Git, repositories, collaboration, Projects, security and the GitHub community, and prepare for the GH-900 exam",
+  "level": "beginner",
+  "project": "A personal gh900-portfolio repository, taken from its first commit to a documented, protected repository with issues, pull requests, a project board, a GitHub Pages site, a codespace, a starter workflow and a first open source contribution",
+  "prerequisites": [],
+  "exam": {
+    "code": "GH-900",
+    "domains": [
+      {
+        "tag": "D1",
+        "name": "Introduction to Git and GitHub",
+        "weight": "20-25%"
+      },
+      {
+        "tag": "D2",
+        "name": "Working with GitHub repositories",
+        "weight": "10-15%"
+      },
+      {
+        "tag": "D3",
+        "name": "Collaboration features",
+        "weight": "25-30%"
+      },
+      {
+        "tag": "D4",
+        "name": "Modern development",
+        "weight": "10-15%"
+      },
+      {
+        "tag": "D5",
+        "name": "Project management",
+        "weight": "5-10%"
+      },
+      {
+        "tag": "D6",
+        "name": "Privacy, security and administration",
+        "weight": "10-15%"
+      },
+      {
+        "tag": "D7",
+        "name": "Benefits of the GitHub community",
+        "weight": "5-10%"
+      }
+    ]
+  },
+  "page": {
+    "description": "<p>Prepare for the <strong>GitHub Foundations (GH-900)</strong> exam by doing the work the exam asks about. You start with Git itself: commits, branches, merges and remotes. Then you learn GitHub accounts and plans, Markdown, repositories, issues and pull requests, Discussions, wikis, gists and GitHub Pages, all in your own free account.</p><p>The later sections cover modern development with GitHub Actions, Codespaces and Copilot, planning with GitHub Projects, and the privacy, security and administration features that organizations rely on: two-factor authentication, roles, rulesets, Dependabot, secret scanning and code scanning. You finish with open source and InnerSource, a rapid review of the features the exam likes to contrast, and a reasoned practice walkthrough. Every lesson is tagged with the GH-900 domain it covers.</p>",
+    "highlights": [
+      "Follows the seven domains of the GH-900 study guide, with every lesson tagged",
+      "Short video lessons, each with written notes",
+      "A 10-question quiz with explained answers after every section",
+      "Nine guided labs in your own free GitHub account, almost all in the browser",
+      "Side-by-side reviews of the features the exam likes to confuse",
+      "A practice walkthrough and exam-day checklist at the end"
+    ],
+    "who_this_is_for": [
+      "Students and freshers who want a first, recognised GitHub certification",
+      "Developers, testers and analysts who use GitHub daily and want to fill the gaps",
+      "Team leads and admins who need a clear map of GitHub's collaboration and security features"
+    ],
+    "prerequisites": [
+      "No prior Git experience needed; basic computer and browser skills",
+      "Willingness to type a few commands in a browser-based terminal",
+      "A free GitHub account (the course shows how to create and secure it)"
+    ],
+    "learning_outcomes": [
+      "Explain how Git works and use commits, branches, merges and remotes",
+      "Describe personal, organization and enterprise accounts and the GitHub plans",
+      "Create and document repositories with READMEs, licenses, templates and releases",
+      "Collaborate with issues, pull requests, reviews, Discussions, wikis and gists",
+      "Publish a site with GitHub Pages and work in Codespaces and github.dev",
+      "Describe what GitHub Actions and GitHub Copilot do and how they are licensed",
+      "Plan work with GitHub Projects, labels and milestones",
+      "Secure accounts and repositories with 2FA, roles, rulesets and GitHub's security features"
+    ],
+    "seo_title": "GitHub Foundations (GH-900) Exam Prep Course",
+    "seo_description": "Prepare for GitHub Foundations GH-900: Git basics, repositories, pull requests, Projects, Codespaces, Copilot, security and community, with labs and quizzes.",
+    "tools": [
+      "GitHub",
+      "Git",
+      "GitHub Codespaces",
+      "GitHub Projects",
+      "GitHub Copilot",
+      "GitHub Desktop"
+    ]
+  },
+  "sections": [
+    {
+      "title": "The GH-900 exam and your study plan",
+      "lessons": [
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Welcome: how this course maps to the GH-900 exam",
+          "minutes": 3,
+          "after": "Know how the sections follow the seven exam domains and how lessons, labs and quizzes fit together.",
+          "covers": [
+            "the seven GH-900 domains and their weights",
+            "the gh900-portfolio repository you build across the labs",
+            "why most labs run in the browser on a free account",
+            "how each quiz mirrors the exam's question style"
+          ],
+          "show": "the domain map with each course section highlighted in turn.",
+          "exam": []
+        },
+        {
+          "ref": "core-exam.01",
+          "kind": "reuse",
+          "title": "How certification exams work: formats, scoring and booking",
+          "minutes": 5,
+          "after": "Know question types, scaled scores, online vs test-centre and retake rules.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "core-exam.02",
+          "kind": "reuse",
+          "title": "Reading an exam guide: domains, weights and objectives",
+          "minutes": 4,
+          "after": "Turn an exam guide into a study plan.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "core-exam.03",
+          "kind": "reuse",
+          "title": "A 30-day study plan that works",
+          "minutes": 4,
+          "after": "Plan learning, labs and mock tests around a job.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "What GH-900 tests, and what it does not",
+          "minutes": 4,
+          "after": "Focus study time on feature recognition and choices rather than memorising commands.",
+          "covers": [
+            "the exam tests concepts and where features live in the GitHub UI, not long command syntax",
+            "scenario questions that ask which feature fits a need",
+            "the look-alike pairs the exam contrasts (Issues vs Discussions, Codespaces vs github.dev, fork vs template, watch vs star)",
+            "where to find the current study guide and sandbox demo"
+          ],
+          "show": "the official study guide page with the skills list annotated.",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Question types you may see on the exam",
+          "How scaled scoring works",
+          "Online proctored vs test-centre delivery",
+          "Retake rules in general terms",
+          "Which GH-900 domain carries the most weight",
+          "Turning a domain weight into study hours",
+          "Turning an objective into a hands-on task",
+          "Building a 30-day plan around a full-time job",
+          "When to book the exam date",
+          "Recognising look-alike features the exam contrasts"
+        ]
+      },
+      "labs": []
+    },
+    {
+      "title": "Git fundamentals",
+      "lessons": [
+        {
+          "ref": "core-git.01",
+          "kind": "reuse",
+          "title": "Why version control, and how Git thinks: snapshots, not diffs",
+          "minutes": 6,
+          "after": "Explain commits, the working tree, the staging area and the repository.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-platform.01",
+          "kind": "reuse",
+          "title": "Git vs GitHub, and a tour of github.com",
+          "minutes": 5,
+          "after": "Tell Git from GitHub and find your way around a repository page.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "core-git.02",
+          "kind": "reuse",
+          "title": "First repository: init, add, commit, log, diff",
+          "minutes": 6,
+          "after": "Record and inspect changes from the command line.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "core-git.03",
+          "kind": "reuse",
+          "title": "Branches and merging",
+          "minutes": 6,
+          "after": "Create a branch, merge it and read the history graph.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "core-git.04",
+          "kind": "reuse",
+          "title": "Merge conflicts, calmly",
+          "minutes": 5,
+          "after": "Resolve a conflict and verify the result.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "core-git.05",
+          "kind": "reuse",
+          "title": "Remotes and GitHub: clone, push, pull and fetch",
+          "minutes": 6,
+          "after": "Connect a local repo to GitHub and sync it.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1",
+            "D2"
+          ]
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Git terms the exam expects you to know",
+          "minutes": 5,
+          "after": "Define every Git term in the GH-900 study guide in one sentence.",
+          "covers": [
+            "distributed vs centralised version control",
+            "repository, commit, branch, HEAD, remote and origin",
+            "clone vs fork, fetch vs pull",
+            "merge vs rebase at a high level",
+            "what a pull request adds on top of Git"
+          ],
+          "show": "a one-page glossary built up term by term over a commit graph.",
+          "exam": [
+            "D1"
+          ],
+          "analogy": "a shared photo album where everyone keeps a full copy and only adds new pages, never edits old ones."
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Distributed vs centralised version control",
+          "What a commit records",
+          "Purpose of the staging area",
+          "Git vs GitHub",
+          "Clone vs fork",
+          "Fetch vs pull",
+          "What a branch really is",
+          "Fast-forward merge vs merge commit",
+          "Reading conflict markers",
+          "What origin refers to"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Your first repository, branch and merge",
+          "env": "codespaces",
+          "where": "Codespaces terminal and GitHub UI",
+          "ui_share": "40%",
+          "minutes": 30,
+          "steps": [
+            "On github.com create a public repository named gh900-portfolio with a README.",
+            "Open it in a Codespace from the Code button.",
+            "Add about.md, stage it, commit it and read git log and git diff.",
+            "Create a branch feature/skills, commit a change, switch back to main and merge it.",
+            "Create two branches that edit the same line, merge both and resolve the conflict.",
+            "Push to GitHub and compare the commit history and branch list in the UI."
+          ],
+          "done_when": "the commit history on GitHub shows the merged feature commits and the conflict-resolution merge commit.",
+          "cleanup": "stop and delete the Codespace; keep the repository for later labs."
+        }
+      ]
+    },
+    {
+      "title": "GitHub accounts, Markdown and ways to work",
+      "lessons": [
+        {
+          "ref": "gh-admin.01",
+          "kind": "new",
+          "title": "GitHub account types and plans: personal, organization and enterprise",
+          "minutes": 6,
+          "after": "Place any user or team in the right account type and name the plan that adds a given feature.",
+          "covers": [
+            "personal, organization and enterprise accounts and how they nest",
+            "GitHub Free, Pro, Team and Enterprise at a high level",
+            "examples of plan-gated features (protected branches on private repos, SAML SSO, audit log streaming)",
+            "GitHub Enterprise Cloud vs GitHub Enterprise Server",
+            "the GitHub Student Developer Pack"
+          ],
+          "show": "a comparison table and the account switcher in the UI.",
+          "exam": [
+            "D1",
+            "D6"
+          ],
+          "analogy": "a person, a club the person joins, and a federation that groups many clubs under one set of rules."
+        },
+        {
+          "ref": "gh-platform.03",
+          "kind": "reuse",
+          "title": "Authenticate to GitHub: HTTPS tokens, SSH keys and gh auth login",
+          "minutes": 6,
+          "after": "Connect to GitHub with a token, an SSH key or gh auth login.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1",
+            "D6"
+          ]
+        },
+        {
+          "ref": "gh-platform.05",
+          "kind": "reuse",
+          "title": "Markdown on GitHub: READMEs, issues and comments",
+          "minutes": 5,
+          "after": "Format READMEs, issues and comments with GitHub Markdown.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-platform.09",
+          "kind": "new",
+          "title": "GitHub Desktop and GitHub Mobile",
+          "minutes": 5,
+          "after": "Say when GitHub Desktop or GitHub Mobile is the right tool and what each can do.",
+          "covers": [
+            "GitHub Desktop: clone, commit, branch, push and open a pull request without the command line",
+            "seeing diffs and resolving simple conflicts in Desktop",
+            "GitHub Mobile: notification triage, reviewing and merging pull requests, managing issues",
+            "GitHub Mobile as a two-factor authentication method",
+            "what each tool is not for (running code, editing workflows at scale)"
+          ],
+          "show": "a commit made in GitHub Desktop and the same pull request reviewed in GitHub Mobile.",
+          "exam": [
+            "D1"
+          ]
+        },
+        {
+          "ref": "gh-platform.07",
+          "kind": "reuse",
+          "title": "The GitHub CLI: repos, issues and pull requests from the terminal",
+          "minutes": 6,
+          "after": "Create repos, issues and pull requests from the terminal with gh.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Personal vs organization vs enterprise account",
+          "Which plan adds SAML single sign-on",
+          "Enterprise Cloud vs Enterprise Server",
+          "HTTPS token vs SSH key",
+          "Markdown table and code block syntax",
+          "Task lists in issues and READMEs",
+          "Auto-linked references: #number, commit SHA and @mention",
+          "A good use case for GitHub Desktop",
+          "What GitHub Mobile can do",
+          "A gh command to open a pull request"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Secure your account and write GitHub Markdown",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 25,
+          "steps": [
+            "Settings, then Password and authentication: confirm two-factor authentication is on, or turn it on with an authenticator app.",
+            "In gh900-portfolio edit the README in the web editor: headings, a table, a fenced code block with a language and a task list.",
+            "Use the Preview tab, then commit.",
+            "Open an issue that mentions a commit SHA and @mentions yourself, and see both auto-link.",
+            "Create a fine-grained personal access token limited to one repository, read-only, with a 7-day expiry.",
+            "Optional: install GitHub Mobile, sign in and find the issue notification."
+          ],
+          "done_when": "the README renders the table, highlighted code and task list, the issue shows the linked commit, and 2FA shows as enabled.",
+          "cleanup": "delete the test personal access token."
+        }
+      ]
+    },
+    {
+      "title": "Working with repositories",
+      "lessons": [
+        {
+          "ref": "gh-platform.04",
+          "kind": "reuse",
+          "title": "Create and configure a repository on GitHub",
+          "minutes": 6,
+          "after": "Create a repository with the right visibility, README, license and template settings.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D2"
+          ]
+        },
+        {
+          "ref": "core-git.08",
+          "kind": "reuse",
+          "title": "Keeping secrets out of Git, and .gitignore",
+          "minutes": 5,
+          "after": "Prevent, detect and clean up a leaked secret.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D2",
+            "D6"
+          ]
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Navigating a repository: files, history, blame and search",
+          "minutes": 5,
+          "after": "Find any file, change or line of code in a repository quickly.",
+          "covers": [
+            "file view, raw view and history",
+            "blame to see who changed a line",
+            "permalinks to specific lines",
+            "the file finder and keyboard shortcuts (press ? for the list)",
+            "code search basics",
+            "the About panel: description, website and topics"
+          ],
+          "show": "a guided walk through a real open source repository.",
+          "exam": [
+            "D2"
+          ]
+        },
+        {
+          "ref": "gh-collab.09",
+          "kind": "reuse",
+          "title": "Community health files and repository insights",
+          "minutes": 5,
+          "after": "Add the files that help people contribute and read a repository's Insights tab.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D2",
+            "D7"
+          ]
+        },
+        {
+          "ref": "gh-platform.10",
+          "kind": "new",
+          "title": "Notifications, watching, stars and your dashboard",
+          "minutes": 5,
+          "after": "Control what GitHub tells you about and keep track of repositories you care about.",
+          "covers": [
+            "watch levels: participating and @mentions, all activity, ignore and custom",
+            "subscribing to and unsubscribing from a single issue or pull request",
+            "the notification inbox: filters, done, saved",
+            "web vs email notification settings",
+            "stars and starred lists, and how stars differ from watching",
+            "the personal dashboard feed"
+          ],
+          "show": "triaging a busy notification inbox.",
+          "exam": [
+            "D2",
+            "D3"
+          ],
+          "analogy": "watching is subscribing to a newsletter; starring is adding a bookmark."
+        },
+        {
+          "ref": "gh-collab.08",
+          "kind": "reuse",
+          "title": "Tags and GitHub Releases",
+          "minutes": 5,
+          "after": "Mark a version with a tag and publish a release with notes.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D2"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Public, private and internal visibility",
+          "Template repository vs fork",
+          "What .gitignore does for already-tracked files",
+          "Where to add a license",
+          "Default community health files in an organization's .github repository",
+          "What the Insights tab shows",
+          "Watch levels and custom watching",
+          "Star vs watch",
+          "Tag vs release",
+          "Sharing a permalink to specific lines"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Make your repository easy to use",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 30,
+          "steps": [
+            "In gh900-portfolio set a description, website and three topics in the About panel.",
+            "Add a LICENSE from the license picker and a .gitignore from a template.",
+            "Add CONTRIBUTING.md and an issue template from Settings.",
+            "Mark the repository as a template and create a second repository from it.",
+            "Set Watch to Custom (issues and releases); star a public repository and add it to a list.",
+            "Create tag v0.1.0 and a release with generated notes.",
+            "Open Insights and check Contributors and Community standards."
+          ],
+          "done_when": "Community standards shows the README, license, contributing guide and issue template as done, and release v0.1.0 is listed.",
+          "cleanup": "delete the repository created from the template."
+        }
+      ]
+    },
+    {
+      "title": "Collaboration: issues, pull requests and reviews",
+      "lessons": [
+        {
+          "ref": "gh-collab.01",
+          "kind": "reuse",
+          "title": "Issues: labels, assignees, milestones and templates",
+          "minutes": 6,
+          "after": "Create well-structured issues with labels, assignees, milestones and templates.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D3",
+            "D5"
+          ]
+        },
+        {
+          "ref": "core-git.06",
+          "kind": "reuse",
+          "title": "Pull requests and code review",
+          "minutes": 6,
+          "after": "Open a PR, review one and merge with a clear history.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-collab.02",
+          "kind": "reuse",
+          "title": "Pull requests in depth: drafts, reviewers, suggestions and checks",
+          "minutes": 6,
+          "after": "Use draft pull requests, request reviewers, suggest changes and read status checks.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-collab.03",
+          "kind": "reuse",
+          "title": "Merge methods: merge commit, squash and rebase",
+          "minutes": 5,
+          "after": "Choose a merge method and predict the history it leaves.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-collab.05",
+          "kind": "reuse",
+          "title": "Branching strategies: GitHub flow, trunk-based and Git flow",
+          "minutes": 6,
+          "after": "Describe GitHub flow step by step and compare it with other strategies.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D1",
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-collab.07",
+          "kind": "reuse",
+          "title": "CODEOWNERS and required reviews",
+          "minutes": 5,
+          "after": "Route reviews automatically to the people who own the code.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D3",
+            "D6"
+          ]
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Linking work: closing keywords, cross-references and saved replies",
+          "minutes": 4,
+          "after": "Connect issues and pull requests so work closes itself and answers are reusable.",
+          "covers": [
+            "closing keywords (closes, fixes, resolves) and when they take effect",
+            "linking a pull request from the issue's Development panel",
+            "cross-repository references",
+            "creating a branch from an issue",
+            "saved replies for repeated answers"
+          ],
+          "show": "an issue closing automatically when its pull request merges.",
+          "exam": [
+            "D3"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Issue templates and issue forms",
+          "Assignees vs reviewers",
+          "When to open a draft pull request",
+          "Suggestion blocks in reviews",
+          "Closing keywords and the default branch",
+          "Squash vs rebase vs merge commit",
+          "The steps of GitHub flow",
+          "Where CODEOWNERS lives and what it does",
+          "Required reviews from code owners",
+          "Saved replies"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: GitHub flow from issue to merged pull request",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 30,
+          "steps": [
+            "Create an issue \"Add a skills section\" with a label and a milestone, and assign yourself.",
+            "From the issue's Development panel create a branch.",
+            "Edit skills.md on that branch and open a pull request whose description says \"Closes #N\".",
+            "In Files changed, add a review comment with a suggestion block and commit the suggestion.",
+            "Add a .github/CODEOWNERS file naming yourself.",
+            "Create a saved reply and use it in a comment.",
+            "Squash and merge, then delete the branch."
+          ],
+          "done_when": "the issue is closed by the merged pull request and main shows one squashed commit.",
+          "cleanup": "none."
+        }
+      ]
+    },
+    {
+      "title": "Collaboration beyond code: Discussions, wikis, gists and Pages",
+      "lessons": [
+        {
+          "ref": "gh-projects.02",
+          "kind": "reuse",
+          "title": "Discussions and wikis",
+          "minutes": 5,
+          "after": "Set up Discussions and a wiki and say what belongs in each.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-collab.10",
+          "kind": "new",
+          "title": "Gists: share snippets and small files",
+          "minutes": 4,
+          "after": "Share a snippet as a public or secret gist and explain how gists are versioned.",
+          "covers": [
+            "public vs secret gists, and why secret does not mean private",
+            "gists are Git repositories: revisions, cloning and forking",
+            "embedding a gist",
+            "starring and commenting on gists",
+            "when a gist beats a full repository"
+          ],
+          "show": "creating a gist, editing it and viewing its revisions.",
+          "exam": [
+            "D3"
+          ],
+          "analogy": "a sticky note you can hand out, with every older version kept underneath."
+        },
+        {
+          "ref": "gh-projects.03",
+          "kind": "reuse",
+          "title": "GitHub Pages: publish a site from a repository",
+          "minutes": 5,
+          "after": "Publish a static site from a branch or a workflow.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D3"
+          ]
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Issue, discussion, wiki, gist or README: where should this go",
+          "minutes": 4,
+          "after": "Pick the right GitHub place for any piece of information in a scenario question.",
+          "covers": [
+            "actionable work vs open-ended conversation",
+            "long-lived documentation vs a quick snippet",
+            "converting an issue to a discussion and back",
+            "who can see and edit each one"
+          ],
+          "show": "one comparison table filled in with five scenarios.",
+          "exam": [
+            "D3"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Discussion categories and marking an answer",
+          "Converting an issue to a discussion",
+          "Wiki vs README for documentation",
+          "Who can edit a wiki",
+          "Secret gist vs private repository",
+          "Gist revisions and cloning",
+          "Pages publishing sources",
+          "User site vs project site URL",
+          "Pages on private repositories and plan requirements",
+          "Choosing between issue, discussion, wiki and gist"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Discussions, a wiki, a gist and a Pages site",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 30,
+          "steps": [
+            "Settings, then Features: enable Discussions and the wiki.",
+            "Post in the Q&A category, reply, and mark the reply as the answer.",
+            "Convert an open issue to a discussion.",
+            "Create a wiki Home page and one linked page.",
+            "Create a secret gist, edit it once and view its revisions.",
+            "Settings, then Pages: publish from main, add index.md and open the site URL."
+          ],
+          "done_when": "the Pages site is live, the Q&A discussion shows a marked answer and the gist shows two revisions.",
+          "cleanup": "delete the secret gist; optionally unpublish the Pages site."
+        }
+      ]
+    },
+    {
+      "title": "Modern development: Actions, Codespaces and Copilot",
+      "lessons": [
+        {
+          "ref": "core-cicd.01",
+          "kind": "reuse",
+          "title": "What CI and CD really mean",
+          "minutes": 5,
+          "after": "Explain integration, delivery and deployment and what each automates.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.01",
+          "kind": "reuse",
+          "title": "How GitHub Actions works: events, workflows, jobs, steps, runners",
+          "minutes": 6,
+          "after": "Map a YAML file to what runs where.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-actions.02",
+          "kind": "reuse",
+          "title": "Your first workflow from a starter template, in the browser",
+          "minutes": 8,
+          "after": "Create, run and read a workflow without leaving GitHub.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-platform.08",
+          "kind": "reuse",
+          "title": "Codespaces and github.dev",
+          "minutes": 6,
+          "after": "Choose between a Codespace and github.dev for a task.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Codespaces lifecycle: dev containers, stopping, deleting and cost",
+          "minutes": 5,
+          "after": "Manage a codespace from creation to deletion without surprise charges.",
+          "covers": [
+            "what a dev container configuration sets up",
+            "prebuilds in one sentence",
+            "idle timeout, stopping and retention before automatic deletion",
+            "free monthly usage for personal accounts and who pays for organization codespaces",
+            "rebuilding after a configuration change"
+          ],
+          "show": "the codespaces list page and the devcontainer.json file.",
+          "exam": [
+            "D4"
+          ]
+        },
+        {
+          "ref": "gh-copilot.01",
+          "kind": "new",
+          "title": "GitHub Copilot: what it does, plans and responsible use",
+          "minutes": 6,
+          "after": "Describe Copilot's main features and plans and how to use its suggestions responsibly.",
+          "covers": [
+            "code completion and Copilot Chat in the editor and on github.com",
+            "agent features and pull request summaries at a high level",
+            "individual vs business and enterprise plans, and what organizations control (policies, content exclusions)",
+            "the duplicate-detection filter for public code",
+            "reviewing and testing every suggestion"
+          ],
+          "show": "Copilot completing a function and Copilot Chat explaining a workflow file.",
+          "exam": [
+            "D4"
+          ],
+          "analogy": "a fast pair programmer who has read a lot of code but has not seen your requirements."
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "github.dev vs Codespaces: terminal and compute",
+          "Codespaces idle timeout and billing",
+          "What a dev container defines",
+          "Stopping vs deleting a codespace",
+          "What triggers a workflow",
+          "Where workflow files live",
+          "Action vs run step",
+          "Actions minutes for public vs private repositories",
+          "Copilot plan differences at a high level",
+          "Responsible use of Copilot suggestions"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: github.dev, a codespace, a workflow and Copilot",
+          "env": "codespaces",
+          "where": "github.dev, Codespaces and Actions tab",
+          "ui_share": "70%",
+          "minutes": 35,
+          "steps": [
+            "Press . on gh900-portfolio to open github.dev, edit a file and commit; note there is no terminal.",
+            "Open a codespace from the Code button.",
+            "Add a dev container configuration from the command palette with a Node feature, rebuild and commit it.",
+            "In the Actions tab add the starter \"Simple workflow\", commit it and open the run.",
+            "If Copilot Free is available, ask Copilot Chat to explain the workflow file.",
+            "Stop the codespace and find it on the codespaces page."
+          ],
+          "done_when": "the workflow run is green and devcontainer.json is committed to main.",
+          "cleanup": "delete the codespace from the codespaces page."
+        }
+      ]
+    },
+    {
+      "title": "Project management with GitHub",
+      "lessons": [
+        {
+          "ref": "gh-projects.01",
+          "kind": "reuse",
+          "title": "GitHub Projects: tables, boards, roadmaps and custom fields",
+          "minutes": 7,
+          "after": "Build a project with table, board and roadmap views and custom fields.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D5"
+          ]
+        },
+        {
+          "ref": "gh-projects.04",
+          "kind": "new",
+          "title": "Project workflows, insights and Projects classic",
+          "minutes": 5,
+          "after": "Automate a project's status changes and chart its progress.",
+          "covers": [
+            "built-in workflows: auto-add items, set status when an item closes or merges, auto-archive",
+            "iteration fields for sprints",
+            "draft issues and converting them to issues",
+            "insights charts such as burn-up",
+            "project templates at organization level",
+            "how Projects differs from Projects (classic) and the classic sunset"
+          ],
+          "show": "an issue moving to Done by itself when it closes.",
+          "exam": [
+            "D5"
+          ]
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Labels, milestones or a project: which tool for which question",
+          "minutes": 4,
+          "after": "Choose labels, milestones or a project for a given planning need.",
+          "covers": [
+            "labels for categories across work",
+            "milestones for a dated goal with a progress bar",
+            "projects for views across many repositories",
+            "combining all three on one team"
+          ],
+          "show": "one comparison table and the same issues seen through each tool.",
+          "exam": [
+            "D5",
+            "D3"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Projects vs Projects classic",
+          "Draft issues",
+          "Custom field types",
+          "Iteration fields",
+          "Table, board and roadmap layouts",
+          "Built-in project workflows",
+          "Auto-adding items from a repository",
+          "Insights charts",
+          "Milestones vs iterations",
+          "When labels are the right tool"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Plan a mini sprint in GitHub Projects",
+          "env": "github-ui",
+          "where": "GitHub Projects UI",
+          "ui_share": "95%",
+          "minutes": 30,
+          "steps": [
+            "Create a project from the Board template on your account.",
+            "Add fields: Priority (single select), Estimate (number) and Iteration (two weeks).",
+            "Add existing gh900-portfolio issues, create two draft issues and convert one to an issue.",
+            "Save three views: board by Status, table grouped by Priority, roadmap by Iteration.",
+            "Enable the auto-add workflow for the repository and the item-closed workflow.",
+            "Close an issue and watch it move to Done.",
+            "Open Insights and add a status chart."
+          ],
+          "done_when": "three saved views exist and the closed issue moved to Done automatically.",
+          "cleanup": "none; close the project if you no longer need it."
+        }
+      ]
+    },
+    {
+      "title": "Privacy, security and administration",
+      "lessons": [
+        {
+          "ref": "core-security.02",
+          "kind": "reuse",
+          "title": "Identity: authentication vs authorization, MFA and SSO",
+          "minutes": 5,
+          "after": "Explain who you are vs what you may do, and why MFA matters.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D6"
+          ]
+        },
+        {
+          "ref": "gh-admin.02",
+          "kind": "new",
+          "title": "Securing access: 2FA, SAML SSO and Enterprise Managed Users",
+          "minutes": 6,
+          "after": "Describe how GitHub accounts and organizations control who can sign in.",
+          "covers": [
+            "2FA methods: authenticator app, passkeys and security keys, GitHub Mobile, SMS where available",
+            "recovery codes and what happens if you lose them",
+            "organizations requiring 2FA for members",
+            "SAML single sign-on for organizations and enterprises, and SCIM provisioning in one sentence",
+            "Enterprise Managed Users vs personal accounts",
+            "LDAP and IP allow lists on GitHub Enterprise Server and Cloud"
+          ],
+          "show": "the 2FA settings page and an organization's authentication security settings.",
+          "exam": [
+            "D6"
+          ],
+          "analogy": "a building badge plus a guard at the door who checks with your employer."
+        },
+        {
+          "ref": "gh-platform.06",
+          "kind": "reuse",
+          "title": "Organizations, teams and repository roles",
+          "minutes": 6,
+          "after": "Explain organizations, teams and the five repository roles.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D6"
+          ]
+        },
+        {
+          "ref": "gh-collab.06",
+          "kind": "reuse",
+          "title": "Branch protection rules and rulesets",
+          "minutes": 6,
+          "after": "Protect important branches with rules and rulesets.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D6",
+            "D3"
+          ]
+        },
+        {
+          "ref": "gh-security.01",
+          "kind": "reuse",
+          "title": "Secret scanning and push protection",
+          "minutes": 5,
+          "after": "Turn on secret scanning and push protection and respond to an alert.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D6"
+          ]
+        },
+        {
+          "ref": "gh-security.02",
+          "kind": "reuse",
+          "title": "Dependabot alerts, security updates and version updates",
+          "minutes": 6,
+          "after": "Tell Dependabot's three features apart and enable each.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D6"
+          ]
+        },
+        {
+          "ref": "gh-security.03",
+          "kind": "new",
+          "title": "Code scanning with CodeQL, security policies and the Security tab",
+          "minutes": 5,
+          "after": "Read a repository's Security tab and enable code scanning and private vulnerability reporting.",
+          "covers": [
+            "the Security tab at a glance",
+            "code scanning default setup with CodeQL and alerts on pull requests",
+            "SECURITY.md and private vulnerability reporting",
+            "repository security advisories",
+            "which features are free on public repositories and which need paid security products for private ones",
+            "the organization security overview in one sentence"
+          ],
+          "show": "enabling CodeQL default setup and opening a sample alert.",
+          "exam": [
+            "D6"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "2FA methods GitHub supports",
+          "Using recovery codes",
+          "Where SAML SSO is configured",
+          "Enterprise Managed Users",
+          "Repository roles: read, triage, write, maintain, admin",
+          "Organization base permissions",
+          "Rulesets vs branch protection rules",
+          "Push protection",
+          "Dependabot alerts vs security updates vs version updates",
+          "CodeQL default setup and feature availability"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: Lock down your repository and a small organization",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 35,
+          "steps": [
+            "Confirm 2FA is on and store your recovery codes safely.",
+            "Create a free organization, set base permission to Read, add a team and give it Triage on a test repository.",
+            "On gh900-portfolio add a branch ruleset for main: require a pull request (0 approvals, so you can merge alone) and block force pushes.",
+            "Enable Dependabot alerts and security updates, secret scanning and push protection.",
+            "Enable code scanning with CodeQL default setup.",
+            "Add SECURITY.md and turn on private vulnerability reporting.",
+            "Try to commit straight to main in the web editor and see it offer only a pull request."
+          ],
+          "done_when": "the Security tab shows CodeQL and Dependabot enabled, and a direct edit to main is redirected to a pull request.",
+          "cleanup": "delete the test organization if you do not need it; keep the ruleset."
+        }
+      ]
+    },
+    {
+      "title": "The GitHub community: open source and InnerSource",
+      "lessons": [
+        {
+          "ref": "gh-collab.04",
+          "kind": "reuse",
+          "title": "Forks and contributing to open source",
+          "minutes": 6,
+          "after": "Fork a project, keep it in sync and send a pull request upstream.",
+          "covers": [],
+          "show": "",
+          "exam": [
+            "D3",
+            "D7"
+          ]
+        },
+        {
+          "ref": "gh-collab.11",
+          "kind": "new",
+          "title": "Open source, InnerSource and GitHub Sponsors",
+          "minutes": 5,
+          "after": "Explain why open source and InnerSource help teams and how people fund maintainers.",
+          "covers": [
+            "what open source is and why companies use and publish it",
+            "licenses at a high level",
+            "InnerSource: open source practices inside a company with internal repositories",
+            "maintainer and contributor roles, and good first issue labels",
+            "GitHub Sponsors and FUNDING.yml"
+          ],
+          "show": "a real project's contributing guide, issues labelled good first issue and its Sponsor button.",
+          "exam": [
+            "D7"
+          ],
+          "analogy": "a public library anyone can add books to, and a company library that works the same way but only for staff."
+        },
+        {
+          "ref": "gh-platform.11",
+          "kind": "new",
+          "title": "Your profile and finding projects: profile README, Explore, topics and the Marketplace",
+          "minutes": 5,
+          "after": "Present yourself on GitHub and find projects, actions and apps worth using.",
+          "covers": [
+            "the profile README repository named after your username",
+            "pinned repositories and the contribution graph",
+            "Explore, trending and topics",
+            "stars and lists as bookmarks",
+            "GitHub Marketplace for actions and apps, and the verified creator badge"
+          ],
+          "show": "a profile being built and a topic search leading to a project.",
+          "exam": [
+            "D7",
+            "D1"
+          ]
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Fork vs clone",
+          "Syncing a fork with upstream",
+          "The upstream pull request flow",
+          "Definition of InnerSource",
+          "Internal repository visibility",
+          "GitHub Sponsors and FUNDING.yml",
+          "Profile README requirements",
+          "Topics and Explore",
+          "What the Marketplace offers",
+          "Good first issue labels"
+        ]
+      },
+      "labs": [
+        {
+          "title": "Lab: A profile and a first open source contribution",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "95%",
+          "minutes": 30,
+          "steps": [
+            "Create the repository named after your username and write a short profile README.",
+            "Pin gh900-portfolio on your profile.",
+            "Fork the course practice guestbook repository.",
+            "On a new branch in your fork add your name, then open a pull request upstream following CONTRIBUTING.md.",
+            "Use Sync fork to bring your fork up to date.",
+            "Search the good-first-issue topic, star one project and add it to a list.",
+            "Open a Marketplace action and check its verified creator badge."
+          ],
+          "done_when": "the profile README shows on your profile and your pull request is open on the practice repository.",
+          "cleanup": "delete the fork after the pull request is merged or closed."
+        }
+      ]
+    },
+    {
+      "title": "Exam readiness",
+      "lessons": [
+        {
+          "ref": "core-exam.04",
+          "kind": "reuse",
+          "title": "Answering scenario questions: keywords and elimination",
+          "minutes": 6,
+          "after": "Remove wrong options fast and spot the requirement that decides.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Rapid review: the GH-900 look-alikes",
+          "minutes": 8,
+          "after": "Tell apart every pair of similar features the exam contrasts.",
+          "covers": [
+            "Issues vs Discussions vs wiki",
+            "Codespaces vs github.dev",
+            "fork vs clone vs template",
+            "watch vs star",
+            "branch protection rules vs rulesets",
+            "labels vs milestones vs projects",
+            "public vs secret gist",
+            "personal vs organization vs enterprise accounts and plans"
+          ],
+          "show": "one review table per domain.",
+          "exam": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7"
+          ]
+        },
+        {
+          "ref": null,
+          "kind": "course",
+          "title": "Practice walkthrough: ten exam-style questions reasoned out loud",
+          "minutes": 8,
+          "after": "Apply elimination to GH-900-style questions and explain why each wrong option is wrong.",
+          "covers": [
+            "ten original questions spread across all seven domains",
+            "reading the requirement that decides",
+            "eliminating near-miss answers",
+            "flagging and returning to a question"
+          ],
+          "show": "each question on screen with options struck out one by one.",
+          "exam": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5",
+            "D6",
+            "D7"
+          ]
+        },
+        {
+          "ref": "core-exam.06",
+          "kind": "reuse",
+          "title": "Using mock tests well: review, gap list and retake",
+          "minutes": 4,
+          "after": "Turn mock-test results into the next week's study.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "core-exam.07",
+          "kind": "reuse",
+          "title": "Exam day: online proctoring checklist and time management",
+          "minutes": 4,
+          "after": "Avoid the setup mistakes that end an online exam.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        },
+        {
+          "ref": "core-exam.08",
+          "kind": "reuse",
+          "title": "After you pass: badge, LinkedIn, resume and renewals",
+          "minutes": 4,
+          "after": "Use the certification in a job search and keep it current.",
+          "covers": [],
+          "show": "",
+          "exam": []
+        }
+      ],
+      "quiz": {
+        "focus": [
+          "Distributed version control in a scenario",
+          "Choosing a repository visibility for a company project",
+          "Issue vs discussion for a feature idea",
+          "Picking a merge method for a clean history",
+          "Codespaces vs github.dev for running tests",
+          "What Copilot plan controls an organization gets",
+          "Labels, milestones or a project for a dated release",
+          "The repository role for someone who manages issues but not code",
+          "Fork vs template for starting a new project",
+          "Benefits of InnerSource for a large company"
+        ]
+      },
+      "labs": []
+    }
+  ],
+  "notes": [
+    "Exam domains and weights: taken from the GH-900 study guide as it now appears on Microsoft Learn (seven domains with percentage ranges). I am not certain the ranges, especially Working with repositories and Benefits of the GitHub community, match the current revision. Re-check the study guide and the skills-measured date before recording.",
+    "Exam delivery, passing score, question count, price and renewal rules for GitHub certifications have changed since the move to Microsoft Learn. The videos should point to the official exam page rather than state these numbers.",
+    "Projects (classic) has been sunset for most accounts. Older exam questions may still contrast it with Projects; gh-projects.04 should describe the difference briefly and state the current status from the docs.",
+    "Copilot plans and features (Free, Pro, Pro+, Business, Enterprise, agent features) change often. gh-copilot.01 should describe plan tiers in general terms and link to the plans page.",
+    "GitHub Advanced Security was split into GitHub Secret Protection and GitHub Code Security in 2025. gh-security.03 should check current naming and which features are free on public repositories.",
+    "Fast-changing limits: Codespaces free monthly hours, idle timeout and retention defaults, Actions minutes and Pages availability on private repositories by plan. Point to the docs rather than state exact numbers.",
+    "New shared lessons: 10 (gh-admin.01, gh-admin.02, gh-platform.09, gh-platform.10, gh-platform.11, gh-collab.10, gh-collab.11, gh-projects.04, gh-security.03, gh-copilot.01), slightly above the catalog estimate of 8. gh-admin and gh-copilot have no planned lessons yet, so they start at .01; gh-admin.01 and gh-admin.02 should be reusable by the later GH-100 course, and gh-copilot.01 by GH-300.",
+    "The reuse refs to gh-platform, gh-collab, gh-projects and gh-security are planned by Git and GitHub: Zero to Pro but not yet recorded; minutes are estimates until that course is recorded. If that course publishes first, switch them to recorded with exact titles.",
+    "Labs: all fit a free GitHub account. Solo learners cannot approve their own pull requests, so the ruleset lab uses 0 required approvals. The section 10 lab needs a course practice guestbook repository that accepts pull requests and is reset periodically.",
+    "Size: 11 sections, 58 lessons, about 5 hours of video, 11 quizzes (110 questions) and 9 labs (about 4.5 hours)."
+  ],
+  "source": "generated by claude-opus-5-5"
+}

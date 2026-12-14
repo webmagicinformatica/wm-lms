@@ -1,0 +1,116 @@
+{
+  "section": "Modern development: Actions, Codespaces and Copilot",
+  "title": "Modern development: Actions, Codespaces and Copilot: Section Quiz",
+  "questions": [
+    {
+      "question": "You need to run your project's test suite from a terminal without installing anything on your laptop. Which browser-based option fits?",
+      "options": [
+        "github.dev, because it is a codespace with billing switched off",
+        "github.dev, because it starts a cloud container with a terminal",
+        "A codespace, because it runs on a cloud VM with a terminal",
+        "Either one, because both run your code inside the browser tab"
+      ],
+      "correct_index": 2,
+      "explanation": "A codespace runs on a cloud virtual machine, so it gives you a terminal and compute to run tests. github.dev is a lightweight editor in the browser with no terminal and no compute, so it cannot run your tests."
+    },
+    {
+      "question": "You open a codespace, get distracted and leave the tab open without typing for a long time. What happens?",
+      "options": [
+        "It keeps running and using compute until you close the browser tab",
+        "It stops at the idle timeout; compute ends but storage still counts",
+        "It is deleted at the idle timeout, together with any uncommitted changes",
+        "It keeps running, but compute is not billed while nobody is typing"
+      ],
+      "correct_index": 1,
+      "explanation": "After the idle timeout a codespace stops by itself, so compute use ends, but its storage still counts while it exists. Stopping is not deleting, so your files are not lost; check the current documentation for the default timeout."
+    },
+    {
+      "question": "Your team wants every new codespace for a repository to start with Node.js installed and the same editor extensions. What should you commit to the repository?",
+      "options": [
+        "A workflow file in .github/workflows that installs Node on each push",
+        "A .gitignore entry that keeps local tool versions out of the repository",
+        "A CODEOWNERS file listing the tools each contributor needs to install",
+        "A dev container configuration, such as .devcontainer/devcontainer.json"
+      ],
+      "correct_index": 3,
+      "explanation": "A dev container configuration sets up the environment a codespace is built from, including tools, features and editor extensions. A workflow file runs automation on events like push. It does not configure the codespace you work in."
+    },
+    {
+      "question": "You have uncommitted changes in a codespace and will not use it for a few days. What should you do to keep the work, and what still costs money?",
+      "options": [
+        "Delete it; storage billing stops and the files are kept in your account",
+        "Stop it; the codespace is removed, so storage is no longer billed",
+        "Stop it; the files stay, but storage still counts until it is deleted",
+        "Delete it; uncommitted changes are saved to a new branch automatically"
+      ],
+      "correct_index": 2,
+      "explanation": "Stopping a codespace ends compute use but keeps its files, including uncommitted changes, and storage still counts. Deleting removes the codespace and any work you have not committed and pushed."
+    },
+    {
+      "question": "You want a workflow to run every time someone pushes to the repository. Which part of the workflow file controls this?",
+      "options": [
+        "`on`, with an event such as push",
+        "`jobs`, with a job that is named push",
+        "`steps`, with a step that waits for a push",
+        "`runs-on`, set to the branch you push to"
+      ],
+      "correct_index": 0,
+      "explanation": "The `on` key lists the events that trigger the workflow, such as push or pull_request. `runs-on` chooses the type of runner machine for a job, not when the workflow starts."
+    },
+    {
+      "question": "A teammate saved ci.yml in the root of the repository, and GitHub Actions never runs it. What is the most likely reason?",
+      "options": [
+        "It must be saved in the .github/workflows directory",
+        "Its file name must be workflow.yml for GitHub to detect it",
+        "It must be turned on in the repository's Pages settings",
+        "It must be saved in a separate repository named .github"
+      ],
+      "correct_index": 0,
+      "explanation": "GitHub Actions only picks up workflow files stored in the repository's .github/workflows directory, and any file name ending in .yml or .yaml works there. An organization's .github repository holds default community health files and does not run the workflows of other repositories."
+    },
+    {
+      "question": "A job has one step with `uses: actions/checkout@v4` and another with `run: npm test`. What is the difference between the two steps?",
+      "options": [
+        "`uses` runs shell commands; `run` calls an action from the Marketplace",
+        "`uses` needs a self-hosted runner; `run` needs a GitHub-hosted one",
+        "`uses` picks the runner; `run` lists the commands for every job",
+        "`uses` runs a reusable action; `run` runs shell commands on the runner"
+      ],
+      "correct_index": 3,
+      "explanation": "A `uses` step runs a reusable action, such as checkout, while a `run` step runs shell commands directly on the runner. The first option swaps the two keywords, which is an easy mistake to make."
+    },
+    {
+      "question": "Your workflows use standard GitHub-hosted runners. How is their usage treated in a public repository compared with a private one?",
+      "options": [
+        "Both draw on included minutes, and public ones also pay for storage",
+        "Free for public repositories; private ones use included minutes",
+        "Free for private repositories; public ones are billed per minute",
+        "Free for both, because GitHub-hosted runners are never billed"
+      ],
+      "correct_index": 1,
+      "explanation": "Standard GitHub-hosted runners are free for public repositories. Private repositories use the minutes included in the account's plan, and extra use is billed. Check the current pricing page for the amounts."
+    },
+    {
+      "question": "Your company wants to decide which employees get Copilot, set usage policies and exclude certain files from Copilot. Which kind of plan fits?",
+      "options": [
+        "Copilot Pro, bought by each developer on a personal account",
+        "An organization plan, such as Copilot Business or Enterprise",
+        "Any plan, since policies are set in each repository's settings",
+        "Copilot Free, which each developer turns on in personal settings"
+      ],
+      "correct_index": 1,
+      "explanation": "Business and Enterprise plans let an organization assign seats and control policies and content exclusions centrally. Individual plans like Free and Pro are managed by each person, so the company cannot control them."
+    },
+    {
+      "question": "Copilot suggests a complete function that looks correct. What is the responsible next step?",
+      "options": [
+        "Review it and run your tests, as you would with a colleague's code",
+        "Accept it if no public code match is flagged, because it is then correct",
+        "Accept it, since Copilot checks that suggestions compile and pass tests",
+        "Reject it, because code from an AI tool can never be committed"
+      ],
+      "correct_index": 0,
+      "explanation": "Copilot has read a lot of code but does not know your requirements, so you review and test every suggestion before you keep it. The duplicate-detection filter only deals with matches to public code. It does not check whether the code is correct."
+    }
+  ]
+}

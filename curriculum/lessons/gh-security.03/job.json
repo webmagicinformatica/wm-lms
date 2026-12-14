@@ -1,0 +1,539 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-261ca7c7b941",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Code scanning with CodeQL, security policies and the Security tab",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Code scanning with CodeQL, security policies and the Security tab",
+    "description": "You will learn what a GitHub repository's Security tab shows and how CodeQL default setup scans your code and flags problems on pull requests before they merge. You will also see how a SECURITY.md policy, private vulnerability reporting and repository security advisories give people a safe way to report issues, and which features are free on public repositories.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHub #CodeQL #AppSec #WebMagicInformatica",
+    "tags": [
+      "CodeQL default setup",
+      "GitHub code scanning",
+      "private vulnerability reporting",
+      "SECURITY.md security policy",
+      "repository security advisories",
+      "GitHub Security tab",
+      "GitHub Code Security",
+      "GitHub Secret Protection",
+      "GitHub security features",
+      "application security basics",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-codeql-security-tab",
+    "title": "Code scanning with CodeQL, security policies and the Security tab",
+    "subtitle": "Find problems in your code, and give people a safe way to report them",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Someone finds a way to read other people's data in your project. Where do they tell you, without telling the whole internet first?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "And could you have caught the bug yourself, before it was ever merged? A repository's Security tab answers both questions."
+      },
+      {
+        "id": "s1",
+        "scene": "tab",
+        "emo": "calm",
+        "text": "Open any repository and you'll see a tab called Security, in the row of tabs near the top."
+      },
+      {
+        "id": "s2",
+        "scene": "tab",
+        "emo": "calm",
+        "text": "Its overview page shows which security features are turned on, with links to set up the rest."
+      },
+      {
+        "id": "s3",
+        "scene": "tab",
+        "emo": "calm",
+        "text": "It also holds the security policy, and the advisories you publish about vulnerabilities in your own project."
+      },
+      {
+        "id": "s4",
+        "scene": "tab",
+        "emo": "calm",
+        "text": "Then come the alert lists: Dependabot alerts for vulnerable dependencies, code scanning alerts for your own code, and secret scanning alerts for leaked credentials."
+      },
+      {
+        "id": "s5",
+        "scene": "tab",
+        "emo": "calm",
+        "text": "On a public repository, the policy and published advisories are visible to everyone. The alert lists are shown only to people with suitable permissions."
+      },
+      {
+        "id": "c1",
+        "scene": "codeql",
+        "emo": "calm",
+        "text": "Code scanning analyses your source code to find security vulnerabilities and coding errors. On GitHub, the engine behind it is CodeQL.",
+        "say": "Code scanning analyses your source code to find security vulnerabilities and coding errors. On GitHub, the engine behind it is Code Q L."
+      },
+      {
+        "id": "c2",
+        "scene": "codeql",
+        "emo": "calm",
+        "text": "With default setup, you don't write any configuration. GitHub detects your languages and runs the scan for you with GitHub Actions."
+      },
+      {
+        "id": "c3",
+        "scene": "codeql",
+        "emo": "calm",
+        "text": "CodeQL first builds a database from your code, then runs queries against it, looking for patterns like untrusted input reaching a database query.",
+        "say": "Code Q L first builds a database from your code, then runs queries against it, looking for patterns like untrusted input reaching a database query."
+      },
+      {
+        "id": "c4",
+        "scene": "codeql",
+        "emo": "calm",
+        "text": "Each match becomes an alert, with a severity, the file and line, and often the path the data took."
+      },
+      {
+        "id": "c5",
+        "scene": "codeql",
+        "emo": "calm",
+        "text": "Scans run on pushes to the default branch and protected branches, on pull requests to them, and on a weekly schedule."
+      },
+      {
+        "id": "c6",
+        "scene": "codeql",
+        "emo": "calm",
+        "text": "If you need more control, advanced setup adds a workflow file to your repository that you edit and maintain yourself."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's how it plays out. An admin opens Settings, then the code security page, and for CodeQL analysis chooses Set up, then Default.",
+        "say": "Here's how it plays out. An admin opens Settings, then the code security page, and for Code Q L analysis chooses Set up, then Default."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Later, a teammate opens a pull request that builds a database query by joining text from a web request. The CodeQL check runs on that pull request.",
+        "say": "Later, a teammate opens a pull request that builds a database query by joining text from a web request. The Code Q L check runs on that pull request."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The problem appears as an annotation right on the changed line, in the Files changed view, before anything is merged."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The author switches to a parameterised query. The next scan no longer finds the problem, so the alert closes."
+      },
+      {
+        "id": "e5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "If an alert is a false positive, or only affects test code, you can dismiss it with a reason instead. Then the pull request can merge."
+      },
+      {
+        "id": "p1",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "Now the reporting side. A file called SECURITY.md is your security policy. It can live in the root, the docs folder, or the .github folder.",
+        "say": "Now the reporting side. A file called security dot M D is your security policy. It can live in the root, the docs folder, or the dot github folder."
+      },
+      {
+        "id": "p2",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "It tells people which versions still get security fixes, and how to report a problem."
+      },
+      {
+        "id": "p3",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "The most important instruction is simple: please don't open a public issue. Use private vulnerability reporting instead."
+      },
+      {
+        "id": "p4",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "When a repository admin enables private vulnerability reporting, the Security tab offers visitors a Report a vulnerability option."
+      },
+      {
+        "id": "p5",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "A report creates a draft advisory that only the reporter and the maintainers can see. Nothing is public until you decide."
+      },
+      {
+        "id": "a1",
+        "scene": "advisory",
+        "emo": "calm",
+        "text": "That draft is a repository security advisory. Admins can also create one themselves when they find a problem."
+      },
+      {
+        "id": "a2",
+        "scene": "advisory",
+        "emo": "calm",
+        "text": "Inside the advisory, you can work on a fix in a temporary private fork, so the patch isn't visible before it's ready."
+      },
+      {
+        "id": "a3",
+        "scene": "advisory",
+        "emo": "calm",
+        "text": "You can request a CVE identifier, which is a standard public ID for the vulnerability.",
+        "say": "You can request a C V E identifier, which is a standard public I D for the vulnerability."
+      },
+      {
+        "id": "a4",
+        "scene": "advisory",
+        "emo": "calm",
+        "text": "Then you publish. The advisory appears on your Security tab and in the GitHub Advisory Database, which can lead to Dependabot alerts for projects that depend on yours."
+      },
+      {
+        "id": "m1",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "So what does all this cost? On public repositories, code scanning and secret scanning are free."
+      },
+      {
+        "id": "m2",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "For private repositories owned by an organization, you need paid products: GitHub Code Security for code scanning, and GitHub Secret Protection for secret scanning."
+      },
+      {
+        "id": "m3",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "Dependabot alerts and security updates work on every repository at no extra cost. Check the current pricing page for plan details."
+      },
+      {
+        "id": "m4",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "And for an organization, the security overview gives one view of alerts and feature coverage across all its repositories."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your team wants CodeQL to scan a public repository, and nobody wants to write or maintain a workflow file. What should you turn on?",
+        "say": "Quick question. Your team wants Code Q L to scan a public repository, and nobody wants to write or maintain a workflow file. What should you turn on?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Code scanning default setup. GitHub picks the languages and the schedule for you, while advanced setup adds a workflow file you have to maintain."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the Security tab brings together the overview, the policy, advisories and the alert lists."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "CodeQL default setup scans your code with no workflow file, and shows new problems on pull requests before they merge.",
+        "say": "Code Q L default setup scans your code with no workflow file, and shows new problems on pull requests before they merge."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A security policy and private vulnerability reporting give people a safe way to tell you about problems."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And these scanning features are free on public repositories, while private ones need the paid security products."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a small public repository: turn on default setup, add a security policy, and open the Security tab to see what it finds."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Code scanning with CodeQL, security policies and the Security tab",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "tab",
+        "template": "bullets",
+        "title": "The Security tab at a glance",
+        "items": [
+          "**Overview**: which features are on",
+          "Security **policy** and **advisories**",
+          "**Alerts**: Dependabot, code scanning, secrets",
+          "Alert lists need the **right access**"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "overview",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "policy",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "alert",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "permissions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "codeql",
+        "template": "diagram",
+        "title": "How CodeQL default setup works",
+        "items": [
+          "Push or pull request -> GitHub Actions: triggers a scan",
+          "GitHub Actions -> CodeQL database: builds",
+          "CodeQL database -> Queries: look for patterns",
+          "Queries -> Alerts"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "Actions",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "builds",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "queries",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "alert",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "diagram",
+        "title": "A risky pull request, caught early",
+        "items": [
+          "Pull request -> CodeQL check",
+          "CodeQL check -> Annotation in Files changed",
+          "Annotation in Files changed -> Fix or dismiss",
+          "Fix or dismiss -> Merge"
+        ],
+        "cues": [
+          {
+            "line": "e2",
+            "keyword": "check",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "annotation",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "switches",
+            "action": "show"
+          },
+          {
+            "line": "e5",
+            "keyword": "merge",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "policy",
+        "template": "code",
+        "title": "A security policy: SECURITY.md",
+        "items": [
+          "Lives in the root, `docs` or `.github`",
+          "**Private vulnerability reporting**: an admin enables it"
+        ],
+        "code": "# Security policy\n\n## Supported versions\nOnly the latest release receives security fixes.\n\n## Reporting a vulnerability\nPlease do not open a public issue.\nUse \"Report a vulnerability\" on the Security tab.",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "policy",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "versions",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "public",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "advisory",
+        "template": "diagram",
+        "title": "From private report to published advisory",
+        "items": [
+          "Private report -> Draft advisory",
+          "Draft advisory -> Private fork: fix together",
+          "Private fork -> CVE ID: request",
+          "CVE ID -> Published advisory",
+          "Published advisory -> GitHub Advisory Database"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "draft",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "fork",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "request",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "publish",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "Database",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "plans",
+        "template": "compare",
+        "title": "Public vs private repositories",
+        "items": [
+          "Public repository | Private repository",
+          "Code scanning: free | Needs GitHub Code Security",
+          "Secret scanning: free | Needs GitHub Secret Protection",
+          "Dependabot alerts: free | Dependabot alerts: free"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "code",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Protection",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "Dependabot",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You want CodeQL on a public repository without maintaining a workflow file. What do you turn on?",
+        "items": [
+          "Advanced setup with a CodeQL workflow",
+          "Code scanning default setup",
+          "Dependabot version updates",
+          "Private vulnerability reporting"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "default",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Security tab: overview, policy, advisories, **alerts**",
+          "**CodeQL** default setup: no workflow file needed",
+          "New problems show on **pull requests** before merge",
+          "**SECURITY.md** plus private vulnerability reporting",
+          "Free on **public** repos; paid products for private"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "overview",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "safe",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "free",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

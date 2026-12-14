@@ -1,0 +1,494 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-61f92c8dac03",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Git terms the exam expects you to know",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Git terms the exam expects you to know | GitHub Foundations (GH-900) Exam Prep",
+    "description": "Learn the Git terms the GH-900 exam expects, each in one clear sentence: distributed version control, repository, commit, branch, HEAD, remote and origin. You will also see how clone differs from fork, fetch from pull and merge from rebase, and what a pull request adds on top of Git.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #GH900 #WebMagicInformatica",
+    "tags": [
+      "Git terms for GH-900",
+      "git fetch vs git pull",
+      "clone vs fork",
+      "merge vs rebase",
+      "what is HEAD in Git",
+      "distributed version control",
+      "GitHub Foundations exam",
+      "GitHub pull request",
+      "Git basics",
+      "GitHub for beginners",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-foundations-gh-900-git-terms",
+    "title": "Git terms the exam expects you to know",
+    "subtitle": "A one-sentence glossary built on a simple commit graph",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "An exam question asks you the difference between fetch and pull, or between a clone and a fork. The words sound close, and the options are written to look alike."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll build a small glossary of the Git terms the exam expects, one sentence each, on top of a simple picture of commits."
+      },
+      {
+        "id": "d1",
+        "scene": "distributed",
+        "emo": "calm",
+        "text": "Start with the big idea. In centralised version control, such as Subversion, one server holds the history, and each person works on a copy of the files."
+      },
+      {
+        "id": "d2",
+        "scene": "distributed",
+        "emo": "calm",
+        "text": "Git is distributed. Every clone holds the full history, so you can commit, branch and read the log without a network connection."
+      },
+      {
+        "id": "d3",
+        "scene": "distributed",
+        "emo": "calm",
+        "text": "Think of a shared photo album where everyone keeps a full copy of the whole album."
+      },
+      {
+        "id": "d4",
+        "scene": "distributed",
+        "emo": "calm",
+        "text": "People add new pages, and the old pages stay as they were. Sharing work means swapping the new pages with each other."
+      },
+      {
+        "id": "g1",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "A repository is your project's files plus that full history, which Git keeps in a hidden folder called dot git.",
+        "cap": "A repository is your project's files plus that full history, which Git keeps in a hidden folder called .git."
+      },
+      {
+        "id": "g2",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "A commit is a snapshot of your tracked files at one moment, with an author, a message and a link to the commit before it."
+      },
+      {
+        "id": "g3",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "Each commit gets a unique ID, a hash often called the SHA. Commits are like album pages: you add new ones rather than editing old ones.",
+        "say": "Each commit gets a unique I D, a hash often called the S H A. Commits are like album pages: you add new ones rather than editing old ones."
+      },
+      {
+        "id": "g4",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "A branch is not a copy of your files. It's a movable label that points at one commit, and it moves forward when you commit on it."
+      },
+      {
+        "id": "g5",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "That's why creating a branch is instant. A new branch called feature simply points at the same commit as main."
+      },
+      {
+        "id": "g6",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "And HEAD tells Git where you are. It usually points at the branch you have checked out, so your next commit lands there.",
+        "say": "And head tells Git where you are. It usually points at the branch you have checked out, so your next commit lands there."
+      },
+      {
+        "id": "r1",
+        "scene": "remotes",
+        "emo": "calm",
+        "text": "Now bring in other copies. A remote is a named link to another copy of the repository, usually on GitHub."
+      },
+      {
+        "id": "r2",
+        "scene": "remotes",
+        "emo": "calm",
+        "text": "When you clone, Git copies the whole repository and names that source origin. Running git remote dash v shows the URL it uses to fetch and push.",
+        "cap": "When you clone, Git copies the whole repository and names that source origin. Running git remote -v shows the URL it uses to fetch and push."
+      },
+      {
+        "id": "r3",
+        "scene": "remotes",
+        "emo": "calm",
+        "text": "Git fetch downloads new commits from origin and updates origin slash main, but it does not touch your own branch or your files.",
+        "cap": "Git fetch downloads new commits from origin and updates origin/main, but it does not touch your own branch or your files."
+      },
+      {
+        "id": "r4",
+        "scene": "remotes",
+        "emo": "calm",
+        "text": "You can then compare. This log lists the commits that arrived on origin that your main doesn't have yet."
+      },
+      {
+        "id": "r5",
+        "scene": "remotes",
+        "emo": "calm",
+        "text": "Git pull is a fetch followed by an integrate step. That step is a merge, or a rebase if you choose that in your settings."
+      },
+      {
+        "id": "c1",
+        "scene": "clonefork",
+        "emo": "calm",
+        "text": "Two pairs trip people up. First, clone and fork. A clone is a Git operation that puts a full copy of a repository on your computer."
+      },
+      {
+        "id": "c2",
+        "scene": "clonefork",
+        "emo": "calm",
+        "text": "A fork is a GitHub feature. It copies someone else's repository into your own account, and it stays linked to the original."
+      },
+      {
+        "id": "c3",
+        "scene": "clonefork",
+        "emo": "calm",
+        "text": "You fork when you can't push to a project but want to propose changes. Then you clone your fork to work on it locally."
+      },
+      {
+        "id": "m1",
+        "scene": "mergerebase",
+        "emo": "calm",
+        "text": "Second, merge and rebase. A merge joins two branches, and when both have moved on, it adds a merge commit with two parents."
+      },
+      {
+        "id": "m2",
+        "scene": "mergerebase",
+        "emo": "calm",
+        "text": "A rebase replays your commits on top of another branch. Git writes them as new commits with new IDs, which gives a straight, linear history.",
+        "say": "A rebase replays your commits on top of another branch. Git writes them as new commits with new I Ds, which gives a straight, linear history."
+      },
+      {
+        "id": "m3",
+        "scene": "mergerebase",
+        "emo": "calm",
+        "text": "So merge keeps history as it happened, and rebase tidies it. Avoid rebasing commits that other people already have."
+      },
+      {
+        "id": "p1",
+        "scene": "pr",
+        "emo": "calm",
+        "text": "Last, the pull request. Git itself has no pull requests. They are a GitHub feature built on top of branches."
+      },
+      {
+        "id": "p2",
+        "scene": "pr",
+        "emo": "calm",
+        "text": "A pull request proposes merging one branch into another, usually into main."
+      },
+      {
+        "id": "p3",
+        "scene": "pr",
+        "emo": "calm",
+        "text": "Around that proposal, GitHub adds a discussion, line-by-line review comments and status checks from automated tests."
+      },
+      {
+        "id": "p4",
+        "scene": "pr",
+        "emo": "calm",
+        "text": "When reviewers approve and the checks pass, someone merges it, and GitHub records the merge in the history."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You want to see what your teammates pushed to origin, without changing your own branch or your files. Which command fits?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Git fetch. It downloads the new commits and updates origin slash main, but leaves your branch alone. Pull would also integrate them.",
+        "cap": "Git fetch. It downloads the new commits and updates origin/main, but leaves your branch alone. Pull would also integrate them."
+      },
+      {
+        "id": "rc1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, Git is distributed, and every clone carries the full history."
+      },
+      {
+        "id": "rc2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A commit is a snapshot, a branch is a pointer to a commit, and HEAD marks where you are.",
+        "say": "A commit is a snapshot, a branch is a pointer to a commit, and head marks where you are."
+      },
+      {
+        "id": "rc3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Fetch only downloads, while pull also integrates. And forks and pull requests are GitHub features, not Git commands."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at GitHub account types and plans: personal, organization and enterprise."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Git terms the exam expects you to know",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "distributed",
+        "template": "bullets",
+        "title": "Distributed vs centralised",
+        "items": [
+          "**Centralised**: one server holds the history",
+          "**Distributed**: every clone has the full history",
+          "Like a shared **photo album** everyone copies",
+          "New pages are **added**, old ones stay"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "centralised",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "distributed",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "photo",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "add",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "graph",
+        "template": "diagram",
+        "title": "Commits, branches and HEAD",
+        "items": [
+          "Commit 1 -> Commit 2 -> Commit 3",
+          "main -> Commit 3: points to",
+          "feature -> Commit 3: new branch",
+          "HEAD -> main: you are here"
+        ],
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "snapshot",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "label",
+            "action": "show"
+          },
+          {
+            "line": "g5",
+            "keyword": "feature",
+            "action": "show"
+          },
+          {
+            "line": "g6",
+            "keyword": "HEAD",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "remotes",
+        "template": "code",
+        "title": "Remotes, origin, fetch and pull",
+        "items": [
+          "`origin`: the remote you cloned from",
+          "`fetch` downloads; `pull` also integrates"
+        ],
+        "code": "git clone https://github.com/my-org/octo-app.git\ncd octo-app\ngit remote -v\n\ngit fetch origin\ngit log --oneline main..origin/main\n\ngit pull",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "r2",
+            "keyword": "clone",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "fetch",
+            "action": "show"
+          },
+          {
+            "line": "r5",
+            "keyword": "pull",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "clonefork",
+        "template": "compare",
+        "title": "Clone vs fork",
+        "items": [
+          "Clone | Fork",
+          "Git operation | GitHub feature",
+          "Copy on your computer | Copy in your GitHub account",
+          "Works with any Git server | Linked to the original repo"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "operation",
+            "action": "show"
+          },
+          {
+            "line": "c1",
+            "keyword": "computer",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "linked",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "mergerebase",
+        "template": "compare",
+        "title": "Merge vs rebase",
+        "items": [
+          "Merge | Rebase",
+          "Joins two branches | Replays your commits on top",
+          "May add a merge commit | Writes new commits, new IDs",
+          "Keeps history as it happened | Gives a linear history"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "joins",
+            "action": "show"
+          },
+          {
+            "line": "m1",
+            "keyword": "parents",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "linear",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "pr",
+        "template": "bullets",
+        "title": "What a pull request adds",
+        "items": [
+          "A **GitHub** feature, not a Git command",
+          "Proposes merging one **branch** into another",
+          "Adds **discussion** and review comments",
+          "Shows **checks**, then merges when ready"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "feature",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "proposes",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "discussion",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "checks",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You want to see what teammates pushed to origin without changing your branch or files. Which command?",
+        "items": [
+          "git pull",
+          "git fetch",
+          "git clone",
+          "git merge"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "fetch",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Git is **distributed**: every clone has full history",
+          "A **branch** is a pointer; **HEAD** marks where you are",
+          "**Fetch** downloads; **pull** also integrates",
+          "**Forks** and **pull requests** are GitHub features"
+        ],
+        "cues": [
+          {
+            "line": "rc1",
+            "keyword": "distributed",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "Fetch",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "forks",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: GitHub account types and plans"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

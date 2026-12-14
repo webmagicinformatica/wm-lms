@@ -1,0 +1,28 @@
+{
+  "key": "gh-projects.04",
+  "title": "Project workflows, insights and Projects classic",
+  "shared": true,
+  "first_course": "github-foundations-gh-900-exam-prep",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "GitHub Projects can update itself: built-in workflows move closed and merged items to Done, auto-add pulls in matching issues and auto-archive clears old ones. You will also see how iteration fields model sprints, how draft issues become real issues, and how insights charts such as burn-up show progress. Finally, you will learn how organization project templates work and how Projects differs from the sunset Projects (classic).",
+    "hashtags": [
+      "GitHub",
+      "GitHubProjects",
+      "GH900"
+    ],
+    "tags": [
+      "GitHub Projects workflows",
+      "GitHub Projects auto-add",
+      "GitHub Projects insights burn-up chart",
+      "GitHub Projects iteration field",
+      "draft issues GitHub",
+      "Projects classic vs Projects",
+      "GH-900 project management",
+      "GitHub Foundations exam",
+      "GitHub project management",
+      "WebMagic Informatica"
+    ]
+  }
+}

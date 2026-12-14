@@ -1,0 +1,116 @@
+{
+  "section": "The GH-900 exam and your study plan",
+  "title": "The GH-900 exam and your study plan: Section Quiz",
+  "questions": [
+    {
+      "question": "While working through the exam, you reach a question that ends with the instruction \"Choose two.\" What does this tell you?",
+      "options": [
+        "You need to select exactly two of the options",
+        "The question is unscored and used only for research",
+        "Only the first option you select will be scored",
+        "You can pick any number of options you think apply"
+      ],
+      "correct_index": 0,
+      "explanation": "A \"Choose two\" question is a multiple-answer item, so it expects exactly two selected options. Picking as many options as you like is tempting, but you should give the number of answers the question asks for."
+    },
+    {
+      "question": "Your score report shows a scaled score rather than a simple count. What does scaling mean?",
+      "options": [
+        "Your score is the exact percentage of questions you answered right",
+        "Raw results are mapped to a common scale across exam versions",
+        "Your score is adjusted by how other candidates did that same day",
+        "Your score counts only the questions you answered in order"
+      ],
+      "correct_index": 1,
+      "explanation": "Scaling converts raw results to a common scale so that different versions of the exam can be compared fairly. It is not simply the percentage of correct answers, which is the most common misunderstanding."
+    },
+    {
+      "question": "You book the exam as an online proctored session from home. Which preparation matters most?",
+      "options": [
+        "Run the system check and prepare a quiet, clear private room",
+        "Install a screen recorder so you can review your answers later",
+        "Keep the study guide open on a second monitor for quick reference",
+        "Travel early to the nearest test centre with your printed booking"
+      ],
+      "correct_index": 0,
+      "explanation": "Online proctoring needs a working computer that passes the system check and a quiet, private room with a clear desk. Reference material on a second screen is not allowed, and travelling to a test centre applies only to the other delivery option."
+    },
+    {
+      "question": "You do not pass on your first attempt. What is true in general about retaking the exam?",
+      "options": [
+        "You must wait a full year before you can book another attempt",
+        "You can retake straight away, as many times as you like",
+        "You must first pass a different, more basic exam",
+        "You can retake after a waiting period set by the exam policy"
+      ],
+      "correct_index": 3,
+      "explanation": "Retakes are allowed, but the exam policy sets waiting periods between attempts, so check the current rules on the official exam page. Unlimited immediate retakes are not how certification retake policies work."
+    },
+    {
+      "question": "According to the current GH-900 study guide, which domain carries the highest weight on the exam?",
+      "options": [
+        "Privacy, security and administration",
+        "Collaboration features",
+        "Introduction to Git and GitHub",
+        "Modern development"
+      ],
+      "correct_index": 1,
+      "explanation": "Collaboration features carries the largest range, about 25 to 30 percent. Introduction to Git and GitHub is close behind at about 20 to 25 percent, which makes it the most tempting wrong answer."
+    },
+    {
+      "question": "You have about 30 hours to study. The Collaboration features domain is weighted roughly 25 to 30 percent. About how much study time should it get?",
+      "options": [
+        "About 3 hours, the same as a smaller domain",
+        "About 8 hours, roughly a quarter of your time",
+        "About 4 hours, an equal share of seven domains",
+        "About 15 hours, half of your total study time"
+      ],
+      "correct_index": 1,
+      "explanation": "Twenty-five to thirty percent of 30 hours is roughly 7.5 to 9 hours, so about 8 hours matches the weight. Splitting time equally across seven domains ignores the weights the exam guide gives you."
+    },
+    {
+      "question": "An exam objective says you should understand how a pull request can close an issue automatically. What is the best way to study it?",
+      "options": [
+        "Read forum posts about it and skip the hands-on practice entirely",
+        "Memorise the objective's wording until you can recite it from memory",
+        "Merge a test pull request that says Closes #N and check the issue",
+        "Watch the related video twice at a faster speed and move on"
+      ],
+      "correct_index": 2,
+      "explanation": "Turning an objective into a small hands-on task shows you exactly how the feature behaves, which is what scenario questions test. Memorising the objective's wording does not prepare you to recognise the feature in a situation."
+    },
+    {
+      "question": "You work full-time and have 30 days before your exam. Which plan is the most realistic?",
+      "options": [
+        "Read all the lessons first and leave labs and mock tests to the end",
+        "Take a week of leave and cover every domain in five long days",
+        "Short weekday sessions, labs at weekends and a final review week",
+        "Study only on the final weekend, when you can focus for long hours"
+      ],
+      "correct_index": 2,
+      "explanation": "Short, regular weekday sessions fit around a job, weekends give time for longer labs, and a final week leaves room for review and mock tests. Cramming everything into the last weekend leaves no time to find and fix gaps."
+    },
+    {
+      "question": "When is a sensible time to book your GH-900 exam date?",
+      "options": [
+        "Early in your plan, so the date gives you a fixed deadline",
+        "Not until the study guide publishes its next revision",
+        "Only after you score full marks on every mock test you take",
+        "The evening before, once you feel completely ready"
+      ],
+      "correct_index": 0,
+      "explanation": "Booking early turns your study plan into a commitment with a real deadline, and you can check the current rescheduling rules if you need to move it. Waiting for perfect mock scores often means the exam never gets booked."
+    },
+    {
+      "question": "A learner needs to run a project's tests in a terminal from the browser, without installing anything locally. Which feature fits?",
+      "options": [
+        "A gist, cloned and edited in the browser",
+        "GitHub Pages, published from the main branch",
+        "github.dev, opened by pressing the full stop key",
+        "A codespace, opened from the Code button"
+      ],
+      "correct_index": 3,
+      "explanation": "A codespace is a full development environment with compute and a terminal, so it can run tests. github.dev looks similar because it is also a browser editor, but it has no terminal and cannot run code."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "section": "Git fundamentals",
+  "title": "Git fundamentals: Section Quiz",
+  "questions": [
+    {
+      "question": "A developer is on a long flight with no internet access. Her project uses Git, a distributed version control system. What can she still do with her local repository?",
+      "options": [
+        "Browse the history, but not create any new commits while offline",
+        "Edit files, but every commit must wait for the central server",
+        "Commit changes and browse the full history on her own machine",
+        "Nothing, because the repository only exists on the hosting service"
+      ],
+      "correct_index": 2,
+      "explanation": "In distributed version control, every clone holds the full repository and history, so committing and reading the log work offline. Waiting for a central server describes centralised version control, not Git."
+    },
+    {
+      "question": "You run git commit after staging some changes. What does Git store in the new commit?",
+      "options": [
+        "A copy of every edited file in the working tree, staged or not",
+        "A snapshot of staged files, with author, message and parent",
+        "The whole project folder, including untracked and ignored files",
+        "Only the list of lines that changed since the previous commit"
+      ],
+      "correct_index": 1,
+      "explanation": "Git thinks in snapshots: a commit records the state of the staged files plus metadata such as the author, the message and its parent commit. It does not store a list of changed lines, which is the common misconception about diffs."
+    },
+    {
+      "question": "You edited three files, but only two of them belong in your next commit. What is the simplest way to commit just those two?",
+      "options": [
+        "Commit all three files and undo the third one afterwards",
+        "Run git add on the two files, then run git commit",
+        "Run git commit, then git diff to remove the third file",
+        "Create a new branch for each file before you commit"
+      ],
+      "correct_index": 1,
+      "explanation": "The staging area exists so you can choose exactly what goes into the next commit: stage the two files with git add and the third stays out. Committing everything and undoing it later adds noise to the history instead of using the staging area."
+    },
+    {
+      "question": "A colleague says, \"We can't use Git on this project because we don't have a GitHub account.\" Which statement corrects them?",
+      "options": [
+        "Git works on its own; GitHub is a service that hosts repositories",
+        "Git and GitHub are two names for the same version control tool",
+        "Git cannot create commits until you sign in to a GitHub account",
+        "GitHub is the command line tool and Git is the website built on it"
+      ],
+      "correct_index": 0,
+      "explanation": "Git is version control software that runs on your own machine without any account; GitHub is a platform that hosts Git repositories and adds collaboration features. Treating them as the same tool is the usual mix-up."
+    },
+    {
+      "question": "You want to contribute to an open source project on GitHub where you have no write access. You need your own copy on GitHub that you can push to and then open a pull request from. What should you do first?",
+      "options": [
+        "Fork it, so you get your own copy under your GitHub account",
+        "Clone it, so GitHub creates a copy under your own account",
+        "Fetch it, so the project's branches appear in your account",
+        "Star it, so you can push branches to the original project"
+      ],
+      "correct_index": 0,
+      "explanation": "A fork is a copy of the repository on GitHub under your account, which you can push to and open pull requests from. Cloning only makes a local copy on your machine and creates nothing on GitHub."
+    },
+    {
+      "question": "Your teammates have pushed new commits to the remote. You want to download them and look at them without changing the files on your current branch yet. Which command fits?",
+      "options": [
+        "git pull, which shows remote changes but never edits files",
+        "git clone, which refreshes the remote branches in place",
+        "git push, which compares your branch with the remote copy",
+        "git fetch, which downloads commits without merging them"
+      ],
+      "correct_index": 3,
+      "explanation": "git fetch downloads new commits and updates your remote-tracking branches but leaves your working files alone. git pull is a fetch followed by a merge, so it does change your current branch."
+    },
+    {
+      "question": "You create a new branch in a repository with thousands of files, and it happens instantly. Why is creating a branch so fast?",
+      "options": [
+        "The branch is stored on GitHub, so nothing is copied locally",
+        "Git copies the files in the background after the command ends",
+        "A branch is a movable pointer to a commit, not a file copy",
+        "Git only copies the files that changed since the last commit"
+      ],
+      "correct_index": 2,
+      "explanation": "A branch is just a lightweight, movable pointer to a commit, so creating one copies no files. Copying only changed files is a tempting guess, but Git copies nothing at all when you branch."
+    },
+    {
+      "question": "You branch feature from main and make two commits on feature. Nobody commits to main in the meantime. What happens when you merge feature into main?",
+      "options": [
+        "Git creates a new merge commit on main with two parents",
+        "Git moves main forward to the last feature commit",
+        "Git stops and asks you to resolve a conflict first",
+        "Git rewrites the feature commits so they get new IDs"
+      ],
+      "correct_index": 1,
+      "explanation": "Because main has no new commits, Git can do a fast-forward merge and simply move the main pointer to the tip of feature. A merge commit with two parents is only needed when both branches have new commits."
+    },
+    {
+      "question": "You are on main and merge feature. A file now contains: <<<<<<< HEAD, then the line \"Hello team\", then =======, then \"Hello everyone\", then >>>>>>> feature. Which text came from main?",
+      "options": [
+        "Neither, because Git has already merged both lines into one",
+        "Hello everyone, because the lower section is the current branch",
+        "Hello everyone, because Git always lists the newest change last",
+        "Hello team, because it sits between HEAD and the ======= line"
+      ],
+      "correct_index": 3,
+      "explanation": "The section between <<<<<<< HEAD and ======= is the version from the branch you are on, here main. The section between ======= and >>>>>>> feature is the incoming change from feature."
+    },
+    {
+      "question": "You clone a repository from GitHub and later run git push origin main. What does origin refer to in that command?",
+      "options": [
+        "The short name Git gave to the remote you cloned from",
+        "The local copy of the main branch on your own machine",
+        "The GitHub account of the person who created the repo",
+        "The very first commit in the repository's whole history"
+      ],
+      "correct_index": 0,
+      "explanation": "When you clone, Git names the remote you cloned from origin by default, so git push origin main sends your main branch to that remote. The name has nothing to do with the first commit in the history."
+    }
+  ]
+}

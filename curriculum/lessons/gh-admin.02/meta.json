@@ -1,0 +1,28 @@
+{
+  "key": "gh-admin.02",
+  "title": "Securing access: 2FA, SAML SSO and Enterprise Managed Users",
+  "shared": true,
+  "first_course": "github-foundations-gh-900-exam-prep",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "You will understand how GitHub controls who can sign in, from two-factor authentication methods and recovery codes on a personal account to organizations that require 2FA. You will also see how SAML single sign-on and SCIM connect GitHub to a company's identity provider, how Enterprise Managed Users differ from personal accounts, and where IP allow lists and LDAP fit.",
+    "hashtags": [
+      "GitHub",
+      "GH900",
+      "Security"
+    ],
+    "tags": [
+      "GitHub two-factor authentication",
+      "GitHub SAML single sign-on",
+      "Enterprise Managed Users",
+      "GitHub recovery codes",
+      "SCIM provisioning",
+      "GitHub IP allow list",
+      "GitHub Enterprise Server LDAP",
+      "GH-900 exam",
+      "GitHub security",
+      "GitHub Foundations"
+    ]
+  }
+}

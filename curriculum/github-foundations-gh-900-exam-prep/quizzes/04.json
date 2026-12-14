@@ -1,0 +1,116 @@
+{
+  "section": "Working with repositories",
+  "title": "Working with repositories: Section Quiz",
+  "questions": [
+    {
+      "question": "Your company uses GitHub Enterprise Cloud. A shared tooling repository should be visible to every member of the enterprise but to no one outside it. Which visibility fits best?",
+      "options": [
+        "Internal, visible to members of the enterprise",
+        "Secret, hidden from search but open by link",
+        "Private, then add every employee as a collaborator",
+        "Public, so any signed-in user can find it"
+      ],
+      "correct_index": 0,
+      "explanation": "Internal visibility is designed for repositories that every enterprise member can see while outsiders cannot. Private would work only if you added each person one by one, which does not scale and is not what the scenario asks for."
+    },
+    {
+      "question": "A teammate wants to start a new project from your starter repository's files and folder layout, with a clean history and no link back to your repository. What should you do?",
+      "options": [
+        "Mark the repository as a template repository",
+        "Ask them to fork the repository to their account",
+        "Ask them to clone it and push back to the same remote",
+        "Publish a release so they can download the files"
+      ],
+      "correct_index": 0,
+      "explanation": "A repository created from a template gets the same files and folders but starts with its own fresh history and no connection to the original. A fork keeps the full history and stays linked to the upstream repository, which the teammate does not want."
+    },
+    {
+      "question": "You committed settings.env last week. Today you add settings.env to .gitignore and then edit the file again. What does git status show?",
+      "options": [
+        "An error, because ignored files cannot be committed",
+        "Nothing, because .gitignore now hides the file",
+        "It shows the file as modified, since it is tracked",
+        "The file as deleted from the repository's history"
+      ],
+      "correct_index": 2,
+      "explanation": ".gitignore only affects untracked files, so a file Git already tracks keeps showing changes; you stop tracking it with git rm --cached settings.env. Adding it to .gitignore does not hide it, and the old version stays in history, so any secret in it should be rotated."
+    },
+    {
+      "question": "You want GitHub to detect your repository's license and show it in the About panel. Where do you add the license?",
+      "options": [
+        "In Settings, under the General license option",
+        "As a LICENSE file in the repository root",
+        "In a comment at the top of the README file",
+        "In the About panel's description field"
+      ],
+      "correct_index": 1,
+      "explanation": "GitHub detects a license from a LICENSE file in the repository root, which you can create with the license picker that appears when you name a new file LICENSE. Text in the About description or the README is not detected as the repository's license."
+    },
+    {
+      "question": "Your organization wants every public repository that has no CONTRIBUTING.md of its own to show the same contributing guide. Where should you put the file?",
+      "options": [
+        "In a repository named after the organization",
+        "In each repository's Settings under Features",
+        "In the wiki of the organization's main repository",
+        "In a public repository named .github in the org"
+      ],
+      "correct_index": 3,
+      "explanation": "Default community health files live in a public repository named .github, and GitHub uses them for repositories that do not have their own version. A repository named after the account is the pattern for a personal profile README, not for default health files."
+    },
+    {
+      "question": "A maintainer wants to see a summary of recent activity, the list of contributors and which recommended community files are still missing. Which tab shows all of this?",
+      "options": [
+        "The Actions tab",
+        "The Settings tab",
+        "The Insights tab",
+        "The Security tab"
+      ],
+      "correct_index": 2,
+      "explanation": "The Insights tab includes Pulse for recent activity, Contributors and the Community standards checklist. The Settings tab is where you change configuration, not where you review activity or contributors."
+    },
+    {
+      "question": "You use a library but do not contribute to it. You want a notification only when it publishes a new release. Which watch setting fits?",
+      "options": [
+        "Participating and @mentions only",
+        "Ignore, then subscribe to releases",
+        "All Activity, then filter the inbox",
+        "Custom, with only Releases selected"
+      ],
+      "correct_index": 3,
+      "explanation": "Custom watching lets you pick specific events such as releases and nothing else. All Activity would notify you about every issue, pull request and comment, which is far more than you need."
+    },
+    {
+      "question": "You starred a popular repository last month, but you have received no notifications about its new issues. Why?",
+      "options": [
+        "Stars notify you only about new releases",
+        "A star is a bookmark, not a subscription",
+        "Only maintainers get notified about stars",
+        "Stars send their notifications by email only"
+      ],
+      "correct_index": 1,
+      "explanation": "Starring saves a repository as a bookmark and shows appreciation, but it does not subscribe you to anything; to get notifications you need to watch the repository. Stars do not send release notifications either, by email or on the web."
+    },
+    {
+      "question": "You pushed the tag v1.0.0. Users ask where to find release notes and downloadable files for that version. What should you do?",
+      "options": [
+        "Create a branch named v1.0.0 from the tag",
+        "Publish a GitHub Release from that tag",
+        "Push the tag again with a --notes option",
+        "Add a milestone named v1.0.0 to the repository"
+      ],
+      "correct_index": 1,
+      "explanation": "A tag is a Git reference that marks a commit, while a GitHub Release is built on a tag and adds release notes and downloadable assets. A milestone tracks planned issues and pull requests, not published versions."
+    },
+    {
+      "question": "You shared a link to lines 10 to 20 of a file on the main branch. A month later the link highlights different code. How could you have avoided this?",
+      "options": [
+        "Share a permalink with the commit SHA",
+        "Link to the file's raw view instead",
+        "Add #L10-L20 to the branch link again",
+        "Link to the file's blame view instead"
+      ],
+      "correct_index": 0,
+      "explanation": "A permalink includes the commit SHA, so it always shows the code exactly as it was; you get one with Copy permalink or by pressing y. A link that names the branch follows the branch as it changes, even when it includes a line range."
+    }
+  ]
+}
