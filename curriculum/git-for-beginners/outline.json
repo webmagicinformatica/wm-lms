@@ -142,21 +142,50 @@
       },
       "labs": [
         {
-          "title": "Lab: Set up your accounts and your Git environment",
+          "title": "Lab: Create and secure your GitHub account",
           "env": "codespaces",
           "where": "GitHub UI and Codespaces",
-          "ui_share": "60%",
-          "minutes": 25,
+          "ui_share": "100%",
+          "minutes": 12,
+          "after_lesson": 3,
           "steps": [
             "Create a free GitHub account (or sign in) and turn on two-factor authentication.",
             "Settings, then Emails: turn on \"Keep my email addresses private\" and copy your noreply address.",
-            "Create your own `my-site` repository from the course template repository.",
+            "Turn on \"Block command line pushes that expose my email\".",
+            "Create your own `my-site` repository from the course template repository."
+          ],
+          "done_when": "your account security page shows 2FA enabled, your noreply address is saved, and `my-site` exists with the template's files.",
+          "cleanup": "none; keep the account, settings and `my-site`."
+        },
+        {
+          "title": "Lab: Configure Git in a Codespace",
+          "env": "codespaces",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "40%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
             "Open `my-site` in a Codespace from the green Code button.",
             "In the terminal, set `user.name`, `user.email` (noreply), `init.defaultBranch` and `core.editor`.",
-            "Run `git config --list --show-origin` and find where each value lives.",
-            "Run `ls -la` and find the `.git` folder."
+            "Read each value back and check `git var GIT_AUTHOR_IDENT`.",
+            "Open the global config with `git config --global --edit`."
           ],
-          "done_when": "`git config --global --list` shows your name, noreply email and default branch, and your account security page shows 2FA enabled.",
+          "done_when": "`git config --global --list` shows your name, noreply email, default branch and editor.",
+          "cleanup": "stop the Codespace (keep it: the next lab uses it)."
+        },
+        {
+          "title": "Lab: Find where Git keeps your settings and history",
+          "env": "codespaces",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "10%",
+          "minutes": 8,
+          "after_lesson": 5,
+          "steps": [
+            "Run `git config --list --show-origin --show-scope` and find where each value lives.",
+            "Set a local `user.name`, see it win over the global one, then unset it.",
+            "Run `ls -la` and find the `.git` folder; read `.git/HEAD`."
+          ],
+          "done_when": "`git config --show-origin user.name` shows your real name from the global file and `cat .git/HEAD` prints `ref: refs/heads/main`.",
           "cleanup": "stop the Codespace (github.com/codespaces, then Stop)."
         }
       ]
@@ -264,19 +293,49 @@
       },
       "labs": [
         {
-          "title": "Lab: Build a clean history for the sample website",
+          "title": "Lab: Stage part of a file and write focused commits",
           "env": "codespaces",
           "where": "Codespaces",
-          "ui_share": "30%",
-          "minutes": 30,
+          "ui_share": "10%",
+          "minutes": 12,
+          "after_lesson": 3,
           "steps": [
             "In your Codespace, run `git status` on `my-site` and read every line.",
             "Create `about.html`, change two parts of `index.html`, and stage only one of them with `git add -p`.",
-            "Commit with a clear message, then commit the rest separately.",
-            "Add a .gitignore for `node_modules/`, `.env` and `.DS_Store`; create a fake `.env` and confirm `git status` ignores it.",
-            "Make two more commits and amend the last one to fix a typo in its message.",
+            "Compare `git diff` with `git diff --staged`.",
+            "Commit the title, the footer and the new page as three separate commits."
+          ],
+          "done_when": "`git log --oneline` shows the three new commits and `git diff --staged` is empty.",
+          "cleanup": "stop the Codespace (keep it: the commits exist only there)."
+        },
+        {
+          "title": "Lab: Ignore secrets and stage from the Source Control view",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "Add a .gitignore for `node_modules/`, `.env` and `.DS_Store`.",
+            "Create a fake `.env`, confirm `git status` ignores it and run `git check-ignore -v .env`.",
+            "Commit only the .gitignore.",
+            "Stage, unstage and commit a change in the VS Code Source Control view and compare with `git status -s`."
+          ],
+          "done_when": "`.env` never appears in `git status` and the Source Control commit shows in `git log`.",
+          "cleanup": "stop the Codespace."
+        },
+        {
+          "title": "Lab: Fix a commit message with --amend and read the history",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "10%",
+          "minutes": 12,
+          "after_lesson": 6,
+          "steps": [
+            "Make two more commits, the last with a typo in its message.",
+            "Fix the message with `git commit --amend` and see that the hash changes.",
             "Explore with `git log --oneline --graph`, `git show HEAD~1` and `git blame index.html`.",
-            "Open the Source Control view in VS Code and compare it with the terminal."
+            "Optionally push to keep a copy on GitHub."
           ],
           "done_when": "`git log --oneline` shows at least five clear commits, `.env` never appears in `git status`, and `git diff --staged` is empty.",
           "cleanup": "stop the Codespace."
@@ -388,18 +447,46 @@
       },
       "labs": [
         {
-          "title": "Lab: Branch, merge and resolve a conflict",
+          "title": "Lab: Create a feature branch and fast-forward it into main",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "40%",
-          "minutes": 30,
+          "minutes": 10,
+          "after_lesson": 3,
           "steps": [
             "Create `feature/contact-page` with `git switch -c` and add a page in two commits.",
-            "Switch to main, merge and confirm it fast-forwards.",
+            "Read the pointers with `git log --oneline --graph --all`.",
+            "Switch to main, merge and confirm it fast-forwards."
+          ],
+          "done_when": "the graph is a straight line with main and `feature/contact-page` on the same commit, and the reflog shows a fast-forward merge.",
+          "cleanup": "stop the Codespace (keep the branch)."
+        },
+        {
+          "title": "Lab: Create a merge conflict and resolve it in VS Code",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 13,
+          "after_lesson": 5,
+          "steps": [
             "Create two branches that each change the same heading in `index.html`.",
-            "Merge the first, then the second, and hit a conflict.",
-            "Resolve it in the VS Code merge editor, commit and read `git log --graph`.",
-            "Start a change, stash it, fix a typo on main, then pop the stash back.",
+            "Merge the first (fast-forward), then the second, and hit a conflict.",
+            "Resolve it in the VS Code merge editor and commit.",
+            "Read `git log --graph` and confirm the merge commit has two parents."
+          ],
+          "done_when": "the graph shows one merge commit and `git grep '<<<<<<<'` finds nothing.",
+          "cleanup": "stop the Codespace."
+        },
+        {
+          "title": "Lab: Park work with git stash and delete merged branches",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 10,
+          "after_lesson": 6,
+          "steps": [
+            "Start a change, stash it with `git stash push -u`, fix a typo on main, then pop the stash back.",
+            "Commit the finished work.",
             "Delete merged branches with `git branch -d`."
           ],
           "done_when": "the graph shows one fast-forward and one merge commit, `git grep '<<<<<<<'` finds nothing, and `git stash list` is empty.",
@@ -506,18 +593,48 @@
       },
       "labs": [
         {
-          "title": "Lab: Two developers, one GitHub repository",
+          "title": "Lab: Create an SSH key and connect to GitHub",
           "env": "codespaces",
           "where": "Codespaces and GitHub UI",
           "ui_share": "50%",
-          "minutes": 35,
+          "minutes": 10,
+          "after_lesson": 1,
           "steps": [
-            "In your Codespace, generate an ed25519 SSH key and add the public key in GitHub Settings, SSH and GPG keys.",
-            "Test with `ssh -T git@github.com`, then clone `my-site` over SSH into `~/teammate`.",
+            "In your Codespace, generate an ed25519 SSH key.",
+            "Add the public key in GitHub Settings, SSH and GPG keys.",
+            "Test with `ssh -T git@github.com` and compare the fingerprints."
+          ],
+          "done_when": "the key is listed in your settings and `ssh -T git@github.com` greets you by username.",
+          "cleanup": "stop the Codespace (keep the key for the next lab)."
+        },
+        {
+          "title": "Lab: Clone a teammate copy, push and fetch",
+          "env": "codespaces",
+          "where": "Codespaces and GitHub UI",
+          "ui_share": "30%",
+          "minutes": 12,
+          "after_lesson": 2,
+          "steps": [
+            "Clone `my-site` over SSH into `~/teammate` and give it a local user name.",
             "Run `git remote -v` and `git branch -vv` in both folders and compare.",
-            "Commit and push a change from the original folder; in `~/teammate` run `git fetch` and read `git status`.",
+            "Commit and push a page from the original folder.",
+            "In `~/teammate`, read `git status` before and after `git fetch`."
+          ],
+          "done_when": "the teammate folder reports it is behind `origin/main` by 1 commit after fetching.",
+          "cleanup": "stop the Codespace (keep the teammate clone and the key)."
+        },
+        {
+          "title": "Lab: Edit the README on GitHub and fix a rejected push",
+          "env": "codespaces",
+          "where": "Codespaces and GitHub UI",
+          "ui_share": "50%",
+          "minutes": 13,
+          "after_lesson": 5,
+          "steps": [
             "Edit README.md on github.com with a heading, a task list and a code block, and commit in the browser.",
-            "Commit a different change in `~/teammate`, watch the push get rejected, then `git pull --rebase` and push."
+            "Commit a different change in `~/teammate` and watch the push get rejected.",
+            "Run `git pull --rebase` and push.",
+            "Bring the original folder up to date with `git pull`."
           ],
           "done_when": "the GitHub history shows all three commits in a straight line and both folders report \"up to date with origin/main\".",
           "cleanup": "delete the SSH key from your GitHub settings and stop the Codespace."
@@ -638,21 +755,65 @@
       },
       "labs": [
         {
-          "title": "Lab: From issue to merged pull request",
+          "title": "Lab: Add an issue form and plan an issue",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "90%",
-          "minutes": 35,
+          "minutes": 12,
+          "after_lesson": 1,
           "steps": [
-            "In `my-site`, add a bug-report issue form from Settings, Features, Issues, Set up templates.",
-            "Open an issue \"Add a footer\" with a label and a milestone.",
-            "Create a branch from the issue sidebar, edit in the web editor, and open a draft PR that says `Closes #<n>`.",
-            "Mark it ready and leave a suggested change in the Files changed view (you cannot approve your own PR; a classmate or second account can).",
-            "Commit the suggestion, then squash and merge, and check the issue closed itself.",
-            "Fork the course practice repository, add your name to the guestbook file and open a PR to it."
+            "In `my-site`, add a bug-report issue form as `.github/ISSUE_TEMPLATE/bug_report.yml`.",
+            "Check the `bug` and `enhancement` labels and preview the form.",
+            "Create the milestone `v1.1`.",
+            "Open an issue \"Add a footer\" with an assignee, a label and the milestone."
           ],
-          "done_when": "the issue is closed by the merged PR, main shows one squashed commit, and your guestbook PR is open on the practice repository.",
+          "done_when": "New issue offers the Bug report form and the \"Add a footer\" issue has its label and milestone.",
           "cleanup": "none."
+        },
+        {
+          "title": "Lab: Open a draft pull request and suggest a change",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 12,
+          "after_lesson": 3,
+          "steps": [
+            "Create a branch from the issue sidebar and edit `index.html` in the web editor.",
+            "Open a draft PR that says `Closes #<n>`.",
+            "Mark it ready and leave a suggested change in the Files changed view (you cannot approve your own PR; a classmate or second account can)."
+          ],
+          "done_when": "the PR is open, linked to the issue, and has a review comment with a suggestion.",
+          "cleanup": "none; leave the PR open."
+        },
+        {
+          "title": "Lab: Squash and merge a pull request that closes its issue",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 8,
+          "after_lesson": 4,
+          "steps": [
+            "Commit the suggestion from the PR.",
+            "Allow squash merging and auto-delete head branches in Settings.",
+            "Squash and merge, then check the issue closed itself and the milestone is complete."
+          ],
+          "done_when": "the issue is closed by the merged PR and main shows one squashed commit.",
+          "cleanup": "none."
+        },
+        {
+          "title": "Lab: Fork a repository and contribute a pull request",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 10,
+          "after_lesson": 5,
+          "steps": [
+            "Fork the course practice repository and sync it if it is behind.",
+            "Add your name to the guestbook file on a new branch in your fork.",
+            "Open a PR from your fork to the course repository."
+          ],
+          "done_when": "your guestbook PR is open on the practice repository.",
+          "cleanup": "none; delete the fork after the PR is merged or closed if you wish."
         }
       ]
     },
@@ -748,18 +909,75 @@
       },
       "labs": [
         {
-          "title": "Lab: Clean up and repair history",
+          "title": "Lab: Build a practice history and recover commits with reflog",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "30%",
-          "minutes": 35,
+          "minutes": 12,
+          "after_lesson": 1,
           "steps": [
-            "Run the course script that creates a branch with eight messy commits.",
-            "Use `git rebase -i` to squash them into three clear commits with good messages.",
-            "Rebase the branch onto the latest main, resolve the conflict, and push with `--force-with-lease`.",
-            "Run `git reset --hard HEAD~2` on purpose, then recover the commits with `git reflog`.",
-            "Cherry-pick a fix onto a `release-1.0` branch with `-x`.",
-            "Use `git bisect run ./check.sh` to find the commit that broke the page title.",
+            "Run the course script that creates a branch with eight messy commits and a `release-1.0` branch.",
+            "Run `git reset --hard HEAD~2` on `feature/faq` on purpose.",
+            "Read `git reflog` and recover the commits with `git reset --hard HEAD@{1}`."
+          ],
+          "done_when": "`feature/faq` has all eight commits again and is up to date with its remote branch.",
+          "cleanup": "stop the Codespace (keep the branches)."
+        },
+        {
+          "title": "Lab: Squash messy commits with interactive rebase",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 10,
+          "after_lesson": 2,
+          "steps": [
+            "Make a backup branch of `feature/faq`.",
+            "Use `git rebase -i HEAD~8` with reword and fixup to get three clear commits.",
+            "Confirm the files did not change with `git diff backup/faq feature/faq`."
+          ],
+          "done_when": "the branch has three clean commits and the diff with the backup is empty.",
+          "cleanup": "stop the Codespace."
+        },
+        {
+          "title": "Lab: Rebase onto main and force-push safely",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 10,
+          "after_lesson": 3,
+          "steps": [
+            "Rebase `feature/faq` onto the latest main.",
+            "Resolve the CHANGELOG conflict with Accept Both Changes and continue.",
+            "See a normal push rejected, then push with `--force-with-lease`."
+          ],
+          "done_when": "the three commits sit on top of main locally and on GitHub.",
+          "cleanup": "stop the Codespace."
+        },
+        {
+          "title": "Lab: Backport a fix with cherry-pick",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 7,
+          "after_lesson": 4,
+          "steps": [
+            "Switch to `release-1.0` and see the email typo.",
+            "Cherry-pick the fix from main with `-x`.",
+            "Push the branch and check the \"cherry picked from\" line on GitHub."
+          ],
+          "done_when": "`release-1.0` holds the fix with its \"cherry picked from\" line.",
+          "cleanup": "stop the Codespace."
+        },
+        {
+          "title": "Lab: Find a bad commit with git bisect and revert it",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 12,
+          "after_lesson": 5,
+          "steps": [
+            "Run `./check.sh` on main and see the broken title.",
+            "Use `git bisect run ./check.sh` to find the commit that broke it.",
             "Revert that commit on main and push."
           ],
           "done_when": "the branch has three clean commits, `release-1.0` holds the fix with its \"cherry picked from\" line, bisect names the bad commit and main contains a revert of it.",
@@ -868,21 +1086,50 @@
       },
       "labs": [
         {
-          "title": "Lab: Lock down main and turn on security features",
+          "title": "Lab: Protect main with a ruleset and test a direct push",
           "env": "github-ui",
           "where": "GitHub UI and Codespaces",
-          "ui_share": "85%",
-          "minutes": 30,
+          "ui_share": "75%",
+          "minutes": 12,
+          "after_lesson": 2,
           "steps": [
             "Settings, Rules, Rulesets: create a branch ruleset for main requiring a PR with one approval, blocking force pushes and requiring linear history.",
             "Add yourself to the bypass list for pull requests only, so you can still merge alone.",
-            "Add a CODEOWNERS file making you owner of `*.html` and require code owner review in the ruleset.",
-            "From a Codespace, try to push directly to main and read the rejection.",
-            "Enable Dependabot alerts and security updates, and add a `dependabot.yml` for npm.",
-            "Confirm secret scanning and push protection are on under Settings, Advanced Security."
+            "From a Codespace, try to push directly to main and read the rejection."
+          ],
+          "done_when": "the ruleset is Active and a direct push to main is rejected with GH013.",
+          "cleanup": "reset the test commit and stop the Codespace; keep the ruleset."
+        },
+        {
+          "title": "Lab: Require code owner review with CODEOWNERS",
+          "env": "github-ui",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "100%",
+          "minutes": 10,
+          "after_lesson": 3,
+          "steps": [
+            "Add a CODEOWNERS file making you owner of `*.html` through a PR merged with the bypass.",
+            "Turn on Require review from Code Owners in the ruleset.",
+            "Open a test PR that changes `index.html` and read the merge box."
+          ],
+          "done_when": "a new PR shows the code owner review requirement and the shield icon on `index.html`.",
+          "cleanup": "none; leave the test PR open."
+        },
+        {
+          "title": "Lab: Turn on secret scanning, push protection and Dependabot",
+          "env": "github-ui",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "90%",
+          "minutes": 13,
+          "after_lesson": 5,
+          "steps": [
+            "Confirm secret scanning and push protection are on under Settings, Advanced Security.",
+            "Enable Dependabot alerts and security updates.",
+            "Add a `package.json` and a `dependabot.yml` for npm in one PR and merge it.",
+            "Wait for Dependabot's first pull request."
           ],
           "done_when": "a direct push to main is rejected, a new PR shows the code owner review requirement, and Dependabot has opened at least one PR.",
-          "cleanup": "keep the ruleset for the capstone; close Dependabot PRs you do not want."
+          "cleanup": "keep the ruleset for the capstone; close the test PR and Dependabot PRs you do not want."
         }
       ]
     },
@@ -971,21 +1218,50 @@
       },
       "labs": [
         {
-          "title": "Lab: Ship a release from the terminal",
+          "title": "Lab: Take an issue to a merged pull request with gh",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "20%",
+          "minutes": 12,
+          "after_lesson": 2,
+          "steps": [
+            "Use `gh issue create` and save the issue number.",
+            "Fix README.md on a branch, commit with `Closes #<n>` and push.",
+            "Open the PR with `gh pr create --fill` and check it with `gh pr view`.",
+            "Merge with `gh pr merge --squash --delete-branch` and confirm the issue closed."
+          ],
+          "done_when": "`gh issue view` shows the issue closed by the merged PR.",
+          "cleanup": "stop the Codespace."
+        },
+        {
+          "title": "Lab: Give the codespace a dev container",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "40%",
-          "minutes": 30,
+          "minutes": 13,
+          "after_lesson": 3,
           "steps": [
-            "Add `.devcontainer/devcontainer.json` with a Markdown linter extension and rebuild the Codespace.",
+            "Add `.devcontainer/devcontainer.json` with the GitHub CLI and a Markdown linter extension on a branch.",
+            "Rebuild the Codespace and check `gh`, the extension and your Git identity.",
+            "Commit, open a PR with `gh pr create --fill` and squash-merge it."
+          ],
+          "done_when": "the Codespace opens with your dev container settings and the file is on main.",
+          "cleanup": "stop the Codespace."
+        },
+        {
+          "title": "Lab: Add Git aliases, then tag and publish v1.0.0",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 15,
+          "after_lesson": 4,
+          "steps": [
             "Add the aliases `lg` and `st` and set `push.autoSetupRemote`.",
-            "Use `gh issue create`, then `gh pr create --fill` for a small fix that closes it.",
-            "Merge with `gh pr merge --squash`.",
             "Create the annotated tag `v1.0.0` and push it.",
             "Run `gh release create v1.0.0 --generate-notes` and attach a zip of the site.",
             "Press `.` on the repository page and check the release from github.dev."
           ],
-          "done_when": "the Releases page shows v1.0.0 with generated notes and an asset, and the Codespace opens with your dev container settings.",
+          "done_when": "the Releases page shows v1.0.0 with generated notes and an asset, and the aliases are listed in your global config.",
           "cleanup": "stop the Codespace and delete unused ones at github.com/codespaces."
         }
       ]
@@ -1066,18 +1342,46 @@
       },
       "labs": [
         {
-          "title": "Lab: A required site check on every pull request",
+          "title": "Lab: Add a site check workflow and watch it run",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "80%",
-          "minutes": 30,
+          "minutes": 12,
+          "after_lesson": 3,
           "steps": [
             "Actions tab: set up a workflow yourself and paste the course's `site-check.yml`, which runs the HTML and link checks on push and pull_request to main.",
-            "Commit it and watch the first run go green.",
-            "Open a PR that adds a broken link and read the failing log line.",
-            "Add the check to the main ruleset as a required status check.",
-            "Confirm the merge box is blocked, fix the link, and merge once the check passes.",
-            "Add the workflow status badge to the README."
+            "Commit it through a PR and read the job log.",
+            "Squash and merge once it is green and watch the run on main."
+          ],
+          "done_when": "the workflow is on main and the Actions tab shows a green Site check run.",
+          "cleanup": "none."
+        },
+        {
+          "title": "Lab: Add a status badge and see a pull request check fail",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "80%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "Create the workflow status badge and add it to the README through a PR.",
+            "Open a PR that adds a broken link.",
+            "Read the failing log line in the Check links step."
+          ],
+          "done_when": "the README shows a passing badge and the broken-link PR has a failed check.",
+          "cleanup": "none; leave the broken-link PR open."
+        },
+        {
+          "title": "Lab: Make the site check required before merge",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "80%",
+          "minutes": 10,
+          "after_lesson": 5,
+          "steps": [
+            "Add `site-check` to the main ruleset as a required status check.",
+            "Confirm the merge box is blocked by the failing check.",
+            "Fix the link and merge once the check passes."
           ],
           "done_when": "the PR timeline shows a failed check blocking merge, then a passing check, and the README shows the badge.",
           "cleanup": "none."
@@ -1169,18 +1473,46 @@
       },
       "labs": [
         {
-          "title": "Lab: Plan the capstone and publish the site",
+          "title": "Lab: Plan the capstone in a GitHub project",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "90%",
-          "minutes": 30,
+          "minutes": 15,
+          "after_lesson": 1,
           "steps": [
-            "Create a user-level project with Board and Roadmap views and Status, Priority and Iteration fields.",
-            "Turn on the auto-add workflow for `my-site` issues and add three capstone issues.",
+            "Create a user-level project with Board and Roadmap views and Priority and Iteration fields.",
+            "Link it to `my-site` and turn on the auto-add workflow for its issues.",
+            "Add three capstone issues and set their Priority and Iteration."
+          ],
+          "done_when": "the board shows three issues with Priority and Iteration, and the roadmap shows them on the timeline.",
+          "cleanup": "none."
+        },
+        {
+          "title": "Lab: Open Discussions and publish the site with Pages",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 13,
+          "after_lesson": 3,
+          "steps": [
             "Enable Discussions and post a Q&A question, then mark an answer.",
-            "Add CONTRIBUTING.md and SECURITY.md and check Insights, Community standards.",
             "Settings, Pages: deploy from the main branch root.",
             "Open the live URL and add it to the repository's About section."
+          ],
+          "done_when": "the site loads at your github.io URL and the Q&A discussion is answered.",
+          "cleanup": "none (Pages from a public repo is free)."
+        },
+        {
+          "title": "Lab: Add community health files and check Community standards",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "Add CONTRIBUTING.md and SECURITY.md in one PR.",
+            "Merge it with the bypass after the site check passes.",
+            "Check Insights, Community standards."
           ],
           "done_when": "the site loads at your github.io URL, the board shows three issues, and Community standards ticks the files you added.",
           "cleanup": "none (Pages from a public repo is free); unpublish from Settings, Pages if you prefer."
@@ -1289,20 +1621,61 @@
       },
       "labs": [
         {
-          "title": "Lab: Look inside Git and rescue a repository",
+          "title": "Lab: Walk from a commit to a file's stored contents",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "30%",
-          "minutes": 35,
+          "minutes": 10,
+          "after_lesson": 1,
           "steps": [
-            "Run `git cat-file -p HEAD`, follow the tree and reach the blob for `index.html`.",
+            "Run `git cat-file -p HEAD` and follow the tree.",
+            "Reach the blob for `index.html` and confirm it with `git rev-parse HEAD:index.html`.",
+            "Read `.git/HEAD` and the ref for main."
+          ],
+          "done_when": "`cat-file` reaches the blob of `index.html`.",
+          "cleanup": "none; keep the Codespace."
+        },
+        {
+          "title": "Lab: Rescue detached HEAD work and a commit on the wrong branch",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 10,
+          "after_lesson": 2,
+          "steps": [
             "Check out an old commit, commit a change in detached HEAD, then save it with `git switch -c rescue`.",
-            "Commit to main by mistake, then move the commit to a new branch and reset main (before pushing).",
-            "Add a commit-msg hook that rejects messages under 10 characters and test it.",
+            "Commit to main by mistake, then move the commit to a new branch and reset main (before pushing)."
+          ],
+          "done_when": "the rescue branch holds the detached commit and main matches `origin/main`.",
+          "cleanup": "none; keep the branches."
+        },
+        {
+          "title": "Lab: Block short commit messages with a commit-msg hook",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 8,
+          "after_lesson": 3,
+          "steps": [
+            "Look at the sample hooks in `.git/hooks`.",
+            "Add a commit-msg hook that rejects messages under 10 characters.",
+            "Test it with a short and a long message, and see why hooks are not shared on clone."
+          ],
+          "done_when": "the hook blocks a short message.",
+          "cleanup": "none; keep the hook for the next lab."
+        },
+        {
+          "title": "Lab: Store an image with Git LFS and make a partial clone",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "30%",
+          "minutes": 13,
+          "after_lesson": 4,
+          "steps": [
             "Track `*.png` with Git LFS, commit an image and look at the pointer with `git show`.",
             "Make a partial, sparse clone of a large public repository and compare its size with `du -sh`."
           ],
-          "done_when": "`cat-file` reaches the blob of `index.html`, the rescue branch holds the detached commit, the hook blocks a short message and `git lfs ls-files` lists your image.",
+          "done_when": "`git lfs ls-files` lists your image and you measured the partial clone before and after `sparse-checkout set`.",
           "cleanup": "delete the partial clone folder and stop the Codespace."
         }
       ]
@@ -1383,18 +1756,76 @@
       },
       "labs": [
         {
-          "title": "Capstone lab: Ship version 2.0 of the site as a team would",
+          "title": "Capstone lab, part 1: Write the checklist and plan three features",
+          "env": "github-ui",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "100%",
+          "minutes": 12,
+          "after_lesson": 1,
+          "steps": [
+            "Check the ruleset, CODEOWNERS, required check, project board and Pages from earlier labs.",
+            "Copy the 12-item pass/fail checklist from the capstone brief into an issue.",
+            "Create the milestone `v2.0.0` and three feature issues with a label, on your project board."
+          ],
+          "done_when": "the checklist issue and three labelled feature issues with the milestone exist on the board.",
+          "cleanup": "none."
+        },
+        {
+          "title": "Capstone lab, part 2: Build the three feature branches",
+          "env": "github-ui",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "20%",
+          "minutes": 15,
+          "after_lesson": 1,
+          "steps": [
+            "Create all three feature branches from the same commit on main.",
+            "Build the Projects page in four messy commits.",
+            "Add the footer version and the FAQ page, each with its own branch, and push them."
+          ],
+          "done_when": "three feature branches exist and the Projects branch has four commits.",
+          "cleanup": "stop the Codespace when you take a break."
+        },
+        {
+          "title": "Capstone lab, part 3: Tidy the Projects branch and merge its pull request",
           "env": "github-ui",
           "where": "GitHub UI and Codespaces",
           "ui_share": "60%",
-          "minutes": 90,
+          "minutes": 15,
+          "after_lesson": 1,
           "steps": [
-            "Read the 12-item pass/fail checklist in the capstone brief and copy it into an issue.",
-            "Plan three features as issues on your project board, each with a label and the milestone `v2.0.0`.",
-            "Build each feature on its own branch with clear commits; tidy one branch with interactive rebase before its PR.",
-            "Open a PR per feature that closes its issue, passes the required site check and gets a code owner review (a classmate, a second account, or the PR bypass, noted in the checklist).",
-            "Resolve the planted conflict between two feature branches and squash-merge.",
-            "Tag `v2.0.0`, publish a release with generated notes and confirm the Pages site shows the new version.",
+            "Tidy the Projects branch with interactive rebase and save before and after logs.",
+            "Open a PR that closes its issue and wait for the required site check.",
+            "Get a code owner review (a classmate, a second account, or the PR bypass, noted in the checklist).",
+            "Squash and merge and confirm the issue closed."
+          ],
+          "done_when": "the Projects issue is closed by its squash-merged PR and you have the logs and run link.",
+          "cleanup": "none."
+        },
+        {
+          "title": "Capstone lab, part 4: Merge the footer and resolve the planned conflict",
+          "env": "github-ui",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "80%",
+          "minutes": 15,
+          "after_lesson": 1,
+          "steps": [
+            "Open, check and squash-merge the footer PR.",
+            "Open the FAQ PR and resolve the planted conflict in the navigation list.",
+            "Wait for the check to pass again and squash-merge it."
+          ],
+          "done_when": "all three feature issues are closed and main has three squash commits in a straight line.",
+          "cleanup": "none."
+        },
+        {
+          "title": "Capstone lab, part 5: Release v2.0.0 and tick the checklist",
+          "env": "github-ui",
+          "where": "GitHub UI and Codespaces",
+          "ui_share": "60%",
+          "minutes": 15,
+          "after_lesson": 1,
+          "steps": [
+            "Tag `v2.0.0`, push it and publish a release with generated notes.",
+            "Confirm the Pages site shows the new version and the tag matches main.",
             "Tick each checklist item with evidence: a PR link, a run link or a screenshot."
           ],
           "done_when": "all 12 checklist items are ticked with evidence, and the live site and release v2.0.0 match the merged main.",
