@@ -11,7 +11,7 @@ def test_bundle_checks_and_the_committed_pilot_bundle():
     b = load_bundle(slug)
     assert len(b["sections"]) == 12
     assert sum(len(s["lessons"]) for s in b["sections"]) == 62
-    assert sum(len(s["labs"]) for s in b["sections"]) == 12
+    assert sum(len(s["labs"]) for s in b["sections"]) == 37  # short labs, placed after their lessons
     bad = copy.deepcopy(b)
     bad["sections"][0]["lessons"][1]["title"] = bad["sections"][0]["lessons"][0]["title"]
     bad["sections"][1]["quiz"] = {"questions": [{"prompt": "x", "options": ["a", "a", "b", "c"], "correct": 5, "explanation": "y"}]}
