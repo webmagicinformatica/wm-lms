@@ -1,0 +1,420 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-b391417c58d2",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Checking AI's work before you use it",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Checking AI's work before you use it | GitHub Copilot (GH-300) Exam Prep",
+    "description": "AI output sounds equally confident whether it is right or wrong, and the person who uses it stays accountable. This lesson gives you five repeatable checks for any AI answer: purpose, facts, whether it works, whether it is safe, and whether you can explain it. It also shows how a few quick tests catch a confident bug, and how to match your checking effort to the stakes.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#ResponsibleAI #GenerativeAI #WebMagicInformatica",
+    "tags": [
+      "checking AI output",
+      "verify AI generated code",
+      "AI output checklist",
+      "AI hallucinations",
+      "testing AI generated code",
+      "fact checking AI answers",
+      "responsible AI use",
+      "generative AI basics",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-ai-risk-checking-ai-output",
+    "title": "Checking AI's work before you use it",
+    "subtitle": "A repeatable checklist for any AI answer, code or text",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "An AI assistant hands you a tidy answer: a function, a summary, or a figure with a source attached. It reads well, and it sounds confident. Do you use it?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You'll learn a short checklist that you can run on any AI output. You'll also see how to decide how much checking a task needs."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Start with why checking matters. A language model writes by predicting likely text. It does not look facts up and confirm them before it answers."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "So a wrong answer comes out in the same fluent, confident tone as a right one. The style of an answer tells you nothing about whether it is true."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The usual errors are invented details: a statistic with no source, a link that goes nowhere, or a function or package name that does not exist."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Invented package names are a security risk too. If an attacker publishes a package under that name, anyone who installs it without checking runs their code."
+      },
+      {
+        "id": "w5",
+        "scene": "why",
+        "emo": "calm",
+        "text": "And whatever the tool, the person who uses the output is accountable for it. The AI is not."
+      },
+      {
+        "id": "c1",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Here is a checklist you can repeat every time. First, purpose. Does the output answer the question you actually asked, for your situation, and not a nearby one?"
+      },
+      {
+        "id": "c2",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Second, facts. Pick out every name, number, date, link and citation. Confirm each one in a primary source, such as the official documentation."
+      },
+      {
+        "id": "c3",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Third, does it work? For code, run it, add tests and run your linter. For a calculation, do it again yourself or with a tool you trust."
+      },
+      {
+        "id": "c4",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Fourth, is it safe? Look for hard-coded secrets, private data, unfair assumptions about people, and text or code that may carry someone else's licence."
+      },
+      {
+        "id": "c5",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Fifth, can you explain it? If you could not defend every line to a colleague, you do not understand it well enough to use it yet."
+      },
+      {
+        "id": "f1",
+        "scene": "factcheck",
+        "emo": "calm",
+        "text": "People skip the facts check more often than the others, so here it is in detail. Take one claim from the answer and look it up in the primary source."
+      },
+      {
+        "id": "f2",
+        "scene": "factcheck",
+        "emo": "calm",
+        "text": "If the source says the same thing, keep it. If the source says something different, or you cannot find a source at all, fix the claim or remove it."
+      },
+      {
+        "id": "f3",
+        "scene": "factcheck",
+        "emo": "calm",
+        "text": "Do not ask the same AI whether it is sure. It may simply agree with itself, or apologise and invent a new answer. Check outside the tool."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here is a worked example. You ask for a function that says whether a year is a leap year, and you get this one line. It looks reasonable."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Now add three quick tests with answers you already know. Twenty twenty-four is a leap year, and so is two thousand. Nineteen hundred is not.",
+        "cap": "Now add three quick tests with answers you already know. 2024 is a leap year, and so is 2000. 1900 is not."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Run it, and the last test fails. Century years are leap years only if they divide evenly by four hundred, and the suggestion missed that exception.",
+        "cap": "Run it, and the last test fails. Century years are leap years only if they divide evenly by 400, and the suggestion missed that exception."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The fixed version adds the exception, and now all three tests pass. A few quick tests caught a bug that reading alone would likely have missed."
+      },
+      {
+        "id": "s1",
+        "scene": "stakes",
+        "emo": "calm",
+        "text": "You do not need the same effort for everything. A brainstorm or a note to yourself can get a quick read."
+      },
+      {
+        "id": "s2",
+        "scene": "stakes",
+        "emo": "calm",
+        "text": "Production code, text a customer reads, and anything legal, medical or financial are high stakes. There you verify every fact and run tests, not just read."
+      },
+      {
+        "id": "s3",
+        "scene": "stakes",
+        "emo": "calm",
+        "text": "For high-stakes work, add a second person. Another reviewer, plus automated checks such as tests and security scanning, catches what one tired reader misses."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. An AI answer makes a confident claim and includes a link to the documentation. What should you do before you use it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Open the link and confirm the claim matches the source. A link can be wrong or invented, and asking the same AI to confirm is not an independent check."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, AI output sounds confident whether it is right or wrong, and you are accountable for what you use."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Run the five checks: purpose, facts, does it work, is it safe, and can you explain it."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And match your effort to the stakes, with tests and a second reviewer when it matters."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time an AI hands you an answer, run the five checks before you use it, and let the stakes decide how deeply you check."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Checking AI's work before you use it",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Fluent is not the same as correct",
+        "items": [
+          "Models **predict** likely text, not checked facts",
+          "Wrong answers sound just as **confident**",
+          "Common errors: **invented** facts, links, packages",
+          "The user is **accountable**, not the AI"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "predicting",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "confident",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "statistic",
+            "action": "show"
+          },
+          {
+            "line": "w5",
+            "keyword": "accountable",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "template": "bullets",
+        "title": "Five checks before you use it",
+        "items": [
+          "**Purpose**: does it answer what you asked?",
+          "**Facts**: can you confirm each claim?",
+          "**Works**: does it run and pass tests?",
+          "**Safe**: secrets, privacy, bias, licence",
+          "**Explain**: could you defend every line?"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "purpose",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "facts",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "run",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "safe",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "explain",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "factcheck",
+        "template": "diagram",
+        "title": "Checking a single claim",
+        "items": [
+          "AI claim -> Primary source: look it up",
+          "Primary source -> Keep it: matches",
+          "Primary source -> Fix or remove: differs or missing"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "claim",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "keep",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "different",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A quick test catches a confident bug",
+        "items": [
+          "Tests use answers you **already know**",
+          "Century years: leap only if divisible by **400**"
+        ],
+        "code": "# AI suggestion\ndef is_leap_year(year):\n    return year % 4 == 0\n\n# Quick tests\nassert is_leap_year(2024)\nassert is_leap_year(2000)\nassert not is_leap_year(1900)  # fails\n\n# Fixed version\ndef is_leap_year(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+        "language": "python",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "line",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "tests",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "fixed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "stakes",
+        "template": "compare",
+        "title": "Match the check to the stakes",
+        "items": [
+          "Low stakes | High stakes",
+          "Brainstorm, personal notes | Production code, customer text",
+          "Read it once | Verify every fact and test",
+          "You decide alone | Add a second reviewer"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "brainstorm",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "verify",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "reviewer",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "An AI answer has a confident claim and a link to the docs. What should you do before using it?",
+        "items": [
+          "Use it, because it cites the documentation",
+          "Open the link and confirm the claim matches",
+          "Ask the same AI whether it is sure",
+          "Regenerate until two answers agree"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Open",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Fluent output is not **checked** output",
+          "Five checks: purpose, facts, works, safe, explain",
+          "Match the **effort** to the stakes"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "confident",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "five",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "stakes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

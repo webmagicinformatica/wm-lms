@@ -1,0 +1,116 @@
+{
+  "section": "Start here: the GH-300 exam and your Copilot setup",
+  "title": "Start here: the GH-300 exam and your Copilot setup: Section Quiz",
+  "questions": [
+    {
+      "question": "You are booking GH-300 and want to know what to practise. What kind of questions should you expect on the exam?",
+      "options": [
+        "Hands-on tasks completed in a live GitHub organization",
+        "Short written answers that a reviewer grades afterwards",
+        "Mainly multiple-choice style questions, often set in a scenario",
+        "A recorded oral interview where a proctor asks about projects"
+      ],
+      "correct_index": 2,
+      "explanation": "GH-300 uses multiple-choice style questions, many built around a short scenario, so practise reading for the deciding requirement. It is not a hands-on lab exam, even though the labs in your study help you answer scenario questions."
+    },
+    {
+      "question": "You have limited study time and want to start with the domain that carries the most weight in the GH-300 study guide. Which one is it?",
+      "options": [
+        "Configure privacy, content exclusions, and safeguards",
+        "Use GitHub Copilot features",
+        "Apply prompt engineering and context crafting",
+        "Use GitHub Copilot responsibly"
+      ],
+      "correct_index": 1,
+      "explanation": "Use GitHub Copilot features has the highest weight in the study guide, at 25 to 30 percent. Responsible use is the next largest at 15 to 20 percent, so it matters but is not the biggest. Confirm the current weights on the official skills-measured page."
+    },
+    {
+      "question": "You have about 30 hours to prepare for GH-300 over a month. How should the domain weights shape your plan?",
+      "options": [
+        "Spend most time on the domain you enjoy and skim the others",
+        "Split the hours equally so each of the six domains gets the same",
+        "Study only the smallest domains first, since they finish fastest",
+        "Weight time by domain percentage, then add time for weak areas"
+      ],
+      "correct_index": 3,
+      "explanation": "Weights show where most questions come from, so time roughly in line with them, adjusted for your weak spots, gives the best return. An equal split under-prepares you for the heaviest domain."
+    },
+    {
+      "question": "Your company wants Copilot for its GitHub organization, with admins assigning seats and setting policies centrally. Which plans are built for this?",
+      "options": [
+        "Copilot Pro and Copilot Pro+",
+        "Copilot Business and Copilot Enterprise",
+        "Copilot Free and Copilot Pro",
+        "Copilot Free and Copilot Business"
+      ],
+      "correct_index": 1,
+      "explanation": "Copilot Business and Copilot Enterprise are the organization plans, with seat management and policies. Copilot Pro and Pro+ are plans for individual accounts, so they do not give admins central control."
+    },
+    {
+      "question": "A learner on Copilot Free notices that chat answers and suggestions stop partway through the month. What is the most likely reason?",
+      "options": [
+        "Free suggests code only in public repositories, never in private ones",
+        "Free works only in the browser editor, not in desktop editors",
+        "Free has monthly limits on completions and chat; paid plans raise them",
+        "Free stops working after a short trial period and must be upgraded"
+      ],
+      "correct_index": 2,
+      "explanation": "Copilot Free includes a monthly allowance of completions and chat requests, and paid plans raise those limits. Free is not a time-limited trial; check the current plans page for the exact limits."
+    },
+    {
+      "question": "You have a personal GitHub account and want to turn on Copilot Free. Where do you do this?",
+      "options": [
+        "Your personal Settings on github.com, under Copilot",
+        "The repository's Settings page, under Code security",
+        "The organization's Billing and plans page",
+        "The Extensions view in VS Code, by installing the plugin"
+      ],
+      "correct_index": 0,
+      "explanation": "Copilot for a personal account is enabled in your own github.com Settings, under Copilot. Installing the editor extension only connects the editor; it does not give your account access to Copilot."
+    },
+    {
+      "question": "You open the sample app in a Codespace and no ghost text appears as you type. What can the Copilot status icon in the status bar tell you first?",
+      "options": [
+        "Which tests in the repository are currently failing",
+        "Which model your organization admin has enabled",
+        "How many open tabs Copilot is reading for context",
+        "Whether Copilot is signed in and active for this file"
+      ],
+      "correct_index": 3,
+      "explanation": "The status icon shows whether Copilot is signed in and working for the current file, and its menu lets you sign in or change completion settings. It does not report test results or admin model choices."
+    },
+    {
+      "question": "Copilot shows a ghost-text suggestion under your docstring, but you want to compare other options before accepting one. What do you do?",
+      "options": [
+        "Delete the docstring and retype it until another suggestion shows",
+        "Cycle the alternatives from the hover toolbar, then press Tab",
+        "Press Esc to open a list of alternatives, then press Enter",
+        "Press Enter to accept it, then undo to get a different one"
+      ],
+      "correct_index": 1,
+      "explanation": "You can step through alternative suggestions with the hover toolbar or the next-suggestion shortcut, then press Tab to accept the one you want. Esc dismisses the suggestion rather than listing alternatives."
+    },
+    {
+      "question": "You want no Copilot suggestions while editing README.md, but you still want them in your Python files. What is the simplest fix?",
+      "options": [
+        "Disable completions for Markdown from the status icon menu",
+        "Turn off Copilot entirely in your github.com Copilot settings",
+        "Uninstall the Copilot extension from the Codespace for now",
+        "Sign out of Copilot each time you start editing the README"
+      ],
+      "correct_index": 0,
+      "explanation": "The status icon menu can turn completions off for one language, so Markdown goes quiet while Python keeps its suggestions. Signing out or turning Copilot off stops suggestions everywhere, not just in the README."
+    },
+    {
+      "question": "You want Copilot's help while you run the FastAPI app and pytest in a terminal, working entirely in the browser. Which should you open?",
+      "options": [
+        "A Codespace, because it gives you a terminal and compute",
+        "github.dev, because Copilot only works in the browser editor",
+        "Either one, because both give you a terminal and compute",
+        "github.dev, because it runs tests faster than a Codespace"
+      ],
+      "correct_index": 0,
+      "explanation": "A Codespace runs on a cloud machine with a terminal, so you can run the app and tests next to Copilot. github.dev is a lightweight editor with no terminal or compute, so it cannot run pytest."
+    }
+  ]
+}

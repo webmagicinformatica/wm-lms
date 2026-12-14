@@ -1,0 +1,458 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-02a2af7880fe",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Prompt basics: the four-part prompt",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Prompt basics: the four-part prompt | GitHub Copilot (GH-300) Exam Prep",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-ai-four-part-prompt",
+    "title": "Prompt basics: the four-part prompt",
+    "subtitle": "Role, task, context and format: a checklist for clearer answers",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask an AI assistant to write a function that checks usernames. It answers in seconds, but the code allows spaces, uses a library you don't have, and comes with three paragraphs you didn't need."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The model did what you asked. The problem is what you didn't say. A four-part prompt is a simple way to say enough."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "A prompt is the text you send to a generative AI model. Apart from any context the tool adds, that text is all the model has to work with."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The model predicts a likely answer from the words it receives. Vague words lead to an answer that is likely, but generic."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "It can't ask what you meant unless you invite it to. So it fills the gaps with common defaults, like a popular library or a long explanation."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "A structured prompt also helps you. You know what a good answer looks like before it arrives, so it's faster to review."
+      },
+      {
+        "id": "p1",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "The four parts are role, task, context and format. Think of them as a checklist, not a rigid template."
+      },
+      {
+        "id": "p2",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "The role sets the perspective: who should answer, and for whom. It shapes the vocabulary and the level of detail, but it doesn't add knowledge the model lacks."
+      },
+      {
+        "id": "p3",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "The task is what should be done, with one clear verb: write, explain, summarise, compare, fix or review. If you have several tasks, number them or split them up."
+      },
+      {
+        "id": "p4",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "Context is the facts the model can't guess: rules, versions, limits, the audience and what you've already tried. It's the part people most often leave out."
+      },
+      {
+        "id": "p5",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "Coding assistants may gather some context for you, such as the open file. But they can't know your business rules unless you state them."
+      },
+      {
+        "id": "p6",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "Context is also where people overshare. Don't put secrets, passwords, keys or personal data into a prompt."
+      },
+      {
+        "id": "p7",
+        "scene": "parts",
+        "emo": "calm",
+        "text": "Format is the shape of the answer: a list, a table, code only, a word limit or a language. A clear format makes the answer easier to check and use."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's the username request again, written in four parts. The role asks for a senior Python developer who writes clear, tested code."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The task is one sentence: write a function that checks whether a username is valid."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The context gives the rules: three to twenty characters, only letters, digits and underscores, Python 3, and the standard library only.",
+        "cap": "The context gives the rules: 3 to 20 characters, only letters, digits and underscores, Python 3, and the standard library only."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "And the format asks for only the function, with type hints and a docstring, then three example calls with the result each should give."
+      },
+      {
+        "id": "e5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "It isn't much longer than the weak version. It simply removes the guessing."
+      },
+      {
+        "id": "c1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Put the two prompts side by side. With the weak one, the model guesses the rules and may pick any library."
+      },
+      {
+        "id": "c2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "It may wrap the code in a long explanation, which leaves you searching for the part that matters."
+      },
+      {
+        "id": "c3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "With the four-part prompt, you get code and examples only, and you can check the answer against each rule you wrote."
+      },
+      {
+        "id": "k1",
+        "scene": "tips",
+        "emo": "calm",
+        "text": "A few practical points. The order is flexible. Many people put the role first and the format last, but the model reads the whole prompt."
+      },
+      {
+        "id": "k2",
+        "scene": "tips",
+        "emo": "calm",
+        "text": "Not every prompt needs all four parts. A quick question may only need a task. Reach for the checklist when an answer disappoints."
+      },
+      {
+        "id": "k3",
+        "scene": "tips",
+        "emo": "calm",
+        "text": "Specific beats long. One precise constraint, such as standard library only, does more than a paragraph of background."
+      },
+      {
+        "id": "k4",
+        "scene": "tips",
+        "emo": "calm",
+        "text": "If the answer is close, send a follow-up that changes one part, such as the format, instead of starting again."
+      },
+      {
+        "id": "k5",
+        "scene": "tips",
+        "emo": "calm",
+        "text": "And a good prompt doesn't make the answer correct. You still review and test what comes back."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You ask an AI tool to summarise a report. The summary is accurate, but it arrives as long paragraphs, and you needed a table. Which part of the prompt should you add?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "A format. The content was right, so the role, task and context did their job. Asking for a table changes the shape of the answer."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a prompt is all the model sees, and any gaps get filled with generic defaults."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Role says who answers, task says what to do, context gives the facts, and format sets the shape."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Be specific, change one part at a time, and always review what comes back."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time an answer disappoints you, check your prompt for all four parts before you try again."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Prompt basics: the four-part prompt",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why vague prompts disappoint",
+        "items": [
+          "A prompt is **all the model sees**",
+          "Vague words get **generic answers**",
+          "Gaps are filled with **defaults**",
+          "Structure makes answers **easier to check**"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "prompt",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "Vague",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "gaps",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "structured",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "parts",
+        "template": "bullets",
+        "title": "The four parts",
+        "items": [
+          "**Role**: who answers, and for whom",
+          "**Task**: exactly what to do",
+          "**Context**: facts the model can't guess",
+          "**Format**: the shape of the answer"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "role",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "task",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "Context",
+            "action": "show"
+          },
+          {
+            "line": "p7",
+            "keyword": "Format",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "One prompt, four parts",
+        "items": [
+          "Each part on its **own line**",
+          "Rules **stated**, not guessed"
+        ],
+        "code": "Role: You are a senior Python developer\nwho writes clear, tested code.\n\nTask: Write a function that checks\nwhether a username is valid.\n\nContext: 3 to 20 characters; letters, digits\nand underscores only; Python 3; standard library only.\n\nFormat: Only the function, with type hints and\na docstring, then three example calls with results.",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "role",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "task",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "context",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "format",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Weak prompt vs four-part prompt",
+        "items": [
+          "Weak prompt | Four-part prompt",
+          "Rules guessed | Rules stated",
+          "Any library | Standard library only",
+          "Long explanation | Code and examples only",
+          "Hard to check | Check against each rule"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "guesses",
+            "action": "show"
+          },
+          {
+            "line": "c1",
+            "keyword": "library",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "explanation",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "check",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "tips",
+        "template": "bullets",
+        "title": "Using the checklist well",
+        "items": [
+          "**Order** is flexible",
+          "Not every prompt needs **all four**",
+          "**Specific** beats long",
+          "**Iterate** one part at a time",
+          "Still **review and test** the output"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "order",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "needs",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "Specific",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "changes",
+            "action": "show"
+          },
+          {
+            "line": "k5",
+            "keyword": "review",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "The summary is accurate but arrives as paragraphs, and you needed a table. What should you add?",
+        "items": [
+          "A role",
+          "More context",
+          "A format",
+          "A shorter task"
+        ],
+        "answer": "C",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "format",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A prompt is **all the model sees**",
+          "**Role** and **task**: who answers, what to do",
+          "**Context** and **format**: the facts and the shape",
+          "Be specific, and still **review** the output"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "prompt",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Role",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "context",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "specific",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

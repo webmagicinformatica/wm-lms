@@ -1,0 +1,490 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-1115b72264a8",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Pull request summaries and Copilot code review",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Pull request summaries and Copilot code review | GitHub Copilot (GH-300) Exam Prep",
+    "description": "See how GitHub Copilot drafts a pull request description from the diff and how to request a Copilot code review, then apply or dismiss its suggested changes. You will also learn how branch rulesets request reviews automatically, how instruction files steer what Copilot checks, and why a Copilot review never counts as an approval.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #CodeReview #GH300 #WebMagicInformatica",
+    "tags": [
+      "Copilot code review",
+      "Copilot pull request summary",
+      "automatic Copilot review ruleset",
+      "copilot-instructions.md",
+      "GitHub pull request review",
+      "AI code review",
+      "GH-300 exam",
+      "GitHub Copilot",
+      "GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-pr-summaries-code-review",
+    "title": "Pull request summaries and Copilot code review",
+    "subtitle": "Let Copilot draft the description and review the code, then decide for yourself",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You open a pull request late in the day. The description box is empty, your teammate is busy, and you want someone to look at the change first."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "GitHub Copilot can help with both. It can draft the description and review the code. Here is how to use each, and where its role stops."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Copilot does two separate jobs on a pull request on GitHub dot com.",
+        "cap": "Copilot does two separate jobs on a pull request on GitHub.com."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "First, it can write a summary. It reads the diff, which is the set of lines your branch adds and removes, and drafts a description of what changed."
+      },
+      {
+        "id": "s1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "To draft one, open a new pull request or edit an existing description. In the toolbar of the description box, choose the Copilot button, then Summary."
+      },
+      {
+        "id": "s2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Copilot writes an overview of the change and a list of the main edits, based on the diff."
+      },
+      {
+        "id": "s3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Treat it as a draft. It describes what the code does, not why you made the change, so add the reason, the linked issue and anything to test."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Second, it can review the code. It leaves comments on specific lines, and often a suggested change you can apply with one click."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Think of that review as a second pair of eyes, not a sign-off. It helps you find problems, but a person still decides whether the change is ready."
+      },
+      {
+        "id": "r1",
+        "scene": "review",
+        "emo": "calm",
+        "text": "To ask for a review, open the Reviewers menu in the pull request sidebar and select Copilot, the same way you would add a teammate."
+      },
+      {
+        "id": "r2",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Copilot reads the changes and posts a review. It is always a Comment review. It never approves and never requests changes."
+      },
+      {
+        "id": "r3",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Each comment points at specific lines. You read it, then apply the suggestion, reply, or resolve the conversation with a short reason if you disagree."
+      },
+      {
+        "id": "r4",
+        "scene": "review",
+        "emo": "calm",
+        "text": "After you push more commits, you can request Copilot again from the Reviewers list, so it looks at the new code."
+      },
+      {
+        "id": "r5",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Then the pull request goes to a human reviewer for approval, just as it would without Copilot."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here is a typical case. A function returns one page of a list, and it calculates the start index from the page number."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Copilot comments that a page of zero or less gives a negative start index, so Python slicing quietly returns the wrong items, or none at all."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Its suggested change adds a check that raises a ValueError. You agree, so you choose Commit suggestion, and the fix lands on your branch as a new commit.",
+        "say": "Its suggested change adds a check that raises a value error. You agree, so you choose Commit suggestion, and the fix lands on your branch as a new commit."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Notice that you still judged it. If the caller already validates the page number, you could dismiss the comment and explain why."
+      },
+      {
+        "id": "a1",
+        "scene": "auto",
+        "emo": "calm",
+        "text": "Requesting Copilot by hand on every pull request is easy to forget. A repository ruleset can do it for you."
+      },
+      {
+        "id": "a2",
+        "scene": "auto",
+        "emo": "calm",
+        "text": "In the repository settings, under Rules, create a branch ruleset and turn on the rule that automatically requests a Copilot code review."
+      },
+      {
+        "id": "a3",
+        "scene": "auto",
+        "emo": "calm",
+        "text": "The rule has options to review new pushes and draft pull requests. Depending on your plan, a personal setting can also request reviews on your own pull requests."
+      },
+      {
+        "id": "a4",
+        "scene": "auto",
+        "emo": "calm",
+        "text": "Each review can use premium requests, so check the current documentation for how your plan counts them."
+      },
+      {
+        "id": "i1",
+        "scene": "instructions",
+        "emo": "calm",
+        "text": "You can also tell Copilot what to look for. It reads repository custom instructions from a file called copilot instructions dot m d, in the dot github folder.",
+        "cap": "You can also tell Copilot what to look for. It reads repository custom instructions from a file called .github/copilot-instructions.md."
+      },
+      {
+        "id": "i2",
+        "scene": "instructions",
+        "emo": "calm",
+        "text": "Short, specific rules work best. Here, the team asks it to flag SQL built with string formatting, to check type hints, and to ask for a test with every bug fix."
+      },
+      {
+        "id": "i3",
+        "scene": "instructions",
+        "emo": "calm",
+        "text": "For rules that apply only to some paths, add files ending in dot instructions dot m d, with an applyTo pattern at the top.",
+        "cap": "For rules that apply only to some paths, add files ending in .instructions.md, with an applyTo pattern at the top.",
+        "say": "For rules that apply only to some paths, add files ending in dot instructions dot m d, with an apply to pattern at the top."
+      },
+      {
+        "id": "v1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "This is the point people mix up most. A Copilot review leaves comments, while a human reviewer can approve or request changes."
+      },
+      {
+        "id": "v2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "So if a branch rule needs one approval, a Copilot review does not count toward it. Someone with write access still has to approve."
+      },
+      {
+        "id": "v3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "And because its comments never request changes, they do not block merging on their own. You stay accountable for what you merge."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A branch rule requires one approving review. Copilot has reviewed your pull request and raised no issues. Can you merge now?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "No. Copilot only leaves Comment reviews, so it never counts as an approval. A person with write access still has to approve the pull request."
+      },
+      {
+        "id": "rc1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, Copilot can draft a pull request summary from the diff, and you edit it before you save."
+      },
+      {
+        "id": "rc2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You request it as a reviewer like a teammate, then apply, reply to or dismiss each comment. A ruleset can request it automatically."
+      },
+      {
+        "id": "rc3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Instruction files steer what it checks, and its review is never an approval."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "On your next pull request, try a Copilot review, and treat each comment as a suggestion to judge, not an instruction to follow."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Pull request summaries and Copilot code review",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "Two jobs on a pull request",
+        "items": [
+          "**Summary**: drafted from the diff",
+          "Description toolbar: **Copilot**, then **Summary**",
+          "A draft: add the **why** yourself",
+          "**Review**: line comments and suggested changes",
+          "A second pair of eyes, **not a sign-off**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "summary",
+            "action": "show"
+          },
+          {
+            "line": "s1",
+            "keyword": "toolbar",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "draft",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "review",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "eyes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "template": "diagram",
+        "title": "Requesting a Copilot review",
+        "items": [
+          "Pull request -> Copilot: request review",
+          "Copilot -> Review comments: Comment review",
+          "Review comments -> You: apply or dismiss",
+          "You -> Human reviewer: approval"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "select",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "posts",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "apply",
+            "action": "show"
+          },
+          {
+            "line": "r5",
+            "keyword": "human",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "One applied suggestion",
+        "items": [
+          "Copilot flags a **negative** start index",
+          "**Commit suggestion** adds a commit to your branch"
+        ],
+        "code": "# Before\ndef page_slice(items, page, size):\n    start = (page - 1) * size\n    return items[start:start + size]\n\n# After the applied suggestion\ndef page_slice(items, page, size):\n    if page < 1 or size < 1:\n        raise ValueError(\"page and size must be 1 or more\")\n    start = (page - 1) * size\n    return items[start:start + size]",
+        "language": "python",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "function",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "check",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "auto",
+        "template": "bullets",
+        "title": "Automatic reviews",
+        "items": [
+          "Branch **ruleset**: request Copilot review automatically",
+          "Options for **new pushes** and **draft** pull requests",
+          "Personal setting for **your own** pull requests"
+        ],
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "pushes",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "personal",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "instructions",
+        "template": "code",
+        "title": "Steer the review with instructions",
+        "items": [
+          "File: `.github/copilot-instructions.md`",
+          "Path rules: `*.instructions.md` with `applyTo`"
+        ],
+        "code": "# Code review guidance\n\nWhen reviewing pull requests:\n- Flag SQL built with string formatting or f-strings.\n- New public functions need type hints and a docstring.\n- A bug fix should include a test that fails without the fix.",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "file",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "flag",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Copilot review vs human approval",
+        "items": [
+          "Copilot review | Human approval",
+          "Leaves Comment reviews | Can approve or request changes",
+          "Does not count toward approvals | Counts toward required approvals",
+          "Does not block merging | Required reviews can block merging"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "comments",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "count",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "block",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A branch rule requires one approval. Copilot reviewed and found no issues. Can you merge?",
+        "items": [
+          "Yes, Copilot's review counts as the approval",
+          "No, a person with write access must approve",
+          "Yes, once every Copilot comment is resolved",
+          "No, Copilot must review again after a push"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Copilot",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Copilot drafts a **summary** from the diff; you edit it",
+          "Request **Copilot** as a reviewer; apply or dismiss comments",
+          "**Rulesets** request reviews automatically",
+          "**Instruction files** steer what it checks",
+          "A Copilot review is **not an approval**"
+        ],
+        "cues": [
+          {
+            "line": "rc1",
+            "keyword": "summary",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "reviewer",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "ruleset",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "Instruction",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "approval",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "section": "Exam readiness",
+  "title": "Exam readiness: Section Quiz",
+  "questions": [
+    {
+      "question": "You need Copilot to add a new endpoint, update the schema and tests across several files, run pytest and fix any failures it finds. Which chat mode fits this task best?",
+      "options": [
+        "Edit mode, because you pick the files it may change",
+        "Inline chat, applied one file at a time at the cursor",
+        "Ask mode, because it answers without touching files",
+        "Agent mode, with you approving each terminal command"
+      ],
+      "correct_index": 3,
+      "explanation": "Agent mode plans the work, edits several files, runs commands such as pytest with your approval and iterates on errors. Edit mode handles multi-file changes in files you choose, but it does not run terminal commands or iterate on test failures."
+    },
+    {
+      "question": "A security officer asks whether code from your organization's Copilot Business users is used to train GitHub's models. What is the correct answer?",
+      "options": [
+        "Yes, unless every user opts out in personal settings",
+        "Yes, but only after the retention period has ended",
+        "No, Business customer code is not used for training",
+        "Only code from public repositories in the organization"
+      ],
+      "correct_index": 2,
+      "explanation": "GitHub does not use Copilot Business or Enterprise customer code to train its models, and the GitHub Copilot Trust Center is the source of truth for this. The personal product-improvement setting is about individual data sharing, so it is not what decides training for Business customer code."
+    },
+    {
+      "question": "A developer types \"add validation\" in chat and gets generic code that does not match the project. What is the best way to improve the prompt?",
+      "options": [
+        "Switch to a different model and send the same words",
+        "State the goal, the target code, constraints and an example",
+        "Shorten it further so the model has less to misread",
+        "Repeat the same prompt until a better answer appears"
+      ],
+      "correct_index": 1,
+      "explanation": "The prompt lacks a goal, context, constraints and an example, so a rewrite that adds them gives Copilot what it needs. Changing the model does not fix missing context, because the model still cannot know what the project requires."
+    },
+    {
+      "question": "Your team wants every Copilot Chat answer in a repository to follow the same rules, such as using pytest and type hints. Where should the repository-wide custom instructions file go?",
+      "options": [
+        "`.github/copilot-instructions.md`",
+        "`.github/workflows/copilot-rules.yml`",
+        "`.vscode/copilot-settings.json`",
+        "`docs/copilot/instructions.txt`"
+      ],
+      "correct_index": 0,
+      "explanation": "Repository-wide custom instructions live in `.github/copilot-instructions.md`, and the file appears in a chat answer's references when it is used. A file under `.github/workflows` defines GitHub Actions workflows, not Copilot instructions."
+    },
+    {
+      "question": "An admin sets up content exclusions for a Copilot Business organization. Which statement about content exclusions is accurate?",
+      "options": [
+        "They take effect in every IDE the moment you save them",
+        "Some Copilot features and IDEs may not apply them",
+        "They also stop people from opening the excluded files",
+        "They can only be set once, at the enterprise level"
+      ],
+      "correct_index": 1,
+      "explanation": "Content exclusions can be set at repository, organization and enterprise level, but not every feature and IDE applies them, so you should check the current documentation. They are not a lock against people, and changes take a while to reach the IDE."
+    },
+    {
+      "question": "Your organization allows suggestions that match public code. A developer wants to know where a matching suggestion came from before using it. What helps?",
+      "options": [
+        "Content exclusions, which flag matched code in the file",
+        "The organization audit log, which stores each prompt",
+        "The usage metrics dashboard, which lists matched repositories",
+        "Code referencing, which shows licence and repository details"
+      ],
+      "correct_index": 3,
+      "explanation": "When matches are allowed, code referencing shows the licence and repository details for code that matches public code. The audit log records settings and seat changes, not prompts or suggestions."
+    },
+    {
+      "question": "A suggestion accepted from Copilot introduces a bug that reaches production. Who is accountable for that code?",
+      "options": [
+        "GitHub, because its service produced the code",
+        "The organization admin who assigned the seat",
+        "The developer who accepted it and merged it",
+        "The model provider that trained the model"
+      ],
+      "correct_index": 2,
+      "explanation": "The developer stays accountable for every line, including generated code, and should review and test it like a colleague's pull request. GitHub provides the tool, but it does not take responsibility for code you choose to accept and merge."
+    },
+    {
+      "question": "You run /tests on a service function and Copilot generates only happy-path tests. What is the best next step?",
+      "options": [
+        "Ask for edge-case tests by naming the cases, then review them",
+        "Ask Copilot to raise the coverage number in the report",
+        "Accept them, since passing tests prove the code is correct",
+        "Run /tests again and hope edge cases appear this time"
+      ],
+      "correct_index": 0,
+      "explanation": "Asking explicitly for edge cases and boundary values, such as an empty title or a past due date, and then reviewing each assertion gives useful tests. Accepting tests because they pass is risky, because a generated test can pass for the wrong reason."
+    },
+    {
+      "question": "You assign a well-scoped issue to Copilot coding agent. What happens next?",
+      "options": [
+        "It works in GitHub Actions and opens a draft pull request",
+        "It posts the finished code as a comment on the issue",
+        "It commits the fix straight to the default branch",
+        "It edits files inside your own running Codespace"
+      ],
+      "correct_index": 0,
+      "explanation": "The coding agent works in an environment on GitHub Actions, pushes to its own branch and opens a draft pull request with a session log for you to review. It cannot approve its own work, and workflows on its pull request need approval, so it does not commit straight to the default branch."
+    },
+    {
+      "question": "An enterprise admin has disabled Copilot coding agent through an enterprise policy. An organization owner in that enterprise wants to turn it on for their members. What happens?",
+      "options": [
+        "Each member can enable it in their personal settings",
+        "The enterprise policy applies and the owner cannot override it",
+        "The organization setting wins for its own members",
+        "The most recently changed setting takes effect"
+      ],
+      "correct_index": 1,
+      "explanation": "When an enterprise sets a policy, it takes precedence over organization policies, so the organization owner cannot enable the feature. Organizations only decide a policy when the enterprise leaves that choice to them."
+    }
+  ]
+}

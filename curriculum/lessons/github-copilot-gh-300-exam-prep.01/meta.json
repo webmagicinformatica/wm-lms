@@ -1,0 +1,26 @@
+{
+  "key": "github-copilot-gh-300-exam-prep.01",
+  "title": "Welcome: how this course maps to GH-300",
+  "shared": false,
+  "first_course": "github-copilot-gh-300-exam-prep",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "See how the GH-300 GitHub Copilot exam is organised into six weighted domains and how each section of the course maps to them. You will also meet the FastAPI to-do sample app used in every lab and learn which labs run on Copilot Free and which need a paid plan or trial.",
+    "hashtags": [
+      "GitHubCopilot",
+      "GH300"
+    ],
+    "tags": [
+      "GH-300 exam domains",
+      "GH-300 study plan",
+      "GitHub Copilot certification",
+      "GitHub Copilot exam prep",
+      "GitHub Copilot Free labs",
+      "GitHub Codespaces",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "GitHub certification"
+    ]
+  }
+}

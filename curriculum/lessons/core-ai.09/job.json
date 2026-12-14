@@ -1,0 +1,497 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-15157b4d4d5c",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Agents and tool calling",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Agents and tool calling | GitHub Copilot (GH-300) Exam Prep",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-ai-agents-tool-calling",
+    "title": "Agents and tool calling",
+    "subtitle": "How a model plans, calls tools and loops until the job is done",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask an AI coding assistant to fix a failing test. A minute later it has run the tests, opened two files, changed one line and run the tests again."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "It looks as if the model did all of that by itself. It didn't. Here's what actually happens when an agent uses tools."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A language model on its own can only do one thing: read text in and write text out. It cannot open a file or run a command."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "An agent wraps that model in a program. The model still decides what to do next, but now it has tools it can ask to use."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A tool is any action the program offers, such as reading a file, searching code, running a terminal command or calling a web service."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "And the program runs the model in a loop, step after step, until the goal is met. Model, tools and a loop: that's an agent."
+      },
+      {
+        "id": "s1",
+        "scene": "toolcall",
+        "emo": "calm",
+        "text": "So how does a model use a tool? It doesn't run anything. Instead, it writes a structured request: the tool's name and the arguments to pass."
+      },
+      {
+        "id": "s2",
+        "scene": "toolcall",
+        "emo": "calm",
+        "text": "The host application, the program around the model, reads that request and runs the tool for real."
+      },
+      {
+        "id": "s3",
+        "scene": "toolcall",
+        "emo": "calm",
+        "text": "The tool returns a result, for example the output of a command or the contents of a file."
+      },
+      {
+        "id": "s4",
+        "scene": "toolcall",
+        "emo": "calm",
+        "text": "The host adds that result to the conversation and calls the model again. Now the model can see what happened and choose its next step."
+      },
+      {
+        "id": "s5",
+        "scene": "toolcall",
+        "emo": "calm",
+        "text": "This is called tool calling, or function calling. The important point is the split: the model asks, and the host acts."
+      },
+      {
+        "id": "l1",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Put several tool calls in a row and you get the agent loop. First, the model plans the next step toward the goal."
+      },
+      {
+        "id": "l2",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Then it acts, by asking for a tool call."
+      },
+      {
+        "id": "l3",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Then it observes the result that comes back."
+      },
+      {
+        "id": "l4",
+        "scene": "loop",
+        "emo": "calm",
+        "text": "Then it repeats, or it stops. It stops when the goal is met, when it needs your input, or when it reaches a step limit the host has set."
+      },
+      {
+        "id": "k1",
+        "scene": "json",
+        "emo": "calm",
+        "text": "Here's what a tool looks like from the model's side. The host describes each tool with a name, a short description and a schema for its parameters."
+      },
+      {
+        "id": "k2",
+        "scene": "json",
+        "emo": "calm",
+        "text": "When the model wants to use it, it replies with a call like this one: the tool name and a JSON object of arguments. Here, it asks to run the tests."
+      },
+      {
+        "id": "k3",
+        "scene": "json",
+        "emo": "calm",
+        "text": "Each provider uses its own exact format, so check your provider's documentation. But the shape is the same: a definition going in, and a tool name with arguments coming out."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Now back to the failing test. The goal is to make the tests pass. The first step is to run the tests, and the result shows one failure."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The error points at a function, so the model asks to read that file."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "It finds the mistake and asks to edit one line. If your tool is set to ask first, you approve the change here."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then it runs the tests again. This time they pass, so the model stops calling tools and writes a short report of what it changed."
+      },
+      {
+        "id": "e5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Notice that every step was a tool call, and every result fed the next decision."
+      },
+      {
+        "id": "g1",
+        "scene": "guardrails",
+        "emo": "calm",
+        "text": "Because an agent can act, it needs guardrails. The most common one is approval: the host asks you before it runs a command or changes a file."
+      },
+      {
+        "id": "g2",
+        "scene": "guardrails",
+        "emo": "calm",
+        "text": "Next, limit the tools. An agent that only needs to read code should not be able to delete files or push to a server."
+      },
+      {
+        "id": "g3",
+        "scene": "guardrails",
+        "emo": "calm",
+        "text": "Treat tool output as untrusted. A file, a web page or an issue can contain hidden instructions, and the model reads them as part of its context. That's prompt injection."
+      },
+      {
+        "id": "g4",
+        "scene": "guardrails",
+        "emo": "calm",
+        "text": "And set a step limit, because each step uses tokens and time, and an agent that is stuck can keep looping."
+      },
+      {
+        "id": "g5",
+        "scene": "guardrails",
+        "emo": "calm",
+        "text": "You are still accountable for the result, so review what the agent did before you keep it."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. An agent's model decides it needs to run a test command. What actually runs that command?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The host application. The model only writes a request with the tool name and arguments. The host runs the tool and sends the result back."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, an agent is a model, a set of tools and a loop that runs until the goal is met."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The model never runs a tool itself. It writes a request and the host runs it. Then the model observes the result and plans again."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And because agents act, you keep them safe with approvals, limited tools, step limits and your own review."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "The next time an assistant works through a task for you, watch its tool calls, and remember: the model asks, the host acts, and you review."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Agents and tool calling",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What makes an agent",
+        "items": [
+          "A model only **reads and writes text**",
+          "The model **decides** the next step",
+          "**Tools** it can ask to use",
+          "A **loop** until the goal is met"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "text",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "decides",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "tool",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "loop",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "toolcall",
+        "template": "diagram",
+        "title": "One tool call",
+        "items": [
+          "Model -> Host app: tool name and arguments",
+          "Host app -> Tool: runs it",
+          "Tool -> Host app: result",
+          "Host app -> Model: result as context"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "request",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "runs",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "result",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "conversation",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "loop",
+        "template": "bullets",
+        "title": "The agent loop",
+        "items": [
+          "**Plan** the next step",
+          "**Act**: request a tool call",
+          "**Observe** the result",
+          "**Repeat** or stop"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "plans",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "acts",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "observes",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "repeats",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "json",
+        "template": "code",
+        "title": "A tool, as the model sees it",
+        "items": [
+          "**Definition**: name, description, parameters",
+          "**Call**: tool name and arguments"
+        ],
+        "code": "{\n  \"name\": \"run_command\",\n  \"description\": \"Run a shell command and return its output\",\n  \"parameters\": {\n    \"type\": \"object\",\n    \"properties\": { \"command\": { \"type\": \"string\" } },\n    \"required\": [\"command\"]\n  }\n}\n\n{ \"name\": \"run_command\", \"arguments\": { \"command\": \"pytest -q\" } }",
+        "language": "json",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "describes",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "call",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "diagram",
+        "title": "Worked example: a failing test",
+        "items": [
+          "Goal -> Run tests: one failure",
+          "Run tests -> Read file",
+          "Read file -> Edit file: approve",
+          "Edit file -> Run tests: pass",
+          "Run tests -> Report"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "failure",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "read",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "edit",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "again",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "report",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "guardrails",
+        "template": "bullets",
+        "title": "Keeping agents safe",
+        "items": [
+          "**Approve** commands and edits",
+          "**Limit** the tools it can use",
+          "Treat tool output as **untrusted**",
+          "Set a **step limit**",
+          "**Review** the result"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "approval",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "limit",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "untrusted",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "step",
+            "action": "show"
+          },
+          {
+            "line": "g5",
+            "keyword": "review",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "An agent's model decides to run a test command. What actually runs it?",
+        "items": [
+          "The language model executes it directly",
+          "The host application around the model",
+          "The servers that trained the model",
+          "The test framework, without a request"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "host",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Agent = **model** + **tools** + **loop**",
+          "The model asks, the **host** acts",
+          "Plan, act, **observe**, repeat",
+          "Guard with **approvals**, limits and review"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "agent",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "host",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "observes",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "approvals",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

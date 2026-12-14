@@ -1,0 +1,116 @@
+{
+  "section": "Developer productivity and testing with Copilot",
+  "title": "Developer productivity and testing with Copilot: Section Quiz",
+  "questions": [
+    {
+      "question": "You join a team and open a repository you have never seen. You want to understand how a request moves through the app before you change anything. Which way of using Copilot fits best?",
+      "options": [
+        "Ask in the Chat view with @workspace how a request moves through the app",
+        "Accept completions in each file and read what Copilot predicts will follow",
+        "Assign the coding agent an issue asking it to rewrite the README",
+        "Request a Copilot code review on the default branch of the repository"
+      ],
+      "correct_index": 0,
+      "explanation": "Learning an unfamiliar codebase is a chat task, and @workspace searches the repository for the relevant files. Completions only predict the next code at the cursor, so they do not explain how the parts fit together."
+    },
+    {
+      "question": "A test fails and prints a long stack trace. You want Copilot to help you find the cause. What is the best approach?",
+      "options": [
+        "Mark the failing test as skipped and ask Copilot to write a new one",
+        "Give chat the error, the stack trace and the code, then rerun the test",
+        "Use /new to generate a fresh version of the module that raised the error",
+        "Ask chat why the app is broken, leaving out the trace to keep it short"
+      ],
+      "correct_index": 1,
+      "explanation": "The error message, the stack trace and the relevant code give Copilot the context it needs, and rerunning the test confirms that the fix works. Leaving out the trace removes the most useful clue."
+    },
+    {
+      "question": "Your project uses pytest. You select a function in `app/services.py` and run /tests, but the answer uses a different test framework. What is the best next step?",
+      "options": [
+        "Run /tests again and say explicitly that the tests must use pytest",
+        "Run /fix on the generated tests and hope it picks a framework you use",
+        "Open more unrelated files so Copilot sees a wider sample of the code",
+        "Switch to agent mode, since only agent mode can produce pytest tests"
+      ],
+      "correct_index": 0,
+      "explanation": "Naming the test framework in the prompt is the direct way to get tests in the style your project uses. Running /fix does not tell Copilot which framework you want, so it may not change anything."
+    },
+    {
+      "question": "The tests Copilot generated for `create_todo` only check a valid title and due date. Which follow-up prompt is most likely to improve them?",
+      "options": [
+        "Add tests for an empty title, a duplicate id and a past due date",
+        "Write a lot more tests for create_todo so that the coverage number goes up",
+        "Remove any assertion that fails so the whole suite runs green",
+        "Run /tests three more times and keep every test it generates"
+      ],
+      "correct_index": 0,
+      "explanation": "Naming specific edge cases and boundary values tells Copilot exactly what to test beyond the normal path. A vague request for more tests tends to repeat the same happy-path checks."
+    },
+    {
+      "question": "A generated test asserts that `is_overdue` returns False for a task that was due yesterday. The test passes. What is the most likely problem?",
+      "options": [
+        "The test needs a mock, because dates come from an external service",
+        "The test asserts the current buggy behaviour instead of catching it",
+        "Copilot used the wrong test framework, so the assertion never really runs",
+        "The test is fine, because a passing test proves the code is correct"
+      ],
+      "correct_index": 1,
+      "explanation": "A task due yesterday should be overdue, so the test has copied the bug into its assertion and passes for the wrong reason. A passing test only proves the code matches the assertion, which is why you review what each assertion expects."
+    },
+    {
+      "question": "A function sends a reminder through an external email API. The test Copilot wrote calls the real API on every run. What should you ask Copilot for?",
+      "options": [
+        "A test that runs only when the network connection is available",
+        "A test that sends real emails to a production mailing list",
+        "A test that mocks the email client, so no real call is made",
+        "A skip marker on the test so the suite no longer calls the API"
+      ],
+      "correct_index": 2,
+      "explanation": "Mocks and fixtures replace external services so unit tests stay fast, repeatable and safe. Skipping the test avoids the call but also removes the check on your own code."
+    },
+    {
+      "question": "Your team lead suggests turning off code scanning and secret scanning because Copilot now reviews every pull request. What is the best response?",
+      "options": [
+        "Agree, because Copilot review runs the same checks as code scanning",
+        "Agree, but keep secret scanning, as Copilot review covers the rest",
+        "Turn off both, and require two human approvals on every pull request",
+        "Keep both, because Copilot review does not replace either of them"
+      ],
+      "correct_index": 3,
+      "explanation": "Copilot code review is a helpful second pair of eyes, but it does not replace code scanning or secret scanning. Keeping only secret scanning still drops the code scanning checks that Copilot review is not a substitute for."
+    },
+    {
+      "question": "Which statement best describes Copilot Autofix?",
+      "options": [
+        "A coding agent mode that patches failing tests on the default branch",
+        "A chat command that fixes the code you have selected in the editor",
+        "A setting that merges Copilot review suggestions without approval",
+        "Fix suggestions for code scanning alerts in GitHub Advanced Security"
+      ],
+      "correct_index": 3,
+      "explanation": "Copilot Autofix suggests fixes for code scanning alerts and is a separate GitHub Advanced Security feature. The chat command for fixing selected code is /fix, which is a different thing."
+    },
+    {
+      "question": "You need to upgrade a legacy module to a newer framework version. Which plan uses Copilot most safely?",
+      "options": [
+        "Ask agent mode to upgrade the whole module in a single step, then review it",
+        "Accept the upgraded code as soon as the project builds without errors",
+        "Have Copilot explain the code, add tests, then change it in small steps",
+        "Upgrade first, then ask Copilot to write tests for the new behaviour"
+      ],
+      "correct_index": 2,
+      "explanation": "Explaining the legacy code first and writing tests before changing it lets you prove the behaviour stays the same at each small step. Writing tests after the upgrade only checks the new behaviour, so a change in behaviour can go unnoticed."
+    },
+    {
+      "question": "A manager wants to rank developers by their Copilot acceptance rate and treat it as a productivity score. What is the problem with this?",
+      "options": [
+        "Acceptance rate is reported only for enterprises, never for organizations",
+        "It shows how often suggestions are accepted, not their value or quality",
+        "It can only be read from the REST API, which managers cannot access",
+        "It counts chat messages only, so completions are left out of the score"
+      ],
+      "correct_index": 1,
+      "explanation": "Acceptance rate tells you how often suggestions were accepted, not whether the code was correct or useful, so it is not a productivity measure. Pair the metrics with team outcomes and developer surveys; the usage metrics are available to organizations as well as enterprises."
+    }
+  ]
+}

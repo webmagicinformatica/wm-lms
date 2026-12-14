@@ -1,0 +1,455 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-53bdc4c333c6",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Generating unit and integration tests with Copilot",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Generating unit and integration tests with Copilot | GitHub Copilot (GH-300) Exam Prep",
+    "description": "Copilot can write unit and integration tests in seconds, but a passing test is not always a correct one. You will see how to use /tests, how to ask for edge cases, boundary values, mocks, fixtures and API route tests, and how to spot a generated test that asserts a bug instead of catching it. You will also see how working test-first keeps the requirement in your hands.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #SoftwareTesting #GH300 #WebMagicInformatica",
+    "tags": [
+      "Copilot generate unit tests",
+      "Copilot tests slash command",
+      "pytest tests with GitHub Copilot",
+      "Copilot integration tests",
+      "mocks and fixtures",
+      "test-first development",
+      "GH-300 exam prep",
+      "GitHub Copilot",
+      "AI assisted testing",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-generating-tests",
+    "title": "Generating unit and integration tests with Copilot",
+    "subtitle": "Ask for the right tests, then check they test the right thing",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask Copilot for tests, it writes eight of them in a few seconds, and every one passes. That feels like progress. But are those tests checking the right thing?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how to generate unit and integration tests with Copilot, and how to tell a useful test from one that only looks useful."
+      },
+      {
+        "id": "c1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "The quickest way in is the slash tests command. Select a function, open chat or inline chat, and type slash tests.",
+        "cap": "The quickest way in is the /tests command. Select a function, open chat or inline chat, and type /tests."
+      },
+      {
+        "id": "c2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Copilot looks at the code and the project around it, and proposes tests. It often picks up the framework you already use, but it's better to name it, for example slash tests using pytest.",
+        "cap": "Copilot looks at the code and the project around it, and proposes tests. It often picks up the framework you already use, but it's better to name it, for example /tests using pytest.",
+        "say": "Copilot looks at the code and the project around it, and proposes tests. It often picks up the framework you already use, but it's better to name it, for example slash tests using pie test."
+      },
+      {
+        "id": "c3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Here's the catch. Copilot builds those tests mostly from the code it can see. It knows what the function does, not what it was supposed to do."
+      },
+      {
+        "id": "c4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "So the requirement, the rule the code should follow, has to come from you, either in your prompt or in your review."
+      },
+      {
+        "id": "b1",
+        "scene": "ask",
+        "emo": "calm",
+        "text": "A first set of generated tests usually covers the happy path, the normal input that works. Ask for more. Edge cases are unusual inputs: empty strings, zero, negative numbers and very large values."
+      },
+      {
+        "id": "b2",
+        "scene": "ask",
+        "emo": "calm",
+        "text": "Boundary values matter most where a rule has a limit. If something changes at fifty, test forty nine, fifty and fifty one, and state the rule in your prompt.",
+        "cap": "Boundary values matter most where a rule has a limit. If something changes at 50, test 49, 50 and 51, and state the rule in your prompt."
+      },
+      {
+        "id": "b3",
+        "scene": "ask",
+        "emo": "calm",
+        "text": "Unit tests should not call real services. Ask Copilot to mock the network call, the database or the clock, so the test is fast and gives the same result every run."
+      },
+      {
+        "id": "b4",
+        "scene": "ask",
+        "emo": "calm",
+        "text": "Ask for fixtures too. A fixture is shared setup, like a test client or sample data, that pytest hands to each test that needs it.",
+        "say": "Ask for fixtures too. A fixture is shared setup, like a test client or sample data, that pie test hands to each test that needs it."
+      },
+      {
+        "id": "b5",
+        "scene": "ask",
+        "emo": "calm",
+        "text": "For a web API, ask for integration tests as well. These send real requests to a route through the framework's test client, and check the status code and the response body."
+      },
+      {
+        "id": "w1",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "Now the part that matters most. Here's a small function. The rule, written in the comment, says orders of fifty or more ship free.",
+        "cap": "Now the part that matters most. Here's a small function. The rule, written in the comment, says orders of 50 or more ship free."
+      },
+      {
+        "id": "w2",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "Look closely and you'll see a bug. The code uses greater than, so an order of exactly fifty still pays the fee.",
+        "cap": "Look closely and you'll see a bug. The code uses >, so an order of exactly 50 still pays the fee."
+      },
+      {
+        "id": "w3",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "You select the function and run slash tests. One generated test checks the threshold, and it expects a fee of five for an order of fifty.",
+        "cap": "You select the function and run /tests. One generated test checks the threshold, and it expects a fee of 5 for an order of 50."
+      },
+      {
+        "id": "w4",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "That test passes. It doesn't catch the bug. It asserts the bug, and now it defends the wrong behaviour against anyone who tries to fix it."
+      },
+      {
+        "id": "w5",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "The fix starts with the test. Change the expected value to match the rule and watch it fail. Then change greater than to greater than or equal, and watch it pass.",
+        "cap": "The fix starts with the test. Change the expected value to match the rule and watch it fail. Then change > to >=, and watch it pass."
+      },
+      {
+        "id": "w6",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "Generated tests describe what the code does today. Only you can check that against what it should do."
+      },
+      {
+        "id": "f1",
+        "scene": "first",
+        "emo": "calm",
+        "text": "You can also turn this around and work test-first. You write the test yourself, because the test is where the requirement lives."
+      },
+      {
+        "id": "f2",
+        "scene": "first",
+        "emo": "calm",
+        "text": "Run it, and it fails, because the code doesn't exist yet."
+      },
+      {
+        "id": "f3",
+        "scene": "first",
+        "emo": "calm",
+        "text": "Then ask Copilot to write the code that makes this test pass. In agent mode it can run the tests itself, with your approval, and keep going until they pass."
+      },
+      {
+        "id": "f4",
+        "scene": "first",
+        "emo": "calm",
+        "text": "You still review the code, but now the tests check your rule, not Copilot's guess."
+      },
+      {
+        "id": "x1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "So keep two kinds of test apart. A test generated from the code copies its current behaviour, so it passes even when the code is wrong."
+      },
+      {
+        "id": "x2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "A test written from the rule fails until the code is right. Copilot is fast at producing the first kind, and the second kind needs your judgment."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Copilot generated tests for a pricing function, and every one of them passes. What should you check first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Check whether the assertions match the intended rules. A passing test only proves the code does what the test expects, and generated tests can expect the bug."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, select your code, run slash tests, and name the framework you want.",
+        "cap": "So, select your code, run /tests, and name the framework you want."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Ask for edge cases, boundary values, mocks for outside services, and integration tests for your routes."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Read every assertion, because a generated test can lock in a bug. And when the rule matters, write the test first and let Copilot write the code."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time Copilot hands you a passing test, read the assertion before you trust it."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Generating unit and integration tests with Copilot",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What /tests gives you",
+        "items": [
+          "`/tests` writes tests for **selected code**",
+          "Name the **framework** you want",
+          "Copilot sees the code, not your **intent**",
+          "The **requirement** comes from you"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "Select",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "framework",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "supposed",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "requirement",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "ask",
+        "template": "bullets",
+        "title": "Ask for the tests you need",
+        "items": [
+          "**Edge cases**: empty, zero, negative, very large",
+          "**Boundary values**: below, at and above a limit",
+          "**Mocks** for network, database and clock",
+          "**Fixtures** for shared setup",
+          "**Integration** tests through a test client"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "Edge",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "Boundary",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "mock",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "fixtures",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "integration",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "wrong",
+        "template": "code",
+        "title": "A test that passes for the wrong reason",
+        "items": [
+          "Rule: **50 or more** ships free",
+          "`> 50` should be `>= 50`",
+          "Generated test **asserts the bug**",
+          "Reviewed test **fails until fixed**"
+        ],
+        "code": "# Rule: orders of 50 or more ship free\ndef shipping_fee(order_total):\n    if order_total > 50:\n        return 0\n    return 5\n\n# Generated: passes, but asserts the bug\ndef test_fee_at_threshold():\n    assert shipping_fee(50) == 5\n\n# Reviewed: matches the rule, fails until fixed\ndef test_fee_at_threshold_ships_free():\n    assert shipping_fee(50) == 0",
+        "language": "python",
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "function",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "threshold",
+            "action": "show"
+          },
+          {
+            "line": "w5",
+            "keyword": "fix",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "first",
+        "template": "diagram",
+        "title": "Test-first with Copilot",
+        "items": [
+          "You -> Test: describe the rule",
+          "Test -> Run: fails",
+          "Copilot -> Code: write to pass",
+          "Code -> Run: passes",
+          "Run -> Review: you check"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "write",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "fails",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "Copilot",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "run",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "review",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Two kinds of test",
+        "items": [
+          "Test from the code | Test from the rule",
+          "Copies current behaviour | Written from the requirement",
+          "Passes when the code is wrong | Fails until the code is right",
+          "Fast to produce | Needs your judgment"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "copies",
+            "action": "show"
+          },
+          {
+            "line": "x1",
+            "keyword": "passes",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "fast",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Copilot generated tests for a pricing function and every test passes. What should you check first?",
+        "items": [
+          "Whether every test name starts with test_",
+          "Whether the assertions match the intended rules",
+          "Whether a newer model would write more tests",
+          "Whether the tests ran in under a second"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "assertions",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`/tests` plus a named **framework**",
+          "Ask for **edge cases**, boundaries, mocks and integration tests",
+          "A generated test can **assert the bug**",
+          "Test-first puts **your rule** in the test"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "select",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "edge",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "assertion",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "first",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

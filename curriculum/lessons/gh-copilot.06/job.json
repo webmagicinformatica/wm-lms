@@ -1,0 +1,512 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-0c26bee36ed8",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Chat under the hood: workspace context, indexing and references",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Chat under the hood: workspace context, indexing and references | GitHub Copilot (GH-300) Exam Prep",
+    "description": "Copilot Chat cannot send a whole repository to the model, so it searches a code index for the most relevant snippets and builds the prompt from those. You will understand how @workspace and #codebase search your code, when a remote or local index is used, how to read the references list on an answer, how agent mode tool calls and approval prompts work, and why the same question can give different answers.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #GH300 #CopilotChat #WebMagicInformatica",
+    "tags": [
+      "Copilot Chat references list",
+      "Copilot workspace index",
+      "Copilot codebase search",
+      "Copilot agent mode tool calls",
+      "GitHub Copilot Chat",
+      "GH-300 exam prep",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-chat-under-the-hood",
+    "title": "Chat under the hood: workspace context, indexing and references",
+    "subtitle": "How chat searches your code, and how to check what it used",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask Copilot Chat where your app checks passwords, and it names a file you have never opened in your editor. How did it find that file?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how chat searches a repository, which index it searches, and how to check exactly what it used for an answer."
+      },
+      {
+        "id": "c1",
+        "scene": "context",
+        "emo": "calm",
+        "text": "A language model can only work with the text in its prompt, and that prompt has a size limit called the context window."
+      },
+      {
+        "id": "c2",
+        "scene": "context",
+        "emo": "calm",
+        "text": "Most repositories are far too large to fit. So chat does not send your whole codebase. It searches for the parts that matter to your question."
+      },
+      {
+        "id": "c3",
+        "scene": "context",
+        "emo": "calm",
+        "text": "The best matching snippets are added to the prompt, along with your question, your current file and any instructions files."
+      },
+      {
+        "id": "c4",
+        "scene": "context",
+        "emo": "calm",
+        "text": "When the answer comes back, it carries a list of the files it was built from. That list shows you what chat actually saw."
+      },
+      {
+        "id": "s1",
+        "scene": "search",
+        "emo": "calm",
+        "text": "In VS Code, you ask a repository-wide question with the at workspace participant, or by adding the hash codebase reference to your prompt.",
+        "cap": "In VS Code, you ask a repository-wide question with the @workspace participant, or by adding the #codebase reference to your prompt."
+      },
+      {
+        "id": "s2",
+        "scene": "search",
+        "emo": "calm",
+        "text": "Copilot first works out what to look for: key terms, likely file names and symbols, such as function and class names."
+      },
+      {
+        "id": "s3",
+        "scene": "search",
+        "emo": "calm",
+        "text": "It then searches a code index. The search can combine semantic search, which matches meaning, with ordinary text search."
+      },
+      {
+        "id": "s4",
+        "scene": "search",
+        "emo": "calm",
+        "text": "The top results are trimmed to fit the context window and added to the prompt."
+      },
+      {
+        "id": "s5",
+        "scene": "search",
+        "emo": "calm",
+        "text": "The model writes the answer, and chat shows it with the references it used. In agent mode, Copilot can run this search on its own when it needs more context."
+      },
+      {
+        "id": "i1",
+        "scene": "indexes",
+        "emo": "calm",
+        "text": "The search runs against an index, a prepared map of your code that makes lookups fast. There are two main kinds."
+      },
+      {
+        "id": "i2",
+        "scene": "indexes",
+        "emo": "calm",
+        "text": "A remote index is built and stored by GitHub for repositories hosted on GitHub. It scales to large codebases, and it reflects the code you have pushed."
+      },
+      {
+        "id": "i3",
+        "scene": "indexes",
+        "emo": "calm",
+        "text": "A local index is built on your own machine. Editors use it when no remote index is available, and it has size limits that you can check in the documentation."
+      },
+      {
+        "id": "i4",
+        "scene": "indexes",
+        "emo": "calm",
+        "text": "If neither is available, the editor falls back to a simpler basic search. And on GitHub dot com, chat can index a repository for you when you ask about it.",
+        "cap": "If neither is available, the editor falls back to a simpler basic search. And on GitHub.com, chat can index a repository for you when you ask about it."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Say you ask at workspace where your app sends the password reset email.",
+        "cap": "Say you ask @workspace where your app sends the password reset email."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Under the answer, chat shows a collapsed line such as used three references. Expand it to see each file, and sometimes the exact lines.",
+        "cap": "Under the answer, chat shows a collapsed line such as Used 3 references. Expand it to see each file, and sometimes the exact lines."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here it used the reset module, the email sender and the repository's instructions file. You can click any entry to open it and check the claim."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "If a file you expected is missing, that part of the answer is a guess. Attach the file with hash file, and ask again.",
+        "cap": "If a file you expected is missing, that part of the answer is a guess. Attach the file with #file, and ask again."
+      },
+      {
+        "id": "a1",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "In agent mode, Copilot does not just answer. It calls tools: it searches the codebase, reads files, edits them and runs commands."
+      },
+      {
+        "id": "a2",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Each tool call shows up in the chat as a step, so you can follow what it looked at and what it changed."
+      },
+      {
+        "id": "a3",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Before a terminal command or another sensitive action runs, you get an approval prompt showing what will run. You can allow it, or decline and give different directions."
+      },
+      {
+        "id": "a4",
+        "scene": "tools",
+        "emo": "calm",
+        "text": "Read the command before you allow it. Whatever a tool returns, such as test output, goes back into the context for the next step."
+      },
+      {
+        "id": "v1",
+        "scene": "vary",
+        "emo": "calm",
+        "text": "Ask the same question twice and you may get two different answers. That is expected, and there are several reasons."
+      },
+      {
+        "id": "v2",
+        "scene": "vary",
+        "emo": "calm",
+        "text": "The model picks each next word with some randomness, so the wording and even the approach can change."
+      },
+      {
+        "id": "v3",
+        "scene": "vary",
+        "emo": "calm",
+        "text": "The search step can return different snippets, especially after files change or the index updates."
+      },
+      {
+        "id": "v4",
+        "scene": "vary",
+        "emo": "calm",
+        "text": "Your open files, your chat history and any instructions files are part of the context too. Change them, and the answer changes."
+      },
+      {
+        "id": "v5",
+        "scene": "vary",
+        "emo": "calm",
+        "text": "And if you switch models in the model picker, a different model will answer in its own way."
+      },
+      {
+        "id": "v6",
+        "scene": "vary",
+        "emo": "calm",
+        "text": "So when an answer matters, check its references and test the code, rather than trusting a single run."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Chat gives you a confident but wrong answer about how your code works. What should you check first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The references list. It shows which files the answer was built from, so you can see whether the right code was in the context at all."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, chat searches your code for relevant snippets, using a remote index on GitHub or a local index on your machine."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The references list shows what an answer used, and agent mode shows every tool call and asks before it runs a command."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And answers vary between runs, so you check the references and test the result."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time chat surprises you, expand the references before you trust the answer."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Chat under the hood: workspace context, indexing and references",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "context",
+        "template": "bullets",
+        "title": "Chat picks context, not the whole repo",
+        "items": [
+          "A model sees only what fits its **context window**",
+          "Chat **searches** for the most relevant code",
+          "Snippets join your **question** in the prompt",
+          "Each answer lists its **references**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "window",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "searches",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "snippets",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "list",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "search",
+        "template": "diagram",
+        "title": "How a workspace question is answered",
+        "items": [
+          "Question",
+          "Question -> Search plan: terms, files, symbols",
+          "Search plan -> Code index: semantic and text search",
+          "Code index -> Top snippets -> Model",
+          "Model -> Answer + references"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "question",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "works",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "index",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "results",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "writes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "indexes",
+        "template": "compare",
+        "title": "Which index does chat search?",
+        "items": [
+          "Remote index | Local index",
+          "Built and stored by GitHub | Built on your machine",
+          "For repos hosted on GitHub | When no remote index exists",
+          "Scales to large codebases | Has size limits; check the docs"
+        ],
+        "cues": [
+          {
+            "line": "i2",
+            "keyword": "built",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "hosted",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "limits",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Checking what an answer used",
+        "items": [
+          "Expand the list to see **files and lines**",
+          "Click a reference to **open it**",
+          "Missing file? Attach it with `#file`"
+        ],
+        "code": "@workspace Where do we send the password reset email?\n\nUsed 3 references\n  src/auth/reset.py\n  src/email/sender.py\n  .github/copilot-instructions.md",
+        "language": "text",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "password",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "collapsed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "tools",
+        "template": "bullets",
+        "title": "Tool calls in agent mode",
+        "items": [
+          "Agent mode **calls tools**: search, read, edit, run",
+          "Each call appears as a **step** in the chat",
+          "Terminal commands wait for your **approval**",
+          "Tool results feed back into the **context**"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "tools",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "step",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "approval",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "returns",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "vary",
+        "template": "bullets",
+        "title": "Why answers differ between runs",
+        "items": [
+          "The model **samples** words, so wording varies",
+          "Search can return **different snippets**",
+          "Open files, history and **instructions** shape context",
+          "A **different model** gives a different answer"
+        ],
+        "cues": [
+          {
+            "line": "v2",
+            "keyword": "randomness",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "snippets",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "history",
+            "action": "show"
+          },
+          {
+            "line": "v5",
+            "keyword": "switch",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Chat gives a wrong answer about your code. What should you check first?",
+        "items": [
+          "The organization audit log",
+          "The references list on the answer",
+          "The Copilot status icon",
+          "The premium request usage page"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "references",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Chat **searches** your code instead of sending all of it",
+          "A **remote** or **local** index makes search fast",
+          "The **references** list shows what an answer used",
+          "Agent mode shows **tool calls** and asks before commands",
+          "Answers **vary**: check and test, don't trust one run"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "searches",
+            "action": "show"
+          },
+          {
+            "line": "r1",
+            "keyword": "index",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "references",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "tool",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "vary",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

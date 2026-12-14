@@ -1,0 +1,462 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-bfbcd144ea3d",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Copilot Chat on GitHub.com: repositories, files, issues and pull requests",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Copilot Chat on GitHub.com: repositories, files, issues and pull requests",
+    "description": "You will see how to open Copilot Chat on GitHub.com from a repository, a file, selected lines, an issue or a pull request, and how where you open it sets the scope of the conversation. You will also learn to attach and remove references, check which sources an answer used, and decide when browser chat suits a task better than chat in your editor.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #GitHub #GH300 #WebMagicInformatica",
+    "tags": [
+      "Copilot Chat on GitHub.com",
+      "GitHub Copilot chat pull request",
+      "Copilot chat issues",
+      "Copilot chat references",
+      "GitHub Copilot features",
+      "GH-300 exam prep",
+      "GitHub Copilot certification",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-chat-on-github-com",
+    "title": "Copilot Chat on GitHub.com: repositories, files, issues and pull requests",
+    "subtitle": "Ask about code, issues and pull requests without leaving the browser",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A colleague asks you to review a pull request in a repository you've never cloned. You could clone it, install everything and open your editor."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Or you could ask Copilot about it right there in your browser. Here's how Copilot Chat on GitHub dot com works, and how to point it at the right things.",
+        "cap": "Or you could ask Copilot about it right there in your browser. Here's how Copilot Chat on GitHub.com works, and how to point it at the right things."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Copilot Chat on GitHub dot com is the same chat assistant you use in your editor, built into the GitHub website.",
+        "cap": "Copilot Chat on GitHub.com is the same chat assistant you use in your editor, built into the GitHub website."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It reads what is stored on GitHub: repositories, files, issues, pull requests and their discussions."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Because nothing runs on your machine, there's no clone and no setup. That makes it a good fit for learning a codebase, triaging issues and reviewing pull requests."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It's available on Copilot plans, including Copilot Free with its monthly limits. In an organization, an admin policy decides whether members can use it."
+      },
+      {
+        "id": "e1",
+        "scene": "entry",
+        "emo": "calm",
+        "text": "There are several ways in. On most GitHub pages, a Copilot icon sits in the top bar. Open chat from a repository page and the conversation is tied to that repository."
+      },
+      {
+        "id": "e2",
+        "scene": "entry",
+        "emo": "calm",
+        "text": "Open it from a file view, and Copilot uses that file as context."
+      },
+      {
+        "id": "e3",
+        "scene": "entry",
+        "emo": "calm",
+        "text": "Select some lines first, by clicking a line number and shift-clicking another, and you can ask about just those lines. This works in a pull request diff too."
+      },
+      {
+        "id": "e4",
+        "scene": "entry",
+        "emo": "calm",
+        "text": "Open it while you're on an issue or a pull request, and Copilot can read its description and comments."
+      },
+      {
+        "id": "e5",
+        "scene": "entry",
+        "emo": "calm",
+        "text": "There's also a full-page chat view at GitHub dot com slash copilot, for longer conversations that don't start from one page.",
+        "cap": "There's also a full-page chat view at github.com/copilot, for longer conversations that don't start from one page."
+      },
+      {
+        "id": "s1",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "The scope of a conversation is what Copilot treats as its context. Opening chat from a page sets that scope for you."
+      },
+      {
+        "id": "s2",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "To widen or narrow it, use the attach button in the chat box. You can add a repository, a file, an issue, a pull request or a Copilot Space."
+      },
+      {
+        "id": "s2b",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "For example, you might attach an issue and the file it mentions, then ask whether the file already handles the reported case."
+      },
+      {
+        "id": "s3",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "Remove references that have nothing to do with the question. Less noise usually gives a more focused answer."
+      },
+      {
+        "id": "s4",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "After an answer, look at its references. They show which files, issues or pages Copilot actually used."
+      },
+      {
+        "id": "s5",
+        "scene": "scope",
+        "emo": "calm",
+        "text": "When you move to an unrelated topic, start a new conversation, so old context doesn't steer the new answer."
+      },
+      {
+        "id": "w1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's one review, step by step. A pull request in the octo-app repository adds a rate limit to a login endpoint, and you've been asked to review it.",
+        "say": "Here's one review, step by step. A pull request in the octo app repository adds a rate limit to a login endpoint, and you've been asked to review it."
+      },
+      {
+        "id": "w2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "You open the pull request and ask Copilot to summarize the changes and point to the files that carry the main logic."
+      },
+      {
+        "id": "w3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "In the Files changed tab, you select the lines that count failed attempts and ask what happens when the limit is reached."
+      },
+      {
+        "id": "w4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Copilot explains the logic and mentions a case the tests don't cover. That's a lead, not a verdict. Copilot can miss context or be wrong."
+      },
+      {
+        "id": "w5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "So you check the answer's references, open the test file yourself, and leave a review comment asking for that test."
+      },
+      {
+        "id": "m1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "It helps to know when to use which. Chat in your editor sees your local work, including changes you haven't committed or pushed."
+      },
+      {
+        "id": "m2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Chat on GitHub dot com sees what is on GitHub, and needs nothing installed. So it suits reading, reviewing and planning, while your editor suits writing and changing code.",
+        "cap": "Chat on GitHub.com sees what is on GitHub, and needs nothing installed. So it suits reading, reviewing and planning, while your editor suits writing and changing code."
+      },
+      {
+        "id": "m3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "If you need to change many files and run tests, open your editor. If you need to understand something quickly, stay in the browser."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You're reviewing a pull request in the browser and want Copilot to explain three specific changed lines. What's the most direct way?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Select the lines in the diff and ask. Copilot then works from exactly those lines in the pull request, with no clone and no copying."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, Copilot Chat on GitHub dot com answers questions about what's on GitHub, with no clone and no setup.",
+        "cap": "So, Copilot Chat on GitHub.com answers questions about what's on GitHub, with no clone and no setup."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Where you open it sets the scope, and selecting lines narrows it to exact code, even in a pull request diff."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Attach the references a question needs, remove the rest, and check the references on every answer."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a repository you know well: ask one question, then open its references and check them against the code."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Copilot Chat on GitHub.com",
+        "items": [
+          "Ask about code, issues and pull requests in the browser"
+        ],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "Chat in the browser",
+        "items": [
+          "The same chat, **in the browser**",
+          "**Reads** repositories, files, issues and pull requests",
+          "**No clone**, no local setup",
+          "Plan and **policy** decide access"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "same",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "reads",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "clone",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "policy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "template": "diagram",
+        "title": "Where you open it sets the context",
+        "items": [
+          "Top bar icon -> Chat: this page's repository",
+          "File view -> Chat: this file",
+          "Selected lines -> Chat: just those lines",
+          "Issue or pull request -> Chat: description and comments"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "icon",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "file",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "Select",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "issue",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "template": "bullets",
+        "title": "Scoping a question",
+        "items": [
+          "Opening from a page **sets the scope**",
+          "**Attach** a repo, file, issue, pull request or Space",
+          "**Remove** references you don't need",
+          "Check the answer's **references**",
+          "**New conversation** for a new topic"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "sets",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "attach",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "Remove",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "references",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "new",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "diagram",
+        "title": "Example: reviewing a pull request",
+        "items": [
+          "Open the pull request -> Summarize the changes",
+          "Summarize the changes -> Select lines in the diff",
+          "Select lines in the diff -> Find an untested case",
+          "Find an untested case -> Check references and tests"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "summarize",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "select",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "case",
+            "action": "show"
+          },
+          {
+            "line": "w5",
+            "keyword": "check",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Editor chat or browser chat",
+        "items": [
+          "Chat in the editor | Chat on GitHub.com",
+          "Sees local, uncommitted work | Sees what is on GitHub",
+          "Needs the code on your machine | No clone or setup needed",
+          "Best for writing and changing code | Best for reading and reviewing"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "local",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "needs",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "reading",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You want Copilot to explain three changed lines in a pull request. What's the most direct way?",
+        "items": [
+          "Select the lines in the diff and ask",
+          "Clone the branch and ask in your editor",
+          "Start a general chat with no references",
+          "Copy the lines into the full-page chat"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Select",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Chat on GitHub.com reads **repos, files, issues** and pull requests",
+          "Where you **open** it sets the scope",
+          "**Select lines** to ask about exact code, even in a diff",
+          "**Attach** or remove references, then check what was used"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "answers",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "open",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "selecting",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Attach",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

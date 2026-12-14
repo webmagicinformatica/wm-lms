@@ -1,0 +1,493 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-e9989cdf1348",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Privacy, bias and copyright: what not to share",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Privacy, bias and copyright: what not to share | GitHub Copilot (GH-300) Exam Prep",
+    "description": "Anything you paste into an AI tool leaves your control, so you need a quick way to decide what can go in. You will learn which data to keep out (secrets, personal data, confidential information and other people's content), a four-step check with redaction, and how bias and copyright affect both your prompts and the answers you get back.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#ResponsibleAI #AIPrivacy #WebMagicInformatica",
+    "tags": [
+      "what not to share with AI",
+      "redacting prompts for AI tools",
+      "AI privacy and secrets",
+      "personal data and AI tools",
+      "AI bias in generated code",
+      "AI copyright and licences",
+      "responsible AI use",
+      "AI risk basics",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-ai-risk-privacy-bias-copyright",
+    "title": "Privacy, bias and copyright: what not to share",
+    "subtitle": "A simple check before anything goes into an AI tool",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You're stuck on a bug late in the evening. You copy the error, the config file and a few rows from the database, and you paste the lot into an AI chat."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "It feels like a private conversation. It isn't always. Here's how to decide what can go into an AI tool, and what should stay out."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "When you send a prompt, it leaves your machine and travels to a service run by someone else."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Depending on the tool and your plan, that prompt may be logged and kept for a while, for example to check for abuse or to debug the service."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Some consumer tools may also use prompts to train or improve their models, unless you turn that setting off. Business plans usually come with stronger data commitments."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Terms differ between products and change over time, so read the data policy for the tool and plan you actually use."
+      },
+      {
+        "id": "n1",
+        "scene": "never",
+        "emo": "calm",
+        "text": "So, what should never go in? First, secrets: passwords, API keys, access tokens, private keys, and connection strings that contain credentials."
+      },
+      {
+        "id": "n2",
+        "scene": "never",
+        "emo": "calm",
+        "text": "A secret pasted into a chat should be treated as leaked. Rotate it, which means replacing it with a new one, and revoke the old one."
+      },
+      {
+        "id": "n3",
+        "scene": "never",
+        "emo": "calm",
+        "text": "Second, personal data: names, email addresses, phone numbers, ID numbers, and health or financial details about real people.",
+        "say": "Second, personal data: names, email addresses, phone numbers, I D numbers, and health or financial details about real people."
+      },
+      {
+        "id": "n4",
+        "scene": "never",
+        "emo": "calm",
+        "text": "Data protection laws apply here, such as the GDPR in Europe and India's Digital Personal Data Protection Act.",
+        "say": "Data protection laws apply here, such as the G D P R in Europe and India's Digital Personal Data Protection Act."
+      },
+      {
+        "id": "n5",
+        "scene": "never",
+        "emo": "calm",
+        "text": "Third, confidential business information: unreleased plans, contracts, client documents, and source code your employer hasn't approved for the tool."
+      },
+      {
+        "id": "n6",
+        "scene": "never",
+        "emo": "calm",
+        "text": "And fourth, content that belongs to someone else, unless its licence or your contract allows it. We'll come back to that one."
+      },
+      {
+        "id": "d1",
+        "scene": "decide",
+        "emo": "calm",
+        "text": "Rather than memorising a list, run a short check before you paste anything. Start by classifying the data: is it public, internal, confidential or restricted?"
+      },
+      {
+        "id": "d2",
+        "scene": "decide",
+        "emo": "calm",
+        "text": "Next, ask whether this is a tool your organization has approved, such as a company account with data protections, rather than a personal free account."
+      },
+      {
+        "id": "d3",
+        "scene": "decide",
+        "emo": "calm",
+        "text": "Then check that your policy allows that class of data in that tool. If you're not sure, the answer is no until someone confirms it."
+      },
+      {
+        "id": "d4",
+        "scene": "decide",
+        "emo": "calm",
+        "text": "Finally, redact. Replace real values with placeholders and real records with made-up ones. Most of the time, the AI only needs the shape of the problem."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Back to that late-night bug. Here's a safer version of the same prompt. The error message stays, because it holds no secrets."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The connection string keeps its structure, but the password becomes a placeholder and the host becomes an example name."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "And the sample rows are invented. A test user at example dot com shows the format just as well as a real customer would.",
+        "cap": "And the sample rows are invented. A test user at example.com shows the format just as well as a real customer would."
+      },
+      {
+        "id": "b1",
+        "scene": "bias",
+        "emo": "calm",
+        "text": "Bias is the next risk. AI models learn from huge amounts of human-written text, and they can repeat the stereotypes found in it."
+      },
+      {
+        "id": "b2",
+        "scene": "bias",
+        "emo": "calm",
+        "text": "That shows up in small ways: example names from one culture only, test data that assumes one gender, or comments that make assumptions about users."
+      },
+      {
+        "id": "b3",
+        "scene": "bias",
+        "emo": "calm",
+        "text": "What you share matters too. Don't feed personal details into an AI tool to make decisions about people, like hiring or lending, unless your organization has approved and checked that use."
+      },
+      {
+        "id": "b4",
+        "scene": "bias",
+        "emo": "calm",
+        "text": "And review the output for fairness in the same way you review it for correctness."
+      },
+      {
+        "id": "c1",
+        "scene": "copyright",
+        "emo": "calm",
+        "text": "Copyright cuts both ways. When you paste something in, it may belong to someone else: a paid article, a client's document, or code under a licence."
+      },
+      {
+        "id": "c2",
+        "scene": "copyright",
+        "emo": "calm",
+        "text": "Your contract or that licence may not allow you to send it to a third-party service, so check before you paste."
+      },
+      {
+        "id": "c3",
+        "scene": "copyright",
+        "emo": "calm",
+        "text": "Coming back out, a suggestion can sometimes closely match existing public code or text. Some tools can flag or block those matches, but you still own the licence check."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A teammate pastes a production access token into an AI chat while debugging an error. What should happen next?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Rotate the token and revoke the old one. Once a secret has left your control, treat it as leaked. Deleting the chat doesn't undo what was already sent."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, prompts leave your machine, and the tool's data policy decides what happens to them next."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Keep secrets, personal data, confidential information and other people's content out, and redact the rest down to the shape of the problem."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And check what comes back for bias, and for close matches with existing work, before you use it."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before your next prompt, pause and ask one question: would I be comfortable if this text were published? If not, redact it first."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Privacy, bias and copyright: what not to share",
+        "items": [
+          "A simple check before anything goes into an AI tool"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Where your prompt goes",
+        "items": [
+          "Prompts **leave** your machine",
+          "They may be **logged** and kept",
+          "Some tools may **train** on them",
+          "Read the **data policy** for your plan"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "leaves",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "logged",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "train",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "policy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "never",
+        "template": "bullets",
+        "title": "What never goes in",
+        "items": [
+          "**Secrets**: keys, tokens, passwords",
+          "**Personal data** about real people",
+          "**Confidential** business information",
+          "Content **owned** by someone else"
+        ],
+        "cues": [
+          {
+            "line": "n1",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "n3",
+            "keyword": "personal",
+            "action": "show"
+          },
+          {
+            "line": "n5",
+            "keyword": "confidential",
+            "action": "show"
+          },
+          {
+            "line": "n6",
+            "keyword": "belongs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "template": "diagram",
+        "title": "A quick check before you paste",
+        "items": [
+          "Your data -> Classify it",
+          "Classify it -> Approved tool?",
+          "Approved tool? -> Policy allows it?",
+          "Policy allows it? -> Redact first",
+          "Redact first -> Share"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "classifying",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "approved",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "policy",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "redact",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "shape",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A safer debugging prompt",
+        "items": [
+          "Keep the **error** text",
+          "Swap secrets for **placeholders**",
+          "Use **made-up** rows"
+        ],
+        "code": "# The error\nError: connection refused (port 5432)\n\n# Config, password removed\nDATABASE_URL=postgresql://app_user:<PASSWORD>@db.example.com:5432/orders\n\n# Sample rows, made up\nid,name,email\n1,Test User,test.user@example.com",
+        "language": "text",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "error",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "connection",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "rows",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "bias",
+        "template": "bullets",
+        "title": "Bias in and bias out",
+        "items": [
+          "Models can repeat **stereotypes**",
+          "Check names, examples and **test data**",
+          "No unapproved use to **judge people**",
+          "Review for **fairness** too"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "stereotypes",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "test",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "decisions",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "fairness",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "copyright",
+        "template": "compare",
+        "title": "Copyright in both directions",
+        "items": [
+          "Pasting in | Getting back",
+          "May belong to **someone else** | May **match** existing work",
+          "Licence may not allow sharing | Some tools **flag** matches",
+          "Check **before** you paste | Check **before** you reuse"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "belong",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "licence",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "flag",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate pastes a production access token into an AI chat. What should happen next?",
+        "items": [
+          "Delete the chat and carry on",
+          "Rotate the token and revoke the old one",
+          "Ask the AI to forget the token",
+          "Turn off chat history in settings"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Rotate",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Prompts leave your machine; read the **data policy**",
+          "Keep **secrets** and **personal data** out",
+          "**Redact** to the shape of the problem",
+          "Check output for **bias** and **matches**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "policy",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "redact",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "bias",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

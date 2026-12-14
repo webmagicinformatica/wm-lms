@@ -1,0 +1,458 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-4721e8c9acaf",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Tokens and context windows",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Tokens and context windows | GitHub Copilot (GH-300) Exam Prep",
+    "description": "Language models read and write tokens, and you can estimate them with a simple rule of thumb of about four characters or three quarters of an English word per token. You will see what a context window holds, why a long chat seems to forget early instructions, and how to give focused context so the important details stay in view.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#AI #LLM #WebMagicInformatica",
+    "tags": [
+      "tokens and context windows",
+      "LLM context window",
+      "what is a token in AI",
+      "estimate tokens",
+      "why AI chat forgets",
+      "context window explained",
+      "large language models",
+      "AI fundamentals",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-ai-tokens-context-windows",
+    "title": "Tokens and context windows",
+    "subtitle": "How much a model can see at once, and why long chats lose track",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You give an AI assistant a clear rule at the start of a chat: use snake case for every name. Twenty messages later, it starts writing camel case as if you never asked."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Nothing is broken. Two ideas explain it, tokens and the context window, and once you know them you can estimate how much fits and keep the important things in view."
+      },
+      {
+        "id": "k1",
+        "scene": "tokens",
+        "emo": "calm",
+        "text": "Language models don't read whole words or single letters. They read tokens, which are small pieces of text."
+      },
+      {
+        "id": "k2",
+        "scene": "tokens",
+        "emo": "calm",
+        "text": "A token can be a common word, part of a longer word, a punctuation mark or a symbol. A component called a tokenizer does the splitting, and each model family has its own."
+      },
+      {
+        "id": "k3",
+        "scene": "tokens",
+        "emo": "calm",
+        "text": "The model reads your input as tokens and writes its answer one token at a time. Many AI services also measure usage limits and pricing in tokens."
+      },
+      {
+        "id": "k4",
+        "scene": "tokens",
+        "emo": "calm",
+        "text": "For English text, a useful rule of thumb is about four characters per token, or about three quarters of a word. So a hundred tokens is roughly seventy-five words.",
+        "cap": "For English text, a useful rule of thumb is about 4 characters per token, or about three quarters of a word. So 100 tokens is roughly 75 words."
+      },
+      {
+        "id": "k5",
+        "scene": "tokens",
+        "emo": "calm",
+        "text": "Code, numbers, unusual words and many non-English languages usually take more tokens per word. Treat the rule as an estimate, not a count."
+      },
+      {
+        "id": "c1",
+        "scene": "window",
+        "emo": "calm",
+        "text": "The context window is the maximum number of tokens a model can work with in a single request. Think of it as the model's desk: only what is on the desk gets read."
+      },
+      {
+        "id": "c2",
+        "scene": "window",
+        "emo": "calm",
+        "text": "Everything must fit on that desk: instructions from the application, the conversation so far, any files or documents, and your new question."
+      },
+      {
+        "id": "c3",
+        "scene": "window",
+        "emo": "calm",
+        "text": "The answer the model writes also takes tokens from the same window, so a very full window leaves less room for a long reply."
+      },
+      {
+        "id": "c4",
+        "scene": "window",
+        "emo": "calm",
+        "text": "Window sizes differ between models and change over time, so check the documentation for the model you use rather than relying on a fixed number."
+      },
+      {
+        "id": "f1",
+        "scene": "forget",
+        "emo": "calm",
+        "text": "Here is the part that surprises people. The model does not remember anything between messages."
+      },
+      {
+        "id": "f2",
+        "scene": "forget",
+        "emo": "calm",
+        "text": "Each time you send a message, the chat application builds a new request. It includes your message and sends the earlier conversation again."
+      },
+      {
+        "id": "f3",
+        "scene": "forget",
+        "emo": "calm",
+        "text": "The model reads that request fresh, writes an answer, and keeps nothing afterwards. Chatting does not change the model itself."
+      },
+      {
+        "id": "f4",
+        "scene": "forget",
+        "emo": "calm",
+        "text": "As the conversation grows, it eventually stops fitting. The application then drops the oldest messages, or replaces them with a shorter summary."
+      },
+      {
+        "id": "f5",
+        "scene": "forget",
+        "emo": "calm",
+        "text": "Either way, the rule you gave at the start may no longer reach the model. That is what forgetting really means here."
+      },
+      {
+        "id": "f6",
+        "scene": "forget",
+        "emo": "calm",
+        "text": "A crowded window can also make it harder for the model to focus on the one detail that matters, even when that detail still fits."
+      },
+      {
+        "id": "e1",
+        "scene": "estimate",
+        "emo": "calm",
+        "text": "You can make a quick estimate with a few lines of Python. First, read a text file into a string."
+      },
+      {
+        "id": "e2",
+        "scene": "estimate",
+        "emo": "calm",
+        "text": "Next, count the words by splitting on spaces, and count the characters with len, the length function."
+      },
+      {
+        "id": "e3",
+        "scene": "estimate",
+        "emo": "calm",
+        "text": "Finally, print two estimates: words divided by zero point seven five, and characters divided by four.",
+        "cap": "Finally, print two estimates: words divided by 0.75, and characters divided by 4."
+      },
+      {
+        "id": "e4",
+        "scene": "estimate",
+        "emo": "calm",
+        "text": "Say you paste a design document of fifteen hundred words. The estimate lands near two thousand tokens, before you add any chat history or your question.",
+        "cap": "Say you paste a design document of 1,500 words. The estimate lands near 2,000 tokens, before you add any chat history or your question."
+      },
+      {
+        "id": "e5",
+        "scene": "estimate",
+        "emo": "calm",
+        "text": "For an exact count, use the tokenizer tool or token counter that your AI provider documents."
+      },
+      {
+        "id": "m1",
+        "scene": "context",
+        "emo": "calm",
+        "text": "So more context is not always better. Pasting a whole project fills the window and can bury the facts that matter."
+      },
+      {
+        "id": "m2",
+        "scene": "context",
+        "emo": "calm",
+        "text": "Picking only the relevant files uses fewer tokens and leaves room for a full answer."
+      },
+      {
+        "id": "m3",
+        "scene": "context",
+        "emo": "calm",
+        "text": "When you switch tasks, start a new chat and carry over a short summary. Restate any rule that must hold for the whole conversation."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Early in a long chat, you set a naming rule. Forty messages later, the assistant ignores it. What is the most likely cause?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B. The early message has left the context window, because the app dropped or summarised old turns. The model never retrained on your chat; it only sees what each request contains."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, models read and write tokens, and in English one token is roughly four characters, or three quarters of a word.",
+        "cap": "So, models read and write tokens, and in English one token is roughly 4 characters, or three quarters of a word."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The context window holds everything for one request, including the answer, and its size depends on the model."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A chat forgets because old messages are dropped or summarised when the window fills, so give relevant context and restate the rules that matter."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next time an assistant seems to forget, check how long the chat has grown, and try a fresh chat with a short summary."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Tokens and context windows",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "tokens",
+        "template": "bullets",
+        "title": "What a token is",
+        "items": [
+          "Models read and write **tokens**",
+          "A token is a **piece** of text",
+          "About **4 characters** or ¾ of a word",
+          "Code and many languages use **more**"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "tokens",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "part",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "four",
+            "action": "show"
+          },
+          {
+            "line": "k5",
+            "keyword": "Code",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "window",
+        "template": "bullets",
+        "title": "The context window",
+        "items": [
+          "The **limit** for one request",
+          "Instructions, history, files, question",
+          "The **answer** needs room too",
+          "Size depends on the **model**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "maximum",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "instructions",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "answer",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "differ",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "forget",
+        "template": "diagram",
+        "title": "Why a chat forgets",
+        "items": [
+          "You -> Chat app: new message",
+          "Chat app -> Context window: resends history",
+          "Context window -> Model: one request",
+          "Model -> Answer",
+          "Old messages -> Dropped: when full"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "send",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "earlier",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "fresh",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "answer",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "drops",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "estimate",
+        "template": "code",
+        "title": "Estimate tokens yourself",
+        "items": [
+          "Divide words by **0.75**",
+          "Divide characters by **4**",
+          "For exact counts, use a **tokenizer**"
+        ],
+        "code": "text = open(\"notes.txt\").read()\n\nwords = len(text.split())\nchars = len(text)\n\nprint(\"by words:\", round(words / 0.75))\nprint(\"by chars:\", round(chars / 4))",
+        "language": "python",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "read",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "count",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "print",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "context",
+        "template": "compare",
+        "title": "More context vs better context",
+        "items": [
+          "Paste everything | Pick what's relevant",
+          "Buries the key facts | Keeps key facts in view",
+          "Uses more tokens | Leaves room for the answer",
+          "One endless chat | A new chat per task"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "Pasting",
+            "action": "show"
+          },
+          {
+            "line": "m1",
+            "keyword": "bury",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "fewer",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "switch",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Early in a long chat you set a naming rule. Later the assistant ignores it. Most likely cause?",
+        "items": [
+          "The model retrained itself on your chat",
+          "The early message left the context window",
+          "The tokenizer cannot read naming rules",
+          "The answers used too few tokens"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "early",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Tokens**: about 4 characters or ¾ of a word",
+          "The **context window** holds one whole request",
+          "Chats forget when old turns are **dropped**",
+          "Give **relevant** context and restate key rules"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "tokens",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "window",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "forgets",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "relevant",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

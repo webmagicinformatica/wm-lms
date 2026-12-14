@@ -1,0 +1,430 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-0036564c7e59",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Risks of AI-generated code: security flaws, bias, licensing and over-reliance",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Risks of AI-generated code: security flaws, bias, licensing and over-reliance",
+    "description": "AI-generated code can look finished before it is safe. You will learn the six main risks in GitHub Copilot output: insecure patterns, outdated APIs, public code and licences, bias, over-reliance and accessibility gaps. Three short Python suggestions show how each flaw looks and how a quick review fixes it.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #ResponsibleAI #GH300 #WebMagicInformatica",
+    "tags": [
+      "risks of AI-generated code",
+      "GitHub Copilot security risks",
+      "Copilot public code matching",
+      "bias in AI-generated code",
+      "SQL injection in AI code",
+      "AI code accessibility",
+      "GH-300 responsible AI",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "secure coding",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-copilot-ai-code-risks",
+    "title": "Risks of AI-generated code: security flaws, bias, licensing and over-reliance",
+    "subtitle": "Six risks to check in every suggestion, with an example of each",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You ask Copilot for a function that looks up a user. It appears in a second, it runs, and your first test passes. But hidden inside is a security hole."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "AI-generated code often looks finished before it is safe. Here are the six main risks to look for, with an example of each, so you can spot them before they reach your main branch."
+      },
+      {
+        "id": "s1",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "First, why do these risks exist at all? Copilot learned from a very large amount of public code, and public code includes insecure, outdated and biased code."
+      },
+      {
+        "id": "s2",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "It also predicts the most likely next code. Likely is not the same as correct, so a suggestion can look confident and still be wrong."
+      },
+      {
+        "id": "s3",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "And it only sees the context you give it. It does not know your security rules, your library versions or the people who will use your software."
+      },
+      {
+        "id": "s4",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "None of this makes Copilot unsafe to use. It means its output needs the same review as any other code. The risks fall into two groups: risks in the code, and risks to people."
+      },
+      {
+        "id": "c1",
+        "scene": "code-risks",
+        "emo": "calm",
+        "text": "The first code risk is insecure patterns. Watch for hard-coded secrets, SQL queries built by joining strings, and missing input validation."
+      },
+      {
+        "id": "c2",
+        "scene": "code-risks",
+        "emo": "calm",
+        "text": "String-built SQL leads to SQL injection, where an attacker types text that changes your query. A hard-coded secret ends up in your repository history, where anyone with access can read it."
+      },
+      {
+        "id": "c3",
+        "scene": "code-risks",
+        "emo": "calm",
+        "text": "The second is outdated code. The model's training data has a cut-off and contains older code, so it may suggest deprecated APIs or old library versions.",
+        "say": "The second is outdated code. The model's training data has a cut-off and contains older code, so it may suggest deprecated A P Is or old library versions."
+      },
+      {
+        "id": "c4",
+        "scene": "code-risks",
+        "emo": "calm",
+        "text": "The third is licensing. Sometimes a suggestion matches code in a public repository, and that code comes with a licence you may have to follow."
+      },
+      {
+        "id": "c5",
+        "scene": "code-risks",
+        "emo": "calm",
+        "text": "GitHub lets you block suggestions that match public code, or allow them and see the matching repository and licence through code referencing."
+      },
+      {
+        "id": "p1",
+        "scene": "people-risks",
+        "emo": "calm",
+        "text": "Now the risks to people. Bias shows up in small places: sample names from one culture, comments that call every user he, or test data with only one address format."
+      },
+      {
+        "id": "p2",
+        "scene": "people-risks",
+        "emo": "calm",
+        "text": "It can also break software. A validation rule that rejects apostrophes or accented letters will block real people with names like O'Brien or José.",
+        "say": "It can also break software. A validation rule that rejects apostrophes or accented letters will block real people with names like O'Brien or Hoe-say."
+      },
+      {
+        "id": "p3",
+        "scene": "people-risks",
+        "emo": "calm",
+        "text": "Over-reliance is the quieter risk. When a new developer accepts suggestions they don't understand, they ship code they can't debug, and their own skills can weaken over time."
+      },
+      {
+        "id": "p4",
+        "scene": "people-risks",
+        "emo": "calm",
+        "text": "Finally, accessibility. Generated interface code often leaves out alt text on images and labels on form fields, or uses a clickable div where a real button belongs."
+      },
+      {
+        "id": "p5",
+        "scene": "people-risks",
+        "emo": "calm",
+        "text": "People who use screen readers or keyboards cannot use that interface, even though it looks fine on your screen."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here are three short suggestions of the kind Copilot can produce. Each one runs, and each one has a flaw."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The first stores a key directly in the source file. Anyone who can read the repository can read the key."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The second builds a query by adding the user's input to a string. A name containing a quote can change the query."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The third uses a date function that recent Python releases have deprecated. It still works, but it is the kind of old pattern that training data is full of."
+      },
+      {
+        "id": "f1",
+        "scene": "fixes",
+        "emo": "calm",
+        "text": "Here is what each fix looks like. The key moves out of the source file and is read from an environment variable."
+      },
+      {
+        "id": "f2",
+        "scene": "fixes",
+        "emo": "calm",
+        "text": "The query uses a placeholder, so the database treats the name as data, not as part of the command. And the function checks the input before using it."
+      },
+      {
+        "id": "f3",
+        "scene": "fixes",
+        "emo": "calm",
+        "text": "The date call becomes one that is explicit about the time zone. None of these fixes is hard. The hard part is noticing the problem."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Copilot suggests a function that builds a SQL query by joining the user's input into a string. What is the main risk?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is SQL injection. Crafted input can change the query itself, so you should use a parameterised query instead."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, Copilot learns from public code and predicts likely code, so its suggestions can carry the same flaws."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "In the code, look for insecure patterns, outdated APIs and matches to licensed public code.",
+        "say": "In the code, look for insecure patterns, outdated A P Is and matches to licensed public code."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "For people, look for bias, over-reliance and accessibility gaps."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And remember that most of these flaws are easy to fix once you notice them."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "The next time Copilot gives you a suggestion, check it against these six risks before you press Tab."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Risks of AI-generated code",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "sources",
+        "template": "bullets",
+        "title": "Where the risks come from",
+        "items": [
+          "Trained on **public code**, flaws included",
+          "Predicts **likely** code, not correct code",
+          "Doesn't know your **rules**, versions or users"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "learned",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "predicts",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "security",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "code-risks",
+        "template": "bullets",
+        "title": "Risks in the code",
+        "items": [
+          "**Insecure** patterns: secrets, SQL, validation",
+          "**Outdated** or deprecated APIs",
+          "Matches to **public code** and its licence"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "insecure",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "outdated",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "licensing",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "people-risks",
+        "template": "bullets",
+        "title": "Risks to people",
+        "items": [
+          "**Bias** in names, comments and test data",
+          "**Over-reliance** and skill erosion",
+          "**Accessibility** gaps in generated UI"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "Bias",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "quieter",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "accessibility",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Three suggestions, three flaws",
+        "items": [
+          "**Hard-coded** secret",
+          "**String-built** SQL query",
+          "**Deprecated** date call"
+        ],
+        "code": "API_KEY = \"example-key-123\"\n\nquery = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\n\ncreated = datetime.utcnow()",
+        "language": "python",
+        "cues": [
+          {
+            "line": "e2",
+            "keyword": "stores",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "builds",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "date",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fixes",
+        "template": "compare",
+        "title": "Suggested vs reviewed",
+        "items": [
+          "As suggested | After review",
+          "Key in the source file | Key from an environment variable",
+          "Query built from a string | Parameterised query",
+          "No input checks | Empty and length checks",
+          "`datetime.utcnow()` | `datetime.now(timezone.utc)`"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "environment",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "placeholder",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "checks",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "explicit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A suggestion builds SQL by joining user input into a string. What is the main risk?",
+        "items": [
+          "The query may run more slowly",
+          "SQL injection from crafted input",
+          "A licence conflict with public code",
+          "A deprecated database function"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "injection",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Suggestions can carry **flaws** from public code",
+          "Code risks: **insecure**, **outdated**, **licensed**",
+          "People risks: **bias**, **over-reliance**, **accessibility**",
+          "Most fixes are easy once you **notice**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "learns",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "insecure",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "bias",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "notice",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

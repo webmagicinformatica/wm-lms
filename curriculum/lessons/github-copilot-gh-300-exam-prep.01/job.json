@@ -1,0 +1,510 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-440c73891a48",
+  "course_slug": "github-copilot-gh-300-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep",
+  "lesson_title": "Welcome: how this course maps to GH-300",
+  "course_title": "GitHub Copilot (GH-300) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Welcome: how this course maps to GH-300 | GitHub Copilot (GH-300) Exam Prep",
+    "description": "See how the GH-300 GitHub Copilot exam is organised into six weighted domains and how each section of the course maps to them. You will also meet the FastAPI to-do sample app used in every lab and learn which labs run on Copilot Free and which need a paid plan or trial.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-copilot-gh-300-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubCopilot #GH300 #WebMagicInformatica",
+    "tags": [
+      "GH-300 exam domains",
+      "GH-300 study plan",
+      "GitHub Copilot certification",
+      "GitHub Copilot exam prep",
+      "GitHub Copilot Free labs",
+      "GitHub Codespaces",
+      "GitHub Copilot",
+      "AI coding assistant",
+      "GitHub certification",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-copilot-gh-300-exam-prep-welcome-domain-map",
+    "title": "Welcome: how this course maps to GH-300",
+    "subtitle": "The exam domains, the sample app and the labs, in one map",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You have used GitHub Copilot to finish a line of code. Now you want to show you can use it well, and the GH-300 exam is how you prove it.",
+        "say": "You have used GitHub Copilot to finish a line of code. Now you want to show you can use it well, and the G H three hundred exam is how you prove it."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Before you start, it helps to see the whole path: what the exam measures, how each section maps to it, and what you will build along the way."
+      },
+      {
+        "id": "d1",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "The GH-300 exam groups its questions into six domains. Each domain has a weight, which is the share of questions you can expect from it.",
+        "say": "The G H three hundred exam groups its questions into six domains. Each domain has a weight, which is the share of questions you can expect from it."
+      },
+      {
+        "id": "d2",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "Using Copilot responsibly carries fifteen to twenty percent. Copilot features carry the most, at twenty five to thirty percent.",
+        "cap": "Using Copilot responsibly carries 15 to 20 percent. Copilot features carry the most, at 25 to 30 percent."
+      },
+      {
+        "id": "d3",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "Copilot data and architecture, prompt engineering, developer productivity, and privacy with content exclusions each carry ten to fifteen percent.",
+        "cap": "Copilot data and architecture, prompt engineering, developer productivity, and privacy with content exclusions each carry 10 to 15 percent."
+      },
+      {
+        "id": "d4",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "These weights come from the Microsoft Learn study guide. Exams get revised, so check the current skills measured page before you book."
+      },
+      {
+        "id": "d5",
+        "scene": "domains",
+        "emo": "calm",
+        "text": "When you plan your study time, the weights tell you where to spend more of it."
+      },
+      {
+        "id": "p1",
+        "scene": "path",
+        "emo": "calm",
+        "text": "The sections follow the domains. You start here, with how the exam works and how to set up Copilot in your editor."
+      },
+      {
+        "id": "p2",
+        "scene": "path",
+        "emo": "calm",
+        "text": "Next come responsible use, then how Copilot builds a prompt and handles your data."
+      },
+      {
+        "id": "p3",
+        "scene": "path",
+        "emo": "calm",
+        "text": "The largest block covers features: completions, chat and agent mode in the IDE, then chat, code review and the coding agent on GitHub.com.",
+        "say": "The largest block covers features: completions, chat and agent mode in the IDE, then chat, code review and the coding agent on GitHub dot com."
+      },
+      {
+        "id": "p4",
+        "scene": "path",
+        "emo": "calm",
+        "text": "After that, you learn to write better prompts and give Copilot the right context, then use it for tests, debugging and documentation."
+      },
+      {
+        "id": "p5",
+        "scene": "path",
+        "emo": "calm",
+        "text": "The last teaching section covers administration: seats, policies, content exclusions and public code matching. Then exam readiness brings it all together."
+      },
+      {
+        "id": "a1",
+        "scene": "app",
+        "emo": "calm",
+        "text": "You practise on one sample app: a small Python to-do API built with FastAPI, with only thin tests and docs to begin with.",
+        "say": "You practise on one sample app: a small Python to-do A P I built with Fast A P I, with only thin tests and docs to begin with."
+      },
+      {
+        "id": "a2",
+        "scene": "app",
+        "emo": "calm",
+        "text": "First you improve it in the editor with completions and chat. Then agent mode adds an endpoint and runs the tests, with your approval for each command."
+      },
+      {
+        "id": "a3",
+        "scene": "app",
+        "emo": "calm",
+        "text": "On GitHub.com, the coding agent works on an issue and opens a pull request that you review.",
+        "say": "On GitHub dot com, the coding agent works on an issue and opens a pull request that you review."
+      },
+      {
+        "id": "a4",
+        "scene": "app",
+        "emo": "calm",
+        "text": "Finally, you govern the same app as an admin, with personal settings, organization policies and content exclusions."
+      },
+      {
+        "id": "a5",
+        "scene": "app",
+        "emo": "calm",
+        "text": "Because every lab comes back to this one app, you can see how each feature changes real code."
+      },
+      {
+        "id": "l1",
+        "scene": "labs",
+        "emo": "calm",
+        "text": "Most labs run in a free GitHub account with Copilot Free, inside a Codespace. That is a cloud editor that GitHub hosts and opens in your browser."
+      },
+      {
+        "id": "l2",
+        "scene": "labs",
+        "emo": "calm",
+        "text": "Free covers your first suggestions, then completions, chat and agent mode, then instructions and prompt files, and finally tests, fixes and docs."
+      },
+      {
+        "id": "l3",
+        "scene": "labs",
+        "emo": "calm",
+        "text": "The GitHub.com lab needs a plan with code review and the coding agent, but only for its optional steps.",
+        "say": "The GitHub dot com lab needs a plan with code review and the coding agent, but only for its optional steps."
+      },
+      {
+        "id": "l4",
+        "scene": "labs",
+        "emo": "calm",
+        "text": "The governance lab needs an organization with Copilot Business, so it uses a trial. Check that a trial is still offered and that you can cancel it without charge."
+      },
+      {
+        "id": "l5",
+        "scene": "labs",
+        "emo": "calm",
+        "text": "Verified students and teachers may get Copilot Pro at no cost. Plans and limits change often, so check the current pricing and plans pages."
+      },
+      {
+        "id": "s1",
+        "scene": "shape",
+        "emo": "calm",
+        "text": "Each lesson is short and covers one idea. Most sections also have a guided lab, where you do the work yourself."
+      },
+      {
+        "id": "s2",
+        "scene": "shape",
+        "emo": "calm",
+        "text": "Every section ends with a ten question quiz, written in the scenario style the exam uses.",
+        "cap": "Every section ends with a 10-question quiz, written in the scenario style the exam uses."
+      },
+      {
+        "id": "s3",
+        "scene": "shape",
+        "emo": "calm",
+        "text": "Copilot changes quickly. Where a detail like the model list or a monthly limit changes often, the lessons point you to the official documentation."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your study time is limited. Based on the weights, which domain should get the biggest share of it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Copilot features, at twenty five to thirty percent. Responsible use comes next, but its range is lower, so features deserve the most practice.",
+        "cap": "Copilot features, at 25 to 30 percent. Responsible use comes next, but its range is lower, so features deserve the most practice."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the exam has six weighted domains, and Copilot features carry the most."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The sections follow those domains, and you practise on one sample app, from the editor all the way to admin settings."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Most labs fit Copilot Free, and two need a paid plan or a trial for some of their steps."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at how certification exams work: their formats, scoring and booking."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Welcome: how this course maps to GH-300",
+        "items": [
+          "The exam domains, the sample app and the labs, in one map"
+        ],
+        "cues": []
+      },
+      {
+        "id": "domains",
+        "template": "bullets",
+        "title": "Six domains, each with a weight",
+        "items": [
+          "Use Copilot **responsibly**: 15-20%",
+          "Copilot **features**: 25-30%",
+          "Data and **architecture**: 10-15%",
+          "**Prompt** engineering and context: 10-15%",
+          "Developer **productivity**: 10-15%",
+          "**Privacy** and content exclusions: 10-15%"
+        ],
+        "cues": [
+          {
+            "line": "d2",
+            "keyword": "responsibly",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "features",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "architecture",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "prompt",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "productivity",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "privacy",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "weights",
+            "action": "highlight",
+            "item": 1
+          }
+        ]
+      },
+      {
+        "id": "path",
+        "template": "bullets",
+        "title": "The path through the sections",
+        "items": [
+          "Start here: exam basics and Copilot **setup**",
+          "**Responsible use**, then how Copilot **works**",
+          "**Features** in the IDE and on GitHub.com",
+          "**Prompting**, then **productivity** and testing",
+          "**Administration**, then exam readiness"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "editor",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "responsible",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "completions",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "prompts",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "administration",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "app",
+        "template": "diagram",
+        "title": "One sample app, from editor to admin",
+        "items": [
+          "Sample to-do API",
+          "Sample to-do API -> Completions and chat",
+          "Completions and chat -> Agent mode",
+          "Agent mode -> Coding agent",
+          "Coding agent -> Policies and exclusions"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "sample",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "completions",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "agent",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "coding",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "govern",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "labs",
+        "template": "compare",
+        "title": "Which labs need which plan",
+        "items": [
+          "Copilot Free | Paid plan or trial",
+          "First suggestions in a Codespace | Code review on GitHub.com",
+          "Completions, chat and agent mode | Coding agent steps",
+          "Instructions and prompt files | Governing an organization",
+          "Tests, fixes and docs | Copilot Business trial"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "Codespace",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "completions",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "instructions",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "tests",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "review",
+            "action": "highlight",
+            "item": 0
+          },
+          {
+            "line": "l4",
+            "keyword": "Business",
+            "action": "highlight",
+            "item": 3
+          }
+        ]
+      },
+      {
+        "id": "shape",
+        "template": "bullets",
+        "title": "How each section works",
+        "items": [
+          "Short lessons, **one idea** each",
+          "A guided **lab** in most sections",
+          "A 10-question **quiz** at the end",
+          "Fast-changing details: check the **docs**"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "idea",
+            "action": "show"
+          },
+          {
+            "line": "s1",
+            "keyword": "lab",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "quiz",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "documentation",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your study time is limited. Which domain should get the biggest share, based on the weights?",
+        "items": [
+          "Use Copilot responsibly",
+          "Use Copilot features",
+          "Apply prompt engineering",
+          "Configure privacy and exclusions"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "features",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Six **weighted** domains; **features** weigh most",
+          "Sections follow the domains, ending in exam readiness",
+          "One **sample app**, from editor to admin",
+          "Most labs fit **Copilot Free**; two need more"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "weighted",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "sections",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "sample",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Free",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: how certification exams work"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}
