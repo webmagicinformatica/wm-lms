@@ -18,3 +18,4 @@ curriculum/*/_dry-run/
 # Python wheels (150 were committed by mistake in #162 and removed in #165)
 *.whl
 __pycache__/
+.wave/

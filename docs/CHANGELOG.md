@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 14 Dec 2026 (Six more courses written; videos queued)
+
+- Six courses written with the Claude API and live as **Coming soon** with full outlines, notes, quizzes and
+  labs: Git and GitHub: Zero to Pro, GitHub Foundations (GH-900), GitHub Actions (GH-200), GitHub Copilot
+  (GH-300), DevSecOps: Secure the Pipeline and GitHub Advanced Security (GH-500) (#168–#173).
+- Video jobs for these and the CI/CD course (429 lessons) sent to the renderer (renderer #14).
+- The API spend limit stopped the rest; `docs/curriculum-resume.md` lists the 50 pending courses and how to
+  resume, with the driver `tools/curriculum/wave.py`.
+
 ## 14 Dec 2026 (Course import: clear old progress on replace)
 
 - **`import_course_outline --replace --clear-progress`** (P9-25): when an old course is replaced by a newly
