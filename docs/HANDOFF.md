@@ -549,6 +549,8 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
 - **Gotchas:**
   - Cloudflare blocks Python's default user agent on the API (error 1010). Use `curl` or set a User-Agent.
   - A 409 "Claim this lesson first" means the claim lapsed. Claim again and the next run picks the lesson up.
+  - Job files written by `tools.curriculum assign-ids` are not claimed: run the admin script
+    `claim_video_lessons <slug> …` (Actions → run-course-script) before the daily run, and again if a claim lapses.
   - The renderer treats only "already has a video" as a skip.
 
 ### Courses written with the Claude API (P9-21, 13 Dec)
