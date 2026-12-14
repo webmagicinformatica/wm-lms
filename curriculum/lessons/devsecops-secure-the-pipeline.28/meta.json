@@ -1,0 +1,27 @@
+{
+  "key": "devsecops-secure-the-pipeline.28",
+  "title": "Policy as code with OPA and Rego",
+  "shared": false,
+  "first_course": "devsecops-secure-the-pipeline",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "You will understand why teams write organization rules as code and how the Open Policy Agent turns JSON input and a Rego policy into a decision. You will read and write a Rego deny rule that requires owner and cost-center tags, and test it with opa test. You will also see where the same policies run: in CI, at Kubernetes admission and behind APIs.",
+    "hashtags": [
+      "DevSecOps",
+      "PolicyAsCode",
+      "OPA"
+    ],
+    "tags": [
+      "Rego deny rule",
+      "opa test",
+      "OPA Rego tutorial",
+      "Open Policy Agent",
+      "required tags policy",
+      "policy as code",
+      "infrastructure as code security",
+      "DevSecOps pipeline",
+      "DevSecOps"
+    ]
+  }
+}

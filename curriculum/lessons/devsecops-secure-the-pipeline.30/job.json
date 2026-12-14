@@ -1,0 +1,464 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-a69d24533430",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Exceptions without blind spots: suppressions, waivers and expiry dates",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Exceptions without blind spots: suppressions, waivers and expiry dates",
+    "description": "Scanners cannot know your context, so some findings need a justified exception. You will see the difference between inline suppressions and central waiver files, why every exception needs a reason, an owner and an expiry date, and how CODEOWNERS review, a CI expiry check and a simple report stop exceptions from becoming blind spots.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #InfrastructureAsCode #WebMagicInformatica",
+    "tags": [
+      "checkov skip suppression",
+      "security waiver expiry date",
+      "suppress scanner findings",
+      "CODEOWNERS security review",
+      "policy as code exceptions",
+      "Terraform security scanning",
+      "DevSecOps pipeline",
+      "infrastructure as code security",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-exceptions-waivers-expiry",
+    "title": "Exceptions without blind spots: suppressions, waivers and expiry dates",
+    "subtitle": "Allow a justified exception without hiding the risk forever",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your Checkov scan flags a storage bucket without access logs. The bucket only serves a public documentation site, and the team agrees logging isn't needed there right now."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "So someone adds a skip comment, the check goes green, and everyone moves on. A year later, nobody remembers why that skip exists, or whether it's still true."
+      },
+      {
+        "id": "t3",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here's how to allow a justified exception without hiding the risk forever."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Every scanner works from general rules. It can't know that a bucket holds only public pages, or that a test fixture is meant to look insecure."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "So you need a way to say: this finding is known, and we accept it. That's an exception. In tool terms, you add a suppression, which tells the scanner to skip one finding."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The danger is what happens next. A skipped finding disappears from reports. If nobody revisits it, the risk is still there, but nobody sees it. That's a blind spot."
+      },
+      {
+        "id": "c1",
+        "scene": "where",
+        "emo": "calm",
+        "text": "There are two places to record an exception. An inline suppression is a comment written next to the code it covers."
+      },
+      {
+        "id": "c2",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Checkov, for example, reads a skip comment inside a Terraform resource. Anyone reading that resource sees the exception right away."
+      },
+      {
+        "id": "c3",
+        "scene": "where",
+        "emo": "calm",
+        "text": "A central waiver file keeps exceptions together in one place. Trivy's ignore file and a Checkov config file both work this way, and so do exception rules in a Conftest policy.",
+        "say": "A central waiver file keeps exceptions together in one place. Trivvy's ignore file and a Checkov config file both work this way, and so do exception rules in a Conftest policy."
+      },
+      {
+        "id": "c4",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Inline is easy to see while reading code, but hard to list. A central file is easy to list and review, but it sits apart from the code. Many teams use both, as long as every exception follows the same rules."
+      },
+      {
+        "id": "e1",
+        "scene": "record",
+        "emo": "calm",
+        "text": "Whichever place you use, every exception should record three things."
+      },
+      {
+        "id": "e2",
+        "scene": "record",
+        "emo": "calm",
+        "text": "First, a reason. Not just false positive, but why the risk is acceptable. For example, the bucket only holds published documents."
+      },
+      {
+        "id": "e3",
+        "scene": "record",
+        "emo": "calm",
+        "text": "Second, an owner: a person or team who answers for the decision, and who will be asked about it again later."
+      },
+      {
+        "id": "e4",
+        "scene": "record",
+        "emo": "calm",
+        "text": "Third, an expiry date. On that date the exception stops being valid, and someone must fix the finding or renew the exception with a fresh reason."
+      },
+      {
+        "id": "e5",
+        "scene": "record",
+        "emo": "calm",
+        "text": "A ticket or issue link helps too, so the history of the decision is easy to find."
+      },
+      {
+        "id": "k1",
+        "scene": "inline",
+        "emo": "calm",
+        "text": "Here's the documentation bucket. The skip comment sits inside the resource block, and it names the check CKV AWS 18, which asks for access logging.",
+        "cap": "Here's the documentation bucket. The skip comment sits inside the resource block, and it names the check CKV_AWS_18, which asks for access logging.",
+        "say": "Here's the documentation bucket. The skip comment sits inside the resource block, and it names the check C K V, A W S, eighteen, which asks for access logging."
+      },
+      {
+        "id": "k2",
+        "scene": "inline",
+        "emo": "calm",
+        "text": "After the colon comes the reason, and in the same text, the owner, the expiry date and a ticket number. Checkov shows this text in its output, under skipped checks."
+      },
+      {
+        "id": "k3",
+        "scene": "inline",
+        "emo": "calm",
+        "text": "Checkov itself doesn't enforce that date. So you also copy the exception into a central register: a small JSON file with the id, resource, reason, owner and expiry for each waiver."
+      },
+      {
+        "id": "x1",
+        "scene": "expiry",
+        "emo": "calm",
+        "text": "Now make the date matter. This short script runs in a workflow on every pull request, and once a week on a schedule."
+      },
+      {
+        "id": "x2",
+        "scene": "expiry",
+        "emo": "calm",
+        "text": "It takes today's date and uses jq to pick every waiver whose expiry date is earlier. Dates written year, month, day sort correctly as text, so a plain comparison works.",
+        "say": "It takes today's date and uses J Q to pick every waiver whose expiry date is earlier. Dates written year, month, day sort correctly as text, so a plain comparison works."
+      },
+      {
+        "id": "x3",
+        "scene": "expiry",
+        "emo": "calm",
+        "text": "If anything has expired, the job prints each waiver with its owner and fails. The owner then fixes the finding or renews the waiver, and the renewal goes through review like any other change."
+      },
+      {
+        "id": "v1",
+        "scene": "review",
+        "emo": "calm",
+        "text": "An exception is a security decision, so the right people should see it. Keep waiver files in one folder, and give that folder to the security team in the CODEOWNERS file.",
+        "say": "An exception is a security decision, so the right people should see it. Keep waiver files in one folder, and give that folder to the security team in the code owners file."
+      },
+      {
+        "id": "v2",
+        "scene": "review",
+        "emo": "calm",
+        "text": "CODEOWNERS alone only requests a review. To make the review required, turn on code owner review in the branch ruleset that protects main.",
+        "say": "Code owners alone only requests a review. To make the review required, turn on code owner review in the branch ruleset that protects main."
+      },
+      {
+        "id": "v3",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Inline suppressions are harder, because they live inside ordinary Terraform files. A simple CI step that lists new skip comments in the pull request makes them visible to reviewers."
+      },
+      {
+        "id": "v4",
+        "scene": "review",
+        "emo": "calm",
+        "text": "Finally, report on what's open. A list of every exception, sorted by expiry date with its owner, turns a hidden backlog into a short agenda for a regular review."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A waiver for a test bucket expired last week, and nobody renewed it. With the expiry check in CI, what happens on the next pull request?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The check fails and shows the waiver with its owner. The owner then fixes the finding or renews the waiver with a fresh reason, so nothing stays silent."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, exceptions are normal, but an unmanaged one hides real risk."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Inline suppressions keep an exception visible in the code, and central waiver files make exceptions easy to list and review."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Every exception records a reason, an owner and an expiry date. Code owner review, a CI expiry check and a regular report keep it honest."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at Pod Security Standards and Pod Security Admission, and how a Kubernetes namespace can refuse unsafe pods."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Exceptions without blind spots: suppressions, waivers and expiry dates",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why exceptions need a process",
+        "items": [
+          "Scanners can't know your **context**",
+          "A **suppression** skips one finding",
+          "Unmanaged skips become **blind spots**"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "general",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "suppression",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "disappears",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "where",
+        "template": "compare",
+        "title": "Inline suppressions vs central waiver files",
+        "items": [
+          "Inline suppression | Central waiver file",
+          "Comment next to the code | One file for many exceptions",
+          "Seen when reading the code | Easy to list and review",
+          "Spread across many files | Sits apart from the code",
+          "Example: `checkov:skip` | Example: Trivy ignore file"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "comment",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "Anyone",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "apart",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "ignore",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "record",
+        "template": "bullets",
+        "title": "What every exception records",
+        "items": [
+          "A **reason**: why the risk is acceptable",
+          "An **owner**: who answers for it",
+          "An **expiry date**: when it must be reviewed",
+          "A **ticket** link for the history"
+        ],
+        "cues": [
+          {
+            "line": "e2",
+            "keyword": "reason",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "owner",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "expiry",
+            "action": "show"
+          },
+          {
+            "line": "e5",
+            "keyword": "ticket",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "inline",
+        "template": "code",
+        "title": "An inline suppression with a reason",
+        "items": [
+          "`CKV_AWS_18`: S3 access logging",
+          "Reason, owner, expiry and ticket in the text",
+          "Copy it into `security/waivers.json`"
+        ],
+        "code": "resource \"aws_s3_bucket\" \"docs\" {\n  #checkov:skip=CKV_AWS_18:Public docs site only. Owner web-team. Expires 2027-06-30. SEC-142\n  bucket = \"octo-app-docs-site\"\n}",
+        "language": "hcl",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "skip",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "expiry",
+        "template": "code",
+        "title": "Fail the build on expired waivers",
+        "items": [
+          "Runs on pull requests and **weekly**",
+          "Fails and names the **owner**"
+        ],
+        "code": "today=$(date -u +%F)\nexpired=$(jq -r --arg today \"$today\" \\\n  '.waivers[] | select(.expires < $today) | \"\\(.id) \\(.owner) \\(.expires)\"' \\\n  security/waivers.json)\n\nif [ -n \"$expired\" ]; then\n  echo \"Expired waivers:\"; echo \"$expired\"; exit 1\nfi\necho \"All waivers are current\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "x2",
+            "keyword": "date",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "fails",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "review",
+        "template": "bullets",
+        "title": "Review and report on exceptions",
+        "items": [
+          "Waiver folder owned by **security** in CODEOWNERS",
+          "Ruleset requires **code owner** review",
+          "CI lists **new inline** skips in the PR",
+          "A report sorted by **expiry** date"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "folder",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "required",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "lists",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "report",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A waiver expired last week and nobody renewed it. What happens on the next pull request?",
+        "items": [
+          "The waiver stays valid until someone deletes it",
+          "The check fails and names the owner to act",
+          "Checkov removes the bucket from the code",
+          "The finding is hidden for another year"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "fails",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Exceptions are normal; **unmanaged** ones hide risk",
+          "Inline for visibility, **central** files for review",
+          "Every exception: **reason**, **owner**, **expiry**",
+          "Code owner review, CI expiry checks and a **report**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "unmanaged",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "central",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "reason",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "report",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Pod Security Standards and Pod Security Admission"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

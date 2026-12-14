@@ -1,0 +1,478 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-10ebb11816f9",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Secrets: what not to hard-code, and where to keep them",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Secrets: what not to hard-code, and where to keep them | DevSecOps: Secure the Pipeline",
+    "description": "You will learn what counts as a secret, from passwords and connection strings to API keys, private keys and webhook secrets, and why hard-coding them spreads them through every copy and the Git history. You will see what a secrets manager adds, how an app fetches a secret at start-up using a workload identity, and how to move a password out of code step by step.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#Secrets #DevSecOps #AppSec #WebMagicInformatica",
+    "tags": [
+      "hard-coded secrets",
+      "secrets management",
+      "secrets manager",
+      "HashiCorp Vault",
+      "environment variables and secrets",
+      "workload identity",
+      "secret rotation",
+      "DevSecOps",
+      "application security",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-security-secrets-where-to-keep",
+    "title": "Secrets: what not to hard-code, and where to keep them",
+    "subtitle": "Why secrets don't belong in code, and where they should live instead",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Picture this. Your app needs a database password, so someone pastes it straight into a settings file. The app works, and everyone moves on."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Months later, that file has been copied to laptops, backups and old branches. The password is everywhere, and nobody can say who has seen it. There is a better way to handle it."
+      },
+      {
+        "id": "w1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Start with a simple definition. A secret is any value that proves identity or grants access. If someone else holds it, they can act as you, or as your app."
+      },
+      {
+        "id": "w2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "The obvious ones are passwords, including database connection strings, which often carry a username and password inside them."
+      },
+      {
+        "id": "w3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Then API keys and access tokens, for cloud services, payment providers or your own internal tools."
+      },
+      {
+        "id": "w4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Private keys and certificates, such as the key behind a TLS certificate or an SSH key used for deployments.",
+        "say": "Private keys and certificates, such as the key behind a TLS certificate or an S S H key used for deployments."
+      },
+      {
+        "id": "w5",
+        "scene": "what",
+        "emo": "calm",
+        "text": "And signing keys or webhook secrets, which let another system trust that a message really came from you."
+      },
+      {
+        "id": "w6",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Not every setting is a secret, though. A region name, a port number or a feature flag is configuration. It's fine to commit, and fine to see in a log."
+      },
+      {
+        "id": "y1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Hard-coding means writing the secret's value directly into source code or a committed config file. It feels harmless, especially when the repository is private."
+      },
+      {
+        "id": "y2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "But every clone, fork, backup and build artifact now carries a copy, and each copy has its own access rules."
+      },
+      {
+        "id": "y3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Deleting the line later doesn't help much. Version control keeps the old value in its history, so anyone with that history still has the secret."
+      },
+      {
+        "id": "y4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Changing the value becomes a code change, a review and a deploy, so teams put it off. And the same value tends to end up in development, testing and production."
+      },
+      {
+        "id": "m1",
+        "scene": "manager",
+        "emo": "calm",
+        "text": "The better home is a secrets manager: a service built to store secrets. Examples include HashiCorp Vault, AWS Secrets Manager, Azure Key Vault and Google Cloud Secret Manager.",
+        "say": "The better home is a secrets manager: a service built to store secrets. Examples include HashiCorp Vault, A W S Secrets Manager, Azure Key Vault and Google Cloud Secret Manager."
+      },
+      {
+        "id": "m2",
+        "scene": "manager",
+        "emo": "calm",
+        "text": "It gives you one source of truth. The value lives in one place, encrypted at rest, instead of being copied into every repository."
+      },
+      {
+        "id": "m3",
+        "scene": "manager",
+        "emo": "calm",
+        "text": "It controls access, so each app or person can read only the secrets they need. And it keeps an audit log of every read."
+      },
+      {
+        "id": "m4",
+        "scene": "manager",
+        "emo": "calm",
+        "text": "It also makes rotation simple. You change the value in one place, and the next time the app fetches it, it gets the new one."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "So how does the app reach the secret without needing another secret first? It uses a workload identity, such as a cloud role or a managed identity, to prove who it is."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "The secrets manager checks that identity and hands the value to the app at start-up, usually as an environment variable or a mounted file."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "An environment variable is only the delivery route here. It's not where the secret is stored."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "A pipeline works the same way. It fetches the value at run time, uses it, and the CI platform masks it in the logs.",
+        "say": "A pipeline works the same way. It fetches the value at run time, uses it, and the C I platform masks it in the logs."
+      },
+      {
+        "id": "f5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Then the app connects to the database. The password never touched the code, the repository or the build."
+      },
+      {
+        "id": "e1",
+        "scene": "beforeafter",
+        "emo": "calm",
+        "text": "Here's the change in a small Python app. Before, the password sits in the code as a plain string."
+      },
+      {
+        "id": "e2",
+        "scene": "beforeafter",
+        "emo": "calm",
+        "text": "After, the code only names the secret. It reads a variable called DB password from the environment. If the variable is missing, the app stops with an error instead of running with a bad value.",
+        "cap": "After, the code only names the secret. It reads a variable called DB_PASSWORD from the environment. If the variable is missing, the app stops with an error instead of running with a bad value.",
+        "say": "After, the code only names the secret. It reads a variable called D B password from the environment. If the variable is missing, the app stops with an error instead of running with a bad value."
+      },
+      {
+        "id": "v1",
+        "scene": "vault",
+        "emo": "calm",
+        "text": "Now the value needs a home. With Vault, you store it once under a path, here called my app, using one command.",
+        "cap": "Now the value needs a home. With Vault, you store it once under a path, here called myapp, using one command."
+      },
+      {
+        "id": "v2",
+        "scene": "vault",
+        "emo": "calm",
+        "text": "At start-up, a small step fetches just that one field and passes it to the app. Nothing is written to a file, and nothing goes into the repository."
+      },
+      {
+        "id": "v3",
+        "scene": "vault",
+        "emo": "calm",
+        "text": "Other secrets managers follow the same pattern with their own command line tools. Store once, fetch at run time, and let access rules decide who can read."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your teammate wants to put a database password in a committed config file, because the repository is private. Where should it go instead?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "In a secrets manager. Every clone, fork and backup of a private repository still carries the value, while a secrets manager adds access control, an audit log and simple rotation."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a secret is any value that grants access, like a password, a key or a token."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Hard-coding it spreads the value through every copy of the code, and keeps it in history."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Keep secrets in a secrets manager. Apps and pipelines fetch them at run time, using their own identity."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Here's something to try: find one hard-coded secret in a project you work on, and move it into a secrets manager."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Secrets: what not to hard-code, and where to keep them",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What counts as a secret",
+        "items": [
+          "**Passwords** and connection strings",
+          "**API keys** and access tokens",
+          "**Private keys** and certificates",
+          "Signing keys and **webhook** secrets"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "passwords",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "API",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "Private",
+            "action": "show"
+          },
+          {
+            "line": "w5",
+            "keyword": "webhook",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why hard-coding hurts",
+        "items": [
+          "Every **copy** of the code carries the secret",
+          "Git **history** keeps it after you delete it",
+          "**Rotation** needs a code change and a deploy",
+          "One value for **every** environment"
+        ],
+        "cues": [
+          {
+            "line": "y2",
+            "keyword": "copy",
+            "action": "show"
+          },
+          {
+            "line": "y3",
+            "keyword": "history",
+            "action": "show"
+          },
+          {
+            "line": "y4",
+            "keyword": "Changing",
+            "action": "show"
+          },
+          {
+            "line": "y4",
+            "keyword": "same",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "manager",
+        "template": "bullets",
+        "title": "What a secrets manager gives you",
+        "items": [
+          "One **source of truth**",
+          "**Access control** per app and person",
+          "An **audit log** of every read",
+          "Simple **rotation**, with versions"
+        ],
+        "cues": [
+          {
+            "line": "m2",
+            "keyword": "source",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "controls",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "audit",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "rotation",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "How the app gets the value",
+        "items": [
+          "App identity -> Secrets manager: proves who it is",
+          "Secrets manager -> App: value at start-up",
+          "Secrets manager -> Pipeline: value at run time",
+          "App -> Database: connects"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "workload",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "hands",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "pipeline",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "connects",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "beforeafter",
+        "template": "code",
+        "title": "Before and after in the code",
+        "items": [
+          "The repo holds a **name**, not a value",
+          "Missing variable: the app **stops**"
+        ],
+        "code": "# Before: the value is in the code\ndb_password = \"example-not-real\"\n\n# After: the code only names it\nimport os\ndb_password = os.environ[\"DB_PASSWORD\"]",
+        "language": "python",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "Before",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "After",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "vault",
+        "template": "code",
+        "title": "Store once, fetch at start-up",
+        "items": [
+          "Stored under the path **myapp**",
+          "Nothing written to a **file**"
+        ],
+        "code": "# Store the value once\nvault kv put -mount=secret myapp db_password=example-not-real\n\n# At start-up: fetch it and pass it to the app\nexport DB_PASSWORD=\"$(vault kv get -mount=secret -field=db_password myapp)\"\npython3 app.py",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "store",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "fetches",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "The repository is private. Where should a database password go?",
+        "items": [
+          "In a committed config file",
+          "In the code, encoded in base64",
+          "In a secrets manager",
+          "In a comment in the README"
+        ],
+        "answer": "C",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "secrets",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A secret **grants access**: passwords, keys, tokens",
+          "Hard-coding spreads it through **copies** and **history**",
+          "Keep secrets in a **secrets manager**",
+          "Apps and pipelines **fetch at run time**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "grants",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "spreads",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Keep",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "fetch",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

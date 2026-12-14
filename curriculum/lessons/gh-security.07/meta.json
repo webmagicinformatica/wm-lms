@@ -1,0 +1,27 @@
+{
+  "key": "gh-security.07",
+  "title": "Dependency review: block vulnerable and disallowed-license dependencies in pull requests",
+  "shared": true,
+  "first_course": "devsecops-secure-the-pipeline",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "Dependency review compares the dependencies before and after a pull request and flags new packages with known vulnerabilities or licenses you do not accept. You will see how the dependency review action uses fail-on-severity, allow-licenses and OpenSSF Scorecard data, and how a ruleset turns its result into a required check that blocks the merge.",
+    "hashtags": [
+      "GitHub",
+      "DevSecOps"
+    ],
+    "tags": [
+      "dependency review",
+      "dependency-review-action",
+      "GitHub dependency review",
+      "fail-on-severity",
+      "allow-licenses",
+      "OpenSSF Scorecard",
+      "GitHub rulesets required status checks",
+      "open source license compliance",
+      "software supply chain security",
+      "DevSecOps"
+    ]
+  }
+}

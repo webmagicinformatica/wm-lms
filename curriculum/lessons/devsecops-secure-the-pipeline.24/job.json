@@ -1,0 +1,476 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-9b2340cfe0a0",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Generating SBOMs: SPDX vs CycloneDX, Syft and the dependency graph export",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Generating SBOMs: SPDX vs CycloneDX, Syft and the dependency graph export",
+    "description": "An SBOM lists every component inside your software, and it turns the question are we affected by a new CVE into a one-minute search. You will see how SPDX and CycloneDX differ, how to export an SBOM from GitHub's dependency graph and generate one for a container image with Syft and anchore/sbom-action, and how to store and search SBOMs with jq and Grype.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#SBOM #DevSecOps #SupplyChainSecurity #WebMagicInformatica",
+    "tags": [
+      "generate SBOM for container image",
+      "SPDX vs CycloneDX",
+      "Syft SBOM",
+      "anchore sbom-action",
+      "GitHub dependency graph export SBOM",
+      "Grype scan SBOM",
+      "software bill of materials",
+      "software supply chain security",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-generating-sboms",
+    "title": "Generating SBOMs: SPDX vs CycloneDX, Syft and the dependency graph export",
+    "subtitle": "From a list of ingredients to a one-minute answer when a new CVE appears",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A security advisory lands on a Monday morning, for a widely used open source package. Your manager asks one question: are we affected?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "If you keep an SBOM for every image you ship, the answer takes a minute. You'll see how to produce one, which format to hand over, and how to search it.",
+        "say": "If you keep an S bomb for every image you ship, the answer takes a minute. You'll see how to produce one, which format to hand over, and how to search it."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "An SBOM, short for software bill of materials, is a list of every component inside a piece of software.",
+        "say": "An S bomb, short for software bill of materials, is a list of every component inside a piece of software."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "For each component it records the name, the version and usually a package URL, a standard way to identify a package in any ecosystem."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Think of the ingredients label on food. It doesn't tell you the food is safe, but it tells you exactly what went in."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Because an SBOM is machine-readable, tools can search it, compare two versions and match it against vulnerability data.",
+        "say": "Because an S bomb is machine-readable, tools can search it, compare two versions and match it against vulnerability data."
+      },
+      {
+        "id": "f1",
+        "scene": "formats",
+        "emo": "calm",
+        "text": "There are two main formats. SPDX is a Linux Foundation project that grew out of license compliance, and it's published as an ISO standard.",
+        "say": "There are two main formats. S P D X is a Linux Foundation project that grew out of license compliance, and it's published as an I S O standard."
+      },
+      {
+        "id": "f2",
+        "scene": "formats",
+        "emo": "calm",
+        "text": "CycloneDX comes from OWASP, an open security community, and grew out of security tooling. It has been standardised too, through Ecma International.",
+        "say": "Cyclone D X comes from Oh wasp, an open security community, and grew out of security tooling. It has been standardised too, through Ecma International."
+      },
+      {
+        "id": "f3",
+        "scene": "formats",
+        "emo": "calm",
+        "text": "So which one do you hand over? The one the receiver asks for. Most tools read and write both, so it's rarely a technical choice."
+      },
+      {
+        "id": "b1",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "You can generate an SBOM from two places, and they answer different questions.",
+        "say": "You can generate an S bomb from two places, and they answer different questions."
+      },
+      {
+        "id": "b2",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "The first is your repository. GitHub's dependency graph reads your manifests and lockfiles, such as package-lock dot json.",
+        "cap": "The first is your repository. GitHub's dependency graph reads your manifests and lockfiles, such as package-lock.json."
+      },
+      {
+        "id": "b3",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "On the Insights tab, under Dependency graph, an Export SBOM button downloads it as SPDX JSON.",
+        "say": "On the Insights tab, under Dependency graph, an Export S bomb button downloads it as S P D X Jason."
+      },
+      {
+        "id": "b4",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "That shows what your code declares. It doesn't see the operating system packages inside the image you actually run."
+      },
+      {
+        "id": "b5",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "For that, you point Syft, an open source tool from Anchore, at the built image. It finds the operating system packages and the app's packages, and writes SPDX or CycloneDX.",
+        "say": "For that, you point Syft, an open source tool from Anchore, at the built image. It finds the operating system packages and the app's packages, and writes S P D X or Cyclone D X."
+      },
+      {
+        "id": "k1",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "In a workflow, the anchore sbom-action runs Syft for you. First, build the image as usual.",
+        "say": "In a workflow, the anchore S bomb action runs Syft for you. First, build the image as usual."
+      },
+      {
+        "id": "k2",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "Then point the action at the image, set the format to cyclonedx-json, and name the output file. If you leave the format out, it writes SPDX JSON.",
+        "say": "Then point the action at the image, set the format to cyclone D X Jason, and name the output file. If you leave the format out, it writes S P D X Jason."
+      },
+      {
+        "id": "k3",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "The action also uploads the SBOM as a workflow artifact you can download from the run. In your own workflows, pin it to a full commit SHA rather than a tag.",
+        "say": "The action also uploads the S bomb as a workflow artifact you can download from the run. In your own workflows, pin it to a full commit S H A rather than a tag."
+      },
+      {
+        "id": "s1",
+        "scene": "storing",
+        "emo": "calm",
+        "text": "An SBOM only helps if you can find it later. The simplest home is the release: on a release event, the action can attach the SBOM as a release asset.",
+        "say": "An S bomb only helps if you can find it later. The simplest home is the release: on a release event, the action can attach the S bomb as a release asset."
+      },
+      {
+        "id": "s2",
+        "scene": "storing",
+        "emo": "calm",
+        "text": "A stronger option is an attestation. GitHub's SBOM attestation action signs the SBOM and binds it to the image digest, so anyone can check where it came from.",
+        "say": "A stronger option is an attestation. GitHub's S bomb attestation action signs the S bomb and binds it to the image digest, so anyone can check where it came from."
+      },
+      {
+        "id": "s3",
+        "scene": "storing",
+        "emo": "calm",
+        "text": "Either way, keep one SBOM for each image digest you deploy, for as long as that image runs.",
+        "say": "Either way, keep one S bomb for each image digest you deploy, for as long as that image runs."
+      },
+      {
+        "id": "a1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Back to Monday morning. You generate an SBOM for the sample image with Syft, written as CycloneDX JSON.",
+        "say": "Back to Monday morning. You generate an S bomb for the sample image with Syft, written as Cyclone D X Jason."
+      },
+      {
+        "id": "a2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then you search it with jq for the package named in the advisory, here express. You get the exact version inside the image, and you compare it with the affected range.",
+        "say": "Then you search it with J Q for the package named in the advisory, here express. You get the exact version inside the image, and you compare it with the affected range."
+      },
+      {
+        "id": "a3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "To check everything at once, give the same file to Grype, Anchore's vulnerability scanner. It matches every component against vulnerability data, without needing the image.",
+        "say": "To check everything at once, give the same file to Gripe, Anchore's vulnerability scanner. It matches every component against vulnerability data, without needing the image."
+      },
+      {
+        "id": "a4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "And keep the old SBOMs. When an advisory arrives, you can search the SBOM of every version that is still running.",
+        "say": "And keep the old S bombs. When an advisory arrives, you can search the S bomb of every version that is still running."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A new advisory names a flaw in an operating system package from your base image. Which SBOM shows whether you have it?",
+        "say": "Quick question. A new advisory names a flaw in an operating system package from your base image. Which S bomb shows whether you have it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "A Syft SBOM of the built image. The dependency graph only reads your manifests and lockfiles, so it never sees the packages in the base image.",
+        "say": "A Syft S bomb of the built image. The dependency graph only reads your manifests and lockfiles, so it never sees the packages in the base image."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, an SBOM lists every component with its name and version, in SPDX or CycloneDX. Hand over the format the receiver asks for.",
+        "say": "So, an S bomb lists every component with its name and version, in S P D X or Cyclone D X. Hand over the format the receiver asks for."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The dependency graph export covers what your repository declares, and Syft covers everything in the built image."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Store one SBOM per image digest, with the release or as an attestation, and search it with jq or Grype when a new CVE appears.",
+        "say": "Store one S bomb per image digest, with the release or as an attestation, and search it with J Q or Gripe when a new C V E appears."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at keyless signing with Sigstore cosign, and how Fulcio and Rekor prove who signed an image.",
+        "say": "Next, we'll look at keyless signing with Sigstore co-sign, and how Fulcio and Rekor prove who signed an image."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Generating SBOMs: SPDX vs CycloneDX, Syft and the dependency graph export",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What an SBOM is",
+        "items": [
+          "A **list** of every component in your software",
+          "Name, version and a **package URL**",
+          "An **ingredients label**, not a safety rating",
+          "**Machine-readable**, so tools can search it"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "list",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "records",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "ingredients",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "tools",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "formats",
+        "template": "compare",
+        "title": "SPDX vs CycloneDX",
+        "items": [
+          "SPDX | CycloneDX",
+          "Linux Foundation | OWASP",
+          "Grew from license compliance | Grew from security tooling",
+          "Standard: ISO/IEC 5962 | Standard: ECMA-424"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "Linux",
+            "action": "show"
+          },
+          {
+            "line": "f1",
+            "keyword": "license",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "Ecma",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sources",
+        "template": "diagram",
+        "title": "Two places SBOMs come from",
+        "items": [
+          "Lockfiles -> Dependency graph: declared packages",
+          "Dependency graph -> SPDX export",
+          "Container image -> Syft: OS and app packages",
+          "Syft -> SPDX or CycloneDX"
+        ],
+        "cues": [
+          {
+            "line": "b2",
+            "keyword": "dependency",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "Export",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "Syft",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "writes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "workflow",
+        "template": "code",
+        "title": "An SBOM in the workflow",
+        "items": [
+          "Default format is **spdx-json**",
+          "Uploads a workflow **artifact** by default",
+          "Pin to a full **commit SHA**"
+        ],
+        "code": "- name: Build the image\n  run: docker build -t octo-app:${{ github.sha }} .\n\n- name: Generate SBOM\n  uses: anchore/sbom-action@v0\n  with:\n    image: octo-app:${{ github.sha }}\n    format: cyclonedx-json\n    output-file: sbom.cdx.json",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "First",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "point",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "storing",
+        "template": "bullets",
+        "title": "Keep the SBOM with what you ship",
+        "items": [
+          "Attach it to the **release**",
+          "Or store it as an **attestation** on the digest",
+          "Keep one per **image digest** you deploy"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "release",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "attestation",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "digest",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Are we affected?",
+        "items": [
+          "`-o format=file` writes to a file",
+          "**jq** answers: which version?",
+          "**Grype** answers: which vulnerabilities?"
+        ],
+        "code": "$ syft octo-app:dev -o cyclonedx-json=sbom.cdx.json\n\n$ jq '.components[] | select(.name == \"express\") | {name, version}' sbom.cdx.json\n\n$ grype sbom:./sbom.cdx.json",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "Syft",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "search",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "Grype",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A CVE hits an OS package in your base image. Which SBOM will list it?",
+        "items": [
+          "The dependency graph SPDX export",
+          "A Syft SBOM of the built image",
+          "The package-lock.json file",
+          "The workflow run log"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Syft",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "An SBOM lists components in **SPDX** or **CycloneDX**",
+          "Dependency graph for the repo, **Syft** for the image",
+          "Store one per **digest**, search it when a CVE appears"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "lists",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "dependency",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Store",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Keyless signing with Sigstore cosign"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

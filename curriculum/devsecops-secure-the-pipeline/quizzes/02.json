@@ -1,0 +1,116 @@
+{
+  "section": "Secrets: keep them out, catch them, rotate them",
+  "title": "Secrets: keep them out, catch them, rotate them: Section Quiz",
+  "questions": [
+    {
+      "question": "A developer pushes a commit with an API key to a public repository. Ten minutes later they delete the commit with a force push. Why is the key still not safe?",
+      "options": [
+        "The key is safe only once the repository has been made private.",
+        "Force pushes are recorded, so an admin can restore the key.",
+        "The key stays valid only until the next scheduled secret scan runs.",
+        "The key may already be copied, and it works until you revoke it."
+      ],
+      "correct_index": 3,
+      "explanation": "Once a secret is exposed, anyone or any bot may have copied it, and it keeps working until it is revoked at the provider. Making the repository private does not invalidate copies that were already taken."
+    },
+    {
+      "question": "Push protection is enabled on your repository. A developer commits a supported secret type on their laptop and runs git push. What happens?",
+      "options": [
+        "The commit is stopped on the laptop before it is even created.",
+        "The push is rejected before the commit lands on GitHub.",
+        "The push goes through and an alert opens for admins to review.",
+        "The push goes through, but the pull request cannot be merged."
+      ],
+      "correct_index": 1,
+      "explanation": "Push protection checks the push itself and rejects it before the secret reaches the repository. Stopping the commit on the laptop is what a local pre-commit hook does, not push protection."
+    },
+    {
+      "question": "Your security team writes a regex for your company's internal token format and runs a dry run before publishing the custom pattern. What is the dry run for?",
+      "options": [
+        "To block pushes in one test repository before enforcing it widely.",
+        "To let GitHub rewrite the regex so it finds fewer false positives.",
+        "To preview matches without alerts, so you can tune the regex.",
+        "To check whether tokens matching the regex are still active."
+      ],
+      "correct_index": 2,
+      "explanation": "A dry run shows sample matches in the repositories you choose without creating alerts, so you can fix a pattern that is too broad or too narrow before publishing. Checking whether a secret is still active is the job of validity checks."
+    },
+    {
+      "question": "A secret scanning alert for a leaked token shows its validity as active. What does that tell you?",
+      "options": [
+        "The token still works at the provider, so revoke it first.",
+        "The commit with the token is still on the default branch.",
+        "The token matches a supported pattern and is not test data.",
+        "The alert is still open and nobody has dismissed it so far."
+      ],
+      "correct_index": 0,
+      "explanation": "A validity check asks the provider whether the leaked secret is still usable, and active means it is, so revoking it is urgent. Validity says nothing about the alert's own state, which is tracked separately."
+    },
+    {
+      "question": "Your organization wants developers to stop bypassing push protection on their own. Instead, a security group should approve each bypass. Which feature do you set up?",
+      "options": [
+        "A custom pattern whose dry run is limited to security repos.",
+        "A CODEOWNERS rule requiring security review on every PR.",
+        "Validity checks, so only inactive secrets can be pushed.",
+        "Delegated bypass, with the security group as the reviewers."
+      ],
+      "correct_index": 3,
+      "explanation": "Delegated bypass turns a bypass into a request that chosen reviewers must approve before the push is allowed. CODEOWNERS controls pull request reviews, not pushes that push protection has blocked."
+    },
+    {
+      "question": "Your team installs a gitleaks hook with the pre-commit framework. Why should the same gitleaks scan also run in CI on every pull request?",
+      "options": [
+        "CI scans ignore the allowlist, so they catch more real secrets.",
+        "Hooks can be skipped with --no-verify or never installed at all.",
+        "Local hooks only scan staged files, never the full commit history.",
+        "The pre-commit framework turns hooks off after their first failure."
+      ],
+      "correct_index": 1,
+      "explanation": "A local hook runs only on machines where it is installed, and anyone can skip it with --no-verify, so the CI scan is the backstop that every pull request passes through. Hooks do not switch themselves off after a failure."
+    },
+    {
+      "question": "A deploy job needs the production database password. Only jobs that target production, after a reviewer approves, should be able to read it. Where do you store it?",
+      "options": [
+        "As an organization secret shared with every repository that deploys.",
+        "As a repository variable, which is masked in the logs like a secret.",
+        "As a secret on the production environment used by the deploy job.",
+        "As a repository secret, readable by every job in the repository."
+      ],
+      "correct_index": 2,
+      "explanation": "An environment secret is only available to jobs that reference that environment, and only after its protection rules, such as required reviewers, pass. A repository secret can be read by any job in the repository."
+    },
+    {
+      "question": "A workflow must read a database password from AWS Secrets Manager at job time, with no long-lived cloud keys stored in GitHub. How does the job authenticate?",
+      "options": [
+        "It exchanges its OIDC token for short-lived cloud credentials.",
+        "It stores an access key as a repository secret and rotates it monthly.",
+        "It sends the GITHUB_TOKEN to Secrets Manager as an API credential.",
+        "It reads the password from a variable that Secrets Manager syncs nightly."
+      ],
+      "correct_index": 0,
+      "explanation": "With OIDC the job proves its identity to the cloud and receives short-lived credentials, then reads the secret, so nothing long-lived is stored in GitHub. A rotated access key is still a long-lived key kept in the repository."
+    },
+    {
+      "question": "You find a cloud access key that was committed to a public repository last week. In which order should you respond?",
+      "options": [
+        "Revoke the key, rotate it everywhere, check logs, then clean history.",
+        "Rewrite history to remove the key, then revoke, rotate and check logs.",
+        "Check provider logs first, and revoke the key only if you find misuse.",
+        "Rotate consumers, rewrite history, then revoke the old key at the end."
+      ],
+      "correct_index": 0,
+      "explanation": "Revoking first makes the leaked key useless, then you rotate and update every consumer, check provider logs for use, and only then decide whether rewriting history is worth the cost. Checking logs before revoking leaves a working key exposed while you investigate."
+    },
+    {
+      "question": "You revoked a leaked token at the provider and updated every consumer with a new one. How do you close the secret scanning alert?",
+      "options": [
+        "Leave it open until the commit is removed from Git history.",
+        "As revoked, because the leaked token no longer works anywhere.",
+        "As false positive, because the token is no longer in the code.",
+        "As used in tests, since the new token was checked by the test suite."
+      ],
+      "correct_index": 1,
+      "explanation": "Revoked is the state that records the real fix: the leaked secret can no longer be used. False positive would wrongly say the finding was never a real secret, which hides a genuine leak from later reviews."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "section": "Kubernetes and cloud runtime security basics",
+  "title": "Kubernetes and cloud runtime security basics: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team wants a namespace rule that blocks known privilege escalations, such as privileged containers and host namespaces. An older app in that namespace still runs as root for now. Which Pod Security Standards profile fits?",
+      "options": [
+        "The restricted profile, which follows hardening practice",
+        "The privileged profile, which is unrestricted",
+        "A custom profile written into the namespace label",
+        "The baseline profile, which blocks known escalations"
+      ],
+      "correct_index": 3,
+      "explanation": "Baseline blocks known privilege escalations but does not require non-root, so the older app can still run. Restricted would reject it because restricted requires containers to run as non-root."
+    },
+    {
+      "question": "You label a namespace with `pod-security.kubernetes.io/warn=restricted` and no other Pod Security labels. You then apply a deployment whose pods run as root. What happens?",
+      "options": [
+        "The deployment is rejected and no pods are created",
+        "The pods are created and kubectl prints a warning",
+        "The pods start and nothing is shown or recorded",
+        "The pods are created and then evicted a few minutes later"
+      ],
+      "correct_index": 1,
+      "explanation": "The warn mode only shows a warning to the user and still allows the workload. Rejecting it is what the enforce label does, and audit records the violation in the audit log instead of warning the user."
+    },
+    {
+      "question": "A namespace enforces the restricted Pod Security profile. Which container securityContext setting causes the pod to be rejected?",
+      "options": [
+        "capabilities: drop: [\"ALL\"]",
+        "seccompProfile: type: RuntimeDefault",
+        "allowPrivilegeEscalation: true",
+        "runAsNonRoot: true"
+      ],
+      "correct_index": 2,
+      "explanation": "Restricted requires that privilege escalation is not allowed, so setting it to true breaks the profile. The other three settings are what restricted asks for: non-root, dropped capabilities and a seccomp profile."
+    },
+    {
+      "question": "A colleague asks where an admission controller fits when someone runs `kubectl apply`. What does an admission controller do?",
+      "options": [
+        "It validates or changes a request before the object is stored",
+        "It watches the system calls of running pods and raises alerts",
+        "It authenticates the caller and decides which verbs they may use",
+        "It rescans images in the registry on a schedule for new CVEs"
+      ],
+      "correct_index": 0,
+      "explanation": "Admission controllers run after authentication and authorization, and they can reject or mutate a request before the object is saved. Deciding which verbs a caller may use is RBAC, which runs earlier in the request."
+    },
+    {
+      "question": "A Kyverno policy in enforce mode verifies keyless cosign signatures. It trusts only your build workflow's identity and the GitHub OIDC issuer. Someone pushes a look-alike image and signs it from a laptop with their own Sigstore identity. What happens when they deploy it?",
+      "options": [
+        "It is admitted, because any valid Sigstore signature passes the check",
+        "It is rejected, because keyless signatures need a key stored in the cluster",
+        "It is admitted, and a warning is added to the policy report only",
+        "It is rejected, because the signer identity does not match the policy"
+      ],
+      "correct_index": 3,
+      "explanation": "The policy checks who signed the image, not only that a signature exists, so a signature from a different identity fails and the image is blocked. A valid Sigstore signature alone is not enough when the policy pins the identity and the issuer."
+    },
+    {
+      "question": "You roll out a new Kyverno validate policy that requires an `owner` label, and you set it to Audit mode. A team then deploys a workload with no `owner` label. What happens?",
+      "options": [
+        "The workload is admitted and the violation appears in a policy report",
+        "The workload is rejected, and the reason is written to a policy report",
+        "The workload is admitted, then Kyverno deletes it on its next scan",
+        "The workload is admitted and no record of the violation is kept"
+      ],
+      "correct_index": 0,
+      "explanation": "Audit mode lets the resource in and records the failure in a policy report, so you can see the impact before you switch to enforce. Rejecting the request is what enforce mode does."
+    },
+    {
+      "question": "A pipeline's deployer service account only needs to create and update Deployments in the `app` namespace. Which RBAC setup follows least privilege?",
+      "options": [
+        "A ClusterRoleBinding to the built-in cluster-admin role",
+        "A Role and RoleBinding in the app namespace for Deployments",
+        "A Role with wildcard verbs and resources in the app namespace",
+        "A ClusterRole and ClusterRoleBinding with Deployment rights"
+      ],
+      "correct_index": 1,
+      "explanation": "A Role with a RoleBinding grants rights in one namespace only, and listing just the Deployment verbs keeps the grant small. A ClusterRoleBinding would give the same rights in every namespace."
+    },
+    {
+      "question": "The `deployer` service account lives in the `app` namespace. You want to prove it cannot delete pods in the `payments` namespace. Which command checks this?",
+      "options": [
+        "kubectl auth can-i delete pods -n payments --as deployer",
+        "kubectl auth can-i delete pods --namespace app --as system:serviceaccount:payments:deployer",
+        "kubectl auth can-i delete pods -n payments --as system:serviceaccount:app:deployer",
+        "kubectl auth can-i --list -n app --as system:serviceaccount:app:deployer"
+      ],
+      "correct_index": 2,
+      "explanation": "`--as` must name the service account as system:serviceaccount:<its namespace>:<name>, and `-n` is the namespace you are testing, so a \"no\" answer proves the limit. Using `--as deployer` tests a user called deployer, not the service account."
+    },
+    {
+      "question": "Someone runs `kubectl exec` into a production pod and starts a shell. How does Falco notice this?",
+      "options": [
+        "It checks the pod spec against rules when the request is admitted",
+        "It watches system calls on the node and sees a shell start in a container",
+        "It scans the image layers for a shell binary before the pod starts",
+        "It searches the container's log output for words such as bash or sh"
+      ],
+      "correct_index": 1,
+      "explanation": "Falco uses system calls as its signal, so a default rule fires when a shell is spawned inside a container. Checking the pod spec at admission is the job of admission policies, which cannot see what happens after the pod is running."
+    },
+    {
+      "question": "Your cloud posture tool flags a public storage bucket every few weeks. Each time, the bucket was created by Terraform from your pipeline. What is the best long-term fix?",
+      "options": [
+        "Add a policy check in the pipeline that blocks public buckets before apply",
+        "Make the bucket private in the console each time the finding appears",
+        "Suppress the finding in the posture tool so the dashboard stays clean",
+        "Turn on more posture standards so the finding is reported sooner"
+      ],
+      "correct_index": 0,
+      "explanation": "Turning a recurring finding into a pipeline policy stops the misconfiguration before it is deployed. Fixing it by hand in the console only creates drift between the live bucket and the code, so the next apply brings the problem back."
+    }
+  ]
+}

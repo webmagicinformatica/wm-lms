@@ -1,0 +1,527 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-e3644b9e0d09",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Catch secrets before the push: gitleaks and pre-commit hooks",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Catch secrets before the push: gitleaks and pre-commit hooks | DevSecOps: Secure the Pipeline",
+    "description": "A pre-commit hook can stop a secret on your own machine before the commit even exists. You will see how the pre-commit framework and one shared config run gitleaks on staged changes, and how to allowlist false positives narrowly. You will also see why the same gitleaks scan must run in CI, because local hooks can be skipped.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #SecretScanning #GitHubActions #WebMagicInformatica",
+    "tags": [
+      "gitleaks pre-commit hook",
+      "gitleaks GitHub Actions",
+      "pre-commit framework",
+      "git commit no-verify",
+      "prevent secrets in Git",
+      "secret scanning in CI",
+      "git hooks",
+      "DevSecOps pipeline",
+      "application security",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-gitleaks-pre-commit",
+    "title": "Catch secrets before the push: gitleaks and pre-commit hooks",
+    "subtitle": "Stop a secret on your own machine, then back it up in CI",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You paste an access token into a settings file to test something. It works, you commit, and you push. Now that token is in your history, and possibly on GitHub."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here, you'll see how to stop that secret on your own machine, before the commit exists, and how to back it up with the same check in your pipeline."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Once a secret is in a commit, it's part of your Git history. Removing it means rewriting that commit, and if you pushed it, revoking the secret."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "GitHub push protection catches many known token formats when you push. That's useful, but by then the secret is already in a local commit."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "A pre-commit hook runs on your machine every time you commit. If it finds a secret, the commit is never created."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Think of a smoke detector in each room as well as the alarm at the front door. The hook is the detector in your room, and a scan in your pipeline is the alarm at the door."
+      },
+      {
+        "id": "b1",
+        "scene": "hook",
+        "emo": "calm",
+        "text": "Git has a hooks feature: scripts in a folder inside dot git that run at fixed moments. The pre-commit framework manages those scripts for you.",
+        "cap": "Git has a hooks feature: scripts in a folder inside .git that run at fixed moments. The pre-commit framework manages those scripts for you."
+      },
+      {
+        "id": "b2",
+        "scene": "hook",
+        "emo": "calm",
+        "text": "You describe your hooks once, in a file called dot pre-commit-config dot yaml, and commit that file so the whole team shares it.",
+        "cap": "You describe your hooks once, in a file called .pre-commit-config.yaml, and commit that file so the whole team shares it."
+      },
+      {
+        "id": "b3",
+        "scene": "hook",
+        "emo": "calm",
+        "text": "When you run git commit, pre-commit runs each hook. The gitleaks hook scans only your staged changes, so it's fast."
+      },
+      {
+        "id": "b4",
+        "scene": "hook",
+        "emo": "calm",
+        "text": "If gitleaks finds something that looks like a secret, it exits with an error, and Git stops the commit."
+      },
+      {
+        "id": "b5",
+        "scene": "hook",
+        "emo": "calm",
+        "text": "If nothing is found, the commit goes ahead as normal. You don't notice the hook until it matters."
+      },
+      {
+        "id": "k1",
+        "scene": "config",
+        "emo": "calm",
+        "text": "Here's the whole config. It points at the gitleaks repository, pins a release with rev, and turns on the hook with the id gitleaks."
+      },
+      {
+        "id": "k2",
+        "scene": "config",
+        "emo": "calm",
+        "text": "Pin rev to a real release tag, not a branch, so everyone runs the same version. The command pre-commit autoupdate moves it forward when you choose."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Each developer installs the tool and runs pre-commit install once per clone. That writes the hook into the local hooks folder."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Now say a file with a GitHub token in it is staged. You run git commit, and pre-commit reports that the gitleaks hook failed."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Below that, gitleaks prints the finding: which rule matched, and in which file. The redact option hides the secret itself, so it doesn't end up in your terminal history or a log."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Remove the token, store it somewhere safe, and commit again. The hook passes, and nothing secret ever entered your history."
+      },
+      {
+        "id": "a1",
+        "scene": "allow",
+        "emo": "calm",
+        "text": "Sometimes the hook flags a test fixture or a fake value in documentation. You have three ways to tell gitleaks it's fine."
+      },
+      {
+        "id": "a2",
+        "scene": "allow",
+        "emo": "calm",
+        "text": "For one line, add a comment containing gitleaks colon allow. For one known finding, add its fingerprint to a file called dot gitleaksignore.",
+        "cap": "For one line, add a comment containing gitleaks:allow. For one known finding, add its fingerprint to a file called .gitleaksignore."
+      },
+      {
+        "id": "a3",
+        "scene": "allow",
+        "emo": "calm",
+        "text": "For whole paths or patterns, add an allowlist to a dot gitleaks dot toml config file that extends the default rules.",
+        "cap": "For whole paths or patterns, add an allowlist to a .gitleaks.toml config file that extends the default rules.",
+        "say": "For whole paths or patterns, add an allowlist to a dot gitleaks dot tommel config file that extends the default rules."
+      },
+      {
+        "id": "a4",
+        "scene": "allow",
+        "emo": "calm",
+        "text": "Keep every exception as narrow as you can. These files are committed, so a reviewer sees each one in the pull request."
+      },
+      {
+        "id": "n1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "The local hook runs on your machine, in seconds, before the commit exists. That's the best moment to catch a mistake."
+      },
+      {
+        "id": "n2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "But hooks have a weakness. Anyone can skip them with git commit dash dash no verify, and a fresh clone has no hooks until someone runs pre-commit install.",
+        "cap": "But hooks have a weakness. Anyone can skip them with git commit --no-verify, and a fresh clone has no hooks until someone runs pre-commit install."
+      },
+      {
+        "id": "n3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "So you run the same scan in CI. It can't be skipped from a laptop, it runs for everyone, and you can make it a required check before merge."
+      },
+      {
+        "id": "c1",
+        "scene": "ci",
+        "emo": "calm",
+        "text": "Here's a small workflow. It runs on pull requests and pushes, and grants only read access to contents and pull requests."
+      },
+      {
+        "id": "c2",
+        "scene": "ci",
+        "emo": "calm",
+        "text": "Checkout uses a fetch depth of zero, so the full history is available. Then the gitleaks action scans the new commits."
+      },
+      {
+        "id": "c3",
+        "scene": "ci",
+        "emo": "calm",
+        "text": "The GitHub token lets the action read the pull request. Comments are turned off here, so read-only permissions are enough."
+      },
+      {
+        "id": "c4",
+        "scene": "ci",
+        "emo": "calm",
+        "text": "For repositories owned by an organization, the action asks for a license key, so check its README for the current terms. And when we look at hardening workflow files, you'll pin these actions to full commit hashes.",
+        "say": "For repositories owned by an organization, the action asks for a license key, so check its read me for the current terms. And when we look at hardening workflow files, you'll pin these actions to full commit hashes."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A teammate commits an API key with git commit dash dash no verify, then opens a pull request. What still catches it?",
+        "cap": "Quick question. A teammate commits an API key with git commit --no-verify, then opens a pull request. What still catches it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The gitleaks job in CI is right. The local hook was skipped, and it only checks staged changes, but the CI scan checks the commits in the pull request."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a pre-commit hook stops a secret before it ever enters your history."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The pre-commit framework and one shared config file give the whole team the same gitleaks check."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Allowlist exceptions narrowly, with an inline comment, an ignore file or a config allowlist."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And because hooks can be skipped, run the same scan in CI as the backstop."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at secrets and variables at repository, environment and organization level, and where each one belongs."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Catch secrets before the push: gitleaks and pre-commit hooks",
+        "items": [
+          "Stop a secret on your own machine, then back it up in CI"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Catch it at the earliest point",
+        "items": [
+          "A secret in a commit is **already in history**",
+          "Push protection checks at the **push**",
+          "A **pre-commit hook** checks before the commit",
+          "The same scan in **CI** is the alarm at the door"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "history",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "protection",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "hook",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "pipeline",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "hook",
+        "template": "diagram",
+        "title": "How the hook runs",
+        "items": [
+          "git commit -> pre-commit: runs hooks",
+          "pre-commit -> gitleaks: staged changes",
+          "gitleaks -> Commit blocked: secret found",
+          "gitleaks -> Commit created: no findings"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "framework",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "staged",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "stops",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "normal",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "config",
+        "template": "code",
+        "title": "One shared config file",
+        "items": [
+          "**rev**: a pinned release tag",
+          "`pre-commit autoupdate` moves it forward"
+        ],
+        "code": "repos:\n  - repo: https://github.com/gitleaks/gitleaks\n    rev: v8.24.2\n    hooks:\n      - id: gitleaks",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "config",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A blocked commit",
+        "items": [
+          "Install the hook **once per clone**",
+          "The secret value is **redacted**"
+        ],
+        "code": "$ pre-commit install\npre-commit installed at .git/hooks/pre-commit\n\n$ git add .pre-commit-config.yaml app.env\n$ git commit -m \"Add settings\"\nDetect hardcoded secrets..........Failed\n- hook id: gitleaks\n- exit code: 1\n\nSecret:      REDACTED\nRuleID:      github-pat\nFile:        app.env",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "installs",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "staged",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "rule",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "allow",
+        "template": "bullets",
+        "title": "When it isn't really a secret",
+        "items": [
+          "`gitleaks:allow` **comment** on one line",
+          "**Fingerprint** in `.gitleaksignore`",
+          "**Allowlist** in `.gitleaks.toml`",
+          "Keep exceptions **narrow** and reviewed"
+        ],
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "comment",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "fingerprint",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "allowlist",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "narrow",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Local hook vs CI scan",
+        "items": [
+          "Local hook | CI scan",
+          "Runs on your machine | Runs on the runner",
+          "Seconds, before the commit | After the push",
+          "Skipped with --no-verify | Can be a required check",
+          "Each clone runs install | Set up once per repository"
+        ],
+        "cues": [
+          {
+            "line": "n1",
+            "keyword": "machine",
+            "action": "show"
+          },
+          {
+            "line": "n1",
+            "keyword": "seconds",
+            "action": "show"
+          },
+          {
+            "line": "n2",
+            "keyword": "skip",
+            "action": "show"
+          },
+          {
+            "line": "n2",
+            "keyword": "fresh",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "ci",
+        "template": "code",
+        "title": "The same scan in CI",
+        "items": [
+          "`fetch-depth: 0` for full history",
+          "Read-only **permissions**",
+          "Org repos need a **license key**"
+        ],
+        "code": "name: gitleaks\non: [pull_request, push]\npermissions:\n  contents: read\n  pull-requests: read\n\njobs:\n  scan:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n        with:\n          fetch-depth: 0\n      - uses: gitleaks/gitleaks-action@v2\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          GITLEAKS_ENABLE_COMMENTS: false",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "workflow",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "Checkout",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate commits a key with --no-verify and opens a pull request. What still catches it?",
+        "items": [
+          "Their local hook on the next commit",
+          "The gitleaks job in CI on the pull request",
+          "Running pre-commit install again",
+          "The allowlist in .gitleaks.toml"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "right",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A pre-commit hook **stops** a secret before the commit",
+          "One **shared config** gives everyone the same check",
+          "Allowlist exceptions **narrowly**",
+          "Hooks can be skipped, so scan in **CI** too"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "stops",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "shared",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Allowlist",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "skipped",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: secrets and variables at repo, environment and org level"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

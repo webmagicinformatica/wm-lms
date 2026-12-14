@@ -1,0 +1,116 @@
+{
+  "section": "Pipeline identity: least-privilege tokens and keyless cloud access",
+  "title": "Pipeline identity: least-privilege tokens and keyless cloud access: Section Quiz",
+  "questions": [
+    {
+      "question": "A deploy job copies built files into one S3 bucket named octo-app-site. Which permissions should its cloud role have to follow least privilege?",
+      "options": [
+        "Only the write and list actions it uses, on that bucket",
+        "Read-only access to all S3 buckets in the account",
+        "Full S3 access on every bucket in the account",
+        "Write access to every bucket the team owns"
+      ],
+      "correct_index": 0,
+      "explanation": "Least privilege grants only the actions a job needs, on only the resource it touches. Read-only access on all buckets is tempting because it feels safe, but it is both too broad and too weak to let the job deploy."
+    },
+    {
+      "question": "A workflow in my-org/octo-app uses GITHUB_TOKEN to push a tag to the separate repository my-org/octo-docs. The step fails. What is the most likely reason?",
+      "options": [
+        "Tags can only ever be pushed with a personal access token",
+        "The token is scoped to the repository running the workflow",
+        "GITHUB_TOKEN can never write to any repository at all",
+        "The token expired before this step of the job started"
+      ],
+      "correct_index": 1,
+      "explanation": "GITHUB_TOKEN is created for each job and is limited to the repository that contains the workflow. It does not expire mid-job, because it lasts until the job finishes."
+    },
+    {
+      "question": "Your release bot opens pull requests in many repositories using a personal access token from one engineer's account. Why is a GitHub App usually the better choice?",
+      "options": [
+        "Its tokens last longer, so rotation is rarely needed",
+        "It can bypass branch protection in every repository",
+        "Its tokens are short-lived and not tied to one person",
+        "It never needs any permissions to be granted"
+      ],
+      "correct_index": 2,
+      "explanation": "A GitHub App issues short-lived installation tokens with permissions chosen per installation, and it does not stop working or keep access when one person leaves. Longer-lived tokens would be a weakness, not a benefit."
+    },
+    {
+      "question": "A job must request an OIDC token from GitHub so it can sign in to AWS without stored keys. Which permission must the workflow grant?",
+      "options": [
+        "`id-token: write`",
+        "`contents: write`",
+        "`id-token: read`",
+        "`actions: write`"
+      ],
+      "correct_index": 0,
+      "explanation": "`id-token: write` is the permission that lets a job request an OIDC token from GitHub. `id-token: read` sounds right but does not allow the job to request a token."
+    },
+    {
+      "question": "You want a cloud role that only jobs deploying through the production environment of my-org/octo-app can use. Which subject claim value should the trust policy match?",
+      "options": [
+        "`repo:my-org/octo-app:ref:refs/heads/main`",
+        "`repo:my-org/octo-app:environment:production`",
+        "`repo:my-org/octo-app:ref:refs/heads/production`",
+        "`repo:my-org/*:environment:production`"
+      ],
+      "correct_index": 1,
+      "explanation": "When a job references an environment, its subject claim takes the form `repo:<owner>/<repo>:environment:<name>`, so matching it ties trust to that environment and its protection rules. A branch named production is a different subject and has no environment approvals attached."
+    },
+    {
+      "question": "A trust policy checks the audience correctly but uses StringLike with the subject value `repo:*`. What is the risk?",
+      "options": [
+        "The role now works only for pull request events",
+        "Every attempt fails because wildcards are rejected",
+        "Only forks of your own repository could assume the role",
+        "Workflows in any GitHub repository could assume the role"
+      ],
+      "correct_index": 3,
+      "explanation": "A wildcard subject matches tokens from any repository, including ones you do not own, so anyone who can run a workflow could assume the role. Wildcards are accepted in StringLike conditions, so the policy does not simply fail."
+    },
+    {
+      "question": "You set up OIDC from GitHub Actions to AWS with the official credentials action. Which audience value should the identity provider and trust policy use?",
+      "options": [
+        "`https://github.com/my-org`",
+        "`iam.amazonaws.com`",
+        "`token.actions.githubusercontent.com`",
+        "`sts.amazonaws.com`"
+      ],
+      "correct_index": 3,
+      "explanation": "The audience for AWS is `sts.amazonaws.com`, which the trust policy checks in the `aud` condition. `token.actions.githubusercontent.com` is the issuer, the provider URL, not the audience."
+    },
+    {
+      "question": "A pipeline role was used to delete objects last night. Where do you find which repository and environment assumed the role?",
+      "options": [
+        "IAM Access Analyzer unused-access findings for the role",
+        "The AssumeRoleWithWebIdentity event in CloudTrail",
+        "The role's trust policy in the IAM console",
+        "The GitHub audit log entry for the latest secret change"
+      ],
+      "correct_index": 1,
+      "explanation": "Each OIDC sign-in creates an AssumeRoleWithWebIdentity event in CloudTrail, and its subject shows the repository and environment of the workflow. The trust policy only says who could assume the role, not who did."
+    },
+    {
+      "question": "You suspect a pipeline role has many permissions it never uses. Which tool reports this most directly?",
+      "options": [
+        "IAM Access Analyzer unused-access findings",
+        "The conditions in the role's trust policy",
+        "CloudTrail AssumeRoleWithWebIdentity events",
+        "Entra ID workload identity sign-in logs"
+      ],
+      "correct_index": 0,
+      "explanation": "IAM Access Analyzer unused-access findings point out permissions a role holds but does not use, so you can remove them. CloudTrail events show when the role was assumed, not which permissions sit unused."
+    },
+    {
+      "question": "A role's trust policy requires the audience `sts.amazonaws.com` and uses StringLike on the subject with `repo:my-org/octo-app:*`. Who can assume the role?",
+      "options": [
+        "Only jobs in my-org/octo-app using the production environment",
+        "Only jobs that run on the default branch of my-org/octo-app",
+        "Any job in my-org/octo-app, on any branch or environment",
+        "Any workflow job in any repository owned by my-org"
+      ],
+      "correct_index": 2,
+      "explanation": "The wildcard after the repository name matches every subject from that repository, including branches, pull requests and environments. It is limited to one repository, so other repositories in my-org cannot use it, but it does not restrict to production."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "section": "Dependencies and open source risk",
+  "title": "Dependencies and open source risk: Section Quiz",
+  "questions": [
+    {
+      "question": "Two advisories affect your app. One has a CVSS score of 9.8 and a very low EPSS score. What does that combination tell you?",
+      "options": [
+        "It only affects development code, so it is safe to ignore",
+        "The CVSS score is unreliable because EPSS replaces it",
+        "Severe impact if exploited, but exploitation looks unlikely",
+        "It is probably being exploited now, so it must be patched first"
+      ],
+      "correct_index": 2,
+      "explanation": "CVSS measures how severe a flaw would be, while EPSS estimates how likely it is to be exploited. A high CVSS score on its own does not mean attackers are using the flaw, and EPSS adds to CVSS rather than replacing it."
+    },
+    {
+      "question": "A dependency alert shows a CVE that is listed in the CISA KEV catalog. What does that listing add to what the CVSS score already tells you?",
+      "options": [
+        "A more precise severity score for the same flaw",
+        "Evidence that attackers are known to be exploiting it",
+        "The patched version range for the affected package",
+        "Proof that the vulnerable function is reachable in your code"
+      ],
+      "correct_index": 1,
+      "explanation": "KEV is a catalog of known exploited vulnerabilities, so a listing means real-world exploitation has been seen. It does not rescore severity, and it says nothing about whether your own code reaches the vulnerable function."
+    },
+    {
+      "question": "Your team wants a pull request every week that bumps npm packages to newer releases, even when no vulnerability exists. What do you need?",
+      "options": [
+        "Dependabot alerts with a weekly summary turned on",
+        "Version updates configured in a dependabot.yml file",
+        "Dependabot security updates turned on in settings",
+        "A dependency review workflow on a weekly schedule"
+      ],
+      "correct_index": 1,
+      "explanation": "Version updates keep dependencies current on a schedule you set in dependabot.yml. Security updates only open pull requests to move a vulnerable dependency to a patched version after an alert."
+    },
+    {
+      "question": "Your dependency review workflow sets `fail-on-severity: high`. A pull request adds a package with a known moderate-severity vulnerability. What happens to the check?",
+      "options": [
+        "It passes, because moderate is below the set threshold",
+        "It fails, because any known vulnerability blocks the merge",
+        "It is skipped, because only critical findings trigger it",
+        "It fails, and Dependabot opens a fix pull request for it"
+      ],
+      "correct_index": 0,
+      "explanation": "`fail-on-severity` sets the lowest severity that fails the check, so `high` fails only on high and critical findings. It does not block every known vulnerability."
+    },
+    {
+      "question": "Your project must not take on AGPL-licensed packages. How do you block a pull request that adds one?",
+      "options": [
+        "Turn on Dependabot security updates for license issues",
+        "Add the AGPL licenses to the ignore list in dependabot.yml",
+        "List AGPL in the `deny-licenses` input of dependency review",
+        "Set `fail-on-severity` to critical in dependency review"
+      ],
+      "correct_index": 2,
+      "explanation": "The dependency review action fails the pull request when it adds a dependency whose license is in `deny-licenses`. An ignore list in dependabot.yml only changes which updates Dependabot proposes, not what a pull request may add."
+    },
+    {
+      "question": "Your app depends on an internal package called `billing-utils` from a private registry. Someone publishes `billing-utils` with a higher version to the public npm registry. Which change best protects your builds?",
+      "options": [
+        "Add the package name to .gitignore in every repository",
+        "Bump the internal package to an even higher version number",
+        "Run npm audit on every pipeline before packages install",
+        "Publish it under a scope like `@my-org` tied to your registry"
+      ],
+      "correct_index": 3,
+      "explanation": "Dependency confusion works when the installer can pick a public package with the same name. A scope mapped to your private registry (or a proxy registry) removes that choice, while raising your version only starts a race the attacker can win."
+    },
+    {
+      "question": "A teammate asks why the pipeline runs `npm ci` instead of `npm install`. What is the main reason?",
+      "options": [
+        "It updates package-lock.json so it matches the newest releases",
+        "It always fetches the newest versions allowed by package.json",
+        "It skips packages that have known vulnerabilities in the lockfile",
+        "It installs exactly the lockfile versions and fails on a mismatch"
+      ],
+      "correct_index": 3,
+      "explanation": "`npm ci` installs exactly what the lockfile records and stops if it does not match package.json, so builds are reproducible and an unexpected new version cannot slip in. It never moves to newer versions on its own."
+    },
+    {
+      "question": "You install dependencies with `npm ci --ignore-scripts`. One package has a malicious postinstall script that reads environment variables. What happens?",
+      "options": [
+        "The script runs, but its environment variables are masked",
+        "The package installs, but its postinstall script does not run",
+        "npm refuses to install any package that has an install script",
+        "npm removes the package and reports it as malicious"
+      ],
+      "correct_index": 1,
+      "explanation": "`--ignore-scripts` stops lifecycle scripts such as postinstall from running, so the malicious code never executes during install. The package is still installed, because npm does not judge whether it is malicious."
+    },
+    {
+      "question": "An alert flags a vulnerable version of a package you never added yourself; it comes in through one of your direct dependencies. What is usually the cleanest fix?",
+      "options": [
+        "Upgrade the direct dependency to a release that uses the fix",
+        "Dismiss the alert, because transitive packages are not your code",
+        "Copy the patched package into the repository as source code",
+        "Edit the vulnerable file inside node_modules and commit it"
+      ],
+      "correct_index": 0,
+      "explanation": "A transitive dependency is pulled in by a direct one, so upgrading the direct dependency to a release that depends on the patched version removes it cleanly. Transitive code still runs in your app, so dismissing the alert leaves the risk in place."
+    },
+    {
+      "question": "Analysis shows the vulnerable function in a dependency is never called by your app, and no patch exists yet. How do you accept the risk responsibly?",
+      "options": [
+        "Dismiss it with a written reason and set a date to review it",
+        "Lower the gate threshold so the alert stops appearing at all",
+        "Remove the package from the dependency graph view in settings",
+        "Dismiss the alert quietly, since unreachable code is never a risk"
+      ],
+      "correct_index": 0,
+      "explanation": "Accepting a risk should leave a record of why and a review date, so the decision is checked again when the code or the advisory changes. A quiet dismissal hides the decision, and reachability can change as your code grows."
+    }
+  ]
+}

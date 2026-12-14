@@ -1,0 +1,511 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-e15a95e5a003",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "What DevSecOps means: shift left, shift everywhere, shared ownership",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "What DevSecOps means: shift left, shift everywhere, shared ownership",
+    "description": "DevSecOps builds security into every stage of software delivery instead of relying on one review at the end. You will see how shift left and shift everywhere fit together, how developers, the platform team and the security team share ownership of controls, and why fast feedback in the pull request is the main goal.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #ShiftLeft #CICD #WebMagicInformatica",
+    "tags": [
+      "what is DevSecOps",
+      "shift left security",
+      "shift everywhere security",
+      "DevSecOps shared ownership",
+      "pull request security checks",
+      "secure CI/CD pipeline",
+      "DevSecOps for beginners",
+      "application security",
+      "DevOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-what-devsecops-means",
+    "title": "What DevSecOps means: shift left, shift everywhere, shared ownership",
+    "subtitle": "Security at every stage, owned by the people closest to the work",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "It's the day before a release. A security reviewer runs a full scan and finds dozens of problems, and the team must choose between a late release and a risky one."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "There's a better way to work, and it has a name: DevSecOps. Here's what it means, and who does what.",
+        "say": "There's a better way to work, and it has a name: Dev Sec Ops. Here's what it means, and who does what."
+      },
+      {
+        "id": "c1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "When security is a single gate at the end, every problem arrives at once, and late. The code was written weeks ago, and the author has moved on."
+      },
+      {
+        "id": "c2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Fixing it then means digging back into old work, under time pressure. So the gate becomes a bottleneck, and security starts to look like the team that says no."
+      },
+      {
+        "id": "c3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "DevSecOps, short for development, security and operations, takes a different approach. Security becomes part of every stage of delivery, not a check at the end.",
+        "say": "Dev Sec Ops, short for development, security and operations, takes a different approach. Security becomes part of every stage of delivery, not a check at the end."
+      },
+      {
+        "id": "c4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Think of a car factory. It doesn't inspect only the finished car. It checks the parts at each station, so a bad part never travels far."
+      },
+      {
+        "id": "c5",
+        "scene": "why",
+        "emo": "calm",
+        "text": "And the people at each station own those checks. That's the idea behind DevSecOps: many small checks, run early and often, by the people closest to the work.",
+        "say": "And the people at each station own those checks. That's the idea behind Dev Sec Ops: many small checks, run early and often, by the people closest to the work."
+      },
+      {
+        "id": "s1",
+        "scene": "stages",
+        "emo": "calm",
+        "text": "You've probably heard the phrase shift left. Draw your pipeline from left to right, from commit to runtime. Shift left means moving checks earlier, toward the developer."
+      },
+      {
+        "id": "s2",
+        "scene": "stages",
+        "emo": "calm",
+        "text": "On the laptop, a pre-commit hook can scan for secrets before they leave the machine. In the pull request, scanners read your code, your dependencies and your infrastructure files."
+      },
+      {
+        "id": "s3",
+        "scene": "stages",
+        "emo": "calm",
+        "text": "Early checks are cheap, because the author still has the change in mind. But shift left alone is not enough."
+      },
+      {
+        "id": "s4",
+        "scene": "stages",
+        "emo": "calm",
+        "text": "Some risks only appear later. An image is built and scanned, then signed so you can prove where it came from. At deploy time, the cluster checks that signature before it runs anything."
+      },
+      {
+        "id": "s5",
+        "scene": "stages",
+        "emo": "calm",
+        "text": "And at runtime, detection tools watch for unusual behaviour, such as a shell opening inside a container. That's shift everywhere: the right check at each stage, not only the earliest one."
+      },
+      {
+        "id": "p1",
+        "scene": "owners",
+        "emo": "calm",
+        "text": "So who owns all these checks? In DevSecOps, ownership is shared, and each group has a clear part.",
+        "say": "So who owns all these checks? In Dev Sec Ops, ownership is shared, and each group has a clear part."
+      },
+      {
+        "id": "p2",
+        "scene": "owners",
+        "emo": "calm",
+        "text": "Developers act on findings in their own code and pull requests. They're closest to the change, so they can fix it fastest."
+      },
+      {
+        "id": "p3",
+        "scene": "owners",
+        "emo": "calm",
+        "text": "The platform team builds and runs the pipeline itself: shared workflows, runners and default gates, so the secure way is also the easy way."
+      },
+      {
+        "id": "p4",
+        "scene": "owners",
+        "emo": "calm",
+        "text": "The security team decides policy, models threats, tunes rules to cut noise, approves exceptions and leads incident response. It also teaches the other teams."
+      },
+      {
+        "id": "p5",
+        "scene": "owners",
+        "emo": "calm",
+        "text": "No one group can do it alone. A security team that owns every finding becomes the old final gate again, just with a new name."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Let's follow one change in the sample app, a small Node.js API. A developer adds a search endpoint and a new npm package, and opens a pull request.",
+        "say": "Let's follow one change in the sample app, a small Node J S A P I. A developer adds a search endpoint and a new N P M package, and opens a pull request."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Two checks fail within minutes. The code scanner spots a database query built from user input, and dependency review flags a package version with a known vulnerability."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Each failure points to the file and line, and says how to fix it. The developer fixes both in the same pull request, and the checks pass."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "On merge, the image is built, scanned and signed, and the cluster admits it only after checking the signature. If someone later opens a shell in the container, an alert goes to the security team."
+      },
+      {
+        "id": "f1",
+        "scene": "feedback",
+        "emo": "calm",
+        "text": "Notice where most of the value came from: the pull request. Fast feedback there is the main goal of DevSecOps.",
+        "say": "Notice where most of the value came from: the pull request. Fast feedback there is the main goal of Dev Sec Ops."
+      },
+      {
+        "id": "f2",
+        "scene": "feedback",
+        "emo": "calm",
+        "text": "A good check is fast, so nobody waits. It's specific, pointing to the file and line. And it says how to fix the problem."
+      },
+      {
+        "id": "f3",
+        "scene": "feedback",
+        "emo": "calm",
+        "text": "It blocks only what really matters, such as new high-severity findings, and warns on the rest. Slower, deeper scans can run on a schedule instead."
+      },
+      {
+        "id": "m1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Here's the difference side by side. A final gate runs once, before release. Checks at every stage run on every change."
+      },
+      {
+        "id": "m2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "So instead of a large pile of issues at the end, you get a few at a time, while they're still small. And instead of one team owning everything, each stage's owner acts on its own checks."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your team's only security check is a full scan in the week before each release. What is the main change DevSecOps asks for?",
+        "say": "Quick question. Your team's only security check is a full scan in the week before each release. What is the main change Dev Sec Ops asks for?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is B: add smaller checks at every stage, with fast feedback in pull requests. Running the same scan after deployment only moves the gate, and finds problems even later."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, DevSecOps makes security part of every stage of delivery, not a single gate at the end.",
+        "say": "So, Dev Sec Ops makes security part of every stage of delivery, not a single gate at the end."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Shift left to catch problems early, and shift everywhere for risks that only appear at build, deploy or runtime."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Developers, the platform team and the security team share ownership, each with a clear part. And fast feedback in the pull request is what makes it work."
+      },
+      {
+        "id": "x1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at the anatomy of a pipeline: triggers, jobs, stages, runners and artifacts."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "What DevSecOps means",
+        "items": [
+          "Shift left, shift everywhere, shared ownership"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Security at every stage",
+        "items": [
+          "A final gate finds problems **late**",
+          "Late fixes are **slow** and costly",
+          "Checks belong at **every stage**",
+          "Each stage's **owner** acts on its checks"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "late",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "Fixing",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "every",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "own",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "stages",
+        "template": "diagram",
+        "title": "Shift left, then shift everywhere",
+        "items": [
+          "Commit -> Pull request: secret hook",
+          "Pull request -> Build: code and dependency scans",
+          "Build -> Deploy: image scan and signing",
+          "Deploy -> Runtime: signature check",
+          "Runtime -> Alerts: runtime detection"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "hook",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "scanners",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "image",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "cluster",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "detection",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "owners",
+        "template": "bullets",
+        "title": "Shared ownership",
+        "items": [
+          "**Developers** fix findings in their changes",
+          "**Platform team** builds the secure default pipeline",
+          "**Security team** sets policy and tunes rules",
+          "No one group can do it **alone**"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "Developers",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "platform",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "security",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "alone",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "diagram",
+        "title": "One change through the pipeline",
+        "items": [
+          "Developer -> Pull request: search endpoint",
+          "Pull request -> Developer: two findings",
+          "Pull request -> Build: checks pass",
+          "Build -> Cluster: signed image",
+          "Cluster -> Security team: runtime alert"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "opens",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "fail",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "pass",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "merge",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "alert",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "feedback",
+        "template": "bullets",
+        "title": "Fast feedback in the pull request",
+        "items": [
+          "**Fast**: nobody waits",
+          "**Specific**: file, line and fix",
+          "**Blocks** only what matters",
+          "Slow scans run on a **schedule**"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "fast",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "specific",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "blocks",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "schedule",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Final gate vs every stage",
+        "items": [
+          "Final gate | Every stage",
+          "Runs once, before release | Runs on every change",
+          "Many issues at once | A few issues at a time",
+          "Security team owns it | Each stage's owner acts"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "once",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "pile",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "owning",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your only security check is a full scan before each release. What does DevSecOps change?",
+        "items": [
+          "Hire more reviewers for release week",
+          "Add smaller checks at every stage",
+          "Drop the release scan to ship faster",
+          "Run the same scan after deployment"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "smaller",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Security is part of **every stage**",
+          "Shift left, then **shift everywhere**",
+          "Developers, platform and security **share ownership**",
+          "Fast feedback in the **pull request** is the goal"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "every",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Shift",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Developers",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "feedback",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: anatomy of a pipeline"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

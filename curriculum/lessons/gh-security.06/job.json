@@ -1,0 +1,465 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-c8a1c3e67099",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Bring any scanner to code scanning: SARIF upload and alert management",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Bring any scanner to code scanning: SARIF upload and alert management",
+    "description": "You will understand what SARIF is and how the upload-sarif action sends results from tools like Semgrep and zizmor into GitHub code scanning, next to CodeQL alerts. You will also see which permission the job needs, how the category field and fingerprints keep alerts matched across runs, and how to filter and dismiss alerts from every tool in one place.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#GitHubSecurity #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "upload-sarif",
+      "SARIF upload GitHub",
+      "GitHub code scanning",
+      "security-events write permission",
+      "Semgrep SARIF",
+      "zizmor SARIF",
+      "code scanning alerts",
+      "GitHub Advanced Security",
+      "static analysis",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-sarif-upload",
+    "title": "Bring any scanner to code scanning: SARIF upload and alert management",
+    "subtitle": "One format, one upload step, one place to manage every finding",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your team runs three scanners. One writes to a job log, one posts a comment, and one sends an email. Nobody sees the full picture, and the same problem gets reported twice."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "There is a simpler way. You can send results from almost any tool to one place, code scanning in GitHub, and manage them all together."
+      },
+      {
+        "id": "c1",
+        "scene": "sarif",
+        "emo": "calm",
+        "text": "The shared language is SARIF, the Static Analysis Results Interchange Format. It's an open standard, and each file is plain JSON."
+      },
+      {
+        "id": "c2",
+        "scene": "sarif",
+        "emo": "calm",
+        "text": "A file holds one or more runs. Each run names the tool and lists its rules."
+      },
+      {
+        "id": "c3",
+        "scene": "sarif",
+        "emo": "calm",
+        "text": "Then come the results. Every result has a rule id, a message, a location with a file and a line, and a level, such as error or warning.",
+        "say": "Then come the results. Every result has a rule I D, a message, a location with a file and a line, and a level, such as error or warning."
+      },
+      {
+        "id": "c4",
+        "scene": "sarif",
+        "emo": "calm",
+        "text": "Many tools can already write SARIF, including CodeQL, Semgrep, zizmor, Trivy and Checkov. If a tool can write it, GitHub can read it.",
+        "say": "Many tools can already write SARIF, including Code Q L, Semgrep, zizmor, Trivy and Checkov. If a tool can write it, GitHub can read it."
+      },
+      {
+        "id": "b1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here's the flow. First, a job runs the scanner and asks it to write its findings to a SARIF file."
+      },
+      {
+        "id": "b2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Next, a step uses the upload SARIF action and sends the file to GitHub. It lives beside the CodeQL action, but it only uploads.",
+        "say": "Next, a step uses the upload SARIF action and sends the file to GitHub. It lives beside the Code Q L action, but it only uploads."
+      },
+      {
+        "id": "b3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "GitHub processes the file as a code scanning analysis, identified by the tool name and a category that you choose."
+      },
+      {
+        "id": "b4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "The results become alerts in the Security tab, where you can filter them by tool."
+      },
+      {
+        "id": "b5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "And when the job runs on a pull request, new findings appear as annotations on the changed lines."
+      },
+      {
+        "id": "k1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here is a real example for Semgrep. The job needs one permission above all: security events, write. Without it, the upload is refused.",
+        "cap": "Here is a real example for Semgrep. The job needs one permission above all: security-events: write. Without it, the upload is refused."
+      },
+      {
+        "id": "k2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Contents read lets the job check out the code. In private repositories, the upload also needs actions read."
+      },
+      {
+        "id": "k3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The scan step runs Semgrep and asks for SARIF output in a file called semgrep dot sarif.",
+        "cap": "The scan step runs Semgrep and asks for SARIF output in a file called semgrep.sarif."
+      },
+      {
+        "id": "k4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The upload step points at that file and gives it a category, here simply semgrep. The if always line makes sure results still upload when the scan step fails."
+      },
+      {
+        "id": "k5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "For zizmor, you add the same two steps in their own job, with their own file and their own category."
+      },
+      {
+        "id": "d1",
+        "scene": "dedupe",
+        "emo": "calm",
+        "text": "Now, what happens on the next run? Code scanning doesn't open a fresh alert each time. It matches results using fingerprints."
+      },
+      {
+        "id": "d2",
+        "scene": "dedupe",
+        "emo": "calm",
+        "text": "A fingerprint is a hash of the rule and the code around the result, so a finding keeps its alert when lines above it move. The upload action adds fingerprints if the file has none."
+      },
+      {
+        "id": "d3",
+        "scene": "dedupe",
+        "emo": "calm",
+        "text": "A new upload with the same tool and category replaces the earlier results for that analysis. If a finding has gone, its alert is closed as fixed."
+      },
+      {
+        "id": "d4",
+        "scene": "dedupe",
+        "emo": "calm",
+        "text": "So keep each category stable. If you rename it, you create a second analysis, and the old one stops updating and can leave stale alerts behind."
+      },
+      {
+        "id": "m1",
+        "scene": "manage",
+        "emo": "calm",
+        "text": "Once results are in, you manage them in one place. Filter the code scanning list by tool, severity or branch."
+      },
+      {
+        "id": "m2",
+        "scene": "manage",
+        "emo": "calm",
+        "text": "Open an alert to see the rule, the message and the location. If it isn't a real problem, dismiss it with a reason, such as false positive or used in tests."
+      },
+      {
+        "id": "m3",
+        "scene": "manage",
+        "emo": "calm",
+        "text": "There are limits on uploads, such as file size and results per run. They change over time, so check the current documentation before you rely on a number."
+      },
+      {
+        "id": "m4",
+        "scene": "manage",
+        "emo": "calm",
+        "text": "One more thing. Pull requests from forks get a read-only token, so uploads from those runs can't write results."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your Semgrep scan works, but the upload step fails with a permission error. Which permission is missing from the job?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It's security events, write, the permission that lets a job send results to code scanning. Contents write wouldn't help, because it covers the repository's files.",
+        "cap": "It's security-events: write, the permission that lets a job send results to code scanning. contents: write wouldn't help, because it covers the repository's files."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, SARIF is an open JSON format for scan results, and many tools can write it."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The upload SARIF action sends a file to code scanning, and the job needs security events, write.",
+        "cap": "The upload-sarif action sends a file to code scanning, and the job needs security-events: write."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Fingerprints and a stable category keep alerts matched across runs, and fixed findings close on their own."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Then you filter and dismiss alerts from every tool in one place, and check the docs for upload limits."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it with one scanner you already use: write its results as SARIF, upload them with a clear category, and watch them appear beside your other alerts."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Bring any scanner to code scanning",
+        "items": [
+          "SARIF upload and alert management"
+        ],
+        "cues": []
+      },
+      {
+        "id": "sarif",
+        "template": "bullets",
+        "title": "What SARIF is",
+        "items": [
+          "**SARIF**: an open standard, written in JSON",
+          "Each **run** names the tool and its rules",
+          "Each **result**: rule id, message, location, level",
+          "Many scanners **already** write it"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "SARIF",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "runs",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "results",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "already",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "From scanner to Security tab",
+        "items": [
+          "Scanner -> SARIF file",
+          "SARIF file -> upload-sarif",
+          "upload-sarif -> Code scanning: tool + category",
+          "Code scanning -> Security tab: alerts",
+          "Code scanning -> Pull request: annotations"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "scanner",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "upload",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "processes",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "alerts",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "annotations",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Upload Semgrep results",
+        "items": [
+          "`security-events: write` is required",
+          "`actions: read` in private repos",
+          "One **category** per tool"
+        ],
+        "code": "permissions:\n  contents: read\n  security-events: write\n  actions: read\n\n- run: pipx run semgrep scan --config p/default --sarif --output semgrep.sarif\n\n- uses: github/codeql-action/upload-sarif@v4\n  if: always()\n  with:\n    sarif_file: semgrep.sarif\n    category: semgrep",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "permission",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "scan",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "upload",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "dedupe",
+        "template": "bullets",
+        "title": "How alerts stay matched",
+        "items": [
+          "Results matched by **fingerprint**",
+          "Fingerprint: a hash of rule and nearby code",
+          "Same tool and category **replaces** earlier results",
+          "Keep each category **stable**"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "fingerprints",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "hash",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "replaces",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "stable",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "manage",
+        "template": "bullets",
+        "title": "Managing alerts in one place",
+        "items": [
+          "**Filter** by tool, severity or branch",
+          "**Dismiss** with a reason",
+          "Upload **limits**: check the docs",
+          "**Fork** pull requests: read-only token"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "Filter",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "dismiss",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "limits",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "forks",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "The upload step fails with a permission error. Which permission is missing?",
+        "items": [
+          "`contents: write`",
+          "`security-events: write`",
+          "`pull-requests: write`",
+          "`actions: write`"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "security",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**SARIF**: open JSON format for scan results",
+          "**upload-sarif** needs `security-events: write`",
+          "**Fingerprints** and stable categories match alerts",
+          "Filter and dismiss alerts from every tool in one place"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "SARIF",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "upload",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Fingerprints",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "filter",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

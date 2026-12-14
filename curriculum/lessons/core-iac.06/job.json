@@ -1,0 +1,445 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-804e5f2a21d4",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "IaC in a pipeline: plan, review, apply and policy",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "IaC in a pipeline: plan, review, apply and policy | DevSecOps: Secure the Pipeline",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-iac-plan-review-apply-policy",
+    "title": "IaC in a pipeline: plan, review, apply and policy",
+    "subtitle": "Plan, check, review and apply every change the same way",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Someone on your team runs terraform apply from a laptop late in the day. It deletes a database nobody meant to touch, and there is no record of who reviewed the change."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how to move infrastructure changes into a pipeline, so every change is planned, checked against policy, reviewed and applied the same way."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Infrastructure as code means you describe servers, networks and permissions in text files, and a tool such as Terraform or OpenTofu creates them for you.",
+        "say": "Infrastructure as code means you describe servers, networks and permissions in text files, and a tool such as Terraform or Open Tofu creates them for you."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The tool reads your files, compares them with what really exists, and works out the difference."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "That difference is the plan. It lists every resource that will be created, changed or destroyed, before anything happens."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Because a plan can delete things, it deserves the same review as application code. A pipeline makes that review happen every time, not only when someone remembers."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "It starts with a pull request. The pipeline checks formatting, validates the code and runs a plan, using credentials that can only read."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Next come policy checks. Scanners and policy rules read the code and the plan, and they fail the check when something breaks your rules, such as a public storage bucket."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "The plan summary is shown in the pull request, so a reviewer sees exactly what will change in the cloud, not only which lines of code changed."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "After approval, the change is merged into the main branch. Nobody applies from a laptop any more."
+      },
+      {
+        "id": "f5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Finally, the apply job runs. It is the only job with write access to your cloud, and it waits for a human approval before it starts."
+      },
+      {
+        "id": "f6",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "That approval matters, because the plan at merge time can differ from the one in the pull request. The approver reads the final plan before it runs."
+      },
+      {
+        "id": "s1",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "First, save the plan to a file and apply that file. Then the apply does exactly what was planned. If the state changed in between, Terraform refuses to apply the stale plan."
+      },
+      {
+        "id": "s2",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Second, only one apply should run at a time. Keep state in a remote backend with locking, and make your pipeline queue infrastructure runs instead of running them in parallel."
+      },
+      {
+        "id": "s3",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Third, give the plan job read access and the apply job write access, ideally through short-lived credentials rather than stored keys."
+      },
+      {
+        "id": "s4",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Fourth, treat saved plans and state as sensitive. They can contain secret values in plain text, so keep plan artifacts private and short-lived."
+      },
+      {
+        "id": "s5",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "It also helps to run a plan on a schedule. If it finds changes that nobody made in code, someone changed the infrastructure by hand. That is called drift."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here are the commands a pipeline runs. In the plan job: init, validate, then plan with the out option, which saves the plan to a file called tfplan.",
+        "say": "Here are the commands a pipeline runs. In the plan job: init, validate, then plan with the out option, which saves the plan to a file called T F plan."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then the show command, with the json option, turns that saved plan into JSON, which policy tools can read and test.",
+        "say": "Then the show command, with the Jason option, turns that saved plan into Jason, which policy tools can read and test."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "In the apply job, after approval, Terraform is given the saved file. It skips the confirmation question and changes only what the plan listed."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The same commands work with OpenTofu if you replace terraform with tofu.",
+        "say": "The same commands work with Open Tofu if you replace terraform with tofu."
+      },
+      {
+        "id": "c1",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "Policy checks come in two kinds. Scanning the files is fast and needs no cloud access, so it can run on every pull request."
+      },
+      {
+        "id": "c2",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "Checking the plan sees the real values after variables and modules are resolved, such as the actual tags on a resource."
+      },
+      {
+        "id": "c3",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "Many teams use both: file scanners for common misconfigurations, and policy as code on the plan for their own organization's rules."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your pipeline saved a plan, but before it was applied, another run changed the same state. What happens when the apply job runs the saved plan?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Terraform refuses to apply it, because the saved plan is stale. You run a new plan, review it again, and apply that one."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, every infrastructure change starts as a pull request, where the pipeline plans with read-only access."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Reviewers read the plan, and policy checks fail anything that breaks your rules."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "After merge and approval, the pipeline applies the saved plan, one run at a time, against locked remote state."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "One thing to remember: no change should reach your infrastructure until its plan has been checked, reviewed and approved."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "IaC in a pipeline: plan, review, apply and policy",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why infrastructure needs a pipeline",
+        "items": [
+          "Infrastructure as code: **files** describe resources",
+          "The tool compares files with **reality**",
+          "The **plan** shows what will change",
+          "A plan can delete, so it needs **review**"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "files",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "really",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "plan",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "review",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "From pull request to apply",
+        "items": [
+          "Pull request -> Plan: fmt, validate, plan",
+          "Plan -> Policy checks",
+          "Policy checks -> Review: plan in the PR",
+          "Review -> Merge",
+          "Merge -> Apply: after approval"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "policy",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "reviewer",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "merged",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "apply",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rules",
+        "template": "bullets",
+        "title": "What keeps applies safe",
+        "items": [
+          "Apply the **saved plan**",
+          "**One apply** at a time, with state locking",
+          "**Separate credentials** for plan and apply",
+          "Treat plans and state as **sensitive**",
+          "Scheduled plans catch **drift**"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "save",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "one",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "Third",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "sensitive",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "schedule",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "The commands a pipeline runs",
+        "items": [
+          "`-out` saves the reviewed plan",
+          "`show -json` feeds policy tools",
+          "`apply tfplan` applies only that plan"
+        ],
+        "code": "terraform init -input=false\nterraform validate\nterraform plan -input=false -out=tfplan\n\nterraform show -json tfplan > plan.json\n\nterraform apply -input=false tfplan",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "init",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "show",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "saved",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "policy",
+        "template": "compare",
+        "title": "Two kinds of policy check",
+        "items": [
+          "Scan the files | Check the plan",
+          "Fast, no cloud access | Needs a plan and state",
+          "Sees code as written | Sees the real values",
+          "Common misconfigurations | Your organization's rules"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "fast",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "real",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "both",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A saved plan is applied after another run changed the state. What does Terraform do?",
+        "items": [
+          "Applies the old plan on top of the new state",
+          "Refuses, because the saved plan is stale",
+          "Makes a fresh plan and applies it at once",
+          "Reverts the other run, then applies the plan"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "refuses",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Plan** on every pull request, read-only",
+          "**Review** the plan and run policy checks",
+          "**Apply** the saved plan after approval",
+          "One run at a time, with **locked state**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "plans",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Reviewers",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "applies",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "locked",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

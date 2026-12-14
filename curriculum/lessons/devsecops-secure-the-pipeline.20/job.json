@@ -1,0 +1,506 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-47d06a96ee86",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Scanning gates with Trivy: severity thresholds, ignore files, VEX and SARIF",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Scanning gates with Trivy: severity thresholds, ignore files, VEX and SARIF",
+    "description": "Learn how to turn a Trivy image scan into a pipeline gate that fails only on fixable critical findings, using the severity, exit code and ignore unfixed options. See how to record exceptions in a .trivyignore file with an expiry date, state that a CVE does not affect you with a VEX document, and send every finding to GitHub code scanning as SARIF. You will also see why images in the registry need a scheduled rescan.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#Trivy #DevSecOps #ContainerSecurity #WebMagicInformatica",
+    "tags": [
+      "Trivy exit code",
+      "trivyignore expiry",
+      "Trivy ignore unfixed",
+      "VEX OpenVEX",
+      "Trivy SARIF code scanning",
+      "container image scanning gate",
+      "vulnerability scanning in CI",
+      "container security",
+      "DevSecOps pipeline",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-trivy-scanning-gates",
+    "title": "Scanning gates with Trivy: severity thresholds, ignore files, VEX and SARIF",
+    "subtitle": "Fail the build on what matters, and record why you ignore the rest",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your image scan finds sixty vulnerabilities, and the build turns red. Nobody can fix sixty things today, so someone switches the scan off."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see how to make Trivy fail a build only on the findings that matter, and how to record why you ignore the rest.",
+        "say": "Here you'll see how to make trivvy fail a build only on the findings that matter, and how to record why you ignore the rest."
+      },
+      {
+        "id": "c1",
+        "scene": "idea",
+        "emo": "calm",
+        "text": "A scanner like Trivy reads the packages inside your image and matches them against vulnerability databases. On its own, it produces a report that lists everything.",
+        "say": "A scanner like trivvy reads the packages inside your image and matches them against vulnerability databases. On its own, it produces a report that lists everything."
+      },
+      {
+        "id": "c2",
+        "scene": "idea",
+        "emo": "calm",
+        "text": "A gate is different. It is a rule that decides which findings stop the build, and which ones only get recorded."
+      },
+      {
+        "id": "c3",
+        "scene": "idea",
+        "emo": "calm",
+        "text": "Some findings you will choose to ignore. That is fine, as long as the reason is written down where a reviewer can see it."
+      },
+      {
+        "id": "c4",
+        "scene": "idea",
+        "emo": "calm",
+        "text": "And because new CVEs are published all the time, an image that passed last week can fail today, even when your code has not changed.",
+        "say": "And because new C V Es are published all the time, an image that passed last week can fail today, even when your code has not changed."
+      },
+      {
+        "id": "f1",
+        "scene": "flags",
+        "emo": "calm",
+        "text": "The first flag is severity. It limits the scan to the levels you list, for example only critical, or high and critical."
+      },
+      {
+        "id": "f2",
+        "scene": "flags",
+        "emo": "calm",
+        "text": "The second is exit code. Without it, Trivy exits with zero even when it finds problems, so the step passes. Set it to one, and any remaining finding fails the step.",
+        "say": "The second is exit code. Without it, trivvy exits with zero even when it finds problems, so the step passes. Set it to one, and any remaining finding fails the step."
+      },
+      {
+        "id": "f3",
+        "scene": "flags",
+        "emo": "calm",
+        "text": "The third is ignore unfixed. It skips vulnerabilities that have no fixed version yet, because you cannot upgrade to a patch that does not exist."
+      },
+      {
+        "id": "f4",
+        "scene": "flags",
+        "emo": "calm",
+        "text": "Together they say: fail the build when there is a critical problem that has a fix. That is a rule a team can actually meet."
+      },
+      {
+        "id": "k1",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Here is the gate on the command line. It scans the sample app image, counts only critical findings that have a fix, and exits with one if any remain."
+      },
+      {
+        "id": "k2",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "The second block is a file called dot trivyignore. Each entry is one CVE id, with a comment above it that gives the reason and the owner, and an exp tag that sets an expiry date.",
+        "cap": "The second block is a file called .trivyignore. Each entry is one CVE id, with a comment above it that gives the reason and the owner, and an exp: tag that sets an expiry date.",
+        "say": "The second block is a file called dot trivvy ignore. Each entry is one C V E id, with a comment above it that gives the reason and the owner, and an E X P tag that sets an expiry date."
+      },
+      {
+        "id": "k3",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "After that date the entry stops working, and the finding fails the build again. So every exception gets a second look."
+      },
+      {
+        "id": "k4",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "The last block writes the full report as SARIF, a standard format for static analysis results, with no severity filter at all."
+      },
+      {
+        "id": "e1",
+        "scene": "failpass",
+        "emo": "calm",
+        "text": "Here is how this plays out on the sample app. The image is built on an older base image, and the gate finds a critical CVE in an operating system package.",
+        "say": "Here is how this plays out on the sample app. The image is built on an older base image, and the gate finds a critical C V E in an operating system package."
+      },
+      {
+        "id": "e2",
+        "scene": "failpass",
+        "emo": "calm",
+        "text": "A fixed version exists, so ignore unfixed does not hide it. The step exits with one and the build fails."
+      },
+      {
+        "id": "e3",
+        "scene": "failpass",
+        "emo": "calm",
+        "text": "You update the base image to a newer digest that includes the patch, and you push the change."
+      },
+      {
+        "id": "e4",
+        "scene": "failpass",
+        "emo": "calm",
+        "text": "The gate runs again, finds no fixable criticals, and the build passes. Nothing was ignored, and nothing was switched off."
+      },
+      {
+        "id": "v1",
+        "scene": "ignore-vs-vex",
+        "emo": "calm",
+        "text": "There is a second way to set a finding aside. A VEX document, short for Vulnerability Exploitability eXchange, states whether a product is affected by a CVE.",
+        "say": "There is a second way to set a finding aside. A vex document, short for Vulnerability Exploitability Exchange, states whether a product is affected by a C V E."
+      },
+      {
+        "id": "v2",
+        "scene": "ignore-vs-vex",
+        "emo": "calm",
+        "text": "A trivyignore file lives in your repository. Only Trivy reads it, and it means: skip this finding for now.",
+        "cap": "A .trivyignore file lives in your repository. Only Trivy reads it, and it means: skip this finding for now.",
+        "say": "A trivvy ignore file lives in your repository. Only trivvy reads it, and it means: skip this finding for now."
+      },
+      {
+        "id": "v3",
+        "scene": "ignore-vs-vex",
+        "emo": "calm",
+        "text": "A VEX document uses an open format such as OpenVEX or CycloneDX, so other tools and your customers can read it too. You pass it to the scan with the vex flag.",
+        "say": "A vex document uses an open format such as open vex or cyclone D X, so other tools and your customers can read it too. You pass it to the scan with the vex flag."
+      },
+      {
+        "id": "v4",
+        "scene": "ignore-vs-vex",
+        "emo": "calm",
+        "text": "Each statement has a status, such as not affected, and a justification, for example that the vulnerable code is never run. Write one when you have checked, not when you hope."
+      },
+      {
+        "id": "s1",
+        "scene": "pipeline",
+        "emo": "calm",
+        "text": "Now place the scan in the pipeline. The gate runs after the build and before the push, so a failing image never reaches the registry."
+      },
+      {
+        "id": "s2",
+        "scene": "pipeline",
+        "emo": "calm",
+        "text": "The SARIF report is uploaded to code scanning, so every finding, blocking or not, appears in the Security tab. The upload needs the security events write permission."
+      },
+      {
+        "id": "s3",
+        "scene": "pipeline",
+        "emo": "calm",
+        "text": "But a scan at build time only knows about the CVEs that exist today. So add a scheduled workflow that rescans the images already in the registry, for example every night.",
+        "say": "But a scan at build time only knows about the C V Es that exist today. So add a scheduled workflow that rescans the images already in the registry, for example every night."
+      },
+      {
+        "id": "s4",
+        "scene": "pipeline",
+        "emo": "calm",
+        "text": "When the nightly scan finds something new, you rebuild on a patched base image, and the gate checks the result again."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your gate uses severity critical, exit code one and ignore unfixed. A new critical CVE appears in the base image, and no fixed version exists yet. What happens to the build?",
+        "say": "Quick question. Your gate uses severity critical, exit code one and ignore unfixed. A new critical C V E appears in the base image, and no fixed version exists yet. What happens to the build?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The build passes. Ignore unfixed skips findings that have no fix, so the gate stays green. The SARIF report and the nightly scan keep the CVE visible until a patch arrives.",
+        "say": "The build passes. Ignore unfixed skips findings that have no fix, so the gate stays green. The sarif report and the nightly scan keep the C V E visible until a patch arrives."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, severity and exit code turn a Trivy report into a gate, and ignore unfixed limits it to problems you can fix.",
+        "say": "So, severity and exit code turn a trivvy report into a gate, and ignore unfixed limits it to problems you can fix."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A trivyignore entry needs a reason, an owner and an expiry date. A VEX statement says, with a justification, that you are not affected.",
+        "cap": "A .trivyignore entry needs a reason, an owner and an expiry date. A VEX statement says, with a justification, that you are not affected.",
+        "say": "A trivvy ignore entry needs a reason, an owner and an expiry date. A vex statement says, with a justification, that you are not affected."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "SARIF sends every finding to code scanning, and a scheduled rescan catches CVEs that are published after you ship.",
+        "say": "Sarif sends every finding to code scanning, and a scheduled rescan catches C V Es that are published after you ship."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at Dockerfile linting and misconfiguration checks with hadolint and Trivy config.",
+        "say": "Next, we'll look at Dockerfile linting and misconfiguration checks with hadda lint and trivvy config."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Scanning gates with Trivy",
+        "items": [
+          "Severity thresholds, ignore files, VEX and SARIF"
+        ],
+        "cues": []
+      },
+      {
+        "id": "idea",
+        "template": "bullets",
+        "title": "A report is not a gate",
+        "items": [
+          "A report lists **everything** it finds",
+          "A gate decides what **stops** the build",
+          "Ignored findings need a **written reason**",
+          "New **CVEs** appear after you ship"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "everything",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "stop",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "reason",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "published",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flags",
+        "template": "bullets",
+        "title": "Three flags make a gate",
+        "items": [
+          "`--severity` picks the levels that count",
+          "`--exit-code 1` turns findings into a **failure**",
+          "`--ignore-unfixed` skips findings with **no fix** yet"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "severity",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "exit",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "unfixed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "commands",
+        "template": "code",
+        "title": "A gate, an exception and a report",
+        "items": [
+          "`--exit-code 1` fails the step",
+          "`exp:` sets an **expiry** date",
+          "The report has **no** severity filter"
+        ],
+        "code": "# Gate: fail only on fixable criticals\ntrivy image --severity CRITICAL --exit-code 1 \\\n  --ignore-unfixed ghcr.io/my-org/sample-app:ci\n\n# .trivyignore: reason, owner, expiry\n# Not reachable at runtime. Owner: platform team\nCVE-0000-0001 exp:2027-03-31\n\n# Full report for code scanning\ntrivy image --format sarif --output trivy.sarif \\\n  ghcr.io/my-org/sample-app:ci",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "gate",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "file",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "SARIF",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "failpass",
+        "template": "diagram",
+        "title": "Fail, then pass",
+        "items": [
+          "Old base image -> Trivy gate: fixable critical",
+          "Trivy gate -> Build fails",
+          "New base digest -> Trivy gate: no fixable criticals",
+          "Trivy gate -> Build passes"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "older",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "fails",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "digest",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "passes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "ignore-vs-vex",
+        "template": "compare",
+        "title": "Ignore file or VEX",
+        "items": [
+          ".trivyignore | VEX document",
+          "Lives in your repo | Can travel with the image",
+          "Read by Trivy | Open formats other tools read",
+          "Means: skip it for now | Means: we are not affected",
+          "Expires with exp: | Status plus justification"
+        ],
+        "cues": [
+          {
+            "line": "v2",
+            "keyword": "lives",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "Only",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "skip",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "status",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "pipeline",
+        "template": "diagram",
+        "title": "Before push, and on a schedule",
+        "items": [
+          "Build image -> Trivy gate",
+          "Trivy gate -> Registry: pass",
+          "Trivy gate -> Code scanning: SARIF",
+          "Nightly schedule -> Registry: rescan"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "build",
+            "action": "show"
+          },
+          {
+            "line": "s1",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "uploaded",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "scheduled",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your gate uses CRITICAL, exit code 1 and ignore unfixed. A new critical CVE has no fix yet. What happens?",
+        "items": [
+          "The build fails until a fix is released",
+          "It passes, because unfixed findings are skipped",
+          "Trivy adds the CVE to .trivyignore by itself",
+          "The SARIF upload is blocked for that CVE"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "passes",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`--severity` and `--exit-code` turn a report into a **gate**",
+          "`.trivyignore`: reason, owner, **expiry**",
+          "VEX: **not affected**, with a justification",
+          "**SARIF** to code scanning, plus a scheduled rescan"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "gate",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "trivyignore",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "VEX",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "SARIF",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Dockerfile linting with hadolint and Trivy config"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

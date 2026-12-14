@@ -1,0 +1,512 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-12e074794320",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "License compliance basics for engineers",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "License compliance basics for engineers | DevSecOps: Secure the Pipeline",
+    "description": "You will learn how permissive licenses such as MIT and Apache-2.0 differ from copyleft licenses such as the GPL, and why the AGPL matters for web services. You will see where license data lives in the dependency graph and SBOMs, how to enforce an allow list with dependency review in pull requests, and when to bring a question to your legal team.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #OpenSource #SoftwareLicensing #WebMagicInformatica",
+    "tags": [
+      "AGPL vs GPL",
+      "permissive vs copyleft licenses",
+      "open source license compliance",
+      "SPDX license identifiers",
+      "dependency review allow-licenses",
+      "SBOM license data",
+      "GitHub dependency graph",
+      "software supply chain security",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-license-compliance-basics",
+    "title": "License compliance basics for engineers",
+    "subtitle": "Permissive, copyleft and AGPL, and a policy your pipeline can enforce",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A pull request adds a small library that saves your team a week of work. The tests pass and the scanners are green. Nobody has looked at its license."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "If that license is the AGPL and your product is a web service, one line in your manifest can bring obligations your company never agreed to.",
+        "say": "If that license is the A G P L and your product is a web service, one line in your manifest can bring obligations your company never agreed to."
+      },
+      {
+        "id": "t3",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here's how to tell the main license families apart, and how to set a policy your pipeline can enforce. This is not legal advice; it's what an engineer needs to know."
+      },
+      {
+        "id": "w1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Open source code is not free of rules. A license is the permission an author gives you to use, change and share their code."
+      },
+      {
+        "id": "w2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "That permission comes with conditions. If you don't meet them, you don't have permission at all."
+      },
+      {
+        "id": "w3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Most licenses fall into two broad families: permissive and copyleft. The difference is what you must give back."
+      },
+      {
+        "id": "f1",
+        "scene": "families",
+        "emo": "calm",
+        "text": "Permissive licenses, such as MIT, Apache two point oh and BSD, let you use the code almost anywhere, including closed-source commercial products.",
+        "cap": "Permissive licenses, such as MIT, Apache-2.0 and BSD, let you use the code almost anywhere, including closed-source commercial products.",
+        "say": "Permissive licenses, such as M I T, Apache two point oh and B S D, let you use the code almost anywhere, including closed-source commercial products."
+      },
+      {
+        "id": "f2",
+        "scene": "families",
+        "emo": "calm",
+        "text": "Their main condition is to keep the copyright notice and license text. Apache two point oh also includes an explicit patent grant and asks you to mark files you changed.",
+        "cap": "Their main condition is to keep the copyright notice and license text. Apache-2.0 also includes an explicit patent grant and asks you to mark files you changed."
+      },
+      {
+        "id": "f3",
+        "scene": "families",
+        "emo": "calm",
+        "text": "Copyleft licenses, such as the GPL, ask you to share alike. If you distribute software built on GPL code, you must make its source available under the GPL too.",
+        "say": "Copyleft licenses, such as the G P L, ask you to share alike. If you distribute software built on G P L code, you must make its source available under the G P L too."
+      },
+      {
+        "id": "f4",
+        "scene": "families",
+        "emo": "calm",
+        "text": "So most teams allow permissive licenses by default, and send copyleft ones for review."
+      },
+      {
+        "id": "a1",
+        "scene": "agpl",
+        "emo": "calm",
+        "text": "The GPL's trigger is distribution: handing copies to someone else. A desktop app, a mobile app, an installer, or a container image you give to a customer all count.",
+        "say": "The G P L's trigger is distribution: handing copies to someone else. A desktop app, a mobile app, an installer, or a container image you give to a customer all count."
+      },
+      {
+        "id": "a2",
+        "scene": "agpl",
+        "emo": "calm",
+        "text": "Running software only on your own servers is generally not distribution. So a web service built on GPL code often has nothing to share.",
+        "say": "Running software only on your own servers is generally not distribution. So a web service built on G P L code often has nothing to share."
+      },
+      {
+        "id": "a3",
+        "scene": "agpl",
+        "emo": "calm",
+        "text": "The AGPL closes that gap. If you modify AGPL software and people use it over a network, you must offer them the source of your modified version.",
+        "say": "The A G P L closes that gap. If you modify A G P L software and people use it over a network, you must offer them the source of your modified version."
+      },
+      {
+        "id": "a4",
+        "scene": "agpl",
+        "emo": "calm",
+        "text": "For a SaaS product, that's exactly how customers use it. That's why many companies deny AGPL, or require a review before it goes into any service.",
+        "say": "For a sass product, that's exactly how customers use it. That's why many companies deny A G P L, or require a review before it goes into any service."
+      },
+      {
+        "id": "d1",
+        "scene": "data",
+        "emo": "calm",
+        "text": "You don't have to read every package by hand. Most ecosystems record a license in package metadata, like the license field in package dot json.",
+        "cap": "You don't have to read every package by hand. Most ecosystems record a license in package metadata, like the license field in package.json."
+      },
+      {
+        "id": "d2",
+        "scene": "data",
+        "emo": "calm",
+        "text": "Licenses are written as SPDX identifiers: short standard names like MIT, Apache two point oh, or GPL three point oh only.",
+        "cap": "Licenses are written as SPDX identifiers: short standard names like MIT, Apache-2.0, or GPL-3.0-only.",
+        "say": "Licenses are written as S P D X identifiers: short standard names like M I T, Apache two point oh, or G P L three point oh only."
+      },
+      {
+        "id": "d3",
+        "scene": "data",
+        "emo": "calm",
+        "text": "GitHub's dependency graph reads that metadata and shows a license next to each dependency it can identify. It can also export an SBOM in SPDX format.",
+        "say": "GitHub's dependency graph reads that metadata and shows a license next to each dependency it can identify. It can also export an ess bom in S P D X format."
+      },
+      {
+        "id": "d4",
+        "scene": "data",
+        "emo": "calm",
+        "text": "SBOMs in SPDX or CycloneDX format carry a license for each component. So the file that answers am I affected by this CVE also answers what licenses do we ship.",
+        "cap": "SBOMs in SPDX or CycloneDX format carry a license for each component. So the file that answers \"am I affected by this CVE\" also answers \"what licenses do we ship\".",
+        "say": "Ess boms in S P D X or Cyclone D X format carry a license for each component. So the file that answers am I affected by this C V E also answers what licenses do we ship."
+      },
+      {
+        "id": "d5",
+        "scene": "data",
+        "emo": "calm",
+        "text": "Detected data can be wrong or missing. A package with no license needs a human look, because no license generally means no permission."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a worked example. Asha's team runs octo-app, an API that customers use over the web. They enforce their policy with the dependency review action.",
+        "say": "Here's a worked example. Asha's team runs octo app, an A P I that customers use over the web. They enforce their policy with the dependency review action."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The workflow runs on every pull request and needs only read access to the repository contents."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The allow licenses setting lists what the team approves without review. An allow list is safer than a deny list, because a license nobody thought of fails by default."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "A pull request adds a PDF library under AGPL three point oh only. The check fails, the team picks an MIT library instead, and the check passes.",
+        "cap": "A pull request adds a PDF library under AGPL-3.0-only. The check fails, the team picks an MIT library instead, and the check passes.",
+        "say": "A pull request adds a P D F library under A G P L three point oh only. The check fails, the team picks an M I T library instead, and the check passes."
+      },
+      {
+        "id": "l1",
+        "scene": "legal",
+        "emo": "calm",
+        "text": "Engineers can apply the policy. But some questions belong with your legal or open source office."
+      },
+      {
+        "id": "l2",
+        "scene": "legal",
+        "emo": "calm",
+        "text": "Ask when a package has no license, an unclear one, or a custom one."
+      },
+      {
+        "id": "l3",
+        "scene": "legal",
+        "emo": "calm",
+        "text": "Ask when copyleft code will ship inside something you distribute, such as an app, an installer, or a container image for customers."
+      },
+      {
+        "id": "l4",
+        "scene": "legal",
+        "emo": "calm",
+        "text": "Ask before any AGPL component goes into a network service. And ask when a new version of a dependency changes its license.",
+        "say": "Ask before any A G P L component goes into a network service. And ask when a new version of a dependency changes its license."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your team has modified an AGPL library inside its web service. Customers only use the service through their browsers. Do the AGPL's sharing conditions apply?",
+        "say": "Quick question. Your team has modified an A G P L library inside its web service. Customers only use the service through their browsers. Do the A G P L's sharing conditions apply?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Yes. Under the AGPL, letting people use a modified version over a network is enough. The GPL alone would usually not apply here, because nothing is distributed.",
+        "say": "Yes. Under the A G P L, letting people use a modified version over a network is enough. The G P L alone would usually not apply here, because nothing is distributed."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, permissive licenses like MIT and Apache two point oh mainly ask you to keep notices.",
+        "cap": "So, permissive licenses like MIT and Apache-2.0 mainly ask you to keep notices.",
+        "say": "So, permissive licenses like M I T and Apache two point oh mainly ask you to keep notices."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Copyleft licenses like the GPL ask you to share source when you distribute, and the AGPL extends that to network use of a modified version.",
+        "say": "Copyleft licenses like the G P L ask you to share source when you distribute, and the A G P L extends that to network use of a modified version."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "License data lives in package metadata, the dependency graph and your SBOMs, written as SPDX identifiers.",
+        "say": "License data lives in package metadata, the dependency graph and your ess boms, written as S P D X identifiers."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Enforce an allow list in pull requests, and bring unclear or copyleft cases to legal."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at prioritising findings, and how reachability and exploitability help you decide what to fix and what to accept."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "License compliance basics for engineers",
+        "items": [
+          "Permissive, copyleft and AGPL, and a policy your pipeline can enforce"
+        ],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What a license does",
+        "items": [
+          "A license is **permission** with conditions",
+          "Miss the **conditions**, lose the permission",
+          "Two families: **permissive** and **copyleft**"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "permission",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "conditions",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "permissive",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "families",
+        "template": "compare",
+        "title": "Permissive vs copyleft",
+        "items": [
+          "Permissive | Copyleft",
+          "MIT, Apache-2.0, BSD | GPL",
+          "Keep notices and license text | Share source when you distribute",
+          "Fine in closed-source products | Derived work stays under the GPL",
+          "Allow by default | Send for review"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "MIT",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "notice",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "alike",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "default",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "agpl",
+        "template": "bullets",
+        "title": "Why AGPL matters for services",
+        "items": [
+          "GPL is triggered by **distribution**",
+          "Your own servers: usually not distribution",
+          "AGPL: **network use** of a modified version counts",
+          "Many teams **deny** or review AGPL"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "distribution",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "servers",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "network",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "deny",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "data",
+        "template": "diagram",
+        "title": "Where license data comes from",
+        "items": [
+          "Package metadata -> Dependency graph",
+          "Dependency graph -> SBOM: SPDX export",
+          "SBOM -> License report"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "metadata",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "export",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "ship",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Enforce the policy in pull requests",
+        "items": [
+          "**Allow list**: unknown licenses fail",
+          "Pin actions to a full **SHA**"
+        ],
+        "code": "name: Dependency review\non: pull_request\npermissions:\n  contents: read\njobs:\n  dependency-review:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n\n      - uses: actions/dependency-review-action@v4\n        with:\n          allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "e2",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "allow",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "legal",
+        "template": "bullets",
+        "title": "When to ask legal",
+        "items": [
+          "No, unclear or **custom** license",
+          "Copyleft inside something you **distribute**",
+          "**AGPL** in a network service",
+          "A new version **changes** the license"
+        ],
+        "cues": [
+          {
+            "line": "l2",
+            "keyword": "custom",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "distribute",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "AGPL",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "changes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You modified an AGPL library in your web service. Users only reach it over the network. Do the sharing conditions apply?",
+        "items": [
+          "No, because the service never distributes any copies",
+          "Yes, users must be offered your modified source",
+          "No, the AGPL only applies to desktop software",
+          "Only when customers pay a fee to use the service"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Yes",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Permissive** licenses: keep notices",
+          "**Copyleft**: share source on distribution; AGPL adds network use",
+          "License data: metadata, dependency graph, SBOMs, SPDX ids",
+          "Enforce an **allow list**; send unclear cases to legal"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "permissive",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Copyleft",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "metadata",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "allow",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: prioritising findings"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,518 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-8f223fad8be1",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Admission policies with Kyverno: enforce rules and verify image signatures",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Admission policies with Kyverno: enforce rules and verify image signatures",
+    "description": "Every request to a Kubernetes API server passes through admission control before anything is stored or run. You will see how Kyverno policies validate, mutate and generate resources, and how a verifyImages rule admits only images signed by a trusted keyless identity. You will also learn when to use Audit or Enforce mode, how to read policy reports, and how Kyverno compares with OPA Gatekeeper.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#Kubernetes #Kyverno #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "Kyverno verifyImages",
+      "Kyverno admission policy",
+      "Kubernetes image signature verification",
+      "cosign keyless verification",
+      "Kubernetes admission controller",
+      "Kyverno vs OPA Gatekeeper",
+      "policy as code Kubernetes",
+      "Kubernetes security",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "k8s-security-kyverno-admission-policies",
+    "title": "Admission policies with Kyverno: enforce rules and verify image signatures",
+    "subtitle": "Check every workload, and every image signature, at the cluster door",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Someone pushes an image to your registry with the same name as your release image. It was built on a laptop, not by your pipeline. What stops it from running in your cluster?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Signing an image only helps if something checks the signature before the container starts. Here you'll see how Kyverno makes that check, and how it enforces other rules too."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Every change to a Kubernetes cluster, such as creating a pod, arrives as a request to the API server."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "The server first checks who you are, which is authentication. Then it checks what you're allowed to do, which is authorization."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Next come the admission controllers. Mutating admission can change the object, for example by adding a label or a default setting."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Then validating admission accepts or rejects it. Only an accepted object is stored in etcd, and only then is a pod scheduled to run.",
+        "say": "Then validating admission accepts or rejects it. Only an accepted object is stored in et see dee, and only then is a pod scheduled to run."
+      },
+      {
+        "id": "f5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Think of admission as a bouncer at the door. Your badge got you into the building, but the bouncer still checks the guest list and a valid stamp."
+      },
+      {
+        "id": "f6",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Some admission controllers are built in, such as Pod Security Admission. Others are webhooks, where the API server calls an outside service. Kyverno is one of those services."
+      },
+      {
+        "id": "k1",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "Kyverno is a policy engine built for Kubernetes. Its policies are Kubernetes resources written in YAML, so there is no new language to learn."
+      },
+      {
+        "id": "k2",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "A Policy applies to one namespace, and a ClusterPolicy applies to the whole cluster. Each policy holds rules, and each rule matches resources and does one job.",
+        "say": "A Policy applies to one namespace, and a Cluster Policy applies to the whole cluster. Each policy holds rules, and each rule matches resources and does one job."
+      },
+      {
+        "id": "k3",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "A validate rule accepts or rejects a resource, for example a pod with no team label."
+      },
+      {
+        "id": "k4",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "A mutate rule changes the resource on the way in. A generate rule creates related resources, such as a default network policy in each new namespace."
+      },
+      {
+        "id": "k5",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "A verify images rule checks that each container image is signed by an identity you trust."
+      },
+      {
+        "id": "k6",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "And when you write a rule for pods, Kyverno also applies it to deployments, jobs and other resources that create pods."
+      },
+      {
+        "id": "v1",
+        "scene": "verify",
+        "emo": "calm",
+        "text": "Here is a ClusterPolicy with one verify images rule. The match block says it applies to every pod.",
+        "say": "Here is a Cluster Policy with one verify images rule. The match block says it applies to every pod."
+      },
+      {
+        "id": "v2",
+        "scene": "verify",
+        "emo": "calm",
+        "text": "The image references say which images to check, here anything under ghcr dot io slash my org. A failure action of Enforce means a failed check rejects the pod.",
+        "cap": "The image references say which images to check, here anything under ghcr.io/my-org. A failure action of Enforce means a failed check rejects the pod.",
+        "say": "The image references say which images to check, here anything under G H C R dot I O slash my org. A failure action of Enforce means a failed check rejects the pod."
+      },
+      {
+        "id": "v3",
+        "scene": "verify",
+        "emo": "calm",
+        "text": "The attestor is keyless. The subject names the workflow that signed the image, and the issuer is GitHub's token service. Both must match the signing certificate."
+      },
+      {
+        "id": "v4",
+        "scene": "verify",
+        "emo": "calm",
+        "text": "Kyverno also checks the public transparency log. By default it rewrites the image tag to the digest it verified, so the pod runs exactly the image that was checked."
+      },
+      {
+        "id": "d1",
+        "scene": "demo",
+        "emo": "calm",
+        "text": "Now the two images from the start. The release image was signed by your pipeline, so the subject and issuer match."
+      },
+      {
+        "id": "d2",
+        "scene": "demo",
+        "emo": "calm",
+        "text": "Kyverno admits the pod, and the container starts."
+      },
+      {
+        "id": "d3",
+        "scene": "demo",
+        "emo": "calm",
+        "text": "The look-alike from the laptop has no signature from that workflow. It might have no signature at all, or one made by a different identity."
+      },
+      {
+        "id": "d4",
+        "scene": "demo",
+        "emo": "calm",
+        "text": "Either way, the API server rejects the request, and the error names the policy and rule that failed."
+      },
+      {
+        "id": "m1",
+        "scene": "modes",
+        "emo": "calm",
+        "text": "Each rule has a failure action. In Audit mode, a request that breaks the rule is still allowed."
+      },
+      {
+        "id": "m2",
+        "scene": "modes",
+        "emo": "calm",
+        "text": "The violation is written to a policy report, which you can list with kubectl get policyreport. In Enforce mode, the same request is rejected.",
+        "say": "The violation is written to a policy report, which you can list with cube control get policy report. In Enforce mode, the same request is rejected."
+      },
+      {
+        "id": "m3",
+        "scene": "modes",
+        "emo": "calm",
+        "text": "So roll out in Audit mode first, read the reports, fix what breaks, and then switch to Enforce."
+      },
+      {
+        "id": "m4",
+        "scene": "modes",
+        "emo": "calm",
+        "text": "Also decide what happens if Kyverno itself cannot answer. A failure policy of Fail rejects requests, which is safer, while Ignore lets them through."
+      },
+      {
+        "id": "g1",
+        "scene": "gatekeeper",
+        "emo": "calm",
+        "text": "You'll also hear about OPA Gatekeeper. It does the same admission job, but its policies are written in Rego, the language of Open Policy Agent.",
+        "say": "You'll also hear about O P A Gatekeeper. It does the same admission job, but its policies are written in ray go, the language of Open Policy Agent."
+      },
+      {
+        "id": "g2",
+        "scene": "gatekeeper",
+        "emo": "calm",
+        "text": "Gatekeeper can validate and mutate, while Kyverno can also generate resources."
+      },
+      {
+        "id": "g3",
+        "scene": "gatekeeper",
+        "emo": "calm",
+        "text": "For signatures, Kyverno has image verification built in, while Gatekeeper relies on an external data provider."
+      },
+      {
+        "id": "g4",
+        "scene": "gatekeeper",
+        "emo": "calm",
+        "text": "If your team already writes Rego, Gatekeeper is a natural fit. If you want policies in plain YAML, Kyverno is.",
+        "say": "If your team already writes ray go, Gatekeeper is a natural fit. If you want policies in plain yammel, Kyverno is."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your image signature policy is in Audit mode, and someone deploys an unsigned image. What happens?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The pod runs, and the violation is recorded in a policy report. Only Enforce mode would reject it at the door."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Admission controllers check every request after authorization and before the object is stored."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Kyverno rules validate, mutate, generate or verify images, and a keyless check matches the signer's subject and issuer."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Roll out in Audit mode, read the policy reports, then switch to Enforce."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a test cluster: start one policy in Audit mode, read its report, then switch it to Enforce."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Admission policies with Kyverno: enforce rules and verify image signatures",
+        "items": [
+          "Check every workload, and every image signature, at the cluster door"
+        ],
+        "cues": []
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "The path of an API request",
+        "items": [
+          "Request -> Authentication: who are you",
+          "Authentication -> Authorization: are you allowed",
+          "Authorization -> Mutating admission: change it",
+          "Mutating admission -> Validating admission: accept or reject",
+          "Validating admission -> etcd: stored"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "request",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "authorization",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "Mutating",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "validating",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "stored",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "kinds",
+        "template": "bullets",
+        "title": "Kyverno rules: four jobs",
+        "items": [
+          "**validate**: accept or reject a resource",
+          "**mutate**: change it on the way in",
+          "**generate**: create related resources",
+          "**verifyImages**: check signatures and attestations"
+        ],
+        "cues": [
+          {
+            "line": "k3",
+            "keyword": "validate",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "mutate",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "generate",
+            "action": "show"
+          },
+          {
+            "line": "k5",
+            "keyword": "verify",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "verify",
+        "template": "code",
+        "title": "A signature check in YAML",
+        "items": [
+          "**match**: every pod",
+          "**subject**: the workflow that signed",
+          "**issuer**: GitHub's token service"
+        ],
+        "code": "apiVersion: kyverno.io/v1\nkind: ClusterPolicy\nmetadata:\n  name: verify-image-signature\nspec:\n  rules:\n    - name: check-signature\n      match:\n        any:\n          - resources:\n              kinds: [\"Pod\"]\n\n      verifyImages:\n        - imageReferences: [\"ghcr.io/my-org/*\"]\n          failureAction: Enforce\n\n          attestors:\n            - entries:\n                - keyless:\n                    subject: \"https://github.com/my-org/octo-app/.github/workflows/release.yml@refs/heads/main\"\n                    issuer: \"https://token.actions.githubusercontent.com\"",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "ClusterPolicy",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "references",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "attestor",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "demo",
+        "template": "diagram",
+        "title": "Signed vs look-alike at the door",
+        "items": [
+          "Signed image -> Kyverno: identity matches",
+          "Kyverno -> Pod admitted",
+          "Look-alike image -> Kyverno: no valid signature",
+          "Kyverno -> Request rejected"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "signed",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "admits",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "laptop",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "rejects",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "modes",
+        "template": "compare",
+        "title": "Audit vs Enforce",
+        "items": [
+          "Audit | Enforce",
+          "Request is allowed | Request is rejected",
+          "Result goes to a policy report | User sees the error",
+          "Use first, to find violations | Use once violations are fixed"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "allowed",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "written",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "roll",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "gatekeeper",
+        "template": "compare",
+        "title": "Kyverno vs OPA Gatekeeper",
+        "items": [
+          "Kyverno | OPA Gatekeeper",
+          "Policies in YAML | Policies in Rego",
+          "Validate, mutate, generate | Validate and mutate",
+          "Image verification built in | Signatures via external data"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "Rego",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "generate",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "signatures",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your signature policy is in Audit mode. Someone deploys an unsigned image. What happens?",
+        "items": [
+          "The pod is rejected with an error",
+          "The pod runs and a policy report records it",
+          "Kyverno deletes the pod once it starts",
+          "Kyverno signs the image automatically"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "runs",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Admission runs after **authorization**, before storage",
+          "Rules **validate**, **mutate**, **generate** or **verify images**",
+          "Keyless checks match **subject** and **issuer**",
+          "**Audit** first, then **Enforce**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "Admission",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "validate",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "subject",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Audit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "key": "devsecops-secure-the-pipeline.31",
+  "title": "Cloud security posture in one picture: Security Hub, Defender for Cloud and Security Command Center",
+  "shared": false,
+  "first_course": "devsecops-secure-the-pipeline",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "Cloud security posture management tools check the configuration of your live cloud resources against rules, all the time. You will see how AWS Security Hub, Microsoft Defender for Cloud and Google Security Command Center report the same public bucket, what drift is, and how a recurring finding becomes a Rego policy that runs in every pull request.",
+    "hashtags": [
+      "CloudSecurity",
+      "DevSecOps",
+      "CSPM"
+    ],
+    "tags": [
+      "cloud security posture management",
+      "CSPM explained",
+      "AWS Security Hub",
+      "Microsoft Defender for Cloud",
+      "Google Security Command Center",
+      "configuration drift",
+      "Conftest Rego policy",
+      "policy as code",
+      "DevSecOps pipeline",
+      "cloud security"
+    ]
+  }
+}

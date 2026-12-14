@@ -1,0 +1,116 @@
+{
+  "section": "Why DevSecOps: the pipeline as an attack surface",
+  "title": "Why DevSecOps: the pipeline as an attack surface: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team adds secret scanning and static analysis to every pull request and declares the pipeline secure. A week after deploy, a critical CVE is published for the base image you shipped. What does this show?",
+      "options": [
+        "The static analysis tool was misconfigured, since it finds image CVEs",
+        "Early checks miss later risks, so later stages need checks too",
+        "All security checks should move to a final gate before release",
+        "Shift left is enough once every pull request is scanned"
+      ],
+      "correct_index": 1,
+      "explanation": "Shifting left catches problems early but cannot see risks that appear after merge, which is why DevSecOps adds checks at build, deploy and runtime as well. Scanning every pull request is still valuable, but on its own it misses a vulnerability published after release."
+    },
+    {
+      "question": "In a DevSecOps team, a dependency scan on a pull request flags a vulnerable package in the orders service. Who normally owns fixing it?",
+      "options": [
+        "The release manager, at a final security review before launch",
+        "The platform team, since it runs the pipeline that found it",
+        "The service's developers, with guidance from security",
+        "The security team, since it owns every security finding"
+      ],
+      "correct_index": 2,
+      "explanation": "DevSecOps shares ownership: developers fix findings in the code they own, the platform team runs the shared pipeline, and security sets policy and helps. Handing every finding to the security team turns it back into a bottleneck at the end."
+    },
+    {
+      "question": "The sample app's pipeline builds code on a runner, pushes an image, and a cluster pulls it to run. Which of these is a trust boundary crossing?",
+      "options": [
+        "The runner pushing the built image to the container registry",
+        "A developer renaming a variable in their own local editor",
+        "One function in the app calling another function in the same file",
+        "Two steps in the same job reading the same working directory"
+      ],
+      "correct_index": 0,
+      "explanation": "The runner and the registry are separate systems with different owners and credentials, so data moving between them crosses a trust boundary. Two steps in the same job run on the same runner, inside the same boundary."
+    },
+    {
+      "question": "A contributor opens a pull request that edits the build script, and CI runs the changed script in a job that can read deploy secrets. Which OWASP CI/CD security risk is this?",
+      "options": [
+        "Poisoned Pipeline Execution",
+        "Improper Artifact Integrity Validation",
+        "Dependency Chain Abuse",
+        "Insufficient Logging and Visibility"
+      ],
+      "correct_index": 0,
+      "explanation": "Poisoned Pipeline Execution is when an attacker changes what the pipeline runs, such as a build script or workflow, so their code executes with the pipeline's access. Dependency Chain Abuse is about malicious or confused packages, not edited pipeline commands."
+    },
+    {
+      "question": "How did the Codecov attack steal secrets from its customers' CI systems?",
+      "options": [
+        "A modified uploader script sent CI environment variables to the attacker",
+        "A retagged action printed secrets from runner memory into logs",
+        "A compromised build server inserted code into signed product updates",
+        "A stolen maintainer account added a backdoor to a compression library"
+      ],
+      "correct_index": 0,
+      "explanation": "Attackers changed the Codecov uploader script that many pipelines downloaded and ran, and the added code sent the CI environment, including secrets, to a server they controlled. The retagged action describes tj-actions, and the backdoored library describes xz utils."
+    },
+    {
+      "question": "Your workflow uses `uses: example-org/lint-action@v2`. Why is a moved Git tag dangerous here?",
+      "options": [
+        "GitHub deletes the action when its tag moves, so the job fails",
+        "A moved tag makes the action run with admin rights on the repository",
+        "Your next run uses whatever commit the tag now points to, unreviewed",
+        "The runner caches the old commit, so security fixes never arrive"
+      ],
+      "correct_index": 2,
+      "explanation": "A Git tag is just a pointer, so whoever controls the action's repository can move it to new code and your workflow runs that code without any change in your own repository. Moving a tag does not change the job's permissions; the risk is the unreviewed code."
+    },
+    {
+      "question": "Which control would have kept a workflow safe from the tj-actions/changed-files compromise?",
+      "options": [
+        "Turning on branch protection rules for the default branch",
+        "Referencing the action by a release tag instead of a branch name",
+        "Storing secrets at organization level instead of repository level",
+        "Pinning the action to the full commit SHA of a known good version"
+      ],
+      "correct_index": 3,
+      "explanation": "The attacker moved existing version tags to a malicious commit, so workflows pinned to a full commit SHA of a good version kept running the old, safe code. Using a release tag did not help, because the tags themselves were the thing that moved."
+    },
+    {
+      "question": "A platform team wants to show that its builds run on a hosted build service and produce provenance proving where each artifact came from. Which framework is built for this?",
+      "options": [
+        "NIST SSDF",
+        "SLSA",
+        "OWASP Top 10 CI/CD Security Risks",
+        "OpenSSF Scorecard"
+      ],
+      "correct_index": 1,
+      "explanation": "SLSA defines levels for build integrity, including hosted builds and provenance. NIST SSDF is a broad list of secure development practices that auditors often use, and Scorecard runs automated checks on a repository."
+    },
+    {
+      "question": "You are writing a simple threat table for your pipeline. Which set of columns matches the approach taught for threat modeling?",
+      "options": [
+        "Stage, tool, run time, cost",
+        "Asset, threat, control, owner",
+        "Asset, CVE id, CVSS score, patch date",
+        "Threat, attacker, exploit, date found"
+      ],
+      "correct_index": 1,
+      "explanation": "A simple threat table records what you protect, what can go wrong, which control addresses it and who owns that control. CVE ids and scores belong to vulnerability tracking, not to a threat model of the pipeline."
+    },
+    {
+      "question": "You rank your pipeline risks by impact and likelihood. Which of these should come first?",
+      "options": [
+        "An outdated README badge that shows the wrong build status",
+        "A rarely used lint step that sometimes times out on large files",
+        "A test-only job that has no secrets and writes verbose logs",
+        "An unpinned action in a job that can reach deploy secrets"
+      ],
+      "correct_index": 3,
+      "explanation": "An unpinned third-party action can change without review, and in a job with deploy secrets a compromise would be severe, so it scores high on both impact and likelihood. The test-only job has no secrets to lose, so its impact is low."
+    }
+  ]
+}

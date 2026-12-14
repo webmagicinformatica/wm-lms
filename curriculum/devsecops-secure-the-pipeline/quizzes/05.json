@@ -1,0 +1,116 @@
+{
+  "section": "Static analysis: finding flaws in your own code",
+  "title": "Static analysis: finding flaws in your own code: Section Quiz",
+  "questions": [
+    {
+      "question": "Your Node.js API code has no flaws of its own, but it uses an old version of a package that has a published CVE. Which type of scanner is designed to report this?",
+      "options": [
+        "Software composition analysis (SCA)",
+        "Infrastructure as code (IaC) scanning",
+        "Static application security testing (SAST)",
+        "Dynamic application security testing (DAST)"
+      ],
+      "correct_index": 0,
+      "explanation": "SCA reads your dependencies and matches their versions against known vulnerabilities. SAST reads the code you wrote, so it does not judge whether a third-party package version is vulnerable."
+    },
+    {
+      "question": "Your SAST scan is clean, but a DAST scan of the running test instance reports a problem. Which finding is DAST most likely to report that SAST would miss?",
+      "options": [
+        "Missing security headers in live HTTP responses",
+        "An outdated package version listed in the lockfile",
+        "A hard-coded string concatenated into a SQL query",
+        "A storage bucket set to public in a Terraform file"
+      ],
+      "correct_index": 0,
+      "explanation": "DAST attacks the running app, so it sees what the server actually sends back, such as missing security headers. A SQL string built in code is something SAST finds by reading the source."
+    },
+    {
+      "question": "Your team scans a compiled language that needs custom build commands, and wants the CodeQL configuration stored in the repository and reviewed in pull requests. Which setup fits?",
+      "options": [
+        "Default setup, with the security-extended query suite selected",
+        "A SARIF upload step that runs after the build finishes",
+        "Default setup, turned on from the Code security settings page",
+        "Advanced setup, with a CodeQL workflow file in the repository"
+      ],
+      "correct_index": 3,
+      "explanation": "Advanced setup adds a workflow file you control, so you can set build steps and review changes like any other code. Default setup is configured by GitHub from the settings page and keeps no workflow file in the repository."
+    },
+    {
+      "question": "You want CodeQL to report more security issues than it does now and can accept a little extra noise, but you do not want maintainability findings. Which query suite fits?",
+      "options": [
+        "`security-and-quality`: security plus maintainability queries",
+        "`security-extended`: extra security queries, a bit more noise",
+        "`default`, run on a nightly schedule instead of every push",
+        "`default`: high-precision security queries only"
+      ],
+      "correct_index": 1,
+      "explanation": "`security-extended` adds more security queries on top of the default suite. `security-and-quality` also adds code quality queries, which is the noise you wanted to avoid."
+    },
+    {
+      "question": "A CodeQL SQL injection alert shows a data-flow path that starts at `req.query.id` and ends at `db.query(sql)`. What is the path telling you?",
+      "options": [
+        "The request parameter is written to the logs in plain text",
+        "The query result is sent back to the user without encoding",
+        "Untrusted request input flows into the SQL query unchanged",
+        "The database driver version in use has a known CVE"
+      ],
+      "correct_index": 2,
+      "explanation": "The source is the request parameter and the sink is the database query, so the path shows user input reaching the query without being made safe. A known CVE in a driver would be a dependency finding, not a source-to-sink path."
+    },
+    {
+      "question": "A CodeQL alert points at a real unsafe pattern, but it is in a test fixture file that never runs in production. How should you handle it?",
+      "options": [
+        "Dismiss it as a false positive, since the code is never deployed",
+        "Dismiss it with the reason used in tests, plus a short comment",
+        "Leave it open so the team can decide at some later point",
+        "Turn off CodeQL for the repository until the tests are rewritten"
+      ],
+      "correct_index": 1,
+      "explanation": "Dismissing with the matching reason and a comment records why the alert is safe to close, so triage stays consistent. False positive means the finding itself is wrong, which is not the case here because the pattern is real."
+    },
+    {
+      "question": "Your Semgrep rule flags every call to `runQuery($SQL)`, but calls that pass a hard-coded string literal are safe. How do you stop those safe calls being reported?",
+      "options": [
+        "Add a `pattern-inside` that matches `runQuery` with a string literal",
+        "Lower the rule severity so the findings appear as warnings",
+        "Add a `pattern-not` that matches `runQuery` with a string literal",
+        "Rename the `$SQL` metavariable so it matches fewer arguments"
+      ],
+      "correct_index": 2,
+      "explanation": "`pattern-not` removes matches that fit the safe shape, so only calls with non-literal input remain. `pattern-inside` does the opposite job: it limits matches to code found inside a given context."
+    },
+    {
+      "question": "A workflow in a public repository sets top-level `permissions: {}`, runs Semgrep and then uses `github/codeql-action/upload-sarif`. The upload step fails with a permissions error. What must the job be granted?",
+      "options": [
+        "`contents: write`",
+        "`actions: write`",
+        "`checks: write`",
+        "`security-events: write`"
+      ],
+      "correct_index": 3,
+      "explanation": "Uploading SARIF to code scanning needs `security-events: write`. `contents: write` lets a job push to the repository, which is broader and still does not allow writing code scanning results."
+    },
+    {
+      "question": "One workflow runs Semgrep twice, once on `api/` and once on `web/`, and uploads both SARIF files without setting `category`. Afterwards, the `api/` alerts show as fixed. Why?",
+      "options": [
+        "The upload needs `security-events: read` to keep older alerts open",
+        "Same category on both, so the second upload replaced the first",
+        "Code scanning accepts results for only one folder per repository",
+        "Alerts close automatically once a pull request touches the files"
+      ],
+      "correct_index": 1,
+      "explanation": "Code scanning groups results by tool and category, so a second upload in the same category replaces the first and its alerts look fixed. Setting a distinct `category` for each upload keeps both sets of results."
+    },
+    {
+      "question": "Copilot Autofix proposes a change for a SQL injection alert in a pull request. What should you do before merging it?",
+      "options": [
+        "Review the diff, run the tests and confirm the alert closes",
+        "Merge it directly, since the fix was produced by GitHub",
+        "Accept it if it compiles, because code scanning checks it later",
+        "Dismiss the alert first so the fix pull request can merge"
+      ],
+      "correct_index": 0,
+      "explanation": "An AI-suggested fix is a starting point that you still review like any other code, then you check that the tests pass and the alert is resolved. Compiling only proves the code builds, not that the vulnerability is fixed or that behaviour is unchanged."
+    }
+  ]
+}

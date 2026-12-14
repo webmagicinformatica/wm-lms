@@ -1,0 +1,508 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-240865186611",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Dockerfile linting and misconfiguration checks: hadolint and Trivy config",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Dockerfile linting and misconfiguration checks: hadolint and Trivy config",
+    "description": "A clean image scan does not prove a Dockerfile is safe: running as root, the latest tag, secrets in ARG or ENV, ADD from a URL and a missing health check are all problems in the instructions. You will see how hadolint checks Dockerfile practice and shell commands with inline ignores, how Trivy config checks for security misconfigurations with severities, and how to run both on every pull request.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#Docker #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "hadolint",
+      "Trivy config",
+      "Dockerfile linting",
+      "Dockerfile security",
+      "Dockerfile best practices",
+      "container misconfiguration",
+      "container image security",
+      "DevSecOps pipeline",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-dockerfile-linting-hadolint-trivy-config",
+    "title": "Dockerfile linting and misconfiguration checks: hadolint and Trivy config",
+    "subtitle": "Catch risky instructions before the image is built",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You open a pull request that changes one line in a Dockerfile. The base image is now node colon latest, and the image scan still passes.",
+        "cap": "You open a pull request that changes one line in a Dockerfile. The base image is now node:latest, and the image scan still passes."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Nothing is vulnerable today. But the next build may pull a different image, and a scanner that reads the finished image has no rule for that."
+      },
+      {
+        "id": "t3",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll see which instructions cause trouble, and how two tools, hadolint and Trivy config, catch them before the image is built."
+      },
+      {
+        "id": "r1",
+        "scene": "risky",
+        "emo": "calm",
+        "text": "Start with the instructions that cause most problems. The first is running as root. The container gets full rights inside it, and so does an attacker who breaks in."
+      },
+      {
+        "id": "r2",
+        "scene": "risky",
+        "emo": "calm",
+        "text": "The second is an unpinned base image. The latest tag, or no tag at all, means each build can pull something different, so builds are not repeatable."
+      },
+      {
+        "id": "r3",
+        "scene": "risky",
+        "emo": "calm",
+        "text": "Third, secrets passed through ARG or ENV. Environment values are stored in the image metadata, and build arguments can show up in the image history. Anyone who pulls the image can read them.",
+        "say": "Third, secrets passed through arg or env. Environment values are stored in the image metadata, and build arguments can show up in the image history. Anyone who pulls the image can read them."
+      },
+      {
+        "id": "r4",
+        "scene": "risky",
+        "emo": "calm",
+        "text": "Fourth, ADD with a URL. It fetches whatever the server returns at build time, and you can't easily check what you got. COPY for local files, or a download with a checksum you verify, is safer.",
+        "say": "Fourth, add with a U R L. It fetches whatever the server returns at build time, and you can't easily check what you got. Copy for local files, or a download with a checksum you verify, is safer."
+      },
+      {
+        "id": "r5",
+        "scene": "risky",
+        "emo": "calm",
+        "text": "And fifth, a missing health check, so a container that is running but stuck still looks healthy to Docker."
+      },
+      {
+        "id": "h1",
+        "scene": "hadolint",
+        "emo": "calm",
+        "text": "hadolint is a Dockerfile linter. It parses the file and checks it against rules, so it finishes in seconds and needs no Docker build."
+      },
+      {
+        "id": "h2",
+        "scene": "hadolint",
+        "emo": "calm",
+        "text": "Its rules have codes that start with D L. For example, D L three thousand seven warns about the latest tag, and D L three thousand two warns when the last user is root.",
+        "cap": "Its rules have codes that start with DL. For example, DL3007 warns about the latest tag, and DL3002 warns when the last user is root."
+      },
+      {
+        "id": "h3",
+        "scene": "hadolint",
+        "emo": "calm",
+        "text": "It also runs ShellCheck on the shell commands inside each RUN instruction, which catches quoting mistakes and unsafe shell patterns.",
+        "say": "It also runs Shell Check on the shell commands inside each run instruction, which catches quoting mistakes and unsafe shell patterns."
+      },
+      {
+        "id": "h4",
+        "scene": "hadolint",
+        "emo": "calm",
+        "text": "When a finding doesn't apply, you add an ignore comment on the line above the instruction, with the rule code, and a short note saying why."
+      },
+      {
+        "id": "h5",
+        "scene": "hadolint",
+        "emo": "calm",
+        "text": "For settings the whole team shares, such as ignored rules and the failure threshold, you add a dot hadolint dot yammel file to the repository.",
+        "cap": "For settings the whole team shares, such as ignored rules and the failure threshold, you add a .hadolint.yaml file to the repository."
+      },
+      {
+        "id": "v1",
+        "scene": "trivy",
+        "emo": "calm",
+        "text": "Trivy config is Trivy's misconfiguration scanner. You point it at a folder, and it checks infrastructure as code files, including Dockerfiles."
+      },
+      {
+        "id": "v2",
+        "scene": "trivy",
+        "emo": "calm",
+        "text": "The same command also reads Terraform files and Kubernetes manifests, so one tool covers several file types in the repository."
+      },
+      {
+        "id": "v3",
+        "scene": "trivy",
+        "emo": "calm",
+        "text": "Its Dockerfile checks focus on security: a root user, the latest tag, a missing health check, and secret-like names in ARG or ENV. Each finding has a severity.",
+        "say": "Its Dockerfile checks focus on security: a root user, the latest tag, a missing health check, and secret-like names in arg or env. Each finding has a severity."
+      },
+      {
+        "id": "v4",
+        "scene": "trivy",
+        "emo": "calm",
+        "text": "Because it's the same tool you use for image scans, the gate options carry over: severity filters, an exit code, an ignore file and SARIF output."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here is a Dockerfile that makes four of those mistakes. It uses the latest tag, copies a token from a build argument into ENV, downloads a file with ADD, and never switches away from root.",
+        "say": "Here is a Dockerfile that makes four of those mistakes. It uses the latest tag, copies a token from a build argument into env, downloads a file with add, and never switches away from root."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Run hadolint on it, and it flags the latest tag with its rule code and line number. It says nothing about the token, because hadolint doesn't look for secrets."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then run trivy config on the folder. It reports the root user, the latest tag and the missing health check."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Its check for secret-like names in ARG and ENV can flag the token too. Whether the ADD download is flagged depends on the rule, so review that line yourself.",
+        "say": "Its check for secret-like names in arg and env can flag the token too. Whether the add download is flagged depends on the rule, so review that line yourself."
+      },
+      {
+        "id": "f1",
+        "scene": "fixed",
+        "emo": "calm",
+        "text": "The fixed version pins a version tag, and reads the npm credentials from a BuildKit secret mount. The secret is available to that one RUN step and is not saved in any layer.",
+        "say": "The fixed version pins a version tag, and reads the npm credentials from a Build Kit secret mount. The secret is available to that one run step and is not saved in any layer."
+      },
+      {
+        "id": "f2",
+        "scene": "fixed",
+        "emo": "calm",
+        "text": "It then switches to the non-root node user that the base image provides, and adds a health check."
+      },
+      {
+        "id": "f3",
+        "scene": "fixed",
+        "emo": "calm",
+        "text": "A version tag still moves when the publisher updates it. Pinning by digest fixes that, at the cost of more updates to manage."
+      },
+      {
+        "id": "c1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "So which one do you need? hadolint looks only at Dockerfiles, but it goes deeper into build practice and the shell commands inside them."
+      },
+      {
+        "id": "c2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Trivy config covers more file types and focuses on security, with severities and an ignore file that match your image gates."
+      },
+      {
+        "id": "c3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Many teams run both. They are fast, they finish before the build starts, and together they cover practice and security."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your Dockerfile copies a database password from a build argument into ENV. The image scan for known vulnerabilities is clean. What is the risk?",
+        "say": "Quick question. Your Dockerfile copies a database password from a build argument into env. The image scan for known vulnerabilities is clean. What is the risk?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The password is stored in the image metadata. Anyone who can pull the image can read it, and a vulnerability scan was never going to notice."
+      },
+      {
+        "id": "rc1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the risky instructions are running as root, the latest tag, secrets in ARG or ENV, ADD from a URL, and no health check.",
+        "say": "So, the risky instructions are running as root, the latest tag, secrets in arg or env, add from a U R L, and no health check."
+      },
+      {
+        "id": "rc2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "hadolint checks Dockerfile practice and shell commands, with inline ignores that carry a reason."
+      },
+      {
+        "id": "rc3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Trivy config checks for security misconfigurations, with the same gates as your image scans. Run both on every pull request, before the image is built."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at keeping images patched, with rebuild schedules, digest pinning and Dependabot for Docker."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Dockerfile linting and misconfiguration checks",
+        "items": [
+          "Catch risky instructions before the image is built"
+        ],
+        "cues": []
+      },
+      {
+        "id": "risky",
+        "template": "bullets",
+        "title": "Five risky instructions",
+        "items": [
+          "Running as **root**",
+          "`latest` and untagged base images",
+          "**Secrets** in ARG or ENV",
+          "**ADD** from a URL",
+          "No **health check**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "root",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "unpinned",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "ADD",
+            "action": "show"
+          },
+          {
+            "line": "r5",
+            "keyword": "health",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "hadolint",
+        "template": "bullets",
+        "title": "How hadolint works",
+        "items": [
+          "Parses the Dockerfile, **no build** needed",
+          "**DL** rules for Dockerfile practice",
+          "**ShellCheck** for every RUN line",
+          "Inline **ignore** with a reason",
+          "`.hadolint.yaml` for team settings"
+        ],
+        "cues": [
+          {
+            "line": "h1",
+            "keyword": "parses",
+            "action": "show"
+          },
+          {
+            "line": "h2",
+            "keyword": "codes",
+            "action": "show"
+          },
+          {
+            "line": "h3",
+            "keyword": "ShellCheck",
+            "action": "show"
+          },
+          {
+            "line": "h4",
+            "keyword": "ignore",
+            "action": "show"
+          },
+          {
+            "line": "h5",
+            "keyword": "team",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "trivy",
+        "template": "bullets",
+        "title": "How Trivy config works",
+        "items": [
+          "`trivy config` scans **IaC** files",
+          "Dockerfiles, Terraform, Kubernetes",
+          "Every finding has a **severity**",
+          "Same **gates** as image scans"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "misconfiguration",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "Terraform",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "severity",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "gate",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A risky Dockerfile, linted",
+        "items": [
+          "hadolint: the **latest** tag",
+          "Trivy: **root** user, no health check",
+          "Review the **ADD** line yourself"
+        ],
+        "code": "FROM node:latest\nARG NPM_TOKEN\nENV NPM_TOKEN=$NPM_TOKEN\nADD https://example.com/config.tar.gz /app/\nCOPY . /app\nCMD [\"node\", \"/app/server.js\"]\n\n$ hadolint Dockerfile\n$ trivy config .",
+        "language": "dockerfile",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "Dockerfile",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "hadolint",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fixed",
+        "template": "code",
+        "title": "The fixed Dockerfile",
+        "items": [
+          "Secret mount: not saved in a **layer**",
+          "**USER node** from the base image"
+        ],
+        "code": "FROM node:22-slim\nWORKDIR /app\nCOPY package*.json ./\nRUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci --omit=dev\n\nCOPY . .\nUSER node\nHEALTHCHECK CMD [\"node\", \"healthcheck.js\"]\nCMD [\"node\", \"server.js\"]",
+        "language": "dockerfile",
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "pins",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "switches",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "hadolint vs Trivy config",
+        "items": [
+          "hadolint | Trivy config",
+          "Dockerfiles only | Dockerfiles, Terraform, Kubernetes",
+          "Build practice and shell | Security misconfigurations",
+          "Inline ignore comments | Ignore file and severity filters",
+          "A single fast binary | Same tool as image scans"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "only",
+            "action": "show"
+          },
+          {
+            "line": "c1",
+            "keyword": "practice",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "ignore",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "both",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A password goes from a build argument into ENV. The image scan is clean. What is the risk?",
+        "items": [
+          "The password is stored in the image metadata",
+          "The build fails because ENV cannot read ARG",
+          "Docker encrypts the value, so nothing leaks",
+          "The value is removed when the container starts"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "stored",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Watch for **root**, `latest`, secrets, ADD URLs, no health check",
+          "hadolint: DL rules, ShellCheck, inline ignores",
+          "Trivy config: security checks with severities",
+          "Run both on every **pull request**"
+        ],
+        "cues": [
+          {
+            "line": "rc1",
+            "keyword": "risky",
+            "action": "show"
+          },
+          {
+            "line": "rc2",
+            "keyword": "hadolint",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "Trivy",
+            "action": "show"
+          },
+          {
+            "line": "rc3",
+            "keyword": "pull",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: keeping images patched"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-d4cf80f91077",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Measuring a DevSecOps program: coverage, fix time and security champions",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Measuring a DevSecOps program: coverage, fix time and security champions",
+    "description": "You will learn a small set of metrics that show whether a DevSecOps program is really improving: coverage of scanning, pinning and OIDC, fix time by severity, and escaped findings found in production. You will also see how to collect fix times from the GitHub code scanning API, why every team needs a security champion, and how to report results without blame or gaming.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#DevSecOps #SecurityMetrics #WebMagicInformatica",
+    "tags": [
+      "DevSecOps metrics",
+      "mean time to remediate",
+      "security coverage metrics",
+      "escaped findings",
+      "security champions",
+      "GitHub security overview",
+      "code scanning API",
+      "blameless reporting",
+      "application security program",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-measuring-a-devsecops-program",
+    "title": "Measuring a DevSecOps program: coverage, fix time and security champions",
+    "subtitle": "A few numbers that show whether security is really improving",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your manager asks a simple question: are we more secure than we were six months ago? You have scanners, gates and dashboards full of alerts, but no clear answer."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A few well-chosen numbers can answer it. You'll see which ones to track, how to collect them, and how to report them without turning them into a weapon."
+      },
+      {
+        "id": "a1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A DevSecOps program needs a small set of metrics, not a wall of charts. Each one should answer a question that someone will act on.",
+        "say": "A Dev Sec Ops program needs a small set of metrics, not a wall of charts. Each one should answer a question that someone will act on."
+      },
+      {
+        "id": "a2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Coverage asks: are the controls actually switched on in every repository?"
+      },
+      {
+        "id": "a3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Fix time asks: when a scanner finds something serious, how long does it stay open?"
+      },
+      {
+        "id": "a4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Escaped findings ask what reached production that the pipeline should have caught. And security champions ask whether each team has someone who cares about the answers."
+      },
+      {
+        "id": "c1",
+        "scene": "coverage",
+        "emo": "calm",
+        "text": "Start with coverage, because a scanner you never enabled finds nothing. Count the share of repositories that have each control in place."
+      },
+      {
+        "id": "c2",
+        "scene": "coverage",
+        "emo": "calm",
+        "text": "Useful controls to count are code scanning, secret scanning with push protection, and Dependabot alerts."
+      },
+      {
+        "id": "c3",
+        "scene": "coverage",
+        "emo": "calm",
+        "text": "Then the pipeline controls: third-party actions pinned to a full commit SHA, and cloud deploys that use OIDC instead of stored keys.",
+        "say": "Then the pipeline controls: third-party actions pinned to a full commit S H A, and cloud deploys that use O I D C instead of stored keys."
+      },
+      {
+        "id": "c4",
+        "scene": "coverage",
+        "emo": "calm",
+        "text": "Security overview in GitHub shows feature coverage across an organization, where your plan includes it. For pinning, a zizmor run reports every unpinned action."
+      },
+      {
+        "id": "c5",
+        "scene": "coverage",
+        "emo": "calm",
+        "text": "Coverage is usually the easiest number to move, so it's where a new program often starts."
+      },
+      {
+        "id": "f1",
+        "scene": "fixtime",
+        "emo": "calm",
+        "text": "Coverage tells you the controls exist. Fix time tells you whether anyone acts on what they find."
+      },
+      {
+        "id": "f2",
+        "scene": "fixtime",
+        "emo": "calm",
+        "text": "Mean time to remediate is the average time from when a finding is opened to when it is fixed. Measure it separately for critical, high, medium and low."
+      },
+      {
+        "id": "f3",
+        "scene": "fixtime",
+        "emo": "calm",
+        "text": "One alert left open for a year can pull an average a long way, so many teams also report the median, the middle value."
+      },
+      {
+        "id": "f4",
+        "scene": "fixtime",
+        "emo": "calm",
+        "text": "Compare each severity with the target your organization has agreed, and watch the trend from month to month, not a single number."
+      },
+      {
+        "id": "k1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's one way to collect fix times yourself, with the GitHub CLI and the code scanning API. It asks for every fixed alert in one repository."
+      },
+      {
+        "id": "k2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The jq filter prints the rule's security severity, then the whole days between created and fixed, one alert per line.",
+        "say": "The jay Q filter prints the rule's security severity, then the whole days between created and fixed, one alert per line."
+      },
+      {
+        "id": "k3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Group those lines by severity, and you have fix time per severity for that repository. Run it across your repositories on a schedule, and you have a trend."
+      },
+      {
+        "id": "e1",
+        "scene": "escaped",
+        "emo": "calm",
+        "text": "The third measure looks the other way. An escaped finding is a problem found in production that a pipeline control should have caught earlier."
+      },
+      {
+        "id": "e2",
+        "scene": "escaped",
+        "emo": "calm",
+        "text": "It might come from a penetration test, a bug bounty report, a runtime alert from a tool like Falco, or a cloud posture finding."
+      },
+      {
+        "id": "e3",
+        "scene": "escaped",
+        "emo": "calm",
+        "text": "For each one, ask which stage should have stopped it, then add or tune that control. Over time, the count should fall."
+      },
+      {
+        "id": "e4",
+        "scene": "escaped",
+        "emo": "calm",
+        "text": "A rising count is not always bad news at first. It can mean your detection got better, so read it next to coverage."
+      },
+      {
+        "id": "p1",
+        "scene": "people",
+        "emo": "calm",
+        "text": "Numbers alone don't change how teams work. A security champion is a developer in each team who gives part of their time to security."
+      },
+      {
+        "id": "p2",
+        "scene": "people",
+        "emo": "calm",
+        "text": "Champions answer first questions, review risky changes, and bring lessons back from the security team. Track how many teams have one."
+      },
+      {
+        "id": "p3",
+        "scene": "people",
+        "emo": "calm",
+        "text": "Finally, report without blaming. Show trends for each team over time, not league tables that rank teams against each other."
+      },
+      {
+        "id": "p4",
+        "scene": "people",
+        "emo": "calm",
+        "text": "Watch for gaming. If open alerts fall because people dismiss them as false positives, track dismissals and their reasons as well."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your dashboard shows open code scanning alerts falling fast, but dismissals as false positive have doubled. What should you do first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Review the dismissal reasons with each team. A falling count only means progress if findings are fixed, not hidden, and reviewing together keeps it blame-free."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, measure coverage first: scanning, pinning and OIDC across every repository.",
+        "say": "So, measure coverage first: scanning, pinning and O I D C across every repository."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Track fix time by severity, with the median beside the mean, and watch the trend."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Treat each escaped finding as a missing control, put a champion in every team, and report trends without blame."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at the capstone brief, and what it takes to harden the pipeline end to end."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Measuring a DevSecOps program: coverage, fix time and security champions",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "Four things worth measuring",
+        "items": [
+          "**Coverage**: are controls on everywhere",
+          "**Fix time**: how long serious findings stay open",
+          "**Escaped findings**: what slipped into production",
+          "**Champions**: someone in every team"
+        ],
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "Coverage",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "Fix",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "Escaped",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "champions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "coverage",
+        "template": "bullets",
+        "title": "Coverage: is the control there",
+        "items": [
+          "**Scanning** on: code, secrets, dependencies",
+          "Actions **pinned** to a full SHA",
+          "Cloud deploys with **OIDC**, no stored keys",
+          "Sources: security overview and **zizmor**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "code",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "pinned",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "OIDC",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "overview",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fixtime",
+        "template": "bullets",
+        "title": "Fix time by severity",
+        "items": [
+          "**Opened** to **fixed**, per finding",
+          "Split by **severity**",
+          "Report the **median** as well as the mean",
+          "Compare with your **target**, watch the trend"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "average",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "critical",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "median",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "target",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Fix time from the code scanning API",
+        "items": [
+          "`state=fixed`: only fixed alerts",
+          "Output: severity, then **days** to fix"
+        ],
+        "code": "gh api \"repos/my-org/octo-app/code-scanning/alerts?state=fixed&per_page=100\" \\\n  --paginate \\\n  --jq '.[] | [.rule.security_severity_level, (((.fixed_at | fromdateiso8601) - (.created_at | fromdateiso8601)) / 86400 | floor)] | @tsv'\n\nhigh      3\ncritical  1\nmedium    12",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "asks",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "prints",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "escaped",
+        "template": "diagram",
+        "title": "Escaped findings feed back",
+        "items": [
+          "Production -> Escaped finding: pen test, bounty, runtime",
+          "Escaped finding -> Which stage missed it?",
+          "Which stage missed it? -> Pipeline control: add or tune"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "escaped",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "stage",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "tune",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "people",
+        "template": "bullets",
+        "title": "Champions and blame-free reporting",
+        "items": [
+          "**Champions**: a developer in each team",
+          "Count the teams that **have** one",
+          "**Trends** per team, not league tables",
+          "Track **dismissals** and reasons too"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "champion",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "Track",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "trends",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "dismissals",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Open alerts are falling fast, but false positive dismissals doubled. What do you do first?",
+        "items": [
+          "Report the drop as a clear improvement",
+          "Review the dismissal reasons with each team",
+          "Turn off the scanners with most dismissals",
+          "Switch to counting the total scans run"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Review",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Coverage**: scanning, pinning, OIDC",
+          "**Fix time** by severity, as a trend",
+          "Escaped findings become **new controls**",
+          "Champions and **blame-free** reporting"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "coverage",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "fix",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "escaped",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "champion",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Capstone brief: harden the pipeline end to end"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

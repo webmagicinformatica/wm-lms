@@ -1,0 +1,472 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-41c6825e184e",
+  "course_slug": "devsecops-secure-the-pipeline",
+  "course_url": "https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline",
+  "lesson_title": "Tight trust policies: subject claims, audiences and the any-repo mistake",
+  "course_title": "DevSecOps: Secure the Pipeline",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Tight trust policies: subject claims, audiences and the any-repo mistake",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/devsecops-secure-the-pipeline\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "devsecops-secure-the-pipeline-tight-trust-policies",
+    "title": "Tight trust policies: subject claims, audiences and the any-repo mistake",
+    "subtitle": "Make sure only one repository and one environment can assume your cloud role",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your deploy role has no stored keys anymore. A workflow proves who it is with a short-lived token, and the cloud lets it in. But which workflows, exactly, can get in?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The answer lives in a few lines of the role's trust policy. Get them right, and only one repository and one environment can use the role. Get them wrong, and almost anyone on GitHub can."
+      },
+      {
+        "id": "c1",
+        "scene": "claims",
+        "emo": "calm",
+        "text": "When a job has the id-token write permission, it can ask GitHub for an OIDC token. It's a signed JSON document, and its fields are called claims.",
+        "say": "When a job has the I D token write permission, it can ask GitHub for an O I D C token. It's a signed Jason document, and its fields are called claims."
+      },
+      {
+        "id": "c2",
+        "scene": "claims",
+        "emo": "calm",
+        "text": "Three claims matter most. The issuer says GitHub signed it. The audience, aud, says who the token is for. The subject, sub, names the repository and the context it ran in.",
+        "say": "Three claims matter most. The issuer says GitHub signed it. The audience, A U D, says who the token is for. The subject, sub, names the repository and the context it ran in."
+      },
+      {
+        "id": "c3",
+        "scene": "claims",
+        "emo": "calm",
+        "text": "Other claims carry the same facts as separate fields: repository, environment, the Git ref, and job_workflow_ref, which names the workflow file that defines the job.",
+        "say": "Other claims carry the same facts as separate fields: repository, environment, the Git ref, and job workflow ref, which names the workflow file that defines the job."
+      },
+      {
+        "id": "c4",
+        "scene": "claims",
+        "emo": "calm",
+        "text": "The cloud checks the signature, then compares these claims with your trust policy. If they match, the job gets short-lived credentials. If not, it's refused."
+      },
+      {
+        "id": "a1",
+        "scene": "aws",
+        "emo": "calm",
+        "text": "Here's a tight AWS trust policy. The principal is the GitHub OIDC provider you created in IAM, and the only action allowed is assume role with web identity.",
+        "say": "Here's a tight A W S trust policy. The principal is the GitHub O I D C provider you created in I A M, and the only action allowed is assume role with web identity."
+      },
+      {
+        "id": "a2",
+        "scene": "aws",
+        "emo": "calm",
+        "text": "The condition block does the real work. StringEquals means an exact match, with no wildcards.",
+        "say": "The condition block does the real work. String equals means an exact match, with no wildcards."
+      },
+      {
+        "id": "a3",
+        "scene": "aws",
+        "emo": "calm",
+        "text": "The audience must be sts dot amazonaws dot com, and the subject must be exactly repo, my-org slash octo-app, environment, production.",
+        "cap": "The audience must be sts.amazonaws.com, and the subject must be exactly repo:my-org/octo-app:environment:production.",
+        "say": "The audience must be S T S dot amazon A W S dot com, and the subject must be exactly repo, my org slash octo app, environment, production."
+      },
+      {
+        "id": "a4",
+        "scene": "aws",
+        "emo": "calm",
+        "text": "Think of a hotel key card. A good one opens one room on one floor, not every room in the building. This policy opens exactly one room."
+      },
+      {
+        "id": "e1",
+        "scene": "entra",
+        "emo": "calm",
+        "text": "Microsoft Entra ID does the same check with a federated credential. You add it to an app registration or a user-assigned managed identity."
+      },
+      {
+        "id": "e2",
+        "scene": "entra",
+        "emo": "calm",
+        "text": "It has three main fields. The issuer is GitHub's token address, and the subject is the same string you used for AWS.",
+        "say": "It has three main fields. The issuer is GitHub's token address, and the subject is the same string you used for A W S."
+      },
+      {
+        "id": "e3",
+        "scene": "entra",
+        "emo": "calm",
+        "text": "The audience is different: the usual value for Azure is api colon slash slash AzureADTokenExchange.",
+        "cap": "The audience is different: the usual value for Azure is api://AzureADTokenExchange.",
+        "say": "The audience is different: the usual value for Azure is A P I, colon, slash slash, Azure A D Token Exchange."
+      },
+      {
+        "id": "e4",
+        "scene": "entra",
+        "emo": "calm",
+        "text": "A standard federated credential compares the subject as an exact string. So each environment or branch needs its own credential."
+      },
+      {
+        "id": "m1",
+        "scene": "tight",
+        "emo": "calm",
+        "text": "Now the classic mistake. Some trust policies check only the audience, or match the subject with a wildcard."
+      },
+      {
+        "id": "m2",
+        "scene": "tight",
+        "emo": "calm",
+        "text": "Every workflow that talks to AWS asks for the same audience. So without a subject check, a workflow in any repository on GitHub, even one an attacker creates, can assume your role.",
+        "say": "Every workflow that talks to A W S asks for the same audience. So without a subject check, a workflow in any repository on GitHub, even one an attacker creates, can assume your role."
+      },
+      {
+        "id": "m3",
+        "scene": "tight",
+        "emo": "calm",
+        "text": "A pattern like repo, my-org, slash, star is narrower. But it still trusts every repository in your organization, including test repositories with weak reviews.",
+        "cap": "A pattern like repo:my-org/* is narrower. But it still trusts every repository in your organization, including test repositories with weak reviews.",
+        "say": "A pattern like repo, my org, slash, star is narrower. But it still trusts every repository in your organization, including test repositories with weak reviews."
+      },
+      {
+        "id": "m4",
+        "scene": "tight",
+        "emo": "calm",
+        "text": "Pinning to a branch is better. Pinning to an environment is better still, because environments can require reviewers and limit which branches may deploy."
+      },
+      {
+        "id": "m5",
+        "scene": "tight",
+        "emo": "calm",
+        "text": "A job that names an environment only starts after those rules pass. So use StringEquals with the full subject, and keep StringLike for a narrow pattern you can justify.",
+        "say": "A job that names an environment only starts after those rules pass. So use string equals with the full subject, and keep string like for a narrow pattern you can justify."
+      },
+      {
+        "id": "u1",
+        "scene": "custom",
+        "emo": "calm",
+        "text": "The default subject has one gap. It names the repository and the context, but not which workflow file ran."
+      },
+      {
+        "id": "u2",
+        "scene": "custom",
+        "emo": "calm",
+        "text": "You can change the subject format through the GitHub API, for a whole organization or for one repository. This call adds job_workflow_ref to the subject for one repository.",
+        "say": "You can change the subject format through the GitHub A P I, for a whole organization or for one repository. This call adds job workflow ref to the subject for one repository."
+      },
+      {
+        "id": "u3",
+        "scene": "custom",
+        "emo": "calm",
+        "text": "The second command reads the setting back. New subjects now end with the workflow path and ref, so update every trust policy for that repository at the same time, or role assumption fails."
+      },
+      {
+        "id": "x1",
+        "scene": "test",
+        "emo": "calm",
+        "text": "A trust policy is only as good as its tests, so try to break it. Print the decoded claims in a test job, never the raw token, and copy the exact subject."
+      },
+      {
+        "id": "x2",
+        "scene": "test",
+        "emo": "calm",
+        "text": "Then run a job without the environment. You should get an access denied error."
+      },
+      {
+        "id": "x3",
+        "scene": "test",
+        "emo": "calm",
+        "text": "Point a workflow in another repository at the same role, and run one on a pull request. Both should be refused."
+      },
+      {
+        "id": "x4",
+        "scene": "test",
+        "emo": "calm",
+        "text": "Finally, run the production job and watch it succeed. If anything else gets in, the policy is too loose."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your trust policy pins the subject to the main branch. Then you add the production environment to the deploy job. What happens when it runs?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Access is denied. Once a job names an environment, its subject ends with environment production instead of the branch, so the old condition no longer matches."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the cloud trusts the claims in the token, and the subject names the repository and the context."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Always check the audience and an exact subject. A missing or wildcard subject can let any repository in."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Pin production roles to an environment, customize the subject when you need the workflow too, and test by trying to break it."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at auditing pipeline identities: tracing which workflow used a role in CloudTrail and Entra sign-in logs, and reviewing token permissions.",
+        "say": "Next, we'll look at auditing pipeline identities: tracing which workflow used a role in Cloud Trail and Entra sign-in logs, and reviewing token permissions."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Tight trust policies: subject claims, audiences and the any-repo mistake",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "claims",
+        "template": "code",
+        "title": "What the token says",
+        "items": [
+          "**sub**: repository and context",
+          "**aud**: who the token is for"
+        ],
+        "code": "{\n  \"iss\": \"https://token.actions.githubusercontent.com\",\n  \"aud\": \"sts.amazonaws.com\",\n  \"sub\": \"repo:my-org/octo-app:environment:production\",\n\n  \"repository\": \"my-org/octo-app\",\n  \"environment\": \"production\",\n  \"ref\": \"refs/heads/main\",\n  \"job_workflow_ref\": \"my-org/octo-app/.github/workflows/deploy.yml@refs/heads/main\"\n}",
+        "language": "json",
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "issuer",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "repository",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "aws",
+        "template": "code",
+        "title": "A tight AWS trust policy",
+        "items": [
+          "**StringEquals**: exact match",
+          "Check **aud** and **sub**"
+        ],
+        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": { \"Federated\": \"arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com\" },\n    \"Action\": \"sts:AssumeRoleWithWebIdentity\",\n\n    \"Condition\": {\n      \"StringEquals\": {\n        \"token.actions.githubusercontent.com:aud\": \"sts.amazonaws.com\",\n        \"token.actions.githubusercontent.com:sub\": \"repo:my-org/octo-app:environment:production\"\n      }\n    }\n  }]\n}",
+        "language": "json",
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "principal",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "condition",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "entra",
+        "template": "bullets",
+        "title": "The same check in Entra ID",
+        "items": [
+          "**Issuer**: `https://token.actions.githubusercontent.com`",
+          "**Subject**: `repo:my-org/octo-app:environment:production`",
+          "**Audience**: `api://AzureADTokenExchange`",
+          "Subject must match **exactly**"
+        ],
+        "cues": [
+          {
+            "line": "e2",
+            "keyword": "issuer",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "subject",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "audience",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "exact",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "tight",
+        "template": "compare",
+        "title": "Too loose vs tight",
+        "items": [
+          "Too loose | Tight",
+          "No `sub` condition | An exact `sub` condition",
+          "`repo:my-org/*` | One named repository",
+          "Any branch or event | The production environment",
+          "StringLike with wildcards | StringEquals"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "mistake",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "pattern",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "environment",
+            "action": "show"
+          },
+          {
+            "line": "m5",
+            "keyword": "StringEquals",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "custom",
+        "template": "code",
+        "title": "Customizing the subject claim",
+        "items": [
+          "Organization or **repository** level",
+          "Update trust policies **together**"
+        ],
+        "code": "gh api --method PUT \\\n  repos/my-org/octo-app/actions/oidc/customization/sub \\\n  -F use_default=false \\\n  -f 'include_claim_keys[]=repo' \\\n  -f 'include_claim_keys[]=context' \\\n  -f 'include_claim_keys[]=job_workflow_ref'\n\ngh api repos/my-org/octo-app/actions/oidc/customization/sub",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "u2",
+            "keyword": "call",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "second",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "test",
+        "template": "bullets",
+        "title": "Test it by trying to break it",
+        "items": [
+          "No environment: **denied**",
+          "Another repository: **denied**",
+          "Pull request run: **denied**",
+          "Production job: **succeeds**"
+        ],
+        "cues": [
+          {
+            "line": "x2",
+            "keyword": "without",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "another",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "x4",
+            "keyword": "succeed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your trust policy pins sub to the main branch. You add environment: production to the job. What happens?",
+        "items": [
+          "It works, because the job still runs on main",
+          "Denied, because the subject now names the environment",
+          "It works, because AWS ignores the subject here",
+          "Denied, because the audience becomes production"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "denied",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "The **subject** names repository and context",
+          "Check **aud** and an **exact sub**",
+          "Pin production to an **environment**",
+          "**Test** by trying to break it"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "subject",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "audience",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "environment",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "test",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Auditing pipeline identities"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}
