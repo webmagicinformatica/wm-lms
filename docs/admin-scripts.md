@@ -29,3 +29,8 @@ A run may take up to 40 minutes; every script is safe to run again.
 | `site_stats` | Prints site statistics | none |
 | `self_paced_mode` | Self-paced wording and settings | none |
 | `create_ai_blog_posts`, `create_docker_zero_to_pro`, `tidy_footer_links`, `backfill_newsletter_from_enrollments` | One-off content/data scripts | none |
+
+## claim_video_lessons
+
+`claim_video_lessons <slug> [<slug> ...]`: claims every lesson of these courses that still needs a video (7-day
+claim), so the renderer's uploads are accepted. Needed after `tools.curriculum assign-ids`; re-run if a claim lapses.

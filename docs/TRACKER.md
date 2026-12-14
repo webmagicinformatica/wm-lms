@@ -164,7 +164,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P9-25 | done | Decision (owner, 14 Dec): the pilot replace was refused by 17 learner lesson-progress rows on old lessons; back them up and clear them. New `import_course_outline --clear-progress` (with `--replace`): saves those rows in the backup, deletes them, then replaces; every other learner record still refuses (#167) | Admin script | Claude |
 | P9-24 | done | Removed the 150 Python wheel files committed to the repo root by mistake in #162 (unreferenced) (#165) | Repo | Claude |
 | P9-26 | blocked | Course writing for all courses (owner: "All", Batch API, pause after 10): 7 courses done and live as Coming soon (#166, #168–#173, about US$98); the Anthropic API spend limit stopped the rest. 50 courses pending, listed with the resume steps in `docs/curriculum-resume.md`; driver `tools/curriculum/wave.py`. Waits on Y-32 | Content | Claude |
-| P9-27 | in_progress | Videos for the 7 written courses: 429 English jobs sent to the renderer without hold (owner, 14 Dec: "let's create videos for them"), renderer #14; the daily run renders them | Video | Claude |
+| P9-27 | in_progress | Videos for the 7 written courses: 429 English jobs sent to the renderer without hold (owner, 14 Dec: "let's create videos for them"), renderer #14; the daily run renders them. First two runs (14 Dec) rendered but every upload was refused: the lessons were never claimed; fixed with the admin script `claim_video_lessons` | Video | Claude |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
 
 ## Phase 8 · AI course studio (owner: "click New course, it creates everything")
