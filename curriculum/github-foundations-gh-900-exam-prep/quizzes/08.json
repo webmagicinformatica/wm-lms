@@ -1,0 +1,116 @@
+{
+  "section": "Project management with GitHub",
+  "title": "Project management with GitHub: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team still has an old Projects (classic) board and is moving to the current GitHub Projects. Which difference should the team expect?",
+      "options": [
+        "Current Projects replace issues with cards that live only on the board",
+        "Current Projects can only hold issues from a single repository",
+        "Current Projects add custom fields and table, board and roadmap views",
+        "Current Projects need a GitHub Actions workflow file to move any item"
+      ],
+      "correct_index": 2,
+      "explanation": "Current Projects show the same items in table, board and roadmap layouts with custom fields, and they can pull in issues and pull requests from many repositories. Projects (classic) was mainly a kanban board, and it has been sunset for most accounts. The single-repository limit is the tempting wrong option, but it is not true of the current Projects."
+    },
+    {
+      "question": "During a planning session you capture an idea in your project as a draft issue. What is true about it until you convert it?",
+      "options": [
+        "It exists only in the project and has no repository or issue number",
+        "It is deleted automatically if nobody converts it within a week",
+        "It appears in the repository's Issues tab with a Draft label",
+        "It is created in the repository but hidden from readers without write access"
+      ],
+      "correct_index": 0,
+      "explanation": "A draft issue lives only inside the project. It becomes a real issue, with a repository and a number, only when you convert it. It does not appear in any repository's Issues tab before then."
+    },
+    {
+      "question": "You want each project item to carry a story-point estimate that you can sort and filter by value, for example items larger than 5. Which custom field type fits?",
+      "options": [
+        "A text field",
+        "A number field",
+        "An iteration field",
+        "A single select field"
+      ],
+      "correct_index": 1,
+      "explanation": "A number field stores numeric values, so you can sort items and compare them by size. A text field could hold the digits, but it treats them as text, so value comparisons do not work as expected."
+    },
+    {
+      "question": "Your team works in two-week sprints and wants the project to know which sprint each item belongs to and when each sprint starts and ends. What should you add?",
+      "options": [
+        "A single select field listing the sprint names",
+        "A new milestone in each repository for every sprint",
+        "A date field set to each item's due date",
+        "An iteration field with a two-week duration"
+      ],
+      "correct_index": 3,
+      "explanation": "An iteration field defines repeating time boxes with a start date and a duration, which is exactly how sprints work. A single select field could list sprint names, but it has no dates, so the project cannot tell which sprint is current."
+    },
+    {
+      "question": "Your manager wants to see project items laid out along a timeline by their target dates. Which layout should you set up?",
+      "options": [
+        "A board layout grouped by the Status field",
+        "A roadmap layout driven by a date field",
+        "A table layout sorted by the Priority field",
+        "A board layout with one column per assignee"
+      ],
+      "correct_index": 1,
+      "explanation": "The roadmap layout places items on a timeline using a date or iteration field. A board groups items into columns, such as by Status, and a table is a spreadsheet-style list; neither shows a timeline."
+    },
+    {
+      "question": "You want an issue in your project to move to Done as soon as the issue is closed, without writing any code. What do you use?",
+      "options": [
+        "A GitHub Actions workflow file in .github/workflows",
+        "The project's built-in Item closed workflow",
+        "A milestone that closes itself on its due date",
+        "A repository ruleset that updates the Status field"
+      ],
+      "correct_index": 1,
+      "explanation": "Projects include built-in workflows, such as setting the status to Done when an item is closed or a pull request is merged, and you turn them on in the project settings. A GitHub Actions workflow could automate this too, but it means writing YAML, which the built-in workflow avoids."
+    },
+    {
+      "question": "You turn on the auto-add workflow for gh900-portfolio with the filter is:issue. Older open issues that nobody has touched since then do not appear in the project. Why?",
+      "options": [
+        "It only acts on items created or updated after you enable it",
+        "It runs once a week, so the issues will appear later",
+        "It only works for repositories owned by an organization",
+        "It only adds pull requests unless the filter also includes a label"
+      ],
+      "correct_index": 0,
+      "explanation": "Auto-add reacts to items that are created or updated after you enable it and that match its filter, so you add existing issues to the project yourself. It does work on personal repositories, so the organization-only option is wrong."
+    },
+    {
+      "question": "You want a chart that shows how much project work has been completed over time compared with the total scope. Where do you build it?",
+      "options": [
+        "In the repository's Insights tab, under Contributors",
+        "In the repository's Insights tab, under Pulse",
+        "In the project's Insights, as a burn-up chart",
+        "On the milestone page, using its progress bar"
+      ],
+      "correct_index": 2,
+      "explanation": "Project Insights lets you create charts from project data, and a burn-up chart shows completed work against total scope over time. A milestone's progress bar only shows the current share of closed items, not how it changed over time."
+    },
+    {
+      "question": "Your team plans a v2.0 release in one repository. It has a fixed due date, and the team wants a simple progress bar of closed versus open issues. Which tool fits best?",
+      "options": [
+        "A pinned issue that lists the release work",
+        "A label named v2.0 on each issue",
+        "An iteration field in a project",
+        "A milestone in that repository"
+      ],
+      "correct_index": 3,
+      "explanation": "A milestone groups a repository's issues and pull requests towards one dated goal and shows a progress bar. Iterations are repeating time boxes, such as sprints, inside a project, so they suit recurring cycles rather than a single dated release."
+    },
+    {
+      "question": "Contributors want to find all documentation-related issues and pull requests in a repository. No dates or schedules are involved. Which tool is the right fit?",
+      "options": [
+        "A documentation label on those items",
+        "A separate project used only for documentation",
+        "An iteration reserved for documentation tasks",
+        "A milestone named Documentation with a due date"
+      ],
+      "correct_index": 0,
+      "explanation": "Labels categorise work by type or area, and anyone can filter issues and pull requests by them, with no dates attached. A milestone is built around a dated goal, which this need does not have."
+    }
+  ]
+}

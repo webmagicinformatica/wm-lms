@@ -1,0 +1,116 @@
+{
+  "section": "The GitHub community: open source and InnerSource",
+  "title": "The GitHub community: open source and InnerSource: Section Quiz",
+  "questions": [
+    {
+      "question": "You want to contribute to a public project where you have no write access. You need your own copy on GitHub that you can push branches to. What should you create?",
+      "options": [
+        "A new branch inside the original repository",
+        "A local clone of the original repository",
+        "A new repository made from the project's template",
+        "A fork of the repository under your account"
+      ],
+      "correct_index": 3,
+      "explanation": "A fork is a copy of the repository on GitHub under your account, so you can push branches to it and later open a pull request upstream. A clone is only a copy on your own machine, and you still could not push to the original without write access."
+    },
+    {
+      "question": "Your fork's main branch is several commits behind the original project, and you have made no changes to main yourself. What is the quickest way to bring it up to date in the GitHub web UI?",
+      "options": [
+        "Use Sync fork on your fork's page and update the branch",
+        "Open a pull request from your fork into upstream main",
+        "Star the upstream repository so GitHub tracks its changes",
+        "Watch the upstream repository with all activity enabled"
+      ],
+      "correct_index": 0,
+      "explanation": "Sync fork on your fork's page pulls the new commits from the upstream branch into your fork. A pull request from your fork to upstream goes the wrong way: it proposes your changes to the original project instead of bringing theirs to you."
+    },
+    {
+      "question": "You have pushed a branch called fix-typo to your fork. How do you propose this change to the original project?",
+      "options": [
+        "Open an issue on the upstream repository that links to your branch commits",
+        "Push the branch straight to the upstream repository's default branch",
+        "Open a pull request with upstream as base and your fork's branch as head",
+        "Open a pull request with your fork as base and the upstream branch as head"
+      ],
+      "correct_index": 2,
+      "explanation": "In the upstream pull request flow, the base is the branch in the original repository that should receive the change, and the head is your branch in your fork. Swapping base and head would propose the upstream code into your fork instead."
+    },
+    {
+      "question": "A large company wants any team to be able to propose fixes to another team's code through pull requests, with the code visible only to its own employees. What is this approach called?",
+      "options": [
+        "InnerSource, using open source practices inside the company",
+        "Open source, releasing the code publicly under a permissive license",
+        "Outsourcing, paying an outside vendor to maintain the code",
+        "Trunk-based development, with every team on one main branch"
+      ],
+      "correct_index": 0,
+      "explanation": "InnerSource applies open source practices, such as open contribution through pull requests, inside a company using repositories only its staff can see. Open source is tempting, but it means publishing the code publicly, which the company does not want here."
+    },
+    {
+      "question": "A company on GitHub Enterprise wants a repository that every member of its enterprise can read, while nobody outside the enterprise can see it. Which visibility fits?",
+      "options": [
+        "Internal, visible to members of the enterprise",
+        "Secret, hidden from search but open by link",
+        "Public, visible to everyone on the internet",
+        "Private, visible only to people you grant access"
+      ],
+      "correct_index": 0,
+      "explanation": "Internal visibility makes a repository visible to members of the enterprise but not to the public. Private would also hide it from outsiders, but each person or team would need to be granted access, so not every employee could read it by default."
+    },
+    {
+      "question": "A maintainer wants a Sponsor button on their repository that links to their GitHub Sponsors profile. What should they add to the repository?",
+      "options": [
+        "A sponsorship section added to the CONTRIBUTING.md file",
+        "A FUNDING.yml file in the repository's .github folder",
+        "A sponsor label applied to the repository's open issues",
+        "A SPONSORS.md file in the root of the repository"
+      ],
+      "correct_index": 1,
+      "explanation": "A FUNDING.yml file in the .github folder lists the maintainer's funding links, and GitHub shows a Sponsor button on the repository. CONTRIBUTING.md explains how to contribute, but GitHub does not read funding links from it."
+    },
+    {
+      "question": "You created a public repository called my-profile with a README.md file, but nothing appears on your GitHub profile page. What should you change?",
+      "options": [
+        "Mark the repository as a template in its settings page",
+        "Upgrade to a paid plan so profile READMEs are enabled",
+        "Move the README into a .github folder in the repository",
+        "Rename the repository to exactly match your username"
+      ],
+      "correct_index": 3,
+      "explanation": "GitHub shows a profile README only from a public repository named exactly after your username, with README.md in its root. A paid plan is not needed, because profile READMEs work on a free account."
+    },
+    {
+      "question": "You want your repository to show up when people browse projects about a subject through Explore and topic pages. What should you add?",
+      "options": [
+        "A subject heading in the CONTRIBUTING.md file",
+        "A milestone named after the subject",
+        "Topics in the repository's About panel",
+        "Labels on the repository's open issues"
+      ],
+      "correct_index": 2,
+      "explanation": "Topics set in the About panel tag a repository by subject, and topic pages and Explore use them to help people find projects. Issue labels only categorise work inside one repository, so they do not make the repository itself easier to discover."
+    },
+    {
+      "question": "Your team wants a ready-made action to use in its workflows and wants to know that GitHub has verified who published it. Where should you look, and for what?",
+      "options": [
+        "Explore trending repositories and pick the most starred one",
+        "GitHub Marketplace and check the verified creator badge",
+        "The Insights tab and check the list of contributors",
+        "GitHub Sponsors profiles and check the funding goals"
+      ],
+      "correct_index": 1,
+      "explanation": "GitHub Marketplace lists actions and apps that extend GitHub, and the verified creator badge shows that GitHub has verified the publisher. Stars on Explore show popularity, not a verified publisher identity."
+    },
+    {
+      "question": "A maintainer wants first-time contributors to find small, well-scoped tasks easily. What is the usual way to do this on GitHub?",
+      "options": [
+        "Lock the issues so that only collaborators can comment",
+        "Add the good first issue label to suitable issues",
+        "Convert the issues into discussions in a Q&A category",
+        "Pin the issues to the top of the repository's issue list"
+      ],
+      "correct_index": 1,
+      "explanation": "The good first issue label marks approachable tasks, and newcomers search for it when looking for a first contribution. Pinning makes a few issues more visible, but it does not tell newcomers which tasks suit beginners."
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-c8e36fc840b5",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Navigating a repository: files, history, blame and search",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Navigating a repository: files, history, blame and search | GitHub Foundations (GH-900) Exam Prep",
+    "description": "You will see how to move around a GitHub repository quickly: the file view, raw view, history and blame, and how blame leads from a line to its commit and pull request. You will also learn the file finder and keyboard shortcuts, why permalinks keep shared links stable, the basics of code search qualifiers and what the About panel tells you.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHub #GH900 #WebMagicInformatica",
+    "tags": [
+      "GitHub blame",
+      "GitHub permalink",
+      "GitHub code search",
+      "GitHub keyboard shortcuts",
+      "GitHub file finder",
+      "GitHub repository About topics",
+      "navigating a GitHub repository",
+      "GH-900 exam prep",
+      "GitHub Foundations",
+      "GitHub basics",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-foundations-gh-900-exam-prep-navigating-a-repository",
+    "title": "Navigating a repository: files, history, blame and search",
+    "subtitle": "Find any file, change or line of code quickly",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A teammate sends you a message: the login page broke, and the cause is somewhere in the auth code. The repository has hundreds of files. Where do you start?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You can find the file, the line, the change and the reason behind it in a few minutes, all from your browser. Here's how."
+      },
+      {
+        "id": "f1",
+        "scene": "files",
+        "emo": "calm",
+        "text": "Click any file in a repository and you get the file view. Code appears with line numbers and colour, and Markdown files are rendered, with a toggle to see the source."
+      },
+      {
+        "id": "f2",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The Raw button opens the plain file with nothing added. It's useful when you want to download the file or read it from a script."
+      },
+      {
+        "id": "f3",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The History button lists every commit that changed this one file, newest first. Click a commit to see exactly what it changed."
+      },
+      {
+        "id": "f4",
+        "scene": "files",
+        "emo": "calm",
+        "text": "And the Blame button puts a commit next to each line, showing who last changed it, when, and in which commit."
+      },
+      {
+        "id": "b1",
+        "scene": "blame",
+        "emo": "calm",
+        "text": "Blame is how you go from a line to its story. Say line forty of the login file looks wrong. Switch to Blame, and beside it you see the last commit that touched it.",
+        "cap": "Blame is how you go from a line to its story. Say line 40 of the login file looks wrong. Switch to Blame, and beside it you see the last commit that touched it."
+      },
+      {
+        "id": "b2",
+        "scene": "blame",
+        "emo": "calm",
+        "text": "Click that commit to see the full change: every file and line it added or removed, with its message."
+      },
+      {
+        "id": "b3",
+        "scene": "blame",
+        "emo": "calm",
+        "text": "If the change came through a pull request, the commit page links to it, so you can read the review and the reason for the change."
+      },
+      {
+        "id": "b4",
+        "scene": "blame",
+        "emo": "calm",
+        "text": "Blame shows only the last change to each line. If that was a small formatting fix, view blame before that commit and keep stepping back."
+      },
+      {
+        "id": "b5",
+        "scene": "blame",
+        "emo": "calm",
+        "text": "Keep blame and history apart. History lists every commit that changed the file. Blame shows the last change to each line."
+      },
+      {
+        "id": "k1",
+        "scene": "keys",
+        "emo": "calm",
+        "text": "Clicking through folders is slow. On a repository page, press the t key to open the file finder, then type part of a file name, like login.",
+        "say": "Clicking through folders is slow. On a repository page, press the T key to open the file finder, then type part of a file name, like login."
+      },
+      {
+        "id": "k2",
+        "scene": "keys",
+        "emo": "calm",
+        "text": "The list narrows as you type, and Enter opens the file."
+      },
+      {
+        "id": "k3",
+        "scene": "keys",
+        "emo": "calm",
+        "text": "Press the question mark key on any page to see the shortcuts that work there. You don't need to memorise them, because the list is always one key away."
+      },
+      {
+        "id": "k4",
+        "scene": "keys",
+        "emo": "calm",
+        "text": "Two more are worth knowing. The forward slash key jumps to the search bar, and the y key turns the file address into a permalink.",
+        "say": "Two more are worth knowing. The forward slash key jumps to the search bar, and the Y key turns the file address into a permalink."
+      },
+      {
+        "id": "p1",
+        "scene": "permalink",
+        "emo": "calm",
+        "text": "Now you want to share those lines with your teammate. Click the line number for line forty, then hold Shift and click line forty five. The address now ends with that range.",
+        "cap": "Now you want to share those lines with your teammate. Click the line number for line 40, then hold Shift and click line 45. The address now ends with that range."
+      },
+      {
+        "id": "p2",
+        "scene": "permalink",
+        "emo": "calm",
+        "text": "But that link points at the main branch. When someone edits the file, the lines move, and your link shows different code."
+      },
+      {
+        "id": "p3",
+        "scene": "permalink",
+        "emo": "calm",
+        "text": "A permalink fixes that. It uses a commit ID instead of the branch name, so it always shows the exact code you saw. Press y, or choose Copy permalink from the line menu.",
+        "say": "A permalink fixes that. It uses a commit I D instead of the branch name, so it always shows the exact code you saw. Press Y, or choose Copy permalink from the line menu."
+      },
+      {
+        "id": "s1",
+        "scene": "search",
+        "emo": "calm",
+        "text": "What if you only know a function name, not the file? Use code search. Click the search bar at the top of any page and type your query."
+      },
+      {
+        "id": "s2",
+        "scene": "search",
+        "emo": "calm",
+        "text": "Qualifiers narrow it down. The repo qualifier limits the search to one repository, path limits it to a folder, and quotes match the exact text."
+      },
+      {
+        "id": "s3",
+        "scene": "search",
+        "emo": "calm",
+        "text": "The org qualifier searches every repository in an organization, and language keeps only files in one language."
+      },
+      {
+        "id": "s4",
+        "scene": "search",
+        "emo": "calm",
+        "text": "You need to be signed in to use code search, and it searches the default branch. Check the documentation for the full list of qualifiers and the current limits."
+      },
+      {
+        "id": "a1",
+        "scene": "about",
+        "emo": "calm",
+        "text": "Before you open any file, look at the About panel on the right of the repository's main page. It's the quickest way to learn what a project is."
+      },
+      {
+        "id": "a2",
+        "scene": "about",
+        "emo": "calm",
+        "text": "It holds a short description and a website link, often the project's documentation or home page."
+      },
+      {
+        "id": "a3",
+        "scene": "about",
+        "emo": "calm",
+        "text": "It also holds topics, short tags like python or devops. Click a topic to find other public repositories with the same tag.",
+        "say": "It also holds topics, short tags like python or dev ops. Click a topic to find other public repositories with the same tag."
+      },
+      {
+        "id": "a4",
+        "scene": "about",
+        "emo": "calm",
+        "text": "As the repository owner, you edit all three with the gear icon next to About."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You want to send a teammate lines forty to forty five of a file, and the link must show the same code next month. What do you share?",
+        "cap": "Quick question. You want to send a teammate lines 40 to 45 of a file, and the link must show the same code next month. What do you share?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "A permalink. It contains the commit ID, so later edits on the main branch can't change what the link shows.",
+        "say": "A permalink. It contains the commit I D, so later edits on the main branch can't change what the link shows."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, every file has four ways to look at it: the file view, raw, history and blame."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Blame leads from a line to its commit and its pull request, and the t key finds any file fast.",
+        "say": "Blame leads from a line to its commit and its pull request, and the T key finds any file fast."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Permalinks keep shared links on the same code. Code search and the About panel tell you where things are and what the project is for."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at community health files and repository insights."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Navigating a repository: files, history, blame and search",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "files",
+        "template": "bullets",
+        "title": "Four ways to look at a file",
+        "items": [
+          "**File view**: readable and rendered",
+          "**Raw**: the plain file, nothing added",
+          "**History**: every commit that changed it",
+          "**Blame**: the last change to each line"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "view",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "Raw",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "History",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "Blame",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "blame",
+        "template": "diagram",
+        "title": "From a line to its story",
+        "items": [
+          "Suspicious line -> Blame: who and when",
+          "Blame -> Commit: the full change",
+          "Commit -> Pull request: the discussion"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "touched",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "full",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "pull",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "keys",
+        "template": "bullets",
+        "title": "Move with the keyboard",
+        "items": [
+          "`t` opens the **file finder**",
+          "`?` lists **all shortcuts**",
+          "`/` jumps to the **search bar**",
+          "`y` turns the address into a **permalink**"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "finder",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "question",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "slash",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "permalink",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "permalink",
+        "template": "code",
+        "title": "Branch links vs permalinks",
+        "items": [
+          "Click a line number, **Shift**-click another",
+          "Line menu: **Copy permalink**"
+        ],
+        "code": "# Branch link: can drift as main changes\nhttps://github.com/my-org/octo-app/blob/main/src/login.js#L40-L45\n\n# Permalink: pinned to one commit\nhttps://github.com/my-org/octo-app/blob/4e1c2b7a9f3d5e6081a2b3c4d5e6f7a8b9c0d1e2/src/login.js#L40-L45",
+        "language": "text",
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "commit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "search",
+        "template": "code",
+        "title": "Code search basics",
+        "items": [
+          "Searches the **default branch**",
+          "**Sign in** to search code"
+        ],
+        "code": "# Exact text in one repository, under src/\nrepo:my-org/octo-app path:src/ \"validateToken\"\n\n# Any JavaScript file in the organization\norg:my-org language:javascript validateToken",
+        "language": "text",
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "repo",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "org",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "template": "bullets",
+        "title": "The About panel",
+        "items": [
+          "A short **description**",
+          "A **website** link",
+          "**Topics** for discovery",
+          "Edit with the **gear** icon"
+        ],
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "description",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "website",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "topics",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "gear",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You share lines 40 to 45 and the link must show the same code next month. What do you share?",
+        "items": [
+          "A link to the file on the main branch",
+          "A permalink that includes the commit ID",
+          "A link to the file's history page",
+          "A raw link to the file on main"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "permalink",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "File view, **Raw**, **History** and **Blame**",
+          "Blame leads to the **commit** and pull request",
+          "`t` opens the **file finder**",
+          "**Permalinks** pin a link to one commit",
+          "**Code search** and the **About** panel"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "four",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Blame",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "finds",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Permalinks",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "search",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: community health files and repository insights"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,510 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-5458af7b293b",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "How certification exams work: formats, scoring and booking",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "How certification exams work: formats, scoring and booking | GitHub Foundations (GH-900) Exam Prep",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-exam-how-certification-exams-work",
+    "title": "How certification exams work: formats, scoring and booking",
+    "subtitle": "Question types, scaled scores, delivery options and retakes",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've decided to get certified. You open the exam page, and it's full of terms like scaled score, proctored delivery and retake policy."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Before you study a single topic, it helps to know how the exam itself works, so nothing on the day surprises you."
+      },
+      {
+        "id": "c1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "A certification exam is a timed, supervised test of what a vendor says a role should know."
+      },
+      {
+        "id": "c2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "The questions come from a published exam guide, a list of skills and topics, so you can see in advance what's in scope."
+      },
+      {
+        "id": "c3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "At the end you get a pass or fail result, and usually a score report that shows how you did in each area."
+      },
+      {
+        "id": "c4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Timing, scoring and retakes are set by the vendor and the testing company it works with. They differ and they change, so the official exam page is always your source."
+      },
+      {
+        "id": "y1",
+        "scene": "types",
+        "emo": "calm",
+        "text": "Most exams mix several question types. The most common is multiple choice, where exactly one option is right."
+      },
+      {
+        "id": "y2",
+        "scene": "types",
+        "emo": "calm",
+        "text": "A multiple response question asks you to choose two or more. Read the instruction carefully, because it tells you how many to pick."
+      },
+      {
+        "id": "y3",
+        "scene": "types",
+        "emo": "calm",
+        "text": "Drag and drop questions ask you to match items, or to put steps in the right order."
+      },
+      {
+        "id": "y4",
+        "scene": "types",
+        "emo": "calm",
+        "text": "Some exams use case studies, a longer scenario with several questions. Others use a series of yes or no statements, and you may not be able to go back once you move on."
+      },
+      {
+        "id": "y5",
+        "scene": "types",
+        "emo": "calm",
+        "text": "A few exams include hands-on labs in a live environment. The exam page lists which types to expect."
+      },
+      {
+        "id": "s1",
+        "scene": "scoring",
+        "emo": "calm",
+        "text": "Scoring is where most people get confused. First, your answers are marked and turned into raw points."
+      },
+      {
+        "id": "s2",
+        "scene": "scoring",
+        "emo": "calm",
+        "text": "Different people get different sets of questions, called exam forms, and some forms are a little harder than others."
+      },
+      {
+        "id": "s3",
+        "scene": "scoring",
+        "emo": "calm",
+        "text": "So the points are converted to a scaled score. The scale is the same for every form, which keeps the result fair whatever form you got."
+      },
+      {
+        "id": "s4",
+        "scene": "scoring",
+        "emo": "calm",
+        "text": "Your scaled score is then compared with a fixed passing mark on that scale. That's why the passing mark is not a percentage of questions answered correctly."
+      },
+      {
+        "id": "s5",
+        "scene": "scoring",
+        "emo": "calm",
+        "text": "Many exams also include a few unscored questions that the vendor is testing for future use. You can't tell which ones they are, so give every question your best answer."
+      },
+      {
+        "id": "d1",
+        "scene": "delivery",
+        "emo": "calm",
+        "text": "You can usually take the exam in one of two ways. Online proctored means you sit it at home or at work, while a remote proctor watches through your webcam."
+      },
+      {
+        "id": "d2",
+        "scene": "delivery",
+        "emo": "calm",
+        "text": "You show your ID and your room, and your desk must be clear. You also run a system test in advance to check your computer, camera and connection.",
+        "say": "You show your I D and your room, and your desk must be clear. You also run a system test in advance to check your computer, camera and connection."
+      },
+      {
+        "id": "d3",
+        "scene": "delivery",
+        "emo": "calm",
+        "text": "A test centre handles the computer, the room and the connection for you, so there are fewer setup risks. You just travel there and arrive early."
+      },
+      {
+        "id": "d4",
+        "scene": "delivery",
+        "emo": "calm",
+        "text": "If you need extra time or other support, ask the vendor for accommodations before you book."
+      },
+      {
+        "id": "b1",
+        "scene": "booking",
+        "emo": "calm",
+        "text": "Here's how booking usually goes. Asha wants to take an exam next month."
+      },
+      {
+        "id": "b2",
+        "scene": "booking",
+        "emo": "calm",
+        "text": "She signs in to the vendor's certification profile and checks that her name matches her ID exactly. A mismatch can stop her on exam day.",
+        "say": "She signs in to the vendor's certification profile and checks that her name matches her I D exactly. A mismatch can stop her on exam day."
+      },
+      {
+        "id": "b3",
+        "scene": "booking",
+        "emo": "calm",
+        "text": "From the official exam page she chooses to schedule, and she's passed to the testing provider."
+      },
+      {
+        "id": "b4",
+        "scene": "booking",
+        "emo": "calm",
+        "text": "She picks online delivery, runs the system test that same day, and chooses a time when her home is quiet."
+      },
+      {
+        "id": "b5",
+        "scene": "booking",
+        "emo": "calm",
+        "text": "She gets a confirmation email, and she reads the rescheduling and cancellation rules now, not the night before."
+      },
+      {
+        "id": "x1",
+        "scene": "retakes",
+        "emo": "calm",
+        "text": "Not passing the first time is common, and every vendor has a retake policy."
+      },
+      {
+        "id": "x2",
+        "scene": "retakes",
+        "emo": "calm",
+        "text": "Usually there's a waiting period before you can try again, and it can get longer after several attempts in a row."
+      },
+      {
+        "id": "x3",
+        "scene": "retakes",
+        "emo": "calm",
+        "text": "Each retake normally needs a new fee or a voucher. Check the current policy and pricing page, because both change."
+      },
+      {
+        "id": "x4",
+        "scene": "retakes",
+        "emo": "calm",
+        "text": "Most useful of all, the score report shows your weaker areas. That becomes your plan for the next attempt."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A friend says the passing mark is simply the percentage of questions you need to get right. What's closer to the truth?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The second option. Raw points are converted to a scaled score first, so the passing mark is a point on that scale, not a fixed percentage of questions."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, exams mix question types, and each instruction tells you how many answers to pick."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Raw points become a scaled score, which is compared with a fixed passing mark."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You choose online or a test centre, and a retake policy sets waits and fees. The official exam page has the current rules."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you book anything, open your exam's official page and read its scoring, delivery and retake sections once, from start to end."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "How certification exams work: formats, scoring and booking",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What a certification exam is",
+        "items": [
+          "A **timed**, supervised test",
+          "Questions based on a published **exam guide**",
+          "A **pass or fail** result and a score report",
+          "Rules set by the **vendor** and its testing partner"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "timed",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "guide",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "pass",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "vendor",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "types",
+        "template": "bullets",
+        "title": "Question types you may see",
+        "items": [
+          "**Multiple choice**: one right answer",
+          "**Multiple response**: choose two or more",
+          "**Drag and drop**: match or order",
+          "**Case studies** and yes or no series",
+          "Some exams add hands-on **labs**"
+        ],
+        "cues": [
+          {
+            "line": "y1",
+            "keyword": "multiple",
+            "action": "show"
+          },
+          {
+            "line": "y2",
+            "keyword": "response",
+            "action": "show"
+          },
+          {
+            "line": "y3",
+            "keyword": "Drag",
+            "action": "show"
+          },
+          {
+            "line": "y4",
+            "keyword": "case",
+            "action": "show"
+          },
+          {
+            "line": "y5",
+            "keyword": "labs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "scoring",
+        "template": "diagram",
+        "title": "From answers to a result",
+        "items": [
+          "Your answers -> Raw points",
+          "Raw points -> Scaled score: converted",
+          "Scaled score -> Pass or fail: vs passing mark",
+          "Unscored questions"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "raw",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "converted",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "compared",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "unscored",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "delivery",
+        "template": "compare",
+        "title": "Online proctored or test centre",
+        "items": [
+          "Online proctored | Test centre",
+          "Your own room and computer | A managed computer",
+          "Webcam, ID and room check | ID check at the desk",
+          "Run a system test first | Travel and arrive early",
+          "Noise and connection risks | Fewer setup risks"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "home",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "ID",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "system",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "fewer",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "booking",
+        "template": "diagram",
+        "title": "Example: Asha books her exam",
+        "items": [
+          "Asha -> Certification profile: name matches ID",
+          "Certification profile -> Exam page: schedule",
+          "Exam page -> Testing provider: online, system test",
+          "Testing provider -> Confirmation: read the rules"
+        ],
+        "cues": [
+          {
+            "line": "b2",
+            "keyword": "profile",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "schedule",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "online",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "confirmation",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "retakes",
+        "template": "bullets",
+        "title": "If you don't pass",
+        "items": [
+          "A **waiting period** before the next attempt",
+          "Waits can grow after **repeated** attempts",
+          "A retake usually means a **new fee**",
+          "Use the **score report** to plan"
+        ],
+        "cues": [
+          {
+            "line": "x2",
+            "keyword": "waiting",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "longer",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "fee",
+            "action": "show"
+          },
+          {
+            "line": "x4",
+            "keyword": "report",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Is the passing mark the percentage of questions you must get right?",
+        "items": [
+          "Yes, it is exactly that percentage",
+          "Raw points are converted to a scale first",
+          "Only the final section of the exam counts",
+          "The mark changes depending on the day"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Raw",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Read each question's **instructions**",
+          "Raw points become a **scaled score**",
+          "Online proctored or **test centre**",
+          "Retakes have **waits** and fees"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "types",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "scaled",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "online",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "retake",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

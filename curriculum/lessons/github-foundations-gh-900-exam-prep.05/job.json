@@ -1,0 +1,510 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-a7d08a7fd42f",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Linking work: closing keywords, cross-references and saved replies",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Linking work: closing keywords, cross-references and saved replies",
+    "description": "You will understand how closing keywords such as closes, fixes and resolves link a pull request to an issue, and why the issue only closes when the pull request merges into the default branch. You will also see how the Development section creates a branch from an issue, how cross-references point to work in other repositories, and how saved replies spare you from retyping common answers.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHub #GH900 #WebMagicInformatica",
+    "tags": [
+      "GitHub closing keywords",
+      "link pull request to issue",
+      "GitHub cross-references",
+      "GitHub saved replies",
+      "GitHub Development panel",
+      "create branch from issue",
+      "GH-900 exam prep",
+      "GitHub Foundations",
+      "GitHub collaboration",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-foundations-gh-900-exam-prep-linking-work",
+    "title": "Linking work: closing keywords, cross-references and saved replies",
+    "subtitle": "Let finished work close its own issues, and stop retyping the same answers",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You merge a pull request that fixes a bug. A week later, someone asks why the bug report is still open. Nobody closed it, because nobody remembered it was there."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "GitHub can do that work for you. You'll see how to link issues and pull requests so work closes itself, and how to reuse answers you type again and again."
+      },
+      {
+        "id": "k1",
+        "scene": "keywords",
+        "emo": "calm",
+        "text": "The simplest link is a closing keyword. GitHub recognises close, fix and resolve, plus their other forms, such as closes, fixed and resolves."
+      },
+      {
+        "id": "k2",
+        "scene": "keywords",
+        "emo": "calm",
+        "text": "You write the keyword and the issue number in the pull request description, for example closes hash twelve. A commit message works too.",
+        "cap": "You write the keyword and the issue number in the pull request description, for example Closes #12. A commit message works too."
+      },
+      {
+        "id": "k3",
+        "scene": "keywords",
+        "emo": "calm",
+        "text": "The link doesn't close anything straight away. The issue closes only when the pull request is merged into the repository's default branch, usually main."
+      },
+      {
+        "id": "k4",
+        "scene": "keywords",
+        "emo": "calm",
+        "text": "If the pull request targets another branch, the keyword doesn't close the issue, and it stays open. A keyword in an ordinary comment does nothing either."
+      },
+      {
+        "id": "k5",
+        "scene": "keywords",
+        "emo": "calm",
+        "text": "To close more than one issue, repeat the keyword in front of each one, such as closes twelve, closes fifteen.",
+        "cap": "To close more than one issue, repeat the keyword in front of each one, such as Closes #12, closes #15."
+      },
+      {
+        "id": "b1",
+        "scene": "panel",
+        "emo": "calm",
+        "text": "You can also link work from the issue itself. On the issue page, the right-hand sidebar has a section called Development."
+      },
+      {
+        "id": "b2",
+        "scene": "panel",
+        "emo": "calm",
+        "text": "Choose Create a branch, and GitHub makes a new branch, named after the issue by default, that is already linked to it."
+      },
+      {
+        "id": "b3",
+        "scene": "panel",
+        "emo": "calm",
+        "text": "When you open a pull request from that branch, it appears in the same Development section, linked to the issue."
+      },
+      {
+        "id": "b4",
+        "scene": "panel",
+        "emo": "calm",
+        "text": "If a pull request already exists, you can select it from the Development section instead of editing its description. That needs write access to the repository."
+      },
+      {
+        "id": "b5",
+        "scene": "panel",
+        "emo": "calm",
+        "text": "Either way, when the linked pull request merges into the default branch, the issue closes on its own, and its timeline names the pull request."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a pull request description. The first line simply says what the change does."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The next line, closes hash twelve, links issue twelve in the same repository. When this merges into main, that issue closes.",
+        "cap": "The next line, Closes #12, links issue 12 in the same repository. When this merges into main, that issue closes."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The last line uses the full form: the owner, a slash, the repository name, then hash and the number. That points to issue seven in my-org slash octo-app.",
+        "cap": "The last line uses the full form: the owner, a slash, the repository name, then # and the number. That points to issue 7 in my-org/octo-app.",
+        "say": "The last line uses the full form: the owner, a slash, the repository name, then hash and the number. That points to issue seven in my org slash octo app."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "So one merge can close work in more than one repository, as long as a keyword sits in front of each reference."
+      },
+      {
+        "id": "x1",
+        "scene": "xref",
+        "emo": "calm",
+        "text": "Not every link should close something. Typing hash and a number in any comment creates a cross-reference to that issue or pull request.",
+        "cap": "Not every link should close something. Typing # and a number in any comment creates a cross-reference to that issue or pull request."
+      },
+      {
+        "id": "x2",
+        "scene": "xref",
+        "emo": "calm",
+        "text": "Put the owner and repository name in front of the number to point at work in another repository."
+      },
+      {
+        "id": "x3",
+        "scene": "xref",
+        "emo": "calm",
+        "text": "The referenced item records a mention in its timeline, so people reading it can follow the trail back."
+      },
+      {
+        "id": "x4",
+        "scene": "xref",
+        "emo": "calm",
+        "text": "But a plain reference never closes anything. Only a closing keyword in a description or a commit message does that."
+      },
+      {
+        "id": "c1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Side by side, the difference is small to type but large in effect."
+      },
+      {
+        "id": "c2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "A plain reference works in any comment, and it only adds a mention to the other item's timeline."
+      },
+      {
+        "id": "c3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "A closing keyword belongs in the pull request description or a commit message, and it closes the issue when the merge reaches the default branch."
+      },
+      {
+        "id": "s1",
+        "scene": "saved",
+        "emo": "calm",
+        "text": "The last tool is about your own time. If you keep typing the same answer, such as asking for steps to reproduce a bug, save it once."
+      },
+      {
+        "id": "s2",
+        "scene": "saved",
+        "emo": "calm",
+        "text": "In your personal settings, open Saved replies, give the reply a title and write the text in Markdown."
+      },
+      {
+        "id": "s3",
+        "scene": "saved",
+        "emo": "calm",
+        "text": "When you write a comment on an issue or pull request, pick it from the saved replies button in the toolbar, or press Control and full stop.",
+        "cap": "When you write a comment on an issue or pull request, pick it from the saved replies button in the toolbar, or press Ctrl + . (Cmd + . on a Mac)."
+      },
+      {
+        "id": "s4",
+        "scene": "saved",
+        "emo": "calm",
+        "text": "Saved replies belong to your account, not to a repository, so they follow you to every project. They are not issue templates, which shape new issues for everyone."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A repository's default branch is main. A pull request targets a branch called develop, and its description says closes hash twelve. After it's merged, what happens to issue twelve?",
+        "cap": "Quick question. A repository's default branch is main. A pull request targets a branch called develop, and its description says Closes #12. After it's merged, what happens to issue #12?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It stays open. Closing keywords only take effect when the pull request merges into the default branch, and here that's main, not develop."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, closing keywords like closes, fixes and resolves link a pull request to an issue."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The issue closes when the pull request merges into the default branch, and not before."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The Development section lets you create a branch from an issue or link an existing pull request."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The owner and repository name in front of a number reach other repositories, and saved replies spare you from retyping common answers."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at Discussions and wikis, two places for conversation and documentation that sit beside your code."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Linking work: closing keywords, cross-references and saved replies",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "keywords",
+        "template": "bullets",
+        "title": "Closing keywords",
+        "items": [
+          "**Closing keywords**: close, fix, resolve",
+          "Write them in the **PR description** or a commit",
+          "Closes on merge into the **default branch**",
+          "One keyword **per issue**"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "closing",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "description",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "merged",
+            "action": "show"
+          },
+          {
+            "line": "k5",
+            "keyword": "repeat",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "panel",
+        "template": "diagram",
+        "title": "From issue to closed issue",
+        "items": [
+          "Issue #12 -> Branch: Create a branch",
+          "Branch -> Pull request: open",
+          "Pull request -> main: merge",
+          "main -> Issue closed: automatically"
+        ],
+        "cues": [
+          {
+            "line": "b2",
+            "keyword": "Create",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "open",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "merges",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "closes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A pull request description",
+        "items": [
+          "`Closes #12`: issue in this repository",
+          "`owner/repo#number`: issue in another repository"
+        ],
+        "code": "Add a skills section to the portfolio page\n\nCloses #12\n\nFixes my-org/octo-app#7",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "description",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "next",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "last",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "xref",
+        "template": "bullets",
+        "title": "Cross-references",
+        "items": [
+          "`#12` links an item in the **same repository**",
+          "`my-org/octo-app#7` links **another repository**",
+          "The target records a **mention** in its timeline",
+          "A plain reference **never closes** anything"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "Typing",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "owner",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "mention",
+            "action": "show"
+          },
+          {
+            "line": "x4",
+            "keyword": "plain",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Reference or closing keyword",
+        "items": [
+          "Plain reference | Closing keyword",
+          "`#12` | `Closes #12`",
+          "Works in any comment | PR description or commit message",
+          "Adds a timeline mention | Closes on merge to default branch"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "type",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "comment",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "closes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "saved",
+        "template": "bullets",
+        "title": "Saved replies",
+        "items": [
+          "Create in **Settings > Saved replies**",
+          "Use in issue and **pull request** comments",
+          "Insert from the **toolbar** or Ctrl + .",
+          "Personal to **your account**, not a repository"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "settings",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "comment",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "toolbar",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "account",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Default branch is main. A PR into develop says Closes #12 and is merged. What happens to #12?",
+        "items": [
+          "It closes as soon as the merge completes",
+          "It stays open until a merge into main",
+          "It closes once a reviewer approves",
+          "It turns into a linked discussion"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "stays",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Closes**, **fixes** or **resolves** plus an issue number",
+          "The issue closes on merge to the **default branch**",
+          "Development section: **create a branch** or link a PR",
+          "`owner/repo#number` reaches **other repositories**",
+          "**Saved replies** for answers you repeat"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "keywords",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "merges",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Development",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "owner",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "saved",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Discussions and wikis"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

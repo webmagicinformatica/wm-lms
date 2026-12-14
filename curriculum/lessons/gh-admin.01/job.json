@@ -1,0 +1,540 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-7d81299d2367",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "GitHub account types and plans: personal, organization and enterprise",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "GitHub account types and plans: personal, organization and enterprise",
+    "description": "You will understand the three kinds of GitHub account, personal, organization and enterprise, and how they nest. You will also see what GitHub Free, Pro, Team and Enterprise add, which plan you need for protected branches on private repositories or SAML single sign-on, and how Enterprise Cloud differs from Enterprise Server.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHub #GH900 #WebMagicInformatica",
+    "tags": [
+      "GitHub account types",
+      "GitHub organization vs personal account",
+      "GitHub enterprise account",
+      "GitHub Free Pro Team Enterprise",
+      "GitHub Enterprise Cloud vs Enterprise Server",
+      "SAML single sign-on GitHub",
+      "GitHub Student Developer Pack",
+      "GH-900 exam prep",
+      "GitHub Foundations",
+      "GitHub basics",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-admin-account-types-and-plans",
+    "title": "GitHub account types and plans: personal, organization and enterprise",
+    "subtitle": "Who signs in, who owns the code, and which plan adds which feature",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You join a new team, and someone says the code lives in the company's GitHub organization, under an enterprise account. You already have a GitHub account. So which one is yours?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Here you'll sort out the three kinds of GitHub account, how they fit together, and which plan adds which feature."
+      },
+      {
+        "id": "a1",
+        "scene": "types",
+        "emo": "calm",
+        "text": "Start with the personal account. Every person who uses GitHub has one, and it's the identity you sign in with."
+      },
+      {
+        "id": "a2",
+        "scene": "types",
+        "emo": "calm",
+        "text": "Your personal account can own repositories, and your commits, issues and comments are linked to it."
+      },
+      {
+        "id": "a3",
+        "scene": "types",
+        "emo": "calm",
+        "text": "An organization is a shared account where many people work together on many repositories. Nobody signs in as the organization."
+      },
+      {
+        "id": "a4",
+        "scene": "types",
+        "emo": "calm",
+        "text": "Instead, people join it with their personal accounts, and organization owners decide what each member can do."
+      },
+      {
+        "id": "a5",
+        "scene": "types",
+        "emo": "calm",
+        "text": "An enterprise account sits one level higher. It groups several organizations, so a company can manage policies and billing in one place."
+      },
+      {
+        "id": "a6",
+        "scene": "types",
+        "emo": "calm",
+        "text": "So whatever the setup, you always sign in as a person, and you act inside the organizations you belong to."
+      },
+      {
+        "id": "n1",
+        "scene": "nest",
+        "emo": "calm",
+        "text": "A helpful picture is a person, a club the person joins, and a federation that groups many clubs."
+      },
+      {
+        "id": "n2",
+        "scene": "nest",
+        "emo": "calm",
+        "text": "A person joins a club as a member, the same way your personal account joins an organization."
+      },
+      {
+        "id": "n3",
+        "scene": "nest",
+        "emo": "calm",
+        "text": "A federation groups many clubs under one set of rules. That's the enterprise account, grouping organizations."
+      },
+      {
+        "id": "n4",
+        "scene": "nest",
+        "emo": "calm",
+        "text": "And the rules flow down. Policies and billing set at the enterprise level apply to every organization inside it."
+      },
+      {
+        "id": "n5",
+        "scene": "nest",
+        "emo": "calm",
+        "text": "You can see this in the interface. Select your profile picture in the top-right corner to find your organizations, and to switch between personal accounts if you use more than one."
+      },
+      {
+        "id": "p1",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "Every account runs on a plan. GitHub Free is available for both personal accounts and organizations, with unlimited public and private repositories."
+      },
+      {
+        "id": "p2",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "GitHub Pro is the paid upgrade for a personal account. It adds advanced tools for private repositories."
+      },
+      {
+        "id": "p3",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "GitHub Team does the same job for organizations, adding those advanced tools to a team's private repositories."
+      },
+      {
+        "id": "p4",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "GitHub Enterprise is for companies, and it comes in two forms, Cloud and Server. You'll compare them shortly."
+      },
+      {
+        "id": "p5",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "If you're a verified student, the GitHub Student Developer Pack gives you GitHub Pro while you study, plus offers from partner companies."
+      },
+      {
+        "id": "p6",
+        "scene": "plans",
+        "emo": "calm",
+        "text": "Prices and exact feature lists change, so check the current pricing page rather than memorising numbers."
+      },
+      {
+        "id": "g1",
+        "scene": "gated",
+        "emo": "calm",
+        "text": "Exam questions often ask which plan adds a given feature. Three examples are worth knowing."
+      },
+      {
+        "id": "g2",
+        "scene": "gated",
+        "emo": "calm",
+        "text": "Protected branches stop people from pushing straight to an important branch. On Free, you get them on public repositories. For private ones, you need Pro, Team or Enterprise."
+      },
+      {
+        "id": "g3",
+        "scene": "gated",
+        "emo": "calm",
+        "text": "SAML single sign-on means people reach the organization only after signing in through the company's own identity provider. That needs GitHub Enterprise Cloud.",
+        "say": "Sammel single sign-on means people reach the organization only after signing in through the company's own identity provider. That needs GitHub Enterprise Cloud."
+      },
+      {
+        "id": "g4",
+        "scene": "gated",
+        "emo": "calm",
+        "text": "Audit log streaming sends a record of who did what to an outside system, for long-term storage and analysis. It's a feature for enterprise accounts on Enterprise Cloud."
+      },
+      {
+        "id": "g5",
+        "scene": "gated",
+        "emo": "calm",
+        "text": "Notice the pattern. Free often includes a feature on public repositories, and paid plans extend it to private ones."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a worked example. Three developers start a company. Each keeps a personal account, and they create a free organization for the company's code."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Their code is private, and they want to block direct pushes to the main branch. That's a protected branch on a private repository, so they move to the Team plan."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Later, a security review asks for sign-in through the company's identity provider. That's single sign-on, so they move to Enterprise Cloud."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "As the company grows to several organizations, an enterprise account lets them set policies once and see all billing together."
+      },
+      {
+        "id": "c1",
+        "scene": "hosting",
+        "emo": "calm",
+        "text": "Enterprise Cloud and Enterprise Server are easy to mix up. Enterprise Cloud is hosted by GitHub, so you use the service GitHub runs."
+      },
+      {
+        "id": "c2",
+        "scene": "hosting",
+        "emo": "calm",
+        "text": "Enterprise Server is software you run yourself, in your data centre or your own cloud account. Your administrators handle upgrades and backups."
+      },
+      {
+        "id": "c3",
+        "scene": "hosting",
+        "emo": "calm",
+        "text": "Cloud gets new features as GitHub ships them. Server gets them when you install a newer release, so it suits companies that must control where everything runs."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A company keeps private repositories in an organization. Now it needs members to sign in through its own identity provider using SAML. Which plan does it need?",
+        "say": "Quick question. A company keeps private repositories in an organization. Now it needs members to sign in through its own identity provider using sammel. Which plan does it need?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The answer is GitHub Enterprise Cloud. SAML single sign-on is an Enterprise Cloud feature. Team adds protected branches on private repositories, but not SAML.",
+        "say": "The answer is GitHub Enterprise Cloud. Sammel single sign-on is an Enterprise Cloud feature. Team adds protected branches on private repositories, but not sammel."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, every person signs in with a personal account, and organizations are shared spaces they join."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "An enterprise account groups organizations under one set of policies and billing."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Protected branches on private repositories need Pro, Team or Enterprise, and SAML single sign-on needs Enterprise Cloud.",
+        "say": "Protected branches on private repositories need Pro, Team or Enterprise, and sammel single sign-on needs Enterprise Cloud."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Enterprise Cloud is hosted by GitHub, and Enterprise Server is hosted by you."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "To try it yourself, open your profile picture menu, look at your organizations, and compare the plans on the current pricing page."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "GitHub account types and plans: personal, organization and enterprise",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "types",
+        "template": "bullets",
+        "title": "Three types of account",
+        "items": [
+          "**Personal** account: one per person",
+          "**Organization**: a shared space for a team",
+          "**Enterprise** account: groups organizations",
+          "You always sign in as a **person**"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "personal",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "organization",
+            "action": "show"
+          },
+          {
+            "line": "a5",
+            "keyword": "enterprise",
+            "action": "show"
+          },
+          {
+            "line": "a6",
+            "keyword": "person",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "nest",
+        "template": "diagram",
+        "title": "How the accounts nest",
+        "items": [
+          "Personal account -> Organization: member of",
+          "Organization -> Enterprise account: grouped under",
+          "Enterprise account -> Policies and billing",
+          "Profile picture menu"
+        ],
+        "cues": [
+          {
+            "line": "n2",
+            "keyword": "member",
+            "action": "show"
+          },
+          {
+            "line": "n3",
+            "keyword": "enterprise",
+            "action": "show"
+          },
+          {
+            "line": "n4",
+            "keyword": "Policies",
+            "action": "show"
+          },
+          {
+            "line": "n5",
+            "keyword": "profile",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "plans",
+        "template": "bullets",
+        "title": "The plans",
+        "items": [
+          "**Free**: personal accounts and organizations",
+          "**Pro**: advanced tools for one person",
+          "**Team**: advanced tools for organizations",
+          "**Enterprise**: Cloud or Server",
+          "**Student Developer Pack**: Pro while you study"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "Free",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "Pro",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "Team",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "Enterprise",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "Student",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "gated",
+        "template": "bullets",
+        "title": "Features that depend on the plan",
+        "items": [
+          "**Protected branches** on private repos: Pro, Team, Enterprise",
+          "**SAML SSO**: Enterprise Cloud",
+          "**Audit log streaming**: Enterprise Cloud",
+          "Free often covers **public** repos only"
+        ],
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "Protected",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "SAML",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "streaming",
+            "action": "show"
+          },
+          {
+            "line": "g5",
+            "keyword": "pattern",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "diagram",
+        "title": "A company grows through the plans",
+        "items": [
+          "Developers -> Organization: join with personal accounts",
+          "Organization -> Team plan: protect private branches",
+          "Team plan -> Enterprise Cloud: add single sign-on",
+          "Enterprise Cloud -> Enterprise account: many organizations"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "organization",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "Team",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "Enterprise",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "several",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "hosting",
+        "template": "compare",
+        "title": "Enterprise Cloud vs Enterprise Server",
+        "items": [
+          "Enterprise Cloud | Enterprise Server",
+          "Hosted by GitHub | Hosted by you",
+          "GitHub runs the service | Your admins run upgrades",
+          "Features as GitHub ships them | Features with each release"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "hosted",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "upgrades",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "features",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "An organization with private repositories needs SAML sign-in through its identity provider. Which plan?",
+        "items": [
+          "GitHub Pro",
+          "GitHub Team",
+          "GitHub Enterprise Cloud",
+          "GitHub Free for organizations"
+        ],
+        "answer": "C",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Enterprise",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "People sign in with **personal** accounts",
+          "An **enterprise** account groups organizations",
+          "Private protected branches need a **paid** plan",
+          "SAML SSO needs **Enterprise Cloud**",
+          "Cloud is hosted by GitHub, Server by **you**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "personal",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "groups",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Protected",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "SAML",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "hosted",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

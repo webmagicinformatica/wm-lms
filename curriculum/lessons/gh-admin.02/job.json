@@ -1,0 +1,522 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-833d857a9fb0",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Securing access: 2FA, SAML SSO and Enterprise Managed Users",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Securing access: 2FA, SAML SSO and Enterprise Managed Users | GitHub Foundations (GH-900) Exam Prep",
+    "description": "You will understand how GitHub controls who can sign in, from two-factor authentication methods and recovery codes on a personal account to organizations that require 2FA. You will also see how SAML single sign-on and SCIM connect GitHub to a company's identity provider, how Enterprise Managed Users differ from personal accounts, and where IP allow lists and LDAP fit.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHub #GH900 #Security #WebMagicInformatica",
+    "tags": [
+      "GitHub two-factor authentication",
+      "GitHub SAML single sign-on",
+      "Enterprise Managed Users",
+      "GitHub recovery codes",
+      "SCIM provisioning",
+      "GitHub IP allow list",
+      "GitHub Enterprise Server LDAP",
+      "GH-900 exam",
+      "GitHub security",
+      "GitHub Foundations",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-admin-securing-access",
+    "title": "Securing access: 2FA, SAML SSO and Enterprise Managed Users",
+    "subtitle": "How accounts, organizations and enterprises control who can sign in",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Picture a developer who leaves a company on Friday. On Monday, their GitHub account still works. Can they still open the company's private code?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The answer depends on the access controls the company chose. Here you'll see the checks GitHub offers for accounts, organizations and enterprises."
+      },
+      {
+        "id": "l1",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "Think of a building badge, plus a guard at the door who checks with your employer before letting you in."
+      },
+      {
+        "id": "l2",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "The badge is your GitHub account. You prove it's yours with a password and a second factor, which is two-factor authentication, or 2FA.",
+        "say": "The badge is your GitHub account. You prove it's yours with a password and a second factor, which is two-factor authentication, or two F A."
+      },
+      {
+        "id": "l3",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "An organization sets rules its members must meet, such as requiring 2FA.",
+        "say": "An organization sets rules its members must meet, such as requiring two F A."
+      },
+      {
+        "id": "l4",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "In an enterprise, the guard is the company's identity provider, the system that holds employee accounts. GitHub checks with it before you reach company resources."
+      },
+      {
+        "id": "l5",
+        "scene": "layers",
+        "emo": "calm",
+        "text": "And some companies add one more check: the network you're connecting from."
+      },
+      {
+        "id": "f1",
+        "scene": "twofa",
+        "emo": "calm",
+        "text": "You turn on 2FA in your personal settings, under Password and authentication. GitHub now requires it for most accounts that contribute code.",
+        "say": "You turn on two F A in your personal settings, under Password and authentication. GitHub now requires it for most accounts that contribute code."
+      },
+      {
+        "id": "f2",
+        "scene": "twofa",
+        "emo": "calm",
+        "text": "The most common method is an authenticator app, which shows a short, time-based code that keeps changing."
+      },
+      {
+        "id": "f3",
+        "scene": "twofa",
+        "emo": "calm",
+        "text": "Passkeys and physical security keys are stronger. They use public key cryptography and resist phishing, because a fake site can't use them."
+      },
+      {
+        "id": "f4",
+        "scene": "twofa",
+        "emo": "calm",
+        "text": "GitHub Mobile can act as a second factor too. You simply approve the sign-in prompt on your phone."
+      },
+      {
+        "id": "f5",
+        "scene": "twofa",
+        "emo": "calm",
+        "text": "Text message codes, or SMS, work in many countries but not all, and they are the weakest option. Use an app or a key when you can.",
+        "say": "Text message codes, or S M S, work in many countries but not all, and they are the weakest option. Use an app or a key when you can."
+      },
+      {
+        "id": "k1",
+        "scene": "recovery",
+        "emo": "calm",
+        "text": "When you set up 2FA, GitHub gives you recovery codes. Each one works once, to sign in after you lose your phone or key.",
+        "say": "When you set up two F A, GitHub gives you recovery codes. Each one works once, to sign in after you lose your phone or key."
+      },
+      {
+        "id": "k2",
+        "scene": "recovery",
+        "emo": "calm",
+        "text": "Store them somewhere safe, like a password manager. If you lose both your second factors and your codes, you may lose the account, and GitHub Support may not be able to restore it."
+      },
+      {
+        "id": "k3",
+        "scene": "recovery",
+        "emo": "calm",
+        "text": "Organization owners can go further. In the organization's settings, under Authentication security, they can require 2FA for everyone.",
+        "say": "Organization owners can go further. In the organization's settings, under Authentication security, they can require two F A for everyone."
+      },
+      {
+        "id": "k4",
+        "scene": "recovery",
+        "emo": "calm",
+        "text": "Members and outside collaborators who don't use it then lose access to the organization until they turn it on."
+      },
+      {
+        "id": "s1",
+        "scene": "sso",
+        "emo": "calm",
+        "text": "Now the guard. SAML single sign-on, or SSO, lets an organization or enterprise on GitHub Enterprise Cloud use its own identity provider, such as Microsoft Entra ID or Okta.",
+        "say": "Now the guard. Sam-ul single sign-on, or S S O, lets an organization or enterprise on GitHub Enterprise Cloud use its own identity provider, such as Microsoft Entra I D or Okta."
+      },
+      {
+        "id": "s2",
+        "scene": "sso",
+        "emo": "calm",
+        "text": "A developer signs in to GitHub with their personal account, as usual."
+      },
+      {
+        "id": "s3",
+        "scene": "sso",
+        "emo": "calm",
+        "text": "Before they can open the organization's private resources, GitHub sends them to the identity provider for a SAML check.",
+        "say": "Before they can open the organization's private resources, GitHub sends them to the identity provider for a sam-ul check."
+      },
+      {
+        "id": "s4",
+        "scene": "sso",
+        "emo": "calm",
+        "text": "If the company has disabled their employee account, that check fails, and the organization stays closed to them. That answers the Friday question."
+      },
+      {
+        "id": "s5",
+        "scene": "sso",
+        "emo": "calm",
+        "text": "SCIM, short for System for Cross-domain Identity Management, goes one step further. The identity provider adds and removes members automatically.",
+        "say": "Skim, short for System for Cross-domain Identity Management, goes one step further. The identity provider adds and removes members automatically."
+      },
+      {
+        "id": "e1",
+        "scene": "emu",
+        "emo": "calm",
+        "text": "With standard SAML SSO, the developer still owns a personal account. It existed before the job, and it keeps existing after it.",
+        "say": "With standard sam-ul S S O, the developer still owns a personal account. It existed before the job, and it keeps existing after it."
+      },
+      {
+        "id": "e2",
+        "scene": "emu",
+        "emo": "calm",
+        "text": "Enterprise Managed Users works differently. The identity provider creates the accounts, and the company controls them completely."
+      },
+      {
+        "id": "e3",
+        "scene": "emu",
+        "emo": "calm",
+        "text": "Managed users can't create public content or contribute outside the enterprise, and their usernames end with the company's short code."
+      },
+      {
+        "id": "e4",
+        "scene": "emu",
+        "emo": "calm",
+        "text": "So choose managed users when the company must own every account, and personal accounts with single sign-on when developers also work in open source."
+      },
+      {
+        "id": "n1",
+        "scene": "network",
+        "emo": "calm",
+        "text": "The last check is about place. On Enterprise Cloud, owners can set an IP allow list, so private resources only answer requests from listed addresses.",
+        "say": "The last check is about place. On Enterprise Cloud, owners can set an I P allow list, so private resources only answer requests from listed addresses."
+      },
+      {
+        "id": "n2",
+        "scene": "network",
+        "emo": "calm",
+        "text": "It applies to the web, the API and Git, even when the user's credentials are valid."
+      },
+      {
+        "id": "n3",
+        "scene": "network",
+        "emo": "calm",
+        "text": "GitHub Enterprise Server runs on a company's own infrastructure. It can connect to an existing LDAP directory, so employees sign in with their company accounts.",
+        "say": "GitHub Enterprise Server runs on a company's own infrastructure. It can connect to an existing L D A P directory, so employees sign in with their company accounts."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A company wants its identity provider to create, own and remove every GitHub account its developers use. Which option fits?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Enterprise Managed Users. With standard single sign-on, developers still own their personal accounts, so the company controls access but not the accounts."
+      },
+      {
+        "id": "p1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, 2FA protects each account, and recovery codes are your way back in. Organizations can require 2FA for every member.",
+        "say": "So, two F A protects each account, and recovery codes are your way back in. Organizations can require two F A for every member."
+      },
+      {
+        "id": "p2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "SAML single sign-on adds the identity provider check, and SCIM keeps membership in sync.",
+        "say": "Sam-ul single sign-on adds the identity provider check, and skim keeps membership in sync."
+      },
+      {
+        "id": "p3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Managed users give the company full ownership of accounts, while IP allow lists and LDAP add network and directory checks.",
+        "say": "Managed users give the company full ownership of accounts, while I P allow lists and L D A P add network and directory checks."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you move on, open your own 2FA settings, add a second method and save your recovery codes somewhere safe.",
+        "say": "Before you move on, open your own two F A settings, add a second method and save your recovery codes somewhere safe."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Securing access: 2FA, SAML SSO and Enterprise Managed Users",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "layers",
+        "template": "bullets",
+        "title": "Layers of access control",
+        "items": [
+          "**Account**: password plus a second factor",
+          "**Organization**: rules members must meet",
+          "**Enterprise**: checks the identity provider",
+          "**Network**: where you connect from"
+        ],
+        "cues": [
+          {
+            "line": "l2",
+            "keyword": "badge",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "rules",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "guard",
+            "action": "show"
+          },
+          {
+            "line": "l5",
+            "keyword": "network",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "twofa",
+        "template": "bullets",
+        "title": "Second factors GitHub supports",
+        "items": [
+          "**Authenticator app**: time-based codes",
+          "**Passkeys** and **security keys**: resist phishing",
+          "**GitHub Mobile**: approve on your phone",
+          "**SMS** codes, where available"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "authenticator",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "Passkeys",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "Mobile",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "Text",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "recovery",
+        "template": "bullets",
+        "title": "Recovery codes and organization rules",
+        "items": [
+          "**Recovery codes**: one-time sign-in codes",
+          "Lose factors and codes: you may **lose** the account",
+          "Owners can **require** 2FA",
+          "Members without it **lose access**"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "recovery",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "lose",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "require",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "access",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sso",
+        "template": "diagram",
+        "title": "SAML single sign-on and SCIM",
+        "items": [
+          "Developer -> GitHub: sign in",
+          "GitHub -> Identity provider: SAML check",
+          "Identity provider -> Org resources: access granted",
+          "Identity provider -> Org membership: SCIM"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "signs",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "sends",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "check",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "adds",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "emu",
+        "template": "compare",
+        "title": "Personal accounts vs managed users",
+        "items": [
+          "Personal accounts with SSO | Enterprise Managed Users",
+          "Developer owns the account | Company owns the account",
+          "Created by the developer | Created by the identity provider",
+          "Can work in open source | Stays inside the enterprise",
+          "Username chosen freely | Username ends with a short code"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "owns",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "creates",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "usernames",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "network",
+        "template": "bullets",
+        "title": "Network and directory checks",
+        "items": [
+          "**IP allow lists**: only listed addresses",
+          "Applies even with **valid** credentials",
+          "**LDAP** sign-in on Enterprise Server"
+        ],
+        "cues": [
+          {
+            "line": "n1",
+            "keyword": "allow",
+            "action": "show"
+          },
+          {
+            "line": "n2",
+            "keyword": "valid",
+            "action": "show"
+          },
+          {
+            "line": "n3",
+            "keyword": "LDAP",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Which option lets a company's identity provider create, own and remove every developer account?",
+        "items": [
+          "Require 2FA in the organization",
+          "SAML SSO with personal accounts",
+          "Enterprise Managed Users",
+          "An IP allow list on the enterprise"
+        ],
+        "answer": "C",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Enterprise",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**2FA** protects the account; keep recovery codes safe",
+          "Organizations can **require** 2FA",
+          "**SAML SSO** checks the identity provider; SCIM syncs members",
+          "**Managed users**: the company owns the accounts",
+          "**IP allow lists** and **LDAP** add more checks"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "protects",
+            "action": "show"
+          },
+          {
+            "line": "p1",
+            "keyword": "Organizations",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "single",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "Managed",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "allow",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

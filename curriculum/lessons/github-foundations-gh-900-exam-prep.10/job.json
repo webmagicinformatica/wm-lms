@@ -1,0 +1,450 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-372e5d9ec4a2",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Practice walkthrough: ten exam-style questions reasoned out loud",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Practice walkthrough: ten exam-style questions reasoned out loud",
+    "description": "Ten original GH-900-style questions covering all seven exam domains are reasoned out loud, from Git basics and repository visibility to roles, Copilot plans and InnerSource. You will learn to find the requirement that decides a question, strike out near-miss options by naming the detail they fail, and flag uncertain questions to return to later.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHub #GH900 #WebMagicInformatica",
+    "tags": [
+      "GH-900 practice questions",
+      "GitHub Foundations exam questions",
+      "GH-900 exam prep",
+      "exam question elimination technique",
+      "GitHub certification study",
+      "GitHub Foundations",
+      "GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-foundations-gh-900-exam-prep-practice-walkthrough",
+    "title": "Practice walkthrough: ten exam-style questions reasoned out loud",
+    "subtitle": "Find the requirement that decides, strike out near-misses, and flag what is left",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You read an exam question, and two of the four answers both look right. The clock is running, and guessing feels like the only choice."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "There's a calmer way. You'll reason through ten practice questions out loud, covering all seven exam domains, and see why each wrong option is wrong."
+      },
+      {
+        "id": "m1",
+        "scene": "method",
+        "emo": "calm",
+        "text": "Every question has a few words that decide it, such as without write access, or one commit per pull request. Find that requirement first."
+      },
+      {
+        "id": "m2",
+        "scene": "method",
+        "emo": "calm",
+        "text": "Next, strike out the options that clearly fail it, or that name the wrong kind of thing."
+      },
+      {
+        "id": "m3",
+        "scene": "method",
+        "emo": "calm",
+        "text": "Usually two options remain. A near-miss is a real GitHub feature that sounds related but fails one detail. Ask which option meets the exact requirement."
+      },
+      {
+        "id": "m4",
+        "scene": "method",
+        "emo": "calm",
+        "text": "And if you're still unsure, answer anyway, flag the question, and move on. We'll come back to that."
+      },
+      {
+        "id": "g1",
+        "scene": "repos",
+        "emo": "calm",
+        "text": "Question one. A developer on a flight wants to commit and read the history with no network. The deciding words are no network."
+      },
+      {
+        "id": "g2",
+        "scene": "repos",
+        "emo": "calm",
+        "text": "Git is distributed, so every clone holds the full history. An option saying commits queue on a server is centralised thinking. Strike it out."
+      },
+      {
+        "id": "g3",
+        "scene": "repos",
+        "emo": "calm",
+        "text": "Question two. A company wants a repository that every member of its enterprise can see, but the public cannot."
+      },
+      {
+        "id": "g4",
+        "scene": "repos",
+        "emo": "calm",
+        "text": "The answer is internal. Private is the near-miss: it hides the repository, but only people given access can see it. And secret applies to gists, not repositories."
+      },
+      {
+        "id": "g5",
+        "scene": "repos",
+        "emo": "calm",
+        "text": "Question three. You want the same files and folders as an existing project, but a fresh history and no link back."
+      },
+      {
+        "id": "g6",
+        "scene": "repos",
+        "emo": "calm",
+        "text": "Create a repository from a template. It starts with a single commit. A fork keeps the full history and a link to the upstream repository."
+      },
+      {
+        "id": "c1",
+        "scene": "collab",
+        "emo": "calm",
+        "text": "Question four. A teammate has a rough feature idea and wants open conversation before anyone plans work."
+      },
+      {
+        "id": "c2",
+        "scene": "collab",
+        "emo": "calm",
+        "text": "That's a discussion. An issue is the near-miss, because issues track actionable work. A wiki holds long-lived documentation, and a gist shares a snippet."
+      },
+      {
+        "id": "c3",
+        "scene": "collab",
+        "emo": "calm",
+        "text": "Question five. Your team wants exactly one commit on main for each pull request."
+      },
+      {
+        "id": "c4",
+        "scene": "collab",
+        "emo": "calm",
+        "text": "Squash and merge does that. Rebase and merge is the near-miss: the history is linear, but every commit from the branch is kept."
+      },
+      {
+        "id": "c5",
+        "scene": "collab",
+        "emo": "calm",
+        "text": "Question six. You need to run the test suite from the browser, without installing anything."
+      },
+      {
+        "id": "c6",
+        "scene": "collab",
+        "emo": "calm",
+        "text": "The words run the test suite decide it. A codespace gives you a terminal and compute. github dot dev is a browser editor with no terminal, so it's out.",
+        "cap": "The words run the test suite decide it. A codespace gives you a terminal and compute. github.dev is a browser editor with no terminal, so it's out."
+      },
+      {
+        "id": "p1",
+        "scene": "plan",
+        "emo": "calm",
+        "text": "Question seven. An organization wants to set Copilot policies for its members and exclude some files. Which plan is built for that?"
+      },
+      {
+        "id": "p2",
+        "scene": "plan",
+        "emo": "calm",
+        "text": "Copilot Business. Free, Pro and Pro plus are individual plans. Copilot Enterprise has these controls too, but it wasn't an option. Plans change often, so check the current plans page.",
+        "cap": "Copilot Business. Free, Pro and Pro+ are individual plans. Copilot Enterprise has these controls too, but it wasn't an option. Plans change often, so check the current plans page."
+      },
+      {
+        "id": "p3",
+        "scene": "plan",
+        "emo": "calm",
+        "text": "Question eight. A team wants to track one repository's work toward a release on a fixed date, with a progress bar."
+      },
+      {
+        "id": "p4",
+        "scene": "plan",
+        "emo": "calm",
+        "text": "A milestone fits. A project is the near-miss: it can span many repositories, but the question asks for one dated goal. A label has no date at all."
+      },
+      {
+        "id": "p5",
+        "scene": "plan",
+        "emo": "calm",
+        "text": "Question nine. A volunteer should label, assign and close issues and pull requests, but must not push code."
+      },
+      {
+        "id": "p6",
+        "scene": "plan",
+        "emo": "calm",
+        "text": "The answer is triage. Write is the near-miss, because it allows pushing. Read can't apply labels, and maintain includes write access."
+      },
+      {
+        "id": "f1",
+        "scene": "flag",
+        "emo": "calm",
+        "text": "Sometimes elimination still leaves you unsure. Choose your best remaining option first, because a blank answer can't earn credit."
+      },
+      {
+        "id": "f2",
+        "scene": "flag",
+        "emo": "calm",
+        "text": "Then flag the question for review, if the exam allows it, and move on. A later question often reminds you of a detail."
+      },
+      {
+        "id": "f3",
+        "scene": "flag",
+        "emo": "calm",
+        "text": "At the end, come back with fresh eyes. Change an answer only for a clear reason, not a feeling. Some sections may not allow a return, so read the instructions first."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Question ten is yours. Teams in a large company keep rebuilding the same tools in separate private repositories. What helps most?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Adopt InnerSource: open source practices inside the company. Making everything public is the near-miss, because it shares the code with the whole world.",
+        "say": "Adopt inner source: open source practices inside the company. Making everything public is the near-miss, because it shares the code with the whole world."
+      },
+      {
+        "id": "x1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, start every question by finding the words that decide it."
+      },
+      {
+        "id": "x2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Strike out the clear misses, then test the near-misses against that exact requirement. Each wrong option fails one detail."
+      },
+      {
+        "id": "x3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And when you're unsure, answer, flag the question and come back later."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at using mock tests well: how to review them, build a gap list and plan a retake."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Practice walkthrough: ten exam-style questions reasoned out loud",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "method",
+        "template": "bullets",
+        "title": "A method for every question",
+        "items": [
+          "Find the **requirement** that decides",
+          "Strike out clear **misses**",
+          "Choose between **near-misses**",
+          "Answer, **flag**, move on"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "requirement",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "strike",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "Usually",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "flag",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "repos",
+        "template": "bullets",
+        "title": "Git and repositories",
+        "items": [
+          "No network, still commit: Git is **distributed**",
+          "Enterprise members only: **internal**",
+          "Same files, fresh history: **template**"
+        ],
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "distributed",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "internal",
+            "action": "show"
+          },
+          {
+            "line": "g6",
+            "keyword": "template",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "collab",
+        "template": "bullets",
+        "title": "Collaboration and development",
+        "items": [
+          "Idea before planned work: **discussion**",
+          "One commit per pull request: **squash**",
+          "Run tests in the browser: **codespace**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "discussion",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "Squash",
+            "action": "show"
+          },
+          {
+            "line": "c6",
+            "keyword": "codespace",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "template": "bullets",
+        "title": "Copilot, planning and access",
+        "items": [
+          "Organization Copilot controls: **Business**",
+          "Dated goal with a progress bar: **milestone**",
+          "Manage issues, no push: **triage**"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "Business",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "milestone",
+            "action": "show"
+          },
+          {
+            "line": "p6",
+            "keyword": "triage",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flag",
+        "template": "bullets",
+        "title": "When you are still unsure",
+        "items": [
+          "Pick your **best** option first",
+          "**Flag** it and move on",
+          "Return with **fresh** eyes",
+          "Change only for a clear **reason**"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "Choose",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "flag",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "come",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "Change",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Teams in a large company keep rebuilding the same tools in separate private repositories. What helps most?",
+        "items": [
+          "Make every repository public",
+          "Adopt InnerSource practices",
+          "Fork each repository into each team",
+          "Add CODEOWNERS to every repository"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Adopt",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Find the **requirement** that decides",
+          "Strike out misses, then weigh **near-misses**",
+          "Each wrong option fails one **detail**",
+          "Answer, **flag** and return"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "finding",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "Strike",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "Each",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "flag",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: using mock tests well"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

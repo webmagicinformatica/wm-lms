@@ -1,0 +1,116 @@
+{
+  "section": "Exam readiness",
+  "title": "Exam readiness: Section Quiz",
+  "questions": [
+    {
+      "question": "A developer is on a long flight with no internet. She still commits her work and reads the full project history with git log. What makes this possible?",
+      "options": [
+        "GitHub caches recent commits on the laptop for an hour",
+        "Git queues each commit until the central server is reachable",
+        "Each clone holds the full history, so commits work offline",
+        "The staging area stores commits until a push succeeds"
+      ],
+      "correct_index": 2,
+      "explanation": "Git is distributed: every clone is a complete repository with all commits, so committing and reading history need no network. Git does not wait for a central server; she only needs a connection later to push."
+    },
+    {
+      "question": "A company with a GitHub Enterprise account wants a shared library that every employee in the enterprise can see, but nobody outside the company. Which visibility fits best?",
+      "options": [
+        "Private, so only invited collaborators can see it",
+        "Internal, so every enterprise member can see it",
+        "Private, with the repository marked as a template",
+        "Public, with the repository hidden from search"
+      ],
+      "correct_index": 1,
+      "explanation": "Internal visibility makes a repository visible to members of the enterprise and hidden from the public. Private would also hide it from the public, but then each person or team would need access granted, which is the opposite of the goal."
+    },
+    {
+      "question": "A user has an early, open-ended idea for a new feature and wants the community's views before anyone agrees to build it. Where should the idea start?",
+      "options": [
+        "Open an issue and assign it to the maintainers right away",
+        "Post it in a secret gist and share the link around",
+        "Add a page to the wiki so anyone can edit the idea",
+        "Start a discussion so people can weigh in first"
+      ],
+      "correct_index": 3,
+      "explanation": "Discussions suit open-ended conversation, and a discussion can be converted to an issue once the idea becomes agreed, actionable work. An issue straight away treats the idea as committed work before anyone has agreed to it."
+    },
+    {
+      "question": "A team wants every pull request to appear as exactly one commit on main, however many commits the branch had. Which merge method should they choose?",
+      "options": [
+        "Squash and merge, so the branch becomes one commit",
+        "Create a merge commit, so all branch commits are kept",
+        "Merge locally, then force push the result to main",
+        "Rebase and merge, so each branch commit is replayed"
+      ],
+      "correct_index": 0,
+      "explanation": "Squash and merge combines all the branch's commits into a single commit on main. Rebase and merge also gives a linear history, but it keeps every individual commit from the branch."
+    },
+    {
+      "question": "A contributor using only a browser needs to run the project's test suite before opening a pull request. Which tool should they use?",
+      "options": [
+        "GitHub Mobile, since it can run checks on a branch",
+        "A codespace, since it gives a terminal and compute",
+        "github.dev, since it runs tests in a browser sandbox",
+        "github.dev, since pressing . opens it instantly"
+      ],
+      "correct_index": 1,
+      "explanation": "A codespace runs on a cloud machine with a terminal, so you can install dependencies and run tests. github.dev is quick to open but is an editor only, with no terminal and no compute to run code."
+    },
+    {
+      "question": "An organization wants to decide which Copilot features its members can use and to exclude certain files from Copilot. Which kind of plan gives it these controls?",
+      "options": [
+        "Copilot Business, through the organization",
+        "Copilot Pro+, shared across every team member",
+        "Copilot Pro, bought by each developer",
+        "Copilot Free, enabled by each member"
+      ],
+      "correct_index": 0,
+      "explanation": "Business and Enterprise plans are managed by the organization and include policies and content exclusions. Individual plans such as Free, Pro and Pro+ belong to one person and give the organization no such controls."
+    },
+    {
+      "question": "A team working in one repository must finish a set of issues for a release due on a fixed date, and wants to see what share of them is done. Which tool fits best?",
+      "options": [
+        "A project roadmap spanning several repositories",
+        "A label named v2.0 added to each relevant issue",
+        "A pinned issue listing every task by hand",
+        "A milestone with a due date and a progress bar"
+      ],
+      "correct_index": 3,
+      "explanation": "A milestone groups issues and pull requests toward a dated goal and shows a progress bar of how many are closed. A label groups items into a category but has no due date and no progress tracking."
+    },
+    {
+      "question": "A volunteer should label, assign and close issues and pull requests in a repository, but must not be able to push code. Which repository role should you give them?",
+      "options": [
+        "Triage",
+        "Maintain",
+        "Write",
+        "Read"
+      ],
+      "correct_index": 0,
+      "explanation": "Triage lets someone manage issues and pull requests without write access to the code. Write would also allow pushing to the repository, which is more access than this volunteer needs."
+    },
+    {
+      "question": "You want to start your own new project from another repository's file layout, with a clean history and no link back to the original. The source repository is marked as a template. What should you do?",
+      "options": [
+        "Clone it and push the clone to a new remote",
+        "Create a repository from it as a template",
+        "Star it and add it to a starred list",
+        "Fork it and work on your fork's main branch"
+      ],
+      "correct_index": 1,
+      "explanation": "Creating a repository from a template copies the files into a new repository with fresh history and no connection to the source. A fork keeps the full history and stays linked to the upstream repository, which suits contributing back, not starting fresh."
+    },
+    {
+      "question": "A large company has many teams that each build similar tools on their own. What is a main benefit of adopting InnerSource?",
+      "options": [
+        "Code no longer needs reviews before it is merged",
+        "Each team keeps its code private from other teams",
+        "Teams can reuse and improve each other's code",
+        "Internal code becomes public for outside review"
+      ],
+      "correct_index": 2,
+      "explanation": "InnerSource applies open source practices inside a company, so teams can find, reuse and contribute to each other's internal repositories and cut duplicate work. It does not publish code to the outside world; that would be open source."
+    }
+  ]
+}

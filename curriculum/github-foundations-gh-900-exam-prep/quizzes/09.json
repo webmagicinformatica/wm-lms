@@ -1,0 +1,116 @@
+{
+  "section": "Privacy, security and administration",
+  "title": "Privacy, security and administration: Section Quiz",
+  "questions": [
+    {
+      "question": "You are turning on two-factor authentication (2FA) for your GitHub account. Which of these can you register as a second factor?",
+      "options": [
+        "A code sent to a backup email address",
+        "A second password stored in your profile",
+        "A security question you answer at each sign-in",
+        "A passkey or a physical security key"
+      ],
+      "correct_index": 3,
+      "explanation": "GitHub supports authenticator apps, passkeys and security keys, GitHub Mobile, and SMS where it is available. A code sent to a backup email address is not one of GitHub's 2FA methods."
+    },
+    {
+      "question": "You set up 2FA with only an authenticator app, and now your phone is lost. What lets you sign in to GitHub?",
+      "options": [
+        "An organization owner turning off your 2FA",
+        "A personal access token typed as the password",
+        "One of the recovery codes you saved at setup",
+        "An SMS code sent to the lost phone's number"
+      ],
+      "correct_index": 2,
+      "explanation": "Recovery codes are the fallback when you lose your 2FA device. Each code works once, so store them somewhere safe. An organization owner cannot turn off a member's personal 2FA."
+    },
+    {
+      "question": "A company wants every member to sign in through its identity provider before they can reach the organization's repositories. Where is SAML single sign-on set up?",
+      "options": [
+        "In each repository's Collaborators and teams settings",
+        "In the organization or enterprise settings, by an owner",
+        "In a SECURITY.md file in the organization's .github repo",
+        "In each member's personal Password and authentication page"
+      ],
+      "correct_index": 1,
+      "explanation": "An owner configures SAML SSO at the organization or enterprise level on GitHub Enterprise Cloud and connects it to the identity provider. A member's personal settings only control how that one account signs in."
+    },
+    {
+      "question": "A bank wants its identity provider to create, update and remove every developer's GitHub account. It also wants those accounts to be unable to create public content. What fits best?",
+      "options": [
+        "Setting the organization base permission to Read",
+        "Enterprise Managed Users",
+        "Requiring 2FA for all organization members",
+        "SAML SSO linked to members' personal accounts"
+      ],
+      "correct_index": 1,
+      "explanation": "With Enterprise Managed Users, the company provisions and controls accounts from its identity provider, and managed users cannot create public content outside the enterprise. SAML SSO with personal accounts protects access, but the individuals still own those accounts."
+    },
+    {
+      "question": "A community manager needs to label, assign and close issues and pull requests, but must not push code. Which repository role gives this with the least access?",
+      "options": [
+        "Triage",
+        "Maintain",
+        "Read",
+        "Write"
+      ],
+      "correct_index": 0,
+      "explanation": "Triage lets someone manage issues and pull requests without write access to the code. Write would also allow pushing, so it gives more access than this person needs."
+    },
+    {
+      "question": "An organization's base permission is Read. A team has Write on one repository. What access does a member of that team have on that repository?",
+      "options": [
+        "Read, since the base permission overrides teams",
+        "Triage, as a midpoint between the two levels",
+        "Write, since the highest granted permission applies",
+        "No access until added as an outside collaborator"
+      ],
+      "correct_index": 2,
+      "explanation": "Base permission sets the minimum for all members. A member gets the highest permission granted through any route, so the team's Write applies. Base permission does not cap access that a team grants."
+    },
+    {
+      "question": "You want several sets of rules to apply to main at the same time, and you want to switch one set off without deleting it. What should you use?",
+      "options": [
+        "Rulesets, which can layer and be disabled",
+        "Branch protection rules, stacked on the same branch",
+        "A CODEOWNERS file with one line per rule set",
+        "A required status check for each set of rules"
+      ],
+      "correct_index": 0,
+      "explanation": "Several rulesets can apply to the same branch at once, and each has an enforcement status you can set to disabled. Only one branch protection rule applies to a branch at a time, so these rules do not stack."
+    },
+    {
+      "question": "Push protection is on for a repository. A developer commits a supported API token by mistake and pushes. What happens?",
+      "options": [
+        "The push is blocked and the secret is shown",
+        "The token is revoked and removed from the commit",
+        "The push succeeds and an alert appears later",
+        "The commit is rewritten with a placeholder value"
+      ],
+      "correct_index": 0,
+      "explanation": "Push protection checks the push for supported secrets and blocks it, showing where the secret is. The developer then removes the secret or, if allowed, bypasses with a reason. An alert after the push is how secret scanning works without push protection."
+    },
+    {
+      "question": "A team wants automatic pull requests that keep its npm packages up to date, even when the current versions have no known vulnerabilities. Which feature should it enable?",
+      "options": [
+        "Dependabot security updates",
+        "Code scanning with CodeQL",
+        "Dependabot alerts",
+        "Dependabot version updates"
+      ],
+      "correct_index": 3,
+      "explanation": "Dependabot version updates, configured in a dependabot.yml file, open pull requests that keep dependencies current whether or not they are vulnerable. Security updates only open pull requests to fix dependencies with known vulnerabilities."
+    },
+    {
+      "question": "You turn on CodeQL default setup for a public repository on a free personal account. What should you expect?",
+      "options": [
+        "Scans only run when started from the Security tab",
+        "GitHub picks languages and queries; it is free here",
+        "You must first commit your own CodeQL workflow file",
+        "A paid Code Security license is needed even here"
+      ],
+      "correct_index": 1,
+      "explanation": "Default setup configures code scanning for you without a workflow file, and code scanning is free on public repositories. Private repositories need the paid GitHub Code Security product."
+    }
+  ]
+}

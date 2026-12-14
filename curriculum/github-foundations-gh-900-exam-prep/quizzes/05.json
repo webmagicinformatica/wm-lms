@@ -1,0 +1,116 @@
+{
+  "section": "Collaboration: issues, pull requests and reviews",
+  "title": "Collaboration: issues, pull requests and reviews: Section Quiz",
+  "questions": [
+    {
+      "question": "A project keeps getting bug reports with no version number. The maintainers want every new bug report to include a dropdown for the version and a required 'Steps to reproduce' box. What should they add?",
+      "options": [
+        "A Markdown template file with headings for each field",
+        "An issue form written in YAML in .github/ISSUE_TEMPLATE",
+        "A saved reply that contributors paste into new issues",
+        "A pinned issue explaining what every report must include"
+      ],
+      "correct_index": 1,
+      "explanation": "Issue forms are YAML files in .github/ISSUE_TEMPLATE that support dropdowns and required fields. A Markdown template only pre-fills text, which the reporter can delete or ignore."
+    },
+    {
+      "question": "Priya opened a pull request for work she is responsible for. She needs Sam to check the code before it merges. How should the two of them be set on the pull request?",
+      "options": [
+        "Request Sam as a reviewer and keep Priya as the assignee",
+        "Mention Sam in the title so his approval becomes required",
+        "Add Sam as a second assignee so he gets a review request",
+        "Assign the pull request to Sam and remove Priya from it"
+      ],
+      "correct_index": 0,
+      "explanation": "Assignees show who is responsible for the work, and reviewers are the people asked to check it. Making Sam an assignee does not send him a review request."
+    },
+    {
+      "question": "You have started a large change. You want the checks to run and teammates to see the direction early, but the work must not be merged yet. What should you do?",
+      "options": [
+        "Push the work straight to main and revert it if needed",
+        "Keep the branch local until every part of the work is done",
+        "Open a draft pull request, then mark it ready later",
+        "Open a normal pull request and ask people not to merge it"
+      ],
+      "correct_index": 2,
+      "explanation": "A draft pull request shares work in progress and runs checks, but it cannot be merged until you mark it ready for review. A normal pull request relies on everyone remembering not to merge it."
+    },
+    {
+      "question": "A reviewer leaves a review comment with a suggestion block on one line in Files changed. The pull request author clicks Commit suggestion. What happens?",
+      "options": [
+        "The change is merged straight into the repository's default branch",
+        "The change is added as a new commit on the pull request branch",
+        "A separate pull request containing only that change is opened",
+        "The reviewer's comment becomes an approving review on the pull request"
+      ],
+      "correct_index": 1,
+      "explanation": "Committing a suggestion adds a commit with that change to the pull request's branch. Nothing reaches the default branch until the pull request itself is merged."
+    },
+    {
+      "question": "A pull request description says 'Closes #12'. The pull request targets a branch named develop, which is not the default branch, and it is merged. Issue #12 stays open. Why?",
+      "options": [
+        "The keyword must be written in capitals, such as CLOSES #12",
+        "Keywords only close issues on merges into the default branch",
+        "Closing keywords work only in commit messages, not in descriptions",
+        "The issue had to be assigned to the pull request's author first"
+      ],
+      "correct_index": 1,
+      "explanation": "Closing keywords such as closes, fixes and resolves take effect only when the pull request is merged into the default branch. They do work in pull request descriptions, and case does not matter."
+    },
+    {
+      "question": "Your team wants every pull request to land on main as exactly one commit, with no merge commits, even when the branch has many small 'fix typo' commits. Which merge method fits?",
+      "options": [
+        "Squash and merge, which combines the commits into one",
+        "Rebase and merge, which replays each commit onto main",
+        "Fast-forward main locally and push all of the branch commits",
+        "Create a merge commit, which keeps every commit plus one more"
+      ],
+      "correct_index": 0,
+      "explanation": "Squash and merge combines all of the branch's commits into a single commit on main. Rebase and merge also avoids a merge commit, but it keeps each small commit separately."
+    },
+    {
+      "question": "Which sequence follows GitHub flow?",
+      "options": [
+        "Branch from develop, merge into a release branch, then into main",
+        "Fork the repository, commit on main, then push straight upstream",
+        "Commit to main, open a pull request, review, then create a branch",
+        "Branch from main, commit, open a pull request, review, merge"
+      ],
+      "correct_index": 3,
+      "explanation": "GitHub flow is: create a branch from main, commit, open a pull request, discuss and review, merge, then delete the branch. Develop and release branches belong to Git flow, not GitHub flow."
+    },
+    {
+      "question": "You commit a CODEOWNERS file to a folder named config on the default branch. Pull requests that change the listed files get no automatic review requests. What fixes this?",
+      "options": [
+        "Turn on required review from code owners in a ruleset",
+        "Rename the file to CODEOWNERS.md so GitHub can parse it",
+        "Move the file to .github/, the repository root or docs/",
+        "Give every listed owner the Admin role on the repository"
+      ],
+      "correct_index": 2,
+      "explanation": "GitHub reads CODEOWNERS only from the .github/ folder, the repository root or docs/. Once it finds the file there, it requests reviews automatically. Requiring code owner review is a separate setting that makes their approval mandatory. It does not change where GitHub looks for the file."
+    },
+    {
+      "question": "The main branch has a rule that requires review from code owners. A pull request changes files owned by @my-org/docs-team, and a teammate outside that team approves it. What happens?",
+      "options": [
+        "It merges by itself as soon as the docs team is notified",
+        "It can merge once the author resolves every review thread",
+        "It can merge, because any single approval meets the rule",
+        "It stays blocked until a docs-team member approves it"
+      ],
+      "correct_index": 3,
+      "explanation": "With required review from code owners turned on, a pull request that touches owned files needs approval from one of those owners. An approval from someone outside the owning team does not meet the rule."
+    },
+    {
+      "question": "While triaging issues, you type the same reply many times, asking reporters to add steps to reproduce. Which GitHub feature saves you from retyping it?",
+      "options": [
+        "A saved reply that you insert from the comment box",
+        "A label whose description holds the full reply text",
+        "A pinned issue that each reporter is linked to by hand",
+        "An issue template that adds the text to every new issue"
+      ],
+      "correct_index": 0,
+      "explanation": "Saved replies are reusable responses stored in your personal settings. You can insert one into any issue or pull request comment. An issue template guides the person creating the issue, so it does not help with your own repeated comments."
+    }
+  ]
+}

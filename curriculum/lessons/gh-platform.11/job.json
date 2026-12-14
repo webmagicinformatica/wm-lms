@@ -1,0 +1,488 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-dc3c4a19bcc9",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Your profile and finding projects: profile README, Explore, topics and the Marketplace",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Your profile and finding projects: profile README, Explore, topics and the Marketplace",
+    "description": "You will see how a profile README, pinned repositories and the contribution graph shape how others see your GitHub profile. You will also learn to find projects with Explore, Trending, topics and search, keep them with stars and lists, and judge actions and apps in GitHub Marketplace, including what the verified creator badge does and does not mean.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHub #OpenSource #WebMagicInformatica",
+    "tags": [
+      "GitHub profile README",
+      "GitHub pinned repositories",
+      "GitHub contribution graph",
+      "GitHub Explore and Trending",
+      "GitHub topics search",
+      "GitHub stars and lists",
+      "GitHub Marketplace actions and apps",
+      "verified creator badge",
+      "GitHub Foundations",
+      "GitHub basics",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-platform-11-profile-and-discovery",
+    "title": "Your profile and finding projects: profile README, Explore, topics and the Marketplace",
+    "subtitle": "Show your work clearly, and find projects, actions and apps you can trust",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Picture a recruiter or a new teammate opening your GitHub profile for the first time. What do they see, and does it tell them anything about your work?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "And when you need a tool for a job, how do you find a project worth trusting? You'll see how to shape your profile, and how to discover projects, actions and apps."
+      },
+      {
+        "id": "p1",
+        "scene": "profile",
+        "emo": "calm",
+        "text": "Your profile page is the public page for your personal account. Three parts do most of the work."
+      },
+      {
+        "id": "p2",
+        "scene": "profile",
+        "emo": "calm",
+        "text": "At the top, you can show a profile README. It's a Markdown file you write yourself, so you decide what people read first.",
+        "say": "At the top, you can show a profile read me. It's a Markdown file you write yourself, so you decide what people read first."
+      },
+      {
+        "id": "p3",
+        "scene": "profile",
+        "emo": "calm",
+        "text": "Below it, you can pin up to six repositories or gists. Pinning puts your best work in front, instead of whatever you changed most recently."
+      },
+      {
+        "id": "p4",
+        "scene": "profile",
+        "emo": "calm",
+        "text": "Further down is the contribution graph. It shows your activity over the past year, such as commits, issues, pull requests and reviews."
+      },
+      {
+        "id": "p5",
+        "scene": "profile",
+        "emo": "calm",
+        "text": "You can also choose to include private contributions. People then see that you were active, but not the details of the private work."
+      },
+      {
+        "id": "r1",
+        "scene": "readme",
+        "emo": "calm",
+        "text": "The profile README comes from a special repository. Create a new repository and give it exactly the same name as your username.",
+        "say": "The profile read me comes from a special repository. Create a new repository and give it exactly the same name as your username."
+      },
+      {
+        "id": "r2",
+        "scene": "readme",
+        "emo": "calm",
+        "text": "Make it public, and add a README file in the root of the repository. A checkbox on the new repository page can create the file for you.",
+        "say": "Make it public, and add a read me file in the root of the repository. A checkbox on the new repository page can create the file for you."
+      },
+      {
+        "id": "r3",
+        "scene": "readme",
+        "emo": "calm",
+        "text": "GitHub recognises the match and shows that README at the top of your profile. If the repository is private, or the name doesn't match, nothing appears.",
+        "say": "GitHub recognises the match and shows that read me at the top of your profile. If the repository is private, or the name doesn't match, nothing appears."
+      },
+      {
+        "id": "c1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a short example for a user called Asha. A heading and one sentence say who she is and what she does."
+      },
+      {
+        "id": "c2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "A second section lists what she's working on now, as a simple bullet list."
+      },
+      {
+        "id": "c3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The last section says where to find her, with a placeholder link to example dot com. Keep it short, and update it when your work changes.",
+        "cap": "The last section says where to find her, with a placeholder link to example.com. Keep it short, and update it when your work changes."
+      },
+      {
+        "id": "d1",
+        "scene": "discover",
+        "emo": "calm",
+        "text": "Now the other direction: finding projects. Start at the Explore page, which suggests repositories and topics based on your interests and activity."
+      },
+      {
+        "id": "d2",
+        "scene": "discover",
+        "emo": "calm",
+        "text": "The Trending page shows repositories and developers getting attention today, this week or this month, and you can filter it by language."
+      },
+      {
+        "id": "d3",
+        "scene": "discover",
+        "emo": "calm",
+        "text": "Topics are labels that repository owners add in the About panel, such as terraform or machine learning. Each topic has its own page of matching projects."
+      },
+      {
+        "id": "d4",
+        "scene": "discover",
+        "emo": "calm",
+        "text": "You can also search with the topic qualifier, for example topic colon terraform, and sort the results by stars or recent updates.",
+        "cap": "You can also search with the topic qualifier, for example topic:terraform, and sort the results by stars or recent updates."
+      },
+      {
+        "id": "d5",
+        "scene": "discover",
+        "emo": "calm",
+        "text": "When a project looks useful, star it. Stars work as bookmarks, and you can sort starred repositories into lists, such as one for tools to try later."
+      },
+      {
+        "id": "m1",
+        "scene": "marketplace",
+        "emo": "calm",
+        "text": "Sometimes you need a building block rather than a whole project. GitHub Marketplace lists actions you can use in workflows, and apps that extend GitHub."
+      },
+      {
+        "id": "m2",
+        "scene": "marketplace",
+        "emo": "calm",
+        "text": "Actions are reusable steps for GitHub Actions workflows. Apps connect GitHub to other services, for jobs such as code quality checks or project tracking."
+      },
+      {
+        "id": "m3",
+        "scene": "marketplace",
+        "emo": "calm",
+        "text": "Some listings show a verified badge, called the verified creator badge on actions. It means GitHub has checked who the publisher is."
+      },
+      {
+        "id": "m4",
+        "scene": "marketplace",
+        "emo": "calm",
+        "text": "It doesn't mean GitHub reviewed the code. Still read the source, the permissions an app asks for, and how actively the project is maintained."
+      },
+      {
+        "id": "s1",
+        "scene": "starwatch",
+        "emo": "calm",
+        "text": "Two buttons on every repository page get mixed up. Starring is a bookmark and a public sign of appreciation, and it sends you no notifications."
+      },
+      {
+        "id": "s2",
+        "scene": "starwatch",
+        "emo": "calm",
+        "text": "Watching is a subscription. You choose a level, such as all activity or a custom choice like releases only, and notifications start to arrive."
+      },
+      {
+        "id": "s3",
+        "scene": "starwatch",
+        "emo": "calm",
+        "text": "So star what you want to find again, and watch what you need to follow closely."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You create a private repository named after your username and add a README, but nothing appears on your profile. What's the most likely reason?",
+        "say": "Quick question. You create a private repository named after your username and add a read me, but nothing appears on your profile. What's the most likely reason?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "The repository must be public. A profile README only shows when the repository name matches your username and the repository is public.",
+        "say": "The repository must be public. A profile read me only shows when the repository name matches your username and the repository is public."
+      },
+      {
+        "id": "x1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a public repository named after your username gives you a profile README, and pinned repositories show your best work.",
+        "say": "So, a public repository named after your username gives you a profile read me, and pinned repositories show your best work."
+      },
+      {
+        "id": "x2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Explore, Trending and topics help you discover projects, and stars with lists keep them as bookmarks."
+      },
+      {
+        "id": "x3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And the Marketplace offers actions and apps, where a verified badge tells you who published a listing, not that its code is safe."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you move on, open your own profile and ask whether a stranger would understand what you work on."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Your profile and finding projects",
+        "items": [
+          "Show your work clearly, and find projects, actions and apps you can trust"
+        ],
+        "cues": []
+      },
+      {
+        "id": "profile",
+        "template": "bullets",
+        "title": "What people see on your profile",
+        "items": [
+          "A **profile README** you write",
+          "Up to six **pinned** repositories or gists",
+          "The **contribution graph** for the past year",
+          "Optional **private** contribution counts"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "README",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "pin",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "graph",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "private",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "readme",
+        "template": "diagram",
+        "title": "How a profile README appears",
+        "items": [
+          "New repository -> Name = your username",
+          "Name = your username -> Public + README.md",
+          "Public + README.md -> Shown on your profile"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "same",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "shows",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A short profile README",
+        "items": [
+          "Plain **Markdown**, shown on your profile",
+          "Keep it **short** and current"
+        ],
+        "code": "# Hi, I'm Asha\nI build small tools for cloud automation.\n\n## What I'm working on\n- A backup script for small teams\n- Learning GitHub Actions\n\n## Find me\n- Website: https://example.com",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "heading",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "second",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "last",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "discover",
+        "template": "diagram",
+        "title": "Finding projects",
+        "items": [
+          "Explore -> Project",
+          "Trending -> Project",
+          "Topics -> Project: topic:terraform",
+          "Project -> Star -> List"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "Explore",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "Trending",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "Topics",
+            "action": "show"
+          },
+          {
+            "line": "d5",
+            "keyword": "star",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "marketplace",
+        "template": "bullets",
+        "title": "GitHub Marketplace",
+        "items": [
+          "**Actions** for your workflows",
+          "**Apps** that extend GitHub",
+          "**Verified** badge: the publisher is checked",
+          "Not a code review: still **check** it"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "actions",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Apps",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "verified",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "Still",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "starwatch",
+        "template": "compare",
+        "title": "Star or watch",
+        "items": [
+          "Star | Watch",
+          "A bookmark | A subscription",
+          "No notifications | Sends notifications",
+          "Can sort into lists | Choose a watch level"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "bookmark",
+            "action": "show"
+          },
+          {
+            "line": "s1",
+            "keyword": "sends",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "level",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your private repository named after your username has a README, but nothing shows on your profile. Why?",
+        "items": [
+          "The file must be named PROFILE.md",
+          "The repository must be public",
+          "Profile READMEs need a paid plan",
+          "You must pin the repository first"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "must",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Profile README: a **public** repo named after you",
+          "**Pin** your best work",
+          "Explore, Trending and **topics** to discover",
+          "**Stars** and lists are bookmarks",
+          "Verified badge: known **publisher**, not reviewed code"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "README",
+            "action": "show"
+          },
+          {
+            "line": "x1",
+            "keyword": "pinned",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "Explore",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "stars",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "verified",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "key": "gh-security.03",
+  "title": "Code scanning with CodeQL, security policies and the Security tab",
+  "shared": true,
+  "first_course": "github-foundations-gh-900-exam-prep",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "You will learn what a GitHub repository's Security tab shows and how CodeQL default setup scans your code and flags problems on pull requests before they merge. You will also see how a SECURITY.md policy, private vulnerability reporting and repository security advisories give people a safe way to report issues, and which features are free on public repositories.",
+    "hashtags": [
+      "GitHub",
+      "CodeQL",
+      "AppSec"
+    ],
+    "tags": [
+      "CodeQL default setup",
+      "GitHub code scanning",
+      "private vulnerability reporting",
+      "SECURITY.md security policy",
+      "repository security advisories",
+      "GitHub Security tab",
+      "GitHub Code Security",
+      "GitHub Secret Protection",
+      "GitHub security features",
+      "application security basics"
+    ]
+  }
+}

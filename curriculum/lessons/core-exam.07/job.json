@@ -1,0 +1,505 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-c826cdae93da",
+  "course_slug": "github-foundations-gh-900-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep",
+  "lesson_title": "Exam day: online proctoring checklist and time management",
+  "course_title": "GitHub Foundations (GH-900) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Exam day: online proctoring checklist and time management | GitHub Foundations (GH-900) Exam Prep",
+    "description": "Most online exams that end early fail on the setup, not the questions: the system check, your ID, the room and behaviour on camera. This lesson gives you a checklist for the days before, the hour before and check-in, plus the rules to follow during the exam. You will also see how to build a time budget with checkpoints and flags so every question gets an answer.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-foundations-gh-900-exam-prep\n\nBrand: WebMagic Informatica\n\n#OnlineExam #CertificationExam #ExamPrep #WebMagicInformatica",
+    "tags": [
+      "online proctored exam checklist",
+      "exam check-in steps",
+      "online exam rules",
+      "exam time management",
+      "flag for review strategy",
+      "certification exam day tips",
+      "remote proctoring",
+      "certification exam preparation",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-exam-online-proctoring-exam-day",
+    "title": "Exam day: online proctoring checklist and time management",
+    "subtitle": "Remove the setup risks, then spend your minutes well",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Imagine this. Your exam starts in five minutes, and the check-in software says it cannot use your webcam. Your work laptop's security settings are blocking it."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "None of this is about what you know, yet it can cost you the attempt. Here's a checklist for online exam day, and a simple way to manage your time once the exam starts."
+      },
+      {
+        "id": "e1",
+        "scene": "risks",
+        "emo": "calm",
+        "text": "An online proctored exam is one you take at home or in an office, while a remote proctor, a person who supervises the exam, watches through your webcam and microphone."
+      },
+      {
+        "id": "e2",
+        "scene": "risks",
+        "emo": "calm",
+        "text": "Most early endings come from a few causes. The first is a failed system check, often because a work laptop's security software blocks the exam browser."
+      },
+      {
+        "id": "e3",
+        "scene": "risks",
+        "emo": "calm",
+        "text": "The second is identification. The name on your ID must match the name on your booking, and the ID must be valid.",
+        "say": "The second is identification. The name on your I D must match the name on your booking, and the I D must be valid."
+      },
+      {
+        "id": "e4",
+        "scene": "risks",
+        "emo": "calm",
+        "text": "The third is the room. Other people, notes on the wall, or a second screen can all break the rules."
+      },
+      {
+        "id": "e5",
+        "scene": "risks",
+        "emo": "calm",
+        "text": "And the last is behaviour on camera: leaving the view, reading questions aloud, or reaching for your phone."
+      },
+      {
+        "id": "b1",
+        "scene": "before",
+        "emo": "calm",
+        "text": "Most of this is fixed days before the exam. First, run the provider's system test on the same computer, in the same room, on the same network you'll use."
+      },
+      {
+        "id": "b2",
+        "scene": "before",
+        "emo": "calm",
+        "text": "If a work laptop fails, ask whether a personal computer is allowed. Corporate VPNs and admin policies are common blockers.",
+        "say": "If a work laptop fails, ask whether a personal computer is allowed. Corporate V P Ns and admin policies are common blockers."
+      },
+      {
+        "id": "b3",
+        "scene": "before",
+        "emo": "calm",
+        "text": "Next, check your ID. It should be valid and government issued, and the name should match your exam profile exactly.",
+        "say": "Next, check your I D. It should be valid and government issued, and the name should match your exam profile exactly."
+      },
+      {
+        "id": "b4",
+        "scene": "before",
+        "emo": "calm",
+        "text": "Then read the official rules for your exam. Breaks, items on the desk and what counts as a clear room differ between providers."
+      },
+      {
+        "id": "b5",
+        "scene": "before",
+        "emo": "calm",
+        "text": "Finally, plan a quiet room with a closed door, a clear desk and a clear wall behind you, and tell anyone at home when you'll be busy."
+      },
+      {
+        "id": "c1",
+        "scene": "checkin",
+        "emo": "calm",
+        "text": "On the day, restart your computer, close every other app, plug in the power, and start check-in as soon as the window opens."
+      },
+      {
+        "id": "c2",
+        "scene": "checkin",
+        "emo": "calm",
+        "text": "Check-in usually begins with photos of your face and your ID, then photos of the room around you.",
+        "say": "Check-in usually begins with photos of your face and your I D, then photos of the room around you."
+      },
+      {
+        "id": "c3",
+        "scene": "checkin",
+        "emo": "calm",
+        "text": "Some providers let you use your phone for these photos. Afterwards, put it where the rules say, which is usually out of reach."
+      },
+      {
+        "id": "c4",
+        "scene": "checkin",
+        "emo": "calm",
+        "text": "A proctor reviews everything, and may ask you to turn your webcam around the room. Once they're satisfied, the exam starts."
+      },
+      {
+        "id": "d1",
+        "scene": "during",
+        "emo": "calm",
+        "text": "During the exam, stay in view of the camera, and don't leave your seat unless your exam's rules allow a break."
+      },
+      {
+        "id": "d2",
+        "scene": "during",
+        "emo": "calm",
+        "text": "Don't read questions aloud or cover your mouth. To a proctor, that can look like you're talking to someone."
+      },
+      {
+        "id": "d3",
+        "scene": "during",
+        "emo": "calm",
+        "text": "If you need the proctor, use the chat in the exam software. And if your connection drops, reconnect and relaunch. If you can't, contact the provider's support and note your case number."
+      },
+      {
+        "id": "m1",
+        "scene": "budget",
+        "emo": "calm",
+        "text": "Now, time. Divide the exam's minutes by its questions to get a budget per question. Then keep some time back for review."
+      },
+      {
+        "id": "m2",
+        "scene": "budget",
+        "emo": "calm",
+        "text": "Take an illustrative exam with fifty questions in one hundred minutes. That's two minutes each.",
+        "cap": "Take an illustrative exam with 50 questions in 100 minutes. That's two minutes each."
+      },
+      {
+        "id": "m3",
+        "scene": "budget",
+        "emo": "calm",
+        "text": "Plan a halfway checkpoint at twenty-five questions by minute forty, and finish your first pass by minute eighty. That leaves twenty minutes for the questions you flagged.",
+        "cap": "Plan a halfway checkpoint at 25 questions by minute 40, and finish your first pass by minute 80. That leaves 20 minutes for the questions you flagged."
+      },
+      {
+        "id": "m4",
+        "scene": "budget",
+        "emo": "calm",
+        "text": "If you're behind at the checkpoint, don't panic. Give your best answer, flag the question and move on."
+      },
+      {
+        "id": "m5",
+        "scene": "budget",
+        "emo": "calm",
+        "text": "In the last minutes, check that nothing is left blank, then submit."
+      },
+      {
+        "id": "h1",
+        "scene": "habits",
+        "emo": "calm",
+        "text": "A few habits waste more time than hard questions do. One is fighting a single question for ten minutes. The better habit is a best guess, a flag, and moving on."
+      },
+      {
+        "id": "h2",
+        "scene": "habits",
+        "emo": "calm",
+        "text": "Another is leaving blanks to come back to. On many exams an unanswered question simply counts as wrong, so answer everything on the first pass, and check whether your exam penalises guesses."
+      },
+      {
+        "id": "h3",
+        "scene": "habits",
+        "emo": "calm",
+        "text": "And some exams lock a section once you leave it. The screen warns you, so review that section's flags before you move on."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. During check-in, you notice a notebook with your study notes on the shelf behind you. What should you do?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Move it out of the room before the photos. Notes anywhere in view can break the rules, and turning them face down or explaining them doesn't make the room clear."
+      },
+      {
+        "id": "p1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, most early endings come from the setup, not the questions: the system check, your ID, the room and behaviour on camera.",
+        "say": "So, most early endings come from the setup, not the questions: the system check, your I D, the room and behaviour on camera."
+      },
+      {
+        "id": "p2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Run the system test days before, on the exact computer and network you'll use, and start check-in as soon as the window opens."
+      },
+      {
+        "id": "p3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "During the exam, stay in view, keep quiet, and use the chat if you need the proctor."
+      },
+      {
+        "id": "p4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And manage time with a budget, checkpoints and flags, so every question gets an answer."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before your next exam, run the system test on the exact computer and network you'll use, and walk through your check-in once."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Exam day: online proctoring checklist and time management",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "risks",
+        "template": "bullets",
+        "title": "What ends an online exam early",
+        "items": [
+          "Failed **system check**",
+          "ID name **mismatch**",
+          "People or notes in the **room**",
+          "Behaviour on **camera**"
+        ],
+        "cues": [
+          {
+            "line": "e2",
+            "keyword": "system",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "identification",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "room",
+            "action": "show"
+          },
+          {
+            "line": "e5",
+            "keyword": "camera",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "before",
+        "template": "bullets",
+        "title": "The days before",
+        "items": [
+          "Run the **system test** on the real setup",
+          "Check your **ID** matches the booking",
+          "Read your exam's **rules**",
+          "Plan a **quiet room** and clear desk"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "system",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "ID",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "rules",
+            "action": "show"
+          },
+          {
+            "line": "b5",
+            "keyword": "quiet",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "checkin",
+        "template": "diagram",
+        "title": "Check-in, step by step",
+        "items": [
+          "Launch check-in -> Face and ID photos",
+          "Face and ID photos -> Room photos",
+          "Room photos -> Proctor review",
+          "Proctor review -> Exam starts"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "window",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "room",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "reviews",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "starts",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "during",
+        "template": "bullets",
+        "title": "During the exam",
+        "items": [
+          "Stay **in view**, stay seated",
+          "No reading **aloud**",
+          "Use the proctor **chat**",
+          "Connection lost: **reconnect**, then support"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "view",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "aloud",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "chat",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "reconnect",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "budget",
+        "template": "diagram",
+        "title": "A time budget you can follow",
+        "items": [
+          "Start -> Checkpoint: 25 done by minute 40",
+          "Checkpoint -> First pass: all 50 by minute 80",
+          "First pass -> Review: flagged questions",
+          "Review -> Submit"
+        ],
+        "cues": [
+          {
+            "line": "m3",
+            "keyword": "checkpoint",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "eighty",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "flagged",
+            "action": "show"
+          },
+          {
+            "line": "m5",
+            "keyword": "submit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "habits",
+        "template": "compare",
+        "title": "Habits that cost time",
+        "items": [
+          "Costly habit | Better habit",
+          "Fight one hard question | Best guess, flag, move on",
+          "Leave blanks for later | Answer every question first",
+          "Leave a locked section with flags | Review flags before leaving"
+        ],
+        "cues": [
+          {
+            "line": "h1",
+            "keyword": "guess",
+            "action": "show"
+          },
+          {
+            "line": "h2",
+            "keyword": "answer",
+            "action": "show"
+          },
+          {
+            "line": "h3",
+            "keyword": "review",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "During check-in you see your study notebook on the shelf behind you. What should you do?",
+        "items": [
+          "Leave it there, the proctor may not notice",
+          "Move it out of the room before the photos",
+          "Turn it face down on your desk",
+          "Mention it in the chat and carry on"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Move",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Setup** problems end exams, not hard questions",
+          "Run the **system test** early, on the real setup",
+          "Stay **in view** and use the chat",
+          "Budget, **checkpoints** and flags"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "setup",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "Run",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "stay",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "budget",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

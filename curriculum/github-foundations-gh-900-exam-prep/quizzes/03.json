@@ -1,0 +1,116 @@
+{
+  "section": "GitHub accounts, Markdown and ways to work",
+  "title": "GitHub accounts, Markdown and ways to work: Section Quiz",
+  "questions": [
+    {
+      "question": "Your company already has five GitHub organizations. Leadership wants one place to set policies and manage billing across all five. What should sit above the organizations?",
+      "options": [
+        "A sixth organization set as the parent",
+        "An enterprise account linking all five",
+        "A personal account that owns all five",
+        "A team inside one of the organizations"
+      ],
+      "correct_index": 1,
+      "explanation": "An enterprise account groups many organizations under one set of policies and one billing setup. Organizations cannot be nested inside another organization, so a parent organization is not an option."
+    },
+    {
+      "question": "A company on GitHub Team wants its members to sign in through the company identity provider using SAML single sign-on. Which plan does it need?",
+      "options": [
+        "GitHub Pro for each member",
+        "GitHub Team with more seats",
+        "GitHub Free with 2FA required",
+        "GitHub Enterprise Cloud"
+      ],
+      "correct_index": 3,
+      "explanation": "SAML single sign-on is a GitHub Enterprise feature. Adding more seats to GitHub Team does not add SAML SSO."
+    },
+    {
+      "question": "A bank's policy says its source code must stay on servers that the bank runs itself. Which GitHub product fits this requirement?",
+      "options": [
+        "GitHub Pro with a private repository",
+        "GitHub Enterprise Server",
+        "GitHub Enterprise Cloud",
+        "GitHub Team with private repositories"
+      ],
+      "correct_index": 1,
+      "explanation": "GitHub Enterprise Server is self-hosted, so it runs on infrastructure the customer manages. Enterprise Cloud adds enterprise features but is still hosted by GitHub."
+    },
+    {
+      "question": "You cloned a repository with an HTTPS URL. When you push, Git asks for a password, and your GitHub account password is rejected. What should you enter instead?",
+      "options": [
+        "A personal access token",
+        "A code from your authenticator app",
+        "The text of your SSH public key",
+        "One of your 2FA recovery codes"
+      ],
+      "correct_index": 0,
+      "explanation": "GitHub does not accept your account password for Git over HTTPS, so a personal access token takes its place. An SSH key is used with an SSH remote URL, not typed at an HTTPS password prompt."
+    },
+    {
+      "question": "In a README you add a fenced code block containing YAML, but GitHub shows it without any syntax colouring. What fixes this?",
+      "options": [
+        "Add yaml right after the opening backticks",
+        "Indent every line by four extra spaces",
+        "Wrap the block in a table using pipes",
+        "Replace the backticks with double asterisks"
+      ],
+      "correct_index": 0,
+      "explanation": "A language identifier after the opening three backticks tells GitHub how to highlight the block. Pipes are table syntax, so wrapping code in them would produce a table, not a highlighted code block."
+    },
+    {
+      "question": "You want a checklist in an issue that renders as checkboxes. Which line starts an unchecked task list item?",
+      "options": [
+        "- [ ] Write tests",
+        "[ ] - Write tests",
+        "- ( ) Write tests",
+        "- [o] Write tests"
+      ],
+      "correct_index": 0,
+      "explanation": "A task list item is a list marker followed by square brackets with a space inside; an x inside the brackets marks it done. Round brackets or other letters are not task list syntax and render as plain text."
+    },
+    {
+      "question": "In an issue comment you write: Fixed in a full commit SHA, see #12, thanks @octocat. What does GitHub do with this comment?",
+      "options": [
+        "#12 links to line 12 of the README, the SHA links to that commit and octocat is notified",
+        "#12 links to issue or PR 12, the SHA stays plain text and nobody is notified",
+        "#12 becomes a heading, the SHA stays plain text and octocat is notified",
+        "#12 links to issue or PR 12, the SHA links to that commit and octocat is notified"
+      ],
+      "correct_index": 3,
+      "explanation": "GitHub auto-links #number to the issue or pull request with that number, turns a commit SHA into a link to the commit, and an @mention notifies the user. A number after # refers to an issue or pull request, not a line in a file."
+    },
+    {
+      "question": "A technical writer edits documentation on a laptop and wants to see diffs, commit, push and open a pull request, but does not want to use the command line. Which tool fits best?",
+      "options": [
+        "The GitHub CLI (gh)",
+        "GitHub Mobile",
+        "GitHub Desktop",
+        "Git in a terminal with aliases"
+      ],
+      "correct_index": 2,
+      "explanation": "GitHub Desktop lets you clone, view diffs, commit, branch, push and open a pull request through a graphical app. The GitHub CLI is also a valid tool, but it is a command-line tool, which the writer wants to avoid."
+    },
+    {
+      "question": "You are travelling with only your phone, and a teammate asks you to merge a pull request that is ready. What can you do with GitHub Mobile?",
+      "options": [
+        "Clone and build the project on the phone",
+        "Only read the notification, not merge",
+        "Review and merge the pull request",
+        "Run the project's tests on the phone"
+      ],
+      "correct_index": 2,
+      "explanation": "GitHub Mobile can triage notifications, review and merge pull requests, and manage issues. It does more than show notifications, but it is not a tool for running or building code."
+    },
+    {
+      "question": "You have pushed a feature branch and want to open a pull request from your terminal with the GitHub CLI. Which command do you run?",
+      "options": [
+        "gh pr open",
+        "gh pr create",
+        "git pr create",
+        "gh pull-request new"
+      ],
+      "correct_index": 1,
+      "explanation": "gh pr create opens a pull request from the current branch. git is the version control tool itself and has no pr subcommand, and gh pr open is not a GitHub CLI command."
+    }
+  ]
+}
