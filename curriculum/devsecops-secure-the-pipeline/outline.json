@@ -167,20 +167,36 @@
       },
       "labs": [
         {
-          "title": "Lab: Fork the sample app and take a security baseline",
+          "title": "Lab: Fork the sample app and inventory its workflows",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "90%",
-          "minutes": 25,
+          "minutes": 12,
+          "after_lesson": 4,
           "steps": [
             "Fork the course sample app to your account as a public repository.",
             "Open the Security tab and Settings, then Code security, and note which features are on or off.",
-            "Open each workflow file and list every secret, permission block and third-party action in the provided THREATS.md table.",
-            "Enable the provided OpenSSF Scorecard workflow and run it from the Actions tab.",
+            "Note the default GITHUB_TOKEN permissions under Actions, then General.",
+            "Open each workflow file and list every secret, permission block, action and trigger in the provided THREATS.md table.",
+            "Commit THREATS.md to `main`."
+          ],
+          "done_when": "THREATS.md on main lists the security features and every secret, permission and action in the workflows.",
+          "cleanup": "None. Keep the fork and THREATS.md for the next lab."
+        },
+        {
+          "title": "Lab: Run OpenSSF Scorecard and rank your top risks",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "90%",
+          "minutes": 13,
+          "after_lesson": 7,
+          "steps": [
+            "Enable workflows on the fork and run the provided OpenSSF Scorecard workflow from the Actions tab.",
             "Read the Scorecard results in the run summary and add the three lowest checks to THREATS.md.",
+            "Map candidate risks to the OWASP Top 10 CI/CD Security Risks and score impact and likelihood.",
             "Rank your top five risks and commit THREATS.md to `main`."
           ],
-          "done_when": "THREATS.md lists every secret, permission and action, the Scorecard run is green, and five ranked risks are committed.",
+          "done_when": "the Scorecard run is green, and THREATS.md holds the three lowest checks and five ranked risks.",
           "cleanup": "None."
         }
       ]
@@ -310,21 +326,35 @@
       },
       "labs": [
         {
-          "title": "Lab: Block a secret locally and at the push",
+          "title": "Lab: Block a fake key with a gitleaks pre-commit hook",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "50%",
-          "minutes": 30,
+          "minutes": 14,
+          "after_lesson": 5,
           "steps": [
             "Open your fork in a Codespace and install pre-commit with the provided config that includes gitleaks.",
             "Commit a file containing the sample fake key from the lab notes and watch the hook block it.",
-            "In GitHub settings, create a fine-grained personal access token with no permissions and a 1-day expiry.",
+            "Remove the fake file so it can never be committed.",
+            "Add a gitleaks job to CI and see it run green on a pull request."
+          ],
+          "done_when": "the hook blocks the fake key with no commit created, and the gitleaks job runs green on a pull request.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Catch a token with push protection, then revoke it",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "50%",
+          "minutes": 16,
+          "after_lesson": 8,
+          "steps": [
+            "Turn on push protection and create a fine-grained personal access token with no permissions and a 1-day expiry.",
             "Paste the token into a file, commit with `--no-verify`, and push.",
             "Read the push protection rejection and its bypass options; do not bypass.",
-            "Revoke the token in GitHub settings, remove the file and amend the commit.",
-            "Add a gitleaks job to CI so the scan also runs on every pull request."
+            "Revoke the token in GitHub settings, then remove the file, amend the commit and push again."
           ],
-          "done_when": "the hook output and the push protection rejection are both seen, the token is revoked, and the gitleaks job runs green on a pull request.",
+          "done_when": "the push protection rejection is seen, the token is revoked, and main holds SECRETS-LAB.md without the token file.",
           "cleanup": "confirm the test token is deleted and stop the Codespace."
         }
       ]
@@ -431,21 +461,65 @@
       },
       "labs": [
         {
-          "title": "Lab: Keyless AWS access locked to one environment",
+          "title": "Lab: Register GitHub as an OIDC provider in AWS",
           "env": "console",
           "where": "AWS console plus GitHub UI",
           "ui_share": "75%",
-          "minutes": 40,
+          "minutes": 10,
+          "after_lesson": 2,
           "steps": [
             "In the IAM console, add an OpenID Connect identity provider for `token.actions.githubusercontent.com` with audience `sts.amazonaws.com`.",
-            "In the S3 console, create a private bucket and upload a test file.",
-            "In the IAM console, create a role with web identity trust whose condition allows only your repository and the `production` environment; attach a read-only policy for that one bucket.",
-            "In GitHub, create the `production` environment and add the role ARN as an environment variable.",
-            "Commit the provided workflow with `id-token: write` and `contents: read` that lists the bucket.",
-            "Run a job without the environment and read the access-denied error; run it with the environment and see it succeed.",
-            "In CloudTrail event history, find the AssumeRoleWithWebIdentity event and read its subject."
+            "Copy the provider ARN.",
+            "In the S3 console, create a private bucket and upload a test file."
           ],
-          "done_when": "one run fails without the environment, one succeeds with it, and the CloudTrail event shows your repository and environment in the subject.",
+          "done_when": "the identity provider and the private bucket with hello.txt exist, and their ARN and name are noted.",
+          "cleanup": "None. Keep the provider and bucket for the next lab."
+        },
+        {
+          "title": "Lab: Create a role that trusts only your production environment",
+          "env": "console",
+          "where": "AWS console plus GitHub UI",
+          "ui_share": "75%",
+          "minutes": 13,
+          "after_lesson": 5,
+          "steps": [
+            "In the IAM console, create a role with a custom trust policy that allows only your repository and the `production` environment.",
+            "Attach an inline read-only policy for that one bucket.",
+            "In GitHub, create the `production` environment and add the role ARN as an environment variable.",
+            "Add the Region and bucket name as repository variables."
+          ],
+          "done_when": "the role trusts only the production environment subject, and the environment and variables exist in GitHub.",
+          "cleanup": "None. Keep the role and GitHub settings for the next lab."
+        },
+        {
+          "title": "Lab: Run the keyless workflow with and without the environment",
+          "env": "console",
+          "where": "AWS console plus GitHub UI",
+          "ui_share": "75%",
+          "minutes": 12,
+          "after_lesson": 6,
+          "steps": [
+            "Commit the provided workflow with `id-token: write` and `contents: read` that lists the bucket.",
+            "Run the job without the environment and read the access-denied error.",
+            "Run the job with the `production` environment and see it list the bucket and read the test file."
+          ],
+          "done_when": "one run fails without the environment and one succeeds with it.",
+          "cleanup": "None. Keep everything for the next lab."
+        },
+        {
+          "title": "Lab: Trace the OIDC sign-in in CloudTrail and clean up",
+          "env": "console",
+          "where": "AWS console plus GitHub UI",
+          "ui_share": "75%",
+          "minutes": 10,
+          "after_lesson": 7,
+          "steps": [
+            "In CloudTrail event history, find the AssumeRoleWithWebIdentity event from the successful run.",
+            "Read its subject, role ARN and identity type.",
+            "Compare it with the refused attempt from the run without the environment.",
+            "Delete the role, the identity provider and the bucket."
+          ],
+          "done_when": "the CloudTrail event shows your repository and environment in the subject, and the AWS resources are deleted.",
           "cleanup": "delete the role, the OIDC identity provider and the bucket."
         }
       ]
@@ -563,20 +637,77 @@
       },
       "labs": [
         {
-          "title": "Lab: Fix a vulnerable set of workflows",
+          "title": "Lab: Fork the vulnerable workflows and run a first audit",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "40%",
-          "minutes": 40,
+          "minutes": 10,
+          "after_lesson": 1,
           "steps": [
-            "Open the provided vulnerable-workflows repository in a Codespace.",
-            "Run actionlint and zizmor and save the findings list.",
-            "Fix the script injection by moving the untrusted value into `env:` and quoting it.",
+            "Fork the provided vulnerable-workflows repository and disable the two workflows a pull request can trigger.",
+            "Open it in a Codespace and read each workflow.",
+            "Install actionlint and zizmor, run them and save the findings list."
+          ],
+          "done_when": "the two pull request workflows are disabled and the actionlint and zizmor findings are saved in `audit/`.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Record a zizmor baseline and fix script injection",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 10,
+          "after_lesson": 2,
+          "steps": [
+            "Add a zizmor workflow that uploads SARIF to code scanning and fails on high findings.",
+            "Push it with the audit files and see the baseline alerts in code scanning.",
+            "Fix the script injection by moving the untrusted value into `env:` and quoting it."
+          ],
+          "done_when": "code scanning shows the baseline zizmor alerts and zizmor no longer reports template-injection.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Replace pull_request_target and pin actions to SHAs",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 12,
+          "after_lesson": 3,
+          "steps": [
             "Replace the `pull_request_target` job that checks out PR code with a safe `pull_request` plus `workflow_run` pattern.",
-            "Pin every third-party action to a full commit SHA with a version comment.",
-            "Set top-level `permissions: {}` and grant per-job permissions; add `persist-credentials: false`.",
-            "Add Dependabot for `github-actions` and a CODEOWNERS rule for `.github/workflows/`.",
-            "Re-run zizmor in CI with SARIF upload and confirm no high findings remain."
+            "Validate the artifact input and suppress the reviewed zizmor finding with a reason.",
+            "Pin every action to a full commit SHA with a version comment."
+          ],
+          "done_when": "zizmor no longer reports dangerous-triggers on the PR tests workflow and every action is pinned to a SHA.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Cut token permissions and add Dependabot and CODEOWNERS",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 8,
+          "after_lesson": 4,
+          "steps": [
+            "Set top-level `permissions: {}` and grant per-job permissions.",
+            "Add `persist-credentials: false` to every checkout.",
+            "Add Dependabot for `github-actions` and a CODEOWNERS rule for `.github/workflows/`."
+          ],
+          "done_when": "zizmor no longer reports excessive-permissions or artipacked, and dependabot.yml and CODEOWNERS are committed.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Confirm the hardened workflows in code scanning",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 10,
+          "after_lesson": 7,
+          "steps": [
+            "Run zizmor locally at high severity and save the after list.",
+            "Push all fixes and see the zizmor run turn green.",
+            "Confirm the baseline alerts are closed as fixed in code scanning.",
+            "Optionally open a pull request with a hostile title and watch the hardened workflows."
           ],
           "done_when": "zizmor reports no high-severity findings and the code scanning tab shows the earlier alerts as fixed.",
           "cleanup": "stop the Codespace."
@@ -697,18 +828,61 @@
       },
       "labs": [
         {
-          "title": "Lab: CodeQL and a custom Semgrep rule on the sample app",
+          "title": "Lab: Turn on CodeQL and trace a SQL injection alert",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "70%",
-          "minutes": 35,
+          "minutes": 10,
+          "after_lesson": 3,
           "steps": [
             "In Settings, then Code security, enable CodeQL default setup and wait for the first analysis.",
-            "Open the SQL injection alert in the sample app and follow its data-flow path.",
-            "Switch to advanced setup and set the `security-extended` query suite.",
-            "Add the provided Semgrep workflow that runs the repository's custom rule and uploads SARIF.",
+            "Open the SQL injection alert in the sample app.",
+            "Follow its data-flow path from source to sink."
+          ],
+          "done_when": "CodeQL default setup has run and the SQL injection alert's path is traced to its sink.",
+          "cleanup": "None."
+        },
+        {
+          "title": "Lab: Switch CodeQL to advanced setup with security-extended",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "70%",
+          "minutes": 8,
+          "after_lesson": 4,
+          "steps": [
+            "Switch CodeQL from default to advanced setup.",
+            "Set the `security-extended` query suite in the generated workflow.",
+            "Commit it and compare the alert count after the run."
+          ],
+          "done_when": "codeql.yml on main contains `queries: security-extended` and its run is green.",
+          "cleanup": "None."
+        },
+        {
+          "title": "Lab: Add a custom Semgrep rule that reports to code scanning",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "70%",
+          "minutes": 12,
+          "after_lesson": 5,
+          "steps": [
+            "Add the custom Semgrep rule that flags SQL built by joining strings.",
+            "Add the provided Semgrep workflow that uploads SARIF and fails on new findings in pull requests.",
+            "Add the sample helper and see its alert in the Security tab."
+          ],
+          "done_when": "the Semgrep run on main is green and its alert appears in code scanning.",
+          "cleanup": "None."
+        },
+        {
+          "title": "Lab: Block an unsafe query in a pull request and triage alerts",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "70%",
+          "minutes": 12,
+          "after_lesson": 6,
+          "steps": [
             "Open a pull request that adds a new unsafe query and see the check fail with an annotation.",
-            "Fix the code, and dismiss one known false positive with a reason."
+            "Fix the code with a parameterised query.",
+            "Dismiss one known false positive with a reason."
           ],
           "done_when": "the Security tab shows CodeQL and Semgrep alerts, the pull request check fails then passes, and one alert is dismissed with a reason.",
           "cleanup": "None."
@@ -825,21 +999,49 @@
       },
       "labs": [
         {
-          "title": "Lab: Dependabot and dependency review gates",
+          "title": "Lab: Turn on Dependabot and merge a security update",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "80%",
-          "minutes": 30,
+          "minutes": 10,
+          "after_lesson": 2,
           "steps": [
             "In Settings, then Code security, enable the dependency graph, Dependabot alerts and Dependabot security updates.",
-            "Open the alerts for the sample app and read one advisory's CVSS, EPSS and patched version.",
-            "Merge one Dependabot security update pull request after its checks pass.",
-            "Add the dependency review workflow with `fail-on-severity: high` and a `deny-licenses` list.",
-            "Open a pull request that adds an old, vulnerable package version and see it blocked.",
-            "Add a `dependabot.yml` with weekly npm version updates grouped into one pull request."
+            "Open a Dependabot security update pull request and review its changes.",
+            "Merge it after its checks pass."
           ],
-          "done_when": "one security update is merged, the risky pull request is blocked by dependency review, and dependabot.yml is on main.",
-          "cleanup": "close the blocked pull request."
+          "done_when": "the dependency features are on and one security update is merged.",
+          "cleanup": "None."
+        },
+        {
+          "title": "Lab: Block a vulnerable dependency with dependency review",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "80%",
+          "minutes": 14,
+          "after_lesson": 3,
+          "steps": [
+            "Add the dependency review workflow with `fail-on-severity: high` and a `deny-licenses` list.",
+            "Open a pull request that adds an old, vulnerable package version and see the check fail.",
+            "Add a ruleset that requires the check so the failure blocks the merge."
+          ],
+          "done_when": "the risky pull request is blocked by dependency review.",
+          "cleanup": "close the blocked pull request and stop the Codespace."
+        },
+        {
+          "title": "Lab: Read an advisory and group weekly version updates",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "80%",
+          "minutes": 10,
+          "after_lesson": 6,
+          "steps": [
+            "Open one alert and read its severity, CVSS, EPSS and patched version.",
+            "Check the advisory in the GitHub Advisory Database and, optionally, the CISA KEV catalog.",
+            "Add a `dependabot.yml` with weekly npm version updates grouped into one pull request, through a pull request."
+          ],
+          "done_when": "one advisory is read and noted, and dependabot.yml is on main.",
+          "cleanup": "None."
         }
       ]
     },
@@ -961,20 +1163,63 @@
       },
       "labs": [
         {
-          "title": "Lab: Shrink, scan and gate the sample image",
+          "title": "Lab: Build and scan the sample image as provided",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "40%",
-          "minutes": 35,
+          "minutes": 10,
+          "after_lesson": 2,
           "steps": [
             "Open your fork in a Codespace and build the sample app image as provided.",
-            "Scan it with Trivy and note the count of high and critical CVEs.",
-            "Run hadolint on the Dockerfile and fix the root user and `latest` tag findings.",
-            "Rewrite the Dockerfile as a multi-stage build on a distroless base, pinned by digest.",
-            "Rebuild, rescan and compare size and CVE counts.",
-            "Add a Trivy job that fails on critical findings and uploads SARIF, plus Dependabot `docker` updates."
+            "Install Trivy and note its version.",
+            "Scan the image and record its size and high and critical CVE counts in THREATS.md."
           ],
-          "done_when": "the new image has fewer CVEs and is smaller, the Trivy job passes, and Trivy results appear in the Security tab.",
+          "done_when": "the original image is built and its size and CVE counts are recorded.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Lint the Dockerfile and rebuild it on distroless",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 10,
+          "after_lesson": 3,
+          "steps": [
+            "Run hadolint on the Dockerfile and fix the root user and `latest` tag findings.",
+            "Look up the current digests of the build and runtime base images.",
+            "Rewrite the Dockerfile as a multi-stage build on a distroless base, pinned by digest."
+          ],
+          "done_when": "the multi-stage Dockerfile is pinned by digest and hadolint reports nothing.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Compare the images and add a Trivy gate",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 12,
+          "after_lesson": 5,
+          "steps": [
+            "Rebuild, run and check that the new image has no shell.",
+            "Rescan and compare size and CVE counts.",
+            "Add a Trivy job that uploads SARIF and fails on critical findings, pinned to your Trivy version."
+          ],
+          "done_when": "the new image has fewer CVEs and is smaller, and the Trivy workflow is ready to commit.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Keep the base image patched and merge the gate",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 10,
+          "after_lesson": 7,
+          "steps": [
+            "Add Dependabot `docker` updates for the digest-pinned base images.",
+            "Commit and push the branch and open a pull request.",
+            "Merge once the Trivy check passes and see Trivy results in the Security tab."
+          ],
+          "done_when": "the Trivy job passes on main and Trivy results appear in the Security tab.",
           "cleanup": "stop the Codespace."
         }
       ]
@@ -1084,21 +1329,66 @@
       },
       "labs": [
         {
-          "title": "Lab: SBOM, signature and provenance for the sample image",
+          "title": "Lab: Push the sample image to GHCR with a CycloneDX SBOM",
           "env": "github-ui",
           "where": "GitHub UI plus Codespaces",
           "ui_share": "65%",
-          "minutes": 35,
+          "minutes": 12,
+          "after_lesson": 3,
           "steps": [
-            "Edit the build workflow to push the image to GHCR and capture its digest as a job output.",
-            "Add `anchore/sbom-action` to produce a CycloneDX SBOM and upload it as an artifact.",
-            "Add a keyless `cosign sign` step by digest with `id-token: write` and `packages: write`.",
-            "Add `actions/attest-build-provenance` and an SBOM attestation, then run the workflow.",
-            "In a Codespace, run `cosign verify` with your workflow identity and issuer, and `gh attestation verify` on the image.",
-            "Push a look-alike image tag from the Codespace and confirm both verifications fail for it."
+            "Create the build workflow that pushes the image to GHCR and captures its digest as a job output.",
+            "Optionally run it and read the digest in the run summary.",
+            "Add `anchore/sbom-action` to produce a CycloneDX SBOM and upload it as an artifact."
           ],
-          "done_when": "the real image verifies with cosign and gh attestation verify, the look-alike fails both, and the SBOM artifact downloads from the run.",
-          "cleanup": "delete the look-alike tag from the package page and stop the Codespace."
+          "done_when": "the build workflow pushes by digest and produces the SBOM artifact.",
+          "cleanup": "None."
+        },
+        {
+          "title": "Lab: Sign the sample image keylessly with cosign",
+          "env": "github-ui",
+          "where": "GitHub UI plus Codespaces",
+          "ui_share": "65%",
+          "minutes": 8,
+          "after_lesson": 4,
+          "steps": [
+            "Add `id-token: write` to the build job.",
+            "Add a keyless `cosign sign` step by digest.",
+            "Run the workflow and find the cosign version and Rekor entry in the log."
+          ],
+          "done_when": "the run is green and the signing step reports a Rekor transparency log entry.",
+          "cleanup": "None."
+        },
+        {
+          "title": "Lab: Attest provenance and the SBOM for the sample image",
+          "env": "github-ui",
+          "where": "GitHub UI plus Codespaces",
+          "ui_share": "65%",
+          "minutes": 13,
+          "after_lesson": 5,
+          "steps": [
+            "Add `actions/attest-build-provenance` and an SBOM attestation with `attestations: write`.",
+            "Run the workflow, copy the digest and download the SBOM artifact.",
+            "Make the package public.",
+            "Open a Codespace and install the same cosign version."
+          ],
+          "done_when": "the run shows the digest and attestations, the SBOM artifact downloads, and cosign is ready in the Codespace.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Verify the image and catch a look-alike",
+          "env": "github-ui",
+          "where": "GitHub UI plus Codespaces",
+          "ui_share": "65%",
+          "minutes": 15,
+          "after_lesson": 6,
+          "steps": [
+            "In the Codespace, run `cosign verify` with your workflow identity and issuer.",
+            "Run `gh attestation verify` for provenance and the SBOM.",
+            "Push a look-alike image tag with a short-lived token.",
+            "Confirm both verifications fail for the look-alike."
+          ],
+          "done_when": "the real image verifies with cosign and gh attestation verify, and the look-alike fails both.",
+          "cleanup": "delete the look-alike tag from the package page, delete the token and stop the Codespace."
         }
       ]
     },
@@ -1195,20 +1485,63 @@
       },
       "labs": [
         {
-          "title": "Lab: Scan and police the sample Terraform",
+          "title": "Lab: Scan the sample Terraform with Checkov and fix it",
           "env": "codespaces",
           "where": "Codespaces",
           "ui_share": "40%",
-          "minutes": 40,
+          "minutes": 15,
+          "after_lesson": 2,
           "steps": [
             "Open your fork in a Codespace and run Checkov on the `terraform/` folder.",
-            "Fix the public bucket and the missing encryption findings.",
-            "Write a Rego rule that denies resources without `owner` and `cost-center` tags, and a test for it.",
-            "Run `opa test`, then `conftest test` on the Terraform files and on the Kubernetes manifests.",
-            "Add a workflow that runs Checkov with SARIF upload and Conftest on every pull request.",
-            "Add one suppression with a reason, owner and expiry date, and open a pull request to see the checks."
+            "Fix the public bucket and the missing encryption findings, and tag the bucket.",
+            "Write `.checkov.yaml` with the checks that block a merge and run the gated scan."
           ],
-          "done_when": "Checkov passes except the documented suppression, Conftest blocks an untagged resource, and the policy tests pass.",
+          "done_when": "the public access and encryption checks pass and only the access logging check fails.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Write a tagging policy in Rego and unit test it",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 12,
+          "after_lesson": 3,
+          "steps": [
+            "Write a Rego rule that denies resources without `owner` and `cost-center` tags, and tests for it.",
+            "Write the matching label rule for Kubernetes objects, with tests.",
+            "Pull the OPA and Conftest images and run `opa test`."
+          ],
+          "done_when": "`opa test policy -v` prints PASS: 7/7.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Run Conftest on Terraform and manifests, and in CI",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 12,
+          "after_lesson": 4,
+          "steps": [
+            "Run `conftest test` on the Terraform files and see it block an untagged resource.",
+            "Run `conftest test` on the Kubernetes manifests and add the missing labels.",
+            "Add a workflow that runs Checkov with SARIF upload and Conftest, pinned to your versions."
+          ],
+          "done_when": "Conftest reports 0 failures on Terraform and manifests and blocks an untagged resource, and the workflow is pinned.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Record a documented suppression and see the gates in a pull request",
+          "env": "codespaces",
+          "where": "Codespaces",
+          "ui_share": "40%",
+          "minutes": 12,
+          "after_lesson": 5,
+          "steps": [
+            "Add one Checkov suppression with a reason, owner and expiry date.",
+            "Push the branch and open a pull request to see both checks pass.",
+            "Remove a tag and see Conftest fail in CI, then revert."
+          ],
+          "done_when": "Checkov passes except the documented suppression, Conftest blocks an untagged resource in CI, and the policy tests pass.",
           "cleanup": "stop the Codespace."
         }
       ]
@@ -1321,20 +1654,48 @@
       },
       "labs": [
         {
-          "title": "Lab: Only verified, restricted workloads on a local cluster",
+          "title": "Lab: Build a kind cluster and enforce Pod Security restricted",
           "env": "codespaces",
           "where": "Codespaces with kind",
           "ui_share": "30%",
-          "minutes": 40,
+          "minutes": 14,
+          "after_lesson": 1,
           "steps": [
             "Open your fork in a Codespace and create a kind cluster from the provided config.",
-            "Label the `app` namespace with `pod-security.kubernetes.io/enforce=restricted`.",
-            "Apply the original deployment and read the rejection; fix the manifest to meet the restricted profile.",
-            "Install Kyverno with Helm and apply the provided image verification policy, edited for your workflow identity.",
-            "Deploy your signed GHCR image and see it admitted; deploy the look-alike or an unsigned image and see it rejected.",
-            "Create a deployer service account with a namespace Role and test it with `kubectl auth can-i`."
+            "Find your signed GHCR image, its digest and its signer, and save them in `lab-k8s/env.sh`.",
+            "Label the `app` namespace with `pod-security.kubernetes.io/enforce=restricted` and see a bare pod refused."
           ],
-          "done_when": "the signed image runs in the restricted namespace, the unsigned image is rejected by Kyverno, and can-i shows the deployer cannot touch other namespaces.",
+          "done_when": "the cluster is ready, the image and signer are saved, and the restricted namespace refuses a bare pod.",
+          "cleanup": "keep the Codespace and the cluster for the next lab."
+        },
+        {
+          "title": "Lab: Admit only signed, restricted workloads with Kyverno",
+          "env": "codespaces",
+          "where": "Codespaces with kind",
+          "ui_share": "30%",
+          "minutes": 15,
+          "after_lesson": 2,
+          "steps": [
+            "Apply the original deployment and read the rejection; fix the manifest to meet the restricted profile.",
+            "Install Kyverno with Helm and apply the image verification policy, edited for your workflow identity.",
+            "Deploy your signed GHCR image and see it admitted; deploy an unsigned image and see it rejected."
+          ],
+          "done_when": "the signed image runs in the restricted namespace and the unsigned image is rejected by Kyverno.",
+          "cleanup": "keep the Codespace and the cluster for the next lab."
+        },
+        {
+          "title": "Lab: Limit a deployer service account with RBAC",
+          "env": "codespaces",
+          "where": "Codespaces with kind",
+          "ui_share": "30%",
+          "minutes": 10,
+          "after_lesson": 3,
+          "steps": [
+            "Create a deployer service account with a namespace Role and RoleBinding.",
+            "Test it with `kubectl auth can-i` in `app` and in other namespaces.",
+            "Check all three cluster controls together."
+          ],
+          "done_when": "can-i shows the deployer can change workloads in app but cannot touch other namespaces.",
           "cleanup": "run `kind delete cluster` and stop the Codespace."
         }
       ]
@@ -1449,20 +1810,64 @@
       },
       "labs": [
         {
-          "title": "Lab: DAST and organization-wide gates",
+          "title": "Lab: Add a ZAP baseline scan to the pipeline",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "75%",
-          "minutes": 35,
+          "minutes": 12,
+          "after_lesson": 1,
           "steps": [
+            "Add the ZAP rules file with tab-separated FAIL rules for missing security headers.",
             "Add the provided ZAP baseline job that starts the sample app container and scans it.",
-            "Download the report artifact and read the findings.",
-            "Fix the missing security headers in the app and tune one rule in the ZAP rules file with a reason.",
-            "In your free organization, create a ruleset that requires the security workflow and code scanning results before merge.",
-            "Open a pull request with a new high-severity CodeQL finding and see the merge blocked.",
-            "Open security overview (or the repository Security tab if your plan lacks it) and note coverage gaps."
+            "Watch the first run fail on the header findings."
           ],
-          "done_when": "the ZAP job passes after the header fix, the ruleset blocks the risky pull request, and coverage gaps are noted in THREATS.md.",
+          "done_when": "the ZAP baseline job runs on main and fails on the missing headers.",
+          "cleanup": "None."
+        },
+        {
+          "title": "Lab: Fix the headers ZAP found and tune one rule",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "75%",
+          "minutes": 13,
+          "after_lesson": 2,
+          "steps": [
+            "Download the report artifact and read the findings.",
+            "Fix the missing security headers in the app on a branch.",
+            "Tune one rule in the ZAP rules file with a reason, owner and review date.",
+            "Merge the pull request once the ZAP check is green."
+          ],
+          "done_when": "the ZAP job passes after the header fix and the tuned rule is recorded.",
+          "cleanup": "None."
+        },
+        {
+          "title": "Lab: Require the security checks with a ruleset",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "75%",
+          "minutes": 15,
+          "after_lesson": 3,
+          "steps": [
+            "Move your fork into a free organization.",
+            "Create a ruleset that requires the ZAP check and code scanning results before merge.",
+            "Open a pull request with a new high-severity CodeQL finding and see the merge blocked."
+          ],
+          "done_when": "the ruleset is active and blocks the risky pull request.",
+          "cleanup": "None. Leave the blocked pull request open for the next lab."
+        },
+        {
+          "title": "Lab: Find and record coverage gaps",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "75%",
+          "minutes": 8,
+          "after_lesson": 4,
+          "steps": [
+            "Open security overview (or the repository Security tab if your plan lacks it).",
+            "Note what is off, unavailable or partly covered, and what DAST does not test.",
+            "Add the coverage gaps to THREATS.md through a pull request."
+          ],
+          "done_when": "the coverage gaps are noted in THREATS.md on main.",
           "cleanup": "close the blocked pull request."
         }
       ]
@@ -1544,18 +1949,76 @@
       },
       "labs": [
         {
-          "title": "Capstone lab: Ship a hardened pipeline for the sample app",
+          "title": "Capstone lab, part 1: Read the checklist and pin your tools",
           "env": "github-ui",
           "where": "GitHub UI plus Codespaces",
           "ui_share": "65%",
-          "minutes": 90,
+          "minutes": 15,
+          "after_lesson": 1,
           "steps": [
             "Read the 12-item pass or fail checklist in the capstone repository.",
+            "Open a Codespace on a `capstone` branch and install cosign and kind with checksum checks.",
+            "Record exact scanner versions and tool image digests with `tools/pin-tools.sh` and commit them."
+          ],
+          "done_when": "the checklist is in place and the tool pins are committed.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Capstone lab, part 2: Block secrets and harden every workflow",
+          "env": "github-ui",
+          "where": "GitHub UI plus Codespaces",
+          "ui_share": "65%",
+          "minutes": 20,
+          "after_lesson": 1,
+          "steps": [
             "Add secret blocking: pre-commit gitleaks, push protection and a CI gitleaks job.",
-            "Harden every workflow: least-privilege permissions, SHA pins, no injection, zizmor clean.",
+            "Set least-privilege permissions and remove injectable expressions in every workflow.",
+            "Pin every action to a SHA, add Dependabot and CODEOWNERS, and make zizmor clean."
+          ],
+          "done_when": "checklist items 1 to 6 have evidence and zizmor reports no high-severity findings.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Capstone lab, part 3: Add the pull request gates",
+          "env": "github-ui",
+          "where": "GitHub UI plus Codespaces",
+          "ui_share": "65%",
+          "minutes": 20,
+          "after_lesson": 1,
+          "steps": [
             "Add the PR gates: CodeQL, Semgrep, dependency review, Trivy, Checkov and Conftest, with sensible thresholds.",
-            "On merge, build the image, generate an SBOM, sign keylessly and attest provenance.",
-            "Deploy to the kind cluster only after verification, with Kyverno enforcing signatures and Pod Security restricted.",
+            "Open the capstone pull request and get every check green.",
+            "Make the gates required with a ruleset and prove a failing gate blocks the merge."
+          ],
+          "done_when": "all gates pass on the pull request, the ruleset requires them, and a blocked merge is captured.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Capstone lab, part 4: Build, sign and attest on merge",
+          "env": "github-ui",
+          "where": "GitHub UI plus Codespaces",
+          "ui_share": "65%",
+          "minutes": 15,
+          "after_lesson": 1,
+          "steps": [
+            "Write the release workflow: on merge, build the image, generate an SBOM, sign keylessly and attest provenance.",
+            "Add the deploy job in the `production` environment and lock the environment to `main`.",
+            "Write the namespace, RBAC, deployment, test pod and Kyverno policy manifests."
+          ],
+          "done_when": "release.yml and the manifests are ready, and no cloud keys are stored.",
+          "cleanup": "keep the Codespace for the next lab."
+        },
+        {
+          "title": "Capstone lab, part 5: Verify, deploy and tick the checklist",
+          "env": "github-ui",
+          "where": "GitHub UI plus Codespaces",
+          "ui_share": "65%",
+          "minutes": 20,
+          "after_lesson": 1,
+          "steps": [
+            "Write the verify-then-deploy script that fails closed.",
+            "Merge, and watch the release run deploy to the kind cluster only after verification, with Kyverno and Pod Security enforced.",
+            "Repeat the deployment in your own kind cluster and check an unsigned image fails.",
             "Tick each checklist item with evidence: a run link or a screenshot."
           ],
           "done_when": "all 12 checklist items are ticked, each with a run link or screenshot as evidence.",
