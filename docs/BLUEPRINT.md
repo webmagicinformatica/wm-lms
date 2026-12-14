@@ -727,6 +727,7 @@ reference course:
 | 13 Dec | **No YouTube (8e).** Videos stay in our Blob storage and play in the site's own player: core controls, chapters, phone gestures and picture-in-picture, and an email watermark. The 9 Azure lessons on YouTube are re-rendered into Blob, then deleted from YouTube. The old courses' YouTube videos move to Blob through a Google Takeout export. |
 | 13 Dec | **No watermark** on the video player (owner: "I don't like it"). Removed. |
 | 13 Dec | **Phase 9:** Premium includes every course at **₹499 / month** (auto-pay or 30-day pass) and **₹2,999 / year**; single courses stay on sale with a "Premium is better value" pop-up; the plan is called just **Premium**, with its benefits on the homepage; the menu shows a plain **Pricing** item and no Mock tests item; no "free on YouTube" promotions; captions off by default and never in the picture; Hindi narration in **Hinglish** with the free **Kokoro Hindi** voice; streamlining starts with a review page the owner ticks. |
+| 14 Dec | **Pilot import (P9-25):** the replace of the old CI/CD content was refused by 17 learner lesson-progress rows on old lessons. Back them up, then clear them (`--clear-progress`); every other learner record still blocks a replace. |
 
 ## 4. How we work
 
