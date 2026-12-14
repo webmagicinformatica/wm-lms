@@ -1,0 +1,26 @@
+{
+  "key": "git-for-beginners.12",
+  "title": "Interactive rebase: squash, reword, reorder and fixup",
+  "shared": false,
+  "first_course": "git-for-beginners",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "Learn how to use git rebase -i to turn a messy branch into a few clear commits before review. You will see how the todo list works, what pick, reword, squash, fixup and drop do, and how git commit --fixup with --autosquash places fixes automatically. You will also learn how to continue or abort a rebase when it stops on a conflict.",
+    "hashtags": [
+      "Git",
+      "GitRebase"
+    ],
+    "tags": [
+      "git rebase interactive",
+      "git squash commits",
+      "git fixup autosquash",
+      "git reword commit message",
+      "git rebase continue abort",
+      "clean git history",
+      "git rebase tutorial",
+      "git for beginners",
+      "Git and GitHub"
+    ]
+  }
+}

@@ -1,0 +1,495 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-f51561be2408",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Branch protection rules and rulesets",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Branch protection rules and rulesets | Git and GitHub: Zero to Pro",
+    "description": "You will understand how GitHub rulesets and classic branch protection rules make every change reach main through a reviewed, checked pull request. You will see the key rules, how rulesets layer with bypass lists and enforcement statuses, how to build a ruleset in Settings, and what a blocked push looks like.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #Git #WebMagicInformatica",
+    "tags": [
+      "GitHub rulesets",
+      "branch protection rules",
+      "protect main branch",
+      "require pull request before merging",
+      "block force pushes",
+      "required status checks",
+      "GitHub bypass list",
+      "GitHub tutorial",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-collab-branch-protection-rulesets",
+    "title": "Branch protection rules and rulesets",
+    "subtitle": "Make every change reach main through a reviewed, checked pull request",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A teammate pushes a quick fix straight to main late in the evening. Nobody reviewed it, no tests ran, and the next morning the site is broken."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Branch protection stops that from happening. You'll see how to protect main with a ruleset, and what a blocked push looks like."
+      },
+      {
+        "id": "c1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Your main branch is usually the code you ship, or the code you deploy next."
+      },
+      {
+        "id": "c2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Most teams agree that changes go through review, but an agreement is only a habit. A rule makes it a guarantee that GitHub enforces for everyone."
+      },
+      {
+        "id": "c3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "With the right rules, every change reaches main through a pull request that someone reviewed and that passed its checks."
+      },
+      {
+        "id": "p1",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "The most important rule is require a pull request before merging. Nobody can push to main directly, and you choose how many approvals a pull request needs."
+      },
+      {
+        "id": "p2",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Require status checks means named checks, such as a test job in your CI pipeline, must pass before the merge button works."
+      },
+      {
+        "id": "p3",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Require linear history allows only squash or rebase merges, so main has no merge commits. Require signed commits accepts only commits with a verified signature."
+      },
+      {
+        "id": "p4",
+        "scene": "rules",
+        "emo": "calm",
+        "text": "Finally, block force pushes and restrict deletions. Then nobody can rewrite the history of main, or delete the branch by accident."
+      },
+      {
+        "id": "m1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "GitHub has two ways to protect a branch. Classic branch protection rules are the older way, with one rule per branch name pattern, and the most specific pattern wins."
+      },
+      {
+        "id": "m2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Rulesets are the newer way. Several rulesets can target the same branch, and their rules layer together, so the most restrictive setting wins."
+      },
+      {
+        "id": "m3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Each ruleset also has a bypass list, where you name the roles, teams or apps that may skip it, either always or for pull requests only."
+      },
+      {
+        "id": "m4",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "If you work alone, you can't approve your own pull request. Add yourself to the bypass list for pull requests only, so you can still merge."
+      },
+      {
+        "id": "m5",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Rulesets can also protect tags, and they work alongside any classic rules you already have."
+      },
+      {
+        "id": "e1",
+        "scene": "status",
+        "emo": "calm",
+        "text": "Every ruleset has an enforcement status. Active means the rules are enforced."
+      },
+      {
+        "id": "e2",
+        "scene": "status",
+        "emo": "calm",
+        "text": "Evaluate mode lets you test a ruleset first. Violations are recorded in Rule insights, but nothing is blocked. It's only available on some plans."
+      },
+      {
+        "id": "e3",
+        "scene": "status",
+        "emo": "calm",
+        "text": "Disabled keeps the ruleset but switches it off."
+      },
+      {
+        "id": "e4",
+        "scene": "status",
+        "emo": "calm",
+        "text": "Organizations can also create rulesets that cover many repositories at once. Which features you get depends on your plan, so check the current documentation."
+      },
+      {
+        "id": "b1",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Let's build one. In your repository, open Settings, then Rules, then Rulesets."
+      },
+      {
+        "id": "b2",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Choose New ruleset, then New branch ruleset. Give it a clear name, such as protect main, and set the enforcement status to Active.",
+        "cap": "Choose New ruleset, then New branch ruleset. Give it a clear name, such as protect-main, and set the enforcement status to Active."
+      },
+      {
+        "id": "b3",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Under target branches, add a target and pick Include default branch. The ruleset now follows main, even if the default branch is renamed later."
+      },
+      {
+        "id": "b4",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Then choose your rules: a pull request with one approval, status checks and linear history. Keep block force pushes and restrict deletions ticked, and select Create."
+      },
+      {
+        "id": "k1",
+        "scene": "blocked",
+        "emo": "calm",
+        "text": "Now someone tries to push straight to main from a terminal."
+      },
+      {
+        "id": "k2",
+        "scene": "blocked",
+        "emo": "calm",
+        "text": "GitHub rejects it. The remote lines name the rule that failed: changes must be made through a pull request."
+      },
+      {
+        "id": "k3",
+        "scene": "blocked",
+        "emo": "calm",
+        "text": "Git then reports that the push failed, and nothing reached main. The fix is to push a branch and open a pull request instead."
+      },
+      {
+        "id": "k4",
+        "scene": "blocked",
+        "emo": "calm",
+        "text": "In the GitHub web editor you won't see this error. GitHub offers to commit to a new branch and start a pull request instead."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Two active rulesets target main. One requires one approval, and the other requires two. How many approvals does a pull request need?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Two. Rulesets layer, and when they overlap, the most restrictive setting wins."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a ruleset turns your team's rules for main into guarantees that GitHub enforces."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Require a pull request, approvals and status checks, and block force pushes and deletions."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Rulesets layer, the strictest setting wins, and a bypass list names who may skip them."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And where your plan allows it, Evaluate mode lets you test before you enforce."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a test repository: protect main, push to it directly, and read the message that comes back."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Branch protection rules and rulesets",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why protect main",
+        "items": [
+          "Main is what you **ship**",
+          "A rule turns a habit into a **guarantee**",
+          "Changes arrive **reviewed** and checked"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "ship",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "guarantee",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "reviewed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rules",
+        "template": "bullets",
+        "title": "The rules you will use most",
+        "items": [
+          "Require a **pull request** and approvals",
+          "Require **status checks** to pass",
+          "Require **linear history** or **signed commits**",
+          "Block **force pushes** and **deletions**"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "status",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "linear",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "force",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Classic rules vs rulesets",
+        "items": [
+          "Classic rules | Rulesets",
+          "One rule per branch pattern | Many rulesets at once",
+          "Most specific pattern wins | Rules layer, strictest wins",
+          "Limited bypass options | Named bypass list",
+          "Branches only | Branches and tags"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "pattern",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "layer",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "bypass",
+            "action": "show"
+          },
+          {
+            "line": "m5",
+            "keyword": "tags",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "template": "bullets",
+        "title": "Enforcement status and scope",
+        "items": [
+          "**Active**: rules are enforced",
+          "**Evaluate**: log, don't block (plan-dependent)",
+          "**Disabled**: kept but switched off",
+          "Org-level rulesets cover **many repos** (plan-dependent)"
+        ],
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "Active",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "Evaluate",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "Disabled",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "Organizations",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "template": "diagram",
+        "title": "Build a ruleset for main",
+        "items": [
+          "Settings -> Rules -> Rulesets",
+          "Rulesets -> New branch ruleset",
+          "New branch ruleset -> Include default branch",
+          "Include default branch -> Choose rules -> Create"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "Settings",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "New",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "Include",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "choose",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "blocked",
+        "template": "code",
+        "title": "What a blocked push looks like",
+        "items": [
+          "Output **trimmed** to the key lines",
+          "The remote names the **rule** that failed"
+        ],
+        "code": "$ git push origin main\n\nremote: error: GH013: Repository rule violations found for refs/heads/main.\nremote: - Changes must be made through a pull request.\n\nerror: failed to push some refs to 'https://github.com/my-org/octo-app.git'",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "push",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "rejects",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "failed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Two active rulesets target main: one needs 1 approval, the other 2. What does a pull request need?",
+        "items": [
+          "One approval, from the older ruleset",
+          "Two approvals, the stricter setting",
+          "Whatever the last edited ruleset says",
+          "No approvals until the clash is fixed"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Two",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A **ruleset** turns team rules into guarantees",
+          "Require **pull requests**, approvals and checks",
+          "Block **force pushes** and deletions",
+          "Rulesets **layer**; bypass lists name exceptions",
+          "Test first with **Evaluate** where available"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "ruleset",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "block",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "layer",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Evaluate",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

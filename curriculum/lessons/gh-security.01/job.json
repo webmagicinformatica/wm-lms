@@ -1,0 +1,485 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-1be236b63d33",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Secret scanning and push protection",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Secret scanning and push protection | Git and GitHub: Zero to Pro",
+    "description": "When an API key or password ends up in a commit, GitHub can find it with secret scanning or block it with push protection. You will see what a blocked push looks like, how to fix the commit or request a bypass, and where secret scanning alerts appear. You will also understand why a leaked secret must be rotated before you clean the history.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "GitHub push protection",
+      "GitHub secret scanning",
+      "leaked API key in Git",
+      "rotate leaked secrets",
+      "secret scanning alerts",
+      "GitHub security features",
+      "Git security",
+      "GitHub tutorial",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-secret-scanning-push-protection",
+    "title": "Secret scanning and push protection",
+    "subtitle": "What GitHub does when a secret reaches your code, and what you do next",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You are testing a fix late in the evening. To save time, you paste an API key straight into a config file, commit it and run git push."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "What happens next depends on whether GitHub catches that key before it lands, and on what you do straight after."
+      },
+      {
+        "id": "w1",
+        "scene": "what",
+        "emo": "calm",
+        "text": "A secret is anything that grants access: an API key, a cloud access token, a database password or a private key."
+      },
+      {
+        "id": "w2",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Secret scanning is a GitHub feature that searches a repository for known secret formats, across all branches and the full Git history."
+      },
+      {
+        "id": "w3",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Many service providers work with GitHub as partners. Their tokens follow patterns that GitHub can recognise with high confidence."
+      },
+      {
+        "id": "w4",
+        "scene": "what",
+        "emo": "calm",
+        "text": "When a partner token turns up in a public repository, GitHub tells that provider. The provider can revoke the token or warn its owner. This is called a partner alert."
+      },
+      {
+        "id": "w5",
+        "scene": "what",
+        "emo": "calm",
+        "text": "Alerts for you, the repository owner, appear separately in the repository's Security tab. We'll come to those shortly."
+      },
+      {
+        "id": "p1",
+        "scene": "push",
+        "emo": "calm",
+        "text": "Scanning finds a secret after it has arrived. Push protection goes one step earlier. It checks your push before GitHub accepts it."
+      },
+      {
+        "id": "p2",
+        "scene": "push",
+        "emo": "calm",
+        "text": "When you run git push, GitHub scans the new commits for supported secrets. If it finds one, the whole push is rejected, and nothing from it reaches the repository."
+      },
+      {
+        "id": "p3",
+        "scene": "push",
+        "emo": "calm",
+        "text": "The message tells you the type of secret, the commit, the file and the line. The safest response is to fix the commit by removing the secret, then push again."
+      },
+      {
+        "id": "p4",
+        "scene": "push",
+        "emo": "calm",
+        "text": "If you are sure the match is harmless, you can open the link in the message and request a bypass. You pick a reason: it is used in tests, it is a false positive, or you will fix it later."
+      },
+      {
+        "id": "p5",
+        "scene": "push",
+        "emo": "calm",
+        "text": "Then you can push again within a limited time. GitHub records every bypass, and organizations can require approval before anyone bypasses."
+      },
+      {
+        "id": "p6",
+        "scene": "push",
+        "emo": "calm",
+        "text": "Push protection also works in the browser. If you commit a secret in the web editor, GitHub stops the commit and asks what you want to do."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here is a blocked push in the terminal. The remote reports a rule violation, says the push cannot contain secrets, and lists each location."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Read the location carefully. Here the key sits on line three of config dot js, in your latest commit.",
+        "cap": "Read the location carefully. Here the key sits on line 3 of config.js, in your latest commit."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Delete the key from the file and load it from an environment variable instead. Then stage the file, amend the commit, and push again."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "If the secret is in an older commit, amending is not enough. You rewrite those commits with an interactive rebase before you push."
+      },
+      {
+        "id": "e5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Because the push was blocked, the secret never reached GitHub. Removing it from your local commits is enough, unless you also shared it somewhere else."
+      },
+      {
+        "id": "a1",
+        "scene": "alerts",
+        "emo": "calm",
+        "text": "Now the other case. A secret got into the repository, perhaps before protection was on, or through a bypass. Secret scanning raises an alert."
+      },
+      {
+        "id": "a2",
+        "scene": "alerts",
+        "emo": "calm",
+        "text": "You find alerts in the repository's Security tab, under Secret scanning. Each alert shows the secret type, where it was found and when."
+      },
+      {
+        "id": "a3",
+        "scene": "alerts",
+        "emo": "calm",
+        "text": "For some secret types, GitHub can also check whether the secret is still active. That tells you how urgent the alert is."
+      },
+      {
+        "id": "a4",
+        "scene": "alerts",
+        "emo": "calm",
+        "text": "When you have dealt with it, you close the alert with a reason, such as revoked, false positive or used in tests."
+      },
+      {
+        "id": "c1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "So there are two very different situations. If the push was blocked, the secret stayed on your machine, and you only need to fix your commits."
+      },
+      {
+        "id": "c2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "If the secret reached GitHub, assume someone has already copied it. Rotate it first: revoke the old secret with the provider, create a new one, and update everything that uses it."
+      },
+      {
+        "id": "c3",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Only then clean the history, with a tool such as git filter-repo, and force push. Cleaning alone does not help, because clones, forks and caches may still hold the old commits.",
+        "say": "Only then clean the history, with a tool such as git filter repo, and force push. Cleaning alone does not help, because clones, forks and caches may still hold the old commits."
+      },
+      {
+        "id": "v1",
+        "scene": "availability",
+        "emo": "calm",
+        "text": "Availability depends on the repository. For public repositories, secret scanning alerts are free and usually on by default."
+      },
+      {
+        "id": "v2",
+        "scene": "availability",
+        "emo": "calm",
+        "text": "Push protection is also free for public repositories. You turn it on in the repository settings, under Advanced Security. There is also a personal setting that protects your own pushes to public repositories."
+      },
+      {
+        "id": "v3",
+        "scene": "availability",
+        "emo": "calm",
+        "text": "For private repositories, these features need a paid product for organizations, currently called GitHub Secret Protection. Check the current documentation and pricing page."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A teammate pushed a cloud access key to a public repository an hour ago. What should you do first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Rotate the key with the provider. Deleting the file or rewriting history leaves the old key working, and someone may already have copied it."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Secret scanning finds known secret formats across a repository's full history, and partner alerts let providers revoke leaked tokens."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Push protection checks your push first and blocks it when it finds a secret. Fix the commit, or bypass only with a real reason."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Alerts live in the Security tab. For a leaked secret, rotate it first, then clean the history."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Remember: a blocked push is a warning, but a secret that reached GitHub is an incident. Rotate it first, every time."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Secret scanning and push protection",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "what",
+        "template": "bullets",
+        "title": "What secret scanning looks for",
+        "items": [
+          "A **secret** grants access: keys, tokens, passwords",
+          "Scans **all branches** and the full history",
+          "Known **partner** patterns, high confidence",
+          "**Partner alerts** go to the provider"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "secret",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "branches",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "partners",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "provider",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "push",
+        "template": "diagram",
+        "title": "Push protection, step by step",
+        "items": [
+          "Your commit -> Push protection: git push",
+          "Push protection -> Push blocked: secret found",
+          "Push blocked -> Fix commit -> Push accepted",
+          "Push blocked -> Bypass request: give a reason"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "scans",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "rejected",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "fix",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "bypass",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A blocked push, and the fix",
+        "items": [
+          "Message shows **commit**, file and line",
+          "Latest commit: **amend** it",
+          "Older commit: **interactive rebase**"
+        ],
+        "code": "$ git push origin main\nremote: error: GH013: Repository rule violations found for refs/heads/main.\nremote: - Push cannot contain secrets\nremote:   locations:\nremote:     - commit: 3f9a2c1\nremote:       path: config.js:3\n\n# remove the key from config.js, then:\n$ git add config.js\n$ git commit --amend --no-edit\n$ git push origin main",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "terminal",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "amend",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "alerts",
+        "template": "bullets",
+        "title": "The secret scanning alerts list",
+        "items": [
+          "Find them in **Security** > Secret scanning",
+          "Type, **location** and when it was found",
+          "**Validity** check for some secret types",
+          "Close with a **reason**: revoked, false positive"
+        ],
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "Security",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "shows",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "active",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "close",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Blocked push vs leaked secret",
+        "items": [
+          "Push was blocked | Secret reached GitHub",
+          "Secret stayed local | Anyone may have copied it",
+          "Remove it from your commits | **Rotate** the secret first",
+          "Push again | Then clean history"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "stayed",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "Rotate",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "clean",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "availability",
+        "template": "bullets",
+        "title": "Who gets these features",
+        "items": [
+          "**Public** repos: alerts free, usually on",
+          "Push protection: **Settings** > Advanced Security",
+          "Personal setting for **your** pushes",
+          "**Private** repos: paid product for organizations"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "settings",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "personal",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "private",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A cloud access key was pushed to a public repository an hour ago. What comes first?",
+        "items": [
+          "Rotate the key with the provider",
+          "Delete the file in a new commit",
+          "Rewrite history and force push",
+          "Close the secret scanning alert"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Rotate",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Scanning finds **known formats**; partners can revoke",
+          "**Push protection** blocks before it lands",
+          "Leaked: **rotate first**, then clean history"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "finds",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "checks",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "rotate",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

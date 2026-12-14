@@ -1,0 +1,25 @@
+{
+  "key": "gh-security.01",
+  "title": "Secret scanning and push protection",
+  "shared": true,
+  "first_course": "git-for-beginners",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "When an API key or password ends up in a commit, GitHub can find it with secret scanning or block it with push protection. You will see what a blocked push looks like, how to fix the commit or request a bypass, and where secret scanning alerts appear. You will also understand why a leaked secret must be rotated before you clean the history.",
+    "hashtags": [
+      "GitHub",
+      "DevSecOps"
+    ],
+    "tags": [
+      "GitHub push protection",
+      "GitHub secret scanning",
+      "leaked API key in Git",
+      "rotate leaked secrets",
+      "secret scanning alerts",
+      "GitHub security features",
+      "Git security",
+      "GitHub tutorial"
+    ]
+  }
+}

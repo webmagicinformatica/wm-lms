@@ -1,0 +1,511 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-5ddd4e8173a0",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Keeping secrets out of Git, and .gitignore",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Keeping secrets out of Git, and .gitignore | Git and GitHub: Zero to Pro",
+    "description": "Learn why a secret committed to Git stays in the history and in every clone, and how to keep secrets out with environment variables, an ignored .env file and a well-written .gitignore. You will also see why git rm --cached does not remove a file from old commits, and the right order for handling a leak: rotate the secret first, then rewrite history and force push.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitSecurity #WebMagicInformatica",
+    "tags": [
+      "gitignore",
+      "git rm cached",
+      "remove secret from git history",
+      "git filter-repo",
+      "env file secrets",
+      "Git secrets",
+      "Git basics",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-git-08-secrets-gitignore",
+    "title": "Keeping secrets out of Git, and .gitignore",
+    "subtitle": "Prevent, detect and clean up a leaked secret",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You're about to push a project for the first time, and you notice a file called .env in the list. It holds a real API key.",
+        "say": "You're about to push a project for the first time, and you notice a file called dot env in the list. It holds a real A P I key."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "In the next few minutes, you'll see how to keep secrets like that out of Git, how .gitignore works, and what to do if a secret slips through anyway.",
+        "say": "In the next few minutes, you'll see how to keep secrets like that out of Git, how dot git ignore works, and what to do if a secret slips through anyway."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "A secret is anything that grants access: a password, an API key, an access token, or a private key file."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Git is built to remember. Every commit stores a full snapshot, so a secret you commit once stays in the history, even after you delete the file."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "And every clone of the repository carries that history too. Once you push, copies exist on the server and on other people's machines."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Public repositories are also scanned by automated tools that look for keys, so a leaked key can be misused quickly. Prevention is far cheaper than cleanup."
+      },
+      {
+        "id": "p1",
+        "scene": "prevent",
+        "emo": "calm",
+        "text": "The first rule is simple: secrets don't belong in your code. Your program should read them from environment variables at run time."
+      },
+      {
+        "id": "p2",
+        "scene": "prevent",
+        "emo": "calm",
+        "text": "For local development, many projects keep those values in a file called .env, and that file is always ignored by Git.",
+        "say": "For local development, many projects keep those values in a file called dot env, and that file is always ignored by Git."
+      },
+      {
+        "id": "p3",
+        "scene": "prevent",
+        "emo": "calm",
+        "text": "To show teammates which variables they need, you commit a template such as .env.example, with the names and fake values only.",
+        "say": "To show teammates which variables they need, you commit a template such as dot env dot example, with the names and fake values only."
+      },
+      {
+        "id": "p4",
+        "scene": "prevent",
+        "emo": "calm",
+        "text": "You can also set a global ignore file on your own machine, for things like editor folders and operating system files."
+      },
+      {
+        "id": "g1",
+        "scene": "gitignore",
+        "emo": "calm",
+        "text": "A .gitignore file usually sits in the root of your repository. It lists patterns, one per line, for files Git should not track.",
+        "say": "A dot git ignore file usually sits in the root of your repository. It lists patterns, one per line, for files Git should not track."
+      },
+      {
+        "id": "g2",
+        "scene": "gitignore",
+        "emo": "calm",
+        "text": "The first group covers secrets: the .env file, and any key or certificate files ending in pem or key.",
+        "say": "The first group covers secrets: the dot env file, and any key or certificate files ending in P E M or key."
+      },
+      {
+        "id": "g3",
+        "scene": "gitignore",
+        "emo": "calm",
+        "text": "The second group ignores dependency and build folders. The trailing slash means the pattern matches folders only."
+      },
+      {
+        "id": "g4",
+        "scene": "gitignore",
+        "emo": "calm",
+        "text": "The last line ignores every file ending in .log, in any folder. Lines that start with a hash are comments.",
+        "say": "The last line ignores every file ending in dot log, in any folder. Lines that start with a hash are comments."
+      },
+      {
+        "id": "g5",
+        "scene": "gitignore",
+        "emo": "calm",
+        "text": "To check a rule, run git check-ignore with dash v and a file name. It prints the file, the line and the pattern that matched.",
+        "cap": "To check a rule, run git check-ignore -v and a file name. It prints the file, the line and the pattern that matched."
+      },
+      {
+        "id": "k1",
+        "scene": "tracked",
+        "emo": "calm",
+        "text": "Here's the catch. A .gitignore file only affects files Git isn't tracking yet. If a file is already committed, adding it to the rules changes nothing.",
+        "say": "Here's the catch. A dot git ignore file only affects files Git isn't tracking yet. If a file is already committed, adding it to the rules changes nothing."
+      },
+      {
+        "id": "k2",
+        "scene": "tracked",
+        "emo": "calm",
+        "text": "To stop tracking it, run git rm with dash dash cached. That removes the file from the staging area, but leaves it on your disk.",
+        "cap": "To stop tracking it, run git rm --cached. That removes the file from the staging area, but leaves it on your disk.",
+        "say": "To stop tracking it, run git R M with dash dash cached. That removes the file from the staging area, but leaves it on your disk."
+      },
+      {
+        "id": "k3",
+        "scene": "tracked",
+        "emo": "calm",
+        "text": "Then add the pattern to .gitignore, and commit both changes together.",
+        "say": "Then add the pattern to dot git ignore, and commit both changes together."
+      },
+      {
+        "id": "k4",
+        "scene": "tracked",
+        "emo": "calm",
+        "text": "But notice what this does not do. Old commits still contain the file, so if it held a real secret, that secret is still exposed."
+      },
+      {
+        "id": "l1",
+        "scene": "leak",
+        "emo": "calm",
+        "text": "So what do you do when a secret has been committed? First, find it. You can search history with git log dash S and the text you're looking for, or use a scanning tool.",
+        "cap": "So what do you do when a secret has been committed? First, find it. You can search history with git log -S and the text you're looking for, or use a scanning tool."
+      },
+      {
+        "id": "l2",
+        "scene": "leak",
+        "emo": "calm",
+        "text": "The most important step comes next: revoke or rotate the secret at its source, so the leaked value stops working. Do this before anything else."
+      },
+      {
+        "id": "l3",
+        "scene": "leak",
+        "emo": "calm",
+        "text": "Then, if you need the history clean, rewrite it with a tool such as git filter-repo, which can remove a file from every commit."
+      },
+      {
+        "id": "l4",
+        "scene": "leak",
+        "emo": "calm",
+        "text": "Rewritten commits have new hashes, so you force push, and every teammate must re-clone or reset their copy."
+      },
+      {
+        "id": "l5",
+        "scene": "leak",
+        "emo": "calm",
+        "text": "If the secret was never pushed, rewriting your local commits is enough, though rotating it is still the safe habit."
+      },
+      {
+        "id": "c1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "It's easy to mix up untracking a file with removing it from history, so let's put the two side by side."
+      },
+      {
+        "id": "c2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Git rm dash dash cached stops tracking from now on, but every older commit still holds the file, and a normal push is enough.",
+        "cap": "git rm --cached stops tracking from now on, but every older commit still holds the file, and a normal push is enough.",
+        "say": "Git R M dash dash cached stops tracking from now on, but every older commit still holds the file, and a normal push is enough."
+      },
+      {
+        "id": "c3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Git filter-repo removes the file from every commit. That rewrites history, so it needs a force push."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You pushed a commit that contains a real API key to a shared repository. What should you do first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Revoke and rotate the key. Rewriting history comes later, once the leaked value no longer works."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, Git remembers everything: a committed secret lives on in history and in every clone."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Keep secrets in environment variables or an ignored .env file, and list patterns in .gitignore.",
+        "say": "Keep secrets in environment variables or an ignored dot env file, and list patterns in dot git ignore."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "To stop tracking a committed file, use git rm dash dash cached, but remember that old commits still have it.",
+        "cap": "To stop tracking a committed file, use git rm --cached, but remember that old commits still have it.",
+        "say": "To stop tracking a committed file, use git R M dash dash cached, but remember that old commits still have it."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And if a secret leaks, rotate it first, then rewrite history and force push."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before your next commit, run git status and check that nothing on the list holds a secret."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Keeping secrets out of Git, and .gitignore",
+        "items": [
+          "Prevent, detect and clean up a leaked secret"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why secrets and Git don't mix",
+        "items": [
+          "Secrets: passwords, **API keys**, tokens, private keys",
+          "Every commit keeps a **snapshot**",
+          "Every **clone** carries the history",
+          "Public repos are **scanned** for keys"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "password",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "snapshot",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "clone",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "scanned",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "prevent",
+        "template": "bullets",
+        "title": "Keep secrets out of your files",
+        "items": [
+          "Read secrets from **environment variables**",
+          "Keep local values in an **ignored** `.env`",
+          "Commit `.env.example` with **fake** values",
+          "A **global** ignore file for your machine"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "environment",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "ignored",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "fake",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "global",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "gitignore",
+        "template": "code",
+        "title": "How .gitignore works",
+        "items": [
+          "`dir/` matches **folders** only",
+          "`*` matches any characters",
+          "`#` starts a comment",
+          "`check-ignore -v` shows the matching rule"
+        ],
+        "code": "# Secrets and local config\n.env\n*.pem\n*.key\n\n# Dependencies and build output\nnode_modules/\ndist/\n\n# Logs anywhere in the project\n*.log",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "g2",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "dependency",
+            "action": "show"
+          },
+          {
+            "line": "g4",
+            "keyword": "last",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "tracked",
+        "template": "code",
+        "title": "Already tracked files",
+        "items": [
+          "`--cached` keeps the file on **disk**",
+          "Old commits still **contain** it"
+        ],
+        "code": "$ git rm --cached .env\n$ echo \".env\" >> .gitignore\n\n$ git add .gitignore\n$ git commit -m \"Stop tracking .env\"",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k2",
+            "keyword": "cached",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "commit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "leak",
+        "template": "diagram",
+        "title": "When a secret leaks",
+        "items": [
+          "Search history -> Leak found",
+          "Leak found -> Rotate the secret: do this first",
+          "Rotate the secret -> Rewrite history: git filter-repo",
+          "Rewrite history -> Force push",
+          "Force push -> Teammates re-clone"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "search",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "rotate",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "rewrite",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "force",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "teammate",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Untrack vs remove from history",
+        "items": [
+          "git rm --cached | git filter-repo",
+          "Stops tracking from now on | Removes the file from every commit",
+          "Old commits keep the file | History is rewritten",
+          "Normal push | Needs a force push"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "stops",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "older",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "force",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You pushed a real API key to a shared repository. What do you do first?",
+        "items": [
+          "Rewrite history with git filter-repo",
+          "Revoke and rotate the key",
+          "Add the file to .gitignore",
+          "Delete and recreate the repository"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Revoke",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Git **remembers**: secrets stay in history and clones",
+          "Use **environment variables** and an ignored `.env`",
+          "`git rm --cached` stops **tracking**, history keeps it",
+          "If a secret leaks, **rotate** first, then rewrite"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "remembers",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "environment",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "tracking",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "leaks",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

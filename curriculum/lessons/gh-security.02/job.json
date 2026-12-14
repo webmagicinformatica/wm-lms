@@ -1,0 +1,466 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-74fe9f2e3464",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Dependabot alerts, security updates and version updates",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Dependabot alerts, security updates and version updates | Git and GitHub: Zero to Pro",
+    "description": "Dependabot watches the packages your project depends on and warns you when a known vulnerability affects one of them. You will understand the dependency graph, alert severity, automatic security update pull requests, and how a dependabot.yml file schedules and groups version updates so reviews stay manageable. You will also see how SECURITY.md and private vulnerability reporting let people report problems in your own code.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Dependabot #GitHub #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "Dependabot version updates",
+      "dependabot.yml groups",
+      "Dependabot security updates",
+      "Dependabot alerts",
+      "GitHub dependency graph",
+      "GitHub Advisory Database",
+      "private vulnerability reporting",
+      "SECURITY.md",
+      "GitHub security",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-dependabot",
+    "title": "Dependabot alerts, security updates and version updates",
+    "subtitle": "Keep dependencies patched without drowning in pull requests",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your project uses a library that someone else wrote. One morning, a security problem is published for the exact version you use. How would you even find out?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "GitHub has a tool called Dependabot that watches for this. You'll see how it finds risky dependencies, opens fixes for you, and how to keep its pull requests under control."
+      },
+      {
+        "id": "g1",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "Everything starts with the dependency graph. GitHub reads your manifest and lock files, such as package dot JSON, and builds a list of every package your code relies on.",
+        "cap": "Everything starts with the dependency graph. GitHub reads your manifest and lock files, such as package.json, and builds a list of every package your code relies on."
+      },
+      {
+        "id": "g2",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "The list includes direct dependencies, the ones you chose, and transitive dependencies, the packages those packages pull in."
+      },
+      {
+        "id": "g3",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "You can see it under the Insights tab. It is on by default for public repositories, and you can turn it on for private ones."
+      },
+      {
+        "id": "a1",
+        "scene": "alerts",
+        "emo": "calm",
+        "text": "Next, GitHub compares that list with the GitHub Advisory Database, a public collection of known security problems in open source packages."
+      },
+      {
+        "id": "a2",
+        "scene": "alerts",
+        "emo": "calm",
+        "text": "When one of your versions is affected, you get a Dependabot alert on the Security tab. Each alert has a severity: low, moderate, high or critical."
+      },
+      {
+        "id": "a3",
+        "scene": "alerts",
+        "emo": "calm",
+        "text": "The alert also tells you which versions are affected, and the first version that fixes the problem."
+      },
+      {
+        "id": "a4",
+        "scene": "alerts",
+        "emo": "calm",
+        "text": "If the risky code is never used in your project, you can dismiss the alert and record a reason, so your team knows it was a decision, not an oversight."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Alerts tell you about a problem. Dependabot security updates go one step further and fix it for you."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "When an alert appears, Dependabot opens a pull request that raises the package to the minimum version that fixes the problem, and it updates the lock file too."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "That pull request runs through the same checks as any other change, so your tests show whether the new version breaks anything."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "If the checks pass and a reviewer agrees, you merge it. A smaller jump carries less risk, which is why Dependabot picks the smallest safe version."
+      },
+      {
+        "id": "f5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "You turn on alerts and security updates in your repository settings, under Advanced Security. The menu name has changed over time, so check the documentation if yours looks different."
+      },
+      {
+        "id": "c1",
+        "scene": "config",
+        "emo": "calm",
+        "text": "Security updates only react to known problems. To stay current anyway, you add version updates, configured in a file called dependabot dot yml in the dot github folder.",
+        "cap": "Security updates only react to known problems. To stay current anyway, you add version updates, configured in a file called dependabot.yml in the .github folder.",
+        "say": "Security updates only react to known problems. To stay current anyway, you add version updates, configured in a file called dependabot dot yammel in the dot github folder."
+      },
+      {
+        "id": "c2",
+        "scene": "config",
+        "emo": "calm",
+        "text": "Each entry names a package ecosystem, such as npm, the directory of the manifest, and a schedule. The open pull requests limit caps how many can be open at once, and defaults to five.",
+        "cap": "Each entry names a package ecosystem, such as npm, the directory of the manifest, and a schedule. The open pull requests limit caps how many can be open at once, and defaults to 5."
+      },
+      {
+        "id": "c3",
+        "scene": "config",
+        "emo": "calm",
+        "text": "Grouping is how you avoid drowning in pull requests. This group bundles every minor and patch update to development dependencies into a single pull request."
+      },
+      {
+        "id": "c4",
+        "scene": "config",
+        "emo": "calm",
+        "text": "Weekly updates, a small limit, and groups for low risk changes usually give a team a steady, reviewable flow instead of a flood."
+      },
+      {
+        "id": "m1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "These two are easy to mix up. Security updates are triggered by an alert, while version updates run on the schedule you set."
+      },
+      {
+        "id": "m2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "A security update moves to the minimum version that fixes the problem. A version update moves to the latest version, even when nothing is wrong."
+      },
+      {
+        "id": "m3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "And you switch security updates on in settings, while version updates live in the configuration file in your repository."
+      },
+      {
+        "id": "p1",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "Dependabot protects you from bugs in other people's code. For your own project, add a security policy, a file called SECURITY dot md, that tells people how to report a problem.",
+        "cap": "Dependabot protects you from bugs in other people's code. For your own project, add a security policy, a file called SECURITY.md, that tells people how to report a problem.",
+        "say": "Dependabot protects you from bugs in other people's code. For your own project, add a security policy, a file called security dot M D, that tells people how to report a problem."
+      },
+      {
+        "id": "p2",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "You can also turn on private vulnerability reporting. A researcher can then report a problem through your Security tab instead of opening a public issue."
+      },
+      {
+        "id": "p3",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "The report arrives as a draft security advisory that only maintainers and the reporter can see, so you can fix the problem before the details are public."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your team receives a separate Dependabot pull request for every small update to its development tools, and reviewers are falling behind. What helps most?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Grouping minor and patch updates is right. One group for development dependencies turns many pull requests into one. Turning off alerts would only hide real problems."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the dependency graph lists your packages, and alerts match that list against known advisories, with a severity for each."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Security updates open pull requests to the minimum fixed version, and version updates keep you current on a schedule."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Groups and a sensible limit keep the flow of pull requests small enough to review."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a test repository of your own: open the dependency graph, turn on alerts, and see what Dependabot finds."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Dependabot alerts, security updates and version updates",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "graph",
+        "template": "bullets",
+        "title": "The dependency graph",
+        "items": [
+          "Built from **manifest** and **lock** files",
+          "Direct and **transitive** dependencies",
+          "Find it under **Insights**"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "manifest",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "transitive",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "Insights",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "alerts",
+        "template": "bullets",
+        "title": "Alerts and severity",
+        "items": [
+          "Checked against the **GitHub Advisory Database**",
+          "Severity: low, moderate, high, **critical**",
+          "Each alert shows the **patched version**",
+          "Fix it, or **dismiss** it with a reason"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "Advisory",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "severity",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "fixes",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "dismiss",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "From alert to fix",
+        "items": [
+          "Advisory -> Dependabot alert",
+          "Dependabot alert -> Security update PR: minimum fixed version",
+          "Security update PR -> Your checks",
+          "Your checks -> Merge"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "Alerts",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "checks",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "merge",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "config",
+        "template": "code",
+        "title": "Version updates with dependabot.yml",
+        "items": [
+          "**Schedule**: daily, weekly or monthly",
+          "**Limit** defaults to 5 open PRs",
+          "**Groups** bundle updates into one PR"
+        ],
+        "code": "version: 2\nupdates:\n\n  - package-ecosystem: \"npm\"\n    directory: \"/\"\n    schedule:\n      interval: \"weekly\"\n    open-pull-requests-limit: 5\n\n    groups:\n      dev-dependencies:\n        dependency-type: \"development\"\n        update-types: [\"minor\", \"patch\"]",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "file",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "ecosystem",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Grouping",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Security updates vs version updates",
+        "items": [
+          "Security updates | Version updates",
+          "Triggered by an alert | Triggered by a schedule",
+          "Minimum fixed version | Latest version",
+          "Turned on in settings | Set in dependabot.yml"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "triggered",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "minimum",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "switch",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "policy",
+        "template": "bullets",
+        "title": "Reporting problems in your own code",
+        "items": [
+          "**SECURITY.md** explains how to report",
+          "**Private vulnerability reporting** keeps it confidential",
+          "Reports become a **draft security advisory**"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "policy",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "private",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "draft",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Too many small Dependabot PRs for dev tools. What helps most?",
+        "items": [
+          "Turn off Dependabot alerts",
+          "Group minor and patch updates",
+          "Switch the schedule to daily",
+          "Raise the pull request limit"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Grouping",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "The **dependency graph** lists what you use",
+          "**Alerts** match it against known advisories",
+          "**Security updates** open fix PRs automatically",
+          "**dependabot.yml** schedules and groups version updates"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "graph",
+            "action": "show"
+          },
+          {
+            "line": "r1",
+            "keyword": "alerts",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Security",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "schedule",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

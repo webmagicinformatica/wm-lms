@@ -1,0 +1,116 @@
+{
+  "section": "Releases, the GitHub CLI and Codespaces",
+  "title": "Releases, the GitHub CLI and Codespaces: Section Quiz",
+  "questions": [
+    {
+      "question": "A teammate created a tag with `git tag v1.2.0`. When you run `git show v1.2.0`, you see the commit but no tagger name, date or tag message. Why?",
+      "options": [
+        "It is a lightweight tag: just a name that points to a commit",
+        "The tag was pushed before the tagger details were saved",
+        "Tag details are stored on GitHub and appear only after a fetch",
+        "Git hides tagger details unless you add a verbose option"
+      ],
+      "correct_index": 0,
+      "explanation": "Without `-a`, `git tag` makes a lightweight tag, which is only a name pointing at a commit. An annotated tag (`git tag -a v1.2.0 -m \"...\"`) is the one that stores the tagger, the date and a message; tagger details are not kept on GitHub separately."
+    },
+    {
+      "question": "You run `git tag -a v1.0.0 -m \"First release\"` and then `git push`. The tag does not appear on GitHub. What should you run?",
+      "options": [
+        "`git fetch --tags origin`",
+        "`git push --force origin main`",
+        "`git push origin v1.0.0`",
+        "`git commit --amend`, then push again"
+      ],
+      "correct_index": 2,
+      "explanation": "A plain `git push` does not send tags, so you push the tag by name (or push all tags with `git push --tags`). Fetching tags downloads tags from GitHub, which is the opposite direction."
+    },
+    {
+      "question": "Your library is at version 2.4.1. The next release removes a function that other projects call. Under semantic versioning, what should the new version be?",
+      "options": [
+        "3.4.1",
+        "3.0.0",
+        "2.5.0",
+        "2.4.2"
+      ],
+      "correct_index": 1,
+      "explanation": "Removing something that callers depend on is a breaking change, so the major number goes up and the minor and patch numbers reset to zero. 2.5.0 would mean a backward-compatible new feature."
+    },
+    {
+      "question": "You are drafting a release for v1.1.0 and choose to generate the release notes. Where does GitHub get their content?",
+      "options": [
+        "From the README file at the tagged commit",
+        "From the issues closed in the current milestone",
+        "From pull requests merged since the previous release",
+        "From every commit message in the repository's history"
+      ],
+      "correct_index": 2,
+      "explanation": "Generated release notes list the pull requests merged, and the people who contributed, between the previous release and this one. They do not cover the whole commit history."
+    },
+    {
+      "question": "You want testers to download v2.0.0-beta.1 from the Releases page, but it must not be shown as the latest release. What should you do?",
+      "options": [
+        "Mark it as a pre-release when you publish it",
+        "Publish it from a branch other than the default branch",
+        "Use a lightweight tag instead of an annotated tag",
+        "Save it as a draft release so testers can download it"
+      ],
+      "correct_index": 0,
+      "explanation": "A pre-release is published and visible, but it is labelled as not ready for production and is not marked as the latest release. A draft is not published at all, so testers could not see it."
+    },
+    {
+      "question": "A reviewer wants to run a pull request's code on their own machine. What does `gh pr checkout 42` do?",
+      "options": [
+        "Opens pull request 42 in your web browser so you can review it",
+        "Merges pull request 42 into your current local branch",
+        "Approves pull request 42 and checks out the main branch",
+        "Fetches the pull request's branch and switches to it locally"
+      ],
+      "correct_index": 3,
+      "explanation": "`gh pr checkout` downloads the pull request's branch and switches your working copy to it, so you can build and test it. It does not merge or approve anything."
+    },
+    {
+      "question": "You have pushed a branch with one well-written commit and run `gh pr create --fill`. What happens?",
+      "options": [
+        "The PR opens as a draft with an empty title and description",
+        "You are prompted to write a title and body in your editor",
+        "All open issues are linked to the new pull request for you",
+        "The title and body come from your commits, without prompts"
+      ],
+      "correct_index": 3,
+      "explanation": "`--fill` takes the pull request title and body from your branch's commit information and skips the interactive questions. Without `--fill`, `gh` would prompt you for them."
+    },
+    {
+      "question": "You press `.` on your repository page to open github.dev and try to run `npm test`, but there is no terminal. What explains this?",
+      "options": [
+        "github.dev is an editor in the browser with no machine to run code",
+        "The terminal only appears after you stop your other Codespaces",
+        "github.dev needs a dev container file before a terminal appears",
+        "github.dev opens a terminal only for private repositories"
+      ],
+      "correct_index": 0,
+      "explanation": "github.dev is a lightweight editor that runs in your browser with no machine behind it, so you can edit and commit but not run commands. To run code and use a terminal, you open a Codespace instead."
+    },
+    {
+      "question": "What does a `.devcontainer/devcontainer.json` file in a repository control?",
+      "options": [
+        "The monthly spending limit for Codespaces on your account",
+        "The image, extensions and settings a new Codespace starts with",
+        "Which people are allowed to create Codespaces for the repository",
+        "The branch rules a Codespace must follow when you push"
+      ],
+      "correct_index": 1,
+      "explanation": "`devcontainer.json` defines the development environment: the container image, editor extensions and settings that every new Codespace for the repository gets. Spending limits and access are account and repository settings, not part of this file."
+    },
+    {
+      "question": "You finish a lab and close the browser tab without stopping your Codespace. What happens?",
+      "options": [
+        "It stops at once, and nothing more counts against your usage",
+        "It stops after the idle timeout, but its storage still counts",
+        "It is deleted automatically as soon as the idle timeout passes",
+        "It keeps running and using your free hours until you delete it"
+      ],
+      "correct_index": 1,
+      "explanation": "A Codespace keeps running until the idle timeout stops it, and a stopped Codespace still uses storage until you delete it. That is why you stop it after each lab and delete Codespaces you no longer need."
+    }
+  ]
+}

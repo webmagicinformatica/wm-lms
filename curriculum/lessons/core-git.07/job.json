@@ -1,0 +1,483 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-930ddd3ea4d7",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Rebase, reset, revert and recovering mistakes",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Rebase, reset, revert and recovering mistakes | Git and GitHub: Zero to Pro",
+    "description": "Learn when to rewrite Git history and when to add to it: reset and rebase for local commits, revert for commits your team already has. You will see what the soft, mixed and hard modes of reset do, how rebase replays commits with new hashes, and how git reflog brings back commits that seem lost.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #VersionControl #WebMagicInformatica",
+    "tags": [
+      "git reflog",
+      "git reset vs git revert",
+      "git reset soft mixed hard",
+      "git rebase",
+      "undo a git commit",
+      "recover lost commits",
+      "rewriting git history",
+      "git tutorial",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-git-rebase-reset-revert-reflog",
+    "title": "Rebase, reset, revert and recovering mistakes",
+    "subtitle": "Undo the right way for local and shared history, and get lost commits back",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You run one command and two commits vanish from your branch. Or a commit with a bug is already on the shared main branch, and your team has pulled it."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Git can undo both. The skill is choosing the right tool, and knowing how to get things back when you choose wrong."
+      },
+      {
+        "id": "c1",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "Every undo starts with one question. Has anyone else got these commits yet?"
+      },
+      {
+        "id": "c2",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "Local history means commits that only exist on your machine. You haven't pushed them, so you can rewrite them freely."
+      },
+      {
+        "id": "c3",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "Shared history means commits you've pushed to a branch that others pull from. If you rewrite them, your copy and theirs disagree, and your teammates get confusing errors or duplicate commits."
+      },
+      {
+        "id": "c4",
+        "scene": "rule",
+        "emo": "calm",
+        "text": "So the rule is simple: rewrite local history, and add to shared history."
+      },
+      {
+        "id": "s1",
+        "scene": "reset",
+        "emo": "calm",
+        "text": "The reset command moves your branch pointer back to an earlier commit. The commits after it drop off the branch."
+      },
+      {
+        "id": "s2",
+        "scene": "reset",
+        "emo": "calm",
+        "text": "With the soft mode, the changes from those commits stay in the staging area, ready to commit again."
+      },
+      {
+        "id": "s3",
+        "scene": "reset",
+        "emo": "calm",
+        "text": "Mixed is the default. The changes stay in your files, but they're unstaged."
+      },
+      {
+        "id": "s4",
+        "scene": "reset",
+        "emo": "calm",
+        "text": "Hard throws the changes away. It also discards uncommitted edits to tracked files, which Git can't bring back, so run git status first."
+      },
+      {
+        "id": "v1",
+        "scene": "revert",
+        "emo": "calm",
+        "text": "Revert works the other way. Instead of removing a commit, it creates a new commit that applies the opposite changes."
+      },
+      {
+        "id": "v2",
+        "scene": "revert",
+        "emo": "calm",
+        "text": "The original commit stays where it is, so history only grows."
+      },
+      {
+        "id": "v3",
+        "scene": "revert",
+        "emo": "calm",
+        "text": "Your teammates simply pull the new commit. Nothing they have is rewritten, which is why revert is the safe undo for shared branches."
+      },
+      {
+        "id": "v4",
+        "scene": "revert",
+        "emo": "calm",
+        "text": "Compare that with reset, which removes commits from the branch. Reset suits local history, and revert suits shared history."
+      },
+      {
+        "id": "b1",
+        "scene": "rebase",
+        "emo": "calm",
+        "text": "Rebase is the third tool. Say your feature branch started from main, and main has moved on since."
+      },
+      {
+        "id": "b2",
+        "scene": "rebase",
+        "emo": "calm",
+        "text": "When you run git rebase main, Git sets your commits aside and moves your branch to the tip of main."
+      },
+      {
+        "id": "b3",
+        "scene": "rebase",
+        "emo": "calm",
+        "text": "Then it replays each commit on top, one by one. The result is a straight line, as if you'd started from the latest main."
+      },
+      {
+        "id": "b4",
+        "scene": "rebase",
+        "emo": "calm",
+        "text": "But each replayed commit is new, with a new hash. If you'd already pushed the old ones, you'd have to force push, and anyone holding them is out of step."
+      },
+      {
+        "id": "b5",
+        "scene": "rebase",
+        "emo": "calm",
+        "text": "If a conflict stops the rebase, fix the files, stage them and run git rebase dash dash continue. Or run dash dash abort to go back to where you started.",
+        "cap": "If a conflict stops the rebase, fix the files, stage them and run git rebase --continue. Or run --abort to go back to where you started."
+      },
+      {
+        "id": "f1",
+        "scene": "reflog",
+        "emo": "calm",
+        "text": "Now the safety net. Git keeps a reference log, or reflog, a local record of every place HEAD has pointed: commits, resets, rebases and switches.",
+        "say": "Now the safety net. Git keeps a reference log, or ref log, a local record of every place head has pointed: commits, resets, rebases and switches."
+      },
+      {
+        "id": "f2",
+        "scene": "reflog",
+        "emo": "calm",
+        "text": "When a reset or a bad rebase makes commits disappear, they're usually still in the repository. They're just not on a branch any more."
+      },
+      {
+        "id": "f3",
+        "scene": "reflog",
+        "emo": "calm",
+        "text": "It has limits. It's local only, so it isn't pushed or cloned, and old entries expire after a while, so don't wait months to recover something."
+      },
+      {
+        "id": "f4",
+        "scene": "reflog",
+        "emo": "calm",
+        "text": "And it only records commits. Edits you never committed, then lost to a hard reset, aren't in it."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a real rescue. On a local branch you meant to undo one commit with a hard reset, but you typed two."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Run git reflog. The newest entry, HEAD at zero, is the reset. The entry below it, HEAD at one, is where your branch was just before.",
+        "cap": "Run git reflog. The newest entry, HEAD@{0}, is the reset. The entry below it, HEAD@{1}, is where your branch was just before.",
+        "say": "Run git ref log. The newest entry, head at zero, is the reset. The entry below it, head at one, is where your branch was just before."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Reset hard to HEAD at one, and git log shows both commits back. You could also put a new branch on that hash, with git branch rescue.",
+        "cap": "Reset hard to HEAD@{1}, and git log shows both commits back. You could also put a new branch on that hash, with git branch rescue.",
+        "say": "Reset hard to head at one, and git log shows both commits back. You could also put a new branch on that hash, with git branch rescue."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You pushed a commit with a bug to main, and your teammates have already pulled it. What's the safest way to undo it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Revert the commit and push. It adds a new commit that undoes the bug, so nobody's history is rewritten. Reset and rebase would change commits your team already has."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, first ask whether anyone else has the commits. Rewrite local history, and add to shared history."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Reset moves your branch back, and its mode decides what happens to the changes. Revert adds a commit that undoes another."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Rebase replays your commits with new hashes. And when something goes missing, the reflog usually knows where it is.",
+        "say": "Rebase replays your commits with new hashes. And when something goes missing, the ref log usually knows where it is."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before your next hard reset, run git status, and remember that git reflog is there when a commit seems to vanish.",
+        "say": "Before your next hard reset, run git status, and remember that git ref log is there when a commit seems to vanish."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Rebase, reset, revert and recovering mistakes",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "rule",
+        "template": "bullets",
+        "title": "Local history or shared history",
+        "items": [
+          "**Local**: commits only on your machine",
+          "**Shared**: commits others have pulled",
+          "Rewrite local, **add to** shared"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "Local",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Shared",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "rewrite",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "reset",
+        "template": "bullets",
+        "title": "git reset moves the branch back",
+        "items": [
+          "`--soft`: changes stay **staged**",
+          "`--mixed`: changes stay, **unstaged**",
+          "`--hard`: changes **discarded**"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "soft",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "Mixed",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "Hard",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "revert",
+        "template": "bullets",
+        "title": "git revert adds an undo commit",
+        "items": [
+          "Creates a **new commit** with opposite changes",
+          "The original commit **stays**",
+          "Safe on **shared** branches"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "new",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "stays",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "safe",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rebase",
+        "template": "diagram",
+        "title": "git rebase replays your commits",
+        "items": [
+          "Feature commits -> Set aside",
+          "Feature branch -> Tip of main: moved",
+          "Set aside -> Replayed commits: new hashes",
+          "Replayed commits -> Straight line history"
+        ],
+        "cues": [
+          {
+            "line": "b2",
+            "keyword": "aside",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "tip",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "replays",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "straight",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "reflog",
+        "template": "bullets",
+        "title": "The reflog remembers",
+        "items": [
+          "A local record of where **HEAD** has been",
+          "Lost commits are usually **still there**",
+          "Local only, and entries **expire**",
+          "Uncommitted work is **not** recorded"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "record",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "still",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "limits",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "never",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Recover a reset with reflog",
+        "items": [
+          "`HEAD@{1}`: the previous position",
+          "`git branch rescue 9f8e7d6` also works"
+        ],
+        "code": "# Oops: meant HEAD~1, typed HEAD~2\ngit reset --hard HEAD~2\n\n# Where was the branch a moment ago?\ngit reflog\n# 3c4d5e6 HEAD@{0}: reset: moving to HEAD~2\n# 9f8e7d6 HEAD@{1}: commit: Add form validation\n\n# Put the branch back\ngit reset --hard HEAD@{1}\ngit log --oneline",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "typed",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "newest",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "shows",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A buggy commit on main has already been pulled by your team. What's the safest undo?",
+        "items": [
+          "Run git reset --hard and force push",
+          "Run git revert on the commit and push",
+          "Rebase main to drop the commit",
+          "Delete the commit from the reflog"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Revert",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Rewrite **local** history, add to **shared** history",
+          "`reset` moves the branch: soft, mixed or hard",
+          "`revert` adds an undo commit",
+          "`rebase` replays commits with new hashes",
+          "`reflog` finds commits you thought were lost"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "Rewrite",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Reset",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Revert",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Rebase",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "reflog",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

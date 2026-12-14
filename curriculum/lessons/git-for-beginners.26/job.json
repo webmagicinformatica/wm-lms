@@ -1,0 +1,474 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-a8a5662e0753",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "What next: GitHub Foundations, CI/CD with GitHub Actions and beyond",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "What next: GitHub Foundations, CI/CD with GitHub Actions and beyond | Git and GitHub: Zero to Pro",
+    "description": "After learning Git and GitHub, you can go deeper in three directions: GitHub Foundations for broad platform knowledge, CI/CD with GitHub Actions for automated build and deploy pipelines, or Terraform for infrastructure as code. You will also see how to turn a practice repository into a portfolio project with a clear README, a live site link and a pinned spot on your profile.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #DevOps #WebMagicInformatica",
+    "tags": [
+      "GitHub portfolio project",
+      "GitHub Foundations GH-900",
+      "GitHub Actions CI/CD next steps",
+      "Terraform infrastructure as code",
+      "what to learn after Git",
+      "GitHub profile README",
+      "GitHub certification",
+      "Git and GitHub learning path",
+      "DevOps learning path",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-what-next",
+    "title": "What next: GitHub Foundations, CI/CD with GitHub Actions and beyond",
+    "subtitle": "Pick your next path, and make the work you have done easy to see",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've taken a small website from a first commit to a protected repository, with reviewed pull requests, a required check, tagged releases and a live site."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "So what do you do with those skills now? Here's how to pick a next step, and how to make the work you've already done visible to others."
+      },
+      {
+        "id": "p1",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "From here, there are three common paths, and one thing worth doing whichever path you choose."
+      },
+      {
+        "id": "p2",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "The first path is GitHub Foundations, a certification track that checks how well you know the GitHub platform as a whole."
+      },
+      {
+        "id": "p3",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "The second is CI/CD with GitHub Actions, which takes the single site check you built and grows it into full build and deploy pipelines."
+      },
+      {
+        "id": "p4",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "The third is infrastructure as code with Terraform, where you describe servers and networks in files and review them like any other change."
+      },
+      {
+        "id": "p5",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "Terraform code lives in Git too, so the branches, pull requests and required checks you practised apply directly."
+      },
+      {
+        "id": "p6",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "And the thing worth doing on any path is turning your capstone repository into a portfolio project."
+      },
+      {
+        "id": "p7",
+        "scene": "paths",
+        "emo": "calm",
+        "text": "You don't need to choose forever. Many people do all three, one after another."
+      },
+      {
+        "id": "f1",
+        "scene": "foundations",
+        "emo": "calm",
+        "text": "Many of the GitHub lessons you've watched, on repositories, issues, pull requests, rulesets, security and Projects, are shared lessons."
+      },
+      {
+        "id": "f2",
+        "scene": "foundations",
+        "emo": "calm",
+        "text": "The GitHub Foundations prep course reuses them, so you won't start from zero. It then adds the topics the exam needs beyond them."
+      },
+      {
+        "id": "f3",
+        "scene": "foundations",
+        "emo": "calm",
+        "text": "The exam, called GH-900, is about breadth. It asks about many parts of GitHub, not deep Git commands.",
+        "say": "The exam, called G H nine hundred, is about breadth. It asks about many parts of GitHub, not deep Git commands."
+      },
+      {
+        "id": "f4",
+        "scene": "foundations",
+        "emo": "calm",
+        "text": "Exam outlines change, so read the current skills outline on the official GitHub certification pages before you plan your study."
+      },
+      {
+        "id": "f5",
+        "scene": "foundations",
+        "emo": "calm",
+        "text": "The outline may include topics you haven't studied yet, such as GitHub Copilot, which has its own course."
+      },
+      {
+        "id": "a1",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "So far, you've written one workflow: a site check that runs on every pull request and blocks the merge when it fails."
+      },
+      {
+        "id": "a2",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "A full CI/CD course goes further. You learn reusable workflows that many repositories share, and matrix builds that test several versions at once."
+      },
+      {
+        "id": "a3",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "You store secrets safely and use environments, so a deployment can wait for someone to approve it."
+      },
+      {
+        "id": "a4",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "And you deploy: to GitHub Pages with Actions, or to a cloud provider, without keeping long-lived passwords in your repository."
+      },
+      {
+        "id": "a5",
+        "scene": "actions",
+        "emo": "calm",
+        "text": "If your daily work is mostly shipping code, this is usually the most practical next step."
+      },
+      {
+        "id": "w1",
+        "scene": "readme",
+        "emo": "calm",
+        "text": "Now the worked example: turning my-site into a portfolio project. Start with the README, because it's the first thing a visitor reads.",
+        "say": "Now the worked example: turning my site into a portfolio project. Start with the read me, because it's the first thing a visitor reads."
+      },
+      {
+        "id": "w2",
+        "scene": "readme",
+        "emo": "calm",
+        "text": "Open with one sentence on what the project is and a link to the live site. Then list what the repository shows."
+      },
+      {
+        "id": "w3",
+        "scene": "readme",
+        "emo": "calm",
+        "text": "Finally, add a short section on decisions you made, such as squash merges, and why. That's what interviewers tend to ask about."
+      },
+      {
+        "id": "w4",
+        "scene": "readme",
+        "emo": "calm",
+        "text": "On GitHub, pin the repository to your profile, and fill in the About section with a description, the live URL and a few topics."
+      },
+      {
+        "id": "w5",
+        "scene": "readme",
+        "emo": "calm",
+        "text": "You can also add a profile README: a public repository named exactly like your username, whose README appears at the top of your profile.",
+        "say": "You can also add a profile read me: a public repository named exactly like your username, whose read me appears at the top of your profile."
+      },
+      {
+        "id": "c1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Here's the difference those small changes make. A practice repository often keeps a default README and sits among dozens of others.",
+        "say": "Here's the difference those small changes make. A practice repository often keeps a default read me and sits among dozens of others."
+      },
+      {
+        "id": "c2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "A portfolio project is pinned, has a clear history with reviewed pull requests, and explains its decisions in writing."
+      },
+      {
+        "id": "c3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "None of this needs new skills. It's the same Git and GitHub work, made easy for someone else to read."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your team wants the site to deploy automatically every time a pull request is merged into main. Which next step fits that goal best?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "CI/CD with GitHub Actions. Deploying on every merge is a workflow job. Terraform describes infrastructure, but the pipeline that runs on merge is Actions."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, GitHub Foundations builds on the shared GitHub lessons and checks your breadth. Always read the current skills outline."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "CI/CD with GitHub Actions grows one check into reusable workflows, secrets, environments and deployments."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Terraform brings the same review habits to infrastructure."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And on any path, a pinned repository with a clear README and a live site shows your skills better than a list on a CV.",
+        "say": "And on any path, a pinned repository with a clear read me and a live site shows your skills better than a list on a C V."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Pick one path, and before you start it, spend half an hour turning my-site into a project you're happy to share.",
+        "say": "Pick one path, and before you start it, spend half an hour turning my site into a project you're happy to share."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "What next: GitHub Foundations, CI/CD with GitHub Actions and beyond",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "paths",
+        "template": "bullets",
+        "title": "Three paths from here",
+        "items": [
+          "**GitHub Foundations**: breadth across GitHub",
+          "**CI/CD** with GitHub Actions: automate it all",
+          "**Terraform**: infrastructure as code",
+          "On any path: a **portfolio** project"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "Foundations",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "Actions",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "Terraform",
+            "action": "show"
+          },
+          {
+            "line": "p6",
+            "keyword": "portfolio",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "foundations",
+        "template": "bullets",
+        "title": "GitHub Foundations",
+        "items": [
+          "Many lessons are **shared** with the prep course",
+          "The GH-900 exam tests **breadth**",
+          "Read the current **skills outline**",
+          "Some topics, like **Copilot**, live elsewhere"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "shared",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "breadth",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "outline",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "Copilot",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "actions",
+        "template": "bullets",
+        "title": "Where GitHub Actions goes further",
+        "items": [
+          "You built: **one** required check",
+          "Reusable workflows and **matrix** builds",
+          "**Secrets** and environments with approvals",
+          "**Deploying** to Pages or a cloud"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "check",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "matrix",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "secrets",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "deploy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "readme",
+        "template": "code",
+        "title": "A portfolio README for my-site",
+        "items": [
+          "Lead with **what** and a live link",
+          "Explain **why**, not just what",
+          "**Pin** it on your profile"
+        ],
+        "code": "# my-site\nA small static site built while learning Git and GitHub.\nLive site: https://my-org.github.io/my-site/\n\n## What this repository shows\n- Issues closed by reviewed pull requests\n- A required site check on every pull request\n- Tagged releases with generated notes\n\n## Decisions I made\n- Squash merges for a short, readable history\n- A ruleset that blocks direct pushes to main",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "README",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "list",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "decisions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Practice repo or portfolio project",
+        "items": [
+          "Practice repository | Portfolio project",
+          "Default README | README with purpose and live link",
+          "Hidden among others | Pinned on your profile",
+          "Messy history | Clear commits and reviewed PRs",
+          "Decisions unexplained | Decisions written down"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "c1",
+            "keyword": "dozens",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "history",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "decisions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your team wants the site to deploy on every merge to main. Which next step fits best?",
+        "items": [
+          "GitHub Foundations",
+          "CI/CD with GitHub Actions",
+          "Terraform",
+          "Git internals"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Actions",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**Foundations**: breadth across GitHub, check the outline",
+          "**Actions**: from one check to full pipelines",
+          "**Terraform**: review infrastructure like code",
+          "**Portfolio**: pin it, explain it, link the live site"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "Foundations",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "grows",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Terraform",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "pinned",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

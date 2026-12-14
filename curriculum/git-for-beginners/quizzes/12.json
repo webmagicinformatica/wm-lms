@@ -1,0 +1,116 @@
+{
+  "section": "Capstone and next steps",
+  "title": "Capstone and next steps: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team wants each pull request to land on main as exactly one commit. Most feature branches are full of small \"wip\" commits. Which merge method fits this rule?",
+      "options": [
+        "Squash and merge",
+        "Create a merge commit",
+        "Merge locally with --no-ff",
+        "Rebase and merge"
+      ],
+      "correct_index": 0,
+      "explanation": "Squash and merge combines all of the branch's commits into one new commit on main. Rebase and merge gives a straight line, but every wip commit still appears on main."
+    },
+    {
+      "question": "In `git log --oneline --graph`, you see a commit named \"Merge branch 'feature/footer'\" where two lines of history join into one. What kind of merge produced it?",
+      "options": [
+        "A three-way merge that created a merge commit",
+        "A squash merge that combined all branch commits",
+        "A rebase that replayed the commits onto main",
+        "A fast-forward merge that only moved the pointer"
+      ],
+      "correct_index": 0,
+      "explanation": "A merge commit has two parents, so the graph shows two lines joining at it. A fast-forward only moves the branch pointer, so it leaves no merge commit and no join in the graph."
+    },
+    {
+      "question": "You run `git push` and Git rejects it as a non-fast-forward, because a teammate pushed to main a few minutes ago. What should you do?",
+      "options": [
+        "Delete the local branch and clone the repository again",
+        "Amend your last commit and then push it again",
+        "Run git push --force to replace the remote main",
+        "Run git pull --rebase, check the result, then push"
+      ],
+      "correct_index": 3,
+      "explanation": "The remote has commits you don't have yet, so you bring them in first. Pulling with rebase puts your commits on top, and then the push can fast-forward. A force push would overwrite your teammate's work."
+    },
+    {
+      "question": "You ran `git reset --hard HEAD~2` by mistake on a branch you have not pushed, and two good commits disappeared from `git log`. How do you get them back?",
+      "options": [
+        "Find the old hash with git reflog and reset to it",
+        "Run git restore . to bring the removed commits back",
+        "Nothing; reset --hard deletes commits permanently",
+        "Run git revert HEAD~2 to bring both commits back"
+      ],
+      "correct_index": 0,
+      "explanation": "The reflog records where HEAD has been, so it still lists the commit you were on before the reset, and you can reset back to it. The commits were not deleted, only no longer referenced by the branch."
+    },
+    {
+      "question": "You resolved a merge conflict across several files and committed the result. Which check best confirms that no conflict markers were committed by accident?",
+      "options": [
+        "git status reports a clean working tree",
+        "git log --graph shows the merge commit",
+        "git grep '<<<<<<<' returns no matches",
+        "git merge --abort finishes without errors"
+      ],
+      "correct_index": 2,
+      "explanation": "Searching the files for the marker text shows whether any leftover markers are still there. A clean `git status` only means everything was committed, and that includes files with markers still in them."
+    },
+    {
+      "question": "Your team's rule is: nobody pushes straight to main or rewrites its history, and every change needs one approving review. What do you set up?",
+      "options": [
+        "CODEOWNERS file listing the whole team as owners of all paths",
+        "Private repository, so only invited team members can push",
+        "Tag ruleset on v*: require signed commits and linear history",
+        "Branch ruleset on main: one-approval PR, block force pushes"
+      ],
+      "correct_index": 3,
+      "explanation": "A branch ruleset that targets main can require a pull request with one approval and block force pushes, which matches both parts of the rule. CODEOWNERS only decides who is asked to review. It does not stop direct pushes."
+    },
+    {
+      "question": "A CODEOWNERS file has these lines, in this order: `*  @my-org/web-team`, then `/docs/  @my-org/docs-team`, then `*.css  @my-org/design-team`. Who is requested to review a change to `docs/theme.css`?",
+      "options": [
+        "Nobody, because the patterns overlap",
+        "@my-org/web-team",
+        "@my-org/design-team",
+        "@my-org/docs-team"
+      ],
+      "correct_index": 2,
+      "explanation": "In CODEOWNERS the last matching pattern wins, and `*.css` is the last line that matches this file. The `/docs/` line also matches, but a later line overrides it."
+    },
+    {
+      "question": "An API key was pushed to a public repository yesterday, and push protection did not block it. What is the first thing you should do?",
+      "options": [
+        "Add the file to .gitignore and commit that change",
+        "Revoke the key and issue a new one at the provider",
+        "Rewrite history to remove the key, then force-push",
+        "Make the repository private so nobody can read it"
+      ],
+      "correct_index": 1,
+      "explanation": "You must assume the key has already been copied, so you revoke it and replace it first. After that you can clean history, but removing the key from history does not make an exposed key safe again."
+    },
+    {
+      "question": "You created the annotated tag `v2.0.0` and pushed main, but when you draft a release on GitHub, the tag does not appear. What is the likely cause?",
+      "options": [
+        "Releases need a lightweight tag, not an annotated one",
+        "The tag is only local; run git push origin v2.0.0",
+        "The tag must point to a branch named release",
+        "Release notes have to be written before tagging"
+      ],
+      "correct_index": 1,
+      "explanation": "Pushing a branch does not push its tags, so you push the tag by name (or with `--tags`). Annotated tags are the recommended kind for releases, so the tag type is not the problem."
+    },
+    {
+      "question": "A commit that broke the site was pushed to main yesterday, and two teammates have already pulled it. What is the safest way to undo it?",
+      "options": [
+        "git reset --hard HEAD~1, then git push --force",
+        "git revert <sha>, then push the new commit",
+        "git commit --amend, then push --force-with-lease",
+        "git rebase -i to drop it, then force-push main"
+      ],
+      "correct_index": 1,
+      "explanation": "Revert adds a new commit that undoes the bad one, so shared history is not rewritten and teammates can pull it normally. Reset with a force push rewrites history that others have already built on."
+    }
+  ]
+}

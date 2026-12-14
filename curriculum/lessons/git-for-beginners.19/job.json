@@ -1,0 +1,522 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-f93d8f664c3a",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Detached HEAD, wrong branch and other common rescues",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Detached HEAD, wrong branch and other common rescues | Git and GitHub: Zero to Pro",
+    "description": "Learn calm, reliable fixes for the Git situations that worry beginners most: detached HEAD, a commit on the wrong branch, and a branch that has diverged after a rebase. You will also see how to delete untracked files safely with a dry run, bring back one file from an older commit, and undo a bad merge whether or not it was pushed.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #VersionControl #WebMagicInformatica",
+    "tags": [
+      "git detached HEAD",
+      "git committed to wrong branch",
+      "undo git merge",
+      "git revert merge commit",
+      "git restore source",
+      "git clean dry run",
+      "git diverged after rebase",
+      "git reflog",
+      "git troubleshooting",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-common-rescues",
+    "title": "Detached HEAD, wrong branch and other common rescues",
+    "subtitle": "Calm fixes for the Git situations that make beginners panic",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You check out an old commit to look around, fix a typo, commit it, and switch back to main. Now your fix seems to have vanished."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Problems like this feel alarming, but most take one or two commands to fix. You'll see six common rescues, and the one question to ask before each."
+      },
+      {
+        "id": "f1",
+        "scene": "first",
+        "emo": "calm",
+        "text": "When something looks wrong, stop and read git status. It tells you which branch you're on, or that you're on no branch at all."
+      },
+      {
+        "id": "f2",
+        "scene": "first",
+        "emo": "calm",
+        "text": "Then look at the graph with git log, using the oneline, graph and all options, so you can see where every branch points."
+      },
+      {
+        "id": "f3",
+        "scene": "first",
+        "emo": "calm",
+        "text": "Now ask one question. Has this work been pushed? If it's only on your machine, you can rewrite it. If others have it, you add new commits instead."
+      },
+      {
+        "id": "f4",
+        "scene": "first",
+        "emo": "calm",
+        "text": "And remember the reflog. It records every place HEAD has been, so a commit you think you lost is usually still there.",
+        "say": "And remember the ref log. It records every place head has been, so a commit you think you lost is usually still there."
+      },
+      {
+        "id": "d1",
+        "scene": "detached",
+        "emo": "calm",
+        "text": "Normally HEAD points to a branch, and the branch points to a commit. Detached HEAD means HEAD points straight at a commit, with no branch in between.",
+        "say": "Normally head points to a branch, and the branch points to a commit. Detached head means head points straight at a commit, with no branch in between."
+      },
+      {
+        "id": "d2",
+        "scene": "detached",
+        "emo": "calm",
+        "text": "This happens when you check out a commit hash or a tag. Looking around is safe. But any commit you make here belongs to no branch."
+      },
+      {
+        "id": "d3",
+        "scene": "detached",
+        "emo": "calm",
+        "text": "If you switch away, nothing points to that commit any more, so it drops out of the log and seems to disappear."
+      },
+      {
+        "id": "d4",
+        "scene": "detached",
+        "emo": "calm",
+        "text": "The fix is one command, run while you're still detached: git switch dash c rescue. It creates a branch right where you are, and your work is safe.",
+        "cap": "The fix is one command, run while you're still detached: git switch -c rescue. It creates a branch right where you are, and your work is safe."
+      },
+      {
+        "id": "d5",
+        "scene": "detached",
+        "emo": "calm",
+        "text": "If you've already switched away, find the commit's hash in the reflog, then run git branch rescue followed by that hash.",
+        "say": "If you've already switched away, find the commit's hash in the ref log, then run git branch rescue followed by that hash."
+      },
+      {
+        "id": "w1",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "Here's another classic. You meant to start a feature branch, but you committed on main instead. You haven't pushed yet."
+      },
+      {
+        "id": "w2",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "First, check that git status is clean. Then create the new branch with git branch feature slash footer. It points at your commit, so the work is already saved.",
+        "cap": "First, check that git status is clean. Then create the new branch with git branch feature/footer. It points at your commit, so the work is already saved."
+      },
+      {
+        "id": "w3",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "Next, move main back one commit with git reset dash dash hard HEAD tilde one. Main is now where it was before your mistake.",
+        "cap": "Next, move main back one commit with git reset --hard HEAD~1. Main is now where it was before your mistake.",
+        "say": "Next, move main back one commit with git reset dash dash hard head tilde one. Main is now where it was before your mistake."
+      },
+      {
+        "id": "w4",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "Finally, switch to feature slash footer and carry on. Your commit is there, and main is clean.",
+        "cap": "Finally, switch to feature/footer and carry on. Your commit is there, and main is clean."
+      },
+      {
+        "id": "w5",
+        "scene": "wrong",
+        "emo": "calm",
+        "text": "Two warnings. A hard reset throws away uncommitted changes, which is why you check the status first. And if main was already pushed, don't reset it; revert instead."
+      },
+      {
+        "id": "v1",
+        "scene": "diverged",
+        "emo": "calm",
+        "text": "Now you rebase a branch you already pushed, and git status says your branch and the remote have diverged."
+      },
+      {
+        "id": "v2",
+        "scene": "diverged",
+        "emo": "calm",
+        "text": "That's expected. A rebase rewrites commits, so they get new hashes, while the remote still holds the old ones."
+      },
+      {
+        "id": "v3",
+        "scene": "diverged",
+        "emo": "calm",
+        "text": "Don't run git pull here. It would merge the old copies with the new ones, and every change would appear twice."
+      },
+      {
+        "id": "v4",
+        "scene": "diverged",
+        "emo": "calm",
+        "text": "If the branch is yours alone, push with force with lease. It replaces the remote branch, but refuses if someone pushed to it since you last fetched.",
+        "cap": "If the branch is yours alone, push with --force-with-lease. It replaces the remote branch, but refuses if someone pushed to it since you last fetched."
+      },
+      {
+        "id": "v5",
+        "scene": "diverged",
+        "emo": "calm",
+        "text": "If teammates use that branch too, talk to them before you push. Rewriting shared history is the real problem."
+      },
+      {
+        "id": "c1",
+        "scene": "clean",
+        "emo": "calm",
+        "text": "Two quick ones. To delete untracked files, the ones Git has never stored, use git clean. Always run it with dash n first.",
+        "cap": "Two quick ones. To delete untracked files, the ones Git has never stored, use git clean. Always run it with -n first."
+      },
+      {
+        "id": "c2",
+        "scene": "clean",
+        "emo": "calm",
+        "text": "Dash n is a dry run that only lists what would go. Then dash f deletes for real. Git keeps no copy of those files, so read the list carefully.",
+        "cap": "-n is a dry run that only lists what would go. Then -f deletes for real. Git keeps no copy of those files, so read the list carefully."
+      },
+      {
+        "id": "c3",
+        "scene": "clean",
+        "emo": "calm",
+        "text": "To bring back one file as it was in an older commit, find the commit with git log, then run git restore with the source option.",
+        "cap": "To bring back one file as it was in an older commit, find the commit with git log, then run git restore with the --source option."
+      },
+      {
+        "id": "c4",
+        "scene": "clean",
+        "emo": "calm",
+        "text": "Only that file changes, and the rest of your work stays as it is. Review it, then commit it like any other change."
+      },
+      {
+        "id": "m1",
+        "scene": "merge",
+        "emo": "calm",
+        "text": "Last, a merge you regret. If it's still stuck in conflicts, git merge dash dash abort puts everything back.",
+        "cap": "Last, a merge you regret. If it's still stuck in conflicts, git merge --abort puts everything back."
+      },
+      {
+        "id": "m2",
+        "scene": "merge",
+        "emo": "calm",
+        "text": "If the merge finished but isn't pushed, reset hard to ORIG_HEAD. Git saves your previous position there before a merge.",
+        "say": "If the merge finished but isn't pushed, reset hard to orig head. Git saves your previous position there before a merge."
+      },
+      {
+        "id": "m3",
+        "scene": "merge",
+        "emo": "calm",
+        "text": "If it's already pushed, run git revert with dash m one on the merge commit. That keeps the branch you merged into, and adds a commit that undoes the rest.",
+        "cap": "If it's already pushed, run git revert with -m 1 on the merge commit. That keeps the branch you merged into, and adds a commit that undoes the rest."
+      },
+      {
+        "id": "m4",
+        "scene": "merge",
+        "emo": "calm",
+        "text": "A revert is safe on shared branches. One catch: to merge that branch again later, you revert the revert first."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You've made two commits in detached HEAD and haven't switched away yet. What's the safest way to keep them?",
+        "say": "Quick question. You've made two commits in detached head and haven't switched away yet. What's the safest way to keep them?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Create a branch where you are, with git switch dash c. Stash only saves uncommitted changes, and switching away first would leave the commits behind.",
+        "cap": "Create a branch where you are, with git switch -c. Stash only saves uncommitted changes, and switching away first would leave the commits behind."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, before any rescue, read the status, check the graph and ask whether the work was pushed."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Save detached work with a new branch, and fix a wrong branch commit by branching first, then resetting."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Run git clean as a dry run before you force it, and use restore with a source to bring back one file."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And undo a bad merge with reset if it's local, or with revert if it's pushed."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at hooks and pre-commit checks, which run checks for you before a commit is made."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Detached HEAD, wrong branch and other common rescues",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "first",
+        "template": "bullets",
+        "title": "Before you fix anything",
+        "items": [
+          "Read **git status** first",
+          "Check the **graph** with git log",
+          "Ask: has it been **pushed**?",
+          "Lost commits live in the **reflog**"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "status",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "graph",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "pushed",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "reflog",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "detached",
+        "template": "diagram",
+        "title": "Detached HEAD",
+        "items": [
+          "main -> Latest commit",
+          "HEAD -> Old commit: no branch",
+          "Old commit -> Your fix: new commit",
+          "rescue -> Your fix: git switch -c rescue"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "Normally",
+            "action": "show"
+          },
+          {
+            "line": "d1",
+            "keyword": "Detached",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "belongs",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "creates",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "wrong",
+        "template": "code",
+        "title": "Committed on the wrong branch",
+        "items": [
+          "Only **before** pushing",
+          "`--hard` drops uncommitted changes"
+        ],
+        "code": "git status\ngit branch feature/footer\n\ngit reset --hard HEAD~1\n\ngit switch feature/footer",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "create",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "move",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "switch",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "diverged",
+        "template": "bullets",
+        "title": "Diverged after a rebase",
+        "items": [
+          "Rebase makes **new commits** with new hashes",
+          "**Don't pull**: it merges old and new copies",
+          "Your branch alone: `--force-with-lease`",
+          "Shared branch: **talk** to your team first"
+        ],
+        "cues": [
+          {
+            "line": "v2",
+            "keyword": "rewrites",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "pull",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "yours",
+            "action": "show"
+          },
+          {
+            "line": "v5",
+            "keyword": "teammates",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "clean",
+        "template": "code",
+        "title": "Clean up, and restore one file",
+        "items": [
+          "`-n` is a **dry run**",
+          "Only the **named file** changes"
+        ],
+        "code": "git clean -n\ngit clean -f\n\ngit log --oneline -- index.html\ngit restore --source=HEAD~3 index.html",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "clean",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "bring",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "merge",
+        "template": "compare",
+        "title": "Undoing a bad merge",
+        "items": [
+          "Not pushed | Already pushed",
+          "`git reset --hard ORIG_HEAD` | `git revert -m 1` on the merge",
+          "History is rewritten | A new commit undoes it",
+          "Safe on your machine only | Safe on shared branches"
+        ],
+        "cues": [
+          {
+            "line": "m2",
+            "keyword": "reset",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "adds",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "shared",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Two commits in detached HEAD, not switched away yet. What's the safest way to keep them?",
+        "items": [
+          "Run git switch -c rescue",
+          "Run git stash push",
+          "Run git reset --hard HEAD~2",
+          "Run git switch main"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Create",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Check **status**, the graph and whether it was **pushed**",
+          "Detached HEAD: save work with `git switch -c`",
+          "Wrong branch: **branch**, then **reset**, before pushing",
+          "`git clean -n` first; `git restore --source` for one file",
+          "Bad merge: **reset** if local, **revert -m 1** if pushed"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "status",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "detached",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "wrong",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "clean",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "merge",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: hooks and pre-commit checks"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

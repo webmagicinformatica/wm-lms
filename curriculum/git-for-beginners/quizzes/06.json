@@ -1,0 +1,116 @@
+{
+  "section": "Rewriting history safely",
+  "title": "Rewriting history safely: Section Quiz",
+  "questions": [
+    {
+      "question": "You run `git reset --soft HEAD~1` to undo your last commit. What happens to the changes that were in that commit?",
+      "options": [
+        "They stay in the working tree but are no longer staged",
+        "They stay staged and ready to be committed again",
+        "They are discarded from both the index and working tree",
+        "They are saved as a new entry in the stash list"
+      ],
+      "correct_index": 1,
+      "explanation": "A soft reset moves only the branch pointer, so the changes remain staged and you can commit them again straight away. Keeping the changes but unstaging them is what the default `--mixed` reset does, and `--hard` throws them away."
+    },
+    {
+      "question": "A commit on `main` that your teammates have already pulled turns out to break the site. What is the safest way to undo it?",
+      "options": [
+        "Amend the bad commit with `git commit --amend` and push",
+        "Run `git revert` to add a commit that undoes it",
+        "Delete main on GitHub, then push your local main again",
+        "Run `git reset --hard` to its parent, then force push"
+      ],
+      "correct_index": 1,
+      "explanation": "Revert adds a new commit that reverses the bad one, so shared history is not rewritten and teammates can pull normally. Reset plus a force push removes commits that others have already built on, which causes problems for everyone else."
+    },
+    {
+      "question": "You ran `git reset --hard HEAD~2` by mistake and your last two commits seem to be gone. How do you get them back?",
+      "options": [
+        "Find the old commit in `git reflog` and reset to it",
+        "Run `git revert HEAD~2` to bring the two commits back",
+        "Run `git stash pop` to restore the discarded commits",
+        "Nothing; `reset --hard` deletes commits permanently"
+      ],
+      "correct_index": 0,
+      "explanation": "The reflog records where HEAD has pointed, so you can find the hash from before the reset and reset back to it. The commits were not deleted, because reset only moved the branch pointer. Revert would make new commits instead of restoring the old ones."
+    },
+    {
+      "question": "In the todo list of an interactive rebase, you mark a commit as `fixup`. What does that do?",
+      "options": [
+        "It melds into the previous commit and drops its message",
+        "It keeps the commit separate and opens its message to edit",
+        "It melds into the previous commit and opens the editor for both messages",
+        "It drops the commit and its changes from the branch"
+      ],
+      "correct_index": 0,
+      "explanation": "Fixup combines the commit into the one before it and silently discards its message. Combining the commits and then asking you to edit both messages together is what `squash` does."
+    },
+    {
+      "question": "Which of these actions breaks the golden rule of rebasing?",
+      "options": [
+        "Rebasing a branch only you use onto the latest main",
+        "Rebasing your local feature branch before you push it",
+        "Rebasing main after teammates built work on top of it",
+        "Squashing your own unpushed commits with `rebase -i`"
+      ],
+      "correct_index": 2,
+      "explanation": "The golden rule is not to rebase history that others have built on, and rebasing a shared main rewrites commits your teammates already have. Rebasing a branch that only you use is safe, even after you push it, as long as you update it with care."
+    },
+    {
+      "question": "Since your last fetch, a teammate pushed a new commit to the feature branch you share. You rebase locally and run `git push --force-with-lease`. What happens?",
+      "options": [
+        "The push is refused because the remote has moved on",
+        "Git merges your teammate's commit into yours first",
+        "The push succeeds and replaces your teammate's commit",
+        "Git rebases your commits on top of your teammate's"
+      ],
+      "correct_index": 0,
+      "explanation": "`--force-with-lease` only overwrites the remote branch if it is still where you last saw it, so it refuses here and protects your teammate's commit. A plain `--force` would succeed and silently overwrite their work."
+    },
+    {
+      "question": "Your feature branch started from an older `main`, and `main` has moved on since then. Why rebase the branch onto the latest `main` before you open a pull request?",
+      "options": [
+        "It squashes every commit on the branch into a single one",
+        "It pushes the branch and opens the pull request for you",
+        "It adds a merge commit that records where main was joined",
+        "Your commits replay on top of main, so history stays linear"
+      ],
+      "correct_index": 3,
+      "explanation": "Rebasing replays your commits on top of the current main, so reviewers see a straight line and you handle any conflicts before the review starts. Adding a merge commit is what merging main into your branch does, not rebasing."
+    },
+    {
+      "question": "You backport a hotfix to `release-1.0` with `git cherry-pick -x <sha>`. What does the `-x` option add?",
+      "options": [
+        "A note in the original commit pointing to the copy",
+        "A merge commit that joins the release branch to main",
+        "A tag on the original commit marking it as copied",
+        "A message line naming the original commit's hash"
+      ],
+      "correct_index": 3,
+      "explanation": "With `-x`, Git appends a \"cherry picked from commit\" line with the original hash to the new commit's message, so anyone can trace where the fix came from. The original commit is never changed, because existing commits cannot be edited."
+    },
+    {
+      "question": "You mark last month's release as good and the current commit as bad, with 64 commits in between. What does `git bisect` do next?",
+      "options": [
+        "Shows one combined diff of all 64 commits to read",
+        "Checks out each commit in order, starting with the oldest",
+        "Checks out a commit near the middle for you to test",
+        "Runs your tests on all 64 commits at the same time"
+      ],
+      "correct_index": 2,
+      "explanation": "Bisect checks out a commit roughly halfway through the range, and each good or bad answer halves what is left, so 64 commits take about six tests. Testing commits one by one in order is the slow search that bisect is designed to avoid."
+    },
+    {
+      "question": "A conflict stops your `git rebase`. You have edited the file and removed the conflict markers. What should you do next?",
+      "options": [
+        "Push with `--force` and let GitHub complete the rebase",
+        "Stage the file with `git add`, then `git rebase --continue`",
+        "Commit the fix with `git commit -m`, then `git rebase --abort`",
+        "Run `git merge --continue` to finish replaying the commits"
+      ],
+      "correct_index": 1,
+      "explanation": "You mark the conflict as resolved by staging the file, then `git rebase --continue` replays the remaining commits. `git rebase --abort` would throw away the whole rebase and return the branch to where it started."
+    }
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-a7a0afdd90e9",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Tracking branches, fetch vs pull, and pull --rebase",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Tracking branches, fetch vs pull, and pull --rebase | Git and GitHub: Zero to Pro",
+    "description": "You will learn how a local branch tracks its upstream on GitHub, and how to read the ahead and behind counts in git status. You will see why git fetch lets you look before you act while git pull integrates straight away, why many teams prefer pull with rebase for a linear history, and how to fix a rejected push without force.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #WebMagicInformatica",
+    "tags": [
+      "git pull rebase",
+      "git fetch vs git pull",
+      "git rejected push",
+      "upstream tracking branch",
+      "git status ahead behind",
+      "git push -u",
+      "git remote origin",
+      "Git tutorial for beginners",
+      "GitHub basics",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-tracking-fetch-pull-rebase",
+    "title": "Tracking branches, fetch vs pull, and pull --rebase",
+    "subtitle": "Read ahead and behind, and fix a rejected push cleanly",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You and a teammate cloned the same repository on Monday. By Wednesday you both have new commits, you run git push, and Git refuses."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Over the next few minutes, you'll learn to read what Git is telling you, and fix a rejected push without making a mess."
+      },
+      {
+        "id": "c1",
+        "scene": "track",
+        "emo": "calm",
+        "text": "When you clone, Git names the remote repository origin. It's just a short nickname for a URL."
+      },
+      {
+        "id": "c2",
+        "scene": "track",
+        "emo": "calm",
+        "text": "Run git remote -v and you'll see that URL twice, once for fetch and once for push.",
+        "say": "Run git remote dash v and you'll see that URL twice, once for fetch and once for push."
+      },
+      {
+        "id": "c3",
+        "scene": "track",
+        "emo": "calm",
+        "text": "Each local branch can also track a branch on the remote, called its upstream. On a new branch's first push, git push -u origin and the branch name sets that link.",
+        "say": "Each local branch can also track a branch on the remote, called its upstream. On a new branch's first push, git push dash u origin and the branch name sets that link."
+      },
+      {
+        "id": "c4",
+        "scene": "track",
+        "emo": "calm",
+        "text": "To check, run git branch -vv. Next to each branch, in square brackets, you'll see the branch it tracks.",
+        "say": "To check, run git branch dash v v. Next to each branch, in square brackets, you'll see the branch it tracks."
+      },
+      {
+        "id": "b1",
+        "scene": "status",
+        "emo": "calm",
+        "text": "So how does Git know you're ahead or behind? Your clone keeps a local copy of each remote branch, called a remote-tracking branch, such as origin slash main.",
+        "cap": "So how does Git know you're ahead or behind? Your clone keeps a local copy of each remote branch, called a remote-tracking branch, such as origin/main."
+      },
+      {
+        "id": "b2",
+        "scene": "status",
+        "emo": "calm",
+        "text": "Only git fetch updates that copy. It downloads new commits from GitHub, but never touches your own branch or files."
+      },
+      {
+        "id": "b3",
+        "scene": "status",
+        "emo": "calm",
+        "text": "Git status then compares your main branch with that copy, and counts the commits each side has that the other doesn't."
+      },
+      {
+        "id": "b4",
+        "scene": "status",
+        "emo": "calm",
+        "text": "Ahead one means you have one commit to push. Behind two means two commits are waiting for you. Both at once means the branches have diverged."
+      },
+      {
+        "id": "b5",
+        "scene": "status",
+        "emo": "calm",
+        "text": "Here's the catch. Those counts are only as fresh as your last fetch, so git status can say up to date when it isn't."
+      },
+      {
+        "id": "f1",
+        "scene": "fetch",
+        "emo": "calm",
+        "text": "That's why a careful habit is to look before you act. Run git fetch, then git status, and the counts are current."
+      },
+      {
+        "id": "f2",
+        "scene": "fetch",
+        "emo": "calm",
+        "text": "To see what's coming, git log with main dot dot origin slash main lists the commits on the remote that you don't have yet.",
+        "cap": "To see what's coming, git log with main..origin/main lists the commits on the remote that you don't have yet."
+      },
+      {
+        "id": "f3",
+        "scene": "fetch",
+        "emo": "calm",
+        "text": "And git diff main origin slash main shows the actual changes. Your own work hasn't changed at all. You've only looked.",
+        "cap": "And git diff main origin/main shows the actual changes. Your own work hasn't changed at all. You've only looked."
+      },
+      {
+        "id": "p1",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Now compare that with git pull. Pull runs a fetch, and then it integrates the new commits into your branch."
+      },
+      {
+        "id": "p2",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "It can do that with a merge or a rebase, and your files change straight away. If you have diverged and haven't chosen, recent versions of Git stop and ask you to pick."
+      },
+      {
+        "id": "p3",
+        "scene": "compare",
+        "emo": "calm",
+        "text": "Think of fetch as collecting the post and reading it. Pull is collecting the post and acting on it at once."
+      },
+      {
+        "id": "l1",
+        "scene": "rebase",
+        "emo": "calm",
+        "text": "When both sides have new commits, a merge pull creates an extra commit that only says you synced. Do that every day and the history fills with noise."
+      },
+      {
+        "id": "l2",
+        "scene": "rebase",
+        "emo": "calm",
+        "text": "Git pull --rebase works differently. It sets your local commits aside, brings in the remote ones, then replays yours on top.",
+        "say": "Git pull dash dash rebase works differently. It sets your local commits aside, brings in the remote ones, then replays yours on top."
+      },
+      {
+        "id": "l3",
+        "scene": "rebase",
+        "emo": "calm",
+        "text": "The result is one straight line of commits, easier to read, review and search. That's why many teams prefer a linear history."
+      },
+      {
+        "id": "l4",
+        "scene": "rebase",
+        "emo": "calm",
+        "text": "To make it your default, set pull dot rebase to true in your global config, and agree one setting as a team.",
+        "cap": "To make it your default, set pull.rebase to true in your global config, and agree one setting as a team."
+      },
+      {
+        "id": "x1",
+        "scene": "rejected",
+        "emo": "calm",
+        "text": "Back to Wednesday. You run git push, and Git rejects it, because the remote contains work you don't have locally."
+      },
+      {
+        "id": "x2",
+        "scene": "rejected",
+        "emo": "calm",
+        "text": "Nothing is broken, and nothing is lost. Git is protecting your teammate's commits from being overwritten."
+      },
+      {
+        "id": "x3",
+        "scene": "rejected",
+        "emo": "calm",
+        "text": "The fix is two commands. Run git pull --rebase to bring in their commits and replay yours on top, then push again.",
+        "say": "The fix is two commands. Run git pull dash dash rebase to bring in their commits and replay yours on top, then push again."
+      },
+      {
+        "id": "x4",
+        "scene": "rejected",
+        "emo": "calm",
+        "text": "If the rebase stops on a conflict, fix the file, run git add, then git rebase --continue. And don't use force here, because it would delete your teammate's work.",
+        "say": "If the rebase stops on a conflict, fix the file, run git add, then git rebase dash dash continue. And don't use force here, because it would delete your teammate's work."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your teammate pushed an hour ago, but git status still says your branch is up to date with origin slash main. Why?",
+        "cap": "Quick question. Your teammate pushed an hour ago, but git status still says your branch is up to date with origin/main. Why?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "You haven't fetched since they pushed. Git status compares with your local copy of origin slash main, and only fetch updates it.",
+        "cap": "You haven't fetched since they pushed. Git status compares with your local copy of origin/main, and only fetch updates it."
+      },
+      {
+        "id": "s1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, push -u links your branch to its upstream, and git branch -vv shows that link.",
+        "say": "So, push dash u links your branch to its upstream, and git branch dash v v shows that link."
+      },
+      {
+        "id": "s2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Ahead and behind counts compare with origin slash main, so fetch first to keep them current.",
+        "cap": "Ahead and behind counts compare with origin/main, so fetch first to keep them current."
+      },
+      {
+        "id": "s3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Fetch downloads and lets you look. Pull downloads and integrates, and a rebase keeps the history linear."
+      },
+      {
+        "id": "s4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And when a push is rejected, pull with rebase, then push again. Never force."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at creating and configuring a repository on GitHub."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Tracking branches, fetch vs pull, and pull --rebase",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "track",
+        "template": "bullets",
+        "title": "Origin and upstream tracking",
+        "items": [
+          "`origin`: the default **remote** name",
+          "`git remote -v` lists its **URLs**",
+          "`push -u` sets the **upstream**",
+          "`git branch -vv` shows what **tracks** what"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "origin",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "twice",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "upstream",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "brackets",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "template": "diagram",
+        "title": "Where ahead and behind come from",
+        "items": [
+          "GitHub repo -> origin/main: git fetch",
+          "Your main -> git status: compared",
+          "origin/main -> git status: compared",
+          "git status -> ahead 1, behind 2"
+        ],
+        "cues": [
+          {
+            "line": "b2",
+            "keyword": "downloads",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "compares",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "counts",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "Ahead",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fetch",
+        "template": "code",
+        "title": "Fetch, then inspect",
+        "items": [
+          "Fetch never changes your **files**",
+          "`main..origin/main`: commits you **don't have**"
+        ],
+        "code": "git fetch\ngit status\n\ngit log --oneline main..origin/main\ngit diff main origin/main",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "status",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "log",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "compare",
+        "template": "compare",
+        "title": "Fetch vs pull",
+        "items": [
+          "git fetch | git pull",
+          "Downloads new commits | Fetches, then integrates",
+          "Updates origin/main only | Merges or rebases your branch",
+          "Your files stay as they are | Your files change now",
+          "Collect the post, read it | Collect it, act on it at once"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "integrates",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "merge",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "files",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "collecting",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rebase",
+        "template": "bullets",
+        "title": "Why teams choose pull --rebase",
+        "items": [
+          "A merge pull adds an extra **merge commit**",
+          "`--rebase` replays your commits **on top**",
+          "Result: a straight, **linear** history",
+          "`git config --global pull.rebase true`"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "extra",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "replays",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "straight",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "default",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "rejected",
+        "template": "code",
+        "title": "Fixing a rejected push",
+        "items": [
+          "Never use `--force` here",
+          "Conflict: fix, `git add`, `git rebase --continue`"
+        ],
+        "code": "git push\n# rejected: the remote contains work you do not have\n\ngit pull --rebase\ngit push",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "rejects",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "fix",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate pushed an hour ago, but git status says up to date. Why?",
+        "items": [
+          "Your teammate pushed to a fork",
+          "You haven't fetched since they pushed",
+          "Git status only checks staged files",
+          "Upstream tracking is turned off"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "fetched",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`push -u` links a branch to its **upstream**",
+          "Ahead and behind are as fresh as your last **fetch**",
+          "Fetch to look; **pull** to integrate",
+          "Rejected push: `pull --rebase`, then push again"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "links",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "Ahead",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "Pull",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "rejected",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Create and configure a repository on GitHub"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-45ef1bb73f1b",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "git stash: park unfinished work",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "git stash: park unfinished work | Git and GitHub: Zero to Pro",
+    "description": "You will learn how git stash parks unfinished changes so you can fix something urgent and come back to your work. You will see pop versus apply, why new files need the -u option, what to do when a pop hits a conflict, and when a work in progress commit is the better choice.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitStash #WebMagicInformatica",
+    "tags": [
+      "git stash",
+      "git stash pop vs apply",
+      "git stash untracked files",
+      "git stash conflict",
+      "git stash list and drop",
+      "work in progress commit",
+      "git branches",
+      "git tutorial for beginners",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-git-stash",
+    "title": "git stash: park unfinished work",
+    "subtitle": "Set work aside, fix something urgent, and bring it back",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You're halfway through a contact form on a feature branch. Nothing works yet, and someone asks you to fix a typo on the home page right now."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You don't want to commit broken work, and you don't want to lose it. Git has a place to park it for a while: the stash."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Think of the stash as a come back later tray on your desk. You put your half-finished papers in it, clear the desk, and deal with the urgent job."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "When you run git stash, Git saves your uncommitted changes to tracked files, both staged and unstaged, and puts your working tree back to match the last commit."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Your folder is now clean, so you can switch branches, pull, or fix something else without your half-done work getting in the way."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "The stash lives only in your local repository. A normal git push does not send it to GitHub, so it is not a backup."
+      },
+      {
+        "id": "m1",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "To park work, run git stash push with dash m and a short message. That message is what you'll see later, so make it describe the work.",
+        "cap": "To park work, run git stash push with -m and a short message. That message is what you'll see later, so make it describe the work."
+      },
+      {
+        "id": "m2",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "git stash list shows every entry. Each one has a name like stash zero, stash one and so on, with zero always the newest.",
+        "cap": "git stash list shows every entry. Each one has a name like stash@{0}, stash@{1} and so on, with 0 always the newest."
+      },
+      {
+        "id": "m3",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "To bring work back, git stash pop applies the newest entry and removes it from the list. git stash apply does the same, but keeps the entry."
+      },
+      {
+        "id": "m4",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Apply is useful when you want the same changes on two branches, or when you're not sure the result will be clean."
+      },
+      {
+        "id": "m5",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "When you no longer need an entry, git stash drop removes it. Give it a name, such as stash one, to drop a specific entry.",
+        "cap": "When you no longer need an entry, git stash drop removes it. Give it a name, such as stash@{1}, to drop a specific entry."
+      },
+      {
+        "id": "u1",
+        "scene": "untracked",
+        "emo": "calm",
+        "text": "There's a catch. By default, git stash skips untracked files, the new files Git has never seen in a commit."
+      },
+      {
+        "id": "u2",
+        "scene": "untracked",
+        "emo": "calm",
+        "text": "So if your contact form is a brand new file, a plain stash leaves it in your folder, and it follows you to the next branch."
+      },
+      {
+        "id": "u3",
+        "scene": "untracked",
+        "emo": "calm",
+        "text": "Add dash u, short for include untracked, and new files are stashed too. Dash a also stashes ignored files, which you rarely want.",
+        "cap": "Add -u, short for include untracked, and new files are stashed too. -a also stashes ignored files, which you rarely want."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's the whole round trip. On the feature branch, you stash everything, including the new file, with a clear message, and switch to main."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "You fix the typo, commit it, and switch back. Your folder shows the feature branch's last commit, with no sign of the half-done form."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then git stash list shows your labelled entry, and git stash pop brings the form back. You carry on exactly where you stopped."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "One detail: pop brings changes back into the working tree. If you also want your staging restored, add dash dash index.",
+        "cap": "One detail: pop brings changes back into the working tree. If you also want your staging restored, add --index."
+      },
+      {
+        "id": "k1",
+        "scene": "conflicts",
+        "emo": "calm",
+        "text": "Sometimes the code changes while your work is parked. If the stash and the new commits touch the same lines, pop stops with a conflict."
+      },
+      {
+        "id": "k2",
+        "scene": "conflicts",
+        "emo": "calm",
+        "text": "You resolve it the same way as a merge conflict: read the markers, choose the right lines, and stage the file with git add."
+      },
+      {
+        "id": "k3",
+        "scene": "conflicts",
+        "emo": "calm",
+        "text": "Here's the part people miss. When pop hits a conflict, Git keeps the entry in the list, so you drop it yourself once you're happy."
+      },
+      {
+        "id": "k4",
+        "scene": "conflicts",
+        "emo": "calm",
+        "text": "If it's messy, git stash branch with a new name starts a branch from the commit where you stashed, and applies the work there."
+      },
+      {
+        "id": "w1",
+        "scene": "choice",
+        "emo": "calm",
+        "text": "Stash is made for short interruptions. For longer ones, a work in progress commit on your branch is often the better choice."
+      },
+      {
+        "id": "w2",
+        "scene": "choice",
+        "emo": "calm",
+        "text": "A stash suits a quick switch that lasts minutes. If the interruption could last hours or days, commit to the branch instead."
+      },
+      {
+        "id": "w3",
+        "scene": "choice",
+        "emo": "calm",
+        "text": "A commit can be pushed, so your work is backed up on GitHub and you can continue on another machine. A stash stays on this one."
+      },
+      {
+        "id": "w4",
+        "scene": "choice",
+        "emo": "calm",
+        "text": "Stashes are also easy to forget in a long list. A commit sits on its branch, and you can tidy its message later with amend or an interactive rebase."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You run git stash pop, and it stops with a conflict. You resolve the file and stage it. What happens to the stash entry?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It stays in the list. Pop only removes an entry when it applies cleanly, so you run git stash drop yourself when you're done."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, git stash parks uncommitted changes and leaves you a clean working tree."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Pop applies and removes an entry, apply applies and keeps it, and dash u takes new files along.",
+        "cap": "Pop applies and removes an entry, apply applies and keeps it, and -u takes new files along."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "After a conflict on pop, resolve, stage, then drop the entry yourself. And for longer breaks, prefer a work in progress commit."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at authenticating to GitHub with HTTPS tokens, SSH keys and gh auth login.",
+        "say": "Next, we'll look at authenticating to GitHub with HTTPS tokens, S S H keys and G H auth login."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "git stash: park unfinished work",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What git stash does",
+        "items": [
+          "A **come back later** tray for changes",
+          "Saves **staged and unstaged** changes",
+          "Leaves a **clean** working tree",
+          "Stays **local**: push does not send it"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "tray",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "staged",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "clean",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "local",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "commands",
+        "template": "bullets",
+        "title": "The everyday commands",
+        "items": [
+          "`git stash push -m` parks work with a label",
+          "`git stash list`: newest is `stash@{0}`",
+          "`pop` applies and removes; `apply` keeps",
+          "`git stash drop` deletes an entry"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "park",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "name",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "pop",
+            "action": "show"
+          },
+          {
+            "line": "m5",
+            "keyword": "drop",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "untracked",
+        "template": "bullets",
+        "title": "New files need -u",
+        "items": [
+          "Plain stash skips **untracked** files",
+          "New files **follow you** to the next branch",
+          "`-u` stashes untracked files too",
+          "`-a` adds ignored files (rarely needed)"
+        ],
+        "cues": [
+          {
+            "line": "u1",
+            "keyword": "untracked",
+            "action": "show"
+          },
+          {
+            "line": "u2",
+            "keyword": "follows",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "include",
+            "action": "show"
+          },
+          {
+            "line": "u3",
+            "keyword": "ignored",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Park, fix, come back",
+        "items": [
+          "`-u` takes the new file along",
+          "`pop` brings the work back"
+        ],
+        "code": "$ git stash push -u -m \"contact form, half done\"\n$ git switch main\n\n$ git commit -am \"Fix typo in home page heading\"\n$ git switch feature/contact-page\n\n$ git stash list\nstash@{0}: On feature/contact-page: contact form, half done\n$ git stash pop",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "stash",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "typo",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "list",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "conflicts",
+        "template": "diagram",
+        "title": "When pop meets a conflict",
+        "items": [
+          "git stash pop -> Conflict",
+          "Conflict -> Resolve and git add",
+          "Resolve and git add -> git stash drop",
+          "git stash branch"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "conflict",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "resolve",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "drop",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "branch",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "choice",
+        "template": "compare",
+        "title": "Stash or a WIP commit",
+        "items": [
+          "Stash | WIP commit",
+          "Minutes, one quick switch | Hours or days",
+          "Local only | Can be pushed as a backup",
+          "Easy to forget in a list | Visible on its branch"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "minutes",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "pushed",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "forget",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Pop stopped with a conflict. You resolved and staged the file. What happens to the stash entry?",
+        "items": [
+          "It was deleted when pop started",
+          "It stays in the list until you drop it",
+          "Git drops it after you run git add",
+          "It moves to a new branch automatically"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "stays",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Stash **parks** changes and cleans the working tree",
+          "`pop` removes, `apply` keeps, `-u` adds new files",
+          "Conflict on pop: resolve, then **drop** yourself",
+          "Longer break: a **WIP commit** on the branch"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "parks",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Pop",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "conflict",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "longer",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: authenticate to GitHub with tokens, SSH keys and gh"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

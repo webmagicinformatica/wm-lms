@@ -1,0 +1,533 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-354ff994523d",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "GitHub Projects: tables, boards, roadmaps and custom fields",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "GitHub Projects: tables, boards, roadmaps and custom fields | Git and GitHub: Zero to Pro",
+    "description": "GitHub Projects lets you plan and track issues and pull requests from many repositories in one place. You will understand how to create a project, add work, and use table, board and roadmap views with custom fields such as status, priority, iteration and dates. You will also see how built-in workflows like auto-add keep a project up to date and how Insights turns fields into charts.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #GitHubProjects #ProjectManagement #WebMagicInformatica",
+    "tags": [
+      "GitHub Projects custom fields",
+      "GitHub Projects board view",
+      "GitHub Projects roadmap",
+      "GitHub Projects auto-add workflow",
+      "GitHub Projects insights",
+      "GitHub issues planning",
+      "GitHub project management",
+      "GitHub tutorial",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-projects-01-github-projects",
+    "title": "GitHub Projects: tables, boards, roadmaps and custom fields",
+    "subtitle": "Plan and track issues and pull requests in one place",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your team has dozens of open issues spread across several repositories. Someone asks what is being worked on this week, and nobody can answer quickly."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "GitHub Projects gives you one place to plan and track that work. You'll see how to build a project, shape it with fields and views, and let it update itself."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A project is a planning space that sits on top of your issues and pull requests. It doesn't copy them. Each row is a live link to the real item."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Change an issue's title or close it, and the project shows the change straight away."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A project belongs to a user or to an organization, not to one repository. So it can hold items from many repositories at once."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It can also hold draft issues. These are quick notes that live only in the project until you convert them into real issues."
+      },
+      {
+        "id": "a1",
+        "scene": "adding",
+        "emo": "calm",
+        "text": "For a personal project, open your profile, choose the Projects tab and select New project. For a team, do the same from the organization's Projects tab."
+      },
+      {
+        "id": "a2",
+        "scene": "adding",
+        "emo": "calm",
+        "text": "You can start from a blank table, board or roadmap, or from a template. The first layout is only a starting point, and you can change it later."
+      },
+      {
+        "id": "a3",
+        "scene": "adding",
+        "emo": "calm",
+        "text": "To add work, use the Add item row at the bottom of the table. Type a hash sign, pick a repository, then pick the issue or pull request.",
+        "cap": "To add work, use the Add item row at the bottom of the table. Type #, pick a repository, then pick the issue or pull request."
+      },
+      {
+        "id": "a4",
+        "scene": "adding",
+        "emo": "calm",
+        "text": "You can also paste an issue's link, add the issue from the Projects box in its sidebar, or bulk add several items from one repository."
+      },
+      {
+        "id": "v1",
+        "scene": "views",
+        "emo": "calm",
+        "text": "Every project shows its items through views. A view is a saved way of looking at the same items, with its own layout, filter, grouping and sort order."
+      },
+      {
+        "id": "v2",
+        "scene": "views",
+        "emo": "calm",
+        "text": "The table layout is a spreadsheet. It's good for editing many fields quickly and for spotting gaps."
+      },
+      {
+        "id": "v3",
+        "scene": "views",
+        "emo": "calm",
+        "text": "The board layout shows cards in columns, usually one column per status. You drag a card to move it along."
+      },
+      {
+        "id": "v4",
+        "scene": "views",
+        "emo": "calm",
+        "text": "The roadmap layout places items on a timeline, using date or iteration fields. It answers the question, when will this be done."
+      },
+      {
+        "id": "v5",
+        "scene": "views",
+        "emo": "calm",
+        "text": "You can keep several views as tabs, for example a board for this week and a roadmap for the quarter. Changing a field in one view changes it everywhere."
+      },
+      {
+        "id": "f1",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "Fields hold the details. Some are built in, such as assignees, labels, milestone and linked pull requests. You add your own custom fields on top."
+      },
+      {
+        "id": "f2",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "Status is a single select field that every new project starts with, with options like Todo, In Progress and Done. Board columns usually come from it.",
+        "say": "Status is a single select field that every new project starts with, with options like to do, In Progress and Done. Board columns usually come from it."
+      },
+      {
+        "id": "f3",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "Priority is a good example of a field you create yourself. Make it a single select with options such as High, Medium and Low."
+      },
+      {
+        "id": "f4",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "An iteration field splits time into repeating blocks, such as two-week sprints, so you can plan work cycle by cycle."
+      },
+      {
+        "id": "f5",
+        "scene": "fields",
+        "emo": "calm",
+        "text": "Date fields hold things like a start date and a target date, and the roadmap uses them to draw each item's bar. Other field types include text and number."
+      },
+      {
+        "id": "w1",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "Projects come with built-in workflows. You turn them on from the project menu, under Workflows. Here's a typical setup for tracking bugs."
+      },
+      {
+        "id": "w2",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "The auto-add workflow watches a repository. When an issue matching your filter is created or updated, such as one labelled bug, it joins the project by itself."
+      },
+      {
+        "id": "w3",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "Another workflow sets the status of newly added items, so they start in Todo. When work begins, you drag the card to In Progress.",
+        "say": "Another workflow sets the status of newly added items, so they start in to do. When work begins, you drag the card to In Progress."
+      },
+      {
+        "id": "w4",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "When the linked pull request is merged, or the issue is closed, another workflow sets its status to Done."
+      },
+      {
+        "id": "w5",
+        "scene": "workflow",
+        "emo": "calm",
+        "text": "Auto-add doesn't sweep in items that already exist, so add older ones yourself, for example with bulk add. How many auto-add workflows you get depends on your plan, so check the documentation."
+      },
+      {
+        "id": "i1",
+        "scene": "insights",
+        "emo": "calm",
+        "text": "Projects also have Insights, which turn your fields into charts."
+      },
+      {
+        "id": "i2",
+        "scene": "insights",
+        "emo": "calm",
+        "text": "The default burn up chart shows how much work is done compared with the total, over time. It's a quick way to see whether a sprint is on track."
+      },
+      {
+        "id": "i3",
+        "scene": "insights",
+        "emo": "calm",
+        "text": "You can build your own charts too, for example open items grouped by priority, or items per assignee, filtered the same way as a view."
+      },
+      {
+        "id": "i4",
+        "scene": "insights",
+        "emo": "calm",
+        "text": "Some chart features depend on your plan, so check the current documentation for what yours includes."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You want your board to show one column for each priority level. What do you need first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "A single select field called Priority. Board columns come from a single select or iteration field, and labels can't be used as columns."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a project is a planning space with live links to issues, pull requests and drafts, owned by a user or an organization."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Views give you table, board and roadmap layouts over the same items."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Custom fields such as status, priority, iteration and dates hold the details, and built-in workflows like auto-add keep the project up to date."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And Insights turns those fields into charts."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a repository of your own: create a board, add a Priority field, turn on auto-add, and watch a new issue arrive by itself."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "GitHub Projects: tables, boards, roadmaps and custom fields",
+        "items": [
+          "Plan and track issues and pull requests in one place"
+        ],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What a project is",
+        "items": [
+          "Rows are **live links** to issues and pull requests",
+          "Owned by a **user** or an **organization**",
+          "Items from **many repositories**",
+          "**Draft issues** for quick ideas"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "live",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "user",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "many",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "draft",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "adding",
+        "template": "bullets",
+        "title": "Creating a project and adding work",
+        "items": [
+          "**New project** from your profile or organization",
+          "Start from a **layout** or template",
+          "**Add item**: type `#` and pick",
+          "Or paste a link, or use the issue **sidebar**"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "New",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "template",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "hash",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "sidebar",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "views",
+        "template": "bullets",
+        "title": "Table, board and roadmap views",
+        "items": [
+          "A **view**: layout, filter, grouping, sort",
+          "**Table**: edit many fields fast",
+          "**Board**: cards in columns",
+          "**Roadmap**: items on a timeline",
+          "Many views, **one set** of items"
+        ],
+        "cues": [
+          {
+            "line": "v1",
+            "keyword": "saved",
+            "action": "show"
+          },
+          {
+            "line": "v2",
+            "keyword": "spreadsheet",
+            "action": "show"
+          },
+          {
+            "line": "v3",
+            "keyword": "columns",
+            "action": "show"
+          },
+          {
+            "line": "v4",
+            "keyword": "timeline",
+            "action": "show"
+          },
+          {
+            "line": "v5",
+            "keyword": "several",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "fields",
+        "template": "bullets",
+        "title": "Custom fields",
+        "items": [
+          "Built in: assignees, labels, milestone",
+          "**Status**: single select, drives the board",
+          "**Priority**: a single select you create",
+          "**Iteration**: repeating time blocks",
+          "**Date**: start and target dates"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "built",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "Status",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "Priority",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "iteration",
+            "action": "show"
+          },
+          {
+            "line": "f5",
+            "keyword": "Date",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "workflow",
+        "template": "diagram",
+        "title": "Let the project update itself",
+        "items": [
+          "New bug issue -> Project: auto-add",
+          "Project -> Todo: item added",
+          "Todo -> In Progress: you drag the card",
+          "In Progress -> Done: PR merged or issue closed"
+        ],
+        "cues": [
+          {
+            "line": "w2",
+            "keyword": "joins",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "Todo",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "drag",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "merged",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "insights",
+        "template": "bullets",
+        "title": "Insights charts",
+        "items": [
+          "**Burn up**: done vs total over time",
+          "Custom charts grouped by **any field**",
+          "Filters work like **views**",
+          "Features vary by **plan**"
+        ],
+        "cues": [
+          {
+            "line": "i2",
+            "keyword": "burn",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "grouped",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "filtered",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "plan",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You want one board column per priority level. What do you need first?",
+        "items": [
+          "A label for each priority on every issue",
+          "A single select field called Priority",
+          "A milestone for each priority level",
+          "A separate project for each priority"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "single",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A project holds **live links** to issues and PRs",
+          "**Views**: table, board and roadmap",
+          "**Fields** and **workflows** keep it current",
+          "**Insights** turns fields into charts"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "planning",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Views",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Custom",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "Insights",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

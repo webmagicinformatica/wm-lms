@@ -1,0 +1,477 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-dc92ce99e2ea",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Reading history: log, show and blame",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Reading history: log, show and blame | Git and GitHub: Zero to Pro",
+    "description": "You will learn to read a Git repository's history with git log, filter it by author, date, path or text with -S, and open any commit with git show using short hashes, HEAD~1 and HEAD^. You will also see how git blame and the Blame view on GitHub show who last changed each line, so you can read that commit and learn why.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #VersionControl #WebMagicInformatica",
+    "tags": [
+      "git blame",
+      "git log -S pickaxe",
+      "git log filter by author and date",
+      "git show commit",
+      "HEAD~1 vs HEAD^",
+      "GitHub blame view",
+      "git history",
+      "git for beginners",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-reading-history",
+    "title": "Reading history: log, show and blame",
+    "subtitle": "Find when, why and by whom any line changed",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The main heading on your website changed last week, and nobody on the team remembers why. Was it a fix, a mistake, or a customer request?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Git already knows the answer. You'll see how to find when, why and by whom any line changed, using three commands: log, show and blame."
+      },
+      {
+        "id": "c1",
+        "scene": "three",
+        "emo": "calm",
+        "text": "Every commit stores a snapshot, an author, a date and a message. Reading history means asking the right command the right question."
+      },
+      {
+        "id": "c2",
+        "scene": "three",
+        "emo": "calm",
+        "text": "git log lists commits, newest first. It answers the question: what happened, and in what order?"
+      },
+      {
+        "id": "c3",
+        "scene": "three",
+        "emo": "calm",
+        "text": "git show opens a single commit. You see its message and exactly which lines it changed."
+      },
+      {
+        "id": "c4",
+        "scene": "three",
+        "emo": "calm",
+        "text": "And git blame goes through a file and tells you which commit last changed each line."
+      },
+      {
+        "id": "l1",
+        "scene": "log",
+        "emo": "calm",
+        "text": "Plain git log prints a lot. Add dash dash one line, dash dash graph and dash dash all, and you get one short line per commit, a drawing of the branches, and every branch and tag at once.",
+        "cap": "Plain git log prints a lot. Add --oneline, --graph and --all, and you get one short line per commit, a drawing of the branches, and every branch and tag at once."
+      },
+      {
+        "id": "l2",
+        "scene": "log",
+        "emo": "calm",
+        "text": "To narrow it down, filter by author or by date. Dash dash author matches part of a name or email, and dash dash since accepts phrases like two weeks ago.",
+        "cap": "To narrow it down, filter by author or by date. --author matches part of a name or email, and --since accepts phrases like 2 weeks ago."
+      },
+      {
+        "id": "l3",
+        "scene": "log",
+        "emo": "calm",
+        "text": "To see only the commits that touched one file, add two dashes and then the path. The two dashes tell Git that what follows is a file, not a branch name."
+      },
+      {
+        "id": "l4",
+        "scene": "log",
+        "emo": "calm",
+        "text": "And when you remember some text but not where it went, use dash capital S with that text. It finds the commits that added or removed it.",
+        "cap": "And when you remember some text but not where it went, use -S with that text. It finds the commits that added or removed it."
+      },
+      {
+        "id": "l5",
+        "scene": "log",
+        "emo": "calm",
+        "text": "If the list fills the screen, Git shows it one page at a time. Press q to get back to your prompt.",
+        "say": "If the list fills the screen, Git shows it one page at a time. Press Q to get back to your prompt."
+      },
+      {
+        "id": "n1",
+        "scene": "names",
+        "emo": "calm",
+        "text": "Each commit has an ID called a hash: forty hexadecimal characters in a default repository, worked out from its contents.",
+        "cap": "Each commit has an ID called a hash: 40 hexadecimal characters in a default repository, worked out from its contents."
+      },
+      {
+        "id": "n2",
+        "scene": "names",
+        "emo": "calm",
+        "text": "You rarely type all of it. A short hash, usually the first seven characters or a few more, works as long as no other commit starts the same way.",
+        "cap": "You rarely type all of it. A short hash, usually the first 7 characters or a few more, works as long as no other commit starts the same way."
+      },
+      {
+        "id": "n3",
+        "scene": "names",
+        "emo": "calm",
+        "text": "You can also count back from where you are. HEAD is your current commit, HEAD tilde one is its parent, and HEAD tilde two is the commit before that.",
+        "cap": "You can also count back from where you are. HEAD is your current commit, HEAD~1 is its parent, and HEAD~2 is the commit before that.",
+        "say": "You can also count back from where you are. Head is your current commit, head tilde one is its parent, and head tilde two is the commit before that."
+      },
+      {
+        "id": "n4",
+        "scene": "names",
+        "emo": "calm",
+        "text": "HEAD caret means the same as HEAD tilde one on a normal commit. The two only differ on merge commits, which have two parents.",
+        "cap": "HEAD^ means the same as HEAD~1 on a normal commit. The two only differ on merge commits, which have two parents.",
+        "say": "Head caret means the same as head tilde one on a normal commit. The two only differ on merge commits, which have two parents."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Back to that heading. Run git blame on index dot html, and every line comes back with a short hash, the author, the date and the line number.",
+        "cap": "Back to that heading. Run git blame on index.html, and every line comes back with a short hash, the author, the date and the line number."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "On a long file, add dash capital L with a range of lines. Five comma five shows only line five, where the heading lives.",
+        "cap": "On a long file, add -L with a range of lines. 5,5 shows only line 5, where the heading lives."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Copy the short hash from that line and pass it to git show. You see the commit message, which should explain why, and the exact lines that changed."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "In the diff, lines that start with a minus sign were removed, and lines that start with a plus sign were added. With the message, that gives you who, when and why."
+      },
+      {
+        "id": "g1",
+        "scene": "github",
+        "emo": "calm",
+        "text": "GitHub shows the same history in the browser. On the repository page, the commits link lists every commit on the selected branch."
+      },
+      {
+        "id": "g2",
+        "scene": "github",
+        "emo": "calm",
+        "text": "Open any file and choose Blame. Each block of lines shows the commit and the author that last changed it."
+      },
+      {
+        "id": "g3",
+        "scene": "github",
+        "emo": "calm",
+        "text": "Click a commit to see its full diff. And if the last change was only a reformat, an icon next to the lines lets you view the blame from before that change."
+      },
+      {
+        "id": "m1",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "Two of these tools are easy to mix up. git blame works on one file, and only on the lines that are in it right now."
+      },
+      {
+        "id": "m2",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "git log with dash capital S searches the whole history, so it can find text that was deleted long ago.",
+        "cap": "git log with -S searches the whole history, so it can find text that was deleted long ago."
+      },
+      {
+        "id": "m3",
+        "scene": "versus",
+        "emo": "calm",
+        "text": "So blame tells you who last touched a line, and the dash S search tells you when some text came or went.",
+        "cap": "So blame tells you who last touched a line, and the -S search tells you when some text came or went."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your site used to say free delivery, and now that text is gone from every file. Which command finds the commit that removed it?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It's git log with dash capital S. Blame only shows lines that still exist, but the dash S search checks every commit for the one that removed the text.",
+        "cap": "It's git log with -S. Blame only shows lines that still exist, but the -S search checks every commit for the one that removed the text."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, git log lists what happened, and its options filter by author, date, path or text."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "git show opens one commit, named by a hash or by counting back from HEAD.",
+        "say": "git show opens one commit, named by a hash or by counting back from head."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And git blame, in the terminal or on GitHub, tells you who last changed each line, so you can read that commit and learn why."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at fixing the last commit with amend, and when not to."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Reading history: log, show and blame",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "three",
+        "template": "bullets",
+        "title": "Three questions, three commands",
+        "items": [
+          "`git log`: **what happened**, in order",
+          "`git show`: **one commit** in detail",
+          "`git blame`: **who last changed** each line"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "lists",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "opens",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "tells",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "log",
+        "template": "code",
+        "title": "Filtering git log",
+        "items": [
+          "`--all`: every **branch** and tag",
+          "`--` then a **path**",
+          "`-S`: text **added or removed**"
+        ],
+        "code": "git log --oneline --graph --all\n\ngit log --author=\"Asha\" --since=\"2 weeks ago\"\n\ngit log --oneline -- index.html\n\ngit log -S \"free delivery\" --oneline",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "drawing",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "author",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "path",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "remember",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "names",
+        "template": "bullets",
+        "title": "Naming a commit",
+        "items": [
+          "Full hash: **40** hex characters",
+          "Short hash: first **7** or so",
+          "`HEAD~1` parent, `HEAD~2` one more back",
+          "`HEAD^` = `HEAD~1` on a **normal** commit"
+        ],
+        "cues": [
+          {
+            "line": "n1",
+            "keyword": "hash",
+            "action": "show"
+          },
+          {
+            "line": "n2",
+            "keyword": "short",
+            "action": "show"
+          },
+          {
+            "line": "n3",
+            "keyword": "count",
+            "action": "show"
+          },
+          {
+            "line": "n4",
+            "keyword": "caret",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Who changed the heading?",
+        "items": [
+          "`-L 5,5`: just line 5",
+          "The **message** explains why"
+        ],
+        "code": "git blame index.html\n\ngit blame -L 5,5 index.html\n\ngit show <hash>",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "Run",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "range",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "Copy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "github",
+        "template": "bullets",
+        "title": "The same history on GitHub",
+        "items": [
+          "**Commits** list for the selected branch",
+          "**Blame** view on any file",
+          "View blame **before** a change"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "commits",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "Blame",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "before",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "versus",
+        "template": "compare",
+        "title": "Blame vs log -S",
+        "items": [
+          "git blame | git log -S",
+          "Works on one file | Searches the whole history",
+          "Lines that exist now | Finds deleted text",
+          "Who last touched a line | When text came or went"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "file",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "deleted",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "came",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "The text \"free delivery\" is gone from every file. Which command finds the commit that removed it?",
+        "items": [
+          "`git blame index.html`",
+          "`git log -S \"free delivery\"`",
+          "`git show HEAD`",
+          "`git log --oneline --graph`"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Blame",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`git log` lists history; **filter** it",
+          "`git show` opens **one commit**",
+          "`git blame` finds **who last changed** a line"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "lists",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "opens",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "blame",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Fix the last commit with --amend"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

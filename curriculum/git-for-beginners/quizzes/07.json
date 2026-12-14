@@ -1,0 +1,116 @@
+{
+  "section": "Protecting main: permissions, rulesets and security",
+  "title": "Protecting main: permissions, rulesets and security: Section Quiz",
+  "questions": [
+    {
+      "question": "Priya handles support for a repository. She needs to label, assign and close issues and pull requests, but she must not be able to push code. Which repository role fits best?",
+      "options": [
+        "Triage",
+        "Write",
+        "Maintain",
+        "Read"
+      ],
+      "correct_index": 0,
+      "explanation": "Triage lets someone manage issues and pull requests (labels, assignees, closing) without write access to the code. Write would also allow those tasks, but it gives push access she should not have."
+    },
+    {
+      "question": "A contractor who is not a member of your organization needs access to one of its repositories for a short project. Once you grant that access, what are they in GitHub terms?",
+      "options": [
+        "A fork contributor with direct push rights",
+        "A guest owner of the whole organization",
+        "An outside collaborator on that repository",
+        "A member of the organization's base team"
+      ],
+      "correct_index": 2,
+      "explanation": "An outside collaborator is a person who is not an organization member but has been given access to one or more of its repositories. They do not join the organization, so base permissions and team membership do not apply to them."
+    },
+    {
+      "question": "The platform team and the security team each want their own set of rules on main, and both sets must apply at the same time. Why is a ruleset a better fit here than a classic branch protection rule?",
+      "options": [
+        "Only rulesets can require a pull request before merging",
+        "Several rulesets can apply to one branch together",
+        "Classic rules can only target a branch named main",
+        "Rulesets run status checks faster on every push"
+      ],
+      "correct_index": 1,
+      "explanation": "Rulesets layer: when more than one targets a branch, their rules are combined and the most restrictive one applies. Classic branch protection can also require a pull request, but only one classic rule applies to a branch at a time."
+    },
+    {
+      "question": "You work alone, so you add yourself to the main ruleset's bypass list for pull requests only. What happens when you try to push a commit directly to main?",
+      "options": [
+        "The push is rejected; you can still merge your PRs",
+        "The push is rejected and your bypass is removed",
+        "The push succeeds because you are on the bypass list",
+        "The push succeeds and GitHub opens a PR for it"
+      ],
+      "correct_index": 0,
+      "explanation": "A pull-requests-only bypass lets you merge your own pull request past rules such as required approvals. It does not allow direct pushes, so changes still have to arrive through a pull request."
+    },
+    {
+      "question": "Your main ruleset requires the status check `site-check`. A pull request already has an approval, but that check has just failed. What happens?",
+      "options": [
+        "It merges, because an approval overrides the check",
+        "The merge box is blocked until the check passes",
+        "The pull request is closed and must be reopened",
+        "GitHub keeps re-running the check until it passes"
+      ],
+      "correct_index": 1,
+      "explanation": "A required status check must pass before the pull request can merge, whatever reviews it has. You fix the problem and push, or re-run the check if the failure was not caused by the change. An approval does not override a required check."
+    },
+    {
+      "question": "Your CODEOWNERS file has three lines, in this order: `*.html @asha`, then `docs/ @my-org/docs-team`, then `* @my-org/web-team`. Who is the code owner of `docs/index.html`?",
+      "options": [
+        "@my-org/docs-team",
+        "All three owners together",
+        "@my-org/web-team",
+        "@asha"
+      ],
+      "correct_index": 2,
+      "explanation": "In CODEOWNERS, the last matching pattern wins. The final `*` line matches every file, so it overrides the earlier, more specific lines, which is why a catch-all usually goes at the top of the file."
+    },
+    {
+      "question": "You have written a CODEOWNERS file and want GitHub to use it for review requests. Where can you put it?",
+      "options": [
+        "Any folder, if the file is named CODEOWNERS",
+        "In Settings, under Rules, not in the code",
+        "Only in the `.github/workflows/` folder",
+        "The root, `.github/` or `docs/` folder"
+      ],
+      "correct_index": 3,
+      "explanation": "GitHub reads CODEOWNERS from the repository root, the `.github/` folder or the `docs/` folder on the base branch. A file with the right name in any other folder is ignored."
+    },
+    {
+      "question": "Push protection is on for your repository. You commit a file that contains a real-looking API token and run `git push`. What happens?",
+      "options": [
+        "The push is blocked and the message points to the secret",
+        "The push succeeds and Dependabot opens a fix pull request",
+        "The push succeeds and GitHub removes the token for you",
+        "The push is blocked until an admin rotates the token"
+      ],
+      "correct_index": 0,
+      "explanation": "Push protection checks your push before it reaches the repository, rejects it and shows where the detected secret is. You then remove the secret from your commits, or bypass with a reason that is recorded. GitHub never edits your commits to remove a token."
+    },
+    {
+      "question": "You notice that a cloud access key was pushed to a public repository an hour ago. What should you do first?",
+      "options": [
+        "Add the file to .gitignore and push a new commit",
+        "Rewrite history to delete the commit, then force-push",
+        "Make the repository private so nobody else can see it",
+        "Revoke or rotate the key where it was issued"
+      ],
+      "correct_index": 3,
+      "explanation": "Once a secret is pushed, someone may already have copied it, so you rotate or revoke it first to make the leaked value useless. Cleaning it out of history comes afterwards and cannot undo the exposure."
+    },
+    {
+      "question": "Your repository has no known vulnerabilities, but you want weekly pull requests that keep your npm packages up to date. Which Dependabot feature do you need?",
+      "options": [
+        "Dependabot alerts turned on in repository Settings",
+        "Version updates configured in `dependabot.yml`",
+        "Dependabot security updates",
+        "The dependency graph, with no other setup"
+      ],
+      "correct_index": 1,
+      "explanation": "Version updates run on the schedule you set in `dependabot.yml` and open pull requests even when nothing is vulnerable. Security updates only open pull requests when an alert reports a vulnerable dependency."
+    }
+  ]
+}

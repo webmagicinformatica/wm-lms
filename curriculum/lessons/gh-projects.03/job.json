@@ -1,0 +1,460 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-cfd0b6b4dd25",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "GitHub Pages: publish a site from a repository",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "GitHub Pages: publish a site from a repository | Git and GitHub: Zero to Pro",
+    "description": "GitHub Pages publishes a static website straight from a repository, with HTTPS on a github.io address. You will see the difference between user and project site URLs, how to publish from a branch or with a GitHub Actions workflow, and how to add a custom domain and enforce HTTPS.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHubPages #GitHub #WebMagicInformatica",
+    "tags": [
+      "GitHub Pages",
+      "GitHub Pages custom domain",
+      "github.io project site",
+      "deploy static site from GitHub",
+      "GitHub Pages Jekyll",
+      "GitHub Actions Pages deploy",
+      "static site hosting",
+      "GitHub tutorial",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-projects-github-pages",
+    "title": "GitHub Pages: publish a site from a repository",
+    "subtitle": "From files in a repository to a live site with HTTPS",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've built a small website: one HTML page, a stylesheet and a few images. A friend asks for a link, and you don't want to rent and run a server just for that."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The files are already in a GitHub repository. Here you'll see how GitHub Pages publishes them as a live site, with HTTPS, straight from that repository."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "GitHub Pages is a hosting service for static sites. It takes HTML, CSS and JavaScript files from a repository and serves them on the web."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Static means the files are sent to the browser exactly as they are stored. No server-side code runs, and there's no database."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Every site on a github dot I O address gets HTTPS automatically, so visitors get a secure connection without any certificate work from you.",
+        "cap": "Every site on a github.io address gets HTTPS automatically, so visitors get a secure connection without any certificate work from you."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "On a free account, Pages works with public repositories. Publishing from a private repository needs a paid plan, and the site itself is usually still public on the internet."
+      },
+      {
+        "id": "c5",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "So never publish anything you wouldn't show the world, and check the current documentation for the Pages usage limits."
+      },
+      {
+        "id": "u1",
+        "scene": "urls",
+        "emo": "calm",
+        "text": "There are two kinds of Pages site. A user or organization site lives in a repository named after the owner, ending in dot github dot I O.",
+        "cap": "There are two kinds of Pages site. A user or organization site lives in a repository named after the owner, ending in .github.io."
+      },
+      {
+        "id": "u2",
+        "scene": "urls",
+        "emo": "calm",
+        "text": "It's served at the root of that address, and each account or organization gets just one."
+      },
+      {
+        "id": "u3",
+        "scene": "urls",
+        "emo": "calm",
+        "text": "A project site can come from any repository, and it appears under a path. For the octo-app repository owned by my-org, that's my-org dot github dot I O slash octo-app.",
+        "cap": "A project site can come from any repository, and it appears under a path. For the octo-app repository owned by my-org, that's my-org.github.io/octo-app."
+      },
+      {
+        "id": "u4",
+        "scene": "urls",
+        "emo": "calm",
+        "text": "That path matters. A link that starts with a slash points to the owner's root, so on a project site, use relative links instead."
+      },
+      {
+        "id": "s1",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "You choose how the site is published in the repository's Settings, under Pages, in the Source setting. There are two options."
+      },
+      {
+        "id": "s2",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "The first is Deploy from a branch. You pick a branch and a folder, either the root or a folder called docs, and GitHub serves the index file from there."
+      },
+      {
+        "id": "s3",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "When you push, a built-in workflow builds the site with Jekyll, a static site generator that turns Markdown and templates into HTML pages."
+      },
+      {
+        "id": "s4",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "If your site is plain HTML, add an empty file called dot no Jekyll at the top of the folder. Jekyll is skipped, and folders that start with an underscore are no longer dropped.",
+        "cap": "If your site is plain HTML, add an empty file called .nojekyll at the top of the folder. Jekyll is skipped, and folders that start with an underscore are no longer dropped."
+      },
+      {
+        "id": "s5",
+        "scene": "sources",
+        "emo": "calm",
+        "text": "The second option is GitHub Actions. Your own workflow builds the site and deploys it, which suits other site generators or a build that runs tests first."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's a project site from start to finish. On the main branch, you create an index dot html file with a heading, and an empty dot no Jekyll file.",
+        "cap": "Here's a project site from start to finish. On the main branch, you create an index.html file with a heading, and an empty .nojekyll file."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then you add both files, commit and push, the same as any other change."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "On GitHub, open Settings, then Pages. Under Source, choose Deploy from a branch, pick main and the root folder, and save."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The Actions tab shows a run called pages build and deployment. When it finishes, the Pages settings show your site's address and a Visit site button."
+      },
+      {
+        "id": "d1",
+        "scene": "domain",
+        "emo": "calm",
+        "text": "You can also serve the site from your own domain, such as www dot example dot com. In Settings, then Pages, type it in the Custom domain field and save.",
+        "cap": "You can also serve the site from your own domain, such as www.example.com. In Settings, then Pages, type it in the Custom domain field and save."
+      },
+      {
+        "id": "d2",
+        "scene": "domain",
+        "emo": "calm",
+        "text": "At your DNS provider, a subdomain like www gets a CNAME record that points to your owner dot github dot I O address.",
+        "cap": "At your DNS provider, a subdomain like www gets a CNAME record that points to your owner.github.io address.",
+        "say": "At your D N S provider, a subdomain like www gets a C name record that points to your owner dot github dot I O address."
+      },
+      {
+        "id": "d3",
+        "scene": "domain",
+        "emo": "calm",
+        "text": "A bare domain with no www, called an apex domain, uses address records instead. GitHub lists the values in its documentation, so copy them from there."
+      },
+      {
+        "id": "d4",
+        "scene": "domain",
+        "emo": "calm",
+        "text": "Verify your domain in your account or organization settings, so nobody else can use it for their own Pages site."
+      },
+      {
+        "id": "d5",
+        "scene": "domain",
+        "emo": "calm",
+        "text": "Once the DNS check passes and the certificate is ready, tick Enforce HTTPS. Visitors who type plain HTTP are then sent to the secure address."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. The octo-app repository, owned by my-org, is published as a project site. Which address does it appear at?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It's my-org dot github dot I O slash octo-app. A project site sits under a path named after its repository, while the root address belongs to the owner's own site.",
+        "cap": "It's my-org.github.io/octo-app. A project site sits under a path named after its repository, while the root address belongs to the owner's own site."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, GitHub Pages serves static files from a repository, free for public repositories, with HTTPS on github dot I O.",
+        "cap": "So, GitHub Pages serves static files from a repository, free for public repositories, with HTTPS on github.io."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A user or organization site sits at the root of the address, and a project site sits under a path."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You publish from a branch, built with Jekyll unless you add dot no Jekyll, or with your own GitHub Actions workflow.",
+        "cap": "You publish from a branch, built with Jekyll unless you add .nojekyll, or with your own GitHub Actions workflow."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And for your own domain, set the DNS records, verify the domain, then enforce HTTPS."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it with a small test repository: publish one page, open the live address, and delete the repository when you're done."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "GitHub Pages: publish a site from a repository",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What GitHub Pages is",
+        "items": [
+          "Hosts **static** files from a repository",
+          "No server-side code or **database**",
+          "**HTTPS** on every github.io site",
+          "Private repositories need a **paid plan**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "static",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "database",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "HTTPS",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "paid",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "urls",
+        "template": "compare",
+        "title": "Two kinds of site",
+        "items": [
+          "User or org site | Project site",
+          "Repo named `owner.github.io` | Any repository name",
+          "`owner.github.io` | `owner.github.io/repo`",
+          "One per account or org | One per repository"
+        ],
+        "cues": [
+          {
+            "line": "u1",
+            "keyword": "named",
+            "action": "show"
+          },
+          {
+            "line": "u2",
+            "keyword": "root",
+            "action": "show"
+          },
+          {
+            "line": "u2",
+            "keyword": "just",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sources",
+        "template": "bullets",
+        "title": "Two publishing sources",
+        "items": [
+          "**Deploy from a branch**: a branch and a folder",
+          "Built with **Jekyll** by default",
+          "`.nojekyll` skips the Jekyll build",
+          "**GitHub Actions**: your own build workflow"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "Deploy",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "Jekyll",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "empty",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "Actions",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A project site from main",
+        "items": [
+          "Settings > Pages: **Deploy from a branch**",
+          "Branch `main`, folder `/ (root)`"
+        ],
+        "code": "git switch main\necho \"<h1>Hello from Pages</h1>\" > index.html\ntouch .nojekyll\n\ngit add index.html .nojekyll\ngit commit -m \"Add home page\"\ngit push\n\n# Live at https://my-org.github.io/octo-app/",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "create",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "e4",
+            "keyword": "address",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "domain",
+        "template": "bullets",
+        "title": "Custom domains and HTTPS",
+        "items": [
+          "Enter it in **Custom domain** and save",
+          "**CNAME** record to `owner.github.io`",
+          "Apex domains: values from the **docs**",
+          "**Verify** the domain, then **Enforce HTTPS**"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "Custom",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "CNAME",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "apex",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "Verify",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "my-org publishes octo-app as a project site. Which address does it appear at?",
+        "items": [
+          "my-org.github.io/octo-app",
+          "octo-app.github.io",
+          "my-org.github.io",
+          "octo-app.my-org.github.io"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "path",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Pages serves **static** sites from a repository",
+          "User site at the root, project site under a **path**",
+          "Publish from a **branch** or with **GitHub Actions**",
+          "Custom domain, verify, then **Enforce HTTPS**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "static",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "project",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "branch",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "domain",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

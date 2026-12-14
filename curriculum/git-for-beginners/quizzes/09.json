@@ -1,0 +1,116 @@
+{
+  "section": "Automate checks with GitHub Actions",
+  "title": "Automate checks with GitHub Actions: Section Quiz",
+  "questions": [
+    {
+      "question": "Your team's pipeline builds and tests every change merged to main and produces a release that is ready to deploy. A person still clicks a button to send it to production. Which practice is this?",
+      "options": [
+        "Manual release management, as nothing reaches production",
+        "Continuous integration only, as tests run on each merge",
+        "Continuous deployment, as every merge triggers a build",
+        "Continuous delivery, as a person approves the final deploy"
+      ],
+      "correct_index": 3,
+      "explanation": "Continuous delivery keeps every change in a deployable state, but a human decides when to release to production. Continuous deployment would send each passing change to production automatically, with no manual step."
+    },
+    {
+      "question": "In a GitHub Actions workflow, which unit runs on its own runner and contains a list of commands and actions that share that machine?",
+      "options": [
+        "A step",
+        "A job",
+        "An event",
+        "A workflow"
+      ],
+      "correct_index": 1,
+      "explanation": "A job runs on one runner, and its steps run in order on that same machine. A step is a single command or action inside a job, not something with its own runner."
+    },
+    {
+      "question": "You commit a file called `ci.yml` with a valid workflow to the root folder of your repository, but nothing appears in the Actions tab. What is the most likely reason?",
+      "options": [
+        "Workflow files must be named `workflow.yml` to be found",
+        "Workflow files must be in the `.github/workflows` folder",
+        "Each workflow file must be enabled one by one in Settings",
+        "Workflow files must be in the `.github/actions` folder"
+      ],
+      "correct_index": 1,
+      "explanation": "GitHub only looks for workflow YAML files in `.github/workflows` in the repository. The file name can be anything ending in `.yml` or `.yaml`, so renaming it would not help."
+    },
+    {
+      "question": "A job in your workflow contains the line `runs-on: ubuntu-latest`. What does that line choose?",
+      "options": [
+        "The runner: a GitHub-hosted Linux machine that runs the job",
+        "The Docker image that every action in the job is built from",
+        "The event that starts the workflow when Linux users push",
+        "The operating system of the Codespace you use for editing"
+      ],
+      "correct_index": 0,
+      "explanation": "A runner is the machine that executes a job, and `runs-on` picks which kind of runner to use. It does not choose a container image for actions or set the event that triggers the workflow."
+    },
+    {
+      "question": "Your workflow's only trigger is `push` with `branches: [main]`. A teammate pushes to `feature/footer` and opens a pull request into main. What happens?",
+      "options": [
+        "It runs on the pull request because the PR targets main",
+        "It runs twice, once for the PR and once more at merge",
+        "No run appears on the PR; it runs once the merge reaches main",
+        "It runs on each push to the feature branch in the PR"
+      ],
+      "correct_index": 2,
+      "explanation": "A `push` filter on main only reacts to commits pushed to main, so the pull request gets no check until the merge pushes to main. To check pull requests you add a `pull_request` trigger targeting main."
+    },
+    {
+      "question": "A workflow is triggered on `push` with `paths: ['**.html', '**.css']`. You push one commit that changes both `README.md` and `index.html`. What happens?",
+      "options": [
+        "The workflow is skipped because README.md matches no path",
+        "The workflow runs because at least one changed file matches",
+        "The workflow fails because the commit mixes file types",
+        "The workflow runs only the steps related to the HTML file"
+      ],
+      "correct_index": 1,
+      "explanation": "With a `paths` filter, the workflow runs if at least one changed file matches a pattern; here `index.html` matches. It is only skipped when none of the changed files match, and filters never pick individual steps."
+    },
+    {
+      "question": "A workflow run on your pull request has failed. What is the quickest way to find the log line that caused the failure?",
+      "options": [
+        "Open the run, select the failed job and expand the red step",
+        "Open Settings, then Actions, and read the general log there",
+        "Copy the workflow file and run each line by hand locally",
+        "Read the commit list on the Code tab for an error message"
+      ],
+      "correct_index": 0,
+      "explanation": "The run page lists each job, and the failed step is marked with a red cross; expanding it shows the log lines, including the error. The Settings pages hold configuration, not the logs of individual runs."
+    },
+    {
+      "question": "Your main ruleset requires the status check `site-check`. A pull request has an approval, but `site-check` failed on its latest commit. What happens when the author tries to merge?",
+      "options": [
+        "The merge goes through with a warning icon shown",
+        "The pull request is closed automatically by GitHub",
+        "GitHub reverts the latest commit on the branch",
+        "The merge stays blocked until the check passes"
+      ],
+      "correct_index": 3,
+      "explanation": "A required status check blocks the merge box until that check passes on the latest commit, even if reviews are approved. GitHub does not close the pull request or change its commits; it simply refuses the merge."
+    },
+    {
+      "question": "A check failed because an external website timed out for a moment during the link test. Nothing in your code is wrong. What should you do?",
+      "options": [
+        "Re-run the failed jobs from the run page; no commit needed",
+        "Push an empty commit, since a run cannot be repeated",
+        "Close and reopen the pull request to reset its reviews",
+        "Delete the workflow file, then add it back in a new commit"
+      ],
+      "correct_index": 0,
+      "explanation": "The run page lets you re-run failed jobs on the same commit, which suits a temporary problem outside your code. Runs can be repeated, so an empty commit or reopening the pull request is unnecessary."
+    },
+    {
+      "question": "You want your README to show whether the site check workflow is currently passing on main. Where do you get the badge to add?",
+      "options": [
+        "From Settings, then Pages, which creates a build badge",
+        "From the Releases page, which adds badges to release notes",
+        "From the workflow's page in the Actions tab, via Create status badge",
+        "From Insights, then Community standards, under a badges list"
+      ],
+      "correct_index": 2,
+      "explanation": "On the workflow's page in the Actions tab, the Create status badge option gives you Markdown that points to the workflow's badge image, which you paste into the README. Pages, Insights and Releases do not generate workflow status badges."
+    }
+  ]
+}

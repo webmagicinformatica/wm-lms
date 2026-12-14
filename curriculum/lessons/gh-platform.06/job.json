@@ -1,0 +1,497 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-09f78e3c19b3",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Organizations, teams and repository roles",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Organizations, teams and repository roles | Git and GitHub: Zero to Pro",
+    "description": "Learn how GitHub organizations, teams and the five repository roles let you give each person only the access they need. You will see how base permissions, team roles and direct roles combine, what outside collaborators are, and how collaborator access works on a personal repository.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #AccessControl #WebMagicInformatica",
+    "tags": [
+      "GitHub repository roles",
+      "GitHub organizations and teams",
+      "GitHub nested teams",
+      "GitHub base permissions",
+      "GitHub outside collaborators",
+      "read triage write maintain admin",
+      "least privilege on GitHub",
+      "GitHub collaborators",
+      "GitHub tutorial",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-platform-org-teams-roles",
+    "title": "Organizations, teams and repository roles",
+    "subtitle": "Give each person the least access they need to a repository",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A small company moves its code to GitHub. There are five developers, a designer who sorts bug reports, and a contractor who needs one repository for a month."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The quick answer is to make everyone an admin. Over the next few minutes, you'll see how to give each person only the access they need instead."
+      },
+      {
+        "id": "a1",
+        "scene": "accounts",
+        "emo": "calm",
+        "text": "Every repository on GitHub belongs to an owner. That owner is either a personal account or an organization."
+      },
+      {
+        "id": "a2",
+        "scene": "accounts",
+        "emo": "calm",
+        "text": "A personal account belongs to one person. On its repositories, you are the owner, and anyone you invite becomes a collaborator who can read and push code."
+      },
+      {
+        "id": "a3",
+        "scene": "accounts",
+        "emo": "calm",
+        "text": "An organization is a shared account for a team or a company. It can have several owners, many members, and finer control over who can do what."
+      },
+      {
+        "id": "a4",
+        "scene": "accounts",
+        "emo": "calm",
+        "text": "Organizations have a free plan, so even a small team can use one. Check the current plans page for which features each plan includes."
+      },
+      {
+        "id": "m1",
+        "scene": "teams",
+        "emo": "calm",
+        "text": "Inside an organization, you rarely give access person by person. You create teams, which are groups of members, such as web or platform."
+      },
+      {
+        "id": "m2",
+        "scene": "teams",
+        "emo": "calm",
+        "text": "You give a team a role on a repository, and every member of the team gets that access. When someone joins or leaves, you change the team, not every repository."
+      },
+      {
+        "id": "m3",
+        "scene": "teams",
+        "emo": "calm",
+        "text": "Teams can also be nested. A child team, such as web frontend, sits under a parent team and inherits the parent's repository access."
+      },
+      {
+        "id": "m4",
+        "scene": "teams",
+        "emo": "calm",
+        "text": "You can also mention a team in an issue or pull request, which notifies all of its members at once."
+      },
+      {
+        "id": "p1",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Each person or team gets one of five repository roles. Read is the smallest: people can view and clone the code, open issues and comment."
+      },
+      {
+        "id": "p2",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Triage adds the ability to manage issues and pull requests, such as applying labels, assigning people and closing issues, without pushing code."
+      },
+      {
+        "id": "p3",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Write lets people push to the repository and merge pull requests. This is the usual role for developers who work on the code every day."
+      },
+      {
+        "id": "p4",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Maintain is for people who manage the repository without needing sensitive or destructive actions. They can change some settings, but they cannot delete the repository or manage access."
+      },
+      {
+        "id": "p5",
+        "scene": "roles",
+        "emo": "calm",
+        "text": "Admin is full control, including security settings, managing access and deleting the repository. Keep this role for very few people."
+      },
+      {
+        "id": "x1",
+        "scene": "access",
+        "emo": "calm",
+        "text": "Now, where does a member's access come from? The first source is the base permission, a default role that every organization member gets on every repository."
+      },
+      {
+        "id": "x2",
+        "scene": "access",
+        "emo": "calm",
+        "text": "Base permission can be no permission, read, write or admin. Many organizations choose read or no permission, then add more access through teams."
+      },
+      {
+        "id": "x3",
+        "scene": "access",
+        "emo": "calm",
+        "text": "The second source is team membership, and the third is a role given directly to a person on one repository."
+      },
+      {
+        "id": "x4",
+        "scene": "access",
+        "emo": "calm",
+        "text": "When these sources disagree, GitHub uses the highest one. So a base permission of admin cannot be reduced by a team role of read."
+      },
+      {
+        "id": "x5",
+        "scene": "access",
+        "emo": "calm",
+        "text": "Outside collaborators are people who are not members of the organization but have access to specific repositories. The base permission does not apply to them, and they cannot join teams."
+      },
+      {
+        "id": "k1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "You can set all of this on the repository's Settings page, under Collaborators and teams. You can also do it from the terminal with gh api, which calls the GitHub REST API.",
+        "say": "You can set all of this on the repository's Settings page, under Collaborators and teams. You can also do it from the terminal with G H A P I, which calls the GitHub REST A P I."
+      },
+      {
+        "id": "k2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The first command gives one person the triage role on a single repository. If that person is not an organization member, they are invited as an outside collaborator."
+      },
+      {
+        "id": "k3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "The second command gives the web team write access to the same repository. Notice the API names: push means write, and pull means read."
+      },
+      {
+        "id": "i1",
+        "scene": "invite",
+        "emo": "calm",
+        "text": "On a personal repository, inviting someone is simpler. Open Settings, then Collaborators, and choose Add people."
+      },
+      {
+        "id": "i2",
+        "scene": "invite",
+        "emo": "calm",
+        "text": "Search for their GitHub username and send the invitation. They must accept it before they get access."
+      },
+      {
+        "id": "i3",
+        "scene": "invite",
+        "emo": "calm",
+        "text": "There is no role menu here. Collaborators on a personal repository can read and push, so only invite people you trust with the code."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A volunteer should label, assign and close issues, but must not push any code. Which role fits best?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Triage is right. It lets the volunteer manage issues and pull requests without write access. Write would also allow pushing code, which is more than they need."
+      },
+      {
+        "id": "s1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a repository belongs to a personal account or an organization, and organizations give you finer control."
+      },
+      {
+        "id": "s2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Teams group members, and nested teams inherit their parent's access."
+      },
+      {
+        "id": "s3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The five roles, from smallest to largest, are read, triage, write, maintain and admin."
+      },
+      {
+        "id": "s4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Base permissions, team roles and direct roles combine, and the highest one wins."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you invite anyone, ask which role they need for the work in front of them, and start with the smallest one that works."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Organizations, teams and repository roles",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "accounts",
+        "template": "compare",
+        "title": "Who owns a repository",
+        "items": [
+          "Personal account | Organization",
+          "One **owner** | Several owners and many members",
+          "Collaborators can **read and push** | Finer control over **roles**",
+          "Best for your own projects | Best for teams and companies"
+        ],
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "owner",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "collaborator",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "company",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "teams",
+        "template": "bullets",
+        "title": "Teams and nested teams",
+        "items": [
+          "**Teams** group organization members",
+          "Give a team a **role** on a repository",
+          "Change the team, not every repository",
+          "**Nested** teams inherit parent access",
+          "**Mention** a team to notify everyone"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "teams",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "role",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "change",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "nested",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "mention",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "roles",
+        "template": "bullets",
+        "title": "The five repository roles",
+        "items": [
+          "**Read**: view, clone, open issues",
+          "**Triage**: manage issues and pull requests",
+          "**Write**: push code and merge pull requests",
+          "**Maintain**: manage, no destructive actions",
+          "**Admin**: full control, for very few people"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "Read",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "Triage",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "Write",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "Maintain",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "Admin",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "access",
+        "template": "diagram",
+        "title": "Where access comes from",
+        "items": [
+          "Base permission -> Effective access",
+          "Team role -> Effective access",
+          "Direct role -> Effective access",
+          "Effective access -> Highest role wins",
+          "Outside collaborator -> Direct role: no base, no teams"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "base",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "team",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "directly",
+            "action": "show"
+          },
+          {
+            "line": "x4",
+            "keyword": "highest",
+            "action": "show"
+          },
+          {
+            "line": "x5",
+            "keyword": "Outside",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Granting roles with gh api",
+        "items": [
+          "`pull` means Read, `push` means Write",
+          "`triage`, `maintain`, `admin` keep their names"
+        ],
+        "code": "# Give one person triage on one repository\ngh api --method PUT \\\n  repos/my-org/website/collaborators/octo-helper \\\n  -f permission=triage\n\n# Give a team write on the same repository\ngh api --method PUT \\\n  orgs/my-org/teams/web/repos/my-org/website \\\n  -f permission=push",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k2",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "second",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "invite",
+        "template": "bullets",
+        "title": "Inviting to a personal repository",
+        "items": [
+          "Settings > **Collaborators** > Add people",
+          "The person must **accept** the invitation",
+          "No role menu: collaborators **read and push**"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "Collaborators",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "accept",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "menu",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A volunteer should label, assign and close issues but never push code. Which role fits?",
+        "items": [
+          "Read",
+          "Triage",
+          "Write",
+          "Maintain"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Triage",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Personal account or **organization**",
+          "Teams group members; **nested** teams inherit",
+          "Read, triage, write, maintain, admin",
+          "Sources combine; the **highest** wins"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "organization",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "Teams",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "five",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "highest",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

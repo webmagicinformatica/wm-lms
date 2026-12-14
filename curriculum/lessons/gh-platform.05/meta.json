@@ -1,0 +1,26 @@
+{
+  "key": "gh-platform.05",
+  "title": "Markdown on GitHub: READMEs, issues and comments",
+  "shared": true,
+  "first_course": "git-for-beginners",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "Learn how GitHub Flavored Markdown turns plain text into clear READMEs, issues and comments, from headings, lists, links and images to fenced code blocks with syntax highlighting. You will also see tables, task lists, mentions, issue references and alerts, and where GitHub displays a README, including your profile README.",
+    "hashtags": [
+      "GitHub",
+      "Markdown"
+    ],
+    "tags": [
+      "GitHub Flavored Markdown",
+      "Markdown on GitHub",
+      "GitHub README",
+      "profile README",
+      "Markdown task lists",
+      "Markdown tables",
+      "GitHub issues formatting",
+      "Git and GitHub",
+      "WebMagic Informatica"
+    ]
+  }
+}

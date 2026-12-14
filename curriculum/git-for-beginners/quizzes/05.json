@@ -1,0 +1,116 @@
+{
+  "section": "Collaborating: issues, pull requests and reviews",
+  "title": "Collaborating: issues, pull requests and reviews: Section Quiz",
+  "questions": [
+    {
+      "question": "You open a pull request into the default branch `main` and write `Fixes #12` in its description. What happens to issue #12?",
+      "options": [
+        "Nothing, because keywords only work in commit messages",
+        "It closes when the pull request is merged into main",
+        "It closes as soon as the pull request is opened",
+        "It closes once a reviewer approves the pull request"
+      ],
+      "correct_index": 1,
+      "explanation": "A closing keyword such as `Fixes` or `Closes` in a pull request into the default branch links the issue, and GitHub closes it when the pull request is merged. Opening or approving the pull request only links the issue. Keywords also work in pull request descriptions, not just in commit messages."
+    },
+    {
+      "question": "You want every new bug report in `my-site` to start from a form with required fields. Where does the template file go?",
+      "options": [
+        "In a separate `templates` branch next to main",
+        "In `.git/hooks` inside your local clone only",
+        "On a wiki page named Templates in the repository",
+        "In `.github/ISSUE_TEMPLATE` in the repository"
+      ],
+      "correct_index": 3,
+      "explanation": "Issue templates and issue forms are files in the `.github/ISSUE_TEMPLATE` folder of the repository. The `.git/hooks` folder holds local scripts that never reach GitHub, so templates placed there would not appear when someone opens an issue."
+    },
+    {
+      "question": "You have half-finished work on a branch. You want teammates to comment on the approach, but nobody should merge it yet. What should you do?",
+      "options": [
+        "Open an issue and paste the changed code into it",
+        "Open a draft PR and mark it ready for review later",
+        "Open a normal PR and ask people not to merge it",
+        "Push the branch but keep it out of any pull request"
+      ],
+      "correct_index": 1,
+      "explanation": "A draft pull request shares work in progress for early feedback, and it cannot be merged until you mark it ready for review. A normal pull request relies only on people remembering your request not to merge it."
+    },
+    {
+      "question": "You are reviewing a teammate's pull request and find a bug that must be fixed before it is merged. Which review should you submit?",
+      "options": [
+        "Request changes, with a note on the bug",
+        "Approve, and fix the bug in a later PR",
+        "Comment, with a note describing the bug",
+        "Close the pull request and open an issue"
+      ],
+      "correct_index": 0,
+      "explanation": "Request changes tells the author the pull request should not be merged as it is until the problem is fixed. A plain comment gives feedback without approving or asking for changes, so it does not make clear that the bug must be fixed first."
+    },
+    {
+      "question": "A reviewer left three suggested changes on your pull request, and you agree with all of them. How do you get them into a single commit?",
+      "options": [
+        "Mark each file as viewed, which applies the changes",
+        "Ask the reviewer to approve, which applies them all",
+        "Add all three to a batch, then commit the batch",
+        "Resolve each conversation, which applies the change"
+      ],
+      "correct_index": 2,
+      "explanation": "In the Files changed view you can add several suggestions to a batch and commit them together as one commit. Resolving a conversation only hides the thread; it does not change any code."
+    },
+    {
+      "question": "Your team wants each merged pull request to appear on main as exactly one commit, with no merge commits. Which merge method fits?",
+      "options": [
+        "Create a merge commit",
+        "Rebase and merge",
+        "Merge locally with `--no-ff`",
+        "Squash and merge"
+      ],
+      "correct_index": 3,
+      "explanation": "Squash and merge combines all the pull request's commits into one new commit on main. Rebase and merge also avoids merge commits, but it copies every commit from the branch individually, so one pull request can add many commits."
+    },
+    {
+      "question": "You want to fix a typo in an open-source project where you have no write access. What do you do first?",
+      "options": [
+        "Fork the project, then fix it on a branch in your fork",
+        "Clone the project and push your fix straight to main",
+        "Create a branch in the project and push your fix to it",
+        "Open a draft PR in the project before making any change"
+      ],
+      "correct_index": 0,
+      "explanation": "A fork is your own copy of the repository, where you can push freely and then open a pull request back to the original. Pushing a branch to the original project needs write access, which you do not have."
+    },
+    {
+      "question": "Your fork's main is behind the original project. Your clone has `origin` (your fork) and `upstream` (the original). What brings the new commits into your local main?",
+      "options": [
+        "`git fetch origin`, then merge `origin/main` into it",
+        "`git pull origin main` while on main",
+        "`git fetch upstream`, then merge `upstream/main`",
+        "`git push upstream main` while on main"
+      ],
+      "correct_index": 2,
+      "explanation": "The new commits are in the original project, so you fetch from `upstream` and merge `upstream/main` into your main; the Sync fork button on GitHub does the same for the fork itself. Pulling from `origin` only brings in your fork, which is also behind."
+    },
+    {
+      "question": "Which order matches GitHub flow?",
+      "options": [
+        "Branch, commit, review, merge, then open a PR to record the work",
+        "Branch from main, commit, PR, review, merge, delete branch",
+        "Branch, merge to main, open a PR, then review after the merge",
+        "Commit to main, open a PR, review it, then create a branch"
+      ],
+      "correct_index": 1,
+      "explanation": "In GitHub flow you branch from main, commit, open a pull request, get it reviewed and checked, merge it, and delete the branch. Review happens on the pull request before the merge, not after it."
+    },
+    {
+      "question": "A team ships a mobile app on a fixed release schedule. They must patch the released version while the next version is still being developed. Which branching strategy fits best?",
+      "options": [
+        "Git flow, with release and hotfix branches",
+        "No branches, with everyone committing to main",
+        "Trunk-based, hiding unfinished work behind flags",
+        "GitHub flow, with every merge to main deployed"
+      ],
+      "correct_index": 0,
+      "explanation": "Git flow still fits scheduled releases, because release and hotfix branches let you patch a shipped version while new work continues. Trunk-based development suits teams that release continuously from short-lived branches and feature flags, not teams supporting a released version separately."
+    }
+  ]
+}

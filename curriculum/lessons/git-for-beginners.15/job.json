@@ -1,0 +1,471 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-3f9a9a2d4ad4",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Find the commit that broke it with git bisect",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Find the commit that broke it with git bisect | Git and GitHub: Zero to Pro",
+    "description": "When a bug appears somewhere in dozens of commits, git bisect finds the first bad commit by testing the middle of the range and halving it each time. You will see how to mark good and bad commits by hand, how git bisect run automates the search with a script's exit code, and why small commits make the result useful.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #Debugging #WebMagicInformatica",
+    "tags": [
+      "git bisect",
+      "git bisect run",
+      "find the commit that broke it",
+      "first bad commit",
+      "binary search git history",
+      "git debugging",
+      "git history",
+      "git tutorial",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-git-bisect",
+    "title": "Find the commit that broke it with git bisect",
+    "subtitle": "Halve the history until one commit is left",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A page title was fine at your last release. Today it's wrong, and sixty-four commits have landed since then. Which one broke it?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Reading every diff would take an afternoon. Git has a command that finds the culprit in about six checks. It's called git bisect."
+      },
+      {
+        "id": "i1",
+        "scene": "idea",
+        "emo": "calm",
+        "text": "Bisect needs two facts from you: one commit where things worked, called good, and one where they're broken, called bad."
+      },
+      {
+        "id": "i2",
+        "scene": "idea",
+        "emo": "calm",
+        "text": "Git then checks out the commit in the middle of that range. Your files now look exactly as they did at that point."
+      },
+      {
+        "id": "i3",
+        "scene": "idea",
+        "emo": "calm",
+        "text": "You test it the way you normally would: open the page, run the build, or run a command. Then you tell Git whether this commit is good or bad."
+      },
+      {
+        "id": "i4",
+        "scene": "idea",
+        "emo": "calm",
+        "text": "Each answer throws away half of the remaining commits. Think of guessing a number between one and a hundred, where you always guess the middle."
+      },
+      {
+        "id": "i5",
+        "scene": "idea",
+        "emo": "calm",
+        "text": "You never need more than seven guesses, because every guess halves what's left."
+      },
+      {
+        "id": "h1",
+        "scene": "halving",
+        "emo": "calm",
+        "text": "Here's the range from the start. Sixty-four commits, one test, and the answer cuts the range to thirty-two, then sixteen."
+      },
+      {
+        "id": "h2",
+        "scene": "halving",
+        "emo": "calm",
+        "text": "Two more answers bring it down to eight, then four."
+      },
+      {
+        "id": "h3",
+        "scene": "halving",
+        "emo": "calm",
+        "text": "One more, and two candidates are left."
+      },
+      {
+        "id": "h4",
+        "scene": "halving",
+        "emo": "calm",
+        "text": "The last answer leaves a single commit. Git prints its hash with the words, is the first bad commit, and shows you its message and changed files."
+      },
+      {
+        "id": "h5",
+        "scene": "halving",
+        "emo": "calm",
+        "text": "That's six checks for sixty-four commits. Double the history, and you only add one more check."
+      },
+      {
+        "id": "m1",
+        "scene": "manual",
+        "emo": "calm",
+        "text": "Here's the manual version. Start a session with git bisect start, mark the current commit as bad, and mark your release tag as good."
+      },
+      {
+        "id": "m2",
+        "scene": "manual",
+        "emo": "calm",
+        "text": "Git checks out a commit halfway between them, and tells you roughly how many steps are left."
+      },
+      {
+        "id": "m3",
+        "scene": "manual",
+        "emo": "calm",
+        "text": "Now test it. If the page looks right, type git bisect good. If it's broken, type git bisect bad. Repeat until Git names the first bad commit."
+      },
+      {
+        "id": "m4",
+        "scene": "manual",
+        "emo": "calm",
+        "text": "While you bisect, you're in detached HEAD, which means HEAD points at a commit, not a branch. When you're done, git bisect reset takes you back to the branch you started on.",
+        "say": "While you bisect, you're in detached head, which means head points at a commit, not a branch. When you're done, git bisect reset takes you back to the branch you started on."
+      },
+      {
+        "id": "m5",
+        "scene": "manual",
+        "emo": "calm",
+        "text": "And if one commit can't be tested, for example because it doesn't build, git bisect skip moves on to a nearby one."
+      },
+      {
+        "id": "s1",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Testing by hand gets slow. If a command can tell good from bad, git bisect run will do every step for you."
+      },
+      {
+        "id": "s2",
+        "scene": "run",
+        "emo": "calm",
+        "text": "The command's exit code is the answer. Zero means good. Most codes from one to one hundred and twenty-seven mean bad, and one hundred and twenty-five means skip.",
+        "cap": "The command's exit code is the answer. 0 means good. Most codes from 1 to 127 mean bad, and 125 means skip."
+      },
+      {
+        "id": "s3",
+        "scene": "run",
+        "emo": "calm",
+        "text": "This one-line script uses grep to look for the correct title. It exits with zero when it finds it, and one when it doesn't."
+      },
+      {
+        "id": "s4",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Pass the bad and good commits straight to git bisect start, then hand the script to git bisect run."
+      },
+      {
+        "id": "s5",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Keep the script outside the repository, here in the tmp folder, so checking out old commits can't change or remove it.",
+        "say": "Keep the script outside the repository, here in the temp folder, so checking out old commits can't change or remove it."
+      },
+      {
+        "id": "s6",
+        "scene": "run",
+        "emo": "calm",
+        "text": "Git runs it on each middle commit, marks the result and prints the first bad commit. You finish with git bisect reset."
+      },
+      {
+        "id": "c1",
+        "scene": "small",
+        "emo": "calm",
+        "text": "Bisect finds a commit, not a line of code. How useful that is depends on what the commit holds."
+      },
+      {
+        "id": "c2",
+        "scene": "small",
+        "emo": "calm",
+        "text": "If the first bad commit changes three lines and has a clear message, you've found the cause."
+      },
+      {
+        "id": "c3",
+        "scene": "small",
+        "emo": "calm",
+        "text": "If it's a five hundred line commit called fixes, you're back to searching by hand.",
+        "cap": "If it's a 500-line commit called fixes, you're back to searching by hand."
+      },
+      {
+        "id": "c4",
+        "scene": "small",
+        "emo": "calm",
+        "text": "And if many commits don't build, bisect has to skip them, and the answer gets less precise. Small commits that each build and run make bisect fast and exact."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You use git bisect run with a test script. When the script exits with zero, what does Git do with the commit it just tested?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "It marks it as good. Zero means good, one hundred and twenty-five means skip, and most other codes from one to one hundred and twenty-seven mean bad.",
+        "cap": "It marks it as good. 0 means good, 125 means skip, and most other codes from 1 to 127 mean bad."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, bisect starts from one good commit and one bad commit, and each test halves the range between them."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Git bisect run lets a script do the testing, using its exit code as the answer, and git bisect reset takes you back when you're done."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And small commits that each build turn the result into a clear answer."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at organizations, teams and repository roles, and how to give each person the access they need."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Find the commit that broke it with git bisect",
+        "items": [
+          "Halve the history until one commit is left"
+        ],
+        "cues": []
+      },
+      {
+        "id": "idea",
+        "template": "bullets",
+        "title": "How bisect thinks",
+        "items": [
+          "You know one **good** and one **bad** commit",
+          "Git checks out the **middle** commit",
+          "You **test** it and mark good or bad",
+          "Each answer **halves** the range"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "good",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "middle",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "test",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "half",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "halving",
+        "template": "diagram",
+        "title": "Sixty-four commits to one",
+        "items": [
+          "64 commits -> 32 -> 16",
+          "16 -> 8 -> 4",
+          "4 -> 2",
+          "2 -> 1: first bad commit"
+        ],
+        "cues": [
+          {
+            "line": "h1",
+            "keyword": "thirty",
+            "action": "show"
+          },
+          {
+            "line": "h2",
+            "keyword": "eight",
+            "action": "show"
+          },
+          {
+            "line": "h3",
+            "keyword": "candidates",
+            "action": "show"
+          },
+          {
+            "line": "h4",
+            "keyword": "single",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "manual",
+        "template": "code",
+        "title": "Bisect by hand",
+        "items": [
+          "`skip` for commits you can't test",
+          "Always finish with `reset`"
+        ],
+        "code": "git bisect start\ngit bisect bad\ngit bisect good v1.0.0\n\ngit bisect good    # page looks right\ngit bisect bad     # page is broken\n\ngit bisect reset",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "Start",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "test",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "reset",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "template": "code",
+        "title": "Let a script do the testing",
+        "items": [
+          "Exit **0**: good",
+          "Exit **1 to 127**: bad, except 125",
+          "Exit **125**: skip"
+        ],
+        "code": "# /tmp/check.sh\ngrep -q \"<title>My Site</title>\" index.html\n\ngit bisect start HEAD v1.0.0\ngit bisect run sh /tmp/check.sh\n\ngit bisect reset",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "s3",
+            "keyword": "grep",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "Pass",
+            "action": "show"
+          },
+          {
+            "line": "s6",
+            "keyword": "reset",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "small",
+        "template": "bullets",
+        "title": "Why small commits help",
+        "items": [
+          "Bisect finds a commit, not a **line**",
+          "A small commit points to the **cause**",
+          "A huge commit leaves you **searching** again",
+          "Every commit should **build** and run"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "line",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "cause",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "searching",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "build",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your git bisect run script exits with 0. What does Git do with that commit?",
+        "items": [
+          "Marks it as bad",
+          "Marks it as good",
+          "Skips it",
+          "Stops the session"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "marks",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Start from one **good** and one **bad** commit",
+          "Each test **halves** the range",
+          "`git bisect run` uses exit codes as answers",
+          "`git bisect reset` returns you to your branch",
+          "**Small** commits make the answer useful"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "starts",
+            "action": "show"
+          },
+          {
+            "line": "r1",
+            "keyword": "halves",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "script",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "reset",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "small",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: organizations, teams and repository roles"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

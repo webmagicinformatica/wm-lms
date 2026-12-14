@@ -1,0 +1,446 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-973c300ce453",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Branches and merging",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Branches and merging | Git and GitHub: Zero to Pro",
+    "description": "A branch lets you keep new work apart from the main line until it is ready, and a merge brings it back. You will see how to create a branch with git switch, merge it into main, tell a fast-forward from a merge commit, and read the history with git log and its graph option.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #VersionControl #WebMagicInformatica",
+    "tags": [
+      "git branch and merge",
+      "git merge commit",
+      "fast-forward merge",
+      "git log graph",
+      "git switch",
+      "Git branching basics",
+      "Git for beginners",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-git-branches-and-merging",
+    "title": "Branches and merging",
+    "subtitle": "Create a branch, merge it back and read the history graph",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You're halfway through a new search feature when someone asks for a quick fix to the footer. Your unfinished work is spread across several files. What do you do?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Branches solve this. In the next few minutes, you'll create a branch, merge it back, and learn to read the history graph that Git draws for you."
+      },
+      {
+        "id": "w1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "A branch is a separate line of work inside the same repository. Commits on it don't affect any other branch until you choose to merge them."
+      },
+      {
+        "id": "w2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Most repositories start with one branch, usually called main. Older ones often call it master. It holds the work everyone agrees on."
+      },
+      {
+        "id": "w3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "In Git, a branch is cheap. It's a movable pointer to a commit, not a copy of your files, so creating one is instant."
+      },
+      {
+        "id": "w4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "That's why teams usually create a new branch for each feature or fix, merge it when it's ready, and then delete it."
+      },
+      {
+        "id": "s1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here's the flow. You start on main and create a branch called feature slash search. Git switches you onto it.",
+        "cap": "Here's the flow. You start on main and create a branch called feature/search. Git switches you onto it."
+      },
+      {
+        "id": "s2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Each commit you make now moves the feature branch forward. Main stays exactly where it was."
+      },
+      {
+        "id": "s3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Meanwhile, you switch back to main and commit the urgent footer fix there. When you switch, Git updates the files in your folder to match that branch."
+      },
+      {
+        "id": "s4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "When the feature is ready, you switch to main and merge the feature branch into it."
+      },
+      {
+        "id": "s5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Git combines both lines of work into a merge commit. Now main holds the search box and the footer fix, and you can delete the branch label."
+      },
+      {
+        "id": "k1",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Here are the real commands. The switch command with the c option creates the branch and moves you onto it. Then you commit as usual."
+      },
+      {
+        "id": "k2",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Next, you switch back to main and commit the footer fix. The feature branch doesn't see this commit."
+      },
+      {
+        "id": "k3",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "Then, still on main, you run git merge with the branch name. Remember that you always merge into the branch you're on."
+      },
+      {
+        "id": "k4",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "The no edit option accepts Git's default merge message instead of opening your editor. Afterwards, git branch with the d option deletes the merged branch."
+      },
+      {
+        "id": "k5",
+        "scene": "commands",
+        "emo": "calm",
+        "text": "You may also see git checkout with the b option in older guides. It does the same job as switch with the c option."
+      },
+      {
+        "id": "m1",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "Not every merge creates a merge commit. If main has no new commits since you created the branch, Git simply moves main forward to the branch's latest commit."
+      },
+      {
+        "id": "m2",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "That's called a fast-forward. Nothing new is created, and the history stays a straight line."
+      },
+      {
+        "id": "m3",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "If both branches have new commits, as in the example, Git records a merge commit with two parents, one from each line of work."
+      },
+      {
+        "id": "m4",
+        "scene": "kinds",
+        "emo": "calm",
+        "text": "Git tells you which one happened. When it only moved the pointer, the merge output says Fast-forward."
+      },
+      {
+        "id": "g1",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "To see what happened, run git log with the oneline, graph and all options. All means every branch, not just the one you're on."
+      },
+      {
+        "id": "g2",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "Each star is a commit, one per line, and the newest is at the top. The lines on the left show how commits connect."
+      },
+      {
+        "id": "g3",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "Here, two lines split after the first commit and join again at the merge commit. That's the picture of a branch and a merge."
+      },
+      {
+        "id": "g4",
+        "scene": "graph",
+        "emo": "calm",
+        "text": "The names in brackets show where each branch points. HEAD arrow main means you're currently on main.",
+        "cap": "The names in brackets show where each branch points. HEAD -> main means you're currently on main."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You're on main and run git merge feature slash login. Main has no new commits since that branch was created. What happens?",
+        "cap": "Quick question. You're on main and run git merge feature/login. Main has no new commits since that branch was created. What happens?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Git moves main forward to the branch's latest commit. Main has nothing of its own to combine, so it's a fast-forward and no merge commit is created."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, a branch is a separate line of work, and creating one is cheap because it's just a pointer."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "You switch to the branch you want to update and merge the other branch into it. If only one side moved, it fast-forwards. Otherwise, you get a merge commit."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And git log with the graph option draws the history, so you can always see where each branch points."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "When you're ready, try it in a test repository: create a branch, commit on both sides, merge, and read the graph."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Branches and merging",
+        "items": [
+          "Create a branch, merge it back and read the history graph"
+        ],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What a branch gives you",
+        "items": [
+          "A **separate line** of work",
+          "`main` holds the agreed work",
+          "A cheap, movable **pointer**",
+          "One branch per **feature** or fix"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "separate",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "main",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "pointer",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "feature",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "Branch, commit, merge",
+        "items": [
+          "main -> feature/search: switch -c",
+          "feature/search -> Add search box: commit",
+          "main -> Fix footer: commit",
+          "Add search box -> Merge commit",
+          "Fix footer -> Merge commit"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "create",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "footer",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "merge",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "footer",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "commands",
+        "template": "code",
+        "title": "The commands, start to finish",
+        "items": [
+          "`switch -c` creates and switches",
+          "Merge **into** the branch you're on",
+          "`--no-edit` keeps the default message",
+          "`-d` deletes a merged branch"
+        ],
+        "code": "git switch -c feature/search\n# edit index.html\ngit commit -am \"Add search box\"\n\ngit switch main\n# edit footer.html\ngit commit -am \"Fix footer text\"\n\ngit merge --no-edit feature/search\ngit branch -d feature/search",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "switch",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "back",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "merge",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "kinds",
+        "template": "compare",
+        "title": "Two kinds of merge",
+        "items": [
+          "Fast-forward | Merge commit",
+          "Main has no new commits | Both branches have new commits",
+          "Git moves the pointer | Git records a new commit",
+          "No extra commit | A commit with two parents",
+          "Straight-line history | Two lines join in the graph"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "since",
+            "action": "show"
+          },
+          {
+            "line": "m1",
+            "keyword": "moves",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "Nothing",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "straight",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "graph",
+        "template": "code",
+        "title": "Reading the history graph",
+        "items": [
+          "`*` is a commit, newest at top",
+          "Lines show how commits **connect**",
+          "Brackets show where **branches** point"
+        ],
+        "code": "$ git log --oneline --graph --all\n\n*   7c1d2e4 (HEAD -> main) Merge branch 'feature/search'\n|\\\n| * 3b9a0f1 (feature/search) Add search box\n* | 9e4f5a2 Fix footer text\n|/\n* 1a2b3c4 Add home page and footer",
+        "language": "text",
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "run",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "star",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You're on main, which has no new commits since feature/login was created. What does git merge feature/login do?",
+        "items": [
+          "Creates a merge commit with two parents",
+          "Moves main forward to the branch's latest commit",
+          "Refuses until you rebase the branch first",
+          "Copies the branch's commits with new hashes"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "moves",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A branch is a **separate line** of work",
+          "Merge **into** the branch you're on",
+          "**Fast-forward** or **merge commit**",
+          "Read it with `git log --graph`"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "separate",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "merge",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Otherwise",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "graph",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

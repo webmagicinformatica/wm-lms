@@ -1,0 +1,481 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-be51bb320ca8",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Why version control, and how Git thinks: snapshots, not diffs",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Why version control, and how Git thinks: snapshots, not diffs | Git and GitHub: Zero to Pro",
+    "description": "You will understand what a version control system does and why Git is called distributed. You will see how Git records each commit as a full snapshot rather than a chain of diffs, what a commit contains, and how changes move from the working tree through the staging area into the repository.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #VersionControl #WebMagicInformatica",
+    "tags": [
+      "git snapshots not diffs",
+      "git staging area",
+      "git working tree",
+      "what is a git commit",
+      "distributed version control",
+      "centralised vs distributed version control",
+      "what is version control",
+      "git basics",
+      "git for beginners",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "core-git-why-version-control-snapshots",
+    "title": "Why version control, and how Git thinks: snapshots, not diffs",
+    "subtitle": "Commits, the working tree, the staging area and the repository",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You open a shared folder and find report final, report final two, and report really final. Which one is current, and what changed between them?",
+        "cap": "You open a shared folder and find report_final, report_final_2 and report_really_final. Which one is current, and what changed between them?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Version control exists to end that guessing. Next, you'll see what it does, and how Git thinks about your files."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "A version control system records changes to a set of files over time. Instead of a pile of copies, you get one project with a full history."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "If something breaks, you can go back to any earlier version, for one file or for the whole project."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Each saved change carries the author, the date and a message, so you can see who changed what, and why."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "And several people can work on the same project at the same time, without overwriting each other's work."
+      },
+      {
+        "id": "c1",
+        "scene": "vcs",
+        "emo": "calm",
+        "text": "Older systems were centralised. One server held the history, and most actions needed that server."
+      },
+      {
+        "id": "c2",
+        "scene": "vcs",
+        "emo": "calm",
+        "text": "Git is distributed. When you clone a repository, you get the full history on your own machine, so committing and comparing versions work offline."
+      },
+      {
+        "id": "c3",
+        "scene": "vcs",
+        "emo": "calm",
+        "text": "That also means every full clone is a backup. If a server is lost, any full clone can restore the project."
+      },
+      {
+        "id": "s1",
+        "scene": "snapshots",
+        "emo": "calm",
+        "text": "Now the key idea. Each time you commit, Git takes a picture of what every tracked file looks like at that moment. That picture is called a snapshot."
+      },
+      {
+        "id": "s2",
+        "scene": "snapshots",
+        "emo": "calm",
+        "text": "Many older tools worked differently. They stored each version as a list of changes, called diffs, from the version before."
+      },
+      {
+        "id": "s3",
+        "scene": "snapshots",
+        "emo": "calm",
+        "text": "Git thinks in snapshots instead. Each new commit is a complete picture of the project, and it is linked to the commit that came before it."
+      },
+      {
+        "id": "s4",
+        "scene": "snapshots",
+        "emo": "calm",
+        "text": "That does not mean every file is copied every time. If a file has not changed, Git stores its content once and the new snapshot simply points to it."
+      },
+      {
+        "id": "s5",
+        "scene": "snapshots",
+        "emo": "calm",
+        "text": "When you ask Git what changed, it compares two snapshots and works out the differences on demand."
+      },
+      {
+        "id": "k1",
+        "scene": "commit",
+        "emo": "calm",
+        "text": "So what exactly is a commit? First, it is a snapshot of all the files Git is tracking."
+      },
+      {
+        "id": "k2",
+        "scene": "commit",
+        "emo": "calm",
+        "text": "It also records who made it, when, and a message that explains the change."
+      },
+      {
+        "id": "k3",
+        "scene": "commit",
+        "emo": "calm",
+        "text": "It points to its parent, the commit before it. Following those links backwards gives you the project's history."
+      },
+      {
+        "id": "k4",
+        "scene": "commit",
+        "emo": "calm",
+        "text": "And every commit gets an ID called a hash, a long string of letters and numbers worked out from its contents. Change anything, and the ID changes too."
+      },
+      {
+        "id": "a1",
+        "scene": "areas",
+        "emo": "calm",
+        "text": "To make commits, Git uses three areas. The working tree is the folder of files you can see and edit."
+      },
+      {
+        "id": "a2",
+        "scene": "areas",
+        "emo": "calm",
+        "text": "The staging area, also called the index, is where you prepare the next commit. You choose which changes go in with git add."
+      },
+      {
+        "id": "a3",
+        "scene": "areas",
+        "emo": "calm",
+        "text": "The repository is the database of commits, kept in a hidden folder called dot git. Git commit takes what is staged and saves it there as a new snapshot.",
+        "cap": "The repository is the database of commits, kept in a hidden folder called .git. Git commit takes what is staged and saves it there as a new snapshot."
+      },
+      {
+        "id": "a4",
+        "scene": "areas",
+        "emo": "calm",
+        "text": "Why the middle step? It lets you commit only part of your work, so each commit stays small and focused on one change."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here it is in practice. In a new, empty folder, git init creates the repository, which is that hidden dot git folder.",
+        "cap": "Here it is in practice. In a new, empty folder, git init creates the repository, which is that hidden .git folder."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Create a file and run git add. Now git status lists notes dot t x t under changes to be committed, which means it is staged.",
+        "cap": "Create a file and run git add. Now git status lists notes.txt under changes to be committed, which means it is staged."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Then git commit saves the snapshot with your message, and git log with the oneline option shows it as a short hash and the message."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "If Git stops and asks who you are, set your name and email with git config, then commit again."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You edit two files, run git add on only one of them, and then commit. What ends up in the new commit?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Only the staged change. The commit records the staging area, so your other edit stays in the working tree, ready for a later commit."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, version control gives you a history of every change, a way back, and a record of who did what."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Git is distributed, and each commit is a full snapshot, linked to its parent and named by a hash."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And changes move from the working tree, through the staging area, into the repository."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it in an empty folder: make a file, stage it, commit it, and run git status after every step to watch the file move."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Why version control, and how Git thinks: snapshots, not diffs",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "What version control gives you",
+        "items": [
+          "A full **history** of every change",
+          "Go **back** to any earlier version",
+          "Know **who** changed what, and why",
+          "Work in **parallel** without overwriting"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "history",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "back",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "author",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "several",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "vcs",
+        "template": "compare",
+        "title": "Centralised vs distributed",
+        "items": [
+          "Centralised | Distributed (Git)",
+          "One server holds the history | Every clone holds full history",
+          "Most actions need the server | Most actions work offline",
+          "Lost server can mean lost history | Any full clone can restore it"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "held",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "offline",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "backup",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "snapshots",
+        "template": "diagram",
+        "title": "Snapshots, not diffs",
+        "items": [
+          "Edit files -> Commit 1: snapshot",
+          "Commit 1 -> Commit 2: snapshot",
+          "Commit 2 -> Commit 3: snapshot",
+          "Unchanged file -> Commit 3: stored once, reused"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "picture",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "complete",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "linked",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "once",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "commit",
+        "template": "bullets",
+        "title": "What a commit contains",
+        "items": [
+          "A **snapshot** of tracked files",
+          "**Author**, date and message",
+          "A link to its **parent** commit",
+          "A unique **hash** as its ID"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "snapshot",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "message",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "parent",
+            "action": "show"
+          },
+          {
+            "line": "k4",
+            "keyword": "hash",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "areas",
+        "template": "diagram",
+        "title": "Three areas",
+        "items": [
+          "Working tree",
+          "Working tree -> Staging area: git add",
+          "Staging area -> Repository: git commit"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "working",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "index",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "saves",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "A first commit",
+        "items": [
+          "`git init` creates **.git**",
+          "`git add` **stages** a change",
+          "`git commit` saves a **snapshot**"
+        ],
+        "code": "git init\n\necho \"Hello\" > notes.txt\ngit add notes.txt\ngit status\n\ngit commit -m \"Add notes file\"\ngit log --oneline",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "init",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "Create",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "saves",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You edit two files, stage only one, then commit. What does the commit contain?",
+        "items": [
+          "Both changes, since commit saves all edits",
+          "Only the staged change; the other stays unstaged",
+          "Nothing, until both files are staged",
+          "A diff of the staged file, not a snapshot"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Only",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Version control keeps **history**, a way back and authorship",
+          "Git is **distributed**: every clone has full history",
+          "Each commit is a **snapshot** with a parent and a hash",
+          "Working tree, **staging area**, repository"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "history",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "distributed",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "snapshot",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "working",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

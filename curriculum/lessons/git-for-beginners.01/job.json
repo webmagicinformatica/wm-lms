@@ -1,0 +1,519 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-3268eb40dac0",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Welcome: what you will build, and how this course works",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Welcome: what you will build, and how this course works | Git and GitHub: Zero to Pro",
+    "description": "See the small website project you will take from a first local commit to a protected, reviewed and published GitHub repository. Understand the difference between Git on your computer and GitHub on the web, and how the labs in Codespaces, the quizzes and the free-account setup work.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #WebMagicInformatica",
+    "tags": [
+      "Git and GitHub course for beginners",
+      "learn Git and GitHub",
+      "Git vs GitHub",
+      "GitHub Codespaces labs",
+      "GitHub Pages project",
+      "pull requests and code review",
+      "version control basics",
+      "Git tutorial",
+      "GitHub",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-welcome",
+    "title": "Welcome: what you will build, and how this course works",
+    "subtitle": "One small website, from a first commit to a protected, published project",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've probably saved a file as final, then final two, then final really. Then a teammate edits their own copy, and nobody knows which one is current."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Git and GitHub solve that problem. Over the next few minutes, you'll see what you'll build, the path you'll take, and how the labs and quizzes work."
+      },
+      {
+        "id": "p1",
+        "scene": "project",
+        "emo": "calm",
+        "text": "Everything you learn is applied to one small project: a static website in a repository called my-site.",
+        "say": "Everything you learn is applied to one small project: a static website in a repository called my site."
+      },
+      {
+        "id": "p2",
+        "scene": "project",
+        "emo": "calm",
+        "text": "You'll create it from the course template, then make your first commit on your own machine or in a Codespace. A commit is a saved snapshot of your files."
+      },
+      {
+        "id": "p3",
+        "scene": "project",
+        "emo": "calm",
+        "text": "From there, it moves to GitHub. You'll plan work with issues, and use pull requests so that every change is reviewed before it joins the main branch."
+      },
+      {
+        "id": "p4",
+        "scene": "project",
+        "emo": "calm",
+        "text": "By the end, main is protected, a CI check runs on every pull request, versions are tagged as releases, and the site is live on GitHub Pages.",
+        "say": "By the end, main is protected, a C I check runs on every pull request, versions are tagged as releases, and the site is live on GitHub Pages."
+      },
+      {
+        "id": "g1",
+        "scene": "gitvsgithub",
+        "emo": "calm",
+        "text": "Two names come up all the time, so it helps to separate them now. Git is a tool that runs on your computer. It records snapshots of your files, called commits."
+      },
+      {
+        "id": "g2",
+        "scene": "gitvsgithub",
+        "emo": "calm",
+        "text": "Git works offline, keeps the full history on your machine, and doesn't need any website at all."
+      },
+      {
+        "id": "g3",
+        "scene": "gitvsgithub",
+        "emo": "calm",
+        "text": "GitHub is a service that hosts Git repositories online. It adds what a team needs around them: issues, pull requests and reviews, automation with GitHub Actions, and websites with GitHub Pages."
+      },
+      {
+        "id": "g4",
+        "scene": "gitvsgithub",
+        "emo": "calm",
+        "text": "Other services, such as GitLab, Bitbucket and Azure Repos, also host Git repositories. The Git skills you learn work with all of them."
+      },
+      {
+        "id": "a1",
+        "scene": "path",
+        "emo": "calm",
+        "text": "The path follows that project. First you set up Git, then learn the basics: staging changes, writing good commits and reading history."
+      },
+      {
+        "id": "a2",
+        "scene": "path",
+        "emo": "calm",
+        "text": "Next come branches, merging and resolving conflicts, so you can work on several ideas at once."
+      },
+      {
+        "id": "a3",
+        "scene": "path",
+        "emo": "calm",
+        "text": "Then you connect to GitHub, push and pull, and start collaborating with issues, pull requests, reviews and forks."
+      },
+      {
+        "id": "a4",
+        "scene": "path",
+        "emo": "calm",
+        "text": "After that, you protect main with rulesets and security features, automate checks, ship releases, and publish the site."
+      },
+      {
+        "id": "a5",
+        "scene": "path",
+        "emo": "calm",
+        "text": "Along the way, you'll also learn to rewrite history safely, and look inside Git itself, so the commands stop feeling mysterious."
+      },
+      {
+        "id": "f1",
+        "scene": "finished",
+        "emo": "calm",
+        "text": "Here's what the finished repository looks like after the capstone, where you ship version two of the site the way a team would."
+      },
+      {
+        "id": "f2",
+        "scene": "finished",
+        "emo": "calm",
+        "text": "Each feature starts as an issue. A pull request on its own branch closes it, and a required check must pass before it can merge."
+      },
+      {
+        "id": "f3",
+        "scene": "finished",
+        "emo": "calm",
+        "text": "A code owner reviews the change, and it's squash merged into main, so the history graph stays short and readable."
+      },
+      {
+        "id": "f4",
+        "scene": "finished",
+        "emo": "calm",
+        "text": "Then you tag version two point oh point oh, publish a release with generated notes, and the Pages site shows the new version.",
+        "cap": "Then you tag v2.0.0, publish a release with generated notes, and the Pages site shows the new version."
+      },
+      {
+        "id": "l1",
+        "scene": "labs",
+        "emo": "calm",
+        "text": "Each section ends with a guided lab. You'll work in GitHub Codespaces, a browser-based development environment with Git already installed, and in the GitHub web interface."
+      },
+      {
+        "id": "l2",
+        "scene": "labs",
+        "emo": "calm",
+        "text": "Everything fits a free GitHub account, and no cloud account is needed. Stop your Codespace after each lab, so you stay inside the free monthly usage."
+      },
+      {
+        "id": "l3",
+        "scene": "labs",
+        "emo": "calm",
+        "text": "One thing to know early: GitHub won't let you approve your own pull request. The labs use a ruleset bypass for pull requests only, and a classmate or a second account gives you real reviews."
+      },
+      {
+        "id": "l4",
+        "scene": "labs",
+        "emo": "calm",
+        "text": "Each section also ends with a ten question quiz. Most questions describe a situation and ask what you would do.",
+        "cap": "Each section also ends with a 10-question quiz. Most questions describe a situation and ask what you would do."
+      },
+      {
+        "id": "n1",
+        "scene": "next",
+        "emo": "calm",
+        "text": "Many of the GitHub lessons here are shared with the GitHub Foundations course, which prepares you for the GH-900 exam.",
+        "say": "Many of the GitHub lessons here are shared with the GitHub Foundations course, which prepares you for the G H nine hundred exam."
+      },
+      {
+        "id": "n2",
+        "scene": "next",
+        "emo": "calm",
+        "text": "The GitHub Actions part is a first step towards CI/CD with GitHub Actions, which goes much further with automation."
+      },
+      {
+        "id": "n3",
+        "scene": "next",
+        "emo": "calm",
+        "text": "And the finished repository becomes a portfolio project you can show to an employer."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Which of these tasks needs GitHub, and not just Git on your own computer?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Reviewing a teammate's pull request needs GitHub. Commits, history and branches all work with Git alone, even offline."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, you'll build one small website, my-site, from a first commit to a protected, published project.",
+        "say": "So, you'll build one small website, my site, from a first commit to a protected, published project."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Git records snapshots on your computer, and GitHub hosts them and adds collaboration."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Labs run in Codespaces and the web interface on a free account, and each section ends with a quiz."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And remember to stop your Codespace after every lab."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at why version control matters, and how Git thinks in snapshots, not diffs."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Welcome: what you will build, and how this course works",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "project",
+        "template": "bullets",
+        "title": "What you will build",
+        "items": [
+          "A static website: **my-site**",
+          "First **commit** on your machine or in a Codespace",
+          "**Issues** and reviewed **pull requests**",
+          "**Protected** main, releases and a live site"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "website",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "commit",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "issues",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "protected",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "gitvsgithub",
+        "template": "compare",
+        "title": "Git and GitHub are different things",
+        "items": [
+          "Git | GitHub",
+          "Runs on your computer | A service on the web",
+          "Records commits and history | Hosts repositories online",
+          "Works offline | Adds issues, reviews, Actions, Pages"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "computer",
+            "action": "show"
+          },
+          {
+            "line": "g1",
+            "keyword": "snapshots",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "offline",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "issues",
+            "action": "highlight",
+            "item": 2
+          }
+        ]
+      },
+      {
+        "id": "path",
+        "template": "diagram",
+        "title": "The path, topic by topic",
+        "items": [
+          "Set up -> Git basics",
+          "Git basics -> Branches",
+          "Branches -> GitHub",
+          "GitHub -> Pull requests",
+          "Pull requests -> Protected main",
+          "Protected main -> Releases and Pages"
+        ],
+        "cues": [
+          {
+            "line": "a1",
+            "keyword": "basics",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "branches",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "GitHub",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "requests",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "protect",
+            "action": "show"
+          },
+          {
+            "line": "a4",
+            "keyword": "releases",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "finished",
+        "template": "diagram",
+        "title": "The finished repository",
+        "items": [
+          "Issue -> Pull request: closes it",
+          "Pull request -> Required check: must pass",
+          "Pull request -> main: reviewed, squash merged",
+          "main -> Release v2.0.0",
+          "main -> Pages site: live"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "issue",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "check",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "squash",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "release",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "Pages",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "labs",
+        "template": "bullets",
+        "title": "How labs and quizzes work",
+        "items": [
+          "Labs in **Codespaces** and the web UI",
+          "A **free** GitHub account is enough",
+          "You can't **approve** your own pull request",
+          "A **10-question** quiz per section"
+        ],
+        "cues": [
+          {
+            "line": "l1",
+            "keyword": "Codespaces",
+            "action": "show"
+          },
+          {
+            "line": "l2",
+            "keyword": "free",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "approve",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "quiz",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "next",
+        "template": "bullets",
+        "title": "Where this leads",
+        "items": [
+          "Shared with **GitHub Foundations** (GH-900)",
+          "A first step to **CI/CD** with GitHub Actions",
+          "The capstone becomes a **portfolio** project"
+        ],
+        "cues": [
+          {
+            "line": "n1",
+            "keyword": "Foundations",
+            "action": "show"
+          },
+          {
+            "line": "n2",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "n3",
+            "keyword": "portfolio",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Which task needs GitHub, not just Git on your computer?",
+        "items": [
+          "Committing a change to a file",
+          "Reviewing a teammate's pull request",
+          "Viewing the history of a project",
+          "Creating a new branch"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Reviewing",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Build **my-site** from first commit to live site",
+          "**Git** records, **GitHub** hosts and collaborates",
+          "Labs on a **free** account, a quiz per section",
+          "**Stop** your Codespace after each lab"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "website",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "snapshots",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Labs",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "stop",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: why version control, and how Git thinks"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

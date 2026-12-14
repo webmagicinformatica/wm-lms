@@ -1,0 +1,485 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-04fabef9c6da",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Community health files and repository insights",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Community health files and repository insights | Git and GitHub: Zero to Pro",
+    "description": "You will understand what community health files such as README, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY and SUPPORT do, where GitHub looks for them, and how a public .github repository supplies defaults for a whole account. You will also see how to use the Community standards checklist, read the Insights tab, and set a description and topics in the About section.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#GitHub #OpenSource #WebMagicInformatica",
+    "tags": [
+      "GitHub community health files",
+      "CONTRIBUTING.md and SECURITY.md",
+      "GitHub .github repository defaults",
+      "GitHub community standards checklist",
+      "GitHub Insights traffic and contributors",
+      "GitHub repository topics",
+      "open source repository setup",
+      "GitHub tutorial for beginners",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-collab-community-health-files-insights",
+    "title": "Community health files and repository insights",
+    "subtitle": "Make a repository easy to use and join, and read its activity",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Someone finds your repository and wants to help. How do they report a bug, may they reuse the code, and where should they send a security problem?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "A few small files answer those questions. And a tab called Insights shows you how the project is being used."
+      },
+      {
+        "id": "f1",
+        "scene": "files",
+        "emo": "calm",
+        "text": "GitHub calls them community health files. Each one is a Markdown file with a standard name, and GitHub knows where to show it."
+      },
+      {
+        "id": "f2",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The README explains what the project is and how to use it. The license file says what other people may legally do with the code.",
+        "say": "The read me explains what the project is and how to use it. The license file says what other people may legally do with the code."
+      },
+      {
+        "id": "f3",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The contributing file describes how to propose a change, and the code of conduct sets the rules for how people treat each other."
+      },
+      {
+        "id": "f4",
+        "scene": "files",
+        "emo": "calm",
+        "text": "The security file tells people how to report a vulnerability privately, and the support file tells them where to ask for help."
+      },
+      {
+        "id": "f5",
+        "scene": "files",
+        "emo": "calm",
+        "text": "GitHub links these files where people need them. For example, someone opening an issue or a pull request sees a link to your contributing guide."
+      },
+      {
+        "id": "w1",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Inside one repository, a health file can live in the root, in a docs folder, or in a hidden dot github folder.",
+        "cap": "Inside one repository, a health file can live in the root, in a docs folder, or in a hidden .github folder."
+      },
+      {
+        "id": "w2",
+        "scene": "where",
+        "emo": "calm",
+        "text": "If you look after many repositories, copying the same files into each one gets tiring. So GitHub supports defaults."
+      },
+      {
+        "id": "w3",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Create a public repository named dot github in your organization or personal account, and put the files there.",
+        "cap": "Create a public repository named .github in your organization or personal account, and put the files there."
+      },
+      {
+        "id": "w4",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Any repository owned by that account that has no file of its own of that type then shows the default."
+      },
+      {
+        "id": "w5",
+        "scene": "where",
+        "emo": "calm",
+        "text": "Two limits to remember. Default files are not copied into clones or downloads, and a license can never be a default. Each repository needs its own."
+      },
+      {
+        "id": "d1",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "Here's one way to set this up with the GitHub CLI. The first command creates the public dot github repository for an organization called my-org, and clones it.",
+        "cap": "Here's one way to set this up with the GitHub CLI. The first command creates the public .github repository for an organization called my-org, and clones it."
+      },
+      {
+        "id": "d2",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "Next, you add the files. Here they only hold a heading, but real ones would explain your process in a few short sections."
+      },
+      {
+        "id": "d3",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "Finally, you commit and push. The dash u option sets the upstream for this first push.",
+        "cap": "Finally, you commit and push. The -u option sets the upstream for this first push."
+      },
+      {
+        "id": "d4",
+        "scene": "defaults",
+        "emo": "calm",
+        "text": "From then on, repositories in my-org without their own contributing guide or security policy show these files."
+      },
+      {
+        "id": "c1",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "How do you know what's missing? Open the Insights tab of a public repository and choose Community standards."
+      },
+      {
+        "id": "c2",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "You get a checklist: a description, a README, a code of conduct, a contributing guide, a license, a security policy, and issue and pull request templates.",
+        "say": "You get a checklist: a description, a read me, a code of conduct, a contributing guide, a license, a security policy, and issue and pull request templates."
+      },
+      {
+        "id": "c3",
+        "scene": "checklist",
+        "emo": "calm",
+        "text": "Each item gets a tick when it's in place. Next to a missing one, an Add button opens an editor, and for a license or a code of conduct GitHub offers templates."
+      },
+      {
+        "id": "i1",
+        "scene": "insights",
+        "emo": "calm",
+        "text": "The same Insights tab also shows activity. Contributors charts who has committed to the default branch over time."
+      },
+      {
+        "id": "i2",
+        "scene": "insights",
+        "emo": "calm",
+        "text": "Traffic shows views, unique visitors, clones, referring sites and popular content for the last fourteen days. Only people with push access can see it.",
+        "cap": "Traffic shows views, unique visitors, clones, referring sites and popular content for the last 14 days. Only people with push access can see it."
+      },
+      {
+        "id": "i3",
+        "scene": "insights",
+        "emo": "calm",
+        "text": "Commits shows how many commits landed each week, so you can see at a glance whether a project is active."
+      },
+      {
+        "id": "i4",
+        "scene": "insights",
+        "emo": "calm",
+        "text": "The dependency graph lists the packages the project uses, read from manifest and lock files. Dependabot alerts build on it."
+      },
+      {
+        "id": "a1",
+        "scene": "about",
+        "emo": "calm",
+        "text": "Last, the About section on the right of the repository page. Select the gear icon next to About to edit it."
+      },
+      {
+        "id": "a2",
+        "scene": "about",
+        "emo": "calm",
+        "text": "Write a one-line description, and add a website link if the project has one, such as its documentation site."
+      },
+      {
+        "id": "a3",
+        "scene": "about",
+        "emo": "calm",
+        "text": "Then add topics: short, lowercase labels like static-site or python. People can browse and search by topic, so good topics help the right people find you."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your organization's dot github repository has a contributing guide, and one repository in the organization has its own. Which guide does that repository show?",
+        "cap": "Quick question. Your organization's .github repository has a contributing guide, and one repository in the organization has its own. Which guide does that repository show?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Its own file. Defaults only fill gaps, so a repository's own file always wins over the one in dot github.",
+        "cap": "Its own file. Defaults only fill gaps, so a repository's own file always wins over the one in .github."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, community health files tell people how to use a project, how to contribute and where to report problems."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A public dot github repository gives defaults to every repository in the account that lacks its own file, except the license.",
+        "cap": "A public .github repository gives defaults to every repository in the account that lacks its own file, except the license."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "The Community standards checklist shows what's missing. Insights shows activity, and a good description and topics help people find you."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on one of your own public repositories: open Community standards and add the first file it says is missing."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Community health files and repository insights",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "files",
+        "template": "bullets",
+        "title": "Community health files",
+        "items": [
+          "**README**: what it is and how to use it",
+          "**LICENSE**: what others may do with the code",
+          "**CONTRIBUTING** and **CODE_OF_CONDUCT**: how to take part",
+          "**SECURITY** and **SUPPORT**: where to report and ask"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "README",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "license",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "contributing",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "security",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "where",
+        "template": "diagram",
+        "title": "Where the files live",
+        "items": [
+          "Your repository -> root, docs or .github",
+          "Account's .github repo -> Default files",
+          "Default files -> Repos without their own",
+          "LICENSE stays per repo"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "root",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "default",
+            "action": "show"
+          },
+          {
+            "line": "w5",
+            "keyword": "license",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "defaults",
+        "template": "code",
+        "title": "Set up defaults for an organization",
+        "items": [
+          "Repository name: **.github**",
+          "It must be **public**",
+          "`-u origin HEAD` sets the upstream"
+        ],
+        "code": "gh repo create my-org/.github --public --clone\ncd .github\n\necho \"# Contributing\" > CONTRIBUTING.md\necho \"# Security policy\" > SECURITY.md\n\ngit add .\ngit commit -m \"Add default community health files\"\ngit push -u origin HEAD",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "creates",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "files",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "commit",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "checklist",
+        "template": "bullets",
+        "title": "The Community standards checklist",
+        "items": [
+          "**Insights > Community standards** on public repos",
+          "A **tick** for each item in place",
+          "**Add** opens an editor, with templates for some files"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "Insights",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "tick",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "Add",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "insights",
+        "template": "bullets",
+        "title": "Reading Insights",
+        "items": [
+          "**Contributors**: who commits to the default branch",
+          "**Traffic**: views, clones and referrers, last 14 days",
+          "**Commits**: activity week by week",
+          "**Dependency graph**: the packages a project uses"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "Contributors",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "Traffic",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "Commits",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "dependency",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "template": "bullets",
+        "title": "Topics and the About section",
+        "items": [
+          "A one-line **description**",
+          "A **website** link",
+          "**Topics** for search and discovery"
+        ],
+        "cues": [
+          {
+            "line": "a2",
+            "keyword": "description",
+            "action": "show"
+          },
+          {
+            "line": "a2",
+            "keyword": "website",
+            "action": "show"
+          },
+          {
+            "line": "a3",
+            "keyword": "topics",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "The org's .github repo and one repo both have a contributing guide. Which does that repo show?",
+        "items": [
+          "The default from the .github repository",
+          "The repository's own file",
+          "Both files, one after the other",
+          "Neither, until an owner picks one"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "own",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Health files tell people **how to use and join** a project",
+          "A public **.github** repo supplies defaults, except LICENSE",
+          "**Community standards** shows what's missing",
+          "**Insights** shows activity; **topics** aid discovery"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "health",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "defaults",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "checklist",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "Insights",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

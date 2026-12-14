@@ -1,0 +1,431 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-97a89b4d5f7d",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Fix the last commit with --amend, and when not to",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Fix the last commit with --amend, and when not to | Git and GitHub: Zero to Pro",
+    "description": "You will learn how git commit --amend fixes the message of your last commit or adds a file you forgot to stage. You will see why amending always creates a new commit with a new hash, and why you should never amend a commit that teammates have already pulled.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #WebMagicInformatica",
+    "tags": [
+      "git commit --amend",
+      "fix last commit message git",
+      "add forgotten file to git commit",
+      "git amend new hash",
+      "when not to amend git",
+      "rewriting git history",
+      "git basics",
+      "Git and GitHub",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-commit-amend",
+    "title": "Fix the last commit with --amend, and when not to",
+    "subtitle": "Correct a message or add a forgotten file, safely",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You commit, run git log, and there it is: a typo in the message. Or git status shows the file you meant to include, still sitting there."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You can fix both without adding a messy second commit. You'll see how amend works, why it changes the commit's hash, and when you should leave it alone."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The amend option belongs to git commit. It tells Git to replace your most recent commit instead of adding a new one on top.",
+        "cap": "The --amend option belongs to git commit. It tells Git to replace your most recent commit instead of adding a new one on top."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "That's useful in two everyday situations. The first is a message with a typo, or a message that doesn't describe the change well."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The second is a file you forgot to stage. You add it now, amend, and it becomes part of the same commit."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "Keep one thing in mind from the start. Amend doesn't edit the old commit. It builds a new commit and swaps it in."
+      },
+      {
+        "id": "c1",
+        "scene": "recipes",
+        "emo": "calm",
+        "text": "To fix only the message, run git commit with the amend option and a new message after dash m. Git swaps in the corrected message.",
+        "cap": "To fix only the message, run git commit --amend with a new message after -m. Git swaps in the corrected message."
+      },
+      {
+        "id": "c2",
+        "scene": "recipes",
+        "emo": "calm",
+        "text": "Leave out dash m and Git opens your editor with the old message, ready to change. Save and close the file to finish.",
+        "cap": "Leave out -m and Git opens your editor with the old message, ready to change. Save and close the file to finish."
+      },
+      {
+        "id": "c3",
+        "scene": "recipes",
+        "emo": "calm",
+        "text": "To add a forgotten file, stage it with git add, then amend with the no edit option. The file joins the commit and the message stays the same.",
+        "cap": "To add a forgotten file, stage it with git add, then amend with --no-edit. The file joins the commit and the message stays the same."
+      },
+      {
+        "id": "c4",
+        "scene": "recipes",
+        "emo": "calm",
+        "text": "Amend includes everything that is staged. So run git status first, and make sure only the changes you want are waiting."
+      },
+      {
+        "id": "c5",
+        "scene": "recipes",
+        "emo": "calm",
+        "text": "If something is staged that you didn't mean to include, unstage it with git restore dash dash staged before you amend.",
+        "cap": "If something is staged that you didn't mean to include, unstage it with git restore --staged before you amend."
+      },
+      {
+        "id": "h1",
+        "scene": "hash",
+        "emo": "calm",
+        "text": "Every commit has a hash, a long ID that Git calculates from its contents: the snapshot, the message, the author, the time and its parent commit."
+      },
+      {
+        "id": "h2",
+        "scene": "hash",
+        "emo": "calm",
+        "text": "Change any of those, even one letter of the message, and the hash changes. So an amended commit is always a different commit."
+      },
+      {
+        "id": "h3",
+        "scene": "hash",
+        "emo": "calm",
+        "text": "Git creates the new commit with the same parent as the old one, so it takes the old commit's place in history."
+      },
+      {
+        "id": "h4",
+        "scene": "hash",
+        "emo": "calm",
+        "text": "Then your branch pointer moves to the new commit. The old one is no longer on the branch, even though it still exists inside Git for a while."
+      },
+      {
+        "id": "e1",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Here's an example. You check the last commit with git log, one line. The short hash comes first, and the message says pgae instead of page.",
+        "say": "Here's an example. You check the last commit with git log, one line. The short hash comes first, and the message says P G A E instead of page."
+      },
+      {
+        "id": "e2",
+        "scene": "example",
+        "emo": "calm",
+        "text": "You stage the forgotten style sheet, then amend with the corrected message, all in one step."
+      },
+      {
+        "id": "e3",
+        "scene": "example",
+        "emo": "calm",
+        "text": "Run git log again. The message is fixed, the file is included, and the hash is completely different."
+      },
+      {
+        "id": "e4",
+        "scene": "example",
+        "emo": "calm",
+        "text": "If you noted the old hash somewhere, for example in a chat message, it no longer points to anything on your branch."
+      },
+      {
+        "id": "e5",
+        "scene": "example",
+        "emo": "calm",
+        "text": "So treat an amended commit as a new commit that contains the same work, plus your fix."
+      },
+      {
+        "id": "m1",
+        "scene": "when",
+        "emo": "calm",
+        "text": "Now for the when not to part. Amending is safe while the commit exists only on your machine, because nobody else has a copy."
+      },
+      {
+        "id": "m2",
+        "scene": "when",
+        "emo": "calm",
+        "text": "Once you push and a teammate pulls, their history contains the old commit. Your amended branch no longer matches the shared repository."
+      },
+      {
+        "id": "m3",
+        "scene": "when",
+        "emo": "calm",
+        "text": "Git will reject your next push. Forcing it would overwrite the shared history and cause trouble for everyone who pulled."
+      },
+      {
+        "id": "m4",
+        "scene": "when",
+        "emo": "calm",
+        "text": "So after a push to a shared branch, fix mistakes with a new commit instead. Rewriting shared history safely is a topic we'll come back to."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You amend a commit that you pushed an hour ago, and a teammate has already pulled it. Then you run git push. What happens?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Git rejects the push. The remote still has the old commit, and your amended commit replaced it instead of building on it, so the histories no longer line up."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the amend option replaces your last commit. Use dash m to fix the message, or stage a file and use no edit to add it.",
+        "cap": "So, --amend replaces your last commit. Use -m to fix the message, or stage a file and use --no-edit to add it."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Amending always builds a new commit with the same parent, so the hash changes every time."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And amend freely before you push, but never amend a commit that others have already pulled."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at branches and merging."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Fix the last commit with --amend, and when not to",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "What amend does",
+        "items": [
+          "Replaces the **last commit** only",
+          "Fixes the **message**",
+          "Adds a **forgotten** file",
+          "Builds a **new commit** and swaps it in"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "recent",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "message",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "forgot",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "builds",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "recipes",
+        "template": "code",
+        "title": "Two everyday fixes",
+        "items": [
+          "`-m` replaces the message",
+          "`--no-edit` keeps the message",
+          "Check `git status` first"
+        ],
+        "code": "# Fix the message of the last commit\ngit commit --amend -m \"Add about page\"\n\n# Add a file you forgot, keep the message\ngit add style.css\ngit commit --amend --no-edit",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "fix",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "forgotten",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "hash",
+        "template": "diagram",
+        "title": "Why the hash changes",
+        "items": [
+          "Parent commit -> Old commit: before",
+          "Parent commit -> New commit: after amend",
+          "main -> New commit: branch moves"
+        ],
+        "cues": [
+          {
+            "line": "h1",
+            "keyword": "parent",
+            "action": "show"
+          },
+          {
+            "line": "h3",
+            "keyword": "same",
+            "action": "show"
+          },
+          {
+            "line": "h4",
+            "keyword": "pointer",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "example",
+        "template": "code",
+        "title": "Watch the hash change",
+        "items": [
+          "Same work, **new hash**",
+          "Old hash is no longer on the branch"
+        ],
+        "code": "$ git log --oneline -1\n3f9c2e1 Add about pgae\n\n$ git add style.css\n$ git commit --amend -m \"Add about page\"\n\n$ git log --oneline -1\n8b41d07 Add about page",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "e1",
+            "keyword": "log",
+            "action": "show"
+          },
+          {
+            "line": "e2",
+            "keyword": "stage",
+            "action": "show"
+          },
+          {
+            "line": "e3",
+            "keyword": "again",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "when",
+        "template": "compare",
+        "title": "Amend or make a new commit",
+        "items": [
+          "Amend | Make a new commit",
+          "Not pushed yet | Already pushed",
+          "Only on your machine | Teammates may have pulled it",
+          "Rewrites the last commit | Adds to history safely"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "safe",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "teammate",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "instead",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "You amend a commit a teammate already pulled, then run git push. What happens?",
+        "items": [
+          "Git pushes the new commit normally",
+          "Git rejects the push",
+          "Git merges both versions for you",
+          "Your teammate's copy updates itself"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "rejects",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "`--amend` replaces the **last commit**",
+          "`-m` fixes the message, `--no-edit` adds files",
+          "Amending always creates a **new hash**",
+          "Never amend a commit others have **pulled**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "replaces",
+            "action": "show"
+          },
+          {
+            "line": "r1",
+            "keyword": "fix",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "hash",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "never",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Branches and merging"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-b30b7ae345b5",
+  "course_slug": "git-for-beginners",
+  "course_url": "https://webmagicinformatica.com/courses/git-for-beginners",
+  "lesson_title": "Merge vs rebase, and force-pushing safely",
+  "course_title": "Git and GitHub: Zero to Pro",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Merge vs rebase, and force-pushing safely | Git and GitHub: Zero to Pro",
+    "description": "Merge keeps history as it was, while rebase replays your commits with new hashes for a linear history. You will learn the golden rule of rebasing, how to update a feature branch before a pull request, why --force-with-lease is safer than --force, and how a GitHub ruleset blocks force pushes on main.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/git-for-beginners\n\nBrand: WebMagic Informatica\n\n#Git #GitHub #DevOps #WebMagicInformatica",
+    "tags": [
+      "git force with lease",
+      "git push force vs force with lease",
+      "git merge vs rebase",
+      "golden rule of rebasing",
+      "git rebase onto main",
+      "github ruleset block force pushes",
+      "rewriting git history",
+      "git for beginners",
+      "github tutorial",
+      "version control",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "git-for-beginners-merge-vs-rebase-force-push",
+    "title": "Merge vs rebase, and force-pushing safely",
+    "subtitle": "Choose the right tool and update a pushed branch without losing a teammate's work",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "You've tidied your feature branch with a rebase, and now Git refuses your push. Someone online says, just add force. Should you?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "In the next few minutes, you'll see when to merge, when to rebase, and how to force-push without deleting a teammate's work."
+      },
+      {
+        "id": "c1",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "Both merge and rebase bring work from one branch into another. They differ in what they do to history."
+      },
+      {
+        "id": "c2",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "A merge joins two histories. It keeps every commit exactly as it was, and often adds a merge commit with two parents."
+      },
+      {
+        "id": "c3",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "A rebase replays your commits on top of a new starting point. The result is a straight, linear history."
+      },
+      {
+        "id": "c4",
+        "scene": "choose",
+        "emo": "calm",
+        "text": "But rebasing creates new commits with new hashes, even when the changes inside them are the same. That detail drives everything else here."
+      },
+      {
+        "id": "g1",
+        "scene": "golden",
+        "emo": "calm",
+        "text": "That gives us the golden rule of rebasing. Don't rebase commits that other people have already built on."
+      },
+      {
+        "id": "g2",
+        "scene": "golden",
+        "emo": "calm",
+        "text": "If a teammate based work on your old commits, and you replace them, your histories no longer match. They end up with duplicates and confusing conflicts."
+      },
+      {
+        "id": "g3",
+        "scene": "golden",
+        "emo": "calm",
+        "text": "So rebase your own, unshared commits freely. For shared branches like main, use merge or revert instead."
+      },
+      {
+        "id": "g4",
+        "scene": "golden",
+        "emo": "calm",
+        "text": "Rewriting your own feature branch is usually fine, even after pushing, as long as nobody else commits to it, or they know it's coming."
+      },
+      {
+        "id": "b1",
+        "scene": "update",
+        "emo": "calm",
+        "text": "A safe, common use of rebase is updating your feature branch before a pull request. First, switch to your branch and fetch the latest main from GitHub."
+      },
+      {
+        "id": "b2",
+        "scene": "update",
+        "emo": "calm",
+        "text": "Then rebase onto origin slash main. If a commit conflicts, fix the file, stage it and continue.",
+        "cap": "Then rebase onto origin/main. If a commit conflicts, fix the file, stage it and continue."
+      },
+      {
+        "id": "b3",
+        "scene": "update",
+        "emo": "calm",
+        "text": "Your branch now starts from the latest main, so the pull request shows only your changes, and conflicts are solved before review."
+      },
+      {
+        "id": "b4",
+        "scene": "update",
+        "emo": "calm",
+        "text": "Because the commits have new hashes, a normal push is rejected. You need a force push. The question is which kind."
+      },
+      {
+        "id": "f1",
+        "scene": "danger",
+        "emo": "calm",
+        "text": "Here's the danger. Asha and Ravi share a feature branch. Ravi pushes commit R while Asha is busy rebasing."
+      },
+      {
+        "id": "f2",
+        "scene": "danger",
+        "emo": "calm",
+        "text": "Asha hasn't fetched, so she doesn't know commit R exists. She runs a plain force push."
+      },
+      {
+        "id": "f3",
+        "scene": "danger",
+        "emo": "calm",
+        "text": "A plain force push says, make the remote branch match mine, no matter what. Commit R is removed from GitHub, and nobody is warned."
+      },
+      {
+        "id": "f4",
+        "scene": "danger",
+        "emo": "calm",
+        "text": "Ravi still has it on his machine, so it can be recovered. But only if someone notices."
+      },
+      {
+        "id": "k1",
+        "scene": "lease",
+        "emo": "calm",
+        "text": "Now the same story with force with lease. Git remembers where the remote branch was when you last fetched.",
+        "cap": "Now the same story with --force-with-lease. Git remembers where the remote branch was when you last fetched."
+      },
+      {
+        "id": "k2",
+        "scene": "lease",
+        "emo": "calm",
+        "text": "Before overwriting, it checks the remote is still there. Ravi's commit moved the branch, so the push is refused, and Git reports stale info."
+      },
+      {
+        "id": "k3",
+        "scene": "lease",
+        "emo": "calm",
+        "text": "Asha fetches, looks at what arrived, brings Ravi's work into her branch, and pushes again with the lease. Nothing is lost."
+      },
+      {
+        "id": "k4",
+        "scene": "lease",
+        "emo": "calm",
+        "text": "One caution. If you fetch without looking at what came in, the lease passes anyway, so always inspect after a fetch."
+      },
+      {
+        "id": "p1",
+        "scene": "ruleset",
+        "emo": "calm",
+        "text": "Habits help, but the safest main branch is one where force pushes are impossible. On GitHub, you do that with a ruleset."
+      },
+      {
+        "id": "p2",
+        "scene": "ruleset",
+        "emo": "calm",
+        "text": "In your repository settings, create a branch ruleset that targets main, and turn on the rule called block force pushes.",
+        "cap": "In your repository settings, create a branch ruleset that targets main, and turn on the rule called Block force pushes."
+      },
+      {
+        "id": "p3",
+        "scene": "ruleset",
+        "emo": "calm",
+        "text": "Now any force push to main is rejected by GitHub, with a message naming the rule, even if you use force with lease.",
+        "cap": "Now any force push to main is rejected by GitHub, with a message naming the rule, even if you use --force-with-lease."
+      },
+      {
+        "id": "p4",
+        "scene": "ruleset",
+        "emo": "calm",
+        "text": "Feature branches stay outside the ruleset, so you can still tidy them and update them safely."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. You rebased a feature branch that a teammate may have pushed to since your last fetch. Which command updates GitHub without risking their work?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Git push with force with lease. It refuses to overwrite the branch if it moved since your last fetch, so your teammate's commit stays safe.",
+        "cap": "git push --force-with-lease. It refuses to overwrite the branch if it moved since your last fetch, so your teammate's commit stays safe."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, merge keeps history as it was, and rebase replays commits with new hashes for a linear history."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Don't rebase history others have built on. Rebasing your own feature branch onto the latest main before a pull request is fine."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "When you must rewrite a pushed branch, use force with lease, never a plain force. And protect main with a ruleset that blocks force pushes.",
+        "cap": "When you must rewrite a pushed branch, use --force-with-lease, never a plain --force. And protect main with a ruleset that blocks force pushes."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at cherry-pick, and how to copy a single fix to another branch."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Merge vs rebase, and force-pushing safely",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "choose",
+        "template": "bullets",
+        "title": "Merge or rebase",
+        "items": [
+          "**Merge** joins histories, keeps every commit",
+          "**Rebase** replays commits on a new base",
+          "Rebase gives a **linear** history",
+          "Rebased commits get **new hashes**"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "joins",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "replays",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "linear",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "hashes",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "golden",
+        "template": "bullets",
+        "title": "The golden rule of rebasing",
+        "items": [
+          "Never rebase **shared** history",
+          "Others end up with **duplicate** commits",
+          "Rebase your **own** branch freely",
+          "On **main**, merge or revert instead"
+        ],
+        "cues": [
+          {
+            "line": "g1",
+            "keyword": "built",
+            "action": "show"
+          },
+          {
+            "line": "g2",
+            "keyword": "duplicates",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "own",
+            "action": "show"
+          },
+          {
+            "line": "g3",
+            "keyword": "main",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "update",
+        "template": "code",
+        "title": "Update a branch before a pull request",
+        "items": [
+          "Replays your commits on **latest main**",
+          "PR shows only **your changes**",
+          "New hashes need a **force push**"
+        ],
+        "code": "git switch feature/contact-page\ngit fetch origin\n\ngit rebase origin/main\n# fix any conflicts, then:\ngit add index.html\ngit rebase --continue\n\ngit push --force-with-lease",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "switch",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "rebase",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "push",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "danger",
+        "template": "diagram",
+        "title": "What a plain force push can do",
+        "items": [
+          "Ravi -> Shared branch: pushes commit R",
+          "Asha -> Shared branch: plain --force",
+          "Shared branch -> Commit R removed"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "pushes",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "plain",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "removed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "lease",
+        "template": "compare",
+        "title": "Two kinds of force push",
+        "items": [
+          "`--force` | `--force-with-lease`",
+          "Overwrites no matter what | Checks the remote first",
+          "Can remove a teammate's commits | Refuses if the branch moved",
+          "Rarely the right choice | Your default force push"
+        ],
+        "cues": [
+          {
+            "line": "k2",
+            "keyword": "checks",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "refused",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "lease",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "ruleset",
+        "template": "bullets",
+        "title": "Block force pushes on main",
+        "items": [
+          "Branch ruleset targeting **main**",
+          "Rule: **Block force pushes**",
+          "Force pushes to main are **rejected**",
+          "Feature branches stay **flexible**"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "targets",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "block",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "rejected",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "Feature",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A teammate may have pushed to your rebased branch since your last fetch. Which push is safe?",
+        "items": [
+          "git push --force",
+          "git push --force-with-lease",
+          "git push --no-verify",
+          "git push --tags"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "refuses",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Rebase rewrites commits with **new hashes**",
+          "Never rebase **shared** history",
+          "Use **--force-with-lease**, not --force",
+          "Block force pushes on **main** with a ruleset"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "replays",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "built",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "lease",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "ruleset",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Cherry-pick: copy a fix to another branch"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}
