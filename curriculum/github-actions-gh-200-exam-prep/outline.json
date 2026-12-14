@@ -302,21 +302,52 @@
       },
       "labs": [
         {
-          "title": "Lab: Trigger drills on your practice repo",
+          "title": "Lab: Path filters and tag-only runs",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "75%",
-          "minutes": 30,
+          "minutes": 12,
+          "after_lesson": 2,
           "steps": [
-            "Add a `paths-ignore` filter so README edits do not run CI, and prove it with two commits.",
-            "Add a workflow that runs only on tags matching `v*` and push a test tag.",
-            "Add a `workflow_dispatch` trigger with a `choice` input and a `boolean` input, and use them in `run-name`.",
-            "Add a nightly `schedule` and read when it will next run.",
-            "Create a second workflow that starts on `workflow_run` when CI completes.",
-            "Add `concurrency` with `cancel-in-progress` and push twice quickly to see the first run cancelled."
+            "Add Lab CI with a `paths-ignore` filter for README and docs.",
+            "Commit a README-only change and a code change, and compare the run list.",
+            "Add a workflow that runs only on tags matching `v*`.",
+            "Publish a pre-release to create the tag `v0.0.1-lab` and read the tag run."
           ],
-          "done_when": "the run list shows a skipped README push, a tag run, a named manual run, a chained workflow_run and a cancelled run.",
-          "cleanup": "delete the test tag and disable the scheduled workflow."
+          "done_when": "the README push has no Lab CI run, the notes-file push has one, and Lab tag build ran for `v0.0.1-lab`.",
+          "cleanup": "delete the test release and tag; keep the lab workflows."
+        },
+        {
+          "title": "Lab: A manual run with inputs and a nightly schedule",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "75%",
+          "minutes": 10,
+          "after_lesson": 3,
+          "steps": [
+            "Add a `workflow_dispatch` trigger with a `choice` input and a `boolean` input.",
+            "Use the inputs in `run-name` and start a run from the Run workflow form.",
+            "Add a nightly `schedule` at 01:17 UTC.",
+            "Work out the next run time in UTC and in your local time."
+          ],
+          "done_when": "a run named `Manual production run (dry run false) by @you` exists and you have written down the nightly run time.",
+          "cleanup": "disable the Lab nightly workflow."
+        },
+        {
+          "title": "Lab: Chain workflows and cancel superseded runs",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "75%",
+          "minutes": 12,
+          "after_lesson": 6,
+          "steps": [
+            "Create a second workflow that starts on `workflow_run` when Lab CI completes.",
+            "Read the chained run's conclusion and link back to Lab CI.",
+            "Add `concurrency` with `cancel-in-progress` to Lab CI.",
+            "Push twice quickly and see the first run cancelled and a chained `cancelled` run."
+          ],
+          "done_when": "the run list shows `After Lab CI (success)`, `After Lab CI (cancelled)` and a cancelled Lab CI run.",
+          "cleanup": "check the test tag is gone and Lab nightly is disabled; stop any Codespace."
         }
       ]
     },
@@ -471,18 +502,47 @@
       },
       "labs": [
         {
-          "title": "Lab: A conditional job graph with a matrix and a database",
+          "title": "Lab: A job graph with needs and conditions",
           "env": "codespaces",
           "where": "Codespaces and GitHub UI",
           "ui_share": "60%",
-          "minutes": 35,
+          "minutes": 15,
+          "after_lesson": 3,
           "steps": [
             "Open the sample app in a Codespace.",
-            "Add a `test` job with a Postgres service container and a health check.",
-            "Turn `test` into a matrix of two Node versions on Ubuntu, and exclude nothing yet.",
-            "Add `lint` in parallel and a `build` job that `needs` both.",
+            "Add `lint` and `test` jobs in parallel and a `build` job that `needs` both.",
             "Add a step that runs only on `main` and a notify step with `if: failure()`.",
-            "Add a flaky step with `continue-on-error: true` and print its `outcome` and `conclusion`.",
+            "Push and read the job graph; optionally break a test and push from a branch."
+          ],
+          "done_when": "the graph shows lint and test in parallel with build after them, and the main-only step ran.",
+          "cleanup": "delete `lab-branch` if you made it; keep the Codespace."
+        },
+        {
+          "title": "Lab: Add a Postgres service container to the test job",
+          "env": "codespaces",
+          "where": "Codespaces and GitHub UI",
+          "ui_share": "60%",
+          "minutes": 10,
+          "after_lesson": 5,
+          "steps": [
+            "Add a Postgres service container with a health check to the `test` job.",
+            "Set `DATABASE_URL` and query the database with `psql` through `job.services.postgres.id`.",
+            "Push and read the Initialize containers log."
+          ],
+          "done_when": "the test job log shows Postgres starting healthy and the query returning `1` and `(1 row)`.",
+          "cleanup": "nothing; keep the Codespace."
+        },
+        {
+          "title": "Lab: A Node version matrix and a flaky step",
+          "env": "codespaces",
+          "where": "Codespaces and GitHub UI",
+          "ui_share": "60%",
+          "minutes": 12,
+          "after_lesson": 8,
+          "steps": [
+            "Turn `test` into a matrix of two Node versions on Ubuntu, and exclude nothing yet.",
+            "Add a flaky step with `continue-on-error: true`.",
+            "Print its `outcome` and `conclusion`.",
             "Push and read the job graph and logs."
           ],
           "done_when": "the graph shows lint and two test jobs in parallel, build after them, and a log line showing outcome failure with conclusion success.",
@@ -596,20 +656,49 @@
       },
       "labs": [
         {
-          "title": "Lab: Faster, more readable CI",
+          "title": "Lab: Time a cold run and pass a version between jobs",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "70%",
-          "minutes": 30,
+          "minutes": 12,
+          "after_lesson": 1,
           "steps": [
+            "Create Lab CI with `version`, `test` and `build` jobs.",
             "Time a cold CI run.",
-            "Add dependency caching with a lock-file hash key and time a warm run.",
-            "Compute an app version in one job and pass it to the build job as a job output.",
-            "Upload the test report as an artifact with 7-day retention.",
-            "Write a test summary table to `GITHUB_STEP_SUMMARY`.",
-            "Print `GITHUB_WORKSPACE` and `RUNNER_TEMP` and compare them with the `github` context."
+            "Compute an app version in one job and pass it to the build job as a job output."
           ],
-          "done_when": "the warm run is faster, the build log shows the version from the first job, the artifact downloads from the UI and the summary table appears on the run page.",
+          "done_when": "your table has the cold run time and the build log shows the version from the first job.",
+          "cleanup": "nothing; keep the workflow and the timing table."
+        },
+        {
+          "title": "Lab: Cache npm downloads and keep the test report",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "70%",
+          "minutes": 15,
+          "after_lesson": 3,
+          "steps": [
+            "Add dependency caching with a lock-file hash key.",
+            "Read the cache miss, then re-run and time a warm run.",
+            "Upload the test report as an artifact with 7-day retention.",
+            "Download the artifact and check its expiry date."
+          ],
+          "done_when": "the warm run is faster and the artifact downloads from the UI.",
+          "cleanup": "optionally delete this run's test artifact; keep the workflow and the cache."
+        },
+        {
+          "title": "Lab: A job summary table and the runner's paths",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "70%",
+          "minutes": 12,
+          "after_lesson": 5,
+          "steps": [
+            "Write a test summary table to `GITHUB_STEP_SUMMARY`.",
+            "Print `GITHUB_WORKSPACE` and `RUNNER_TEMP` and compare them with the `github` context.",
+            "Read the summary and the paths in the run."
+          ],
+          "done_when": "the summary table appears on the run page and each variable matches its context value.",
           "cleanup": "delete the test artifact from the run page."
         }
       ]
@@ -750,18 +839,49 @@
       },
       "labs": [
         {
-          "title": "Lab: Fix the broken pipeline",
+          "title": "Lab: Run the broken pipeline and read the first failures",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "85%",
-          "minutes": 45,
+          "minutes": 12,
+          "after_lesson": 1,
           "steps": [
             "Fork the lab repo, which contains five planted faults.",
-            "Run the workflow and read the first failure top-down.",
+            "Run the workflow and study the job graph.",
+            "Read the first failure top-down and the needs JSON.",
+            "Find the 403 and the token permissions in the report job."
+          ],
+          "done_when": "you have found the needs JSON with only a `test` key and the `(HTTP 403)` line.",
+          "cleanup": "nothing; keep the repository and the failed run."
+        },
+        {
+          "title": "Lab: Debug logging, re-runs and the first two fixes",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 15,
+          "after_lesson": 4,
+          "steps": [
             "Enable step debug logging with the `ACTIONS_STEP_DEBUG` repository variable and re-run.",
-            "Fix the wrong `needs`, the missing permission and the bad cache key one at a time.",
-            "Fix the misplaced `if:` condition and the wrong output name.",
-            "Use Re-run failed jobs after each fix and record the cause in the checklist file."
+            "Fix the wrong `needs`.",
+            "See that Re-run failed jobs uses the original workflow file.",
+            "Fix the missing permission and record both causes in the checklist file."
+          ],
+          "done_when": "the graph links version to build, the report job is green with the `lab/tests` check, and checklist rows 1 and 2 are filled.",
+          "cleanup": "keep the `ACTIONS_STEP_DEBUG` variable for the next lab."
+        },
+        {
+          "title": "Lab: Fix the quiet faults and turn the pipeline green",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 15,
+          "after_lesson": 7,
+          "steps": [
+            "Fix the bad cache key.",
+            "Fix the misplaced `if:` condition using the debug log.",
+            "Fix the wrong output name.",
+            "Record the causes in the checklist file and compare with the reference solution."
           ],
           "done_when": "the pipeline is green and the checklist lists all five causes with the log line that revealed each.",
           "cleanup": "remove the `ACTIONS_STEP_DEBUG` variable."
@@ -916,17 +1036,47 @@
       },
       "labs": [
         {
-          "title": "Lab: Write, debug and publish a composite action",
+          "title": "Lab: Build a composite action and call it by local path",
           "env": "codespaces",
           "where": "Codespaces and GitHub UI",
           "ui_share": "50%",
-          "minutes": 40,
+          "minutes": 15,
+          "after_lesson": 3,
           "steps": [
             "Create a `setup-and-test` composite action in `.github/actions/` with a Node version input and a test-count output.",
+            "Run the lab tests once in the terminal.",
             "Use it from the sample app's workflow by local path.",
+            "Show the test count in the job summary."
+          ],
+          "done_when": "the run summary shows `Tests run by setup-and-test: 3`.",
+          "cleanup": "nothing; keep the Codespace, or stop it if you take a break."
+        },
+        {
+          "title": "Lab: Break and annotate the composite action",
+          "env": "codespaces",
+          "where": "Codespaces and GitHub UI",
+          "ui_share": "50%",
+          "minutes": 12,
+          "after_lesson": 7,
+          "steps": [
             "Remove the `shell` key from one step, read the error and fix it.",
             "Add an `::error::` annotation when tests fail.",
-            "Move the action to its own public repository, tag `v1.0.0` and `v1`, and create a release.",
+            "Break one test on purpose and read the annotation.",
+            "Revert the broken test."
+          ],
+          "done_when": "one run shows the missing `shell` error, one shows the `1 of 3 tests failed` annotation, and the latest run is green.",
+          "cleanup": "stop the Codespace."
+        },
+        {
+          "title": "Lab: Publish the action with v1.0.0 and v1 tags",
+          "env": "codespaces",
+          "where": "Codespaces and GitHub UI",
+          "ui_share": "50%",
+          "minutes": 15,
+          "after_lesson": 8,
+          "steps": [
+            "Move the action to its own public repository.",
+            "Tag `v1.0.0` and `v1`, and create a release.",
             "Switch the sample app to `uses: <you>/setup-and-test@v1` and run it."
           ],
           "done_when": "a run uses the published `v1` tag and the job summary shows the test count from the action output.",
@@ -1040,15 +1190,29 @@
       },
       "labs": [
         {
-          "title": "Lab: Your own runner in a runner group",
+          "title": "Lab: Register a self-hosted runner in a runner group",
           "env": "github-ui",
           "where": "GitHub UI and a Codespace",
           "ui_share": "65%",
-          "minutes": 35,
+          "minutes": 18,
+          "after_lesson": 3,
           "steps": [
-            "In your free organization, open Settings, Actions, Runners and create a runner group limited to one repository.",
+            "Create two private practice repositories in your organization.",
+            "Create a runner group limited to one repository.",
             "Add a new self-hosted runner and copy the commands from the UI page.",
-            "Run those commands in a Codespace, add the label `lab` and start the runner.",
+            "Run those commands in a Codespace, add the label `lab` and start the runner."
+          ],
+          "done_when": "the runner is listed as Idle in `lab-group` with the label `lab`.",
+          "cleanup": "nothing; keep the runner and the Codespace for the next lab."
+        },
+        {
+          "title": "Lab: Prove the runner group's access rule",
+          "env": "github-ui",
+          "where": "GitHub UI and a Codespace",
+          "ui_share": "65%",
+          "minutes": 15,
+          "after_lesson": 4,
+          "steps": [
             "Run a job with `runs-on: [self-hosted, lab]` from the allowed repository.",
             "Try the same job from a repository outside the group and see it stay queued.",
             "Read the runner's `_diag` log for the job you ran."
@@ -1210,20 +1374,63 @@
       },
       "labs": [
         {
-          "title": "Lab: Govern a small organization",
+          "title": "Lab: A central reusable workflow called from two repositories",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "85%",
-          "minutes": 35,
+          "minutes": 15,
+          "after_lesson": 3,
           "steps": [
-            "Move the test-and-build logic into a reusable workflow in your organization and call it from two repositories.",
+            "Create a `ci-workflows` repository with a reusable test-and-build workflow.",
+            "Call it from `app-one` and read its output.",
+            "Call it from `app-two` with a different Node version."
+          ],
+          "done_when": "both callers run the central workflow and the report job prints the build result.",
+          "cleanup": "nothing; keep the three repositories."
+        },
+        {
+          "title": "Lab: Share an organization secret with two repositories",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 8,
+          "after_lesson": 4,
+          "steps": [
+            "Create an organization secret shared with only two repositories.",
+            "Read it from a workflow in `app-one`.",
+            "See the value masked in the log."
+          ],
+          "done_when": "the secret check run prints its length and `Masked value: ***`.",
+          "cleanup": "nothing; keep the secret for the audit log lab."
+        },
+        {
+          "title": "Lab: Restrict which actions the organization can run",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 12,
+          "after_lesson": 5,
+          "steps": [
             "Set the organization Actions policy to allow only GitHub-created actions plus a listed one.",
-            "Watch a workflow that uses an unlisted action fail, then add it to the list.",
-            "Create an organization secret shared with only two repositories and read it from one of them.",
+            "Confirm your own reusable workflow still runs.",
+            "Watch a workflow that uses an unlisted action fail, then add it to the list."
+          ],
+          "done_when": "the blocked run shows the policy error and the later run passes.",
+          "cleanup": "nothing; keep the policy for the audit log lab."
+        },
+        {
+          "title": "Lab: Require CI before merge and read the audit log",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 12,
+          "after_lesson": 8,
+          "steps": [
             "Add a ruleset that requires the CI workflow to pass before merge.",
+            "Open a pull request and see the required check.",
             "Find the policy and secret changes in the organization audit log."
           ],
-          "done_when": "both callers run the central workflow, the blocked run shows the policy error, and a pull request shows the required check.",
+          "done_when": "a pull request shows the required check and you found the policy and secret changes in the audit log.",
           "cleanup": "set the Actions policy back to allow all actions if you use the organization for other work."
         }
       ]
@@ -1346,21 +1553,67 @@
       },
       "labs": [
         {
-          "title": "Lab: Lock down a workflow",
+          "title": "Lab: A read-only token with write access for one job",
           "env": "github-ui",
           "where": "GitHub UI and a Codespace",
           "ui_share": "75%",
-          "minutes": 35,
+          "minutes": 12,
+          "after_lesson": 1,
           "steps": [
-            "Set the repository's default `GITHUB_TOKEN` permission to read-only and add a job-level `permissions` block for the release job.",
-            "Open the lab issue with a crafted title and watch the injectable workflow run it, then fix the workflow by passing the value through `env:`.",
-            "Create a `production` environment with yourself as required reviewer and approve a deploy job from the run page.",
-            "Add `actions/attest-build-provenance` to the build job.",
-            "In a Codespace, verify the artifact with `gh attestation verify`.",
-            "Add a CODEOWNERS entry for `.github/workflows/` and a Dependabot entry for `github-actions`."
+            "Set the repository's default `GITHUB_TOKEN` permission to read-only.",
+            "Run a release job and read the 403 and the token permissions.",
+            "Add a job-level `permissions` block for the release job and run it again."
           ],
-          "done_when": "the fixed workflow prints the issue title as text, the run shows an approval, and attestation verification passes.",
-          "cleanup": "close the lab issue and stop the Codespace."
+          "done_when": "the release job succeeds with Contents: write and a draft release exists.",
+          "cleanup": "nothing; keep the workflow and the setting."
+        },
+        {
+          "title": "Lab: Trigger a script injection, then fix it",
+          "env": "github-ui",
+          "where": "GitHub UI and a Codespace",
+          "ui_share": "75%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "Add an injectable issue workflow.",
+            "Open the lab issue with a crafted title and watch the workflow run it.",
+            "Fix the workflow by passing the value through `env:`.",
+            "Close and reopen the issue to run the fixed workflow."
+          ],
+          "done_when": "the fixed workflow prints the issue title as text.",
+          "cleanup": "close the lab issue."
+        },
+        {
+          "title": "Lab: Gate production behind an approval and attest the build",
+          "env": "github-ui",
+          "where": "GitHub UI and a Codespace",
+          "ui_share": "75%",
+          "minutes": 15,
+          "after_lesson": 5,
+          "steps": [
+            "Create a `production` environment with yourself as required reviewer.",
+            "Approve a deploy job from the run page.",
+            "Add `actions/attest-build-provenance` to the build job.",
+            "Run the release and read the attestation step."
+          ],
+          "done_when": "the run shows an approval and the build job created an attestation for `app.tar.gz`.",
+          "cleanup": "nothing; keep the environment and the latest artifact."
+        },
+        {
+          "title": "Lab: Verify the attestation and protect the workflow files",
+          "env": "github-ui",
+          "where": "GitHub UI and a Codespace",
+          "ui_share": "60%",
+          "minutes": 15,
+          "after_lesson": 6,
+          "steps": [
+            "In a Codespace, download the package with `gh run download`.",
+            "Verify it with `gh attestation verify` and see a changed file fail.",
+            "Add a CODEOWNERS entry for `.github/workflows/`.",
+            "Add a Dependabot entry for `github-actions`."
+          ],
+          "done_when": "attestation verification passes and the CODEOWNERS and Dependabot files are on `main`.",
+          "cleanup": "close the lab issue, delete the draft releases and stop the Codespace."
         }
       ]
     },
@@ -1477,18 +1730,32 @@
       },
       "labs": [
         {
-          "title": "Lab: Halve the minutes of a slow pipeline",
+          "title": "Lab: Measure a slow pipeline, then filter, cache and cancel",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "75%",
-          "minutes": 35,
+          "minutes": 15,
+          "after_lesson": 1,
           "steps": [
             "Fork the lab repo and record the total minutes of one full run from the run page.",
             "Add path filters so docs changes skip CI.",
-            "Add dependency caching and a concurrency group with `cancel-in-progress`.",
+            "Add dependency caching and a concurrency group with `cancel-in-progress`."
+          ],
+          "done_when": "your table has the baseline job minutes and the updated workflow runs green.",
+          "cleanup": "nothing; keep the fork and your table."
+        },
+        {
+          "title": "Lab: Narrow the matrix, shorten retention and compare minutes",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "75%",
+          "minutes": 15,
+          "after_lesson": 2,
+          "steps": [
             "Narrow the matrix to the versions you support and add `timeout-minutes` to each job.",
             "Set artifact retention to 7 days in the workflow and in repository settings.",
-            "Push a change and compare the new run's minutes with the first one."
+            "Push a change and compare the new run's minutes with the first one.",
+            "Push a docs-only commit and check that no run starts."
           ],
           "done_when": "the new run uses about half the minutes of the first, and a docs-only commit starts no run.",
           "cleanup": "none (the free tier covers it)."
