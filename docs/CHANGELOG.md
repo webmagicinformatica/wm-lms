@@ -2,6 +2,14 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 14 Dec 2026 (Short labs between lessons)
+
+- **Labs are short and sit between lessons** (P9-28, owner feedback): instead of one 25-90 minute lab at the end
+  of each section, a section now has 2 to 5 labs of 10-15 minutes, each right after the lesson it practises,
+  building on each other toward the same goal. The 7 written courses go from 70 long labs to 217 short ones;
+  final-project labs come in 5 parts after the project brief. The importer places labs by `after_lesson`, and
+  the generator writes future courses this way.
+
 ## 14 Dec 2026 (Six more courses written; videos queued)
 
 - Six courses written with the Claude API and live as **Coming soon** with full outlines, notes, quizzes and

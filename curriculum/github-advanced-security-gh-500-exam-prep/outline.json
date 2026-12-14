@@ -296,21 +296,49 @@
       },
       "labs": [
         {
-          "title": "Lab: Turn on GHAS features and tour the Security tab",
+          "title": "Lab: Fork the sample repository and turn on GHAS features",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "85%",
-          "minutes": 30,
+          "minutes": 12,
+          "after_lesson": 2,
           "steps": [
-            "Fork the course sample repository (a deliberately vulnerable Node.js API and Python service) as a public repository.",
-            "Settings, then Code security: enable the dependency graph, Dependabot alerts, secret scanning and push protection.",
-            "Enable CodeQL default setup and start the first scan.",
-            "From the Security tab, add a SECURITY.md security policy.",
-            "Enable private vulnerability reporting and draft a repository security advisory without publishing it.",
-            "When scans finish, count the open alerts per feature and note one example of each."
+            "Fork the course sample repository (a deliberately vulnerable Node.js API and Python service) as a public repository and enable Actions.",
+            "Settings, then Advanced Security: enable the dependency graph, Dependabot alerts, secret scanning and push protection.",
+            "Enable CodeQL default setup and start the first scan."
           ],
-          "done_when": "the Security tab shows Dependabot, code scanning and secret scanning alerts, a security policy and a draft advisory.",
-          "cleanup": "delete the draft advisory; keep the repository for later labs."
+          "done_when": "all four features show as on, CodeQL default setup is enabled and a CodeQL run has started.",
+          "cleanup": "nothing to remove; keep the repository and its settings for the next lab."
+        },
+        {
+          "title": "Lab: Add a security policy and count alerts in the Security tab",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "From the Security tab, add a SECURITY.md security policy.",
+            "When scans finish, open the Dependabot, code scanning and secret scanning alert pages.",
+            "Count the open alerts per feature and note one example of each in a table."
+          ],
+          "done_when": "the Security tab shows Dependabot, code scanning and secret scanning alerts and the security policy is enabled.",
+          "cleanup": "nothing to remove; keep the repository and leave every alert open."
+        },
+        {
+          "title": "Lab: Turn on private vulnerability reporting and draft an advisory",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 10,
+          "after_lesson": 6,
+          "steps": [
+            "Settings, then Advanced Security: enable private vulnerability reporting.",
+            "From Security, then Advisories, draft a repository security advisory for a SQL injection with CWE-89.",
+            "Read the draft's options without publishing it or requesting a CVE."
+          ],
+          "done_when": "private vulnerability reporting is enabled and the advisory is listed under Draft, unpublished.",
+          "cleanup": "delete or close the draft advisory; keep the repository for later labs."
         }
       ]
     },
@@ -417,21 +445,35 @@
       },
       "labs": [
         {
-          "title": "Lab: Catch, bypass and close a leaked secret",
+          "title": "Lab: Create a custom secret pattern and bypass push protection",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "85%",
-          "minutes": 30,
+          "minutes": 15,
+          "after_lesson": 4,
           "steps": [
-            "Settings, then Code security: define a custom pattern `wmi_[a-z0-9]{24}` and run a dry run against the repository.",
+            "Settings, then Advanced Security: define a custom pattern `wmi_[a-z0-9]{24}` and run a dry run against the repository.",
             "Publish the pattern and enable push protection for it.",
             "In the web editor, add a config file with a fake `wmi_` token, commit, and read the block message.",
-            "Bypass with the reason \"used in tests\", then find the alert and the bypass record.",
-            "Add `.github/secret_scanning.yml` that excludes `docs/`, commit a fake token there, and confirm no alert is raised.",
-            "Close the first alert as revoked with a comment and read the alert timeline."
+            "Bypass with the reason \"used in tests\", then find the alert and the bypass record."
+          ],
+          "done_when": "the pattern is published with push protection, and a closed alert shows the bypass record with the reason \"used in tests\".",
+          "cleanup": "remove nothing; keep the pattern, the file and the alert for the next lab."
+        },
+        {
+          "title": "Lab: Exclude a folder from secret scanning and close an alert as revoked",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 12,
+          "after_lesson": 5,
+          "steps": [
+            "Add `.github/secret_scanning.yml` that excludes `docs/`.",
+            "Commit a fake token under `docs/` and confirm no alert is raised.",
+            "Reopen the first alert, close it as revoked with a comment and read the alert timeline."
           ],
           "done_when": "the alert list shows one closed alert with reason revoked and its bypass record, and no alert for the excluded path.",
-          "cleanup": "delete the custom pattern and the fake tokens; no real secrets are used."
+          "cleanup": "delete the custom pattern, the fake token files and the exclusion file; no real secrets are used."
         }
       ]
     },
@@ -542,21 +584,64 @@
       },
       "labs": [
         {
-          "title": "Lab: Fix vulnerable dependencies and gate pull requests",
+          "title": "Lab: Find a transitive dependency and export an SBOM",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "75%",
-          "minutes": 35,
+          "minutes": 10,
+          "after_lesson": 2,
           "steps": [
-            "Insights, then Dependency graph: find a vulnerable transitive package and export the SBOM.",
-            "Open a Dependabot alert, read its advisory and generate a security update pull request.",
-            "Review and merge the pull request, and watch the alert close.",
-            "Add `.github/dependabot.yml` with weekly npm and github-actions updates and a group for minor and patch versions.",
-            "Add the dependency review workflow with `fail-on-severity: high` and one denied license.",
-            "Open a pull request that adds an old vulnerable package and read the failing check and its summary."
+            "Filter Dependabot alerts to transitive dependencies and note one package and its manifest.",
+            "Insights, then Dependency graph: find that package in the graph.",
+            "Export the SBOM and confirm the package is listed in it."
           ],
-          "done_when": "one alert is closed by a merged Dependabot pull request, version updates arrive grouped, and dependency review blocks the test pull request.",
-          "cleanup": "close the test pull request and delete its branch."
+          "done_when": "you have noted a vulnerable transitive package and an SPDX SBOM that includes it.",
+          "cleanup": "nothing to remove; delete the downloaded SBOM if you like."
+        },
+        {
+          "title": "Lab: Fix a vulnerable dependency with a Dependabot security update",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "75%",
+          "minutes": 10,
+          "after_lesson": 3,
+          "steps": [
+            "Open a Dependabot alert for a direct npm dependency and read its advisory.",
+            "Generate a security update pull request.",
+            "Review and merge the pull request, and watch the alert close."
+          ],
+          "done_when": "one alert is closed as fixed, linked to the merged Dependabot pull request.",
+          "cleanup": "delete Dependabot's branch after the merge."
+        },
+        {
+          "title": "Lab: Set up grouped Dependabot version updates",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "75%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "Add `.github/dependabot.yml` with weekly npm and github-actions updates and a group for minor and patch versions.",
+            "Check the Dependabot entries under Insights, then Dependency graph.",
+            "Find the grouped version update pull request."
+          ],
+          "done_when": "version updates arrive grouped in one npm-minor-and-patch pull request.",
+          "cleanup": "remove nothing; keep dependabot.yml and leave the pull requests open for now."
+        },
+        {
+          "title": "Lab: Block a vulnerable dependency with dependency review",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "75%",
+          "minutes": 15,
+          "after_lesson": 5,
+          "steps": [
+            "Add the dependency review workflow with `fail-on-severity: high` and one denied license.",
+            "Open a pull request that adds an old vulnerable package and read the failing check, comment and summary.",
+            "Add a ruleset that requires the dependency review check and see the merge blocked."
+          ],
+          "done_when": "dependency review fails on the test pull request and the ruleset blocks its merge.",
+          "cleanup": "close the test pull request, delete its branch and the ruleset; keep dependabot.yml and the workflow."
         }
       ]
     },
@@ -669,22 +754,50 @@
       },
       "labs": [
         {
-          "title": "Lab: Advanced setup, a blocked pull request and a third-party SARIF",
+          "title": "Lab: Switch CodeQL to advanced setup",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "70%",
-          "minutes": 40,
+          "minutes": 12,
+          "after_lesson": 3,
           "steps": [
-            "Settings, then Code security: switch CodeQL from default to advanced setup and commit the generated workflow.",
-            "Limit the matrix to `javascript-typescript` and `python` with `build-mode: none`.",
+            "Settings, then Advanced Security: switch CodeQL from default to advanced setup.",
+            "Read the generated workflow's triggers, permissions, matrix and CodeQL steps.",
+            "Limit the matrix to `javascript-typescript` and `python` with `build-mode: none`, commit and let it run."
+          ],
+          "done_when": "advanced setup is in place and the first CodeQL Advanced run on main is green.",
+          "cleanup": "nothing to remove; keep the workflow for the next lab."
+        },
+        {
+          "title": "Lab: Block a pull request with a CodeQL finding and fix it",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "70%",
+          "minutes": 18,
+          "after_lesson": 4,
+          "steps": [
             "Add a ruleset on `main` with the code scanning merge protection rule at high or higher.",
             "Open a pull request that adds a SQL injection to the sample API; read the annotation and the alert's data-flow path.",
-            "Generate a Copilot Autofix suggestion, review it, commit it and watch the check pass.",
-            "Add a job that uploads the course's sample SARIF file with `github/codeql-action/upload-sarif` and a `category`.",
+            "Generate a Copilot Autofix suggestion (or fix it by hand), review it, commit it and watch the check pass.",
+            "Merge the pull request."
+          ],
+          "done_when": "the pull request was blocked, then merged after the fix.",
+          "cleanup": "remove the ruleset and delete the test branch."
+        },
+        {
+          "title": "Lab: Upload a third-party SARIF file and dismiss a false positive",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "70%",
+          "minutes": 15,
+          "after_lesson": 5,
+          "steps": [
+            "Add the course's sample SARIF file on a branch.",
+            "Add a job that uploads it with `github/codeql-action/upload-sarif` and a `category`, then merge.",
             "Filter alerts by tool and dismiss one third-party alert as a false positive with a comment."
           ],
-          "done_when": "the pull request was blocked, then merged after the fix, and the alert list shows both CodeQL and third-party results.",
-          "cleanup": "remove the ruleset and delete the test branches."
+          "done_when": "the alert list shows both CodeQL and third-party results, and one third-party alert is dismissed with a comment.",
+          "cleanup": "delete the test branches; keep the workflow for the CodeQL CLI labs."
         }
       ]
     },
@@ -785,16 +898,43 @@
       },
       "labs": [
         {
-          "title": "Lab: The CodeQL CLI and a custom query",
+          "title": "Lab: Build a CodeQL database in a Codespace",
           "env": "codespaces",
           "where": "GitHub Codespaces",
           "ui_share": "60%",
-          "minutes": 40,
+          "minutes": 12,
+          "after_lesson": 1,
           "steps": [
             "Open the lab repository in a Codespace; the dev container includes the CodeQL CLI and the VS Code CodeQL extension.",
-            "Create a database for the Python service with `codeql database create --language=python`.",
-            "Analyze it with the security-extended suite to a SARIF file and open it in the SARIF viewer.",
-            "In the CodeQL extension, add the database and run the course's custom query that finds a hard-coded admin flag.",
+            "Check that the code the custom query looks for is present, and keep CodeQL output out of Git.",
+            "Create a database for the Python service with `codeql database create --language=python`."
+          ],
+          "done_when": "the CodeQL CLI prints its version and the Python database is created.",
+          "cleanup": "stop the Codespace but do not delete it; the next lab uses the database."
+        },
+        {
+          "title": "Lab: Analyze a CodeQL database and run a custom query",
+          "env": "codespaces",
+          "where": "GitHub Codespaces",
+          "ui_share": "60%",
+          "minutes": 15,
+          "after_lesson": 2,
+          "steps": [
+            "Analyze the database with the security-extended suite to a SARIF file and open it in the SARIF viewer.",
+            "Read the custom query that finds a hard-coded admin flag and install its pack dependencies.",
+            "In the CodeQL extension, add the database and run the custom query."
+          ],
+          "done_when": "the SARIF results are counted and the custom query returns the hard-coded admin flag.",
+          "cleanup": "keep the Codespace and the query files for the next lab."
+        },
+        {
+          "title": "Lab: Add a CodeQL config file and read the tool status page",
+          "env": "codespaces",
+          "where": "GitHub Codespaces",
+          "ui_share": "60%",
+          "minutes": 15,
+          "after_lesson": 3,
+          "steps": [
             "Add `codeql-config.yml` with the security-extended suite, the custom query and `paths-ignore` for tests, and reference it in the workflow.",
             "Push, then compare the alert count with the previous run in the Security tab.",
             "Open the tool status page and read the last run's configuration."
@@ -898,21 +1038,49 @@
       },
       "labs": [
         {
-          "title": "Lab: Triage alerts and report coverage",
+          "title": "Lab: Rank open alerts and export them to a CSV",
           "env": "codespaces",
           "where": "Codespaces plus GitHub UI",
           "ui_share": "60%",
-          "minutes": 35,
+          "minutes": 15,
+          "after_lesson": 1,
           "steps": [
             "In the Security tab, filter open alerts by severity and pick the three to fix first.",
-            "In a Codespace, list open code scanning and Dependabot alerts with `gh api` and filter them with jq into a short CSV.",
+            "Open a Codespace and sign the GitHub CLI in with the `security_events` scope.",
+            "List open code scanning and Dependabot alerts with `gh api` and filter them with jq into a short CSV."
+          ],
+          "done_when": "you have three ranked picks with reasons and a CSV that lists the open alerts.",
+          "cleanup": "stop the Codespace; keep it and the gh login for the next lab."
+        },
+        {
+          "title": "Lab: Dismiss an alert by API and check organization coverage",
+          "env": "codespaces",
+          "where": "Codespaces plus GitHub UI",
+          "ui_share": "60%",
+          "minutes": 18,
+          "after_lesson": 2,
+          "steps": [
             "Dismiss one code scanning alert through the API with a reason and a comment, then check the reason in the UI.",
             "Create a free organization and fork the lab repository into it.",
-            "Open security overview and read the risk and coverage views for the organization.",
-            "Add CODEOWNERS for `.github/workflows/` and add `github-actions` to dependabot.yml if it is missing."
+            "Open security overview and read the risk and coverage views for the organization."
           ],
-          "done_when": "the CSV lists the open alerts, the API dismissal shows in the UI, and security overview shows the organization's coverage.",
-          "cleanup": "stop the Codespace; keep the organization for the next lab."
+          "done_when": "the API dismissal shows in the UI and security overview shows the organization's coverage.",
+          "cleanup": "keep the Codespace, the organization and its fork."
+        },
+        {
+          "title": "Lab: Protect workflow files with CODEOWNERS and Dependabot",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 10,
+          "after_lesson": 4,
+          "steps": [
+            "Add CODEOWNERS for `.github/workflows/` and check it has no errors.",
+            "Add `github-actions` to dependabot.yml if it is missing.",
+            "Check the GitHub Actions entry under Insights, then Dependency graph."
+          ],
+          "done_when": "CODEOWNERS covers the workflow folder and Dependabot lists a GitHub Actions entry.",
+          "cleanup": "log gh out of the Codespace and stop it; keep the organization for the next lab."
         }
       ]
     },
@@ -1008,15 +1176,28 @@
       },
       "labs": [
         {
-          "title": "Lab: Roll out a security configuration in an organization",
+          "title": "Lab: Create a custom security configuration",
           "env": "github-ui",
           "where": "GitHub web UI",
           "ui_share": "85%",
-          "minutes": 30,
+          "minutes": 13,
+          "after_lesson": 2,
           "steps": [
             "In your free organization, open the code security configurations page and read the GitHub-recommended configuration.",
             "Create a custom configuration `wmi-baseline` with secret scanning, push protection, Dependabot alerts and security updates, and CodeQL default setup.",
-            "Create two new public repositories in the organization.",
+            "Create two new public repositories in the organization."
+          ],
+          "done_when": "wmi-baseline is saved and the organization has two test repositories.",
+          "cleanup": "remove nothing; the next lab applies the configuration."
+        },
+        {
+          "title": "Lab: Apply and enforce a security configuration across an organization",
+          "env": "github-ui",
+          "where": "GitHub web UI",
+          "ui_share": "85%",
+          "minutes": 17,
+          "after_lesson": 3,
+          "steps": [
             "Apply the configuration to all repositories, set it as the default for new ones and turn enforcement on.",
             "As a repository admin, try to turn off push protection and read the enforcement message.",
             "Check coverage in security overview and find the configuration change in the organization audit log."

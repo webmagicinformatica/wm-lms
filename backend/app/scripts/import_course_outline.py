@@ -10,7 +10,7 @@ What it does:
   structure is never replaced.
 - Sections are matched by title, lessons by section + lesson title, labs by title within the course, quizzes
   by "<section>: Section Quiz" and their questions by position, so re-running updates everything in place and
-  keeps ids (and so learner progress). Lesson order: lessons, then labs, then the quiz.
+  keeps ids (and so learner progress). Order: lessons, each lab right after the lesson it practises (`after_lesson`), then the quiz.
 - A lesson that already has a video keeps its video, type and length; only its notes are updated (and only
   when the bundle has real notes for it). A lesson marked "recorded" in the bundle (reused from a published
   course) is linked to that course's existing lesson, not copied.
@@ -413,6 +413,22 @@ async def _find_recorded(db, rf: dict) -> Lesson | None:
     )
 
 
+def _section_slots(spec: dict) -> dict[tuple[str, int], int]:
+    """Order numbers for a section's lessons and labs: each lab right after the lesson it practises
+    (`after_lesson`, 1-based); a lab without one (older bundles) goes after the last lesson."""
+    n = len(spec["lessons"])
+    labs = spec.get("labs", [])
+    after = []
+    for lab in labs:
+        a = lab.get("after_lesson")
+        after.append(a if isinstance(a, int) and not isinstance(a, bool) and 1 <= a <= n else n)
+    seq: list[tuple[str, int]] = [("lab", j) for j, a in enumerate(after) if a == 0]
+    for i in range(n):
+        seq.append(("lesson", i))
+        seq += [("lab", j) for j, a in enumerate(after) if a == i + 1]
+    return {k: pos for pos, k in enumerate(seq)}
+
+
 async def import_outline(slug: str, *, replace: bool = False, clear_progress: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print) -> dict:
     bundle = bundle if bundle is not None else load_bundle(slug)
     problems = check_bundle(bundle, slug)
@@ -510,8 +526,9 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 stats["sections new"] += 1
             section.order = s_order
             links = {link.lesson.title: link for link in section.lesson_links}
-            order = 0
-            for lspec in spec["lessons"]:
+            slots = _section_slots(spec)
+            for li, lspec in enumerate(spec["lessons"]):
+                order = slots[("lesson", li)]
                 link = links.pop(lspec["title"], None)
                 rf = lspec.get("reuse_from")
                 if link is None:
@@ -542,16 +559,18 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                         _fill_lesson(lesson, lspec)
                         stats["lessons updated"] += 1
                 link.order = order
-                order += 1
                 if lspec.get("key"):
                     mapping[lspec["key"]] = str(lesson.id)
+            order = len(slots)
             for title, link in links.items():
                 link.order = order
                 order += 1
                 stats["lessons not in the bundle (left in place)"] += 1
                 log(f"note: lesson {spec['title']!r} / {title!r} is not in the bundle; left in place (use --replace to remove it)")
 
-            for lab_spec in spec.get("labs", []):
+            bundle_labs = {lab_spec["title"] for lab_spec in spec.get("labs", [])}
+            for ki, lab_spec in enumerate(spec.get("labs", [])):
+                # a lab sits right after the lesson it practises (after_lesson)
                 attachment = labs_by_title.get(lab_spec["title"])
                 if attachment is None:
                     lab = Lab(instructor_id=owner_id, title=lab_spec["title"])
@@ -571,8 +590,14 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     lab.description = lab_spec["html"]
                     lab.duration_seconds = lab_spec["minutes"] * 60
                 attachment.section_id = section.id
-                attachment.order = order
-                order += 1
+                attachment.order = slots[("lab", ki)]
+            # labs of this section that are not in the bundle (renamed or dropped): after everything, before the quiz
+            for title, attachment in sorted(labs_by_title.items(), key=lambda kv: kv[1].order):
+                if attachment.section_id == section.id and title not in bundle_labs:
+                    attachment.order = order
+                    order += 1
+                    stats["labs not in the bundle (left in place)"] += 1
+                    log(f"note: lab {spec['title']!r} / {title!r} is not in the bundle; left in place (use --replace to remove it)")
 
             qspec = spec.get("quiz")
             if qspec:

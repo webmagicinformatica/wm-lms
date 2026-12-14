@@ -508,3 +508,49 @@ def test_lessons_and_labs_used_by_another_course_are_not_edited(blob):
                 await _cleanup(db, admin)
 
     run(go)
+
+
+def test_short_labs_sit_after_the_lesson_they_practise(blob):
+    """Owner, 14 Dec: lesson, lab, one or two lessons, lab. `after_lesson` places each lab; the quiz stays last."""
+    async def go():
+        from app.database import AsyncSessionLocal
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"imp-{uuid.uuid4().hex[:10]}"
+            try:
+                b = _bundle(slug, quiz=True)
+                s1 = b["sections"][0]
+                s1["lessons"].append({"key": f"{slug}.03", "ref": None, "title": "Third", "minutes": 4, "html": "<p>Third.</p>", "notes": False})
+                s1["labs"] = [
+                    {"key": "01-1", "title": "Lab: After welcome", "minutes": 10, "after_lesson": 1, "html": "<p>A.</p>", "full": True},
+                    {"key": "01-2", "title": "Lab: After third", "minutes": 12, "after_lesson": 3, "html": "<p>B.</p>", "full": True},
+                ]
+                await import_outline(slug, bundle=b, log=lambda *_: None)
+                c = await _structure(db, slug)
+                s = c.sections[0]
+                items = [(link.order, link.lesson.title) for link in s.lesson_links]
+                items += [(a.order, a.lab.title) for a in c.lab_attachments if a.section_id == s.id]
+                items += [(q.order, "quiz") for q in s.quiz_links]
+                assert [t for _, t in sorted(items)] == [
+                    "Welcome", "Lab: After welcome", "What CI and CD really mean", "Third", "Lab: After third", "quiz"]
+                assert len({o for o, _ in items}) == len(items)  # no two items share an order
+
+                # re-import without --replace after a lab was renamed: the old lab moves after everything, before the quiz
+                s1["labs"][0]["title"] = "Lab: Renamed"
+                logs: list[str] = []
+                await import_outline(slug, bundle=b, log=logs.append)
+                c = await _structure(db, slug)
+                s = c.sections[0]
+                items = [(link.order, link.lesson.title) for link in s.lesson_links]
+                items += [(a.order, a.lab.title) for a in c.lab_attachments if a.section_id == s.id]
+                items += [(q.order, "quiz") for q in s.quiz_links]
+                assert [t for _, t in sorted(items)] == [
+                    "Welcome", "Lab: Renamed", "What CI and CD really mean", "Third", "Lab: After third", "Lab: After welcome", "quiz"]
+                assert len({o for o, _ in items}) == len(items)
+                assert any("Lab: After welcome" in line and "not in the bundle" in line for line in logs)
+            finally:
+                await _cleanup(db, admin)
+
+    run(go)

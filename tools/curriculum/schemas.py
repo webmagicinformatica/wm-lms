@@ -39,6 +39,7 @@ LAB_SCHEMA = obj({
     "where": S,
     "ui_share": S,
     "minutes": I,
+    "after_lesson": I,
     "steps": SA,
     "done_when": S,
     "cleanup": S,

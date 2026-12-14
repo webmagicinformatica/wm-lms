@@ -116,7 +116,11 @@ class OutlineTests(unittest.TestCase):
         self.assertEqual(len(o["sections"]), 12)
         self.assertEqual(len(core.iter_lessons(o)), 62)
         self.assertTrue(all(len(s["quiz"]["focus"]) == 10 for s in o["sections"]))
-        self.assertEqual(sum(len(s["labs"]) for s in o["sections"]), 12)  # 11 labs + the capstone lab
+        self.assertEqual(sum(len(s["labs"]) for s in o["sections"]), 37)
+        for s in o["sections"]:
+            after = [lab["after_lesson"] for lab in s["labs"]]
+            self.assertEqual(after, sorted(after))
+            self.assertTrue(all(5 <= lab["minutes"] <= 20 for lab in s["labs"]))  # short labs (owner, 14 Dec): 32 + 5 capstone parts
         self.assertEqual(o["exam"]["code"], "GH-200")
         self.assertTrue(o["page"]["seo_title"])
 
@@ -210,7 +214,7 @@ class ReuseTests(TempTree):
     def test_quizzes_and_labs_are_planned_per_section(self):
         items = stages.plan_content(pilot())
         self.assertEqual(sum(1 for k, _ in items if k == "quiz"), 12)
-        self.assertEqual(sum(1 for k, _ in items if k == "lab"), 12)
+        self.assertEqual(sum(1 for k, _ in items if k == "lab"), 37)
         only = stages.plan_content(pilot(), only={"quiz:03", "lab:05-1"})
         self.assertEqual([s["item"] for _, s in only], ["quiz:03", "lab:05-1"])
 
@@ -327,7 +331,7 @@ class BundleTests(TempTree):
         rec = next(l for s in b["sections"] for l in s["lessons"] if l["key"] is None)
         self.assertEqual(rec["reuse_from"]["course"], "docker-zero-to-pro")
         lab = b["sections"][0]["labs"][0]
-        self.assertEqual(lab["title"], "Lab: Your first CI workflow from a starter template")
+        self.assertEqual(lab["title"], "Lab: Fork the sample app and add the Node.js starter workflow")
         self.assertIn("<h2>Clean up</h2>", lab["html"])
         self.assertEqual(b["page"]["seo_title"], pilot()["page"]["seo_title"])
 
@@ -494,7 +498,7 @@ class FakeClient:
         if call.kind == "quiz":
             n = 9 if not call.item.endswith("-retry") else 10
             return llm.Result(json.dumps({"questions": quiz(n)}), "end_turn", {})
-        title = "Lab: Your first CI workflow from a starter template"
+        title = "Lab: Fork the sample app and add the Node.js starter workflow"
         return llm.Result(f"# {title}\n\n## Steps\n\n1. Do it.\n\n## Check your work\n\nGreen run.\n\n## Clean up\n\nNothing to clean up.\n", "end_turn", {})
 
 
