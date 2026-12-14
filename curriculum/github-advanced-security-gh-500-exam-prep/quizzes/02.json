@@ -1,0 +1,116 @@
+{
+  "section": "GHAS features and the security model",
+  "title": "GHAS features and the security model: Section Quiz",
+  "questions": [
+    {
+      "question": "A maintainer has a public repository on a free personal account and wants to run CodeQL code scanning on every pull request. What do they need to buy first?",
+      "options": [
+        "An upgrade of the account to the GitHub Team plan",
+        "A GitHub Enterprise Cloud plan for the account owner",
+        "A GitHub Code Security licence for the repository",
+        "Nothing, because code scanning is free on public repositories"
+      ],
+      "correct_index": 3,
+      "explanation": "Code scanning, secret scanning, push protection, the dependency graph, Dependabot and dependency review are all free on public repositories. GitHub Code Security is the product for private and internal repositories, so a public repository does not need it."
+    },
+    {
+      "question": "Your company wants push protection to block leaked tokens in its private repositories. It does not need code scanning yet. Which product should it buy?",
+      "options": [
+        "GitHub Secret Protection",
+        "GitHub Enterprise Server",
+        "GitHub Copilot Business",
+        "GitHub Code Security"
+      ],
+      "correct_index": 0,
+      "explanation": "Secret scanning and push protection for private and internal repositories are part of GitHub Secret Protection. GitHub Code Security covers code scanning and dependency review, not secret scanning."
+    },
+    {
+      "question": "Priya recently pushed commits to five private repositories. All five have GitHub Secret Protection enabled. How many Secret Protection licences does she use?",
+      "options": [
+        "None, because licences are counted per repository",
+        "Two, one for each type of repository she uses",
+        "One, because each committer is counted once",
+        "Five, one for each repository"
+      ],
+      "correct_index": 2,
+      "explanation": "Licences are counted by unique active committer, so a person is counted once however many enabled repositories they commit to. Counting one licence per repository is the common mistake."
+    },
+    {
+      "question": "A developer is about to push a commit that contains a cloud access token. Which feature can stop the token before it reaches the repository on GitHub?",
+      "options": [
+        "Dependabot alerts",
+        "Push protection",
+        "Code scanning on pull requests",
+        "Secret scanning alerts"
+      ],
+      "correct_index": 1,
+      "explanation": "Push protection acts at push time and blocks the push, which is prevention. Secret scanning alerts are detection: they report a secret that is already in the repository's history."
+    },
+    {
+      "question": "A team lead wants one place that lists the Dependabot, code scanning and secret scanning alerts for a single repository. Where should they look?",
+      "options": [
+        "The repository's Insights tab",
+        "The repository's Actions tab",
+        "The repository's Security tab",
+        "The repository's Settings page"
+      ],
+      "correct_index": 2,
+      "explanation": "The Security tab collects each feature's alerts for the repository, along with the security policy and advisories. Settings is where you turn the features on, but it does not list the alerts."
+    },
+    {
+      "question": "You add a SECURITY.md file to the root of your repository. What does this file do?",
+      "options": [
+        "It tells people how to report a vulnerability to you",
+        "It sets which CodeQL queries run on each push",
+        "It blocks merges when an open alert is found",
+        "It turns on secret scanning for the repository"
+      ],
+      "correct_index": 0,
+      "explanation": "SECURITY.md is the repository's security policy. GitHub shows it in the Security tab so reporters know how to contact you, and it can say which versions you support. It does not enable or configure any scanning feature."
+    },
+    {
+      "question": "A developer with the read role on a repository finds a code scanning alert that they think is a false positive. They try to dismiss it. What happens?",
+      "options": [
+        "They cannot dismiss it, because dismissing needs write access or higher",
+        "The alert is dismissed, but only for their own view of the repository",
+        "The alert is marked pending until a repository admin approves it",
+        "The alert is dismissed and the repository admins are notified by email"
+      ],
+      "correct_index": 0,
+      "explanation": "Dismissing a code scanning alert needs at least write access to the repository, so the read role cannot do it. No approval queue lets a read user request a dismissal in its place."
+    },
+    {
+      "question": "An application security team must view and manage security alerts in every repository of your organization. They should not become organization owners. What should you do?",
+      "options": [
+        "Add the team to CODEOWNERS in every repository",
+        "Make the team owners and limit them by policy",
+        "Give the team the admin role on each repository",
+        "Assign the security manager role to the team"
+      ],
+      "correct_index": 3,
+      "explanation": "The security manager role is an organization-level role that lets a team manage security alerts and settings across all repositories without full owner rights. Giving admin on each repository grants far more than needed and has to be repeated for every new repository."
+    },
+    {
+      "question": "A researcher finds a remote code execution bug in your open source project. Your repository has private vulnerability reporting enabled. Why should they use it instead of opening an issue?",
+      "options": [
+        "Issues cannot include code samples or proof-of-concept steps",
+        "The report stays private between them and the maintainers",
+        "Only private reports can later be linked to a CVE identifier",
+        "Private reports are fixed by GitHub staff instead of maintainers"
+      ],
+      "correct_index": 1,
+      "explanation": "Private vulnerability reporting keeps the details between the reporter and the maintainers until a fix is ready, while a public issue shows the flaw to attackers straight away. The maintainers still fix the bug themselves, and GitHub does not do it for them."
+    },
+    {
+      "question": "A maintainer publishes a repository security advisory for their npm package, and GitHub reviews it into the GitHub Advisory Database. Which repositories then get a Dependabot alert?",
+      "options": [
+        "Only repositories that subscribed to the package's advisories",
+        "Repositories whose dependency graph has an affected version",
+        "Every repository that uses npm, whatever packages it uses",
+        "Every repository that has starred or forked the package"
+      ],
+      "correct_index": 1,
+      "explanation": "Dependabot compares reviewed advisories in the Advisory Database with each repository's dependency graph. It alerts only where an affected version is used. Repositories do not have to subscribe to a package to get these alerts."
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-35ddf728c816",
+  "course_slug": "github-advanced-security-gh-500-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep",
+  "lesson_title": "Rolling out GHAS: pilot, phases and developer adoption",
+  "course_title": "GitHub Advanced Security (GH-500) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Rolling out GHAS: pilot, phases and developer adoption | GitHub Advanced Security (GH-500) Exam Prep",
+    "description": "\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep\n\nBrand: WebMagic Informatica\n\n#WebMagicInformatica",
+    "tags": [
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "github-advanced-security-gh-500-exam-prep-ghas-rollout",
+    "title": "Rolling out GHAS: pilot, phases and developer adoption",
+    "subtitle": "A phased rollout that developers accept",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Imagine you turn on every security feature across two hundred repositories on a Monday. By Tuesday there are thousands of alerts, blocked pushes and failing checks, and developers want it all switched off."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The tools worked. The rollout didn't. Here's how to roll out GitHub Advanced Security in phases that developers accept."
+      },
+      {
+        "id": "w1",
+        "scene": "why",
+        "emo": "calm",
+        "text": "When people see too many alerts at once, they stop reading them. That's alert fatigue, and it undoes the work of the tools."
+      },
+      {
+        "id": "w2",
+        "scene": "why",
+        "emo": "calm",
+        "text": "So start with a pilot. Pick a few critical repositories that are active, important, and owned by teams willing to give honest feedback."
+      },
+      {
+        "id": "w3",
+        "scene": "why",
+        "emo": "calm",
+        "text": "The pilot shows you real alert volume, false positives, and whether CodeQL can build your compiled languages.",
+        "say": "The pilot shows you real alert volume, false positives, and whether code Q L can build your compiled languages."
+      },
+      {
+        "id": "w4",
+        "scene": "why",
+        "emo": "calm",
+        "text": "For private repositories, it also helps you estimate licence use, because licences are counted by active committers."
+      },
+      {
+        "id": "p1",
+        "scene": "phases",
+        "emo": "calm",
+        "text": "Phase one is secret scanning with push protection. A leaked secret can be used straight away, and provider patterns are high confidence, so alerts are rarely noise."
+      },
+      {
+        "id": "p2",
+        "scene": "phases",
+        "emo": "calm",
+        "text": "Push protection also stops new leaks at push time, so the backlog stops growing while you clean it up."
+      },
+      {
+        "id": "p3",
+        "scene": "phases",
+        "emo": "calm",
+        "text": "Phase two is Dependabot alerts and security updates. Many fixes are a version bump, and Dependabot opens the pull request for you."
+      },
+      {
+        "id": "p4",
+        "scene": "phases",
+        "emo": "calm",
+        "text": "Phase three is code scanning with CodeQL default setup. It needs no workflow file, but its findings need code changes and judgement, so it comes after the easier wins.",
+        "say": "Phase three is code scanning with code Q L default setup. It needs no workflow file, but its findings need code changes and judgement, so it comes after the easier wins."
+      },
+      {
+        "id": "p5",
+        "scene": "phases",
+        "emo": "calm",
+        "text": "Last comes merge protection, which turns findings into a gate on pull requests."
+      },
+      {
+        "id": "m1",
+        "scene": "merge",
+        "emo": "calm",
+        "text": "Merge protection is a ruleset on your default branch with the code scanning merge protection rule."
+      },
+      {
+        "id": "m2",
+        "scene": "merge",
+        "emo": "calm",
+        "text": "Start narrow. Block only critical alerts at first, so a merge is stopped only for the most serious problems."
+      },
+      {
+        "id": "m3",
+        "scene": "merge",
+        "emo": "calm",
+        "text": "As teams learn the tools, lower the threshold to high or higher, and apply it to the pilot repositories before everyone else."
+      },
+      {
+        "id": "d1",
+        "scene": "people",
+        "emo": "calm",
+        "text": "Tools don't change habits. People do. Name a security champion in each team, a developer who knows the tools and answers the first questions."
+      },
+      {
+        "id": "d2",
+        "scene": "people",
+        "emo": "calm",
+        "text": "Give short training sessions on reading an alert, following a data-flow path, and responding to a push protection block."
+      },
+      {
+        "id": "d3",
+        "scene": "people",
+        "emo": "calm",
+        "text": "Before each phase, announce what changes, when, and where to get help."
+      },
+      {
+        "id": "d4",
+        "scene": "people",
+        "emo": "calm",
+        "text": "And write down your bypass and dismissal rules, so decisions are consistent and stand up in an audit."
+      },
+      {
+        "id": "c1",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "Here's a short example policy. The first block covers push protection: which bypass reasons are allowed, and that a real secret is never pushed past the block."
+      },
+      {
+        "id": "c2",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "The second block covers dismissals. Every dismissal needs a reason and a comment, and won't fix needs a champion's approval."
+      },
+      {
+        "id": "c3",
+        "scene": "policy",
+        "emo": "calm",
+        "text": "The last block says who reviews these decisions, and how often. Keep it short enough that people actually read it."
+      },
+      {
+        "id": "s1",
+        "scene": "measure",
+        "emo": "calm",
+        "text": "To see progress, use security overview. The coverage view shows which repositories have each feature enabled, so you can watch coverage rise phase by phase."
+      },
+      {
+        "id": "s2",
+        "scene": "measure",
+        "emo": "calm",
+        "text": "The risk view shows open alerts by severity, so you can see whether the backlog is shrinking."
+      },
+      {
+        "id": "s3",
+        "scene": "measure",
+        "emo": "calm",
+        "text": "To avoid alert fatigue, stop new problems first. Fix what appears in pull requests, and start CodeQL with the default query suite.",
+        "say": "To avoid alert fatigue, stop new problems first. Fix what appears in pull requests, and start code Q L with the default query suite."
+      },
+      {
+        "id": "s4",
+        "scene": "measure",
+        "emo": "calm",
+        "text": "Then clear the older backlog in focused pushes, such as a security campaign, instead of handing every team a thousand alerts at once."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Your pilot is finished and you're ready to roll out across the organization. Which feature should come first?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Secret scanning with push protection. Leaked secrets can be used straight away, the alerts are high confidence, and push protection stops new leaks."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, start with a pilot on a few critical repositories, and learn from it."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Roll out secret scanning and push protection first, then Dependabot, then code scanning default setup, and add merge protection gradually."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Bring people along with champions, training and a written policy, and track coverage in security overview to keep alert fatigue down."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Next, we'll look at hardening the workflow files with CODEOWNERS, Dependabot for actions and code scanning.",
+        "say": "Next, we'll look at hardening the workflow files with code owners, Dependabot for actions and code scanning."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Rolling out GHAS: pilot, phases and developer adoption",
+        "items": [
+          "A phased rollout that developers accept"
+        ],
+        "cues": []
+      },
+      {
+        "id": "why",
+        "template": "bullets",
+        "title": "Why roll out in phases",
+        "items": [
+          "Too many alerts at once get **ignored**",
+          "Start with a **pilot** on critical repositories",
+          "Learn alert volume, false positives and **build** issues",
+          "Estimate **licence** use from active committers"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "fatigue",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "pilot",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "volume",
+            "action": "show"
+          },
+          {
+            "line": "w4",
+            "keyword": "licence",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "phases",
+        "template": "diagram",
+        "title": "The phase order",
+        "items": [
+          "Pilot -> Secret scanning: push protection on",
+          "Secret scanning -> Dependabot: alerts and security updates",
+          "Dependabot -> Code scanning: default setup",
+          "Code scanning -> Merge protection: add gradually"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "secret",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "Dependabot",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "code",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "merge",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "merge",
+        "template": "bullets",
+        "title": "Add merge protection gradually",
+        "items": [
+          "A **ruleset** with the code scanning merge rule",
+          "Block only **critical** alerts at first",
+          "**Lower** the threshold as teams learn",
+          "**Pilot** repositories before everyone else"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "ruleset",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "critical",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "lower",
+            "action": "show"
+          },
+          {
+            "line": "m3",
+            "keyword": "pilot",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "people",
+        "template": "bullets",
+        "title": "Bring developers along",
+        "items": [
+          "**Security champions** in each team",
+          "Short **training** on reading alerts",
+          "**Announce** each phase before it starts",
+          "A written **bypass and dismissal** policy"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "champion",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "training",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "announce",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "bypass",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "policy",
+        "template": "code",
+        "title": "A written policy in plain words",
+        "items": [
+          "Keep it **short**",
+          "Store it where **everyone** can read it"
+        ],
+        "code": "## Push protection bypass\n- Allowed reasons: used in tests, false positive\n- Real secrets: never bypass; revoke and rotate\n\n## Alert dismissals\n- Always choose a reason and add a comment\n- Won't fix needs approval from a security champion\n\n## Review\n- Security team reviews bypasses and dismissals monthly",
+        "language": "markdown",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "first",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "second",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "reviews",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "measure",
+        "template": "bullets",
+        "title": "Measure progress, avoid alert fatigue",
+        "items": [
+          "**Coverage** view: which features are on where",
+          "**Risk** view: open alerts by severity",
+          "Stop **new** problems in pull requests first",
+          "Clear the **backlog** in focused pushes"
+        ],
+        "cues": [
+          {
+            "line": "s1",
+            "keyword": "coverage",
+            "action": "show"
+          },
+          {
+            "line": "s2",
+            "keyword": "risk",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "new",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "backlog",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "Your pilot is finished. Which feature should you roll out first across the organization?",
+        "items": [
+          "Code scanning with merge protection",
+          "Secret scanning with push protection",
+          "Dependabot version updates",
+          "CodeQL with the security-extended suite"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Secret",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Start with a **pilot** on critical repositories",
+          "Secrets, then Dependabot, then **code scanning**",
+          "Champions, training and a **written policy**",
+          "Track **coverage** and avoid alert fatigue"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "pilot",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "secret",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "champions",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "coverage",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [
+          "Next: Hardening the workflow files"
+        ],
+        "cues": []
+      }
+    ]
+  }
+}

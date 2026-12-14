@@ -1,0 +1,453 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-eb52d9520db9",
+  "course_slug": "github-advanced-security-gh-500-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep",
+  "lesson_title": "Security advisories, private vulnerability reporting and the GitHub Advisory Database",
+  "course_title": "GitHub Advanced Security (GH-500) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "Security advisories, private vulnerability reporting and the GitHub Advisory Database",
+    "description": "You will understand how the GitHub Advisory Database is organised into GitHub-reviewed, unreviewed and malware advisories, and how GHSA and CVE identifiers relate. You will follow a repository security advisory from a private vulnerability report, through a fix in a temporary private fork and a CVE request, to publication. You will also see how a published advisory becomes Dependabot alerts in the repositories that depend on your package.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubSecurity #GHAS #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "GitHub repository security advisory",
+      "private vulnerability reporting",
+      "GitHub Advisory Database",
+      "GHSA identifier",
+      "CVE request GitHub",
+      "Dependabot alerts",
+      "GH-500 exam",
+      "GitHub Advanced Security",
+      "open source vulnerability disclosure",
+      "software supply chain security",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-advisories-and-private-reporting",
+    "title": "Security advisories, private vulnerability reporting and the GitHub Advisory Database",
+    "subtitle": "From a private report to a published advisory and Dependabot alerts",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Someone tells you that your open source library has a security hole. If they had opened a public issue instead, every attacker could read the details before you had a fix."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "So where should that report go, how do you fix the problem quietly, and how do the projects that use your library find out? Let's follow that path from a private report to a published advisory."
+      },
+      {
+        "id": "d1",
+        "scene": "database",
+        "emo": "calm",
+        "text": "Start with the place where the warnings live. The GitHub Advisory Database is a public list of known vulnerabilities and malware in open source packages."
+      },
+      {
+        "id": "d2",
+        "scene": "database",
+        "emo": "calm",
+        "text": "GitHub-reviewed advisories have been checked by GitHub and mapped to a package and its affected versions, in a supported ecosystem such as npm or Python's pip."
+      },
+      {
+        "id": "d3",
+        "scene": "database",
+        "emo": "calm",
+        "text": "Unreviewed advisories are imported automatically from the National Vulnerability Database. GitHub has not checked them, and they don't trigger Dependabot alerts."
+      },
+      {
+        "id": "d4",
+        "scene": "database",
+        "emo": "calm",
+        "text": "Malware advisories describe packages that are malicious on purpose, rather than code with an accidental bug. Check the current documentation for how Dependabot treats them."
+      },
+      {
+        "id": "i1",
+        "scene": "ids",
+        "emo": "calm",
+        "text": "Every advisory in the database gets a GHSA identifier. It starts with the letters GHSA, followed by three groups of four characters.",
+        "say": "Every advisory in the database gets a G H S A identifier. It starts with the letters G H S A, followed by three groups of four characters."
+      },
+      {
+        "id": "i2",
+        "scene": "ids",
+        "emo": "calm",
+        "text": "Many advisories also have a CVE identifier, short for Common Vulnerabilities and Exposures. A CVE starts with the letters CVE, then the year, then a number.",
+        "say": "Many advisories also have a C V E identifier, short for Common Vulnerabilities and Exposures. A C V E starts with the letters C V E, then the year, then a number."
+      },
+      {
+        "id": "i3",
+        "scene": "ids",
+        "emo": "calm",
+        "text": "CVEs are shared across the whole industry, so scanners and vendors can talk about the same flaw. One advisory can carry both identifiers.",
+        "say": "C V Es are shared across the whole industry, so scanners and vendors can talk about the same flaw. One advisory can carry both identifiers."
+      },
+      {
+        "id": "i4",
+        "scene": "ids",
+        "emo": "calm",
+        "text": "GitHub is a CVE Numbering Authority. That means it can assign a CVE to an advisory that you publish on GitHub.",
+        "say": "GitHub is a C V E Numbering Authority. That means it can assign a C V E to an advisory that you publish on GitHub."
+      },
+      {
+        "id": "l1",
+        "scene": "lifecycle",
+        "emo": "calm",
+        "text": "Now the maintainer's side. A repository security advisory lets you discuss, fix and publish a vulnerability in your own project. Admins and security managers can create one."
+      },
+      {
+        "id": "l2",
+        "scene": "lifecycle",
+        "emo": "calm",
+        "text": "You start with a draft. Only admins, security managers, the collaborators you add, and the reporter if there is one, can see it."
+      },
+      {
+        "id": "l3",
+        "scene": "lifecycle",
+        "emo": "calm",
+        "text": "From the draft, you can create a temporary private fork. You and your collaborators push the fix there, out of public view."
+      },
+      {
+        "id": "l4",
+        "scene": "lifecycle",
+        "emo": "calm",
+        "text": "When the fix is ready, you can request a CVE from the advisory. GitHub reviews the request before it assigns one.",
+        "say": "When the fix is ready, you can request a C V E from the advisory. GitHub reviews the request before it assigns one."
+      },
+      {
+        "id": "l5",
+        "scene": "lifecycle",
+        "emo": "calm",
+        "text": "Finally, you merge the fix and publish the advisory. It appears on your repository's Security tab for everyone, and you can credit the people who helped."
+      },
+      {
+        "id": "p1",
+        "scene": "reporting",
+        "emo": "calm",
+        "text": "But where does the first report come from? Without a private channel, a researcher may open a public issue, and the details are visible to anyone before a fix exists."
+      },
+      {
+        "id": "p2",
+        "scene": "reporting",
+        "emo": "calm",
+        "text": "Private vulnerability reporting fixes that. When you turn it on for a public repository, a Report a vulnerability button appears on the Security tab."
+      },
+      {
+        "id": "p3",
+        "scene": "reporting",
+        "emo": "calm",
+        "text": "The report becomes a draft advisory that only the reporter and the maintainers can see. You work on it like any other draft, and you can credit the reporter."
+      },
+      {
+        "id": "p4",
+        "scene": "reporting",
+        "emo": "calm",
+        "text": "You can turn it on for one repository in its settings, or for all public repositories in an organization."
+      },
+      {
+        "id": "f1",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Here's the full chain with an example. Say you maintain an npm package called octo-parser, and you publish an advisory for versions older than two point four.",
+        "cap": "Here's the full chain with an example. Say you maintain an npm package called octo-parser, and you publish an advisory for versions older than 2.4."
+      },
+      {
+        "id": "f2",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Because npm is a supported ecosystem, GitHub reviews your advisory and adds it to the Advisory Database as a GitHub-reviewed advisory, with a GHSA identifier.",
+        "say": "Because npm is a supported ecosystem, GitHub reviews your advisory and adds it to the Advisory Database as a GitHub-reviewed advisory, with a G H S A identifier."
+      },
+      {
+        "id": "f3",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "Next, GitHub compares the advisory with the dependency graph of every repository that has Dependabot alerts turned on."
+      },
+      {
+        "id": "f4",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "A project that depends on octo-parser version two point one gets a Dependabot alert, with your description, the severity and the patched version.",
+        "cap": "A project that depends on octo-parser version 2.1 gets a Dependabot alert, with your description, the severity and the patched version."
+      },
+      {
+        "id": "f5",
+        "scene": "flow",
+        "emo": "calm",
+        "text": "So your advisory is the data. Dependabot alerts in other people's repositories are built from it, and nothing goes out while it is still a draft."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A researcher finds a flaw in your public library and wants to tell you without warning attackers. What should you have turned on?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Private vulnerability reporting. The report becomes a draft advisory that only the reporter and the maintainers can see, so the fix is built before anything is public."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the Advisory Database holds GitHub-reviewed, unreviewed and malware advisories, and GitHub-reviewed ones are what drive Dependabot alerts."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Each advisory has a GHSA identifier, and often a CVE as well.",
+        "say": "Each advisory has a G H S A identifier, and often a C V E as well."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A repository advisory goes from a draft, to a fix in a temporary private fork, to an optional CVE request, to publication.",
+        "say": "A repository advisory goes from a draft, to a fix in a temporary private fork, to an optional C V E request, to publication."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And private vulnerability reporting keeps the first report out of public view."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before you need it, turn on private vulnerability reporting for one of your public repositories, and look at what a reporter would see."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "Security advisories and private vulnerability reporting",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "database",
+        "template": "bullets",
+        "title": "The GitHub Advisory Database",
+        "items": [
+          "A **public** list of known vulnerabilities",
+          "**GitHub-reviewed**: checked and mapped to packages",
+          "**Unreviewed**: imported from the NVD",
+          "**Malware**: packages malicious on purpose"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "public",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "checked",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "imported",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "malicious",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "ids",
+        "template": "bullets",
+        "title": "GHSA and CVE identifiers",
+        "items": [
+          "`GHSA-xxxx-xxxx-xxxx`: GitHub's own ID",
+          "`CVE-<year>-<number>`: industry-wide ID",
+          "One advisory can carry **both**",
+          "GitHub can **assign** CVEs"
+        ],
+        "cues": [
+          {
+            "line": "i1",
+            "keyword": "GHSA",
+            "action": "show"
+          },
+          {
+            "line": "i2",
+            "keyword": "CVE",
+            "action": "show"
+          },
+          {
+            "line": "i3",
+            "keyword": "both",
+            "action": "show"
+          },
+          {
+            "line": "i4",
+            "keyword": "assign",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "lifecycle",
+        "template": "diagram",
+        "title": "A repository security advisory",
+        "items": [
+          "Draft advisory",
+          "Draft advisory -> Temporary private fork: build the fix",
+          "Draft advisory -> CVE request: GitHub reviews",
+          "Draft advisory -> Published advisory: merge and publish"
+        ],
+        "cues": [
+          {
+            "line": "l2",
+            "keyword": "draft",
+            "action": "show"
+          },
+          {
+            "line": "l3",
+            "keyword": "fork",
+            "action": "show"
+          },
+          {
+            "line": "l4",
+            "keyword": "request",
+            "action": "show"
+          },
+          {
+            "line": "l5",
+            "keyword": "publish",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "reporting",
+        "template": "compare",
+        "title": "Private report vs public issue",
+        "items": [
+          "Public issue | Private vulnerability report",
+          "Visible to **everyone** | Visible to maintainers and reporter",
+          "Details out before a fix | Fix built in **private**",
+          "Separate from advisories | Becomes a **draft advisory**"
+        ],
+        "cues": [
+          {
+            "line": "p1",
+            "keyword": "visible",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "fixes",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "draft",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "flow",
+        "template": "diagram",
+        "title": "From advisory to Dependabot alert",
+        "items": [
+          "Published advisory -> Advisory Database: GitHub review",
+          "Advisory Database -> Dependency graph: match versions",
+          "Dependency graph -> Dependabot alert: octo-parser 2.1"
+        ],
+        "cues": [
+          {
+            "line": "f2",
+            "keyword": "reviews",
+            "action": "show"
+          },
+          {
+            "line": "f3",
+            "keyword": "compares",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "alert",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A researcher wants to report a flaw in your public library without warning attackers. What should you turn on?",
+        "items": [
+          "A public issue template for bugs",
+          "Private vulnerability reporting",
+          "Dependabot security updates",
+          "Secret scanning push protection"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Private",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "**GitHub-reviewed** advisories drive Dependabot alerts",
+          "Advisories have a **GHSA** ID, often a **CVE** too",
+          "Draft, private fork, CVE request, publish",
+          "Private reporting keeps the first report **private**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "Advisory",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "identifier",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "draft",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "reporting",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

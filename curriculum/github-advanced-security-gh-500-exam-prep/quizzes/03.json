@@ -1,0 +1,116 @@
+{
+  "section": "Secret scanning and push protection",
+  "title": "Secret scanning and push protection: Section Quiz",
+  "questions": [
+    {
+      "question": "A developer pastes a working API token into a comment on an issue. The repository has secret scanning turned on. What happens?",
+      "options": [
+        "Secret scanning finds it, because issues are scanned as well as code",
+        "Nothing, because secret scanning only reads files in commits",
+        "Nothing, until the token is copied into a file on the default branch",
+        "Push protection stops the comment from being posted to the issue"
+      ],
+      "correct_index": 0,
+      "explanation": "Secret scanning also looks beyond code: it scans the full Git history, issues, pull request text, discussions and wikis. Push protection acts on pushes and commits, so it does not block an issue comment."
+    },
+    {
+      "question": "A token from a supported provider is pushed to a public repository, and GitHub raises a partner alert. What does that mean?",
+      "options": [
+        "The alert appears in the repository's Security tab for maintainers to triage",
+        "The alert is sent only to the email address of the commit author",
+        "The alert is shown only to the organization's partner security team",
+        "The secret is reported to the provider that issued it, which can act on it"
+      ],
+      "correct_index": 3,
+      "explanation": "A partner alert is sent to the service provider that issued the secret, so the provider can take action such as revoking it. Alerts shown in the repository's Security tab are user alerts."
+    },
+    {
+      "question": "Push protection is on. A developer runs git push with a commit that contains a supported token. What happens?",
+      "options": [
+        "The push succeeds, and an open alert is created for someone to review later",
+        "The push is blocked, and the message shows the secret type and location",
+        "The push is blocked, and GitHub revokes the token with its provider",
+        "The push succeeds, but GitHub masks the token in the stored commit"
+      ],
+      "correct_index": 1,
+      "explanation": "Push protection stops the secret before it lands: the push is rejected and the message tells the developer what kind of secret was found and where. It does not revoke the token; revoking stays your job."
+    },
+    {
+      "question": "A developer bypasses a push protection block and picks the reason \"It's used in tests\". What follows?",
+      "options": [
+        "The push goes through, and no record is kept because the reason marks it safe",
+        "The push goes through, and only the developer gets an email about it",
+        "The push stays blocked until a repository admin approves the reason",
+        "The push goes through, the bypass is recorded, and admins are notified"
+      ],
+      "correct_index": 3,
+      "explanation": "A bypass lets the push through, but it is not silent: an alert and a bypass record are created, and repository admins, organization owners and security managers are notified. Waiting for approval only happens when delegated bypass is turned on."
+    },
+    {
+      "question": "Your security team wants to stop developers bypassing push protection on their own, but still allow exceptions after review. What should you set up?",
+      "options": [
+        "Delegated bypass, where chosen reviewers approve or deny bypass requests",
+        "A secret_scanning.yml file listing the paths where bypass is allowed",
+        "Turn off push protection and rely on secret scanning alerts instead",
+        "A custom pattern that excludes the secret types developers often bypass"
+      ],
+      "correct_index": 0,
+      "explanation": "With delegated bypass, a developer who is blocked submits a bypass request, and only the named reviewers can approve or deny it. A secret_scanning.yml file excludes paths from scanning; it does not control who may bypass."
+    },
+    {
+      "question": "You define the custom pattern wmi_[a-z0-9]{24} and run a dry run before publishing it. What does the dry run give you?",
+      "options": [
+        "A check with the token provider to confirm each match is still active",
+        "Alerts for every match, which you can close if the pattern is wrong",
+        "A sample of matches in the repository, without creating any alerts",
+        "A list of pushes the pattern would have blocked in recent weeks"
+      ],
+      "correct_index": 2,
+      "explanation": "A dry run shows you which strings the pattern would match so you can tune the expression, and it creates no alerts. Alerts only start once you publish the pattern."
+    },
+    {
+      "question": "A secret scanning alert shows the validity status \"active\". What does that tell you?",
+      "options": [
+        "The alert is still open and nobody has assigned or closed it yet",
+        "The provider confirmed the secret still works, so revoking it is urgent",
+        "The secret was found on the default branch rather than in old history",
+        "The secret matched its pattern with high confidence but may be test data"
+      ],
+      "correct_index": 1,
+      "explanation": "A validity check asks the provider whether the credential still works, and \"active\" means it does, so it is a live risk to fix first. Validity is not about pattern confidence or the alert's open or closed state."
+    },
+    {
+      "question": "You want secret scanning to stop raising alerts for fake tokens in the docs folder of a repository. Which change does that?",
+      "options": [
+        "Add a paths-ignore entry for docs/ to the CodeQL config file",
+        "Add docs/ to the .gitignore file so secret scanning skips that folder",
+        "Add paths-ignore for docs/** in .github/secret_scanning.yml",
+        "Add an ignore rule for docs/ to the .github/dependabot.yml file"
+      ],
+      "correct_index": 2,
+      "explanation": "Secret scanning reads its path exclusions from paths-ignore in .github/secret_scanning.yml. Adding docs/ to .gitignore would stop Git tracking new files there, which is not the same as excluding committed files from scanning."
+    },
+    {
+      "question": "A real cloud access key was pushed to the default branch two days ago. In which order should you respond?",
+      "options": [
+        "Revoke the key, issue and deploy a new one, then clean history if needed",
+        "Delete the file in a new commit, then close the alert as revoked",
+        "Make the repository private, then rotate the key at the next release",
+        "Clean the Git history first, then revoke the key and issue a new one"
+      ],
+      "correct_index": 0,
+      "explanation": "Revoke first so the leaked key stops working, rotate to a new key, and only then clean the history if needed. Cleaning history first leaves a working key exposed, and copies may already exist outside the repository."
+    },
+    {
+      "question": "You revoked a leaked key at the provider and deployed a replacement. Which closing reason should you choose for its alert?",
+      "options": [
+        "False positive",
+        "Revoked",
+        "Won't fix",
+        "Used in tests"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Revoked\" records that the secret was real and no longer works, which is what an auditor needs to see later. \"False positive\" is for matches that were never real secrets, so it would give a misleading record here."
+    }
+  ]
+}

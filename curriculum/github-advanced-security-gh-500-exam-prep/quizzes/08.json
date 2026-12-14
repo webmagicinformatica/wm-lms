@@ -1,0 +1,116 @@
+{
+  "section": "Configure GHAS for organizations and enterprises",
+  "title": "Configure GHAS for organizations and enterprises: Section Quiz",
+  "questions": [
+    {
+      "question": "Your company runs five organizations and wants one security baseline and one set of GHAS policies to apply across all of them. Which account setup supports this?",
+      "options": [
+        "An enterprise account that owns all five organizations",
+        "A personal account for the security lead, added as owner of each one",
+        "A team in one organization given admin rights over the other four",
+        "An organization account whose settings automatically reach the others"
+      ],
+      "correct_index": 0,
+      "explanation": "An enterprise account sits above its organizations, so enterprise policies and enterprise-level security configurations can cover all of them. An organization's settings apply only to its own repositories, so changing one organization does not reach the others."
+    },
+    {
+      "question": "Your security team wants a baseline named `wmi-baseline` that turns on exactly the features they chose. What should they do on the code security configurations page?",
+      "options": [
+        "Create a custom configuration and pick each setting",
+        "Apply the GitHub-recommended one, then change each repository",
+        "Copy the settings from one repository into the organization",
+        "Edit the GitHub-recommended configuration and rename it"
+      ],
+      "correct_index": 0,
+      "explanation": "A custom configuration lets you choose each setting and give the configuration your own name. The GitHub-recommended configuration is managed by GitHub, so you apply it as it is rather than editing it."
+    },
+    {
+      "question": "You applied `wmi-baseline` to all existing repositories. Next week a developer creates a new repository. What makes sure the new repository gets the same baseline without anyone acting?",
+      "options": [
+        "Ask repository admins to apply it after each one is created",
+        "Nothing more: applying to all repositories also covers new ones",
+        "Set `wmi-baseline` as the default for new repositories",
+        "Turn on enforcement, which also applies it to new repositories"
+      ],
+      "correct_index": 2,
+      "explanation": "Applying a configuration affects only the repositories selected at that moment, while setting it as the default for new repositories attaches it automatically when a repository is created. Enforcement stops admins from changing the settings but does not decide which repositories get the configuration."
+    },
+    {
+      "question": "`wmi-baseline` is applied with enforcement turned on. A repository admin opens the repository's settings and tries to turn off push protection. What happens?",
+      "options": [
+        "The change waits until an organization owner approves the request",
+        "The change is saved and the repository leaves the configuration",
+        "The change is saved and organization owners get an alert email",
+        "The change is blocked, and the admin sees an enforcement message"
+      ],
+      "correct_index": 3,
+      "explanation": "Enforcement means repository admins cannot change the settings the configuration controls, so the change is blocked with a message that the organization enforces it. Without enforcement, an admin could change the setting locally and the repository would drift from the baseline."
+    },
+    {
+      "question": "You plan to apply a configuration that turns on code scanning for twenty private repositories. Before you apply it, how do you judge the licence impact?",
+      "options": [
+        "Count the selected repositories, since each repository uses one licence seat",
+        "Skip the check, because licences are only counted after the first full scan",
+        "Check the apply step's estimate, which counts unique active committers",
+        "Count every organization member, since each member always uses one licence"
+      ],
+      "correct_index": 2,
+      "explanation": "Licences are counted by unique active committers to the repositories where the paid features are on, and the apply step shows the expected licence use before you confirm. Counting all members overstates use, because people who do not commit to those repositories do not consume a licence."
+    },
+    {
+      "question": "Your company runs GitHub Enterprise Server and has bought GHAS. Where does a site administrator first turn GHAS on for the instance?",
+      "options": [
+        "By adding the CodeQL action to one workflow in each organization",
+        "In the Management Console, after the GHAS licence is in place",
+        "In each repository's settings, with no instance-wide step needed",
+        "Through GitHub Connect, which turns GHAS on from GitHub.com"
+      ],
+      "correct_index": 1,
+      "explanation": "On GHES, GHAS is enabled for the whole instance in the Management Console, which needs a licence that includes GHAS. GitHub Connect links the server to GitHub.com for things such as Dependabot's advisory data, but it does not enable GHAS."
+    },
+    {
+      "question": "On GitHub Enterprise Server, GHAS is enabled, but the CodeQL jobs in a code scanning workflow stay queued and never start. What is most likely missing?",
+      "options": [
+        "A SECURITY.md file on the default branch",
+        "Self-hosted runners available to the repository",
+        "A GitHub Connect link to GitHub.com",
+        "Dependabot alerts turned on for the repository"
+      ],
+      "correct_index": 1,
+      "explanation": "Code scanning on GHES runs in GitHub Actions on self-hosted runners, so jobs wait in the queue until a runner can pick them up. GitHub Connect matters for Dependabot's advisory data, not for starting workflow jobs."
+    },
+    {
+      "question": "On GitHub Enterprise Server, the dependency graph lists a package with a well-known vulnerability, but Dependabot raises no alert. What should the administrator check first?",
+      "options": [
+        "That push protection is switched on at the enterprise policy level",
+        "That GitHub Connect is on and advisory data is syncing",
+        "That the repository has a SECURITY.md file on its default branch",
+        "That CodeQL default setup is enabled in that repository's settings"
+      ],
+      "correct_index": 1,
+      "explanation": "Dependabot alerts on GHES depend on advisory data synced from GitHub.com through GitHub Connect, so without the sync there is nothing to match the package against. CodeQL default setup analyses your own code and does not produce Dependabot alerts."
+    },
+    {
+      "question": "A public repository runs its CodeQL workflow on `pull_request` using a long-lived self-hosted runner inside your company network. What is the main risk?",
+      "options": [
+        "Each self-hosted runner uses one extra GHAS licence per job",
+        "The runner cannot upload SARIF results without a GitHub Connect link",
+        "Code scanning rejects results that come from self-hosted runners",
+        "A fork pull request can run untrusted code on that runner"
+      ],
+      "correct_index": 3,
+      "explanation": "A pull request from a fork can change what the workflow runs, so a persistent runner may execute an attacker's code that stays on the machine and can reach your network. Results from self-hosted runners are accepted normally; the safer pattern is ephemeral runners and not using self-hosted runners for fork pull requests on public repositories."
+    },
+    {
+      "question": "Push protection was turned off in one repository last week, and nobody remembers doing it. Where do you find who made the change and when?",
+      "options": [
+        "The organization audit log, filtered for the setting change",
+        "The repository's Security tab, under secret scanning alerts",
+        "The repository's Insights tab, under the dependency graph",
+        "The security overview coverage view for the organization"
+      ],
+      "correct_index": 0,
+      "explanation": "The audit log records who changed a setting, what changed and when. The security overview coverage view shows which repositories have a feature on right now, but not who turned it off."
+    }
+  ]
+}

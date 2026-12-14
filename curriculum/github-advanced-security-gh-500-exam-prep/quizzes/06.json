@@ -1,0 +1,116 @@
+{
+  "section": "CodeQL in depth",
+  "title": "CodeQL in depth: Section Quiz",
+  "questions": [
+    {
+      "question": "A teammate says CodeQL works by searching your source files with text patterns. You explain that it first builds a CodeQL database. What does that database contain?",
+      "options": [
+        "A copy of the Git history with commit and author metadata",
+        "The compiled binaries and build logs produced by the project",
+        "The list of alerts found by the previous analysis of the repository",
+        "A queryable relational model of the code built by an extractor"
+      ],
+      "correct_index": 3,
+      "explanation": "CodeQL treats code as data: an extractor turns the code into a database that QL queries can ask questions of. It does not store build binaries; the build is only used so the extractor can see compiled code."
+    },
+    {
+      "question": "Your repository has a Python service and a Java library, and you add both to a CodeQL advanced setup workflow. What should you expect during extraction?",
+      "options": [
+        "Neither language needs a build, so build modes are always ignored",
+        "Java extracts from source only; Python needs a manual build step",
+        "Python is read from source; Java needs a build or build mode none",
+        "Both languages must be built before CodeQL can extract any code"
+      ],
+      "correct_index": 2,
+      "explanation": "Interpreted languages such as Python are extracted directly from source, while compiled languages such as Java are extracted during a build or with build mode none. Saying both must be built is wrong because Python never needs a build."
+    },
+    {
+      "question": "In the sample API, a request parameter passes through an escaping function before it reaches a SQL query. CodeQL does not raise an alert for this path. What role does the escaping function play?",
+      "options": [
+        "A source that brings untrusted data into the program",
+        "A sanitizer that makes the data safe and ends the path",
+        "A sink where untrusted data becomes dangerous to use",
+        "A taint step that carries the data onward to the query"
+      ],
+      "correct_index": 1,
+      "explanation": "A sanitizer makes untrusted data safe, so taint tracking stops at it and no alert is raised. A taint step would carry the taint forward and the alert would still appear."
+    },
+    {
+      "question": "A CodeQL alert shows numbered steps that start at `req.query.id` and end at a database query call. What do these steps show you?",
+      "options": [
+        "How untrusted data moves from the source to the sink",
+        "The order in which the queries ran during the analysis",
+        "The call stack recorded when the application last crashed",
+        "The commits that introduced each line of the vulnerable code"
+      ],
+      "correct_index": 0,
+      "explanation": "A path-problem alert shows the data-flow path, step by step, from where untrusted data enters (the source) to where it is used dangerously (the sink). It is found by static analysis, not from a runtime call stack."
+    },
+    {
+      "question": "Your team wants CodeQL to run more security queries than the standard set, but does not want code quality and maintainability findings mixed in. Which query suite fits?",
+      "options": [
+        "The `security-extended` suite",
+        "The `default` suite",
+        "The `security-critical` suite",
+        "The `security-and-quality` suite"
+      ],
+      "correct_index": 0,
+      "explanation": "`security-extended` adds more security queries on top of `default`. `security-and-quality` also adds code quality queries, which the team wants to avoid."
+    },
+    {
+      "question": "For the Python service, your CodeQL config file has `queries: - uses: security-extended`, `packs: - my-org/custom-queries` and `paths-ignore: - tests`. What happens on the next analysis?",
+      "options": [
+        "The suite and the pack's queries run, and tests is skipped",
+        "Only files under tests are scanned, because the list limits scope",
+        "Only the pack's queries run, because packs replace the suite",
+        "The analysis fails, because packs and queries cannot be combined"
+      ],
+      "correct_index": 0,
+      "explanation": "The `queries` and `packs` keys add to each other, and `paths-ignore` excludes the listed paths from analysis of interpreted code such as Python. `paths-ignore` removes paths; it does not limit the scan to them."
+    },
+    {
+      "question": "You write a custom query that should show the data-flow steps in the alert and be ranked as critical, high, medium or low security severity. Which metadata should the query have?",
+      "options": [
+        "`@id path-problem` and `@security-severity high`",
+        "`@kind path-problem` and `@security-severity 8.1`",
+        "`@kind path-problem` and `@severity critical`",
+        "`@kind problem` and `@severity 8.1`"
+      ],
+      "correct_index": 1,
+      "explanation": "`@kind path-problem` makes the alert show data-flow steps, and `@security-severity` takes a numeric score that GitHub maps to critical, high, medium or low. `@severity` uses values such as error and warning, not security levels."
+    },
+    {
+      "question": "You want to run CodeQL from a terminal and see the results in the repository's Security tab. Which sequence of CodeQL CLI commands is correct?",
+      "options": [
+        "`codeql database init`, then `codeql query run`, then `codeql github upload-sarif`",
+        "`codeql database analyze`, then `codeql database create`, then `codeql github upload-results`",
+        "`codeql database create`, then `codeql database analyze`, then `codeql github upload-results`",
+        "`codeql database create`, then `codeql github upload-results`, then `codeql database analyze`"
+      ],
+      "correct_index": 2,
+      "explanation": "You first create the database, then analyze it to a SARIF file, then upload that SARIF to GitHub. You cannot analyze before a database exists, or upload results that have not been produced yet."
+    },
+    {
+      "question": "Your company builds a private repository in another CI system, not GitHub Actions. It wants to run the CodeQL CLI there and upload results to GitHub. What does it need?",
+      "options": [
+        "A public fork, because SARIF uploads only work on public repos",
+        "A GitHub-hosted runner, because the CLI only runs in Actions",
+        "No licence, because the CodeQL CLI is free for any code",
+        "A licence for code scanning that covers the private repository"
+      ],
+      "correct_index": 3,
+      "explanation": "The CodeQL CLI can run in any CI system, but using it on private code needs a licence for code scanning (GitHub Code Security). It is free only for public, open source code, so the no-licence option is wrong here."
+    },
+    {
+      "question": "An advanced setup workflow for a Java project fails at the autobuild step, because the project needs its own build script. What is a sensible fix?",
+      "options": [
+        "Change the query suite to `security-extended` to skip the build",
+        "Set the build mode to `manual` and add the project's build commands",
+        "Add the source folder to `paths-ignore` so it is not compiled",
+        "Remove `security-events: write` so the build step is skipped"
+      ],
+      "correct_index": 1,
+      "explanation": "When autobuild cannot build the project, build mode `manual` lets you run the real build commands (build mode `none` is another option for supported languages), and debug logging helps find the cause. Changing the query suite does not affect how the code is built."
+    }
+  ]
+}

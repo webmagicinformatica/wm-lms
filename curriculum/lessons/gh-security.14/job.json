@@ -1,0 +1,470 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-6fed1bb9f9c7",
+  "course_slug": "github-advanced-security-gh-500-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep",
+  "lesson_title": "The dependency graph: manifests, lock files, submission API and SBOM export",
+  "course_title": "GitHub Advanced Security (GH-500) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "The dependency graph: manifests, lock files, submission API and SBOM export",
+    "description": "See how GitHub builds a repository's dependency graph from manifests, lock files and workflow files, and why lock files reveal transitive dependencies. Learn when to use automatic dependency submission for Maven and Gradle or the dependency submission API for other build tools. Then export the graph as an SPDX SBOM from Insights or the REST API, and read the Dependents view.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubSecurity #SBOM #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "GitHub dependency graph",
+      "export SBOM from GitHub",
+      "SPDX SBOM",
+      "dependency submission API",
+      "automatic dependency submission",
+      "transitive dependencies",
+      "manifest and lock files",
+      "GH-500",
+      "GitHub Advanced Security",
+      "software supply chain security",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-dependency-graph-sbom",
+    "title": "The dependency graph: manifests, lock files, submission API and SBOM export",
+    "subtitle": "How GitHub learns what your code depends on, and how to export it",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Imagine a security advisory is published for a small logging package. Your team asks one question: do any of our repositories use it, even indirectly?"
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "To answer that, GitHub needs a list of everything your code depends on. That list is the dependency graph, and you'll see where it comes from and how to export it."
+      },
+      {
+        "id": "c1",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "The dependency graph is GitHub's record of the packages a repository uses, and the versions it uses."
+      },
+      {
+        "id": "c2",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "GitHub builds it by reading files that already sit in your repository, such as a package dot json for Node, or a requirements file for Python.",
+        "cap": "GitHub builds it by reading files that already sit in your repository, such as a package.json for Node, or a requirements file for Python."
+      },
+      {
+        "id": "c3",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "It also reads your GitHub Actions workflows, so the actions you call show up as dependencies too."
+      },
+      {
+        "id": "c4",
+        "scene": "concept",
+        "emo": "calm",
+        "text": "Other features rely on it. Dependabot alerts and dependency review both use the graph, so if a package is missing from it, they cannot warn you about it."
+      },
+      {
+        "id": "f1",
+        "scene": "files",
+        "emo": "calm",
+        "text": "There are two kinds of file to know. A manifest lists what you asked for, often as a version range, like a caret or a tilde in npm."
+      },
+      {
+        "id": "f2",
+        "scene": "files",
+        "emo": "calm",
+        "text": "A lock file records exactly what was installed: every package, at one exact version, including the packages your packages pull in."
+      },
+      {
+        "id": "f3",
+        "scene": "files",
+        "emo": "calm",
+        "text": "That difference matters. A package you list yourself is a direct dependency. A package pulled in by one of those is a transitive dependency."
+      },
+      {
+        "id": "f4",
+        "scene": "files",
+        "emo": "calm",
+        "text": "If a repository has only a manifest, GitHub may see your direct dependencies but miss many transitive ones. Commit your lock file, and the graph gets much more complete."
+      },
+      {
+        "id": "b1",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Some ecosystems do not keep a full lock file. With Maven and Gradle, the real list of versions is only worked out when the project builds."
+      },
+      {
+        "id": "b2",
+        "scene": "build",
+        "emo": "calm",
+        "text": "For those, you can turn on automatic dependency submission. It runs a build-time job on GitHub Actions and sends the resolved dependencies to the graph."
+      },
+      {
+        "id": "b3",
+        "scene": "build",
+        "emo": "calm",
+        "text": "For any other build tool, there's the dependency submission API. Your own pipeline sends a snapshot of the dependencies it resolved."
+      },
+      {
+        "id": "b4",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Either way, the submitted packages join the ones GitHub found in your files, and Dependabot alerts can then cover them."
+      },
+      {
+        "id": "b5",
+        "scene": "build",
+        "emo": "calm",
+        "text": "Automatic submission is a setting in the repository's security settings, and its job runs on Actions runners like any other workflow."
+      },
+      {
+        "id": "s1",
+        "scene": "sbom",
+        "emo": "calm",
+        "text": "Now a worked example. You have a Node repository with a lock file, and a customer asks for a software bill of materials, or SBOM.",
+        "say": "Now a worked example. You have a Node repository with a lock file, and a customer asks for a software bill of materials, or ess bom."
+      },
+      {
+        "id": "s2",
+        "scene": "sbom",
+        "emo": "calm",
+        "text": "In the browser, open the repository's Insights tab, choose Dependency graph, and select Export SBOM. GitHub downloads a JSON file in the SPDX format.",
+        "say": "In the browser, open the repository's Insights tab, choose Dependency graph, and select Export ess bom. GitHub downloads a Jason file in the S P D X format."
+      },
+      {
+        "id": "s3",
+        "scene": "sbom",
+        "emo": "calm",
+        "text": "To script it, call the REST API. With the GitHub CLI, one gh api command saves the same document to a file.",
+        "say": "To script it, call the REST A P I. With the GitHub C L I, one G H A P I command saves the same document to a file."
+      },
+      {
+        "id": "s4",
+        "scene": "sbom",
+        "emo": "calm",
+        "text": "Then jq counts the packages. Each one has a name, a version, and a package URL that tools can match against advisories.",
+        "say": "Then J Q counts the packages. Each one has a name, a version, and a package U R L that tools can match against advisories."
+      },
+      {
+        "id": "s5",
+        "scene": "sbom",
+        "emo": "calm",
+        "text": "Open the file and you'll see one entry per package, plus details about when and how the document was created."
+      },
+      {
+        "id": "d1",
+        "scene": "dependents",
+        "emo": "calm",
+        "text": "The graph also looks the other way. Next to the Dependencies tab, a Dependents tab lists the repositories and packages that use yours."
+      },
+      {
+        "id": "d2",
+        "scene": "dependents",
+        "emo": "calm",
+        "text": "This is most useful when you publish a library from a public repository. It shows who is affected when you ship a fix, or a breaking change."
+      },
+      {
+        "id": "x1",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "It helps to keep the two sources apart. Static detection reads manifests and lock files, with nothing to set up beyond the graph itself."
+      },
+      {
+        "id": "x2",
+        "scene": "contrast",
+        "emo": "calm",
+        "text": "Submission sees what the build really resolved, but it only stays current while the job or the API call keeps running."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. A Gradle project shows some packages in the dependency graph, but others only resolve when the build runs, so alerts miss them. What is the least-effort fix?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Turn on automatic dependency submission. It resolves dependencies during a build on GitHub Actions and adds them to the graph. A dependabot dot yml file controls update pull requests, not what the graph sees.",
+        "cap": "Turn on automatic dependency submission. It resolves dependencies during a build on GitHub Actions and adds them to the graph. A dependabot.yml file controls update pull requests, not what the graph sees.",
+        "say": "Turn on automatic dependency submission. It resolves dependencies during a build on GitHub Actions and adds them to the graph. A dependabot dot yammel file controls update pull requests, not what the graph sees."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, the dependency graph is built from manifests, lock files and workflows, and it feeds Dependabot and dependency review."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Lock files reveal transitive dependencies, the packages your packages bring in."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "For build-time dependencies, use automatic submission for Maven and Gradle, or the submission API for other tools."
+      },
+      {
+        "id": "r4",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "And you can export the whole graph as an SPDX SBOM, from Insights or the REST API.",
+        "say": "And you can export the whole graph as an S P D X ess bom, from Insights or the REST A P I."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a repository you own: commit a lock file, export the SBOM, and see how many packages you really depend on.",
+        "say": "Try it on a repository you own: commit a lock file, export the ess bom, and see how many packages you really depend on."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "The dependency graph: manifests, lock files, submission API and SBOM export",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "concept",
+        "template": "bullets",
+        "title": "What the dependency graph is",
+        "items": [
+          "A record of **packages** and **versions**",
+          "Read from **manifest** and **lock** files",
+          "Includes **actions** your workflows call",
+          "Feeds **Dependabot** and **dependency review**"
+        ],
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "packages",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "reading",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "workflows",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "Dependabot",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "files",
+        "template": "compare",
+        "title": "Manifests and lock files",
+        "items": [
+          "Manifest | Lock file",
+          "What you asked for | What was installed",
+          "Version ranges | Exact versions",
+          "Mostly direct dependencies | Direct and transitive"
+        ],
+        "cues": [
+          {
+            "line": "f1",
+            "keyword": "asked",
+            "action": "show"
+          },
+          {
+            "line": "f2",
+            "keyword": "exact",
+            "action": "show"
+          },
+          {
+            "line": "f4",
+            "keyword": "manifest",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "template": "diagram",
+        "title": "When the files are not enough",
+        "items": [
+          "Manifests and lock files -> Dependency graph",
+          "Maven or Gradle build -> Automatic submission -> Dependency graph",
+          "Other build tools -> Submission API -> Dependency graph",
+          "Dependency graph -> Dependabot alerts"
+        ],
+        "cues": [
+          {
+            "line": "b1",
+            "keyword": "lock",
+            "action": "show"
+          },
+          {
+            "line": "b2",
+            "keyword": "automatic",
+            "action": "show"
+          },
+          {
+            "line": "b3",
+            "keyword": "API",
+            "action": "show"
+          },
+          {
+            "line": "b4",
+            "keyword": "Dependabot",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "sbom",
+        "template": "code",
+        "title": "Export an SBOM",
+        "items": [
+          "**Insights > Dependency graph > Export SBOM**",
+          "Format: **SPDX** in JSON"
+        ],
+        "code": "# Export the SBOM for one repository\ngh api repos/my-org/octo-app/dependency-graph/sbom > sbom.json\n\n# Count the packages it lists\njq '.sbom.packages | length' sbom.json",
+        "language": "bash",
+        "cues": [
+          {
+            "line": "s3",
+            "keyword": "command",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "counts",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "dependents",
+        "template": "bullets",
+        "title": "Looking the other way: dependents",
+        "items": [
+          "**Dependencies**: what you use",
+          "**Dependents**: who uses you",
+          "Most useful for **public** libraries"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "Dependencies",
+            "action": "show"
+          },
+          {
+            "line": "d1",
+            "keyword": "Dependents",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "public",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "contrast",
+        "template": "compare",
+        "title": "Two sources for the graph",
+        "items": [
+          "Found in files | Submitted at build time",
+          "Reads manifests and lock files | Reports what the build resolved",
+          "No extra setup | Needs an Actions job or API call",
+          "Updates when files change | Current while the job runs"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "reads",
+            "action": "show"
+          },
+          {
+            "line": "x1",
+            "keyword": "nothing",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "current",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A Gradle project's alerts miss packages resolved at build time. What is the least-effort fix?",
+        "items": [
+          "Add a dependabot.yml entry for Gradle",
+          "Enable automatic dependency submission",
+          "Export an SBOM after every release",
+          "Upload the build log as an artifact"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "automatic",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Built from **manifests**, lock files and workflows",
+          "Lock files reveal **transitive** dependencies",
+          "Build-time: **automatic submission** or the API",
+          "Export as an **SPDX SBOM** from Insights or the API"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "manifests",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "transitive",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "submission",
+            "action": "show"
+          },
+          {
+            "line": "r4",
+            "keyword": "export",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

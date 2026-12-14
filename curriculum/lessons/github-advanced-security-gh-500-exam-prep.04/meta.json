@@ -1,0 +1,28 @@
+{
+  "key": "github-advanced-security-gh-500-exam-prep.04",
+  "title": "GH-500 question patterns and the traps to avoid",
+  "shared": false,
+  "first_course": "github-advanced-security-gh-500-exam-prep",
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-14",
+  "youtube_source": {
+    "summary": "GH-500 questions usually ask which feature, role, file or setting fits a scenario, and they often set similar features against each other. You will learn to tell apart Dependabot alerts, security updates and version updates, push protection and secret scanning, default and advanced CodeQL setup, and dependency review and Dependabot alerts. You will also see how phrases such as least effort and before the code is merged decide the answer, and how plan and licence questions are framed.",
+    "hashtags": [
+      "GH500",
+      "GitHubSecurity"
+    ],
+    "tags": [
+      "GH-500 exam questions",
+      "GH-500 exam tips",
+      "GitHub Advanced Security exam",
+      "push protection vs secret scanning",
+      "Dependabot alerts vs security updates",
+      "CodeQL default vs advanced setup",
+      "dependency review",
+      "GitHub Secret Protection",
+      "GitHub Code Security",
+      "GitHub certification",
+      "WebMagic Informatica"
+    ]
+  }
+}

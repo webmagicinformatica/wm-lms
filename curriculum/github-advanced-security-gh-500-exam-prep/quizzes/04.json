@@ -1,0 +1,116 @@
+{
+  "section": "Dependency management: dependency graph, Dependabot and dependency review",
+  "title": "Dependency management: dependency graph, Dependabot and dependency review: Section Quiz",
+  "questions": [
+    {
+      "question": "Your repository has a `package.json` and a `package-lock.json` committed on the default branch, and you have never run a build in GitHub Actions. How does the dependency graph learn which packages the project uses?",
+      "options": [
+        "It asks each developer's npm client to report installed packages",
+        "It parses the supported manifest and lock files committed to the repository",
+        "It reads the Actions build logs to see which packages were installed",
+        "It scans the `node_modules` folder of the deployed application"
+      ],
+      "correct_index": 1,
+      "explanation": "For supported ecosystems, the dependency graph is built by parsing the manifest and lock files in the repository, so no build is needed. Build logs are not a source. Build-time resolution only matters for tools that need dependency submission."
+    },
+    {
+      "question": "Dependabot raises an alert for a package that does not appear anywhere in your `package.json`. Your lock file shows that one of the libraries you list pulls the package in. What kind of dependency is the alert about?",
+      "options": [
+        "A false positive, because alerts cover only listed packages",
+        "A dev dependency that the graph reports only on request",
+        "A transitive dependency brought in by one of your direct dependencies",
+        "A peer dependency that must be added to the manifest by hand"
+      ],
+      "correct_index": 2,
+      "explanation": "A package that you do not list yourself but that arrives through a library you do list is a transitive dependency, and the dependency graph includes it when a lock file is present. It is not a false positive, because alerts cover transitive dependencies as well as direct ones."
+    },
+    {
+      "question": "A team builds with a tool whose dependencies are only resolved during the build, and the repository has no manifest or lock file that the dependency graph can parse. They still want Dependabot alerts for those dependencies. What should they do?",
+      "options": [
+        "Upload a SARIF file that lists every dependency the build used",
+        "Send the resolved dependencies from the build with the dependency submission API",
+        "Turn on Dependabot version updates for the build tool's ecosystem",
+        "List the dependencies in SECURITY.md so the graph can read them"
+      ],
+      "correct_index": 1,
+      "explanation": "The dependency submission API lets a build report dependencies that cannot be read from static files, and submitted dependencies then appear in the graph and can raise alerts. SARIF is a format for code scanning results, not for dependency data."
+    },
+    {
+      "question": "An auditor asks for a software bill of materials (SBOM) for one of your repositories. Where can you get one directly from GitHub, and in which format?",
+      "options": [
+        "From Settings > Code security, as a CSV of open alerts",
+        "From the Actions tab, as a workflow artifact named sbom",
+        "From Insights > Dependency graph, as an SPDX JSON file",
+        "From the Security tab, as a CycloneDX XML file"
+      ],
+      "correct_index": 2,
+      "explanation": "The Export SBOM option on the Insights > Dependency graph page produces an SPDX-format JSON file, and the REST API offers the same export. The Security tab lists alerts and does not export a CycloneDX SBOM."
+    },
+    {
+      "question": "Your team wants pull requests that keep every npm package on its newest release, even when the current version has no known vulnerability. Which Dependabot feature provides this?",
+      "options": [
+        "Dependabot version updates",
+        "Dependabot security updates",
+        "Dependency review",
+        "Dependabot alerts"
+      ],
+      "correct_index": 0,
+      "explanation": "Version updates, configured in `dependabot.yml`, open pull requests to move dependencies to newer versions whether or not a vulnerability exists. Security updates only open pull requests that fix a vulnerability raised by a Dependabot alert."
+    },
+    {
+      "question": "You want Dependabot to combine all minor and patch npm version updates into one weekly pull request, while major updates still arrive as separate pull requests. Which addition to the npm entry in `dependabot.yml` does this?",
+      "options": [
+        "`groups:` with `minor-and-patch:` and `update-types: [\"minor\", \"patch\"]`",
+        "`ignore:` with `update-types: [\"version-update:semver-major\"]`",
+        "`groups:` with `minor-and-patch:` and `dependency-type: \"minor-patch\"`",
+        "`open-pull-requests-limit: 1` under the npm entry"
+      ],
+      "correct_index": 0,
+      "explanation": "A group with `update-types` set to minor and patch puts those updates into one pull request and leaves major updates outside the group. An `ignore` rule for majors would stop major updates entirely instead of keeping them separate."
+    },
+    {
+      "question": "Dependabot version updates fail because they cannot reach your private npm registry. The registry token is stored as a GitHub Actions repository secret. What is the right fix?",
+      "options": [
+        "Store the token as a Dependabot secret and reference it in `registries`",
+        "Rename the Actions secret with a `DEPENDABOT_` prefix so it is shared",
+        "Add the registry token to `.github/secret_scanning.yml` as an allowed value",
+        "Commit an `.npmrc` file that contains the token to the default branch"
+      ],
+      "correct_index": 0,
+      "explanation": "Dependabot uses its own secrets store, separate from Actions secrets, and you reference those secrets from the `registries` section of `dependabot.yml`. Renaming an Actions secret does not make it available to Dependabot, and committing a token leaks it."
+    },
+    {
+      "question": "Your repository receives many Dependabot alerts for development-only npm dependencies that your team judges unlikely to be exploited. You want such alerts dismissed or snoozed automatically, both now and in future. What should you use?",
+      "options": [
+        "An `ignore` entry for those packages in `dependabot.yml`",
+        "A Dependabot auto-triage rule, either a GitHub preset or a custom rule",
+        "The `fail-on-scopes` option of the dependency review action",
+        "Turning off the dependency graph for development dependencies"
+      ],
+      "correct_index": 1,
+      "explanation": "Auto-triage rules dismiss or snooze Dependabot alerts that match criteria such as dependency scope, using GitHub presets or custom rules. An `ignore` entry in `dependabot.yml` controls which update pull requests are opened and does not dismiss alerts."
+    },
+    {
+      "question": "A dependency review workflow sets `fail-on-severity: high` and `allow-licenses: MIT, Apache-2.0`. A pull request adds a package that has a moderate vulnerability and is licensed under GPL-3.0. What happens to the check?",
+      "options": [
+        "It passes, because the vulnerability is below the high threshold",
+        "It fails, because any vulnerability fails when licences are set",
+        "It passes, but a Dependabot alert is opened for the licence",
+        "It fails, because the package licence is not in the allowed list"
+      ],
+      "correct_index": 3,
+      "explanation": "The severity rule alone would let a moderate vulnerability through, but the licence rule fails the check because GPL-3.0 is not on the allow list. The two rules are evaluated separately, and either one can fail the check."
+    },
+    {
+      "question": "A new advisory is published today for a package that was merged into your default branch months ago. Which feature tells you about it?",
+      "options": [
+        "Dependabot version updates, which open an alert pull request every week",
+        "Dependency review, which runs on a schedule against the default branch",
+        "Dependency review, which re-runs on the pull request that added the package",
+        "Dependabot alerts, which check the default branch against new advisories"
+      ],
+      "correct_index": 3,
+      "explanation": "Dependabot alerts compare the dependencies already on the default branch with the GitHub Advisory Database, including advisories published after the merge. Dependency review only checks the dependency changes in a pull request before it is merged, so it does not look back at code that is already merged."
+    }
+  ]
+}

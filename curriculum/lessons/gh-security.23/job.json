@@ -1,0 +1,485 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-786438a48ba2",
+  "course_slug": "github-advanced-security-gh-500-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep",
+  "lesson_title": "GHAS on GitHub Enterprise Server and enterprise policies",
+  "course_title": "GitHub Advanced Security (GH-500) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "GHAS on GitHub Enterprise Server and enterprise policies",
+    "description": "GitHub Advanced Security works on GitHub Enterprise Server, but you supply some pieces yourself: a licence enabled in the Management Console, GitHub Actions with self-hosted runners and the CodeQL action for code scanning, and GitHub Connect for Dependabot advisory data. You will also see how enterprise policies decide who may turn the features on, how active committers are counted, and how Enterprise Cloud, Enterprise Server and Enterprise Managed Users differ.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep\n\nBrand: WebMagic Informatica\n\n#GitHubAdvancedSecurity #GHES #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "GitHub Enterprise Server Advanced Security",
+      "GHES code scanning runners",
+      "GitHub Connect Dependabot",
+      "GitHub enterprise policies",
+      "active committers report",
+      "Enterprise Managed Users",
+      "GH-500 exam",
+      "GitHub Advanced Security",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-ghes-enterprise-policies",
+    "title": "GHAS on GitHub Enterprise Server and enterprise policies",
+    "subtitle": "What Advanced Security needs on your own server, and who decides where it runs",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your company runs GitHub on its own servers. A team turns on code scanning, the workflow starts, and then it waits in the queue. Nothing ever runs."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "The settings look right. What's missing is something the cloud version provides without asking. Let's see what Advanced Security needs when you host GitHub yourself, and how enterprise policies control it."
+      },
+      {
+        "id": "c1",
+        "scene": "server",
+        "emo": "calm",
+        "text": "GitHub Enterprise Server is the edition of GitHub that your organization installs and runs itself, in its own data centre or cloud account."
+      },
+      {
+        "id": "c2",
+        "scene": "server",
+        "emo": "calm",
+        "text": "That means you choose when to upgrade, and new security features reach you with each release, not continuously. Always check the documentation for your server version."
+      },
+      {
+        "id": "c3",
+        "scene": "server",
+        "emo": "calm",
+        "text": "It also means a site administrator, the person who manages the instance itself, has to switch the security features on before anyone can use them."
+      },
+      {
+        "id": "c4",
+        "scene": "server",
+        "emo": "calm",
+        "text": "And two things the cloud handles for you become your job: machines to run the scans, and a feed of vulnerability data from GitHub."
+      },
+      {
+        "id": "m1",
+        "scene": "console",
+        "emo": "calm",
+        "text": "The first step happens in the Management Console, the administration site for the instance. Its licence file must include the security features."
+      },
+      {
+        "id": "m2",
+        "scene": "console",
+        "emo": "calm",
+        "text": "Under the Security settings, the administrator selects the features to enable, such as secret scanning, code scanning and the dependency graph, then saves."
+      },
+      {
+        "id": "m3",
+        "scene": "console",
+        "emo": "calm",
+        "text": "Saving can restart services on the instance, and users may notice. So plan the change for a maintenance window."
+      },
+      {
+        "id": "m4",
+        "scene": "console",
+        "emo": "calm",
+        "text": "This only makes the features available. Organizations and repositories still turn them on, for example with security configurations."
+      },
+      {
+        "id": "k1",
+        "scene": "codescan",
+        "emo": "calm",
+        "text": "Code scanning with CodeQL runs as a GitHub Actions workflow, with default or advanced setup. So Actions must be enabled on the instance, and that needs external storage for logs and artifacts."
+      },
+      {
+        "id": "k2",
+        "scene": "codescan",
+        "emo": "calm",
+        "text": "Enterprise Server can't use GitHub-hosted runners. You register self-hosted runners, and until one is online, scanning jobs stay in the queue."
+      },
+      {
+        "id": "k3",
+        "scene": "codescan",
+        "emo": "calm",
+        "text": "Your server also ships with its own copy of the CodeQL action, tied to its release. For newer versions, use actions from GitHub dot com through GitHub Connect, or copy them in with the actions sync tool.",
+        "cap": "Your server also ships with its own copy of the CodeQL action, tied to its release. For newer versions, use actions from GitHub.com through GitHub Connect, or copy them in with the actions-sync tool."
+      },
+      {
+        "id": "k4",
+        "scene": "codescan",
+        "emo": "calm",
+        "text": "If you run CodeQL in another CI system instead, you can upload the results as SARIF. Code scanning still has to be enabled."
+      },
+      {
+        "id": "d1",
+        "scene": "dependabot",
+        "emo": "calm",
+        "text": "Dependabot alerts depend on the GitHub Advisory Database, which lives on GitHub dot com. Your server reaches it through GitHub Connect, a link to an Enterprise Cloud account.",
+        "cap": "Dependabot alerts depend on the GitHub Advisory Database, which lives on GitHub.com. Your server reaches it through GitHub Connect, a link to an Enterprise Cloud account."
+      },
+      {
+        "id": "d2",
+        "scene": "dependabot",
+        "emo": "calm",
+        "text": "An enterprise owner turns on GitHub Connect and its Dependabot option. The instance then downloads advisory data regularly. Your code is not sent to GitHub."
+      },
+      {
+        "id": "d3",
+        "scene": "dependabot",
+        "emo": "calm",
+        "text": "With the dependency graph enabled, the server matches that data against your manifests and raises Dependabot alerts."
+      },
+      {
+        "id": "d4",
+        "scene": "dependabot",
+        "emo": "calm",
+        "text": "Security updates and version updates go one step further. They run on GitHub Actions, using self-hosted runners set up for Dependabot, and open pull requests."
+      },
+      {
+        "id": "p1",
+        "scene": "policies",
+        "emo": "calm",
+        "text": "Above the organizations sits the enterprise account. An enterprise owner sets policies that every organization must follow."
+      },
+      {
+        "id": "p2",
+        "scene": "policies",
+        "emo": "calm",
+        "text": "For code security, a policy can allow the features in all organizations, in selected ones, or in none. It can also decide whether repository administrators may turn them on themselves."
+      },
+      {
+        "id": "p3",
+        "scene": "policies",
+        "emo": "calm",
+        "text": "The exact page names have changed over time, so check the documentation for your version."
+      },
+      {
+        "id": "p4",
+        "scene": "policies",
+        "emo": "calm",
+        "text": "Licences are counted by active committers: unique people whose commits were pushed to a repository with the features on, in the last ninety days. Each person counts once across the enterprise.",
+        "cap": "Licences are counted by active committers: unique people whose commits were pushed to a repository with the features on, in the last 90 days. Each person counts once across the enterprise."
+      },
+      {
+        "id": "p5",
+        "scene": "policies",
+        "emo": "calm",
+        "text": "From the enterprise licensing pages you can download the active committers report as a CSV file. Read it before you widen a rollout.",
+        "say": "From the enterprise licensing pages you can download the active committers report as a C S V file. Read it before you widen a rollout."
+      },
+      {
+        "id": "x1",
+        "scene": "deploy",
+        "emo": "calm",
+        "text": "Here's how the two deployments compare. Enterprise Cloud is hosted by GitHub. Enterprise Server is hosted by you."
+      },
+      {
+        "id": "x2",
+        "scene": "deploy",
+        "emo": "calm",
+        "text": "In the cloud you can use GitHub-hosted runners, and the advisory data is already there. On your server, you bring the runners and connect for the data."
+      },
+      {
+        "id": "x3",
+        "scene": "deploy",
+        "emo": "calm",
+        "text": "Cloud features arrive continuously, while server features arrive with upgrades."
+      },
+      {
+        "id": "x4",
+        "scene": "deploy",
+        "emo": "calm",
+        "text": "Enterprise Managed Users is not a third product. It's a mode of Enterprise Cloud where your identity provider controls the accounts, and members can't create public repositories. So most of these features need a licence there."
+      },
+      {
+        "id": "q1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. On Enterprise Server, Advanced Security is licensed and code scanning is enabled, but every CodeQL workflow stays queued. What is most likely missing?"
+      },
+      {
+        "id": "q2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Self-hosted runners. Enterprise Server can't use GitHub-hosted runners, so jobs wait until a runner picks them up. GitHub Connect matters for Dependabot data, not for running jobs."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, on Enterprise Server, a site administrator enables the features in the Management Console, with a licence that includes them."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Code scanning needs Actions, self-hosted runners and the CodeQL action, and Dependabot needs GitHub Connect for advisory data."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Enterprise policies decide who may turn the features on, and the active committers report shows your licence use."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Before any server rollout, check three things first: the licence, the runners, and GitHub Connect."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "GHAS on GitHub Enterprise Server and enterprise policies",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "server",
+        "template": "bullets",
+        "title": "What changes on your own server",
+        "items": [
+          "You choose **upgrades**; features come with them",
+          "A **site administrator** turns features on",
+          "You provide the **runners** for scans",
+          "Advisory data must be **synced** in"
+        ],
+        "cues": [
+          {
+            "line": "c2",
+            "keyword": "upgrade",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "administrator",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "machines",
+            "action": "show"
+          },
+          {
+            "line": "c4",
+            "keyword": "feed",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "console",
+        "template": "diagram",
+        "title": "Turning it on in the Management Console",
+        "items": [
+          "Licence file -> Management Console",
+          "Management Console -> Security features: select and save",
+          "Security features -> Organizations and repos: turn on"
+        ],
+        "cues": [
+          {
+            "line": "m1",
+            "keyword": "licence",
+            "action": "show"
+          },
+          {
+            "line": "m2",
+            "keyword": "selects",
+            "action": "show"
+          },
+          {
+            "line": "m4",
+            "keyword": "Organizations",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "codescan",
+        "template": "bullets",
+        "title": "What code scanning needs on the server",
+        "items": [
+          "**GitHub Actions** enabled on the instance",
+          "**Self-hosted runners** online",
+          "The **CodeQL action** available on the server"
+        ],
+        "cues": [
+          {
+            "line": "k1",
+            "keyword": "Actions",
+            "action": "show"
+          },
+          {
+            "line": "k2",
+            "keyword": "register",
+            "action": "show"
+          },
+          {
+            "line": "k3",
+            "keyword": "copy",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "dependabot",
+        "template": "diagram",
+        "title": "Dependabot and GitHub Connect",
+        "items": [
+          "Advisory Database -> GitHub Connect",
+          "GitHub Connect -> Your server: advisory data",
+          "Your server -> Dependabot alerts",
+          "Dependabot runners -> Update pull requests"
+        ],
+        "cues": [
+          {
+            "line": "d1",
+            "keyword": "Advisory",
+            "action": "show"
+          },
+          {
+            "line": "d2",
+            "keyword": "downloads",
+            "action": "show"
+          },
+          {
+            "line": "d3",
+            "keyword": "raises",
+            "action": "show"
+          },
+          {
+            "line": "d4",
+            "keyword": "runners",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "policies",
+        "template": "bullets",
+        "title": "Enterprise policies and licences",
+        "items": [
+          "Allow features in **all, selected** or no organizations",
+          "Optionally let **repository admins** turn them on",
+          "The **active committers** report shows licence use"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "selected",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "administrators",
+            "action": "show"
+          },
+          {
+            "line": "p5",
+            "keyword": "report",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "deploy",
+        "template": "compare",
+        "title": "Cloud, Server and managed users",
+        "items": [
+          "Enterprise Cloud | Enterprise Server",
+          "Hosted by GitHub | Hosted by you",
+          "GitHub-hosted or self-hosted runners | Self-hosted runners only",
+          "Advisory data built in | Advisory data via GitHub Connect",
+          "Features arrive continuously | Features arrive with upgrades"
+        ],
+        "cues": [
+          {
+            "line": "x1",
+            "keyword": "hosted",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "runners",
+            "action": "show"
+          },
+          {
+            "line": "x2",
+            "keyword": "data",
+            "action": "show"
+          },
+          {
+            "line": "x3",
+            "keyword": "continuously",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "On GHES, CodeQL workflows stay queued and never start. What is most likely missing?",
+        "items": [
+          "Self-hosted runners for the jobs",
+          "A GitHub Connect advisory sync",
+          "A SECURITY.md policy file",
+          "The active committers report"
+        ],
+        "answer": "A",
+        "cues": [
+          {
+            "line": "q2",
+            "keyword": "Self",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "A **site administrator** enables features in the Management Console",
+          "Code scanning needs **Actions**, runners and the CodeQL action",
+          "Dependabot needs **GitHub Connect** for advisory data",
+          "**Policies** decide who may enable; the committers report shows licence use"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "Management",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Code",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "Dependabot",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "policies",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}

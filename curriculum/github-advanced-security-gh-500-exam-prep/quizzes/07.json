@@ -1,0 +1,116 @@
+{
+  "section": "Best practices, results and corrective measures",
+  "title": "Best practices, results and corrective measures: Section Quiz",
+  "questions": [
+    {
+      "question": "Two open Dependabot alerts in your repository have the same high CVSS score. One of them has a much higher EPSS score than the other. You can only fix one this week. Which should you fix first?",
+      "options": [
+        "The one with the lower EPSS score, because it has had less public attention",
+        "The one with the higher EPSS score, because it is more likely to be exploited",
+        "Either one, because EPSS only measures how much damage an exploit could cause",
+        "Neither yet, because EPSS scores only apply to code scanning alerts"
+      ],
+      "correct_index": 1,
+      "explanation": "CVSS describes how severe a vulnerability is, while EPSS estimates how likely it is to be exploited, so with equal CVSS the higher EPSS alert is the more urgent one. EPSS does not measure damage; that is what CVSS describes."
+    },
+    {
+      "question": "A Dependabot alert flags a package your build uses, but your code never calls the vulnerable function and no patched version exists yet. Your team reviews it and agrees there is no real exposure. What is the best action?",
+      "options": [
+        "Dismiss it as inaccurate, since the package version is not really affected",
+        "Turn off Dependabot alerts for the repository until a patch is available",
+        "Leave it open with no note until a patched version is finally released",
+        "Dismiss it with the reason that the vulnerable code is not used, plus a comment"
+      ],
+      "correct_index": 3,
+      "explanation": "The alert is accurate but the vulnerable code is not reachable, so dismissing it with that reason and a comment records a clear, reviewable decision. Choosing 'inaccurate' would be wrong because the package version really is vulnerable."
+    },
+    {
+      "question": "Six months after a release, an auditor asks why a critical code scanning alert was closed without a code change. Where does the answer come from?",
+      "options": [
+        "The code scanning check on the latest pull request to the default branch",
+        "The SARIF file uploaded by the most recent scheduled analysis",
+        "The dismissal reason, comment and dismisser recorded on the alert",
+        "The workflow log from the CodeQL run that first found the alert"
+      ],
+      "correct_index": 2,
+      "explanation": "When an alert is dismissed, its reason, comment, the person who dismissed it and the time are stored with the alert, which is what makes dismissals auditable. Workflow logs and SARIF files describe the analysis, not the decision to close the alert."
+    },
+    {
+      "question": "You are working in a Codespace and want to list the open code scanning alerts for the repository my-org/octo-app with the GitHub CLI. Which command does this?",
+      "options": [
+        "gh api 'repos/my-org/octo-app/security/alerts?state=open'",
+        "gh api 'repos/my-org/octo-app/code-scanning/alerts?state=open'",
+        "gh api 'repos/my-org/octo-app/secret-scanning/alerts?state=open'",
+        "gh api 'repos/my-org/octo-app/dependabot/alerts?state=open'"
+      ],
+      "correct_index": 1,
+      "explanation": "Code scanning alerts are listed from the repository's code-scanning/alerts endpoint, filtered here to open alerts. The dependabot and secret-scanning endpoints are real but return alerts from other features."
+    },
+    {
+      "question": "Your security team wants new code scanning alerts sent to its SIEM as soon as they are created, without polling the API. What should you set up?",
+      "options": [
+        "The email digest for security alerts, sent to the whole team",
+        "A weekly security campaign that lists the newly opened alerts",
+        "A nightly scheduled workflow that exports all alerts to a CSV file",
+        "A webhook that subscribes to code scanning alert events"
+      ],
+      "correct_index": 3,
+      "explanation": "A webhook sends an event to your endpoint when an alert is created or changes, so the SIEM receives it as it happens. A scheduled export still works by polling and only delivers alerts once a night."
+    },
+    {
+      "question": "A security lead asks which repositories in the organization do not have secret scanning enabled yet. Which part of security overview answers this most directly?",
+      "options": [
+        "Each repository's Security tab, checked one repository at a time",
+        "The coverage view, which shows the enabled features per repository",
+        "The risk view, which ranks repositories by their open alert counts",
+        "The organization audit log, filtered on repository settings events"
+      ],
+      "correct_index": 1,
+      "explanation": "The coverage view shows which security features are enabled on each repository, so gaps are easy to find. The risk view focuses on open alerts, not on whether a feature is turned on."
+    },
+    {
+      "question": "You are planning the first phase of a GHAS rollout for an organization with many repositories. Which first phase follows the recommended approach?",
+      "options": [
+        "Advanced CodeQL setup with custom queries across the whole organization",
+        "Code scanning merge protection on every repository at the same time",
+        "Secret scanning and push protection on a few critical repositories",
+        "Dependabot version updates on all repositories, with secrets added later"
+      ],
+      "correct_index": 2,
+      "explanation": "A rollout starts with a pilot on a few critical repositories and turns on secret scanning and push protection first, then Dependabot, then code scanning default setup, adding merge protection gradually. Blocking merges everywhere at once is the kind of start that drives developers away."
+    },
+    {
+      "question": "After turning on code scanning, developers start ignoring alerts because hundreds of low-severity findings appear on every pull request. Which change best reduces this alert fatigue?",
+      "options": [
+        "Gate merges only on high or higher and tighten the threshold later",
+        "Block merges on every severity, including notes, from the first day",
+        "Email every new alert to all developers in the organization each day",
+        "Turn off code scanning entirely until the old alert backlog is cleared"
+      ],
+      "correct_index": 0,
+      "explanation": "Starting merge protection at a high threshold keeps attention on the findings that matter, and the threshold can be tightened as the backlog shrinks. Blocking on every severity at once adds noise and makes the fatigue worse."
+    },
+    {
+      "question": "You add the line `/.github/workflows/ @my-org/security-team` to CODEOWNERS, but a developer still merges a workflow change without the security team's approval. What is missing?",
+      "options": [
+        "A branch rule on main that requires review from code owners",
+        "Listing every workflow file by name instead of the whole folder",
+        "Moving the CODEOWNERS file out of .github/ into the repository root",
+        "Giving the security team the admin role on the repository"
+      ],
+      "correct_index": 0,
+      "explanation": "CODEOWNERS only requests reviews from the listed owners; a branch protection rule or ruleset that requires code owner review is what blocks the merge. CODEOWNERS works from the .github/ folder, so moving it changes nothing."
+    },
+    {
+      "question": "Your dependabot.yml only has an npm entry, and your workflows still use old versions of several actions. What should you add so Dependabot keeps the actions up to date?",
+      "options": [
+        "An entry with package-ecosystem: github-actions and directory: /",
+        "An entry with package-ecosystem: actions and directory: /",
+        "An entry with package-ecosystem: npm and directory: /.github/workflows",
+        "A second dependabot.yml file saved inside .github/workflows/"
+      ],
+      "correct_index": 0,
+      "explanation": "Dependabot updates the actions used in your workflow files through an entry with the github-actions ecosystem and the directory set to /. There is no ecosystem called actions, so that entry would not work."
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "lesson_id": "00000000-0000-4000-8000-617e8a06e5b4",
+  "course_slug": "github-advanced-security-gh-500-exam-prep",
+  "course_url": "https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep",
+  "lesson_title": "CodeQL configuration files, query packs and custom queries",
+  "course_title": "GitHub Advanced Security (GH-500) Exam Prep",
+  "brand": "WebMagic Informatica",
+  "voice": "kokoro:am_fenrir",
+  "youtube": {
+    "title": "CodeQL configuration files, query packs and custom queries",
+    "description": "You will see how the three CodeQL query suites differ and how a configuration file controls which queries run and which folders are scanned. You will also learn how query packs and model packs are shared and used, and how to read a short custom CodeQL query from its metadata to its select clause.\n\nFull course on WebMagic Informatica: https://webmagicinformatica.com/courses/github-advanced-security-gh-500-exam-prep\n\nBrand: WebMagic Informatica\n\n#CodeQL #CodeScanning #DevSecOps #WebMagicInformatica",
+    "tags": [
+      "CodeQL configuration file",
+      "CodeQL custom query",
+      "CodeQL query packs",
+      "CodeQL model packs",
+      "security-extended query suite",
+      "paths-ignore CodeQL",
+      "code scanning",
+      "GitHub Advanced Security",
+      "GH-500",
+      "DevSecOps",
+      "WebMagic Informatica"
+    ]
+  },
+  "script": {
+    "id": "gh-security-codeql-config-packs-queries",
+    "title": "CodeQL configuration files, query packs and custom queries",
+    "subtitle": "Change what CodeQL scans, which queries it runs, and read a query of your own",
+    "lines": [
+      {
+        "id": "t1",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Your CodeQL scans finish clean. But your project uses an in-house web framework, and you suspect a few risky patterns are slipping through."
+      },
+      {
+        "id": "t2",
+        "scene": "title",
+        "emo": "warm",
+        "text": "Or the opposite happens: a tests folder floods you with alerts nobody will fix. Both problems have the same answer, a configuration file, and sometimes a query of your own."
+      },
+      {
+        "id": "s1",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "Start with what CodeQL runs. Queries are grouped into suites, and there are three built-in suites you should know by name."
+      },
+      {
+        "id": "s2",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "The default suite holds high precision queries, so it raises few false positives. It's what code scanning runs unless you ask for more."
+      },
+      {
+        "id": "s3",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "Security extended adds more security queries, some with slightly lower precision or severity. You get wider coverage and a little more noise."
+      },
+      {
+        "id": "s4",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "Security and quality takes everything in security extended and adds maintainability and reliability checks."
+      },
+      {
+        "id": "s5",
+        "scene": "suites",
+        "emo": "calm",
+        "text": "With default setup, you simply pick Default or Extended in the settings. For anything finer, you need advanced setup and a configuration file."
+      },
+      {
+        "id": "c1",
+        "scene": "config",
+        "emo": "calm",
+        "text": "A configuration file is a short YAML file, usually kept in the dot github slash codeql folder. The queries key picks a suite, or points to single queries.",
+        "cap": "A configuration file is a short YAML file, usually kept in the .github/codeql folder. The queries key picks a suite, or points to single queries."
+      },
+      {
+        "id": "c2",
+        "scene": "config",
+        "emo": "calm",
+        "text": "The packs key pulls in CodeQL packs, shared collections of queries or models, by their scope and name."
+      },
+      {
+        "id": "c3",
+        "scene": "config",
+        "emo": "calm",
+        "text": "Paths and paths ignore narrow what gets scanned. Here, that's the source folder without its tests."
+      },
+      {
+        "id": "c4",
+        "scene": "config",
+        "emo": "calm",
+        "text": "These keys work for interpreted languages like Python and JavaScript. For compiled languages built during analysis, they don't limit what is extracted, so you control that through the build."
+      },
+      {
+        "id": "c5",
+        "scene": "config",
+        "emo": "calm",
+        "text": "Finally, query filters remove queries you've decided you don't want. Here, one quality check is excluded by its query id."
+      },
+      {
+        "id": "c6",
+        "scene": "config",
+        "emo": "calm",
+        "text": "One detail catches people out. Queries you add run on top of the default suite. To stop that, set disable default queries to true."
+      },
+      {
+        "id": "w1",
+        "scene": "connect",
+        "emo": "calm",
+        "text": "You connect the file to the workflow in the init step of the CodeQL action. The config file input takes a path to the file.",
+        "say": "You connect the file to the workflow in the in-it step of the Code Q L action. The config file input takes a path to the file."
+      },
+      {
+        "id": "w2",
+        "scene": "connect",
+        "emo": "calm",
+        "text": "That path can point into the same repository or, with the right access, into another one. That way, many repositories can share one file."
+      },
+      {
+        "id": "w3",
+        "scene": "connect",
+        "emo": "calm",
+        "text": "The config input does the same job inline. You write the YAML straight into the workflow, which suits a small change you want next to the init step.",
+        "say": "The config input does the same job inline. You write the yammel straight into the workflow, which suits a small change you want next to the in-it step."
+      },
+      {
+        "id": "p1",
+        "scene": "packs",
+        "emo": "calm",
+        "text": "Now, packs. A CodeQL pack is a folder with a qlpack dot yml file that gives it a scope, a name and a version.",
+        "cap": "Now, packs. A CodeQL pack is a folder with a qlpack.yml file that gives it a scope, a name and a version.",
+        "say": "Now, packs. A Code Q L pack is a folder with a Q L pack dot yammel file that gives it a scope, a name and a version."
+      },
+      {
+        "id": "p2",
+        "scene": "packs",
+        "emo": "calm",
+        "text": "A query pack holds queries. You publish it with the CodeQL CLI to the GitHub container registry, and other repositories pull it in by name."
+      },
+      {
+        "id": "p3",
+        "scene": "packs",
+        "emo": "calm",
+        "text": "A model pack holds no queries. It describes sources, sinks and flow steps in a library CodeQL doesn't know, so existing queries can follow data through it."
+      },
+      {
+        "id": "p4",
+        "scene": "packs",
+        "emo": "calm",
+        "text": "Both kinds go under the packs key. Which languages support model packs changes over time, so check the CodeQL documentation."
+      },
+      {
+        "id": "q1",
+        "scene": "query",
+        "emo": "calm",
+        "text": "Here's a complete custom query that flags calls to Python's eval function. It starts with metadata in a comment block."
+      },
+      {
+        "id": "q2",
+        "scene": "query",
+        "emo": "calm",
+        "text": "The kind problem means each result is one location, while path problem shows data flow steps. The id is a unique name, and problem severity is error, warning or recommendation."
+      },
+      {
+        "id": "q3",
+        "scene": "query",
+        "emo": "calm",
+        "text": "Security severity is a score from zero to ten, which GitHub maps to critical, high, medium or low. It applies to queries tagged security."
+      },
+      {
+        "id": "q4",
+        "scene": "query",
+        "emo": "calm",
+        "text": "Then comes the body. Import loads the Python library. From declares variables and their types, here a call and a name."
+      },
+      {
+        "id": "q5",
+        "scene": "query",
+        "emo": "calm",
+        "text": "Where sets the conditions: the call's function is that name, and the name is eval. Select returns the result and the message people see in the alert."
+      },
+      {
+        "id": "q6",
+        "scene": "query",
+        "emo": "calm",
+        "text": "To run it, put the query in a pack with a qlpack dot yml that depends on the Python library. Then add it under queries with uses and a relative path.",
+        "cap": "To run it, put the query in a pack with a qlpack.yml that depends on the Python library. Then add it under queries with uses and a relative path.",
+        "say": "To run it, put the query in a pack with a Q L pack dot yammel that depends on the Python library. Then add it under queries with uses and a relative path."
+      },
+      {
+        "id": "z1",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Quick question. Alerts from a Python repository's tests folder are flooding your Security tab, and you still want everything else scanned. What do you change?"
+      },
+      {
+        "id": "z2",
+        "scene": "quiz",
+        "emo": "warm",
+        "text": "Add the tests folder to paths ignore in the config file. Switching suites changes which queries run, not which files are scanned."
+      },
+      {
+        "id": "r1",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "So, CodeQL runs a suite: default, security extended or security and quality."
+      },
+      {
+        "id": "r2",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "A configuration file adds queries and packs, narrows paths and filters out queries. You link it with config file, or write it inline with config."
+      },
+      {
+        "id": "r3",
+        "scene": "recap",
+        "emo": "calm",
+        "text": "Query packs share queries, model packs describe libraries, and every query is metadata followed by from, where and select."
+      },
+      {
+        "id": "o1",
+        "scene": "outro",
+        "emo": "warm",
+        "text": "Try it on a repository of your own: switch to security extended, ignore your tests folder, and compare the alert count with the previous run."
+      }
+    ]
+  },
+  "scene_plan": {
+    "scenes": [
+      {
+        "id": "title",
+        "template": "title",
+        "title": "CodeQL configuration files, query packs and custom queries",
+        "items": [],
+        "cues": []
+      },
+      {
+        "id": "suites",
+        "template": "bullets",
+        "title": "Three built-in query suites",
+        "items": [
+          "`default`: high precision, few **false positives**",
+          "`security-extended`: more **security** queries",
+          "`security-and-quality`: adds **quality** checks",
+          "Default setup offers **Default** or **Extended**"
+        ],
+        "cues": [
+          {
+            "line": "s2",
+            "keyword": "precision",
+            "action": "show"
+          },
+          {
+            "line": "s3",
+            "keyword": "adds",
+            "action": "show"
+          },
+          {
+            "line": "s4",
+            "keyword": "maintainability",
+            "action": "show"
+          },
+          {
+            "line": "s5",
+            "keyword": "pick",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "config",
+        "template": "code",
+        "title": "The configuration file",
+        "items": [
+          "`paths` keys suit **interpreted** languages",
+          "Added queries run **on top** of default"
+        ],
+        "code": "name: \"Custom CodeQL config\"\nqueries:\n  - uses: security-and-quality\n\npacks:\n  - my-org/shared-python-queries\n\npaths:\n  - src\npaths-ignore:\n  - src/tests\n\nquery-filters:\n  - exclude:\n      id: py/unused-import",
+        "language": "yaml",
+        "cues": [
+          {
+            "line": "c1",
+            "keyword": "suite",
+            "action": "show"
+          },
+          {
+            "line": "c2",
+            "keyword": "packs",
+            "action": "show"
+          },
+          {
+            "line": "c3",
+            "keyword": "narrow",
+            "action": "show"
+          },
+          {
+            "line": "c5",
+            "keyword": "filters",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "connect",
+        "template": "compare",
+        "title": "Linking the configuration",
+        "items": [
+          "config-file | config",
+          "Points to a YAML file | YAML inside the workflow",
+          "Can be shared by many repositories | Kept next to the init step",
+          "Best for a team-wide setup | Best for a small change"
+        ],
+        "cues": [
+          {
+            "line": "w1",
+            "keyword": "path",
+            "action": "show"
+          },
+          {
+            "line": "w2",
+            "keyword": "share",
+            "action": "show"
+          },
+          {
+            "line": "w3",
+            "keyword": "small",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "packs",
+        "template": "bullets",
+        "title": "Query packs and model packs",
+        "items": [
+          "**Query packs** hold shareable queries",
+          "Published to the **container registry**",
+          "**Model packs** describe your libraries",
+          "Both listed under `packs`"
+        ],
+        "cues": [
+          {
+            "line": "p2",
+            "keyword": "holds",
+            "action": "show"
+          },
+          {
+            "line": "p2",
+            "keyword": "publish",
+            "action": "show"
+          },
+          {
+            "line": "p3",
+            "keyword": "describes",
+            "action": "show"
+          },
+          {
+            "line": "p4",
+            "keyword": "packs",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "query",
+        "template": "code",
+        "title": "Reading a simple query",
+        "items": [
+          "`@kind`: **problem** or **path-problem**",
+          "`@security-severity`: a score from 0 to 10",
+          "Needs a **qlpack.yml** to run"
+        ],
+        "code": "/**\n * @name Call to eval\n * @kind problem\n * @id py/custom-eval-call\n * @problem.severity warning\n * @security-severity 6.0\n * @tags security\n */\n\nimport python\n\nfrom Call call, Name name\nwhere call.getFunc() = name and name.getId() = \"eval\"\n\nselect call, \"This call to eval runs a string as code.\"",
+        "language": "ql",
+        "cues": [
+          {
+            "line": "q1",
+            "keyword": "metadata",
+            "action": "show"
+          },
+          {
+            "line": "q4",
+            "keyword": "Import",
+            "action": "show"
+          },
+          {
+            "line": "q4",
+            "keyword": "declares",
+            "action": "show"
+          },
+          {
+            "line": "q5",
+            "keyword": "Select",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "quiz",
+        "template": "quiz",
+        "title": "A tests folder floods your alerts, but everything else must still be scanned. What do you change?",
+        "items": [
+          "Switch to the security-extended suite",
+          "Add the folder to paths-ignore in the config",
+          "Set disable-default-queries to true",
+          "Exclude the folder with a query filter id"
+        ],
+        "answer": "B",
+        "cues": [
+          {
+            "line": "z2",
+            "keyword": "paths",
+            "action": "answer"
+          }
+        ]
+      },
+      {
+        "id": "recap",
+        "template": "recap",
+        "title": "Quick recap",
+        "items": [
+          "Suites: default, **security-extended**, **security-and-quality**",
+          "Config sets **queries**, **packs**, paths and filters",
+          "**config-file** points to a file; **config** is inline",
+          "**Model packs** describe libraries for queries",
+          "A query: metadata, then **from**, **where**, **select**"
+        ],
+        "cues": [
+          {
+            "line": "r1",
+            "keyword": "suite",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "configuration",
+            "action": "show"
+          },
+          {
+            "line": "r2",
+            "keyword": "link",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "model",
+            "action": "show"
+          },
+          {
+            "line": "r3",
+            "keyword": "metadata",
+            "action": "show"
+          }
+        ]
+      },
+      {
+        "id": "outro",
+        "template": "outro",
+        "title": "Thanks for learning with us",
+        "items": [],
+        "cues": []
+      }
+    ]
+  }
+}
