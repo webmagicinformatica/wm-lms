@@ -332,6 +332,11 @@ class BundleTests(TempTree):
         self.assertEqual(b["page"]["seo_title"], pilot()["page"]["seo_title"])
 
     def test_bundle_goes_to_the_importer_and_matches_the_committed_file(self):
+        # build from the real generated files (course folder and shared lessons), as the workflow does
+        real = ROOT / "curriculum"
+        shutil.copytree(real / PILOT, self.tmp / "curriculum" / PILOT, dirs_exist_ok=True)
+        if (real / "lessons").is_dir():
+            shutil.copytree(real / "lessons", self.tmp / "curriculum" / "lessons", dirs_exist_ok=True)
         with redirect_stdout(io.StringIO()):
             out = bundle.write_bundle(PILOT)
         self.assertEqual(out, core.OUTLINES / f"{PILOT}.json")
