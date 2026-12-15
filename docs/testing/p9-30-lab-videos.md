@@ -8,7 +8,7 @@ page, admin note in the lab editor. Spec: `docs/course-studio.md` "Lab videos (P
 | Backend import (`python -c "import app.main"`) | pass |
 | One Alembic head; upgrade → downgrade -1 → upgrade (`d8b3f6a2c9e4`) on a fresh Postgres 16 database | pass |
 | `tests/test_video_pipeline_db.py` (7; new `test_lab_videos_upload_attach_replace_and_tracks`) | 7 pass |
-| Full backend suite with `TEST_DATABASE_URL` | 81 pass, 5 fail: all in `test_premium_autopay_db.py`, `ModuleNotFoundError: httpx` in the local venv (unrelated to this change; CI installs it) |
+| Full backend suite with `TEST_DATABASE_URL` (after rebasing on main) | 82 pass, 5 fail: all in `test_premium_autopay_db.py`, `ModuleNotFoundError: httpx` in the local venv (unrelated to this change; CI installs it) |
 | `tsc --noEmit`, `eslint src` | clean |
 | Playwright, real backend + `next dev`, Blob requests served from local test files | see below |
 
