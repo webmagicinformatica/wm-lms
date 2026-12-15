@@ -398,12 +398,51 @@ in `models/course.py` lists the languages, today `hi`). English stays `Lesson.vi
 signed links, only when the lesson's own video is one of our Blob videos. The renderer side (script files, voice,
 planner) is in the renderer's README, "Hindi narration".
 
+### Lab videos (P9-30)
+
+Recorded lab walkthroughs (Azure Foundation first, English and Hindi) go on the **lab** through the same token,
+rate limits and Blob rules as lessons. Code: the "lab walkthrough videos" part of `app/api/routes/video_pipeline.py`;
+tests `test_lab_videos_upload_attach_replace_and_tracks` in `backend/tests/test_video_pipeline_db.py`.
+
+**No claim for labs.** Lessons are claimed because the pipeline picks them from a queue and gets their text to write
+a script. Labs are never picked by the LMS: the renderer's job files name each lab by id (from the course's catalog
+`labs[].id`), and the rules below stop it from touching any video someone else set. The lab row is locked
+(`FOR UPDATE`) during upload and attach, and attach must name the latest `upload_id`, so two runs can't mix files.
+
+Data (migration `d8b3f6a2c9e4`): `video_pipeline_labs` (`lab_id` PK → `labs` ON DELETE CASCADE, `upload_id`,
+`attached_at`, `updated_at`) and `lab_video_tracks` (same columns as `lesson_video_tracks`, unique `lab_id`+`lang`).
+Blobs: `video-pipeline/labs/{lab_id}/{upload_id}.mp4` with `.vtt` and `.chapters.vtt`; `storage.playable_*_url`
+signs this pattern too.
+
+```
+POST /labs/{lab_id}/upload  → 200 UploadOut {upload_id, video_put_url, captions_put_url, chapters_put_url, expires_at}
+POST /labs/{lab_id}/attach  body {upload_id, duration_seconds?: 1–36000, source?: "blob"} → 200 {attached: true, video_url}
+POST /labs/{lab_id}/tracks/{lang}/upload  → 200 UploadOut
+POST /labs/{lab_id}/tracks/{lang}/attach  body {upload_id, duration_seconds?} → 200 {attached: true, video_url}
+```
+
+- 404 unknown lab (or language). 409 "This lab already has a video." when its video isn't its own pipeline upload;
+  409 "…attached more than 3 days ago…" when it is but the 3-day replace window has passed (an admin clears the
+  URL in the lab editor to let the pipeline record it again); 409 "This lab isn't attached only to coming-soon,
+  draft or published courses…" when it is in no course, or also in an archived one.
+- Attach: the `.mp4` must exist as `video/mp4` (else 409 "The video wasn't uploaded."); sets `video_provider` S3,
+  `video_url` = bare Blob URL, `duration_seconds` when sent. A replaced upload's three files are deleted; files any
+  lesson, lab or track still points at are never deleted. YouTube attach isn't offered for labs.
+- Tracks: 409 until the lab's own video is its pipeline upload ("the English video comes first"); replaceable at
+  any time; the English video is never touched.
+- Learners: `GET /api/labs/{id}/content` (after `authorize_lab_access`: preview, or enrolled/pass/admin) returns
+  the signed `video_url`, `captions_url`, `chapters_url` and `video_tracks`, like `LessonPublicRead`. The catalog's
+  lab list never carries a video. The lab page passes them to `VideoEmbed` (resume key `lab-<id>`).
+- Admin: `LabRead` adds `video_languages` (e.g. `["hi"]`); the lab form shows "Walkthrough from the video pipeline,
+  in English and Hindi" under the URL. `PATCH /api/content/labs/{id}` with the same URL keeps provider S3 and the
+  exact duration (the form sends YOUTUBE and whole minutes).
+
 ## Video player (8e)
 
 Our own Blob videos play in the site's player (`frontend/src/components/lesson-viewer/video-player/`); YouTube
 links keep the YouTube iframe. `VideoEmbed` (`video-embed.tsx`) is still the entry point and picks the player for
 `https://…/*.mp4|webm` URLs. The lesson page passes `captionsUrl`, `chaptersUrl`, `lessonId`, the lesson and course
-titles; the lab page passes the same minus captions/chapters (resume key `lab-<id>`). With `languages` (the lesson's
+titles; the lab page passes the same, from the lab's content (resume key `lab-<id>`, P9-30). With `languages` (the lesson's
 `video_tracks`) the player shows an **EN / हि** button: switching maps the position by chapter (`mapPosition`: same
 chapter, same share of it; without chapters, the same share of the video), remembers the choice
 (`wm-player-lang`) and keeps a resume point per language (`wm-video-resume:<id>:hi`).

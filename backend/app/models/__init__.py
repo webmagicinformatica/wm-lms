@@ -61,7 +61,7 @@ from app.models.homepage import FeaturedCourse
 from app.models.homepage_settings import HomepageSettings
 from app.models.instructor_slot import InstructorAvailabilityRule, InstructorSlot, InstructorSlotStatus
 from app.models.job import ApplyMethod, EmploymentType, JobOpportunity, JobStatus, WorkMode
-from app.models.lab import CourseLabAttachment, Lab
+from app.models.lab import CourseLabAttachment, Lab, LabVideoTrack, VideoPipelineLab
 from app.models.lead_form import LeadFieldType, LeadForm, LeadFormField, LeadSubmission
 from app.models.learning_path import LearningPath, LearningPathCourse, LearningPathKind, LearningPathStatus
 from app.models.lesson_bookmark import LessonBookmark
@@ -172,6 +172,8 @@ __all__ = [
     "SectionLesson",
     "VideoProvider",
     "Lab",
+    "LabVideoTrack",
+    "VideoPipelineLab",
     "CourseLabAttachment",
     "ReferenceDocument",
     "CourseReferenceDocAttachment",

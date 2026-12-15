@@ -180,6 +180,8 @@ export type Lab = {
   is_preview?: boolean;
   /** Key of an in-browser practice lab (lib/sim/labs), or null. */
   simulator?: string | null;
+  /** Languages with a video pipeline walkthrough besides English, e.g. ["hi"]. */
+  video_languages?: string[];
 };
 
 export type AttachedLab = Lab & {
@@ -535,6 +537,11 @@ export type LabPublic = {
   is_preview: boolean;
   description: string | null;
   video_url: string | null;
+  /** WebVTT captions and chapters next to our own Blob walkthroughs (read links). */
+  captions_url?: string | null;
+  chapters_url?: string | null;
+  /** Other languages of the walkthrough (Hindi), for the player's language picker. */
+  video_tracks?: VideoTrack[];
   simulator?: string | null;
   resources: LabResourcePublic[];
 };

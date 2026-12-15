@@ -20,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import get_settings
 from app.models.course import Course, CourseStatus, Lesson, Section, SectionLesson
 from app.models.course_studio import CourseStudioSettings, VideoPipelineLesson
+from app.models.lab import CourseLabAttachment, VideoPipelineLab
 from app.services.course_studio.html import html_to_text
 
 TOKEN_PREFIX = "wmp_"
@@ -213,6 +214,21 @@ async def lesson_course_statuses(db: AsyncSession, lesson_id: uuid.UUID) -> set[
         .where(SectionLesson.lesson_id == lesson_id)
     )
     return set(rows)
+
+
+async def lab_course_statuses(db: AsyncSession, lab_id: uuid.UUID) -> set[CourseStatus]:
+    """Statuses of the courses a lab is attached to (P9-30)."""
+    rows = await db.scalars(
+        select(Course.status)
+        .join(CourseLabAttachment, CourseLabAttachment.course_id == Course.id)
+        .where(CourseLabAttachment.lab_id == lab_id)
+    )
+    return set(rows)
+
+
+def recently_attached_lab(row: VideoPipelineLab | None, now: datetime) -> bool:
+    """The pipeline attached this lab's own Blob video within REPLACE_WINDOW."""
+    return row is not None and row.attached_at is not None and row.attached_at >= now - REPLACE_WINDOW
 
 
 def in_work_courses(statuses: set[CourseStatus]) -> bool:

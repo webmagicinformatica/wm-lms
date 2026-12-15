@@ -1,8 +1,9 @@
 import enum
 import uuid
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, Enum, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -74,6 +75,16 @@ class Lab(Base):
     resources: Mapped[list["LabResource"]] = relationship(
         back_populates="lab", cascade="all, delete-orphan"
     )
+    # Other-language versions of a pipeline walkthrough video (P9-30: Hindi), loaded with the lab.
+    video_tracks: Mapped[list["LabVideoTrack"]] = relationship(
+        back_populates="lab", cascade="all, delete-orphan", passive_deletes=True, lazy="selectin",
+        order_by="LabVideoTrack.lang",
+    )
+
+    @property
+    def video_languages(self) -> list[str]:
+        """Languages with an attached video besides English (never triggers a load)."""
+        return [t.lang for t in self.__dict__.get("video_tracks") or [] if t.video_url]
 
 
 class LabResource(Base):
@@ -108,3 +119,46 @@ class CourseLabAttachment(Base):
     course: Mapped["Course"] = relationship(back_populates="lab_attachments")
     section: Mapped["Section | None"] = relationship()
     lab: Mapped[Lab] = relationship(back_populates="course_links")
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class LabVideoTrack(Base):
+    """Another language's version of a lab's walkthrough video (P9-30, owner
+    15 Dec 2026), the lab twin of LessonVideoTrack. Written only by the video
+    pipeline (POST /api/video-pipeline/labs/{id}/tracks/{lang}/...), always a
+    Blob upload video-pipeline/labs/{lab_id}/{upload_id}.mp4 with its .vtt
+    and .chapters.vtt. English stays Lab.video_url."""
+
+    __tablename__ = "lab_video_tracks"
+    __table_args__ = (UniqueConstraint("lab_id", "lang", name="uq_lab_video_track_lang"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    lab_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("labs.id", ondelete="CASCADE"), index=True)
+    lang: Mapped[str] = mapped_column(String(8))
+    # Set once attached; None while only an upload link has been handed out.
+    video_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+    duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # The latest upload link handed out (attach must name it).
+    upload_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    attached_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    lab: Mapped[Lab] = relationship(back_populates="video_tracks")
+
+
+class VideoPipelineLab(Base):
+    """P9-30: the video pipeline's upload state for one lab's English
+    walkthrough. Labs are never claimed (the pipeline names each lab by id and
+    can only fill a lab with no video); upload_id names the latest Blob upload
+    (video-pipeline/labs/{lab_id}/{upload_id}.mp4), attached_at starts the
+    3-day window in which the pipeline may still replace its own video."""
+
+    __tablename__ = "video_pipeline_labs"
+
+    lab_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("labs.id", ondelete="CASCADE"), primary_key=True)
+    upload_id: Mapped[uuid.UUID | None] = mapped_column(nullable=True)
+    attached_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)

@@ -525,6 +525,14 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
   (`lesson_video_tracks`, `…/tracks/hi/upload|attach`). Recorded as `state/published.json[<id>].hi`. Samples:
   Actions → daily → Run workflow with `only` = the file path and `dry_run` ticked (artifact, nothing uploaded).
   The player shows an **EN / हि** button on lessons with Hindi. Details: `docs/course-studio.md` "Other languages".
+- **Lab walkthrough videos (P9-30, 15 Dec):** labs get videos the same way, with no claim: the pipeline names the
+  lab by id. `POST /api/video-pipeline/labs/{lab_id}/upload|attach` (English) and `…/labs/{lab_id}/tracks/hi/upload|attach`
+  (Hindi, after the English one). Blob folder `video-pipeline/labs/<lab>/<upload>.mp4` (+ `.vtt`, `.chapters.vtt`).
+  Only labs attached to coming-soon/draft/published courses (and no other), with no video or with their own pipeline
+  video attached in the last 3 days; anything else is a 409. Tables `video_pipeline_labs` and `lab_video_tracks`
+  (migration `d8b3f6a2c9e4`). The lab page plays it in the site's player with captions, chapters and EN / हि, behind
+  the same access check as the lab text. In the lab editor the URL field gets a note; saving with the URL unchanged
+  keeps the video. Details: `docs/course-studio.md` "Lab videos (P9-30)".
 - **Captions are never drawn into the picture** (owner, 13 Dec): the player reads the `.vtt` and starts with CC off.
 - **YouTube is off** (owner, 13 Dec): `daily.yml` sets `HAS_YT: 'false'`. The YouTube code is still in the repo but
   never runs.

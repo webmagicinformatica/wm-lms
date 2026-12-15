@@ -84,6 +84,17 @@ export function LessonDetailsForm({ lesson, returnTo }: { lesson: Lesson; return
   );
 }
 
+const VIDEO_LANGUAGE_NAMES: Record<string, string> = { hi: "Hindi" };
+
+/** A lab walkthrough the video pipeline uploaded to our Blob storage (P9-30). */
+function isPipelineLabVideo(url: string | null): boolean {
+  return Boolean(url && /\/video-pipeline\/labs\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.mp4$/.test(url));
+}
+
+function pipelineLanguages(langs: string[] | undefined): string {
+  return ["English", ...(langs ?? []).map((l) => VIDEO_LANGUAGE_NAMES[l] ?? l)].join(" and ");
+}
+
 export function LabDetailsForm({ lab, returnTo }: { lab: Lab; returnTo?: string }) {
   return (
     <form action={updateLibraryLabAction.bind(null, lab.id)} className={formClass}>
@@ -95,6 +106,12 @@ export function LabDetailsForm({ lab, returnTo }: { lab: Lab; returnTo?: string 
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">Video (optional)</span>
         <input name="video_url" defaultValue={lab.video_url ?? ""} placeholder="YouTube URL" className={fieldClass} />
+        {isPipelineLabVideo(lab.video_url) && (
+          <span className="text-xs text-muted">
+            Walkthrough from the video pipeline, in {pipelineLanguages(lab.video_languages)}. Saving keeps it as it is;
+            clear the field only to remove it (the pipeline can then upload a new one).
+          </span>
+        )}
       </label>
       <div className="flex flex-col gap-1 text-sm">
         <span className="text-xs text-muted">Instructions (optional)</span>

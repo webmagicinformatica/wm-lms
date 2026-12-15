@@ -49,6 +49,7 @@ from app.schemas.reference_document import (
     ReferenceDocumentRead,
     ReferenceDocumentUpdate,
 )
+from app.services import storage
 from app.services.quiz import validate_question_data
 from app.services.youtube import fetch_duration_seconds
 
@@ -93,6 +94,22 @@ async def _autofill_lab_duration(lab: Lab) -> None:
     duration = await asyncio.to_thread(fetch_duration_seconds, lab.video_url)
     if duration is not None:
         lab.duration_seconds = duration
+
+
+def _keep_pipeline_video(lab: Lab, updates: dict) -> None:
+    """P9-30: the lab form posts its video URL back with provider YOUTUBE and
+    the duration in whole minutes. When the lab plays a video pipeline upload
+    and the URL comes back unchanged, keep the video as it is (provider S3, so
+    learners keep getting signed links) and its exact duration."""
+    if lab.video_provider != LabVideoProvider.S3 or not storage.pipeline_lab_video_blob(lab.video_url, lab.id):
+        return
+    if (updates.get("video_url") or "").strip() != lab.video_url:
+        return
+    updates.pop("video_url", None)
+    updates.pop("video_provider", None)
+    dur = updates.get("duration_seconds")
+    if dur is None or (lab.duration_seconds and dur == round(lab.duration_seconds / 60) * 60):
+        updates.pop("duration_seconds", None)
 
 
 # --- Lessons ---
@@ -343,6 +360,7 @@ async def update_content_lab(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lab not found")
     ensure_content_owner_or_admin(user, lab.instructor_id)
     updates = payload.model_dump(exclude_unset=True)
+    _keep_pipeline_video(lab, updates)
     for field, value in updates.items():
         setattr(lab, field, value)
     if "video_url" in updates:

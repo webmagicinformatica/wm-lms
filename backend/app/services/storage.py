@@ -180,11 +180,19 @@ _UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 _STUDIO_VIDEO = re.compile(rf"course-studio/{_UUID}/{_UUID}/{_UUID}\.mp4")
 # Phase 8d video pipeline uploads: video-pipeline/{lesson_id}/{upload_id}.mp4.
 _PIPELINE_VIDEO = re.compile(rf"video-pipeline/({_UUID})/{_UUID}\.mp4")
+# P9-30 lab walkthroughs: video-pipeline/labs/{lab_id}/{upload_id}.mp4 (never matches the lesson pattern).
+_PIPELINE_LAB_VIDEO = re.compile(rf"video-pipeline/labs/({_UUID})/{_UUID}\.mp4")
 
 
 def pipeline_blob_names(lesson_id: uuid.UUID | str, upload_id: uuid.UUID | str) -> tuple[str, str]:
     """(video, captions) blob names of one video pipeline upload."""
     base = f"video-pipeline/{uuid.UUID(str(lesson_id))}/{uuid.UUID(str(upload_id))}"
+    return f"{base}.mp4", f"{base}.vtt"
+
+
+def pipeline_lab_blob_names(lab_id: uuid.UUID | str, upload_id: uuid.UUID | str) -> tuple[str, str]:
+    """(video, captions) blob names of one video pipeline upload for a lab (P9-30)."""
+    base = f"video-pipeline/labs/{uuid.UUID(str(lab_id))}/{uuid.UUID(str(upload_id))}"
     return f"{base}.mp4", f"{base}.vtt"
 
 
@@ -236,13 +244,29 @@ def pipeline_video_blob(url: str | None, lesson_id: uuid.UUID | str | None = Non
     return name
 
 
+def pipeline_lab_video_blob(url: str | None, lab_id: uuid.UUID | str | None = None) -> str | None:
+    """The blob name of an unsigned video pipeline lab upload in our container
+    (for `lab_id` only, when given), else None."""
+    name = _own_blob_name(url) if url else None
+    if name is None:
+        return None
+    m = _PIPELINE_LAB_VIDEO.fullmatch(name)
+    if m is None:
+        return None
+    if lab_id is not None and m.group(1) != str(lab_id).lower():
+        return None
+    return name
+
+
 def _studio_video_blob(url: str) -> str | None:
     """The blob name of an unsigned course studio render or video pipeline
-    upload in our container, else None."""
+    upload (lesson or lab) in our container, else None."""
     name = _own_blob_name(url)
     if name is None:
         return None
-    return name if (_STUDIO_VIDEO.fullmatch(name) or _PIPELINE_VIDEO.fullmatch(name)) else None
+    if _STUDIO_VIDEO.fullmatch(name) or _PIPELINE_VIDEO.fullmatch(name) or _PIPELINE_LAB_VIDEO.fullmatch(name):
+        return name
+    return None
 
 
 def playable_video_url(url: str | None) -> str | None:

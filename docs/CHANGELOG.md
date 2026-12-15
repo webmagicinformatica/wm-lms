@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 15 Dec 2026 (Lab walkthrough videos)
+
+- **Labs can have their own walkthrough video, in English and Hindi** (P9-30): the video pipeline uploads a lab's
+  recording like a lesson's, and the lab page plays it in the site's player with captions, chapters and the
+  EN / हि switch, above the written steps. Only learners who can open the lab see it.
+
 ## 15 Dec 2026 (Azure Foundation: short labs)
 
 - **Azure Foundation labs are short and sit between lessons** (P9-29): the 16 long labs (25-75 minutes) are now

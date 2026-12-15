@@ -856,3 +856,168 @@ def test_language_tracks_upload_attach_and_lesson_content(pipe):
                 await _finish(db, admin)
 
     run(scenario)
+
+
+async def _lab(db, admin, course_ids, *, video=None, provider=None, title="Lab"):
+    """A lab attached to each course in `course_ids`."""
+    from app.models.lab import CourseLabAttachment, Lab
+
+    lab = Lab(instructor_id=admin.id, title=title, description="<p>Steps</p>", video_url=video, video_provider=provider)
+    db.add(lab)
+    await db.flush()
+    for cid in course_ids:
+        db.add(CourseLabAttachment(course_id=cid, lab_id=lab.id, order=0))
+    await db.commit()
+    return lab.id
+
+
+def test_lab_videos_upload_attach_replace_and_tracks(pipe):
+    """P9-30: a lab walkthrough (English, then Hindi) from the pipeline, with
+    no claim: explicit lab ids, only labs without someone else's video, in
+    courses the pipeline works on, replaceable for 3 days."""
+
+    async def scenario():
+        from sqlalchemy import select, update
+        from sqlalchemy.orm import selectinload
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus
+        from app.models.lab import Lab, LabVideoProvider, LabVideoTrack, VideoPipelineLab
+        from app.schemas.lab import LabPublicRead
+        from app.services import storage
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            try:
+                course, _ = await _course(db, admin, CourseStatus.COMING_SOON)
+                archived, _ = await _course(db, admin, CourseStatus.ARCHIVED)
+                lab = await _lab(db, admin, [course.id])
+                manual = await _lab(
+                    db, admin, [course.id], video="https://www.youtube.com/watch?v=zzzzzzzzzzz",
+                    provider=LabVideoProvider.YOUTUBE,
+                )
+                shared = await _lab(db, admin, [course.id, archived.id])
+                loose = await _lab(db, admin, [])
+                async with _client() as client:
+                    tok = await _token(client, auth)
+                    base = f"{BASE}/labs/{lab}"
+                    # Token needed; unknown lab; someone else's video; archived or no course
+                    assert (await client.post(f"{base}/upload")).status_code == 401
+                    assert (await client.post(f"{BASE}/labs/{uuid.uuid4()}/upload", headers=tok)).status_code == 404
+                    r = await client.post(f"{BASE}/labs/{manual}/upload", headers=tok)
+                    assert r.status_code == 409 and r.json()["detail"] == "This lab already has a video."
+                    for other in (shared, loose):
+                        r = await client.post(f"{BASE}/labs/{other}/upload", headers=tok)
+                        assert r.status_code == 409 and "isn't attached only to" in r.json()["detail"]
+                    # Hindi before English
+                    r = await client.post(f"{base}/tracks/hi/upload", headers=tok)
+                    assert r.status_code == 409 and "English video comes first" in r.json()["detail"]
+
+                    # Upload links: no claim needed; a newer link replaces (and cleans up) the older one
+                    up1 = (await client.post(f"{base}/upload", headers=tok)).json()
+                    up2 = (await client.post(f"{base}/upload", headers=tok)).json()
+                    for key, ext in (("video_put_url", "mp4"), ("captions_put_url", "vtt"), ("chapters_put_url", "chapters.vtt")):
+                        assert f"/video-pipeline/labs/{lab}/{up2['upload_id']}.{ext}?" in up2[key]
+                    assert f"video-pipeline/labs/{lab}/{up1['upload_id']}.mp4" in pipe.deleted
+                    r = await client.post(f"{base}/attach", headers=tok, json={"upload_id": up1["upload_id"]})
+                    assert r.status_code == 409 and "latest upload" in r.json()["detail"]
+                    # The file must really be there, as video/mp4
+                    pipe.uploaded[f"video-pipeline/labs/{lab}/{up2['upload_id']}.mp4"] = (100, "text/plain")
+                    r = await client.post(f"{base}/attach", headers=tok, json={"upload_id": up2["upload_id"]})
+                    assert r.status_code == 409 and r.json()["detail"] == "The video wasn't uploaded."
+                    pipe.uploaded.clear()
+                    # The lesson attach body works too ({source: "blob", ...}); YouTube isn't accepted for labs
+                    bad = {"source": "youtube", "upload_id": up2["upload_id"]}
+                    assert (await client.post(f"{base}/attach", headers=tok, json=bad)).status_code == 422
+                    r = await client.post(f"{base}/attach", headers=tok, json={"source": "blob", "upload_id": up2["upload_id"], "duration_seconds": 412})
+                    assert r.status_code == 200, r.text
+                    en_url = storage.blob_public_url(f"video-pipeline/labs/{lab}/{up2['upload_id']}.mp4")
+                    assert r.json() == {"attached": True, "video_url": en_url}
+                    row = await db.get(Lab, lab, populate_existing=True)
+                    assert (row.video_url, row.video_provider, row.duration_seconds) == (en_url, LabVideoProvider.S3, 412)
+
+                    # Re-render within 3 days: replaces and deletes the old files
+                    deleted_before = len(pipe.deleted)
+                    up3 = (await client.post(f"{base}/upload", headers=tok)).json()
+                    assert not any(up2["upload_id"] in d for d in pipe.deleted[deleted_before:])  # still playing
+                    r = await client.post(f"{base}/attach", headers=tok, json={"upload_id": up3["upload_id"], "duration_seconds": 420})
+                    assert r.status_code == 200
+                    for ext in ("mp4", "vtt", "chapters.vtt"):
+                        assert f"video-pipeline/labs/{lab}/{up2['upload_id']}.{ext}" in pipe.deleted
+                    en_url = storage.blob_public_url(f"video-pipeline/labs/{lab}/{up3['upload_id']}.mp4")
+
+                    # Hindi track
+                    hbase = f"{base}/tracks/hi"
+                    assert (await client.post(f"{base}/tracks/xx/upload", headers=tok)).status_code == 404
+                    h1 = (await client.post(f"{hbase}/upload", headers=tok)).json()
+                    assert f"/video-pipeline/labs/{lab}/{h1['upload_id']}.mp4?" in h1["video_put_url"]
+                    h2 = (await client.post(f"{hbase}/upload", headers=tok)).json()
+                    assert f"video-pipeline/labs/{lab}/{h1['upload_id']}.mp4" in pipe.deleted
+                    assert (await client.post(f"{hbase}/attach", headers=tok, json={"upload_id": h1["upload_id"]})).status_code == 409
+                    r = await client.post(f"{hbase}/attach", headers=tok, json={"upload_id": h2["upload_id"], "duration_seconds": 430})
+                    assert r.status_code == 200, r.text
+                    hi_url = storage.blob_public_url(f"video-pipeline/labs/{lab}/{h2['upload_id']}.mp4")
+                    h3 = (await client.post(f"{hbase}/upload", headers=tok)).json()
+                    r = await client.post(f"{hbase}/attach", headers=tok, json={"upload_id": h3["upload_id"], "duration_seconds": 431})
+                    assert r.status_code == 200
+                    assert f"video-pipeline/labs/{lab}/{h2['upload_id']}.mp4" in pipe.deleted
+                    hi_url = storage.blob_public_url(f"video-pipeline/labs/{lab}/{h3['upload_id']}.mp4")
+                    tracks = list(await db.scalars(select(LabVideoTrack).where(LabVideoTrack.lab_id == lab).execution_options(populate_existing=True)))
+                    assert [(t.lang, t.duration_seconds, t.video_url) for t in tracks] == [("hi", 431, hi_url)]
+                    assert not any(up3["upload_id"] in d for d in pipe.deleted)  # English never touched
+
+                    # Learner content: signed links, captions, chapters and the Hindi track
+                    loaded = await db.scalar(
+                        select(Lab).where(Lab.id == lab).options(selectinload(Lab.resources), selectinload(Lab.video_tracks))
+                        .execution_options(populate_existing=True)
+                    )
+                    public = LabPublicRead.from_lab(loaded)
+                    assert public.video_url.startswith(en_url + "?") and "sig=" in public.video_url
+                    assert f"/video-pipeline/labs/{lab}/{up3['upload_id']}.vtt?" in public.captions_url
+                    assert f"/video-pipeline/labs/{lab}/{up3['upload_id']}.chapters.vtt?" in public.chapters_url
+                    assert [(t.lang, t.label, t.duration_seconds) for t in public.video_tracks] == [("hi", "हिन्दी", 431)]
+                    assert public.video_tracks[0].video_url.startswith(hi_url + "?")
+                    assert loaded.video_languages == ["hi"]
+                    # A YouTube lab passes through, with no captions/chapters/tracks
+                    yt = LabPublicRead.from_lab(await db.scalar(
+                        select(Lab).where(Lab.id == manual).options(selectinload(Lab.resources))
+                    ))
+                    assert yt.video_url == "https://www.youtube.com/watch?v=zzzzzzzzzzz"
+                    assert (yt.captions_url, yt.chapters_url, yt.video_tracks) == (None, None, [])
+
+                    # Admin form save with the URL unchanged keeps the pipeline video (provider S3, exact duration)
+                    r = await client.patch(
+                        f"/api/content/labs/{lab}", headers=auth,
+                        json={"title": "Lab renamed", "video_url": en_url, "video_provider": "YOUTUBE", "duration_seconds": 420},
+                    )
+                    assert r.status_code == 200, r.text
+                    assert r.json()["video_provider"] == "S3" and r.json()["duration_seconds"] == 420
+                    r = await client.get(f"/api/content/labs/{lab}", headers=auth)
+                    assert r.json()["video_languages"] == ["hi"]
+
+                    # After 3 days the video is the lab's: no more replacing
+                    await db.execute(
+                        update(VideoPipelineLab).where(VideoPipelineLab.lab_id == lab)
+                        .values(attached_at=datetime.now(UTC) - timedelta(days=4))
+                    )
+                    await db.commit()
+                    r = await client.post(f"{base}/upload", headers=tok)
+                    assert r.status_code == 409 and "more than 3 days ago" in r.json()["detail"]
+                    # ...but a Hindi track can still be replaced
+                    assert (await client.post(f"{hbase}/upload", headers=tok)).status_code == 200
+                    # Once an admin clears the video, the pipeline may fill the lab again
+                    await db.execute(update(Lab).where(Lab.id == lab).values(video_url=None, video_provider=None))
+                    await db.commit()
+                    assert (await client.post(f"{base}/upload", headers=tok)).status_code == 200
+            finally:
+                from sqlalchemy import delete
+
+                from app.models.lab import CourseLabAttachment
+
+                await db.rollback()
+                await db.execute(delete(CourseLabAttachment).where(CourseLabAttachment.course_id.in_([course.id, archived.id])))
+                await db.execute(delete(Lab).where(Lab.instructor_id == admin.id))
+                await db.commit()
+                await _finish(db, admin)
+
+    run(scenario)
