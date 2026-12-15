@@ -66,6 +66,15 @@ class TrackAttachIn(BaseModel):
     duration_seconds: int | None = Field(default=None, ge=1, le=36000)
 
 
+class LabAttachIn(BaseModel):
+    """Attach an uploaded lab walkthrough (P9-30). Blob only: `source` may be
+    sent as "blob" (the lesson attach body) or left out."""
+
+    source: Literal["blob"] = "blob"
+    upload_id: UUID
+    duration_seconds: int | None = Field(default=None, ge=1, le=36000)
+
+
 class AttachOut(BaseModel):
     attached: bool
     video_url: str

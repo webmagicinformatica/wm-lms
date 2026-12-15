@@ -134,6 +134,13 @@ export default async function LabPage({
             {hasVideo && lab?.video_url && (
               <VideoEmbed
                 url={lab.video_url}
+                captionsUrl={lab.captions_url}
+                chaptersUrl={lab.chapters_url}
+                languages={(lab.video_tracks ?? []).flatMap((t) =>
+                  t.video_url
+                    ? [{ lang: t.lang, label: t.label, src: t.video_url, captionsUrl: t.captions_url, chaptersUrl: t.chapters_url }]
+                    : [],
+                )}
                 lessonId={`lab-${labId}`}
                 title={labMeta?.title ?? lab.title}
                 courseTitle={course.title}

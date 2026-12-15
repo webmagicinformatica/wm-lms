@@ -12,7 +12,6 @@ from app.models.course import (
     LessonType,
     Section,
     SectionLesson,
-    VIDEO_TRACK_LANGS,
     VideoProvider,
 )
 from app.models.homepage_settings import BRAND_INSTRUCTOR_NAME
@@ -21,6 +20,7 @@ from app.schemas.lesson_resource import LessonResourcePublicRead
 from app.schemas.quiz import AttachedQuizRead, QuizSummaryPublicRead
 from app.schemas.reference_document import AttachedReferenceDocRead, ReferenceDocumentPublicRead
 from app.schemas.taxonomy import CategoryRead, TagRead, ToolRead, certs_field, tools_field
+from app.schemas.video_track import VideoTrackRead, learner_video_tracks
 from app.services.storage import playable_captions_url, playable_chapters_url, playable_video_url
 from app.services.youtube import YoutubeUrl
 
@@ -286,32 +286,8 @@ def _learner_chapters_url(lesson: Lesson) -> str | None:
     return None
 
 
-class VideoTrackRead(BaseModel):
-    """Another language's version of the lesson video (Phase 9c). English is
-    the lesson's own video_url; these are listed only when it is ours too."""
-
-    lang: str
-    label: str
-    video_url: str | None
-    captions_url: str | None = None
-    chapters_url: str | None = None
-    duration_seconds: int | None = None
-
-
 def _learner_video_tracks(lesson: Lesson) -> list[VideoTrackRead]:
-    if lesson.video_provider != VideoProvider.S3 or not playable_captions_url(lesson.video_url):
-        return []  # only next to our own Blob video (the player switches between our files)
-    out = []
-    for t in lesson.video_tracks or []:
-        url = playable_video_url(t.video_url) if t.video_url else None
-        if not url or url == t.video_url:  # not one of our pipeline blobs, or storage not configured
-            continue
-        out.append(VideoTrackRead(
-            lang=t.lang, label=VIDEO_TRACK_LANGS.get(t.lang, t.lang), video_url=url,
-            captions_url=playable_captions_url(t.video_url), chapters_url=playable_chapters_url(t.video_url),
-            duration_seconds=t.duration_seconds,
-        ))
-    return out
+    return learner_video_tracks(lesson.video_provider == VideoProvider.S3, lesson.video_url, lesson.video_tracks)
 
 
 class LessonPublicRead(BaseModel):

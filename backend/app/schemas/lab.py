@@ -4,6 +4,13 @@ from pydantic import BaseModel, Field
 
 from app.models.lab import CourseLabAttachment, Lab, LabVideoProvider
 from app.schemas.lab_resource import LabResourcePublicRead
+from app.schemas.video_track import VideoTrackRead, learner_video_tracks
+from app.services.storage import (
+    pipeline_lab_video_blob,
+    playable_captions_url,
+    playable_chapters_url,
+    playable_video_url,
+)
 
 # Lab is standalone, reusable content (owned by instructor_id, not by a
 # course). Where it appears — which course/section, at what position — lives
@@ -42,6 +49,8 @@ class LabRead(BaseModel):
     duration_seconds: int | None
     is_preview: bool = False
     simulator: str | None = None
+    # Languages with a pipeline video besides English (P9-30), e.g. ["hi"].
+    video_languages: list[str] = []
 
     model_config = {"from_attributes": True}
 
@@ -75,6 +84,7 @@ class AttachedLabRead(LabRead):
             duration_seconds=lab.duration_seconds,
             is_preview=lab.is_preview,
             simulator=lab.simulator,
+            video_languages=lab.video_languages,
             section_id=attachment.section_id,
             order=attachment.order,
         )
@@ -95,6 +105,10 @@ class LabPublicRead(BaseModel):
     is_preview: bool = False
     description: str | None = None
     video_url: str | None = None
+    # P9-30, like LessonPublicRead: read links for our own Blob walkthroughs.
+    captions_url: str | None = None
+    chapters_url: str | None = None
+    video_tracks: list[VideoTrackRead] = []
     simulator: str | None = None
     resources: list[LabResourcePublicRead] = []
 
@@ -115,7 +129,12 @@ class LabPublicRead(BaseModel):
     @classmethod
     def from_lab(cls, lab: Lab, section_id: UUID | None = None, order: int = 0) -> "LabPublicRead":
         """Used by get_lab_content, where the caller is already authorized to
-        see the full body/resources. lab.resources must be eager-loaded."""
+        see the full body/resources. lab.resources must be eager-loaded.
+        The lab's own pipeline walkthrough gets short-lived read links."""
+        # Only this lab's own pipeline walkthrough is ever signed: an S3 lab
+        # pointing at another blob (a paid lesson's video) stays unsigned.
+        own = lab.video_provider == LabVideoProvider.S3 and pipeline_lab_video_blob(lab.video_url, lab.id) is not None
+        tracks = [t for t in lab.video_tracks if pipeline_lab_video_blob(t.video_url, lab.id)] if own else []
         return cls(
             id=lab.id,
             section_id=section_id,
@@ -124,7 +143,10 @@ class LabPublicRead(BaseModel):
             duration_seconds=lab.duration_seconds,
             is_preview=lab.is_preview,
             description=lab.description,
-            video_url=lab.video_url,
+            video_url=playable_video_url(lab.video_url) if own else lab.video_url,
+            captions_url=playable_captions_url(lab.video_url) if own else None,
+            chapters_url=playable_chapters_url(lab.video_url) if own else None,
+            video_tracks=learner_video_tracks(own, lab.video_url, tracks),
             simulator=lab.simulator,
             resources=[
                 LabResourcePublicRead.from_resource(r) for r in sorted(lab.resources, key=lambda r: r.order)

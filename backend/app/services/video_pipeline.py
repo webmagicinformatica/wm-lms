@@ -7,7 +7,9 @@ lessons still need a video, in what order, and the claim that holds a lesson
 for one pipeline run. Nothing here calls an AI model.
 """
 
+import asyncio
 import hashlib
+import logging
 import secrets
 import uuid
 from dataclasses import dataclass, field
@@ -18,9 +20,13 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.models.course import Course, CourseStatus, Lesson, Section, SectionLesson
+from app.models.course import Course, CourseStatus, Lesson, LessonVideoTrack, Section, SectionLesson
 from app.models.course_studio import CourseStudioSettings, VideoPipelineLesson
+from app.models.lab import CourseLabAttachment, Lab, LabVideoTrack, VideoPipelineLab
+from app.services import storage
 from app.services.course_studio.html import html_to_text
+
+log = logging.getLogger(__name__)
 
 TOKEN_PREFIX = "wmp_"
 CLAIM_HOLD = timedelta(days=7)
@@ -215,6 +221,21 @@ async def lesson_course_statuses(db: AsyncSession, lesson_id: uuid.UUID) -> set[
     return set(rows)
 
 
+async def lab_course_statuses(db: AsyncSession, lab_id: uuid.UUID) -> set[CourseStatus]:
+    """Statuses of the courses a lab is attached to (P9-30)."""
+    rows = await db.scalars(
+        select(Course.status)
+        .join(CourseLabAttachment, CourseLabAttachment.course_id == Course.id)
+        .where(CourseLabAttachment.lab_id == lab_id)
+    )
+    return set(rows)
+
+
+def recently_attached_lab(row: VideoPipelineLab | None, now: datetime) -> bool:
+    """The pipeline attached this lab's own Blob video within REPLACE_WINDOW."""
+    return row is not None and row.attached_at is not None and row.attached_at >= now - REPLACE_WINDOW
+
+
 def in_work_courses(statuses: set[CourseStatus]) -> bool:
     """Used in at least one course the pipeline works on, and in no other."""
     return bool(statuses) and statuses <= set(WORK_STATUSES)
@@ -339,3 +360,52 @@ async def status_counts(db: AsyncSession, s: CourseStudioSettings) -> tuple[dict
         dict(id=c.id, title=c.title, status=c.status.value, remaining_lessons=remaining.get(c.id, 0)) for c in courses
     ]
     return counts, course_rows
+
+
+# --- Blob clean-up ---
+
+
+async def delete_unused_blobs(db: AsyncSession, names: list[str]) -> None:
+    """Deletes pipeline blobs after the commit. Skips any file whose video a
+    lesson, a lab or a language track of either still points at; a missing
+    blob (or any storage error) never undoes the request."""
+    from azure.core.exceptions import ResourceNotFoundError
+
+    for name in dict.fromkeys(names):
+        mp4 = storage.video_blob_of(name)
+        try:
+            url = storage.blob_public_url(mp4)
+        except (KeyError, ValueError):
+            return
+        if await db.scalar(select(Lesson.id).where(Lesson.video_url == url).limit(1)):
+            continue
+        if await db.scalar(select(LessonVideoTrack.id).where(LessonVideoTrack.video_url == url).limit(1)):
+            continue
+        if await db.scalar(select(Lab.id).where(Lab.video_url == url).limit(1)):
+            continue
+        if await db.scalar(select(LabVideoTrack.id).where(LabVideoTrack.video_url == url).limit(1)):
+            continue
+        try:
+            await asyncio.to_thread(storage.delete_blob, name)
+        except ResourceNotFoundError:
+            pass
+        except Exception as exc:  # noqa: BLE001
+            log.warning("video pipeline: couldn't delete blob %s: %s", name, exc)
+
+
+async def drop_lab_tracks(db: AsyncSession, lab: Lab) -> list[str]:
+    """P9-30: removes a lab's other-language tracks (when its English video
+    goes or is replaced by a fresh recording, an old Hindi track must never
+    play next to it). Returns their blob names; delete them with
+    delete_unused_blobs after the commit."""
+    rows = list(await db.scalars(select(LabVideoTrack).where(LabVideoTrack.lab_id == lab.id).with_for_update()))
+    names: list[str] = []
+    for t in rows:
+        for url_blob in (
+            storage.pipeline_lab_video_blob(t.video_url, lab.id) if t.video_url else None,
+            storage.pipeline_lab_blob_names(lab.id, t.upload_id)[0] if t.upload_id else None,
+        ):
+            if url_blob:
+                names += storage.companion_blobs(url_blob)
+        await db.delete(t)
+    return names

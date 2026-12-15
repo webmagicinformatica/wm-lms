@@ -346,6 +346,9 @@ the videos, and each one goes on its lesson (and to YouTube, unlisted, once that
 for empty coming-soon courses. It only adds videos to lessons that have none (and may redo its own video for 3
 days after adding it); it can't publish anything or change a video someone else added. A lesson used in several
 courses gets the video in all of them; lessons also used in an archived course are left alone.
+Lab walkthroughs (English and Hindi) come in the same way, on labs that have no video yet. The lab editor then shows
+"Walkthrough from the video pipeline, in English and Hindi" under the video field: leave the field as it is when you
+save; clear it only to remove the video (the pipeline can then upload a new one).
 1. Press **Generate token** and copy the token (it's shown once). Save it as the GitHub secret `LMS_PIPELINE_TOKEN` in
    `webmagicinformatica/wm-course-renderer` (Settings → Secrets and variables → Actions), and in Claude's credential
    form with host `api.webmagicinformatica.com` and header `X-Pipeline-Token`.

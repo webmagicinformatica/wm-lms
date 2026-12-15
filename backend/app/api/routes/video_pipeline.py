@@ -1,5 +1,5 @@
 """The external video pipeline talking to the LMS (Phase 8d,
-docs/course-studio.md "Video pipeline (8d)").
+docs/course-studio.md "Video pipeline (8d)"; lab walkthroughs P9-30).
 
 No user login: every request carries the pipeline token in X-Pipeline-Token
 (only its sha256 is stored, on the course studio settings row). The token can
@@ -34,6 +34,7 @@ from app.models.course import (
     VideoProvider,
 )
 from app.models.course_studio import VideoPipelineLesson
+from app.models.lab import Lab, LabVideoProvider, LabVideoTrack, VideoPipelineLab
 from app.schemas.video_pipeline import (
     AttachBlob,
     AttachIn,
@@ -42,6 +43,7 @@ from app.schemas.video_pipeline import (
     ClaimIn,
     ClaimOut,
     EmptyCourse,
+    LabAttachIn,
     OutlineIn,
     OutlineOut,
     OutlineSectionOut,
@@ -145,28 +147,8 @@ async def _row(db: AsyncSession, lesson_id: uuid.UUID) -> VideoPipelineLesson | 
     )
 
 
-async def _delete_blobs(db: AsyncSession, names: list[str]) -> None:
-    """Deletes pipeline blobs after the commit. Skips any file whose video a
-    lesson or a language track still points at; a missing blob (or any storage error) never
-    undoes the request."""
-    from azure.core.exceptions import ResourceNotFoundError
-
-    for name in dict.fromkeys(names):
-        mp4 = storage.video_blob_of(name)
-        try:
-            url = storage.blob_public_url(mp4)
-        except (KeyError, ValueError):
-            return
-        if await db.scalar(select(Lesson.id).where(Lesson.video_url == url).limit(1)):
-            continue
-        if await db.scalar(select(LessonVideoTrack.id).where(LessonVideoTrack.video_url == url).limit(1)):
-            continue
-        try:
-            await asyncio.to_thread(storage.delete_blob, name)
-        except ResourceNotFoundError:
-            pass
-        except Exception as exc:  # noqa: BLE001
-            log.warning("video pipeline: couldn't delete blob %s: %s", name, exc)
+# Deletes pipeline blobs no lesson, lab or track still uses (after the commit).
+_delete_blobs = vp.delete_unused_blobs
 
 
 async def _check_uploaded(video_blob: str) -> None:
@@ -367,6 +349,195 @@ async def track_attach(
         raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
     await _check_uploaded(video_blob)
     old = storage.pipeline_video_blob(track.video_url, lesson.id) if track.video_url else None
+    now = datetime.now(timezone.utc)
+    track.video_url = video_url
+    if payload.duration_seconds is not None:
+        track.duration_seconds = payload.duration_seconds
+    track.attached_at = now
+    track.updated_at = now
+    await db.commit()
+    if old and old != video_blob:
+        await _delete_blobs(db, storage.companion_blobs(old))
+    return AttachOut(attached=True, video_url=video_url)
+
+
+# ---------- lab walkthrough videos (P9-30) ----------
+#
+# Labs have no claim queue: the pipeline never picks labs by itself, it names
+# each lab by id (from its job files), and the rules below only let it fill a
+# lab that has no video, or replace its own Blob video for 3 days after
+# attaching it. A video someone else set is never touched; the row lock and
+# the latest-upload_id check keep two runs from mixing their files.
+
+LAB_HAS_VIDEO = "This lab already has a video."
+LAB_NOT_ELIGIBLE = (
+    "This lab isn't attached only to coming-soon, draft or published courses, so the pipeline can't change it."
+)
+LAB_LOCKED_IN = "This lab's pipeline video was attached more than 3 days ago, so the pipeline can't replace it now."
+LAB_NO_ENGLISH = "This lab's own video isn't a pipeline Blob video yet; the English video comes first."
+LAB_STALE_UPLOAD = "That upload_id isn't this lab's latest upload. Ask for a new upload link."
+
+
+async def _locked_lab(db: AsyncSession, lab_id: uuid.UUID) -> Lab:
+    """The lab, its row locked until the commit."""
+    lab = await db.scalar(
+        select(Lab).where(Lab.id == lab_id).with_for_update().execution_options(populate_existing=True)
+    )
+    if lab is None:
+        raise HTTPException(status_code=404, detail="Lab not found")
+    return lab
+
+
+async def _lab_row(db: AsyncSession, lab_id: uuid.UUID) -> VideoPipelineLab | None:
+    return await db.scalar(
+        select(VideoPipelineLab).where(VideoPipelineLab.lab_id == lab_id).execution_options(populate_existing=True)
+    )
+
+
+def _upload_links(video_blob: str, captions_blob: str) -> tuple[str, str, str]:
+    try:
+        return (
+            storage.blob_write_sas_url(video_blob, vp.UPLOAD_TTL),
+            storage.blob_write_sas_url(captions_blob, vp.UPLOAD_TTL),
+            storage.blob_write_sas_url(storage.chapters_blob_name(video_blob), vp.UPLOAD_TTL),
+        )
+    except (KeyError, ValueError) as exc:
+        log.error("video pipeline: storage not configured: %s", exc)
+        raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
+
+
+def _public_url(video_blob: str) -> str:
+    try:
+        return storage.blob_public_url(video_blob)
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="File storage isn't configured on the LMS") from exc
+
+
+async def _check_lab_rules(db: AsyncSession, lab: Lab, row: VideoPipelineLab | None, now: datetime) -> str | None:
+    """Upload and attach: the lab is attached only to courses the pipeline
+    works on, and has no video, or its own pipeline Blob video attached in
+    the last 3 days (a re-render). Returns that own blob name, if any."""
+    own = None
+    if (lab.video_url or "").strip():
+        own = storage.pipeline_lab_video_blob(lab.video_url, lab.id)
+        if own is None:
+            raise _conflict(LAB_HAS_VIDEO)
+        if not vp.recently_attached_lab(row, now):
+            raise _conflict(LAB_LOCKED_IN)
+    if not vp.in_work_courses(await vp.lab_course_statuses(db, lab.id)):
+        raise _conflict(LAB_NOT_ELIGIBLE)
+    return own
+
+
+@router.post("/labs/{lab_id}/upload", response_model=UploadOut, dependencies=_limit("upload", 600))
+async def lab_upload(lab_id: uuid.UUID, db: AsyncSession = Depends(get_db)) -> UploadOut:
+    lab = await _locked_lab(db, lab_id)
+    row = await _lab_row(db, lab_id)
+    now = datetime.now(timezone.utc)
+    await _check_lab_rules(db, lab, row, now)
+    upload_id = uuid.uuid4()
+    video_blob, captions_blob = storage.pipeline_lab_blob_names(lab.id, upload_id)
+    video_put_url, captions_put_url, chapters_put_url = _upload_links(video_blob, captions_blob)
+    if row is None:
+        row = VideoPipelineLab(lab_id=lab.id)
+        db.add(row)
+    previous = row.upload_id
+    row.upload_id = upload_id
+    row.updated_at = now
+    await db.commit()
+    if previous and previous != upload_id:  # _delete_blobs keeps the one the lab still plays
+        await _delete_blobs(db, storage.companion_blobs(storage.pipeline_lab_blob_names(lab.id, previous)[0]))
+    return UploadOut(
+        upload_id=upload_id, video_put_url=video_put_url, captions_put_url=captions_put_url,
+        chapters_put_url=chapters_put_url, expires_at=now + vp.UPLOAD_TTL,
+    )
+
+
+@router.post("/labs/{lab_id}/attach", response_model=AttachOut, dependencies=_limit("attach", 600))
+async def lab_attach(lab_id: uuid.UUID, payload: LabAttachIn = Body(...), db: AsyncSession = Depends(get_db)) -> AttachOut:
+    """Attaches to the lab itself, so the video shows in every course that uses the lab."""
+    lab = await _locked_lab(db, lab_id)
+    row = await _lab_row(db, lab_id)
+    now = datetime.now(timezone.utc)
+    own = await _check_lab_rules(db, lab, row, now)
+    if row is None or row.upload_id != payload.upload_id:
+        raise _conflict(LAB_STALE_UPLOAD)
+    video_blob, _ = storage.pipeline_lab_blob_names(lab.id, payload.upload_id)
+    video_url = _public_url(video_blob)
+    await _check_uploaded(video_blob)
+    # A first recording (the lab had no video): tracks of an earlier one go.
+    stale = await vp.drop_lab_tracks(db, lab) if own is None else []
+    lab.video_provider = LabVideoProvider.S3
+    lab.video_url = video_url
+    if payload.duration_seconds is not None:
+        lab.duration_seconds = payload.duration_seconds
+    row.attached_at = now
+    row.updated_at = now
+    await db.commit()
+    if own and own != video_blob:  # the earlier upload this one replaces
+        stale += storage.companion_blobs(own)
+    if stale:
+        await _delete_blobs(db, stale)
+    return AttachOut(attached=True, video_url=video_url)
+
+
+async def _check_lab_track_rules(db: AsyncSession, lab: Lab) -> None:
+    """Like lesson tracks: next to the lab's own pipeline Blob video, in
+    courses the pipeline works on; replaceable at any time."""
+    if storage.pipeline_lab_video_blob(lab.video_url, lab.id) is None:
+        raise _conflict(LAB_NO_ENGLISH)
+    if not vp.in_work_courses(await vp.lab_course_statuses(db, lab.id)):
+        raise _conflict(LAB_NOT_ELIGIBLE)
+
+
+async def _lab_track(db: AsyncSession, lab_id: uuid.UUID, lang: str) -> LabVideoTrack | None:
+    return await db.scalar(
+        select(LabVideoTrack).where(LabVideoTrack.lab_id == lab_id, LabVideoTrack.lang == lang)
+        .with_for_update().execution_options(populate_existing=True)
+    )
+
+
+@router.post("/labs/{lab_id}/tracks/{lang}/upload", response_model=UploadOut, dependencies=_limit("upload", 600))
+async def lab_track_upload(lab_id: uuid.UUID, lang: str, db: AsyncSession = Depends(get_db)) -> UploadOut:
+    lang = _track_lang(lang)
+    lab = await _locked_lab(db, lab_id)
+    await _check_lab_track_rules(db, lab)
+    track = await _lab_track(db, lab_id, lang)
+    now = datetime.now(timezone.utc)
+    upload_id = uuid.uuid4()
+    video_blob, captions_blob = storage.pipeline_lab_blob_names(lab.id, upload_id)
+    video_put_url, captions_put_url, chapters_put_url = _upload_links(video_blob, captions_blob)
+    previous = None
+    if track is None:
+        track = LabVideoTrack(lab_id=lab.id, lang=lang)
+        db.add(track)
+    else:
+        previous = track.upload_id
+    track.upload_id = upload_id
+    track.updated_at = now
+    await db.commit()
+    if previous and previous != upload_id:  # an upload link that was never attached
+        await _delete_blobs(db, storage.companion_blobs(storage.pipeline_lab_blob_names(lab.id, previous)[0]))
+    return UploadOut(
+        upload_id=upload_id, video_put_url=video_put_url, captions_put_url=captions_put_url,
+        chapters_put_url=chapters_put_url, expires_at=now + vp.UPLOAD_TTL,
+    )
+
+
+@router.post("/labs/{lab_id}/tracks/{lang}/attach", response_model=AttachOut, dependencies=_limit("attach", 600))
+async def lab_track_attach(
+    lab_id: uuid.UUID, lang: str, payload: TrackAttachIn = Body(...), db: AsyncSession = Depends(get_db)
+) -> AttachOut:
+    lang = _track_lang(lang)
+    lab = await _locked_lab(db, lab_id)
+    await _check_lab_track_rules(db, lab)
+    track = await _lab_track(db, lab_id, lang)
+    if track is None or track.upload_id != payload.upload_id:
+        raise _conflict("That upload_id isn't this track's latest upload. Ask for a new upload link.")
+    video_blob, _ = storage.pipeline_lab_blob_names(lab.id, payload.upload_id)
+    video_url = _public_url(video_blob)
+    await _check_uploaded(video_blob)
+    old = storage.pipeline_lab_video_blob(track.video_url, lab.id) if track.video_url else None
     now = datetime.now(timezone.utc)
     track.video_url = video_url
     if payload.duration_seconds is not None:
