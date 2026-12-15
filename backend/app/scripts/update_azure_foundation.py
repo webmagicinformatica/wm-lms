@@ -24,12 +24,12 @@ import hashlib
 import json
 import pathlib
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
 from app.models.course import Course, Quiz, QuizQuestion, QuizQuestionType, Section, SectionLesson, SectionQuiz
-from app.models.lab import CourseLabAttachment, Lab
+from app.models.lab import CourseLabAttachment, Lab, LabResource
 from app.services.storage import upload_bytes
 from app.services.taxonomy import update_mixed_tools
 
@@ -109,14 +109,22 @@ async def main() -> None:
 
         # Guided labs: short labs, each right after the lesson it practises (`after_lesson`, 1-based; owner, 14 Dec).
         # A section's lessons and labs are numbered together; the quiz goes last. Labs of this course that are no
-        # longer in labs.json are detached from the course (the Lab rows and anything pointing at them are kept).
+        # longer in labs.json are deleted (owner, 15 Dec), with their resources; a lab another course also uses is
+        # only detached from this one.
         existing = {a.lab.title: a for a in course.lab_attachments}
         wanted = {spec["title"] for items in labs.values() for spec in items}
-        stats["labs detached"] = 0
-        for title, attachment in existing.items():
-            if title not in wanted:
-                await db.delete(attachment)
-                stats["labs detached"] += 1
+        stats["labs deleted"] = 0
+        for title, attachment in list(existing.items()):
+            if title in wanted:
+                continue
+            lab_id = attachment.lab_id
+            await db.delete(attachment)
+            del existing[title]
+            await db.flush()
+            if await db.scalar(select(CourseLabAttachment.id).where(CourseLabAttachment.lab_id == lab_id).limit(1)) is None:
+                await db.execute(delete(LabResource).where(LabResource.lab_id == lab_id))
+                await db.execute(delete(Lab).where(Lab.id == lab_id))
+            stats["labs deleted"] += 1
         lab_orders: dict = {}
         for section in sections:
             items = labs.get(section.title, [])

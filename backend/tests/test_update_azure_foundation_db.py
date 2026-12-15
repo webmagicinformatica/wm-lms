@@ -1,5 +1,5 @@
 """update_azure_foundation (P9-29): short labs sit right after the lesson they practise, the quiz goes last,
-and labs no longer in labs.json are detached from the course (the Lab row is kept).
+and labs no longer in labs.json are deleted (owner, 15 Dec).
 
 Needs a disposable, migrated database (never the real one):
     TEST_DATABASE_URL=postgresql+asyncpg://lms:lms@127.0.0.1:5433/lms_test \\
@@ -31,7 +31,7 @@ def _lab(key, title, after=None):
     return lab
 
 
-def test_short_labs_placed_after_their_lessons_and_old_labs_detached(monkeypatch):
+def test_short_labs_placed_after_their_lessons_and_old_labs_deleted(monkeypatch):
     async def go():
         from sqlalchemy import select
 
@@ -78,7 +78,7 @@ def test_short_labs_placed_after_their_lessons_and_old_labs_detached(monkeypatch
                     "VNets", "Lab: A VNet and two subnets", "Public vs private", "NSGs", "Lab: Lock it down with an NSG", "quiz"]
                 assert len({o for o, _ in items}) == len(items)
                 assert "Lab: Build the network" not in {a.lab.title for a in c2.lab_attachments}
-                assert await db.scalar(select(Lab.id).where(Lab.id == old_lab_id)) == old_lab_id  # detached, not deleted
+                assert await db.scalar(select(Lab.id).where(Lab.id == old_lab_id)) is None  # deleted
             finally:
                 await _cleanup(db, admin)
 
