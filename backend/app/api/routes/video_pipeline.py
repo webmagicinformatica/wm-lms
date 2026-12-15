@@ -147,32 +147,8 @@ async def _row(db: AsyncSession, lesson_id: uuid.UUID) -> VideoPipelineLesson | 
     )
 
 
-async def _delete_blobs(db: AsyncSession, names: list[str]) -> None:
-    """Deletes pipeline blobs after the commit. Skips any file whose video a
-    lesson, a lab or a language track of either still points at; a missing
-    blob (or any storage error) never undoes the request."""
-    from azure.core.exceptions import ResourceNotFoundError
-
-    for name in dict.fromkeys(names):
-        mp4 = storage.video_blob_of(name)
-        try:
-            url = storage.blob_public_url(mp4)
-        except (KeyError, ValueError):
-            return
-        if await db.scalar(select(Lesson.id).where(Lesson.video_url == url).limit(1)):
-            continue
-        if await db.scalar(select(LessonVideoTrack.id).where(LessonVideoTrack.video_url == url).limit(1)):
-            continue
-        if await db.scalar(select(Lab.id).where(Lab.video_url == url).limit(1)):
-            continue
-        if await db.scalar(select(LabVideoTrack.id).where(LabVideoTrack.video_url == url).limit(1)):
-            continue
-        try:
-            await asyncio.to_thread(storage.delete_blob, name)
-        except ResourceNotFoundError:
-            pass
-        except Exception as exc:  # noqa: BLE001
-            log.warning("video pipeline: couldn't delete blob %s: %s", name, exc)
+# Deletes pipeline blobs no lesson, lab or track still uses (after the commit).
+_delete_blobs = vp.delete_unused_blobs
 
 
 async def _check_uploaded(video_blob: str) -> None:
@@ -489,6 +465,8 @@ async def lab_attach(lab_id: uuid.UUID, payload: LabAttachIn = Body(...), db: As
     video_blob, _ = storage.pipeline_lab_blob_names(lab.id, payload.upload_id)
     video_url = _public_url(video_blob)
     await _check_uploaded(video_blob)
+    # A first recording (the lab had no video): tracks of an earlier one go.
+    stale = await vp.drop_lab_tracks(db, lab) if own is None else []
     lab.video_provider = LabVideoProvider.S3
     lab.video_url = video_url
     if payload.duration_seconds is not None:
@@ -497,7 +475,9 @@ async def lab_attach(lab_id: uuid.UUID, payload: LabAttachIn = Body(...), db: As
     row.updated_at = now
     await db.commit()
     if own and own != video_blob:  # the earlier upload this one replaces
-        await _delete_blobs(db, storage.companion_blobs(own))
+        stale += storage.companion_blobs(own)
+    if stale:
+        await _delete_blobs(db, stale)
     return AttachOut(attached=True, video_url=video_url)
 
 

@@ -7,8 +7,8 @@ page, admin note in the lab editor. Spec: `docs/course-studio.md` "Lab videos (P
 |---|---|
 | Backend import (`python -c "import app.main"`) | pass |
 | One Alembic head; upgrade → downgrade -1 → upgrade (`d8b3f6a2c9e4`) on a fresh Postgres 16 database | pass |
-| `tests/test_video_pipeline_db.py` (7; new `test_lab_videos_upload_attach_replace_and_tracks`) | 7 pass |
-| Full backend suite with `TEST_DATABASE_URL` (after rebasing on main) | 82 pass, 5 fail: all in `test_premium_autopay_db.py`, `ModuleNotFoundError: httpx` in the local venv (unrelated to this change; CI installs it) |
+| `tests/test_video_pipeline_db.py` (8; new `test_lab_videos_upload_attach_replace_and_tracks` and `test_lesson_form_save_keeps_own_blob_video`) | 8 pass (after the review fixes) |
+| Full backend suite with `TEST_DATABASE_URL` (after the review fixes) | 83 pass, 5 fail: all in `test_premium_autopay_db.py`, `ModuleNotFoundError: httpx` in the local venv (unrelated to this change; CI installs it) |
 | `tsc --noEmit`, `eslint src` | clean |
 | Playwright, real backend + `next dev`, Blob requests served from local test files | see below |
 
@@ -21,7 +21,11 @@ still playing; Hindi upload/attach/replace with clean-up and the English files u
 gives signed video, captions, chapters and the Hindi track, a YouTube lab passes through with none; the admin PATCH
 with the URL unchanged keeps provider S3 and the exact duration; `GET /api/content/labs/{id}` lists
 `video_languages: ["hi"]`; after 3 days the English video can't be replaced but the Hindi track can; once an admin
-clears the URL the pipeline can upload again.
+clears the URL in the lab form, its pipeline files and Hindi track are deleted and the pipeline can upload again; a
+fresh attach on a lab with no video drops tracks left from an earlier recording; an S3 lab pointing at a lesson
+pipeline blob, a course studio render or another lab's walkthrough is returned unsigned, with no captions, chapters
+or tracks. `test_lesson_form_save_keeps_own_blob_video`: the lesson form saved with an unchanged pipeline URL keeps
+provider S3 and the exact duration; a real duration change, a new URL and YouTube lessons behave as before.
 
 ## Screenshots (`docs/screenshots/p9-30/`)
 
@@ -38,8 +42,14 @@ No page errors in either run; the `<video>` loaded the signed `video-pipeline/la
 
 ## Review
 
-No separate reviewer agent was available in this build session. A self-review of the diff covered access (the
-video only comes from `/api/labs/{id}/content` after `authorize_lab_access`; the catalog lab list never carries it),
-Blob safety (only the exact `video-pipeline/labs/<uuid>/<uuid>.mp4` pattern is signed; clean-up checks lessons,
-labs and both track tables), and the ORM delete of a lab (FK cascades, `passive_deletes`). An independent review is
-still to be done before merging.
+An independent review found no must-fix. Its findings and the fixes (second commit round):
+
+| Finding | Fix |
+|---|---|
+| `LabPublicRead.from_lab` signed any of our Blob videos on an S3 lab, so an instructor could point a preview lab at a paid lesson's video and hand out a working link | Labs sign video, captions, chapters and tracks only when the URL is that lab's own `video-pipeline/labs/<lab id>/…mp4`; anything else is returned unsigned, as before this branch. Tested with a lesson pipeline blob, a studio render and another lab's walkthrough. |
+| An old Hindi track could play next to a new English recording | Clearing or changing a lab's video in the lab form deletes its tracks (and, through the safe clean-up, the old English and Hindi files); a pipeline attach on a lab with no video drops leftover tracks. Re-renders in the 3-day window keep the Hindi track, like lessons. |
+| The lesson form re-sent provider YOUTUBE and whole minutes, which broke signed links on pipeline and studio lesson videos | `PATCH /api/content/lessons/{id}` keeps an unchanged S3 video's URL, provider and exact duration (`_keep_own_lesson_video`). |
+| An admin save could race a pipeline attach | Lesson and lab PATCH lock the row (`FOR UPDATE`), like the pipeline. |
+
+Blob clean-up moved to `services/video_pipeline.delete_unused_blobs` (shared by the pipeline routes and the lab
+form); it still skips any file a lesson, lab or track uses.

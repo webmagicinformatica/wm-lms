@@ -50,6 +50,7 @@ from app.schemas.reference_document import (
     ReferenceDocumentUpdate,
 )
 from app.services import storage
+from app.services import video_pipeline as vp
 from app.services.quiz import validate_question_data
 from app.services.youtube import fetch_duration_seconds
 
@@ -96,6 +97,27 @@ async def _autofill_lab_duration(lab: Lab) -> None:
         lab.duration_seconds = duration
 
 
+def _keep_unchanged_video(current_duration: int | None, updates: dict) -> None:
+    """The edit forms post the video URL back with provider YOUTUBE and the
+    duration in whole minutes: drop those for an unchanged URL of our own Blob
+    video, keeping provider S3 (signed links for learners) and the exact duration."""
+    updates.pop("video_url", None)
+    updates.pop("video_provider", None)
+    dur = updates.get("duration_seconds")
+    if dur is None or (current_duration and dur == round(current_duration / 60) * 60):
+        updates.pop("duration_seconds", None)
+
+
+def _keep_own_lesson_video(lesson: Lesson, updates: dict) -> None:
+    """Lesson twin of _keep_pipeline_video: a course studio render or video
+    pipeline upload (provider S3) survives a form save with the URL unchanged."""
+    if lesson.video_provider != VideoProvider.S3 or not lesson.video_url:
+        return
+    if "video_url" not in updates or (updates.get("video_url") or "").strip() != lesson.video_url:
+        return
+    _keep_unchanged_video(lesson.duration_seconds, updates)
+
+
 def _keep_pipeline_video(lab: Lab, updates: dict) -> None:
     """P9-30: the lab form posts its video URL back with provider YOUTUBE and
     the duration in whole minutes. When the lab plays a video pipeline upload
@@ -103,13 +125,9 @@ def _keep_pipeline_video(lab: Lab, updates: dict) -> None:
     learners keep getting signed links) and its exact duration."""
     if lab.video_provider != LabVideoProvider.S3 or not storage.pipeline_lab_video_blob(lab.video_url, lab.id):
         return
-    if (updates.get("video_url") or "").strip() != lab.video_url:
+    if "video_url" not in updates or (updates.get("video_url") or "").strip() != lab.video_url:
         return
-    updates.pop("video_url", None)
-    updates.pop("video_provider", None)
-    dur = updates.get("duration_seconds")
-    if dur is None or (lab.duration_seconds and dur == round(lab.duration_seconds / 60) * 60):
-        updates.pop("duration_seconds", None)
+    _keep_unchanged_video(lab.duration_seconds, updates)
 
 
 # --- Lessons ---
@@ -181,11 +199,15 @@ async def update_content_lesson(
     user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
     db: AsyncSession = Depends(get_db),
 ) -> Lesson:
-    lesson = await db.get(Lesson, lesson_id)
+    # Locked like the video pipeline's attach, so a save can't race it.
+    lesson = await db.scalar(
+        select(Lesson).where(Lesson.id == lesson_id).with_for_update().execution_options(populate_existing=True)
+    )
     if lesson is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lesson not found")
     ensure_content_owner_or_admin(user, lesson.instructor_id)
     updates = payload.model_dump(exclude_unset=True)
+    _keep_own_lesson_video(lesson, updates)
     for field, value in updates.items():
         setattr(lesson, field, value)
     if "video_url" in updates:
@@ -355,17 +377,30 @@ async def update_content_lab(
     user: User = Depends(require_role(Role.ADMIN, Role.INSTRUCTOR)),
     db: AsyncSession = Depends(get_db),
 ) -> Lab:
-    lab = await db.get(Lab, lab_id)
+    # Locked like the video pipeline's attach, so a save can't race it.
+    lab = await db.scalar(
+        select(Lab).where(Lab.id == lab_id).with_for_update().execution_options(populate_existing=True)
+    )
     if lab is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lab not found")
     ensure_content_owner_or_admin(user, lab.instructor_id)
     updates = payload.model_dump(exclude_unset=True)
     _keep_pipeline_video(lab, updates)
+    stale: list[str] = []
+    if "video_url" in updates and (updates["video_url"] or None) != lab.video_url:
+        # The English video goes or changes: its pipeline files and any
+        # other-language tracks (recorded for the old one) go with it (P9-30).
+        old_blob = storage.pipeline_lab_video_blob(lab.video_url, lab.id)
+        if old_blob:
+            stale += storage.companion_blobs(old_blob)
+        stale += await vp.drop_lab_tracks(db, lab)
     for field, value in updates.items():
         setattr(lab, field, value)
     if "video_url" in updates:
         await _autofill_lab_duration(lab)
     await db.commit()
+    if stale:
+        await vp.delete_unused_blobs(db, stale)
     await db.refresh(lab)
     return lab
 

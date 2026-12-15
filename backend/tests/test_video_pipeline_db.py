@@ -891,6 +891,7 @@ def test_lab_videos_upload_attach_replace_and_tracks(pipe):
             try:
                 course, _ = await _course(db, admin, CourseStatus.COMING_SOON)
                 archived, _ = await _course(db, admin, CourseStatus.ARCHIVED)
+                course_ids = [course.id, archived.id]
                 lab = await _lab(db, admin, [course.id])
                 manual = await _lab(
                     db, admin, [course.id], video="https://www.youtube.com/watch?v=zzzzzzzzzzz",
@@ -1005,19 +1006,95 @@ def test_lab_videos_upload_attach_replace_and_tracks(pipe):
                     assert r.status_code == 409 and "more than 3 days ago" in r.json()["detail"]
                     # ...but a Hindi track can still be replaced
                     assert (await client.post(f"{hbase}/upload", headers=tok)).status_code == 200
-                    # Once an admin clears the video, the pipeline may fill the lab again
-                    await db.execute(update(Lab).where(Lab.id == lab).values(video_url=None, video_provider=None))
+                    # An admin clears the video in the lab form: its files and the Hindi track go too
+                    r = await client.patch(
+                        f"/api/content/labs/{lab}", headers=auth,
+                        json={"title": "Lab renamed", "video_url": None, "video_provider": None, "duration_seconds": 420},
+                    )
+                    assert r.status_code == 200, r.text
+                    assert r.json()["video_url"] is None and r.json()["video_languages"] == []
+                    assert not list(await db.scalars(select(LabVideoTrack).where(LabVideoTrack.lab_id == lab).execution_options(populate_existing=True)))
+                    for name in (f"{up3['upload_id']}.mp4", f"{up3['upload_id']}.chapters.vtt", f"{h3['upload_id']}.mp4", f"{h3['upload_id']}.vtt"):
+                        assert f"video-pipeline/labs/{lab}/{name}" in pipe.deleted
+                    # ...and the pipeline may fill the lab again
+                    up4 = (await client.post(f"{base}/upload", headers=tok)).json()
+                    assert "upload_id" in up4
+
+                    # A fresh recording on a lab with no video drops tracks left from an earlier one
+                    db.add(LabVideoTrack(lab_id=lab, lang="hi", video_url=hi_url, upload_id=h3["upload_id"]))
                     await db.commit()
-                    assert (await client.post(f"{base}/upload", headers=tok)).status_code == 200
+                    r = await client.post(f"{base}/attach", headers=tok, json={"upload_id": up4["upload_id"]})
+                    assert r.status_code == 200, r.text
+                    assert not list(await db.scalars(select(LabVideoTrack).where(LabVideoTrack.lab_id == lab).execution_options(populate_existing=True)))
+
+                    # Never signed for learners: an S3 lab pointing at another blob (a lesson or studio video)
+                    for other in (f"video-pipeline/{uuid.uuid4()}/{uuid.uuid4()}.mp4",
+                                  f"course-studio/{uuid.uuid4()}/{uuid.uuid4()}/{uuid.uuid4()}.mp4",
+                                  f"video-pipeline/labs/{manual}/{uuid.uuid4()}.mp4"):  # another lab's walkthrough
+                        url = storage.blob_public_url(other)
+                        await db.execute(update(Lab).where(Lab.id == shared).values(video_url=url, video_provider=LabVideoProvider.S3))
+                        await db.commit()
+                        sneaky = await db.scalar(
+                            select(Lab).where(Lab.id == shared).options(selectinload(Lab.resources))
+                            .execution_options(populate_existing=True)
+                        )
+                        pub = LabPublicRead.from_lab(sneaky)
+                        assert pub.video_url == url and "sig=" not in pub.video_url
+                        assert (pub.captions_url, pub.chapters_url, pub.video_tracks) == (None, None, [])
             finally:
                 from sqlalchemy import delete
 
                 from app.models.lab import CourseLabAttachment
 
                 await db.rollback()
-                await db.execute(delete(CourseLabAttachment).where(CourseLabAttachment.course_id.in_([course.id, archived.id])))
+                await db.execute(delete(CourseLabAttachment).where(CourseLabAttachment.course_id.in_(course_ids)))
                 await db.execute(delete(Lab).where(Lab.instructor_id == admin.id))
                 await db.commit()
+                await _finish(db, admin)
+
+    run(scenario)
+
+
+def test_lesson_form_save_keeps_own_blob_video(pipe):
+    """The lesson edit form re-sends the URL with provider YOUTUBE and whole
+    minutes: an unchanged pipeline (S3) video stays S3 with its exact duration."""
+
+    async def scenario():
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus, Lesson, VideoProvider
+        from app.services import storage
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            try:
+                _, ((lid, yt_id),) = await _course(
+                    db, admin, CourseStatus.COMING_SOON,
+                    lessons=[[("L1", LONG, None), ("YT", LONG, "https://www.youtube.com/watch?v=zzzzzzzzzzz")]],
+                )
+                url = storage.blob_public_url(f"video-pipeline/{lid}/{uuid.uuid4()}.mp4")
+                lesson = await db.get(Lesson, lid)
+                lesson.video_url, lesson.video_provider, lesson.duration_seconds = url, VideoProvider.S3, 412
+                await db.commit()
+                form = {"title": "L1 renamed", "type": "VIDEO", "video_url": url, "video_provider": "YOUTUBE", "duration_seconds": 420}
+                async with _client() as client:
+                    r = await client.patch(f"/api/content/lessons/{lid}", headers=auth, json=form)
+                    assert r.status_code == 200, r.text
+                    body = r.json()
+                    assert (body["title"], body["video_url"], body["video_provider"], body["duration_seconds"]) == ("L1 renamed", url, "S3", 412)
+                    # A real duration change is kept
+                    r = await client.patch(f"/api/content/lessons/{lid}", headers=auth, json={**form, "duration_seconds": 600})
+                    assert r.json()["video_provider"] == "S3" and r.json()["duration_seconds"] == 600
+                    # A changed URL is the admin's choice, as before
+                    new = "https://www.youtube.com/watch?v=yyyyyyyyyyy"
+                    r = await client.patch(f"/api/content/lessons/{lid}", headers=auth, json={**form, "video_url": new})
+                    assert (r.json()["video_url"], r.json()["video_provider"]) == (new, "YOUTUBE")
+                    # YouTube lessons behave as before
+                    r = await client.patch(
+                        f"/api/content/lessons/{yt_id}", headers=auth,
+                        json={**form, "video_url": "https://www.youtube.com/watch?v=zzzzzzzzzzz", "duration_seconds": 120},
+                    )
+                    assert r.json()["video_provider"] == "YOUTUBE" and r.json()["duration_seconds"] == 120
+            finally:
                 await _finish(db, admin)
 
     run(scenario)

@@ -431,11 +431,16 @@ POST /labs/{lab_id}/tracks/{lang}/attach  body {upload_id, duration_seconds?} â†
 - Tracks: 409 until the lab's own video is its pipeline upload ("the English video comes first"); replaceable at
   any time; the English video is never touched.
 - Learners: `GET /api/labs/{id}/content` (after `authorize_lab_access`: preview, or enrolled/pass/admin) returns
-  the signed `video_url`, `captions_url`, `chapters_url` and `video_tracks`, like `LessonPublicRead`. The catalog's
+  the signed `video_url`, `captions_url`, `chapters_url` and `video_tracks`, like `LessonPublicRead`, but only when
+  the URL is the lab's **own** `video-pipeline/labs/<lab id>/â€¦mp4` (any other URL is returned unsigned, so a lab
+  can't be used to hand out links to a paid lesson's video).
+- Stale tracks: a pipeline attach on a lab with no video, and clearing or changing the URL in the lab form, delete
+  the lab's tracks (and the old files, through `services/video_pipeline.delete_unused_blobs`). The catalog's
   lab list never carries a video. The lab page passes them to `VideoEmbed` (resume key `lab-<id>`).
 - Admin: `LabRead` adds `video_languages` (e.g. `["hi"]`); the lab form shows "Walkthrough from the video pipeline,
   in English and Hindi" under the URL. `PATCH /api/content/labs/{id}` with the same URL keeps provider S3 and the
-  exact duration (the form sends YOUTUBE and whole minutes).
+  exact duration (the form sends YOUTUBE and whole minutes); `PATCH /api/content/lessons/{id}` does the same for a
+  lesson's S3 video (pipeline or studio). Both lock the row like the pipeline does.
 
 ## Video player (8e)
 
