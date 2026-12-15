@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 15 Dec 2026 (Azure Foundation: short labs)
+
+- **Azure Foundation labs are short and sit between lessons** (P9-29): the 16 long labs (25-75 minutes) are now
+  42 labs of 8-20 minutes, each right after the lesson it practises, the same portal steps and checks. The old
+  labs are deleted (owner, 15 Dec). Each short lab is one screen session, ready to be recorded in English and Hindi.
+
 ## 14 Dec 2026 (Short labs between lessons)
 
 - **Labs are short and sit between lessons** (P9-28, owner feedback): instead of one 25-90 minute lab at the end
