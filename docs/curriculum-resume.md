@@ -102,3 +102,8 @@ courses by rank, then the existing courses in plan order. Expect roughly US$7–
 4. For each finished course, write its video jobs: `python -m tools.curriculum assign-ids <slug>
    --renderer <wm-course-renderer checkout> --no-hold`, add the slug to the renderer's `jobs/order.txt`,
    open a renderer PR and merge it.
+
+## Not published yet (owner, 15 Dec)
+
+The 7 written courses have every lesson video (429) and short labs (217) live, but stay **Coming soon** until the
+labs are recorded. Lab recording starts when the owner's usage quota renews or he says go (tracker Y-33).
