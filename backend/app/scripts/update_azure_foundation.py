@@ -50,6 +50,8 @@ def load() -> tuple[dict, dict, dict]:
     for section, items in labs.items():
         for lab in items:
             assert lab["title"].strip() and lab["html"].strip() and 5 <= lab["minutes"] <= 180, lab.get("title")
+            a = lab.get("after_lesson")
+            assert a is None or (isinstance(a, int) and not isinstance(a, bool) and a >= 1), lab.get("title")
     return page, quizzes, labs
 
 
@@ -105,30 +107,52 @@ async def main() -> None:
         stats = {"quizzes": 0, "questions": 0, "labs new": 0, "labs updated": 0}
         owner_id = course.instructor_id
 
-        # Guided labs, after each section's lessons.
+        # Guided labs: short labs, each right after the lesson it practises (`after_lesson`, 1-based; owner, 14 Dec).
+        # A section's lessons and labs are numbered together; the quiz goes last. Labs of this course that are no
+        # longer in labs.json are detached from the course (the Lab rows and anything pointing at them are kept).
         existing = {a.lab.title: a for a in course.lab_attachments}
+        wanted = {spec["title"] for items in labs.values() for spec in items}
+        stats["labs detached"] = 0
+        for title, attachment in existing.items():
+            if title not in wanted:
+                await db.delete(attachment)
+                stats["labs detached"] += 1
         lab_orders: dict = {}
-        for a in course.lab_attachments:
-            if a.section_id:
-                lab_orders.setdefault(a.section_id, []).append(a.order)
-        for title, items in labs.items():
-            section = by_title[title]
-            start = max((link.order for link in section.lesson_links), default=-1) + 1
-            for i, spec in enumerate(items):
-                attachment = existing.get(spec["title"])
-                if attachment is None:
-                    lab = Lab(instructor_id=owner_id, title=spec["title"])
-                    db.add(lab)
-                    await db.flush()
-                    db.add(CourseLabAttachment(course_id=course.id, lab_id=lab.id, section_id=section.id, order=start + i))
-                    lab_orders.setdefault(section.id, []).append(start + i)
-                    stats["labs new"] += 1
+        for section in sections:
+            items = labs.get(section.title, [])
+            links = sorted(section.lesson_links, key=lambda link: link.order)
+            n = len(links)
+            order = 0
+            placed = [(spec, spec.get("after_lesson") if isinstance(spec.get("after_lesson"), int) and 1 <= spec["after_lesson"] <= n else n)
+                      for spec in items]
+            seq: list = []
+            for li, link in enumerate(links, start=1):
+                seq.append(("lesson", link))
+                seq += [("lab", spec) for spec, a in placed if a == li]
+            seq += [("lab", spec) for spec, a in placed if a == 0]
+            for kind, item in seq:
+                if kind == "lesson":
+                    item.order = order
                 else:
-                    lab = attachment.lab
-                    stats["labs updated"] += 1
-                lab.description = spec["html"]
-                lab.duration_seconds = spec["minutes"] * 60
-                lab.is_preview = spec.get("key") == "setup"
+                    spec = item
+                    attachment = existing.get(spec["title"])
+                    if attachment is None:
+                        lab = Lab(instructor_id=owner_id, title=spec["title"])
+                        db.add(lab)
+                        await db.flush()
+                        attachment = CourseLabAttachment(course_id=course.id, lab_id=lab.id, section_id=section.id, order=order)
+                        db.add(attachment)
+                        stats["labs new"] += 1
+                    else:
+                        lab = attachment.lab
+                        attachment.section_id = section.id
+                        attachment.order = order
+                        stats["labs updated"] += 1
+                    lab.description = spec["html"]
+                    lab.duration_seconds = spec["minutes"] * 60
+                    lab.is_preview = spec.get("key") == "setup"
+                    lab_orders.setdefault(section.id, []).append(order)
+                order += 1
 
         # One quiz per section, last in the section (after the lessons and the lab).
         for title, qs in quizzes.items():
