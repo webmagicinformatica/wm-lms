@@ -301,6 +301,31 @@ def test_import_replace_backs_up_and_refusals_are_409(env):
                     assert r.status_code == 409 and "PUBLISHED" in r.json()["detail"]["message"]
                     assert [s.title for s in (await _structure(db, slug)).sections] == ["Start here"]
                     assert len(env) == 1
+
+                    # The content library only changes new or Coming soon courses (review M1): a published,
+                    # draft or archived course is refused even without replace, and its status never flips.
+                    for st in (CourseStatus.PUBLISHED, CourseStatus.DRAFT, CourseStatus.ARCHIVED):
+                        c = await _structure(db, slug)
+                        c.status = st
+                        await db.commit()
+                        r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "dry_run": False})
+                        assert r.status_code == 409, (st, r.text)
+                        assert "only creates new courses" in r.json()["detail"]["message"]
+                        db.expire_all()
+                        c = await _structure(db, slug)
+                        assert c.status == st and [s.title for s in c.sections] == ["Start here"]
+
+                    # Wrong types are a 422 before anything runs (review L2), and a failing dry run logs nothing.
+                    from sqlalchemy import func, select
+
+                    from app.models.error_log import AppErrorLog
+
+                    before = await db.scalar(select(func.count()).select_from(AppErrorLog))
+                    for broken in ({"page": ["x"]}, {"page": {"description": 5}}, {"title": ["x"]}):
+                        b = {**_bundle(slug), **broken}
+                        r = await client.post(url, headers=tok, json={"bundle": b})
+                        assert r.status_code == 422, (broken, r.text)
+                    assert await db.scalar(select(func.count()).select_from(AppErrorLog)) == before
             finally:
                 await _finish(db, admin)
 

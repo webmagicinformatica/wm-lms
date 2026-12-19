@@ -15,6 +15,8 @@ import uuid
 
 import pytest
 
+from app.scripts.import_course_outline import ImportRefused
+
 from tests.test_course_studio_db import _cleanup as _studio_cleanup
 from tests.test_course_studio_db import _setup as _studio_setup
 from tests.test_course_studio_db import run
@@ -215,7 +217,7 @@ def test_video_lessons_kept_and_published_courses_protected(blob):
                 w = c.sections[0].lesson_links[0].lesson
                 assert (w.type, w.video_url, w.duration_seconds) == (LessonType.VIDEO, "https://example.com/w.mp4", 333)
                 assert c.status == CourseStatus.PUBLISHED  # never changed
-                with pytest.raises(SystemExit, match="PUBLISHED"):
+                with pytest.raises(ImportRefused, match="PUBLISHED"):
                     await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
                 assert blob == {}
             finally:
@@ -288,7 +290,7 @@ def test_replace_refuses_when_learners_have_progress(blob):
                 old = await _legacy(db, admin, slug)
                 db.add(LessonProgress(user_id=learner_id, lesson_id=old["lessons"][0]))
                 await db.commit()
-                with pytest.raises(SystemExit, match="1 lesson progress"):
+                with pytest.raises(ImportRefused, match="1 lesson progress"):
                     await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
                 assert blob == {}  # refused before any backup or change
                 assert await db.scalar(select(Lesson).where(Lesson.id == old["lessons"][0])) is not None
@@ -379,7 +381,7 @@ def test_replace_refuses_when_a_lesson_has_a_video_track(blob):
                 old = await _legacy(db, admin, slug)
                 db.add(LessonVideoTrack(lesson_id=old["lessons"][1], lang="hi", video_url="https://example.com/hi.mp4"))
                 await db.commit()
-                with pytest.raises(SystemExit, match="1 lesson video tracks"):
+                with pytest.raises(ImportRefused, match="1 lesson video tracks"):
                     await import_outline(slug, bundle=_bundle(slug), replace=True, log=lambda *_: None)
                 assert blob == {}
             finally:

@@ -616,12 +616,19 @@ they are moved; the command-line importer still works).
   every accepted call. Rate limits: 600 calls an hour per IP for the router (before the token check), 120 imports.
   - `POST /api/content-library/courses/{slug}/import`, body `{bundle, dry_run=true, replace=false,
     clear_progress=false}`: the same importer as `import_course_outline` (`import_outline`, same matching by key,
-    same `--replace` backup to Blob and refusals). Dry run is the default and changes nothing. 200 `{ok, dry_run,
+    same `--replace` backup to Blob and refusals), with one extra rule: **only a new course or one that is Coming
+    soon** may be changed (a published, draft or archived course gets 409 and is left as it is, so a leaked token
+    or a wrong slug can't rewrite a live course; published courses are updated with the admin script). Wrong
+    types in the bundle are a 422 before anything runs. Dry run is the default and changes nothing (a failing dry
+    run isn't written to the error log either). 200 `{ok, dry_run,
     created, stats, log, mapping: {lesson key: lesson_id}}`; 422 `{detail: {message, problems: [...]}}` when
     `check_bundle` fails (including a bundle slug that isn't the path slug, or `clear_progress` without
     `replace`); 409 `{detail: {message, log}}` when the importer refuses (published course with `replace`,
-    learner records on what `replace` would remove); 500 `{detail: {message, log}}` on any other failure (one
-    transaction: nothing changed; the error is in /admin/errors). Imports run one at a time.
+    learner records on what `replace` would remove, a course that isn't new or Coming soon); 500 `{detail: {message, log}}` on any other failure (one
+    transaction: nothing changed; the error is in /admin/errors). Imports of a course run one at a time (a Postgres
+    advisory lock, shared with the admin script). Cloudflare answers 524 after 100 s while a long real import goes
+    on and commits: the caller must re-check (`/ids`), not assume nothing happened. A dry run's `mapping` holds ids
+    that were rolled back: never store it.
   - `GET /api/content-library/courses/{slug}/ids` → `{slug, lessons: {key: lesson_id}, labs: {key: lab_id}}`
     (keyed rows linked to that course; lab keys in their global form `<slug>.lab-<key>`) for the renderer sync
     (P10-13). 404 for an unknown course.

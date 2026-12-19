@@ -56,3 +56,21 @@ to the VM. It takes effect on the first merge to `main`, so it can only be confi
 
 - An independent review by a different agent (CLAUDE.md rule 5) is left to the coordinating session.
 - The `wm-content` workflow that calls this API is built in that repo.
+
+## Independent review (separate agent) and fixes
+
+No high findings.
+
+| Finding | Severity | Outcome |
+|---|---|---|
+| M1 the token could rewrite any course (published lesson text and quiz answers) and flip a draft/archived course to Coming soon | medium | fixed: the API passes `library_only`; only a new or Coming soon course may change, others get 409 and stay as they are; help text corrected; test covers published, draft, archived |
+| L1 a failing dry run wrote the error log (and could email) | low | fixed: dry runs don't call `record_error` |
+| L2 wrong types in a bundle crashed as 500 | low | fixed: `_shape_problems` in `check_bundle` makes them 422; test added |
+| L3 the in-process lock didn't cover the admin script | low | fixed: Postgres advisory lock per course in `import_outline`; 524 caveat documented |
+| L4 `ImportRefused(SystemExit)` fragile | low | fixed: it is an `Exception`; `main()` turns it into the exit message |
+| L5 two first-time token creations at once → 500 | low | fixed: retry once on IntegrityError |
+| L6 large unauthenticated bodies parsed before auth (FastAPI-wide) | low | tracked: a Caddy body-size limit on `api.*` (P10-07) |
+| L7 a dry run's `mapping` holds rolled-back ids | low | documented in HANDOFF (wm-content must not store it) |
+| L8 a dry run with replace briefly locks rows it would remove | low | accepted (Coming soon courses only now) |
+
+After the fixes: backend 104 passed (0 skipped), `tsc` and `eslint` clean.

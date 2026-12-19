@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 153 | 8 | 16 | 25 |
+| 153 | 8 | 17 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -46,7 +46,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-34 | **Secrets for `wm-content`** (P10-11, P10-13, after Claude creates the repo): (1) GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Contents: Read and write**, **Pull requests: Read and write** → save in `wm-content` → Settings → Secrets and variables → Actions as `RENDERER_TOKEN`; (2) the same `LMS_PIPELINE_TOKEN` value as in the renderer, also saved in `wm-content`. Never paste either in chat | GitHub |
+| Y-34 | **Secrets for `wm-content`** (P10-11, P10-13): (1) Site → Admin → Settings → Integrations → **Content import** → Generate token → copy it into GitHub `wm-content` → Settings → Secrets and variables → Actions → New secret `LMS_CONTENT_TOKEN`; (2) GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Contents: Read and write** and **Pull requests: Read and write** → save in `wm-content` as `RENDERER_TOKEN`. Never paste either in chat | Site admin + GitHub |
 | Y-29 | **Claude API key for course writing** (P9-21): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-lms`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-lms`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Nothing to add in `wm-course-renderer` | Anthropic console + GitHub |
 | Y-30 | **Pilot run** (P9-21), after Y-29: `wm-lms` → Actions → **Curriculum** → course `devops-continuous-integration-and-deployment`, stage `content`, **dry run on** (free: shows the prompts and the cost, ≈ US$21); then again with dry run off. Review the PR it opens (lessons, quizzes, labs) | GitHub Actions |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
@@ -154,6 +154,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-04 | done | 10a: renderer CI blocks commit messages containing internal host names | Renderer | Claude (renderer #36) |
 | P10-05 | todo | 10a follow-up (review L7): `git-for-beginners` and `devsecops-secure-the-pipeline` lessons have raw `<tags>` inside code (e.g. `<your GitHub username>`); escape them in the source when the content moves to `wm-content` | Content | Claude |
 | P10-06 | todo | 10a follow-up (review L8): `update_docker_for_beginners` still deletes video-less lessons without checking learner records; give it the `--replace` refusal or retire the script | Backend | Claude |
+| P10-07 | todo | Review follow-up (P10-11 L6): limit request body size in Caddy on `api.*` (a larger limit only for `/api/content-library/*`), so a huge unauthenticated body can't exhaust the backend's memory | Infra | Claude |
 | P10-10 | in_progress | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude |
 | P10-11 | in_progress | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter | Full stack | Claude |
 | P10-12 | todo | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs) | Backend | Claude |

@@ -44,7 +44,9 @@ router = APIRouter(
 
 Slug = Path(min_length=1, max_length=255, pattern=r"^[a-z0-9][a-z0-9-]*$")
 
-# One import at a time (prod runs one backend process): two runs on the same course would race each other.
+# One import at a time in this process; import_outline also takes a Postgres advisory lock per course, which covers
+# the admin script and any other worker. Cloudflare answers 524 after 100 s while a long real import goes on and
+# commits, so callers must not read a 524 as "nothing happened".
 _import_lock = asyncio.Lock()
 
 
@@ -75,16 +77,17 @@ async def import_course(request: Request, payload: ImportIn, slug: str = Slug) -
         try:
             result = await importer.import_outline(
                 slug, bundle=bundle, replace=payload.replace, clear_progress=payload.clear_progress,
-                dry_run=payload.dry_run, log=lambda line: lines.append(str(line)),
+                dry_run=payload.dry_run, log=lambda line: lines.append(str(line)), library_only=True,
             )
         except importer.ImportRefused as e:
-            return JSONResponse(status_code=409, content={"detail": {"message": str(e.code), "log": lines}})
+            return JSONResponse(status_code=409, content={"detail": {"message": str(e), "log": lines}})
         except importer.BundleError as e:
             return JSONResponse(status_code=422, content={"detail": {"message": str(e), "problems": [str(e)], "log": lines}})
         except Exception as e:
             log.exception("content library import of %s failed", slug)
-            await record_error(e, source="content-library", method="POST", path=request.url.path,
-                               route="/api/content-library/courses/{slug}/import")
+            if not payload.dry_run:  # a dry run changes nothing, the error log and its alert email included
+                await record_error(e, source="content-library", method="POST", path=request.url.path,
+                                   route="/api/content-library/courses/{slug}/import")
             return JSONResponse(
                 status_code=500,
                 content={"detail": {"message": f"The import failed ({type(e).__name__}); nothing changed.", "log": lines}},

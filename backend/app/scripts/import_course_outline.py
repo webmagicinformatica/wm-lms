@@ -54,7 +54,7 @@ import secrets
 import sys
 from collections import Counter
 
-from sqlalchemy import delete, func, inspect, select
+from sqlalchemy import delete, func, inspect, select, text
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
@@ -102,10 +102,10 @@ class BundleError(ValueError):
     pass
 
 
-class ImportRefused(SystemExit):
+class ImportRefused(Exception):
     """The import refused to run and changed nothing (a published course with --replace, learner records on
-    what --replace would remove, no admin to own a new course). A SystemExit, so the command line prints the
-    reason and exits as before; the content library API (P10-11) answers 409 with it."""
+    what --replace would remove, no admin to own a new course, or, from the content library API, a course that
+    isn't new or Coming soon). main() turns it into the command line's exit message; the API answers 409."""
 
 
 def load_bundle(slug: str, path: pathlib.Path | None = None) -> dict:
@@ -119,7 +119,70 @@ def load_bundle(slug: str, path: pathlib.Path | None = None) -> dict:
     return bundle
 
 
+def _is_str_list(v) -> bool:
+    return isinstance(v, list) and all(isinstance(x, str) for x in v)
+
+
+def _shape_problems(b) -> list[str]:
+    """Types the rest of the importer relies on, so a malformed bundle is a clear 422, never a crash midway."""
+    if not isinstance(b, dict):
+        return ["the bundle must be a JSON object"]
+    errs: list[str] = []
+    if not isinstance(b.get("title"), str):
+        errs.append("title must be text")
+    page = b.get("page")
+    if page is not None:
+        if not isinstance(page, dict):
+            errs.append("page must be an object")
+        else:
+            for k in PAGE_KEYS:
+                v = page.get(k)
+                if v is not None and not isinstance(v, str) and not _is_str_list(v):
+                    errs.append(f"page.{k} must be text or a list of text")
+            if page.get("tools") is not None and not isinstance(page["tools"], list):
+                errs.append("page.tools must be a list")
+    sections = b.get("sections")
+    if not isinstance(sections, list):
+        return errs
+    for si, s in enumerate(sections, start=1):
+        if not isinstance(s, dict):
+            errs.append(f"section {si} must be an object")
+            continue
+        if not isinstance(s.get("title"), str):
+            errs.append(f"section {si}: title must be text")
+        for kind in ("lessons", "labs"):
+            items = s.get(kind, [])
+            if not isinstance(items, list):
+                errs.append(f"section {si}: {kind} must be a list")
+                continue
+            for i, item in enumerate(items, start=1):
+                if not isinstance(item, dict):
+                    errs.append(f"section {si} {kind} {i} must be an object")
+                    continue
+                for field in ("title", "html"):
+                    if not isinstance(item.get(field, ""), str):
+                        errs.append(f"section {si} {kind} {i}: {field} must be text")
+                if item.get("key") is not None and not isinstance(item["key"], str):
+                    errs.append(f"section {si} {kind} {i}: key must be text")
+                if item.get("reuse_from") is not None and not isinstance(item["reuse_from"], dict):
+                    errs.append(f"section {si} {kind} {i}: reuse_from must be an object")
+        q = s.get("quiz")
+        if q is None:
+            continue
+        if not isinstance(q, dict) or not isinstance(q.get("questions", []), list):
+            errs.append(f"section {si}: quiz must be an object with a list of questions")
+            continue
+        for qi, x in enumerate(q.get("questions", []), start=1):
+            if not isinstance(x, dict) or not isinstance(x.get("prompt"), str) or not isinstance(x.get("explanation", ""), str) \
+                    or not _is_str_list(x.get("options")) or not isinstance(x.get("correct"), int) or isinstance(x.get("correct"), bool):
+                errs.append(f"section {si} question {qi}: needs prompt and explanation (text), options (list of text), correct (number)")
+    return errs
+
+
 def check_bundle(b: dict, slug: str) -> list[str]:
+    shape = _shape_problems(b)
+    if shape:
+        return shape
     errs: list[str] = []
     if b.get("version") != 1:
         errs.append("version must be 1")
@@ -492,7 +555,9 @@ def _section_slots(spec: dict) -> dict[tuple[str, int], int]:
     return {k: pos for pos, k in enumerate(seq)}
 
 
-async def import_outline(slug: str, *, replace: bool = False, clear_progress: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print) -> dict:
+async def import_outline(slug: str, *, replace: bool = False, clear_progress: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print, library_only: bool = False) -> dict:
+    """library_only (the content library API): only a new course or one that is Coming soon may be changed, so a
+    leaked token or a wrong slug can't rewrite a published, draft or archived course."""
     bundle = bundle if bundle is not None else load_bundle(slug)
     problems = check_bundle(bundle, slug)
     if problems:
@@ -500,7 +565,14 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
     stats: Counter = Counter()
     mapping: dict[str, str] = {}
     async with AsyncSessionLocal() as db:
+        # One import of a course at a time, across processes (API, the admin script): held until commit or rollback.
+        await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"import_course_outline:{slug}"})
         course = await _load_course(db, slug)
+        if library_only and course is not None and course.status != CourseStatus.COMING_SOON:
+            raise ImportRefused(
+                f"{slug} is {course.status.value}: the content library only creates new courses and updates Coming soon "
+                "ones (nothing changed). Use the admin script for this course."
+            )
         owner_id = await _owner_id(db, course)
 
         if course is not None and course.status == CourseStatus.PUBLISHED and replace:
@@ -848,7 +920,7 @@ def main(argv: list[str]) -> None:
     try:
         asyncio.run(import_outline(args[0], replace="--replace" in flags, clear_progress="--clear-progress" in flags,
                                    dry_run="--dry-run" in flags))
-    except BundleError as e:
+    except (BundleError, ImportRefused) as e:
         raise SystemExit(str(e)) from e
 
 
