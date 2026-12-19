@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 155 | 7 | 16 | 25 |
+| 156 | 7 | 15 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -20,8 +20,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
     site; stable keys; DB tests in CI.
   - `wm-content` exists (P10-10, wm-content #1): 326 lessons, 259 labs, 8 courses; its tools rebuild today's
     bundles byte for byte. The site's content import API and token are live (P10-11 part 1, #194; body cap #195).
-  - Next: the `wm-content` import workflow (needs the owner's token, Y-34), then remove content from wm-lms
-    (rest of P10-11); P10-12 merge shared lessons; P10-13 renderer sync (one job per lesson and course).
+  - The `wm-content` import workflow is merged (wm-content #2): dry run on PRs, import of every course on merge;
+    it reports "skipped" until the owner adds `LMS_CONTENT_TOKEN` (Y-34). Next: once one import has run, remove
+    content from wm-lms (rest of P10-11); P10-12 merge shared lessons; P10-13 renderer sync (one job per lesson and course).
   - Never touch the lab recording VM. Never force-push the renderer.
 - **Video pipeline + own player (8d/8e, 13 Dec):**
   - Claude writes, the renderer's daily GitHub run renders 30 a day into Blob, and the site's own player plays them.
@@ -157,7 +158,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-03 | done | 10a: DB tests run in PR checks (fail if skipped) | CI | Claude (#190) |
 | P10-04 | done | 10a: renderer CI blocks commit messages containing internal host names | Renderer | Claude (renderer #36) |
 | P10-05 | todo | 10a follow-up (review L7): `git-for-beginners` and `devsecops-secure-the-pipeline` lessons have raw `<tags>` inside code (e.g. `<your GitHub username>`); escape them in the source when the content moves to `wm-content` | Content | Claude |
-| P10-06 | todo | 10a follow-up (review L8): `update_docker_for_beginners` still deletes video-less lessons without checking learner records; give it the `--replace` refusal or retire the script | Backend | Claude |
+| P10-06 | done | 10a follow-up (review L8): `update_docker_for_beginners` still deletes video-less lessons without checking learner records; give it the `--replace` refusal or retire the script | Backend | Claude (#197) |
 | P10-07 | done | Review follow-up (P10-11 L6): limit request body size in Caddy on `api.*` (a larger limit only for `/api/content-library/*`), so a huge unauthenticated body can't exhaust the backend's memory | Infra | Claude (#195) |
 | P10-10 | done | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude (wm-content #1) |
 | P10-11 | in_progress | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter | Full stack | Claude |
