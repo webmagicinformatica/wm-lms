@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 19 Dec 2026 (Safer lesson content, Phase 10a)
+
+- **Lesson, lab and course text is cleaned every time it is saved** (P10-01): anything that could run code in a
+  learner's browser (scripts, hidden event handlers, unsafe links, embeds from unknown sites) is removed; normal
+  formatting, pictures, code blocks and YouTube/Vimeo embeds stay. An admin script cleans what was saved before.
+- **Lessons and labs keep a stable key** (P10-02): re-importing a course matches them by key, so renaming or moving
+  a lesson keeps its id, learner progress and video. Importers never delete a lesson or lab that has a video.
+- The database tests now run on every pull request (P10-03), and the renderer refuses commits carrying an internal
+  server name (P10-04, renderer #36).
+
 ## 15 Dec 2026 (Lab walkthrough videos)
 
 - **Labs can have their own walkthrough video, in English and Hindi** (P9-30): the video pipeline uploads a lab's

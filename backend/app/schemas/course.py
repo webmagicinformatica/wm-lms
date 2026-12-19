@@ -78,6 +78,8 @@ class LessonRead(BaseModel):
     duration_seconds: int | None
     is_preview: bool
     youtube_url: str | None = None
+    # Stable content-library key (P10-02), read-only: set by the importers, never edited in the UI.
+    key: str | None = None
 
     model_config = {"from_attributes": True}
 
@@ -105,6 +107,7 @@ class AttachedLessonRead(LessonRead):
             duration_seconds=link.lesson.duration_seconds,
             is_preview=link.lesson.is_preview,
             youtube_url=link.lesson.youtube_url,
+            key=link.lesson.key,
             order=link.order,
         )
 

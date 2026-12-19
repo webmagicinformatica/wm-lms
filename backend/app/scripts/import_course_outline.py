@@ -8,15 +8,20 @@ section quiz (10 questions, once written) and the labs (full guide, or the outli
 What it does:
 - Creates the course, or updates it, with status COMING_SOON. A PUBLISHED course keeps its status, and its
   structure is never replaced.
-- Sections are matched by title, lessons by section + lesson title, labs by title within the course, quizzes
-  by "<section>: Section Quiz" and their questions by position, so re-running updates everything in place and
-  keeps ids (and so learner progress). Order: lessons, each lab right after the lesson it practises (`after_lesson`), then the quiz.
+- Sections are matched by title, quizzes by "<section>: Section Quiz" and their questions by position, so
+  re-running updates everything in place and keeps ids (and so learner progress). Order: lessons, each lab
+  right after the lesson it practises (`after_lesson`), then the quiz.
+- Lessons and labs are matched by their stable `key` first (P10-02; a lesson's bundle key such as
+  "core-git.01", a lab's "<slug>.lab-<key>"), anywhere in this course (a lesson whose key moved to another
+  section moves with its link, keeping its id), or an unlinked row with that key. Otherwise by title as
+  before (lessons by section + title, labs by title in the course), and a title match is given the key. A
+  key held by a lesson or lab of another course is not shared (that is P10-12): the item is matched by title
+  or created without the key, with a note.
 - A lesson that already has a video keeps its video, type and length; only its notes are updated (and only
   when the bundle has real notes for it). A lesson marked "recorded" in the bundle (reused from a published
   course) is linked to that course's existing lesson, not copied.
 - A quiz is only created once the bundle has its 10 questions.
-- Prints the lesson key -> lesson id mapping (the lesson model has no field for it; the renderer's
-  `assign-ids` matches lessons by title and keeps the mapping in curriculum/<slug>/ids.json).
+- Prints the lesson key -> lesson id mapping (the renderer's `assign-ids` keeps it in curriculum/<slug>/ids.json).
 
 --replace (for coming-soon courses with old imported content): first writes a full JSON backup of the
 course's current structure to Blob (course-backups/...: every column of the course, sections, lessons with
@@ -25,8 +30,9 @@ the sections, lessons, quizzes and labs that are not in the bundle, all in one t
 aborts with nothing changed). It locks those rows and refuses, changing nothing, when any learner record
 points at something it would remove (lesson progress, bookmarks, notes, ratings, community posts, quiz
 attempts, achievements, reference documents, video pipeline rows, video tracks). Lessons, quizzes or labs
-that are also used by another course are only unlinked from this one. It warns about removed lessons that
-have a video (run --dry-run first to see them).
+that are also used by another course are only unlinked from this one. A lesson or lab that has a video
+(video_url, a pipeline upload or a video track) is never deleted: it is only unlinked, with a warning (run
+--dry-run first to see them).
 
 --dry-run does everything in a transaction and rolls it back, printing what would change.
 
@@ -62,9 +68,9 @@ from app.models.course import (
     LessonType,
     LessonVideoTrack,
     Quiz,
-    QuizResource,
     QuizQuestion,
     QuizQuestionType,
+    QuizResource,
     Section,
     SectionLesson,
     SectionQuiz,
@@ -78,6 +84,13 @@ from app.models.lesson_rating import LessonRating
 from app.models.quiz_attempt import QuizAttempt
 from app.models.reference_document import CourseReferenceDocAttachment
 from app.models.user import Role, User
+from app.services.content_keys import (
+    clean_key,
+    keyed,
+    lab_key,
+    labs_with_video,
+    lessons_with_video,
+)
 from app.services.storage import upload_bytes
 from app.services.taxonomy import update_mixed_tools
 
@@ -113,6 +126,8 @@ def check_bundle(b: dict, slug: str) -> list[str]:
         return errs + ["no sections"]
     seen_sections: set[str] = set()
     lab_titles: set[str] = set()
+    lesson_keys: set[str] = set()
+    lab_keys: set[str] = set()
     for si, s in enumerate(sections, start=1):
         t = str(s.get("title", "")).strip()
         if not t or len(t) > 255:
@@ -130,6 +145,13 @@ def check_bundle(b: dict, slug: str) -> list[str]:
             if lt in seen:
                 errs.append(f"section {si} lesson {li}: duplicate title {lt!r}")
             seen.add(lt)
+            if l.get("key") is not None:
+                k = clean_key(l["key"])
+                if k is None:
+                    errs.append(f"section {si} lesson {li}: key is empty or longer than 128 characters")
+                elif k in lesson_keys:
+                    errs.append(f"section {si} lesson {li}: duplicate key {k!r}")
+                lesson_keys.add(k)
             if not isinstance(l.get("minutes"), int) or not 1 <= l["minutes"] <= 60:
                 errs.append(f"section {si} lesson {li}: minutes must be 1 to 60")
             if not str(l.get("html", "")).strip():
@@ -157,13 +179,27 @@ def check_bundle(b: dict, slug: str) -> list[str]:
             if lt in lab_titles:
                 errs.append(f"section {si} lab {ki}: lab titles must be unique in the course")
             lab_titles.add(lt)
+            if lab.get("key") is not None:
+                k = lab_key(slug, lab["key"])
+                if k is None:
+                    errs.append(f"section {si} lab {ki}: key is empty or too long")
+                elif k in lab_keys:
+                    errs.append(f"section {si} lab {ki}: duplicate key {k!r}")
+                lab_keys.add(k)
             if not isinstance(lab.get("minutes"), int) or not 5 <= lab["minutes"] <= 180:
                 errs.append(f"section {si} lab {ki}: minutes must be 5 to 180")
     return errs
 
 
 def has_video(lesson: Lesson) -> bool:
+    """The quick check on the row itself; _keeps_video below adds pipeline uploads and other-language tracks."""
     return bool(lesson.video_url) or lesson.type == LessonType.VIDEO
+
+
+async def _keeps_video(db, lesson: Lesson) -> bool:
+    # Same rule as the delete guards (app/services/content_keys.py): a Hindi track or a pipeline upload counts too,
+    # so a re-import never turns such a lesson back into a text lesson.
+    return has_video(lesson) or lesson.id in await lessons_with_video(db, [lesson.id])
 
 
 def quiz_title(section_title: str) -> str:
@@ -189,24 +225,34 @@ async def _load_course(db, slug: str) -> Course | None:
 # ---------------------------------------------------------------------------------------------
 
 
+def _bundle_keys(bundle: dict) -> tuple[set[str], set[str]]:
+    """Every lesson key and lab key (global form) in the bundle."""
+    lessons = {k for s in bundle["sections"] for lesson in s["lessons"] if (k := clean_key(lesson.get("key")))}
+    labs = {k for s in bundle["sections"] for lab in s.get("labs", []) if (k := lab_key(bundle["slug"], lab.get("key")))}
+    return lessons, labs
+
+
 def removal_plan(course: Course, bundle: dict) -> dict:
     """What --replace would remove: sections not in the bundle (with everything in them), and in kept sections
-    the lessons, quizzes and labs that are not in the bundle."""
+    the lessons, quizzes and labs that are not in the bundle. A lesson or lab whose key is in the bundle is
+    kept wherever it sits: if its section goes, only its link goes with it, and the import links it again."""
     keep_sections = {s["title"]: s for s in bundle["sections"]}
     keep_labs = {lab["title"] for s in bundle["sections"] for lab in s.get("labs", [])}
+    lesson_keys, lab_keys = _bundle_keys(bundle)
     plan = {"sections": [], "lesson_links": [], "quiz_links": [], "lab_attachments": []}
     for section in course.sections:
         spec = keep_sections.get(section.title)
         if spec is None:
             plan["sections"].append(section)
-            plan["lesson_links"] += list(section.lesson_links)
+            plan["lesson_links"] += [link for link in section.lesson_links if link.lesson.key not in lesson_keys]
             plan["quiz_links"] += list(section.quiz_links)
             continue
         titles = {l["title"] for l in spec["lessons"]}
-        plan["lesson_links"] += [link for link in section.lesson_links if link.lesson.title not in titles]
+        plan["lesson_links"] += [link for link in section.lesson_links
+                                 if link.lesson.title not in titles and link.lesson.key not in lesson_keys]
         qt = (spec.get("quiz") or {}).get("title") or quiz_title(spec["title"])
         plan["quiz_links"] += [link for link in section.quiz_links if link.quiz.title != qt]
-    plan["lab_attachments"] = [a for a in course.lab_attachments if a.lab.title not in keep_labs]
+    plan["lab_attachments"] = [a for a in course.lab_attachments if a.lab.title not in keep_labs and a.lab.key not in lab_keys]
     return plan
 
 
@@ -324,17 +370,23 @@ async def _used_elsewhere(db, model, col, ids: list, keep_ids: set) -> set:
     return {ref for ref, row_id in rows.all() if row_id not in keep_ids}
 
 
-async def apply_removals(db, plan: dict) -> Counter:
+async def apply_removals(db, plan: dict, log=print) -> Counter:
+    """Removes what the plan lists. Lessons and labs that have a video are never deleted, only unlinked."""
     removed: Counter = Counter()
     link_ids = {link.id for link in plan["lesson_links"]}
     lesson_ids = list({link.lesson_id for link in plan["lesson_links"]})
     shared_lessons = await _used_elsewhere(db, SectionLesson, SectionLesson.lesson_id, lesson_ids, link_ids)
+    video_lessons = await lessons_with_video(db, lesson_ids)
     for link in plan["lesson_links"]:
         await db.delete(link)
         removed["lesson links"] += 1
     await db.flush()
     for lid in lesson_ids:
         if lid in shared_lessons:
+            continue
+        if lid in video_lessons:
+            log(f"warning: lesson {lid} has a video, so it is only unlinked from the course, not deleted")
+            removed["lessons with a video unlinked (kept)"] += 1
             continue
         lesson = await db.get(Lesson, lid, options=(selectinload(Lesson.section_links), selectinload(Lesson.resources)))
         if lesson is not None:
@@ -358,12 +410,17 @@ async def apply_removals(db, plan: dict) -> Counter:
     att_ids = {a.id for a in plan["lab_attachments"]}
     lab_ids = list({a.lab_id for a in plan["lab_attachments"]})
     shared_labs = await _used_elsewhere(db, CourseLabAttachment, CourseLabAttachment.lab_id, lab_ids, att_ids)
+    video_labs = await labs_with_video(db, lab_ids)
     for a in plan["lab_attachments"]:
         await db.delete(a)
         removed["lab attachments"] += 1
     await db.flush()
     for lab_id in lab_ids:
         if lab_id in shared_labs:
+            continue
+        if lab_id in video_labs:
+            log(f"warning: lab {lab_id} has a video, so it is only unlinked from the course, not deleted")
+            removed["labs with a video unlinked (kept)"] += 1
             continue
         lab = await db.get(Lab, lab_id, options=(selectinload(Lab.course_links), selectinload(Lab.resources)))
         if lab is not None:
@@ -457,7 +514,8 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 # does its progress (it still counts there)
                 shared = await _used_elsewhere(db, SectionLesson, SectionLesson.lesson_id, lesson_ids,
                                                {link.id for link in plan["lesson_links"]})
-                progress_ids = [lid for lid in lesson_ids if lid not in shared]
+                kept = await lessons_with_video(db, lesson_ids)  # unlinked, not deleted: their progress stays
+                progress_ids = [lid for lid in lesson_ids if lid not in shared and lid not in kept]
                 if progress_ids:
                     progress_n = await db.scalar(select(func.count()).select_from(LessonProgress)
                                                  .where(LessonProgress.lesson_id.in_(progress_ids)))
@@ -467,9 +525,10 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     f"refused: --replace would remove {len(lesson_ids)} lessons, {len(quiz_ids)} quizzes and {len(section_ids)} sections "
                     f"that learner records still point at ({detail}). Nothing changed."
                 )
-            with_video = sorted({link.lesson.title for link in plan["lesson_links"] if has_video(link.lesson)})
+            video_ids = await lessons_with_video(db, lesson_ids)
+            with_video = sorted({link.lesson.title for link in plan["lesson_links"] if link.lesson_id in video_ids})
             if with_video:
-                log(f"warning: --replace removes {len(with_video)} lessons that have a video (their links are in the backup): "
+                log(f"warning: --replace unlinks {len(with_video)} lessons that have a video (kept, not deleted): "
                     + "; ".join(with_video[:20]) + (" ..." if len(with_video) > 20 else ""))
             if dry_run:
                 log(f"dry run: would back up the current structure ({len(course.sections)} sections) to Blob first")
@@ -484,7 +543,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 res = await db.execute(delete(LessonProgress).where(LessonProgress.lesson_id.in_(progress_ids)))
                 log(f"cleared {res.rowcount} lesson progress rows on removed lessons (they are in the backup)")
                 stats["cleared lesson progress"] = res.rowcount
-            removed = await apply_removals(db, plan)
+            removed = await apply_removals(db, plan, log)
             stats.update({f"removed {k}": v for k, v in removed.items()})
             await db.flush()
             course = await _load_course(db, slug)
@@ -513,8 +572,23 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
 
         sections_by_title = {s.title: s for s in course.sections}
         shared_lessons, shared_labs = await _shared_with_other_courses(db, course)
-        labs_by_title = {a.lab.title: a for a in course.lab_attachments}
-        labs_seen_before = set(labs_by_title)
+        # P10-02: lessons and labs are matched by key first, anywhere in this course, then by title
+        lesson_keys, lab_keys = _bundle_keys(bundle)
+        links_by_key: dict = {}
+        for s in course.sections:
+            for link in s.lesson_links:
+                if link.lesson.key:
+                    links_by_key.setdefault(link.lesson.key, link)
+        to_claim = {links_by_key[k].id for k in lesson_keys if k in links_by_key}  # existing links the bundle names by key
+        claimed: set = set()  # existing lesson link ids matched to the bundle
+        lesson_key_holder = await keyed(db, Lesson, lesson_keys)  # key -> lesson id, any course
+        all_attachments = list(course.lab_attachments)
+        atts_by_key = {a.lab.key: a for a in all_attachments if a.lab.key}
+        labs_to_claim = {atts_by_key[k] for k in lab_keys if k in atts_by_key}
+        all_lab_titles = {lab_spec["title"] for s in bundle["sections"] for lab_spec in s.get("labs", [])}
+        claimed_labs: set = set()
+        lab_key_holder = await keyed(db, Lab, lab_keys)
+        labs_by_title = {a.lab.title: a for a in all_attachments}
         n_sections = len(bundle["sections"])
         for s_order, spec in enumerate(bundle["sections"]):
             section = sections_by_title.pop(spec["title"], None)
@@ -525,17 +599,49 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 await db.refresh(section, attribute_names=["lesson_links", "quiz_links"])
                 stats["sections new"] += 1
             section.order = s_order
-            links = {link.lesson.title: link for link in section.lesson_links}
+            own_links = list(section.lesson_links)
+            links = {link.lesson.title: link for link in own_links if link.id not in to_claim and link.id not in claimed}
             slots = _section_slots(spec)
             for li, lspec in enumerate(spec["lessons"]):
                 order = slots[("lesson", li)]
-                link = links.pop(lspec["title"], None)
+                key = clean_key(lspec.get("key"))
                 rf = lspec.get("reuse_from")
+                link = links_by_key.get(key) if key else None
+                if link is not None:
+                    if link.section_id != section.id:
+                        link.section = section  # the bundle moved it to another section: same lesson, same id
+                        stats["lessons moved to another section (by key)"] += 1
+                    if link.lesson.title != lspec["title"] and not rf and link.lesson_id not in shared_lessons:
+                        link.lesson.title = lspec["title"]
+                        stats["lessons renamed (by key)"] += 1
+                else:
+                    cand = links.get(lspec["title"])
+                    if cand is not None and (key is None or cand.lesson.key in (None, key) or cand.lesson.key not in lesson_keys):
+                        link = links.pop(lspec["title"])
+                        if key and cand.lesson.key not in (None, key) and key not in lesson_key_holder:
+                            # the bundle changed this lesson's key (the old one is no longer in it): same lesson, new key
+                            log(f"note: lesson {lspec['title']!r} key changed {cand.lesson.key!r} -> {key!r}")
+                            cand.lesson.key = None
+                            stats["lesson keys changed"] += 1
+                if link is not None:
+                    claimed.add(link.id)
                 if link is None:
                     lesson = await _find_recorded(db, rf) if rf else None
                     if lesson is not None:
                         stats["lessons linked from " + rf["course"]] += 1
-                    else:
+                    elif key and key in lesson_key_holder:
+                        held = await db.get(Lesson, lesson_key_holder[key])
+                        if await db.scalar(select(SectionLesson.id).where(SectionLesson.lesson_id == held.id).limit(1)) is None:
+                            lesson = held  # an unlinked lesson with this key (e.g. left by --replace): link it again
+                            stats["unlinked lessons linked again (by key)"] += 1
+                            if not await _keeps_video(db, lesson):
+                                _fill_lesson(lesson, lspec)
+                            lesson.title = lspec["title"]
+                        else:
+                            log(f"note: key {key!r} belongs to a lesson of another course; {lspec['title']!r} is added "
+                                "as this course's own lesson without the key (sharing lessons across courses is P10-12)")
+                            stats["keys held by another course (not shared)"] += 1
+                    if lesson is None:
                         if rf:
                             log(f"warning: {lspec['title']!r} was not found in {rf['course']}; added as a new lesson instead")
                             stats["recorded lessons not found (added as new)"] += 1
@@ -551,53 +657,93 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     if rf or lesson.id in shared_lessons:
                         # a lesson linked from (or also used by) another course: never edited from here
                         stats["shared lessons left as they are"] += 1
-                    elif has_video(lesson):
+                    elif await _keeps_video(db, lesson):
                         if lspec.get("notes"):
                             lesson.body_content = lspec["html"]
                         stats["lessons with a video kept"] += 1
                     else:
                         _fill_lesson(lesson, lspec)
                         stats["lessons updated"] += 1
+                if key and lesson.key is None and key not in lesson_key_holder:
+                    lesson.key = key
+                    lesson_key_holder[key] = lesson.id
+                    stats["lesson keys set"] += 1
                 link.order = order
                 if lspec.get("key"):
                     mapping[lspec["key"]] = str(lesson.id)
             order = len(slots)
-            for title, link in links.items():
+            for link in own_links:
+                if link.id in claimed or link.id in to_claim:
+                    continue
                 link.order = order
                 order += 1
                 stats["lessons not in the bundle (left in place)"] += 1
-                log(f"note: lesson {spec['title']!r} / {title!r} is not in the bundle; left in place (use --replace to remove it)")
+                log(f"note: lesson {spec['title']!r} / {link.lesson.title!r} is not in the bundle; left in place (use --replace to remove it)")
 
-            bundle_labs = {lab_spec["title"] for lab_spec in spec.get("labs", [])}
             for ki, lab_spec in enumerate(spec.get("labs", [])):
                 # a lab sits right after the lesson it practises (after_lesson)
-                attachment = labs_by_title.get(lab_spec["title"])
+                lk = lab_key(slug, lab_spec.get("key"))
+                attachment = atts_by_key.get(lk) if lk else None
                 if attachment is None:
-                    lab = Lab(instructor_id=owner_id, title=lab_spec["title"])
-                    db.add(lab)
-                    await db.flush()
+                    cand = labs_by_title.get(lab_spec["title"])
+                    if cand is not None and cand not in claimed_labs and (
+                        cand.lab.key is None or cand.lab.key == lk or cand.lab.key not in lab_keys
+                    ):
+                        attachment = cand
+                        if lk and cand.lab.key not in (None, lk) and lk not in lab_key_holder:
+                            log(f"note: lab {lab_spec['title']!r} key changed {cand.lab.key!r} -> {lk!r}")
+                            cand.lab.key = None
+                            stats["lab keys changed"] += 1
+                elif attachment.lab.title != lab_spec["title"] and attachment.lab_id not in shared_labs:
+                    attachment.lab.title = lab_spec["title"]
+                    stats["labs renamed (by key)"] += 1
+                if attachment is None:
+                    lab = None
+                    if lk and lk in lab_key_holder:
+                        held = await db.get(Lab, lab_key_holder[lk])
+                        if await db.scalar(select(CourseLabAttachment.id).where(CourseLabAttachment.lab_id == held.id).limit(1)) is None:
+                            lab = held  # an unattached lab with this key: attach it again
+                            lab.title = lab_spec["title"]
+                            stats["unattached labs attached again (by key)"] += 1
+                        else:
+                            log(f"note: key {lk!r} belongs to a lab of another course; {lab_spec['title']!r} is added "
+                                "as this course's own lab without the key")
+                            stats["keys held by another course (not shared)"] += 1
+                    if lab is None:
+                        lab = Lab(instructor_id=owner_id, title=lab_spec["title"])
+                        db.add(lab)
+                        await db.flush()
+                        stats["labs new"] += 1
                     attachment = CourseLabAttachment(course_id=course.id, lab_id=lab.id, section_id=section.id, order=order)
+                    attachment.lab = lab
                     db.add(attachment)
                     labs_by_title[lab_spec["title"]] = attachment
-                    stats["labs new"] += 1
+                    existed = False
                 else:
                     lab = attachment.lab
+                    existed = True
+                claimed_labs.add(attachment)
                 if lab.id in shared_labs:
                     stats["shared labs left as they are"] += 1
                 else:
-                    if lab_spec["title"] in labs_seen_before:
+                    if existed:
                         stats["labs updated"] += 1
                     lab.description = lab_spec["html"]
                     lab.duration_seconds = lab_spec["minutes"] * 60
+                if lk and lab.key is None and lk not in lab_key_holder:
+                    lab.key = lk
+                    lab_key_holder[lk] = lab.id
+                    stats["lab keys set"] += 1
                 attachment.section_id = section.id
                 attachment.order = slots[("lab", ki)]
             # labs of this section that are not in the bundle (renamed or dropped): after everything, before the quiz
-            for title, attachment in sorted(labs_by_title.items(), key=lambda kv: kv[1].order):
-                if attachment.section_id == section.id and title not in bundle_labs:
+            for attachment in sorted(all_attachments, key=lambda a: a.order):
+                if (attachment.section_id == section.id and attachment not in claimed_labs and attachment not in labs_to_claim
+                        and attachment.lab.title not in all_lab_titles):
                     attachment.order = order
                     order += 1
                     stats["labs not in the bundle (left in place)"] += 1
-                    log(f"note: lab {spec['title']!r} / {title!r} is not in the bundle; left in place (use --replace to remove it)")
+                    log(f"note: lab {spec['title']!r} / {attachment.lab.title!r} is not in the bundle; left in place (use --replace to remove it)")
 
             qspec = spec.get("quiz")
             if qspec:

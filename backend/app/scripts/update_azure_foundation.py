@@ -13,8 +13,13 @@ course page needs, matching Docker: Zero to Pro:
 - guided labs in the learner's own free Azure account (data/azure_foundation/labs.json).
 
 Safe to re-run: quizzes are matched by title ("<section>: Section Quiz") and
-questions by position, labs by title within the course, so re-running updates
-them in place and keeps learner progress. Nothing is deleted.
+questions by position, labs by their stable key ("azure-foundation.lab-<key>",
+P10-02) and then by title within the course (a title match is given the key),
+so re-running updates them in place and keeps learner progress.
+
+Labs of this course that are no longer in labs.json are deleted (owner, 15 Dec),
+except a lab that has a video (video_url, a pipeline upload or a video track):
+that one is only detached from the course, with a warning, and kept.
 
 Usage: python -m app.scripts.update_azure_foundation
 """
@@ -30,6 +35,7 @@ from sqlalchemy.orm import selectinload
 from app.database import AsyncSessionLocal
 from app.models.course import Course, Quiz, QuizQuestion, QuizQuestionType, Section, SectionLesson, SectionQuiz
 from app.models.lab import CourseLabAttachment, Lab, LabResource
+from app.services.content_keys import keyed, lab_key, labs_with_video
 from app.services.storage import upload_bytes
 from app.services.taxonomy import update_mixed_tools
 
@@ -108,19 +114,43 @@ async def main() -> None:
         owner_id = course.instructor_id
 
         # Guided labs: short labs, each right after the lesson it practises (`after_lesson`, 1-based; owner, 14 Dec).
-        # A section's lessons and labs are numbered together; the quiz goes last. Labs of this course that are no
-        # longer in labs.json are deleted (owner, 15 Dec), with their resources; a lab another course also uses is
-        # only detached from this one.
-        existing = {a.lab.title: a for a in course.lab_attachments}
-        wanted = {spec["title"] for items in labs.values() for spec in items}
+        # A section's lessons and labs are numbered together; the quiz goes last. Each lab in labs.json is matched
+        # by key first, then by title (P10-02). Labs of this course that are no longer in labs.json are deleted
+        # (owner, 15 Dec), with their resources; a lab another course also uses, or one that has a video, is only
+        # detached from this one.
+        specs = [spec for items in labs.values() for spec in items]
+        by_key = {a.lab.key: a for a in course.lab_attachments if a.lab.key}
+        att_by_title = {a.lab.title: a for a in course.lab_attachments}
+        wanted_keys = {k for spec in specs if (k := lab_key(SLUG, spec.get("key")))}
+        key_holder = await keyed(db, Lab, wanted_keys)  # key -> lab id, any course
+        matched: dict[int, CourseLabAttachment] = {}  # id(spec) -> attachment
+        for spec in specs:
+            k = lab_key(SLUG, spec.get("key"))
+            a = by_key.get(k) if k else None
+            if a is None:
+                cand = att_by_title.get(spec["title"])
+                if cand is not None and cand not in matched.values() and (
+                    cand.lab.key is None or cand.lab.key == k or cand.lab.key not in wanted_keys
+                ):
+                    a = cand
+                    if k and cand.lab.key not in (None, k) and k not in key_holder:
+                        # labs.json changed this lab's key (the old one is gone from it): same lab, new key
+                        print(f"note: lab {spec['title']!r} key changed {cand.lab.key!r} -> {k!r}")
+                        cand.lab.key = None
+            if a is not None:
+                matched[id(spec)] = a
+        keep = list(matched.values())
+        gone = [a for a in course.lab_attachments if a not in keep]
+        with_video = await labs_with_video(db, [a.lab_id for a in gone])
         stats["labs deleted"] = 0
-        for title, attachment in list(existing.items()):
-            if title in wanted:
-                continue
-            lab_id = attachment.lab_id
+        for attachment in gone:
+            lab_id, title = attachment.lab_id, attachment.lab.title
             await db.delete(attachment)
-            del existing[title]
             await db.flush()
+            if lab_id in with_video:
+                print(f"warning: lab {title!r} ({lab_id}) is not in labs.json but has a video: detached from the course, not deleted")
+                stats["labs with a video detached (kept)"] = stats.get("labs with a video detached (kept)", 0) + 1
+                continue
             if await db.scalar(select(CourseLabAttachment.id).where(CourseLabAttachment.lab_id == lab_id).limit(1)) is None:
                 await db.execute(delete(LabResource).where(LabResource.lab_id == lab_id))
                 await db.execute(delete(Lab).where(Lab.id == lab_id))
@@ -143,19 +173,34 @@ async def main() -> None:
                     item.order = order
                 else:
                     spec = item
-                    attachment = existing.get(spec["title"])
+                    k = lab_key(SLUG, spec.get("key"))
+                    attachment = matched.get(id(spec))
                     if attachment is None:
-                        lab = Lab(instructor_id=owner_id, title=spec["title"])
-                        db.add(lab)
-                        await db.flush()
+                        lab = None
+                        if k and k in key_holder:
+                            held = await db.get(Lab, key_holder[k])
+                            if await db.scalar(select(CourseLabAttachment.id).where(CourseLabAttachment.lab_id == held.id).limit(1)) is None:
+                                lab = held  # a detached lab with this key: attach it again
+                            else:
+                                print(f"note: key {k!r} belongs to a lab of another course; {spec['title']!r} is added without the key")
+                        if lab is None:
+                            lab = Lab(instructor_id=owner_id, title=spec["title"])
+                            db.add(lab)
+                            await db.flush()
+                            stats["labs new"] += 1
+                        else:
+                            stats["labs updated"] += 1
                         attachment = CourseLabAttachment(course_id=course.id, lab_id=lab.id, section_id=section.id, order=order)
                         db.add(attachment)
-                        stats["labs new"] += 1
                     else:
                         lab = attachment.lab
                         attachment.section_id = section.id
                         attachment.order = order
                         stats["labs updated"] += 1
+                    lab.title = spec["title"]
+                    if k and lab.key is None and k not in key_holder:
+                        lab.key = k
+                        key_holder[k] = lab.id
                     lab.description = spec["html"]
                     lab.duration_seconds = spec["minutes"] * 60
                     lab.is_preview = spec.get("key") == "setup"

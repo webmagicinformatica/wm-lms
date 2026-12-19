@@ -442,8 +442,13 @@ def test_html_text_and_empty_rules():
         unwrap_fence,
     )
 
+    from sqlalchemy.orm.attributes import set_committed_value
+
     def lesson(body):
-        return Lesson(title="t", type=LessonType.TEXT, body_content=body)
+        # As stored before P10-01 (the model validator would clean it on write).
+        item = Lesson(title="t", type=LessonType.TEXT)
+        set_committed_value(item, "body_content", body)
+        return item
 
     assert lesson_is_empty(lesson(None)) and lesson_is_empty(lesson("<p>TBD</p>"))
     for body in ('<p><img src="a.png"></p>', '<iframe src="https://x"></iframe>', "<video src=x></video>",

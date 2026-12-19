@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { apiFetch } from "@/lib/api-client";
 import { CoursesPausedHome } from "@/components/home/courses-paused-home";
-import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata, stripHtml } from "@/lib/seo";
 import { getHomepageSettings, hasRating } from "@/lib/homepage-settings";
 import { publicFetch } from "@/lib/public-fetch";
 import { findStaticImage } from "@/lib/static-image";
@@ -57,15 +57,6 @@ export const metadata: Metadata = {
   // The layout's "%s | WebMagic Informatica" template would repeat the name.
   title: { absolute: HOME_TITLE },
 };
-
-function stripHtml(html: string | null): string {
-  return (html ?? "")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 const HOME_TRACK_SLUGS: {
   slug: string;

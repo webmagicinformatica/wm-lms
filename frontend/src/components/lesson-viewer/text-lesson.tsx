@@ -51,9 +51,9 @@ export function TextLesson({ html }: { html: string }) {
     <div
       ref={ref}
       className="prose max-w-[72ch] text-[15px] leading-[1.65] text-foreground/85 dark:prose-invert prose-headings:text-foreground prose-strong:text-foreground prose-p:my-3 prose-ul:my-3 prose-li:my-1 [&>*:first-child]:mt-0 prose-headings:tracking-tight prose-a:text-accent prose-pre:bg-slate-950 prose-pre:text-slate-100 prose-img:rounded-lg prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-foreground/10 [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-medium"
-      // Lesson body content is authored by instructors (trusted, same-org
-      // users), not arbitrary end users — no sanitization pipeline exists
-      // yet. Revisit if lesson authoring is ever opened up to students.
+      // Lesson and lab HTML is cleaned by the backend on every write (an
+      // allowlist in app/core/rich_text.py, P10-01): no scripts, event
+      // handlers, unsafe links or embeds from untrusted hosts.
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

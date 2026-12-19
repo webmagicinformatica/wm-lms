@@ -19,3 +19,4 @@ curriculum/*/_dry-run/
 *.whl
 __pycache__/
 .wave/
+.claude/worktrees/
