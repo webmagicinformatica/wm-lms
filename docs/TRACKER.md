@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 149 | 10 | 18 | 25 |
+| 153 | 7 | 17 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -16,6 +16,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - Plan: BLUEPRINT v25, Phase 10. Review: `reviews/2026-12-19-lessons-and-labs.md`. Owner decisions are row P10-00.
   - Order: 10a safety (P10-01..04) → `wm-content` repo and code-only site (P10-10..13) → videos/labs/publish
     (P10-20..24) → retire studio and YouTube code (P10-30..33) → daily writing (P10-40).
+  - 10a shipped 19 Dec (#190, #191, renderer #36): HTML cleaned on save and the 786 older rows cleaned on the live
+    site; stable keys; DB tests in CI. Next: P10-10 (create `wm-content`).
   - Never touch the lab recording VM. Never force-push the renderer.
 - **Video pipeline + own player (8d/8e, 13 Dec):**
   - Claude writes, the renderer's daily GitHub run renders 30 a day into Blob, and the site's own player plays them.
@@ -146,13 +148,13 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | P10-00 | done | Decisions (owner, 19 Dec): private `wm-content` library; scripts copied to the public renderer; one lesson shared by many courses; Mark lab done; retire the AI studio; keep the renderer history (block new VM names); leave the lab VM as it is; write the remaining courses both ways | Decision | You |
-| P10-01 | in_progress | 10a: clean every lesson and lab HTML write (one nh3 allowlist) and backfill what's stored | Backend | Claude |
-| P10-02 | in_progress | 10a: stable `key` on lessons and labs; the importer and Azure script match by key; never delete a lesson or lab that has video | Backend | Claude |
-| P10-03 | in_progress | 10a: DB tests run in PR checks (fail if skipped) | CI | Claude |
-| P10-04 | in_progress | 10a: renderer CI blocks commit messages containing internal host names | Renderer | Claude |
+| P10-01 | done | 10a: clean every lesson and lab HTML write (one nh3 allowlist) and backfill what's stored | Backend | Claude (#190, #191) |
+| P10-02 | done | 10a: stable `key` on lessons and labs; the importer and Azure script match by key; never delete a lesson or lab that has video | Backend | Claude (#190) |
+| P10-03 | done | 10a: DB tests run in PR checks (fail if skipped) | CI | Claude (#190) |
+| P10-04 | done | 10a: renderer CI blocks commit messages containing internal host names | Renderer | Claude (renderer #36) |
 | P10-05 | todo | 10a follow-up (review L7): `git-for-beginners` and `devsecops-secure-the-pipeline` lessons have raw `<tags>` inside code (e.g. `<your GitHub username>`); escape them in the source when the content moves to `wm-content` | Content | Claude |
 | P10-06 | todo | 10a follow-up (review L8): `update_docker_for_beginners` still deletes video-less lessons without checking learner records; give it the `--replace` refusal or retire the script | Backend | Claude |
-| P10-10 | todo | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude |
+| P10-10 | in_progress | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude |
 | P10-11 | todo | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter | Full stack | Claude |
 | P10-12 | todo | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs) | Backend | Claude |
 | P10-13 | todo | 10e: `wm-content` → renderer script sync (`jobs/lessons/<key>.json`, PR); the renderer plans from course lists | Renderer + content | Claude |
