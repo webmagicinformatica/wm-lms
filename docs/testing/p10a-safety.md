@@ -38,3 +38,14 @@ No high findings.
 
 ## Live checks after deploy
 
+- Deploys of #190 and #191 succeeded; `/health` 200.
+- `clean_content_html` dry run on the live database: 786 rows (493 lesson bodies, 292 lab instructions, 1 course
+  description). Almost all of it is entity normalisation (`&quot;` → `"`, `&mdash;` → `—`, `<br/>` → `<br>`) and
+  attribute order. Real removals: raw `<placeholder>` tags inside code (already invisible in browsers; P10-05) and
+  picture styles. The picture size/centring styles are now kept (#191); a second run with `--apply` cleaned the 786
+  rows, dropping only a light background, padding and a caption font size on 3 lessons.
+- `find_text dabeer.ai` found two leftovers on AWS Foundation (description, SEO title); `remove_dabeer_mentions
+  --apply` fixed both (owner request P2-35).
+- Playwright on the live site, desktop 1440×900 and iPhone 13: AWS Foundation course page, a preview lesson, the home
+  page. All 200, no horizontal scroll, meta descriptions read as plain text. Screenshots:
+  `screenshots/p10a-{course,lesson,home}-{desktop,phone}.png`.
