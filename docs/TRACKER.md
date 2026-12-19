@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 167 | 7 | 15 | 24 |
+| 168 | 6 | 15 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -21,7 +21,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
   - `wm-content` exists (P10-10, wm-content #1): 326 lessons, 259 labs, 8 courses; its tools rebuild today's
     bundles byte for byte. The site's content import API and token are live (P10-11 part 1, #194; body cap #195).
   - wm-content loads every course itself (P10-11 done): dry run on PRs, import on merge; published courses only
-    added to and edited (owner, 19 Dec). wm-lms holds no course content any more. Next: P10-12 merge shared lessons; P10-13 renderer sync (one job per lesson and course).
+    added to and edited (owner, 19 Dec). wm-lms holds no course content any more. P10-12 done: a lesson key is one lesson across courses (copies merged). Next: P10-13 renderer sync (one job per lesson and course).
   - Never touch the lab recording VM. Never force-push the renderer.
 - **Course build: Linux: Zero to Pro (19 Dec, its own session):** rows CB1-xx. Written, reviewed and imported
   (wm-content #5, #6), still Coming soon. Left: videos after P10-13 (CB1-09) and the owner's publish (CB1-10).
@@ -164,7 +164,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-11 | done | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter. Live 19 Dec: all 8 library courses (Azure Foundation included) import from wm-content; published ones in place only (#199); `curriculum/`, `tools/`, outlines and Azure data removed from wm-lms (#201) | Full stack | Claude (#194, #195, #199, #201; wm-content #2, #4) |
 | P10-08 | done | Decision (owner, 19 Dec): published courses update from `wm-content` by "safe auto-update" (add and edit only, never remove, learner records untouched); Azure Foundation too | Decision | You |
 | P10-09 | todo | Port the Curriculum workflow (the generator in GitHub Actions, removed from wm-lms in #201) to `wm-content`, writing into the library layout; it needs `ANTHROPIC_API_KEY` in wm-content (Y-29) | Content | Claude |
-| P10-12 | in_progress | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs) | Backend | Claude |
+| P10-12 | done | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs). The importer shares by key and merges keyless copies (video kept; learner records block; published courses lose no rows); a shared lesson's length is the library's (15 overrides removed in wm-content); labs are per course, nothing to share | Backend | Claude (#202, #203; wm-content #7) |
 | P10-13 | todo | 10e: `wm-content` → renderer script sync (`jobs/lessons/<key>.json`, PR); the renderer plans from course lists | Renderer + content | Claude |
 | P10-20 | todo | 10f: upload without claims; `rerender` input that replaces the pipeline's own video at any age; reconcile state with the LMS; Kokoro from Blob everywhere | Renderer + backend | Claude |
 | P10-21 | todo | 10g: generated lab cards; `state/labs.json`; lab script schema; retries and masking in publish; one concurrency group per lab | Renderer | Claude |
