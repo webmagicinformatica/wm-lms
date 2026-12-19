@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 149 | 10 | 16 | 25 |
+| 149 | 10 | 18 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -150,6 +150,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-02 | in_progress | 10a: stable `key` on lessons and labs; the importer and Azure script match by key; never delete a lesson or lab that has video | Backend | Claude |
 | P10-03 | in_progress | 10a: DB tests run in PR checks (fail if skipped) | CI | Claude |
 | P10-04 | in_progress | 10a: renderer CI blocks commit messages containing internal host names | Renderer | Claude |
+| P10-05 | todo | 10a follow-up (review L7): `git-for-beginners` and `devsecops-secure-the-pipeline` lessons have raw `<tags>` inside code (e.g. `<your GitHub username>`); escape them in the source when the content moves to `wm-content` | Content | Claude |
+| P10-06 | todo | 10a follow-up (review L8): `update_docker_for_beginners` still deletes video-less lessons without checking learner records; give it the `--replace` refusal or retire the script | Backend | Claude |
 | P10-10 | todo | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude |
 | P10-11 | todo | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter | Full stack | Claude |
 | P10-12 | todo | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs) | Backend | Claude |

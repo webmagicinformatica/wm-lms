@@ -1,7 +1,7 @@
 """Cleans the HTML already stored in lesson bodies, lab instructions and course descriptions (P10-01).
 
 New writes are cleaned by the model validators; this brings older rows to the same allowlist
-(app/core/rich_text.py: clean_content_html). Removes scripts, event handlers, iframes, styles other
+(app/core/rich_text.py: clean_content_html; course descriptions use clean_rich_html, no pictures or embeds). Removes scripts, event handlers, iframes, styles other
 than colour and alignment, and unsafe links. Normal formatting is kept.
 
 Dry run by default: prints each row that would change and what the cleaning removes. Pass --apply to save.
@@ -14,12 +14,12 @@ import sys
 
 from sqlalchemy import select
 
-from app.core.rich_text import clean_content_html
+from app.core.rich_text import clean_content_html, clean_rich_html
 from app.database import AsyncSessionLocal
 from app.models.course import Course, Lesson
 from app.models.lab import Lab
 
-FIELDS = [(Lesson, "body_content"), (Lab, "description"), (Course, "description")]
+FIELDS = [(Lesson, "body_content", clean_content_html), (Lab, "description", clean_content_html), (Course, "description", clean_rich_html)]
 
 
 def _removed(before: str, after: str, limit: int = 160) -> str:
@@ -37,12 +37,12 @@ async def main() -> None:
     apply = "--apply" in sys.argv
     changed = 0
     async with AsyncSessionLocal() as db:
-        for model, field in FIELDS:
+        for model, field, clean in FIELDS:
             column = getattr(model, field)
             rows = (await db.scalars(select(model).where(column.is_not(None)))).all()
             for row in rows:
                 value = getattr(row, field)
-                cleaned = clean_content_html(value)
+                cleaned = clean(value)
                 if cleaned == value:
                     continue
                 changed += 1

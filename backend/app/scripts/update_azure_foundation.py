@@ -130,9 +130,13 @@ async def main() -> None:
             if a is None:
                 cand = att_by_title.get(spec["title"])
                 if cand is not None and cand not in matched.values() and (
-                    cand.lab.key is None or cand.lab.key == k or (k is None and cand.lab.key not in wanted_keys)
+                    cand.lab.key is None or cand.lab.key == k or cand.lab.key not in wanted_keys
                 ):
                     a = cand
+                    if k and cand.lab.key not in (None, k) and k not in key_holder:
+                        # labs.json changed this lab's key (the old one is gone from it): same lab, new key
+                        print(f"note: lab {spec['title']!r} key changed {cand.lab.key!r} -> {k!r}")
+                        cand.lab.key = None
             if a is not None:
                 matched[id(spec)] = a
         keep = list(matched.values())

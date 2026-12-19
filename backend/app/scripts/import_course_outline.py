@@ -192,7 +192,14 @@ def check_bundle(b: dict, slug: str) -> list[str]:
 
 
 def has_video(lesson: Lesson) -> bool:
+    """The quick check on the row itself; _keeps_video below adds pipeline uploads and other-language tracks."""
     return bool(lesson.video_url) or lesson.type == LessonType.VIDEO
+
+
+async def _keeps_video(db, lesson: Lesson) -> bool:
+    # Same rule as the delete guards (app/services/content_keys.py): a Hindi track or a pipeline upload counts too,
+    # so a re-import never turns such a lesson back into a text lesson.
+    return has_video(lesson) or lesson.id in await lessons_with_video(db, [lesson.id])
 
 
 def quiz_title(section_title: str) -> str:
@@ -609,8 +616,13 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                         stats["lessons renamed (by key)"] += 1
                 else:
                     cand = links.get(lspec["title"])
-                    if cand is not None and (key is None or cand.lesson.key in (None, key)):
+                    if cand is not None and (key is None or cand.lesson.key in (None, key) or cand.lesson.key not in lesson_keys):
                         link = links.pop(lspec["title"])
+                        if key and cand.lesson.key not in (None, key) and key not in lesson_key_holder:
+                            # the bundle changed this lesson's key (the old one is no longer in it): same lesson, new key
+                            log(f"note: lesson {lspec['title']!r} key changed {cand.lesson.key!r} -> {key!r}")
+                            cand.lesson.key = None
+                            stats["lesson keys changed"] += 1
                 if link is not None:
                     claimed.add(link.id)
                 if link is None:
@@ -622,7 +634,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                         if await db.scalar(select(SectionLesson.id).where(SectionLesson.lesson_id == held.id).limit(1)) is None:
                             lesson = held  # an unlinked lesson with this key (e.g. left by --replace): link it again
                             stats["unlinked lessons linked again (by key)"] += 1
-                            if not has_video(lesson):
+                            if not await _keeps_video(db, lesson):
                                 _fill_lesson(lesson, lspec)
                             lesson.title = lspec["title"]
                         else:
@@ -645,7 +657,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     if rf or lesson.id in shared_lessons:
                         # a lesson linked from (or also used by) another course: never edited from here
                         stats["shared lessons left as they are"] += 1
-                    elif has_video(lesson):
+                    elif await _keeps_video(db, lesson):
                         if lspec.get("notes"):
                             lesson.body_content = lspec["html"]
                         stats["lessons with a video kept"] += 1
@@ -675,9 +687,13 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 if attachment is None:
                     cand = labs_by_title.get(lab_spec["title"])
                     if cand is not None and cand not in claimed_labs and (
-                        cand.lab.key is None or cand.lab.key == lk or (lk is None and cand.lab.key not in lab_keys)
+                        cand.lab.key is None or cand.lab.key == lk or cand.lab.key not in lab_keys
                     ):
                         attachment = cand
+                        if lk and cand.lab.key not in (None, lk) and lk not in lab_key_holder:
+                            log(f"note: lab {lab_spec['title']!r} key changed {cand.lab.key!r} -> {lk!r}")
+                            cand.lab.key = None
+                            stats["lab keys changed"] += 1
                 elif attachment.lab.title != lab_spec["title"] and attachment.lab_id not in shared_labs:
                     attachment.lab.title = lab_spec["title"]
                     stats["labs renamed (by key)"] += 1

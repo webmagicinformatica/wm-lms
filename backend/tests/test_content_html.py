@@ -7,7 +7,7 @@ import uuid
 
 import pytest
 
-from app.core.rich_text import clean_content_html
+from app.core.rich_text import clean_content_html, clean_rich_html
 from app.models.course import Course, Lesson
 from app.models.lab import Lab
 
@@ -35,7 +35,16 @@ def test_cleaner_keeps_lesson_formatting():
     assert clean_content_html(None) is None
     embed = '<iframe src="https://www.youtube-nocookie.com/embed/abc" title="Demo" allowfullscreen=""></iframe>'
     assert clean_content_html(embed) == embed
-    assert clean_content_html('<iframe src="https://evil.example/x"></iframe><iframe srcdoc="x"></iframe>') == ""
+    for bad in (
+        '<iframe src="https://evil.example/x"></iframe>',
+        '<iframe srcdoc="x"></iframe>',
+        '<iframe src="https://evil.com\\@www.youtube.com/embed/x"></iframe>',  # browsers load evil.com
+        '<iframe src="https://user@www.youtube.com/embed/x"></iframe>',
+        '<iframe src="https://www.youtube.com.evil.com/embed/x"></iframe>',
+        '<iframe src="https://evil.example/x">fallback text</iframe>',
+    ):
+        assert clean_content_html(bad) == "", bad
+    assert 'allow=' not in clean_content_html('<iframe src="https://player.vimeo.com/video/1" allow="camera"></iframe>')
     # Running it twice changes nothing (the backfill relies on this).
     assert clean_content_html(clean_content_html(BAD)) == clean_content_html(BAD)
 
@@ -44,8 +53,10 @@ def test_every_write_is_cleaned():
     lesson = Lesson(title="t", body_content=BAD)
     lab = Lab(title="t", description=BAD)
     course = Course(title="t", description=BAD)
-    for value in (lesson.body_content, lab.description, course.description):
+    for value in (lesson.body_content, lab.description):
         assert value == clean_content_html(BAD)
+    assert course.description == clean_rich_html(BAD)
+    assert Course(title="t", description='<p>a</p><img src="https://x/y.png">').description == "<p>a</p>"
     lesson.body_content = "<p>ok</p><script>x</script>"
     assert lesson.body_content == "<p>ok</p>"
 

@@ -63,7 +63,7 @@ run side by side, each about 3-5 minutes with warm caches (npm, pip and the Next
 | Backend | One migration head | Two branches each added a migration on the same parent. Set the newer migration's `down_revision` to the other's `revision` (the error names the heads). |
 | Backend | Migrations up, down one, up again | On an empty Postgres 16: `alembic upgrade head`, `downgrade -1`, `upgrade head`. A failure in the middle step means the newest migration's `downgrade()` is broken. |
 | Backend | Validate mock-test packs | A JSON file in `backend/app/scripts/data/mock_tests/` breaks the format (`docs/mock-tests.md`); each problem is listed as an error. |
-| Backend | Unit tests | `pytest` in `backend/tests` (pytest is in `backend/requirements-dev.txt`, not in the production image). |
+| Backend | Tests (unit and database) | `pytest` in `backend/tests` against the job's Postgres (`TEST_DATABASE_URL`, migrated by the step above; P10-03). The step also fails if any database test skipped. pytest and httpx are in `backend/requirements-dev.txt`, not in the production image. |
 
 Open the PR's **Checks** tab → **PR checks** → the red job → the red step; errors are also shown as annotations on
 the summary page. Merges should wait for both jobs to be green. To make it required, the owner can add both checks
@@ -579,6 +579,18 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
     `claim_video_lessons <slug> …` (Actions → run-course-script) before the daily run, and again if a claim lapses.
   - The renderer treats only "already has a video" as a skip.
 
+### Lesson, lab and course HTML is cleaned on save (P10-01, 19 Dec)
+
+Lesson bodies, lab instructions and course descriptions are shown as HTML, so every write is cleaned by
+SQLAlchemy validators on the models (`Lesson.body_content`, `Lab.description`, `Course.description`) with one nh3
+allowlist, `clean_content_html` in `backend/app/core/rich_text.py`: what the editor and the Markdown importer make
+(headings, lists, code, tables, links, colour/alignment, pictures, `<details>`), plus iframes whose whole `src` is a
+YouTube `/embed/<id>` or Vimeo `player.vimeo.com/video/<n>` URL (no `allow` attribute). Course descriptions, which
+also show inside catalog cards, use the narrower `clean_rich_html` (no pictures or embeds). Scripts, event handlers, other styles, `javascript:` links and other embeds are removed. Routes,
+importers and scripts are all covered because the model does it; a bulk `update(...)` statement skips validators,
+so don't write these columns that way. Rows saved before 19 Dec, and after any database restore (a restore
+skips the validators): run `clean_content_html` (dry run, then `--apply`). Plain-text views use `stripHtml` in `frontend/src/lib/seo.tsx`, which decodes `&amp;` and friends.
+
 ### Courses written with the Claude API (P9-21, 13 Dec)
 
 **A whole course (outline, lesson scripts and notes, quizzes, labs) written by the Anthropic API and put on the site
@@ -607,7 +619,14 @@ files (held) through its own PRs.
   - Creates the course as **COMING_SOON** (a DRAFT or ARCHIVED course becomes COMING_SOON; a PUBLISHED one keeps its
     status). Page copy, tools, sections, lessons (notes as HTML, or an outline summary until the notes exist), labs
     and the section quiz (only once its 10 questions are written). Order in a section: lessons, labs, quiz.
-  - Safe to re-run: matched by section title, lesson title inside the section, lab title and quiz title; ids stay.
+  - Safe to re-run: lessons and labs are matched by their stable **key** first (P10-02: `lessons.key` = the
+    library key such as `core-git.01`, `labs.key` = `<slug>.lab-<key>`), anywhere in the course, so a rename or a
+    move keeps the id, progress and video; then by title (a title match is given the key). Sections and quizzes are
+    matched by title; ids stay. A key already held by another course isn't shared yet (P10-12): this course gets its
+    own keyless copy and the log says so.
+  - **A lesson or lab with a video is never deleted** by an importer or script (`app/services/content_keys.py`:
+    video URL, a pipeline upload, or a Hindi/other track). `--replace` and `update_azure_foundation` only detach it
+    from the course, with a warning.
     A lesson that already has a video keeps it. A lesson the bundle marks as recorded in a published course (e.g.
     Docker in CI from Docker: Zero to Pro) is linked from that course, not copied (a warning if it isn't found).
     Lessons and labs also used by another course are never edited from here.

@@ -125,6 +125,18 @@ def test_import_sets_keys_and_matches_by_key(blob):  # noqa: F811
                 assert res["stats"]["lesson keys set"] == 1 and "lessons new" not in res["stats"]
                 db.expire_all()
                 assert (await db.get(Lesson, legacy_id)).key == f"{slug}.10"
+
+                # the bundle changes a key (same title, old key gone from the bundle): same rows, new key, no copies
+                from app.models.lab import Lab
+
+                b["sections"][0]["lessons"][0]["key"] = f"{slug}.01b"
+                b["sections"][0]["labs"][0]["key"] = "01-9"
+                res = await import_outline(slug, bundle=b, log=lambda *_: None)
+                assert res["stats"]["lesson keys changed"] == 1 and res["stats"]["lab keys changed"] == 1
+                assert "lessons new" not in res["stats"] and "labs new" not in res["stats"]
+                db.expire_all()
+                assert (await db.get(Lesson, ids[f"{slug}.01"])).key == f"{slug}.01b"
+                assert (await db.get(Lab, lab_id)).key == f"{slug}.lab-01-9"
             finally:
                 await _cleanup(db, admin)
 

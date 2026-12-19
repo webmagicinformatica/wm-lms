@@ -6,7 +6,7 @@ from decimal import Decimal
 from sqlalchemy import JSON, Boolean, DateTime, Enum, ForeignKey, Integer, Numeric, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
-from app.core.rich_text import clean_content_html
+from app.core.rich_text import clean_content_html, clean_rich_html
 from app.database import Base
 from app.models.lab import CourseLabAttachment
 from app.models.reference_document import CourseReferenceDocAttachment
@@ -58,7 +58,8 @@ class Course(Base):
 
     @validates("description")
     def _clean_description(self, _key: str, value: str | None) -> str | None:
-        return clean_content_html(value)  # P10-01: shown as HTML, so cleaned on every write
+        # P10-01: shown as HTML (also inside catalog cards), so cleaned on every write; no pictures or embeds.
+        return clean_rich_html(value)
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=0)
     currency: Mapped[str] = mapped_column(String(3), default="INR")
     status: Mapped[CourseStatus] = mapped_column(

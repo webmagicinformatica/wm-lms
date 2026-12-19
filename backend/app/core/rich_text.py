@@ -7,7 +7,6 @@ plus the tables the course studio's Markdown can produce. Scripts, event
 handlers, iframes, images and any other styles are removed."""
 
 import re
-from urllib.parse import urlsplit
 
 import nh3
 
@@ -48,17 +47,25 @@ CONTENT_TAGS = RICH_TAGS | {"img", "details", "summary", "iframe"}
 CONTENT_ATTRS = {
     **RICH_ATTRS,
     "img": {"src", "alt", "title", "width", "height"},
-    "iframe": {"src", "title", "width", "height", "allow", "allowfullscreen"},
+    "iframe": {"src", "title", "width", "height", "allowfullscreen"},
 }
-EMBED_HOSTS = {"www.youtube.com", "www.youtube-nocookie.com", "youtube.com", "player.vimeo.com"}
+# Player URLs only, matched whole: no userinfo, backslashes or other hosts can slip through.
+_EMBED_SRC = re.compile(
+    r"https://(?:www\.)?(?:youtube\.com|youtube-nocookie\.com)/embed/[A-Za-z0-9_-]{1,64}(?:\?[A-Za-z0-9_=&;.%-]*)?"
+    r"|https://player\.vimeo\.com/video/[0-9]{1,20}(?:\?[A-Za-z0-9_=&;.%-]*)?"
+)
+_IFRAME = re.compile(r"<iframe\b([^>]*)>[\s\S]*?</iframe>", re.IGNORECASE)
 
 
 def _content_attr(tag: str, attr: str, value: str) -> str | None:
-    if tag == "iframe" and attr == "src":
-        parts = urlsplit(value.strip())
-        if parts.scheme != "https" or parts.hostname not in EMBED_HOSTS:
-            return None
+    if tag == "iframe" and attr == "src" and not _EMBED_SRC.fullmatch(value):
+        return None
     return value
+
+
+def _drop_bad_iframes(html: str) -> str:
+    # An embed whose player isn't trusted lost its src above: drop the whole frame (and anything inside it).
+    return _IFRAME.sub(lambda m: m.group(0) if re.search(r"\ssrc=", m.group(1)) else "", html)
 
 
 def clean_content_html(value: str | None) -> str | None:
@@ -74,8 +81,4 @@ def clean_content_html(value: str | None) -> str | None:
         filter_style_properties={"color", "text-align"},
         strip_comments=True,
     )
-    # An embed whose player isn't trusted loses its src above; drop the empty frame.
-    return _EMPTY_IFRAME.sub("", cleaned)
-
-
-_EMPTY_IFRAME = re.compile(r"<iframe(?![^>]*\ssrc=)[^>]*>\s*</iframe>", re.IGNORECASE)
+    return _drop_bad_iframes(cleaned)
