@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 26** · 19 Dec 2026
+**Version 27** · 19 Dec 2026
 
 ## 1. What we're building
 
@@ -717,6 +717,12 @@ structured … reusability is something we should consider", plus the 19 Dec rev
   - A shared lesson is one `Lesson` row (unique `key`) linked from every course. One video, one Hindi track, one fix.
   - The 8 coming-soon courses have no learners, so their duplicate lessons are merged: keep the copy with video,
     relink the others, delete the extra blobs.
+  - Improved before building (P10-12, v27): the importer shares by key on every import and merges keyless copies first
+    (the row with a video is kept; learner records or a video on both sides leave a copy as it is; through the API
+    a Published course loses no rows). A keyed lesson is editable from any bundle; `reuse_from` and keyless shared
+    lessons stay protected. One row has one length: the library `meta.json` minutes (owner, 19 Dec), so
+    wm-content ignores per-course `minutes` on shared lessons and its validator warns. Labs are per course, so
+    nothing to share. No Blob clean-up is needed: a row with a video is never the one deleted.
 - **10e Scripts flow to the renderer.**
   - A `wm-content` workflow copies each lesson's `video.json` and `video.hi.json` into the public renderer as
     `jobs/lessons/<key>.json` (one file per lesson, named by key, carrying the LMS `lesson_id`). It opens a PR there.

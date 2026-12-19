@@ -1,6 +1,6 @@
 """Stable content keys on lessons and labs (P10-02): the outline importer and the Azure Foundation script match
-by key first and title second (a title match is given the key), a key that belongs to another course is not
-shared, and nothing that has a video (video_url, a pipeline upload or a video track) is ever deleted.
+by key first and title second (a title match is given the key), a lesson key that belongs to another course is
+shared (P10-12), and nothing that has a video (video_url, a pipeline upload or a video track) is ever deleted.
 
 Needs a disposable, migrated database (never the real one):
     TEST_DATABASE_URL=postgresql+asyncpg://lms:lms@127.0.0.1:5439/lms_t2 \\
@@ -137,7 +137,8 @@ def test_import_sets_keys_and_matches_by_key(blob):  # noqa: F811
 
 
 @needs_db
-def test_a_key_held_by_another_course_is_not_shared(blob):  # noqa: F811
+def test_a_key_held_by_another_course_is_shared(blob):  # noqa: F811
+    """P10-12: one lesson, many courses (more cases in test_shared_lessons_db.py)."""
     async def go():
         from app.database import AsyncSessionLocal
         from app.scripts.import_course_outline import import_outline
@@ -148,20 +149,16 @@ def test_a_key_held_by_another_course_is_not_shared(blob):  # noqa: F811
             first, second = f"key-{tag}-a", f"key-{tag}-b"
             try:
                 await import_outline(first, bundle=_keyed_bundle(first, tag), log=lambda *_: None)
-                logs: list[str] = []
-                res = await import_outline(second, bundle=_keyed_bundle(second, tag), log=logs.append)
-                # the library lessons (core-*, gh-*) already belong to the first course: the second gets its own copies
-                assert res["stats"]["keys held by another course (not shared)"] == 2
-                assert res["stats"]["lessons new"] == 3
-                assert sum("belongs to a lesson of another course" in line for line in logs) == 2
+                res = await import_outline(second, bundle=_keyed_bundle(second, tag), log=lambda *_: None)
+                # the library lessons (core-*, gh-*) already belong to the first course: the second links the same rows
+                assert res["stats"]["lessons shared with another course (by key)"] == 2
+                assert res["stats"]["lessons new"] == 1
                 a = await _structure(db, first)
-                a_ids = {link.lesson_id for s in a.sections for link in s.lesson_links}
+                a_ids = {link.lesson.key: link.lesson_id for s in a.sections for link in s.lesson_links}
                 b = await _structure(db, second)
-                b_lessons = [link.lesson for s in b.sections for link in s.lesson_links]
-                assert not a_ids & {lesson.id for lesson in b_lessons}
-                assert {lesson.title: lesson.key for lesson in b_lessons} == {
-                    "Welcome": f"{second}.01", "What CI and CD really mean": None, "Triggers": None}
-                # re-running is stable: the copies are found by title, no new lessons
+                b_ids = {link.lesson.key: link.lesson_id for s in b.sections for link in s.lesson_links}
+                assert b_ids[f"core-{tag}.01"] == a_ids[f"core-{tag}.01"] and b_ids[f"gh-{tag}.03"] == a_ids[f"gh-{tag}.03"]
+                assert b_ids[f"{second}.01"] != a_ids[f"{first}.01"]
                 res = await import_outline(second, bundle=_keyed_bundle(second, tag), log=lambda *_: None)
                 assert "lessons new" not in res["stats"]
             finally:
