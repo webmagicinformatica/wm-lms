@@ -29,7 +29,7 @@ The left menu has six groups:
     cannot check the channel it shows a warning and keeps the SMTP form folded.
     Azure limits how many emails the site can send per hour. Come-back reminders therefore go out in hourly batches
     (40 an hour by default), so password resets, receipts and other account emails always have room.
-  - **Integrations**: Google Contacts, Google Calendar, Google Reviews, Gmail.
+  - **Integrations**: Google Contacts, Google Calendar, Google Reviews, Gmail, Content import (the wm-content token).
   - **System**: Backups, Error log, Your security (two-step sign-in, below).
 
 A red badge on Settings means a backup failed or there are new server errors. Press the search shortcut to
@@ -368,6 +368,22 @@ log, and run it again with just `<course-slug>`. The course appears as **Coming 
 (sections, lessons, labs and quizzes) and a Notify me form. Running it again updates the same lessons; a course
 you have published keeps its status, and lessons that already have videos keep them. Edit anything afterwards in
 the course editor as usual.
+
+### Content import (the wm-content token)
+
+Courses are moving to a private GitHub repository, `wm-content`, which loads them into the site itself, without a
+website deploy. It uses its own token: **Settings → Integrations → Content import**.
+
+- **Generate token** shows the token once. Copy it straight into `wm-content` → Settings → Secrets and variables →
+  Actions as `LMS_CONTENT_TOKEN`; it won't be shown again. Never paste it in a chat or a file.
+- The card shows when the token was made, by whom, and when `wm-content` last used it.
+- The token can only add new courses (as Coming soon) and update courses that are still Coming soon. Published,
+  draft and archived courses are refused and left as they are.
+- **Generate a new token** replaces it (the old one stops working at once: update the GitHub secret), and
+  **Revoke** switches it off. Do either if you think the token has leaked.
+- The token can add a course as **Coming soon** or update one's lessons, labs and quizzes. It can't publish a
+  course, touch prices, learners or payments, or delete a lesson or lab that has a video. The video pipeline's
+  token can't be used for this.
 
 ### Mock tests
 

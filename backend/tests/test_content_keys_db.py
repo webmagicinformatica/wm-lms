@@ -13,7 +13,7 @@ import uuid
 
 import pytest
 
-from app.scripts.import_course_outline import check_bundle
+from app.scripts.import_course_outline import ImportRefused, check_bundle
 from app.services.content_keys import clean_key, lab_key
 from tests.test_course_studio_db import run
 from tests.test_import_course_outline_db import (  # noqa: F401
@@ -215,7 +215,7 @@ def test_replace_never_deletes_lessons_or_labs_with_video(blob):  # noqa: F811
 
                 # the importer refuses a lesson with pipeline rows (learner_refs); drop the claim for the real run
                 logs: list[str] = []
-                with pytest.raises(SystemExit):
+                with pytest.raises(ImportRefused):
                     await import_outline(slug, bundle=_keyed_bundle(slug, tag), replace=True, log=logs.append)
                 await db.rollback()
                 await db.execute(VideoPipelineLesson.__table__.delete().where(VideoPipelineLesson.lesson_id == extra["Claimed only"]))
