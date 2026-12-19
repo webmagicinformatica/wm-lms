@@ -82,12 +82,17 @@ export const SETTINGS_HUB: SettingsHubCard[] = [
   {
     id: "integrations",
     title: "Integrations",
-    note: "Connected Google services.",
+    note: "Connected Google services and the wm-content course library.",
     links: [
       { label: "Google Contacts", href: "/admin/google-contacts", text: "Sync learners to your contacts." },
       { label: "Google Calendar", href: "/admin/google-calendar", text: "Meet links and calendar invites for bookings." },
       { label: "Google Reviews", href: "/admin/google-reviews", text: "Show your Google reviews on the site." },
       { label: "Gmail", href: "/admin/gmail", text: "Optional Gmail sender (not used while Azure Communication Services is set up)." },
+      {
+        label: "Content import",
+        href: "/admin/integrations",
+        text: "The token the wm-content repository uses to load courses into the site.",
+      },
     ],
   },
   {

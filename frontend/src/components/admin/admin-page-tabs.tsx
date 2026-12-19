@@ -116,6 +116,7 @@ export const INTEGRATIONS_TABS = [
   { label: "Google Calendar", href: "/admin/google-calendar" },
   { label: "Google Reviews", href: "/admin/google-reviews" },
   { label: "Gmail", href: "/admin/gmail" },
+  { label: "Content import", href: "/admin/integrations" },
 ];
 
 /** Learning → Courses. "Courses per page" lives in the Settings hub. */

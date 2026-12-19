@@ -3,6 +3,20 @@ name: Build and deploy
 on:
   push:
     branches: [main]
+    # Deploy only when website code changes (P10-11): course content lives in
+    # the wm-content repo and loads through /api/content-library, and docs-only
+    # changes don't touch the site. Everything this workflow builds or copies
+    # to the VM is listed; anything else (docs, curriculum/, tools/, tests)
+    # never rebuilds the images.
+    paths:
+      - "backend/**"
+      - "!backend/tests/**"
+      - "frontend/**"
+      - "docker-compose.prod.yml"
+      - "Caddyfile"
+      - ".github/workflows/deploy.yml"
+  # A manual deploy is always possible: Actions → Build and deploy → Run workflow.
+  workflow_dispatch:
 
 # Overlapping merges deploy one at a time, in order (never cancel a deploy
 # that is already rolling out on the VM).

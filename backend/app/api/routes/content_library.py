@@ -1,0 +1,155 @@
+"""The content library (private repo wm-content) loading courses into the site (P10-11;
+docs/HANDOFF.md "Content library import (P10-11)").
+
+No user login: every request carries the "content" service token in the
+X-Content-Token header (app/services/service_tokens.py; made and revoked in
+Admin > Settings > Integrations). That token is separate from the video
+pipeline token on purpose: the pipeline token sits in the public renderer
+repository's secrets and can't change course content.
+
+- POST /courses/{slug}/import runs the same importer as the command line
+  (app/scripts/import_course_outline.py): a dry run by default, which changes
+  nothing; --replace and --clear-progress as options, with the same Blob
+  backup and the same refusals.
+- GET /courses/{slug}/ids gives the lesson and lab ids by key (the renderer
+  sync, P10-13).
+- GET /courses lists the courses that have keyed lessons.
+"""
+
+import asyncio
+import logging
+
+from fastapi import APIRouter, Depends, HTTPException, Path, Request, status
+from fastapi.responses import JSONResponse
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.core.rate_limit import rate_limit
+from app.database import get_db
+from app.models.course import Course, Lesson, Section, SectionLesson
+from app.models.lab import CourseLabAttachment, Lab
+from app.schemas.content_library import CourseIds, ImportIn, ImportOut, LibraryCourse
+from app.scripts import import_course_outline as importer
+from app.services.error_log import record_error
+from app.services.service_tokens import require_content_token
+
+log = logging.getLogger(__name__)
+
+router = APIRouter(
+    prefix="/api/content-library",
+    tags=["content-library"],
+    # The rate limit runs before the token check, so guessing tokens is limited too.
+    dependencies=[Depends(rate_limit("content-library", 600, 3600)), Depends(require_content_token)],
+)
+
+Slug = Path(min_length=1, max_length=255, pattern=r"^[a-z0-9][a-z0-9-]*$")
+
+# One import at a time (prod runs one backend process): two runs on the same course would race each other.
+_import_lock = asyncio.Lock()
+
+
+@router.post(
+    "/courses/{slug}/import",
+    response_model=ImportOut,
+    dependencies=[Depends(rate_limit("content-library-import", 120, 3600))],
+    responses={
+        409: {"description": "Refused: nothing changed (published course with replace, learner records)"},
+        422: {"description": "The bundle has problems: nothing changed"},
+    },
+)
+async def import_course(request: Request, payload: ImportIn, slug: str = Slug) -> ImportOut | JSONResponse:
+    if payload.clear_progress and not payload.replace:
+        raise HTTPException(status_code=422, detail="clear_progress only works with replace")
+    bundle = payload.bundle
+    try:
+        problems = importer.check_bundle(bundle, slug)  # also checks that the bundle's slug is the one in the path
+    except (AttributeError, KeyError, TypeError, ValueError) as e:  # a wrong shape (a list where an object goes...)
+        problems = [f"the bundle is not in the importer's format ({type(e).__name__})"]
+    if problems:
+        return JSONResponse(
+            status_code=422,
+            content={"detail": {"message": "The bundle has problems; nothing changed.", "problems": problems}},
+        )
+    lines: list[str] = []
+    async with _import_lock:
+        try:
+            result = await importer.import_outline(
+                slug, bundle=bundle, replace=payload.replace, clear_progress=payload.clear_progress,
+                dry_run=payload.dry_run, log=lambda line: lines.append(str(line)),
+            )
+        except importer.ImportRefused as e:
+            return JSONResponse(status_code=409, content={"detail": {"message": str(e.code), "log": lines}})
+        except importer.BundleError as e:
+            return JSONResponse(status_code=422, content={"detail": {"message": str(e), "problems": [str(e)], "log": lines}})
+        except Exception as e:
+            log.exception("content library import of %s failed", slug)
+            await record_error(e, source="content-library", method="POST", path=request.url.path,
+                               route="/api/content-library/courses/{slug}/import")
+            return JSONResponse(
+                status_code=500,
+                content={"detail": {"message": f"The import failed ({type(e).__name__}); nothing changed.", "log": lines}},
+            )
+    return ImportOut(
+        ok=True, dry_run=payload.dry_run, created=result["created"], stats=result["stats"], log=lines,
+        mapping=result["mapping"],
+    )
+
+
+@router.get("/courses/{slug}/ids", response_model=CourseIds)
+async def course_ids(slug: str = Slug, db: AsyncSession = Depends(get_db)) -> CourseIds:
+    course_id = await db.scalar(select(Course.id).where(Course.slug == slug))
+    if course_id is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Course not found")
+    lessons = await db.execute(
+        select(Lesson.key, Lesson.id)
+        .join(SectionLesson, SectionLesson.lesson_id == Lesson.id)
+        .join(Section, Section.id == SectionLesson.section_id)
+        .where(Section.course_id == course_id, Lesson.key.is_not(None))
+        .order_by(Section.order, SectionLesson.order)
+    )
+    labs = await db.execute(
+        select(Lab.key, Lab.id)
+        .join(CourseLabAttachment, CourseLabAttachment.lab_id == Lab.id)
+        .where(CourseLabAttachment.course_id == course_id, Lab.key.is_not(None))
+        .order_by(CourseLabAttachment.order)
+    )
+    return CourseIds(slug=slug, lessons=dict(lessons.all()), labs=dict(labs.all()))
+
+
+@router.get("/courses", response_model=list[LibraryCourse])
+async def library_courses(db: AsyncSession = Depends(get_db)) -> list[LibraryCourse]:
+    """Courses that have at least one keyed lesson (those the content library manages)."""
+    sections = (
+        select(Section.course_id, func.count().label("n")).group_by(Section.course_id).subquery()
+    )
+    lessons = (
+        select(
+            Section.course_id,
+            func.count(SectionLesson.id).label("n"),
+            func.count(Lesson.key).label("keyed"),
+        )
+        .join(SectionLesson, SectionLesson.section_id == Section.id)
+        .join(Lesson, Lesson.id == SectionLesson.lesson_id)
+        .group_by(Section.course_id)
+        .subquery()
+    )
+    labs = (
+        select(CourseLabAttachment.course_id, func.count().label("n"))
+        .group_by(CourseLabAttachment.course_id)
+        .subquery()
+    )
+    rows = await db.execute(
+        select(
+            Course.slug, Course.title, Course.status,
+            func.coalesce(sections.c.n, 0), lessons.c.n, lessons.c.keyed, func.coalesce(labs.c.n, 0),
+        )
+        .join(lessons, lessons.c.course_id == Course.id)
+        .outerjoin(sections, sections.c.course_id == Course.id)
+        .outerjoin(labs, labs.c.course_id == Course.id)
+        .where(lessons.c.keyed > 0)
+        .order_by(Course.slug)
+    )
+    return [
+        LibraryCourse(slug=s, title=t, status=st.value, sections=ns, lessons=nl, keyed_lessons=nk, labs=nb)
+        for s, t, st, ns, nl, nk, nb in rows.all()
+    ]

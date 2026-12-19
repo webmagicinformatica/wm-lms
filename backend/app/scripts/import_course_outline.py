@@ -102,6 +102,12 @@ class BundleError(ValueError):
     pass
 
 
+class ImportRefused(SystemExit):
+    """The import refused to run and changed nothing (a published course with --replace, learner records on
+    what --replace would remove, no admin to own a new course). A SystemExit, so the command line prints the
+    reason and exits as before; the content library API (P10-11) answers 409 with it."""
+
+
 def load_bundle(slug: str, path: pathlib.Path | None = None) -> dict:
     path = path or DATA / f"{slug}.json"
     if not path.exists():
@@ -455,7 +461,7 @@ async def _owner_id(db, course: Course | None):
         return ref.instructor_id
     owner = await db.scalar(select(User.id).where(User.role == Role.ADMIN).limit(1))
     if owner is None:
-        raise SystemExit("no admin user found to own the course; run the seed first")
+        raise ImportRefused("no admin user found to own the course; run the seed first")
     return owner
 
 
@@ -498,7 +504,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
         owner_id = await _owner_id(db, course)
 
         if course is not None and course.status == CourseStatus.PUBLISHED and replace:
-            raise SystemExit(f"{slug} is PUBLISHED: --replace is refused for published courses (nothing changed)")
+            raise ImportRefused(f"{slug} is PUBLISHED: --replace is refused for published courses (nothing changed)")
 
         if replace and course is not None:
             plan = removal_plan(course, bundle)
@@ -521,7 +527,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                                                  .where(LessonProgress.lesson_id.in_(progress_ids)))
             if refs:
                 detail = ", ".join(f"{n} {name}" for name, n in refs.most_common())
-                raise SystemExit(
+                raise ImportRefused(
                     f"refused: --replace would remove {len(lesson_ids)} lessons, {len(quiz_ids)} quizzes and {len(section_ids)} sections "
                     f"that learner records still point at ({detail}). Nothing changed."
                 )

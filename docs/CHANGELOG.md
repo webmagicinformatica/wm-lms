@@ -2,6 +2,15 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 19 Dec 2026 (Content library import, P10-11)
+
+- **Courses can be loaded from the new `wm-content` repository through the API**, without a website deploy: a
+  dry run first that changes nothing, then the real import (new courses arrive as Coming soon). It uses its own
+  token, made and revoked in **Settings → Integrations → Content import**; the video pipeline's token can't
+  import content.
+- The website now deploys only when its code changes; docs-only changes don't rebuild it (a manual deploy is
+  still one click in GitHub Actions).
+
 ## 19 Dec 2026 (Safer lesson content, Phase 10a)
 
 - **Lesson, lab and course text is cleaned every time it is saved** (P10-01): anything that could run code in a

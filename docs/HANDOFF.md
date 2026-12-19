@@ -40,6 +40,9 @@ Migrations run automatically when the backend container starts (`alembic upgrade
 
 - **Merge to `main` = deploy.** `.github/workflows/deploy.yml` builds both images, copies compose files to the VM,
   upserts the VM `.env` from GitHub secrets and restarts the containers (~7 minutes).
+- **Only website code deploys** (P10-11): a `paths` filter runs it for `backend/**` (not `backend/tests/**`),
+  `frontend/**`, `docker-compose.prod.yml`, `Caddyfile` and the workflow itself. Docs, `curriculum/` and `tools/`
+  changes don't deploy. To deploy anyway: Actions → **Build and deploy** → **Run workflow** (`workflow_dispatch`).
 - Branches: work on a feature branch, open a PR, merge. "Automatically delete head branches" is on in repo settings.
 - **GitHub secrets used** (names only): `VM_HOST`, `VM_USER`, `VM_SSH_PRIVATE_KEY`, `ANTHROPIC_API_KEY` (optional
   fallback), `GOOGLE_CALENDAR_CLIENT_ID/SECRET`, `GOOGLE_CONTACTS_CLIENT_ID/SECRET`, `GOOGLE_GMAIL_CLIENT_ID/SECRET`,
@@ -591,6 +594,44 @@ also show inside catalog cards, use the narrower `clean_rich_html` (no pictures 
 importers and scripts are all covered because the model does it; a bulk `update(...)` statement skips validators,
 so don't write these columns that way. Rows saved before 19 Dec, and after any database restore (a restore
 skips the validators): run `clean_content_html` (dry run, then `--apply`). Plain-text views use `stripHtml` in `frontend/src/lib/seo.tsx`, which decodes `&amp;` and friends.
+
+### Content library import (P10-11, 19 Dec)
+
+The private repo `webmagicinformatica/wm-content` loads courses into the site through an API, so course content
+no longer has to be baked into the backend image (the old `backend/app/scripts/data/` and `curriculum/` stay until
+they are moved; the command-line importer still works).
+
+- **Token.** Its own machine token, scope `content`, in the `service_tokens` table (migration `f6b2d8a4c1e7`;
+  model `app/models/service_token.py`, logic `app/services/service_tokens.py`). One token per scope; only the
+  sha256 and the last 4 characters are kept; tokens start `wmc_`. Admin → Settings → Integrations → **Content
+  import** (`/admin/integrations`) makes, replaces and revokes it and shows created / by / last used. Admin API
+  (admin role): `GET /api/admin/service-tokens`, `POST /api/admin/service-tokens/content` (returns `token` once),
+  `DELETE /api/admin/service-tokens/content`. It lives in `wm-content`'s Actions secrets as
+  **`LMS_CONTENT_TOKEN`**. It is deliberately **not** the video pipeline token, which sits in the public
+  renderer repo's secrets: that token gets 401 on every content route (and the content token gets 401 on the
+  pipeline). The table is built so the pipeline token can move here later as its own scope (it still lives on
+  the course-studio settings row, which P10-30 retires).
+- **Endpoints** (`app/api/routes/content_library.py`), header `X-Content-Token`, 401 `Bad content token` when
+  missing, wrong or revoked (checked on every request, so a revoke works at once); `last_used_at` is updated on
+  every accepted call. Rate limits: 600 calls an hour per IP for the router (before the token check), 120 imports.
+  - `POST /api/content-library/courses/{slug}/import`, body `{bundle, dry_run=true, replace=false,
+    clear_progress=false}`: the same importer as `import_course_outline` (`import_outline`, same matching by key,
+    same `--replace` backup to Blob and refusals). Dry run is the default and changes nothing. 200 `{ok, dry_run,
+    created, stats, log, mapping: {lesson key: lesson_id}}`; 422 `{detail: {message, problems: [...]}}` when
+    `check_bundle` fails (including a bundle slug that isn't the path slug, or `clear_progress` without
+    `replace`); 409 `{detail: {message, log}}` when the importer refuses (published course with `replace`,
+    learner records on what `replace` would remove); 500 `{detail: {message, log}}` on any other failure (one
+    transaction: nothing changed; the error is in /admin/errors). Imports run one at a time.
+  - `GET /api/content-library/courses/{slug}/ids` → `{slug, lessons: {key: lesson_id}, labs: {key: lab_id}}`
+    (keyed rows linked to that course; lab keys in their global form `<slug>.lab-<key>`) for the renderer sync
+    (P10-13). 404 for an unknown course.
+  - `GET /api/content-library/courses` → `[{slug, title, status, sections, lessons, keyed_lessons, labs}]` for
+    courses that have at least one keyed lesson.
+- **How wm-content calls it**: its workflow builds the bundle from `courses/<slug>.yaml`, posts it with
+  `dry_run: true`, shows the log, then posts again with `dry_run: false` (on merge or a manual run), e.g.
+  `curl -fsS -H "X-Content-Token: $LMS_CONTENT_TOKEN" -H 'Content-Type: application/json'
+  --data @bundle.json https://api.webmagicinformatica.com/api/content-library/courses/<slug>/import`.
+- Tests: `backend/tests/test_content_library_db.py`; report `docs/testing/p10-11-content-import.md`.
 
 ### Courses written with the Claude API (P9-21, 13 Dec)
 
