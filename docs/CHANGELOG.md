@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 19 Dec 2026 (Linux: Zero to Pro, CB1)
+
+- **Linux: Zero to Pro is fully written and on its course page** (still Coming soon). It has 10 sections, 38 lessons
+  with notes, 26 hands-on labs (a free GitHub Codespace first, then the learner's own Ubuntu server in Multipass)
+  and 10 quizzes with 100 explained questions. Every lesson has an English and a Hindi video script ready to
+  render. The 25 old placeholder lessons are gone; the old structure was backed up first. Videos follow once the
+  renderer sync (P10-13) is in; publishing is the owner's call (wm-content #5).
+- Content imports can now remove what a Coming-soon course no longer has, on a manual run for one course, after a
+  dry run (wm-content #6).
+
 ## 19 Dec 2026 (Content library import, P10-11)
 
 - **Courses can be loaded from the new `wm-content` repository through the API**, without a website deploy: a
