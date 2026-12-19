@@ -1,7 +1,8 @@
 # Handover: recording the Azure Foundation labs (P9-31)
 
 For the Claude session running on the lab VM. Read this first, then `docs/TRACKER.md` (P9-31) and
-`CLAUDE.md`. Written 19 Dec 2026, when the work moved from scripted GitHub Actions runs to the VM.
+`CLAUDE.md`. Written 19 Dec 2026, when the work moved from scripted GitHub Actions runs to the VM;
+updated the same day once the VM session had the pipeline running (see "How it works now").
 
 ## The goal
 
@@ -43,24 +44,34 @@ Never assume where a button is.
    subscription and tenant ids. Inject blur CSS before recording; frame-check the final video.
 2. **No secrets in code, commits, chat, logs or on screen.** Keep credentials and the pipeline token in
    `~/.config/wmi/` (mode 600) on the VM, never in a repo.
-3. **Cost**: the lab subscription has a budget alert. Delete each lab's resource group when the
+3. **Cost**: the subscription's budget alerts cover the labs too (₹11,000/month for everything, including the
+   live site). Delete each lab's resource group when the
    recording is done (unless a later lab builds on it; the labs chain, so check the next lab first).
 4. Don't publish the 7 GitHub courses or start their labs; that waits on the owner (Y-33).
 5. Calm classroom feel, no music; follow `docs/BLUEPRINT.md` and the owner's video rules.
 
-## Where it stopped (state on 19 Dec)
+## How it works now (19 Dec)
 
-- Lab user secrets work: user name, password and authenticator code are accepted.
-- Microsoft then shows **"Let's keep your account secure"** (registration campaign, no skip). The owner
-  has to clear it once (disable the Entra registration campaign for the lab user, or finish the
-  Microsoft Authenticator setup on his phone). On the VM, the owner signing in once in the browser
-  profile and finishing that screen is the simplest path.
+- **Subscription:** the owner signed in on the VM and chose the production subscription **"Visual Studio 1"**
+  (it also runs the live site). Create and delete only resource groups named `rg-azlab*`; blur every other
+  group, and delete each lab group once no later lab builds on it.
+- **Recording:** on the VM, interactively, in the owner's signed-in browser profile (no scripted sign-in; the
+  `lab-check` workflow and the `AZ_LAB_*` secrets in the renderer are no longer used).
+- **Upload:** only the blurred, cropped proxy (`proxy.mp4`), `script.json` and `script.<lang>.json` go to the
+  private Blob container `lab-recordings/<course>/<lab>/`, after a frame check.
+- **Render:** `wm-course-renderer` → Actions → **`lab-render`** with `lab` = `azure-foundation/<key>`,
+  `langs` = `en hi`, and `lab_id` to attach it straight to the lab (empty = review only, written to
+  `lab-recordings/review/<lab>/run-<n>/`). **`lab-publish`** attaches an earlier review run. Cards per lab:
+  `labs/azure-foundation/<key>/cards.js`. Code: `src/labvideo/` (build, cards, voices, publish).
+- **Approval:** owner, 19 Dec: after the samples, no per-lab approval wait; the VM's frame check is the gate.
+- **Done so far (19 Dec, afternoon):** `setup` recorded, rendered and **published** to the lab (EN + हि,
+  `lab-publish` run-6); `setup-2` (Cloud Shell and providers) rendering; `regions-groups-arm-1` cards in progress. Guide fixes found while recording are listed in TRACKER P9-31 and go into
+  `labs.json` (then re-run `update_azure_foundation`).
 
-## Suggested order
+## Order of work
 
-1. Owner signs in to portal.azure.com once in the VM's browser (persistent profile).
-2. Record "Set up your lab environment" end to end, interactively, with blur; cut it; write narration to
-   what actually happened (EN, then HI); upload with `dry run` first (keep the files local and send the
-   owner the mp4s instead of attaching).
-3. Two more samples, owner review, then the remaining labs in course order; update P9-31 in the tracker
-   as you go and note any guide fixes.
+1. ~~Owner signs in to portal.azure.com once in the VM's browser~~ (done 19 Dec).
+2. ~~Record "Set up your lab environment"~~ (done; published 19 Dec).
+3. The remaining labs in course order (`labs.json` order); for each: record → blur → frame-check → upload proxy
+   and scripts → `lab-render` with `lab_id` → check the lab page plays EN and हि. Update P9-31 as you go and
+   note guide fixes.
