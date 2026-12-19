@@ -555,9 +555,47 @@ def _section_slots(spec: dict) -> dict[tuple[str, int], int]:
     return {k: pos for pos, k in enumerate(seq)}
 
 
+async def write_questions(db, quiz, questions: list[dict], *, protect: bool, log, stats: Counter) -> None:
+    """Questions are matched by position. protect (a Published course through the content library, owner 19 Dec
+    "safe auto-update"): a quiz learners have attempted keeps its questions unless only the explanations change,
+    since a changed question would regrade a learner who loaded it before; surplus questions are never removed."""
+    old = sorted((await db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id))).all(), key=lambda q: q.order)
+    attempted = bool(await db.scalar(select(func.count()).select_from(QuizAttempt).where(QuizAttempt.quiz_id == quiz.id)))
+    if protect and attempted:
+        same = len(old) == len(questions) and all(
+            row.prompt == q["prompt"] and (row.data or {}).get("options") == q["options"]
+            and (row.data or {}).get("correct_index") == q["correct"]
+            for row, q in zip(old, questions)
+        )
+        if not same:
+            log(f"warning: quiz {quiz.title!r} has learner attempts: its questions are left as they are (change them by hand)")
+            stats["quizzes with attempts left as they are"] += 1
+            return
+    for q_order, q in enumerate(questions):
+        row = old[q_order] if q_order < len(old) else QuizQuestion(quiz_id=quiz.id)
+        row.type = QuizQuestionType.MCQ
+        row.prompt = q["prompt"]
+        row.data = {"options": q["options"], "correct_index": q["correct"]}
+        row.explanation = q["explanation"]
+        row.order = q_order
+        if q_order >= len(old):
+            db.add(row)
+        stats["questions"] += 1
+    extra = old[len(questions):]
+    if extra:
+        # an older quiz of the same title had more questions: drop the rest unless learners answered it
+        if attempted or protect:
+            log(f"warning: quiz {quiz.title!r} keeps {len(extra)} older extra questions")
+        else:
+            for row in extra:
+                await db.delete(row)
+            stats["old extra questions removed"] += len(extra)
+
+
 async def import_outline(slug: str, *, replace: bool = False, clear_progress: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print, library_only: bool = False) -> dict:
-    """library_only (the content library API): only a new course or one that is Coming soon may be changed, so a
-    leaked token or a wrong slug can't rewrite a published, draft or archived course."""
+    """library_only (the content library API): a new course or one that is Coming soon may be changed in any way; a
+    Published one only updated in place (owner 19 Dec, "safe auto-update": replace is refused, so nothing is
+    deleted and learner records stay); a Draft or Archived one not at all (the importer would make it Coming soon)."""
     bundle = bundle if bundle is not None else load_bundle(slug)
     problems = check_bundle(bundle, slug)
     if problems:
@@ -568,12 +606,14 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
         # One import of a course at a time, across processes (API, the admin script): held until commit or rollback.
         await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"import_course_outline:{slug}"})
         course = await _load_course(db, slug)
-        if library_only and course is not None and course.status != CourseStatus.COMING_SOON:
+        if library_only and course is not None and course.status not in (CourseStatus.COMING_SOON, CourseStatus.PUBLISHED):
             raise ImportRefused(
                 f"{slug} is {course.status.value}: the content library only creates new courses and updates Coming soon "
-                "ones (nothing changed). Use the admin script for this course."
+                "and Published ones (nothing changed)."
             )
         owner_id = await _owner_id(db, course)
+        # A Published course changed through the content library: quizzes with attempts are protected.
+        protect = library_only and course is not None and course.status == CourseStatus.PUBLISHED
 
         if course is not None and course.status == CourseStatus.PUBLISHED and replace:
             raise ImportRefused(f"{slug} is PUBLISHED: --replace is refused for published courses (nothing changed)")
@@ -841,26 +881,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                 order += 1
                 quiz.description = f"Ten questions on “{spec['title']}”, each answer explained."
                 quiz.duration_seconds = 15 * 60
-                old = sorted((await db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id))).all(), key=lambda q: q.order)
-                for q_order, q in enumerate(qspec["questions"]):
-                    row = old[q_order] if q_order < len(old) else QuizQuestion(quiz_id=quiz.id)
-                    row.type = QuizQuestionType.MCQ
-                    row.prompt = q["prompt"]
-                    row.data = {"options": q["options"], "correct_index": q["correct"]}
-                    row.explanation = q["explanation"]
-                    row.order = q_order
-                    if q_order >= len(old):
-                        db.add(row)
-                    stats["questions"] += 1
-                extra = old[len(qspec["questions"]):]
-                if extra:
-                    # an older quiz of the same title had more questions: drop the rest unless learners answered it
-                    if await db.scalar(select(func.count()).select_from(QuizAttempt).where(QuizAttempt.quiz_id == quiz.id)):
-                        log(f"warning: quiz {qt!r} keeps {len(extra)} older extra questions (learners have attempts)")
-                    else:
-                        for row in extra:
-                            await db.delete(row)
-                        stats["old extra questions removed"] += len(extra)
+                await write_questions(db, quiz, qspec["questions"], protect=protect, log=log, stats=stats)
             for qlink in section.quiz_links:
                 if qlink.order < order and (not qspec or qlink.quiz.title != (qspec.get("title") or quiz_title(spec["title"]))):
                     qlink.order = order  # an older quiz in the section goes last

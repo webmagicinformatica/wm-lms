@@ -302,9 +302,24 @@ def test_import_replace_backs_up_and_refusals_are_409(env):
                     assert [s.title for s in (await _structure(db, slug)).sections] == ["Start here"]
                     assert len(env) == 1
 
-                    # The content library only changes new or Coming soon courses (review M1): a published,
-                    # draft or archived course is refused even without replace, and its status never flips.
-                    for st in (CourseStatus.PUBLISHED, CourseStatus.DRAFT, CourseStatus.ARCHIVED):
+                    # A published course is updated in place without replace (owner 19 Dec, "safe auto-update"):
+                    # the missing section comes back, nothing is removed, and it stays Published.
+                    c = await _structure(db, slug)
+                    c.status = CourseStatus.PUBLISHED
+                    await db.commit()
+                    r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "dry_run": False})
+                    assert r.status_code == 200, r.text
+                    db.expire_all()
+                    c = await _structure(db, slug)
+                    assert c.status == CourseStatus.PUBLISHED and len(c.sections) == 2
+                    r = await client.post(url, headers=tok, json={"bundle": smaller, "dry_run": False})
+                    assert r.status_code == 200, r.text
+                    db.expire_all()
+                    assert len((await _structure(db, slug)).sections) == 2  # left in place, not removed
+
+                    # Draft and archived courses are refused even without replace (review M1), and their status
+                    # never flips to Coming soon.
+                    for st in (CourseStatus.DRAFT, CourseStatus.ARCHIVED):
                         c = await _structure(db, slug)
                         c.status = st
                         await db.commit()
@@ -313,7 +328,7 @@ def test_import_replace_backs_up_and_refusals_are_409(env):
                         assert "only creates new courses" in r.json()["detail"]["message"]
                         db.expire_all()
                         c = await _structure(db, slug)
-                        assert c.status == st and [s.title for s in c.sections] == ["Start here"]
+                        assert c.status == st and len(c.sections) == 2
 
                     # Wrong types are a 422 before anything runs (review L2), and a failing dry run logs nothing.
                     from sqlalchemy import func, select
@@ -326,6 +341,123 @@ def test_import_replace_backs_up_and_refusals_are_409(env):
                         r = await client.post(url, headers=tok, json={"bundle": b})
                         assert r.status_code == 422, (broken, r.text)
                     assert await db.scalar(select(func.count()).select_from(AppErrorLog)) == before
+            finally:
+                await _finish(db, admin)
+
+    run(go)
+
+
+def test_azure_import_adds_and_updates_only(env, monkeypatch):
+    """Azure Foundation through the API (owner 19 Dec, "safe auto-update"): build-azure's three files; a dry run
+    changes nothing; a real run updates in place and leaves labs that are not in the files; draft courses,
+    replace and bad files are refused."""
+
+    async def go():
+        from sqlalchemy import delete, select
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import Course, CourseStatus, Lesson, LessonType, Section, SectionLesson
+        from app.models.lab import CourseLabAttachment, Lab
+        from app.scripts import update_azure_foundation as az
+        from tests.test_update_azure_foundation_db import PAGE, _lab, _quiz
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            slug = f"az-{uuid.uuid4().hex[:10]}"
+            monkeypatch.setattr(az, "SLUG", slug)
+            try:
+                c = Course(title="Azure Test", slug=slug, status=CourseStatus.PUBLISHED, instructor_id=admin.id,
+                           highlights=[], includes=[], who_this_is_for=[], prerequisites=[], learning_outcomes=[])
+                db.add(c)
+                await db.flush()
+                s = Section(course_id=c.id, title="Networking", order=0)
+                db.add(s)
+                await db.flush()
+                for i, t in enumerate(["VNets", "NSGs"]):
+                    lesson = Lesson(instructor_id=admin.id, title=t, type=LessonType.TEXT)
+                    db.add(lesson)
+                    await db.flush()
+                    db.add(SectionLesson(section_id=s.id, lesson_id=lesson.id, order=i))
+                old = Lab(instructor_id=admin.id, title="Lab: Old one")
+                db.add(old)
+                await db.flush()
+                db.add(CourseLabAttachment(course_id=c.id, lab_id=old.id, section_id=s.id, order=9))
+                await db.commit()
+                old_id, course_id, section_id = old.id, c.id, s.id
+
+                page = {**PAGE, "tools": ["Azure Portal"]}
+                files = {"page.json": page, "quizzes.json": {"Networking": _quiz()},
+                         "labs.json": {"Networking": [_lab("net-1", "Lab: Build the network", 1)]}}
+
+                async def attached() -> list[str]:
+                    db.expire_all()
+                    rows = await db.scalars(select(Lab.title).join(CourseLabAttachment, CourseLabAttachment.lab_id == Lab.id)
+                                            .where(CourseLabAttachment.course_id == course_id).order_by(Lab.title))
+                    return list(rows)
+
+                async with _client() as client:
+                    tok = {"X-Content-Token": (await client.post(f"{ADMIN}/content", headers=auth)).json()["token"]}
+                    url = f"{BASE}/courses/{slug}/import"
+
+                    r = await client.post(url, headers=tok, json={"bundle": files})
+                    assert r.status_code == 200, r.text
+                    assert r.json()["dry_run"] and r.json()["stats"]["labs new"] == 1
+                    assert await attached() == ["Lab: Old one"]  # the dry run changed nothing
+
+                    r = await client.post(url, headers=tok, json={"bundle": files, "dry_run": False})
+                    assert r.status_code == 200, r.text
+                    assert r.json()["stats"]["labs not in the files, left as they are"] == 1
+                    assert await attached() == ["Lab: Build the network", "Lab: Old one"]
+                    assert await db.get(Lab, old_id) is not None
+                    assert (await db.get(Course, course_id)).status == CourseStatus.PUBLISHED
+                    assert env == {}  # no icon or cover uploads through the API
+
+                    r = await client.post(url, headers=tok, json={"bundle": files, "replace": True, "dry_run": False})
+                    assert r.status_code == 409
+
+                    # the lab left in place sits after the listed lab, and the quiz is last
+                    db.expire_all()
+                    rows = (await db.execute(
+                        select(Lab.title, CourseLabAttachment.order).join(CourseLabAttachment, CourseLabAttachment.lab_id == Lab.id)
+                        .where(CourseLabAttachment.course_id == course_id))).all()
+                    orders = dict(rows)
+                    assert orders["Lab: Old one"] > orders["Lab: Build the network"]
+                    from app.models.course import SectionQuiz
+                    quiz_order = await db.scalar(select(SectionQuiz.order).where(SectionQuiz.section_id == section_id))
+                    assert quiz_order > orders["Lab: Old one"]
+
+                    # a quiz learners have attempted keeps its questions on a published course
+                    from app.models.course import Quiz, QuizQuestion
+                    from app.models.quiz_attempt import QuizAttempt
+                    quiz_id = await db.scalar(select(SectionQuiz.quiz_id).where(SectionQuiz.section_id == section_id))
+                    db.add(QuizAttempt(user_id=admin.id, quiz_id=quiz_id, course_id=course_id, score=1, total=10, passed=False, answers=[]))
+                    await db.commit()
+                    changed = _quiz()
+                    changed[0] = {**changed[0], "prompt": "A different question?"}
+                    r = await client.post(url, headers=tok, json={"bundle": {**files, "quizzes.json": {"Networking": changed}},
+                                                                  "dry_run": False})
+                    assert r.status_code == 200, r.text
+                    assert r.json()["stats"]["quizzes with attempts left as they are"] == 1
+                    db.expire_all()
+                    first = await db.scalar(select(QuizQuestion.prompt).where(QuizQuestion.quiz_id == quiz_id, QuizQuestion.order == 0))
+                    assert first == _quiz()[0]["prompt"]
+                    await db.execute(delete(QuizAttempt).where(QuizAttempt.quiz_id == quiz_id))
+                    await db.commit()
+
+                    bad = {**files, "quizzes.json": {"Networking": _quiz()[:9]}}
+                    r = await client.post(url, headers=tok, json={"bundle": bad})
+                    assert r.status_code == 422 and "10 questions" in r.text
+                    r = await client.post(url, headers=tok, json={"bundle": {"page.json": page}})
+                    assert r.status_code == 422
+                    for broken in ({"description": ""}, {"highlights": "text"}, {"tools": []}, {"seo_title": "x" * 300}):
+                        r = await client.post(url, headers=tok, json={"bundle": {**files, "page.json": {**page, **broken}}})
+                        assert r.status_code == 422, broken
+
+                    c = await db.get(Course, course_id)
+                    c.status = CourseStatus.DRAFT
+                    await db.commit()
+                    r = await client.post(url, headers=tok, json={"bundle": files, "dry_run": False})
+                    assert r.status_code == 409 and "DRAFT" in r.json()["detail"]["message"].upper()
             finally:
                 await _finish(db, admin)
 
