@@ -353,7 +353,7 @@ def test_azure_import_adds_and_updates_only(env, monkeypatch):
     replace and bad files are refused."""
 
     async def go():
-        from sqlalchemy import select
+        from sqlalchemy import delete, select
 
         from app.database import AsyncSessionLocal
         from app.models.course import Course, CourseStatus, Lesson, LessonType, Section, SectionLesson
@@ -383,9 +383,10 @@ def test_azure_import_adds_and_updates_only(env, monkeypatch):
                 await db.flush()
                 db.add(CourseLabAttachment(course_id=c.id, lab_id=old.id, section_id=s.id, order=9))
                 await db.commit()
-                old_id, course_id = old.id, c.id
+                old_id, course_id, section_id = old.id, c.id, s.id
 
-                files = {"page.json": PAGE, "quizzes.json": {"Networking": _quiz()},
+                page = {**PAGE, "tools": ["Azure Portal"]}
+                files = {"page.json": page, "quizzes.json": {"Networking": _quiz()},
                          "labs.json": {"Networking": [_lab("net-1", "Lab: Build the network", 1)]}}
 
                 async def attached() -> list[str]:
@@ -414,11 +415,43 @@ def test_azure_import_adds_and_updates_only(env, monkeypatch):
                     r = await client.post(url, headers=tok, json={"bundle": files, "replace": True, "dry_run": False})
                     assert r.status_code == 409
 
+                    # the lab left in place sits after the listed lab, and the quiz is last
+                    db.expire_all()
+                    rows = (await db.execute(
+                        select(Lab.title, CourseLabAttachment.order).join(CourseLabAttachment, CourseLabAttachment.lab_id == Lab.id)
+                        .where(CourseLabAttachment.course_id == course_id))).all()
+                    orders = dict(rows)
+                    assert orders["Lab: Old one"] > orders["Lab: Build the network"]
+                    from app.models.course import SectionQuiz
+                    quiz_order = await db.scalar(select(SectionQuiz.order).where(SectionQuiz.section_id == section_id))
+                    assert quiz_order > orders["Lab: Old one"]
+
+                    # a quiz learners have attempted keeps its questions on a published course
+                    from app.models.course import Quiz, QuizQuestion
+                    from app.models.quiz_attempt import QuizAttempt
+                    quiz_id = await db.scalar(select(SectionQuiz.quiz_id).where(SectionQuiz.section_id == section_id))
+                    db.add(QuizAttempt(user_id=admin.id, quiz_id=quiz_id, course_id=course_id, score=1, total=10, passed=False, answers=[]))
+                    await db.commit()
+                    changed = _quiz()
+                    changed[0] = {**changed[0], "prompt": "A different question?"}
+                    r = await client.post(url, headers=tok, json={"bundle": {**files, "quizzes.json": {"Networking": changed}},
+                                                                  "dry_run": False})
+                    assert r.status_code == 200, r.text
+                    assert r.json()["stats"]["quizzes with attempts left as they are"] == 1
+                    db.expire_all()
+                    first = await db.scalar(select(QuizQuestion.prompt).where(QuizQuestion.quiz_id == quiz_id, QuizQuestion.order == 0))
+                    assert first == _quiz()[0]["prompt"]
+                    await db.execute(delete(QuizAttempt).where(QuizAttempt.quiz_id == quiz_id))
+                    await db.commit()
+
                     bad = {**files, "quizzes.json": {"Networking": _quiz()[:9]}}
                     r = await client.post(url, headers=tok, json={"bundle": bad})
                     assert r.status_code == 422 and "10 questions" in r.text
-                    r = await client.post(url, headers=tok, json={"bundle": {"page.json": PAGE}})
+                    r = await client.post(url, headers=tok, json={"bundle": {"page.json": page}})
                     assert r.status_code == 422
+                    for broken in ({"description": ""}, {"highlights": "text"}, {"tools": []}, {"seo_title": "x" * 300}):
+                        r = await client.post(url, headers=tok, json={"bundle": {**files, "page.json": {**page, **broken}}})
+                        assert r.status_code == 422, broken
 
                     c = await db.get(Course, course_id)
                     c.status = CourseStatus.DRAFT

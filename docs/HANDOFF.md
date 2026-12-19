@@ -618,13 +618,16 @@ they are moved; the command-line importer still works).
     clear_progress=false}`: the same importer as `import_course_outline` (`import_outline`, same matching by key,
     same `--replace` backup to Blob and refusals), with one extra rule (owner 19 Dec, "safe auto-update"): a new or
     **Coming soon** course may be changed in any way; a **Published** one only updated in place (`replace` is
-    refused, so nothing is removed and learner records stay; a surplus quiz question goes only if nobody answered
-    the quiz); a **Draft or Archived** one gets 409 and is left as it is (the importer would turn it Coming soon).
+    refused, so nothing is removed and learner records stay; surplus quiz questions are kept, and a quiz that
+    learners have attempted keeps its questions unless only the explanations change, since questions are matched
+    by position and a changed one would regrade a learner mid-quiz: change those by hand; `write_questions`); a **Draft or Archived** one gets 409 and is left as it is (the importer would turn it Coming soon).
     **Azure Foundation** (`azure-foundation`) takes a different bundle: `{"page.json", "labs.json",
     "quizzes.json"}` exactly as wm-content's `build-azure` makes them, checked by
     `update_azure_foundation.check` (422 on problems) and applied by `update_azure(delete_missing=False,
     media=False, library_only=True)`: page copy, tools, labs (by key, then title) and quizzes are added and updated;
-    labs missing from the files stay; icons and the cover aren't touched; `replace` is a 409. Wrong
+    labs missing from the files stay (after the listed labs, before the quiz); which labs are free previews isn't
+    changed; icons and the cover aren't touched; `replace` is a 409; page copy must be complete (no empty text,
+    lists or tools: 422). Both paths share the advisory lock `import_course_outline:<slug>`. Wrong
     types in the bundle are a 422 before anything runs. Dry run is the default and changes nothing (a failing dry
     run isn't written to the error log either). 200 `{ok, dry_run,
     created, stats, log, mapping: {lesson key: lesson_id}}`; 422 `{detail: {message, problems: [...]}}` when

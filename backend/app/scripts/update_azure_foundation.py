@@ -32,6 +32,7 @@ Usage: python -m app.scripts.update_azure_foundation
 """
 
 import asyncio
+from collections import Counter
 import hashlib
 import json
 import pathlib
@@ -40,8 +41,9 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
-from app.models.course import Course, Quiz, QuizQuestion, QuizQuestionType, Section, SectionLesson, SectionQuiz
+from app.models.course import Course, Quiz, Section, SectionLesson, SectionQuiz
 from app.models.lab import CourseLabAttachment, Lab, LabResource
+from app.scripts.import_course_outline import write_questions
 from app.services.content_keys import keyed, lab_key, labs_with_video
 from app.services.storage import upload_bytes
 from app.services.taxonomy import update_mixed_tools
@@ -63,15 +65,24 @@ def check(page, quizzes, labs) -> list[str]:
     errs: list[str] = []
     if not isinstance(page, dict):
         return ["page.json must be an object"]
-    for k in PAGE_KEYS:
-        if k not in page:
-            errs.append(f"page.json: {k} is missing")
-    if not isinstance(page.get("tools"), list) or not all(_is_str(x) for x in page.get("tools") or []):
-        errs.append("page.json: tools must be a list of names")
+    for k in ("description", "seo_description"):
+        if not _is_str(page.get(k)):
+            errs.append(f"page.json: {k} must be non-empty text")
+    if not _is_str(page.get("seo_title")) or len(page["seo_title"]) > 255:
+        errs.append("page.json: seo_title must be text of at most 255 characters")
+    for k in ("highlights", "who_this_is_for", "prerequisites", "learning_outcomes"):
+        v = page.get(k)
+        if not isinstance(v, list) or not v or not all(_is_str(x) for x in v):
+            errs.append(f"page.json: {k} must be a non-empty list of text")
+    tools = page.get("tools")
+    if not isinstance(tools, list) or not tools or not all(_is_str(x) and len(x) <= 100 for x in tools):
+        errs.append("page.json: tools must be a non-empty list of names (at most 100 characters each)")
     if not isinstance(quizzes, dict):
         errs.append("quizzes.json must be an object (section title -> questions)")
         quizzes = {}
     for section, qs in quizzes.items():
+        if len(section) > 255:
+            errs.append(f"quizzes.json: section title too long: {section[:40]!r}...")
         if not isinstance(qs, list) or len(qs) != 10:
             errs.append(f"quizzes.json {section!r}: expected 10 questions")
             continue
@@ -91,7 +102,7 @@ def check(page, quizzes, labs) -> list[str]:
             continue
         for i, lab in enumerate(items, start=1):
             a = lab.get("after_lesson") if isinstance(lab, dict) else None
-            ok = (isinstance(lab, dict) and _is_str(lab.get("title")) and _is_str(lab.get("html"))
+            ok = (isinstance(lab, dict) and _is_str(lab.get("title")) and len(lab["title"]) <= 255 and _is_str(lab.get("html"))
                   and isinstance(lab.get("minutes"), int) and not isinstance(lab.get("minutes"), bool) and 5 <= lab["minutes"] <= 180
                   and (a is None or (isinstance(a, int) and not isinstance(a, bool) and a >= 1))
                   and (lab.get("key") is None or _is_str(lab.get("key"))))
@@ -138,7 +149,7 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
 
     print = log  # noqa: A001 - the messages below go to the caller's log
     async with AsyncSessionLocal() as db:
-        await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"update_azure_foundation:{SLUG}"})
+        await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"import_course_outline:{SLUG}"})
         course = await db.scalar(
             select(Course)
             .where(Course.slug == SLUG)
@@ -175,6 +186,8 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
             course.thumbnail_url = await _upload(f"course-images/{SLUG}-{hashlib.sha256(data).hexdigest()[:10]}.jpg", data, "image/jpeg")
 
         sections = sorted(course.sections, key=lambda s: s.order)
+        if not sections or not sections[0].lesson_links:
+            raise Refused(f"{SLUG} has no sections or its first section has no lessons (nothing changed)")
         by_title = {s.title: s for s in sections}
         missing = [t for t in [*quizzes, *labs] if t not in by_title]
         if missing:
@@ -184,7 +197,8 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
         first = min(sections[0].lesson_links, key=lambda link: link.order)
         first.lesson.is_preview = True
 
-        stats = {"quizzes": 0, "questions": 0, "labs new": 0, "labs updated": 0}
+        stats = Counter({"quizzes": 0, "questions": 0, "labs new": 0, "labs updated": 0})
+        protect = library_only and course.status == CourseStatus.PUBLISHED
         owner_id = course.instructor_id
 
         # Guided labs: short labs, each right after the lesson it practises (`after_lesson`, 1-based; owner, 14 Dec).
@@ -245,9 +259,15 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
                 seq.append(("lesson", link))
                 seq += [("lab", spec) for spec, a in placed if a == li]
             seq += [("lab", spec) for spec, a in placed if a == 0]
+            # labs of this section that aren't in the files (kept when nothing is deleted) go after the listed ones
+            seq += [("kept", a) for a in sorted(course.lab_attachments, key=lambda a: a.order)
+                    if a.section_id == section.id and a not in keep and a in course.lab_attachments and a not in gone]
             for kind, item in seq:
                 if kind == "lesson":
                     item.order = order
+                elif kind == "kept":
+                    item.order = order
+                    lab_orders.setdefault(section.id, []).append(order)
                 else:
                     spec = item
                     k = lab_key(SLUG, spec.get("key"))
@@ -280,7 +300,8 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
                         key_holder[k] = lab.id
                     lab.description = spec["html"]
                     lab.duration_seconds = spec["minutes"] * 60
-                    lab.is_preview = spec.get("key") == "setup"
+                    if not library_only:  # which labs are free stays an admin choice through the API
+                        lab.is_preview = spec.get("key") == "setup"
                     lab_orders.setdefault(section.id, []).append(order)
                 order += 1
 
@@ -300,17 +321,7 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
                 link.order = last + 1
             quiz.description = f"Ten questions on “{title}”, each answer explained."
             quiz.duration_seconds = 15 * 60
-            old = sorted((await db.scalars(select(QuizQuestion).where(QuizQuestion.quiz_id == quiz.id))).all(), key=lambda q: q.order)
-            for order, q in enumerate(qs):
-                row = old[order] if order < len(old) else QuizQuestion(quiz_id=quiz.id)
-                row.type = QuizQuestionType.MCQ
-                row.prompt = q["prompt"]
-                row.data = {"options": q["options"], "correct_index": q["correct"]}
-                row.explanation = q["explanation"]
-                row.order = order
-                if order >= len(old):
-                    db.add(row)
-                stats["questions"] += 1
+            await write_questions(db, quiz, qs, protect=protect, log=print, stats=stats)
             stats["quizzes"] += 1
 
         if dry_run:
