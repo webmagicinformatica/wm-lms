@@ -1,17 +1,22 @@
 # WebMagic LMS: tracker
 
-**Current: Phase 8e · Our own video player, no YouTube** (8d pipeline live: 30 Azure Foundation videos on 13 Dec) (8a–8c shipped 13 Dec; waiting on Y-24, Y-25, Y-21) · Updated 13 Dec 2026
+**Current: Phase 10 · Content library, safer content, smoother videos and labs** (plan: BLUEPRINT v25; review `reviews/2026-12-19-lessons-and-labs.md`) · Updated 19 Dec 2026
 Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) · Rules: [`CLAUDE.md`](../CLAUDE.md), BLUEPRINT §4
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 148 | 6 | 2 | 24 |
+| 149 | 6 | 20 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
 
 ## Resume here (for a new session)
 
+- **Phase 10 (19 Dec): content library and safer content.**
+  - Plan: BLUEPRINT v25, Phase 10. Review: `reviews/2026-12-19-lessons-and-labs.md`. Owner decisions are row P10-00.
+  - Order: 10a safety (P10-01..04) → `wm-content` repo and code-only site (P10-10..13) → videos/labs/publish
+    (P10-20..24) → retire studio and YouTube code (P10-30..33) → daily writing (P10-40).
+  - Never touch the lab recording VM. Never force-push the renderer.
 - **Video pipeline + own player (8d/8e, 13 Dec):**
   - Claude writes, the renderer's daily GitHub run renders 30 a day into Blob, and the site's own player plays them.
     YouTube is off.
@@ -39,6 +44,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-34 | **Secrets for `wm-content`** (P10-11, P10-13, after Claude creates the repo): (1) GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Contents: Read and write**, **Pull requests: Read and write** → save in `wm-content` → Settings → Secrets and variables → Actions as `RENDERER_TOKEN`; (2) the same `LMS_PIPELINE_TOKEN` value as in the renderer, also saved in `wm-content`. Never paste either in chat | GitHub |
 | Y-29 | **Claude API key for course writing** (P9-21): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-lms`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-lms`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Nothing to add in `wm-course-renderer` | Anthropic console + GitHub |
 | Y-30 | **Pilot run** (P9-21), after Y-29: `wm-lms` → Actions → **Curriculum** → course `devops-continuous-integration-and-deployment`, stage `content`, **dry run on** (free: shows the prompts and the cost, ≈ US$21); then again with dry run off. Review the PR it opens (lessons, quizzes, labs) | GitHub Actions |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
@@ -134,6 +140,30 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P2-48 | done | New pack: Microsoft Azure AI Fundamentals (AI-900) (#123) | Content | Claude |
 | P2-50 | done | Decision: keep the YouTube subscribe link to the @dabeerai channel (exception to P2-35) | Decision | You |
 | P2-49 | done | Decision: brand instructor profile; keep trust claims but one consistent source (default 10K+); onboarding gets all four field groups | Decision | You |
+
+## Phase 10 · Content library, safer content, smoother videos and labs (owner, 19 Dec)
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| P10-00 | done | Decisions (owner, 19 Dec): private `wm-content` library; scripts copied to the public renderer; one lesson shared by many courses; Mark lab done; retire the AI studio; keep the renderer history (block new VM names); leave the lab VM as it is; write the remaining courses both ways | Decision | You |
+| P10-01 | todo | 10a: clean every lesson and lab HTML write (one nh3 allowlist) and backfill what's stored | Backend | Claude |
+| P10-02 | todo | 10a: stable `key` on lessons and labs; the importer and Azure script match by key; never delete a lesson or lab that has video | Backend | Claude |
+| P10-03 | todo | 10a: DB tests run in PR checks (fail if skipped) | CI | Claude |
+| P10-04 | todo | 10a: renderer CI blocks commit messages containing internal host names | Renderer | Claude |
+| P10-10 | todo | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude |
+| P10-11 | todo | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter | Full stack | Claude |
+| P10-12 | todo | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs) | Backend | Claude |
+| P10-13 | todo | 10e: `wm-content` → renderer script sync (`jobs/lessons/<key>.json`, PR); the renderer plans from course lists | Renderer + content | Claude |
+| P10-20 | todo | 10f: upload without claims; `rerender` input that replaces the pipeline's own video at any age; reconcile state with the LMS; Kokoro from Blob everywhere | Renderer + backend | Claude |
+| P10-21 | todo | 10g: generated lab cards; `state/labs.json`; lab script schema; retries and masking in publish; one concurrency group per lab | Renderer | Claude |
+| P10-22 | todo | 10g: Mark lab done (`LabProgress`); labs count toward progress and certificates | Full stack | Claude |
+| P10-23 | todo | 10h: "Ready to publish" checklist (blocks instructors, warns admins) | Full stack | Claude |
+| P10-24 | todo | 10h: stop coming-soon and draft leaks (captions, chapters, Hindi tracks, preview lessons) | Backend | Claude |
+| P10-30 | todo | 10i: retire the AI course studio (code, admin pages, render path, editor and path AI tools) | Full stack | Claude |
+| P10-31 | todo | 10i: remove dead YouTube code (LMS and renderer, the job-file `youtube` block) and fix the docs that still describe YouTube | Full stack | Claude |
+| P10-32 | todo | 10i: renderer duplicate-code merge; lighter CI for job-only PRs; README lab section | Renderer | Claude |
+| P10-33 | todo | 10i: docs refresh (TRACKER resume notes, HANDOFF, course-studio.md, superseded rows: Y-28, P9-19, P8-00c/P8-07) | Docs | Claude |
+| P10-40 | todo | 10j: daily scheduled Claude writing session into `wm-content` (after P10-10) | Content | Claude |
 
 ## Phase 9 · One subscription, bilingual videos, a simpler site (owner, 13 Dec)
 
