@@ -51,6 +51,8 @@ class LabRead(BaseModel):
     simulator: str | None = None
     # Languages with a pipeline video besides English (P9-30), e.g. ["hi"].
     video_languages: list[str] = []
+    # Stable content-library key (P10-02), read-only: set by the importers, never edited in the UI.
+    key: str | None = None
 
     model_config = {"from_attributes": True}
 
@@ -85,6 +87,7 @@ class AttachedLabRead(LabRead):
             is_preview=lab.is_preview,
             simulator=lab.simulator,
             video_languages=lab.video_languages,
+            key=lab.key,
             section_id=attachment.section_id,
             order=attachment.order,
         )

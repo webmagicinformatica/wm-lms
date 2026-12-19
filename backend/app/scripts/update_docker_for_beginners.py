@@ -40,6 +40,7 @@ from app.models.course import (
 )
 from app.models.taxonomy import Tag
 from app.models.user import User
+from app.services.content_keys import lessons_with_video
 
 COURSE_SLUG = "docker-for-beginners"
 IMPORT_INSTRUCTOR_EMAIL = "instructor@example.com"
@@ -687,6 +688,11 @@ async def update_course(db) -> None:
                 ).all()
             )
             orphaned = old_lesson_ids - still_used
+            # never delete a lesson that has a video (P10-02): it stays, unlinked, with a warning
+            kept = await lessons_with_video(db, orphaned)
+            if kept:
+                print(f"warning: {len(kept)} old lessons have a video: unlinked from the course, not deleted")
+            orphaned -= kept
             if orphaned:
                 await db.execute(delete(Lesson).where(Lesson.id.in_(orphaned)))
 

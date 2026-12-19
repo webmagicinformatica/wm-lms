@@ -537,8 +537,19 @@ def test_short_labs_sit_after_the_lesson_they_practise(blob):
                     "Welcome", "Lab: After welcome", "What CI and CD really mean", "Third", "Lab: After third", "quiz"]
                 assert len({o for o, _ in items}) == len(items)  # no two items share an order
 
-                # re-import without --replace after a lab was renamed: the old lab moves after everything, before the quiz
+                # renamed, same key (P10-02): the same lab is renamed in place
+                lab_ids = {a.lab.title: a.lab_id for a in c.lab_attachments}
+                s1["labs"][0]["title"] = "Lab: Renamed by key"
+                await import_outline(slug, bundle=b, log=lambda *_: None)
+                c = await _structure(db, slug)
+                assert {a.lab.title: a.lab_id for a in c.lab_attachments}["Lab: Renamed by key"] == lab_ids["Lab: After welcome"]
+                s1["labs"][0]["title"] = "Lab: After welcome"
+                await import_outline(slug, bundle=b, log=lambda *_: None)
+
+                # re-import without --replace after a lab was replaced (new title and key): the old lab moves after
+                # everything, before the quiz
                 s1["labs"][0]["title"] = "Lab: Renamed"
+                s1["labs"][0]["key"] = "01-9"
                 logs: list[str] = []
                 await import_outline(slug, bundle=b, log=logs.append)
                 c = await _structure(db, slug)

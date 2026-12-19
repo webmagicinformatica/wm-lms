@@ -153,6 +153,8 @@ class Lesson(Base):
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     instructor_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
     title: Mapped[str] = mapped_column(String(255))
+    # Stable content key from the content library (P10-02), e.g. "core-git.01"; importers match on it.
+    key: Mapped[str | None] = mapped_column(String(128), nullable=True, unique=True, index=True)
     type: Mapped[LessonType] = mapped_column(Enum(LessonType, name="lesson_type"))
     video_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
     video_provider: Mapped[VideoProvider | None] = mapped_column(

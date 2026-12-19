@@ -49,6 +49,8 @@ class Lab(Base):
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     instructor_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
     title: Mapped[str] = mapped_column(String(255))
+    # Stable content key (P10-02), e.g. "azure-foundation.lab-setup"; importers match on it.
+    key: Mapped[str | None] = mapped_column(String(128), nullable=True, unique=True, index=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     video_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
     video_provider: Mapped[LabVideoProvider | None] = mapped_column(
