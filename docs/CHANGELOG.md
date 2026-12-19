@@ -7,7 +7,9 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 - **Courses can be loaded from the new `wm-content` repository through the API**, without a website deploy: a
   dry run first that changes nothing, then the real import (new courses arrive as Coming soon). It uses its own
   token, made and revoked in **Settings → Integrations → Content import**; the video pipeline's token can't
-  import content.
+  import content, and the content token can't change published, draft or archived courses.
+- Requests to the API are capped in size (10 MB; 25 MB for course imports), so an oversized request can't slow the
+  site down (P10-07).
 - The website now deploys only when its code changes; docs-only changes don't rebuild it (a manual deploy is
   still one click in GitHub Actions).
 

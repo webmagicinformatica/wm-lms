@@ -639,6 +639,9 @@ they are moved; the command-line importer still works).
   `curl -fsS -H "X-Content-Token: $LMS_CONTENT_TOKEN" -H 'Content-Type: application/json'
   --data @bundle.json https://api.webmagicinformatica.com/api/content-library/courses/<slug>/import`.
 - Tests: `backend/tests/test_content_library_db.py`; report `docs/testing/p10-11-content-import.md`.
+- **Body size** (P10-07): Caddy caps request bodies on `api.*` at 10 MB, and at 25 MB for `/api/content-library/*`
+  (course bundles are about 1 MB); bigger bodies get 413 before the backend reads them. Uploads go to Blob through
+  signed links, so they aren't affected.
 
 ### Courses written with the Claude API (P9-21, 13 Dec)
 
