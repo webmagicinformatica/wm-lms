@@ -21,6 +21,13 @@ Labs of this course that are no longer in labs.json are deleted (owner, 15 Dec),
 except a lab that has a video (video_url, a pipeline upload or a video track):
 that one is only detached from the course, with a warning, and kept.
 
+Two ways in:
+- the content library API (P10-11, owner 19 Dec: "safe auto-update"): `update_azure(page, quizzes, labs,
+  delete_missing=False, media=False)` with the three files that wm-content's `build-azure` makes. It adds and
+  updates only: labs missing from labs.json stay as they are, and the icons and cover are left alone.
+- this script, reading data/azure_foundation/ (while wm-lms still holds it): deletes missing labs as above, and
+  uploads icons and the cover.
+
 Usage: python -m app.scripts.update_azure_foundation
 """
 
@@ -44,20 +51,62 @@ DATA = pathlib.Path(__file__).parent / "data"
 HERE = DATA / "azure_foundation"
 
 
+PAGE_KEYS = ("description", "highlights", "who_this_is_for", "prerequisites", "learning_outcomes", "seo_title", "seo_description")
+
+
+def _is_str(v) -> bool:
+    return isinstance(v, str) and bool(v.strip())
+
+
+def check(page, quizzes, labs) -> list[str]:
+    """Problems with the three files (empty when they are fine). Never raises, whatever the shape."""
+    errs: list[str] = []
+    if not isinstance(page, dict):
+        return ["page.json must be an object"]
+    for k in PAGE_KEYS:
+        if k not in page:
+            errs.append(f"page.json: {k} is missing")
+    if not isinstance(page.get("tools"), list) or not all(_is_str(x) for x in page.get("tools") or []):
+        errs.append("page.json: tools must be a list of names")
+    if not isinstance(quizzes, dict):
+        errs.append("quizzes.json must be an object (section title -> questions)")
+        quizzes = {}
+    for section, qs in quizzes.items():
+        if not isinstance(qs, list) or len(qs) != 10:
+            errs.append(f"quizzes.json {section!r}: expected 10 questions")
+            continue
+        for i, q in enumerate(qs, start=1):
+            ok = (isinstance(q, dict) and _is_str(q.get("prompt")) and _is_str(q.get("explanation"))
+                  and isinstance(q.get("options"), list) and len(q["options"]) == 4
+                  and all(_is_str(o) for o in q["options"]) and len(set(q["options"])) == 4
+                  and isinstance(q.get("correct"), int) and not isinstance(q.get("correct"), bool) and 0 <= q["correct"] < 4)
+            if not ok:
+                errs.append(f"quizzes.json {section!r} question {i}: needs prompt, 4 different options, correct 0-3, explanation")
+    if not isinstance(labs, dict):
+        errs.append("labs.json must be an object (section title -> labs)")
+        labs = {}
+    for section, items in labs.items():
+        if not isinstance(items, list):
+            errs.append(f"labs.json {section!r}: must be a list")
+            continue
+        for i, lab in enumerate(items, start=1):
+            a = lab.get("after_lesson") if isinstance(lab, dict) else None
+            ok = (isinstance(lab, dict) and _is_str(lab.get("title")) and _is_str(lab.get("html"))
+                  and isinstance(lab.get("minutes"), int) and not isinstance(lab.get("minutes"), bool) and 5 <= lab["minutes"] <= 180
+                  and (a is None or (isinstance(a, int) and not isinstance(a, bool) and a >= 1))
+                  and (lab.get("key") is None or _is_str(lab.get("key"))))
+            if not ok:
+                errs.append(f"labs.json {section!r} lab {i}: needs title, html, minutes 5-180, after_lesson >= 1 or none")
+    return errs
+
+
 def load() -> tuple[dict, dict, dict]:
     page = json.loads((HERE / "page.json").read_text())
     quizzes = json.loads((HERE / "quizzes.json").read_text())
     labs = json.loads((HERE / "labs.json").read_text())
-    for section, qs in quizzes.items():
-        assert len(qs) == 10, f"{section}: expected 10 questions"
-        for q in qs:
-            assert len(q["options"]) == 4 and len(set(q["options"])) == 4, q["prompt"]
-            assert 0 <= q["correct"] < 4 and q["explanation"].strip(), q["prompt"]
-    for section, items in labs.items():
-        for lab in items:
-            assert lab["title"].strip() and lab["html"].strip() and 5 <= lab["minutes"] <= 180, lab.get("title")
-            a = lab.get("after_lesson")
-            assert a is None or (isinstance(a, int) and not isinstance(a, bool) and a >= 1), lab.get("title")
+    problems = check(page, quizzes, labs)
+    if problems:
+        raise SystemExit("problems in data/azure_foundation:\n  " + "\n  ".join(problems))
     return page, quizzes, labs
 
 
@@ -65,9 +114,31 @@ async def _upload(name: str, data: bytes, content_type: str) -> str:
     return await asyncio.to_thread(upload_bytes, name, data, content_type)
 
 
+class Refused(Exception):
+    """Nothing changed: the course is missing, not published or coming soon, or the files don't fit it."""
+
+
 async def main() -> None:
     page, quizzes, labs = load()
+    try:
+        await update_azure(page, quizzes, labs)
+    except Refused as e:
+        raise SystemExit(str(e)) from None
+
+
+async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool = False, delete_missing: bool = True,
+                       media: bool = True, library_only: bool = False, log=print) -> dict:
+    """Update the course from the three files. delete_missing: labs not in labs.json are deleted (detached if
+    they have a video); without it they stay as they are. media: upload tool icons and the cover from
+    data/. library_only (the content library API): only a Published or Coming soon course. A dry run rolls
+    everything back. Returns {"stats": ...}."""
+    from sqlalchemy import text  # noqa: PLC0415
+
+    from app.models.course import CourseStatus  # noqa: PLC0415
+
+    print = log  # noqa: A001 - the messages below go to the caller's log
     async with AsyncSessionLocal() as db:
+        await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"update_azure_foundation:{SLUG}"})
         course = await db.scalar(
             select(Course)
             .where(Course.slug == SLUG)
@@ -79,24 +150,27 @@ async def main() -> None:
             )
         )
         if course is None:
-            raise SystemExit(f"course {SLUG} not found")
+            raise Refused(f"course {SLUG} not found (nothing changed)")
+        if library_only and course.status not in (CourseStatus.PUBLISHED, CourseStatus.COMING_SOON):
+            raise Refused(f"{SLUG} is {course.status.value}: the content library only updates Published and Coming soon "
+                          "courses (nothing changed)")
 
         # Course page copy and tools (with icons for tools that have none).
-        for key in ("description", "highlights", "who_this_is_for", "prerequisites", "learning_outcomes", "seo_title", "seo_description"):
+        for key in PAGE_KEYS:
             setattr(course, key, page[key])
         tools = await update_mixed_tools(db, list(course.tools), page["tools"], None)
         if tools is not None:
             course.tools = tools
             for tool in tools:
                 svg = HERE / "icons" / f"{tool.slug}.svg"
-                if not tool.icon_url and svg.exists():
+                if media and not dry_run and not tool.icon_url and svg.exists():
                     data = svg.read_bytes()
                     tool.icon_url = await _upload(f"tool-icons/{tool.slug}-{hashlib.sha256(data).hexdigest()[:10]}.svg", data, "image/svg+xml")
                     print(f"icon: {tool.name}")
 
         # Cover image.
         cover = DATA / "course_images" / f"{SLUG}.jpg"
-        if cover.exists():
+        if media and not dry_run and cover.exists():
             data = cover.read_bytes()
             course.thumbnail_url = await _upload(f"course-images/{SLUG}-{hashlib.sha256(data).hexdigest()[:10]}.jpg", data, "image/jpeg")
 
@@ -104,7 +178,7 @@ async def main() -> None:
         by_title = {s.title: s for s in sections}
         missing = [t for t in [*quizzes, *labs] if t not in by_title]
         if missing:
-            raise SystemExit(f"sections not in the course: {sorted(set(missing))}")
+            raise Refused(f"sections not in the course: {sorted(set(missing))} (nothing changed)")
 
         # Lesson 1 is a free preview.
         first = min(sections[0].lesson_links, key=lambda link: link.order)
@@ -140,7 +214,10 @@ async def main() -> None:
             if a is not None:
                 matched[id(spec)] = a
         keep = list(matched.values())
-        gone = [a for a in course.lab_attachments if a not in keep]
+        gone = [a for a in course.lab_attachments if a not in keep] if delete_missing else []
+        if not delete_missing and len(keep) < len(course.lab_attachments):
+            print(f"note: {len(course.lab_attachments) - len(keep)} labs of the course are not in labs.json; left as they are")
+            stats["labs not in the files, left as they are"] = len(course.lab_attachments) - len(keep)
         with_video = await labs_with_video(db, [a.lab_id for a in gone])
         stats["labs deleted"] = 0
         for attachment in gone:
@@ -236,8 +313,12 @@ async def main() -> None:
                 stats["questions"] += 1
             stats["quizzes"] += 1
 
-        await db.commit()
-        print(f"{SLUG}: page copy, {len(page['tools'])} tools, cover, preview lesson; " + ", ".join(f"{v} {k}" for k, v in stats.items()))
+        if dry_run:
+            await db.rollback()
+        else:
+            await db.commit()
+        print(f"{SLUG}: page copy, {len(page['tools'])} tools, preview lesson; " + ", ".join(f"{v} {k}" for k, v in stats.items()))
+    return {"stats": {k: int(v) for k, v in stats.items() if v}}
 
 
 if __name__ == "__main__":

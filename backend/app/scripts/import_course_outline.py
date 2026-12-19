@@ -556,8 +556,9 @@ def _section_slots(spec: dict) -> dict[tuple[str, int], int]:
 
 
 async def import_outline(slug: str, *, replace: bool = False, clear_progress: bool = False, dry_run: bool = False, bundle: dict | None = None, log=print, library_only: bool = False) -> dict:
-    """library_only (the content library API): only a new course or one that is Coming soon may be changed, so a
-    leaked token or a wrong slug can't rewrite a published, draft or archived course."""
+    """library_only (the content library API): a new course or one that is Coming soon may be changed in any way; a
+    Published one only updated in place (owner 19 Dec, "safe auto-update": replace is refused, so nothing is
+    deleted and learner records stay); a Draft or Archived one not at all (the importer would make it Coming soon)."""
     bundle = bundle if bundle is not None else load_bundle(slug)
     problems = check_bundle(bundle, slug)
     if problems:
@@ -568,10 +569,10 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
         # One import of a course at a time, across processes (API, the admin script): held until commit or rollback.
         await db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"import_course_outline:{slug}"})
         course = await _load_course(db, slug)
-        if library_only and course is not None and course.status != CourseStatus.COMING_SOON:
+        if library_only and course is not None and course.status not in (CourseStatus.COMING_SOON, CourseStatus.PUBLISHED):
             raise ImportRefused(
                 f"{slug} is {course.status.value}: the content library only creates new courses and updates Coming soon "
-                "ones (nothing changed). Use the admin script for this course."
+                "and Published ones (nothing changed)."
             )
         owner_id = await _owner_id(db, course)
 

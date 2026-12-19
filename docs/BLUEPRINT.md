@@ -755,6 +755,7 @@ structured … reusability is something we should consider", plus the 19 Dec rev
 
 | Date | Decision |
 |---|---|
+| 19 Dec | **Published courses update from wm-content by "safe auto-update"**: the content token also updates Published courses (Azure Foundation included), in place only: no `replace`, nothing removed, learner records untouched; removals from a live course are a manual admin job. Draft and archived courses stay refused. |
 | 13 Dec | **The curriculum generator and the master copy of outlines and lessons live in the private wm-lms repo** (`tools/curriculum`, `curriculum/`, its own Curriculum workflow and `ANTHROPIC_API_KEY` secret); the public renderer gets only job files and the `hold` switch. |
 | 13 Dec | **Pilot import replaces** the old CI/CD with GitHub Actions content (`import_course_outline --replace`, backup first); the refusal when learner records point at old items stays. |
 | 13 Dec | **Course writing on the Anthropic API** (P9-21): `claude-opus-5-5` on the owner's own API key writes outlines, lesson scripts and notes, 10-question section quizzes and full labs, in the renderer's "Curriculum" workflow (dry run by default, output as a PR). This is a separate path from the studio's Azure-credit rule above. Courses go live as **Coming soon with the full outline**; pilot `devops-continuous-integration-and-deployment` first, other courses only when the owner says go. |

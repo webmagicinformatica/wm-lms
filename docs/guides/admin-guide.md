@@ -377,8 +377,9 @@ website deploy. It uses its own token: **Settings → Integrations → Content i
 - **Generate token** shows the token once. Copy it straight into `wm-content` → Settings → Secrets and variables →
   Actions as `LMS_CONTENT_TOKEN`; it won't be shown again. Never paste it in a chat or a file.
 - The card shows when the token was made, by whom, and when `wm-content` last used it.
-- The token can only add new courses (as Coming soon) and update courses that are still Coming soon. Published,
-  draft and archived courses are refused and left as they are.
+- The token can add new courses (as Coming soon) and update Coming-soon and published courses. A published
+  course is only added to and edited: nothing in it is removed and learner progress stays (to remove something
+  from a live course, ask for it to be done by hand). Draft and archived courses are refused and left as they are.
 - **Generate a new token** replaces it (the old one stops working at once: update the GitHub secret), and
   **Revoke** switches it off. Do either if you think the token has leaked.
 - The token can add a course as **Coming soon** or update one's lessons, labs and quizzes. It can't publish a

@@ -56,14 +56,16 @@ export default async function IntegrationsPage() {
             </li>
             <li>
               The real import adds a new course as <strong className="text-foreground">Coming soon</strong>, or updates the
-              lessons, labs and quizzes of a course that is still Coming soon.
+              lessons, labs and quizzes of a Coming soon or published course. A published course is only added to and
+              edited: nothing in it is removed, and learner progress stays.
             </li>
           </ol>
           <h3 className="pt-1 font-semibold">What the token can&apos;t do</h3>
           <ul className="flex list-disc flex-col gap-1.5 pl-5 text-muted">
             <li>Publish a course, or change its price, learners or payments.</li>
             <li>
-              Change a course that is published, a draft or archived: those are refused and stay exactly as they are.
+              Remove anything from a published course, or change a draft or archived course: those are refused and
+              stay exactly as they are.
             </li>
             <li>Delete a lesson or lab that has a video, or anything learners have records on.</li>
           </ul>
