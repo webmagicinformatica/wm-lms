@@ -584,7 +584,8 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
 Lesson bodies, lab instructions and course descriptions are shown as HTML, so every write is cleaned by
 SQLAlchemy validators on the models (`Lesson.body_content`, `Lab.description`, `Course.description`) with one nh3
 allowlist, `clean_content_html` in `backend/app/core/rich_text.py`: what the editor and the Markdown importer make
-(headings, lists, code, tables, links, colour/alignment, pictures, `<details>`), plus iframes whose whole `src` is a
+(headings, lists, code, tables, links, colour/alignment, pictures with their size, centring and border styles,
+`<details>`), plus iframes whose whole `src` is a
 YouTube `/embed/<id>` or Vimeo `player.vimeo.com/video/<n>` URL (no `allow` attribute). Course descriptions, which
 also show inside catalog cards, use the narrower `clean_rich_html` (no pictures or embeds). Scripts, event handlers, other styles, `javascript:` links and other embeds are removed. Routes,
 importers and scripts are all covered because the model does it; a bulk `update(...)` statement skips validators,

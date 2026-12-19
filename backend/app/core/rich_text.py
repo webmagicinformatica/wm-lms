@@ -46,7 +46,7 @@ def clean_rich_html(value: str | None) -> str | None:
 CONTENT_TAGS = RICH_TAGS | {"img", "details", "summary", "iframe"}
 CONTENT_ATTRS = {
     **RICH_ATTRS,
-    "img": {"src", "alt", "title", "width", "height"},
+    "img": {"src", "alt", "title", "width", "height", "style"},  # style: size and centring only (below)
     "iframe": {"src", "title", "width", "height", "allowfullscreen"},
 }
 # Player URLs only, matched whole: no userinfo, backslashes or other hosts can slip through.
@@ -54,6 +54,10 @@ _EMBED_SRC = re.compile(
     r"https://(?:www\.)?(?:youtube\.com|youtube-nocookie\.com)/embed/[A-Za-z0-9_-]{1,64}(?:\?[A-Za-z0-9_=&;.%-]*)?"
     r"|https://player\.vimeo\.com/video/[0-9]{1,20}(?:\?[A-Za-z0-9_=&;.%-]*)?"
 )
+# Text colour and alignment, plus how a picture is sized, centred and framed. No position, background or url().
+CONTENT_STYLES = {
+    "color", "text-align", "display", "width", "max-width", "height", "margin", "border", "border-radius",
+}
 _IFRAME = re.compile(r"<iframe\b([^>]*)>[\s\S]*?</iframe>", re.IGNORECASE)
 
 
@@ -78,7 +82,7 @@ def clean_content_html(value: str | None) -> str | None:
         attribute_filter=_content_attr,
         url_schemes={"http", "https", "mailto"},
         link_rel="noopener noreferrer nofollow",
-        filter_style_properties={"color", "text-align"},
+        filter_style_properties=CONTENT_STYLES,
         strip_comments=True,
     )
     return _drop_bad_iframes(cleaned)
