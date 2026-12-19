@@ -1,0 +1,307 @@
+"""End-to-end tests for the content library API (P10-11, docs/HANDOFF.md "Content library import (P10-11)")
+against Postgres: the "content" service token (admin only; made, replaced and revoked; only its sha256 kept;
+last used), 401s for a missing, wrong, revoked or video-pipeline token, the import (dry run changes nothing, a
+real import creates a coming-soon course, bundle problems are a 422, refusals a 409, --replace backs up to
+Blob first), and the ids and course list for the renderer sync. Blob Storage is faked.
+
+Needs a disposable, migrated database (never the real one):
+    TEST_DATABASE_URL=postgresql+asyncpg://lms:lms@127.0.0.1:5439/lms_test \\
+        .venv/bin/python -m pytest tests/test_content_library_db.py
+Skipped when TEST_DATABASE_URL isn't set.
+"""
+
+import hashlib
+import os
+import uuid
+
+import pytest
+
+from tests.test_course_studio_db import run
+from tests.test_import_course_outline_db import (
+    _OWNER,
+    _bundle,
+    _cleanup,
+    _setup,
+    _structure,
+)
+
+pytestmark = pytest.mark.skipif(not os.environ.get("TEST_DATABASE_URL"), reason="needs TEST_DATABASE_URL")
+
+BASE = "/api/content-library"
+ADMIN = "/api/admin/service-tokens"
+
+
+@pytest.fixture
+def env(monkeypatch):
+    from app.core import rate_limit
+    from app.scripts import import_course_outline as imp
+
+    monkeypatch.setattr(rate_limit, "_buckets", {})
+    uploads: dict[str, bytes] = {}
+
+    async def owner(db, course):
+        return course.instructor_id if course is not None else _OWNER["id"]
+
+    monkeypatch.setattr(imp, "_owner_id", owner)
+    monkeypatch.setattr(imp, "upload_bytes", lambda name, data, ctype: uploads.__setitem__(name, data) or f"https://x/{name}")
+    return uploads
+
+
+def _client():
+    import httpx2 as httpx
+
+    from app.main import app
+
+    return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
+
+
+async def _start(db):
+    """The test admin with a bearer token, and no service token left from an earlier run."""
+    from sqlalchemy import delete
+
+    from app.core.security import create_token
+    from app.models.service_token import ServiceToken
+
+    admin, _ = await _setup(db)
+    await db.execute(delete(ServiceToken))
+    await db.commit()
+    token = create_token(admin.id, "ADMIN", "access", has_phone=True)
+    return admin, {"Authorization": f"Bearer {token}"}
+
+
+async def _finish(db, admin):
+    from sqlalchemy import delete
+
+    from app.models.service_token import ServiceToken
+
+    await db.rollback()
+    await db.execute(delete(ServiceToken))
+    await db.commit()
+    await _cleanup(db, admin)
+
+
+async def _student(db):
+    from app.core.security import create_token
+    from app.models.user import Role, User
+
+    u = User(name="Learner", email=f"cl-student-{uuid.uuid4().hex[:8]}@example.com", role=Role.STUDENT, phone_number="+910000000001")
+    db.add(u)
+    await db.commit()
+    return u.id, {"Authorization": f"Bearer {create_token(u.id, 'STUDENT', 'access', has_phone=True)}"}
+
+
+async def _counts(db) -> tuple:
+    from sqlalchemy import func, select
+
+    from app.models.course import Course, Lesson, Quiz, Section
+    from app.models.lab import Lab
+
+    return tuple([await db.scalar(select(func.count()).select_from(m)) for m in (Course, Section, Lesson, Quiz, Lab)])
+
+
+def test_token_admin_create_rotate_revoke_and_401s(env):
+    async def go():
+        from sqlalchemy import delete, select
+
+        from app.database import AsyncSessionLocal
+        from app.models.service_token import ServiceToken
+        from app.models.user import User
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            student_id = None
+            try:
+                async with _client() as client:
+                    # Admin only.
+                    assert (await client.get(ADMIN)).status_code == 401
+                    student_id, s_auth = await _student(db)
+                    assert (await client.get(ADMIN, headers=s_auth)).status_code == 403
+                    assert (await client.post(f"{ADMIN}/content", headers=s_auth)).status_code == 403
+                    assert (await client.delete(f"{ADMIN}/content", headers=s_auth)).status_code == 403
+                    assert (await client.post(f"{ADMIN}/nope", headers=auth)).status_code == 404
+
+                    r = await client.get(ADMIN, headers=auth)
+                    assert r.status_code == 200
+                    assert r.json() == [{"scope": "content", "label": "Content library (wm-content)", "has_token": False, "hint": None,
+                                         "created_at": None, "created_by_name": None, "last_used_at": None}]
+
+                    # No token set: everything is refused, with or without a header.
+                    for headers in ({}, {"X-Content-Token": "wmc_guess"}, {"X-Content-Token": ""}):
+                        r = await client.get(f"{BASE}/courses", headers=headers)
+                        assert r.status_code == 401 and r.json() == {"detail": "Bad content token"}
+
+                    r = await client.post(f"{ADMIN}/content", headers=auth)
+                    assert r.status_code == 200, r.text
+                    body = r.json()
+                    token = body["token"]
+                    assert token.startswith("wmc_") and len(token) > 40
+                    assert body["hint"] == token[-4:] and body["has_token"] and body["created_by_name"] == "Studio Admin"
+                    assert body["last_used_at"] is None
+                    row = await db.scalar(select(ServiceToken).where(ServiceToken.scope == "content"))
+                    assert row.token_hash == hashlib.sha256(token.encode()).hexdigest() and row.created_by == admin.id
+                    listed = (await client.get(ADMIN, headers=auth)).json()[0]
+                    assert "token" not in listed and "token_hash" not in listed and listed["hint"] == token[-4:]
+
+                    tok = {"X-Content-Token": token}
+                    assert (await client.get(f"{BASE}/courses", headers=tok)).status_code == 200
+                    assert (await client.get(f"{BASE}/courses", headers={"X-Content-Token": token + "x"})).status_code == 401
+                    assert (await client.get(f"{BASE}/courses", headers={"X-Pipeline-Token": token})).status_code == 401
+                    listed = (await client.get(ADMIN, headers=auth)).json()[0]
+                    assert listed["last_used_at"] is not None
+
+                    # The video pipeline token never opens the content library (its own header or this one).
+                    r = await client.post("/api/admin/course-studio/pipeline-token", headers=auth)
+                    assert r.status_code == 200, r.text
+                    pipe = r.json()["token"]
+                    for headers in ({"X-Content-Token": pipe}, {"X-Pipeline-Token": pipe}):
+                        assert (await client.get(f"{BASE}/courses", headers=headers)).status_code == 401
+                        r = await client.post(f"{BASE}/courses/x-course/import", headers=headers, json={"bundle": {}})
+                        assert r.status_code == 401
+                    # ...and the content token doesn't open the video pipeline.
+                    assert (await client.get("/api/video-pipeline/status", headers={"X-Pipeline-Token": token})).status_code == 401
+
+                    # A new token replaces the old one straight away; still one row.
+                    r = await client.post(f"{ADMIN}/content", headers=auth)
+                    token2 = r.json()["token"]
+                    assert token2 != token and r.json()["last_used_at"] is None
+                    assert (await client.get(f"{BASE}/courses", headers=tok)).status_code == 401
+                    assert (await client.get(f"{BASE}/courses", headers={"X-Content-Token": token2})).status_code == 200
+                    assert len((await db.scalars(select(ServiceToken))).all()) == 1
+
+                    # Revoked: nothing works, straight away.
+                    assert (await client.delete(f"{ADMIN}/content", headers=auth)).status_code == 204
+                    assert (await client.get(f"{BASE}/courses", headers={"X-Content-Token": token2})).status_code == 401
+                    assert (await client.get(f"{BASE}/courses/x/ids", headers={"X-Content-Token": token2})).status_code == 401
+                    assert (await client.get(ADMIN, headers=auth)).json()[0]["has_token"] is False
+                    assert (await client.delete(f"{ADMIN}/content", headers=auth)).status_code == 204  # idempotent
+            finally:
+                if student_id:
+                    await db.rollback()
+                    await db.execute(delete(User).where(User.id == student_id))
+                    await db.commit()
+                await _finish(db, admin)
+
+    run(go)
+
+
+def test_import_dry_run_real_run_ids_and_errors(env):
+    async def go():
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            slug = f"cl-{uuid.uuid4().hex[:10]}"
+            try:
+                async with _client() as client:
+                    tok = {"X-Content-Token": (await client.post(f"{ADMIN}/content", headers=auth)).json()["token"]}
+                    url = f"{BASE}/courses/{slug}/import"
+
+                    # Bundle problems: 422 with the list, nothing changed.
+                    before = await _counts(db)
+                    bad = _bundle(slug)
+                    bad["version"] = 2
+                    bad["sections"][0]["lessons"][0]["minutes"] = 0
+                    r = await client.post(url, headers=tok, json={"bundle": bad, "dry_run": False})
+                    assert r.status_code == 422
+                    problems = r.json()["detail"]["problems"]
+                    assert "version must be 1" in problems and any("minutes must be 1 to 60" in p for p in problems)
+                    # the slug in the path must be the bundle's
+                    r = await client.post(f"{BASE}/courses/other-{slug}/import", headers=tok, json={"bundle": _bundle(slug), "dry_run": False})
+                    assert r.status_code == 422 and any("expected" in p for p in r.json()["detail"]["problems"])
+                    # a bundle of the wrong shape is a 422 too, not a crash
+                    r = await client.post(url, headers=tok, json={"bundle": {"version": 1, "slug": slug, "title": "T", "sections": [{"title": "S", "lessons": "x"}]}})
+                    assert r.status_code == 422
+                    r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "clear_progress": True})
+                    assert r.status_code == 422  # clear_progress needs replace
+                    assert (await client.post(f"{BASE}/courses/Bad%20Slug/import", headers=tok, json={"bundle": {}})).status_code == 422
+                    assert await _counts(db) == before
+
+                    # Dry run (the default): the full report, nothing changed.
+                    r = await client.post(url, headers=tok, json={"bundle": _bundle(slug)})
+                    assert r.status_code == 200, r.text
+                    out = r.json()
+                    assert out["ok"] and out["dry_run"] and out["created"]
+                    assert out["stats"]["course created"] == 1 and out["stats"]["lessons new"] == 3
+                    assert any(line.startswith(f"would import {slug}") for line in out["log"])
+                    assert set(out["mapping"]) == {f"{slug}.01", "core-cicd.01", "gh-actions.03"}
+                    assert await _counts(db) == before
+                    assert await _structure(db, slug) is None
+                    assert (await client.get(f"{BASE}/courses/{slug}/ids", headers=tok)).status_code == 404
+
+                    # The real import: a coming-soon course, ids that match the mapping.
+                    r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "dry_run": False})
+                    assert r.status_code == 200, r.text
+                    out = r.json()
+                    assert out["created"] and not out["dry_run"]
+                    assert any(line.startswith(f"created {slug} (COMING_SOON)") for line in out["log"])
+                    c = await _structure(db, slug)
+                    assert c.status == CourseStatus.COMING_SOON and c.title == "CI/CD Test Course"
+                    assert [s.title for s in c.sections] == ["Start here", "Going further"]
+                    welcome = c.sections[0].lesson_links[0].lesson
+                    assert welcome.key == f"{slug}.01" and out["mapping"][f"{slug}.01"] == str(welcome.id)
+
+                    r = await client.get(f"{BASE}/courses/{slug}/ids", headers=tok)
+                    assert r.status_code == 200
+                    ids = r.json()
+                    assert ids["slug"] == slug
+                    assert ids["lessons"] == out["mapping"]
+                    lab = c.lab_attachments[0].lab
+                    assert ids["labs"] == {f"{slug}.lab-01-1": str(lab.id)}
+
+                    r = await client.get(f"{BASE}/courses", headers=tok)
+                    mine = [x for x in r.json() if x["slug"] == slug]
+                    assert mine == [{"slug": slug, "title": "CI/CD Test Course", "status": "COMING_SOON", "sections": 2,
+                                     "lessons": 3, "keyed_lessons": 3, "labs": 1}]
+
+                    # Re-running is idempotent: same ids.
+                    r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "dry_run": False})
+                    assert r.status_code == 200 and not r.json()["created"] and r.json()["mapping"] == out["mapping"]
+            finally:
+                await _finish(db, admin)
+
+    run(go)
+
+
+def test_import_replace_backs_up_and_refusals_are_409(env):
+    async def go():
+        from app.database import AsyncSessionLocal
+        from app.models.course import CourseStatus
+
+        async with AsyncSessionLocal() as db:
+            admin, auth = await _start(db)
+            slug = f"cl-{uuid.uuid4().hex[:10]}"
+            try:
+                async with _client() as client:
+                    tok = {"X-Content-Token": (await client.post(f"{ADMIN}/content", headers=auth)).json()["token"]}
+                    url = f"{BASE}/courses/{slug}/import"
+                    assert (await client.post(url, headers=tok, json={"bundle": _bundle(slug), "dry_run": False})).status_code == 200
+
+                    smaller = _bundle(slug)
+                    smaller["sections"] = smaller["sections"][:1]
+                    # dry run of a replace: says what would go, no backup, nothing removed
+                    r = await client.post(url, headers=tok, json={"bundle": smaller, "replace": True})
+                    assert r.status_code == 200, r.text
+                    assert r.json()["stats"].get("removed sections") == 1
+                    assert any("would back up" in line for line in r.json()["log"])
+                    assert env == {}
+                    assert len((await _structure(db, slug)).sections) == 2
+
+                    r = await client.post(url, headers=tok, json={"bundle": smaller, "replace": True, "dry_run": False})
+                    assert r.status_code == 200, r.text
+                    assert len(env) == 1 and next(iter(env)).startswith(f"course-backups/{slug}-")
+                    assert any(line.startswith("backup: course-backups/") for line in r.json()["log"])
+                    assert [s.title for s in (await _structure(db, slug)).sections] == ["Start here"]
+
+                    # A published course refuses --replace: 409, nothing changed.
+                    c = await _structure(db, slug)
+                    c.status = CourseStatus.PUBLISHED
+                    await db.commit()
+                    r = await client.post(url, headers=tok, json={"bundle": _bundle(slug), "replace": True, "dry_run": False})
+                    assert r.status_code == 409 and "PUBLISHED" in r.json()["detail"]["message"]
+                    assert [s.title for s in (await _structure(db, slug)).sections] == ["Start here"]
+                    assert len(env) == 1
+            finally:
+                await _finish(db, admin)
+
+    run(go)
