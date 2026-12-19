@@ -6,8 +6,9 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
 - **A lesson shared by several courses is now one lesson on the site** (owner decision, 19 Dec): the Git, GitHub
   and DevOps courses link the same lesson instead of keeping their own copies, so it gets one video, one Hindi
-  track and one fix. The copies earlier imports made were merged into it (the copy with a video is kept; nothing
-  with learner records or a video is deleted, and live courses lose nothing).
+  track and one fix. Copies made by earlier imports are merged into it when only one of them has a video
+  (nothing with learner records or a video is deleted, and live courses lose nothing). 145 copies already have
+  their own video, so they stay until the owner picks which video to keep (Y-35).
 - A fix to a shared lesson in `wm-content` now reaches every course that uses it.
 - A shared lesson has one length everywhere: the library's. 15 course-specific lengths (each one minute off) were
   removed in `wm-content`, whose checks now warn about any new one.

@@ -97,6 +97,29 @@ A second review of the fixed importer made 5 more findings. All 5 were fixed:
 9. **The free-preview flag lives on the row.** A merge could drop it or spread it to other courses. **Fixed:** a
    pair whose flags differ is not merged; it is noted and counted (tested).
 
-## Live (after deploy)
+## Live (after deploy, 19 Dec)
 
-See the section below, filled in after the wm-content "Import to the site" runs.
+wm-lms #203 deployed: "Build and deploy" finished successfully. Then wm-content #7 was merged, and its on-merge
+import ran. After that, a manual "Import to the site" dry run ran on `main` for all courses, followed by a manual
+import.
+
+| Course | Merged | Not merged: both copies have a video | Lessons on the site (= bundle) |
+|---|---:|---:|---:|
+| devops-continuous-integration-and-deployment (holds most keys) | 0 | 0 | 62 |
+| devsecops-secure-the-pipeline | 0 | 12 | 77 |
+| git-for-beginners | 0 | 7 | 60 |
+| github-actions-gh-200-exam-prep | 0 | 52 | 72 |
+| github-advanced-security-gh-500-exam-prep | 0 | 23 | 43 |
+| github-copilot-gh-300-exam-prep | 0 | 10 | 59 |
+| github-foundations-gh-900-exam-prep | 0 | 41 | 59 |
+| linux-for-beginners | 1 (relinked, its copy removed) | 0 | 38 |
+| azure-foundation (own importer) | n/a | n/a | 42 |
+
+- The first dry run, on the PR branch with the new importer, showed exactly these numbers. The dry run on `main`
+  after the merge showed the Linux merge as done and nothing else to merge. The manual import changed nothing new.
+- **145 shared lessons have a video on both copies.** Each course's copy was rendered separately. Following the
+  rule, both rows are kept and logged. Choosing which video to keep is a decision for the owner (Y-35), and the
+  merge after that is P10-14.
+- No lesson with a video or with learner records was deleted.
+- All 9 course pages answer 200 (`/api/catalog/courses/<slug>`, with a browser User-Agent), and each lesson count
+  equals its bundle's.
