@@ -692,8 +692,6 @@ Full list and arguments: `docs/admin-scripts.md`. Most useful:
 - `grant_premium` (args `dab8106` or `someone@example.com 30`): give a learner Premium without payment.
 - `generate_job_assessments`: AI assessments for all published jobs.
 - `import_mock_tests`: load question banks from `backend/app/scripts/data/mock_tests/`.
-- `import_course_outline` (args `<slug> --dry-run`, then `<slug>`): put a course written by the Curriculum
-  workflow on the site as Coming soon (see "Courses written with the Claude API" above).
 - `clear_error_logs` (args `--before 2026-11-30`, then add `--apply`): delete Error log rows from before a day
   (India time); dry run first. Use it for the 29 Nov reminder-burst rows once the P2-29 resend is done.
 

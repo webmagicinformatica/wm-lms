@@ -638,7 +638,8 @@ sample); nothing runs on other courses until the owner says go.
   questions, 4 different options, no "all/none of the above", no letter references, correct answers spread evenly,
   the longest option is not usually right), lab sections (before you start, steps, check your work, clean up).
   A failed item is retried once with the problems listed, then reported in `REPORT.md`.
-- **Into the LMS.** `build-lms-bundle` writes one JSON file per course (page copy, sections, lessons with notes as
+- **Into the LMS** (as built 13 Dec; since 19 Dec the bundle is built in wm-content and posted to the content library
+  API, 10c). `build-lms-bundle` wrote one JSON file per course (page copy, sections, lessons with notes as
   HTML, quizzes once written, labs) straight to `backend/app/scripts/data/outlines/<slug>.json`, which is imported by
   the admin script `import_course_outline <slug> [--dry-run] [--replace]` from "Run a course setup script":
   - New course → **COMING_SOON**; a DRAFT/ARCHIVED course becomes COMING_SOON; **a PUBLISHED status is never
@@ -677,8 +678,8 @@ reference course:
 - **Page:** fuller description, highlights, audience, prerequisites, outcomes, SEO, tools with Azure icons
   (`cdn.simpleicons.org`), cover image in the house style (`docs/design/course-images/render.js`), lesson 1 as a
   free preview.
-- **How:** an idempotent admin script `update_azure_foundation` (data in `scripts/data/azure_foundation/`), run
-  from the "Run a course setup script" workflow; it matches quizzes and labs by title, so re-running updates in
+- **How:** an idempotent admin script `update_azure_foundation` (data then in `scripts/data/azure_foundation/`; since
+  19 Dec in wm-content, loaded through the content library API); it matches quizzes and labs by title, so re-running updates in
   place; then `set_course_images azure-foundation`.
 - **Update (v21, owner 13 Dec): UI-driven labs.** Labs are about 70–80% **portal** and 20–30% CLI (checks, bulk
   steps, "the same in one command"). Claude records each lab in the portal: a GitHub workflow signs in to a separate

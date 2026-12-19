@@ -9,8 +9,8 @@ course page needs, matching Docker: Zero to Pro:
   icon yet;
 - the cover image (data/course_images/azure-foundation.jpg, house style);
 - lesson 1 as a free preview;
-- one quiz per section, 10 questions each (data/azure_foundation/quizzes.json);
-- guided labs in the learner's own free Azure account (data/azure_foundation/labs.json).
+- one quiz per section, 10 questions each (quizzes.json, built in wm-content);
+- guided labs in the learner's own free Azure account (labs.json, built in wm-content).
 
 Safe to re-run: quizzes are matched by title ("<section>: Section Quiz") and
 questions by position, labs by their stable key ("azure-foundation.lab-<key>",
@@ -113,6 +113,8 @@ def check(page, quizzes, labs) -> list[str]:
 
 
 def load() -> tuple[dict, dict, dict]:
+    if HERE is None:
+        raise SystemExit("give the folder with page.json, labs.json and quizzes.json")
     page = json.loads((HERE / "page.json").read_text())
     quizzes = json.loads((HERE / "quizzes.json").read_text())
     labs = json.loads((HERE / "labs.json").read_text())

@@ -102,7 +102,8 @@ courses by rank, then the existing courses in plan order. Expect roughly US$7–
    ```
 
    It generates each course with the Batch API, merges its PR, waits for the deploy, runs
-   `import_course_outline <slug> --replace --clear-progress --dry-run`, then the real import. It stops at
+   `import_course_outline <slug> --replace --clear-progress --dry-run`, then the real import. (This driver predates
+   P10-11: it needs adapting to wm-content, where a merge imports the course, as part of P10-09.) It stops at
    ~105 minutes with exit code 3; run it again to continue. A course blocked by learner records other than
    lesson progress ends as `needs-owner`; a generation that fails twice ends as `failed`.
 4. For each finished course, write its video jobs: `python -m tools.curriculum assign-ids <slug>

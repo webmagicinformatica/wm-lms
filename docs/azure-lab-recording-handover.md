@@ -67,7 +67,7 @@ Never assume where a button is.
 - **Approval:** owner, 19 Dec: after the samples, no per-lab approval wait; the VM's frame check is the gate.
 - **Done so far (19 Dec, afternoon):** `setup` recorded, rendered and **published** to the lab (EN + हि,
   `lab-publish` run-6); `setup-2` (Cloud Shell and providers) rendering; `regions-groups-arm-1` cards in progress. Guide fixes found while recording are listed in TRACKER P9-31 and go into
-  `labs.json` (then re-run `update_azure_foundation`).
+  wm-content (`labs/azure-foundation.<key>/guide.html`); a merge there updates the site.
 
 ## Order of work
 
