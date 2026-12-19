@@ -52,5 +52,15 @@ api.webmagicinformatica.com {
 	request_header -X-Client-UA
 	request_header -X-Anon-Id
 	request_header -X-Device-Token
+	# Request bodies are read into memory before the API checks who is calling, so cap them (P10-07): uploads go
+	# straight to Blob through signed links, the biggest normal body is a 5 MB CV, and only the content library's
+	# course bundles (about 1 MB today) get more room. Bigger bodies get 413.
+	@not_content_library not path /api/content-library/*
+	request_body @not_content_library {
+		max_size 10MB
+	}
+	request_body /api/content-library/* {
+		max_size 25MB
+	}
 	import proxy_to backend:8000
 }
