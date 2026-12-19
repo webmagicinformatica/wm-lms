@@ -12,6 +12,9 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   site down (P10-07).
 - `wm-content` loads its courses itself: a pull request shows a dry run of the courses it touches, and a merge imports
   them (wm-content #2; it waits for the owner's `LMS_CONTENT_TOKEN` secret, Y-34).
+- Lab steps with code under them show that code again (P10-05, wm-content #3): in the 7 Coming-soon Git, GitHub
+  and DevOps courses, 92 labs and 6 lessons had code blocks that rendered as plain text with the HTML removed. The
+  fix reaches the site with the first content import.
 - The Docker for Beginners rebuild script now refuses, changing nothing, when learners have progress, notes or quiz
   attempts on the lessons it would delete (P10-06).
 - The website now deploys only when its code changes; docs-only changes don't rebuild it (a manual deploy is
