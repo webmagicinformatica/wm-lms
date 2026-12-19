@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 157 | 7 | 14 | 25 |
+| 158 | 8 | 22 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -24,6 +24,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
     it reports "skipped" until the owner adds `LMS_CONTENT_TOKEN` (Y-34). Next: once one import has run, remove
     content from wm-lms (rest of P10-11); P10-12 merge shared lessons; P10-13 renderer sync (one job per lesson and course).
   - Never touch the lab recording VM. Never force-push the renderer.
+- **Course build: Linux: Zero to Pro (19 Dec, its own session):** rows CB1-xx. Content in `wm-content`
+  (`courses/linux-for-beginners.yaml`); this repo gets docs and the tracker only.
 - **Video pipeline + own player (8d/8e, 13 Dec):**
   - Claude writes, the renderer's daily GitHub run renders 30 a day into Blob, and the site's own player plays them.
     YouTube is off.
@@ -174,6 +176,24 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-32 | todo | 10i: renderer duplicate-code merge; lighter CI for job-only PRs; README lab section | Renderer | Claude |
 | P10-33 | todo | 10i: docs refresh (TRACKER resume notes, HANDOFF, course-studio.md, superseded rows: Y-28, P9-19, P8-00c/P8-07) | Docs | Claude |
 | P10-40 | todo | 10j: daily scheduled Claude writing session into `wm-content` (after P10-10) | Content | Claude |
+
+## Course build: Linux: Zero to Pro (owner, 19 Dec)
+
+`linux-for-beginners`, first of `curriculum-resume.md`, written by Claude in its own session (plan: BLUEPRINT v26,
+"Course build: Linux: Zero to Pro"). Content lives in `wm-content`; this repo gets docs and the tracker only.
+
+| ID | Status | What | Area | Owner |
+|---|---|---|---|---|
+| CB1-01 | done | Plan improved (BLUEPRINT v26): 10 sections, 38 lessons (18 new shared library lessons, 1 reused, 19 course-only), 26 short labs, 10 quizzes; Codespaces then a Multipass VM for labs | Planning | Claude |
+| CB1-02 | in_progress | Course file, page copy and the lesson and lab plans (`courses/linux-for-beginners.yaml`, `meta.json`) | Content | Claude |
+| CB1-03 | todo | Lessons: `lesson.md` and English `video.json` for the 37 lessons not yet written | Content | Claude |
+| CB1-04 | todo | Hindi (Hinglish) `video.hi.json` for all 38 lessons | Content | Claude |
+| CB1-05 | todo | 26 lab guides and 10 section quizzes (10 questions each, answers explained) | Content | Claude |
+| CB1-06 | todo | Validate (0 errors, 0 warnings), unit tests, `build-bundle`, renderer `validate-jobs`; independent review (accuracy, Hindi, lab steps) and fixes | Quality | Claude |
+| CB1-07 | todo | wm-content PR, import dry run, merge and import; old placeholder lessons (replace, if learner records allow) | Content | Claude |
+| CB1-08 | todo | Live check: course page, a preview lesson and a lab on desktop and iPhone 13; report in `docs/testing/` | Quality | Claude |
+| CB1-09 | todo | Videos: render English and Hindi once the renderer sync (P10-13) writes the job files | Renderer | Claude |
+| CB1-10 | todo | Publish the course (checklist in "Waiting on you") | Publishing | You |
 
 ## Phase 9 · One subscription, bilingual videos, a simpler site (owner, 13 Dec)
 

@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 25** · 19 Dec 2026
+**Version 26** · 19 Dec 2026
 
 ## 1. What we're building
 
@@ -750,6 +750,37 @@ structured … reusability is something we should consider", plus the 19 Dec rev
   3. 10f, 10g, 10h.
   4. 10i.
   5. 10j starts once `wm-content` exists.
+
+### Course build: Linux: Zero to Pro (`linux-for-beginners`) · improved before building (v26)
+
+Owner (19 Dec): "a new course with its content development e2e", in its own session, written by Claude (the API
+spend limit is stopped, Y-32). First course of `docs/curriculum-resume.md`. Tracker: "Course build: Linux: Zero to
+Pro" (CB1-xx).
+
+- **What was planned before:** the catalog plan (`reuses`: core-linux, core-shell, core-net, core-security) and
+  the old 25-lesson outline in the LMS (titles only, Coming soon, 145 enrolments). Nothing Linux-related has a
+  recorded video, so nothing is thrown away.
+- **Improved:**
+  - **One lesson, many courses.** 18 shared library lessons are written for the first time here (core-linux.01-10,
+    core-shell.01-06, core-net.11, core-security.08) and one is reused as written (core-security.01, already
+    rendered). LFCS prep, Docker, Kubernetes and every cloud VM lab can list them later. 19 course-only lessons
+    cover what the library doesn't (the shell itself, help, editors, archives, redirection, PATH, special
+    permissions, repositories, disks, server health, Linux networking, file transfer, firewalls, SSH and sudo
+    hardening, patching, the capstone, troubleshooting, next steps).
+  - **10 sections, 38 lessons, 26 short labs, 10 quizzes.** Lesson, lab, one or two lessons, lab; each lab 10 to
+    15 minutes, right after the lesson it practises, building toward one server.
+  - **Labs that really run.** Sections 1-5 run in a free GitHub Codespace (zero install). From processes and
+    services on, labs need a real systemd machine, which a Codespace isn't: learners make a free local Ubuntu
+    server, `web01`, with Multipass (Windows, macOS, Linux). Commands are checked in a Linux container where
+    possible.
+  - **Bilingual from day one:** every lesson gets `video.json` and a Hinglish `video.hi.json` (Hindi voice
+    `hm_psi`), including the reused core-security.01, which had none.
+  - **Old lessons:** the 25 placeholders sit in 6 old sections; the content import keeps sections it doesn't know,
+    so removing them is a replace. It is checked with a dry run first; learner records on them stop it and become
+    an owner question.
+  - **Videos** need the lesson ids from the site: rendering waits for the renderer sync (P10-13). Everything the
+    sync needs (scripts in both languages, YouTube text) is in the library; no job files are written by hand.
+  - **Publishing stays with the owner**, with a checklist in "Waiting on you".
 
 ## 3. Decisions agreed
 
