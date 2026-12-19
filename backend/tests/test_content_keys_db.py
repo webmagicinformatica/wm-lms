@@ -60,13 +60,6 @@ def test_bundle_check_rejects_duplicate_keys():
     assert any("duplicate key" in e and "lab" in e for e in errs)
 
 
-def test_real_outlines_pass_the_key_checks():
-    from app.scripts.import_course_outline import DATA, load_bundle
-
-    for path in sorted(DATA.glob("*.json")):
-        load_bundle(path.stem)  # raises on a problem
-
-
 # ---------------------------------------------------------------------------------------------
 # the outline importer
 # ---------------------------------------------------------------------------------------------

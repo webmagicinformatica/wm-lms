@@ -1,5 +1,11 @@
 # Course writing: where it stopped and how to resume
 
+> **Since 19 Dec (P10-11) the generator, `wave.py`, the inputs and every course file are in the private repo
+> `wm-content`**; paths below such as `tools/curriculum/` and `curriculum/_inputs/` are now `tools/curriculum/` and
+> `generator/inputs/` there, and courses load through wm-content's "Import to the site" workflow (no admin script).
+> The owner chose to write the remaining courses both ways (P10-00): a Claude writing session, and the generator
+> once the API limit allows. The pending list below is still the order.
+
 Status on **14 Dec 2026**: the Anthropic API spend limit was reached (the API refuses requests until
 **1 Jan 2027**, or until the monthly limit is raised in the Anthropic Console → Settings → Limits).
 Spent so far: **about US$98** (CI/CD pilot $30.80 + six courses $67.07), plus a few dollars of a Linux run

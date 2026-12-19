@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 159 | 8 | 22 | 25 |
+| 160 | 7 | 23 | 23 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -20,9 +20,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
     site; stable keys; DB tests in CI.
   - `wm-content` exists (P10-10, wm-content #1): 326 lessons, 259 labs, 8 courses; its tools rebuild today's
     bundles byte for byte. The site's content import API and token are live (P10-11 part 1, #194; body cap #195).
-  - The `wm-content` import workflow is merged (wm-content #2): dry run on PRs, import of every course on merge;
-    it reports "skipped" until the owner adds `LMS_CONTENT_TOKEN` (Y-34). Next: once one import has run, remove
-    content from wm-lms (rest of P10-11); P10-12 merge shared lessons; P10-13 renderer sync (one job per lesson and course).
+  - wm-content loads every course itself (P10-11 done): dry run on PRs, import on merge; published courses only
+    added to and edited (owner, 19 Dec). wm-lms holds no course content any more. Next: P10-12 merge shared lessons; P10-13 renderer sync (one job per lesson and course).
   - Never touch the lab recording VM. Never force-push the renderer.
 - **Course build: Linux: Zero to Pro (19 Dec, its own session):** rows CB1-xx. Content in `wm-content`
   (`courses/linux-for-beginners.yaml`); this repo gets docs and the tracker only.
@@ -53,9 +52,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| Y-34 | **Secrets for `wm-content`** (P10-11, P10-13): (1) Site → Admin → Settings → Integrations → **Content import** → Generate token → copy it into GitHub `wm-content` → Settings → Secrets and variables → Actions → New secret `LMS_CONTENT_TOKEN`; (2) GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Contents: Read and write** and **Pull requests: Read and write** → save in `wm-content` as `RENDERER_TOKEN`. Never paste either in chat | Site admin + GitHub |
-| Y-29 | **Claude API key for course writing** (P9-21): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-lms`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-lms`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Nothing to add in `wm-course-renderer` | Anthropic console + GitHub |
-| Y-30 | **Pilot run** (P9-21), after Y-29: `wm-lms` → Actions → **Curriculum** → course `devops-continuous-integration-and-deployment`, stage `content`, **dry run on** (free: shows the prompts and the cost, ≈ US$21); then again with dry run off. Review the PR it opens (lessons, quizzes, labs) | GitHub Actions |
+| Y-29 | **Claude API key for course writing** (P9-21; the generator moved to `wm-content`, P10-09): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-content`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-content`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Nothing to add in `wm-course-renderer` | Anthropic console + GitHub |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-33 | **Lab videos, then publish** (owner, 15 Dec): the 7 written courses (CI/CD, Git Zero to Pro, GH-900, GH-200, GH-300, DevSecOps, GH-500) stay **Coming soon** until their 217 short labs are recorded. Recording waits until the owner's usage quota renews or he says go; then: a lab GitHub account as Actions secrets in `wm-course-renderer`, the sample app repo, 2-3 sample lab videos for approval | You |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
@@ -163,8 +160,9 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-06 | done | 10a follow-up (review L8): `update_docker_for_beginners` still deletes video-less lessons without checking learner records; give it the `--replace` refusal or retire the script | Backend | Claude (#197) |
 | P10-07 | done | Review follow-up (P10-11 L6): limit request body size in Caddy on `api.*` (a larger limit only for `/api/content-library/*`), so a huge unauthenticated body can't exhaust the backend's memory | Infra | Claude (#195) |
 | P10-10 | done | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude (wm-content #1) |
-| P10-11 | in_progress | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter. First live import 19 Dec (all 7 outline courses updated in place). Published courses and Azure Foundation through the API (#199), then the removal | Full stack | Claude |
+| P10-11 | done | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter. Live 19 Dec: all 8 library courses (Azure Foundation included) import from wm-content; published ones in place only (#199); `curriculum/`, `tools/`, outlines and Azure data removed from wm-lms (#201) | Full stack | Claude (#194, #195, #199, #201; wm-content #2, #4) |
 | P10-08 | done | Decision (owner, 19 Dec): published courses update from `wm-content` by "safe auto-update" (add and edit only, never remove, learner records untouched); Azure Foundation too | Decision | You |
+| P10-09 | todo | Port the Curriculum workflow (the generator in GitHub Actions, removed from wm-lms in #201) to `wm-content`, writing into the library layout; it needs `ANTHROPIC_API_KEY` in wm-content (Y-29) | Content | Claude |
 | P10-12 | todo | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs) | Backend | Claude |
 | P10-13 | todo | 10e: `wm-content` → renderer script sync (`jobs/lessons/<key>.json`, PR); the renderer plans from course lists | Renderer + content | Claude |
 | P10-20 | todo | 10f: upload without claims; `rerender` input that replaces the pipeline's own video at any age; reconcile state with the LMS; Kokoro from Blob everywhere | Renderer + backend | Claude |

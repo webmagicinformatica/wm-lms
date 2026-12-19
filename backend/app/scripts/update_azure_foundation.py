@@ -25,10 +25,11 @@ Two ways in:
 - the content library API (P10-11, owner 19 Dec: "safe auto-update"): `update_azure(page, quizzes, labs,
   delete_missing=False, media=False)` with the three files that wm-content's `build-azure` makes. It adds and
   updates only: labs missing from labs.json stay as they are, and the icons and cover are left alone.
-- this script, reading data/azure_foundation/ (while wm-lms still holds it): deletes missing labs as above, and
-  uploads icons and the cover.
+- this script, for a by-hand run: reads the same three files from a folder (build them in wm-content with
+  `python3 -m tools.curriculum build-azure`, then copy courses/azure-foundation/icons/ next to them), deletes
+  missing labs as above, and uploads icons (from <folder>/icons) and the cover (data/course_images).
 
-Usage: python -m app.scripts.update_azure_foundation
+Usage: python -m app.scripts.update_azure_foundation <folder with page.json, labs.json, quizzes.json>
 """
 
 import asyncio
@@ -50,7 +51,7 @@ from app.services.taxonomy import update_mixed_tools
 
 SLUG = "azure-foundation"
 DATA = pathlib.Path(__file__).parent / "data"
-HERE = DATA / "azure_foundation"
+HERE: pathlib.Path | None = None  # the folder main() was given (labs, quizzes, page and icons/)
 
 
 PAGE_KEYS = ("description", "highlights", "who_this_is_for", "prerequisites", "learning_outcomes", "seo_title", "seo_description")
@@ -117,7 +118,7 @@ def load() -> tuple[dict, dict, dict]:
     labs = json.loads((HERE / "labs.json").read_text())
     problems = check(page, quizzes, labs)
     if problems:
-        raise SystemExit("problems in data/azure_foundation:\n  " + "\n  ".join(problems))
+        raise SystemExit(f"problems in {HERE}:\n  " + "\n  ".join(problems))
     return page, quizzes, labs
 
 
@@ -129,7 +130,12 @@ class Refused(Exception):
     """Nothing changed: the course is missing, not published or coming soon, or the files don't fit it."""
 
 
-async def main() -> None:
+async def main(folder: str | None = None) -> None:
+    global HERE
+    if folder is not None:
+        HERE = pathlib.Path(folder)
+        if not (HERE / "page.json").exists():
+            raise SystemExit(f"no page.json in {HERE}")
     page, quizzes, labs = load()
     try:
         await update_azure(page, quizzes, labs)
@@ -173,8 +179,8 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
         if tools is not None:
             course.tools = tools
             for tool in tools:
-                svg = HERE / "icons" / f"{tool.slug}.svg"
-                if media and not dry_run and not tool.icon_url and svg.exists():
+                svg = (HERE / "icons" / f"{tool.slug}.svg") if HERE is not None else None
+                if media and not dry_run and not tool.icon_url and svg is not None and svg.exists():
                     data = svg.read_bytes()
                     tool.icon_url = await _upload(f"tool-icons/{tool.slug}-{hashlib.sha256(data).hexdigest()[:10]}.svg", data, "image/svg+xml")
                     print(f"icon: {tool.name}")
@@ -333,4 +339,8 @@ async def update_azure(page: dict, quizzes: dict, labs: dict, *, dry_run: bool =
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    import sys
+
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__.split("Usage: ")[1].strip())
+    asyncio.run(main(sys.argv[1]))

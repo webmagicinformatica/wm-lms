@@ -41,8 +41,8 @@ Migrations run automatically when the backend container starts (`alembic upgrade
 - **Merge to `main` = deploy.** `.github/workflows/deploy.yml` builds both images, copies compose files to the VM,
   upserts the VM `.env` from GitHub secrets and restarts the containers (~7 minutes).
 - **Only website code deploys** (P10-11): a `paths` filter runs it for `backend/**` (not `backend/tests/**`),
-  `frontend/**`, `docker-compose.prod.yml`, `Caddyfile` and the workflow itself. Docs, `curriculum/` and `tools/`
-  changes don't deploy. To deploy anyway: Actions → **Build and deploy** → **Run workflow** (`workflow_dispatch`).
+  `frontend/**`, `docker-compose.prod.yml`, `Caddyfile` and the workflow itself. Docs and backend tests don't
+  deploy; course content isn't in this repo (it's in wm-content). To deploy anyway: Actions → **Build and deploy** → **Run workflow** (`workflow_dispatch`).
 - Branches: work on a feature branch, open a PR, merge. "Automatically delete head branches" is on in repo settings.
 - **GitHub secrets used** (names only): `VM_HOST`, `VM_USER`, `VM_SSH_PRIVATE_KEY`, `ANTHROPIC_API_KEY` (optional
   fallback), `GOOGLE_CALENDAR_CLIENT_ID/SECRET`, `GOOGLE_CONTACTS_CLIENT_ID/SECRET`, `GOOGLE_GMAIL_CLIENT_ID/SECRET`,
@@ -551,8 +551,8 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
     earlier review run. Secrets: `LAB_REC_SAS`, `LMS_PIPELINE_TOKEN` (renderer repo). No artifacts: the repo is public.
   - **Approval:** owner, 19 Dec: no per-lab approval wait once the samples are approved; the VM frame-checks the
     blurred proxy before upload.
-  - **Guide fixes** found while recording go into `backend/app/scripts/data/azure_foundation/labs.json` (re-run
-    `update_azure_foundation`); the list so far is in TRACKER P9-31.
+  - **Guide fixes** found while recording go into wm-content (`labs/azure-foundation.<key>/guide.html`); a merge
+    there updates the site. The list so far is in TRACKER P9-31.
   - The earlier `lab-check` workflow and the `AZ_LAB_*` secrets (sign-in from Actions) are no longer used.
 - **Captions are never drawn into the picture** (owner, 13 Dec): the player reads the `.vtt` and starts with CC off.
 - **YouTube is off** (owner, 13 Dec): `daily.yml` sets `HAS_YT: 'false'`. The YouTube code is still in the repo but
@@ -571,7 +571,8 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
     Hindi script (sample, waiting on the owner).
   - 13 Dec: course page completed (P9-15): `update_azure_foundation` adds the copy, tools with Azure icons, cover,
     free first lesson, 15 section quizzes (10 questions each) and guided labs in the learner's own Azure account.
-    Edit `backend/app/scripts/data/azure_foundation/*.json` and re-run it to change them.
+    Since 19 Dec they're edited in wm-content (`courses/azure-foundation.yaml`, its labs and quizzes); a merge there
+    updates the live course in place.
 - **Still to do** (TRACKER): P8-21, the daily scheduled Claude session that writes the next empty course; P8-26,
   delete the 9 YouTube copies; P8-27, move the 4 older courses' YouTube videos to Blob, after the owner's Google
   Takeout export (Y-26); P8-28, docs and review.
@@ -598,8 +599,8 @@ skips the validators): run `clean_content_html` (dry run, then `--apply`). Plain
 ### Content library import (P10-11, 19 Dec)
 
 The private repo `webmagicinformatica/wm-content` loads courses into the site through an API, so course content
-no longer has to be baked into the backend image (the old `backend/app/scripts/data/` and `curriculum/` stay until
-they are moved; the command-line importer still works).
+is no longer baked into the backend image (the copies in wm-lms were removed on 19 Dec; the command-line importer
+takes a bundle file).
 
 - **Token.** Its own machine token, scope `content`, in the `service_tokens` table (migration `f6b2d8a4c1e7`;
   model `app/models/service_token.py`, logic `app/services/service_tokens.py`). One token per scope; only the
@@ -652,59 +653,36 @@ they are moved; the command-line importer still works).
   (course bundles are about 1 MB); bigger bodies get 413 before the backend reads them. Uploads go to Blob through
   signed links, so they aren't affected.
 
-### Courses written with the Claude API (P9-21, 13 Dec)
+### Courses written with the Claude API (P9-21, 13 Dec; moved to wm-content 19 Dec)
 
-**A whole course (outline, lesson scripts and notes, quizzes, labs) written by the Anthropic API and put on the site
-as Coming soon.** Plan: BLUEPRINT "9f · Courses written with the Claude API". Everything lives in **this repo**
-(private; owner decision, because the renderer repo is public): the generator `tools/curriculum/`, the master copy
-of outlines and written lessons in `curriculum/`, and `.github/workflows/curriculum.yml`. The renderer only gets job
-files (held) through its own PRs.
+**Course content and the course generator live in the private repo `webmagicinformatica/wm-content`** (P10-10,
+P10-11): outlines, lessons (`lessons/<key>/`: notes, English and Hindi video scripts, meta), labs, quizzes, the
+generator `tools/curriculum`, its tests and the "Import to the site" workflow. Its README is the guide. wm-lms keeps
+no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scripts/data/outlines/` and
+`data/azure_foundation/` were removed (P10-11), so a content change never rebuilds or redeploys the site.
 
-- **Layout:** `curriculum/_inputs/` (lesson library, catalog plan, approved samples, published-lesson list, old
-  course dumps), `curriculum/<slug>/` (outline.json, REPORT.md, quizzes/, labs/, usage.json, ids.json),
-  `curriculum/lessons/<key>/` (notes.md, job.json, meta.json; shared lessons are written once and reused),
-  `backend/app/scripts/data/outlines/<slug>.json` (the importer's file, written by `build-lms-bundle`).
-- **Write (GitHub):** Actions → **Curriculum** → course slug, stage (`outline`, `content` or `all`), `dry_run` (on by
-  default: prompts and a cost estimate, no API call), optional `only` (lesson keys, `quiz:NN`, `lab:NN-K`), `batch`
-  (Batch API, half price, slower). A real run needs this repo's Actions secret `ANTHROPIC_API_KEY` (Y-29) and
-  "Allow GitHub Actions to create and approve pull requests"; it commits to the branch `curriculum/<slug>` and opens
-  a PR with `curriculum/<slug>/REPORT.md` (what was written, problems, cost). Model `claude-opus-5-5`. The public
-  renderer (`main`) is checked out read-only into `.renderer/` for its script guide and `validate-jobs --strict`.
-- **Locally:** `pip install -r tools/curriculum/requirements.txt`, a renderer checkout (`git clone
-  https://github.com/webmagicinformatica/wm-course-renderer .renderer`, or `--renderer PATH` / `RENDERER_DIR`), then
-  from the repo root `python3 -m tools.curriculum <command> <slug>`: `from-sample`, `outline`, `content`
-  (`--dry-run`, `--only`, `--force`, `--batch`), `check`, `report`, `build-lms-bundle`, `assign-ids`. The key is
-  read only from the `ANTHROPIC_API_KEY` environment variable; never put it in a file.
-- **Import:** merge the curriculum PR (merging changes no course), then "Run a course setup script" →
-  `import_course_outline` with args `<slug> --dry-run`, check the log, then `<slug>` (pilot: `--replace`, Y-31).
-  - Creates the course as **COMING_SOON** (a DRAFT or ARCHIVED course becomes COMING_SOON; a PUBLISHED one keeps its
-    status). Page copy, tools, sections, lessons (notes as HTML, or an outline summary until the notes exist), labs
-    and the section quiz (only once its 10 questions are written). Order in a section: lessons, labs, quiz.
-  - Safe to re-run: lessons and labs are matched by their stable **key** first (P10-02: `lessons.key` = the
-    library key such as `core-git.01`, `labs.key` = `<slug>.lab-<key>`), anywhere in the course, so a rename or a
-    move keeps the id, progress and video; then by title (a title match is given the key). Sections and quizzes are
-    matched by title; ids stay. A key already held by another course isn't shared yet (P10-12): this course gets its
-    own keyless copy and the log says so.
-  - **A lesson or lab with a video is never deleted** by an importer or script (`app/services/content_keys.py`:
-    video URL, a pipeline upload, or a Hindi/other track). `--replace` and `update_azure_foundation` only detach it
-    from the course, with a warning.
-    A lesson that already has a video keeps it. A lesson the bundle marks as recorded in a published course (e.g.
-    Docker in CI from Docker: Zero to Pro) is linked from that course, not copied (a warning if it isn't found).
-    Lessons and labs also used by another course are never edited from here.
-  - Sections and lessons that are not in the bundle stay and are reported. `--replace` removes them: refused for a
-    PUBLISHED course, and refused (nothing changed) when learner progress, bookmarks, notes, ratings, quiz attempts,
-    achievements, community posts, video pipeline rows or reference-document attachments point at them. Before
-    removing it saves the whole structure as JSON to Blob `course-backups/<slug>-<time>-<random>.json`.
-  - The last log lines are the lesson key → lesson id mapping.
-- **Videos:** `python3 -m tools.curriculum assign-ids <slug> --renderer <renderer checkout>` reads the course from the
-  public catalog API, matches lessons by title and writes `jobs/<slug>/<nnn>-<lesson id>.json` with `"hold": true`
-  into that checkout (it refuses without `--renderer` or `RENDERER_DIR`); open a renderer PR with them. The daily run
-  skips held jobs (renderer #12 must be merged first). When the owner approves, remove the hold; the daily run then
-  claims and renders as usual.
-- **Tests:** `python3 -m unittest discover -s tools/tests -t .` (the validate-jobs tests need node and a renderer
-  checkout; PR checks run them in the "Curriculum generator" job), `backend/tests/test_import_course_outline_db.py`
-  (needs `TEST_DATABASE_URL`), `backend/tests/test_import_course_outline_bundle.py`. Report:
-  `docs/testing/p9f-curriculum-importer.md`.
+- **Loading:** a merge in wm-content imports every course through `/api/content-library` ("Content library import"
+  above): dry run on PRs, import on merge, manual runs. New courses arrive as Coming soon; published ones are only
+  added to and edited (owner, 19 Dec).
+- **The importer** (`app/scripts/import_course_outline.py`, `import_outline`) is what the API runs:
+  - Creates the course as **COMING_SOON**; a PUBLISHED one keeps its status. Page copy, tools, sections, lessons
+    (notes as HTML, or an outline summary until written), labs and the section quiz (once its 10 questions exist).
+    Order in a section: lessons, labs, quiz.
+  - Lessons and labs are matched by stable **key** first (P10-02: `lessons.key` = library key such as
+    `core-git.01`, `labs.key` = `<slug>.lab-<key>`), then by title (a title match is given the key). Sections and
+    quizzes by title, questions by position; ids stay, so progress and videos stay.
+  - **A lesson or lab with a video is never deleted** (`app/services/content_keys.py`). Lessons and labs also used
+    by another course are never edited from here.
+  - `replace` (Coming-soon courses only) removes what isn't in the bundle after a JSON backup to Blob
+    `course-backups/`, and refuses when learner records point at it.
+  - By hand (rare): `python -m app.scripts.import_course_outline <slug> --bundle=PATH [--dry-run] [--replace]`
+    with a file built in wm-content (`python3 -m tools.curriculum build-bundle <slug>`). It's not in the
+    "Run a course setup script" list any more: the files aren't in this repo.
+- **Azure Foundation** goes through the same API with its `build-azure` files (`update_azure_foundation.update_azure`).
+  The by-hand script takes a folder: `python -m app.scripts.update_azure_foundation <folder>`.
+- **Videos:** the renderer sync from wm-content (P10-13) replaces `assign-ids`.
+- **Tests:** `backend/tests/test_import_course_outline_db.py`, `test_import_course_outline_bundle.py`,
+  `test_content_library_db.py`, `test_content_keys_db.py`; the generator's tests run in wm-content's CI.
 
 ## 6. Admin scripts (no admin login needed)
 

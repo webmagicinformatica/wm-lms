@@ -708,7 +708,7 @@ structured … reusability is something we should consider", plus the 19 Dec rev
     - `tools/curriculum/` and its working files, moved from wm-lms.
   - A new course is mostly a list of keys; only missing lessons get written.
 - **10c Website carries code only.**
-  - `backend/app/scripts/data/{outlines,azure_foundation}` and `curriculum/` leave wm-lms.
+  - `backend/app/scripts/data/{outlines,azure_foundation}` and `curriculum/` leave wm-lms. (Done 19 Dec, #201.)
   - Courses load through an admin import API (pipeline token, scope "content"). A `wm-content` workflow builds the
     bundle from `courses/<slug>.yaml` and posts it.
   - `deploy.yml` runs only when website code changes (`paths` filter); content PRs never rebuild the site.

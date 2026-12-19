@@ -10,6 +10,8 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   import content, and the content token can't change published, draft or archived courses.
 - Requests to the API are capped in size (10 MB; 25 MB for course imports), so an oversized request can't slow the
   site down (P10-07).
+- **The website repository no longer holds course content** (P10-11 done): outlines, lessons, the course generator
+  and its workflow now live only in `wm-content`, so content changes never rebuild or redeploy the site.
 - **Published courses update from `wm-content` too** (owner decision, 19 Dec): a merge there adds and edits
   lessons, labs and quizzes of live courses, Azure Foundation included, but never removes anything or touches
   learner progress. Draft and archived courses are still left alone.
