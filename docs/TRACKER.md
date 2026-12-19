@@ -154,7 +154,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P10-04 | done | 10a: renderer CI blocks commit messages containing internal host names | Renderer | Claude (renderer #36) |
 | P10-05 | todo | 10a follow-up (review L7): `git-for-beginners` and `devsecops-secure-the-pipeline` lessons have raw `<tags>` inside code (e.g. `<your GitHub username>`); escape them in the source when the content moves to `wm-content` | Content | Claude |
 | P10-06 | todo | 10a follow-up (review L8): `update_docker_for_beginners` still deletes video-less lessons without checking learner records; give it the `--replace` refusal or retire the script | Backend | Claude |
-| P10-07 | done | Review follow-up (P10-11 L6): limit request body size in Caddy on `api.*` (a larger limit only for `/api/content-library/*`), so a huge unauthenticated body can't exhaust the backend's memory | Infra | Claude (#PR) |
+| P10-07 | done | Review follow-up (P10-11 L6): limit request body size in Caddy on `api.*` (a larger limit only for `/api/content-library/*`), so a huge unauthenticated body can't exhaust the backend's memory | Infra | Claude (#195) |
 | P10-10 | in_progress | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude |
 | P10-11 | in_progress | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter | Full stack | Claude |
 | P10-12 | todo | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs) | Backend | Claude |
