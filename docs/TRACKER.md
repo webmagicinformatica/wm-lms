@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 147 | 6 | 2 | 25 |
+| 147 | 7 | 2 | 24 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -169,7 +169,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | P9-28 | done | Short labs (owner feedback, 14 Dec): labs of 10-15 minutes placed after the lesson they practise. Importer orders labs between lessons (`after_lesson`), generator schema and prompts changed, the 7 written courses' 70 long labs split into short ones (217) and re-imported on 14 Dec, backups in Blob `course-backups/` (#177) | Content | Claude |
 | P9-29 | done | Azure Foundation short labs (owner, 15 Dec: Azure labs in English and Hindi first): the 16 long labs (25-75 min) split into short labs placed after the lesson they practise; `update_azure_foundation` places labs by `after_lesson` and deletes labs no longer in the data (owner, 15 Dec: few learners, OK to delete). Live 15 Dec: 42 short labs, 15 old deleted (#180) | Content | Claude |
 | P9-30 | done | Lab videos on the site: the video pipeline can upload and attach a lab's video (like lessons), labs get a Hindi track with the EN / हि switch, the lab page plays it in the site's own player (#181; also fixes lesson videos breaking when an admin saves the lesson form) | Full stack | Claude |
-| P9-31 | blocked | Record the Azure Foundation short labs in the portal (Playwright, identity blurred, frame-checked), narrate in English and Hindi, 2-3 samples for owner approval first. Replaces P9-19. Waits on Y-28 | Video | Claude |
+| P9-31 | in_progress | Record the Azure Foundation short labs in the portal (identity blurred, frame-checked), narrate in English and Hindi, samples for owner approval first. Replaces P9-19. 19 Dec: owner signed in on the VM and chose the production subscription "Visual Studio 1" (only `rg-azlab*` groups created or deleted; other groups blurred). Recording on the VM; rendering in GitHub Actions (`wm-course-renderer` `lab-render`, renderer #26) from the private Blob container `lab-recordings`. Sample "Set up your lab environment" recorded, rendering for approval. Guide fixes for `setup` in labs.json: Budgets is under Cost Management → Monitoring → Budgets; reset period defaults to "Billing month" (pick Monthly); no "Validation passed" banner on resource group Review + create; a "Scope automatically selected" pop-up appears (Cancel keeps the scope); the creation toast vanishes fast (use Refresh) | Video | Claude |
 | P9-32 | todo | Lessons: sign a lesson's Blob video only when it is that lesson's own pipeline or studio upload (labs do this since #181), so a lesson can't be pointed at another course's video | Security | Claude |
 | P9-05 | todo | Streamlining review: what to cut, merge or hide so the site is simpler (recommendations for the owner) | Review | Claude |
 
