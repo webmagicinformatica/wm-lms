@@ -4,7 +4,7 @@ Everything someone (or a new Claude session on another account) needs to carry o
 Read this first, then `docs/BLUEPRINT.md` (the plan and how we work), `docs/TRACKER.md` (what's done, in progress, next, and what needs the owner)
 and `CLAUDE.md` (the owner's working rules).
 
-Last updated: 30 Nov 2026.
+Last updated: 19 Dec 2026.
 
 ---
 
@@ -533,6 +533,24 @@ storage, and they play in the site's own player. Specs: `docs/course-studio.md` 
   (migration `d8b3f6a2c9e4`). The lab page plays it in the site's player with captions, chapters and EN / हि, behind
   the same access check as the lab text. In the lab editor the URL field gets a note; saving with the URL unchanged
   keeps the video. Details: `docs/course-studio.md` "Lab videos (P9-30)".
+- **Lab recordings (P9-31, 19 Dec): recorded on a VM, rendered in Actions.** Scripted sign-ins from GitHub Actions
+  kept breaking on Microsoft screens (decoy boxes, "Stay signed in?", "Let's keep your account secure"), so the
+  owner moved recording to a **lab VM** running a Claude Code session (tmux + Remote Control) that works
+  interactively: act, screenshot, look, then the next step. Start there with `docs/azure-lab-recording-handover.md`.
+  - **Where:** the owner signed in to the portal once on the VM and chose the production subscription
+    **"Visual Studio 1"**. Labs create and delete only resource groups named `rg-azlab*`; every other group is
+    blurred in the recording.
+  - **Flow:** VM records the portal → blurs identity and crops → frame-checks → uploads only the blurred proxy and the
+    scripts to the private Blob container `lab-recordings/<course>/<lab>/` → renderer workflow **`lab-render`**
+    (inputs `lab`, `langs` = `en hi`, optional `lab_id`) makes the voices (Kokoro from our Blob, never Hugging Face),
+    title/recap cards (`labs/<course>/<lab>/cards.js`), the edit and captions into `lab-recordings/review/<lab>/run-<n>/`;
+    given `lab_id` it attaches English as the lab's video and Hindi as its track. **`lab-publish`** attaches an
+    earlier review run. Secrets: `LAB_REC_SAS`, `LMS_PIPELINE_TOKEN` (renderer repo). No artifacts: the repo is public.
+  - **Approval:** owner, 19 Dec: no per-lab approval wait once the samples are approved; the VM frame-checks the
+    blurred proxy before upload.
+  - **Guide fixes** found while recording go into `backend/app/scripts/data/azure_foundation/labs.json` (re-run
+    `update_azure_foundation`); the list so far is in TRACKER P9-31.
+  - The earlier `lab-check` workflow and the `AZ_LAB_*` secrets (sign-in from Actions) are no longer used.
 - **Captions are never drawn into the picture** (owner, 13 Dec): the player reads the `.vtt` and starts with CC off.
 - **YouTube is off** (owner, 13 Dec): `daily.yml` sets `HAS_YT: 'false'`. The YouTube code is still in the repo but
   never runs.
@@ -678,6 +696,10 @@ from a script. After Azure raises the quota (owner item Y-16), raise `BULK_EMAIL
 **This subscription also runs the live site** (resource groups `webmagic-prod`, `webmagic`, `shared-hosting`).
 If the credit runs out, Azure stops everything, including the website.
 
+**Lab recordings also run here** (owner's choice, 19 Dec): only resource groups named `rg-azlab*` may be created
+or deleted by the lab VM, and each is deleted once no later lab needs it. Keep an eye on the budget alerts while
+labs are being recorded.
+
 | Resource | Details |
 |---|---|
 | Azure OpenAI | resource `webmagic-ai`, group `wm-lms-ai`, South India; endpoint `https://webmagic-ai.openai.azure.com/`; deployment `gpt-4.1-mini` (Global Standard, pay per token, no idle cost, 50K tokens/min). Key is only in the site (Admin → AI Models, encrypted) and the Azure portal.. **Second deployment `gpt-5-5`** (13 Dec, for the AI course studio, Phase 8): model `gpt-5.5` v2026-04-24, Global Standard, 100K tokens/min, 100 requests/min, content filter DefaultV2, sold direct by Azure (paid by the credit). Price per 1M tokens: $5 in, $0.50 cached in, $30 out. Responses API at `https://webmagic-ai.openai.azure.com/`. |
@@ -701,6 +723,9 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
   /learn, /admin, /login, /signup, /checkout; no vignette or desktop anchor ads).
 - **Security:** the website admin password was shared in chat; it must be changed (and 2-step sign-in turned on for
   the Microsoft/Azure account if it uses the same password).
+- **Security (Dec):** these were also pasted in chat and must be revoked or changed: an Anthropic `sk-ant-usr-…` key
+  (revoke in the Anthropic console), an Azure Foundry key (regenerate Key 1), and the lab VM's SSH password (change
+  with `passwd`; prefer SSH keys).
 
 ## 8b. Docs map
 
@@ -708,6 +733,7 @@ Claude accessed Azure only through device-code sign-ins by the owner and signed 
 |---|---|
 | `docs/BLUEPRINT.md` | Plan, roadmap by phase, decisions agreed, how we work |
 | `docs/TRACKER.md` | Every work item (ID, status, owner) and what's waiting on the owner |
+| `docs/azure-lab-recording-handover.md` | Recording the Azure Foundation labs on the lab VM (P9-31) |
 | `docs/CHANGELOG.md` | What shipped, by date, with PRs |
 | `docs/guides/learner-guide.md`, `docs/guides/admin-guide.md` | User guides |
 | `docs/testing/` | Test reports per phase; screenshots in `docs/screenshots/` |
