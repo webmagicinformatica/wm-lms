@@ -627,6 +627,8 @@ async def merge_copies(db, course: Course, bundle: dict, *, protect: bool, libra
     - both have a video: both are kept, with a warning;
     - the row that goes must have no learner records (progress, bookmarks, notes, ratings, community posts, video
       pipeline rows, tracks); otherwise nothing is merged, with a note;
+    - a copy another course also links (e.g. by reuse_from), or a pair that differs in free preview, is left as
+      it is, with a note;
     - protect (this course is Published, through the content library; owner 19 Dec "safe auto-update"): the copy
       is relinked only when it has no learner records and no video, and is never deleted;
     - through the content library a row that a Published course links is only unlinked, never deleted.
@@ -662,6 +664,20 @@ async def merge_copies(db, course: Course, bundle: dict, *, protect: bool, libra
         video = await lessons_with_video(db, [held_id, copy.id])
         copy_video, held_video = copy.id in video, held_id in video
         what = f"{copy.title!r} ({key})"
+        elsewhere = await db.scalar(
+            select(SectionLesson.id).join(Section, Section.id == SectionLesson.section_id)
+            .where(SectionLesson.lesson_id == copy.id, Section.course_id != course.id).limit(1))
+        if elsewhere is not None:
+            # another course links this copy (e.g. reuse_from): merging would switch that course's lesson too
+            log(f"note: {what}: this course's copy is also linked from another course; not merged (merge by hand)")
+            stats["lesson copies not merged (also used by another course)"] += 1
+            continue
+        previews = dict((await db.execute(select(Lesson.id, Lesson.is_preview).where(Lesson.id.in_([held_id, copy.id])))).all())
+        if previews.get(held_id) != previews.get(copy.id):
+            # the free-preview flag is on the row: a merge would drop it here, or spread it to every course
+            log(f"note: {what}: the copy and the shared lesson differ in free preview; not merged (merge by hand)")
+            stats["lesson copies not merged (free preview differs)"] += 1
+            continue
         if copy_video and held_video:
             log(f"warning: {what}: this course's copy and the shared lesson both have a video; both are kept (merge by hand)")
             stats["lesson copies not merged (both have a video)"] += 1
@@ -815,6 +831,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     links_by_key.setdefault(link.lesson.key, link)
         to_claim = {links_by_key[k].id for k in lesson_keys if k in links_by_key}  # existing links the bundle names by key
         claimed: set = set()  # existing lesson link ids matched to the bundle
+        rekeyed: set = set()  # lesson ids whose key the bundle changed (old key gone from it): keyed all the same
         lesson_key_holder = await keyed(db, Lesson, lesson_keys)  # key -> lesson id, any course
         all_attachments = list(course.lab_attachments)
         atts_by_key = {a.lab.key: a for a in all_attachments if a.lab.key}
@@ -856,6 +873,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                             # the bundle changed this lesson's key (the old one is no longer in it): same lesson, new key
                             log(f"note: lesson {lspec['title']!r} key changed {cand.lesson.key!r} -> {key!r}")
                             cand.lesson.key = None
+                            rekeyed.add(cand.lesson.id)  # still a keyed (library) lesson: it gets the new key below
                             stats["lesson keys changed"] += 1
                 if link is not None:
                     claimed.add(link.id)
@@ -863,7 +881,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     lesson = await _find_recorded(db, rf) if rf else None
                     if lesson is not None:
                         stats["lessons linked from " + rf["course"]] += 1
-                    elif key and key in lesson_key_holder:
+                    elif key and key in lesson_key_holder and not rf:
                         lesson = await db.get(Lesson, lesson_key_holder[key])
                         if await db.scalar(select(SectionLesson.id).where(SectionLesson.lesson_id == lesson.id).limit(1)) is None:
                             stats["unlinked lessons linked again (by key)"] += 1  # e.g. left by --replace
@@ -889,7 +907,7 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     db.add(link)
                 else:
                     lesson = link.lesson
-                    if rf or (lesson.id in shared_lessons and not (key and lesson.key == key)):
+                    if rf or (lesson.id in shared_lessons and not (key and (lesson.key == key or lesson.id in rekeyed))):
                         # a lesson linked from another course (reuse_from), or a keyless one another course also
                         # uses: never edited from here. A keyed lesson is the library's, the same in every bundle.
                         stats["shared lessons left as they are"] += 1
@@ -900,10 +918,12 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
                     else:
                         _fill_lesson(lesson, lspec)
                         stats["lessons updated"] += 1
-                if key and lesson.key is None and key not in lesson_key_holder and lesson.id in shared_lessons:
+                if key and lesson.key is None and key not in lesson_key_holder and (
+                        rf or (lesson.id in shared_lessons and lesson.id not in rekeyed)):
                     # a keyless lesson another course also uses (matched by title): a key would make it editable
                     # from any bundle, which that course never chose
-                    log(f"note: {lspec['title']!r} is also used by another course; it keeps no key (set one by hand)")
+                    log(f"note: {lspec['title']!r} is another course's lesson (reuse_from) or also used by one; it keeps no "
+                        "key (set one by hand)")
                     stats["shared lessons left without a key"] += 1
                 elif key and lesson.key is None and key not in lesson_key_holder:
                     lesson.key = key

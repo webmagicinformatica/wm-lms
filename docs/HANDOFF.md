@@ -683,8 +683,8 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
     this (same section and title, no key) are merged first by `merge_copies`: the row with a video is kept (the
     keyed one when neither has; if only the copy has one, the copy takes the key and every link to the keyed row
     moves to it, with its resources); both with a video → both kept, warning; the row that would go has learner
-    records (`learner_refs`: progress, bookmarks, notes, ratings, community posts, pipeline rows, tracks) → not
-    merged, note; on a Published course through the content library the copy is relinked only when it has no
+    records (`learner_refs`: progress, bookmarks, notes, ratings, community posts, pipeline rows, tracks), the copy
+    is also linked from another course, or the two differ in free preview → not merged, note; on a Published course through the content library the copy is relinked only when it has no
     video and no learner records and is kept unlinked, and through the API no row a Published course links is
     deleted. Rows are row-locked before the checks; all outline imports also share one advisory lock
     (`import_course_outline:shared-lessons`) because a merge moves other courses' links. Dry runs report the merge

@@ -297,3 +297,74 @@ def test_a_dry_run_reports_the_merges_and_changes_nothing(blob):  # noqa: F811
                 await _cleanup(db, admin)
 
     run(go)
+
+
+def test_copies_other_courses_use_or_with_another_preview_flag_are_left(blob):  # noqa: F811
+    async def go():
+        from sqlalchemy import update
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import (
+            Course,
+            CourseStatus,
+            Lesson,
+            Section,
+            SectionLesson,
+        )
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            tag = uuid.uuid4().hex[:8]
+            try:
+                _a, b, _held, copies = await _two_courses(db, tag)
+                # a third course links b's copy of the core lesson; b's Triggers copy is its free preview
+                other = Course(title="Other", slug=f"shr-{tag}-c", status=CourseStatus.COMING_SOON, instructor_id=admin.id,
+                               highlights=[], includes=[], who_this_is_for=[], prerequisites=[], learning_outcomes=[])
+                db.add(other)
+                await db.flush()
+                s = Section(course_id=other.id, title="Borrowed", order=0)
+                db.add(s)
+                await db.flush()
+                db.add(SectionLesson(section_id=s.id, lesson_id=copies[CORE], order=0))
+                await db.execute(update(Lesson).where(Lesson.id == copies[TRIGGERS]).values(is_preview=True))
+                await db.commit()
+                res = await import_outline(b, bundle=_keyed_bundle(b, tag), log=_quiet)
+                assert res["stats"]["lesson copies not merged (also used by another course)"] == 1
+                assert res["stats"]["lesson copies not merged (free preview differs)"] == 1
+                assert not any(k.startswith("merged rows") for k in res["stats"])
+                assert await _ids_of(db, b) == copies
+            finally:
+                await _cleanup(db, admin)
+
+    run(go)
+
+
+def test_a_shared_keyed_lesson_whose_key_changes_keeps_a_key(blob):  # noqa: F811
+    """The bundle renames a shared lesson's key: it is still the library lesson (new key, still editable)."""
+    async def go():
+        from app.database import AsyncSessionLocal
+        from app.models.course import Lesson
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            tag = uuid.uuid4().hex[:8]
+            a, b = f"shr-{tag}-a", f"shr-{tag}-b"
+            try:
+                await import_outline(a, bundle=_keyed_bundle(a, tag), log=_quiet)
+                await import_outline(b, bundle=_keyed_bundle(b, tag), log=_quiet)
+                core_id = (await _ids_of(db, a))[CORE]
+                bundle = _keyed_bundle(a, tag)
+                bundle["sections"][0]["lessons"][1]["key"] = f"core-{tag}.01b"
+                bundle["sections"][0]["lessons"][1]["html"] = "<p>Renamed key.</p>"
+                res = await import_outline(a, bundle=bundle, log=_quiet)
+                assert res["stats"]["lesson keys changed"] == 1 and "shared lessons left without a key" not in res["stats"]
+                db.expire_all()
+                lesson = await db.get(Lesson, core_id)
+                assert (lesson.key, lesson.body_content) == (f"core-{tag}.01b", "<p>Renamed key.</p>")
+                assert (await _ids_of(db, b))[CORE] == core_id
+            finally:
+                await _cleanup(db, admin)
+
+    run(go)

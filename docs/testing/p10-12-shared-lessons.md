@@ -13,7 +13,7 @@ There is no UI change, so there are no screenshots.
 ## Backend (wm-lms)
 
 The tests ran against a disposable migrated Postgres (`lms_t5`), with Blob faked. `test_shared_lessons_db.py`
-had **6 passed**. The whole suite had **111 passed, 0 skipped**.
+had **8 passed**. The whole suite had **113 passed, 0 skipped**.
 
 | Test | What it proves |
 |---|---|
@@ -22,6 +22,8 @@ had **6 passed**. The whole suite had **111 passed, 0 skipped**.
 | `test_the_copy_with_the_video_is_kept_and_takes_the_key` | Only course B's copy has a video, so the copy takes the key and course A's link moves to it. The keyed row's resource moves with it, and the keyed row is deleted. When both rows have a video, both are kept, with a warning and a count. |
 | `test_learner_records_block_a_merge` | A bookmark on a copy stops that merge (logged with a count) and the copy stays linked. The other merge still happens. |
 | `test_a_published_course_loses_no_rows` | `library_only` with course B Published: a copy with no video is relinked and kept unlinked, not deleted. A copy with a video is left as it is, and nothing is removed. In the other direction, when course A is Published and course B's copy has the video, course A is relinked to the copy and its old row is kept, without its key. |
+| `test_copies_other_courses_use_or_with_another_preview_flag_are_left` | A copy that a third course also links is not merged, and neither is a pair whose free-preview flags differ. Both are counted, and no row is removed. |
+| `test_a_shared_keyed_lesson_whose_key_changes_keeps_a_key` | When a bundle renames a shared lesson's key, the lesson takes the new key and is still updated. It does not become a keyless, frozen lesson. |
 | `test_a_dry_run_reports_the_merges_and_changes_nothing` | The merge stats appear, and every id and key is unchanged afterwards. |
 | `test_a_key_held_by_another_course_is_shared` (content keys) | This test replaces the old "not shared" test. |
 | `test_lessons_and_labs_used_by_another_course_are_not_edited` (updated) | A keyed lesson another course links is updated. A keyless one is not, and when its bundle later gives it a key it keeps none (`shared lessons left without a key`), so it stays protected on every run. A shared lab is not edited. |
@@ -82,6 +84,18 @@ A separate reviewer agent checked the importer change and made 4 findings. All 4
    now also take one advisory lock (`import_course_outline:shared-lessons`), always after the course's own lock.
 4. **A merge could orphan a Course Studio item** (`course_gen_items.lesson_id` is SET NULL). **Fixed:** the item
    moves to the kept row, along with links and resources.
+
+A second review of the fixed importer made 5 more findings. All 5 were fixed:
+
+5. **A shared keyed lesson whose key the bundle changed lost its key for good.** The new guard saw it as
+   keyless. **Fixed:** such a lesson is tracked as re-keyed, takes the new key and stays editable (tested).
+6. **A `reuse_from` lesson could be given this bundle's key.** **Fixed:** a `reuse_from` lesson never gets one.
+7. **A `reuse_from` lesson whose source was renamed fell into the key-holder branch and overwrote that lesson.**
+   **Fixed:** the key-holder branch skips `reuse_from` entries. Bundles give such entries no key anyway.
+8. **A copy that another course links would switch that course to the shared lesson.** **Fixed:** the copy is
+   not merged; it is noted and counted (tested).
+9. **The free-preview flag lives on the row.** A merge could drop it or spread it to other courses. **Fixed:** a
+   pair whose flags differ is not merged; it is noted and counted (tested).
 
 ## Live (after deploy)
 
