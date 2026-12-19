@@ -4,7 +4,7 @@ The plan everything is built from. Each phase gets an **"Improved before buildin
 starts; the version number goes up each time the plan changes. Work items and their status live in
 [`TRACKER.md`](TRACKER.md); what shipped lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-**Version 24** · 13 Dec 2026
+**Version 25** · 19 Dec 2026
 
 ## 1. What we're building
 
@@ -687,6 +687,70 @@ reference course:
   the result. The written steps are then aligned with the recording. Until then, a portal-first rewrite from
   Microsoft's docs is live.
 
+### Phase 10 · Content library, safer content, smoother videos and labs · improved before building (v25)
+
+Owner (19 Dec): "lesson content shouldn't be deployed with the website … the repository is not properly
+structured … reusability is something we should consider", plus the 19 Dec review
+(`docs/reviews/2026-12-19-lessons-and-labs.md`). The answers to the questions are in Decisions (19 Dec).
+
+- **10a Safety (first, small).**
+  - Clean every lesson and lab HTML write with one nh3 allowlist (`core/rich_text`), and backfill what's stored.
+  - Give lessons and labs a stable `key` (the generator's `core-git.01` style). Importers match by key, never by
+    title, and never delete a lab or lesson that has a video (they report it instead).
+  - Run the DB tests in PR checks (`TEST_DATABASE_URL` and migrations; fail if a DB test is skipped).
+  - Renderer CI rejects commits whose messages contain `internal.cloudapp.net`. The history stays.
+- **10b Content library: private repo `webmagicinformatica/wm-content`.**
+  - Layout:
+    - `lessons/<key>/`: `lesson.md` (reading text), `video.json` (renderer script), `video.hi.json`,
+      `quiz.json`, `meta.json`;
+    - `labs/<key>/`: `guide.md`, `meta.json`, `cards.json`;
+    - `courses/<slug>.yaml`: course-page copy plus the ordered sections of lesson and lab keys;
+    - `tools/curriculum/` and its working files, moved from wm-lms.
+  - A new course is mostly a list of keys; only missing lessons get written.
+- **10c Website carries code only.**
+  - `backend/app/scripts/data/{outlines,azure_foundation}` and `curriculum/` leave wm-lms.
+  - Courses load through an admin import API (pipeline token, scope "content"). A `wm-content` workflow builds the
+    bundle from `courses/<slug>.yaml` and posts it.
+  - `deploy.yml` runs only when website code changes (`paths` filter); content PRs never rebuild the site.
+- **10d One lesson, many courses.**
+  - A shared lesson is one `Lesson` row (unique `key`) linked from every course. One video, one Hindi track, one fix.
+  - The 8 coming-soon courses have no learners, so their duplicate lessons are merged: keep the copy with video,
+    relink the others, delete the extra blobs.
+- **10e Scripts flow to the renderer.**
+  - A `wm-content` workflow copies each lesson's `video.json` and `video.hi.json` into the public renderer as
+    `jobs/lessons/<key>.json` (one file per lesson, named by key, carrying the LMS `lesson_id`). It opens a PR there.
+    The renderer stays public, so rendering stays free.
+  - Course order for rendering comes from `jobs/order.txt` plus a generated `jobs/courses/<slug>.txt`.
+- **10f Smoother video pipeline.**
+  - Uploads need no claim: the pipeline token may attach to any work-course lesson without a video.
+  - A `rerender` input replaces the pipeline's own video at any age, and its old blobs are deleted.
+  - Before each plan, a reconcile step asks the LMS which lessons have video and repairs `published.json`.
+  - Kokoro comes from the Blob copy everywhere.
+- **10g Labs.**
+  - Title and end cards are generated from lab data (title, prerequisites, recap, next lab from course order);
+    `cards.js` stays only as an override.
+  - `state/labs.json`, a schema for lab `script.json`, shared `net.request` and `clean()`, and one concurrency group
+    per lab.
+  - **Mark lab done**: `LabProgress`. Labs count toward course progress and certificates.
+- **10h Publishing.**
+  - A "Ready to publish" checklist (text, video, a quiz per section, lab guides, cover, SEO). It blocks instructors
+    and warns admins.
+  - Coming-soon and draft courses stop leaking captions, chapters, Hindi tracks and preview lessons.
+- **10i Clean-up.**
+  - Retire the AI course studio: code, admin pages, the render path, and the editor and path AI tools that use it.
+  - Remove the dead YouTube code from both repos, and the `youtube` block from job files.
+  - Merge the renderer's duplicate code. Lighter CI for job-only PRs. Refresh the docs.
+- **10j Writing the remaining ~50 courses: both ways.**
+  - A daily scheduled Claude session writes lessons into `wm-content` (no API bill).
+  - The generator runs as well whenever the Anthropic limit allows (Y-32).
+- **Not changing:** the lab recording VM stays as it is (owner, 19 Dec).
+- **Order:**
+  1. 10a.
+  2. 10b and 10c, with 10d and 10e together.
+  3. 10f, 10g, 10h.
+  4. 10i.
+  5. 10j starts once `wm-content` exists.
+
 ## 3. Decisions agreed
 
 | Date | Decision |
@@ -730,6 +794,8 @@ reference course:
 | 14 Dec | **Pilot import (P9-25):** the replace of the old CI/CD content was refused by 17 learner lesson-progress rows on old lessons. Back them up, then clear them (`--clear-progress`); every other learner record still blocks a replace. |
 | 14 Dec | **Short labs (P9-28):** labs were too long (25-90 minutes, one at the end of each section). The owner teaches lesson, lab, one or two lessons, lab: each lab 10-15 minutes (never over 20), placed right after the lesson it practises (`after_lesson`), and a section's labs build on each other toward the same goal. The generator writes them this way; the 7 written courses had their labs split by Claude in the session (the API was at its limit). |
 | 15 Dec | **Azure Foundation labs first (P9-29..31):** before anything else, Azure Foundation's labs are split into short labs and recorded with English and Hindi narration. Its old long labs are **deleted** when replaced (few learners; owner OK). Lab videos need site support (pipeline upload and a Hindi track for labs). |
+| 19 Dec | **Content library (Phase 10):** a new private repo `wm-content` holds lessons, labs, quizzes, course lists and the generator. The website repo and image carry code only, and content changes don't re-deploy the site. Video scripts are copied automatically into the public renderer. A lesson shared by several courses is one lesson with one video. |
+| 19 Dec | Labs get a **Mark lab done** button and count toward progress and certificates. The **AI course studio is retired**. The public renderer history keeps the VM name; new commits must not add it. The lab recording VM stays as it is. The remaining ~50 courses are written **both** by a daily Claude session and by the generator when the API limit allows. |
 
 ## 4. How we work
 
