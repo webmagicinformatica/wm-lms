@@ -11,6 +11,13 @@ repository's secrets and can't change course content.
   (app/scripts/import_course_outline.py): a dry run by default, which changes
   nothing; --replace and --clear-progress as options, with the same Blob
   backup and the same refusals.
+  The token may create new courses and update Coming soon and Published ones;
+  a Published one only in place (replace is refused: owner 19 Dec, "safe
+  auto-update"); Draft and Archived courses are refused.
+- Azure Foundation (`azure-foundation`) has its own format, the three files
+  wm-content's build-azure makes ({"page.json", "labs.json", "quizzes.json"}),
+  and goes through app/scripts/update_azure_foundation.py: it adds and updates
+  only (labs missing from the files stay; icons and cover are left alone).
 - GET /courses/{slug}/ids gives the lesson and lab ids by key (the renderer
   sync, P10-13).
 - GET /courses lists the courses that have keyed lessons.
@@ -30,6 +37,7 @@ from app.models.course import Course, Lesson, Section, SectionLesson
 from app.models.lab import CourseLabAttachment, Lab
 from app.schemas.content_library import CourseIds, ImportIn, ImportOut, LibraryCourse
 from app.scripts import import_course_outline as importer
+from app.scripts import update_azure_foundation as azure
 from app.services.error_log import record_error
 from app.services.service_tokens import require_content_token
 
@@ -55,13 +63,16 @@ _import_lock = asyncio.Lock()
     response_model=ImportOut,
     dependencies=[Depends(rate_limit("content-library-import", 120, 3600))],
     responses={
-        409: {"description": "Refused: nothing changed (published course with replace, learner records)"},
+        409: {"description": "Refused: nothing changed (draft or archived course, published course with replace, "
+                             "learner records)"},
         422: {"description": "The bundle has problems: nothing changed"},
     },
 )
 async def import_course(request: Request, payload: ImportIn, slug: str = Slug) -> ImportOut | JSONResponse:
     if payload.clear_progress and not payload.replace:
         raise HTTPException(status_code=422, detail="clear_progress only works with replace")
+    if slug == azure.SLUG:
+        return await _import_azure(request, payload)
     bundle = payload.bundle
     try:
         problems = importer.check_bundle(bundle, slug)  # also checks that the bundle's slug is the one in the path
@@ -96,6 +107,44 @@ async def import_course(request: Request, payload: ImportIn, slug: str = Slug) -
         ok=True, dry_run=payload.dry_run, created=result["created"], stats=result["stats"], log=lines,
         mapping=result["mapping"],
     )
+
+
+AZURE_FILES = ("page.json", "labs.json", "quizzes.json")
+
+
+async def _import_azure(request: Request, payload: ImportIn) -> ImportOut | JSONResponse:
+    files = payload.bundle
+    if payload.replace:
+        return JSONResponse(status_code=409, content={"detail": {
+            "message": f"{azure.SLUG} is updated in place only: replace is refused (nothing changed).", "log": []}})
+    if set(files) != set(AZURE_FILES):
+        problems = [f"expected exactly the files {', '.join(AZURE_FILES)} (wm-content build-azure)"]
+    else:
+        problems = azure.check(files["page.json"], files["quizzes.json"], files["labs.json"])
+    if problems:
+        return JSONResponse(
+            status_code=422,
+            content={"detail": {"message": "The bundle has problems; nothing changed.", "problems": problems}},
+        )
+    lines: list[str] = []
+    async with _import_lock:
+        try:
+            result = await azure.update_azure(
+                files["page.json"], files["quizzes.json"], files["labs.json"], dry_run=payload.dry_run,
+                delete_missing=False, media=False, library_only=True, log=lambda line: lines.append(str(line)),
+            )
+        except azure.Refused as e:
+            return JSONResponse(status_code=409, content={"detail": {"message": str(e), "log": lines}})
+        except Exception as e:
+            log.exception("content library import of %s failed", azure.SLUG)
+            if not payload.dry_run:
+                await record_error(e, source="content-library", method="POST", path=request.url.path,
+                                   route="/api/content-library/courses/{slug}/import")
+            return JSONResponse(
+                status_code=500,
+                content={"detail": {"message": f"The import failed ({type(e).__name__}); nothing changed.", "log": lines}},
+            )
+    return ImportOut(ok=True, dry_run=payload.dry_run, created=False, stats=result["stats"], log=lines, mapping={})
 
 
 @router.get("/courses/{slug}/ids", response_model=CourseIds)
