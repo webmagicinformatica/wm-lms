@@ -427,7 +427,7 @@ def test_azure_import_adds_and_updates_only(env, monkeypatch):
                     assert quiz_order > orders["Lab: Old one"]
 
                     # a quiz learners have attempted keeps its questions on a published course
-                    from app.models.course import Quiz, QuizQuestion
+                    from app.models.course import QuizQuestion
                     from app.models.quiz_attempt import QuizAttempt
                     quiz_id = await db.scalar(select(SectionQuiz.quiz_id).where(SectionQuiz.section_id == section_id))
                     db.add(QuizAttempt(user_id=admin.id, quiz_id=quiz_id, course_id=course_id, score=1, total=10, passed=False, answers=[]))

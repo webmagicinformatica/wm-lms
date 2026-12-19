@@ -359,12 +359,12 @@ save; clear it only to remove the video (the pipeline can then upload a new one)
 
 ### Courses written with the Claude API (Coming soon)
 
-New courses can be written in full by the Claude API (GitHub → `wm-lms` → Actions → **Curriculum**). Always start with **dry run** ticked: it shows what would be written and what it would
-cost, without spending anything. A real run opens a pull request with the course for you to review.
+Course content lives in the private GitHub repository **`wm-content`** (since 19 Dec). New courses are written there,
+by a Claude writing session or by the course generator (the generator's GitHub workflow moves there soon, P10-09).
+Each change arrives as a pull request: its checks show a **dry run** of what the site would change.
 
-To put a reviewed course on the site, merge that pull request, then you (or Claude) run
-**Actions → Run a course setup script → `import_course_outline`** with args `<course-slug> --dry-run`, read the
-log, and run it again with just `<course-slug>`. The course appears as **Coming soon** with its full outline
+To put a reviewed course on the site, merge that pull request: `wm-content` loads it into the site by itself (see
+"Content import" below). The course appears as **Coming soon** with its full outline
 (sections, lessons, labs and quizzes) and a Notify me form. Running it again updates the same lessons; a course
 you have published keeps its status, and lessons that already have videos keep them. Edit anything afterwards in
 the course editor as usual.

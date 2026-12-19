@@ -1,7 +1,8 @@
 """Imports a generated course outline bundle as a "Coming soon" course (P9-21).
 
-The bundle is written by the renderer's curriculum generator (`python -m tools.curriculum build-lms-bundle
-<slug>` in wm-course-renderer) and committed here as data/outlines/<slug>.json. It holds the course-page copy
+The bundle is built in the private content library, wm-content (`python3 -m tools.curriculum build-bundle <slug>`),
+and normally posted to the content library API (app/api/routes/content_library.py) by its import workflow; the
+command line takes a bundle file (`--bundle=PATH`). It holds the course-page copy
 and every section with its lessons (notes as HTML, or an outline summary until the notes are written), the
 section quiz (10 questions, once written) and the labs (full guide, or the outline steps until written).
 
@@ -21,7 +22,7 @@ What it does:
   when the bundle has real notes for it). A lesson marked "recorded" in the bundle (reused from a published
   course) is linked to that course's existing lesson, not copied.
 - A quiz is only created once the bundle has its 10 questions.
-- Prints the lesson key -> lesson id mapping (the renderer's `assign-ids` keeps it in curriculum/<slug>/ids.json).
+- Prints the lesson key -> lesson id mapping (the content library API returns it too: `GET .../courses/<slug>/ids`).
 
 --replace (for coming-soon courses with old imported content): first writes a full JSON backup of the
 course's current structure to Blob (course-backups/...: every column of the course, sections, lessons with
@@ -36,7 +37,7 @@ that are also used by another course are only unlinked from this one. A lesson o
 
 --dry-run does everything in a transaction and rolls it back, printing what would change.
 
-Usage: python -m app.scripts.import_course_outline <slug> [--replace [--clear-progress]] [--dry-run]
+Usage: python -m app.scripts.import_course_outline <slug> --bundle=PATH [--replace [--clear-progress]] [--dry-run]
 
 --clear-progress (with --replace; owner decision 14 Dec 2026): learner *lesson progress* on removed lessons no
 longer blocks the replace; those rows are saved in the backup and deleted (progress on a lesson that is also
@@ -94,7 +95,6 @@ from app.services.content_keys import (
 from app.services.storage import upload_bytes
 from app.services.taxonomy import update_mixed_tools
 
-DATA = pathlib.Path(__file__).parent / "data" / "outlines"
 PAGE_KEYS = ("description", "highlights", "who_this_is_for", "prerequisites", "learning_outcomes", "seo_title", "seo_description")
 
 
@@ -108,8 +108,8 @@ class ImportRefused(Exception):
     isn't new or Coming soon). main() turns it into the command line's exit message; the API answers 409."""
 
 
-def load_bundle(slug: str, path: pathlib.Path | None = None) -> dict:
-    path = path or DATA / f"{slug}.json"
+def load_bundle(slug: str, path: pathlib.Path) -> dict:
+    """A bundle file (wm-content: `python3 -m tools.curriculum build-bundle <slug>`)."""
     if not path.exists():
         raise BundleError(f"no bundle at {path}")
     bundle = json.loads(path.read_text(encoding="utf-8"))
@@ -596,7 +596,8 @@ async def import_outline(slug: str, *, replace: bool = False, clear_progress: bo
     """library_only (the content library API): a new course or one that is Coming soon may be changed in any way; a
     Published one only updated in place (owner 19 Dec, "safe auto-update": replace is refused, so nothing is
     deleted and learner records stay); a Draft or Archived one not at all (the importer would make it Coming soon)."""
-    bundle = bundle if bundle is not None else load_bundle(slug)
+    if bundle is None:
+        raise BundleError("no bundle given")
     problems = check_bundle(bundle, slug)
     if problems:
         raise BundleError("bundle problems:\n  " + "\n  ".join(problems))
@@ -932,15 +933,19 @@ def _fill_lesson(lesson: Lesson, spec: dict) -> None:
 
 def main(argv: list[str]) -> None:
     args = [a for a in argv if not a.startswith("--")]
-    flags = {a for a in argv if a.startswith("--")}
+    flags = {a for a in argv if a.startswith("--") and not a.startswith("--bundle=")}
+    paths = [a.removeprefix("--bundle=") for a in argv if a.startswith("--bundle=")]
     unknown = flags - {"--replace", "--clear-progress", "--dry-run"}
-    if len(args) != 1 or unknown:
-        raise SystemExit("usage: python -m app.scripts.import_course_outline <slug> [--replace [--clear-progress]] [--dry-run]")
+    if len(args) != 1 or unknown or len(paths) != 1:
+        raise SystemExit("usage: python -m app.scripts.import_course_outline <slug> --bundle=PATH "
+                         "[--replace [--clear-progress]] [--dry-run]\n(courses normally load from wm-content through "
+                         "the content library API; this is for a bundle file built there by hand)")
     if "--clear-progress" in flags and "--replace" not in flags:
         raise SystemExit("--clear-progress only works with --replace")
     try:
-        asyncio.run(import_outline(args[0], replace="--replace" in flags, clear_progress="--clear-progress" in flags,
-                                   dry_run="--dry-run" in flags))
+        bundle = load_bundle(args[0], pathlib.Path(paths[0]))
+        asyncio.run(import_outline(args[0], bundle=bundle, replace="--replace" in flags,
+                                   clear_progress="--clear-progress" in flags, dry_run="--dry-run" in flags))
     except (BundleError, ImportRefused) as e:
         raise SystemExit(str(e)) from e
 
