@@ -380,3 +380,52 @@ def test_has_video_rule():
                 await _cleanup(db, admin)
 
     run(go)
+
+
+@needs_db
+def test_docker_script_refuses_when_learners_have_records(blob, monkeypatch):  # noqa: F811
+    """P10-06: update_docker_for_beginners deletes and rebuilds the whole curriculum, so it refuses (changing
+    nothing) when a learner has progress on a lesson it would delete."""
+
+    async def go():
+        from sqlalchemy import delete, func, select
+
+        from app.database import AsyncSessionLocal
+        from app.models.course import Course, SectionLesson
+        from app.models.lesson_progress import LessonProgress
+        from app.scripts import update_docker_for_beginners as dfb
+        from app.scripts.import_course_outline import import_outline
+
+        async with AsyncSessionLocal() as db:
+            admin, _ = await _setup(db)
+            slug = f"dfb-{uuid.uuid4().hex[:8]}"
+            monkeypatch.setattr(dfb, "COURSE_SLUG", slug)
+            from app.models.user import User
+
+            monkeypatch.setattr(dfb, "IMPORT_INSTRUCTOR_EMAIL", (await db.get(User, admin.id)).email)
+            try:
+                await import_outline(slug, bundle=_bundle(slug), log=lambda *_: None)
+                c = await _structure(db, slug)
+                lesson_id = c.sections[0].lesson_links[0].lesson_id
+                db.add(LessonProgress(user_id=admin.id, lesson_id=lesson_id))
+                await db.commit()
+                before = await db.scalar(select(func.count()).select_from(SectionLesson)
+                                         .where(SectionLesson.section_id.in_([s.id for s in c.sections])))
+                description = c.description
+
+                with pytest.raises(ImportRefused, match="1 lesson progress"):
+                    await dfb.update_course(db)
+                await db.rollback()
+                db.expire_all()
+                c = await _structure(db, slug)
+                after = await db.scalar(select(func.count()).select_from(SectionLesson)
+                                        .where(SectionLesson.section_id.in_([s.id for s in c.sections])))
+                assert after == before and c.description == description
+                assert (await db.scalar(select(Course.id).where(Course.slug == slug))) is not None
+            finally:
+                await db.rollback()
+                await db.execute(delete(LessonProgress).where(LessonProgress.user_id == admin.id))
+                await db.commit()
+                await _cleanup(db, admin)
+
+    run(go)

@@ -10,6 +10,10 @@ What changed on webmagicinformatica.com, newest first. Each entry links its PR.
   import content, and the content token can't change published, draft or archived courses.
 - Requests to the API are capped in size (10 MB; 25 MB for course imports), so an oversized request can't slow the
   site down (P10-07).
+- `wm-content` loads its courses itself: a pull request shows a dry run of the courses it touches, and a merge imports
+  them (wm-content #2; it waits for the owner's `LMS_CONTENT_TOKEN` secret, Y-34).
+- The Docker for Beginners rebuild script now refuses, changing nothing, when learners have progress, notes or quiz
+  attempts on the lessons it would delete (P10-06).
 - The website now deploys only when its code changes; docs-only changes don't rebuild it (a manual deploy is
   still one click in GitHub Actions).
 

@@ -18,6 +18,9 @@ sections, lessons, and quizzes every time it runs. Re-running it is safe
 (it always ends in the same state) but running it will discard any manual
 edits made to this course's curriculum in the meantime.
 
+It refuses (and changes nothing) when learners have progress, notes, bookmarks, ratings, posts, quiz
+attempts or other records on what it would delete (P10-06).
+
 Usage: docker compose exec backend python -m app.scripts.update_docker_for_beginners
 """
 
@@ -27,6 +30,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import selectinload
 
 from app.database import AsyncSessionLocal
+from app.scripts.import_course_outline import ImportRefused, learner_refs
 from app.models.course import (
     Course,
     Lesson,
@@ -675,6 +679,14 @@ async def update_course(db) -> None:
                 )
             ).all()
         )
+        # P10-06: stop before deleting anything a learner has touched (progress, notes, attempts, ...)
+        refs = await learner_refs(db, list(old_lesson_ids), list(old_quiz_ids), old_section_ids)
+        if refs:
+            found = ", ".join(f"{n} {name}" for name, n in refs.most_common())
+            raise ImportRefused(
+                f"refused: {COURSE_SLUG} has learner records on its current lessons ({found}); this script deletes "
+                "and rebuilds the whole curriculum, so nothing was changed. Update the course from wm-content instead."
+            )
         for section in old_sections:
             await db.delete(section)  # cascades SectionLesson / SectionQuiz join rows
         await db.flush()
@@ -763,7 +775,10 @@ async def update_course(db) -> None:
 
 async def main() -> None:
     async with AsyncSessionLocal() as db:
-        await update_course(db)
+        try:
+            await update_course(db)
+        except ImportRefused as e:
+            raise SystemExit(str(e)) from None
 
 
 if __name__ == "__main__":
