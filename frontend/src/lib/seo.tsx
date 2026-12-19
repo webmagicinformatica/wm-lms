@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { plainText } from "@/lib/student-tracks";
+
 const SITE_NAME = "WebMagic Informatica";
 export const DEFAULT_DESCRIPTION =
   "Self-paced courses in Cloud, DevOps, and AI with hands-on labs, quizzes and certificates.";
@@ -12,15 +14,14 @@ export const HOME_DESCRIPTION =
 const DEFAULT_OG_IMAGE = "/marketing/hero.png";
 const MAX_DESCRIPTION_LENGTH = 160;
 
-/** Strips HTML tags for use in <meta> descriptions -- same regex-based
- * approach as estimateReadTime in read-time.ts, fine for the admin/
- * instructor-authored rich text it runs on. */
+/** Strips HTML tags for use in <meta> descriptions (and other plain-text
+ * views) -- same regex-based approach as estimateReadTime in read-time.ts,
+ * fine for the cleaned rich text it runs on. Stored HTML escapes "&" and
+ * friends (the backend's cleaner does), so plainText() also decodes them;
+ * Next escapes the result again when it writes the meta tag. */
 export function stripHtml(html: string | null | undefined): string {
   if (!html) return "";
-  return html
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return plainText(html);
 }
 
 export function toMetaDescription(

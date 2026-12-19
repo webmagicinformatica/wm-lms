@@ -147,8 +147,18 @@ jobs:
           sys.exit(1 if problems else 0)
           EOF
 
-      - name: Unit tests
-        run: python -m pytest -q tests
+      # The database tests run against the CI Postgres, migrated above (P10-03). They
+      # skip themselves without TEST_DATABASE_URL, so a skip here fails the check.
+      - name: Tests (unit and database)
+        env:
+          TEST_DATABASE_URL: postgresql+asyncpg://lms:lms@localhost:5432/lms
+        run: |
+          set -o pipefail
+          python -m pytest -q -rs tests | tee pytest.log
+          if grep -q "needs TEST_DATABASE_URL" pytest.log; then
+            echo "::error::Database tests were skipped; they must run in CI."
+            exit 1
+          fi
 
   curriculum:
     name: Curriculum generator

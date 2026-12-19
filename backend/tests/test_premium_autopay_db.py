@@ -131,6 +131,7 @@ async def _setup(db, emails):
     await db.flush()
     saved = (features.premium_enabled, plan.price, plan.autopay_razorpay_plan_id, plan.autopay_plan_amount)
     features.premium_enabled = True
+    plan.price = Decimal("399")  # the amounts below; a migrated database already has a PREMIUM plan at another price
     plan.autopay_razorpay_plan_id = None
     plan.autopay_plan_amount = None
     users = {}

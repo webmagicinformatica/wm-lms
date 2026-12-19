@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 149 | 6 | 20 | 25 |
+| 149 | 10 | 16 | 25 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -146,10 +146,10 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | ID | Status | What | Area | Owner |
 |---|---|---|---|---|
 | P10-00 | done | Decisions (owner, 19 Dec): private `wm-content` library; scripts copied to the public renderer; one lesson shared by many courses; Mark lab done; retire the AI studio; keep the renderer history (block new VM names); leave the lab VM as it is; write the remaining courses both ways | Decision | You |
-| P10-01 | todo | 10a: clean every lesson and lab HTML write (one nh3 allowlist) and backfill what's stored | Backend | Claude |
-| P10-02 | todo | 10a: stable `key` on lessons and labs; the importer and Azure script match by key; never delete a lesson or lab that has video | Backend | Claude |
-| P10-03 | todo | 10a: DB tests run in PR checks (fail if skipped) | CI | Claude |
-| P10-04 | todo | 10a: renderer CI blocks commit messages containing internal host names | Renderer | Claude |
+| P10-01 | in_progress | 10a: clean every lesson and lab HTML write (one nh3 allowlist) and backfill what's stored | Backend | Claude |
+| P10-02 | in_progress | 10a: stable `key` on lessons and labs; the importer and Azure script match by key; never delete a lesson or lab that has video | Backend | Claude |
+| P10-03 | in_progress | 10a: DB tests run in PR checks (fail if skipped) | CI | Claude |
+| P10-04 | in_progress | 10a: renderer CI blocks commit messages containing internal host names | Renderer | Claude |
 | P10-10 | todo | 10b: create private `wm-content`; move `curriculum/`, `tools/curriculum`, outline bundles and Azure data into the library layout (`lessons/<key>`, `labs/<key>`, `courses/<slug>.yaml`) | Content | Claude |
 | P10-11 | todo | 10c: admin content-import API plus a `wm-content` import workflow; remove content from the wm-lms repo and image; `deploy.yml` paths filter | Full stack | Claude |
 | P10-12 | todo | 10d: one Lesson per key across courses; merge the duplicates in the 8 coming-soon courses (keep the video, relink, delete extra blobs) | Backend | Claude |

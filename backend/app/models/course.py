@@ -4,8 +4,9 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 from sqlalchemy import JSON, Boolean, DateTime, Enum, ForeignKey, Integer, Numeric, String, Text, UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
+from app.core.rich_text import clean_content_html
 from app.database import Base
 from app.models.lab import CourseLabAttachment
 from app.models.reference_document import CourseReferenceDocAttachment
@@ -54,6 +55,10 @@ class Course(Base):
     slug: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     thumbnail_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+
+    @validates("description")
+    def _clean_description(self, _key: str, value: str | None) -> str | None:
+        return clean_content_html(value)  # P10-01: shown as HTML, so cleaned on every write
     price: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=0)
     currency: Mapped[str] = mapped_column(String(3), default="INR")
     status: Mapped[CourseStatus] = mapped_column(
@@ -159,6 +164,10 @@ class Lesson(Base):
         Enum(VideoProvider, name="video_provider"), nullable=True
     )
     body_content: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    @validates("body_content")
+    def _clean_body_content(self, _key: str, value: str | None) -> str | None:
+        return clean_content_html(value)  # P10-01: shown as HTML, so cleaned on every write
     duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     is_preview: Mapped[bool] = mapped_column(default=False)
     # A related video from our YouTube channel (P6-06), shown under the lesson

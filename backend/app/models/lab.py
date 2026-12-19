@@ -4,8 +4,9 @@ from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
 from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String, Text, UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
+from app.core.rich_text import clean_content_html
 from app.database import Base
 
 if TYPE_CHECKING:
@@ -51,6 +52,10 @@ class Lab(Base):
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     video_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)
+
+    @validates("description")
+    def _clean_description(self, _key: str, value: str | None) -> str | None:
+        return clean_content_html(value)  # P10-01: shown as HTML, so cleaned on every write
     video_provider: Mapped[LabVideoProvider | None] = mapped_column(
         Enum(LabVideoProvider, name="lab_video_provider"), nullable=True
     )

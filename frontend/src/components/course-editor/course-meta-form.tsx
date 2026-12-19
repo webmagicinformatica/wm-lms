@@ -7,16 +7,13 @@ import { CategorySelect } from "@/components/ui/category-select";
 import { FieldGroup } from "@/components/ui/field-group";
 import { formatTagNames } from "@/lib/tags";
 import { Category, Course } from "@/lib/types";
+import { stripHtml } from "@/lib/seo";
 
 export const COURSE_META_FORM_ID = "course-meta-form";
 
 const fieldClass =
   "rounded-md border border-border bg-surface px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent";
 const card = "flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 shadow-sm sm:p-5";
-
-function stripHtml(html: string | null) {
-  return (html ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-}
 
 /**
  * The course's own fields, split across the Details / Pricing / SEO /
