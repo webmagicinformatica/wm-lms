@@ -469,6 +469,8 @@ def test_replace_backs_up_then_removes_old_structure(blob):
 
 
 def test_lessons_and_labs_used_by_another_course_are_not_edited(blob):
+    """P10-12: a keyed lesson is the library's, the same in every bundle, so it is updated even when another course
+    also links it; a keyless lesson another course uses, and a shared lab, are never edited from here."""
     async def go():
         from app.database import AsyncSessionLocal
         from app.models.course import Course, CourseStatus, Section, SectionLesson
@@ -479,9 +481,12 @@ def test_lessons_and_labs_used_by_another_course_are_not_edited(blob):
             admin, _ = await _setup(db)
             slug = f"imp-{uuid.uuid4().hex[:10]}"
             try:
-                await import_outline(slug, bundle=_bundle(slug), log=lambda *_: None)
+                b = _bundle(slug)
+                b["sections"][1]["lessons"][0]["key"] = None  # "Triggers" without a key
+                await import_outline(slug, bundle=b, log=lambda *_: None)
                 c = await _structure(db, slug)
                 welcome_id = c.sections[0].lesson_links[0].lesson.id
+                triggers_id = c.sections[1].lesson_links[0].lesson.id
                 lab_id = c.lab_attachments[0].lab.id
                 other = Course(title="Other", slug=f"imp-{uuid.uuid4().hex[:10]}", status=CourseStatus.PUBLISHED, instructor_id=admin.id,
                                highlights=[], includes=[], who_this_is_for=[], prerequisites=[], learning_outcomes=[])
@@ -491,21 +496,34 @@ def test_lessons_and_labs_used_by_another_course_are_not_edited(blob):
                 db.add(s)
                 await db.flush()
                 db.add(SectionLesson(section_id=s.id, lesson_id=welcome_id, order=0))
-                db.add(CourseLabAttachment(course_id=other.id, lab_id=lab_id, section_id=s.id, order=1))
+                db.add(SectionLesson(section_id=s.id, lesson_id=triggers_id, order=1))
+                db.add(CourseLabAttachment(course_id=other.id, lab_id=lab_id, section_id=s.id, order=2))
                 await db.commit()
 
-                b = _bundle(slug)
                 b["sections"][0]["lessons"][0]["html"] = "<p>Changed.</p>"
                 b["sections"][0]["lessons"][1]["html"] = "<p>CI changed.</p>"
+                b["sections"][1]["lessons"][0]["html"] = "<p>Triggers changed.</p>"
                 b["sections"][0]["labs"][0]["html"] = "<p>Lab changed.</p>"
                 res = await import_outline(slug, bundle=b, log=lambda *_: None)
                 assert res["stats"]["shared lessons left as they are"] == 1
                 assert res["stats"]["shared labs left as they are"] == 1
                 c = await _structure(db, slug)
                 links = c.sections[0].lesson_links
-                assert links[0].lesson.body_content == "<p>Welcome summary.</p>"
+                assert links[0].lesson.body_content == "<p>Changed.</p>"  # keyed: updated for every course
                 assert links[1].lesson.body_content == "<p>CI changed.</p>"
+                assert c.sections[1].lesson_links[0].lesson.body_content == "<p>Triggers.</p>"  # keyless and shared: kept
                 assert c.lab_attachments[0].lab.description == "<p>Steps.</p>"
+
+                # the bundle now gives "Triggers" a key: a lesson another course uses keeps no key, so it stays
+                # protected on every later run
+                b["sections"][1]["lessons"][0]["key"] = f"gh-{slug}.03"
+                for _ in range(2):
+                    res = await import_outline(slug, bundle=b, log=lambda *_: None)
+                    assert res["stats"]["shared lessons left without a key"] == 1
+                    assert res["stats"]["shared lessons left as they are"] == 1
+                c = await _structure(db, slug)
+                triggers = c.sections[1].lesson_links[0].lesson
+                assert (triggers.id, triggers.key, triggers.body_content) == (triggers_id, None, "<p>Triggers.</p>")
             finally:
                 await _cleanup(db, admin)
 

@@ -2,6 +2,16 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 19 Dec 2026 (One lesson, many courses, P10-12)
+
+- **A lesson shared by several courses is now one lesson on the site** (owner decision, 19 Dec): the Git, GitHub
+  and DevOps courses link the same lesson instead of keeping their own copies, so it gets one video, one Hindi
+  track and one fix. The copies earlier imports made were merged into it (the copy with a video is kept; nothing
+  with learner records or a video is deleted, and live courses lose nothing).
+- A fix to a shared lesson in `wm-content` now reaches every course that uses it.
+- A shared lesson has one length everywhere: the library's. 15 course-specific lengths (each one minute off) were
+  removed in `wm-content`, whose checks now warn about any new one.
+
 ## 19 Dec 2026 (Linux: Zero to Pro, CB1)
 
 - **Linux: Zero to Pro is fully written and on its course page** (still Coming soon). It has 10 sections, 38 lessons

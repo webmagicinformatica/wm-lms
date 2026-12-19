@@ -648,7 +648,8 @@ takes a bundle file).
   `dry_run: true`, shows the log, then posts again with `dry_run: false` (on merge or a manual run), e.g.
   `curl -fsS -H "X-Content-Token: $LMS_CONTENT_TOKEN" -H 'Content-Type: application/json'
   --data @bundle.json https://api.webmagicinformatica.com/api/content-library/courses/<slug>/import`.
-- Tests: `backend/tests/test_content_library_db.py`; report `docs/testing/p10-11-content-import.md`.
+- Tests: `backend/tests/test_content_library_db.py`; report `docs/testing/p10-11-content-import.md`. Shared
+  lessons (P10-12): `backend/tests/test_shared_lessons_db.py`; report `docs/testing/p10-12-shared-lessons.md`.
 - **Body size** (P10-07): Caddy caps request bodies on `api.*` at 10 MB, and at 25 MB for `/api/content-library/*`
   (course bundles are about 1 MB); bigger bodies get 413 before the backend reads them. Uploads go to Blob through
   signed links, so they aren't affected.
@@ -676,8 +677,25 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   - Lessons and labs are matched by stable **key** first (P10-02: `lessons.key` = library key such as
     `core-git.01`, `labs.key` = `<slug>.lab-<key>`), then by title (a title match is given the key). Sections and
     quizzes by title, questions by position; ids stay, so progress and videos stay.
-  - **A lesson or lab with a video is never deleted** (`app/services/content_keys.py`). Lessons and labs also used
-    by another course are never edited from here.
+  - **One lesson, many courses** (P10-12, owner 19 Dec): a lesson key is one `Lesson` row, linked (`SectionLesson`)
+    from every course whose bundle lists it: one video, one Hindi track, one fix. A key another course's lesson
+    holds is linked, not copied (stat `lessons shared with another course (by key)`). Keyless copies made before
+    this (same section and title, no key) are merged first by `merge_copies`: the row with a video is kept (the
+    keyed one when neither has; if only the copy has one, the copy takes the key and every link to the keyed row
+    moves to it, with its resources); both with a video → both kept, warning; the row that would go has learner
+    records (`learner_refs`: progress, bookmarks, notes, ratings, community posts, pipeline rows, tracks) → not
+    merged, note; on a Published course through the content library the copy is relinked only when it has no
+    video and no learner records and is kept unlinked, and through the API no row a Published course links is
+    deleted. Rows are row-locked before the checks; all outline imports also share one advisory lock
+    (`import_course_outline:shared-lessons`) because a merge moves other courses' links. Dry runs report the merge
+    stats (`lesson copies merged ...`, `merged rows removed`, `merged rows kept unlinked (published course)`,
+    `lesson copies not merged (...)`) and change nothing. Labs are per course (`<slug>.lab-...`), so not shared.
+  - **Editing:** a keyed lesson is the library's, the same in every bundle, so any course's bundle updates it
+    (notes only when it has a video). Lessons linked by `reuse_from`, and keyless lessons another course also uses,
+    are never edited from here (and such a lesson isn't given a key: `shared lessons left without a key`); shared
+    labs aren't either. A shared lesson's length is its library `meta.json` minutes (wm-content ignores per-course
+    overrides and its validator warns about them).
+  - **A lesson or lab with a video is never deleted** (`app/services/content_keys.py`).
   - `replace` (Coming-soon courses only) removes what isn't in the bundle after a JSON backup to Blob
     `course-backups/`, and refuses when learner records point at it.
   - By hand (rare): `python -m app.scripts.import_course_outline <slug> --bundle=PATH [--dry-run] [--replace]`
@@ -687,7 +705,8 @@ no course content: `curriculum/`, `tools/`, `curriculum.yml`, `backend/app/scrip
   The by-hand script takes a folder: `python -m app.scripts.update_azure_foundation <folder>`.
 - **Videos:** the renderer sync from wm-content (P10-13) replaces `assign-ids`.
 - **Tests:** `backend/tests/test_import_course_outline_db.py`, `test_import_course_outline_bundle.py`,
-  `test_content_library_db.py`, `test_content_keys_db.py`; the generator's tests run in wm-content's CI.
+  `test_content_library_db.py`, `test_content_keys_db.py`, `test_shared_lessons_db.py`; the generator's tests run
+  in wm-content's CI.
 
 ## 6. Admin scripts (no admin login needed)
 
