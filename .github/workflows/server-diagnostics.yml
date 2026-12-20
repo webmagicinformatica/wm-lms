@@ -45,6 +45,10 @@ jobs:
             swapon --show || echo "no swap"
             df -h / /var/lib/docker 2>/dev/null | uniq
 
+            section "disk: biggest folders (read-only)"
+            $S du -xh --max-depth=3 / 2>/dev/null | sort -h | tail -n 30 || true
+            $S journalctl --disk-usage 2>/dev/null || true
+
             section "out-of-memory events (current + previous boot)"
             for b in 0 -1; do
               echo "--- boot $b ---"
