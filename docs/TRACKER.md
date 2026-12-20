@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 171 | 6 | 13 | 24 |
+| 172 | 7 | 13 | 22 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -52,10 +52,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
-| CB1-10 | **Publish Linux: Zero to Pro** (written and imported, Coming soon; report `testing/cb1-linux-zero-to-pro.md`). Checklist: (1) decide whether to publish now with notes, labs and quizzes, or wait for the videos (CB1-09, after P10-13); (2) read the course page and a few lessons, labs and quizzes on the site as admin; (3) Admin → Courses → Linux: Zero to Pro: tick the free previews you want (e.g. the first lesson and the first lab), check the cover and price/plan; (4) set the status to **Published**; waitlist sign-ups get the launch notice; (5) tell Claude, who opens a preview lesson and lab on desktop and phone and confirms the Codespace `sudo runuser` step | Admin |
 | Y-29 | **Claude API key for course writing** (P9-21; the generator moved to `wm-content`, P10-09): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-content`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-content`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Nothing to add in `wm-course-renderer` | Anthropic console + GitHub |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
-| Y-33 | **Lab videos, then publish** (owner, 15 Dec): the 7 written courses (CI/CD, Git Zero to Pro, GH-900, GH-200, GH-300, DevSecOps, GH-500) stay **Coming soon** until their 217 short labs are recorded. Recording waits until the owner's usage quota renews or he says go; then: a lab GitHub account as Actions secrets in `wm-course-renderer`, the sample app repo, 2-3 sample lab videos for approval | You |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
 | Y-24 | **Turn on the AI course studio**: Settings → AI course studio → tick **Studio is on**, check the limits (₹5,000 a period, ₹1,500 a day), Save | Admin |
 | Y-25 | **Video rendering setup** (once): GitHub → Settings → Developer settings → Fine-grained tokens → only `webmagicinformatica/wm-course-renderer`, **Actions: Read and write** → paste in Studio settings → GitHub token. Then **Generate render secret** and add it in `wm-course-renderer` → Settings → Secrets and variables → Actions as `RENDER_SHARED_SECRET`. Then tick **Video rendering is on** and Save | Admin + GitHub |
@@ -194,7 +192,8 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | CB1-07 | done | Merged and imported (wm-content #5); manual-only `replace` added to the import (wm-content #6); dry run found no learner records in the way, so the replace removed the 6 old sections, 25 placeholder lessons and 1 quiz after a Blob backup | Content | Claude |
 | CB1-08 | done | Live check of the course page on desktop and iPhone 13, with no horizontal scroll and no console errors. Lessons and labs are locked while Coming soon, so their stored HTML was checked inside the live page (`testing/cb1-linux-zero-to-pro.md`) | Quality | Claude |
 | CB1-09 | done | Videos: all 38 English and 38 Hindi rendered and attached on 20 Dec (renderer jobs from #42; three daily runs: one by hand at 03:36 UTC, the 06:34 scheduled run, and one by hand at 07:05 UTC for the last 15 Hindi). The shared `core-security.01` English video came from DevSecOps | Content | Claude (renderer #42) |
-| CB1-10 | blocked | Publish the course (checklist in "Waiting on you") | Publishing | You |
+| CB1-10 | in_progress | Set prices and publish the 8 courses whose lessons all have videos, with the launch email (CB1-11); waits on the platform session's price-and-publish admin script; then a live check of a lesson and a lab on desktop and phone | Publishing | Claude |
+| CB1-11 | done | Decision (owner, 20 Dec): publish every course whose lessons all have videos, with lab videos to follow (replaces Y-33); prices ₹99 / ₹129 / ₹149 by size, Azure Foundation ₹129, AI at Work ₹59. The 8 courses were found with the read-only "Video report" workflow (wm-content #10, #11) and an import dry run | Decision | You |
 
 ## Phase 9 · One subscription, bilingual videos, a simpler site (owner, 13 Dec)
 
