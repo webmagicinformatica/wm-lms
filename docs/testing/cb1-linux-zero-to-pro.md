@@ -102,3 +102,21 @@ The owner set the price and published the course in Admin. Playwright ran logged
 - **No free previews are ticked yet.** Suggested to the owner: the first lesson and the first lab.
 
 Screenshots: `cb1-live-{course,lesson,lab}-{desktop,phone}.png`.
+
+## All live courses after the owner's publish (20 Dec)
+
+The owner published the 8 courses with full lesson videos and set prices, categories, free previews and SEO text in
+Admin. Covers for GH-200, GH-300, GH-500, GH-900 and DevSecOps (course-images workflow) and 21 tool icons (#215,
+#216) were added. Check, logged out, at desktop 1440 and iPhone 13, for all 14 live courses:
+
+| Check | Result |
+|---|---|
+| Live with the agreed price, a category, a cover, icons for all tools, a free preview lesson and lab, SEO title and description | 14 of 14 |
+| Course page, free preview lesson and free preview lab load (200, no login redirect) | all |
+| Preview lesson plays a video | the 9 library courses use the site's player; Docker, AWS Foundation and the 3 AI courses use YouTube embeds |
+| Horizontal scroll | none, except the DevSecOps preview lab on a phone (420 px on 390): long inline code doesn't wrap. 138 lessons and labs have such code, so the fix is CSS (`overflow-wrap` on inline code), passed to the platform session |
+| Console errors | none, except one on the Azure Foundation previews: a video preload cancelled by the browser (harmless) |
+
+Open for the owner: the three AI courses call themselves "free" in their descriptions but are priced at ₹59, ₹99 and ₹75.
+
+Screenshots: `cb1-live-preview-{lesson,lab}-{desktop,phone}.png` (Linux).
