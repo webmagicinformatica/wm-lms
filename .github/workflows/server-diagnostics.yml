@@ -46,7 +46,9 @@ jobs:
             df -h / /var/lib/docker 2>/dev/null | uniq
 
             section "disk: biggest folders (read-only)"
-            $S du -xh --max-depth=3 / 2>/dev/null | sort -h | tail -n 30 || true
+            echo "user: $(id -un)"
+            { $S du -xh --max-depth=3 / 2>/dev/null || du -xh --max-depth=3 / 2>/dev/null; } | sort -h | tail -n 30
+            ls -la /home 2>&1 | head
             $S journalctl --disk-usage 2>/dev/null || true
 
             section "out-of-memory events (current + previous boot)"
