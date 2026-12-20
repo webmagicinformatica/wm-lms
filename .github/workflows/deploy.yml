@@ -140,9 +140,34 @@ jobs:
               caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile \
               || { echo "Caddyfile is invalid -- aborting deploy"; exit 1; }
 
-            docker compose -f docker-compose.prod.yml pull
-            docker compose -f docker-compose.prod.yml up -d --force-recreate backend frontend
+            # Free space from old images first, then refuse to go on with a
+            # nearly full disk: a full disk once let "up" fail half-way while
+            # this job still reported success and the old site kept running.
+            docker image prune -af >/dev/null || true
+            FREE_MB=$(df -Pm / | awk 'NR==2 {print $4}')
+            echo "free disk: ${FREE_MB} MB"
+            if [ "${FREE_MB:-0}" -lt 1500 ]; then
+              echo "::error::Only ${FREE_MB} MB free on the VM disk; the deploy needs at least 1500 MB. Free space on the VM and re-run this workflow."
+              df -h /
+              exit 1
+            fi
+
+            docker compose -f docker-compose.prod.yml pull || { echo "::error::image pull failed"; exit 1; }
+            docker compose -f docker-compose.prod.yml up -d --force-recreate backend frontend \
+              || { echo "::error::recreating backend/frontend failed"; exit 1; }
             docker compose -f docker-compose.prod.yml restart caddy
+
+            # Check both containers really run the images just pulled.
+            for svc in backend frontend; do
+              CID=$(docker compose -f docker-compose.prod.yml ps -q "$svc")
+              RUNNING=$(docker inspect --format '{{.Image}}' "$CID" 2>/dev/null)
+              WANTED=$(docker image inspect --format '{{.Id}}' "ghcr.io/webmagicinformatica/wm-lms-$svc:latest" 2>/dev/null)
+              if [ -z "$RUNNING" ] || [ "$RUNNING" != "$WANTED" ]; then
+                echo "::error::$svc is not running the new image (running ${RUNNING:-none}, wanted ${WANTED:-none})"
+                exit 1
+              fi
+              echo "$svc runs the new image"
+            done
 
             docker image prune -f
         env:

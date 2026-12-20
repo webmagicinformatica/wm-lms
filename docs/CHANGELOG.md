@@ -2,6 +2,12 @@
 
 What changed on webmagicinformatica.com, newest first. Each entry links its PR.
 
+## 20 Dec 2026 (Deploys fail loudly)
+
+- The server's disk filled up, so deploys since about 08:40 UTC failed to restart the site while still reporting
+  success. Deploys now stop with a clear error when the disk has under 1.5 GB free, and check that the site really
+  runs the new version. Server diagnostics also lists the biggest folders.
+
 ## 20 Dec 2026 (Long inline code wraps on phones)
 
 - Long inline code and link text in lessons, labs and quizzes (paths, URLs, OIDC subjects) now wraps instead of

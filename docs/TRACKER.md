@@ -5,7 +5,7 @@ Plan: [`BLUEPRINT.md`](BLUEPRINT.md) · Shipped: [`CHANGELOG.md`](CHANGELOG.md) 
 
 | Done | In progress | To do | Waiting on you |
 |---:|---:|---:|---:|
-| 172 | 7 | 13 | 22 |
+| 173 | 9 | 13 | 23 |
 
 Statuses: `blocked` (waiting on you) · `in_progress` · `todo` · `done`. Owner: **Claude** or **You**.
 Before starting an item Claude sets it to `in_progress`; when it ships it becomes `done` with its PR number.
@@ -52,6 +52,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 
 | ID | What's needed | Where |
 |---|---|---|
+| Y-36 | **Free disk space on the production VM** (CB1-14): the 29 GB disk is full (253 MB free), so deploys can't restart the site; the last fixes (#219) are built but not live. About 19 GB is in the login user's home folder: `dabeer-ai-course` 7.2 GB, `.local` 2.3 GB, `.vscode-server` 1.7 GB, `venv` 1.6 GB, `linkedin` 1.6 GB, `.cache` 1.5 GB, `azlabs` 0.9 GB; plus `/tmp/claude-1000` 1 GB and the system journal 1 GB. Move or delete what you don't need there (or grow the disk in the Azure portal), then tell Claude to re-deploy. Claude won't delete your files | VM (SSH) or Azure portal |
 | Y-29 | **Claude API key for course writing** (P9-21; the generator moved to `wm-content`, P10-09): console.anthropic.com → API keys → create a key (set a monthly spend limit there) → **`wm-content`** → Settings → Secrets and variables → Actions → New repository secret `ANTHROPIC_API_KEY`. Never paste it in chat. Also in **`wm-content`** → Settings → Actions → General → Workflow permissions → tick **Allow GitHub Actions to create and approve pull requests** (the Curriculum workflow opens a PR with the written course). Nothing to add in `wm-course-renderer` | Anthropic console + GitHub |
 | Y-32 | **Raise the Anthropic API spend limit** (P9-26) when you want the remaining 50 courses written: console.anthropic.com → Settings → Limits (about US$450–600 for all; or it resets on 1 Jan 2027). Then tell Claude to resume from `docs/curriculum-resume.md` | Anthropic console |
 | Y-28 | **Azure lab login for recording** (P9-19): create a separate pay-as-you-go **lab subscription** with a budget alert (e.g. ₹1,500/month), and an Entra user (e.g. `labs@…`) that is **Owner on that subscription only**, with an authenticator app (TOTP) for MFA. Add three secrets in `wm-course-renderer` → Settings → Secrets and variables → Actions: `AZ_LAB_USER`, `AZ_LAB_PASSWORD`, `AZ_LAB_TOTP_SECRET` (the setup key shown when adding the authenticator). Never paste them in chat | Azure portal + GitHub |
@@ -196,6 +197,7 @@ Before starting an item Claude sets it to `in_progress`; when it ships it become
 | CB1-11 | done | Decision (owner, 20 Dec): publish every course whose lessons all have videos, with lab videos to follow (replaces Y-33); prices ₹99 / ₹129 / ₹149 by size, Azure Foundation ₹129, AI at Work ₹59. The 8 courses were found with the read-only "Video report" workflow (wm-content #10, #11) and an import dry run | Decision | You |
 | CB1-12 | done | Tool icons: 21 tools (Linux, GH-200/300/500/900, DevSecOps pages) showed a plain letter. SVGs in `ops/tool-icons/` (#215); the "Apply course images" workflow now sets `Tool.icon_url` from them (TOOL kind only, old value printed first) and takes an `only` folder input ; applied 20 Dec: all 21 set (were empty) | Content + ops | Claude (#215, #216) |
 | CB1-13 | in_progress | Long inline code (e.g. `owner/repo/.github/workflows/file.yml@ref`) made the DevSecOps preview lab 420px wide on a 390px phone; `.prose` inline code and links and the quiz player now break anywhere | Frontend | Claude |
+| CB1-14 | in_progress | Prod VM disk full (253 MB free of 29 GB; ~19 GB is personal work in the login user's home folder): deploys since ~08:40 UTC 20 Dec silently kept the old containers. `deploy.yml` now prunes images, refuses under 1.5 GB free and checks the running images; Server diagnostics lists the biggest folders. Waits on the owner freeing space (Y-36), then a re-deploy | Ops | Claude |
 
 ## Phase 9 · One subscription, bilingual videos, a simpler site (owner, 13 Dec)
 

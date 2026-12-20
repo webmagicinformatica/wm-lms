@@ -43,6 +43,10 @@ Migrations run automatically when the backend container starts (`alembic upgrade
 - **Only website code deploys** (P10-11): a `paths` filter runs it for `backend/**` (not `backend/tests/**`),
   `frontend/**`, `docker-compose.prod.yml`, `Caddyfile` and the workflow itself. Docs and backend tests don't
   deploy; course content isn't in this repo (it's in wm-content). To deploy anyway: Actions → **Build and deploy** → **Run workflow** (`workflow_dispatch`).
+- **The deploy checks itself** (20 Dec): it prunes unused images, stops with an error if the VM disk has under
+  1.5 GB free, and fails unless the backend and frontend containers run the images it just pulled. (Before this a
+  full disk let the restart fail while the job still showed success.) Actions → **Server diagnostics** shows free
+  disk and the biggest folders. The VM disk (29 GB) is shared with personal work in the login user's home folder.
 - Branches: work on a feature branch, open a PR, merge. "Automatically delete head branches" is on in repo settings.
 - **GitHub secrets used** (names only): `VM_HOST`, `VM_USER`, `VM_SSH_PRIVATE_KEY`, `ANTHROPIC_API_KEY` (optional
   fallback), `GOOGLE_CALENDAR_CLIENT_ID/SECRET`, `GOOGLE_CONTACTS_CLIENT_ID/SECRET`, `GOOGLE_GMAIL_CLIENT_ID/SECRET`,
